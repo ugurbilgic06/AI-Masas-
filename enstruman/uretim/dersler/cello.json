@@ -7,9 +7,9 @@
       "sira": 1,
       "baslik": "Çelloyla ilk ses",
       "en": "Your first cello sound",
-      "alt": "Otur, çelloyu dengele ve boş Re telini çek.",
-      "alt_en": "Sit, balance the cello and pluck the open D string.",
-      "dk": 6,
+      "alt": "Çelloyu dengeli tut ve boş Re telinde dört vuruşluk bir ritim çal.",
+      "alt_en": "Balance the cello and play a four-beat rhythm on open D.",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -80,6 +80,29 @@
             "tempo": 45,
             "yer": "Boş Re"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re ile dört say",
+          "anlatim": "Boş telde Re, Re, Re çal. Bir, iki ve üçte teli çek. Dörtte son sesi çınlamaya bırak. Aynı ritimle Re, Re, Re çal.",
+          "ipucu": "Dörtte de saymaya devam et.",
+          "bak": "Dörtte parmağın telden uzakta mı?",
+          "kurtarma": "Erken başlıyorsan önce “çek, çek, çek, bekle” diye say.",
+          "kontrol": "Her grubun son Re’si iki vuruş çınlıyor.",
+          "en": {
+            "baslik": "Count to four on D",
+            "anlatim": "Play D, D, D on the open string. Pluck on one, two and three. Let the last note ring on four. Play D, D, D again in the same rhythm.",
+            "ipucu": "Keep counting through beat four.",
+            "bak": "Is your finger clear of the string on four?",
+            "kurtarma": "If you come in early, count “pluck, pluck, pluck, wait” first.",
+            "yer": "Open D"
+          },
+          "hedef": {
+            "notalar": "D3 D3 D3 D3 D3 D3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 52,
+            "yer": "Boş Re"
+          }
         }
       ]
     },
@@ -90,9 +113,9 @@
       "sira": 2,
       "baslik": "Dört boş tel",
       "en": "Four open strings",
-      "alt": "Kalından inceye git, sonra geri dön.",
-      "alt_en": "Go from low to high and back again.",
-      "dk": 5,
+      "alt": "Kalından inceye çık, La’yı iki vuruş çınlat ve geri dön.",
+      "alt_en": "Go from low to high, let A ring for two beats and come back down.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "akort",
@@ -154,6 +177,29 @@
             "tempo": 48,
             "yer": "Boş La · Boş Re · Boş Sol · Boş Do"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’da yön değiştir",
+          "anlatim": "Boş tellerde Do, Sol, Re, La, Re, Sol, Do çal. La’yı iki vuruş çınlat. Diğer seslere birer vuruş ver.",
+          "ipucu": "La’yı bir kez çek.",
+          "bak": "La çınlarken sağ işaret parmağın Re’ye hazır mı?",
+          "kurtarma": "Dönüşte tel atlarsan önce Re, La, Re bölümünü yavaşça çal.",
+          "kontrol": "En ince ses iki vuruş sürüyor ve ezgi başladığı tele dönüyor.",
+          "en": {
+            "baslik": "Turn around on A",
+            "anlatim": "Play C, G, D, A, D, G, C on open strings. Let A ring for two beats. Give each other note one beat.",
+            "ipucu": "Pluck A just once.",
+            "bak": "Is your right index finger ready for D while A rings?",
+            "kurtarma": "If you skip a string on the way back, practise D, A, D slowly first.",
+            "yer": "Open A · Open D · Open G · Open C"
+          },
+          "hedef": {
+            "notalar": "C2 G2 D3 A3 D3 G2 C2",
+            "sureler": "1 1 1 2 1 1 1",
+            "tempo": 48,
+            "yer": "Boş La · Boş Re · Boş Sol · Boş Do"
+          }
         }
       ]
     },
@@ -164,9 +210,9 @@
       "sira": 3,
       "baslik": "Re telinde Mi",
       "en": "E on the D string",
-      "alt": "Sol işaret parmağıyla birinci pozisyonu bul.",
-      "alt_en": "Find first position with your left index finger.",
-      "dk": 6,
+      "alt": "Birinci pozisyonda Mi’yi bul ve Re ile Mi’yi sırayla uzat.",
+      "alt_en": "Find E in first position and take turns holding D and E longer.",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -227,6 +273,29 @@
             "tempo": 44,
             "yer": "Boş Re · Mi için Re telinde 1. parmak"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ses yer değiştiriyor",
+          "anlatim": "Re, Mi, Re çek. Ardından Mi, Re, Mi çek. Her üçlünün ilk iki sesi birer vuruş, son sesi iki vuruş sürsün.",
+          "ipucu": "Son Mi çınlarken işaret parmağını basılı tut.",
+          "bak": "Uzun Re’de sol işaret parmağın telden ayrılıyor mu?",
+          "kurtarma": "Son Mi erken kesilirse parmağını kaldırmadan ikiye kadar say.",
+          "kontrol": "İlk grubun sonunda Re, ikinci grubun sonunda Mi uzuyor.",
+          "en": {
+            "baslik": "The long note changes",
+            "anlatim": "Pluck D, E, D. Then pluck E, D, E. In each group, give the first two notes one beat each and the last note two beats.",
+            "ipucu": "Keep your index finger down as the final E rings.",
+            "bak": "Is your left index finger off the string for the long D?",
+            "kurtarma": "If the final E cuts off early, count to two before lifting your finger.",
+            "yer": "Open D · E with finger 1 on D"
+          },
+          "hedef": {
+            "notalar": "D3 E3 D3 E3 D3 E3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 48,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak"
+          }
         }
       ]
     },
@@ -237,9 +306,9 @@
       "sira": 4,
       "baslik": "La telinde Si",
       "en": "B on the A string",
-      "alt": "Aynı parmakla iki telde kısa bir ezgi çal.",
-      "alt_en": "Play a short tune on two strings with the same finger.",
-      "dk": 6,
+      "alt": "La telinde Si’yi bul ve iki telde kısa ezgiler çal.",
+      "alt_en": "Find B on the A string and play short tunes across two strings.",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "nota",
@@ -306,6 +375,29 @@
             "tempo": 46,
             "yer": "Boş Re · Mi için Re telinde 1. parmak · Boş La · Si için La telinde 1. parmak"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’dan Re’ye iniş",
+          "anlatim": "La, Si, La çek. Son La’yı iki vuruş çınlatırken birinci parmağını Re telinde Mi’ye koy. Mi, Re, Mi, Re ile bitir. Uzun La dışında her ses bir vuruş sürsün.",
+          "ipucu": "Parmak ucun komşu La teline değmesin.",
+          "bak": "Mi’ye hazırlanırken La hâlâ çınlıyor mu?",
+          "kurtarma": "La kesilirse sol parmaklarını yuvarla ve yalnız uzun La’dan Mi’ye geçişi dene.",
+          "kontrol": "La iki vuruş çınlıyor, ardından Mi ile Re eşit aralıklarla duyuluyor.",
+          "en": {
+            "baslik": "From A down to D",
+            "anlatim": "Pluck A, B, A. As the last A rings for two beats, place your first finger on E on the D string. Finish with E, D, E, D. Give every note except the long A one beat.",
+            "ipucu": "Keep your fingertip clear of the neighbouring A string.",
+            "bak": "Is A still ringing as you prepare E?",
+            "kurtarma": "If A cuts off, curve your left fingers and practise just the change from the long A to E.",
+            "yer": "Open D · E with finger 1 on D · Open A · B with finger 1 on A"
+          },
+          "hedef": {
+            "notalar": "A3 B3 A3 E3 D3 E3 D3",
+            "sureler": "1 1 2 1 1 1 1",
+            "tempo": 48,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak · Boş La · Si için La telinde 1. parmak"
+          }
         }
       ]
     },
@@ -316,9 +408,9 @@
       "sira": 5,
       "baslik": "Yayla ilk Re",
       "en": "Your first bowed D",
-      "alt": "Yayı hazırla ve boş Re telinde iki yönde çal.",
-      "alt_en": "Prepare the bow and play open D in both directions.",
-      "dk": 8,
+      "alt": "Yayı hazırla ve boş Re telinde iki yönde kısa ve uzun sesler çal.",
+      "alt_en": "Prepare the bow and play short and long notes in both directions on open D.",
+      "dk": 9,
       "adimlar": [
         {
           "tur": "durus",
@@ -391,6 +483,29 @@
           }
         },
         {
+          "tur": "nota",
+          "baslik": "İki kısa, iki uzun yay",
+          "anlatim": "Boş telde Re, Re, Re, Re çal. Sağa çekip sola it, her yöne bir vuruş ayır. Sonra sağa iki vuruş çek, sola iki vuruş it.",
+          "ipucu": "Uzun seslerde aynı mesafeyi daha yavaş katet.",
+          "bak": "Uzun sesin ikinci vuruşunda yay aynı yönde ilerliyor mu?",
+          "kurtarma": "Yayın erken biterse iki vuruşluk hareketi yayın ortasına yakın, daha yavaş dene.",
+          "kontrol": "İki kısa Re’yi kesintisiz iki uzun Re izliyor.",
+          "en": {
+            "baslik": "Two short strokes, two long ones",
+            "anlatim": "Play D, D, D, D on the open string. Draw the bow right and push it left, one beat each way. Then draw right for two beats and push left for two beats.",
+            "ipucu": "Cover the same distance more slowly on the long notes.",
+            "bak": "Does the bow keep moving in the same direction on the second beat of each long note?",
+            "kurtarma": "If you run out of bow, try the two-beat stroke more slowly near the middle of the bow.",
+            "yer": "Open D"
+          },
+          "hedef": {
+            "notalar": "D3 D3 D3 D3",
+            "sureler": "1 1 2 2",
+            "tempo": 48,
+            "yer": "Boş Re"
+          }
+        },
+        {
           "tur": "durus",
           "baslik": "Yayı kaldır",
           "anlatim": "Çalışma bitince vidayı sola çevirip kılları gevşet. Yayı kutusuna koy.",
@@ -415,9 +530,9 @@
       "sira": 6,
       "baslik": "Yayla Re ve Mi",
       "en": "Bowing D and E",
-      "alt": "Tek telde yay yönünü ve sol parmağını birlikte değiştir.",
-      "alt_en": "Coordinate bow changes and your left finger on one string.",
-      "dk": 7,
+      "alt": "Yay yönünü sol elinle uyumlu değiştir ve cümle sonlarında Re’yi uzat.",
+      "alt_en": "Coordinate bow changes with your left hand and sustain D at the ends of phrases.",
+      "dk": 8,
       "adimlar": [
         {
           "tur": "durus",
@@ -498,6 +613,29 @@
           "hedef": {
             "notalar": "D3 E3 E3 D3 E3 D3 E3 D3",
             "tempo": 48,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Her cümleyi uzun Re ile bitir",
+          "anlatim": "Sağa çekerek başla. Re, Mi, Re çal. Ardından Mi, Mi, Re çal. Her yeni seste yön değiştir. Her cümlede ilk iki sese birer vuruş, son Re’ye iki vuruş ver.",
+          "ipucu": "İkinci cümleye sola iterek başla.",
+          "bak": "Art arda gelen Mi’lerde yay dönerken parmağın sabit mi?",
+          "kurtarma": "İki Mi birleşirse parmağını basılı tutup yalnız sola ve sağa birer kısa yay dene.",
+          "kontrol": "İki Mi ayrı duyuluyor ve her cümle uzun bir Re ile bitiyor.",
+          "en": {
+            "baslik": "End each phrase on a long D",
+            "anlatim": "Start with a stroke to the right. Play D, E, D. Then play E, E, D. Change direction for each new note. In each phrase, give the first two notes one beat each and the final D two beats.",
+            "ipucu": "Start the second phrase with a push to the left.",
+            "bak": "Does your finger stay in place as the bow changes direction between the two consecutive E notes?",
+            "kurtarma": "If the two E notes blend together, keep your finger down and practise just one short stroke left and one right.",
+            "yer": "Open D · E with finger 1 on D"
+          },
+          "hedef": {
+            "notalar": "D3 E3 D3 E3 E3 D3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 50,
             "yer": "Boş Re · Mi için Re telinde 1. parmak"
           }
         },

@@ -14,14 +14,14 @@
         {
           "tur": "durus",
           "baslik": "Hazırlık ve akort",
-          "anlatim": "Tek klavyeli bir klavsenle başlıyoruz. Çalmadan önce öğretmeninden ya da çalgının sorumlusundan akordu kontrol etmesini ve 8′ işaretli tel sıralarından yalnızca birini açmasını iste. Hangi sıranın açık olduğunu sana göstersin.",
+          "anlatim": "Tek klavyeli bir klavsenle başla. Her dersten önce öğretmeninden ya da çalgının sorumlusundan akordu kontrol etmesini, yalnız bir 8′ tel sırasını açıp sana göstermesini iste. Telefonla nota çalışmasına yalnızca La4 = 440 Hz ve eşit tampere akort doğrulanırsa geç. Akort farklıysa veya bilinmiyorsa telefonu kullanmadan öğretmeninin çaldığını dinleyip tekrarla.",
           "bak": "Açık olan sırayı gösteriyor musun?",
           "kontrol": "Öğrenci açık olan tel sırasının kolunu gösterir.",
           "kurtarma": "Emin değilsen kolları oynatmadan yardım bekle.",
           "ipucu": "Önce akort kontrolü, sonra tek sıra.",
           "en": {
             "baslik": "Setup and tuning",
-            "anlatim": "We start on a single-manual harpsichord. Before playing, ask your teacher or the instrument’s caretaker to check the tuning and engage just one 8-foot register. Ask them to show you which one is on.",
+            "anlatim": "Start on a single-manual harpsichord. Before each lesson, ask your teacher or the instrument’s caretaker to check the tuning and engage just one 8-foot register, then show you which one is on. Use phone listening only after they confirm equal temperament with A4 = 440 Hz. If the tuning differs or is unknown, listen to your teacher play and repeat by ear without the phone.",
             "bak": "Can you point to the active register?",
             "kurtarma": "If unsure, leave the stops alone and wait for help.",
             "ipucu": "Check the tuning first, then use one register."
@@ -30,33 +30,38 @@
         {
           "tur": "durus",
           "baslik": "Do tuşuna yerleş",
-          "anlatim": "Klavyenin ortasına yakın iki kısa, yüksek tuştan oluşan bir grup bul. İkilinin hemen solundaki uzun tuş Do. Sağ başparmağını basmadan Do’ya koy. Oturağını dirseğinle bileğin yaklaşık aynı hizada olacak şekilde ayarla.",
+          "anlatim": "Oturağını dirseğinle bileğin yaklaşık aynı hizada olacak şekilde ayarla. Öğretmeninden orta Do’yu (C4) göstermesini iste. Bu uzun tuş, iki kısa ve yüksek tuşun hemen solunda. Sağ başparmağını basmadan üzerine koy. Derslerde Do, Re ve Mi için C4, D4 ve E4 tuşlarını kullan.",
           "bak": "Başparmak ikilinin solunda mı? Bilekle dirsek aynı hizada mı?",
           "kontrol": "Sağ başparmak ikilinin solundaki uzun tuşta, ön kol yaklaşık yatay.",
           "kurtarma": "Üç kısa tuş saydıysan yanındaki ikili gruba geç.",
           "ipucu": "Renge değil, tuşların boyuna bak.",
           "en": {
             "baslik": "Settle on C",
-            "anlatim": "Find a group of two short, raised keys near the middle of the keyboard. The long key immediately left of the pair is C. Rest your right thumb on C without pressing. Adjust your seat so your elbow and wrist are roughly level.",
+            "anlatim": "Adjust your seat so your elbow and wrist are roughly level. Ask your teacher to show you middle C (C4). This long key is immediately left of a pair of short, raised keys. Rest your right thumb on it without pressing. Use C4, D4 and E4 for C, D and E throughout the lessons.",
             "bak": "Is the thumb left of the pair? Are wrist and elbow level?",
             "kurtarma": "If you counted three short keys, move to the adjacent pair.",
             "ipucu": "Use key length as your guide."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mızrabı hisset",
-          "anlatim": "Sağ başparmağınla Do’ya çok yavaş bas. Mızrabın teli çektiği anı hisset. Ses başlar başlamaz içinden bir, iki say ve tuşu bırak. Elin yorulursa ara ver.",
+          "anlatim": "Sağ başparmağınla orta Do’ya (C4) çok yavaş bas. Mızrabın teli çektiği anı hisset. Ses başlar başlamaz içinden bir, iki say ve iki vuruşun sonunda tuşu bırak. Elin yorulursa ara ver.",
           "bak": "Tuşu bırakınca ses nasıl değişiyor?",
           "kontrol": "Tek bir ses başlar ve tuş bırakılınca kesilir.",
           "kurtarma": "Yan tuş da çaldıysa başparmağını Do’nun ortasına getir.",
           "ipucu": "Bas, dinle, bırak.",
           "en": {
             "baslik": "Feel the pluck",
-            "anlatim": "Press C very slowly with your right thumb. Feel the instant the plectrum plucks the string. As the sound begins, silently count one, two and release. Rest if your hand gets tired.",
+            "anlatim": "Press middle C (C4) very slowly with your right thumb. Feel the instant the plectrum plucks the string. As the sound begins, silently count one, two and release after two beats. Rest if your hand gets tired.",
             "bak": "What happens to the sound when you release the key?",
             "kurtarma": "If a neighbour sounded too, centre your thumb on C.",
             "ipucu": "Press, listen, release."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "2",
+            "tempo": 60
           }
         }
       ]
@@ -89,35 +94,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki vuruş bekle",
-          "anlatim": "Eşit aralıklarla bir, iki, üç say. Birde sağ başparmağınla Do’ya bas, ikide tut, üçte bırak. Sesin nasıl azaldığını dinle.",
+          "anlatim": "Sağ başparmağınla Do (C4) çal. Birde bas, ikide tut ve üçün başında bırak. Sesin nasıl azaldığını dinle.",
           "bak": "İkide yeni bir ses başlıyor mu?",
           "kontrol": "İkide tuş hâlâ aşağıda ve ses giderek hafifliyor.",
           "kurtarma": "Yeniden bastıysan ikide başparmağını sabit tut.",
           "ipucu": "İkide tut.",
           "en": {
             "baslik": "Wait two beats",
-            "anlatim": "Count one, two, three evenly. Press C with your right thumb on one, hold through two and release on three. Listen to the sound fade.",
+            "anlatim": "Play C (C4) with your right thumb. Press on one, hold through two and release at the start of three. Listen to the sound fade.",
             "bak": "Does a new sound start on two?",
             "kurtarma": "If you played again, keep your thumb still on two.",
             "ipucu": "Hold on two."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kısa ve uzun",
-          "anlatim": "Sağ başparmağınla kısa bir Do çal. Tuş geri gelince aynı Do’ya yeniden bas, iki vuruş tut ve bırak. İki sesi karşılaştır.",
+          "anlatim": "Sağ başparmağınla Do, Do (C4 C4) çal. İlk Do’ya bir vuruş ver. Tuş geri gelince ikinci vuruşta yeniden bas ve iki vuruş tut. İki sesi karşılaştır.",
           "bak": "İkinci Do daha uzun mu?",
           "kontrol": "Aynı perdede iki ayrı başlangıç duyulur. İkinci ses daha uzun sürer.",
-          "kurtarma": "İki ses birleştiyse arada bir vuruş bekle.",
+          "kurtarma": "İkinci ses çıkmazsa ilk vuruşun sonunda tuşun tamamen geri gelmesine izin ver.",
           "ipucu": "Aynı tuş, farklı süre.",
           "en": {
             "baslik": "Short and long",
-            "anlatim": "Play a short C with your right thumb. Once the key comes back up, press the same C again, hold for two beats and release. Compare the sounds.",
+            "anlatim": "Play C, C (C4 C4) with your right thumb. Give the first C one beat. Let the key come back up, press again on beat two and hold for two beats. Compare the sounds.",
             "bak": "Is the second C longer?",
-            "kurtarma": "If the sounds merged, wait a beat between them.",
+            "kurtarma": "If the second note fails to sound, let the key rise fully at the end of the first beat.",
             "ipucu": "Same key, different lengths."
+          },
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "1 2",
+            "tempo": 60
           }
         }
       ]
@@ -131,7 +146,7 @@
       "en": "From C to D",
       "alt": "İki komşu tuşta bağlı ve ayrı çal.",
       "alt_en": "Connect and separate two neighbouring notes.",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -150,36 +165,67 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Araya sessizlik koy",
-          "anlatim": "Sağ başparmağınla Do çal ve bırak. Bir vuruş sessiz bekle. Sağ işaret parmağınla Re çal ve bırak.",
+          "anlatim": "Do, sus, Re (C4 - D4) çal. Sağ başparmağınla Do’yu bir vuruş tut. İkide bırak ve bir vuruş sus. Üçte sağ işaret parmağınla Re’yi bir vuruş çal.",
           "bak": "Sessiz vuruşta iki tuş da yukarıda mı?",
           "kontrol": "Sessizlikten sonra biraz daha ince bir ses duyulur.",
           "kurtarma": "Do uzuyorsa sessiz vuruşa başlarken başparmağını serbest bırak.",
           "ipucu": "Do, sus, Re.",
           "en": {
             "baslik": "Leave a gap",
-            "anlatim": "Play C with your right thumb and release. Wait one silent beat. Play D with your right index and release.",
+            "anlatim": "Play C, rest, D (C4 - D4). Hold C with your right thumb for one beat. Release on two and rest for one beat. On three, play D with your right index finger for one beat.",
             "bak": "Are both keys up on the silent beat?",
             "kurtarma": "If C lingers, release your thumb as the silent beat begins.",
             "ipucu": "C, rest, D."
+          },
+          "hedef": {
+            "notalar": "C4 - D4",
+            "sureler": "1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sesleri bağla",
-          "anlatim": "Sağ başparmağınla Do’ya bas. Sağ işaret parmağın Re’ye basarken Do’yu bırak. Re’yi bir vuruş dinleyip bırak. Bu kesintisiz geçişe legato denir.",
+          "anlatim": "Do, Re (C4 D4) çal. Her sese bir vuruş ver. Sağ işaret parmağın Re’ye basarken başparmağınla Do’yu bırak. Bu kesintisiz geçişe legato denir.",
           "bak": "Geçişte boşluk ya da çift ses var mı?",
           "kontrol": "Do’dan Re’ye sessizlik olmadan geçilir ve iki ses birlikte uzamaz.",
           "kurtarma": "Boşluk varsa Do’yu biraz geç, iki ses üst üste biniyorsa biraz erken bırak.",
           "ipucu": "Re başlarken Do bitsin.",
           "en": {
             "baslik": "Join the sounds",
-            "anlatim": "Press C with your right thumb. Release C as your right index presses D. Listen to D for one beat and release. This smooth connection is called legato.",
+            "anlatim": "Play C, D (C4 D4), one beat each. Release C with your right thumb as your right index finger presses D. This smooth connection is called legato.",
             "bak": "Is there a gap or do both notes sound together?",
             "kurtarma": "If there’s a gap, release C a little later. If the notes overlap, release it a little earlier.",
             "ipucu": "End C as D starts."
+          },
+          "hedef": {
+            "notalar": "C4 D4",
+            "sureler": "1 1",
+            "tempo": 60
           }
+        },
+        {
+          "kontrol": "Sesler aralıksız yükselip alçalır ve son Do yeniden başlamadan sürer.",
+          "en": {
+            "baslik": "Connect back to C",
+            "bak": "Does the last C last two beats?",
+            "ipucu": "Move from index finger to thumb.",
+            "kurtarma": "If there is a gap on the way back, keep your thumb resting on the surface of C.",
+            "anlatim": "Play C, D, C (C4 D4 C4). Start with your right thumb, then switch to your index finger on beat two. Return to your thumb on three and hold C for two beats. Join the notes."
+          },
+          "baslik": "Do’ya bağlı dön",
+          "bak": "Son Do iki vuruş sürüyor mu?",
+          "ipucu": "İşaret parmağından başparmağa geç.",
+          "kurtarma": "Dönüşte boşluk varsa başparmağını Do’nun yüzeyinde hazır tut.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 D4 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "anlatim": "Do, Re, Do (C4 D4 C4) çal. Sağ başparmakla başla, ikinci vuruşta işaret parmağına geç. Üçte başparmağa dön ve Do’yu iki vuruş tut. Sesleri bağla."
         }
       ]
     },
@@ -192,7 +238,7 @@
       "en": "Up to E and back to C",
       "alt": "Sağ elin üç parmağıyla yön değiştir.",
       "alt_en": "Change direction with three right-hand fingers.",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -211,36 +257,67 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üç adım yukarı",
-          "anlatim": "Sağ elinle Do, Re, Mi çal. Sırayla başparmak, işaret ve orta parmağı kullan. Her vuruşta bir ses çal, sesleri bağla. Mi’yi bir vuruş sonra bırak.",
+          "anlatim": "Sağ elinle Do, Re, Mi (C4 D4 E4) çal. Sırayla başparmak, işaret ve orta parmağı kullan. Sesleri bağla ve her birine bir vuruş ver.",
           "bak": "Sesler sırayla inceliyor mu?",
           "kontrol": "Üç ses kesintisiz yükselir.",
           "kurtarma": "Re’den Mi’ye geçerken duruyorsan yalnız bu geçişi yavaşça tekrarla.",
           "ipucu": "Parmaklarını tuşlara yakın tut.",
           "en": {
             "baslik": "Three steps up",
-            "anlatim": "Play C, D, E with your right thumb, index and middle finger in order. Play one note per beat, joining the sounds. Release E after one beat.",
+            "anlatim": "Play C, D, E (C4 D4 E4) with your right thumb, index and middle finger in order. Join the notes and give each one beat.",
             "bak": "Does each sound go higher?",
             "kurtarma": "If you pause between D and E, repeat just that change slowly.",
             "ipucu": "Keep your fingers close to the keys."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "sureler": "1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dönüş noktası",
-          "anlatim": "Sağ elinle bağlı çal. Do, Re, Mi, Re, Do. Her sese bir vuruş ver. Mi’den sonra doğrudan işaret parmağınla Re’ye dön ve başparmağınla Do’da bitir.",
+          "anlatim": "Sağ elinle Do, Re, Mi, Re, Do (C4 D4 E4 D4 C4) çal. Her sese bir vuruş ver ve sesleri bağla. Mi’den sonra işaret parmağınla Re’ye dön ve başparmağınla Do’da bitir.",
           "bak": "Mi yalnız bir kez mi duyuluyor?",
           "kontrol": "Ezgi Mi’ye kadar yükselir ve başladığı sese döner.",
           "kurtarma": "Mi’yi tekrarlıyorsan önce yalnız Re, Mi, Re çal.",
           "ipucu": "Mi’de yön değiştir.",
           "en": {
             "baslik": "Turning point",
-            "anlatim": "Play smoothly with your right hand. C, D, E, D, C. Give each note one beat. After E go straight back to D with your index and finish on C with your thumb.",
+            "anlatim": "Play C, D, E, D, C (C4 D4 E4 D4 C4) with your right hand. Give each note one beat and join the sounds. After E return to D with your index finger and finish on C with your thumb.",
             "bak": "Does E sound just once?",
             "kurtarma": "If you repeat E, first play just D, E, D.",
             "ipucu": "Turn at E."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4",
+            "sureler": "1 1 1 1 1",
+            "tempo": 60
           }
+        },
+        {
+          "kontrol": "Mi iki vuruş sürer, ardından Re ve Do birer vuruş duyulur.",
+          "en": {
+            "baslik": "Linger on E",
+            "bak": "Do you hear another attack while holding E?",
+            "ipucu": "Count two beats on E.",
+            "kurtarma": "If you turn back early, keep your middle finger down through three and four.",
+            "anlatim": "Play C, D, E, D, C (C4 D4 E4 D4 C4) with your right hand. Count to six. Start E on three and hold through four. Return to D on five and finish on C on six. Give each of the other notes one beat."
+          },
+          "baslik": "Mi’de bekle",
+          "bak": "Mi sürerken ikinci bir başlangıç duyuyor musun?",
+          "ipucu": "Mi’de iki say.",
+          "kurtarma": "Erken dönüyorsan üç ve dört boyunca orta parmağını tuşta tut.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4",
+            "sureler": "1 1 2 1 1",
+            "tempo": 60
+          },
+          "anlatim": "Sağ elinle Do, Re, Mi, Re, Do (C4 D4 E4 D4 C4) çal. Altıya kadar say. Mi’yi üçte başlat, dörtte tut. Beşte Re’ye dön, altıda Do ile bitir. Diğer seslere birer vuruş ver."
         }
       ]
     },
@@ -256,51 +333,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Nabzı kur",
-          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Sağ başparmağınla her sayıda kısa bir Do çal. Her seferinde tuşun geri gelmesine izin ver.",
+          "anlatim": "Do, Do, Do, Do (C4 C4 C4 C4) çal. Bir, iki, üç, dört diye eşit aralıklarla say. Sağ başparmağınla her sayıda kısa bir Do çal. Her seferinde tuşun geri gelmesine izin ver.",
           "bak": "Do sesleri eşit aralıklı mı?",
           "kontrol": "Her sayıyla birlikte ayrı bir Do duyulur.",
           "kurtarma": "Tuş geri gelmiyorsa daha yavaş say ve her sesten sonra bırak.",
           "ipucu": "Saymayı sürdür.",
           "en": {
             "baslik": "Set the pulse",
-            "anlatim": "Count one, two, three, four evenly. Play a short C with your right thumb on each count. Let the key come back up each time.",
+            "anlatim": "Play C, C, C, C (C4 C4 C4 C4). Count one, two, three, four evenly. Play a short C with your right thumb on each count. Let the key come back up each time.",
             "bak": "Are the Cs evenly spaced?",
             "kurtarma": "If the key isn’t coming back up, count more slowly and release after each sound.",
             "ipucu": "Keep counting."
+          },
+          "hedef": {
+            "notalar": "C4 C4 C4 C4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üçte sus",
-          "anlatim": "Saniyede bir vuruş say. Sağ başparmağınla birde ve ikide kısa Do çal. Üçte tuşa basma. Dörtte yine kısa Do çal.",
+          "anlatim": "Do, Do, sus, Do (C4 C4 - C4) çal. Saniyede bir vuruş say. Sağ başparmağınla birde ve ikide kısa Do çal. Üçte tuşa basma. Dörtte yine kısa Do çal.",
           "bak": "Üçte sessizlik var mı?",
           "kontrol": "İkinci Do ile son Do arasında bir vuruş boş kalır.",
           "kurtarma": "Erken giriyorsan üç yerine yüksek sesle sus de.",
           "ipucu": "Do, Do, sus, Do.",
           "en": {
             "baslik": "Rest on three",
-            "anlatim": "Count one beat per second. Play a short C with your right thumb on one and two. Leave the key up on three. Play another short C on four.",
+            "anlatim": "Play C, C, rest, C (C4 C4 - C4). Count one beat per second. Play a short C with your right thumb on one and two. Leave the key up on three. Play another short C on four.",
             "bak": "Is three silent?",
             "kurtarma": "If you come in early, say rest aloud instead of three.",
             "ipucu": "C, C, rest, C."
+          },
+          "hedef": {
+            "notalar": "C4 C4 - C4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Boşluktan sonra Mi",
-          "anlatim": "Saniyede bir vuruş say. Sağ elinle birde başparmakla Do, ikide işaret parmağıyla Re çal. Üçte Re’yi bırak ve sus. Dörtte orta parmağınla kısa Mi çal.",
+          "anlatim": "Do, Re, sus, Mi (C4 D4 - E4) çal. Saniyede bir vuruş say. Sağ elinle birde başparmakla Do, ikide işaret parmağıyla Re çal. Üçte Re’yi bırak ve sus. Dörtte orta parmağınla kısa Mi çal.",
           "bak": "Orta parmak dördü bekliyor mu?",
           "kontrol": "Re kesilir, bir vuruş sessizlikten sonra Mi duyulur.",
           "kurtarma": "Mi gecikirse sessizlik sırasında orta parmağını Mi’ye değdir, basmadan bekle.",
           "ipucu": "Do, Re, sus, Mi.",
           "en": {
             "baslik": "E after the rest",
-            "anlatim": "Count one beat per second. With your right hand play C with your thumb on one and D with your index on two. Release D on three and rest. Play a short E with your middle finger on four.",
+            "anlatim": "Play C, D, rest, E (C4 D4 - E4). Count one beat per second. With your right hand play C with your thumb on one and D with your index on two. Release D on three and rest. Play a short E with your middle finger on four.",
             "bak": "Does the middle finger wait for four?",
             "kurtarma": "If E is late, touch E with your middle finger during the rest without pressing.",
             "ipucu": "C, D, rest, E."
+          },
+          "hedef": {
+            "notalar": "C4 D4 - E4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -317,51 +409,66 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soru",
-          "anlatim": "Sağ elini Do, Re, Mi’ye yerleştir. Başparmakla Do, işaret parmağıyla Re, orta parmakla Mi çal. Birer vuruşluk bu sesleri bağla. Dörtte Mi’yi bırak ve sus.",
+          "anlatim": "Do, Re, Mi, sus (C4 D4 E4 -) çal. Sağ elini Do, Re, Mi’ye yerleştir. Başparmakla Do, işaret parmağıyla Re, orta parmakla Mi çal. Birer vuruşluk bu sesleri bağla. Dörtte Mi’yi bırak ve sus.",
           "bak": "Dörtte Mi kesiliyor mu?",
           "kontrol": "Yükselen üç sesin ardından sessizlik duyulur.",
           "kurtarma": "Mi uzuyorsa dört derken orta parmağını serbest bırak.",
           "ipucu": "Do, Re, Mi, sus.",
           "en": {
             "baslik": "Question",
-            "anlatim": "Set your right hand on C, D, E. Play C with your thumb, D with your index and E with your middle finger. Join the notes, one beat each. Release E on four and rest.",
+            "anlatim": "Play C, D, E, rest (C4 D4 E4 -). Set your right hand on C, D, E. Play C with your thumb, D with your index and E with your middle finger. Join the notes, one beat each. Release E on four and rest.",
             "bak": "Does E stop on four?",
             "kurtarma": "If E runs on, release your middle finger as you say four.",
             "ipucu": "C, D, E, rest."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Cevap",
-          "anlatim": "Sağ orta parmağınla birde Mi, işaret parmağınla ikide Re, başparmağınla üçte Do çal. Sesleri bağla. Dördüncü vuruş boyunca Do’yu tut, sayım bitince bırak.",
+          "anlatim": "Mi, Re, Do (E4 D4 C4) çal. Sağ orta parmağınla birde Mi, işaret parmağınla ikide Re, başparmağınla üçte Do çal. Sesleri bağla. Dördüncü vuruş boyunca Do’yu tut, sayım bitince bırak.",
           "bak": "Dörtte Do yeniden mi başlıyor, sürüyor mu?",
           "kontrol": "İnen cümle iki vuruş süren tek bir Do ile biter.",
           "kurtarma": "Do erken kesiliyorsa üç ve dört derken başparmağını tuşta tut.",
           "ipucu": "Mi, Re, Do, tut.",
           "en": {
             "baslik": "Answer",
-            "anlatim": "Play E with your right middle finger on one, D with your index on two and C with your thumb on three. Join the sounds. Hold C through four and release when the count ends.",
+            "anlatim": "Play E, D, C (E4 D4 C4). Play E with your right middle finger on one, D with your index on two and C with your thumb on three. Join the sounds. Hold C through four and release when the count ends.",
             "bak": "Does C start again on four or keep ringing?",
             "kurtarma": "If C ends early, keep your thumb down as you say three and four.",
             "ipucu": "E, D, C, hold."
+          },
+          "hedef": {
+            "notalar": "E4 D4 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "İki kez dörde kadar say. Sayarken sağ elinle çal. Do, Re, Mi, sus. Mi, Re, Do, tut. Sessizlikte de aynı hızda say. Son vuruş bitince Do’yu bırak.",
+          "anlatim": "Do, Re, Mi, sus, Mi, Re, Do (C4 D4 E4 - E4 D4 C4) çal. Sağ elinle çalarken iki kez dörde kadar say. İlk dört vuruşun sonuncusunda sus. Aynı hızda sayarak Mi ile yeniden gir. Son Do’yu iki vuruş tut, sonra bırak.",
           "bak": "İki Mi arasında bir vuruş sessizlik var mı? Sondaki Do uzuyor mu?",
           "kontrol": "İki Mi sessizlikle ayrılır. Ezgi başladığı Do’da uzun bir sesle biter.",
           "kurtarma": "Cevaba erken giriyorsan yalnız Mi, sus, Mi bölümünü çalış, sonra baştan çal.",
           "ipucu": "Ortada sus, sonda tut.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Play with your right hand while counting to four twice. C, D, E, rest. E, D, C, hold. Keep counting at the same speed through the rest. Release C at the end of the last beat.",
+            "anlatim": "Play C, D, E, rest, E, D, C (C4 D4 E4 - E4 D4 C4). Count to four twice as you play with your right hand. Rest on the last beat of the first group of four. Keep counting at the same speed and come back in on E. Hold the final C for two beats, then release.",
             "bak": "Is there one silent beat between the two Es? Does the final C ring on?",
             "kurtarma": "If the answer starts early, practise just E, rest, E, then play from the start.",
             "ipucu": "Rest in the middle, hold at the end."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 - E4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
           }
         }
       ]

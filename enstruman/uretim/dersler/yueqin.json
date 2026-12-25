@@ -82,10 +82,10 @@
       "enstruman": "yueqin",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Re çiftinden tek ses çıkar",
-      "en": "Get one clear sound from the D pair",
-      "alt": "Aşağı vuruşu öğren ve sesi dinle",
-      "alt_en": "Learn a downstroke and listen to the sound",
+      "baslik": "Re çiftinde aşağı vuruş",
+      "en": "Downstrokes on the D pair",
+      "alt": "İki teli tek hareketle çal ve vuruşlar arasındaki sesi dinle",
+      "alt_en": "Pick both strings in one motion and listen between strokes",
       "dk": 4,
       "adimlar": [
         {
@@ -105,32 +105,37 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki teli tek harekette geç",
-          "anlatim": "Sağ bileğini kullanarak penayı Re çiftinin iki telinden yere doğru geçir. La çiftine değmeden dur. Sesin sönüşünü dinle.",
+          "anlatim": "Desen: A - - -. A aşağı, Y yukarı vuruşu gösterir. Her kısa çizgide yeni vuruş yapmadan saymaya devam et. Birde sağ bileğinle penayı Re çiftinin iki telinden yere doğru geçir. La çiftine değmeden dur. İki, üç ve dörtte sesi dinle.",
           "bak": "Pena yalnız Re çiftinden mi geçiyor?",
           "kontrol": "Tek bir kalın ses duyuluyor.",
           "kurtarma": "La da duyuluyorsa hareketi kısalt. İki ayrı ses duyuyorsan çiftin ortasında duraklama.",
           "ipucu": "Bir çift, tek hareket.",
           "en": {
             "baslik": "Cross both strings in one motion",
-            "anlatim": "Use your right wrist to move the pick toward the floor across both D strings. Stop before touching the A pair. Listen as the sound fades.",
+            "anlatim": "Pattern: A - - -. A means a downstroke and Y means an upstroke. Keep counting without striking again on each dash. On one, use your right wrist to pick down across both D strings toward the floor. Stop short of the A pair. Listen on two, three and four.",
             "ipucu": "One pair, one motion.",
             "bak": "Does the pick cross only the D pair?",
             "kurtarma": "If you hear A too, shorten the stroke. If you hear two attacks, avoid pausing between the strings."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Çal ve bekle",
-          "anlatim": "Dörde kadar eşit say. Birde ve üçte Re çiftini aşağı çal. İkide ve dörtte penayı tele değdirmeden geri getir. Sesi kesme.",
+          "anlatim": "Desen: A - A -. Dörde kadar eşit say. Birde ve üçte Re çiftini aşağı çal. İkide ve dörtte penayı tele değdirmeden geri getir. Sesi kesme.",
           "bak": "Dönüşte pena tele değiyor mu?",
           "kontrol": "Re sesleri arasında yeni bir vuruş duyulmuyor.",
           "kurtarma": "Dönüşte ses çıkarsa penayı tellerden biraz uzaklaştır.",
           "ipucu": "Çal, bekle, çal, bekle.",
           "en": {
             "baslik": "Play and wait",
-            "anlatim": "Count evenly to four. Pick the D pair down on one and three. On two and four bring the pick back without touching the strings. Let the sound ring.",
+            "anlatim": "Pattern: A - A -. Count evenly to four. Pick the D pair down on one and three. On two and four bring the pick back without touching the strings. Let the sound ring.",
             "ipucu": "Play, wait, play, wait.",
             "bak": "Does the pick touch the strings on the return?",
             "kurtarma": "If the return makes a sound, lift the pick slightly away from the strings."
@@ -155,48 +160,58 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yukarı vuruş",
-          "anlatim": "Re çiftinin yere yakın kenarından başla. Sağ bileğinle penayı tavana doğru iki telden geçir. Sesi dinle ve aynı hareketi tekrarla.",
+          "anlatim": "Desen: Y - Y -. Re çiftinin yere yakın kenarından başla. Birde ve üçte sağ bileğinle penayı iki telden tavana doğru geçir. İkide ve dörtte penayı tellere değdirmeden başlangıç yerine getir.",
           "bak": "Pena yukarı giderken iki teli de geçiyor mu?",
           "kontrol": "Yukarı vuruşta Re açıkça duyuluyor.",
           "kurtarma": "Pena takılırsa elini gevşet ve dışarıda kalan ucu yeniden kontrol et.",
           "ipucu": "Yukarı, tavana doğru.",
           "en": {
             "baslik": "Upstroke",
-            "anlatim": "Start on the side of the D pair nearest the floor. Use your right wrist to pick across both strings toward the ceiling. Listen and repeat.",
+            "anlatim": "Pattern: Y - Y -. Start on the side of the D pair nearest the floor. On one and three, use your right wrist to pick up across both strings toward the ceiling. On two and four, return to the starting position without touching the strings.",
             "ipucu": "Up toward the ceiling.",
             "bak": "Does the pick cross both strings on its way up?",
             "kurtarma": "If the pick catches, relax your hand and check how much tip is showing."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Gidiş ve dönüş",
-          "anlatim": "Re çiftini aşağı çal. Bu kez dönüşte de aynı çifti çal. Dur ve iki sesi karşılaştır.",
+          "anlatim": "Desen: A Y - -. Birde Re çiftini aşağı, ikide aynı çifti yukarı çal. Üçte ve dörtte penayı dinlendirirken iki vuruşun gürlüğünü karşılaştır.",
           "bak": "İki yönde ses aynı güçte mi?",
           "kontrol": "Aşağı ve yukarı vuruşlar birbirine yakın gürlükte.",
           "kurtarma": "Yukarı vuruş kayboluyorsa aşağı vuruşu hafiflet.",
           "ipucu": "Dönüş de ses versin.",
           "en": {
             "baslik": "Down and back",
-            "anlatim": "Pick the D pair down. This time play the same pair on the way back up. Stop and compare the sounds.",
+            "anlatim": "Pattern: A Y - -. Pick the D pair down on one and up on two. Rest the pick on three and four as you compare the volume of the two strokes.",
             "ipucu": "Sound the return too.",
             "bak": "Are both directions equally loud?",
             "kurtarma": "If the upstroke gets lost, soften the downstroke."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Her tıkta Re çiftini bir kez çal. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı git. Sonra dinlen.",
+          "anlatim": "Desen: A Y A Y. Her tıkta Re çiftini bir kez çal. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı git. Sonra dinlen.",
           "bak": "Yön her tıkta değişiyor mu?",
           "kontrol": "Sesler eşit aralıklarla geliyor.",
           "kurtarma": "Dönüş erken geliyorsa önce tellerden uzakta tıklarla yön değiştir.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Play the D pair once per click. Pick down on one, up on two, down on three and up on four. Then rest.",
+            "anlatim": "Pattern: A Y A Y. Play the D pair once per click. Pick down on one, up on two, down on three and up on four. Then rest.",
             "ipucu": "Down, up, down, up.",
             "bak": "Does the direction change on each click?",
             "kurtarma": "If the return comes early, practise changing direction on the clicks away from the strings."
@@ -221,48 +236,58 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "La’yı tek başına dinle",
-          "anlatim": "Akort kontrolünde La olarak bulduğun çifti boş bırak. Penayı bu çiftin iki telinden aşağı geçir. Ses sönünce bir daha çal.",
+          "anlatim": "Desen: A - A -. Akort kontrolünde bulduğun La çiftini boş bırak. Birde ve üçte penayı iki telden aşağı geçir. İkide ve dörtte penayı sessizce geri getirip La’yı dinle.",
           "bak": "Re çifti de titreşiyor mu?",
           "kontrol": "Yalnız ince La sesi duyuluyor.",
           "kurtarma": "Kalın ses karışırsa penayı önce La çiftinin hemen üstünde durdur, sonra aşağı çal.",
           "ipucu": "İnce ses La.",
           "en": {
             "baslik": "Listen to A alone",
-            "anlatim": "Leave the pair you identified as A during tuning open. Pick down across both strings of this pair. Play again when the sound fades.",
+            "anlatim": "Pattern: A - A -. Leave the A pair you identified during tuning open. Pick down across both strings on one and three. On two and four, bring the pick back silently and listen to the A.",
             "ipucu": "A is the higher sound.",
             "bak": "Is the D pair vibrating too?",
             "kurtarma": "If a lower sound creeps in, pause just above the A pair before picking down."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sessizce yer değiştir",
-          "anlatim": "Re çiftini aşağı çal. Penayı tellerden kaldırıp La çiftine götür. La’yı aşağı çal. Aynı yoldan Re’ye dön ve aşağı çal.",
+          "anlatim": "Desen: A A A -. Birde Re, ikide La, üçte yine Re çal. Her vuruş aşağı olsun. Çift değiştirirken penayı tellerden kaldır. Dörtte Re’yi çınlamaya bırak.",
           "bak": "Geçişte fazladan ses geliyor mu?",
           "kontrol": "Kalın, ince, kalın sesler ayrı ayrı duyuluyor.",
           "kurtarma": "Geçişi önce tellere dokunmadan prova et.",
           "ipucu": "Kaldır, taşı, çal.",
           "en": {
             "baslik": "Move silently",
-            "anlatim": "Pick the D pair down. Lift the pick clear and move to the A pair. Pick A down. Return to D the same way and pick down.",
+            "anlatim": "Pattern: A A A -. Play D on one, A on two and D again on three. Use downstrokes throughout. Lift the pick clear of the strings when changing pairs. Let D ring on four.",
             "ipucu": "Lift, move, play.",
             "bak": "Is there an extra sound during the move?",
             "kurtarma": "Rehearse the move without touching the strings first."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Her çifte iki vuruş",
-          "anlatim": "Bir ve ikide Re, üç ve dörtte La çal. Hepsi aşağı vuruş. Her tıkta bir ses çıkar.",
+          "anlatim": "Desen: A A A A. Bir ve ikide Re, üç ve dörtte La çal. Hepsi aşağı vuruş. Her tıkta bir ses çıkar.",
           "bak": "Üçte La’ya geçebiliyor musun?",
           "kontrol": "İki kalın sesi iki ince ses izliyor.",
           "kurtarma": "Geç kalıyorsan “iki” derken Re’yi çal ve hemen La’ya yönel.",
           "ipucu": "Re, Re, La, La.",
           "en": {
             "baslik": "Two strokes per pair",
-            "anlatim": "Play D on one and two, A on three and four. Use downstrokes throughout. Play one sound per click.",
+            "anlatim": "Pattern: A A A A. Play D on one and two, A on three and four. Use downstrokes throughout. Play one sound per click.",
             "ipucu": "D, D, A, A.",
             "bak": "Do you reach A on three?",
             "kurtarma": "If you arrive late, pick D as you say two and move straight to A."
@@ -305,14 +330,14 @@
         {
           "tur": "ritim",
           "baslik": "İkide yer değiştir",
-          "anlatim": "Birde Re’yi aşağı çal. İkide yeni ses çıkarma, penayı La’ya taşı. Üçte ve dörtte La’yı aşağı çal.",
+          "anlatim": "Desen: A - A A. Birde Re’yi aşağı çal. İkide yeni ses çıkarma, penayı La’ya taşı. Üçte ve dörtte La’yı aşağı çal.",
           "bak": "İkide pena tellerden uzak mı?",
           "kontrol": "Re’den sonra bir tık boş geçiyor, ardından iki La geliyor.",
           "kurtarma": "La erken gelirse ikide sesli olarak “bekle” de.",
           "ipucu": "Re, bekle, La, La.",
           "en": {
             "baslik": "Move on two",
-            "anlatim": "Pick D down on one. On two move to A without making a new sound. Pick A down on three and four.",
+            "anlatim": "Pattern: A - A A. Pick D down on one. On two move to A without making a new sound. Pick A down on three and four.",
             "ipucu": "D, wait, A, A.",
             "bak": "Is the pick clear of the strings on two?",
             "kurtarma": "If A comes early, say “wait” out loud on two."
@@ -326,14 +351,14 @@
         {
           "tur": "ritim",
           "baslik": "Bu kez üçte bekle",
-          "anlatim": "Birde ve ikide La’yı aşağı çal. Üçte Re’ye sessizce geç. Dörtte Re’yi aşağı çal ve çınlamaya bırak.",
+          "anlatim": "Desen: A A - A. Birde ve ikide La’yı aşağı çal. Üçte Re’ye sessizce geç. Dörtte Re’yi aşağı çal ve çınlamaya bırak.",
           "bak": "Re tam dörtte mi geliyor?",
           "kontrol": "İki La’dan sonra boşluk, ardından tek Re duyuluyor.",
           "kurtarma": "Re erken gelirse üçte penayı Re çiftinin üstünde beklet.",
           "ipucu": "La, La, bekle, Re.",
           "en": {
             "baslik": "Wait on three this time",
-            "anlatim": "Pick A down on one and two. Move silently to D on three. Pick D down on four and let it ring.",
+            "anlatim": "Pattern: A A - A. Pick A down on one and two. Move silently to D on three. Pick D down on four and let it ring.",
             "ipucu": "A, A, wait, D.",
             "bak": "Does D come right on four?",
             "kurtarma": "If D comes early, hold the pick above the D pair on three."
@@ -360,14 +385,14 @@
         {
           "tur": "ritim",
           "baslik": "Soru",
-          "anlatim": "Birde Re’yi aşağı, ikide Re’yi yukarı çal. Üçte La’yı aşağı çal. Dörtte La çınlarken penayı aynı çiftin üstüne getir.",
+          "anlatim": "Desen: A Y A -. Birde Re’yi aşağı, ikide Re’yi yukarı çal. Üçte La’yı aşağı çal. Dörtte La çınlarken penayı aynı çiftin üstüne getir.",
           "bak": "Dörtte La yeniden vurulmadan çınlıyor mu?",
           "kontrol": "İki Re’den sonra La sesi uzuyor.",
           "kurtarma": "La’ya geçişte takılırsan iki Re’den sonra durup La’yı gözünle bul.",
           "ipucu": "Re, Re, La, bekle.",
           "en": {
             "baslik": "Question",
-            "anlatim": "Play D down on one and D up on two. Pick A down on three. On four let A ring as you bring the pick back above that pair.",
+            "anlatim": "Pattern: A Y A -. Play D down on one and D up on two. Pick A down on three. On four let A ring as you bring the pick back above that pair.",
             "ipucu": "D, D, A, wait.",
             "bak": "Does A ring through four without another stroke?",
             "kurtarma": "If the move catches you out, pause after the two Ds and locate A by sight."
@@ -381,14 +406,14 @@
         {
           "tur": "ritim",
           "baslik": "Yanıt",
-          "anlatim": "Birde La’yı aşağı, ikide La’yı yukarı çal. Üçte sessizce Re’ye geç. Dörtte Re’yi aşağı çal.",
+          "anlatim": "Desen: A Y - A. Birde La’yı aşağı, ikide La’yı yukarı çal. Üçte sessizce Re’ye geç. Dörtte Re’yi aşağı çal.",
           "bak": "Üçte yeni bir ses var mı?",
           "kontrol": "İki ince sesi bir bekleme ve kalın Re izliyor.",
           "kurtarma": "Üçte de çalıyorsan o sayıda yalnızca yer değiştir.",
           "ipucu": "La, La, bekle, Re.",
           "en": {
             "baslik": "Answer",
-            "anlatim": "Play A down on one and A up on two. Move silently to D on three. Pick D down on four.",
+            "anlatim": "Pattern: A Y - A. Play A down on one and A up on two. Move silently to D on three. Pick D down on four.",
             "ipucu": "A, A, wait, D.",
             "bak": "Is there a new sound on three?",
             "kurtarma": "If you play on three, use that beat just to move."
@@ -402,14 +427,14 @@
         {
           "tur": "ritim",
           "baslik": "Ay Işığı’nı baştan sona çal",
-          "anlatim": "İki kez dörde say. İlk ölçüde Re, Re, La, bekle. Ardından La, La, bekle, Re. Her ölçüde yalnız ikinci vuruş yukarı. Sondaki Re’yi dinle.",
+          "anlatim": "Desen: A Y A - A Y - A. İki kez dörde say. İlk ölçüde Re, Re, La, bekle. Ardından La, La, bekle, Re. Her ölçüde yalnız ikinci vuruş yukarı. Sondaki Re’yi dinle.",
           "bak": "Ölçüler arasında sayış sürüyor mu?",
           "kontrol": "İlk ölçünün dördünde ve ikinci ölçünün üçünde yeni vuruş yok. Ezgi Re’de bitiyor.",
           "kurtarma": "Bağlantı koparsa ilk ölçünün üçünden başla. La, bekle, La, La diye sayarak çal.",
           "ipucu": "Re Re La bekle, La La bekle Re.",
           "en": {
             "baslik": "Play Moonlight all the way through",
-            "anlatim": "Count to four twice. In the first bar play D, D, A, wait. Then play A, A, wait, D. Only beat two of each bar is an upstroke. Listen to the final D.",
+            "anlatim": "Pattern: A Y A - A Y - A. Count to four twice. In the first bar play D, D, A, wait. Then play A, A, wait, D. Only beat two of each bar is an upstroke. Listen to the final D.",
             "ipucu": "D D A wait, A A wait D.",
             "bak": "Does the count continue between bars?",
             "kurtarma": "If the join breaks down, start on beat three of the first bar. Say “A, wait, A, A” as you play."

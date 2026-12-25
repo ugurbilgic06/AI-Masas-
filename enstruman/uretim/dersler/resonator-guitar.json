@@ -7,40 +7,24 @@
       "sira": 1,
       "baslik": "Dobro dizinde",
       "en": "Dobro on your lap",
-      "alt": "Tutuş, açık Sol akordu ve ilk bas sesi",
-      "alt_en": "Position, open G tuning and your first bass note",
+      "alt": "Tutuş, açık Sol akordu, ilk bas sesi ve akor",
+      "alt_en": "Position, open G tuning, your first bass note and chord",
       "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
-          "baslik": "Sapı destekle",
-          "anlatim": "Bluegrass için yaygın olan altı telli, kare saplı rezonatör gitarla başlıyoruz. Buna Dobro da denir. Otur ve gitarı teller yukarı bakacak şekilde dizlerine yatır. Sapı solda, sol bacağının üstünde tut.",
-          "bak": "Sap sol bacağın üzerinde mi?",
-          "kontrol": "Gitar yatay ve sabit duruyor.",
-          "kurtarma": "Kolların sıkışıyorsa gitarı gövdenden biraz uzaklaştır.",
-          "ipucu": "Teller yukarı, sap sola.",
+          "baslik": "Gitarı ve sağ eli yerleştir",
+          "anlatim": "Bluegrass için yaygın olan altı telli, kare saplı rezonatör gitarla başlıyoruz. Buna Dobro da denir. Otur ve gitarı teller yukarı bakacak şekilde dizlerine yatır. Sapı solda, sol bacağının üstünde tut. Sağ başparmağına başparmak penası, işaret ve orta parmağına birer parmak penası tak. Elini köprü üzerindeki metal el dayanağına koy. Parmaklarını hafif kıvır, pena uçları tellerin yaklaşık 6 mm üstünde dursun.",
+          "bak": "Sap sol bacağında, pena uçları tellere yakın mı?",
+          "kontrol": "Gitar yatay ve sabit duruyor. Sağ el dayanakta, penalar tellere değmiyor.",
+          "kurtarma": "Kolların sıkışıyorsa gitarı gövdenden biraz uzaklaştır. Pena parmağını sıkıp acıtıyorsa çıkar ve uygun boy seç.",
+          "ipucu": "Teller yukarı, sap sola, parmaklar hafif kıvrık.",
           "en": {
-            "baslik": "Support the neck",
-            "anlatim": "We’ll start with a six-string square-neck resonator guitar, common in bluegrass and also called a Dobro. Sit with the guitar flat on your lap, strings facing up. Support the neck on your left leg to your left.",
-            "bak": "Is the neck on your left leg?",
-            "kurtarma": "If your arms feel crowded, move the guitar slightly away from your body.",
-            "ipucu": "Strings up, neck to the left."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "Sağ eli hazırla",
-          "anlatim": "Sağ başparmağına başparmak penası, işaret ve orta parmağına birer parmak penası tak. Elini köprü üzerindeki metal el dayanağına koy. Parmaklarını hafif kıvır, pena uçları tellerin yaklaşık 6 mm üstünde dursun.",
-          "bak": "Pena uçları tellere yakın mı?",
-          "kontrol": "Sağ el dayanakta, penalar tellere değmiyor.",
-          "kurtarma": "Pena parmağını sıkıp acıtıyorsa çıkar ve uygun boy seç.",
-          "ipucu": "El dayanakta, parmaklar kıvrık.",
-          "en": {
-            "baslik": "Set up your right hand",
-            "anlatim": "Put a thumbpick on your right thumb and fingerpicks on your right index and middle fingers. Rest your hand on the metal palm rest over the bridge. Curl your fingers slightly with the pick tips about 6 mm above the strings.",
-            "bak": "Are the pick tips close to the strings?",
-            "kurtarma": "If a pick pinches painfully, remove it and choose a better fit.",
-            "ipucu": "Hand on the rest, fingers curved."
+            "baslik": "Position the guitar and your right hand",
+            "anlatim": "We’ll start with a six-string square-neck resonator guitar, common in bluegrass and also called a Dobro. Sit with the guitar flat on your lap, strings facing up. Support the neck on your left leg to your left. Put a thumbpick on your right thumb and fingerpicks on your right index and middle fingers. Rest your hand on the metal palm rest over the bridge. Curl your fingers slightly with the pick tips about 6 mm above the strings.",
+            "bak": "Is the neck on your left leg with the pick tips close to the strings?",
+            "kurtarma": "If your arms feel crowded, move the guitar slightly away from your body. If a pick pinches painfully, remove it and choose a better fit.",
+            "ipucu": "Strings up, neck left, fingers slightly curled."
           }
         },
         {
@@ -74,6 +58,29 @@
             "kurtarma": "If two strings sound together, bring your thumb closer to string 6 and use a smaller motion.",
             "ipucu": "The thickest string is string 6."
           }
+        },
+        {
+          "en": {
+            "baslik": "From bass to G major",
+            "anlatim": "For two bars, sweep your thumb across the open strings from 6 to 1 on each beat one. A means a downstroke. A dash means no new stroke. Let G major (G) ring on two, three and four. (A - - -)",
+            "bak": "Is low G the first sound you hear?",
+            "kurtarma": "If you miss the high strings, follow through to string 1 with your thumb.",
+            "ipucu": "Strum once, listen for three beats.",
+            "kontrol": "Each bar starts with a single sweep."
+          },
+          "tur": "akor",
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 50,
+            "olcu": 2,
+            "akorlar": "G"
+          },
+          "baslik": "Bas sesinden Sol majöre",
+          "anlatim": "İki ölçü boyunca her birde başparmağınla boş telleri 6. telden 1. tele doğru tara. Bu aşağı vuruşu A gösterir. Çizgi gördüğünde yeniden vurma. İki, üç ve dörtte Sol majör (G) çınlasın. (A - - -)",
+          "bak": "İlk duyduğun ses kalın Sol mu?",
+          "kurtarma": "İnce teller eksik kalırsa başparmağını 1. tele kadar götür.",
+          "ipucu": "Bir kez tara, üç vuruş dinle.",
+          "kontrol": "Her ölçü tek bir taramayla başlıyor."
         }
       ]
     },
@@ -89,51 +96,68 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akor",
           "baslik": "Altı teli tara",
-          "anlatim": "Sağ başparmağınla 6. telden 1. tele kadar tek hareketle bütün boş telleri tara. Bu aşağı vuruşla Sol majör akorunu duy.",
+          "anlatim": "İki ölçü boyunca bir ve üçte sağ başparmağınla boş telleri 6. telden 1. tele kadar aşağı tara. İki ve dörtte Sol majör (G) çınlarken sessizce geri dön. (A - A -)",
           "bak": "Başparmak ince tele kadar gidiyor mu?",
           "kontrol": "Kalın ve ince sesler birlikte çınlıyor.",
           "kurtarma": "İnce ses eksikse en ince teli gözünle bul ve taramayı oraya kadar sürdür.",
           "ipucu": "Kalından inceye tek geçiş.",
           "en": {
             "baslik": "Sweep all six strings",
-            "anlatim": "Sweep your right thumb across all the open strings from string 6 to string 1 in one motion. Listen to the G major chord on this downstroke.",
+            "anlatim": "For two bars, strum the open strings down from 6 to 1 with your right thumb on one and three. Return silently on two and four as G major (G) rings. (A - A -)",
             "bak": "Does the thumb reach the thinnest string?",
             "kurtarma": "If the high sound is missing, locate the thinnest string by sight and sweep all the way to it.",
             "ipucu": "One pass from thick to thin."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 50,
+            "olcu": 2,
+            "akorlar": "G"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İnce telden geri dön",
-          "anlatim": "Sağ işaret parmağının penasıyla 1. telden 6. tele doğru bütün telleri tara. Bu hareket yukarı vuruş.",
+          "anlatim": "Y yukarı vuruştur. İki ölçü boyunca bir ve üçte sağ işaret parmağının penasıyla 1. telden 6. tele kadar yukarı tara. İki ve dörtte tellere değmeden başa dön. (Y - Y -)",
           "bak": "Dönüşü işaret parmağı mı yapıyor?",
           "kontrol": "Önce ince ses, ardından kalın sesler duyuluyor.",
           "kurtarma": "Başparmağın öne çıkarsa dur. İşaret parmağını 1. telde hazırla.",
           "ipucu": "İşaret parmağı inceden kalına.",
           "en": {
-            "baslik": "Return from the thin string",
-            "anlatim": "Sweep across all strings from string 1 to string 6 with your right index pick. This is an upstroke.",
+            "baslik": "Return from the thinnest string",
+            "anlatim": "Y means an upstroke. For two bars on beats one and three, sweep your right index pick up from string 1 to 6. Return without touching the strings on two and four. (Y - Y -)",
             "bak": "Does the index finger make the return stroke?",
             "kurtarma": "If the thumb takes over, stop. Get your index ready at string 1.",
             "ipucu": "Index from thin to thick."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "tempo": 50,
+            "olcu": 2
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akor",
           "baslik": "Gidiş ve dönüş",
-          "anlatim": "Bir derken başparmakla aşağı, iki derken işaret parmağıyla yukarı tara. Aynı ikiliyi yavaşça tekrarla.",
+          "anlatim": "İki ölçü çal. Her ölçüde birde başparmakla aşağı, ikide işaret parmağıyla yukarı tara. Üç ve dörtte Sol majör (G) çınlasın. (A Y - -)",
           "bak": "Her yön değişiminde parmak da değişiyor mu?",
           "kontrol": "İki yönde de akor belirgin duyuluyor.",
           "kurtarma": "Dönüş gecikirse önce bir ve iki diye sayarken hareketleri tellerin üstünde sessizce yap.",
           "ipucu": "Başparmak gider, işaret döner.",
           "en": {
-            "baslik": "Out and back",
-            "anlatim": "Count one as you strum down with your thumb and two as you strum up with your index. Repeat the pair slowly.",
+            "baslik": "Down and back",
+            "anlatim": "Play two bars. In each bar strum down with your thumb on one and up with your index on two. Let G major (G) ring on three and four. (A Y - -)",
             "bak": "Does the finger change with each direction?",
             "kurtarma": "If the return is late, first rehearse silently above the strings while counting one and two.",
             "ipucu": "Thumb out, index back."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "tempo": 50,
+            "olcu": 2,
+            "akorlar": "G"
           }
         }
       ]
@@ -150,32 +174,37 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Nabzı bul",
-          "anlatim": "Metronomu dakikada 60 vuruşa ayarla. Dört tık boyunca bir, iki, üç, dört diye say. Sonraki dört tıkta sağ başparmakla her tıkta bir kez aşağı tara.",
+          "anlatim": "Dakikada 60 vuruşta dört tık say. Sonra iki ölçü boyunca her tıkta sağ başparmakla aşağı tara. (A A A A)",
           "bak": "Başparmak her defasında 6. tele dönüyor mu?",
           "kontrol": "Akor her tıkla birlikte başlıyor.",
           "kurtarma": "Araya fazladan ses girerse başparmağı tellere değdirmeden geri getir.",
           "ipucu": "Her tıkta bir tarama.",
           "en": {
             "baslik": "Find the pulse",
-            "anlatim": "Set the metronome to 60 beats per minute. Count one, two, three, four over four clicks. On the next four clicks, strum down once per click with your right thumb.",
+            "anlatim": "Count four clicks at 60 beats per minute. Then strum down with your right thumb on every click for two bars. (A A A A)",
             "bak": "Does the thumb return to string 6 each time?",
             "kurtarma": "If an extra sound slips in, bring the thumb back clear of the strings.",
             "ipucu": "One sweep per click."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "tempo": 60,
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Yönleri sırala",
-          "anlatim": "İki ölçü çal. Her ölçüde bir ve üçte başparmakla aşağı, iki ve dörtte işaret parmağıyla yukarı tara.",
+          "anlatim": "İki ölçü çal. Her ölçüde bir ve üçte başparmakla aşağı, iki ve dörtte işaret parmağıyla yukarı tara. (A Y A Y)",
           "bak": "Dörtten sonra birde aşağı vuruş geliyor mu?",
           "kontrol": "Ölçü değişirken vuruşlar arasındaki süre aynı kalıyor.",
           "kurtarma": "Sıra karışırsa aşağı, yukarı, aşağı, yukarı diye say.",
           "ipucu": "Tek sayılarda aşağı, çiftlerde yukarı.",
           "en": {
             "baslik": "Alternate directions",
-            "anlatim": "Play two bars. In each bar strum down with the thumb on one and three and up with the index on two and four.",
+            "anlatim": "Play two bars. In each bar strum down with the thumb on one and three and up with the index on two and four. (A Y A Y)",
             "bak": "Does a downstroke on one follow beat four?",
             "kurtarma": "If you lose the order, say down, up, down, up.",
             "ipucu": "Down on odd beats, up on even beats."
@@ -189,14 +218,14 @@
         {
           "tur": "ritim",
           "baslik": "Akora yer aç",
-          "anlatim": "İki ölçü boyunca birinci vuruşta başparmakla aşağı, üçüncü vuruşta işaret parmağıyla yukarı tara. İki ve dörtte yeniden vurma, akor çınlasın.",
+          "anlatim": "İki ölçü boyunca birinci vuruşta başparmakla aşağı, üçüncü vuruşta işaret parmağıyla yukarı tara. İki ve dörtte yeniden vurma, akor çınlasın. (A - Y -)",
           "bak": "İki ve dörtte el bekliyor mu?",
           "kontrol": "Her taramadan sonra bir tık boyunca yeni ses başlamıyor.",
           "kurtarma": "Erken dönüyorsan bir, bekle, üç, bekle diye say.",
           "ipucu": "Boş vuruşta çınlamayı dinle.",
           "en": {
             "baslik": "Let the chord ring",
-            "anlatim": "For two bars strum down with the thumb on each one and up with the index on each three. Let the chord ring through two and four without striking again.",
+            "anlatim": "For two bars strum down with the thumb on each one and up with the index on each three. Let the chord ring through two and four without striking again. (A - Y -)",
             "bak": "Does the hand wait on two and four?",
             "kurtarma": "If you return early, count one, wait, three, wait.",
             "ipucu": "Listen to the ringing on the empty beat."
@@ -206,6 +235,29 @@
             "tempo": 60,
             "olcu": 2
           }
+        },
+        {
+          "en": {
+            "baslik": "From four to one",
+            "anlatim": "Play two bars of G major (G). Strum down with your thumb on one and wait on two. Strum down on three and up with your index on four. (A - A Y)",
+            "bak": "Does your index reach string 6 on four?",
+            "kurtarma": "If beat one is late, isolate the upstroke on four into the downstroke on one.",
+            "ipucu": "Link three, four and one.",
+            "kontrol": "The chord rings on two and the upstroke sounds on four."
+          },
+          "tur": "akor",
+          "hedef": {
+            "vurus": "A - A Y",
+            "tempo": 60,
+            "olcu": 2,
+            "akorlar": "G"
+          },
+          "baslik": "Dörtten bire dön",
+          "anlatim": "İki ölçü Sol majör (G) çal. Birde başparmakla aşağı tara, ikide bekle. Üçte aşağı, dörtte işaret parmağıyla yukarı tara. (A - A Y)",
+          "bak": "Dörtte işaret parmağın 6. tele ulaşıyor mu?",
+          "kurtarma": "Bir gecikirse yalnız dörtte yukarı, birde aşağı geçişini çalış.",
+          "ipucu": "Üç, dört, bir birbirine bağlanır.",
+          "kontrol": "İkide akor çınlıyor, dörtte yukarı vuruş duyuluyor."
         }
       ]
     },
@@ -216,40 +268,69 @@
       "sira": 4,
       "baslik": "Üç parmakla ileri",
       "en": "Forward with three fingers",
-      "alt": "Sol, Si ve Re seslerini sırayla çal",
-      "alt_en": "Play G, B and D in sequence",
+      "alt": "Üç vuruşu telleri tarayarak çalış, sonra Sol, Si, Re çal",
+      "alt_en": "Practise three beats with strums, then pick G, B, D",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "İnce üç teli bul",
-          "anlatim": "En ince telden başlayarak 1, 2, 3 diye say. Sağ orta parmağını 1. telin, işaret parmağını 2. telin, başparmağını 3. telin üstünde hazır tut. Henüz çalma.",
-          "bak": "İşaret parmağı diğer ikisinin arasında mı?",
-          "kontrol": "Üç pena yan yana üç ayrı telin üzerinde duruyor.",
-          "kurtarma": "Başparmak 4. tele kayarsa en ince telden yeniden say.",
-          "ipucu": "En ince tel orta parmağın altında.",
           "en": {
-            "baslik": "Find the three thin strings",
-            "anlatim": "Count 1, 2, 3 from the thinnest string. Hold your right middle finger above string 1, index above string 2 and thumb above string 3. Wait before playing.",
-            "bak": "Is the index finger between the other two?",
-            "kurtarma": "If the thumb drifts to string 4, count again from the thinnest string.",
-            "ipucu": "The thinnest string is under the middle finger."
-          }
+            "baslik": "Count to three",
+            "anlatim": "For two bars strum down with your thumb on one and wait on two and three. Count to three in each bar. (A - -)",
+            "bak": "Do you go straight from three to one?",
+            "kurtarma": "If you count four, repeat one, two, three before playing.",
+            "ipucu": "Stress one and keep two and three light.",
+            "kontrol": "One strum sounds every three beats."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A - -",
+            "tempo": 60,
+            "olcu": 2
+          },
+          "baslik": "Üçe say",
+          "anlatim": "İki ölçü boyunca birde başparmakla aşağı tara, iki ve üçte bekle. Her ölçüde üçe kadar say. (A - -)",
+          "bak": "Üçten sonra doğrudan bire dönüyor musun?",
+          "kurtarma": "Dört sayıyorsan çalmadan önce bir, iki, üç diye tekrarla.",
+          "ipucu": "Bir güçlü, iki ve üç hafif.",
+          "kontrol": "Her üç vuruşta bir tarama duyuluyor."
         },
         {
-          "tur": "serbest",
-          "baslik": "Sol ve Si",
-          "anlatim": "Başparmakla boş 3. teli çal. Sonra işaret parmağıyla boş 2. teli çal. Sol’dan Si’ye çıkışı dinle.",
-          "bak": "Başparmak 2. tele de değiyor mu?",
-          "kontrol": "Sol ve Si ayrı ayrı başlıyor.",
-          "kurtarma": "İki ses birlikte başlarsa Sol’u duyana kadar işaret parmağını beklet.",
-          "ipucu": "Başparmak Sol, işaret Si.",
           "en": {
-            "baslik": "G and B",
-            "anlatim": "Pick open string 3 with your thumb. Then pick open string 2 with your index. Listen for the rise from G to B.",
-            "bak": "Does the thumb also touch string 2?",
-            "kurtarma": "If both sounds start together, wait until you hear G before using the index.",
-            "ipucu": "Thumb G, index B."
+            "baslik": "Fill three beats",
+            "anlatim": "Play two bars of G major (G). Strum down with your thumb on one, up with your index on two and down with your thumb on three. (A Y A)",
+            "bak": "Does your thumb start the next bar?",
+            "kurtarma": "After three return your thumb silently to string 6.",
+            "ipucu": "Three and one are downstrokes.",
+            "kontrol": "The three strums are evenly spaced."
+          },
+          "tur": "akor",
+          "hedef": {
+            "vurus": "A Y A",
+            "tempo": 60,
+            "olcu": 2,
+            "akorlar": "G"
+          },
+          "baslik": "Üç vuruşu doldur",
+          "anlatim": "İki ölçü Sol majör (G) çal. Birde başparmakla aşağı, ikide işaretle yukarı, üçte başparmakla aşağı tara. (A Y A)",
+          "bak": "Yeni ölçüye başparmakla mı giriyorsun?",
+          "kurtarma": "Üçten sonra başparmağı sessizce 6. tele getir.",
+          "ipucu": "Üç ve bir aşağı.",
+          "kontrol": "Üç tarama eşit aralıklarla duyuluyor."
+        },
+        {
+          "tur": "durus",
+          "baslik": "Üç parmağı hazırla, Sol ve Si çal",
+          "anlatim": "En ince telden başlayarak 1, 2, 3 diye say. Sağ orta parmağını 1. telin, işaret parmağını 2. telin, başparmağını 3. telin üstünde hazır tut. Parmaklarını yerleştirince başparmakla boş 3. teli çal. Sonra işaret parmağıyla boş 2. teli çal. Sol’dan Si’ye çıkışı dinle.",
+          "bak": "İşaret parmağı diğer ikisinin arasında mı?",
+          "kontrol": "Üç pena yan yana üç ayrı telin üzerinde duruyor. Sol ve Si ayrı ayrı başlıyor.",
+          "kurtarma": "Başparmak 4. tele kayarsa en ince telden yeniden say. İki ses birlikte başlarsa Sol’u duyana kadar işaret parmağını beklet.",
+          "ipucu": "Başparmak Sol, işaret Si, orta parmak Re.",
+          "en": {
+            "baslik": "Set up three fingers and play G and B",
+            "anlatim": "Count 1, 2, 3 from the thinnest string. Hold your right middle finger above string 1, index above string 2 and thumb above string 3. Once your fingers are in position, pick open string 3 with your thumb. Then pick open string 2 with your index. Listen for the rise from G to B.",
+            "bak": "Is the index finger between the other two?",
+            "kurtarma": "If the thumb drifts to string 4, count again from the thinnest string. If both sounds start together, wait until you hear G before using the index.",
+            "ipucu": "Thumb for G, index for B, middle for D."
           }
         },
         {
@@ -277,39 +358,68 @@
       "sira": 5,
       "baslik": "Arpeji geri çevir",
       "en": "Reverse the roll",
-      "alt": "İnce Re’den Sol’a in ve iki yönü birleştir",
-      "alt_en": "Descend from high D to G and link both directions",
+      "alt": "Tarama yönünü ters çevir, arpejde çıkışla inişi birleştir",
+      "alt_en": "Reverse the strum and link the rising and falling rolls",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Re’den Si’ye",
-          "anlatim": "Sağ orta parmağınla en ince boş teli çal. İşaret parmağınla hemen yanındaki 2. teli çal. Re’den Si’ye inişi dinle.",
-          "bak": "İlk hareketi orta parmak mı yapıyor?",
-          "kontrol": "İnce Re’den sonra daha kalın Si geliyor.",
-          "kurtarma": "Si ile başlıyorsan önce en ince teli tek başına çal.",
-          "ipucu": "Orta parmak başlasın.",
           "en": {
-            "baslik": "From D to B",
-            "anlatim": "Pick the thinnest open string with your right middle finger. Pick the adjacent second string with your index. Listen for the descent from D to B.",
-            "bak": "Does the middle finger move first?",
-            "kurtarma": "If you start on B, play the thinnest string alone first.",
-            "ipucu": "Lead with the middle finger."
-          }
+            "baslik": "Start with an upstroke",
+            "anlatim": "For two bars strum up with your index on one, down with your thumb on two and up with your index on three. (Y A Y)",
+            "bak": "Does the first sweep start on string 1?",
+            "kurtarma": "After three bring your index back to string 1 without touching the strings.",
+            "ipucu": "Index, thumb, index.",
+            "kontrol": "The first and last strums start on the thinnest string."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "Y A Y",
+            "tempo": 60,
+            "olcu": 2
+          },
+          "baslik": "Yukarıdan başla",
+          "anlatim": "İki ölçü boyunca birde işaret parmağıyla yukarı, ikide başparmakla aşağı, üçte işaret parmağıyla yukarı tara. (Y A Y)",
+          "bak": "İlk tarama 1. telden mi başlıyor?",
+          "kurtarma": "Üçten sonra işaret parmağını tellere değmeden 1. tele geri getir.",
+          "ipucu": "İşaret, başparmak, işaret.",
+          "kontrol": "İlk ve son tarama ince telden başlıyor."
+        },
+        {
+          "en": {
+            "baslik": "Link two groups of three",
+            "anlatim": "Play one bar of G major (G). Count to three twice. Strum down, up, down in the first group and up, down, up in the second. (A Y A Y A Y)",
+            "bak": "Does your index start the second group?",
+            "kurtarma": "If you pause halfway, rehearse above the strings while saying the directions.",
+            "ipucu": "Start with your thumb and finish with your index.",
+            "kontrol": "Six evenly spaced strums flow without a pause."
+          },
+          "tur": "akor",
+          "hedef": {
+            "vurus": "A Y A Y A Y",
+            "tempo": 60,
+            "olcu": 1,
+            "akorlar": "G"
+          },
+          "baslik": "İki üçlüyü bağla",
+          "anlatim": "Bir ölçü Sol majör (G) çal. İki kez üçe say. İlk üçlüde aşağı, yukarı, aşağı, ikincide yukarı, aşağı, yukarı tara. (A Y A Y A Y)",
+          "bak": "İkinci üçlü işaret parmağıyla mı başlıyor?",
+          "kurtarma": "Ortada duruyorsan yönleri söyleyerek tellerin üstünde prova yap.",
+          "ipucu": "Başparmakla başla, işaretle bitir.",
+          "kontrol": "Altı tarama aralıksız ve eşit aralıklarla duyuluyor."
         },
         {
           "tur": "serbest",
-          "baslik": "Sol’a in",
-          "anlatim": "Boş tellerde 1, 2, 3 sırasını orta, işaret ve başparmakla çal. Re, Si, Sol diye sayarak her sese bir vuruş ver.",
-          "bak": "Başparmak 3. telde mi bitiriyor?",
-          "kontrol": "Sesler basamak basamak kalınlaşıyor.",
-          "kurtarma": "Sol yerine daha kalın bir Re duyarsan başparmağını 4. telden 3. tele al.",
+          "baslik": "Re’den Si’ye ve Sol’a in",
+          "anlatim": "Sağ orta parmağınla en ince boş teli çal. İşaret parmağınla hemen yanındaki 2. teli çal. Re’den Si’ye inişi dinle. Boş tellerde 1, 2, 3 sırasını orta, işaret ve başparmakla çal. Re, Si, Sol diye sayarak her sese bir vuruş ver.",
+          "bak": "İlk hareketi orta parmak mı yapıyor?",
+          "kontrol": "Re ve Si’den sonra üç sesli iniş Sol’da bitiyor.",
+          "kurtarma": "Si ile başlıyorsan önce en ince teli tek başına çal. Sol yerine daha kalın bir Re duyarsan başparmağını 4. telden 3. tele al.",
           "ipucu": "Orta, işaret, başparmak.",
           "en": {
-            "baslik": "Descend to G",
-            "anlatim": "Play open strings 1, 2, 3 with middle, index and thumb. Say D, B, G, giving each sound one beat.",
-            "bak": "Does the thumb finish on string 3?",
-            "kurtarma": "If you hear a lower D instead of G, move your thumb from string 4 to string 3.",
+            "baslik": "Descend from D to B and G",
+            "anlatim": "Pick the thinnest open string with your right middle finger. Pick the adjacent second string with your index. Listen for the descent from D to B. Play open strings 1, 2, 3 with middle, index and thumb. Say D, B, G, giving each sound one beat.",
+            "bak": "Does the middle finger move first?",
+            "kurtarma": "If you start on B, play the thinnest string alone first. If you hear a lower D instead of G, move your thumb from string 4 to string 3.",
             "ipucu": "Middle, index, thumb."
           }
         },
@@ -338,41 +448,69 @@
       "sira": 6,
       "baslik": "Küçük Yankı",
       "en": "Little Echo",
-      "alt": "İki ölçülük özgün bir ezgi çal",
-      "alt_en": "Play an original two-bar tune",
+      "alt": "Soru ve cevabın ritmini tara, sonra iki ölçülük ezgiyi çal",
+      "alt_en": "Strum the question and answer rhythms, then pick the two-bar tune",
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Soru",
-          "anlatim": "Dörde kadar eşit say. Boş tellerde 3, 2, 1, 2 çal. Sağ elde başparmak, işaret, orta, işaret sırasını kullan. Her sayıya bir ses düşsün.",
-          "bak": "Dörtte işaret parmağı 2. tele dönüyor mu?",
-          "kontrol": "Sol, Si, Re, Si duyuluyor.",
-          "kurtarma": "Re’yi iki kez çalıyorsan üçte orta, dörtte işaret diye say.",
-          "ipucu": "Soru Si’de biter.",
           "en": {
-            "baslik": "Question",
-            "anlatim": "Count evenly to four. Play open strings 3, 2, 1, 2. Use right thumb, index, middle, index, one sound per count.",
-            "bak": "Does the index return to string 2 on four?",
-            "kurtarma": "If you pick D twice, say middle on three, index on four.",
-            "ipucu": "The question ends on B."
-          }
+            "baslik": "Question rhythm",
+            "anlatim": "For one bar strum down on one, up on two, down on three and up on four. Use your thumb for downstrokes and index for upstrokes. (A Y A Y)",
+            "bak": "Do you strum up on four?",
+            "kurtarma": "If the last stroke drops out, say down on three, up on four.",
+            "ipucu": "One sweep per count.",
+            "kontrol": "The strings sound afresh on each of the four beats."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 1
+          },
+          "baslik": "Sorunun ritmi",
+          "anlatim": "Bir ölçü boyunca birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı tara. Aşağıda başparmağını, yukarıda işaret parmağını kullan. (A Y A Y)",
+          "bak": "Dörtte yukarı dönüyor musun?",
+          "kurtarma": "Son vuruş kaybolursa üçte aşağı, dörtte yukarı diye say.",
+          "ipucu": "Her sayıda bir tarama.",
+          "kontrol": "Dört vuruşun her birinde teller yeniden çınlıyor."
+        },
+        {
+          "en": {
+            "baslik": "Answer rhythm",
+            "anlatim": "Play one bar of G major (G). Strum down with your thumb on one, up with your index on two and down with your thumb on three. Let the chord ring through four. (A Y A -)",
+            "bak": "Are the picks clear of the strings on four?",
+            "kurtarma": "If you add a stroke, relax your hand after the third sweep and count four aloud.",
+            "ipucu": "Strike on three and listen on four.",
+            "kontrol": "The last chord lasts two beats."
+          },
+          "tur": "akor",
+          "hedef": {
+            "vurus": "A Y A -",
+            "tempo": 60,
+            "olcu": 1,
+            "akorlar": "G"
+          },
+          "baslik": "Cevabın ritmi",
+          "anlatim": "Bir ölçü Sol majör (G) çal. Birde başparmakla aşağı, ikide işaretle yukarı, üçte başparmakla aşağı tara. Dörtte akor çınlasın. (A Y A -)",
+          "bak": "Dörtte penalar tellerden uzak mı?",
+          "kurtarma": "Fazladan vurursan üçteki taramadan sonra elini gevşet ve dört diye say.",
+          "ipucu": "Üçte vur, dörtte dinle.",
+          "kontrol": "Son akor iki vuruş sürüyor."
         },
         {
           "tur": "serbest",
-          "baslik": "Cevap",
-          "anlatim": "Yeni ölçüde bir, iki, üç derken orta parmakla 1. teli, işaret parmağıyla 2. teli, başparmakla 3. teli boş çal. Dörtte tekrar vurma. Üçte çaldığın Sol çınlasın.",
-          "bak": "Dörtte başparmak bekliyor mu?",
-          "kontrol": "Re birde, Si ikide, Sol üçte başlıyor. Dörtte yeni bir ses başlamıyor, Sol çınlamaya devam ediyor. Re ve Si’nin de çınlaması normal.",
-          "kurtarma": "Son sesi erken kesersen dört derken penaları tellerden uzak tut.",
-          "ipucu": "Sol’u iki vuruş dinle.",
+          "baslik": "Soru ve cevabı ayrı çalış",
+          "anlatim": "Dörde kadar eşit say. Boş tellerde 3, 2, 1, 2 çal. Sağ elde başparmak, işaret, orta, işaret sırasını kullan. Her sayıya bir ses düşsün. Cevap ölçüsünde bir, iki, üç derken orta parmakla 1. teli, işaret parmağıyla 2. teli, başparmakla 3. teli boş çal. Dörtte tekrar vurma. Üçte çaldığın Sol çınlasın.",
+          "bak": "Soruda dörtte Si’ye dönüp cevapta dörtte bekliyor musun?",
+          "kontrol": "Sol, Si, Re, Si duyuluyor. Re birde, Si ikide, Sol üçte başlıyor. Dörtte yeni bir ses başlamıyor, Sol çınlamaya devam ediyor. Re ve Si’nin de çınlaması normal.",
+          "kurtarma": "Re’yi iki kez çalıyorsan üçte orta, dörtte işaret diye say. Son sesi erken kesersen dört derken penaları tellerden uzak tut.",
+          "ipucu": "Soru Si’de, cevap Sol’da biter.",
           "en": {
-            "baslik": "Answer",
-            "anlatim": "In the next bar pick open strings 1, 2, 3 with middle, index and thumb on beats one, two and three. Let the G from beat three ring through four without picking again.",
-            "bak": "Does the thumb wait on four?",
-            "kontrol": "D starts on beat one, B on two and G on three. On beat four, G keeps ringing and no new note starts. It’s normal for D and B to keep ringing too.",
-            "kurtarma": "If the final sound cuts off early, keep the picks clear of the strings on four.",
-            "ipucu": "Listen to G for two beats."
+            "baslik": "Practise the question and answer separately",
+            "anlatim": "Count evenly to four. Play open strings 3, 2, 1, 2. Use right thumb, index, middle, index, one sound per count. In the answer bar, pick open strings 1, 2, 3 with middle, index and thumb on beats one, two and three. Let the G from beat three ring through four without picking again.",
+            "bak": "On four, do you return to B in the question and wait in the answer?",
+            "kurtarma": "If you pick D twice, say middle on three, index on four. If the final sound cuts off early, keep the picks clear of the strings on four.",
+            "ipucu": "The question ends on B and the answer on G."
           }
         },
         {

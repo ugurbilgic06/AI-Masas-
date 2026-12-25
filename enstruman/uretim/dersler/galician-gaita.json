@@ -5,11 +5,11 @@
       "enstruman": "galician-gaita",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "Gaydayı tanı",
-      "en": "Meet your gaita",
-      "alt": "Torbayı yerleştir ve üflemeden Do tutuşunu bul.",
-      "alt_en": "Position the bag and finger C without blowing.",
-      "dk": 4,
+      "baslik": "Gaydayı tanı ve ilk Do’yu çal",
+      "en": "Meet your gaita and play your first C",
+      "alt": "Torbayı yerleştir, Do tutuşunu kur ve dem sesine Do’nun katılışını dinle.",
+      "alt_en": "Position the bag, finger C and listen for C joining the drone.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -74,6 +74,22 @@
             "bak": "Is only the right little finger hole open?",
             "kurtarma": "Ignore extra vents near the bell. Count again from the bag end."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk Do’yu dinle",
+          "anlatim": "Müzisyen kulak tıkaçlarını tak. Do tutuşunda üfleme borusundan torbaya hava ver. Dolarken sol kolunla sıkma. Önce kalın demi, sonra ona katılan ince Do sesini dinle. Başın dönerse dur ve dinlen.",
+          "bak": "İnce Do kalın demden ayrılıyor mu?",
+          "kontrol": "Kalın sesin üstüne daha ince bir ses ekleniyor.",
+          "kurtarma": "Ezgi borusundan ses gelmezse torbanın dolu olduğunu ve Do tutuşunda kapatman gereken delikleri tam örttüğünü kontrol et. Yine ses yoksa zorlama. Dur ve kamışı bir hocaya kontrol ettir.",
+          "ipucu": "Torbayı aşırı şişirme.",
+          "en": {
+            "baslik": "Listen for your first C",
+            "anlatim": "Put in musician’s earplugs. Blow into the bag through the blowpipe while fingering C. Keep your left arm from squeezing as the bag fills. Listen for the deep drone, then the higher C joining it. Stop and rest if you feel dizzy.",
+            "ipucu": "Avoid overinflating the bag.",
+            "bak": "Can you pick out the higher C above the bass drone?",
+            "kurtarma": "If the chanter stays silent, check that the bag is full and that you’ve sealed the holes required for low C. If there’s still no sound, don’t force it. Stop and have a teacher check the reed."
+          }
         }
       ]
     },
@@ -82,11 +98,11 @@
       "enstruman": "galician-gaita",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Dem sesini dinle",
-      "en": "Listen to the drones",
-      "alt": "Akordu kontrol et ve Do sesini demden ayır.",
-      "alt_en": "Check tuning and distinguish the chanter C from the drones.",
-      "dk": 5,
+      "baslik": "Do ve dem sesleri",
+      "en": "C and the drones",
+      "alt": "Akordu dinleyerek kontrol et ve Do’yu iki vuruş boyunca sabit tut.",
+      "alt_en": "Check tuning by ear and hold C steady for two beats.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -106,15 +122,15 @@
         },
         {
           "tur": "serbest",
-          "baslik": "Akort sesini çıkar",
-          "anlatim": "Do tutuşunda üfleme borusundan torbaya hava ver. Dolarken sol kolunla sıkma. Önce kalın demi, sonra ona katılan ince Do sesini dinle. Başın dönerse dur ve dinlen.",
+          "baslik": "İki çalışta iki sesi dinle",
+          "anlatim": "Do tutuşunda üfleme borusundan torbaya hava ver. Dolarken sol kolunla sıkma. İlk çalışında kalın demi dinle. Dinlenip tekrar çal ve bu kez deme katılan ince Do’yu dinle. Başın dönerse dur ve dinlen.",
           "bak": "İnce Do kalın demden ayrılıyor mu?",
           "kontrol": "Kalın sesin üstüne daha ince bir ses ekleniyor.",
           "kurtarma": "Ezgi borusundan ses gelmezse torbanın dolu olduğunu ve Do tutuşunda kapatman gereken delikleri tam örttüğünü kontrol et. Yine ses yoksa zorlama. Dur ve kamışı bir hocaya kontrol ettir.",
           "ipucu": "Torbayı aşırı şişirme.",
           "en": {
-            "baslik": "Sound the tuning note",
-            "anlatim": "Blow into the bag through the blowpipe while fingering C. Keep your left arm from squeezing as the bag fills. Listen for the deep drone, then the higher C joining it. Stop and rest if you feel dizzy.",
+            "baslik": "Play twice and listen for each sound",
+            "anlatim": "Blow into the bag through the blowpipe while fingering C. Keep your left arm from squeezing as the bag fills. Listen to the deep drone the first time. Rest and play again, listening for the higher C joining the drone. Stop and rest if you feel dizzy.",
             "ipucu": "Avoid overinflating the bag.",
             "bak": "Can you pick out the higher C above the bass drone?",
             "kurtarma": "If the chanter stays silent, check that the bag is full and that you’ve sealed the holes required for low C. If there’s still no sound, don’t force it. Stop and have a teacher check the reed."
@@ -135,6 +151,22 @@
             "bak": "Do you hear a regular pulse as you blow?",
             "kurtarma": "If you hear pulsing, try blowing more evenly. If it persists, ask a teacher to check your blowing and the tuning of the drones."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki vuruşluk Do",
+          "anlatim": "Rahatça üflerken ezgi borusundan Do duyulduğu anda içinden bir, iki say. Do’yu iki vuruş boyunca dinle. Dinlenip aynı uzunlukta Do çal.",
+          "bak": "İkinci çalışında da Do demle birlikte sabit kalıyor mu?",
+          "kontrol": "İki vuruş boyunca Do ile dem birlikte duyuluyor.",
+          "kurtarma": "Nefesin yetmezse dinlen ve tek vuruşla dene.",
+          "ipucu": "Saymaya Do ile başla.",
+          "en": {
+            "baslik": "C for two beats",
+            "anlatim": "Blow comfortably. As soon as you hear the chanter C, count one, two silently. Listen to C for both beats. Rest and play C for the same length again.",
+            "bak": "Does C stay steady with the drone the second time too?",
+            "kurtarma": "If you run short of breath, rest and try one beat.",
+            "ipucu": "Start counting with C."
+          }
         }
       ]
     },
@@ -147,7 +179,7 @@
       "en": "Keep C going as you breathe",
       "alt": "Üfleme ve kol basıncı arasında yumuşak geçiş yap.",
       "alt_en": "Switch smoothly between blowing and arm pressure.",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -196,6 +228,22 @@
             "bak": "Does the pitch jump when you resume blowing?",
             "kurtarma": "Rest if tired. Then try just one breath change."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Nefes geçişini dinle",
+          "anlatim": "Do’yu dört eşit vuruş sürdür. Rahat bir anda nefes alırken kolunla basıncı koru. Dinlenip aynı Do’yu tekrarla. İlkinde ezgi borusunu, ikincisinde demi dinle.",
+          "bak": "Nefes alırken dem de Do gibi kesintisiz mi?",
+          "kontrol": "Nefes değişirken iki ses de sürüyor.",
+          "kurtarma": "Dem güçlenirse nefes alırken kol baskısını daha yumuşak artır.",
+          "ipucu": "Vuruşları kolunla verme.",
+          "en": {
+            "baslik": "Listen through the breath",
+            "anlatim": "Hold C for four even beats. Breathe in when comfortable, keeping the pressure steady with your arm. Rest and repeat the same C. Listen to the chanter the first time and the drone the second time.",
+            "bak": "Does the drone continue as smoothly as C when you breathe in?",
+            "kurtarma": "If the drone swells, increase arm pressure more gently as you breathe in.",
+            "ipucu": "Keep your arm from pulsing with the beat."
+          }
         }
       ]
     },
@@ -204,11 +252,11 @@
       "enstruman": "galician-gaita",
       "seviye": "Çırak",
       "sira": 4,
-      "baslik": "Do’dan Re’ye",
-      "en": "From C to D",
-      "alt": "Sağ yüzük parmağıyla iki ses arasında geçiş yap.",
-      "alt_en": "Move between two notes with your right ring finger.",
-      "dk": 4,
+      "baslik": "Do’dan Re’ye ve geri",
+      "en": "From C to D and back",
+      "alt": "Sağ yüzük parmağınla Do ve Re’yi bağla, dönüşte Do’yu uzat.",
+      "alt_en": "Connect C and D with your right ring finger and lengthen the returning C.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -257,6 +305,22 @@
             "bak": "Does the returning C sound like the opening C?",
             "kurtarma": "If the ending sounds too low, check that your right little finger is clear of hole seven."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa, kısa, uzun",
+          "anlatim": "Do, Re, Do çal. İlk Do ve Re birer vuruş, son Do iki vuruş sürsün. Son Do’yu dinle ve aynı cümleyi tekrarla.",
+          "bak": "Son Do üçüncü vuruşta başlayıp dördüncü vuruş boyunca sürüyor mu?",
+          "kontrol": "Son Do ilk Do’nun iki katı uzunlukta.",
+          "kurtarma": "Re uzuyorsa üçüncü vuruşta sağ yüzük parmağını altıncı deliğe geri koy.",
+          "ipucu": "Dörtte parmağın yerinde kalsın.",
+          "en": {
+            "baslik": "Short, short, long",
+            "anlatim": "Play C, D, C. Give the first C and D one beat each and the final C two beats. Listen to the last C and repeat the phrase.",
+            "bak": "Does the final C start on beat three and last through beat four?",
+            "kurtarma": "If D lasts too long, put your right ring finger back on hole six on beat three.",
+            "ipucu": "Keep your finger down on four."
+          }
         }
       ]
     },
@@ -267,9 +331,9 @@
       "sira": 5,
       "baslik": "Mi’ye çık ve geri in",
       "en": "Climb to E and back",
-      "alt": "Sağ orta parmağı ekleyerek üç sesi bağla.",
-      "alt_en": "Add the right middle finger to connect three notes.",
-      "dk": 5,
+      "alt": "Üç sesi bağla ve merdivenin tepesinde Mi’yi uzat.",
+      "alt_en": "Connect three notes and hold E at the top of the scale exercise.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -318,6 +382,22 @@
             "bak": "Can you hear D on both sides of E?",
             "kurtarma": "If D disappears, move one finger at a time and pause on D."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tepede iki vuruş",
+          "anlatim": "Do, Re, Mi, Re, Do çal. İçinden altıya kadar say. Mi’yi üçüncü ve dördüncü vuruşlarda tut, diğer seslere birer vuruş ver. Mi’nin uzunluğunu dinleyip tekrarla.",
+          "bak": "İnişte Re beşinci vuruşta duyuluyor mu?",
+          "kontrol": "İki vuruşluk Mi’den sonra Re ve Do ayrı ayrı duyuluyor.",
+          "kurtarma": "İniş erken başlarsa sağ orta parmağını beşe kadar havada tut.",
+          "ipucu": "Üçte kaldır, beşte indir.",
+          "en": {
+            "baslik": "Two beats at the top",
+            "anlatim": "Play C, D, E, D, C. Count silently to six. Hold E on beats three and four and give each other note one beat. Listen to the length of E and repeat.",
+            "bak": "Do you hear D on beat five on the way down?",
+            "kurtarma": "If you descend early, keep your right middle finger up until five.",
+            "ipucu": "Lift on three, lower on five."
+          }
         }
       ]
     },
@@ -327,10 +407,10 @@
       "seviye": "Çırak",
       "sira": 6,
       "baslik": "Kıyıda yankı",
-      "en": "Echo by the shore",
-      "alt": "İki kısa cümleyi birleştir ve Do’da bitir.",
-      "alt_en": "Join two short phrases and finish on C.",
-      "dk": 5,
+      "en": "Echo on the shore",
+      "alt": "Soru ve yanıtı birleştir, sonra sekiz vuruşluk ezgiyi kulaktan tekrarla.",
+      "alt_en": "Join the question and answer, then repeat the eight-beat tune by ear.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -378,6 +458,22 @@
             "ipucu": "Return to D on beat five.",
             "bak": "Does the answer follow the long E without a break?",
             "kurtarma": "If you pause at the join, play just two beats of E and one of D. Then try from the start."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi yankını çal",
+          "anlatim": "Do, Re, Mi, Re, Mi, Re, Do çal. İlk Mi iki vuruş, diğer sesler birer vuruş sürsün. Dinlenirken ezgiyi içinden söyle. Sonra ekrana bakmadan tekrarla.",
+          "bak": "İkinci çalışında da ilk Mi uzun, ikinci Mi kısa mı?",
+          "kontrol": "Uzun Mi’den sonra dört eşit sesle Do’ya dönülüyor.",
+          "kurtarma": "Yanıtı unutursan Re, Mi, Re, Do bölümünü birer vuruşla ayrı çal.",
+          "ipucu": "Uzun Mi’nin ardından Re’yi düşün.",
+          "en": {
+            "baslik": "Play your own echo",
+            "anlatim": "Play C, D, E, D, E, D, C. Hold the first E for two beats and give each other note one beat. Sing the tune silently as you rest. Then repeat it without looking at the screen.",
+            "bak": "Is the first E still long and the second E short on the repeat?",
+            "kurtarma": "If you forget the answer, play D, E, D, C separately with one beat each.",
+            "ipucu": "Think of D after the long E."
           }
         }
       ]

@@ -74,6 +74,27 @@
             "bak": "Can you hear a note through the air noise?",
             "kurtarma": "If you hear only air, roll the flute slightly towards you and then away as you blow. Stop at the clearest sound."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk Si’ni çal",
+          "anlatim": "Yalnız 1. deliği kapat. Karşı kenara hafifçe üfleyerek bir vuruş Si (B4) çal. Flütü indirip dinlen.",
+          "bak": "Si ile birlikte fazla hava sesi geliyor mu?",
+          "kurtarma": "Hışırtı baskınsa dinlen, sonra dudak aralığını biraz daraltıp yeniden dene.",
+          "ipucu": "En net sesi bulduğun açıyı koru.",
+          "kontrol": "Bir vuruşluk Si duyuluyor.",
+          "hedef": {
+            "notalar": "B4",
+            "sureler": "1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Play your first B",
+            "anlatim": "Cover only hole 1. Blow gently towards the far edge to play B (B4) for one beat. Lower the flute and rest.",
+            "bak": "Can you hear a lot of air noise along with B?",
+            "kurtarma": "If air noise dominates, rest, then narrow the gap between your lips slightly and try again.",
+            "ipucu": "Keep the angle that gave you the clearest tone."
+          }
         }
       ]
     },
@@ -84,8 +105,8 @@
       "sira": 2,
       "baslik": "Si sesini uzat",
       "en": "Sustain B",
-      "alt": "Nefesi ve üfleme açısını ayarla",
-      "alt_en": "Adjust airflow and blowing angle",
+      "alt": "Üfleme açını koru, kısa ve uzun Si arasına bir vuruş sus koy",
+      "alt_en": "Keep your blowing angle steady and leave one beat of rest between a short B and a long B",
       "dk": 4,
       "adimlar": [
         {
@@ -145,6 +166,27 @@
             "bak": "Does the sound continue through beat two?",
             "kurtarma": "If the sound is airy, narrow the lip opening slightly. Rest if you feel tired."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa Si, sus, uzun Si",
+          "anlatim": "Bir vuruş Si çal, bir vuruş sus, iki vuruş Si çal. Susarken parmağını yerinde tut.",
+          "bak": "İkinci ses üçüncü vuruşta mı başlıyor?",
+          "kurtarma": "Erken giriyorsan flütü indir ve içinden “Si, sus, Si, tut” diye say.",
+          "ipucu": "İkinci Si’yi dördün sonuna kadar sürdür.",
+          "kontrol": "Bir vuruşluk sessizliğin ardından ilk sesin iki katı uzunluğunda Si duyuluyor.",
+          "hedef": {
+            "notalar": "B4 - B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Short B, rest, long B",
+            "anlatim": "Play B for one beat, rest for one beat, then play B for two beats. Keep your finger in place during the rest.",
+            "bak": "Does the second note start on beat three?",
+            "kurtarma": "If you come in early, lower the flute and count “B, rest, B, hold” silently.",
+            "ipucu": "Sustain the second B through the end of beat four."
+          }
         }
       ]
     },
@@ -153,10 +195,10 @@
       "enstruman": "irish-flute",
       "seviye": "Çırak",
       "sira": 3,
-      "baslik": "Si’den La’ya",
-      "en": "From B to A",
-      "alt": "Sol orta parmağı ekle ve La’yı kontrol et",
-      "alt_en": "Add the left middle finger and check A",
+      "baslik": "Si’den La’ya ve geri",
+      "en": "From B to A and back",
+      "alt": "Sol orta parmağınla La’ya in, Si’ye dön",
+      "alt_en": "Use your left middle finger to move down to A and back to B",
       "dk": 5,
       "adimlar": [
         {
@@ -215,6 +257,27 @@
             "ipucu": "Keep your index finger still.",
             "bak": "Is A lower than B?",
             "kurtarma": "If A is unclear, seal hole 2 with the pad of your middle finger."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si’ye dön",
+          "anlatim": "Si, La, Si çal. İlk iki ses birer vuruş sürsün. Üçüncü vuruşta sol orta parmağını kaldırıp son Si’yi iki vuruş tut.",
+          "bak": "Son Si ilk Si ile aynı yükseklikte mi?",
+          "kurtarma": "Dönüşte ses kesilirse 1. deliği kapalı tutarak orta parmağını sessizce indirip kaldır. Sonra üfleyerek dene.",
+          "ipucu": "Orta parmağın deliğe yakın kalsın.",
+          "kontrol": "Birer vuruşluk Si ve La’dan sonra iki vuruşluk Si duyuluyor.",
+          "hedef": {
+            "notalar": "B4 A4 B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Return to B",
+            "anlatim": "Play B, A, B. Give the first two notes one beat each. On beat three, lift your left middle finger and hold the last B for two beats.",
+            "bak": "Is the last B at the same pitch as the first?",
+            "kurtarma": "If the sound breaks on the way back, keep hole 1 covered and lower and lift your middle finger in silence. Then try with air.",
+            "ipucu": "Keep your middle finger close to the hole."
           }
         }
       ]
@@ -287,6 +350,27 @@
             "bak": "Do you hear the same A on the way back?",
             "kurtarma": "If B slips in, check that your left middle finger stays on hole 2."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’dan yola çık",
+          "anlatim": "Sol, La, Sol çal. Bir vuruş Sol’dan sonra sol yüzük parmağını bir vuruş kaldır. Yeniden indirip Sol’u iki vuruş tut.",
+          "bak": "Son ses ilk ses kadar net mi?",
+          "kurtarma": "Son ses bulanıksa dur. Yüzük parmağının etli kısmını 3. deliğin ortasına getirip yeniden çal.",
+          "ipucu": "İlk iki delik kapalı kalsın.",
+          "kontrol": "Kısa Sol ve La’nın ardından uzun Sol duyuluyor.",
+          "hedef": {
+            "notalar": "G4 A4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Start on G",
+            "anlatim": "Play G, A, G. After one beat on G, lift your left ring finger for one beat. Lower it again and hold G for two beats.",
+            "bak": "Is the last note as clear as the first?",
+            "kurtarma": "If the last note sounds fuzzy, stop. Centre the pad of your ring finger over hole 3 and play again.",
+            "ipucu": "Keep the first two holes covered."
+          }
         }
       ]
     },
@@ -358,6 +442,27 @@
             "bak": "Does A arrive on beat three?",
             "kurtarma": "If A comes early, keep hole 3 covered until beat two ends."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnişle çıkışı birleştir",
+          "anlatim": "Si, La, Sol çal ve bir, bir, iki vuruş say. İki vuruş susup nefes al. Sol, La, Si ile geri çık. Bu kez süreler iki, bir, bir vuruş.",
+          "bak": "Aranın iki yanındaki uzun sesler eşit mi?",
+          "kurtarma": "Çıkışta acele ediyorsan ikinci Sol boyunca ikiye kadar say, sonra yüzük parmağını kaldır.",
+          "ipucu": "Susarken üç deliği de kapalı tut.",
+          "kontrol": "İki vuruşluk susun iki yanında da ikişer vuruşluk Sol duyuluyor.",
+          "hedef": {
+            "notalar": "B4 A4 G4 - G4 A4 B4",
+            "sureler": "1 1 2 2 2 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Join the descent and ascent",
+            "anlatim": "Play B, A, G for one, one and two beats. Rest for two beats and breathe in. Climb back up with G, A, B. This time the notes last two, one and one beats.",
+            "bak": "Are the long notes on either side of the rest equal in length?",
+            "kurtarma": "If you rush the ascent, count to two during the second G before lifting your ring finger.",
+            "ipucu": "Keep all three holes covered during the rest."
+          }
         }
       ]
     },
@@ -412,6 +517,27 @@
             "ipucu": "Finish comfortably on G.",
             "bak": "Which note ends the answer?",
             "kurtarma": "If you run short of air, rest. Use less air on B when you start again."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yankıya hazırlan",
+          "anlatim": "Sorunun sonundaki La’yı iki vuruş tut. İki vuruş susup nefes alırken sol orta parmağını kaldır. Yanıtın ilk sesi olan Si’yi bir vuruş çal.",
+          "bak": "Si başlamadan önce iki tam vuruş sessizlik var mı?",
+          "kurtarma": "Arada başka bir ses çıkarsa parmağını kaldırmadan önce hava akışını durdur.",
+          "ipucu": "Yanıta girmeden önce içinden iki vuruş say.",
+          "kontrol": "Uzun La ile kısa Si arasında iki vuruş sessizlik duyuluyor.",
+          "hedef": {
+            "notalar": "A4 - B4",
+            "sureler": "2 2 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Prepare for the echo",
+            "anlatim": "Hold the final A of the question for two beats. Rest for two beats and lift your left middle finger as you breathe in. Play B, the first note of the answer, for one beat.",
+            "bak": "Are there two full beats of silence before B begins?",
+            "kurtarma": "If you hear an extra note in the gap, stop the airflow before lifting your finger.",
+            "ipucu": "Count two silent beats before starting the answer."
           }
         },
         {

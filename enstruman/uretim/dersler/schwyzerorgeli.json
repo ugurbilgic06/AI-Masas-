@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Çalgını tanı",
       "en": "Meet your instrument",
-      "alt": "Tutuş ve ilk akort kontrolü",
-      "alt_en": "Hand position and first tuning check",
+      "alt": "Tutuş, akort kontrolü ve ilk Si bemol",
+      "alt_en": "Hand position, tuning check and your first B-flat",
       "dk": 5,
       "adimlar": [
         {
@@ -44,35 +44,24 @@
           }
         },
         {
-          "tur": "durus",
-          "baslik": "Ortadaki düğmeyi bul",
-          "anlatim": "Sağdaki orta sırada başına en yakın düğmeden dizine doğru say. On bir düğmenin altıncısına dokun. Körük şimdilik sabit kalsın.",
-          "bak": "Parmağın orta sırada mı?",
-          "kontrol": "Aynı sırada parmağının iki yanında beşer düğme var.",
-          "kurtarma": "Sayı tutmazsa iki kısa sıranın arasındaki uzun sırayı bul.",
-          "ipucu": "Beş üstte, beş altta.",
+          "tur": "nota",
           "en": {
-            "baslik": "Find the centre button",
-            "anlatim": "In the middle row on your right, count from the button nearest your head towards your knee. Touch the sixth of eleven buttons. Keep the bellows still for now.",
-            "ipucu": "Five above and five below.",
-            "bak": "Is your finger in the middle row?",
-            "kurtarma": "If the count is off, find the long row between the two shorter ones."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Akordu dinle",
-          "anlatim": "Önce bir piyanodan Si bemol 4 dinle. Körük kilitliyse kilidi aç. Sağ orta sıradaki 6. düğmeye basıp sol elinle körüğü biraz aç. Dur. Aynı düğmeyle yavaşça kapatırken sesi örnekle karşılaştır. Bu kapanışta yazılı Do 5, Si bemol 4 duyulur.",
-          "bak": "Karşılaştırmayı kapanışta mı yaptın?",
+            "baslik": "First note on the middle button",
+            "anlatim": "Count the eleven buttons in the right-hand middle row from your head towards your knee. Touch button 6 with the bellows still. Listen to B-flat 4 on a piano. Unlock the bellows if needed. Press this button, pull out slightly with your left hand and stop. Play Bb4 for two beats on a gentle push. Compare it with the piano.",
+            "bak": "Are there five buttons on either side?",
+            "kurtarma": "If the pitch differs clearly, check that you are pushing and using the long row between the two short ones. If it persists, have a technician check the tuning.",
+            "ipucu": "Written C5 sounds as B-flat 4. A slight shimmer can be normal."
+          },
           "kontrol": "Kapanıştaki ana ses piyano sesiyle örtüşüyor.",
-          "kurtarma": "Belirgin fark varsa sırayı ve yönü kontrol et. Fark sürerse akordu bir ustaya kontrol ettir.",
-          "ipucu": "Hafif titreşim normal olabilir.",
-          "en": {
-            "baslik": "Listen for tuning",
-            "anlatim": "First listen to B-flat 4 on a piano. If the bellows are locked, release the lock. Press button 6 in the right middle row and open the bellows a little with your left hand. Stop. Slowly close on the same button and compare with the reference. On the push, written C5 sounds as B-flat 4.",
-            "ipucu": "A slight shimmer can be normal.",
-            "bak": "Did you compare on the push?",
-            "kurtarma": "If the pitch is clearly off, check the row and direction. If it persists, have a technician check the tuning."
+          "baslik": "Ortadaki düğmeyle ilk ses",
+          "anlatim": "Sağ orta sıranın on bir düğmesini başından dizine doğru say. Körük sabitken 6. düğmeye dokun. Piyanodan Si bemol 4 dinle. Körük kilitliyse kilidi aç. Bu düğmeye basıp sol elinle biraz aç ve dur. Yavaşça kapatırken Bb4 çal ve iki vuruş tut. Piyanoyla karşılaştır.",
+          "bak": "Düğmenin iki yanında beşer düğme var mı?",
+          "kurtarma": "Fark belirginse iki kısa sıra arasındaki uzun sırayı ve kapanış yönünü kontrol et. Fark sürerse akordu bir ustaya kontrol ettir.",
+          "ipucu": "Yazılı Do 5, Si bemol 4 duyulur. Hafif titreşim normal olabilir.",
+          "hedef": {
+            "notalar": "Bb4",
+            "sureler": "2",
+            "tempo": 60
           }
         }
       ]
@@ -84,8 +73,8 @@
       "sira": 2,
       "baslik": "Bir düğmede iki ses",
       "en": "Two sounds on one button",
-      "alt": "Körük yönünü kulağınla izle",
-      "alt_en": "Follow the bellows direction by ear",
+      "alt": "Açış sesini kapanıştaki Si bemolle karşılaştır",
+      "alt_en": "Compare the pull note with B-flat on the push",
       "dk": 4,
       "adimlar": [
         {
@@ -105,35 +94,45 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Kapatırken karşılaştır",
-          "anlatim": "Aynı 6. düğmeye yeniden bas. İkiye kadar sayarak körüğü kapat. Açarken duyduğun sesi hatırla.",
-          "bak": "Yön değişirken düğme aynı mı?",
-          "kontrol": "Kapanışta farklı bir perde duyuyorsun.",
-          "kurtarma": "Fark belirsizse bas düğmelerini serbest bırakıp sağ eli tek başına dinle.",
-          "ipucu": "Kapanışta Si bemolü ara.",
+          "tur": "nota",
           "en": {
             "baslik": "Compare on the push",
-            "anlatim": "Press the same button 6 again. Close the bellows over two counts. Recall the sound of the pull.",
-            "ipucu": "Listen for B-flat on the push.",
-            "bak": "Did you use the same button in both directions?",
-            "kurtarma": "If unclear, release the bass buttons and listen to the right hand alone."
+            "anlatim": "Press the same button 6 in the right-hand middle row again. Play Bb4 on the push. Hold for two beats and compare the pitch with the pull note.",
+            "bak": "Did the pitch change with direction?",
+            "kurtarma": "If the difference is unclear, release the bass buttons and listen to the right hand alone.",
+            "ipucu": "Count evenly to two."
+          },
+          "kontrol": "Kapanışta açıştan farklı bir perde duyuyorsun.",
+          "baslik": "Kapatırken karşılaştır",
+          "anlatim": "Sağ orta sırada aynı 6. düğmeye yeniden bas. Kapatırken Bb4 çal. İki vuruş boyunca sesi açıştaki sesle karşılaştır.",
+          "bak": "Yön değişince perde değişti mi?",
+          "kurtarma": "Fark belirsizse bas düğmelerini bırakıp sağ eli tek başına dinle.",
+          "ipucu": "İkiye kadar eşit say.",
+          "hedef": {
+            "notalar": "Bb4",
+            "sureler": "2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Parmağın yerinde kalsın",
-          "anlatim": "Sağ orta sırada 6. düğmeyi basılı tut. İki sayıda aç, kısa bir an dur, iki sayıda kapat. Sonra bırak.",
-          "bak": "Yön değişirken parmağın kalkıyor mu?",
-          "kontrol": "Parmak sabitken iki ayrı perde duyuluyor.",
-          "kurtarma": "Dönüşte zorlanırsan duraklamayı uzat.",
-          "ipucu": "Düğme aynı, yön değişiyor.",
+          "tur": "nota",
           "en": {
-            "baslik": "Keep your finger in place",
-            "anlatim": "Hold button 6 in the right middle row. Pull for two counts, stop briefly, then push for two counts. Release.",
-            "ipucu": "Same button, new direction.",
-            "bak": "Does your finger lift at the turn?",
-            "kurtarma": "If the turn feels awkward, pause longer."
+            "baslik": "Two short notes on one button",
+            "anlatim": "Hold button 6 in the right-hand middle row and pull for two counts. Keep your finger in place as you stop. Play Bb4 Bb4 on the push. Give each note one beat and briefly release the button between notes.",
+            "bak": "Do you hear two separate attacks on the push?",
+            "kurtarma": "If the change is tricky, pause longer. Never force the bellows against resistance.",
+            "ipucu": "Play both notes on the push."
+          },
+          "kontrol": "Kapanıştaki iki ses aynı perdede.",
+          "baslik": "Aynı düğmede iki kısa ses",
+          "anlatim": "Sağ orta sırada 6. düğmeyi basılı tutarak iki sayıda aç. Dururken parmağın yerinde kalsın. Kapatırken Bb4 Bb4 çal. Her sese bir vuruş ver ve arada düğmeyi kısaca bırak.",
+          "bak": "Kapanışta iki ayrı başlangıç duyuyor musun?",
+          "kurtarma": "Dönüşte zorlanırsan duraklamayı uzat. Direnç varsa körüğü zorlama.",
+          "ipucu": "İki sesi de kapatırken çal.",
+          "hedef": {
+            "notalar": "Bb4 Bb4",
+            "sureler": "1 1",
+            "tempo": 60
           }
         }
       ]
@@ -145,56 +144,87 @@
       "sira": 3,
       "baslik": "Ses ve sus",
       "en": "Sound and silence",
-      "alt": "Dört vuruşta sesleri ayır",
-      "alt_en": "Separate sounds over four beats",
+      "alt": "Dört vuruşta ses ve sus yerlerini değiştir",
+      "alt_en": "Move notes and rests within four beats",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Nabzı kur",
-          "anlatim": "Körük sabitken bir, iki, üç, dört diye eşit say. Sağ orta sırada 6. düğmeye birde ve üçte bas, ikide ve dörtte bırak.",
-          "bak": "Dörtte parmak serbest mi?",
-          "kontrol": "Düğme iki kez inip geri geliyor.",
-          "kurtarma": "Sayarken hızlanırsan her sayıyı aynı uzunlukta söyle.",
-          "ipucu": "Bas, bırak, bas, bırak.",
+          "tur": "serbest",
           "en": {
-            "baslik": "Set the pulse",
-            "anlatim": "With the bellows still, count one, two, three, four evenly. On the right middle row, press button 6 on one and three. Release on two and four.",
-            "ipucu": "Press, release, press, release.",
-            "bak": "Is your finger off on four?",
-            "kurtarma": "If you rush, give each number equal time."
-          }
+            "baslik": "Prepare the rhythm on the pull",
+            "anlatim": "Count four even beats with the bellows still. Press button 6 in the right-hand middle row on one and three and release on two and four. Repeat, pulling slightly as you press and stopping as you release. Leave the bellows open.",
+            "bak": "Do the bellows stop during rests?",
+            "kurtarma": "If the notes blend, feel the button spring back on two.",
+            "ipucu": "Press, release, press, release."
+          },
+          "kontrol": "İki kısa sesin arasına bir vuruş sessizlik giriyor.",
+          "baslik": "Açarken ritmi hazırla",
+          "anlatim": "Körük sabitken dörde kadar eşit say. Sağ orta sırada 6. düğmeye birde ve üçte bas, ikide ve dörtte bırak. Tekrarla, bu kez basarken biraz aç, bırakırken dur. Körük açık kalsın.",
+          "bak": "Suslarda körük duruyor mu?",
+          "kurtarma": "Sesler birleşirse ikide düğmenin geri geldiğini hisset.",
+          "ipucu": "Bas, bırak, bas, bırak."
         },
         {
-          "tur": "durus",
-          "baslik": "Açarken iki kısa ses",
-          "anlatim": "Sağ orta sırada 6. düğmeyle birde ve üçte körüğü biraz aç. İkide ve dörtte körüğü durdurup düğmeyi bırak. Körük açık kalsın.",
-          "bak": "İki açış arasında körük duruyor mu?",
-          "kontrol": "İki kısa sesin arasında sessizlik duyuyorsun.",
-          "kurtarma": "Sesler birleşirse ikide elini durdurup düğmenin geri geldiğini hisset.",
-          "ipucu": "Çal, sus, çal, sus.",
+          "tur": "nota",
           "en": {
-            "baslik": "Two short pulls",
-            "anlatim": "On button 6 in the right middle row, pull a little on one and three. On two and four, stop the bellows and release the button. Leave the bellows open.",
-            "ipucu": "Play, rest, play, rest.",
-            "bak": "Do the bellows stop between pulls?",
-            "kurtarma": "If the sounds merge, stop on two and feel the button spring back."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "Kapatırken yankıla",
-          "anlatim": "Aynı 6. düğmeyle bu kez birde ve üçte biraz kapat. İkide ve dörtte durup bırak. Açışın ritmini tekrarla.",
-          "bak": "Körük iki adımda mı kapanıyor?",
-          "kontrol": "Perde değişiyor ama boşluklar aynı kalıyor.",
+            "baslik": "Echo the pull",
+            "anlatim": "Play Bb4 - Bb4 - on the push with button 6 in the right-hand middle row. Each symbol lasts one beat. Play on one and three, release the button and stop the bellows on two and four.",
+            "bak": "Did you rest on four too?",
+            "kurtarma": "If you run out of bellows, pull a little on the same button and try smaller movements.",
+            "ipucu": "A dash means rest."
+          },
+          "kontrol": "Perde değişiyor ama açışın ritmi korunuyor.",
+          "baslik": "Açışın yankısı",
+          "anlatim": "Sağ orta sırada 6. düğmeyle kapatırken Bb4 - Bb4 - çal. Her işaret bir vuruş. Birde ve üçte çal, ikide ve dörtte düğmeyi bırakıp körüğü durdur.",
+          "bak": "Dörtte de sustun mu?",
           "kurtarma": "Körük erken kapanırsa aynı düğmeyle biraz açıp daha küçük hareketlerle dene.",
-          "ipucu": "İki kısa kapanış.",
+          "ipucu": "Çizgi sus demek.",
+          "hedef": {
+            "notalar": "Bb4 - Bb4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "nota",
           "en": {
-            "baslik": "Echo on the push",
-            "anlatim": "On the same button 6, push a little on one and three. Stop and release on two and four. Repeat the rhythm of the pull.",
-            "ipucu": "Two short pushes.",
-            "bak": "Do the bellows close in two stages?",
-            "kurtarma": "If you run out of room, pull on the same button and try smaller pushes."
+            "baslik": "Rest after a long note",
+            "anlatim": "Pull slightly on button 6 in the right-hand middle row and stop. Play Bb4 - Bb4 on the push. Hold the first note for two beats, release and stop on three, then play one beat on four.",
+            "bak": "Does the note continue through beat two?",
+            "kurtarma": "If you release early, count one and two in one breath.",
+            "ipucu": "Count three silently."
+          },
+          "kontrol": "Uzun sesle kısa ses arasında bir vuruş boşluk var.",
+          "baslik": "Uzun sesten sonra sus",
+          "anlatim": "Sağ orta sırada 6 ile biraz aç ve dur. Kapatırken Bb4 - Bb4 çal. İlk sesi iki vuruş tut, üçte bırakıp dur, dörtte bir vuruş çal.",
+          "bak": "İkinci vuruşta ses sürüyor mu?",
+          "kurtarma": "Erken bırakırsan bir ve ikiyi tek nefeste say.",
+          "ipucu": "Üçü içinden say.",
+          "hedef": {
+            "notalar": "Bb4 - Bb4",
+            "sureler": "2 1 1",
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Start with a rest",
+            "anlatim": "Pull on button 6 in the right-hand middle row, stop and release. Your push pattern is - Bb4 Bb4. Wait on one, play button 6 for one beat on two. Release, press again on three and hold through four.",
+            "bak": "Does the first note start on two?",
+            "kurtarma": "If you come in early, keep the bellows still on the first count.",
+            "ipucu": "Wait, short, long."
+          },
+          "kontrol": "Sessiz başlangıcı kısa ve uzun bir ses izliyor.",
+          "baslik": "Susla başla",
+          "anlatim": "Sağ orta sırada 6 ile açıp dur ve bırak. Kapanış kalıbın - Bb4 Bb4. Birde bekle, ikide 6 ile bir vuruş çal. Bırakıp üçte yeniden bas ve dördün sonuna kadar tut.",
+          "bak": "İlk ses ikide mi başlıyor?",
+          "kurtarma": "Erken girersen ilk sayıda körüğü sabit tut.",
+          "ipucu": "Bekle, kısa, uzun.",
+          "hedef": {
+            "notalar": "- Bb4 Bb4",
+            "sureler": "1 1 2",
+            "tempo": 64
           }
         }
       ]
@@ -206,8 +236,8 @@
       "sira": 4,
       "baslik": "İki Si bemol",
       "en": "Two B-flats",
-      "alt": "Aynı sırada bir oktav",
-      "alt_en": "An octave in one row",
+      "alt": "Aynı sırada bir oktav çık ve geri dön",
+      "alt_en": "Go up an octave and back in one row",
       "dk": 5,
       "adimlar": [
         {
@@ -227,35 +257,66 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Kalın sesi bul",
-          "anlatim": "Sağ orta sırada 6 ile biraz aç ve dur. Bırakıp aynı sırada 3 ile kapat. Kapanışta yazılı Do 4, Si bemol 3 duyulur.",
-          "bak": "Kapanışta 3. düğmede misin?",
-          "kontrol": "Kapanış sesi, 6 ile kapatırken duyduğundan daha kalın.",
-          "kurtarma": "Ses inceyse saymaya başına yakın uçtan yeniden başla.",
-          "ipucu": "Kalın ses için 3 ile kapat.",
+          "tur": "nota",
           "en": {
-            "baslik": "Find the lower sound",
-            "anlatim": "Pull a little on 6 in the right middle row and stop. Release and push on 3 in the same row. On the push, written C4 sounds as B-flat 3.",
-            "ipucu": "Push on 3 for the lower sound.",
-            "bak": "Are you on button 3 for the push?",
-            "kurtarma": "If it sounds high, count again from the end nearest your head."
+            "baslik": "Find the low note",
+            "anlatim": "Pull slightly on button 6 in the right-hand middle row, stop and release. Play Bb3 on button 3 for two beats on the push.",
+            "bak": "Is this lower than button 6 on the push?",
+            "kurtarma": "If the pitch is high, count again from the end nearest your head.",
+            "ipucu": "Push on 3 for the low note."
+          },
+          "kontrol": "Yazılı Do 4, Si bemol 3 duyuluyor.",
+          "baslik": "Kalın sesi bul",
+          "anlatim": "Sağ orta sırada 6 ile biraz aç, dur ve bırak. Kapatırken 3. düğmeyle Bb3 çal ve iki vuruş tut.",
+          "bak": "Ses 6 ile kapattığındakinden kalın mı?",
+          "kurtarma": "Ses inceyse başına yakın uçtan yeniden say.",
+          "ipucu": "Kalın ses için 3 ile kapat.",
+          "hedef": {
+            "notalar": "Bb3",
+            "sureler": "2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Oktavı dinle",
-          "anlatim": "Sağ orta sırada 6 ile açıp dur ve bırak. Kapatırken bir vuruş 3, bir vuruş 6 çal. Yazılı Do 4 ve Do 5, Si bemol 3 ve Si bemol 4 olarak duyulur.",
-          "bak": "İki ses de kapanışta mı?",
-          "kontrol": "Aynı notayı önce kalın, sonra bir oktav ince duyuyorsun.",
-          "kurtarma": "Sesler üst üste binerse 6’ya geçmeden 3’ü bırak.",
-          "ipucu": "Tek kapanışta kalından inceye.",
+          "tur": "nota",
           "en": {
-            "baslik": "Hear the octave",
-            "anlatim": "Pull on 6 in the right middle row, stop and release. On the push play 3 for one beat and 6 for one beat. Written C4 and C5 sound as B-flat 3 and B-flat 4.",
-            "ipucu": "Low to high in one push.",
-            "bak": "Are both sounds on the push?",
-            "kurtarma": "If the sounds overlap, release 3 before playing 6."
+            "baslik": "Go up an octave",
+            "anlatim": "Pull on button 6 in the right-hand middle row, stop and release. Play Bb3 Bb4 in one push. Play 3 for one beat and 6 for one beat.",
+            "bak": "Do you hear the high note on its own?",
+            "kurtarma": "If the notes overlap, release 3 before moving to 6.",
+            "ipucu": "Written C4 and C5 sound as B-flat 3 and B-flat 4."
+          },
+          "kontrol": "Aynı notayı önce kalın, sonra bir oktav ince duyuyorsun.",
+          "baslik": "Oktavı çık",
+          "anlatim": "Sağ orta sırada 6 ile aç, dur ve bırak. Tek kapanışta Bb3 Bb4 çal. Bir vuruş 3, bir vuruş 6 çal.",
+          "bak": "İnce ses tek başına duyuluyor mu?",
+          "kurtarma": "Sesler üst üste binerse 6’ya geçmeden 3’ü bırak.",
+          "ipucu": "Yazılı Do 4 ve Do 5, Si bemol 3 ve Si bemol 4 duyulur.",
+          "hedef": {
+            "notalar": "Bb3 Bb4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Back from the peak",
+            "anlatim": "Pull on button 6 in the right-hand middle row, stop and release. Play Bb3 Bb4 Bb3 on the push. Give 3 and 6 one beat each, then hold 3 for two beats.",
+            "bak": "Did you return to your starting pitch?",
+            "kurtarma": "If you lose your way, touch 3, 6, 3 with the bellows still.",
+            "ipucu": "Sustain the last note through beat four."
+          },
+          "kontrol": "İnce ses iki kalın sesin arasında kalıyor.",
+          "baslik": "Zirveden dön",
+          "anlatim": "Sağ orta sırada 6 ile açıp dur ve bırak. Kapatırken Bb3 Bb4 Bb3 çal. 3 ve 6 birer vuruş, son 3 iki vuruş sürsün.",
+          "bak": "Başladığın sese döndün mü?",
+          "kurtarma": "Dönüşte şaşırırsan körük sabitken 3, 6, 3 sırasına dokun.",
+          "ipucu": "Son sesi dördün sonuna kadar taşı.",
+          "hedef": {
+            "notalar": "Bb3 Bb4 Bb3",
+            "sureler": "1 1 2",
+            "tempo": 64
           }
         }
       ]
@@ -267,8 +328,8 @@
       "sira": 5,
       "baslik": "Sol elde bas ve akor",
       "en": "Bass and chord in the left hand",
-      "alt": "İki sıranın sesini karşılaştır",
-      "alt_en": "Compare the two rows by ear",
+      "alt": "Bası ve akoru ayırt et, sağ elle yanıtla",
+      "alt_en": "Tell bass and chord apart and answer with the right hand",
       "dk": 5,
       "adimlar": [
         {
@@ -289,34 +350,60 @@
         },
         {
           "tur": "serbest",
-          "baslik": "Aynı sesi koru",
-          "anlatim": "Sağ düğmeleri bırak. Sol elinle körüğe yakın sıranın 5. düğmesini basılı tut. Biraz aç, dur, geri kapat.",
-          "bak": "Solda tek düğme mi basılı?",
-          "kontrol": "Sağ eldekinden farklı olarak yön değişince perde aynı kalıyor.",
-          "kurtarma": "Ses değişirse dönüşte komşu düğmeye kayıp kaymadığına bak.",
-          "ipucu": "Solda yön değişse de ses aynı.",
           "en": {
-            "baslik": "Keep the same sound",
-            "anlatim": "Release the right buttons. With your left hand hold button 5 in the row nearer the bellows. Pull a little, stop, then push back.",
-            "ipucu": "The left side keeps its pitch on the turn.",
-            "bak": "Is just one left button down?",
-            "kurtarma": "If the sound changes, check for a slip to the next button at the turn."
+            "baslik": "Bass or chord?",
+            "anlatim": "Release the right-hand buttons. Hold button 5 in the left row nearest the bellows. Pull a little, stop and push. Pull again on that button, stop and release. Push on button 5 in the farther row. Listen for a single low bass and a chord of several notes.",
+            "bak": "Does the same button keep its pitch when you reverse direction?",
+            "kurtarma": "If the pitch changes on reversal, check for a slip onto a neighbouring button. If the sounds are hard to distinguish, try the rows in reverse order.",
+            "ipucu": "Remember which middle button gives the bass."
+          },
+          "kontrol": "Bir düğmede kalın bir bas, ötekinde dolgun bir akor duyuyorsun.",
+          "baslik": "Bas mı, akor mu?",
+          "anlatim": "Sağ düğmeleri bırak. Solda körüğe yakın sıranın 5. düğmesini basılı tut. Biraz aç, dur ve kapat. Aynı düğmeyle tekrar açıp dur ve bırak. Uzak sıranın 5. düğmesiyle kapat. Kalın tek bası ve birkaç sesli akoru ayırt et.",
+          "bak": "Aynı düğmede yön değişince ses aynı mı kalıyor?",
+          "kurtarma": "Ses dönüşte değişirse komşu düğmeye kayıp kaymadığına bak. Ayırmak zorsa sıraları ters sırayla dene.",
+          "ipucu": "Bası veren orta düğmeyi hatırla."
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "A low answer to the bass",
+            "anlatim": "To prepare, pull for two beats on the bass you identified on the left. Stop and release it. Play Bb3 Bb3 on the push with button 3 in the right-hand middle row. Press again on each beat.",
+            "bak": "Are the left buttons released throughout the answer?",
+            "kurtarma": "If you hear a chord, prepare with the middle button in the other row.",
+            "ipucu": "Release the left before pressing the right."
+          },
+          "kontrol": "Bastan sonra iki ayrı kalın ezgi sesi duyuluyor.",
+          "baslik": "Basa kalın yanıt",
+          "anlatim": "Hazırlıkta solda bulduğun basla iki vuruş aç. Dur ve bası bırak. Kapatırken sağ orta sırada 3 ile Bb3 Bb3 çal. Her vuruşta düğmeye yeniden bas.",
+          "bak": "Yanıt boyunca sol düğmeler serbest mi?",
+          "kurtarma": "Akor duyarsan diğer sıranın orta düğmesiyle hazırlan.",
+          "ipucu": "Önce solu bırak, sonra sağa bas.",
+          "hedef": {
+            "notalar": "Bb3 Bb3",
+            "sureler": "1 1",
+            "tempo": 66
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Bas mı, akor mu?",
-          "anlatim": "Solda yakın sıranın 5. düğmesiyle aç. Durup bırak. Uzak sıranın 5. düğmesiyle kapat. Kalın tek bas sesini ve birkaç sesin birlikte duyulduğu akoru ayırt et.",
-          "bak": "Sıra değiştirirken aynı hizayı korudun mu?",
-          "kontrol": "Bir düğmede kalın bir bas, ötekinde dolgun bir akor duyuyorsun.",
-          "kurtarma": "Ayırmak zorsa iki düğmeyi ters sırayla dene. Kalın sesi veren düğmeyi hatırla.",
-          "ipucu": "Bas düğmesini kulağınla bul.",
+          "tur": "nota",
           "en": {
-            "baslik": "Bass or chord?",
-            "anlatim": "Pull on button 5 in the nearer left row. Stop and release. Push on button 5 in the farther row. Identify the single low bass note and the chord with several notes together.",
-            "ipucu": "Find the bass button by ear.",
-            "bak": "Did you stay level when changing rows?",
-            "kurtarma": "If unsure, try the buttons in reverse order. Remember which gives the low note."
+            "baslik": "A high answer to the chord",
+            "anlatim": "To prepare, pull for two beats on the left chord button. Stop and release the chord. Play Bb4 on the push with button 6 in the right-hand middle row and hold for two beats.",
+            "bak": "Did the chord stop before the answer began?",
+            "kurtarma": "If the chord continues, feel the left button spring back at the turn.",
+            "ipucu": "Press just once on the right."
+          },
+          "kontrol": "Dolgun akoru tek bir uzun ince ses izliyor.",
+          "baslik": "Akora ince yanıt",
+          "anlatim": "Hazırlıkta soldaki akor düğmesiyle iki vuruş aç. Dur ve akoru bırak. Kapatırken sağ orta sırada 6 ile Bb4 çal ve iki vuruş tut.",
+          "bak": "Akor yanıt başlamadan kesildi mi?",
+          "kurtarma": "Akor sürerse dönüşte sol düğmenin geri geldiğini hisset.",
+          "ipucu": "Sağda tek basış yeter.",
+          "hedef": {
+            "notalar": "Bb4",
+            "sureler": "2",
+            "tempo": 66
           }
         }
       ]
@@ -328,8 +415,8 @@
       "sira": 6,
       "baslik": "Dağ yankısı",
       "en": "Mountain echo",
-      "alt": "Sol el sorar, sağ el yanıtlar",
-      "alt_en": "The left hand calls and the right replies",
+      "alt": "Bas çağrısına iki farklı oktav yanıtı ver",
+      "alt_en": "Answer a bass call with two different octave phrases",
       "dk": 6,
       "adimlar": [
         {
@@ -349,19 +436,45 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "İnceden kalına yanıt",
-          "anlatim": "Körüğü kapatırken sağ orta sırada üçte 6, dörtte 3 çal. Yazılı Do 5 ve Do 4, Si bemol 4 ve Si bemol 3 olarak duyulur.",
-          "bak": "Sağ el 6’dan 3’e mi gidiyor?",
-          "kontrol": "Yanıt bir oktav aşağı iniyor.",
-          "kurtarma": "Körük kapalıysa önce soldaki bas çağrısıyla aç.",
-          "ipucu": "Üçte ince, dörtte kalın.",
+          "tur": "nota",
           "en": {
-            "baslik": "Answer from high to low",
-            "anlatim": "As you push, play 6 on beat three and 3 on beat four in the right middle row. Written C5 and C4 sound as B-flat 4 and B-flat 3.",
-            "ipucu": "High on three, low on four.",
-            "bak": "Does the right hand move from 6 to 3?",
-            "kurtarma": "If the bellows are closed, open with the left bass call first."
+            "baslik": "Rising answer",
+            "anlatim": "After the bass call, play Bb3 Bb4 on the push. In the right-hand middle row play 3 on beat three and 6 on beat four. Give each note one beat.",
+            "bak": "Does the first answer go from low to high?",
+            "kurtarma": "If the bellows are closed, repeat the bass call.",
+            "ipucu": "Start on button 3 on beat three."
+          },
+          "kontrol": "Bas kesildikten sonra yanıt bir oktav yükseliyor.",
+          "baslik": "Yükselen yanıt",
+          "anlatim": "Bas çağrısından sonra kapatırken Bb3 Bb4 çal. Sağ orta sırada üçte 3, dörtte 6 çal. Her ses bir vuruş sürsün.",
+          "bak": "İlk yanıt kalından inceye mi gidiyor?",
+          "kurtarma": "Körük kapalıysa bas çağrısını tekrarla.",
+          "ipucu": "Üçüncü vuruşta 3 ile başla.",
+          "hedef": {
+            "notalar": "Bb3 Bb4",
+            "sureler": "1 1",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Falling answer",
+            "anlatim": "Pull for two beats on the left bass, stop and release. Play Bb4 Bb3 on the push. In the right-hand middle row play 6 on beat three and 3 on beat four.",
+            "bak": "Does the answer start high this time?",
+            "kurtarma": "If you repeat the first answer, get your right hand ready over 6 during the pull.",
+            "ipucu": "High on three, low on four."
+          },
+          "kontrol": "Yanıt bir oktav aşağı iniyor.",
+          "baslik": "Alçalan yanıt",
+          "anlatim": "Soldaki basla iki vuruş açıp dur ve bırak. Kapatırken Bb4 Bb3 çal. Sağ orta sırada üçte 6, dörtte 3 çal.",
+          "bak": "Yanıt bu kez ince mi başlıyor?",
+          "kurtarma": "İlk yanıtı tekrarlarsan açarken sağ elini 6 üzerinde hazırla.",
+          "ipucu": "Üçte ince, dörtte kalın.",
+          "hedef": {
+            "notalar": "Bb4 Bb3",
+            "sureler": "1 1",
+            "tempo": 72
           }
         },
         {
@@ -378,6 +491,27 @@
             "ipucu": "Buttons 3 and 6 are written C4 and C5. They sound as B-flat 3 and B-flat 4.",
             "bak": "Does the left play each pull and the right each push?",
             "kurtarma": "If your hands get mixed up, pause between phrases. Start the second push on 6."
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Long echo",
+            "anlatim": "Pull on the left bass, stop and release. Join the two answers in one push. Play Bb3 Bb4 Bb4 Bb3 in the right-hand middle row. Give buttons 3, 6, 6, 3 one beat each. Release and press 6 again in the middle.",
+            "bak": "Can you hear two distinct high notes in the middle?",
+            "kurtarma": "If you run out of bellows, pull again on the bass and use smaller movements on the push.",
+            "ipucu": "Low, high, high, low."
+          },
+          "kontrol": "Yankı aynı kalın sesle başlayıp bitiyor.",
+          "baslik": "Uzun yankı",
+          "anlatim": "Soldaki basla açıp dur ve bırak. İki yanıtı tek kapanışta birleştir. Sağ orta sırada Bb3 Bb4 Bb4 Bb3 çal. Sırayla 3, 6, 6, 3 düğmelerine birer vuruş ver. Ortada 6’yı bırakıp yeniden bas.",
+          "bak": "Ortada iki ayrı ince ses duyuluyor mu?",
+          "kurtarma": "Körük erken kapanırsa basla yeniden aç ve daha küçük hareketlerle kapat.",
+          "ipucu": "Kalın, ince, ince, kalın.",
+          "hedef": {
+            "notalar": "Bb3 Bb4 Bb4 Bb3",
+            "sureler": "1 1 1 1",
+            "tempo": 72
           }
         }
       ]

@@ -105,20 +105,46 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bir kez çevir",
-          "anlatim": "Yuvarlak bir kapı kolunu çevirir gibi bileğini kısaca dışa çevir ve dur. Tıkı dinle. Sonra sessizce başlangıca dön.",
+          "anlatim": "D---. Her vuruşu ikiye böl ve “bir ve iki ve” diye say. D için birde kapı kolu çevirir gibi bileğini kısaca dışa çevirip dur. Tek tıkı dinle. Her çizgi yarım vuruş sessizliktir. Bu sırada yavaşça geri dön.",
           "bak": "Tık elin durduğu anda mı geliyor?",
           "kontrol": "Tek tık duyuluyor, dönüş sessiz.",
           "kurtarma": "Dönüşte de ses çıkarsa daha yavaş geri dön. Parmaklarınla vurma.",
           "ipucu": "Küçük bir dönüş, net bir duruş.",
           "en": {
             "baslik": "Turn once",
-            "anlatim": "Turn your wrist briefly outward as if turning a doorknob and stop. Listen for the click. Then return quietly to the starting position.",
+            "anlatim": "D---. Divide each beat in two and count “one and two and”. For D on one, turn your wrist briefly outward as if turning a doorknob and stop. Listen for one click. Each dash is half a beat of silence. Return slowly during the rests.",
             "ipucu": "A small turn and a crisp stop.",
             "bak": "Does the click come as your hand stops?",
             "kurtarma": "If you hear another click, return more slowly. Keep your fingers from striking."
+          },
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 2
           }
+        },
+        {
+          "baslik": "İkinci vuruşu bekle",
+          "bak": "İlk vuruş sessiz mi?",
+          "kontrol": "Tık ikide duyuluyor, son “ve” sessiz kalıyor.",
+          "kurtarma": "Erken çalıyorsan önce elini oynatmadan “bir ve tık ve” de.",
+          "ipucu": "İkiye kadar bekle.",
+          "en": {
+            "baslik": "Wait for beat two",
+            "bak": "Is the first beat silent?",
+            "kurtarma": "If you play early, first say “one and click and” with your hand still.",
+            "ipucu": "Wait for two.",
+            "anlatim": "--D-. Count “one and two and”. Rest half a beat on each dash. Wait through “one and”. For D on two, turn your wrist outward for one click. Return quietly on the last “and”."
+          },
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "--D-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "anlatim": "--D-. “Bir ve iki ve” diye say. Her çizgide yarım vuruş sus. “Bir ve” boyunca bekle. D için ikide bileğini dışa çevirip tek tık çıkar. Son “ve”de sessiz dön."
         }
       ]
     },
@@ -136,64 +162,64 @@
         {
           "tur": "vurmali",
           "baslik": "Birde çal",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. T bir tık, çizgi bir sayılık sessizlik. Birde dışa çevirip dur. Kalan sayılarda sessizce geri dön.",
+          "anlatim": "D-------. D için bileğini dışa çevirip tek tık çıkar. Her çizgide yarım vuruş sus. “Bir ve iki ve üç ve dört ve” diye say. Birde çal, kalan sürede sessizce geri dön.",
           "bak": "İki derken kemikler susuyor mu?",
           "kontrol": "Birde tık duyuluyor, ardından sessizlik var.",
           "kurtarma": "Dönüşü aceleye getirdiysen dörde kadar zamanın olduğunu hatırla.",
           "ipucu": "Saymaya devam et.",
           "en": {
             "baslik": "Play on one",
-            "anlatim": "Count one, two, three, four slowly. T means one click and a dash means one silent count. Turn outward and stop on one. Return quietly over the remaining counts.",
+            "anlatim": "D-------. For D, turn your wrist outward for one click. Rest half a beat on each dash. Count “one and two and three and four and”. Play on one and return quietly over the remaining time.",
             "ipucu": "Keep counting.",
             "bak": "Are the bones quiet on two?",
             "kurtarma": "If you rushed the return, remember you have until four."
           },
           "hedef": {
-            "desen": "T---",
+            "desen": "D-------",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Bir ve üç",
-          "anlatim": "Dörde kadar eşit aralıklarla say. Bir ve üçte tek tık çal. İki ve dörtte sessizce geri dön. Aynı sırayı tekrarla.",
+          "anlatim": "D---D---. D için bileğini dışa çevirip tek tık çıkar. Her çizgide yarım vuruş sus. Her sayıdan sonra “ve” diyerek dörde kadar say. Bir ve üçte çal, iki ve dörtte sessiz dön. Tekrarla.",
           "bak": "Tıkların arası eşit mi?",
           "kontrol": "Tıkların arasında bir sayılık sessizlik var.",
           "kurtarma": "Üçe yetişemiyorsan saymayı yavaşlat.",
           "ipucu": "Çal, dön, çal, dön.",
           "en": {
             "baslik": "One and three",
-            "anlatim": "Count evenly to four. Tap once on one and three. Return silently on two and four. Repeat the sequence.",
+            "anlatim": "D---D---. For D, turn your wrist outward for one click. Rest half a beat on each dash. Count to four, saying “and” after each number. Play on one and three, return quietly on two and four. Repeat.",
             "ipucu": "Tap, return, tap, return.",
             "bak": "Are the clicks evenly spaced?",
             "kurtarma": "Slow your count if you miss three."
           },
           "hedef": {
-            "desen": "T-T-",
+            "desen": "D---D---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "İki ve dört",
-          "anlatim": "Bu kez birde bekle. İkide çal, üçte sessiz dön, dörtte çal. Yeni turda bir derken sessizce geri dön.",
+          "anlatim": "--D---D-. D için bileğini dışa çevirip tek tık çıkar. Her çizgide yarım vuruş sus. Her sayıdan sonra “ve” de. Birde bekle, ikide çal, üçte sessiz dön, dörtte çal. Sonraki turda birde sessiz dön.",
           "bak": "Dörtten sonra bir derken kemikler sessiz mi?",
           "kontrol": "Tıklar iki ve dört sözleriyle birlikte duyuluyor.",
           "kurtarma": "Birde de çalıyorsan önce kemikleri oynatmadan iki ve dört sayılarını daha güçlü söyle.",
           "ipucu": "Önce bekle.",
           "en": {
             "baslik": "Two and four",
-            "anlatim": "This time wait on one. Tap on two, return quietly on three and tap on four. Return silently on one of the next round.",
+            "anlatim": "--D---D-. For D, turn your wrist outward for one click. Rest half a beat on each dash. Say “and” after each number. Wait on one, play on two, return quietly on three and play on four. Return quietly on one of the next round.",
             "ipucu": "Wait first.",
             "bak": "Is one silent after four?",
             "kurtarma": "If you also tap on one, first keep the bones still and say two and four more strongly."
           },
           "hedef": {
-            "desen": "-T-T",
+            "desen": "--D---D-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -210,61 +236,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dönüşü değiştir",
-          "anlatim": "Bir tek vuruş yap ve sessizce dön. Şimdi yeniden dışa çevir. Bu kez bileğini hemen canlı bir hareketle başlangıca döndür.",
+          "anlatim": "D---DT--. D için bileğini dışa çevirerek, T için geri çevirerek birer tık çıkar. Her çizgide yarım vuruş sus. “Bir ve iki ve üç ve dört ve” diye say. Birde çal, ikide sessiz dön. Üçte yeniden dışa çevir, hemen sonraki “ve”de canlı bir dönüşle ikinci tıkı çıkar. Dörtte bekle.",
           "bak": "İkinci denemede dönüşü duyuyor musun?",
           "kontrol": "Önce tek tık, sonra bir çift tık duyuluyor.",
           "kurtarma": "Dönüş sessiz kaldıysa geri gelirken bileğini başlangıçta daha net durdur.",
           "ipucu": "Gidişte tık, dönüşte tık.",
           "en": {
             "baslik": "Change the return",
-            "anlatim": "Play a single tap and return silently. Now turn outward again. This time snap your wrist straight back to its starting position.",
+            "anlatim": "D---DT--. Click once by turning your wrist outward for D and back for T. Rest half a beat on each dash. Count “one and two and three and four and”. Play on one and return quietly on two. Turn out again on three and click with a quick return on the next “and”. Wait on four.",
             "ipucu": "Click out, click back.",
             "bak": "Can you hear the return on the second try?",
             "kurtarma": "If the return stays silent, stop your wrist more crisply at the starting position."
+          },
+          "hedef": {
+            "desen": "D---DT--",
+            "tempo": 60,
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Çal ve dinle",
-          "anlatim": "Bir, iki, üç, dört diye say. Birde dışa çevir, ikide geri dön. İki yönde de birer tık çıkar. Üç ve dörtte bekle.",
+          "anlatim": "D-T-----. D için bileğini dışa çevirerek, T için geri çevirerek birer tık çıkar. Her çizgide yarım vuruş sus. Bu kez çifti yay. Birde dışa çevir, “ve”de bekle, ikide geri dön. Üç ve dörtte dinlen.",
           "bak": "Elin ikide başlangıca geldi mi?",
           "kontrol": "Çift tıktan sonra kemikler susuyor.",
           "kurtarma": "Fazladan tık gelirse hareketi küçült ve ikide dur.",
           "ipucu": "İki ses, iki sayı dinlen.",
           "en": {
             "baslik": "Play and listen",
-            "anlatim": "Count one, two, three, four. Turn out on one and back on two. Make a click in each direction. Wait on three and four.",
+            "anlatim": "D-T-----. Click once by turning your wrist outward for D and back for T. Rest half a beat on each dash. Space the pair out this time. Turn out on one, wait on “and” and turn back on two. Rest on three and four.",
             "ipucu": "Two clicks, two counts of rest.",
             "bak": "Is your hand back at the start on two?",
             "kurtarma": "If you hear an extra click, make the motion smaller and stop on two."
           },
           "hedef": {
-            "desen": "TT--",
+            "desen": "D-T-----",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Çiftleri eşitle",
-          "anlatim": "Dört sayılık kalıbı art arda iki kez çal. Gidiş ve dönüşteki tıkların gürlüğünü karşılaştır.",
+          "anlatim": "DT--DT--. D için bileğini dışa çevirerek, T için geri çevirerek birer tık çıkar. Her çizgide yarım vuruş sus. “Bir ve” ile “üç ve” üzerine birer çift çal. İki ve dörtte dinlen. Gidiş ve dönüşün gürlüğünü karşılaştır.",
           "bak": "Dönüş sesi gidiş kadar belirgin mi?",
           "kontrol": "İki yönde de benzer güçte tıklar duyuluyor.",
           "kurtarma": "Gidiş çok baskınsa dışa dönüşü küçült.",
           "ipucu": "İki yönü de dinle.",
           "en": {
             "baslik": "Match the pairs",
-            "anlatim": "Play the four-count pattern twice in a row. Compare the volume of the outward and return clicks.",
+            "anlatim": "DT--DT--. Click once by turning your wrist outward for D and back for T. Rest half a beat on each dash. Play a pair on “one and” and another on “three and”. Rest on two and four. Compare the volume of the outward and return clicks.",
             "ipucu": "Listen to both directions.",
             "bak": "Is the return as clear as the outward click?",
             "kurtarma": "If the first click dominates, make the outward turn smaller."
           },
           "hedef": {
-            "desen": "TT--TT--",
+            "desen": "DT--DT--",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -283,64 +314,64 @@
         {
           "tur": "vurmali",
           "baslik": "Çiftle başla",
-          "anlatim": "Bir ve ikide bir çift çal. Üçte dışa çevirerek tek tık ekle. Dörtte sessiz dön.",
+          "anlatim": "D-T-D---. D için bileğini dışa çevirerek, T için geri çevirerek birer tık çıkar. Her çizgide yarım vuruş sus. Sayıların arasına “ve” ekle. Bir ve ikide bir çift çal. Üçte dışa çevirerek tek tık ekle. Dörtte sessiz dön.",
           "bak": "Hangi dönüş sesli?",
           "kontrol": "İkide tık var, dörtte sessizlik var.",
           "kurtarma": "Dörtte ses çıkıyorsa üçten sonra elini yavaşça geri getir.",
           "ipucu": "Çift, tek, sus.",
           "en": {
             "baslik": "Start with a double",
-            "anlatim": "Play a double on one and two. Add a single outward tap on three. Return silently on four.",
+            "anlatim": "D-T-D---. Click once by turning your wrist outward for D and back for T. Rest half a beat on each dash. Say “and” between counts. Play a double on one and two. Add a single outward tap on three. Return silently on four.",
             "ipucu": "Double, single, rest.",
             "bak": "Which return makes a sound?",
             "kurtarma": "If four sounds, bring your hand back slowly after three."
           },
           "hedef": {
-            "desen": "TTT-",
+            "desen": "D-T-D---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Tekle başla",
-          "anlatim": "Birde tek çal, ikide sessiz dön. Üçte dışa ve dörtte geri çevirerek bir çift çal.",
+          "anlatim": "D---D-T-. D için bileğini dışa çevirerek, T için geri çevirerek birer tık çıkar. Her çizgide yarım vuruş sus. Sayıların arasına “ve” ekle. Birde tek çal, ikide sessiz dön. Üçte dışa ve dörtte geri çevirerek bir çift çal.",
           "bak": "Boşluk bu kez nerede?",
           "kontrol": "Birden sonra boşluk, üç ve dörtte art arda iki tık duyuluyor.",
           "kurtarma": "İkide de tık gelirse önce yalnız bir ve ikiyi çalış.",
           "ipucu": "Sessiz dönüş ikide.",
           "en": {
             "baslik": "Start with a single",
-            "anlatim": "Tap once on one and return silently on two. Play a double by turning out on three and back on four.",
+            "anlatim": "D---D-T-. Click once by turning your wrist outward for D and back for T. Rest half a beat on each dash. Say “and” between counts. Tap once on one and return silently on two. Play a double by turning out on three and back on four.",
             "ipucu": "Return quietly on two.",
             "bak": "Where is the gap this time?",
             "kurtarma": "If two sounds as well, practice just one and two first."
           },
           "hedef": {
-            "desen": "T-TT",
+            "desen": "D---D-T-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Soru ve cevap",
-          "anlatim": "İki kez dörde kadar say. İlk turda çiftle başla ve dörtte sus. İkinci turda tekle başla ve ikide sus. Son tıkta dur.",
+          "anlatim": "D-T-D---D---D-T-. D için bileğini dışa çevirerek, T için geri çevirerek birer tık çıkar. Her çizgide yarım vuruş sus. Sayıların arasına “ve” ekle. İki kez dörde kadar say. İlk turda çiftle başla ve dörtte sus. İkinci turda tekle başla ve ikide sus. Son tıkta dur.",
           "bak": "İki turda da sayma hızın aynı mı?",
           "kontrol": "İlk turdaki boşluk sonda, ikinci turdaki boşluk ilk tıktan sonra.",
           "kurtarma": "Geçiş karışırsa önce sesinle tık, tık, tık, sus, tık, sus, tık, tık de.",
           "ipucu": "Boşlukta da zamanı say.",
           "en": {
             "baslik": "Call and response",
-            "anlatim": "Count to four twice. Start the first round with a double and rest on four. Start the second with a single and rest on two. Stop on the last click.",
+            "anlatim": "D-T-D---D---D-T-. Click once by turning your wrist outward for D and back for T. Rest half a beat on each dash. Say “and” between counts. Count to four twice. Start the first round with a double and rest on four. Start the second with a single and rest on two. Stop on the last click.",
             "ipucu": "Count through the gap.",
             "bak": "Do you count at the same speed in both rounds?",
             "kurtarma": "If the transition trips you up, first say click, click, click, rest, click, rest, click, click."
           },
           "hedef": {
-            "desen": "TTT-T-TT",
+            "desen": "D-T-D---D---D-T-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -373,35 +404,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Ortadaki tıkı bul",
-          "anlatim": "Ovali durmadan tekrarla. Gidişte ilk tıkı, hafif inişte ikinciyi, başlangıca dönerken üçüncüyü dinle. Elin yorulursa ara ver.",
+          "anlatim": "DKT---. Bir vuruşu üç eşit parçaya böl. Küçük bir oval çizerek D için dışa giderken, K için hafifçe aşağı inerken, T için geri dönerken birer tık çıkar. İkinci vuruşta üç çizgi boyunca sessiz kal. Elin yorulursa ara ver.",
           "bak": "Dönüşten önce iki ayrı tık duyuyor musun?",
           "kontrol": "Her ovalde üç ayrı tık duyuluyor.",
           "kurtarma": "Yalnız iki ses gelirse yüzük parmağını biraz gevşet. Gidişteki küçük inişi tekrar dene.",
           "ipucu": "Ortadaki sesi iniş getirir.",
           "en": {
             "baslik": "Find the middle click",
-            "anlatim": "Repeat the oval smoothly. Listen for the first click going out, the second on the dip and the third as you return. Rest if your hand gets tired.",
+            "anlatim": "DKT---. Divide one beat into three equal parts. Trace a small oval, clicking once as you move outward for D, dip slightly for K and return for T. Stay silent through all three dashes on the second beat. Rest if your hand gets tired.",
             "ipucu": "The dip brings out the middle click.",
             "bak": "Can you hear two distinct clicks before the return?",
             "kurtarma": "If you hear only two clicks, ease your ring finger slightly. Try the little dip again on the way out."
+          },
+          "hedef": {
+            "desen": "DKT---",
+            "tempo": 60,
+            "bolum": 3
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üçlemeleri bağla",
-          "anlatim": "Bir vuruşu üç eşit parçaya bölelim. Buna üçleme diyoruz. Önce eşit aralıklarla ta ta ta, ta ta ta de. Sonra her üçlü için bir oval çizerek aynı ritmi çal.",
+          "anlatim": "DKTDKT. Bir vuruşu üç eşit parçaya böl. Küçük bir oval çizerek D için dışa giderken, K için hafifçe aşağı inerken, T için geri dönerken birer tık çıkar. Bu üç tık bir üçleme oluşturur. Önce eşit aralıklarla “ta ta ta, ta ta ta” de. Sonra iki ovali ara vermeden bağlayıp aynı ritmi çal.",
           "bak": "Yeni üçlüye geçerken boşluk oluyor mu?",
           "kontrol": "Üçlüler arada duraklamadan birbirini izliyor.",
           "kurtarma": "Arada bekliyorsan dönüşü bir sonraki gidişe bağla. Hızlanmaya çalışma.",
           "ipucu": "Her oval bir üçleme.",
           "en": {
             "baslik": "Link the triplets",
-            "anlatim": "Three evenly spaced clicks in one beat make a triplet. First say ta ta ta, ta ta ta evenly. Then play that rhythm with one oval per group of three.",
+            "anlatim": "DKTDKT. Divide one beat into three equal parts. Trace a small oval, clicking once as you move outward for D, dip slightly for K and return for T. These three clicks form a triplet. First say “ta ta ta, ta ta ta” evenly. Then link two ovals without pausing to play the same rhythm.",
             "ipucu": "One triplet per oval.",
             "bak": "Is there a gap before the next group of three?",
             "kurtarma": "If you pause between groups, connect the return to the next outward motion. Keep the pace easy."
+          },
+          "hedef": {
+            "desen": "DKTDKT",
+            "tempo": 60,
+            "bolum": 3
           }
         }
       ]

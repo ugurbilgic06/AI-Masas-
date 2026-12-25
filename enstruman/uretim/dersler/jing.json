@@ -44,20 +44,25 @@
           "ipucu": "Sapı başa yakın tut."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İlk vuruşu dinle",
           "en": {
             "baslik": "Listen to your first stroke",
-            "anlatim": "There’s no tuning adjustment for this exercise. First check that the gong hangs clear of the stand. Strike the center gently once. Stop if the sound hurts your ears.",
+            "anlatim": "There’s no tuning adjustment for this exercise. Check that the gong hangs clear of the stand. Stop if the sound hurts your ears. In D-----, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Strike on one and listen to the ringing on two and three.",
             "bak": "Does the sound continue after the strike?",
             "kurtarma": "If the sound cuts off, move the mallet head clear of the metal after the strike.",
             "ipucu": "Strike once and listen."
           },
-          "anlatim": "Bu çalışmada akort ayarı yok. Önce gongun standa değmeden asılı durduğuna bak. Ortaya hafifçe bir kez vur. Ses kulağını rahatsız ederse dur.",
+          "anlatim": "Bu çalışmada akort ayarı yok. Gongun standa değmeden asılı durduğuna bak. Ses kulağını rahatsız ederse dur. D----- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Birde vur, iki ve üçte çınlamayı dinle.",
           "bak": "Vuruştan sonra ses sürüyor mu?",
           "kontrol": "Tek vuruşun ardından uzayan bir ses duyuluyor.",
           "kurtarma": "Ses hemen kesilirse tokmağın başını vuruştan sonra metalden ayır.",
-          "ipucu": "Bir kez vur ve dinle."
+          "ipucu": "Bir kez vur ve dinle.",
+          "hedef": {
+            "desen": "D-----",
+            "bolum": 2,
+            "tempo": 60
+          }
         }
       ]
     },
@@ -73,36 +78,46 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Ses nasıl değişiyor?",
           "en": {
             "baslik": "How does the sound change?",
-            "anlatim": "Strike the center gently. Listen first to the moment of contact, then to the spreading sound. Listen for a wavering quality.",
+            "anlatim": "In D-------, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Strike on one and lift the mallet clear of the metal. Listen to the sound spread and waver as you count two, three, four.",
             "bak": "How did the initial sound change?",
             "kurtarma": "If the change is hard to hear, wait for the sound to fade, strike again and listen only to the ending.",
             "ipucu": "Compare the start and the end."
           },
-          "anlatim": "Ortaya hafifçe vur. Önce tokmağın değdiği anı, sonra yayılan sesi dinle. Sesin dalgalanışına kulak ver.",
+          "anlatim": "D------- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Birde vur ve tokmağı metalden ayır. İki, üç, dört diye sayarken sesin nasıl yayılıp dalgalandığını dinle.",
           "bak": "İlk anda duyduğun ses nasıl değişti?",
           "kontrol": "Vuruşun ardından çınlama giderek hafifliyor.",
           "kurtarma": "Farkı seçemezsen ses sönünce tekrar vur ve bu kez yalnız sonunu dinle.",
-          "ipucu": "Başlangıcı ve sonu karşılaştır."
+          "ipucu": "Başlangıcı ve sonu karşılaştır.",
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sesin bittiği an",
           "en": {
             "baslik": "When the sound ends",
-            "anlatim": "Strike the center again. Say “gone” when you can no longer hear the ringing.",
+            "anlatim": "In --D---------, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Wait on one and strike on two. Count through six. Keep listening after the count ends. Say “gone” when you can no longer hear the ringing.",
             "bak": "Can you still hear the gong just before you speak?",
             "kurtarma": "If the room is noisy, wait until it quiets down and try again.",
             "ipucu": "Wait for the last vibration."
           },
-          "anlatim": "Bir kez daha ortaya vur. Çınlamayı artık duymadığın anda “bitti” de.",
+          "anlatim": "--D--------- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Birde bekle, ikide vur. Altıya kadar say. Sayım bitse de dinlemeyi sürdür. Çınlamayı artık duymadığın anda “bitti” de.",
           "bak": "Konuşmadan hemen önce hâlâ gongu duyuyor musun?",
           "kontrol": "“Bitti” sözü çınlama söndükten sonra geliyor.",
           "kurtarma": "Oda gürültülüyse sessizleşmesini bekleyip yeniden dene.",
-          "ipucu": "Son titreşimi bekle."
+          "ipucu": "Son titreşimi bekle.",
+          "hedef": {
+            "desen": "--D---------",
+            "bolum": 2,
+            "tempo": 60
+          }
         },
         {
           "tur": "serbest",
@@ -134,39 +149,44 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Dört eşit sayı",
+          "tur": "vurmali",
+          "baslik": "Dörtte vur",
           "en": {
-            "baslik": "Four even beats",
-            "anlatim": "Set the mallet down. Count “one, two, three, four” at one number per second. Start again without a pause.",
-            "bak": "Do you pause between four and one?",
+            "baslik": "Strike on four",
+            "anlatim": "In ------D-, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Set the mallet down. Count “one, two, three, four” at one number per second. Start again without a pause. Now pick up the mallet and strike only on four.",
+            "bak": "Did you count the first three beats without striking?",
             "kurtarma": "If one comes late, practice saying “three, four, one, two.”",
             "ipucu": "Keep the same pace after four."
           },
-          "anlatim": "Tokmağı bırak. Saniyede bir sayı söyleyerek “bir, iki, üç, dört” diye say. Ara vermeden başa dön.",
-          "bak": "Dörtten bire geçerken bekliyor musun?",
-          "kontrol": "Sayılar eşit aralıklarla duyuluyor.",
+          "anlatim": "------D- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Tokmağı bırak. Saniyede bir sayı söyleyerek “bir, iki, üç, dört” diye say. Ara vermeden başa dön. Şimdi tokmağı al ve yalnız dörtte vur.",
+          "bak": "İlk üç sayıyı vurmadan geçtin mi?",
+          "kontrol": "Eşit aralıklı sayımda gong yalnız dörtte duyuluyor.",
           "kurtarma": "“Bir” demekte gecikirsen “üç, dört, bir, iki” diye çalış.",
-          "ipucu": "Dörtten sonra da hızın aynı kalsın."
+          "ipucu": "Dörtten sonra da hızın aynı kalsın.",
+          "hedef": {
+            "desen": "------D-",
+            "bolum": 2,
+            "tempo": 60
+          }
         },
         {
           "tur": "vurmali",
           "baslik": "Birde vur",
           "en": {
             "baslik": "Strike on one",
-            "anlatim": "On screen, D means a gentle center stroke. A dash means no new stroke. Strike on one and let the sound ring as you count two, three, four.",
+            "anlatim": "In D-------, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Now strike on one. Let the sound ring as you count two, three, four.",
             "bak": "Does the mallet touch only on one?",
             "kurtarma": "If you strike on every beat, say “strike, two, three, four” first.",
             "ipucu": "The gong can ring through a dash."
           },
-          "anlatim": "Ekranda D görünce ortaya hafifçe vur. Kısa çizgide yeni vuruş yapma. Birde vur, iki, üç, dört diye sayarken ses sürsün.",
+          "anlatim": "D------- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Şimdi birde vur. İki, üç, dört diye sayarken ses sürsün.",
           "bak": "Tokmak yalnız birde mi değiyor?",
           "kontrol": "Birde gong duyuluyor, kalan sayılarda yeni vuruş yok.",
           "kurtarma": "Her sayıda vuruyorsan önce “vur, iki, üç, dört” de.",
           "ipucu": "Çizgide çınlama sürebilir.",
           "hedef": {
-            "desen": "D---",
-            "bolum": 1,
+            "desen": "D-------",
+            "bolum": 2,
             "tempo": 60
           }
         },
@@ -175,19 +195,19 @@
           "baslik": "Başa dön",
           "en": {
             "baslik": "Start again",
-            "anlatim": "Count to four twice. Strike on one in each round. Even if the gong is still ringing, play the next one on time.",
+            "anlatim": "In D-------D-------, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Count to four twice. Strike on one in each round. Even if the gong is still ringing, play the next one on time.",
             "bak": "Does the next stroke land at the start of the second round?",
             "kurtarma": "If you come in early, say four aloud, then strike on one.",
             "ipucu": "This time follow the count."
           },
-          "anlatim": "Dörde kadar iki kez say. Her turda “bir” derken vur. Önceki ses sürse de yeni tura zamanında gir.",
+          "anlatim": "D-------D------- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Dörde kadar iki kez say. Her turda “bir” derken vur. Önceki ses sürse de yeni tura zamanında gir.",
           "bak": "Yeni vuruş ikinci turun başına geliyor mu?",
           "kontrol": "Her “bir” ile birlikte yeni bir gong sesi duyuluyor.",
           "kurtarma": "Erken vurursan dördü sesli söyle, ardından birde vur.",
           "ipucu": "Bu kez sayıyı takip et.",
           "hedef": {
-            "desen": "D---D---",
-            "bolum": 1,
+            "desen": "D-------D-------",
+            "bolum": 2,
             "tempo": 60
           }
         }
@@ -205,39 +225,44 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Vuruşları söyle",
+          "tur": "vurmali",
+          "baslik": "Üçü bul",
           "en": {
-            "baslik": "Speak the strokes",
-            "anlatim": "Without playing, say “strike, two, strike, four.” Repeat a few times at the same pace.",
-            "bak": "Which beat gets the second “strike”?",
-            "kurtarma": "If you get mixed up, count with extra emphasis on one and three first.",
-            "ipucu": "Say “strike” in place of one and three."
+            "baslik": "Find beat three",
+            "anlatim": "In ----D---, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. First say “one, two, strike, four.” Then count at the same pace and strike only on three.",
+            "bak": "Does the mallet make contact when you say “strike”?",
+            "kurtarma": "If you strike early, count “one, two” aloud first.",
+            "ipucu": "Say “strike” instead of three."
           },
-          "anlatim": "Gonga vurmadan “vur, iki, vur, dört” de. Bunu aynı hızda birkaç kez tekrarla.",
-          "bak": "İkinci “vur” hangi sayıya denk geliyor?",
-          "kontrol": "Üç yerine “vur” sözü duyuluyor.",
-          "kurtarma": "Karıştırırsan önce bir ve üçü daha belirgin söyleyerek say.",
-          "ipucu": "Bir ve üç yerine “vur” de."
+          "anlatim": "----D--- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Önce “bir, iki, vur, dört” de. Sonra aynı hızda sayarken yalnız üçte vur.",
+          "bak": "Tokmak “vur” dediğin anda mı değiyor?",
+          "kontrol": "Gong yalnız üçte duyuluyor.",
+          "kurtarma": "Erken vurursan önce “bir, iki”yi sesli say.",
+          "ipucu": "Üç yerine “vur” de.",
+          "hedef": {
+            "desen": "----D---",
+            "bolum": 2,
+            "tempo": 60
+          }
         },
         {
           "tur": "vurmali",
           "baslik": "Sözle birlikte çal",
           "en": {
             "baslik": "Play along with the words",
-            "anlatim": "Say “strike, two, strike, four.” Gently hit the center on each “strike.” Stop after saying four.",
+            "anlatim": "In D---D---, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Say “strike, two, strike, four.” Play on each “strike.” Stop after saying four.",
             "bak": "Is the mallet clear of the gong on two and four?",
             "kurtarma": "If the strokes bunch up, speak more slowly and include “two.”",
             "ipucu": "Count two aloud."
           },
-          "anlatim": "“Vur, iki, vur, dört” de. Her “vur” dediğinde gongun ortasına hafifçe vur. Dördü söyleyince dur.",
+          "anlatim": "D---D--- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. “Vur, iki, vur, dört” de. Her “vur” dediğinde çal. Dördü söyleyince dur.",
           "bak": "İkide ve dörtte tokmak gongdan ayrı mı?",
           "kontrol": "İki vuruş arasında “iki” sözü duyuluyor.",
           "kurtarma": "Vuruşlar peş peşe gelirse “iki”yi atlamadan daha yavaş söyle.",
           "ipucu": "İkiyi sesli say.",
           "hedef": {
-            "desen": "D-D-",
-            "bolum": 1,
+            "desen": "D---D---",
+            "bolum": 2,
             "tempo": 60
           }
         },
@@ -246,19 +271,19 @@
           "baslik": "Eşit aralıklarla çal",
           "en": {
             "baslik": "Play at even intervals",
-            "anlatim": "Play on one and three for two rounds. Count four between the first round’s three and the next round’s one.",
+            "anlatim": "In D---D---D---D---, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Play on one and three for two rounds. Count four between the first round’s three and the next round’s one.",
             "bak": "Does the spacing change between rounds?",
             "kurtarma": "If you pause at the turn, rehearse “strike, four, strike, two.”",
             "ipucu": "There’s always one count in between."
           },
-          "anlatim": "İki tur boyunca birde ve üçte vur. İlk turun üçünden sonraki turun birine geçerken dördü say.",
+          "anlatim": "D---D---D---D--- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. İki tur boyunca birde ve üçte vur. İlk turun üçünden sonraki turun birine geçerken dördü say.",
           "bak": "Tur değişince vuruş aralığı değişiyor mu?",
           "kontrol": "Gongun yeni vuruşları eşit aralıklı duyuluyor.",
           "kurtarma": "Tur sonunda duraklıyorsan “vur, dört, vur, iki” diye prova yap.",
           "ipucu": "Arada hep bir sayı var.",
           "hedef": {
-            "desen": "D-D-D-D-",
-            "bolum": 1,
+            "desen": "D---D---D---D---",
+            "bolum": 2,
             "tempo": 60
           }
         }
@@ -276,39 +301,44 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üçe kadar say",
           "en": {
             "baslik": "Count to three",
-            "anlatim": "Set the mallet down. Say “one, two, three, one, two, three.” Give each “one” a little emphasis.",
+            "anlatim": "In D-----, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Set the mallet down. Say “one, two, three, one, two, three.” Stress each “one.” Pick up the mallet, strike on one and count two and three.",
             "bak": "Is there a gap after three?",
             "kurtarma": "If you slip into four, replace “one, two, three” with “strike, two, three.”",
             "ipucu": "One follows three."
           },
-          "anlatim": "Tokmağı bırak. “Bir, iki, üç, bir, iki, üç” de. “Bir” derken sesini biraz yükselt.",
+          "anlatim": "D----- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Tokmağı bırak. “Bir, iki, üç, bir, iki, üç” de. Her “bir”i vurgula. Tokmağı al ve birde vurup iki ve üçü say.",
           "bak": "Üçten sonra boşluk kalıyor mu?",
           "kontrol": "Üçün hemen ardından aynı tempoda bir duyuluyor.",
           "kurtarma": "Dörde kayarsan “bir, iki, üç” yerine “vur, iki, üç” de.",
-          "ipucu": "Üçten sonra bir."
+          "ipucu": "Üçten sonra bir.",
+          "hedef": {
+            "desen": "D-----",
+            "bolum": 2,
+            "tempo": 60
+          }
         },
         {
           "tur": "vurmali",
           "baslik": "Üçlünün başını çal",
           "en": {
             "baslik": "Play the start of each group",
-            "anlatim": "Count to three twice. Strike the center on each “one.” Just count on two and three.",
+            "anlatim": "In D-----D-----, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Count to three twice. Strike the center on each “one.” Just count on two and three.",
             "bak": "Which numbers do you hear between strokes?",
             "kurtarma": "If the second stroke is late, stop playing and say “three, one” in time.",
             "ipucu": "Strike, two, three."
           },
-          "anlatim": "İki kez üçe kadar say. Her “bir” derken ortaya vur. İki ve üçte yalnızca say.",
+          "anlatim": "D-----D----- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. İki kez üçe kadar say. Her “bir” derken ortaya vur. İki ve üçte yalnızca say.",
           "bak": "Vuruşlar arasında hangi sayıları duyuyorsun?",
           "kontrol": "Yeni vuruştan önce “iki, üç” duyuluyor.",
           "kurtarma": "İkinci vuruş geç kalırsa gongu bırakıp “üç, bir” geçişini söyle.",
           "ipucu": "Vur, iki, üç.",
           "hedef": {
-            "desen": "D--D--",
-            "bolum": 1,
+            "desen": "D-----D-----",
+            "bolum": 2,
             "tempo": 60
           }
         },
@@ -317,19 +347,19 @@
           "baslik": "Bir tur bekle",
           "en": {
             "baslik": "Wait one round",
-            "anlatim": "Count the first three beats without playing. Strike at the start of the next two groups of three. Keep counting throughout.",
+            "anlatim": "In ------D-----D-----, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Count the first three beats without playing. Strike at the start of the next two groups of three. Keep counting throughout.",
             "bak": "Which round has the first gong sound?",
             "kurtarma": "If you come in early, keep the mallet away from the gong for the first round.",
             "ipucu": "Listen to three counts first."
           },
-          "anlatim": "İlk üç sayıyı çalmadan geçir. Sonraki iki üçlünün başında vur. Saymayı baştan sona sürdür.",
+          "anlatim": "------D-----D----- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. İlk üç sayıyı çalmadan geçir. Sonraki iki üçlünün başında vur. Saymayı baştan sona sürdür.",
           "bak": "İlk gong sesi hangi turda geliyor?",
           "kontrol": "İlk turda yalnız sayılar, ikinci turun başında gong duyuluyor.",
           "kurtarma": "Erken girersen ilk turda tokmağı gongdan uzakta tut.",
           "ipucu": "Önce üç sayı dinle.",
           "hedef": {
-            "desen": "---D--D--",
-            "bolum": 1,
+            "desen": "------D-----D-----",
+            "bolum": 2,
             "tempo": 60
           }
         }
@@ -351,19 +381,19 @@
           "baslik": "Soruyu sor, cevabı çal",
           "en": {
             "baslik": "Play the call and response",
-            "anlatim": "Return to counting in fours. Play only on one in the first round. That’s your call. Answer on one and three in the second round.",
+            "anlatim": "In D-------D---D---, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Return to counting in fours. Play only on one in the first round. That’s your call. Answer on one and three in the second round.",
             "bak": "Which round also has a stroke on three?",
             "kurtarma": "If you also strike on three in the first round, say “strike, two, three, four” first.",
             "ipucu": "One for the call, one and three for the answer."
           },
-          "anlatim": "Dörtlü sayıma dön. İlk turda yalnız birde vur. Bu senin sorun. İkinci turda bir ve üçte vurarak cevap ver.",
+          "anlatim": "D-------D---D--- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Dörtlü sayıma dön. İlk turda yalnız birde vur. Bu senin sorun. İkinci turda bir ve üçte vurarak cevap ver.",
           "bak": "Hangi turda üçte de vuruyorsun?",
           "kontrol": "Tek vuruşlu soruyu iki vuruşlu cevap izliyor.",
           "kurtarma": "İlk turda üçte de vurursan önce “vur, iki, üç, dört” diye söyle.",
           "ipucu": "Soruda bir, cevapta bir ve üç.",
           "hedef": {
-            "desen": "D---D-D-",
-            "bolum": 1,
+            "desen": "D-------D---D---",
+            "bolum": 2,
             "tempo": 60
           }
         },
@@ -372,19 +402,19 @@
           "baslik": "Cevaptan bitişe",
           "en": {
             "baslik": "From the answer to the ending",
-            "anlatim": "Now play the answer. Strike on one and three. Finish with a single stroke on one of the next round. Count through four and listen to the ringing.",
+            "anlatim": "In D---D---D-------, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Now play the answer. Strike on one and three. Finish with a single stroke on one of the next round. Count through four and listen to the ringing.",
             "bak": "Do you skip the stroke on three in the last round?",
             "kurtarma": "If you add a stroke, lower the mallet after one in the final round.",
             "ipucu": "Only one in the last round."
           },
-          "anlatim": "Şimdi cevabı çal. Bir ve üçte vur. Sonraki turun birinde tek vuruşla bitir. Dörde kadar say ve çınlamayı dinle.",
+          "anlatim": "D---D---D------- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Şimdi cevabı çal. Bir ve üçte vur. Sonraki turun birinde tek vuruşla bitir. Dörde kadar say ve çınlamayı dinle.",
           "bak": "Son turda üçü çalmadan geçiyor musun?",
           "kontrol": "Son vuruştan sonra yalnız sayım ve çınlama duyuluyor.",
           "kurtarma": "Fazladan vurursan son turun birinden sonra tokmağı indir.",
           "ipucu": "Son turda yalnız bir.",
           "hedef": {
-            "desen": "D-D-D---",
-            "bolum": 1,
+            "desen": "D---D---D-------",
+            "bolum": 2,
             "tempo": 60
           }
         },
@@ -393,19 +423,19 @@
           "baslik": "Üç turu birleştir",
           "en": {
             "baslik": "Put all three rounds together",
-            "anlatim": "Play three rounds of four beats. Strike on one in the first round, on one and three in the middle round and only on one in the last. After counting four, listen until the sound fades.",
+            "anlatim": "In D-------D---D---D-------, each pair of symbols lasts one beat. On D, tap the center of the gong gently with the mallet. A dash means no new stroke. Play three rounds of four beats. Strike on one in the first round, on one and three in the middle round and only on one in the last. After counting four, listen until the sound fades.",
             "bak": "Is the extra stroke only in the middle round?",
             "kurtarma": "If you lose your place, say “call, answer, ending” first. Then give each part four beats.",
             "ipucu": "Play beat three only in the middle round."
           },
-          "anlatim": "Dört sayılık üç tur çal. İlk turda birde, ortadaki turda bir ve üçte, son turda yalnız birde vur. Dördü saydıktan sonra ses sönene kadar dinle.",
+          "anlatim": "D-------D---D---D------- deseninde her iki işaret bir sayıdır. D’de tokmakla gongun ortasına hafifçe vur, çizgide yeniden vurma. Dört sayılık üç tur çal. İlk turda birde, ortadaki turda bir ve üçte, son turda yalnız birde vur. Dördü saydıktan sonra ses sönene kadar dinle.",
           "bak": "Ek vuruş yalnız orta turda mı?",
           "kontrol": "Ortadaki turda iki vuruş duyuluyor. Parça tek bir uzun çınlamayla bitiyor.",
           "kurtarma": "Sırayı kaybedersen önce “soru, cevap, bitiş” de. Sonra her birine dört sayı ayır.",
           "ipucu": "Üçte yalnız orta turda vur.",
           "hedef": {
-            "desen": "D---D-D-D---",
-            "bolum": 1,
+            "desen": "D-------D---D---D-------",
+            "bolum": 2,
             "tempo": 60
           }
         }

@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "Nefesten sese",
       "en": "From breath to tone",
-      "alt": "Delikler açıkken üfleme açısını bul.",
-      "alt_en": "Find the blowing angle with the holes open.",
+      "alt": "Delikler açıkken üfleme açısını bul. Kısa ve uzun seslerin perdesini karşılaştır.",
+      "alt_en": "Find the blowing angle with the holes open. Compare the pitch of short and long tones.",
       "dk": 5,
       "adimlar": [
         {
@@ -121,20 +121,38 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Sesi yeniden bul",
-          "anlatim": "Ses geldiği anda flütün açısını fark et. Birkaç normal nefes boyunca dinlen. Aynı açıyla yeniden kısa bir ses çıkar.",
-          "bak": "Çenendeki temas noktası aynı mı?",
-          "kontrol": "Aradan sonra benzer bir flüt sesi duyuluyor.",
+          "anlatim": "Delikler açıkken bir vuruş çal. Sesi ve flütün açısını aklında tut. Birkaç normal nefes boyunca dinlen. Aynı açıyla bir vuruş daha çal. İkinci sesin ilkinden daha ince mi, daha kalın mı, yoksa aynı mı olduğunu dinle.",
+          "bak": "İkinci sesi aynı perdeden başlatabildin mi?",
+          "kontrol": "İki kısa ses aynı perdeden başlıyor.",
           "kurtarma": "Ses kaybolduysa dudaklarını gevşet ve çentiği yeniden ortala.",
           "ipucu": "İlk sesin biraz havalı olabilir.",
           "en": {
             "baslik": "Find the tone again",
-            "anlatim": "Notice the angle when the tone appears. Rest for a few normal breaths. Make another short sound at the same angle.",
+            "anlatim": "With all holes open, play for one beat. Remember the sound and the angle of the flute. Rest for a few normal breaths. Play another beat at the same angle. Listen for whether the second tone is higher, lower or the same.",
             "ipucu": "Your first tone can sound airy.",
-            "bak": "Is the contact point on your chin the same?",
+            "bak": "Did the second tone start at the same pitch?",
             "kurtarma": "If the tone disappears, relax your lips and centre the notch again."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Kısa sesten uzun sese",
+          "kurtarma": "Ses kayarsa dinlen, çene temasını koruyarak daha hafif üfle.",
+          "ipucu": "Bir çal, bir sus, iki tut.",
+          "en": {
+            "baslik": "From short to long",
+            "kurtarma": "If the pitch drifts, rest and blow more gently while keeping contact with your chin.",
+            "ipucu": "Play one, rest one, hold two.",
+            "anlatim": "With all holes open, play for one beat, rest for one beat, then hold the same tone for two beats and relax. Compare the end of the long tone with the short tone.",
+            "bak": "Does the long tone rise towards the end?"
+          },
+          "tur": "akort",
+          "hedef": {},
+          "anlatim": "Tüm delikler açıkken bir vuruş çal, bir vuruş sus. Aynı sesi iki vuruş sürdür ve dinlen. Uzun sesin sonunu kısa sesle karşılaştır.",
+          "bak": "Uzun ses sona doğru inceliyor mu?",
+          "kontrol": "Uzun ses kısa sesle aynı perdede bitiyor."
         }
       ]
     },
@@ -145,57 +163,60 @@
       "sira": 3,
       "baslik": "Ha ve Chi",
       "en": "Ha and Chi",
-      "alt": "Sol işaret parmağınla iki ses arasında geçiş yap.",
-      "alt_en": "Move between two tones with your left index finger.",
+      "alt": "Ha ve Chi arasında geçiş yap. Dönüşte ilk sesi yeniden bul.",
+      "alt_en": "Move between Ha and Chi. Match your starting pitch on the way back.",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Arka deliği kapat",
-          "anlatim": "Tozan geleneğindeki ses adlarını kullanacağız. Öndeki dört delik açıkken yalnız sol başparmağınla arka deliği kapat. Yumuşakça üfle. Bu sesin adı Ha.",
-          "bak": "Öndeki deliklerin hepsi açık mı?",
-          "kontrol": "Öndeki dört delik görünürken kısa bir ses duyuluyor.",
+          "anlatim": "Tozan geleneğindeki ses adlarını kullanacağız. Öndeki dört delik açıkken yalnız sol başparmağınla arka deliği kapat. Yumuşakça bir vuruş Ha çal. Dinlen, sonra Ha’yı iki vuruş çal. İki başlangıcın perdesini karşılaştır.",
+          "bak": "İki Ha aynı perdeden mi başlıyor?",
+          "kontrol": "Kısa ve uzun Ha aynı perdeden başlıyor.",
           "kurtarma": "Ses çıkmazsa tüm delikleri açıp sesi bul. Dinlen ve arka deliği tekrar kapat.",
           "ipucu": "Ha için yalnız arka delik kapalı.",
           "en": {
             "baslik": "Close the back hole",
-            "anlatim": "We’ll use the Tozan note names. Leave all four front holes open and close only the back hole with your left thumb. Blow gently. This tone is called Ha.",
+            "anlatim": "We will use the Tozan note names. Leave all four front holes open and close only the back hole with your left thumb. Gently play Ha for one beat. Rest, then play Ha for two beats. Compare the starting pitches.",
             "ipucu": "For Ha, only the back hole is closed.",
-            "bak": "Are all the front holes open?",
+            "bak": "Do both Ha tones start at the same pitch?",
             "kurtarma": "If there’s no tone, open every hole and find the sound. Rest and close the back hole again."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Chi’ye in",
-          "anlatim": "Ha ile başla. Üflemeyi sürdürürken sol işaret parmağınla öndeki en üst deliği kapat. Arka delik kapalı kalsın. Kalınlaşan sesi dinle. Bu, Chi.",
-          "bak": "Sol yüzük parmağın delikten uzakta mı?",
-          "kontrol": "Ha’dan sonra daha kalın bir ses duyuluyor.",
+          "anlatim": "Arka deliği kapalı tut. Bir vuruş Ha çal. Üflemeyi sürdürürken sol işaret parmağınla öndeki en üst deliği kapat. İki vuruş süren bu daha kalın ses Chi. Dinlen, Ha, Chi geçişini tekrarla ve iki Chi’nin perdesini karşılaştır.",
+          "bak": "İkinci inişte aynı Chi’yi buldun mu?",
+          "kontrol": "Her iki iniş de aynı kalın seste bitiyor.",
           "kurtarma": "Ses çatallandıysa sol işaret parmağının etli kısmını deliğe ortala.",
           "ipucu": "Chi için önde yalnız en üstü kapat.",
           "en": {
             "baslik": "Step down to Chi",
-            "anlatim": "Start on Ha. As you keep blowing, cover the top front hole with your left index finger. Keep the back hole closed. Listen for the lower tone. That’s Chi.",
+            "anlatim": "Keep the back hole closed. Play Ha for one beat. Keep blowing as you cover the top front hole with your left index finger. Hold this lower tone, Chi, for two beats. Rest, repeat Ha, Chi and compare the two Chi pitches.",
             "ipucu": "For Chi, cover only the top hole on the front.",
-            "bak": "Is your left ring finger clear of its hole?",
+            "bak": "Did you reach the same Chi on the second descent?",
             "kurtarma": "If the tone splits, centre the pad of your left index finger over the hole."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Ha’ya dön",
-          "anlatim": "Dinlen. Chi çalarken sol işaret parmağını kaldır. Ha’ya dönerken dudaklarını sabit tut. Ses adlarını içinden söyle.",
-          "bak": "Yalnız sol işaret parmağın mı kalkıyor?",
-          "kontrol": "Ses kesilmeden inceliyor.",
+          "anlatim": "Arka delik kapalıyken Ha, Chi, Ha çal. İlk iki sese birer vuruş ver. Chi’den dönerken yalnız sol işaret parmağını kaldır ve Ha’yı iki vuruş tut. İlk ve son Ha’yı karşılaştır.",
+          "bak": "Dönüşte Ha ilk perdede mi?",
+          "kontrol": "Başta ve sonda aynı Ha duyuluyor.",
           "kurtarma": "Flüt oynuyorsa sağ orta parmağınla sağ başparmağının desteğini kontrol et.",
           "ipucu": "Dudaklar sabit, parmak hareketli.",
           "en": {
             "baslik": "Return to Ha",
-            "anlatim": "Rest. While playing Chi, lift your left index finger. Keep your lips still as you return to Ha. Think the note names silently.",
+            "anlatim": "With the back hole closed, play Ha, Chi, Ha. Give the first two tones a beat each. Lift just your left index finger as you return from Chi and hold Ha for two beats. Compare the first and last Ha.",
             "ipucu": "Steady lips, moving finger.",
-            "bak": "Does only your left index finger lift?",
+            "bak": "Does Ha return to its starting pitch?",
             "kurtarma": "If the flute shifts, check the support from your right middle finger and right thumb."
-          }
+          },
+          "hedef": {}
         }
       ]
     },
@@ -206,8 +227,8 @@
       "sira": 4,
       "baslik": "Re ve Tsu",
       "en": "Re and Tsu",
-      "alt": "Öndeki delikleri yukarıdan aşağıya kapat.",
-      "alt_en": "Close the front holes from the top down.",
+      "alt": "Chi, Re ve Tsu ile kısa inişler çal. Geri dönerken ilk perdeyi dinle.",
+      "alt_en": "Play short descents using Chi, Re and Tsu. Listen for the starting pitch on your return.",
       "dk": 5,
       "adimlar": [
         {
@@ -227,36 +248,55 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Chi’den Re’ye",
-          "anlatim": "Chi çal. Nefesini değiştirmeden sol yüzük parmağını yerine indir. Yeni sesi bir sayım tut. Buradaki Re, Japonca parmak düzeninin adı. Bu boyda yaklaşık Sol duyulur.",
-          "bak": "Sol işaret parmağın yerinde mi?",
-          "kontrol": "Chi’den Re’ye geçerken ses kalınlaşıyor.",
+          "anlatim": "Chi, Re, Chi çal. Nefesi değiştirmeden sol yüzük parmağını indirip kaldır. Re’yi iki, iki yanındaki Chi seslerini birer vuruş tut. İki Chi’yi karşılaştır. Re burada Japonca parmak düzeninin adı. Bu boyda yaklaşık Sol duyulur.",
+          "bak": "Parmağını kaldırınca ilk Chi’ye döndün mü?",
+          "kontrol": "Uzun Re’nin iki yanında aynı perdeden Chi duyuluyor.",
           "kurtarma": "Ses kesiliyorsa önce Re konumunu kur, sonra tek başına Re üfle.",
           "ipucu": "Re’ye inerken sol yüzük parmağını indir.",
           "en": {
             "baslik": "From Chi to Re",
-            "anlatim": "Play Chi. Lower your left ring finger into place with steady breath. Hold the new tone for one count. Re is a Japanese fingering name here. On this size it sounds roughly like G.",
+            "anlatim": "Play Chi, Re, Chi. Lower and lift your left ring finger with steady breath. Hold Re for two beats and each Chi for one. Compare the two Chi tones. Re is the Japanese fingering name here. It sounds roughly like G on this size of flute.",
             "ipucu": "Lower your left ring finger for Re.",
-            "bak": "Does your left index finger stay in place?",
+            "bak": "Did lifting your finger bring you back to the first Chi?",
             "kurtarma": "If the sound stops, set up the Re fingering first and blow Re on its own."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "En alt deliği açık bırak",
-          "anlatim": "Dinlen ve Re çal. Sağ işaret parmağınla alttan ikinci deliği kapat. Yalnız en alt delik açık kaldığında Tsu sesini dinle.",
-          "bak": "Sağ yüzük parmağın en alt deliği açık bırakıyor mu?",
-          "kontrol": "Re’den daha kalın bir ses duyuluyor.",
+          "anlatim": "Dinlen. Re, Tsu, Re çal. Her sese bir vuruş ver. Tsu için sağ işaret parmağınla alttan ikinci deliği kapat. Yalnız en alt delik açık kalsın. Parmağını kaldırınca duyduğun Re’yi ilk Re ile karşılaştır.",
+          "bak": "Tsu’dan sonra aynı Re’yi duydun mu?",
+          "kontrol": "Ses Tsu’ya inip ilk Re’ye dönüyor.",
           "kurtarma": "Ses belirsizse sağ işaret parmağını kaldırıp Re’ye dön. Deliği yeniden tam ört.",
           "ipucu": "Tsu’da tek açık delik en altta.",
           "en": {
             "baslik": "Leave the bottom hole open",
-            "anlatim": "Rest and play Re. Cover the second hole from the bottom with your right index finger. Listen for Tsu with only the bottom hole open.",
+            "anlatim": "Rest. Play Re, Tsu, Re for one beat each. For Tsu, close the second hole from the bottom with your right index finger. Leave only the lowest hole open. Lift your finger and compare the returning Re with the first Re.",
             "ipucu": "Only the bottom hole is open for Tsu.",
-            "bak": "Does your right ring finger leave the bottom hole open?",
+            "bak": "Did you hear the same Re after Tsu?",
             "kurtarma": "If the tone is unclear, lift your right index finger to return to Re. Cover the hole fully again."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Üç sesle iniş",
+          "kurtarma": "Tsu değişiyorsa sağ işaret parmağını deliğe ortala.",
+          "ipucu": "Önce sol yüzük, sonra sağ işaret parmağı.",
+          "en": {
+            "baslik": "A three-tone descent",
+            "kurtarma": "If Tsu changes, centre your right index finger over its hole.",
+            "ipucu": "Left ring finger first, then right index finger.",
+            "anlatim": "Play Chi, Re, Tsu. Give Chi and Re one beat each and Tsu two beats. Rest and repeat the descent. Compare the pitches of the two endings.",
+            "bak": "Did both descents end on the same Tsu?"
+          },
+          "tur": "akort",
+          "hedef": {},
+          "anlatim": "Chi, Re, Tsu çal. Chi ve Re birer vuruş, Tsu iki vuruş sürsün. Dinlenip aynı inişi tekrarla. İki bitişin perdesini karşılaştır.",
+          "bak": "İki iniş aynı Tsu’da mı bitti?",
+          "kontrol": "İki cümle de aynı uzun Tsu ile bitiyor."
         }
       ]
     },
@@ -267,8 +307,8 @@
       "sira": 5,
       "baslik": "En kalın temel ses Ro",
       "en": "Ro, the lowest basic tone",
-      "alt": "Beş deliği kapat ve Ro’yu rahatça sürdür.",
-      "alt_en": "Close all five holes and sustain Ro comfortably.",
+      "alt": "Tsu’dan Ro’ya in. Ro’nun perdesini uzun seste ve dönüşte koru.",
+      "alt_en": "Descend from Tsu to Ro. Keep Ro in tune as you sustain it and return to it.",
       "dk": 4,
       "adimlar": [
         {
@@ -288,36 +328,55 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Ro’yu dinle",
-          "anlatim": "Tsu çal. Sağ yüzük parmağını indirirken nefesin yumuşak kalsın. Duyduğun kalın ses Ro. Standart 1,8 boyda bu ses yaklaşık Re, yani D4’tür.",
-          "bak": "En alt deliğin kenarı görünüyor mu?",
-          "kontrol": "Tsu’dan Ro’ya inerken daha kalın bir ses duyuluyor.",
+          "anlatim": "Birer vuruşla Tsu, Ro çal. Sağ yüzük parmağını en alt deliğe indirirken yumuşak üfle. Kalın ses Ro, standart 1,8 boyda yaklaşık Re (D4) duyulur. Dinlen, Tsu, Ro çal ve iki Ro’nun perdesini karşılaştır.",
+          "bak": "İki iniş aynı kalın seste mi bitiyor?",
+          "kontrol": "Her iki Ro da Tsu’dan kalın ve birbiriyle aynı perdede.",
           "kurtarma": "Ses incelirse dur. Beş deliği kontrol et ve daha hafif üfle.",
           "ipucu": "Sağ yüzük parmağı iner, ses kalınlaşır.",
           "en": {
             "baslik": "Listen for Ro",
-            "anlatim": "Play Tsu. Keep your breath gentle as you lower your right ring finger. The low sound is Ro. On a standard 1.8 flute it’s approximately D4.",
+            "anlatim": "Play Tsu, Ro for one beat each. Blow gently as you lower your right ring finger onto the lowest hole. The lower tone, Ro, sounds approximately D4 on a standard 1.8 flute. Rest, play Tsu, Ro and compare the two Ro pitches.",
             "ipucu": "Right ring finger down, pitch down.",
-            "bak": "Can you see the rim of the bottom hole?",
+            "bak": "Do both descents end on the same low tone?",
             "kurtarma": "If the pitch jumps up, stop. Check all five holes and blow more gently."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "İki sayım Ro",
-          "anlatim": "Beş delik kapalıyken doğrudan Ro ile başla. İçinden bir, iki diye sayarken sesi sürdür. Nefesin tükenmeden bırak ve dinlen.",
-          "bak": "Flütün açısı değişiyor mu?",
-          "kontrol": "Ro iki sayım boyunca kesilmeden duyuluyor.",
+          "anlatim": "Beş delik kapalıyken doğrudan Ro ile başla. İçinden bir, iki diye sayarken sesi sürdür. İkinci vuruşun perdesini ilkiyle karşılaştır. Nefesin tükenmeden bırak ve dinlen.",
+          "bak": "İkinci vuruşta Ro inceliyor mu?",
+          "kontrol": "Ro iki vuruş boyunca aynı perdede kalıyor.",
           "kurtarma": "Zorlanırsan tek sayım çal ve birkaç normal nefes boyunca dinlen.",
           "ipucu": "Nefesini sonuna kadar harcama.",
           "en": {
             "baslik": "Two counts of Ro",
-            "anlatim": "Start directly on Ro with all five holes closed. Sustain the tone while counting one, two silently. Stop before you run out of air and rest.",
+            "anlatim": "With all five holes covered, start directly on Ro. Sustain it as you count one, two silently. Compare the pitch on beat two with beat one. Stop before you run out of breath and rest.",
             "ipucu": "Keep some air in reserve.",
-            "bak": "Does the flute angle change?",
+            "bak": "Does Ro rise on the second beat?",
             "kurtarma": "If it feels difficult, play for one count and rest for a few normal breaths."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Ro’ya geri dön",
+          "kurtarma": "Ses incelirse dinlen ve en alt deliği parmak yastığınla tam ört.",
+          "ipucu": "Yalnız sağ yüzük parmağı hareket etsin.",
+          "en": {
+            "baslik": "Return to Ro",
+            "kurtarma": "If the pitch rises, rest and cover the lowest hole fully with your finger pad.",
+            "ipucu": "Move only your right ring finger.",
+            "anlatim": "Play Ro, Tsu, Ro. Lift and lower your right ring finger. Give the first two tones one beat each and the final Ro two beats. Compare the first and last Ro.",
+            "bak": "Is the last Ro as low as the first?"
+          },
+          "tur": "akort",
+          "hedef": {},
+          "anlatim": "Ro, Tsu, Ro çal. Sağ yüzük parmağını kaldırıp indir. İlk iki ses birer vuruş, son Ro iki vuruş sürsün. İlk ve son Ro’yu karşılaştır.",
+          "bak": "Son Ro başlangıçtaki kadar kalın mı?",
+          "kontrol": "Kısa ve uzun Ro aynı perdede duyuluyor."
         }
       ]
     },
@@ -328,57 +387,60 @@
       "sira": 6,
       "baslik": "Bambu yankısı",
       "en": "Bamboo Echo",
-      "alt": "Beş sesle kısa bir soru ve cevap çal.",
-      "alt_en": "Play a short question and answer using five tones.",
+      "alt": "Bambu yankısı ezgisinde soruyu ve cevabı aynı Re ile başlat.",
+      "alt_en": "Start both the question and the answer on the same Re in Bamboo Echo.",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Soruyu çal",
-          "anlatim": "Arka delik kapalı kalsın. Önde üst iki deliği örtüp Re ile başla. Re, Chi, Ha, Chi çal. Her sese bir vuruş ver.",
-          "bak": "Sol yüzük parmağından sonra sol işaret parmağın mı kalkıyor?",
-          "kontrol": "Ses Ha’ya kadar inceliyor, sonra Chi’ye iniyor.",
+          "anlatim": "Arka delik kapalı kalsın. Önde üst iki deliği örtüp Re ile başla. Re, Chi, Ha, Chi çal. Her sese bir vuruş ver. İki Chi’yi karşılaştır.",
+          "bak": "Ha’dan sonra ilk Chi’ye döndün mü?",
+          "kontrol": "İkinci ve dördüncü vuruşta aynı Chi duyuluyor.",
           "kurtarma": "Ha’dan dönüşü karıştırırsan yalnız sol işaret parmağını indirerek Chi’yi bul.",
           "ipucu": "Re, Chi, Ha, Chi.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Keep the back hole closed. Cover the top two front holes and start on Re. Play Re, Chi, Ha, Chi. Give each tone one beat.",
+            "anlatim": "Keep the back hole closed. Cover the top two front holes and start on Re. Play Re, Chi, Ha, Chi. Give each tone one beat. Compare the two Chi tones.",
             "ipucu": "Re, Chi, Ha, Chi.",
-            "bak": "Does your left index finger lift after your left ring finger?",
+            "bak": "Did you return to the first Chi after Ha?",
             "kurtarma": "If the return from Ha is confusing, lower just your left index finger to find Chi."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Cevabı çal",
-          "anlatim": "Dinlen. Re ile yeniden başla. Re, Tsu, Ro çal. Re ve Tsu birer vuruş sürsün. Ro’yu iki vuruş tut.",
-          "bak": "Önce sağ işaret, sonra sağ yüzük parmağın mı iniyor?",
-          "kontrol": "Ses adım adım kalınlaşıyor ve Ro daha uzun sürüyor.",
+          "anlatim": "Dinlen. Re ile yeniden başla. Re, Tsu, Ro çal. Re ve Tsu birer vuruş sürsün. Ro’yu iki vuruş tut. Dinlen, cevabı tekrarla ve iki bitişte Ro’nun perdesini karşılaştır.",
+          "bak": "İkinci cevap da aynı Ro’da mı bitti?",
+          "kontrol": "İki cevap da aynı perdede bitiyor.",
           "kurtarma": "Ro kısa kalırsa önce Tsu ve Ro’yu tek nefeste dene.",
           "ipucu": "Re, Tsu, uzun Ro.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Rest. Start again on Re. Play Re, Tsu, Ro. Give Re and Tsu one beat each. Hold Ro for two beats.",
+            "anlatim": "Rest. Start again on Re. Play Re, Tsu, Ro. Give Re and Tsu one beat each. Hold Ro for two beats. Rest, repeat the answer and compare the pitch of Ro at both endings.",
             "ipucu": "Re, Tsu, long Ro.",
-            "bak": "Does your right index finger come down first, then your right ring finger?",
+            "bak": "Did the second answer end on the same Ro?",
             "kurtarma": "If Ro ends early, try just Tsu and Ro in one breath first."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Re, Chi, Ha, Chi çal. Dur ve rahatça nefes al. Re, Tsu, Ro ile cevap ver. Her ses bir vuruş, yalnız sondaki Ro iki vuruş.",
-          "bak": "Arada sol yüzük parmağın Re için yerine dönüyor mu?",
-          "kontrol": "İki cümle arasında sessizlik duyuluyor. Ezgi uzun ve kalın bir sesle bitiyor.",
+          "anlatim": "Re, Chi, Ha, Chi çal. Dur ve rahatça nefes al. Re, Tsu, Ro ile cevap ver. Her ses bir vuruş, yalnız sondaki Ro iki vuruş. Sorunun ve cevabın başındaki Re seslerini karşılaştır.",
+          "bak": "Nefes arasından sonra aynı Re’yi buldun mu?",
+          "kontrol": "İki cümle aynı perdeden başlıyor.",
           "kurtarma": "Cevaba Chi ile başlıyorsan arada üflemeden Re konumunu kur.",
           "ipucu": "Soruyu Chi’de, cevabı Ro’da bitir.",
           "en": {
             "baslik": "Put the phrases together",
-            "anlatim": "Play Re, Chi, Ha, Chi. Pause and take a comfortable breath. Answer with Re, Tsu, Ro. Each tone lasts one beat except the final Ro, which lasts two.",
+            "anlatim": "Play Re, Chi, Ha, Chi. Pause and take a comfortable breath. Answer with Re, Tsu, Ro. Each tone lasts one beat except the final Ro, which lasts two. Compare the Re tones that open the question and the answer.",
             "ipucu": "End the question on Chi and the answer on Ro.",
-            "bak": "Does your left ring finger return to its hole for Re during the pause?",
+            "bak": "Did you find the same Re after taking a breath?",
             "kurtarma": "If you start the answer on Chi, set up Re silently during the pause."
-          }
+          },
+          "hedef": {}
         }
       ]
     }

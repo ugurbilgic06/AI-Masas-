@@ -44,19 +44,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi telini çek",
-          "anlatim": "Sağ elini hafifçe yuvarla. Sağ işaret parmağının etli ucunu 12 numaralı Mi teline koy. Parmağını avucuna doğru bükerek teli nazikçe çekip bırak. Sesin sönüşünü dinle.",
+          "anlatim": "Sağ elini hafifçe yuvarla. Sağ işaret parmağının etli ucunu 12 numaralı Mi teline koy. Parmağını avucuna doğru bükerek teli nazikçe çekip bırak. Mi sesini iki vuruş boyunca dinle.",
           "bak": "Hangi tel titreşiyor?",
           "kontrol": "Mi tek başına duyuluyor ve sesi giderek azalıyor.",
           "kurtarma": "İki tel duyarsan parmağını önce yalnız Mi üzerinde dinlendir. Elin yorulursa ara ver.",
           "ipucu": "Mi, kırmızı 11 numaralı Fa'nın uzun teller tarafındaki komşusu.",
           "en": {
             "baslik": "Pluck the E string",
-            "anlatim": "Curve your right hand slightly. Place the pad of your right index finger on string 12, E. Gently pluck and release the string by curling your finger toward your palm. Listen as the sound fades.",
+            "anlatim": "Curve your right hand slightly. Place the pad of your right index finger on string 12, E. Gently pluck and release the string by curling your finger toward your palm. Listen to E for two beats.",
             "ipucu": "E is right next to red F on string 11, toward the longer strings.",
             "bak": "Which string is vibrating?",
             "kurtarma": "If you hear two strings, rest your finger on E alone before trying again. Take a break if your hand tires."
+          },
+          "hedef": {
+            "notalar": "E5",
+            "tempo": 50,
+            "sureler": "2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi telinde kısa, kısa, uzun",
+          "anlatim": "Sağ işaret parmağınla Mi, Mi, Mi çal. Bir, iki, üç diye sayarken her sayıda 12 numaralı teli çek. Dörtte son Mi çınlasın.",
+          "bak": "Son Mi ne kadar sürüyor?",
+          "kontrol": "İlk iki Mi birer vuruş, son Mi iki vuruş sürüyor.",
+          "kurtarma": "Son ses kesilirse dördü sayana kadar parmağını telden uzak tut.",
+          "ipucu": "Üçte çek, dörtte dinle.",
+          "hedef": {
+            "notalar": "E5 E5 E5",
+            "tempo": 50,
+            "sureler": "1 1 2"
+          },
+          "en": {
+            "baslik": "Short, short, long on E",
+            "anlatim": "Play E, E, E with your right index finger. Pluck string 12 on each count as you say one, two, three. Let the last E ring through four.",
+            "bak": "How many beats does the last E ring for?",
+            "kurtarma": "If the last note cuts off, keep your finger off the string through count four.",
+            "ipucu": "Pluck on three, listen on four."
           }
         }
       ]
@@ -89,19 +115,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Başparmağı kapat",
-          "anlatim": "Sağ işaret parmağın Mi'de beklesin. Sağ başparmağının etli ucuyla Sol telini çek. Başparmağın hafifçe bükülüp işaret parmağının dibine konsun.",
+          "anlatim": "Sağ işaret parmağın Mi'de beklesin. Sağ başparmağının etli ucuyla Sol telini çek. Başparmağın hafifçe bükülüp işaret parmağının dibine konsun. Sol'u iki vuruş boyunca dinle.",
           "bak": "Başparmak nerede duruyor?",
           "kontrol": "Sol duyuluyor ve başparmak işaret parmağının dibinde duruyor.",
           "kurtarma": "Başparmak sertleşirse elini gevşet. Hareketi önce tellerden uzakta dene.",
           "ipucu": "Başparmağı sıkmadan kapat.",
           "en": {
             "baslik": "Close the thumb",
-            "anlatim": "Leave your right index finger resting on E. Pluck G with the pad of your right thumb. Let your thumb bend slightly and come to rest at the base of your index finger.",
+            "anlatim": "Leave your right index finger resting on E. Pluck G with the pad of your right thumb. Let your thumb bend slightly and come to rest at the base of your index finger. Listen to G for two beats.",
             "ipucu": "Close your thumb without squeezing.",
             "bak": "Where does your thumb finish?",
             "kurtarma": "If your thumb stiffens, relax your hand. Try the motion away from the strings first."
+          },
+          "hedef": {
+            "notalar": "G5",
+            "tempo": 50,
+            "sureler": "2"
           }
         },
         {
@@ -124,6 +155,27 @@
             "bak": "Does the pitch rise on beat two?",
             "kurtarma": "If the notes sound together, leave your thumb on G for a moment after playing E."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi'ye dön",
+          "anlatim": "Sağ elle Mi, Sol, Mi çal. Birde işaret parmağınla Mi'yi, ikide başparmağınla Sol'u çek. Üçte işaret parmağınla Mi'ye dön ve sesi iki vuruş uzat.",
+          "bak": "İlk ve son ses aynı mı?",
+          "kontrol": "Sol iki Mi arasında duyuluyor ve son Mi dördüncü vuruşta da çınlıyor.",
+          "kurtarma": "Dönüşte Fa duyarsan işaret parmağın için 12 numaralı teli yeniden bul.",
+          "ipucu": "İşaret, başparmak, işaret.",
+          "hedef": {
+            "notalar": "E5 G5 E5",
+            "tempo": 50,
+            "sureler": "1 1 2"
+          },
+          "en": {
+            "baslik": "Return to E",
+            "anlatim": "Play E, G, E with your right hand. Pluck E with your index on one and G with your thumb on two. Return to E with your index on three and let it ring for two beats.",
+            "bak": "Are the first and last pitches the same?",
+            "kurtarma": "If you hear F on the way back, find string 12 again for your index finger.",
+            "ipucu": "Index, thumb, index."
+          }
         }
       ]
     },
@@ -134,8 +186,8 @@
       "sira": 3,
       "baslik": "Üç parmakla çıkış",
       "en": "Climbing with three fingers",
-      "alt": "Do, Mi ve Sol tellerinde birer vuruş",
-      "alt_en": "One beat each on C, E and G",
+      "alt": "Üç parmakla Do, Mi, Sol çıkışı ve iki vuruşluk Sol",
+      "alt_en": "A three-finger climb from C through E to G and a two-beat G",
       "dk": 4,
       "adimlar": [
         {
@@ -195,6 +247,27 @@
             "bak": "Does the gap from E to G stretch out?",
             "kurtarma": "If G is late, check that all three fingers are on the strings before playing."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol'u uzatarak iki kez çık",
+          "anlatim": "Sağ elle Do, Mi, Sol, ardından yine Do, Mi, Sol çal. Her çıkışta Do ve Mi birer vuruş sürsün. Üçte başparmağınla Sol'u çek, dörtte çınlamasını dinle.",
+          "bak": "İkinci çıkış hangi sayıda başlıyor?",
+          "kontrol": "Sol iki vuruş sürüyor ve ikinci çıkış bir sonraki grubun ilk vuruşunda başlıyor.",
+          "kurtarma": "Do'ya erken dönüyorsan önce tek çıkış çal ve Sol çınlarken üç, dört diye say.",
+          "ipucu": "Sol çınlarken orta parmağını Do'ya hazırla.",
+          "hedef": {
+            "notalar": "C5 E5 G5 C5 E5 G5",
+            "tempo": 50,
+            "sureler": "1 1 2 1 1 2"
+          },
+          "en": {
+            "baslik": "Climb twice and let G ring",
+            "anlatim": "Play C, E, G, then C, E, G again with your right hand. Give C and E one beat each on both climbs. Pluck G with your thumb on three and listen to it ring through four.",
+            "bak": "On which count does the second climb begin?",
+            "kurtarma": "If you return to C early, play just one climb and count three, four while G rings.",
+            "ipucu": "Prepare your middle finger on C while G rings."
+          }
         }
       ]
     },
@@ -205,8 +278,8 @@
       "sira": 4,
       "baslik": "Sol'dan Do'ya dönüş",
       "en": "Back from G to C",
-      "alt": "İnişi öğren ve bir vuruş bekle",
-      "alt_en": "Learn the descent and wait one beat",
+      "alt": "Sol, Mi, Do inişinde son sesi iki vuruş uzat",
+      "alt_en": "Descend through G, E, C and let the last note ring for two beats",
       "dk": 4,
       "adimlar": [
         {
@@ -252,19 +325,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dördüncü vuruşta dinle",
-          "anlatim": "Sağ elle Sol, Mi, Do çal. Dört derken yeni tel çekme. Do'nun uzamasını dinle. Elini yeniden yerleştirip aynı inişi tekrarla.",
+          "anlatim": "Sağ elle Sol, Mi, Do, ardından yine Sol, Mi, Do çal. Her inişte birde Sol, ikide Mi, üçte Do çal. Dörtte yeni tel çekmeden Do'yu dinle.",
           "bak": "Dört derken yeni bir ses başlıyor mu?",
           "kontrol": "Dördüncü vuruşta Do'nun tınısı sürüyor.",
           "kurtarma": "Do kesiliyorsa orta parmağını tele geri koymadan önce dördü say.",
           "ipucu": "Üçte Do, dörtte dinle.",
           "en": {
             "baslik": "Listen on four",
-            "anlatim": "Play G, E, C with your right hand. On four, pluck no new string. Listen to C ringing. Reset your hand and repeat the descent.",
+            "anlatim": "With your right hand play G, E, C, then G, E, C again. In each descent play G on one, E on two and C on three. On four, listen to C without plucking again.",
             "ipucu": "C on three, listen on four.",
             "bak": "Does a new note start on four?",
             "kurtarma": "If C cuts off, count four before putting your middle finger back on the string."
+          },
+          "hedef": {
+            "notalar": "G5 E5 C5 G5 E5 C5",
+            "tempo": 50,
+            "sureler": "1 1 2 1 1 2"
           }
         }
       ]
@@ -297,19 +375,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Orta Do'yu dinle",
-          "anlatim": "Sol işaret parmağının etli ucuyla 21 numaralı teli avucuna doğru çekip bırak. Sağ orta parmağın 14 numaralı telde beklesin.",
+          "anlatim": "Sol işaret parmağının etli ucuyla 21 numaralı teli avucuna doğru çekip bırak. Sağ orta parmağın 14 numaralı telde beklesin. Orta Do'yu iki vuruş boyunca dinle.",
           "bak": "Sağ el yerinde kalıyor mu?",
           "kontrol": "Yalnız orta Do duyuluyor.",
           "kurtarma": "Sol elin kasılırsa dur, kolunu gevşet ve teli daha hafif çek.",
           "ipucu": "Yalnız sol işaret parmağı hareket etsin.",
           "en": {
             "baslik": "Hear middle C",
-            "anlatim": "Use the pad of your left index finger to pluck string 21 toward your palm and release it. Keep your right middle finger on string 14.",
+            "anlatim": "Use the pad of your left index finger to pluck string 21 toward your palm and release it. Keep your right middle finger on string 14. Listen to middle C for two beats.",
             "ipucu": "Move only your left index finger.",
             "bak": "Does your right hand stay in place?",
             "kurtarma": "If your left hand tenses up, stop, relax your arm and pluck more gently."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 50,
+            "sureler": "2"
           }
         },
         {

@@ -48,20 +48,41 @@
           "kontrol": "Her vuruşun ardından bir sayılık boşluk duyuluyor.",
           "en": {
             "baslik": "Tap the snare",
-            "anlatim": "The shallow drum in front of you is the snare. Count to four. On one and three, tap the center with a small motion of your right wrist. Let the stick rebound. T means snare and a dash means one count of rest.",
+            "anlatim": "The shallow drum in front of you is the snare. T means tap the snare with your right hand. Count from one to four. Say a number on each click and “and” halfway between clicks. Each symbol lasts half a beat. Rest on each dash. In T---T---, tap the center on one and three with a small motion of your right wrist. Let the stick rebound.",
             "ipucu": "Tap, wait, tap, wait.",
             "bak": "Does the tip lift off the head?",
             "kurtarma": "Loosen your grip if the tip stays against the head."
           },
           "baslik": "Trampete dokun",
-          "anlatim": "Önündeki sığ davul trampet. Dörde kadar say. Bir ve üçte sağ bileğini hafifçe hareket ettirip trampetin ortasına vur. Baget geri seksin. T trampet, çizgi ise bir sayılık sus demek.",
+          "anlatim": "Önündeki sığ davul trampet. T sağ elle trampete vur demek. Birden dörde say. Her tıkta bir sayı, iki tıkın tam ortasında “ve” de. Desende her işaret yarım vuruş sürer. Çizgide sus. T---T--- deseninde bir ve üçte sağ bileğini hafifçe oynatıp trampetin ortasına vur. Baget geri seksin.",
           "ipucu": "Vur, bekle, vur, bekle.",
           "bak": "Bagetin ucu deriden ayrılıyor mu?",
           "kurtarma": "Uç deriye yapışıyorsa tutuşunu gevşet.",
           "hedef": {
-            "desen": "T - T -",
+            "desen": "T---T---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Her tıkta tek vuruş duyuluyor.",
+          "en": {
+            "baslik": "One stroke per count",
+            "anlatim": "Play T-T-T-T-. T is a right-hand snare stroke. Count one and two and three and four and. Tap the center of the snare lightly on the numbers. Let the stick rebound on each “and”.",
+            "bak": "Does the stick return to the same height on each count?",
+            "kurtarma": "If you hear an extra tap, relax your wrist and try a single stroke.",
+            "ipucu": "Tap on the number and rest on “and”."
+          },
+          "baslik": "Her sayıda bir vuruş",
+          "anlatim": "T-T-T-T- desenini çal. T sağ elle trampet vuruşu. Bir ve iki ve üç ve dört ve diye say. Sayılarda trampetin ortasına hafifçe vur. Her “ve”de baget geri seksin.",
+          "bak": "Baget her sayıda aynı yüksekliğe dönüyor mu?",
+          "kurtarma": "Araya fazladan ses girerse bileğini gevşetip tek vuruş dene.",
+          "ipucu": "Sayıda vur, “ve”de bekle.",
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 60,
+            "bolum": 2
           }
         }
       ]
@@ -82,20 +103,20 @@
           "kontrol": "Sol elden iki ayrı trampet sesi geliyor.",
           "en": {
             "baslik": "Listen to your left hand",
-            "anlatim": "Count to four. Tap the center of the snare lightly with your left stick on one and three. Rest your right hand.",
+            "anlatim": "Play T---T---. T is a left-hand snare stroke. Count to four. Tap the center of the snare lightly with your left stick on one and three. Rest your right hand.",
             "ipucu": "Keep your left wrist relaxed.",
             "bak": "Does the right stick stay still?",
             "kurtarma": "Use a smaller wrist motion if the taps sound harsh."
           },
           "baslik": "Sol eli dinle",
-          "anlatim": "Dörde kadar say. Bir ve üçte sol bagetle trampetin ortasına hafifçe vur. Sağ elin beklesin.",
+          "anlatim": "T---T--- desenini çal. T sol elle trampet vuruşu. Dörde kadar say. Bir ve üçte sol bagetle trampetin ortasına hafifçe vur. Sağ elin beklesin.",
           "ipucu": "Sol bileğin rahat kalsın.",
           "bak": "Sağ baget bekliyor mu?",
           "kurtarma": "Sesler sertse bilek hareketini küçült.",
           "hedef": {
-            "desen": "T - T -",
+            "desen": "T---T---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
@@ -103,20 +124,20 @@
           "kontrol": "Vuruşlar benzer gürlükte duyuluyor.",
           "en": {
             "baslik": "Right, left, right, left",
-            "anlatim": "Tap the snare once per click. Start with the right hand and switch hands on every stroke. Compare the sound of the two hands.",
+            "anlatim": "Play T-T-T-T-. T is a snare stroke. Tap the snare once per click. Start with the right hand and switch hands on every stroke. Compare the sound of the two hands.",
             "ipucu": "Keep both hands equally light.",
             "bak": "Do the sticks come down in turn?",
             "kurtarma": "If one hand stands out, tap more softly with it."
           },
           "baslik": "Sağ, sol, sağ, sol",
-          "anlatim": "Her tıkta trampete bir kez vur. Sağ elle başla ve her vuruşta el değiştir. İki elin sesini karşılaştır.",
+          "anlatim": "T-T-T-T- desenini çal. T trampet vuruşu. Her tıkta trampete bir kez vur. Sağ elle başla ve her vuruşta el değiştir. İki elin sesini karşılaştır.",
           "ipucu": "İki el de aynı hafiflikte.",
           "bak": "Bagetler sırayla mı iniyor?",
           "kurtarma": "Bir el baskınsa o elle daha hafif vur.",
           "hedef": {
-            "desen": "T T T T",
+            "desen": "T-T-T-T-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
@@ -124,20 +145,41 @@
           "kontrol": "İki üçlü vuruş grubu arasında bir sayılık boşluk var.",
           "en": {
             "baslik": "Rest on four",
-            "anlatim": "Play right, left, right on one, two, three. Just count on four. Start again with the right hand on the next one and repeat.",
+            "anlatim": "Play T-T-T---T-T-T---. T is a snare stroke. Play right, left, right on one, two, three. Just count on four. Start again with the right hand on the next one and repeat.",
             "ipucu": "Say four out loud.",
             "bak": "Do both sticks pause on four?",
             "kurtarma": "If you come in early, count without sticks first and pause on four."
           },
           "baslik": "Dörtte sus",
-          "anlatim": "Bir, iki, üçte sağ, sol, sağ çal. Dörtte sadece say. Sonraki bire yine sağ elle gir ve aynı diziyi tekrarla.",
+          "anlatim": "T-T-T---T-T-T--- desenini çal. T trampet vuruşu. Bir, iki, üçte sağ, sol, sağ çal. Dörtte sadece say. Sonraki bire yine sağ elle gir ve aynı diziyi tekrarla.",
           "ipucu": "Dördü sesli say.",
           "bak": "Dörtte bagetler bekliyor mu?",
           "kurtarma": "Erken giriyorsan önce bagetsiz sayıp dörtte bekle.",
           "hedef": {
-            "desen": "T T T - T T T -",
+            "desen": "T-T-T---T-T-T---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "İki grubun da son vuruşundan sonra boşluk var.",
+          "en": {
+            "baslik": "Play in groups of three",
+            "anlatim": "Play TTT-TTT-. T is a snare stroke. Count one and two, three and four. Play right, left, right on one, and, two. Repeat on three, and, four. Rest on the “and” after two and four.",
+            "bak": "Does the left hand land halfway between clicks?",
+            "kurtarma": "If you rush, play on each click with just your right hand first.",
+            "ipucu": "Keep the right hand on the clicks."
+          },
+          "baslik": "Üçlü gruplar halinde çal",
+          "anlatim": "TTT-TTT- desenini çal. T trampet vuruşu. Bir ve iki, üç ve dört diye say. Bir, “ve”, ikide sağ, sol, sağ çal. Üç, “ve”, dörtte aynı sırayı tekrarla. İki ve dörtten sonraki “ve”lerde sus.",
+          "bak": "Sol el iki tıkın tam ortasına geliyor mu?",
+          "kurtarma": "Acele ediyorsan önce yalnız sağ elle her tıkta çal.",
+          "ipucu": "Sağ el tıklara denk gelsin.",
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "tempo": 60,
+            "bolum": 2
           }
         }
       ]
@@ -158,20 +200,20 @@
           "kontrol": "Birde tek bir pes ses duyuluyor.",
           "en": {
             "baslik": "Find the low sound",
-            "anlatim": "D means bass drum. Keep your right heel down. On one, use your ankle to press and release the pedal. Listen through two, three, four.",
+            "anlatim": "Play D-------. D is a bass drum stroke with your right foot. Keep your right heel down. On one, use your ankle to press and release the pedal. Listen through two, three, four.",
             "ipucu": "One press, one sound.",
             "bak": "Does the right heel stay down?",
             "kurtarma": "If you hear a second hit, press more gently and release the pedal."
           },
           "baslik": "Pes sesi bul",
-          "anlatim": "D bas davul demek. Sağ topuğun aşağıda kalsın. Birde ayak bileğinden hareketle pedala basıp bırak. İki, üç, dört boyunca sesi dinle.",
+          "anlatim": "D------- desenini çal. D sağ ayakla bas davul vuruşu. Sağ topuğun aşağıda kalsın. Birde ayak bileğinden hareketle pedala basıp bırak. İki, üç, dört boyunca sesi dinle.",
           "ipucu": "Tek basış, tek ses.",
           "bak": "Sağ topuk aşağıda mı?",
           "kurtarma": "İkinci bir ses gelirse daha hafif basıp pedalı serbest bırak.",
           "hedef": {
-            "desen": "D - - -",
+            "desen": "D-------",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
@@ -179,20 +221,20 @@
           "kontrol": "Pes sesler eşit aralıklarla geliyor.",
           "en": {
             "baslik": "Play on one and three",
-            "anlatim": "Count steadily. Play the bass drum with your right foot on one and three. Wait on two and four.",
+            "anlatim": "Play D---D---. D is a bass drum stroke with your right foot. Count steadily. Play the bass drum with your right foot on one and three. Wait on two and four.",
             "ipucu": "Leave one count between hits.",
             "bak": "Does the foot press only on one and three?",
             "kurtarma": "If three comes early, say two aloud."
           },
           "baslik": "Bir ve üçte bas",
-          "anlatim": "Düzenli say. Sağ ayağınla bir ve üçte bas davulu çal. İki ve dörtte bekle.",
+          "anlatim": "D---D--- desenini çal. D sağ ayakla bas davul vuruşu. Düzenli say. Sağ ayağınla bir ve üçte bas davulu çal. İki ve dörtte bekle.",
           "ipucu": "Arada bir sayı bırak.",
           "bak": "Ayak yalnız bir ve üçte mi basıyor?",
           "kurtarma": "Üçe erken geliyorsan ikiyi sesli söyle.",
           "hedef": {
-            "desen": "D - D -",
+            "desen": "D---D---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
@@ -200,20 +242,20 @@
           "kontrol": "Bas davul ve trampet dönüşümlü duyuluyor.",
           "en": {
             "baslik": "Answer with the snare",
-            "anlatim": "Play the bass drum with your right foot on one and three. Tap the snare with your left hand on two and four. Keep the right hand still.",
+            "anlatim": "Play D-T-D-T-. D is a bass drum stroke with your right foot. T is a left-hand snare stroke. Play the bass drum with your right foot on one and three. Tap the snare with your left hand on two and four. Keep the right hand still.",
             "ipucu": "Foot, hand, foot, hand.",
             "bak": "Do the left hand and right foot take turns?",
             "kurtarma": "If the sounds overlap, practice just one and two slowly."
           },
           "baslik": "Trampetle cevap ver",
-          "anlatim": "Bir ve üçte sağ ayağınla bas davulu çal. İki ve dörtte sol elinle trampete vur. Sağ elin beklesin.",
+          "anlatim": "D-T-D-T- desenini çal. D sağ ayakla bas davul vuruşu. T sol elle trampet vuruşu. Bir ve üçte sağ ayağınla bas davulu çal. İki ve dörtte sol elinle trampete vur. Sağ elin beklesin.",
           "ipucu": "Ayak, el, ayak, el.",
           "bak": "Sol el ve sağ ayak sırayla mı hareket ediyor?",
           "kurtarma": "Sesler üst üste binerse sadece bir ve ikiyi yavaşça çalış.",
           "hedef": {
-            "desen": "D T D T",
+            "desen": "D-T-D-T-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -250,20 +292,20 @@
           "kontrol": "Zil sesi kısa sürüyor.",
           "en": {
             "baslik": "Listen for a short tick",
-            "anlatim": "H means closed hi-hat. Keep your left foot down and tap the hi-hat lightly with the right stick on one and three. Listen to how long it rings between taps.",
+            "anlatim": "Play K---K---. K is a closed hi-hat stroke with your right hand. Keep your left foot down and tap the hi-hat lightly with the right stick on one and three. Listen to how long it rings between taps.",
             "ipucu": "Listen for a short hiss.",
             "bak": "Is the left foot steady on the pedal?",
             "kurtarma": "If the sound rings out, check that the cymbals are fully closed."
           },
           "baslik": "Kısa zil sesini dinle",
-          "anlatim": "H kapalı hi-hat demek. Sol ayağın pedala basarken sağ bagetle bir ve üçte zile hafifçe vur. Aralarda zilin ne kadar çınladığını dinle.",
+          "anlatim": "K---K--- desenini çal. K sağ elle kapalı hi-hat vuruşu. Sol ayağın pedala basarken sağ bagetle bir ve üçte zile hafifçe vur. Aralarda zilin ne kadar çınladığını dinle.",
           "ipucu": "Kısa bir tıs sesi ara.",
           "bak": "Sol ayak pedalda sabit mi?",
           "kurtarma": "Ses uzuyorsa zillerin tam kapandığına bak.",
           "hedef": {
-            "desen": "H - H -",
+            "desen": "K---K---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
@@ -271,20 +313,41 @@
           "kontrol": "İkinci tur başlarken fazladan boşluk duyulmuyor.",
           "en": {
             "baslik": "One tap per click",
-            "anlatim": "Tap the closed hi-hat with your right hand on every click. Count to four twice. Keep the spacing steady from four to one.",
+            "anlatim": "Play K-K-K-K-K-K-K-K-. K is a closed hi-hat stroke with your right hand. Tap the closed hi-hat with your right hand on every click. Count to four twice. Keep the spacing steady from four to one.",
             "ipucu": "One comes right after four.",
             "bak": "Does the right wrist move steadily?",
             "kurtarma": "If you pause at the turn, play while counting three, four, one, two first."
           },
           "baslik": "Her tıkta bir zil",
-          "anlatim": "Sağ elle kapalı hi-hat’i her tıkta çal. İki kez dörde kadar say. Dörtten bire geçerken arayı değiştirme.",
+          "anlatim": "K-K-K-K-K-K-K-K- desenini çal. K sağ elle kapalı hi-hat vuruşu. Sağ elle kapalı hi-hat’i her tıkta çal. İki kez dörde kadar say. Dörtten bire geçerken arayı değiştirme.",
           "ipucu": "Dörtten sonra hemen bir.",
           "bak": "Sağ bilek düzenli hareket ediyor mu?",
           "kurtarma": "Geçişte duruyorsan önce üç, dört, bir, iki diye sayarak çal.",
           "hedef": {
-            "desen": "H H H H H H H H",
+            "desen": "K-K-K-K-K-K-K-K-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Her tıkta ve iki tıkın ortasında kısa bir zil sesi var.",
+          "en": {
+            "baslik": "Fill the gaps between clicks",
+            "anlatim": "Play KKKKKKKK. K is a closed hi-hat stroke with your right hand. Hold the hi-hat closed with your left foot. Count one and two and three and four and. Tap lightly with your right stick on the numbers and on every “and”.",
+            "bak": "Are the taps evenly spaced?",
+            "kurtarma": "If your wrist tenses up, stop and rest. Then play with smaller motions.",
+            "ipucu": "Keep the stick close to the hi-hat."
+          },
+          "baslik": "Tıkların arasını doldur",
+          "anlatim": "KKKKKKKK desenini çal. K sağ elle kapalı hi-hat vuruşu. Sol ayağınla zilleri kapalı tut. Bir ve iki ve üç ve dört ve diye say. Sağ bagetle hem sayılarda hem de her “ve”de hafifçe vur.",
+          "bak": "Aradaki zil sesleri eşit aralıklı mı?",
+          "kurtarma": "Bileğin gerilirse durup dinlen. Sonra daha küçük hareketlerle çal.",
+          "ipucu": "Bageti zile yakın tut.",
+          "hedef": {
+            "desen": "KKKKKKKK",
+            "tempo": 60,
+            "bolum": 2
           }
         }
       ]
@@ -300,6 +363,27 @@
       "alt_en": "Pair the hi-hat first with the bass drum, then with the snare",
       "dk": 5,
       "adimlar": [
+        {
+          "tur": "vurmali",
+          "kontrol": "Pes davul sesiyle kısa zil sesi sırayla geliyor.",
+          "en": {
+            "baslik": "Switch from foot to stick",
+            "anlatim": "Play D-K-D-K-. D is a bass drum stroke with your right foot. K is a closed hi-hat stroke with your right hand. Keep the hi-hat closed with your left foot. Play the bass drum on one and three. Answer with the right stick on the hi-hat on two and four.",
+            "bak": "Does your right foot rest on the hi-hat strokes?",
+            "kurtarma": "If the sounds overlap, press the pedal on one, tap the hi-hat on two and stop.",
+            "ipucu": "Foot, stick, foot, stick."
+          },
+          "baslik": "Ayaktan bagete geç",
+          "anlatim": "D-K-D-K- desenini çal. D sağ ayakla bas davul vuruşu. K sağ elle kapalı hi-hat vuruşu. Sol ayakla hi-hat’i kapalı tut. Bir ve üçte bas davulu çal. İki ve dörtte sağ bagetle zile cevap ver.",
+          "bak": "Zile vururken sağ ayağın bekliyor mu?",
+          "kurtarma": "Sesler çakışırsa önce birde pedala bas, ikide zile vur ve dur.",
+          "ipucu": "Ayak, baget, ayak, baget.",
+          "hedef": {
+            "desen": "D-K-D-K-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
         {
           "tur": "serbest",
           "kontrol": "Zil ve bas davul aynı anda başlıyor.",
@@ -331,6 +415,27 @@
           "ipucu": "İki ve dörtte yalnız zil.",
           "bak": "Sağ el iki ve dörtte de devam ediyor mu?",
           "kurtarma": "Zil aksarsa bir tur yalnız hi-hat çal, sonra ayağı ekle."
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Zil ve trampet sırayla duyuluyor.",
+          "en": {
+            "baslik": "Switch from hi-hat to snare",
+            "anlatim": "Play K-T-K-T-. K is a closed hi-hat stroke with your right hand. T is a left-hand snare stroke. Rest your right foot. Hold the hi-hat closed with your left foot. Tap it with your right hand on one and three. Tap the snare with your left hand on two and four.",
+            "bak": "Is the right stick above the left?",
+            "kurtarma": "If the sticks collide, stop and move the left stick closer to the snare.",
+            "ipucu": "Right hand on hi-hat, left on snare."
+          },
+          "baslik": "Zilden trampete geç",
+          "anlatim": "K-T-K-T- desenini çal. K sağ elle kapalı hi-hat vuruşu. T sol elle trampet vuruşu. Sağ ayağın dinlensin. Sol ayağınla zilleri kapalı tut. Bir ve üçte sağ elle zile, iki ve dörtte sol elle trampete vur.",
+          "bak": "Sağ baget solun üzerinde mi?",
+          "kurtarma": "Bagetler çarpışırsa dur ve sol bageti trampete yaklaştır.",
+          "ipucu": "Sağ el zil, sol el trampet.",
+          "hedef": {
+            "desen": "K-T-K-T-",
+            "tempo": 60,
+            "bolum": 2
+          }
         },
         {
           "tur": "serbest",
@@ -366,20 +471,41 @@
           "kontrol": "İkinci ölçü ara vermeden bas davulla başlıyor.",
           "en": {
             "baslik": "Bass drum and snare first",
-            "anlatim": "Let four counts make one bar. Play two bars. Use the right foot on the bass drum on one and three and the left hand on the snare on two and four. Leave out the hi-hat for now.",
+            "anlatim": "Play D-T-D-T-D-T-D-T-. D is a bass drum stroke with your right foot. T is a left-hand snare stroke. Let four counts make one bar. Play two bars. Use the right foot on the bass drum on one and three and the left hand on the snare on two and four. Leave out the hi-hat for now.",
             "ipucu": "Snare on four, bass drum on one.",
             "bak": "Does the order hold from four to one?",
             "kurtarma": "If the transition gets tangled, practice four and one on their own."
           },
           "baslik": "Önce bas davul ve trampet",
-          "anlatim": "Dört sayıya bir ölçü diyelim. İki ölçü çal. Bir ve üçte sağ ayak bas davulda, iki ve dörtte sol el trampette. Henüz zile vurma.",
+          "anlatim": "D-T-D-T-D-T-D-T- desenini çal. D sağ ayakla bas davul vuruşu. T sol elle trampet vuruşu. Dört sayıya bir ölçü diyelim. İki ölçü çal. Bir ve üçte sağ ayak bas davulda, iki ve dörtte sol el trampette. Henüz zile vurma.",
           "ipucu": "Dörtte trampet, birde bas davul.",
           "bak": "Dörtten bire geçerken sıra korunuyor mu?",
           "kurtarma": "Geçiş karışırsa dört ve biri tek başına çalış.",
           "hedef": {
-            "desen": "D T D T D T D T",
+            "desen": "D-T-D-T-D-T-D-T-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "İki ölçüde de zil sesleri iki ve dörtte duyuluyor.",
+          "en": {
+            "baslik": "Play the three sounds in turn",
+            "anlatim": "Play D-K-T-K-D-K-T-K-. D is a bass drum stroke with your right foot. K is a closed hi-hat stroke with your right hand. T is a left-hand snare stroke. Close the hi-hat with your left foot. Play bass drum on one, hi-hat on two, snare on three and hi-hat on four. Repeat for the second bar.",
+            "bak": "After the hi-hat on four, do you return to the bass drum on one?",
+            "kurtarma": "If you lose the order, say “bass, hat, snare, hat” for one bar first.",
+            "ipucu": "One sound per count."
+          },
+          "baslik": "Üç sesi sırayla çal",
+          "anlatim": "D-K-T-K-D-K-T-K- desenini çal. D sağ ayakla bas davul vuruşu. K sağ elle kapalı hi-hat vuruşu. T sol elle trampet vuruşu. Sol ayağınla hi-hat’i kapat. Birde bas davul, ikide zil, üçte trampet, dörtte zil çal. Aynı sırayı ikinci ölçüde tekrarla.",
+          "bak": "Dörtteki zilden sonra bire bas davulla dönüyor musun?",
+          "kurtarma": "Sıra karışırsa önce tek ölçüyü “bas, zil, trampet, zil” diye söyle.",
+          "ipucu": "Her sayıda tek ses.",
+          "hedef": {
+            "desen": "D-K-T-K-D-K-T-K-",
+            "tempo": 60,
+            "bolum": 2
           }
         },
         {
@@ -387,13 +513,13 @@
           "kontrol": "Düzenli zil sesine sırayla bas davul ve trampet eşlik ediyor.",
           "en": {
             "baslik": "Add the hi-hat",
-            "anlatim": "Close the hi-hat with your left foot. Tap it with the right hand on every count. Pair it with the bass drum on one and three and the snare on two and four. Try one bar.",
+            "anlatim": "Return to the bass drum and snare pattern from the first step. Close the hi-hat with your left foot. Tap it with the right hand on every count. Pair it with the bass drum on one and three and the snare on two and four. Try one bar.",
             "ipucu": "The right hand keeps playing.",
             "bak": "Does the right hand move on every count?",
             "kurtarma": "If you lose track, play hi-hat and bass drum on one, hi-hat and snare on two, then stop. Repeat that pair."
           },
           "baslik": "Zili ekle",
-          "anlatim": "Sol ayağınla hi-hat’i kapat. Sağ elle her sayıda zile vur. Bir ve üçte zille birlikte bas davulu, iki ve dörtte zille birlikte trampeti çal. Bir ölçü dene.",
+          "anlatim": "İlk adımdaki bas davul ve trampet sırasına dön. Sol ayağınla hi-hat’i kapat. Sağ elle her sayıda zile vur. Bir ve üçte zille birlikte bas davulu, iki ve dörtte zille birlikte trampeti çal. Bir ölçü dene.",
           "ipucu": "Sağ el hep çalıyor.",
           "bak": "Sağ el her sayıda hareket ediyor mu?",
           "kurtarma": "Karışırsa birde zil ve bas davul, ikide zil ve trampet çalıp dur. Sonra bu ikiliyi tekrarla."

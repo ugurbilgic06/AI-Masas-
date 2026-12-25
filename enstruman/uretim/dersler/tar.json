@@ -5,10 +5,10 @@
       "enstruman": "tar",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "Tarı kucağına al",
-      "en": "Settle the tar on your lap",
-      "alt": "Altı telli İran tarında tutuş ve beyaz tellerin akort kontrolü",
-      "alt_en": "Holding the six-string Persian tar and checking the white pair’s tuning",
+      "baslik": "Tarı tut ve ilk sesi çal",
+      "en": "Hold the tar and play your first sound",
+      "alt": "Altı telli İran tarında tutuş, akort kontrolü ve beyaz çiftte ilk vuruş",
+      "alt_en": "Hold the six-string Persian tar, check the tuning and play your first stroke on the white pair",
       "dk": 5,
       "adimlar": [
         {
@@ -74,6 +74,27 @@
             "bak": "Do the sounds blend or pulse?",
             "kurtarma": "If you lack a reference or the pitches differ, have a tar teacher check the tuning before turning any pegs."
           }
+        },
+        {
+          "baslik": "Bir vuruşu dinle",
+          "bak": "Sesi dinlerken mızrap tellere yeniden değiyor mu?",
+          "kontrol": "Bir tek vuruş duyuluyor, teller serbestçe titreşiyor.",
+          "kurtarma": "Dönüşte ses çıkarsa mızrabı dört sayının sonuna kadar çiftin altında tut.",
+          "ipucu": "Birde vur, sesi bırak.",
+          "en": {
+            "baslik": "Listen to one stroke",
+            "bak": "Does the pick touch the strings again as you listen?",
+            "kurtarma": "If the return makes a sound, keep the pick below the pair until the end of count four.",
+            "ipucu": "Strike on one and let it ring.",
+            "anlatim": "Play A - - - on the open white pair. A means a downstroke. On one, use a small motion of your right wrist to pass the pick across both white strings toward the floor. On each dash, listen without striking again."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "anlatim": "Boş beyaz çiftte A - - - çal. A aşağı vuruş demek. Birde sağ bileğinden küçük bir hareketle mızrabı iki beyaz telin üzerinden yere doğru geçir. Her çizgide yeni vuruş yapmadan sesi dinle."
         }
       ]
     },
@@ -89,25 +110,30 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "İlk aşağı vuruş",
-          "anlatim": "Beyaz çifti boş bırak, yani sol elinle perdeye basma. Sağ bileğinden küçük bir hareketle mızrabı iki beyaz telin üzerinden yere doğru geçir. Sesin sönmesini dinle.",
+          "tur": "ritim",
+          "baslik": "İki vuruşu yan yana çal",
+          "anlatim": "Boş beyaz çiftte A A - - çal. Perdeye basmadan birde aşağı vur, mızrabı sessizce geri getir ve ikide yine aşağı vur. Üç ve dörtte sesi dinle.",
           "bak": "Mızrap nerede duruyor?",
-          "kontrol": "Mızrap beyaz çiftin altında duruyor, tek bir ses uzuyor.",
+          "kontrol": "İki ayrı ses duyuluyor ve mızrap ikinci vuruştan sonra beyaz çiftin altında kalıyor.",
           "kurtarma": "Sarı teller de duyulursa vuruşa beyaz çifte daha yakın başla.",
-          "ipucu": "Aşağı vur, dinle.",
+          "ipucu": "İki kez aşağı, sonra dinle.",
           "en": {
-            "baslik": "Your first downstroke",
-            "anlatim": "Leave the white pair open, with no fret pressed by your left hand. With a small motion of your right wrist, move the pick across both white strings toward the floor. Listen to the sound fade.",
-            "ipucu": "Play down and listen.",
+            "baslik": "Play two strokes in a row",
+            "anlatim": "Play A A - - on the open white pair. Without pressing a fret, play down on one, return silently and play down again on two. Listen on three and four.",
+            "ipucu": "Down twice, then listen.",
             "bak": "Where does the pick stop?",
             "kurtarma": "If the yellow strings sound too, start closer to the white pair."
+          },
+          "hedef": {
+            "vurus": "A A - -",
+            "tempo": 50,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Vur ve bekle",
-          "anlatim": "Dörde kadar say. Bir ve üçte boş beyaz çifte aşağı vur. İki ve dörtte tellere değmeden mızrabı başlangıç yerine getir.",
+          "anlatim": "A - A - desenini çal. Dörde kadar say. Bir ve üçte boş beyaz çifte aşağı vur. İki ve dörtte tellere değmeden mızrabı başlangıç yerine getir.",
           "bak": "Dönüşte yeni ses var mı?",
           "kontrol": "İki vuruş arasında yalnız önceki sesin uzantısı duyuluyor.",
           "kurtarma": "Dönüşte tel çalıyorsa hareketi önce havada dene.",
@@ -119,7 +145,7 @@
           },
           "en": {
             "baslik": "Play and wait",
-            "anlatim": "Count to four. Play down on the open white pair on one and three. On two and four, return the pick to its starting point without touching the strings.",
+            "anlatim": "Play the pattern A - A -. Count to four. Play down on the open white pair on one and three. On two and four, return the pick to its starting point without touching the strings.",
             "ipucu": "One play, two wait, three play, four wait.",
             "bak": "Does the return make a new sound?",
             "kurtarma": "If the return sounds a string, try the motion in the air first."
@@ -128,7 +154,7 @@
         {
           "tur": "ritim",
           "baslik": "Her sayıda aşağı",
-          "anlatim": "Şimdi boş beyaz çifte her sayıda aşağı vur. Aralarda mızrabı sessizce geri getir. Dördüncü vuruşu da çal, sonra dur.",
+          "anlatim": "A A A A desenini çal. Şimdi boş beyaz çifte her sayıda aşağı vur. Aralarda mızrabı sessizce geri getir. Dördüncü vuruşu da çal, sonra dur.",
           "bak": "Vuruşların arası eşit mi?",
           "kontrol": "Aşağı vuruşlar düzenli aralıklarla duyuluyor.",
           "kurtarma": "Dönüşe yetişemiyorsan önce bir ve üçte çal.",
@@ -140,7 +166,7 @@
           },
           "en": {
             "baslik": "Down on every count",
-            "anlatim": "Now play down on the open white pair on every count. Return the pick silently between strokes. Play the fourth stroke too, then stop.",
+            "anlatim": "Play the pattern A A A A. Now play down on the open white pair on every count. Return the pick silently between strokes. Play the fourth stroke too, then stop.",
             "ipucu": "One sound per count.",
             "bak": "Are the strokes evenly spaced?",
             "kurtarma": "If you run out of time to return, play on one and three first."
@@ -160,25 +186,30 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Aşağıdan başla",
-          "anlatim": "Mızrabı boş beyaz çiftin hemen altına getir. Sağ bileğinle küçük bir yay çizerek iki telin üzerinden yukarı geç. Sarı çifte gelmeden dur.",
+          "anlatim": "Boş beyaz çiftte Y - - - çal. Y yukarı vuruş demek. Çiftin hemen altından başla. Birde sağ bileğinle küçük bir yay çizerek iki telin üzerinden yukarı geç. Sarı çifte gelmeden dur ve kalan üç sayıda sesi dinle.",
           "bak": "Uç iki çiftin arasında mı durdu?",
           "kontrol": "Yukarı vuruş beyaz çiftin üstünde, sarı çiftin altında bitiyor.",
           "kurtarma": "Sarı teller de çalıyorsa yayı küçült.",
           "ipucu": "Alttan başla, arada dur.",
           "en": {
             "baslik": "Start from below",
-            "anlatim": "Place the pick just below the open white pair. Trace a small arc with your right wrist to pass upward across both strings. Stop before the yellow pair.",
+            "anlatim": "Play Y - - - on the open white pair. Y means an upstroke. Start just below the pair. On one, trace a small arc with your right wrist to pass upward across both strings. Stop before the yellow pair and listen for the remaining three counts.",
             "ipucu": "Start below, stop in the gap.",
             "bak": "Did the tip stop between the pairs?",
             "kurtarma": "If the yellow strings sound too, make the arc smaller."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "İki yönü dinle",
-          "anlatim": "Boş beyaz çifte birde aşağı vur. İkide altta bekle. Üçte yukarı vur, dörtte bekle. İki sesin gürlüğünü karşılaştır.",
+          "anlatim": "A - Y - desenini çal. Boş beyaz çifte birde aşağı vur. İkide altta bekle. Üçte yukarı vur, dörtte bekle. İki sesin gürlüğünü karşılaştır.",
           "bak": "Hangi yön daha gür?",
           "kontrol": "İki yöndeki sesler birbirine yakın gürlükte.",
           "kurtarma": "Bir vuruş öne çıkıyorsa onu daha hafif çal.",
@@ -190,7 +221,7 @@
           },
           "en": {
             "baslik": "Compare the two directions",
-            "anlatim": "Play down on the open white pair on one. Wait below on two. Play up on three and wait on four. Compare the volume of the two sounds.",
+            "anlatim": "Play the pattern A - Y -. Play down on the open white pair on one. Wait below on two. Play up on three and wait on four. Compare the volume of the two sounds.",
             "ipucu": "Down, wait, up, wait.",
             "bak": "Which direction is louder?",
             "kurtarma": "If one stroke stands out, play it more gently."
@@ -199,7 +230,7 @@
         {
           "tur": "ritim",
           "baslik": "Dönüşü seslendir",
-          "anlatim": "Birde boş beyaz çifte aşağı, ikide aynı çifte yukarı vur. Üç ve dörtte yeni vuruş yapmadan sesi dinle.",
+          "anlatim": "A Y - - desenini çal. Birde boş beyaz çifte aşağı, ikide aynı çifte yukarı vur. Üç ve dörtte yeni vuruş yapmadan sesi dinle.",
           "bak": "İkide ses belirgin mi?",
           "kontrol": "Peş peşe iki ses duyuluyor, ardından ses sönüyor.",
           "kurtarma": "Yukarı vuruş kayboluyorsa birden sonra altta bekleyip dönüşü tek başına dene.",
@@ -211,7 +242,7 @@
           },
           "en": {
             "baslik": "Sound the return",
-            "anlatim": "Play down on the open white pair on one and up on the same pair on two. Listen on three and four without striking again.",
+            "anlatim": "Play the pattern A Y - -. Play down on the open white pair on one and up on the same pair on two. Listen on three and four without striking again.",
             "ipucu": "Down, up, listen, listen.",
             "bak": "Is the sound on two clear?",
             "kurtarma": "If the upstroke disappears, pause below after one and try the return on its own."
@@ -249,7 +280,7 @@
         {
           "tur": "ritim",
           "baslik": "Üç sesi birleştir",
-          "anlatim": "Dorrabın vuruş sırasını yavaşça çalış. Boş beyaz çifte birde aşağı, ikide yukarı, üçte aşağı vur. Dörtte bekle.",
+          "anlatim": "A Y A - desenini çal. Dorrabın vuruş sırasını yavaşça çalış. Boş beyaz çifte birde aşağı, ikide yukarı, üçte aşağı vur. Dörtte bekle.",
           "bak": "Ortadaki ses de duyuluyor mu?",
           "kontrol": "İki aşağı vuruşun arasında yukarı vuruş duyuluyor.",
           "kurtarma": "Ortadaki ses zayıfsa aşağı vuruşları hafiflet.",
@@ -261,7 +292,7 @@
           },
           "en": {
             "baslik": "Join three sounds",
-            "anlatim": "Practise the stroke order of dorrab slowly. On the open white pair, play down on one, up on two and down on three. Wait on four.",
+            "anlatim": "Play the pattern A Y A -. Practise the stroke order of dorrab slowly. On the open white pair, play down on one, up on two and down on three. Wait on four.",
             "ipucu": "Down, up, down, wait.",
             "bak": "Can you hear the middle sound too?",
             "kurtarma": "If the middle sound is weak, soften the downstrokes."
@@ -270,7 +301,7 @@
         {
           "tur": "ritim",
           "baslik": "Başa dön",
-          "anlatim": "Boş beyaz çiftte aynı üçlüyü iki kez çal. Her dört sayısında mızrabı sessizce beyaz çiftin üstüne getir.",
+          "anlatim": "A Y A - A Y A - desenini çal. Boş beyaz çiftte aynı üçlüyü iki kez çal. Her dört sayısında mızrabı sessizce beyaz çiftin üstüne getir.",
           "bak": "İkinci grup da aşağı mı başlıyor?",
           "kontrol": "İki üçlü arasında fazladan tel sesi duyulmuyor.",
           "kurtarma": "Dönüş ses çıkarıyorsa dördü uzatıp sessiz dönüşü tek başına çalış.",
@@ -282,7 +313,7 @@
           },
           "en": {
             "baslik": "Start again",
-            "anlatim": "Play the same group of three twice on the open white pair. On each count of four, silently bring the pick back above the white pair.",
+            "anlatim": "Play the pattern A Y A - A Y A -. Play the same group of three twice on the open white pair. On each count of four, silently bring the pick back above the white pair.",
             "ipucu": "Get ready on four.",
             "bak": "Does the second group also start down?",
             "kurtarma": "If the return makes a sound, stretch out count four and practise the silent return alone."
@@ -302,25 +333,30 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "İki ikiliyi bağla",
-          "anlatim": "Boş beyaz çiftte aşağı ve yukarı çal. Mızrap üstteyken aynı ikiliye yeniden başla. Sağ elin kasılırsa durup dinlen.",
+          "tur": "ritim",
+          "baslik": "İkililerin arasına boşluk koy",
+          "anlatim": "Boş beyaz çiftte A Y - - A Y - - çal. Her ölçüde birde aşağı, ikide yukarı vur. Üç ve dörtte mızrabı çiftin üstünde beklet. Sağ elin kasılırsa durup dinlen.",
           "bak": "Her ikilinin sonunda uç üstte mi?",
           "kontrol": "İki yukarı vuruş da beyaz ve sarı çiftlerin arasında bitiyor.",
           "kurtarma": "Uç aşağıda kalıyorsa yalnız bir ikili çalıp dur.",
-          "ipucu": "Aşağı yukarı, aşağı yukarı.",
+          "ipucu": "Aşağı, yukarı, iki sayı bekle.",
           "en": {
-            "baslik": "Join two pairs of strokes",
-            "anlatim": "Play down and up on the open white pair. With the pick above the pair, start the same two strokes again. If your right hand tightens, stop and rest.",
-            "ipucu": "Down up, down up.",
+            "baslik": "Leave space between pairs of strokes",
+            "anlatim": "Play A Y - - A Y - - on the open white pair. In each bar, play down on one and up on two. Hold the pick above the pair on three and four. If your right hand tightens, stop and rest.",
+            "ipucu": "Down, up, wait two counts.",
             "bak": "Is the tip above the pair after each group of two?",
             "kurtarma": "If the tip ends up below, play just one down and up and stop."
+          },
+          "hedef": {
+            "vurus": "A Y - - A Y - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Dört sayıyı doldur",
-          "anlatim": "Şalalın vuruş sırasını boş beyaz çiftte yavaşça çal. Bir ve üçte aşağı, iki ve dörtte yukarı vur.",
+          "anlatim": "A Y A Y desenini çal. Şalalın vuruş sırasını boş beyaz çiftte yavaşça çal. Bir ve üçte aşağı, iki ve dörtte yukarı vur.",
           "bak": "Dörtte de ses geliyor mu?",
           "kontrol": "Son yukarı vuruş diğerleriyle aynı aralıkta duyuluyor.",
           "kurtarma": "Dört erken geliyorsa önce çalmadan eşit aralıklarla say.",
@@ -332,7 +368,7 @@
           },
           "en": {
             "baslik": "Play all four counts",
-            "anlatim": "Slowly play the stroke order of shalal on the open white pair. Play down on one and three, up on two and four.",
+            "anlatim": "Play the pattern A Y A Y. Slowly play the stroke order of shalal on the open white pair. Play down on one and three, up on two and four.",
             "ipucu": "Play up on four.",
             "bak": "Is there a sound on four too?",
             "kurtarma": "If four comes early, count evenly without playing first."
@@ -341,7 +377,7 @@
         {
           "tur": "ritim",
           "baslik": "Üçlüye dörtlüyle cevap ver",
-          "anlatim": "Boş beyaz çiftte iki kez dörde kadar say. İlk turda aşağı, yukarı, aşağı çal ve dörtte sessiz dön. İkinci turda dönüşü de çal.",
+          "anlatim": "A Y A - A Y A Y desenini çal. Boş beyaz çiftte iki kez dörde kadar say. İlk turda aşağı, yukarı, aşağı çal ve dörtte sessiz dön. İkinci turda dönüşü de çal.",
           "bak": "İki turun sonu nasıl farklı duyuluyor?",
           "kontrol": "İlk turda dörtte ses uzuyor, ikinci turda yeni bir ses başlıyor.",
           "kurtarma": "Sonlar karışıyorsa ilk turda dört yerine bekle, ikinci turda yukarı de.",
@@ -353,7 +389,7 @@
           },
           "en": {
             "baslik": "Answer three strokes with four",
-            "anlatim": "Count to four twice on the open white pair. Play down, up, down and return silently on four in the first round. Sound the return in the second round.",
+            "anlatim": "Play the pattern A Y A - A Y A Y. Count to four twice on the open white pair. Play down, up, down and return silently on four in the first round. Sound the return in the second round.",
             "ipucu": "First a silent return, then a sounding one.",
             "bak": "How do the endings differ?",
             "kurtarma": "If you confuse the endings, say wait instead of four the first time and up the second time."
@@ -389,25 +425,51 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki rengi dinle",
-          "anlatim": "Boş beyaz çifte bir kez aşağı vur. Ses sönünce mızrabı boş sarı çiftin üstüne taşı. Yalnız sarı çifte aşağı vur. Ses nasıl değişti?",
+          "anlatim": "İki boş çiftte A - A - çal. Birde beyaz çifte aşağı vur. İkide mızrabı tellere değdirmeden sarı çiftin üstüne taşı. Üçte yalnız sarı çifte aşağı vur. Dörtte iki sesin tınısını karşılaştır.",
           "bak": "İkinci vuruşta beyaz tellere de değdin mi?",
           "kontrol": "Sarı çifte vurunca mızrap iki çiftin arasında duruyor.",
           "kurtarma": "Beyaz teller de çalıyorsa sarı çiftteki hareketi kısalt.",
           "ipucu": "Beyazı dinle, sonra sarıyı.",
           "en": {
             "baslik": "Listen to the two tone colors",
-            "anlatim": "Play down once on the open white pair. When the sound fades, move the pick above the open yellow pair. Play down on the yellow pair alone. How did the sound change?",
+            "anlatim": "Play A - A - across the two open pairs. Play down on the white pair on one. On two, move above the yellow pair without touching the strings. On three, play down on the yellow pair alone. On four, compare the two tone colors.",
             "ipucu": "Listen to white, then yellow.",
             "bak": "Did you also touch the white strings on the second stroke?",
             "kurtarma": "If the white strings sound too, shorten the stroke on the yellow pair."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 50,
+            "olcu": 4
           }
+        },
+        {
+          "baslik": "Sarı çiftte cevabı çalış",
+          "bak": "Yukarı dönerken hangi telleri duyuyorsun?",
+          "kontrol": "Dört vuruşta da yalnız sarı çift duyuluyor.",
+          "kurtarma": "Beyaz teller de duyulursa aşağı vuruşu iki çiftin arasında bitirip oradan yukarı dön.",
+          "ipucu": "Dönüşe iki çiftin arasından başla.",
+          "en": {
+            "baslik": "Practise the answer on the yellow pair",
+            "bak": "Which strings do you hear on the upstroke?",
+            "kurtarma": "If you hear the white strings too, end the downstroke between the pairs and play up from there.",
+            "ipucu": "Start the upstroke in the gap between the pairs.",
+            "anlatim": "Play A Y A Y on the open yellow pair. Play down on one and three, up on two and four. Listen to the last sound."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "anlatim": "Boş sarı çiftte A Y A Y çal. Bir ve üçte aşağı, iki ve dörtte yukarı vur. Son sesi dinle."
         },
         {
           "tur": "ritim",
           "baslik": "Beyaz sorar, sarı cevaplar",
-          "anlatim": "Boş beyaz çiftte aşağı, yukarı, aşağı çal. Dörtte sessizce sarı çiftin üstüne geç. Boş sarı çiftte aşağı, yukarı, aşağı, yukarı çal ve son sesi dinle.",
+          "anlatim": "A Y A - A Y A Y desenini çal. Boş beyaz çiftte aşağı, yukarı, aşağı çal. Dörtte sessizce sarı çiftin üstüne geç. Boş sarı çiftte aşağı, yukarı, aşağı, yukarı çal ve son sesi dinle.",
           "bak": "Sesin rengi tam cevap başlarken mi değişiyor?",
           "kontrol": "Beyaz çiftteki üç sesi kısa bir bekleme ve sarı çiftte dört ses izliyor.",
           "kurtarma": "Geçişte takılırsan saymayı durdur. Sarı çifti gözünle bulup cevabı tek başına çal.",
@@ -419,7 +481,7 @@
           },
           "en": {
             "baslik": "White calls, yellow answers",
-            "anlatim": "Play down, up, down on the open white pair. On four, move silently above the yellow pair. Play down, up, down, up on the open yellow pair and listen to the last sound.",
+            "anlatim": "Play the pattern A Y A - A Y A Y. Play down, up, down on the open white pair. On four, move silently above the yellow pair. Play down, up, down, up on the open yellow pair and listen to the last sound.",
             "ipucu": "Three on white, switch, four on yellow.",
             "bak": "Does the tone change just as the answer begins?",
             "kurtarma": "If the change is tricky, stop counting. Locate the yellow pair by sight and play the answer on its own."

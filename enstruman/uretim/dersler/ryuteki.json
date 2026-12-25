@@ -68,9 +68,9 @@
       "sira": 2,
       "baslik": "İlk sesin Chū",
       "en": "Your first tone, Chū",
-      "alt": "Alt ses bölgesinde üfleme açısını bul",
-      "alt_en": "Find the blowing angle for the low register",
-      "dk": 5,
+      "alt": "Üfleme açısını bul ve kısa Chū seslerini tekrarla",
+      "alt_en": "Find the blowing angle and repeat short Chū tones",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -119,6 +119,38 @@
             "bak": "Can you hear a flute tone in the rush of air?",
             "kurtarma": "If you hear only air, roll the flute slightly outward and try again. If needed, return to the starting angle and roll slightly inward."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk sesini yankıla",
+          "anlatim": "Bir ve yedi kapalıyken bir vuruş Chū çal. Sesin nasıl başladığını dinle. İki vuruş dinlen, sonra aynı açıyla bir vuruş daha Chū çal.",
+          "bak": "İkinci Chū da ilki gibi yumuşak mı başlıyor?",
+          "kontrol": "İki kısa ses de yumuşak başlıyor.",
+          "kurtarma": "İkinci ses tizleşirse biraz dinlen ve havayı daha yavaş gönder.",
+          "ipucu": "Bir çal, iki dinlen, bir çal.",
+          "en": {
+            "baslik": "Echo your first tone",
+            "anlatim": "With one and seven closed, play Chū for one beat. Listen to how it starts. Rest for two beats, then play Chū for one beat again at the same angle.",
+            "bak": "Does the second Chū start as gently as the first?",
+            "kurtarma": "If the second tone jumps higher, rest a little and slow the air down.",
+            "ipucu": "Play one beat, rest two, play one."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Arayı kısalt",
+          "anlatim": "Önce eşit aralıklarla “Chū, sus, Chū, sus” de. Şimdi aynı ritmi flütte çal. Her Chū ve her sus bir vuruş sürsün. Sesleri nefesle başlat.",
+          "bak": "Susarken de içinden sayıyor musun?",
+          "kontrol": "Birinci ve üçüncü vuruşlarda Chū duyuluyor, ikinci ve dördüncü vuruşlar sessiz kalıyor.",
+          "kurtarma": "Acele ediyorsan önce daha yavaş say, sonra o hızda çal.",
+          "ipucu": "Tek sayılarda üfle.",
+          "en": {
+            "baslik": "Shorten the rest",
+            "anlatim": "First say “Chū, rest, Chū, rest” at an even pace. Now play that rhythm on the flute. Give each Chū and each rest one beat. Start each tone with your breath.",
+            "bak": "Do you keep counting silently during the rests?",
+            "kurtarma": "If you rush, count more slowly first, then play at that pace.",
+            "ipucu": "Blow on the odd beats."
+          }
         }
       ]
     },
@@ -129,9 +161,9 @@
       "sira": 3,
       "baslik": "Chū’yu sürdür",
       "en": "Sustain Chū",
-      "alt": "Aynı sesi yeniden başlat ve iki vuruş tut",
-      "alt_en": "Restart the same tone and hold it for two beats",
-      "dk": 4,
+      "alt": "Chū ile kısa ve uzun sesleri sırayla çal",
+      "alt_en": "Alternate short and long Chū tones",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -180,6 +212,22 @@
             "bak": "Can you hear a clear gap?",
             "kurtarma": "If the second entry feels rushed, lengthen the rest and breathe comfortably."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa ve uzun Chū",
+          "anlatim": "“Chū, sus, uzun Chū” diye söyle. İlk Chū ve sus birer vuruş, son Chū iki vuruş sürsün. Flütte aynı ritmi çal. Dinlenip duyduğun ritmi tekrarla.",
+          "bak": "Son Chū dördüncü vuruşun sonuna kadar sürüyor mu?",
+          "kontrol": "Kısa bir ses ve bir vuruş sessizliğin ardından kesintisiz uzun bir ses geliyor.",
+          "kurtarma": "Uzun ses bölünürse yalnızca üç ve dört diye içinden sayarken tek nefesle Chū çal.",
+          "ipucu": "Üçte başla, dört bitince kes.",
+          "en": {
+            "baslik": "Short and long Chū",
+            "anlatim": "Say “Chū, rest, long Chū.” Give the first Chū and the rest one beat each and the last Chū two beats. Play the same rhythm on the flute. Rest and repeat the rhythm you heard.",
+            "bak": "Does the final Chū last through the end of beat four?",
+            "kurtarma": "If the long tone breaks, play just one Chū in a single breath while counting three and four silently.",
+            "ipucu": "Start on three and stop at the end of four."
+          }
         }
       ]
     },
@@ -190,9 +238,9 @@
       "sira": 4,
       "baslik": "Chū’dan Shaku’ya",
       "en": "From Chū to Shaku",
-      "alt": "Sol orta parmakla sesi kalınlaştır",
-      "alt_en": "Lower the pitch with your left middle finger",
-      "dk": 4,
+      "alt": "Chū ve Shaku ile aynı ezgiyi iki ritimde çal",
+      "alt_en": "Play the same Chū and Shaku melody in two rhythms",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -241,6 +289,22 @@
             "bak": "Does the tone break on the way back?",
             "kurtarma": "If the sound drops out, play just Chū to Shaku and rest. Then add the return."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Shaku’yu uzat",
+          "anlatim": "Chū, Shaku, Chū çal. Her sese bir vuruş ver. Dinlenip aynı ezgiyi bu kez ortadaki sesi uzatarak çal. Birde Chū, iki ve üçte kesintisiz Shaku, dörtte Chū çal.",
+          "bak": "İkinci çalışında pes seste daha uzun kalıyor musun?",
+          "kontrol": "İkinci çalışta Shaku iki vuruş sürüyor ve Chū dördüncü vuruşta geri geliyor.",
+          "kurtarma": "Erken dönersen sol orta parmağını üçüncü vuruş bitene kadar ikinci delikte tut.",
+          "ipucu": "İkide indir, dörtte kaldır.",
+          "en": {
+            "baslik": "Stretch out Shaku",
+            "anlatim": "Play Chū, Shaku, Chū for one beat each. Rest and play the melody again, stretching the middle tone. Play Chū on one, hold Shaku through two and three, and play Chū on four.",
+            "bak": "Do you stay on the lower tone longer the second time?",
+            "kurtarma": "If you return early, keep your left middle finger on hole two through the end of beat three.",
+            "ipucu": "Lower on two, lift on four."
+          }
         }
       ]
     },
@@ -251,9 +315,9 @@
       "sira": 5,
       "baslik": "Jō ile bir adım daha in",
       "en": "Step down to Jō",
-      "alt": "Sol yüzük parmağıyla üçüncü sesi ekle",
-      "alt_en": "Add a third tone with your left ring finger",
-      "dk": 5,
+      "alt": "Jō’ya in ve üç sesli çıkışı kulaktan tekrarla",
+      "alt_en": "Descend to Jō and repeat the three rising tones by ear",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -302,6 +366,22 @@
             "bak": "Can you hear Shaku in the middle?",
             "kurtarma": "If the middle tone disappears, stay on Shaku for two beats before moving up to Chū."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çıkışı yankıla",
+          "anlatim": "Jō, Shaku, Chū çal. Jō ve Shaku birer, Chū iki vuruş sürsün. Son sesi dinle. İki vuruş dinlenirken Jō tutuşuna dön. Ekrana bakmadan aynı ezgiyi tekrarla.",
+          "bak": "İki çıkış da aynı uzun sesle mi bitiyor?",
+          "kontrol": "Her iki çıkışta da iki kısa sesin ardından uzun Chū duyuluyor.",
+          "kurtarma": "Başlangıcı unutursan bir, iki, üç ve yediyi kapat. Ses adlarını ritimle söyleyip yeniden çal.",
+          "ipucu": "İki kısa, bir uzun.",
+          "en": {
+            "baslik": "Echo the climb",
+            "anlatim": "Play Jō, Shaku, Chū. Give Jō and Shaku one beat each and Chū two beats. Listen to the last tone. Return to the Jō fingering during a two-beat rest. Repeat the melody without looking at the screen.",
+            "bak": "Do both climbs end on the same long tone?",
+            "kurtarma": "If you forget how to start, close one, two, three and seven. Say the tone names in rhythm and play again.",
+            "ipucu": "Two short, one long."
+          }
         }
       ]
     },
@@ -312,9 +392,9 @@
       "sira": 6,
       "baslik": "Küçük Dalga",
       "en": "Little Wave",
-      "alt": "Üç sesle iki kısa cümle çal",
-      "alt_en": "Play two short phrases with three tones",
-      "dk": 5,
+      "alt": "İnişi ve çıkışı birleştirip Küçük Dalga’yı ezberden çal",
+      "alt_en": "Join the falling and rising phrases and play Little Wave from memory",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -350,6 +430,22 @@
         },
         {
           "tur": "serbest",
+          "baslik": "Dönüşü tek başına çal",
+          "anlatim": "Bir, iki, üç ve yedi kapalıyken Jō çal. İkide sol yüzük parmağını kaldırıp Shaku çal. Üçte sol orta parmağını kaldırıp Chū çal ve dördüncü vuruşun sonuna kadar sürdür.",
+          "bak": "Çıkışın ritmi inişle aynı mı?",
+          "kontrol": "İnişteki gibi iki kısa sesin ardından bir uzun ses geliyor.",
+          "kurtarma": "Parmakların birlikte kalkarsa ikinci vuruşta dur. Shaku için ikinci deliği kapalı tutup çıkışı yeniden dene.",
+          "ipucu": "Jō, Shaku, uzun Chū.",
+          "en": {
+            "baslik": "Play the return on its own",
+            "anlatim": "Play Jō with one, two, three and seven closed. On two, lift your left ring finger for Shaku. On three, lift your left middle finger for Chū and hold it through the end of four.",
+            "bak": "Does the climb have the same rhythm as the descent?",
+            "kurtarma": "If both fingers lift together, pause on beat two. Keep hole two closed for Shaku and try the climb again.",
+            "ipucu": "Jō, Shaku, long Chū."
+          }
+        },
+        {
+          "tur": "serbest",
           "baslik": "Dalgayı tamamla",
           "anlatim": "Chū, Shaku, uzun Jō çal. İki vuruş dinlen. Jō ile yeniden başla. Sol yüzük parmağını kaldırıp Shaku’ya, sonra sol orta parmağını kaldırıp Chū’ya çık. Bu dönüşte Jō ve Shaku birer, Chū iki vuruş sürsün.",
           "bak": "Aranın iki yanında aynı pes sesi duyuyor musun?",
@@ -362,6 +458,22 @@
             "ipucu": "Long Jō, rest, short Jō.",
             "bak": "Do you hear the same low tone on both sides of the rest?",
             "kurtarma": "If you lose the return, keep the Jō fingering during the rest. Play just Jō, Shaku, long Chū and rest."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Küçük Dalga’yı ezberden çal",
+          "anlatim": "Flütü dizlerine bırak. “Chū, Shaku, uzun Jō” diye söyle. İki vuruş sus, sonra “Jō, Shaku, uzun Chū” diye cevap ver. Kısa sesleri birer, uzun sesleri ikişer vuruş tut. Şimdi ekrana bakmadan iki cümleyi aradaki sessizlikle birlikte çal.",
+          "bak": "Sonda ilk Chū’ya geri döndüğünü duyuyor musun?",
+          "kontrol": "Ezgi kısa Chū ile başlayıp uzun Chū ile bitiyor. İki cümle arasındaki sessizlik korunuyor.",
+          "kurtarma": "Bir cümleyi unutursan yalnız o cümleyi söyle ve flütte tekrarla. Sonra ikisini birleştir.",
+          "ipucu": "İnerken Jō’yu, çıkarken Chū’yu uzat.",
+          "en": {
+            "baslik": "Play Little Wave from memory",
+            "anlatim": "Rest the flute on your lap. Sing “Chū, Shaku, long Jō.” Rest for two beats, then answer with “Jō, Shaku, long Chū.” Give short tones one beat each and long tones two beats each. Now play both phrases with the rest between them without looking at the screen.",
+            "bak": "Can you hear the return to the opening Chū at the end?",
+            "kurtarma": "If you forget a phrase, sing just that phrase and repeat it on the flute. Then join the two.",
+            "ipucu": "Hold Jō on the way down and Chū on the way up."
           }
         }
       ]

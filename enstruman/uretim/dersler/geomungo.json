@@ -84,8 +84,8 @@
       "sira": 2,
       "baslik": "Munhyeon ile ilk ses",
       "en": "Your first sound on munhyeon",
-      "alt": "Suldae tutuşu ve hafif dışa vuruş",
-      "alt_en": "Holding the suldae and playing a light outward stroke",
+      "alt": "Suldae tutuşu ve dört sayımda dışa vuruşlar",
+      "alt_en": "Suldae grip and outward strokes over four beats",
       "dk": 4,
       "adimlar": [
         {
@@ -121,22 +121,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Hafifçe dışa it",
-          "anlatim": "Akort kontrol edildiyse sol elini tellerden uzak tut. Suldaeyle munhyeonu kendinden uzağa doğru hafifçe itip bırak. Bu vuruşa sojeom denir. Ses sönünce yeniden dene.",
+          "anlatim": "“A - - -” desenini çal. Akort kontrol edildiyse sol elini tellerden uzak tut. Birde suldaeyle munhyeonu kendinden uzağa hafifçe itip bırak. A bu dışa vuruşu (sojeom) gösterir. Her kısa çizgide yeni bir vuruş yapmadan bir sayı bekle. İki, üç, dört diye sayarken sesi dinle.",
           "bak": "Uç ikinci tel olan yuhyeona da değiyor mu?",
           "kontrol": "Tek bir ses başlıyor ve giderek hafifliyor.",
           "kurtarma": "İkinci tel de duyulursa dışa hareketi küçült.",
           "ipucu": "Yakın teli kendinden uzağa it.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 48
           },
           "en": {
             "baslik": "Push gently outward",
-            "anlatim": "Once tuning is checked, keep your left hand off the strings. Use the suldae to push munhyeon gently away from you and release it. This stroke is called sojeom. Try again when the sound fades.",
+            "anlatim": "Play the pattern “A - - -”. Once tuning is checked, keep your left hand off the strings. On one, gently push munhyeon away from you with the suldae and release it. A marks this outward stroke (sojeom). Each dash means one beat without a new stroke. Listen as you count two, three, four.",
             "ipucu": "Push the near string away from you.",
             "bak": "Does the tip also touch string two, yuhyeon?",
             "kurtarma": "If you hear the second string too, shorten the outward movement."
+          }
+        },
+        {
+          "tur": "ritim",
+          "kontrol": "İki ayrı sesin ardından ikinci ses uzuyor.",
+          "en": {
+            "baslik": "Play two outward strokes",
+            "anlatim": "Play the pattern “A A - -”. Play outward on open munhyeon on one and two. Bring the suldae back silently over the string between strokes. Listen to the second sound on three and four.",
+            "bak": "Does the tip brush the string on the way back?",
+            "kurtarma": "If you hear an extra sound, lift the tip a little higher on the return.",
+            "ipucu": "Out, out, listen, listen."
+          },
+          "baslik": "İki kez dışa vur",
+          "anlatim": "“A A - -” desenini çal. Boş munhyeonda bir ve ikide dışa vur. Arada suldaeyi telin üstünden sessizce geri getir. Üç ve dörtte ikinci sesi dinle.",
+          "bak": "Dönüşte uç tele sürtüyor mu?",
+          "kurtarma": "Fazladan ses duyarsan dönüşte ucu biraz daha kaldır.",
+          "ipucu": "Dışa, dışa, dinle, dinle.",
+          "hedef": {
+            "vurus": "A A - -",
+            "olcu": 4,
+            "tempo": 48
           }
         }
       ]
@@ -169,41 +192,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İçe çek",
-          "anlatim": "Birinci teli boş bırak. Suldaenin ucuyla bu teli kendine doğru hafifçe çekip bırak. Bu içe vuruşa tteul denir. Dinle ve tekrarla.",
+          "anlatim": "“Y - - -” desenini çal. Birinci teli boş bırak. Birde suldaenin ucuyla teli kendine doğru hafifçe çekip bırak. Y bu içe vuruşu (tteul) gösterir. İki, üç, dört diye sayarken sesi dinle ve ucu telin üstünden ilk aralığa geri getir.",
           "bak": "Çubuk öğrenciye doğru mu geliyor?",
           "kontrol": "İçe harekette yakın tel tek başına duyuluyor.",
           "kurtarma": "Ses çıkmazsa ucu aralıktan birinci tele yaklaştırıp yeniden çek.",
           "ipucu": "Tteul sana doğru.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 48
           },
           "en": {
             "baslik": "Pluck inward",
-            "anlatim": "Leave string one open. Use the tip of the suldae to pluck it gently toward you. This inward stroke is called tteul. Listen and repeat.",
+            "anlatim": "Play the pattern “Y - - -”. Leave string one open. On one, use the suldae tip to pluck the string gently toward you. Y marks this inward stroke (tteul). Listen as you count two, three, four and lift the tip back over the string into the first gap.",
             "ipucu": "Tteul comes toward you.",
             "bak": "Does the stick travel toward the player?",
             "kurtarma": "If there's no sound, move the tip closer to string one from inside the gap and pluck again."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki sesi eşleştir",
-          "anlatim": "Munhyeonda önce dışa it, sonra içe çek. Yavaşça bir, iki diye say. Birde dışa, ikide içe çal. İki sesin gürlüğünü dinle.",
+          "anlatim": "“A Y” desenini çal. Munhyeonda önce dışa it, sonra içe çek. Yavaşça bir, iki diye say. Birde dışa, ikide içe çal. İki sesin gürlüğünü dinle.",
           "bak": "Yön değişirken uç aynı telde kalıyor mu?",
           "kontrol": "Aynı telden benzer gürlükte iki ayrı ses geliyor.",
           "kurtarma": "Bir ses baskınsa o yönde daha hafif çal.",
           "ipucu": "Bir dışa, iki içe.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A Y",
+            "olcu": 2,
+            "tempo": 48
           },
           "en": {
             "baslik": "Match the two sounds",
-            "anlatim": "On munhyeon, push out and then pluck in. Count one, two slowly. Play outward on one and inward on two. Listen to the volume of each sound.",
+            "anlatim": "Play the pattern “A Y”. On munhyeon, push out and then pluck in. Count one, two slowly. Play outward on one and inward on two. Listen to the volume of each sound.",
             "ipucu": "One out, two in.",
             "bak": "Does the tip stay on the same string as it changes direction?",
             "kurtarma": "If one sound stands out, play more gently in that direction."
+          }
+        },
+        {
+          "tur": "ritim",
+          "kontrol": "Dört ses eşit aralıklarla aynı telden geliyor.",
+          "en": {
+            "baslik": "Alternate strokes for four beats",
+            "anlatim": "Play the pattern “A Y A Y”. On open munhyeon, play outward on one and three and inward on two and four. Keep counting without a pause between two and three.",
+            "bak": "Are both inward strokes on the same string?",
+            "kurtarma": "If three comes late, shorten the inward stroke on two.",
+            "ipucu": "Out, in, out, in."
+          },
+          "baslik": "Yön değiştirerek dörde say",
+          "anlatim": "“A Y A Y” desenini çal. Boş munhyeonda bir ve üçte dışa, iki ve dörtte içe çal. İki ile üç arasında durmadan say.",
+          "bak": "İkinci çekiş de birinciyle aynı telde mi?",
+          "kurtarma": "Üçte gecikirsen ikideki çekişi kısalt.",
+          "ipucu": "Dışa, içe, dışa, içe.",
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 54
           }
         }
       ]
@@ -239,41 +287,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Bir ve üçte çal",
-          "anlatim": "Yavaşça dörde kadar say. Boş munhyeonda bir ve üçte dışa çal. İki ve dörtte çubuğu tele değdirmeden başlangıç tarafına getir. Ses sürsün.",
+          "anlatim": "“A - A -” desenini çal. Yavaşça dörde kadar say. Boş munhyeonda bir ve üçte dışa çal. İki ve dörtte çubuğu tele değdirmeden başlangıç tarafına getir. Ses sürsün.",
           "bak": "Geri dönerken yeni ses çıkıyor mu?",
           "kontrol": "İki ve dörtte yalnız önceki sesin uzantısı duyuluyor.",
           "kurtarma": "Dönüşte tel çınlarsa ucu telin üstünden geçir.",
           "ipucu": "Çal, bekle, çal, bekle.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 56
           },
           "en": {
             "baslik": "Play on one and three",
-            "anlatim": "Count slowly to four. Play open munhyeon outward on one and three. On two and four, return the stick to the starting side without touching the string. Let it ring.",
+            "anlatim": "Play the pattern “A - A -”. Count slowly to four. Play open munhyeon outward on one and three. On two and four, return the stick to the starting side without touching the string. Let it ring.",
             "ipucu": "Play, wait, play, wait.",
             "bak": "Is there an extra sound on the return?",
             "kurtarma": "If the return sounds the string, lift the tip clear as you cross."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üçte bekle",
-          "anlatim": "Aynı açık telde dışa vuruşlarla bir, iki ve dörtte çal. Üçte yeni ses çıkarma. Dörtteki sesi duyunca dur.",
+          "anlatim": "“A A - A” desenini çal. Boş munhyeonda bir, iki ve dörtte dışa çal. Üçte yeni ses çıkarma. Dörtteki vuruştan sonra ucu telin üstünden geri getir ve birde yeniden başla.",
           "bak": "Üçüncü sayımda el bekliyor mu?",
           "kontrol": "Başta iki yakın vuruş, aradan sonra tek vuruş duyuluyor.",
           "kurtarma": "Dördü erken çalıyorsan önce “çal, çal, bekle, çal” de.",
           "ipucu": "Boşluk üçüncü sayımda.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A A - A",
+            "olcu": 4,
+            "tempo": 52
           },
           "en": {
             "baslik": "Wait on three",
-            "anlatim": "On the same open string, play outward on one, two and four. Make no new sound on three. Stop after the sound on four.",
+            "anlatim": "Play the pattern “A A - A”. Play outward on open munhyeon on one, two and four. Skip three. After the stroke on four, lift the tip back over the string and start again on one.",
             "ipucu": "Leave the third count open.",
             "bak": "Does the hand wait on the third count?",
             "kurtarma": "If four comes early, say “play, play, wait, play” first."
+          }
+        },
+        {
+          "tur": "ritim",
+          "kontrol": "İlk ses ikide, içe çekiş dörtte duyuluyor.",
+          "en": {
+            "baslik": "Wait on the first beat",
+            "anlatim": "Play the pattern “- A - Y”. Count one silently on open munhyeon. Play outward on two. Hold the tip in the first gap as the sound rings on three. Pluck inward on four.",
+            "bak": "Do you wait one beat after four?",
+            "kurtarma": "If you come in early, first count “one, heung, three, heung”.",
+            "ipucu": "Wait, out, wait, in."
+          },
+          "baslik": "İlk sayımda bekle",
+          "anlatim": "“- A - Y” desenini çal. Boş munhyeonda biri içinden say. İkide dışa çal, üçte ses uzarken ucu ilk aralıkta tut. Dörtte içe çek.",
+          "bak": "Dörtten sonra bir sayım bekliyor musun?",
+          "kurtarma": "Erken girersen önce “bir, heung, üç, heung” diye say.",
+          "ipucu": "Bekle, dışa, bekle, içe.",
+          "hedef": {
+            "vurus": "- A - Y",
+            "olcu": 4,
+            "tempo": 56
           }
         }
       ]
@@ -306,41 +379,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Uzak teli dinle",
-          "anlatim": "Sol elin tellere değmesin. Altıncı teli suldaeyle kendinden uzağa hafifçe itip bırak. Ses söndükten sonra “cheong” de. Bu heceyi burada muhyeon için kullanacağız.",
+          "anlatim": "“A - - -” desenini çal. Sol elin tellere değmesin. Birde altıncı teli suldaeyle kendinden uzağa hafifçe itip bırak. İki ve üçte dinle. Dörtte “cheong” de. Bu heceyi burada muhyeon için kullanacağız.",
           "bak": "Beşinci tel de titreşiyor mu?",
           "kontrol": "Uzak telin tek sesi, ardından cheong hecesi duyuluyor.",
           "kurtarma": "İki tel duyarsan başlangıçta ucu altıncı tele yaklaştır.",
           "ipucu": "Uzak tel için cheong.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 48
           },
           "en": {
             "baslik": "Listen to the far string",
-            "anlatim": "Keep your left hand clear. Gently push string six away from you with the suldae and release it. Once the sound fades, say “cheong”. Here we'll use this syllable for muhyeon.",
+            "anlatim": "Play the pattern “A - - -”. Keep your left hand off the strings. On one, gently push string six away from you with the suldae and release it. Listen on two and three. Say “cheong” on four. Here we use this syllable for muhyeon.",
             "ipucu": "Cheong for the far string.",
             "bak": "Is the fifth string vibrating too?",
             "kurtarma": "If you hear two strings, start with the tip closer to string six."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Uzak tele git ve geri dön",
-          "anlatim": "Dörde say. Birde yakın teli dışa çal. İkide çubuğu kaldırıp uzak tele geç. Üçte uzak teli dışa çal. Dörtte havadan yakın tele dön. Tekrarla.",
+          "anlatim": "“A - A -” desenini çal. Dörde say. Birde yakın teli dışa çal. İkide çubuğu kaldırıp uzak tele geç. Üçte uzak teli dışa çal. Dörtte havadan yakın tele dön. Tekrarla.",
           "bak": "Geçişte uç aradaki tellerin üstünden geçiyor mu?",
           "kontrol": "Yakın ve uzak tel sırayla duyuluyor. Arada tel tarama sesi yok.",
           "kurtarma": "Geçiş sesliyse saymayı yavaşlatıp yolu önce sessizce dene.",
           "ipucu": "Bir yakın, üç uzak.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 48
           },
           "en": {
             "baslik": "Go there and back",
-            "anlatim": "Count to four. On one, play the near string outward. On two, lift and cross to the far string. On three, play it outward. On four, return above the strings to the near one. Repeat.",
+            "anlatim": "Play the pattern “A - A -”. Count to four. On one, play the near string outward. On two, lift and cross to the far string. On three, play it outward. On four, return above the strings to the near one. Repeat.",
             "ipucu": "Near on one, far on three.",
             "bak": "Does the tip clear the middle strings during the crossing?",
             "kurtarma": "If the crossing is noisy, slow the count and rehearse the path silently."
+          }
+        },
+        {
+          "tur": "ritim",
+          "kontrol": "İki yakın tel sesini tek uzak tel sesi izliyor. Dönüş sessiz.",
+          "en": {
+            "baslik": "Two near sounds, one far sound",
+            "anlatim": "Play the pattern “A Y - A - -”. Count to six. On open munhyeon play outward on one and inward on two. Lift the suldae and cross to open muhyeon on three. Play outward on four. Return above the strings on five and wait on six.",
+            "bak": "Do you hear only the far string on four?",
+            "kurtarma": "If string five also rings, lower the tip closer to string six on three.",
+            "ipucu": "Heung, heung, wait, cheong, return, wait."
+          },
+          "baslik": "İki yakın ses, bir uzak ses",
+          "anlatim": "“A Y - A - -” desenini çal. Altıya say. Boş munhyeonda birde dışa, ikide içe çal. Üçte suldaeyi kaldırıp boş muhyeona geç. Dörtte dışa vur. Beşte havadan yakın tele dön, altıda bekle.",
+          "bak": "Dörtte yalnız uzak tel mi duyuluyor?",
+          "kurtarma": "Beşinci tel de duyulursa üçte ucu altıncı tele daha yakın indir.",
+          "ipucu": "Heung, heung, bekle, cheong, dön, bekle.",
+          "hedef": {
+            "vurus": "A Y - A - -",
+            "olcu": 6,
+            "tempo": 48
           }
         }
       ]
@@ -357,57 +455,63 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soruyu çal",
-          "anlatim": "Dörde say. Yakın telde birde dışa, ikide içe çal. Üçte çubuğu kaldırıp uzak tele geç. Dörtte uzak teli dışa çal.",
+          "anlatim": "“A Y - A” desenini çal. Dörde say. Yakın telde birde dışa, ikide içe çal. Üçte çubuğu kaldırıp uzak tele geç. Dörtte uzak teli dışa çal. Tekrara geçerken ucu tellerin üstünden yakın tele getir.",
           "bak": "Yön değişimi yakın telde mi oluyor?",
           "kontrol": "Yakın tel iki kez duyuluyor. Bir vuruşluk boşluğun ardından uzak tel duyuluyor.",
           "kurtarma": "Geçişte acele edersen “heung, heung, bekle, cheong” diye say.",
           "ipucu": "Yakın, yakın, bekle, uzak.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A Y - A",
+            "olcu": 4,
+            "tempo": 48
           },
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Count to four. On the near string play outward on one and inward on two. Lift and cross to the far string on three. Play the far string outward on four.",
+            "anlatim": "Play the pattern “A Y - A”. Count to four. On the near string play outward on one and inward on two. Lift and cross to the far string on three. Play the far string outward on four. Lift the tip over the strings to return to the near string for the repeat.",
             "ipucu": "Near, near, wait, far.",
             "bak": "Does the direction change happen on the near string?",
             "kurtarma": "If you rush the crossing, count “heung, heung, wait, cheong”."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevabı çal",
-          "anlatim": "Uzak telde birde dışa çal. İkide havadan yakın tele dön. Yakın telde üçte dışa, dörtte içe çal.",
+          "anlatim": "“A - A Y” desenini çal. Uzak telde birde dışa çal. İkide havadan yakın tele dön. Yakın telde üçte dışa, dörtte içe çal. Tekrara geçerken ucu tellerin üstünden uzak tele getir.",
           "bak": "Son iki vuruş aynı telde mi?",
           "kontrol": "Uzak telden sonra bir boşluk ve iki yakın tel sesi duyuluyor.",
           "kurtarma": "Yakın tele erken vurursan “cheong, bekle, heung, heung” diye say.",
           "ipucu": "Uzak, bekle, yakın, yakın.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A - A Y",
+            "olcu": 4,
+            "tempo": 48
           },
           "en": {
             "baslik": "Play the response",
-            "anlatim": "Play the far string outward on one. Return above the strings to the near string on two. On the near string play outward on three and inward on four.",
+            "anlatim": "Play the pattern “A - A Y”. Play the far string outward on one. Return above the strings to the near string on two. On the near string play outward on three and inward on four. Lift the tip over the strings to return to the far string for the repeat.",
             "ipucu": "Far, wait, near, near.",
             "bak": "Are the last two strokes on the same string?",
             "kurtarma": "If you play the near string early, count “cheong, wait, heung, heung”."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soru ve cevabı birleştir",
-          "anlatim": "İki kez dörde say. Önce yakın, yakın, bekle, uzak. Ara vermeden uzak, bekle, yakın, yakın. Yakın tel çiftlerinde dışa sonra içe çal. Uzak telde her seferinde dışa çal. Son sesi dinle.",
+          "anlatim": "“A Y - A A - A Y” desenini çal. İki kez dörde say. Önce yakın, yakın, bekle, uzak. Ara vermeden uzak, bekle, yakın, yakın. Yakın tel çiftlerinde dışa sonra içe çal. Uzak telde her seferinde dışa çal. Son sesi dinle.",
           "bak": "İki cümlenin birleştiği yerde el uzak telde kalıyor mu?",
           "kontrol": "Ortada iki uzak tel sesi art arda geliyor. Cümle yakın telde bitiyor.",
           "kurtarma": "Ortada duraksarsan uzak telde yalnız “dört, bir” çalış. Ucu iki vuruş arasında telin üstünden geri getir.",
           "ipucu": "Dört ve bir aynı uzak telde.",
           "hedef": {
-            "sure_sn": 30
+            "vurus": "A Y - A A - A Y",
+            "olcu": 8,
+            "tempo": 48
           },
           "en": {
             "baslik": "Join the call and response",
-            "anlatim": "Count to four twice. Play near, near, wait, far. Go straight into far, wait, near, near. Play each near pair outward then inward. Always play outward on the far string. Listen to the last sound fade.",
+            "anlatim": "Play the pattern “A Y - A A - A Y”. Count to four twice. Play near, near, wait, far. Go straight into far, wait, near, near. Play each near pair outward then inward. Always play outward on the far string. Listen to the last sound fade.",
             "ipucu": "Four and one on the same far string.",
             "bak": "Does the hand stay at the far string where the phrases meet?",
             "kurtarma": "If you hesitate in the middle, practise just “four, one” on the far string. Return the tip over the string between strokes."

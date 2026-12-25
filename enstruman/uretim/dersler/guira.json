@@ -44,16 +44,21 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bir kez aşağı",
-          "anlatim": "Dişleri kabartılara değdir. Tarağı bir kez hafifçe aşağı kaydır ve dur. Metalin sesi güçlü çıkabilir. Güirayı kulağından uzak tut.",
+          "anlatim": "D- (D = aşağı sıyırma, - = sus). Dişleri kabartılara değdir. Tarağı bir kez hafifçe aşağı kaydır ve dur. Metalin sesi güçlü çıkabilir. Güirayı kulağından uzak tut.",
           "bak": "Tarak yüzey boyunca aşağı kayıyor mu?",
           "kontrol": "Tek bir hışırtı duyuluyor, ardından ses kesiliyor.",
           "kurtarma": "Yalnızca tık sesi gelirse önce dişleri yüzeye koy, sonra aşağı kaydır.",
           "ipucu": "Değdir, kaydır, dur.",
+          "hedef": {
+            "desen": "D-",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "One downward scrape",
-            "anlatim": "Touch the teeth to the bumps. Slide the scraper gently down once and stop. The metal can be loud. Keep the güira away from your ear.",
+            "anlatim": "D- (D = downstroke, - = rest). Touch the teeth to the bumps. Slide the scraper gently down once and stop. The metal can be loud. Keep the güira away from your ear.",
             "bak": "Does the scraper slide down along the surface?",
             "kurtarma": "If you hear only a click, set the teeth on the surface before sliding down.",
             "ipucu": "Touch, slide, stop."
@@ -73,52 +78,63 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dönüşü duy",
-          "anlatim": "Bir kez aşağı sıyır. Durduğun yerde bekle. Şimdi aynı yoldan yukarı sıyır ve yukarı çıkarken gelen sesi dinle.",
+          "anlatim": "D-T- (D = aşağı sıyırma, T = yukarı sıyırma, - = sus). Birde aşağı sıyır. İkide durduğun yerde bekle. Üçte aynı yoldan yukarı sıyır ve dönüşün sesini dinle. Dörtte sus.",
           "bak": "Yukarı hareket aşağı hareketin bittiği yerde mi başlıyor?",
           "kontrol": "Aralarında kısa bir sessizlik olan iki sıyırma duyuluyor.",
           "kurtarma": "Dönüş sessizse yukarı çıkmadan önce dişleri kabartılara değdir.",
           "ipucu": "Durduğun yerden geri dön.",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "Hear the return",
-            "anlatim": "Scrape down once. Pause where you stopped. Now scrape back up along the same path and listen to the return.",
+            "anlatim": "D-T- (D = downstroke, T = upstroke, - = rest). Scrape down on one. Pause in place on two. Scrape back up along the same path on three and listen to the return. Rest on four.",
             "bak": "Does the upstroke start where the downstroke ends?",
             "kurtarma": "If the return is silent, touch the teeth to the bumps before moving up.",
             "ipucu": "Return from where you stopped."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Teması koru",
-          "anlatim": "Bu kez aşağı sıyırır sıyırmaz yukarı dön. Yön değiştirirken dişleri yüzeyden kaldırma.",
+          "anlatim": "DT (D = aşağı sıyırma, T = yukarı sıyırma). Bu kez aşağı sıyırır sıyırmaz yukarı dön. Yön değiştirirken dişleri yüzeyden kaldırma.",
           "bak": "Dönüşte tarak gövdeden ayrılıyor mu?",
           "kontrol": "İki yön arasında sessiz bir boşluk duyulmuyor.",
           "kurtarma": "Arada boşluk varsa daha yavaş kaydır ve dönüşü izle.",
           "ipucu": "Tarak yüzeyde kalsın.",
+          "hedef": {
+            "desen": "DT",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "Stay in contact",
-            "anlatim": "This time go straight back up after scraping down. Keep the teeth on the surface as you change direction.",
+            "anlatim": "DT (D = downstroke, T = upstroke). This time go straight back up after scraping down. Keep the teeth on the surface as you change direction.",
             "bak": "Does the scraper leave the body at the turn?",
             "kurtarma": "If there is a gap, slide more slowly and watch the turn.",
             "ipucu": "Keep the scraper on the surface."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "İki gidiş dönüş",
-          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Bir ve üçte aşağı, iki ve dörtte yukarı sıyır. Dörtteki dönüşü bitirince dur.",
+          "anlatim": "DTDT (D = aşağı sıyırma, T = yukarı sıyırma). Bir, iki, üç, dört diye eşit aralıklarla say. Bir ve üçte aşağı, iki ve dörtte yukarı sıyır. Dörtteki dönüşü bitirince dur.",
           "bak": "Her sayıda yön değişiyor mu?",
           "kontrol": "Dört sıyırma eşit aralıklarla duyuluyor.",
           "kurtarma": "İkinci çift hızlanırsa önce yalnızca say, sonra tarağı kat.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "hedef": {
-            "vurus": "A Y A Y",
+            "desen": "DTDT",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Two round trips",
-            "anlatim": "Count one, two, three, four evenly. Scrape down on one and three, up on two and four. Stop after the upstroke on four.",
+            "anlatim": "DTDT (D = downstroke, T = upstroke). Count one, two, three, four evenly. Scrape down on one and three, up on two and four. Stop after the upstroke on four.",
             "bak": "Does the direction change with each count?",
             "kurtarma": "If the second pair speeds up, count alone first, then add the scraper.",
             "ipucu": "Down, up, down, up."
@@ -138,19 +154,45 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sese yer aç",
-          "anlatim": "Birde kısa bir aşağı sıyırma yap. İkide sessiz kal. Üçte kısa bir yukarı sıyırma yap. Dörtte bekle.",
+          "anlatim": "D-T- (D = aşağı sıyırma, T = yukarı sıyırma, - = sus). Birde kısa bir aşağı sıyırma yap. İkide sessiz kal. Üçte kısa bir yukarı sıyırma yap. Dörtte bekle.",
           "bak": "İki ve dörtte tarak duruyor mu?",
           "kontrol": "Kısa seslerin arasında belirgin sessizlik var.",
           "kurtarma": "Ses uzuyorsa tarağı daha erken durdur.",
           "ipucu": "Birde aşağı, üçte yukarı.",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "Leave space",
-            "anlatim": "Make a short downstroke on one. Stay silent on two. Make a short upstroke on three. Wait on four.",
+            "anlatim": "D-T- (D = downstroke, T = upstroke, - = rest). Make a short downstroke on one. Stay silent on two. Make a short upstroke on three. Wait on four.",
             "bak": "Is the scraper still on two and four?",
             "kurtarma": "If the sound lingers, stop the scraper sooner.",
             "ipucu": "Down on one, up on three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa başla, dönüşü uzat",
+          "anlatim": "D-T- (D = aşağı sıyırma, T = yukarı sıyırma, - = sus). Birde kısa bir aşağı sıyırma yap. İkide bekle. Üçün başından dörde kadar yukarı sıyır. Dörtte dur.",
+          "bak": "Yukarı sıyırma dörde kadar sürüyor mu?",
+          "kontrol": "Kısa aşağı sıyırmayı bir sus ve daha uzun bir yukarı sıyırma izliyor.",
+          "kurtarma": "Dört gelmeden yolun biterse yukarı daha yavaş kaydır.",
+          "ipucu": "Üçü söylerken sesi sürdür.",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Start short and stretch the return",
+            "anlatim": "D-T- (D = downstroke, T = upstroke, - = rest). Make a short downstroke on one. Wait on two. Scrape up from the start of three until four. Stop on four.",
+            "bak": "Does the upstroke last until four?",
+            "kurtarma": "If you run out of room before four, slide up more slowly.",
+            "ipucu": "Keep the sound going as you say three."
           }
         },
         {
@@ -199,60 +241,63 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "İki ses, iki sus",
-          "anlatim": "Birde aşağı, ikide yukarı sıyır. Üç ve dört derken tarağı durduğun yerde tut.",
+          "anlatim": "DT-- (D = aşağı sıyırma, T = yukarı sıyırma, - = sus). Birde aşağı, ikide yukarı sıyır. Üç ve dört derken tarağı durduğun yerde tut.",
           "bak": "Üç ve dörtte tarak sabit mi?",
           "kontrol": "İkiden sonra yalnız sayma sesi duyuluyor.",
           "kurtarma": "Erken başlıyorsan üç ve dördü sesli söyle.",
           "ipucu": "Susarken say.",
           "hedef": {
-            "vurus": "A Y - -",
+            "desen": "DT--",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Two sounds, two rests",
-            "anlatim": "Scrape down on one and up on two. Hold the scraper where you stopped as you say three and four.",
+            "anlatim": "DT-- (D = downstroke, T = upstroke, - = rest). Scrape down on one and up on two. Hold the scraper where you stopped as you say three and four.",
             "bak": "Is the scraper still on three and four?",
             "kurtarma": "If you start early, say three and four aloud.",
             "ipucu": "Count through the rest."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Dönüşü geciktir",
-          "anlatim": "Birde kısa bir aşağı sıyırma yap. İki ve üçte bekle. Dörtte yukarı sıyır.",
+          "anlatim": "D--T (D = aşağı sıyırma, T = yukarı sıyırma, - = sus). Birde kısa bir aşağı sıyırma yap. İki ve üçte bekle. Dörtte yukarı sıyır.",
           "bak": "Tarak dörde kadar aşağıda mı kalıyor?",
           "kontrol": "Yukarı sıyırma dört sözüyle birlikte duyuluyor.",
           "kurtarma": "Üçte dönüyorsan önce “bir, sus, sus, dört” diye say.",
           "ipucu": "Dördü bekle.",
           "hedef": {
-            "vurus": "A - - Y",
+            "desen": "D--T",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Delay the return",
-            "anlatim": "Make a short downstroke on one. Wait on two and three. Scrape up on four.",
+            "anlatim": "D--T (D = downstroke, T = upstroke, - = rest). Make a short downstroke on one. Wait on two and three. Scrape up on four.",
             "bak": "Does the scraper stay low until four?",
             "kurtarma": "If you return on three, count “one, rest, rest, four” first.",
             "ipucu": "Wait for four."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Aradan sonra başla",
-          "anlatim": "Dörde kadar iki kez say. İlk turda birde aşağı, ikide yukarı çal, üç ve dörtte sus. İkinci turda aşağı sıyırmayla başlayarak her sayıda yön değiştir.",
+          "anlatim": "DT--DTDT (D = aşağı sıyırma, T = yukarı sıyırma, - = sus). Dörde kadar iki kez say. İlk turda birde aşağı, ikide yukarı çal, üç ve dörtte sus. İkinci turda aşağı sıyırmayla başlayarak her sayıda yön değiştir.",
           "bak": "İkinci turun birinde tarak aşağı mı gidiyor?",
           "kontrol": "İki sessiz sayıdan sonra dört eşit sıyırma duyuluyor.",
           "kurtarma": "Arayı kısaltıyorsan iki turu önce taraksız say.",
           "ipucu": "İki ses, iki sus, dört ses.",
           "hedef": {
-            "vurus": "A Y - - A Y A Y",
+            "desen": "DT--DTDT",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Restart after the gap",
-            "anlatim": "Count to four twice. In the first round play down on one, up on two and rest on three and four. In the second round start with a downstroke and alternate on every count.",
+            "anlatim": "DT--DTDT (D = downstroke, T = upstroke, - = rest). Count to four twice. In the first round play down on one, up on two and rest on three and four. In the second round start with a downstroke and alternate on every count.",
             "bak": "Does the scraper move down on one of the second round?",
             "kurtarma": "If you shorten the gap, count both rounds without the scraper first.",
             "ipucu": "Two sounds, two rests, four sounds."
@@ -272,56 +317,63 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Hafif bir hazırlık",
-          "anlatim": "Önce hafifçe yukarı sıyır. Hemen ardından aşağı sıyırmayı biraz daha belirgin çal. Elin yorulursa ara ver.",
+          "anlatim": "TK (T = yukarı sıyırma, K = vurgulu aşağı sıyırma). Önce hafifçe yukarı sıyır. Hemen ardından aşağı sıyırmayı biraz daha belirgin çal. Elin yorulursa ara ver.",
           "bak": "Hafif yukarı hareketi beklemeden aşağı hareket izliyor mu?",
           "kontrol": "İkinci ses ilkinden daha belirgin duyuluyor.",
           "kurtarma": "Farkı duyamıyorsan yukarı sıyırmayı hafiflet.",
           "ipucu": "Hafif yukarı, vurgulu aşağı.",
+          "hedef": {
+            "desen": "TK",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "A light lead-in",
-            "anlatim": "Start with a light upstroke. Make the downstroke that follows a little more pronounced. Take a break if your hand gets tired.",
+            "anlatim": "TK (T = upstroke, K = accented downstroke). Start with a light upstroke. Make the downstroke that follows a little more pronounced. Take a break if your hand gets tired.",
             "bak": "Does the downstroke immediately follow the light upstroke?",
             "kurtarma": "If you cannot hear a difference, lighten the upstroke.",
             "ipucu": "Light up, accented down."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Üçü öne çıkar",
-          "anlatim": "Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı sıyır. İkiyi hafif tut ve üçü vurgula.",
+          "anlatim": "DTKT (D = aşağı sıyırma, T = yukarı sıyırma, K = vurgulu aşağı sıyırma). Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı sıyır. İkiyi hafif tut ve üçü vurgula.",
           "bak": "Üçteki vurgu aşağı harekete denk geliyor mu?",
           "kontrol": "Üçteki ses öne çıkıyor, sayılar arasındaki süre değişmiyor.",
           "kurtarma": "Vurgu erken gelirse önce üçü daha belirgin söyleyerek say.",
           "ipucu": "İki hazırlar, üç öne çıkar.",
           "hedef": {
-            "vurus": "A Y A Y",
+            "desen": "DTKT",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Bring out three",
-            "anlatim": "Scrape down on one, up on two, down on three and up on four. Keep two light and accent three.",
+            "anlatim": "DTKT (D = downstroke, T = upstroke, K = accented downstroke). Scrape down on one, up on two, down on three and up on four. Keep two light and accent three.",
             "bak": "Does the accent on three fall on a downstroke?",
             "kurtarma": "If the accent comes early, count first with extra emphasis on three.",
             "ipucu": "Two sets up the accent on three."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Yeni turun birini vurgula",
-          "anlatim": "İki tur dörde kadar say. Aşağı sıyırmayla başla ve her sayıda yön değiştir. İlk turun dördünü hafif çal. İkinci turun birini vurgula.",
+          "anlatim": "DTDTKTDT (D = aşağı sıyırma, T = yukarı sıyırma, K = vurgulu aşağı sıyırma). İki tur dörde kadar say. Aşağı sıyırmayla başla ve her sayıda yön değiştir. İlk turun dördünü hafif çal. İkinci turun birini vurgula.",
           "bak": "Dörtten bire geçerken hareket sürüyor mu?",
           "kontrol": "Kesintisiz ritimde ikinci turun başı belirgin duyuluyor.",
           "kurtarma": "Arada duruyorsan yalnızca dörtte yukarı, birde aşağı geçişini çalış.",
           "ipucu": "Dört hafif, bir güçlü.",
           "hedef": {
-            "vurus": "A Y A Y A Y A Y",
+            "desen": "DTDTKTDT",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Accent one of the next round",
-            "anlatim": "Count to four twice. Start with a downstroke and alternate on each count. Play four of the first round lightly. Accent one of the second round.",
+            "anlatim": "DTDTKTDT (D = downstroke, T = upstroke, K = accented downstroke). Count to four twice. Start with a downstroke and alternate on each count. Play four of the first round lightly. Accent one of the second round.",
             "bak": "Does the motion continue from four to one?",
             "kurtarma": "If you pause, practise just the transition from up on four to down on one.",
             "ipucu": "Light four, strong one."
@@ -341,60 +393,63 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Birde aşağı, ikide yukarı sıyır. Üç ve dörtte susarak cevaba yer bırak.",
+          "anlatim": "DT-- (D = aşağı sıyırma, T = yukarı sıyırma, - = sus). Birde aşağı, ikide yukarı sıyır. Üç ve dörtte susarak cevaba yer bırak.",
           "bak": "İkiden sonra tarak duruyor mu?",
           "kontrol": "Soru iki kısa sesle bitiyor.",
           "kurtarma": "Üçte ses çıkarsa ikideki dönüşü kısalt.",
           "ipucu": "Sorudan sonra iki sayı bekle.",
           "hedef": {
-            "vurus": "A Y - -",
+            "desen": "DT--",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Scrape down on one and up on two. Rest on three and four to leave room for the answer.",
+            "anlatim": "DT-- (D = downstroke, T = upstroke, - = rest). Scrape down on one and up on two. Rest on three and four to leave room for the answer.",
             "bak": "Does the scraper stop after two?",
             "kurtarma": "If you hear a sound on three, shorten the return on two.",
             "ipucu": "Wait two counts after the call."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Cevabı çal",
-          "anlatim": "Dört eşit sıyırma çal. Sırayla aşağı, yukarı, aşağı, yukarı git. İkinci sesi hafif tut ve üçüncü sesi vurgula.",
+          "anlatim": "DTKT (D = aşağı sıyırma, T = yukarı sıyırma, K = vurgulu aşağı sıyırma). Dört eşit sıyırma çal. Sırayla aşağı, yukarı, aşağı, yukarı git. İkinci sesi hafif tut ve üçüncü sesi vurgula.",
           "bak": "Vurgudan sonra tarak yukarı dönüyor mu?",
           "kontrol": "Üçüncü ses öne çıkıyor ve dördüncü ses zamanında geliyor.",
           "kurtarma": "Son sesi unutuyorsan “bir, iki, ÜÇ, dört” diye sesli say.",
           "ipucu": "Üçü vurgula, dörtte dön.",
           "hedef": {
-            "vurus": "A Y A Y",
+            "desen": "DTKT",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Play four evenly spaced scrapes. Go down, up, down, up. Keep the second sound light and accent the third.",
+            "anlatim": "DTKT (D = downstroke, T = upstroke, K = accented downstroke). Play four evenly spaced scrapes. Go down, up, down, up. Keep the second sound light and accent the third.",
             "bak": "Does the scraper move up after the accent?",
             "kurtarma": "If you miss the last sound, count “one, two, THREE, four” aloud.",
             "ipucu": "Accent three, return on four."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Soruyu cevaba bağla",
-          "anlatim": "İlk turda birde aşağı, ikide yukarı sıyır. Üç ve dörtte sus. İkinci turda aşağı, yukarı, aşağı, yukarı çal ve üçü vurgula. Son yukarı sıyırmadan sonra dur.",
+          "anlatim": "DT--DTKT (D = aşağı sıyırma, T = yukarı sıyırma, K = vurgulu aşağı sıyırma, - = sus). İlk turda birde aşağı, ikide yukarı sıyır. Üç ve dörtte sus. İkinci turda aşağı, yukarı, aşağı, yukarı çal ve üçü vurgula. Son yukarı sıyırmadan sonra dur.",
           "bak": "İki sessiz sayıdan sonra cevap aşağı hareketle mi başlıyor?",
           "kontrol": "Aradan sonra gelen dört sesin üçüncüsü belirgin ve bitiş temiz.",
           "kurtarma": "Cevap hızlanırsa iki turu aynı hızda sesli sayarak yeniden çal.",
           "ipucu": "İki ses, iki sus, vurgulu cevap.",
           "hedef": {
-            "vurus": "A Y - - A Y A Y",
+            "desen": "DT--DTKT",
+            "bolum": 2,
             "tempo": 60
           },
           "en": {
             "baslik": "Join the call and answer",
-            "anlatim": "In the first round scrape down on one, up on two and rest on three and four. In the second round play down, up, down, up and accent three. Stop after the last upstroke.",
+            "anlatim": "DT--DTKT (D = downstroke, T = upstroke, K = accented downstroke, - = rest). In the first round scrape down on one, up on two and rest on three and four. In the second round play down, up, down, up and accent three. Stop after the last upstroke.",
             "bak": "Does the answer start with a downstroke after two silent counts?",
             "kurtarma": "If the answer speeds up, play again while counting both rounds aloud at the same pace.",
             "ipucu": "Two sounds, two rests, accented answer."

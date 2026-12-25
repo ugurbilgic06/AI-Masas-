@@ -58,6 +58,27 @@
             "bak": "Is the head smooth? Can you hear the dum clearly?",
             "kurtarma": "If the head is loose, stop. Check the maker’s guide for tension instructions for your model."
           }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vur ve dinle",
+          "anlatim": "D- desenini çal. Birde sağ işaret parmağının etli kısmıyla merkezin hemen yanına hafifçe vurup çek (D, düm). Çizgi bir sayı boşluk demek. İkide sesi dinle.",
+          "bak": "İkinci sayıda düm hâlâ tınlıyor mu?",
+          "kontrol": "İkinci sayıda yeni bir vuruş yok.",
+          "kurtarma": "Ses hemen kesilirse parmağını deriden daha çabuk kaldır.",
+          "ipucu": "Birde vur, ikide dinle.",
+          "en": {
+            "baslik": "Strike and listen",
+            "anlatim": "Play D-. On one, lightly strike just off center with the pad of your right index finger and lift away (D, dum). A dash means one count of rest. Listen on two.",
+            "ipucu": "Strike on one, listen on two.",
+            "bak": "Can you still hear the dum on two?",
+            "kurtarma": "If the sound cuts off, lift your finger sooner."
+          },
+          "hedef": {
+            "desen": "D-",
+            "bolum": 2,
+            "tempo": 50
+          }
         }
       ]
     },
@@ -91,41 +112,43 @@
         {
           "tur": "vurmali",
           "baslik": "Birde vur",
-          "anlatim": "D, düm demek. Her çizgide bir sayı boyunca vurma. Bir, iki, üç, dört diye eşit aralıklarla say. Yalnız birde düm çal.",
+          "anlatim": "D--- desenini çal. Birde sağ işaret parmağının etli kısmıyla merkezin hemen yanına vurup çek (D, düm). Her çizgide bir sayı bekle. İki, üç, dört diye eşit aralıklarla say.",
           "bak": "Dörde kadar sayıyor musun?",
           "kontrol": "Dümden sonra üç sayı boyunca yeni vuruş duyulmuyor.",
           "kurtarma": "Boşluğu kısaltıyorsan iki, üç, dört diye sesli say.",
           "ipucu": "Boşlukta da say.",
           "en": {
             "baslik": "Play on one",
-            "anlatim": "D means dum. Each dash means one count without a strike. Count one, two, three, four evenly. Play dum only on one.",
+            "anlatim": "Play D---. On one, strike just off center with the pad of your right index finger and lift away (D, dum). Rest for one count per dash. Count two, three, four evenly.",
             "ipucu": "Keep counting through the rest.",
             "bak": "Do you count all the way to four?",
             "kurtarma": "If you shorten the gap, say two, three, four aloud."
           },
           "hedef": {
             "desen": "D---",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Üçe bir düm ekle",
-          "anlatim": "Dört sayıyı iki tur tekrarla. Her turda bir ve üçte düm çal. İki ve dörtte bekle.",
+          "anlatim": "D-D-D-D- desenini çal. Dörde kadar iki kez say. Her turda bir ve üçte sağ işaret parmağınla merkezin hemen yanına vur (D, düm). İki ve dörtte bekle.",
           "bak": "Tur değişince hızlanıyor musun?",
           "kontrol": "Dümler eşit aralıklarla duyuluyor.",
           "kurtarma": "Yeni tura erken giriyorsan dördü sesli söyle.",
           "ipucu": "Bir vur, bir bekle.",
           "en": {
             "baslik": "Add a dum on three",
-            "anlatim": "Count to four twice. Play dum on one and three each time. Rest on two and four.",
+            "anlatim": "Play D-D-D-D-. Count to four twice. Each time, strike just off center with your right index finger on one and three (D, dum). Rest on two and four.",
             "ipucu": "Play one, rest one.",
             "bak": "Do you speed up between rounds?",
             "kurtarma": "If you restart early, say four aloud."
           },
           "hedef": {
             "desen": "D-D-D-D-",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -160,41 +183,64 @@
         {
           "tur": "vurmali",
           "baslik": "İki tek çal",
-          "anlatim": "T, tek demek. Dörde kadar sayarken bir ve üçte sağ yüzük parmağınla tek çal. İki ve dörtte dinle.",
+          "anlatim": "T-T- desenini çal. Bir ve üçte sağ yüzük parmağının ucuyla derinin kenarına vur (T, tek). İki ve dörtte dinle.",
           "bak": "İki ses de ince mi?",
           "kontrol": "İki tek birbirine benziyor.",
           "kurtarma": "İkinci ses kalınlaşırsa derinin kenarına geri dön.",
           "ipucu": "Aynı parmak, aynı yer.",
           "en": {
             "baslik": "Play two teks",
-            "anlatim": "T means tek. Count to four and play tek with your right ring finger on one and three. Listen on two and four.",
+            "anlatim": "Play T-T-. On one and three, tap the edge of the head with the tip of your right ring finger (T, tek). Listen on two and four.",
             "ipucu": "Same finger, same spot.",
             "bak": "Are both sounds high?",
             "kurtarma": "If the second sound is lower, return to the edge of the head."
           },
           "hedef": {
             "desen": "T-T-",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Düm ve teki karşılaştır",
-          "anlatim": "Birde merkeze yakın bir düm çal. İkide bekle. Üçte kenarda tek çal. Dörtte bekle. Aynı sırayı tekrarla.",
+          "anlatim": "D-T- desenini çal. D için sağ işaret parmağınla merkezin hemen yanına düm, T için sağ yüzük parmağınla derinin kenarına tek vur. Birde düm, üçte tek çal. İki ve dörtte bekle.",
           "bak": "Üçteki ses daha ince mi?",
           "kontrol": "Tok ve ince sesler sırayla duyuluyor.",
           "kurtarma": "Sesler benziyorsa dümde işaret, tekte yüzük parmağını kullandığını kontrol et.",
           "ipucu": "Düm içte, tek kenarda.",
           "en": {
             "baslik": "Compare dum and tek",
-            "anlatim": "Play dum near the center on one. Rest on two. Play tek at the edge on three. Rest on four. Repeat the sequence.",
+            "anlatim": "Play D-T-. For D, play dum just off center with your right index finger. For T, play tek at the edge of the head with your right ring finger. Play dum on one and tek on three. Rest on two and four.",
             "ipucu": "Dum inward, tek at the edge.",
             "bak": "Is the sound on three higher?",
             "kurtarma": "If they sound alike, check that you use your index finger for dum and ring finger for tek."
           },
           "hedef": {
             "desen": "D-T-",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Teki öne al",
+          "anlatim": "DT-- desenini çal. D için sağ işaret parmağınla merkezin hemen yanına düm, T için sağ yüzük parmağınla derinin kenarına tek vur. Birde düm, ikide tek çal. Üç ve dörtte bekle.",
+          "bak": "Tek ikinci sayıya denk geliyor mu?",
+          "kontrol": "Düm ve tek arka arkaya geliyor, ardından iki sayı boşluk kalıyor.",
+          "kurtarma": "Tek gecikirse önce düm ve tek yerlerine sırayla sessizce dokun.",
+          "ipucu": "İki ses, iki boşluk.",
+          "en": {
+            "baslik": "Bring the tek forward",
+            "anlatim": "Play DT--. For D, play dum just off center with your right index finger. For T, play tek at the edge of the head with your right ring finger. Play dum on one and tek on two. Rest on three and four.",
+            "ipucu": "Two sounds, two rests.",
+            "bak": "Does the tek land on two?",
+            "kurtarma": "If the tek comes late, touch the dum and tek spots silently in sequence first."
+          },
+          "hedef": {
+            "desen": "DT--",
+            "bolum": 2,
+            "tempo": 52
           }
         }
       ]
@@ -227,35 +273,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Zile hafifçe vur",
-          "anlatim": "Sağ yüzük parmağınla öndeki zile hafifçe vurup çek. Metal sesini dinle. Ziller gür çıkabilir, rıkı kulağından uzak tut.",
+          "anlatim": "K-K- desenini çal. Ziller gür çıkabilir, rıkı kulağından uzak tut. Bir ve üçte sağ yüzük parmağınla ön zile hafifçe vurup çek (K). İki ve dörtte metal sesini dinle.",
           "bak": "Metal sesi seçiliyor mu?",
           "kontrol": "Deri sesi olmadan zil duyuluyor.",
           "kurtarma": "Birçok zil birden çalıyorsa rıkı hafifçe öne eğ ve yeniden dene.",
           "ipucu": "Hafifçe dokun.",
           "en": {
             "baslik": "Tap the jingle lightly",
-            "anlatim": "Tap the front jingle lightly with your right ring finger and lift away. Listen for the metallic sound. Jingles can be loud, so keep the riq away from your ears.",
+            "anlatim": "Play K-K-. The jingles can be loud, so keep the riq away from your ear. On one and three, tap the front jingle lightly with your right ring finger and lift away (K). Listen to the metallic ring on two and four.",
             "ipucu": "Use a light touch.",
             "bak": "Can you hear the metallic sound?",
             "kurtarma": "If several jingles sound together, tilt the riq slightly forward and try again."
+          },
+          "hedef": {
+            "desen": "K-K-",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Eller sırayla",
-          "anlatim": "Aynı ön zile iki elinin yüzük parmaklarıyla sırayla vur. Dört eşit sayıda sağ, sol, sağ, sol çal.",
+          "anlatim": "KKKK desenini çal. Her K vuruşunda aynı ön zile yüzük parmağınla hafifçe dokun. Dört eşit sayıda sağ, sol, sağ, sol çal. Rıkı kulağından uzak tut.",
           "bak": "Sol parmak da aynı zile ulaşıyor mu?",
           "kontrol": "Aynı zilde sağ ve sol yüzük parmakları sırayla görünüyor.",
           "kurtarma": "Sıra karışırsa yalnız sağ ve sol çal, dur ve yeniden başla.",
           "ipucu": "İki yüzük parmağı, tek zil.",
           "en": {
             "baslik": "Take turns",
-            "anlatim": "Alternate your ring fingers on that same front jingle. Play right, left, right, left over four even counts.",
+            "anlatim": "Play KKKK. For each K, lightly tap the same front jingle with a ring finger. Alternate right, left, right, left over four even counts. Keep the riq away from your ear.",
             "ipucu": "Two ring fingers, one jingle.",
             "bak": "Does your left finger reach the same jingle?",
             "kurtarma": "If you lose the order, play just right and left, pause and restart."
+          },
+          "hedef": {
+            "desen": "KKKK",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -290,41 +346,43 @@
         {
           "tur": "vurmali",
           "baslik": "Söylediğini çal",
-          "anlatim": "Birde düm, ikide tek çal. Üçte bekle, dörtte bir tek daha çal. Sağ işaret parmağından yüzük parmağına geçişi dinle.",
+          "anlatim": "DT-T desenini çal. D için sağ işaret parmağınla merkezin hemen yanına düm, T için sağ yüzük parmağınla derinin kenarına tek vur. Birde düm, ikide tek çal. Üçte bekle, dörtte yine tek çal.",
           "bak": "İkideki tek gecikiyor mu?",
           "kontrol": "Dümün hemen sonraki sayısında ince tek duyuluyor.",
           "kurtarma": "Geçişte takılırsan saymayı yavaşlatıp yalnız bir ve ikiyi çal.",
           "ipucu": "Düm, tek, sus, tek.",
           "en": {
             "baslik": "Play what you sang",
-            "anlatim": "Play dum on one and tek on two. Rest on three and play another tek on four. Listen as you switch from your right index finger to your ring finger.",
+            "anlatim": "Play DT-T. For D, play dum just off center with your right index finger. For T, play tek at the edge of the head with your right ring finger. Play dum on one and tek on two. Rest on three and play tek again on four.",
             "ipucu": "Dum, tek, rest, tek.",
             "bak": "Is the tek on two late?",
             "kurtarma": "If the switch feels awkward, slow the count and play just one and two."
           },
           "hedef": {
             "desen": "DT-T",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Şimdi ikide bekle",
-          "anlatim": "Birde düm çal, ikide bekle. Üç ve dörtte sağ yüzük parmağınla art arda iki tek çal.",
+          "anlatim": "D-TT desenini çal. D için sağ işaret parmağınla merkezin hemen yanına düm, T için sağ yüzük parmağınla derinin kenarına tek vur. Birde düm çal, ikide bekle. Üç ve dörtte art arda iki tek çal.",
           "bak": "Tekler yan yana mı?",
           "kontrol": "Dümden sonra boşluk, ardından iki ince ses duyuluyor.",
           "kurtarma": "Tekler birbirine karışırsa üç ve dördü daha yavaş say.",
           "ipucu": "Düm, sus, tek, tek.",
           "en": {
             "baslik": "Now rest on two",
-            "anlatim": "Play dum on one and rest on two. Play two consecutive teks with your right ring finger on three and four.",
+            "anlatim": "Play D-TT. For D, play dum just off center with your right index finger. For T, play tek at the edge of the head with your right ring finger. Play dum on one and rest on two. Play consecutive teks on three and four.",
             "ipucu": "Dum, rest, tek, tek.",
             "bak": "Are the teks on consecutive counts?",
             "kurtarma": "If the teks blur together, count three and four more slowly."
           },
           "hedef": {
             "desen": "D-TT",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -343,53 +401,64 @@
         {
           "tur": "vurmali",
           "baslik": "İki kalıbı bağla",
-          "anlatim": "Dörde kadar iki kez say. İlk turda düm, tek, sus, tek çal. Ara vermeden ikinci turda düm, sus, tek, tek çal.",
+          "anlatim": "DT-TD-TT desenini çal. D için sağ işaret parmağınla merkezin hemen yanına düm, T için sağ yüzük parmağınla derinin kenarına tek vur. Dörde kadar iki kez say. Önce düm, tek, sus, tek çal. Ara vermeden düm, sus, tek, tek ile devam et.",
           "bak": "İkinci tur birde dümle başlıyor mu?",
           "kontrol": "İlk turun son tekiyle ikinci turun dümü arasında fazladan bekleme yok.",
           "kurtarma": "Geçişte durursan dörtte tek, birde düm çalmayı ayrı çalış.",
           "ipucu": "Dörtten bire durmadan geç.",
           "en": {
             "baslik": "Link the patterns",
-            "anlatim": "Count to four twice. Play dum, tek, rest, tek the first time. Go straight into dum, rest, tek, tek the second time.",
+            "anlatim": "Play DT-TD-TT. For D, play dum just off center with your right index finger. For T, play tek at the edge of the head with your right ring finger. Count to four twice. Play dum, tek, rest, tek. Go straight into dum, rest, tek, tek.",
             "ipucu": "Go straight from four to one.",
             "bak": "Does the second round start with dum on one?",
             "kurtarma": "If you pause at the turn, practice tek on four followed by dum on one separately."
           },
           "hedef": {
             "desen": "DT-TD-TT",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Zille cevap ver",
-          "anlatim": "Düm, tek, sus, tek çal. Sonraki dört sayıda ön zile yüzük parmaklarınla sağ, sol, sağ, sol vur. Sayma hızını koru.",
+          "anlatim": "DT-TKKKK desenini çal. D için sağ işaret parmağınla merkezin hemen yanına düm, T için sağ yüzük parmağınla derinin kenarına tek vur. K için aynı ön zile yüzük parmağınla hafifçe vur. Rıkı kulağından uzak tut. Düm, tek, sus, tek çal. Hızı değiştirmeden zilde sağ, sol, sağ, sol diye cevap ver.",
           "bak": "Zile geçince hız değişiyor mu?",
           "kontrol": "Deri seslerini aynı hızda zil sesleri izliyor.",
           "kurtarma": "Zili kaçırırsan önce sağ yüzük parmağınla kenarda tek çal, sonra aynı parmakla ön zile vur.",
           "ipucu": "Son tek ve ilk zil sağ elle.",
           "en": {
             "baslik": "Answer with jingles",
-            "anlatim": "Play dum, tek, rest, tek. On the next four counts, tap the front jingle with your ring fingers, right, left, right, left. Keep counting at the same speed.",
+            "anlatim": "Play DT-TKKKK. For D, play dum just off center with your right index finger. For T, play tek at the edge of the head with your right ring finger. For K, tap the same front jingle lightly with a ring finger. Keep the riq away from your ear. Play dum, tek, rest, tek. Answer on the jingle with right, left, right, left at the same pace.",
             "ipucu": "Last tek and first jingle with the right hand.",
             "bak": "Does the pace change on the jingles?",
             "kurtarma": "If you miss the jingle, practice a tek at the edge with your right ring finger followed by a front jingle tap with that finger."
+          },
+          "hedef": {
+            "desen": "DT-TKKKK",
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üç turda bitir",
-          "anlatim": "Her tur dört sayı. Önce düm, tek, sus, tek çal. Ardından düm, sus, tek, tek çal. Son turda ön zile sağ, sol, sağ, sol vur ve dur. Zilin sesini dinle.",
+          "anlatim": "DT-TD-TTKKKK desenini çal. D için sağ işaret parmağınla merkezin hemen yanına düm, T için sağ yüzük parmağınla derinin kenarına tek vur. K için aynı ön zile yüzük parmağınla hafifçe vur. Rıkı kulağından uzak tut. Her tur dört sayı. Önce düm, tek, sus, tek çal. Ardından düm, sus, tek, tek çal. Zilde sağ, sol, sağ, sol vurup dur. Zilin sesini dinle.",
           "bak": "Son zil sol elle mi?",
           "kontrol": "İki deri kalıbını dört zil vuruşu izliyor ve çalma bitiyor.",
           "kurtarma": "Sırayı unutursan önce üç turu sesle prova et. Son turda el adlarını söyle.",
           "ipucu": "İki tur deri, bir tur zil.",
           "en": {
             "baslik": "Finish in three rounds",
-            "anlatim": "Each round lasts four counts. Play dum, tek, rest, tek. Then play dum, rest, tek, tek. In the last round, tap the front jingle right, left, right, left and stop. Listen to the jingle fade.",
+            "anlatim": "Play DT-TD-TTKKKK. For D, play dum just off center with your right index finger. For T, play tek at the edge of the head with your right ring finger. For K, tap the same front jingle lightly with a ring finger. Keep the riq away from your ear. Each round lasts four counts. Play dum, tek, rest, tek. Then play dum, rest, tek, tek. Tap the jingle right, left, right, left and stop. Listen to it ring.",
             "ipucu": "Two rounds on the head, one on the jingle.",
             "bak": "Is the last jingle tap with your left hand?",
             "kurtarma": "If you lose the sequence, rehearse all three rounds aloud. Say the hand names in the last round."
+          },
+          "hedef": {
+            "desen": "DT-TD-TTKKKK",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]

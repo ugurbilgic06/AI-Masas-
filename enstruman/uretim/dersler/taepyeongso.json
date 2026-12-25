@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "İlk sesini dinle",
       "en": "Listen to your first tone",
-      "alt": "Hwang tutuşunu kur ve kendi başlangıç sesini bul",
-      "alt_en": "Set up the Hwang fingering and find your starting sound",
+      "alt": "Hwang’ı kısa ve uzun çal, dinlendikten sonra aynı sesi bul",
+      "alt_en": "Play short and long Hwang tones and find the same pitch after a break",
       "dk": 5,
       "adimlar": [
         {
@@ -105,20 +105,55 @@
           }
         },
         {
-          "baslik": "Akort kontrolü",
-          "anlatim": "Hwang’ın yüksekliği çalgıya ve kamışa göre değişir. Alıştırmadan önce bu tutuşla bir sayım üfle, dinlen ve tekrar üfle. Dinle, iki ses aynı yükseklikte mi? Başın dönerse hemen dur.",
-          "bak": "Sadece hava mı duyuyorsun, yoksa belirgin bir ses mi?",
+          "baslik": "Hwang sesini tekrarla",
+          "anlatim": "Hwang’ın yüksekliği çalgıya, kamışa ve dudaklarına göre değişir. Bir sayım Hwang çal, bir sayım sus. Bir sayım daha Hwang çal ve dinlen. İki sesi karşılaştır. Başın dönerse hemen dur.",
+          "bak": "İki Hwang aynı yükseklikte mi?",
           "kurtarma": "Yalnız hava duyarsan dinlen. Kamışı yeniden ortala ve dudaklarını sıkmadan dene.",
           "ipucu": "İkinci sesi ilkiyle karşılaştır.",
-          "tur": "serbest",
+          "tur": "akort",
           "kontrol": "Aradan sonra benzer yükseklikte bir ses duyuluyor.",
           "en": {
-            "baslik": "Pitch check",
-            "anlatim": "Hwang varies with the instrument and reed. Before practicing, blow for one count with this fingering, rest and blow again. Listen for the same pitch both times. Stop immediately if you feel dizzy.",
-            "bak": "Do you hear just air or a distinct tone?",
+            "baslik": "Repeat your Hwang",
+            "anlatim": "The pitch of Hwang varies with your instrument, reed and lips. Play Hwang for one beat and rest for one beat. Play Hwang for one more beat and rest. Compare the two pitches. Stop immediately if you feel dizzy.",
+            "bak": "Are both Hwang tones at the same pitch?",
             "kurtarma": "If you hear only air, rest. Center the reed again and try without squeezing your lips.",
             "ipucu": "Compare the second tone with the first."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Tek nefeste Hwang",
+          "anlatim": "Hwang çal ve sesi iki sayım sürdür. İlk sayımdaki sesi dinle. İkinci sayımda aynı yükseklikte tutmaya çalış, sonra dinlen.",
+          "bak": "Ses sona doğru inceldi mi, kalınlaştı mı?",
+          "kurtarma": "Dudaklarını gevşet ve kısa bir Hwang ile yeniden başla.",
+          "ipucu": "İkide nefesi itme.",
+          "tur": "akort",
+          "kontrol": "Hwang kesilmeden sürüyor ve sesin yüksekliği sabit kalıyor.",
+          "en": {
+            "baslik": "One breath on Hwang",
+            "anlatim": "Play Hwang for two beats. Listen to the first beat. Try to keep the same pitch on the second, then rest.",
+            "bak": "Did the pitch rise or fall towards the end?",
+            "kurtarma": "Relax your lips and start again with a short Hwang.",
+            "ipucu": "Avoid pushing the air on beat two."
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Aradan sonra Hwang",
+          "anlatim": "Bir sayım Hwang çal. Çalgıyı indirip dinlenirken sesi aklında tut. Kamışı yeniden ortala ve aynı yükseklikte bir sayım Hwang çal.",
+          "bak": "Kamışı yeniden yerleştirdiğinde aynı sesi buldun mu?",
+          "kurtarma": "İlk iki ön deliği ve arka deliği kontrol et. Kamışı sıkmadan tekrar dene.",
+          "ipucu": "İki sesin başlangıcını karşılaştır.",
+          "tur": "akort",
+          "kontrol": "Kamış yeniden yerleştirildiğinde Hwang benzer yükseklikte başlıyor.",
+          "en": {
+            "baslik": "Hwang after a break",
+            "anlatim": "Play Hwang for one beat. Lower the instrument and remember the pitch as you rest. Center the reed again and play Hwang for one beat at the same pitch.",
+            "bak": "Did you find the same pitch after repositioning the reed?",
+            "kurtarma": "Check the first two front holes and the back hole. Try again without squeezing the reed.",
+            "ipucu": "Compare the starts of the two tones."
+          },
+          "hedef": {}
         }
       ]
     },
@@ -129,8 +164,8 @@
       "sira": 3,
       "baslik": "Sesi zamanında bitir",
       "en": "End the tone on time",
-      "alt": "Hwang ile kısa ses, uzun ses ve sus",
-      "alt_en": "Short tones, long tones and rests on Hwang",
+      "alt": "Kısa ve uzun Hwang seslerini araya sus koyarak karşılaştır",
+      "alt_en": "Compare short and long Hwang tones with a rest in between",
       "dk": 4,
       "adimlar": [
         {
@@ -151,35 +186,54 @@
         },
         {
           "baslik": "Hwang’ı uzat",
-          "anlatim": "Kulak tıkaçlarını tak. Arka delik ve kamışa en yakın iki ön delik kapalı kalsın. Birde üfle, ikide sürdür, üçte kes. Dördün sonuna kadar sus.",
-          "bak": "İkiye geçerken ses bölünüyor mu?",
+          "anlatim": "Kulak tıkaçlarını tak. Arka delik ve kamışa en yakın iki ön delik kapalı kalsın. Birde üfle, ikide sürdür, üçte kes. Dördün sonuna kadar sus. İlk sayımdaki Hwang ile ikinci sayımdaki Hwang’ın yüksekliğini karşılaştır.",
+          "bak": "Ses kesilmeden aynı yükseklikte kaldı mı?",
           "kurtarma": "Nefesin yetmezse dinlen ve bir sayımlık sese dön.",
           "ipucu": "İkide yeniden başlama.",
-          "tur": "serbest",
-          "kontrol": "İki sayım boyunca tek ses duyuluyor.",
+          "tur": "akort",
+          "kontrol": "Hwang iki sayım boyunca aynı yükseklikte sürüyor, ardından iki sayım sessizlik geliyor.",
           "en": {
             "baslik": "Hold Hwang",
-            "anlatim": "Put in your earplugs. Keep the back hole and the two front holes nearest the reed closed. Blow on one, continue on two and stop on three. Rest through four.",
-            "bak": "Does the sound break as you reach two?",
+            "anlatim": "Put in your earplugs. Keep the back hole and the two front holes nearest the reed closed. Blow on one, continue on two and stop on three. Rest through four. Compare the pitch of Hwang on beats one and two.",
+            "bak": "Did the pitch stay steady without a break?",
             "kurtarma": "If you run short of breath, rest and return to a one-count tone.",
             "ipucu": "Don’t restart on two."
-          }
+          },
+          "hedef": {}
         },
         {
           "baslik": "Kısa ve uzun",
-          "anlatim": "Bir sayım Hwang çal, bir sayım sus. Sonra iki sayım Hwang çal ve dinlen.",
-          "bak": "Son ses daha uzun mu?",
+          "anlatim": "Bir sayım Hwang çal, bir sayım sus. Sonra iki sayım Hwang çal ve dinlen. Uzun Hwang’ı kısa Hwang ile aynı yükseklikte başlat.",
+          "bak": "Sustan sonra aynı sesi buldun mu?",
           "kurtarma": "Önce “ta, sus, taa” de. Uzun heceyi iki sayım tut.",
           "ipucu": "Aynı ses, farklı süre.",
-          "tur": "serbest",
-          "kontrol": "Kısa sesten sonra bir boşluk ve daha uzun bir ses duyuluyor.",
+          "tur": "akort",
+          "kontrol": "Kısa ve uzun Hwang aynı yükseklikte başlıyor.",
           "en": {
             "baslik": "Short and long",
-            "anlatim": "Play Hwang for one count, rest for one, then play Hwang for two counts and take a break.",
-            "bak": "Is the last tone longer?",
+            "anlatim": "Play Hwang for one count, rest for one, then play Hwang for two counts and take a break. Start the long Hwang at the pitch of the short one.",
+            "bak": "Did you find the same pitch after the rest?",
             "kurtarma": "First say “ta, rest, taa.” Hold the long syllable for two counts.",
             "ipucu": "Same pitch, different lengths."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Uzun sesi örnek al",
+          "anlatim": "İki sayım Hwang çal, bir sayım sus ve bir sayım Hwang çal. Son sesi uzattığın Hwang ile karşılaştır.",
+          "bak": "Kısa ses uzun sesin bittiği yükseklikte mi başladı?",
+          "kurtarma": "Önce “taa, sus, ta” de. İlk heceyi iki sayım tut.",
+          "ipucu": "Susta parmaklarını yerinde tut.",
+          "tur": "akort",
+          "kontrol": "Bir sayımlık boşluktan sonra kısa Hwang uzun sesin bittiği yükseklikte başlıyor.",
+          "en": {
+            "baslik": "Use the long tone as a guide",
+            "anlatim": "Play Hwang for two beats, rest for one and play Hwang for one beat. Compare the last tone with the sustained Hwang.",
+            "bak": "Did the short tone start at the pitch where the long one ended?",
+            "kurtarma": "Say “taa, rest, ta” first. Hold the first syllable for two beats.",
+            "ipucu": "Keep your fingers in place during the rest."
+          },
+          "hedef": {}
         }
       ]
     },
@@ -190,8 +244,8 @@
       "sira": 4,
       "baslik": "Hwang’dan Tae’ye",
       "en": "From Hwang to Tae",
-      "alt": "Sol orta parmağınla iki ses arasında geçiş yap",
-      "alt_en": "Move between two tones with your left middle finger",
+      "alt": "Hwang ve Tae arasında geçiş yapıp başladığın sese dön",
+      "alt_en": "Move between Hwang and Tae and return to your starting pitch",
       "dk": 5,
       "adimlar": [
         {
@@ -212,35 +266,54 @@
         },
         {
           "baslik": "İki sesi ayır",
-          "anlatim": "Kulak tıkaçlarını tak. Sol orta parmağını yerine koyup bir sayım Hwang çal. Dur, sol orta parmağını kaldır ve bir sayım Tae çal.",
-          "bak": "Tae daha ince mi duyuluyor?",
+          "anlatim": "Kulak tıkaçlarını tak. Sol orta parmağını yerine koyup bir sayım Hwang çal. Dur, sol orta parmağını kaldır ve bir sayım Tae çal. Dinlenip Hwang ve Tae’yi aynı sırayla tekrarla. İki geçişi dinle.",
+          "bak": "Her iki geçişte de Tae, Hwang’dan daha ince mi?",
           "kurtarma": "Fark duymuyorsan ikinci ön deliğin Hwang’da tamamen kapalı, Tae’de açık olduğunu kontrol et.",
           "ipucu": "Ön delikleri kamıştan say.",
-          "tur": "serbest",
-          "kontrol": "Aradan sonra daha ince bir ses duyuluyor.",
+          "tur": "akort",
+          "kontrol": "İki tekrarda da Hwang’dan Tae’ye çıkış duyuluyor.",
           "en": {
             "baslik": "Hear the difference",
-            "anlatim": "Put in your earplugs. Replace your left middle finger and play Hwang for one count. Stop, lift your left middle finger and play Tae for one count.",
-            "bak": "Does Tae sound higher?",
+            "anlatim": "Put in your earplugs. Replace your left middle finger and play Hwang for one count. Stop, lift your left middle finger and play Tae for one count. Rest and repeat Hwang and Tae in the same order. Listen to both changes.",
+            "bak": "Does Tae sound higher than Hwang both times?",
             "kurtarma": "If they sound alike, check that the second front hole is fully closed for Hwang and open for Tae.",
             "ipucu": "Count front holes from the reed."
-          }
+          },
+          "hedef": {}
         },
         {
           "baslik": "Geri dön",
-          "anlatim": "Hwang ile başla. Üflemeyi sürdürürken ikinci sayımda sol orta parmağını kaldır, üçüncüde aynı deliğe geri koy. Sonra dur.",
-          "bak": "Başladığın sese döndün mü?",
+          "anlatim": "Hwang ile başla. Üflemeyi sürdürürken ikinci sayımda sol orta parmağını kaldır, üçüncüde aynı deliğe geri koy. Sonra dur. Hwang, Tae, Hwang dizisinde ilk ve son sesi karşılaştır.",
+          "bak": "Son Hwang ilk Hwang ile aynı yükseklikte mi?",
           "kurtarma": "Geçiş zor gelirse seslerin arasına kısa birer sus koy.",
           "ipucu": "Hwang, Tae, Hwang.",
-          "tur": "serbest",
+          "tur": "akort",
           "kontrol": "Ses incelip başlangıç yüksekliğine dönüyor.",
           "en": {
             "baslik": "Come back down",
-            "anlatim": "Start on Hwang. Keep blowing as you lift your left middle finger on count two and cover the same hole again on three. Then stop.",
-            "bak": "Did you return to the starting tone?",
+            "anlatim": "Start on Hwang. Keep blowing as you lift your left middle finger on count two and cover the same hole again on three. Then stop. Compare the first and last tones in Hwang, Tae, Hwang.",
+            "bak": "Is the final Hwang at the same pitch as the first?",
             "kurtarma": "If the change feels difficult, put a short rest between tones.",
             "ipucu": "Hwang, Tae, Hwang."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Bu kez Tae ile başla",
+          "anlatim": "Sol orta parmağını kaldırıp bir sayım Tae çal. İkide ikinci ön deliği kapatıp Hwang çal. Üçte aynı parmağı kaldırıp Tae çal, dörtte sus. İki Tae’yi karşılaştır.",
+          "bak": "İlk Tae’nin yüksekliğine döndün mü?",
+          "kurtarma": "Önce Tae, Hwang, Tae geçişini üflemeden yap.",
+          "ipucu": "Başparmağın arka deliği kapatsın.",
+          "tur": "akort",
+          "kontrol": "İki Tae arasında daha kalın bir Hwang duyuluyor ve son Tae ilkine dönüyor.",
+          "en": {
+            "baslik": "Start on Tae this time",
+            "anlatim": "Lift your left middle finger and play Tae for one beat. On two, cover the second front hole for Hwang. On three, lift the same finger for Tae and rest on four. Compare the two Tae tones.",
+            "bak": "Did you return to the pitch of the first Tae?",
+            "kurtarma": "Practice Tae, Hwang, Tae without blowing first.",
+            "ipucu": "Keep your thumb over the back hole."
+          },
+          "hedef": {}
         }
       ]
     },
@@ -251,8 +324,8 @@
       "sira": 5,
       "baslik": "Dil vuruşuyla tekrar",
       "en": "Repeat with the tongue",
-      "alt": "Parmakları oynatmadan Hwang sesini böl",
-      "alt_en": "Separate repeated Hwang tones without moving your fingers",
+      "alt": "Dil vuruşuyla kısa ve uzun Hwang seslerini aynı yükseklikte çal",
+      "alt_en": "Use your tongue to play short and long Hwang tones at the same pitch",
       "dk": 4,
       "adimlar": [
         {
@@ -273,35 +346,54 @@
         },
         {
           "baslik": "Sesi bir kez böl",
-          "anlatim": "Kulak tıkaçlarını tak. Hwang çalarken dilini bir an kamışa değdirip çek. Hava yolu kısa süre kapanıp açılsın.",
-          "bak": "Aynı ses yeniden duyuluyor mu?",
+          "anlatim": "Kulak tıkaçlarını tak. Hwang çalarken dilini bir an kamışa değdirip çek. Hava yolu kısa süre kapanıp açılsın. Dil vuruşundan önceki ve sonraki Hwang’ı karşılaştır.",
+          "bak": "İkinci Hwang aynı yükseklikte mi?",
           "kurtarma": "Ses geri gelmezse dinlen. Yeniden denerken dilini kamıştan tamamen çek.",
           "ipucu": "Parmaklar sabit.",
-          "tur": "serbest",
-          "kontrol": "Kısa bir kesintinin iki yanında aynı ses duyuluyor.",
+          "tur": "akort",
+          "kontrol": "Kısa bir kesintinin iki yanında aynı yükseklikte Hwang duyuluyor.",
           "en": {
             "baslik": "Interrupt the tone once",
-            "anlatim": "Put in your earplugs. While playing Hwang, briefly touch the reed with your tongue and release it. Let the airflow stop momentarily and resume.",
-            "bak": "Does the same tone return?",
+            "anlatim": "Put in your earplugs. While playing Hwang, briefly touch the reed with your tongue and release it. Let the airflow stop momentarily and resume. Compare Hwang before and after the tongue stroke.",
+            "bak": "Is the second Hwang at the same pitch?",
             "kurtarma": "If the sound doesn’t return, rest. Next time, move your tongue fully away from the reed.",
             "ipucu": "Keep your fingers still."
-          }
+          },
+          "hedef": {}
         },
         {
           "baslik": "İki kısa, bir uzun",
-          "anlatim": "Birde Hwang çal. İkide ve üçte dilinle kısa birer kesinti yap. Üçte başlayan sesi dördün sonuna kadar tut.",
-          "bak": "Dörtte yeni bir ses başlıyor mu?",
+          "anlatim": "Birde Hwang çal. İkide ve üçte dilinle kısa birer kesinti yap. Üçte başlayan sesi dördün sonuna kadar tut. Uzun Hwang’ın sonunda ilk kısa Hwang’ın yüksekliğini koru.",
+          "bak": "Dörtte sesin yüksekliği değişti mi?",
           "kurtarma": "Fazladan dil vuruşu gelirse çalgıyı indirip “ta ta taa” de.",
           "ipucu": "Dörtte sesi sürdür.",
-          "tur": "serbest",
-          "kontrol": "İki kısa sesin ardından uzun bir ses duyuluyor.",
+          "tur": "akort",
+          "kontrol": "İki kısa Hwang ile uzun Hwang aynı yükseklikte duyuluyor.",
           "en": {
             "baslik": "Two short, one long",
-            "anlatim": "Play Hwang on one. Briefly interrupt the sound with your tongue on two and three. Hold the tone that starts on three through the end of four.",
-            "bak": "Does a new tone start on four?",
+            "anlatim": "Play Hwang on one. Briefly interrupt the sound with your tongue on two and three. Hold the tone that starts on three through the end of four. Keep the pitch of the first short Hwang through the end of the long Hwang.",
+            "bak": "Did the pitch change on four?",
             "kurtarma": "If you add an extra tongue stroke, lower the instrument and say “ta ta taa.”",
             "ipucu": "Sustain through four."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Uzun Hwang’dan iki kısa sese",
+          "anlatim": "Hwang’ı iki sayım tut. Üçte ve dörtte dilini kamışa değdirip çekerek birer sayım Hwang çal. Kısa seslerin yüksekliğini uzun sesle karşılaştır.",
+          "bak": "Son Hwang ilkinden daha ince mi çıktı?",
+          "kurtarma": "Önce “taa, ta, ta” de. Sonra dudaklarını sıkmadan çal.",
+          "ipucu": "İlk dil vuruşu üçte.",
+          "tur": "akort",
+          "kontrol": "Uzun Hwang’ın ardından aynı yükseklikte iki kısa Hwang duyuluyor.",
+          "en": {
+            "baslik": "From a long Hwang to two short tones",
+            "anlatim": "Hold Hwang for two beats. On three and four, touch and release the reed with your tongue to play Hwang for one beat each. Compare the pitch of the short tones with the long one.",
+            "bak": "Did the last Hwang sound higher than the first?",
+            "kurtarma": "Say “taa, ta, ta” first. Then play without tightening your lips.",
+            "ipucu": "The first tongue stroke comes on three."
+          },
+          "hedef": {}
         }
       ]
     },
@@ -312,41 +404,60 @@
       "sira": 6,
       "baslik": "Küçük yankı",
       "en": "Little Echo",
-      "alt": "İki sesle bir soru ve bir cevap çal",
-      "alt_en": "Play a question and an answer with two pitches",
+      "alt": "Soruyu ve cevabı çal, aradaki sessizlikten sonra Tae’yi yeniden bul",
+      "alt_en": "Play the question and answer, matching Tae across the rest",
       "dk": 5,
       "adimlar": [
         {
           "baslik": "Soruyu çal",
-          "anlatim": "Kulak tıkaçlarını tak. Birde Hwang çal, ikide dilinle Hwang’ı tekrarla. Üçte sol orta parmağını kaldırıp Tae’yi dördün sonuna kadar tut.",
-          "bak": "Uzun ses daha ince mi?",
+          "anlatim": "Kulak tıkaçlarını tak. Birde Hwang çal, ikide dilinle Hwang’ı tekrarla. Üçte sol orta parmağını kaldırıp Tae’yi dördün sonuna kadar tut. İki Hwang’ın yüksekliğini karşılaştır, sonra uzun Tae’yi dinle.",
+          "bak": "Ses yalnızca Tae’ye geçince mi inceldi?",
           "kurtarma": "Önce iki Hwang çal ve dur. Sonra Tae’yi ayrı dene.",
           "ipucu": "Hwang, Hwang, uzun Tae.",
-          "tur": "serbest",
-          "kontrol": "Aynı yükseklikte iki kısa sesi uzun ve ince bir ses izliyor.",
+          "tur": "akort",
+          "kontrol": "Aynı yükseklikte iki kısa Hwang’ı daha ince ve uzun bir Tae izliyor.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Put in your earplugs. Play Hwang on one and tongue another Hwang on two. On three lift your left middle finger and hold Tae through the end of four.",
-            "bak": "Is the long tone higher?",
+            "anlatim": "Put in your earplugs. Play Hwang on one and tongue another Hwang on two. On three lift your left middle finger and hold Tae through the end of four. Compare the pitches of the two Hwang tones, then listen to the long Tae.",
+            "bak": "Did the pitch rise only when you moved to Tae?",
             "kurtarma": "Play the two Hwang tones and stop. Then try Tae separately.",
             "ipucu": "Hwang, Hwang, long Tae."
-          }
+          },
+          "hedef": {}
         },
         {
           "baslik": "Cevabı çal",
-          "anlatim": "Sol orta parmağın havadayken birde Tae çal. İkide dilinle Tae’yi tekrarla. Üçte sol orta parmağınla kamıştan sayınca ikinci ön deliği kapat. Hwang’ı dördün sonuna kadar tut.",
-          "bak": "Cevabın sonunda ses kalınlaşıyor mu?",
+          "anlatim": "Sol orta parmağın havadayken birde Tae çal. İkide dilinle Tae’yi tekrarla. Üçte sol orta parmağınla kamıştan sayınca ikinci ön deliği kapat. Hwang’ı dördün sonuna kadar tut. Son Hwang’ı sorunun başındaki Hwang ile karşılaştır.",
+          "bak": "Başlangıçtaki Hwang’a döndün mü?",
           "kurtarma": "Ses değişmezse ikinci ön deliği bulup geçişi üflemeden dene.",
           "ipucu": "Tae, Tae, uzun Hwang.",
-          "tur": "serbest",
-          "kontrol": "İki ince sesin ardından daha kalın bir ses uzuyor.",
+          "tur": "akort",
+          "kontrol": "İki kısa Tae’den sonra sorunun başındaki Hwang duyuluyor.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "With your left middle finger raised, play Tae on one. Tongue another Tae on two. On three cover the second front hole from the reed with your left middle finger. Hold Hwang through the end of four.",
-            "bak": "Does the answer end lower?",
+            "anlatim": "With your left middle finger raised, play Tae on one. Tongue another Tae on two. On three cover the second front hole from the reed with your left middle finger. Hold Hwang through the end of four. Compare the final Hwang with the Hwang that opened the question.",
+            "bak": "Did you return to the opening pitch of Hwang?",
             "kurtarma": "If the pitch stays the same, find the second front hole and practice the change silently.",
             "ipucu": "Tae, Tae, long Hwang."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Aradaki Tae’yi dinle",
+          "anlatim": "Sorunun sonunu ve cevabın başını çal. İki sayım Tae çal, dört sayım sus. Birer sayım Tae, Tae çal. Kısa sesleri uzun Tae ile aynı yükseklikte başlat.",
+          "bak": "Aradan sonra Tae’nin yüksekliği değişti mi?",
+          "kurtarma": "Dört sayım beklerken Tae tutuşunu koru. Önce tek kısa Tae ile dene.",
+          "ipucu": "İkinci kısa Tae için dilini kullan.",
+          "tur": "akort",
+          "kontrol": "Boşluğun ardından iki kısa Tae uzun Tae ile aynı yükseklikte duyuluyor.",
+          "en": {
+            "baslik": "Listen for Tae between phrases",
+            "anlatim": "Play the end of the question and the start of the answer. Play Tae for two beats and rest for four. Play Tae, Tae for one beat each. Start both short tones at the pitch of the long Tae.",
+            "bak": "Did the pitch of Tae change after the rest?",
+            "kurtarma": "Keep the Tae fingering during the four beats of rest. Try a single short Tae first.",
+            "ipucu": "Use your tongue for the second short Tae."
+          },
+          "hedef": {}
         },
         {
           "baslik": "Küçük yankı",

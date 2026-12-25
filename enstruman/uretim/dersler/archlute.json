@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "Tek telde temiz ses",
       "en": "A clear sound on one string",
-      "alt": "Sağ işaret parmağıyla açık Sol çal.",
-      "alt_en": "Play open G with the right index finger.",
+      "alt": "Açık Sol telinde uzun ve kısa aralıklarla çal.",
+      "alt_en": "Play open G with long and short gaps between plucks.",
       "dk": 4,
       "adimlar": [
         {
@@ -89,35 +89,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Bir kez çek",
-          "anlatim": "Sağ işaret parmağını avucuna doğru bük. Tel parmak ucundan kurtulunca elini gevşet. Elin yorulursa ara ver.",
+          "anlatim": "«Y - - -» Dörde kadar say. Birde sağ işaret parmağını avucuna doğru bükerek açık Sol telini hafifçe yukarı çek (Y). Elini gevşet. Her çizgide (-) yeniden çalmadan dinle. Elin yorulursa ara ver.",
           "bak": "Sol tek başına duyuluyor mu?",
           "kontrol": "Tek bir temiz ses başlıyor.",
           "kurtarma": "Re de duyulursa parmağını yana götürmeden avucuna doğru bük.",
           "ipucu": "Hareket avuca doğru.",
           "en": {
             "baslik": "Pluck once",
-            "anlatim": "Curl your right index finger toward your palm. Relax your hand as the G string slips off your fingertip. Rest if your hand tires.",
+            "anlatim": "“Y - - -” Count to four. On one, curl your right index finger toward your palm to pluck open G gently upward (Y). Relax your hand. On each dash (-), listen without plucking again. Rest if your hand gets tired.",
             "bak": "Do you hear G alone?",
             "kurtarma": "If D sounds too, curl toward your palm without moving sideways.",
             "ipucu": "Move toward your palm."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Sesin sonunu bekle",
-          "anlatim": "Açık Sol çal. Ses kaybolana kadar tele yeniden dokunma. Sonra bir kez daha çal.",
+          "tur": "ritim",
+          "baslik": "Sol sesini uzat",
+          "anlatim": "«Y - Y -» Bir ve üçte sağ işaret parmağınla açık Sol telini yukarı çek. İki ve dörtte tele dokunmadan sesin nasıl azaldığını dinle.",
           "bak": "Ses yavaşça sönüyor mu?",
           "kontrol": "Ses aniden kesilmeden sönüyor.",
           "kurtarma": "Ses kesiliyorsa işaret parmağını tele erken geri koyma.",
           "ipucu": "Önce dinle, sonra tekrarla.",
           "en": {
-            "baslik": "Wait for the sound to fade",
-            "anlatim": "Play open G. Leave the string untouched until the sound fades. Then play it once more.",
+            "baslik": "Let G ring",
+            "anlatim": "“Y - Y -” Pluck open G upward with your right index finger on one and three. On two and four, listen to the sound fade without touching the string.",
             "bak": "Does the sound fade gradually?",
             "kurtarma": "If the sound cuts off, wait longer before returning your index finger.",
             "ipucu": "Listen first, then repeat."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "olcu": 4,
+            "tempo": 48
+          }
+        },
+        {
+          "baslik": "İki yakın Sol",
+          "anlatim": "«Y Y - -» Bir ve ikide sağ işaret parmağınla açık Sol telini yukarı çek. Üç ve dörtte ikinci Sol sesini dinle.",
+          "bak": "İkinci Sol daha uzun mu sürüyor?",
+          "kurtarma": "İkide gecikirsen parmağını tele yakın tut.",
+          "ipucu": "Çal, çal, dinle, dinle.",
+          "kontrol": "İki Sol art arda duyuluyor ve ikincisi uzuyor.",
+          "en": {
+            "baslik": "Two Gs close together",
+            "anlatim": "“Y Y - -” Pluck open G upward with your right index finger on one and two. Listen to the second G on three and four.",
+            "bak": "Does the second G last longer?",
+            "kurtarma": "If you are late on two, keep your finger close to the string.",
+            "ipucu": "Play, play, listen, listen."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "Y Y - -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -150,35 +181,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Çifti birlikte çek",
-          "anlatim": "Sağ işaret parmağını avucuna doğru bükerken açık Re çiftinin iki telini tek hareketle çek.",
+          "anlatim": "«Y - - -» Birde sağ işaret parmağını avucuna doğru bükerek açık Re çiftini tek hareketle yukarı çek (Y). İki, üç ve dörtte yeniden çalmadan dinle.",
           "bak": "Art arda iki başlangıç mı duyuyorsun?",
           "kontrol": "İki tel birlikte titreşiyor ve tek bir ses başlangıcı duyuluyor.",
           "kurtarma": "Tellerin arasında durma. Hareketi tek seferde tamamla.",
           "ipucu": "Bir hareket, tek Re.",
           "en": {
             "baslik": "Pluck the pair together",
-            "anlatim": "Curl your right index finger toward your palm and pluck both open D strings in one motion.",
+            "anlatim": "“Y - - -” On one, curl your right index finger toward your palm to pluck the open D pair upward in one motion (Y). Listen on two, three and four without playing again.",
             "bak": "Do you hear two separate attacks?",
             "kurtarma": "Avoid pausing between strings. Complete the motion in one sweep.",
             "ipucu": "One motion, one D."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Önce Re, sonra Sol",
-          "anlatim": "Sağ işaret parmağınla açık Re çiftini çal. Bekle, sonra aynı parmakla tek Sol telini çal.",
+          "anlatim": "«Y - Y -» Birde açık Re çiftini, üçte tek Sol telini sağ işaret parmağınla yukarı çek. İki ve dörtte sesleri uzat.",
           "bak": "Sol daha ince geliyor mu?",
           "kontrol": "Önce daha kalın Re, ardından daha ince Sol duyuluyor.",
           "kurtarma": "Sesler aynıysa tek teli yeniden bul ve oradan yanındaki çifte bak.",
           "ipucu": "Çiftten tek tele geç.",
           "en": {
             "baslik": "Move from D to G",
-            "anlatim": "Play the open D pair with your right index finger. Wait, then play the single G string with the same finger.",
+            "anlatim": "“Y - Y -” Use your right index finger to pluck the open D pair upward on one and the single G string on three. Let the sounds ring on two and four.",
             "bak": "Does G sound higher?",
             "kurtarma": "If the pitches sound the same, find the single string again and locate the adjacent pair.",
             "ipucu": "Move from the pair to the single string."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -190,8 +231,8 @@
       "sira": 4,
       "baslik": "Uzun bas telleri",
       "en": "The long bass strings",
-      "alt": "Sağ başparmakla ilk uzun bas grubunu çal.",
-      "alt_en": "Play the first extended bass course with your right thumb.",
+      "alt": "İlk uzun bası bul ve açık Fa ile ritim tut.",
+      "alt_en": "Find the first extended bass and keep time on open F.",
       "dk": 5,
       "adimlar": [
         {
@@ -227,19 +268,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Başparmağı komşuda durdur",
-          "anlatim": "Sağ başparmağını dip ekleminden oynatarak yere doğru indir. Yedinci grubu çal ve hemen altındaki altıncı gruba hafifçe yaslan.",
+          "anlatim": "«A - - -» Birde sağ başparmağını dip ekleminden aşağı indir (A). Yedinci gruptaki açık Fa sesini çal ve altıncı gruba hafifçe yaslan. Kalan üç vuruşta bası dinle.",
           "bak": "Başparmağın altıncı grupta duruyor mu?",
           "kontrol": "Bas duyuluyor ve altıncı gruptan yeni bir ses çıkmıyor.",
           "kurtarma": "İki grup da çalıyorsa önce başparmağını sessizce altıncı gruba koy. Sonra yedinciden tekrar dene.",
           "ipucu": "Yediyi çal, altıda dur.",
           "en": {
             "baslik": "Rest the thumb on the next course",
-            "anlatim": "Move your right thumb from its base toward the floor. Play course seven and let the thumb settle lightly on course six just below it.",
+            "anlatim": "“A - - -” On one, move your right thumb downward from its base joint (A). Play open F on course seven and rest lightly on course six. Listen to the bass for the remaining three beats.",
             "bak": "Does your thumb stop on course six?",
             "kurtarma": "If both sound, first place your thumb silently on course six. Then try again from seven.",
             "ipucu": "Play seven, rest on six."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 48
+          }
+        },
+        {
+          "baslik": "Bası yeniden çal",
+          "anlatim": "«A - A -» Bir ve üçte sağ başparmağınla yedinci gruptaki açık Fa sesini aşağı doğru çal. İki ve dörtte başparmağını tele değdirmeden hazırla.",
+          "bak": "İki Fa eşit aralıklarla mı geliyor?",
+          "kurtarma": "Bas erken kesilirse başparmağını telin üzerinde beklet.",
+          "ipucu": "Çal, hazırla, çal, hazırla.",
+          "kontrol": "Başparmak bası kesmeden bir sonraki vuruşa hazırlanıyor.",
+          "en": {
+            "baslik": "Repeat the bass",
+            "anlatim": "“A - A -” On one and three, pluck open F on course seven downward with your right thumb. On two and four, prepare your thumb without touching the string.",
+            "bak": "Are the two Fs evenly spaced?",
+            "kurtarma": "If the bass cuts off early, hover your thumb above the string.",
+            "ipucu": "Play, prepare, play, prepare."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 48
           }
         }
       ]
@@ -272,35 +339,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Basa cevap ver",
-          "anlatim": "Bir derken sağ başparmakla bas Fa çal. İki derken sağ işaret parmağıyla tiz Sol çal. Bası titreşmeye bırak.",
+          "anlatim": "«A Y - -» Birde sağ başparmakla bas Fa telini aşağı (A), ikide sağ işaret parmağıyla tiz Sol telini yukarı (Y) çek. Üç ve dörtte iki sesi birlikte dinle.",
           "bak": "Sol başlayınca Fa hâlâ duyuluyor mu?",
           "kontrol": "Sol sesi sürmekte olan basa katılıyor.",
           "kurtarma": "Fa kesilirse başparmağını yedinci gruba hemen geri koyma.",
           "ipucu": "Bası dinlerken tizi ekle.",
           "en": {
             "baslik": "Answer the bass",
-            "anlatim": "On one play low F with your right thumb. On two play high G with your right index. Let the bass ring.",
+            "anlatim": "“A Y - -” On one, pluck low F downward with your right thumb (A). On two, pluck high G upward with your right index finger (Y). Listen to both ringing together on three and four.",
             "bak": "Can you still hear F as G begins?",
             "kurtarma": "If F cuts off, delay returning your thumb to course seven.",
             "ipucu": "Add the treble while listening to the bass."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dört vuruşu birleştir",
-          "anlatim": "Eşit aralıklarla dörde kadar say. Bir ve üçte sağ başparmakla Fa, iki ve dörtte sağ işaret parmağıyla Sol çal.",
+          "anlatim": "«A Y A Y» Bir ve üçte sağ başparmakla bas Fa telini aşağı çek. İki ve dörtte sağ işaret parmağıyla tiz Sol telini yukarı çek. Eşit aralıklarla say.",
           "bak": "İkinci bas zamanında geliyor mu?",
           "kontrol": "Kalın ve ince sesler eşit aralıklarla sırayla başlıyor.",
           "kurtarma": "Üçte gecikiyorsan daha yavaş say. İkiden sonra başparmağını basın üzerine getir.",
           "ipucu": "Fa, Sol, Fa, Sol.",
           "en": {
             "baslik": "Join four beats",
-            "anlatim": "Count four even beats. Play F with your right thumb on one and three, G with your right index on two and four.",
+            "anlatim": "“A Y A Y” Pluck low F downward with your right thumb on one and three. Pluck high G upward with your right index finger on two and four. Keep the count steady.",
             "bak": "Does the second bass come in on time?",
             "kurtarma": "If beat three is late, slow the count. Bring your thumb over the bass after two.",
             "ipucu": "F, G, F, G."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 52
+          }
+        },
+        {
+          "baslik": "Basa iki cevap",
+          "anlatim": "«A Y Y -» Birde sağ başparmakla Fa telini aşağı çek. İki ve üçte sağ işaret parmağıyla Sol telini yukarı çek. Dörtte son Sol sesini uzat.",
+          "bak": "Üçte yine tiz sesi mi duyuyorsun?",
+          "kurtarma": "Üçte Fa çalıyorsan önce yalnız iki Sol sesini çalış.",
+          "ipucu": "Fa, Sol, Sol, bekle.",
+          "kontrol": "Bir bas sesini iki ayrı tiz ses izliyor.",
+          "en": {
+            "baslik": "Two answers to the bass",
+            "anlatim": "“A Y Y -” Pluck F downward with your right thumb on one. Pluck G upward with your right index finger on two and three. Let the last G ring on four.",
+            "bak": "Do you hear the high note again on three?",
+            "kurtarma": "If you play F on three, practise just the two Gs first.",
+            "ipucu": "F, G, G, wait."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A Y Y -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -317,51 +415,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İlk ölçüyü kur",
-          "anlatim": "Fa, Re ve Sol akordunu kontrol et. Dörde kadar say. Birde sağ başparmakla bas Fa, ikide sağ işaretle Re çifti, üçte aynı işaretle tek Sol çal. Dörtte yeni ses çıkarma.",
+          "anlatim": "«A Y Y -» Fa, Re ve Sol akordunu kontrol et. Birde sağ başparmakla bas Fa telini aşağı çek. Sağ işaret parmağıyla ikide Re çiftini, üçte tek Sol telini yukarı çek. Dörtte Sol uzasın.",
           "bak": "Dörtte Sol sürüyor mu?",
           "kontrol": "Basın ardından Re ve Sol duyuluyor, Sol uzuyor.",
           "kurtarma": "Dörtte yeniden çalıyorsan o vuruşta sadece say.",
           "ipucu": "Fa, Re, Sol, bekle.",
           "en": {
             "baslik": "Build the first bar",
-            "anlatim": "Check F, D and G tuning. Count to four. On one play low F with your right thumb, on two the D pair with your right index, on three the single G with that same index. Make no new sound on four.",
+            "anlatim": "“A Y Y -” Check the tuning of F, D and G. On one, pluck low F downward with your right thumb. With your right index finger, pluck the D pair upward on two and the single G upward on three. Let G ring on four.",
             "bak": "Is G ringing on four?",
             "kurtarma": "If you play again on four, just count that beat aloud.",
             "ipucu": "F, D, G, wait."
+          },
+          "hedef": {
+            "vurus": "A Y Y -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İkinci ölçüde yön değiştir",
-          "anlatim": "Birde sağ başparmakla Fa çal. Sağ işaret parmağınla ikide Sol, üçte Re çal. Dörtte Re çiftini titreşmeye bırak.",
+          "anlatim": "«A Y Y -» Birde sağ başparmakla bas Fa telini aşağı çek. Sağ işaret parmağıyla ikide tek Sol telini, üçte Re çiftini yukarı çek. Dörtte Re uzasın.",
           "bak": "Bu kez uzayan ses Re mi?",
           "kontrol": "Sol sesinden sonra daha kalın Re uzuyor.",
           "kurtarma": "Sıra karışırsa yalnız tek Sol telinden Re çiftine geçişi dene.",
           "ipucu": "Fa, Sol, Re, bekle.",
           "en": {
             "baslik": "Reverse the treble in bar two",
-            "anlatim": "Play F with your right thumb on one. With your right index play G on two and D on three. Let the D pair ring on four.",
+            "anlatim": "“A Y Y -” On one, pluck low F downward with your right thumb. With your right index finger, pluck the single G upward on two and the D pair upward on three. Let D ring on four.",
             "bak": "Is D the sustained sound this time?",
             "kurtarma": "If the order gets mixed up, practise just the move from the single G to the D pair.",
             "ipucu": "F, G, D, wait."
+          },
+          "hedef": {
+            "vurus": "A Y Y -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Avluda yankı",
-          "anlatim": "Her ölçüde dörde kadar say. İlk ölçüde Fa, Re, Sol, bekle. Ara vermeden ikinci ölçüde Fa, Sol, Re, bekle. Sağ başparmak bası, sağ işaret tizleri çalsın. Sondaki Re sönene kadar dinle.",
+          "anlatim": "«A Y Y -» Deseni her ölçüde tekrarla. İlk ölçüde Fa, Re, Sol, bekle. Ara vermeden ikinci ölçüde Fa, Sol, Re, bekle. Sağ başparmak Fa telini aşağı, sağ işaret parmağı tizleri yukarı çeksin. Son Re sönene kadar dinle.",
           "bak": "İki ölçüde de bas birde mi geliyor?",
           "kontrol": "İki ölçü de basla başlıyor. Önce Sol, sonra Re uzuyor.",
           "kurtarma": "Ölçüler arasında duruyorsan ses adlarını aynı hızda söyle, sonra yeniden çal.",
           "ipucu": "Dörtte dinle, birde başla.",
           "en": {
             "baslik": "Courtyard Echo",
-            "anlatim": "Count four per bar. Play F, D, G, wait. Go straight into F, G, D, wait. Use your right thumb for bass and right index for treble. Listen until the final D fades.",
+            "anlatim": "“A Y Y -” Repeat the pattern in each bar. Play F, D, G, wait in the first bar. Go straight into F, G, D, wait in the second. Pluck F downward with your right thumb and the higher notes upward with your right index finger. Listen until the final D fades.",
             "bak": "Does the bass come on one in both bars?",
             "kurtarma": "If you pause between bars, speak the note names at a steady pace, then play again.",
             "ipucu": "Listen on four, start on one."
+          },
+          "hedef": {
+            "vurus": "A Y Y -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]

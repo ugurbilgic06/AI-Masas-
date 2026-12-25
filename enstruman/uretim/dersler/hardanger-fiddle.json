@@ -66,11 +66,11 @@
       "enstruman": "hardanger-fiddle",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Yayı hazırla ve dengele",
-      "en": "Prepare and balance the bow",
-      "alt": "Yayı ger, sağ elini yerleştir ve kemanı destekle",
-      "alt_en": "Tension the bow, set your right hand and support the fiddle",
-      "dk": 5,
+      "baslik": "Yayı hazırla ve ilk sesi çal",
+      "en": "Prepare the bow and play your first sound",
+      "alt": "Kemanı dengele, ince telde kısa yaylarla başla",
+      "alt_en": "Balance the fiddle and start with short strokes on the high string",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -121,6 +121,44 @@
           }
         },
         {
+          "tur": "serbest",
+          "baslik": "Uca doğru çek",
+          "anlatim": "Akordu ve yay gerginliğini kontrol et. Yayı eline al. Telleri taşıyan dik parça eşiktir. Yay kıllarının ortasını ince tele, eşikle tuşenin ucu arasına koy. Sol parmakların tele basmasın. Buna boş tel çalmak denir. Yayı eşiğe paralel tutarak uca doğru birkaç santim çal. Bir vuruş çal, bir vuruş dinle. Yayı kaldırıp ortadan tekrarla.",
+          "bak": "Yay ilerlerken tek ses duyuyor musun?",
+          "kontrol": "Kısa bir ince ses duyuluyor.",
+          "kurtarma": "Komşu da duyulursa sağ dirseğini biraz indirip yeniden dene.",
+          "ipucu": "Ortadan uca doğru kısa bir çekiş.",
+          "en": {
+            "baslik": "Draw toward the tip",
+            "anlatim": "Check tuning and bow tension. Pick up the bow. The upright piece supporting the strings is the bridge. Set the middle of the bow hair on the high string between the bridge and the end of the fingerboard. Keep your left fingers off the string. This is called playing an open string. Bow a few centimeters toward the tip, parallel to the bridge. Play for one beat and listen for one. Lift the bow and repeat from the middle.",
+            "ipucu": "A short stroke from the middle toward the tip.",
+            "bak": "Do you hear one tone as the bow travels?",
+            "kurtarma": "If the neighbor sounds too, lower your right elbow slightly and try again."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ortaya dön",
+          "anlatim": "İnce telde aynı kısa çekişi tekrarla. Yayı kaldırmadan yön değiştir ve temas noktasını yayın ortasına geri getir. İki hareketi eşit sürede yap. Gidişe ve dönüşe birer vuruş ayır. Dinlediğin ses çiftini tekrarla.",
+          "bak": "Dönüşte ses değişiyor mu?",
+          "kontrol": "Gidişte ve dönüşte aynı ince ses duyuluyor.",
+          "kurtarma": "Dönüşte yay tuşeye kayarsa hareketi kısalt ve eşiğe paralel kal.",
+          "ipucu": "Uca doğru çek, ortaya dön.",
+          "en": {
+            "baslik": "Return to the middle",
+            "anlatim": "Repeat the short stroke on the high string. Reverse without lifting the bow and bring the contact point back to mid-bow. Give both strokes equal time. Give each stroke one beat. Repeat the pair you just heard.",
+            "ipucu": "Draw toward the tip, return to the middle.",
+            "bak": "Does the pitch change on the return?",
+            "kurtarma": "If the bow drifts toward the fingerboard on the return, shorten the stroke and stay parallel to the bridge."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
           "tur": "durus",
           "baslik": "Çalışmayı bitirirken",
           "anlatim": "Bugün burada duruyorsan vidaya uçtan bakıp saat yönünün tersine çevir. Kıllar çubuğa yaklaşınca dur. Her çalışmanın sonunda bunu yap.",
@@ -143,10 +181,10 @@
       "enstruman": "hardanger-fiddle",
       "seviye": "Çırak",
       "sira": 3,
-      "baslik": "İnce telde ilk ses",
-      "en": "First sound on the high string",
-      "alt": "Yayın ortasından başla ve aynı yoldan dön",
-      "alt_en": "Start at the middle of the bow and retrace your stroke",
+      "baslik": "İnce telde ritim",
+      "en": "Rhythm on the high string",
+      "alt": "Eşit yayları ve susları dört vuruşta birleştir",
+      "alt_en": "Combine even strokes and rests in four beats",
       "dk": 4,
       "adimlar": [
         {
@@ -167,34 +205,59 @@
         },
         {
           "tur": "serbest",
-          "baslik": "Uca doğru çek",
-          "anlatim": "Sol parmakların tellere basmasın. Buna boş tel çalmak denir. İnce telde yayın ortasından başla. Telin kıllara değdiği nokta yayın ucuna doğru birkaç santim ilerlesin. Dur.",
-          "bak": "Yay ilerlerken tek ses duyuyor musun?",
-          "kontrol": "Kısa bir ince ses duyuluyor.",
-          "kurtarma": "Komşu da duyulursa sağ dirseğini biraz indirip yeniden dene.",
-          "ipucu": "Ortadan uca doğru kısa bir çekiş.",
+          "kontrol": "Dört yay hareketi eşit aralıklarla başlıyor.",
+          "baslik": "Dört eşit ses",
+          "anlatim": "İnce boş telde dört vuruş say. Her vuruşta yön değiştirerek yayın ortasından uca doğru git, dön, git, dön. Dört sesi dinle ve aynı hızda tekrarla.",
+          "bak": "Son iki ses hızlandı mı?",
+          "kurtarma": "Yayın daha kısa bir bölümünü kullan ve saymayı yavaşlat.",
+          "ipucu": "Her sayıya bir ses.",
           "en": {
-            "baslik": "Draw toward the tip",
-            "anlatim": "Keep your left fingers off the strings. This is called playing an open string. Start at mid-bow on the high string. Let the contact point move a few centimeters along the hair toward the tip. Stop.",
-            "ipucu": "A short stroke from the middle toward the tip.",
-            "bak": "Do you hear one tone as the bow travels?",
-            "kurtarma": "If the neighbor sounds too, lower your right elbow slightly and try again."
+            "baslik": "Four even sounds",
+            "anlatim": "Count four beats on the open high string. Starting at mid-bow, go toward the tip, back, out and back, changing direction on each beat. Listen to the four sounds and repeat at the same pace.",
+            "bak": "Did the last two sounds speed up?",
+            "kurtarma": "Use less bow and count more slowly.",
+            "ipucu": "One sound per count."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
           "tur": "serbest",
-          "baslik": "Ortaya dön",
-          "anlatim": "İnce telde aynı kısa çekişi tekrarla. Yayı kaldırmadan yön değiştir ve temas noktasını yayın ortasına geri getir. İki hareketi eşit sürede yap.",
-          "bak": "Dönüşte ses değişiyor mu?",
-          "kontrol": "Gidişte ve dönüşte aynı ince ses duyuluyor.",
-          "kurtarma": "Dönüşte yay tuşeye kayarsa hareketi kısalt ve eşiğe paralel kal.",
-          "ipucu": "Uca doğru çek, ortaya dön.",
+          "kontrol": "Her kısa sesi bir vuruşluk sus izliyor.",
+          "baslik": "Araya sus koy",
+          "anlatim": "İnce telde birde uca doğru çal, ikide dur, üçte ortaya dönerek çal, dörtte dur. Suslarda yayı telde hareketsiz tut. Aynı sırayı tekrarla.",
+          "bak": "Suslarda yaydan ses geliyor mu?",
+          "kurtarma": "Önce yayı oynatmadan dört vuruş say, sonra yalnız bir ve üçte hareket et.",
+          "ipucu": "Çal, bekle, çal, bekle.",
           "en": {
-            "baslik": "Return to the middle",
-            "anlatim": "Repeat the short stroke on the high string. Reverse without lifting the bow and bring the contact point back to mid-bow. Give both strokes equal time.",
-            "ipucu": "Draw toward the tip, return to the middle.",
-            "bak": "Does the pitch change on the return?",
-            "kurtarma": "If the bow drifts toward the fingerboard on the return, shorten the stroke and stay parallel to the bridge."
+            "baslik": "Leave a gap",
+            "anlatim": "On the high string bow toward the tip on one, rest on two, play back to the middle on three and rest on four. Keep the bow still on the string during rests. Repeat the sequence.",
+            "bak": "Does the bow make a sound during the rests?",
+            "kurtarma": "Count four beats with the bow still, then move only on one and three.",
+            "ipucu": "Play, wait, play, wait."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "İki sesin ardından yay iki vuruş bekliyor.",
+          "baslik": "İki sesi yankıla",
+          "anlatim": "İnce telde birde uca doğru çal, ikide ortaya dön. Üç ve dörtte durup ilk iki sesin ritmini içinden tekrarla. Sonraki turda bu ritmi yeniden çal.",
+          "bak": "Yeni turun ilk sesi sayıya denk geldi mi?",
+          "kurtarma": "Susarken üç ve dördü sesli say.",
+          "ipucu": "İki ses, iki sus.",
+          "en": {
+            "baslik": "Echo two sounds",
+            "anlatim": "Play the high string toward the tip on one and back to the middle on two. Rest on three and four and imagine the rhythm of the first two sounds. Play it again in the next round.",
+            "bak": "Did the next round start on the beat?",
+            "kurtarma": "Count three and four aloud during the rests.",
+            "ipucu": "Two sounds, two rests."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]
@@ -229,33 +292,58 @@
         {
           "tur": "serbest",
           "baslik": "Komşuyu dinle",
-          "anlatim": "Komşu iç telde yayın ortasından uca doğru kısa bir çekiş yap ve ortaya dön. Sol parmakların tellere değmesin. İnce tele göre daha kalın sesi dinle.",
+          "anlatim": "Komşu iç telde yayın ortasından uca doğru kısa bir çekiş yap ve ortaya dön. Sol parmakların tellere değmesin. İnce tele göre daha kalın sesi dinle. Her yöne bir vuruş ayır ve bu iki sesi tekrarla.",
           "bak": "İnce tel de çalıyor mu?",
           "kontrol": "İki yay yönünde de tek ve daha kalın bir ses duyuluyor.",
           "kurtarma": "İnce tel karışırsa sağ dirseğini az yükselt. Daha kalın bir tel karışırsa az indir.",
           "ipucu": "Komşunun sesini tek başına duy.",
           "en": {
             "baslik": "Listen to the neighbor",
-            "anlatim": "On the neighboring inner string, draw a short stroke from the middle toward the tip and return to the middle. Keep your left fingers off the strings. Listen for a lower pitch than the high string.",
+            "anlatim": "On the neighboring inner string, draw a short stroke from the middle toward the tip and return to the middle. Keep your left fingers off the strings. Listen for a lower pitch than the high string. Give each direction one beat and repeat the two sounds.",
             "ipucu": "Hear the neighbor alone.",
             "bak": "Is the high string sounding too?",
             "kurtarma": "If the high string joins in, raise your right elbow slightly. If a lower string joins in, lower it slightly."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
           "tur": "serbest",
           "baslik": "İnce tele geri dön",
-          "anlatim": "Komşuda yayın ortasından uca doğru kısa bir ses çal. Dur. Sağ dirseğini hafifçe indir, bileğin izlesin. İnce dış tele geçince yayı ortaya döndürerek çal.",
+          "anlatim": "Komşuda yayın ortasından uca doğru kısa bir ses çal. Dur. Sağ dirseğini hafifçe indir, bileğin izlesin. İnce dış tele geçince yayı ortaya döndürerek çal. Birde komşuyu çal, ikide sessizce geç, üçte ince teli çal, dörtte dur. Sonra başa dön.",
           "bak": "İkinci ses daha ince mi?",
           "kontrol": "Önce kalın, sonra ince bir ses duyuluyor.",
           "kurtarma": "Arada çift ses çıkarsa yön değiştirmeden önce yeni tele sessizce yerleş.",
           "ipucu": "Çal, dur, geç, dön.",
           "en": {
             "baslik": "Return to the high string",
-            "anlatim": "Play a short stroke from the middle toward the tip on the neighbor. Stop. Lower your right elbow slightly and let the wrist follow. Once on the high outer string, play back to mid-bow.",
+            "anlatim": "Play a short stroke from the middle toward the tip on the neighbor. Stop. Lower your right elbow slightly and let the wrist follow. Once on the high outer string, play back to mid-bow. Play the neighbor on one, cross silently on two, play the high string on three and rest on four. Then start again.",
             "ipucu": "Play, stop, cross, return.",
             "bak": "Is the second sound higher?",
             "kurtarma": "If both sound during the change, settle silently on the new string before reversing."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "İki ince ses ve bir vuruşluk sustan sonra komşu tel tek başına duyuluyor.",
+          "baslik": "İnce telden komşuya dön",
+          "anlatim": "İnce telde birde uca doğru çal, ikide ortaya dön. Üçte beklerken komşuya sessizce geç. Dörtte komşuda uca doğru çal. Yayı kaldırıp ince telde ortadan yeniden başla.",
+          "bak": "Son ses tek başına ve daha kalın mı?",
+          "kurtarma": "Üçte önce yayı durdur, sonra bileğini hafifçe yükselt.",
+          "ipucu": "İnce, ince, sus, komşu.",
+          "en": {
+            "baslik": "Return to the neighbor",
+            "anlatim": "Play the high string toward the tip on one and back to the middle on two. Cross silently to the neighbor during the rest on three. On four bow the neighbor toward the tip. Lift the bow and restart at mid-bow on the high string.",
+            "bak": "Is the last sound lower and alone?",
+            "kurtarma": "On three stop the bow first, then raise your wrist slightly.",
+            "ipucu": "High, high, rest, neighbor."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]
@@ -290,33 +378,58 @@
         {
           "tur": "serbest",
           "baslik": "İki sesi birlikte başlat",
-          "anlatim": "İki boş telde yayın ortasından uca doğru kısa bir çekiş yap. Açıyı koruyarak ortaya dön. İki ayrı sesin aynı anda başlamasını dinle.",
+          "anlatim": "İki boş telde yayın ortasından uca doğru kısa bir çekiş yap. Açıyı koruyarak ortaya dön. İki ayrı sesin aynı anda başlamasını dinle. Her yöne bir vuruş ayır. Aynı çift sesi yeniden çal.",
           "bak": "Seslerden biri yolda kayboluyor mu?",
           "kontrol": "İnce ve kalın ses birlikte başlıyor ve sürüyor.",
           "kurtarma": "Yalnız ince tel duyulursa sağ dirseğini biraz yükselt. Yalnız komşu duyulursa biraz indir.",
           "ipucu": "Bir yay hareketi, iki ses.",
           "en": {
             "baslik": "Start both sounds together",
-            "anlatim": "On both open strings, draw a short stroke from the middle toward the tip. Keep the angle as you return to the middle. Listen for two pitches starting together.",
+            "anlatim": "On both open strings, draw a short stroke from the middle toward the tip. Keep the angle as you return to the middle. Listen for two pitches starting together. Give each direction one beat. Play the same double stop again.",
             "ipucu": "One stroke, two sounds.",
             "bak": "Does one pitch drop out during the stroke?",
             "kurtarma": "If only the high string sounds, raise your right elbow slightly. If only the neighbor sounds, lower it slightly."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
           "tur": "serbest",
           "baslik": "Çınlamaya yer aç",
-          "anlatim": "Yayın ortasından uca doğru iki teli birlikte tekrar çal. Yayı durdur ve bekle. Ahenk telleri de titreşince sesin ardından hafif bir çınlama duyabilirsin.",
+          "anlatim": "Yayın ortasından uca doğru iki teli birlikte tekrar çal. Yayı durdur ve bekle. Ahenk telleri de titreşince sesin ardından hafif bir çınlama duyabilirsin. Birde çal, iki, üç ve dörtte dinle. Yayı kaldırıp ortadan yeniden başla.",
           "bak": "Yay durunca geriye nasıl bir ses kaldı?",
           "kontrol": "Çalan kişi yay sesinin kesildiği anı duyuyor.",
           "kurtarma": "Çınlama belirsizse sessiz bir yerde tekrar dinle. Daha sert bastırma.",
           "ipucu": "Yay durunca dinle.",
           "en": {
             "baslik": "Leave room for resonance",
-            "anlatim": "Play both strings again from mid-bow toward the tip. Stop the bow and wait. When the sympathetic strings vibrate too, you may hear a faint ring after the stroke.",
+            "anlatim": "Play both strings again from mid-bow toward the tip. Stop the bow and wait. When the sympathetic strings vibrate too, you may hear a faint ring after the stroke. Play on one and listen on two, three and four. Lift the bow and restart at the middle.",
             "ipucu": "Listen after the bow stops.",
             "bak": "What sound remained when the bow stopped?",
             "kurtarma": "If the ring is hard to hear, listen again somewhere quiet. Avoid pressing harder."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "Tek sesle çift ses arasına bir vuruşluk sus giriyor.",
+          "baslik": "Tek sesten çift sese",
+          "anlatim": "Birde ince telde uca doğru çal. İkide dur ve yayı iki tele yerleştir. Üçte iki teli birlikte çalarak ortaya dön. Dörtte durup dinle. İnce telden yeniden başla.",
+          "bak": "Üçte ince sesi hâlâ duyuyor musun?",
+          "kurtarma": "Komşu tel baskınsa dirseğini çok az indirip iki tele yeniden değ.",
+          "ipucu": "İnce, sus, birlikte, sus.",
+          "en": {
+            "baslik": "From one string to two",
+            "anlatim": "Bow the high string toward the tip on one. On two stop and settle on both strings. Play both back to mid-bow on three. Stop and listen on four. Start again on the high string.",
+            "bak": "Can you still hear the high string on three?",
+            "kurtarma": "If the neighbor dominates, lower your elbow slightly and touch both strings again.",
+            "ipucu": "High, rest, together, rest."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]
@@ -335,49 +448,77 @@
         {
           "tur": "serbest",
           "baslik": "Soruyu çal",
-          "anlatim": "Yavaşça dört eşit vuruş say. Bir ve ikide komşu iç telde, üç ve dörtte ince dış telde çal. Her telde yayın ortasından uca doğru bir vuruş git, bir vuruşta geri dön.",
+          "anlatim": "Yavaşça dört eşit vuruş say. Bir ve ikide komşu iç telde, üç ve dörtte ince dış telde çal. Her telde yayın ortasından uca doğru bir vuruş git, bir vuruşta geri dön. Dört vuruşu bu kez ezberden tekrarla.",
           "bak": "Ses üçte inceliyor mu?",
           "kontrol": "İki kalın sesi iki ince ses izliyor.",
           "kurtarma": "Geçiş gecikirse saymayı yavaşlat. İki bitince sağ dirseğini az indir.",
           "ipucu": "Komşu, komşu, ince, ince.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Count four slow, even beats. Play the neighboring inner string on one and two, the high outer string on three and four. On each string go from mid-bow toward the tip for one beat and back for one beat.",
+            "anlatim": "Count four slow, even beats. Play the neighboring inner string on one and two, the high outer string on three and four. On each string go from mid-bow toward the tip for one beat and back for one beat. Repeat the four beats from memory.",
             "ipucu": "Neighbor, neighbor, high, high.",
             "bak": "Does the pitch rise on three?",
             "kurtarma": "If the change is late, slow the count. Lower your right elbow slightly at the end of two."
+          },
+          "hedef": {
+            "sure_sn": 45
           }
         },
         {
           "tur": "serbest",
           "baslik": "Cevabı çal",
-          "anlatim": "Bir ve ikide ince dış telde yayın ortasından uca doğru git ve dön. Üçte komşuyu da ekle. İki teli birlikte üçte uca doğru, dörtte ortaya doğru çal.",
+          "anlatim": "Bir ve ikide ince dış telde yayın ortasından uca doğru git ve dön. Üçte komşuyu da ekle. İki teli birlikte üçte uca doğru, dörtte ortaya doğru çal. Cevabı tekrarlarken çift sesin başladığı vuruşu dinle.",
           "bak": "Üçte ince sesin yanına kalın ses geliyor mu?",
           "kontrol": "İki tek sesin ardından iki çift ses duyuluyor.",
           "kurtarma": "İnce ses kesilirse sağ dirseğini biraz indirip iki tele yeniden yerleş.",
           "ipucu": "İnce, ince, birlikte, birlikte.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "On one and two, play the high outer string from mid-bow toward the tip and back. Add the neighbor on three. Bow both strings toward the tip on three and back to the middle on four.",
+            "anlatim": "On one and two, play the high outer string from mid-bow toward the tip and back. Add the neighbor on three. Bow both strings toward the tip on three and back to the middle on four. Repeat the answer and listen for the beat where the double stop begins.",
             "ipucu": "High, high, together, together.",
             "bak": "Does the lower sound join the high one on three?",
             "kurtarma": "If the high sound cuts out, lower your right elbow slightly and settle on both strings again."
+          },
+          "hedef": {
+            "sure_sn": 45
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "İnce telde ikinci ve üçüncü ses arasında fazladan bekleme duyulmuyor.",
+          "baslik": "Soruyla cevabı bağla",
+          "anlatim": "Sorunun son iki vuruşuyla cevabın ilk iki vuruşunu çal. İnce telde ortadan uca doğru git, dön, git, dön. İkinci ve üçüncü ses arasında durma. Dört vuruşu tekrarla.",
+          "bak": "Soru biterken ritim aksıyor mu?",
+          "kurtarma": "Önce bir, iki, bir, iki diye eşit aralıklarla say. Sonra her sayıda yay yönünü değiştir.",
+          "ipucu": "İnce telde dört kesintisiz vuruş.",
+          "en": {
+            "baslik": "Join question and answer",
+            "anlatim": "Play the last two beats of the question and the first two of the answer. On the high string start at mid-bow and go toward the tip, back, out and back. Repeat the four beats without pausing after the second sound.",
+            "bak": "Does the rhythm falter as the question ends?",
+            "kurtarma": "First count one, two, one, two evenly. Then change bow direction on each count.",
+            "ipucu": "Four uninterrupted beats on the high string."
+          },
+          "hedef": {
+            "sure_sn": 45
           }
         },
         {
           "tur": "serbest",
           "baslik": "Kıyıda yankı",
-          "anlatim": "Yayın ortasından uca doğru başla. Her vuruşta yön değiştir. Komşu, komşu, ince, ince. İnce, ince, birlikte, birlikte. Son çift sesten sonra dur ve çınlamayı dinle.",
+          "anlatim": "Yayın ortasından uca doğru başla. Her vuruşta yön değiştir. Komşu, komşu, ince, ince. İnce, ince, birlikte, birlikte. Son çift sesten sonra dur ve çınlamayı dinle. Çınlama söndüğünde ezgiyi ezberden tekrarla.",
           "bak": "İki bölüm birleşince ince tel tek başına kaç vuruş sürüyor?",
           "kontrol": "Ortada ince tel dört vuruş tek başına duyuluyor. Ezgi çift sesle bitiyor.",
           "kurtarma": "Ortada duraksarsan yalnız ince telde iki kez gidip dön. Sonra baştan çal.",
           "ipucu": "İki komşu, dört ince, iki çift ses.",
           "en": {
             "baslik": "Echo by the shore",
-            "anlatim": "Start at mid-bow toward the tip. Reverse on each beat. Neighbor, neighbor, high, high. High, high, together, together. Stop after the last double stop and listen for the ring.",
+            "anlatim": "Start at mid-bow toward the tip. Reverse on each beat. Neighbor, neighbor, high, high. High, high, together, together. Stop after the last double stop and listen for the ring. Once the ring fades, repeat the tune from memory.",
             "ipucu": "Two on the neighbor, four high, two double stops.",
             "bak": "When the parts join, how many beats does the high string play alone?",
             "kurtarma": "If you hesitate in the middle, play two out-and-back strokes on the high string alone. Then start again."
+          },
+          "hedef": {
+            "sure_sn": 45
           }
         }
       ]

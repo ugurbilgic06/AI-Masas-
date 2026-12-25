@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tek vuruşu dinle",
-          "anlatim": "Sol tokmakla 4 numaralı gongun çıkıntısına bir kez hafifçe vur. Tokmak geri sıçrasın. Ses kaybolana kadar dinle.",
+          "anlatim": "D--- desenini çal. D için sol tokmakla 4’ün çıkıntısına vur. Her kısa çizgide bir sayı bekle. Birde hafifçe vur ve tokmağın geri sıçramasına izin ver. İki, üç, dört diye sayarken çınlamayı dinle. Ses tamamen sönene kadar bekle.",
           "bak": "Tokmak vuruştan sonra gongdan ayrılıyor mu?",
           "kontrol": "Tek vuruştan sonra çınlama duyuluyor.",
           "kurtarma": "Ses hemen kesiliyorsa tokmağı gevşek tutup yeniden dene.",
           "ipucu": "Vur ve çınlamayı dinle.",
           "en": {
             "baslik": "Listen to a single strike",
-            "anlatim": "Tap the raised center of gong 4 lightly once with the left beater. Let it bounce back. Listen until the sound fades.",
+            "anlatim": "Play the pattern D---. Strike the raised centers using the left beater on gong 4 for D. Rest for one count per dash. Tap lightly on one and let the beater bounce back. Listen to the ring as you count two, three, four. Wait until the sound fades completely.",
             "ipucu": "Strike and listen to the ring.",
             "bak": "Does the beater leave the gong after the strike?",
             "kurtarma": "If the sound cuts off, loosen your grip and try again."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 36
           }
         }
       ]
@@ -105,35 +110,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Arayı kısalt",
-          "anlatim": "Yavaşça bir, iki diye say. Birde sağ, ikide sol elle 4 numaralı gonga vur. Bu kez çınlama sürerken ikinci vuruş gelebilir.",
+          "anlatim": "TD desenini çal. T için sağ tokmakla 4’ün, D için sol tokmakla 4’ün çıkıntısına vur. Yavaşça bir, iki diye say. Birde sağ, ikide sol elle 4 numaralı gonga vur. Bu kez çınlama sürerken ikinci vuruş gelebilir.",
           "bak": "İki ayrı vuruş duyuyor musun?",
           "kontrol": "Önce sağ, sonra sol tokmak gonga değiyor.",
           "kurtarma": "Vuruşlar birleşirse sayışı yavaşlat.",
           "ipucu": "Her sayıya bir vuruş.",
           "en": {
             "baslik": "Shorten the gap",
-            "anlatim": "Count one, two slowly. Play gong 4 with your right hand on one and your left on two. This time the second stroke can come while the gong is still ringing.",
+            "anlatim": "Play the pattern TD. Strike the raised centers using the right beater on gong 4 for T, the left beater on gong 4 for D. Count one, two slowly. Play gong 4 with your right hand on one and your left on two. This time the second stroke can come while the gong is still ringing.",
             "ipucu": "One stroke per count.",
             "bak": "Can you hear two distinct strikes?",
             "kurtarma": "If the strikes blend together, slow down your count."
+          },
+          "hedef": {
+            "desen": "TD",
+            "bolum": 2,
+            "tempo": 36
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "4 numaralı gongda sağ, sol, sağ, sol çal. El adlarını eşit aralıklarla söyleyerek tekrarla. Elin yorulursa ara ver.",
+          "anlatim": "TDTD desenini çal. T için sağ tokmakla 4’ün, D için sol tokmakla 4’ün çıkıntısına vur. 4 numaralı gongda sağ, sol, sağ, sol çal. El adlarını eşit aralıklarla söyleyerek tekrarla. Elin yorulursa ara ver.",
           "bak": "Sol elden sağa dönerken ara uzuyor mu?",
           "kontrol": "Vuruşlar eşit aralıklarla duyuluyor.",
           "kurtarma": "Ortada duraklıyorsan önce el adlarını çalmadan söyle.",
           "ipucu": "Bileklerin rahat kalsın.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Play right, left, right, left on gong 4. Repeat while saying the hand names evenly. Take a break if your hand gets tired.",
+            "anlatim": "Play the pattern TDTD. Strike the raised centers using the right beater on gong 4 for T, the left beater on gong 4 for D. Play right, left, right, left on gong 4. Repeat while saying the hand names evenly. Take a break if your hand gets tired.",
             "ipucu": "Keep your wrists relaxed.",
             "bak": "Does the gap grow when you go from left back to right?",
             "kurtarma": "If you pause in the middle, say the hand names first without playing."
+          },
+          "hedef": {
+            "desen": "TDTD",
+            "bolum": 2,
+            "tempo": 42
           }
         }
       ]
@@ -150,51 +165,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Komşuları bul",
-          "anlatim": "Soldan dördüncü gongu sol elle çal. Hemen sağındaki 5 numaralı gongu sağ elle çal. İki sesi karşılaştır.",
+          "anlatim": "DT desenini çal. D için sol tokmakla 4’ün, T için sağ tokmakla 5’in çıkıntısına vur. Soldan dördüncü gongu sol elle çal. Hemen sağındaki 5 numaralı gongu sağ elle çal. İki sesi karşılaştır.",
           "bak": "Sağ elin çaldığı ses daha ince mi?",
           "kontrol": "Önce kalın, sonra daha ince bir ses duyuluyor.",
           "kurtarma": "Arada gong kalıyorsa ortadaki iki çıkıntıyı yeniden bul.",
           "ipucu": "4 solda, 5 sağda.",
           "en": {
             "baslik": "Locate the neighbors",
-            "anlatim": "Play the fourth gong from the left with your left hand. Play gong 5 immediately to its right with your right hand. Compare the sounds.",
+            "anlatim": "Play the pattern DT. Strike the raised centers using the left beater on gong 4 for D, the right beater on gong 5 for T. Play the fourth gong from the left with your left hand. Play gong 5 immediately to its right with your right hand. Compare the sounds.",
             "ipucu": "4 on the left, 5 on the right.",
             "bak": "Is the sound played by your right hand higher?",
             "kurtarma": "If there is a gong between them, find the two middle raised centers again."
+          },
+          "hedef": {
+            "desen": "DT",
+            "bolum": 2,
+            "tempo": 36
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Geri dön",
-          "anlatim": "Bu kez sağ elle 5, sol elle 4 çal. Sonra aynı sırayı bir daha çal.",
+          "anlatim": "TDTD desenini çal. T için sağ tokmakla 5’in, D için sol tokmakla 4’ün çıkıntısına vur. Bu kez sağ elle 5, sol elle 4 çal. Sonra aynı sırayı bir daha çal.",
           "bak": "Her çiftte ses kalınlaşıyor mu?",
           "kontrol": "İki kez inen bir ses çifti duyuluyor.",
           "kurtarma": "Yön karışırsa önce sağdaki çıkıntıyı gözünle bul.",
           "ipucu": "İnce sesten başla.",
           "en": {
             "baslik": "Come back down",
-            "anlatim": "This time play 5 with your right hand and 4 with your left. Repeat in the same order.",
+            "anlatim": "Play the pattern TDTD. Strike the raised centers using the right beater on gong 5 for T, the left beater on gong 4 for D. This time play 5 with your right hand and 4 with your left. Repeat in the same order.",
             "ipucu": "Start on the higher sound.",
             "bak": "Does the pitch fall in each pair?",
             "kurtarma": "If you mix up the direction, look for the raised center on the right first."
+          },
+          "hedef": {
+            "desen": "TDTD",
+            "bolum": 2,
+            "tempo": 40
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Gidiş geliş",
-          "anlatim": "Sol elle başla. 4, 5, 4, 5 çal. Her sayıda el değiştir. Aynı diziyi ara vermeden tekrarla.",
+          "anlatim": "DTDTDTDT desenini çal. D için sol tokmakla 4’ün, T için sağ tokmakla 5’in çıkıntısına vur. Sol elle başla. 4, 5, 4, 5 çal. Her sayıda el değiştir. Aynı diziyi ara vermeden tekrarla.",
           "bak": "Tekrara geçerken vuruşlar düzenli mi?",
           "kontrol": "İki farklı ses düzenli olarak sırayla duyuluyor.",
           "kurtarma": "Tekrarda takılırsan yalnızca 4, 5 çiftini yavaşça döndür.",
           "ipucu": "Sol el 4’te, sağ el 5’te.",
           "en": {
             "baslik": "Back and forth",
-            "anlatim": "Start with your left hand. Play 4, 5, 4, 5. Switch hands on each number. Repeat the sequence without a break.",
+            "anlatim": "Play the pattern DTDTDTDT. Strike the raised centers using the left beater on gong 4 for D, the right beater on gong 5 for T. Start with your left hand. Play 4, 5, 4, 5. Switch hands on each number. Repeat the sequence without a break.",
             "ipucu": "Left hand on 4, right on 5.",
             "bak": "Are the beats steady going into the repeat?",
             "kurtarma": "If you stumble at the repeat, loop just the pair 4, 5 slowly."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "bolum": 2,
+            "tempo": 44
           }
         }
       ]
@@ -211,51 +241,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dörde kadar say",
-          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Yalnızca birde sol elle 4 numaralı gonga vur. Kalan sayılarda dinle.",
+          "anlatim": "D--- desenini çal. D için sol tokmakla 4’ün çıkıntısına vur. Her kısa çizgide bir sayı bekle. Bir, iki, üç, dört diye eşit aralıklarla say. Yalnızca birde sol elle 4 numaralı gonga vur. Kalan sayılarda dinle.",
           "bak": "Sayarken tek bir vuruş mu duyuyorsun?",
           "kontrol": "Öğrenci tek vuruşun giderek söndüğünü duyuyor.",
           "kurtarma": "Dört derken de vuruyorsan saymaya başlamadan önce gongun numarasını söyle.",
           "ipucu": "Gong numarası yeri, sayış zamanı gösterir.",
           "en": {
             "baslik": "Count to four",
-            "anlatim": "Count one, two, three, four evenly. Only on one, strike gong 4 with your left hand. Listen through the remaining counts.",
+            "anlatim": "Play the pattern D---. Strike the raised centers using the left beater on gong 4 for D. Rest for one count per dash. Count one, two, three, four evenly. Only on one, strike gong 4 with your left hand. Listen through the remaining counts.",
             "ipucu": "The gong number tells you where, the count tells you when.",
             "bak": "Do you hear just one strike as you count?",
             "kurtarma": "If you also strike on four, say the gong number before you start counting."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 40
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üç vuruş ve bir sus",
-          "anlatim": "Birde sol elle 4, ikide sağ elle 5, üçte sol elle 4 çal. Dört derken vurma. Çınlama sürebilir.",
+          "anlatim": "DTD- desenini çal. D için sol tokmakla 4’ün, T için sağ tokmakla 5’in çıkıntısına vur. Her kısa çizgide bir sayı bekle. Birde sol elle 4, ikide sağ elle 5, üçte sol elle 4 çal. Dört derken vurma. Çınlama sürebilir.",
           "bak": "Dörtte tokmaklar gonglardan ayrı mı?",
           "kontrol": "Üç vuruştan sonra yeni bir vuruş duyulmuyor.",
           "kurtarma": "Fazladan vuruyorsan önce çalmadan sol, sağ, sol, sus de.",
           "ipucu": "Susta da say.",
           "en": {
             "baslik": "Three strikes and a rest",
-            "anlatim": "On one play 4 with your left hand, on two play 5 with your right, on three play 4 with your left. Do not strike on four. The ring can continue.",
+            "anlatim": "Play the pattern DTD-. Strike the raised centers using the left beater on gong 4 for D, the right beater on gong 5 for T. Rest for one count per dash. On one play 4 with your left hand, on two play 5 with your right, on three play 4 with your left. Do not strike on four. The ring can continue.",
             "ipucu": "Count through the rest.",
             "bak": "Are both beaters clear of the gongs on four?",
             "kurtarma": "If you add a stroke, say left, right, left, rest without playing first."
+          },
+          "hedef": {
+            "desen": "DTD-",
+            "bolum": 2,
+            "tempo": 40
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sustan sonra dön",
-          "anlatim": "4, 5, 4, sus kalıbını iki kez çal. Her turda sol, sağ, sol kullan. Sus bir sayı sürsün.",
+          "anlatim": "DTD-DTD- desenini çal. D için sol tokmakla 4’ün, T için sağ tokmakla 5’in çıkıntısına vur. Her kısa çizgide bir sayı bekle. 4, 5, 4, sus kalıbını iki kez çal. Her turda sol, sağ, sol kullan. Sus bir sayı sürsün.",
           "bak": "Yeni tur tam birde mi başlıyor?",
           "kontrol": "İki tur arasında bir boş sayım duyuluyor.",
           "kurtarma": "Erken giriyorsan dört kelimesini sesli söyle, sonra bire dön.",
           "ipucu": "Her tura sol elle gir.",
           "en": {
             "baslik": "Come back after the rest",
-            "anlatim": "Play 4, 5, 4, rest twice. Use left, right, left each time. Give the rest one beat.",
+            "anlatim": "Play the pattern DTD-DTD-. Strike the raised centers using the left beater on gong 4 for D, the right beater on gong 5 for T. Rest for one count per dash. Play 4, 5, 4, rest twice. Use left, right, left each time. Give the rest one beat.",
             "ipucu": "Begin each round with the left hand.",
             "bak": "Does the next round begin right on one?",
             "kurtarma": "If you come in early, say four aloud before returning to one."
+          },
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "bolum": 2,
+            "tempo": 44
           }
         }
       ]
@@ -272,51 +317,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Aradaki gongu gör",
-          "anlatim": "Soldan üçüncü gongu sol elle, beşinci gongu sağ elle çal. Aralarında 4 numaralı gong kalsın.",
+          "anlatim": "KT desenini çal. K için sol tokmakla 3’ün, T için sağ tokmakla 5’in çıkıntısına vur. Soldan üçüncü gongu sol elle, beşinci gongu sağ elle çal. Aralarında 4 numaralı gong kalsın.",
           "bak": "İki hedef arasında tek gong var mı?",
           "kontrol": "Tokmakların arasında 4 numaralı gong görünüyor.",
           "kurtarma": "Yan yana iki gong çaldıysan 5’ten sola iki gong sayarak 3’ü bul.",
           "ipucu": "Şimdilik 4’ü atla.",
           "en": {
             "baslik": "Spot the gong between",
-            "anlatim": "Play the third gong from the left with your left hand and the fifth with your right. Leave gong 4 between them.",
+            "anlatim": "Play the pattern KT. Strike the raised centers using the left beater on gong 3 for K, the right beater on gong 5 for T. Play the third gong from the left with your left hand and the fifth with your right. Leave gong 4 between them.",
             "ipucu": "Skip 4 for now.",
             "bak": "Is there one gong between the two targets?",
             "kurtarma": "If you played adjacent gongs, count two gongs left from 5 to find 3."
+          },
+          "hedef": {
+            "desen": "KT",
+            "bolum": 2,
+            "tempo": 36
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol eli kaydır",
-          "anlatim": "Sol elle 3, sağ elle 5 çal. Sol tokmağı 3’ün hemen sağındaki 4’e götür ve vur.",
+          "anlatim": "KTD- desenini çal. K için sol tokmakla 3’ün, T için sağ tokmakla 5’in, D için sol tokmakla 4’ün çıkıntısına vur. Her kısa çizgide bir sayı bekle. 3 ve 5’i çalarken sol tokmağı bir gong sağa taşımaya hazırlan. Üçüncü sayıda 4’e vur, dördüncüde dinle.",
           "bak": "Sol el ikinci kez vurduğunda 4’e geliyor mu?",
           "kontrol": "Ses önce yükseliyor, sonra başlangıçtan daha ince bir sese iniyor.",
           "kurtarma": "Sol el yine 3’e dönüyorsa 5’i çaldıktan sonra durup 4’ü bul.",
           "ipucu": "Sol el bir gong sağa gider.",
           "en": {
             "baslik": "Move the left hand over",
-            "anlatim": "Play 3 with your left hand and 5 with your right. Move the left beater to 4 immediately to the right of 3 and strike.",
+            "anlatim": "Play the pattern KTD-. Strike the raised centers using the left beater on gong 3 for K, the right beater on gong 5 for T, the left beater on gong 4 for D. Rest for one count per dash. As you play 3 and 5, prepare to move the left beater one gong to the right. Strike 4 on the third count and listen on the fourth.",
             "ipucu": "The left hand moves one gong to the right.",
             "bak": "Does the left hand land on 4 for its second strike?",
             "kurtarma": "If your left hand returns to 3, pause after playing 5 and locate 4."
+          },
+          "hedef": {
+            "desen": "KTD-",
+            "bolum": 2,
+            "tempo": 38
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağ elle tamamla",
-          "anlatim": "3, 5, 4, 5 çal. Eller sol, sağ, sol, sağ diye sırayla vursun. Eşit aralıklarla bir daha çal.",
+          "anlatim": "KTDTKTDT desenini çal. K için sol tokmakla 3’ün, T için sağ tokmakla 5’in, D için sol tokmakla 4’ün çıkıntısına vur. 3, 5, 4, 5 çal. Eller sol, sağ, sol, sağ diye sırayla vursun. Eşit aralıklarla bir daha çal.",
           "bak": "Sağ el iki kez de aynı gonga mı vuruyor?",
           "kontrol": "Aynı ince ses ikinci ve dördüncü vuruşta duyuluyor.",
           "kurtarma": "Yerler karışırsa önce 3, 5 çiftini, sonra 4, 5 çiftini ayrı çalış.",
           "ipucu": "Sağ el hep 5’e döner.",
           "en": {
             "baslik": "Finish with the right hand",
-            "anlatim": "Play 3, 5, 4, 5. Alternate left, right, left, right. Play it again with even spacing.",
+            "anlatim": "Play the pattern KTDTKTDT. Strike the raised centers using the left beater on gong 3 for K, the right beater on gong 5 for T, the left beater on gong 4 for D. Play 3, 5, 4, 5. Alternate left, right, left, right. Play it again with even spacing.",
             "ipucu": "The right hand always returns to 5.",
             "bak": "Does the right hand strike the same gong both times?",
             "kurtarma": "If you lose your place, practice the pairs 3, 5 and 4, 5 separately."
+          },
+          "hedef": {
+            "desen": "KTDTKTDT",
+            "bolum": 2,
+            "tempo": 42
           }
         }
       ]
@@ -333,51 +393,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Sol elle başla ve her vuruşta el değiştir. 3, 5, 4, 5 çal. Son vuruştaki ince sesi aklında tut.",
+          "anlatim": "KTDT desenini çal. K için sol tokmakla 3’ün, T için sağ tokmakla 5’in, D için sol tokmakla 4’ün çıkıntısına vur. Sol elle başla ve her vuruşta el değiştir. 3, 5, 4, 5 çal. Son vuruştaki ince sesi aklında tut.",
           "bak": "Cümle sağ elle 5’te mi bitiyor?",
           "kontrol": "Dördüncü vuruşta sağ tokmak 5’e geliyor.",
           "kurtarma": "Son ses kalın gelirse son çifti sol elle 4, sağ elle 5 olarak tekrarla.",
           "ipucu": "Soru ince seste biter.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Start with your left hand and switch hands on each stroke. Play 3, 5, 4, 5. Remember the high sound of the last stroke.",
+            "anlatim": "Play the pattern KTDT. Strike the raised centers using the left beater on gong 3 for K, the right beater on gong 5 for T, the left beater on gong 4 for D. Start with your left hand and switch hands on each stroke. Play 3, 5, 4, 5. Remember the high sound of the last stroke.",
             "ipucu": "The question ends high.",
             "bak": "Does the phrase end with the right hand on 5?",
             "kurtarma": "If the final sound is low, repeat the last pair with the left hand on 4 and the right on 5."
+          },
+          "hedef": {
+            "desen": "KTDT",
+            "bolum": 2,
+            "tempo": 42
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Yanıtı çal",
-          "anlatim": "Sol elle 4, sağ elle 5, sol elle 3 çal. Dördüncü sayıda vurma. En kalın sesin çınlamasını dinle.",
+          "anlatim": "DTK- desenini çal. D için sol tokmakla 4’ün, T için sağ tokmakla 5’in, K için sol tokmakla 3’ün çıkıntısına vur. Her kısa çizgide bir sayı bekle. Sol elle 4, sağ elle 5, sol elle 3 çal. Dördüncü sayıda vurma. En kalın sesin çınlamasını dinle.",
           "bak": "Sol el 4’ten 3’e sola gidiyor mu?",
           "kontrol": "Yanıt kalın bir sesle bitiyor, ardından bir sayılık sus geliyor.",
           "kurtarma": "Son vuruşta 4’e dönüyorsan 5’i çalmadan önce 3’ü gözünle bul.",
           "ipucu": "Yanıt 3’te biter.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Play 4 with your left hand, 5 with your right and 3 with your left. Rest on the fourth beat. Listen to the lowest of the three sounds ring out.",
+            "anlatim": "Play the pattern DTK-. Strike the raised centers using the left beater on gong 4 for D, the right beater on gong 5 for T, the left beater on gong 3 for K. Rest for one count per dash. Play 4 with your left hand, 5 with your right and 3 with your left. Rest on the fourth beat. Listen to the lowest of the three sounds ring out.",
             "ipucu": "The answer ends on 3.",
             "bak": "Does the left hand move left from 4 to 3?",
             "kurtarma": "If you return to 4 on the last strike, locate 3 with your eyes before playing 5."
+          },
+          "hedef": {
+            "desen": "DTK-",
+            "bolum": 2,
+            "tempo": 42
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki cümleyi bağla",
-          "anlatim": "3, 5, 4, 5 çal ve ara vermeden 4, 5, 3, sus diye devam et. Her cümleye sol elle başla ve elleri sırayla kullan. Bir sayı sustuktan sonra ezgiyi tekrarla.",
+          "anlatim": "KTDTDTK- desenini çal. K için sol tokmakla 3’ün, T için sağ tokmakla 5’in, D için sol tokmakla 4’ün çıkıntısına vur. Her kısa çizgide bir sayı bekle. 3, 5, 4, 5 çal ve ara vermeden 4, 5, 3, sus diye devam et. Her cümleye sol elle başla. Son sayıda 3’ün çınlamasını dinle.",
           "bak": "Yalnızca yanıtın sonunda mı bir sayı boş kalıyor?",
           "kontrol": "Soru ve yanıt kesintisiz bağlanıyor. Kalın sesin ardından bir sayı boş kalıyor.",
           "kurtarma": "Ortada duruyorsan sorunun sonundaki sağ el 5 ile yanıtın başındaki sol el 4’ü art arda çal. Sonra baştan dene.",
           "ipucu": "İnce sesten devam et, kalın sesten sonra bekle.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Play 3, 5, 4, 5 and go straight into 4, 5, 3, rest. Begin each phrase with your left hand and alternate hands. After the one-beat rest, repeat the tune.",
+            "anlatim": "Play the pattern KTDTDTK-. Strike the raised centers using the left beater on gong 3 for K, the right beater on gong 5 for T, the left beater on gong 4 for D. Rest for one count per dash. Play 3, 5, 4, 5 and go straight into 4, 5, 3, rest. Start each phrase with your left hand. Listen to gong 3 ring on the last count.",
             "ipucu": "Keep going after the high sound. Wait after the low sound.",
             "bak": "Is there a one-beat rest only at the end of the answer?",
             "kurtarma": "If you pause in the middle, play the question’s final right-hand 5 followed by the answer’s opening left-hand 4. Then try from the start."
+          },
+          "hedef": {
+            "desen": "KTDTDTK-",
+            "bolum": 2,
+            "tempo": 42
           }
         }
       ]

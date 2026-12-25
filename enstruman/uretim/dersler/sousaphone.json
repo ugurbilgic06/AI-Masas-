@@ -84,9 +84,9 @@
       "sira": 2,
       "baslik": "İlk açık ses",
       "en": "Your first open tone",
-      "alt": "Dudak titreşiminden Fa2’ye",
-      "alt_en": "From a lip buzz to F2",
-      "dk": 4,
+      "alt": "Dudak titreşimi, açık Fa2 ve suslar",
+      "alt_en": "Lip buzz, open F2 and rests",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -158,6 +158,52 @@
             "sureler": "2",
             "yer": "Fa2 açık"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İki kısa Fa arasında bir vuruş sessizlik var.",
+          "en": {
+            "baslik": "Play and rest",
+            "anlatim": "With all valves released, play F2 on one and rest on two. Play F2 again on three and rest on four.",
+            "bak": "Are beats two and four silent?",
+            "kurtarma": "If you come in early on the second note, count to four without playing first.",
+            "ipucu": "Keep counting through the rests.",
+            "yer": "F2 open"
+          },
+          "baslik": "Çal ve sus",
+          "anlatim": "Pistonlara basmadan birde Fa2 çal, ikide sus. Üçte yine Fa2 çal, dörtte sus.",
+          "bak": "İki ve dört sessiz mi?",
+          "kurtarma": "İkinci sese erken girersen önce çalmadan dörde kadar say.",
+          "ipucu": "Susarken de say.",
+          "hedef": {
+            "notalar": "F2 - F2 -",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Fa2 açık"
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Uzun Fa’dan sonra bir vuruş susup kısa Fa ile bitiriyorum.",
+          "en": {
+            "baslik": "A short reply to a long F",
+            "anlatim": "Hold open F2 for two beats. Rest on three, then play open F2 for one beat on four.",
+            "bak": "Does the first note last through beat two?",
+            "kurtarma": "If the sound breaks, rest and try the long note on its own first.",
+            "ipucu": "Keep the first F going without restarting it on two.",
+            "yer": "F2 open"
+          },
+          "baslik": "Uzun Fa’ya kısa cevap",
+          "anlatim": "Açık Fa2’yi iki vuruş tut. Üçte sus, dörtte bir vuruş açık Fa2 çal.",
+          "bak": "İlk ses ikinci vuruş boyunca sürüyor mu?",
+          "kurtarma": "Ses kesilirse dinlen ve önce uzun sesi tek başına dene.",
+          "ipucu": "İlk Fa’yı ikide yenileme.",
+          "hedef": {
+            "notalar": "F2 - F2",
+            "tempo": 60,
+            "sureler": "2 1 1",
+            "yer": "Fa2 açık"
+          }
         }
       ]
     },
@@ -168,9 +214,9 @@
       "sira": 3,
       "baslik": "Fa’ya dil ile başla",
       "en": "Start F with the tongue",
-      "alt": "Tek nefeste ayrı sesler",
-      "alt_en": "Separate notes in one breath",
-      "dk": 3,
+      "alt": "Tek nefeste ayrı sesler ve suslar",
+      "alt_en": "Separate notes and rests in one breath",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -233,6 +279,29 @@
             "sureler": "1 1 2",
             "yer": "Fa2 açık"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Üçüncü vuruş sessiz, son Fa belirgin.",
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "Use one breath and leave the valves up. Play F2 on one and F2 on two. Rest on three and play F2 on four. Start each note with “da”.",
+            "bak": "Does the last “da” fall on four?",
+            "kurtarma": "If you skip the rest, count “da, da, rest, da” first.",
+            "ipucu": "Let your tongue relax on three.",
+            "yer": "F2 open"
+          },
+          "baslik": "Üçte sus",
+          "anlatim": "Tek nefeste, pistonlara basmadan birde Fa2, ikide Fa2 çal. Üçte sus, dörtte Fa2 çal. Her sese “da” ile başla.",
+          "bak": "Son “da” dörtte mi geliyor?",
+          "kurtarma": "Susu atlarsan önce “da, da, sus, da” diye say.",
+          "ipucu": "Üçte dilini dinlendir.",
+          "hedef": {
+            "notalar": "F2 F2 - F2",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Fa2 açık"
+          }
         }
       ]
     },
@@ -245,7 +314,7 @@
       "en": "From F to E flat",
       "alt": "Sağ işaret parmağıyla bir tam ses in",
       "alt_en": "Go down a whole step with your right index finger",
-      "dk": 3,
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -308,6 +377,29 @@
             "sureler": "1 1 2",
             "yer": "Fa2 açık, Mi bemol2 piston 1"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Arka arkaya iki ayrı Mi bemol duyuluyor.",
+          "en": {
+            "baslik": "Repeat the E-flat",
+            "anlatim": "Play F2, Eb2, Eb2, F2 for one beat each. Press valve 1 on two. Keep it down on three and tongue the note again. Release it on four.",
+            "bak": "Is your index finger still down on three?",
+            "kurtarma": "If the middle notes blend together, hold valve 1 down and try again with “da da”.",
+            "ipucu": "On three, move only your tongue.",
+            "yer": "F2 open, Eb2 valve 1"
+          },
+          "baslik": "Mi bemolü tekrarla",
+          "anlatim": "Birer vuruşla Fa2, Mi bemol2, Mi bemol2, Fa2 çal. İkide 1’e bas, üçte pistonu basılı tutup dille sesi yeniden başlat. Dörtte pistonu bırak.",
+          "bak": "Üçte işaret parmağın aşağıda mı?",
+          "kurtarma": "Ortadaki sesler birleşirse 1’i basılı tutup “da da” ile tekrar dene.",
+          "ipucu": "Üçte yalnız dil hareket etsin.",
+          "hedef": {
+            "notalar": "F2 Eb2 Eb2 F2",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Fa2 açık, Mi bemol2 piston 1"
+          }
         }
       ]
     },
@@ -320,7 +412,7 @@
       "en": "Add D",
       "alt": "Birinci pistonu tutarken ikinciyi kullan",
       "alt_en": "Use valve two while holding valve one",
-      "dk": 3,
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -383,6 +475,29 @@
             "sureler": "1 1 2",
             "yer": "Re2 piston 1 ve 2, Mi bemol2 piston 1, Fa2 açık"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Susun iki yanında aynı Re duyuluyor.",
+          "en": {
+            "baslik": "Return from D",
+            "anlatim": "Play Eb2, D2 for one beat each. Rest for two beats and breathe. Play D2, Eb2 for one beat each. Hold valve 1 throughout and add valve 2 for D.",
+            "bak": "Are both valves down after the rest?",
+            "kurtarma": "If the return sounds unclear, practice releasing only valve 2 without blowing.",
+            "ipucu": "Keep your fingers in place during the rest.",
+            "yer": "Eb2 valve 1, D2 valves 1 and 2"
+          },
+          "baslik": "Re’den geri dön",
+          "anlatim": "Birer vuruşla Mi bemol2, Re2 çal. İki vuruş susup nefes al. Birer vuruşla Re2, Mi bemol2 çal. 1’i hep basılı tut, Re için 2’ye de bas.",
+          "bak": "Sustan sonra iki piston da basılı mı?",
+          "kurtarma": "Dönüşte ses karışırsa üflemeden yalnız 2’yi bırakmayı dene.",
+          "ipucu": "Susarken parmaklarını yerinde tut.",
+          "hedef": {
+            "notalar": "Eb2 D2 - D2 Eb2",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1",
+            "yer": "Mi bemol2 piston 1, Re2 piston 1 ve 2"
+          }
         }
       ]
     },
@@ -395,7 +510,7 @@
       "en": "Two steps and a turn",
       "alt": "Üç notalı özgün bir bas ezgisi",
       "alt_en": "An original three-note bass tune",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "nota",
@@ -444,19 +559,49 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
+          "kontrol": "Son Mi bemol tam bir vuruş sürüyor, ardından iki vuruş sessizlik geliyor.",
+          "en": {
+            "baslik": "Breathe before the reply",
+            "anlatim": "Play F2, Eb2, D2, Eb2 for one beat each. During the two beats of rest, release valve 1 and breathe comfortably through the corners of your mouth.",
+            "bak": "Do you release the valve after the last note ends?",
+            "kurtarma": "If the last note is cut short, practice the last two notes and the rest together first.",
+            "ipucu": "Wait for the rest to breathe.",
+            "yer": "F2 open, Eb2 valve 1, D2 valves 1 and 2"
+          },
+          "baslik": "Cevaba nefes hazırla",
+          "anlatim": "Birer vuruşla Fa2, Mi bemol2, Re2, Mi bemol2 çal. İki vuruş susarken 1’i bırak ve ağız kenarlarından rahatça nefes al.",
+          "bak": "Son ses bitince mi pistonu bırakıyorsun?",
+          "kurtarma": "Son ses kısalırsa önce son iki notayı ve susu birlikte çalış.",
+          "ipucu": "Nefesi susa bırak.",
+          "hedef": {
+            "notalar": "F2 Eb2 D2 Eb2 -",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2",
+            "yer": "Fa2 açık, Mi bemol2 piston 1, Re2 piston 1 ve 2"
+          }
+        },
+        {
+          "tur": "nota",
           "baslik": "Soru ve cevabı birleştir",
-          "anlatim": "Birer vuruşla Fa, Mi bemol, Re, Mi bemol çal. İki vuruş susup rahatça nefes al. Sonra Fa, Mi bemol, Fa çal. Yalnız sondaki Fa’yı iki vuruş tut.",
+          "anlatim": "Birer vuruşla Fa2, Mi bemol2, Re2, Mi bemol2 çal. İki vuruş susup rahatça nefes al. Sonra birer vuruşla Fa2, Mi bemol2 çal ve son Fa2’yi iki vuruş tut.",
           "bak": "İki cümle arasında sessizlik var mı?",
           "kontrol": "İlk cümle Mi bemolde, ikinci cümle uzun Fa’da bitiyor.",
           "kurtarma": "Nefesin daralırsa dur. Dinlendikten sonra cümleleri ayrı dene.",
           "ipucu": "Mi bemolde soluklan, Fa’da bitir.",
           "en": {
             "baslik": "Put both phrases together",
-            "anlatim": "Play F, Eb, D, Eb for one beat each. Rest two beats and breathe comfortably. Then play F, Eb, F. Hold only the final F for two beats.",
+            "anlatim": "Play F2, Eb2, D2, Eb2 for one beat each. Rest for two beats and breathe comfortably. Then play F2, Eb2 for one beat each and hold the final F2 for two beats.",
             "bak": "Is there silence between phrases?",
             "kurtarma": "Stop if you feel short of breath. Rest, then try each phrase separately.",
-            "ipucu": "Breathe after Eb and finish on F."
+            "ipucu": "Breathe after Eb and finish on F.",
+            "yer": "F2 open, Eb2 valve 1, D2 valves 1 and 2"
+          },
+          "hedef": {
+            "notalar": "F2 Eb2 D2 Eb2 - F2 Eb2 F2",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2 1 1 2",
+            "yer": "Fa2 açık, Mi bemol2 piston 1, Re2 piston 1 ve 2"
           }
         }
       ]

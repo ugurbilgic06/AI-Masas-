@@ -68,9 +68,9 @@
       "sira": 2,
       "baslik": "Sol elle ilk ses",
       "en": "First sound with the left hand",
-      "alt": "Üç deliği kapat, akordu kontrol ettir ve sesi başlat.",
-      "alt_en": "Cover three holes, have the tuning checked and start the sound.",
-      "dk": 4,
+      "alt": "Akordu kontrol ettir, üç deliği kapatıp ilk sesini tekrarla.",
+      "alt_en": "Have the tuning checked, then cover three holes and repeat your first tone.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -89,7 +89,7 @@
           "ipucu": "Arkada bir, önde iki."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Listen to the tuning before you play",
             "anlatim": "Put in earplugs. Before you first play, have a piper check your instrument's tuning by playing low C on the chanter with the drone. Listen to how the deep drone C blends with the C above it.",
@@ -105,20 +105,36 @@
           "ipucu": "Kamışlara dokunma."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
-            "baslik": "Fill the bag",
-            "anlatim": "With earplugs in, cover the three holes with your left hand. Keep your left arm against the bag. Blow through the short pipe to fill the bag without squeezing it. Rest when you hear the first sound. Stop immediately if you feel dizzy.",
-            "bak": "Does the bag expand under your left arm?",
+            "baslik": "Repeat the first sound",
+            "anlatim": "Keep your earplugs in and cover the three holes with your left hand. Rest your left arm against the bag without squeezing. Fill it through the blowpipe. Rest when you hear the first sound. Try again and listen for the same starting pitch. Stop immediately if you feel dizzy.",
+            "bak": "Did you hear the same tone on the second entry?",
             "kurtarma": "If the bag won't expand, release the arm pressure. Take a break if it feels strenuous.",
             "ipucu": "Give the bag room to fill."
           },
-          "baslik": "Torbayı doldur",
-          "anlatim": "Kulak tıkaçların takılıyken sol elle üç deliği kapat. Sol kolun torbaya değsin. Sıkmadan kısa borudan üfleyerek torbayı doldur. İlk sesi duyunca dinlen. Başın dönerse hemen dur.",
-          "bak": "Torba sol kolun altında genişliyor mu?",
-          "kontrol": "Torba belirgin biçimde şişiyor ve bir ses başlıyor.",
+          "baslik": "İlk sesi tekrarla",
+          "anlatim": "Kulak tıkaçların takılıyken sol elle üç deliği kapat. Sol kolun torbaya değsin. Sıkmadan kısa borudan üfleyerek torbayı doldur. İlk sesi duyunca dinlen. Tekrar dene ve ilk sesin aynı perdeden başlayıp başlamadığını dinle. Başın dönerse hemen dur.",
+          "bak": "İkinci girişte aynı sesi duydun mu?",
+          "kontrol": "Torba doluyor ve iki girişte benzer bir başlangıç sesi duyuluyor.",
           "kurtarma": "Torba genişlemiyorsa kol baskısını bırak. Zorlanırsan ara ver.",
           "ipucu": "Dolarken torbaya yer aç."
+        },
+        {
+          "tur": "akort",
+          "kontrol": "İki denemede de ezgi sesi dem üzerinde iki vuruş sabit kalıyor.",
+          "en": {
+            "baslik": "Listen for two beats",
+            "anlatim": "Keep the three holes covered. Once both pipes sound, count one, two silently. Rest and play the same tone for two more beats. Compare the chanter pitch against the drone.",
+            "bak": "Did the chanter sound higher on the second try?",
+            "kurtarma": "If the pitch rises, refill the bag without squeezing. Rest if tired.",
+            "ipucu": "One steady tone for two even beats."
+          },
+          "baslik": "İki vuruşu dinle",
+          "anlatim": "Üç deliği kapalı tut. Dem ve ezgi borusu birlikte duyulunca içinden bir, iki say. Dinlenip aynı sesi iki vuruş daha çal. İnce sesin deme göre yüksekliğini karşılaştır.",
+          "bak": "İkinci denemede ince ses tizleşti mi?",
+          "kurtarma": "Ses yükselirse torbayı sıkmadan yeniden doldur. Yorulursan dinlen.",
+          "ipucu": "İki eşit vuruş boyunca tek ses."
         }
       ]
     },
@@ -129,54 +145,54 @@
       "sira": 3,
       "baslik": "Nefes alırken sesi sürdür",
       "en": "Keep the sound going as you inhale",
-      "alt": "Üfleme ile sol kol baskısını sırayla kullan.",
-      "alt_en": "Alternate blowing with left arm pressure.",
+      "alt": "Dem sesini dinleyerek üfleme ile sol kol baskısı arasında geçiş yap.",
+      "alt_en": "Listen to the drone as you switch between blowing and pressing with your left arm.",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Hear both voices",
-            "anlatim": "Put in earplugs. Cover three holes with your left thumb behind and your index and middle fingers in front. Fill the bag. Listen for the higher chanter tone above the low drone.",
-            "bak": "What do you hear above the low tone?",
+            "anlatim": "Put in earplugs. Cover three holes with your left thumb behind and your index and middle fingers in front. Fill the bag. Listen for the higher chanter tone above the low drone. Listen for two beats, rest and repeat. Compare the drone pitch at the two entries.",
+            "bak": "Is the drone at the same pitch on the second entry?",
             "kurtarma": "If you hear only the drone, add a little more air to the bag. Don't strain.",
             "ipucu": "Focus on the higher tone."
           },
           "baslik": "İki sesi ayır",
-          "anlatim": "Kulak tıkaçlarını tak. Sol başparmak arkada, işaret ve orta parmak önde üç deliği kapatsın. Torbayı doldur. Pes dem sesinin üzerinde ezgi borusunun daha ince sesini dinle.",
-          "bak": "Pes sesin üstünde ne duyuyorsun?",
-          "kontrol": "Pes dem ve daha ince bir ses birlikte duyuluyor.",
+          "anlatim": "Kulak tıkaçlarını tak. Sol başparmak arkada, işaret ve orta parmak önde üç deliği kapatsın. Torbayı doldur. Pes dem sesinin üzerinde ezgi borusunun daha ince sesini dinle. İki vuruş dinle, ara ver ve tekrarla. İki girişte dem sesini karşılaştır.",
+          "bak": "Dem ikinci girişte aynı perdede mi?",
+          "kontrol": "İki girişte de ince sesin altında aynı pes dem duyuluyor.",
           "kurtarma": "Yalnız dem duyulursa torbaya biraz daha hava ver. Zorlama.",
           "ipucu": "İnce sese odaklan."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Support with your left arm",
-            "anlatim": "With both tones sounding, gradually press the bag with your left arm as your puff ends. Breathe in comfortably. Keep your fingers in place.",
-            "bak": "Does the higher tone continue as you inhale?",
+            "anlatim": "Keep the three holes covered. With both pipes sounding, gently press the bag with your left arm as you finish blowing. Breathe in comfortably. Compare the chanter against the drone before and after you inhale. Rest and repeat.",
+            "bak": "Does the chanter pitch drift as you inhale?",
             "kurtarma": "If the tone cuts out, start pressing a little earlier, before your puff ends.",
             "ipucu": "Let your arm take over before you run out of air."
           },
           "baslik": "Sol kolunla destekle",
-          "anlatim": "İki ses de duyulurken üflemenin sonuna doğru sol kolunla torbaya yavaşça bastır. Rahatça nefes al. Parmaklarını yerinde tut.",
-          "bak": "Nefes alırken ince ses sürüyor mu?",
-          "kontrol": "Öğrenci nefes alırken ezgi borusunu hâlâ duyuyor.",
+          "anlatim": "Üç deliği kapalı tut. İki ses birlikte duyulurken üflemenin sonuna doğru sol kolunla torbaya yavaşça bastır. Rahatça nefes al. İnce sesi nefes öncesi ve sonrasında demle karşılaştır. Dinlenip tekrarla.",
+          "bak": "Nefes alırken ince ses kayıyor mu?",
+          "kontrol": "Nefes alırken ezgi sesi kesilmeden aynı perdede sürüyor.",
           "kurtarma": "Ses kesilirse kol baskısına üflemen bitmeden biraz daha erken başla.",
           "ipucu": "Hava bitmeden kolun devreye girsin."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Blow again",
-            "anlatim": "As you blow again after inhaling, ease off with your left arm. Repeat this transition once and rest.",
-            "bak": "Does the pitch rise as you resume blowing?",
+            "anlatim": "Cover the three holes and start both pipes. Support the bag with your left arm as you inhale. Ease the pressure as you blow again. Listen to the drone for two beats. Repeat the transition and rest.",
+            "bak": "Does the drone rise when you start blowing again?",
             "kurtarma": "If the pitch rises, ease your arm a little more as you start blowing.",
             "ipucu": "Ease the pressure as you blow."
           },
           "baslik": "Yeniden üfle",
-          "anlatim": "Nefes aldıktan sonra yeniden üflerken sol kol baskısını azalt. Bu geçişi bir kez daha yapıp dinlen.",
-          "bak": "Üflemeye dönünce ses tizleşiyor mu?",
+          "anlatim": "Üç deliği kapatıp iki sesi başlat. Sol kol desteğiyle nefes al. Yeniden üflerken kol baskısını azalt. İki vuruş boyunca demi dinle. Geçişi tekrarla ve dinlen.",
+          "bak": "Yeniden üflerken dem tizleşiyor mu?",
           "kontrol": "Üfleme yeniden başladığında ses belirgin biçimde sıçramıyor.",
           "kurtarma": "Ses yükselirse üflemeye başlarken kolunu biraz daha gevşet.",
           "ipucu": "Üflerken baskıyı azalt."
@@ -190,9 +206,9 @@
       "sira": 4,
       "baslik": "İki elle alt Do",
       "en": "Low C with both hands",
-      "alt": "Sekiz parmak deliğini bul ve demle birlikte Do çal.",
-      "alt_en": "Find the eight finger holes and play C with the drone.",
-      "dk": 4,
+      "alt": "Sekiz parmak deliğini bul, alt Do'yu demle iki ve dört vuruş tut.",
+      "alt_en": "Find the eight finger holes and hold low C against the drone for two beats, then four.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -227,7 +243,7 @@
           "ipucu": "Önde üç sol, dört sağ."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Blend C with the drone",
             "anlatim": "Put in earplugs. With all eight finger holes covered, lift only your right little finger. This is low C. Fill the bag and listen to C with the drone for two slow beats.",
@@ -241,6 +257,22 @@
           "kontrol": "Do ile dem belirgin bir dalgalanma olmadan kaynaşıyor.",
           "kurtarma": "Dalgalanma varsa önce torba baskısını sabitle. Sürerse akordu yeniden kontrol ettir.",
           "ipucu": "Yalnız sağ serçe kalkar."
+        },
+        {
+          "tur": "akort",
+          "kontrol": "Dört vuruş boyunca Do ile dem birlikte dalgalanmadan sürüyor.",
+          "en": {
+            "baslik": "Stretch C to four beats",
+            "anlatim": "With your right little finger raised, play low C for two beats. Rest. Now hold low C for four even beats. Listen to how C blends with the drone at the start and end.",
+            "bak": "Do you hear any wavering on the last beat?",
+            "kurtarma": "If you hear wavering, go back to two beats and steady your arm pressure.",
+            "ipucu": "Avoid squeezing the bag on each beat as you count."
+          },
+          "baslik": "Do'yu dört vuruşa uzat",
+          "anlatim": "Sağ serçen havadayken alt Do'yu iki vuruş çal. Dinlen. Alt Do'yu bu kez dört eşit vuruş tut. Başta ve sonda Do ile demin nasıl kaynaştığını dinle.",
+          "bak": "Son vuruşta dalgalanma duyuyor musun?",
+          "kurtarma": "Dalgalanma başlarsa iki vuruşa dön ve kol baskısını sabitle.",
+          "ipucu": "Sayarken torbayı her vuruşta sıkma."
         }
       ]
     },
@@ -251,8 +283,8 @@
       "sira": 5,
       "baslik": "Do'dan Si'ye ve geri",
       "en": "From C to B and back",
-      "alt": "Tek parmakla komşu iki ses arasında geçiş yap.",
-      "alt_en": "Move between two neighbouring notes with one finger.",
+      "alt": "Do, Si, Do çal ve dönüşte Do'yu demle karşılaştır.",
+      "alt_en": "Play C, B, C and check the returning C against the drone.",
       "dk": 3,
       "adimlar": [
         {
@@ -272,34 +304,34 @@
           "ipucu": "Serçe aşağıda Si, yukarıda Do."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Listen for the drop",
-            "anlatim": "Put in earplugs. Sound low C. Keep bag pressure steady and close the hole with your right little finger. Listen as the chanter drops to B over the continuing drone.",
-            "bak": "Which tone changed?",
+            "anlatim": "Put in earplugs. Play C, B. Hold low C for two beats. On beat three, cover the hole with your right little finger and hold B for two beats. Keep bag pressure steady. Rest, repeat and listen for any change in the drone.",
+            "bak": "Does the drone drop in pitch as you go down to B?",
             "kurtarma": "If you hear no change, stop blowing and check that your little finger fully covers the hole.",
             "ipucu": "The drone stays steady."
           },
           "baslik": "İnişi dinle",
-          "anlatim": "Kulak tıkaçlarını tak. Alt Do'yu başlat. Torba baskısını koruyarak sağ serçenle deliği kapat. Dem sürerken ezgi sesinin Si'ye inişini dinle.",
-          "bak": "Hangi ses değişti?",
+          "anlatim": "Kulak tıkaçlarını tak. Do, Si çal. Alt Do'yu iki vuruş tut, üçüncü vuruşta sağ serçenle deliği kapatıp Si'yi iki vuruş tut. Torba baskısını koru. Dinlenip tekrarla ve dem sesinin değişip değişmediğini dinle.",
+          "bak": "Si'ye inerken dem de pesleşiyor mu?",
           "kontrol": "Ezgi sesi pesleşiyor, dem aynı kalıyor.",
           "kurtarma": "Değişim duymazsan üflemeyi bırakıp serçenin deliği tam örttüğüne bak.",
           "ipucu": "Dem yerinde kalır."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Return to C",
-            "anlatim": "Start on low C. Count one, two, three evenly in your head. On two, lower your right little finger for B. On three, lift it to return to C.",
-            "bak": "Do the opening and closing tones match?",
+            "anlatim": "Play C, B, C. Start on low C on beat one, lower your right little finger for B on two and lift it for C on three. Give each note one beat. Rest and repeat. Compare the first and last C against the drone.",
+            "bak": "Does the last C blend with the drone like the first?",
             "kurtarma": "If the sound breaks, keep the fingers still and practise the breathing transition again.",
             "ipucu": "C, B, C."
           },
           "baslik": "Do'ya dön",
-          "anlatim": "Alt Do ile başla. İçinden eşit aralıklarla bir, iki, üç say. İkide sağ serçeni indirerek Si çal. Üçte kaldırarak Do'ya dön.",
-          "bak": "Başlangıç ve bitiş aynı mı?",
-          "kontrol": "Öğrenci kısa bir inişten sonra başlangıç sesini yeniden duyuyor.",
+          "anlatim": "Do, Si, Do çal. Birde alt Do ile başla, ikide sağ serçeni indirerek Si çal, üçte kaldırarak Do'ya dön. Her sese bir vuruş ver. Dinlenip tekrarla. İlk ve son Do'yu demle karşılaştır.",
+          "bak": "Son Do da ilk Do gibi demle kaynaşıyor mu?",
+          "kontrol": "Dönüşte Do yeniden demle kaynaşıyor.",
           "kurtarma": "Ses koparsa parmakları sabit tutup nefes geçişini yeniden dene.",
           "ipucu": "Do, Si, Do."
         }
@@ -312,9 +344,9 @@
       "sira": 6,
       "baslik": "Kıyıda iki dalga",
       "en": "Two waves on the shore",
-      "alt": "İki kısa cümleyi tek ezgide birleştir.",
-      "alt_en": "Join two short phrases into one tune.",
-      "dk": 4,
+      "alt": "Dört vuruşluk iki cümleyi bağla ve son Do'yu demle dinle.",
+      "alt_en": "Join two four-beat phrases and listen to the final C against the drone.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -333,34 +365,50 @@
           "ipucu": "Son Do iki vuruş."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
+          "kontrol": "Son Do iki vuruş boyunca demle kaynaşıyor.",
+          "en": {
+            "baslik": "Play the first wave",
+            "anlatim": "Put in earplugs. Play C, B, C. Start on low C on one, lower your right little finger on two and lift it on three. Hold the last C through beat four. Rest, repeat and compare the sustained C with the drone.",
+            "bak": "Does the long C stay in tune with the drone?",
+            "kurtarma": "If C wavers, play just low C for two beats first, then repeat the phrase.",
+            "ipucu": "One beat, one beat, two beats."
+          },
+          "baslik": "İlk dalgayı çal",
+          "anlatim": "Kulak tıkaçlarını tak. Do, Si, Do çal. Birde alt Do ile başla, ikide sağ serçeni indir, üçte kaldır. Son Do'yu dördüncü vuruşun sonuna kadar tut. Dinlenip tekrarla ve uzun Do'yu demle karşılaştır.",
+          "bak": "Uzun Do boyunca demle uyum sürüyor mu?",
+          "kurtarma": "Do dalgalanırsa önce tek başına iki vuruş alt Do çal, sonra cümleyi tekrarla.",
+          "ipucu": "Bir, bir, iki vuruş."
+        },
+        {
+          "tur": "akort",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Put in earplugs. Cover all eight holes and sound B. On two, lift your right little finger for C. On three, lower it for B. On four, lift it for C.",
-            "bak": "Does the chanter tone change on each beat?",
+            "anlatim": "With earplugs in, play B, C, B, C. Cover all eight finger holes on one. Lift your right little finger on two, lower it on three and lift it on four. Rest and repeat. Compare how the two Cs blend with the drone.",
+            "bak": "Are the two Cs at the same pitch?",
             "kurtarma": "If you lose your place, play just B and C first. Then repeat the pair.",
             "ipucu": "B, C, B, C."
           },
           "baslik": "Yanıtı çal",
-          "anlatim": "Kulak tıkaçlarını tak. Sekiz deliği kapatıp Si çal. İkide sağ serçeni kaldırıp Do'ya çık. Üçte indirip Si'ye dön. Dörtte kaldırıp Do çal.",
-          "bak": "Her vuruşta ezgi sesi değişiyor mu?",
-          "kontrol": "Öğrenci iki kez Si'den Do'ya çıkışı duyuyor.",
+          "anlatim": "Kulak tıkaçların takılıyken Si, Do, Si, Do çal. Birde sekiz deliği kapat. Sağ serçeni ikide kaldır, üçte indir, dörtte kaldır. Dinlenip tekrarla. İki Do'nun demle uyumunu karşılaştır.",
+          "bak": "İki Do aynı perdede mi?",
+          "kontrol": "İki çıkışta da Do aynı perdede demle birleşiyor.",
           "kurtarma": "Sıra karışırsa önce yalnız Si ve Do çal. Sonra aynı ikiliyi tekrarla.",
           "ipucu": "Si, Do, Si, Do."
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "en": {
             "baslik": "Link the phrases",
-            "anlatim": "Start on low C. Play C, B, C and hold that C through the end of beat four. Go straight into B, C, B, C for one beat each. Support the bag with your left arm as you inhale.",
-            "bak": "Does B follow the long C?",
+            "anlatim": "Play C, B, C, B, C, B, C. Start on low C. Hold the third note for two beats and all others for one beat each. Support the bag with your left arm as you inhale. Rest and repeat the tune. Compare the long C and the final C against the drone.",
+            "bak": "Does the final C blend with the drone like the long C?",
             "kurtarma": "If the join is tricky, practise just the long C and the B that follows it. Rest if tired.",
             "ipucu": "Lower your little finger after the long C."
           },
           "baslik": "İki cümleyi bağla",
-          "anlatim": "Alt Do ile başla. Do, Si, Do çal ve bu Do'yu dördüncü vuruşun sonuna kadar tut. Hemen ardından birer vuruş Si, Do, Si, Do çal. Nefes alırken torbayı sol kolunla destekle.",
-          "bak": "Uzun Do'dan sonra Si geliyor mu?",
-          "kontrol": "Uzun Do'nun ardından dem kesilmeden dört eşit vuruş duyuluyor.",
+          "anlatim": "Do, Si, Do, Si, Do, Si, Do çal. Alt Do ile başla. Üçüncü sesi iki vuruş, diğerlerini birer vuruş tut. Nefes alırken torbayı sol kolunla destekle. Dinlenip ezgiyi tekrarla. Uzun Do ile son Do'yu deme göre karşılaştır.",
+          "bak": "Son Do, uzun Do gibi demle kaynaşıyor mu?",
+          "kontrol": "Dem sekiz vuruş boyunca sürüyor ve son Do uzun Do ile aynı perdede duyuluyor.",
           "kurtarma": "Bağlantıda takılırsan yalnız uzun Do ve onu izleyen Si'yi çalış. Yorulursan dinlen.",
           "ipucu": "Uzun Do'dan sonra serçeni indir."
         }

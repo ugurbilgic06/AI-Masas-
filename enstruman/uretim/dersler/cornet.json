@@ -90,6 +90,29 @@
           "kontrol": "Öğrenci dalgalanmadan süren bir ses duyuyor.",
           "kurtarma": "Başka nota çıkıyorsa sürgüyü oynatma. Ses çok inceyse dudaklarını biraz gevşetip havayı yavaşlat. Sıkışan sürgüyü zorlama.",
           "ipucu": "Önce sabit Bb3, sonra küçük ayar."
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çal, dinlen, yeniden çal",
+          "en": {
+            "baslik": "Play, rest, play again",
+            "anlatim": "With all valves up, play written C4 for one beat. Rest for two beats and play C4 again on the last beat. You hear Bb3 twice.",
+            "bak": "Does the second note start on beat four?",
+            "kurtarma": "If you come in early, lower the cornet and count “play, two, three, play” first.",
+            "ipucu": "Rest your lips on beats two and three.",
+            "yer": "Written C4 (open)"
+          },
+          "anlatim": "Pistonlar yukarıdayken yazılı Do4 çal. Bir vuruş çal, iki vuruş dinlen ve son vuruşta yine Do4 çal. İki kez Bb3 duyarsın.",
+          "bak": "İkinci ses dörtte mi başlıyor?",
+          "kontrol": "İki kısa ses arasında iki vuruş sessizlik var.",
+          "kurtarma": "Erken giriyorsan önce korneti indirip “çal, iki, üç, çal” diye say.",
+          "ipucu": "İki ve üçte dudaklarını dinlendir.",
+          "hedef": {
+            "notalar": "Bb3 - Bb3",
+            "tempo": 60,
+            "sureler": "1 2 1",
+            "yer": "Yazılı Do4 (açık)"
+          }
         }
       ]
     },
@@ -105,36 +128,50 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İkiye kadar say",
           "en": {
             "baslik": "Count to two",
-            "anlatim": "Before each practice, warm the cornet with warm air and check tuning on open C4. Listen for Bb3 today too. Hold the sound while counting one, two silently. Rest for two beats.",
+            "anlatim": "Before each practice, warm the cornet with warm air and check tuning on open C4. Now play written C4. Hold the sounding Bb3 for two beats, then rest for two beats.",
             "bak": "Is the sound still there on two?",
             "kurtarma": "If you run short of air, play for one beat and rest.",
-            "ipucu": "Open means all valves up."
+            "ipucu": "Open means all valves up.",
+            "yer": "Written C4 (open)"
           },
-          "anlatim": "Her çalışmadan önce korneti ılık havayla ısıtıp açık Do4 ile akordu kontrol et. Bugün de Bb3 sesini dinle. İçinden bir, iki sayarken sesi sürdür. İki vuruş dinlen.",
+          "anlatim": "Her çalışmadan önce korneti ılık havayla ısıtıp açık Do4 ile akordu kontrol et. Şimdi yazılı Do4 çal. Duyulan Bb3 sesini iki vuruş sürdür, iki vuruş dinlen.",
           "bak": "İki sayısında ses sürüyor mu?",
           "kontrol": "Ses kesilmeden devam ediyor.",
           "kurtarma": "Nefesin yetmiyorsa tek vuruş çal ve dinlen.",
-          "ipucu": "Açık demek bütün pistonlar yukarıda."
+          "ipucu": "Açık demek bütün pistonlar yukarıda.",
+          "hedef": {
+            "notalar": "Bb3 -",
+            "tempo": 60,
+            "sureler": "2 2",
+            "yer": "Yazılı Do4 (açık)"
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dilinle sesi ayır",
           "en": {
             "baslik": "Separate notes with your tongue",
-            "anlatim": "Blow an open C4. While the air flows, lightly tap the roof of your mouth with your tongue and release it immediately. Listen for a new start on the same pitch.",
+            "anlatim": "With all valves up, play written C4, C4. Hold each sounding Bb3 for two beats. On beat three, keep the air moving and start the second note by lightly touching the roof of your mouth with your tongue and releasing it immediately.",
             "bak": "Is the second attack distinct?",
             "kurtarma": "If there is a long gap, shorten the tongue contact.",
-            "ipucu": "Keep the air moving and the tongue light."
+            "ipucu": "Keep the air moving and the tongue light.",
+            "yer": "Written C4 (open)"
           },
-          "anlatim": "Açık Do4 üfle. Hava akarken dilini damağına hafifçe dokundurup hemen çek. Aynı perdede yeni bir başlangıç duy.",
+          "anlatim": "Pistonlara basmadan yazılı Do4, Do4 çal. İki Bb3 sesi de ikişer vuruş sürsün. Üçüncü vuruşta hava akarken dilini damağına hafifçe dokundurup hemen çekerek ikinci sesi başlat.",
           "bak": "İkinci sesin başı belli mi?",
           "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Uzun bir boşluk oluyorsa dilinin damağa değdiği süreyi kısalt.",
-          "ipucu": "Hava aksın, dil hafifçe değsin."
+          "ipucu": "Hava aksın, dil hafifçe değsin.",
+          "hedef": {
+            "notalar": "Bb3 Bb3",
+            "tempo": 60,
+            "sureler": "2 2",
+            "yer": "Yazılı Do4 (açık)"
+          }
         },
         {
           "tur": "nota",
@@ -233,6 +270,29 @@
             "sureler": "1 1 2",
             "yer": "Yazılı Do4 (açık), Re4 (1+3)"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sustan sonra Re",
+          "en": {
+            "baslik": "D after the rest",
+            "anlatim": "Play written C4, D4. Rest for two beats, then play D4, C4. Each note lasts one beat. You hear Bb3, C4, a rest, C4, Bb3.",
+            "bak": "Do the notes before and after the rest match?",
+            "kurtarma": "If you play C after the rest, keep valves 1 and 3 down while you wait.",
+            "ipucu": "Release both valves together for the final C.",
+            "yer": "Written C4 (open), D4 (1+3)"
+          },
+          "anlatim": "Yazılı Do4, Re4 çal. İki vuruş sus, sonra Re4, Do4 çal. Her nota bir vuruş. Duyulan sesler Bb3, C4, sus, C4, Bb3.",
+          "bak": "Sustan önceki ve sonraki sesler aynı mı?",
+          "kontrol": "Susun iki yanında aynı perde duyuluyor.",
+          "kurtarma": "Sustan sonra Do çıkıyorsa beklerken 1 ve 3’ü basılı tut.",
+          "ipucu": "Son Do için iki pistonu birlikte bırak.",
+          "hedef": {
+            "notalar": "Bb3 C4 - C4 Bb3",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1",
+            "yer": "Yazılı Do4 (açık), Re4 (1+3)"
+          }
         }
       ]
     },
@@ -308,6 +368,29 @@
             "sureler": "1 1 1 1",
             "yer": "Yazılı Do4 (açık), Re4 (1+3), Mi4 (1+2)"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’de bekle",
+          "en": {
+            "baslik": "Linger on E",
+            "anlatim": "Play written C4, D4, E4, D4, C4. Hold E for two beats and play each other note for one beat. You hear Bb3, C4, D4, C4, Bb3.",
+            "bak": "Does E last through beat four?",
+            "kurtarma": "If you descend early, hold valves 1 and 2 on beats three and four, then switch from 2 to 3 on five.",
+            "ipucu": "Start E with a single touch of the tongue.",
+            "yer": "Written C4 (open), D4 (1+3), E4 (1+2)"
+          },
+          "anlatim": "Yazılı Do4, Re4, Mi4, Re4, Do4 çal. Mi’yi iki vuruş tut, diğer notaları birer vuruş çal. Bb3, C4, D4, C4, Bb3 duyarsın.",
+          "bak": "Mi dördüncü vuruş boyunca sürüyor mu?",
+          "kontrol": "İniş beşinci vuruşta başlıyor.",
+          "kurtarma": "Erken iniyorsan üç ve dörtte 1 ile 2’yi basılı tutup beşte 2’den 3’e geç.",
+          "ipucu": "Mi’yi tek dil dokunuşuyla başlat.",
+          "hedef": {
+            "notalar": "Bb3 C4 D4 C4 Bb3",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1",
+            "yer": "Yazılı Do4 (açık), Re4 (1+3), Mi4 (1+2)"
+          }
         }
       ]
     },
@@ -381,6 +464,29 @@
             "notalar": "Eb4 D4 C4",
             "tempo": 60,
             "sureler": "1 1 2",
+            "yer": "Yazılı Fa4 (1), Mi4 (1+2), Re4 (1+3)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa’dan sonra nefes al",
+          "en": {
+            "baslik": "Breathe after F",
+            "anlatim": "Play written D4, E4, F4. Rest for one beat and breathe. Finish with E4, D4. The last D lasts two beats and each other note lasts one. You hear C4, D4, Eb4, a rest, D4, C4.",
+            "bak": "Do you come back in a half step below F after the breath?",
+            "kurtarma": "If you repeat F, keep valve 1 down and add valve 2 during the rest.",
+            "ipucu": "Keep valve 1 down with your index finger throughout.",
+            "yer": "Written F4 (1), E4 (1+2), D4 (1+3)"
+          },
+          "anlatim": "Yazılı Re4, Mi4, Fa4 çal. Bir vuruş susup nefes al. Mi4, Re4 ile bitir. Son Re iki vuruş, diğer notalar birer vuruş. Duyulan sıra C4, D4, Eb4, sus, D4, C4.",
+          "bak": "Nefesten sonra Fa’dan yarım ses aşağı iniyor musun?",
+          "kontrol": "Kısa bir sessizlikten sonra ezgi Mi ve Re ile aşağı iniyor.",
+          "kurtarma": "Fa tekrarlanıyorsa sus sırasında 1’i basılı tutup 2’yi ekle.",
+          "ipucu": "İşaret parmağın baştan sona 1’e bassın.",
+          "hedef": {
+            "notalar": "C4 D4 Eb4 - D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1 2",
             "yer": "Yazılı Fa4 (1), Mi4 (1+2), Re4 (1+3)"
           }
         }

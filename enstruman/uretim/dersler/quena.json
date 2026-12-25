@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Quena ile ilk ses",
       "en": "Your first quena tone",
-      "alt": "Sol Quena’yı tanı ve çentikte sesi bul.",
-      "alt_en": "Identify a G quena and find a tone at the notch.",
+      "alt": "Sol Quena’yı tanı, çentikte sesi bul ve açık Sol’u tekrarla.",
+      "alt_en": "Identify a G quena, find a tone at the notch and repeat open G.",
       "dk": 5,
       "adimlar": [
         {
@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Açık Sol’u dinle",
-          "anlatim": "Temiz ses gelince açıyı koru. Tüm delikler açıkken hafifçe üfle ve sesi kromatik akort cihazında kontrol et. Bu Sol, G5 olarak görünür. Dinlenip aynı sesi yeniden bul.",
+          "tur": "nota",
+          "baslik": "Açık Sol’u tekrarla",
+          "anlatim": "Temiz ses gelince açıyı koru. Tüm delikler açıkken bir vuruş hafifçe Sol5 çal, iki vuruş susup dinlen ve bir vuruş daha Sol5 çal. Kromatik akort cihazında açık Sol’un G5 olarak göründüğünü kontrol et.",
           "bak": "İkinci denemede çentik aynı yerde mi?",
           "kurtarma": "Ses değişirse başını oynatmadan çalgının eğimini çok az değiştir. Sol’a yaklaştığın açıyı koru.",
           "ipucu": "Sesi bulunca çalgıyı hemen indirme.",
           "kontrol": "Aradan sonra aynı yükseklikte temiz bir ses duyuluyor.",
           "en": {
-            "baslik": "Listen to open G",
-            "anlatim": "Once the tone is clear, hold that angle. Blow gently with all holes open and check the pitch on a chromatic tuner. This G reads G5. Rest and find the same tone again.",
+            "baslik": "Repeat open G",
+            "anlatim": "Once the tone is clear, hold that angle. With all holes open, play G5 gently for one beat, rest for two beats and play G5 again for one beat. Check that open G reads G5 on a chromatic tuner.",
             "bak": "Is the notch in the same place on the second try?",
             "kurtarma": "If the pitch changes, adjust the tilt slightly with your head still. Keep the angle that brings you closer to G.",
             "ipucu": "Keep the flute in place when the tone appears."
+          },
+          "hedef": {
+            "notalar": "G5 - G5",
+            "tempo": 60,
+            "sureler": "1 2 1"
           }
         }
       ]
@@ -105,19 +110,24 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Mi’yi uzat",
-          "anlatim": "Arka delik ve önde yalnız 1 kapalıyken yumuşakça üfle. İçinden bir, iki diye sayarken Mi sesini sürdür. Sonra dinlen.",
+          "tur": "nota",
+          "baslik": "Uzun Mi, kısa Mi",
+          "anlatim": "Arka deliği ve önde yalnız 1’i kapat. Yumuşakça Mi çal ve iki vuruş uzat. Bir vuruş sus, sonra bir vuruş Mi çal. Dinlen.",
           "bak": "Sol işaret parmağı yerinde mi?",
           "kurtarma": "Ses tizleşirse daha hafif ve eşit üfle.",
           "ipucu": "Mi’nin sonu da başı kadar net olsun.",
-          "kontrol": "Mi kesilmeden ve incelmeden sürüyor.",
+          "kontrol": "İlk Mi iki vuruş boyunca incelmeden sürüyor. Sustan sonraki Mi daha kısa.",
           "en": {
-            "baslik": "Sustain E",
-            "anlatim": "With the back hole and only front hole 1 covered, blow gently. Hold E as you count one, two silently. Then rest.",
+            "baslik": "Long E, short E",
+            "anlatim": "Cover the back hole and only front hole 1. Play E gently and hold it for two beats. Rest for one beat, then play E for one beat. Take a break.",
             "bak": "Does the left index stay in place?",
             "kurtarma": "If the pitch jumps up, blow more gently and evenly.",
             "ipucu": "Keep the end of E as clear as the start."
+          },
+          "hedef": {
+            "notalar": "E5 - E5",
+            "tempo": 60,
+            "sureler": "2 1 1"
           }
         },
         {
@@ -171,19 +181,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sağ elle Si’yi bul",
-          "anlatim": "Do’yu hafifçe üfle. Sol elini sabit tut. Sağ işaret parmağınla öndeki 4. deliği kapatıp Si’yi dinle. 5 ve 6 açık kalsın.",
+          "anlatim": "Do’yu hafifçe çal ve iki vuruş tut. Sol elini sabit tutarak sağ işaret parmağınla öndeki 4. deliği kapat. 5 ve 6 açık kalsın. Si’yi iki vuruş sürdür.",
           "bak": "Sağ işaret parmağı sol yüzük parmağının hemen altına mı geliyor?",
           "kurtarma": "Si kesilirse sol yüzük parmağının kalkmadığını kontrol et.",
           "ipucu": "Nefesin eşit aksın.",
           "kontrol": "Do’dan Si’ye geçerken ses biraz pesleşiyor.",
           "en": {
             "baslik": "Find B with the right hand",
-            "anlatim": "Blow gently on C. Keep your left hand still. Cover front hole 4 with your right index finger and listen to B. Leave 5 and 6 open.",
+            "anlatim": "Play C gently for two beats. Keep your left hand still and cover front hole 4 with your right index finger. Leave 5 and 6 open. Hold B for two beats.",
             "bak": "Is the right index just below the left ring finger?",
             "kurtarma": "If B cuts out, check that your left ring finger hasn’t lifted.",
             "ipucu": "Keep the air steady."
+          },
+          "hedef": {
+            "notalar": "C5 B4",
+            "tempo": 60,
+            "sureler": "2 2"
           }
         },
         {
@@ -237,19 +252,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "La’dan Sol’a",
-          "anlatim": "Arka delik kapalı, önde yalnız 6 açık olsun. Hafifçe La çal. Sağ yüzük parmağınla 6’yı da kapat. Bu, çalgının en pes sesi Sol4.",
+          "anlatim": "Arka delik kapalı, önde yalnız 6 açık olsun. Bir vuruş hafifçe La çal. Sağ yüzük parmağınla 6’yı da kapatıp çalgının en pes sesi olan Sol4’ü iki vuruş tut.",
           "bak": "Sol başparmak arka deliği kapatıyor mu?",
           "kurtarma": "Sol çıkmazsa dinlen. Delikleri parmak uçlarının etli kısmıyla tek tek örtüp daha hafif üfle.",
           "ipucu": "Pes Sol’da yedi delik de kapalı.",
           "kontrol": "La’dan sonra daha pes ve dolgun bir ses geliyor.",
           "en": {
             "baslik": "From A to G",
-            "anlatim": "Cover the back and leave only front hole 6 open. Play A gently. Cover 6 with your right ring finger too. This is G4, the lowest note on the flute.",
+            "anlatim": "Cover the back hole and leave only front hole 6 open. Play A gently for one beat. Cover 6 with your right ring finger too and hold G4, the lowest note on the flute, for two beats.",
             "bak": "Does the left thumb cover the back hole?",
             "kurtarma": "If G won’t sound, rest. Seal each hole with your fingertip pads and blow more gently.",
             "ipucu": "All seven holes are covered for low G."
+          },
+          "hedef": {
+            "notalar": "A4 G4",
+            "tempo": 60,
+            "sureler": "1 2"
           }
         },
         {

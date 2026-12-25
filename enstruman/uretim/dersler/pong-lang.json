@@ -89,35 +89,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol elle yanıt ver",
-          "anlatim": "Aynı üçüncü çubuğa önce sağ, ses sönünce sol tokmakla vur. İki sesi karşılaştır.",
+          "anlatim": "D---D--- deseninde D, üstten üçüncü çubuktaki la'ya tek vuruş. “Bir ve iki ve üç ve dört ve” diye say. Her çizgide vurmadan geç. Birde sağ, üçte sol tokmakla vur. Tokmakları sektir ve iki sesin gürlüğünü karşılaştır.",
           "bak": "Bir el daha mı gür çalıyor?",
           "kontrol": "İki elden benzer gürlükte ses geliyor.",
           "kurtarma": "Daha gür çalan elin bilek hareketini küçült.",
           "ipucu": "İki el, aynı çubuk.",
           "en": {
             "baslik": "Answer with the left hand",
-            "anlatim": "Tap the same third bar with the right mallet. Once the sound fades, tap it with the left. Compare the sounds.",
+            "anlatim": "In D---D---, D means one tap on la, the third bar from the top. Count “one and two and three and four and”. Skip each dash. Tap with the right mallet on one and the left on three. Let the mallets rebound and compare the volume of the two sounds.",
             "bak": "Is one hand louder?",
             "kurtarma": "Use a smaller wrist motion with the louder hand.",
             "ipucu": "Two hands, one bar."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Üstten üçüncü çubukta her sayıya bir vuruş koy. Sıran sol, sağ, sol, sağ.",
+          "anlatim": "D-D-D-D- deseninde her D için üstten üçüncü çubuktaki la'ya vur. Birden dörde sayarken sol, sağ, sol, sağ çal. Çizgilerde içinden “ve” derken tokmağı geri sektir.",
           "bak": "El değiştirirken boşluk uzuyor mu?",
           "kontrol": "Vuruş araları eşit duyuluyor.",
           "kurtarma": "Önce sol ve sağ diye eşit aralıklarla söyle. Sonra aynı hızda çal.",
           "ipucu": "Sol elle başla.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Count slowly from one to four. Play one stroke per count on the third bar from the top. Go left, right, left, right.",
+            "anlatim": "In D-D-D-D-, tap la on the third bar from the top for each D. Count from one to four and play left, right, left, right. On each dash, silently say “and” as the mallet rebounds.",
             "bak": "Does the gap grow when you switch hands?",
             "kurtarma": "Say left and right at even intervals first. Then play at that speed.",
             "ipucu": "Start with the left hand."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "bolum": 2,
+            "tempo": 64
           }
         }
       ]
@@ -134,51 +144,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "La'dan do'ya",
-          "anlatim": "Yukarıdan say. Sağ tokmakla üçüncü çubuğa, sonra hemen altındaki dördüncü çubuğa vur. La ve do seslerini dinle.",
+          "anlatim": "D-T----- deseninde sağ tokmakla D için üstten üçüncü çubuğa (la), T için dördüncüye (do) vur. Birde la, ikide do çal. Üç ve dört boyunca yeni bir vuruş yapmadan dinle.",
           "bak": "İkinci ses daha mı ince?",
           "kontrol": "La'dan sonra daha ince bir do duyuluyor.",
           "kurtarma": "Arada çubuk kaldıysa üçüncü çubuğun hemen altına dön.",
           "ipucu": "Aşağı inince ses inceliyor.",
           "en": {
             "baslik": "From la to do",
-            "anlatim": "Count from the top. Tap bar three with the right mallet, then bar four just below it. Listen to la and do.",
+            "anlatim": "In D-T-----, use the right mallet to tap the third bar from the top (la) for D and the fourth (do) for T. Play la on one and do on two. Listen through beats three and four without striking again.",
             "bak": "Is the second sound higher?",
             "kurtarma": "If you skipped a bar, go back to the one directly below bar three.",
             "ipucu": "Moving down raises the pitch."
+          },
+          "hedef": {
+            "desen": "D-T-----",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Re'yi ekle",
-          "anlatim": "Sağ elle üstten üçüncü, dördüncü ve beşinci çubuklara sırayla vur. La, do, re diye söyleyip yeniden çal.",
+          "anlatim": "D-T-K--- desenini sağ tokmakla çal. D için üstten üçüncü (la), T için dördüncü (do), K için beşinci çubuğa (re) vur. İlk üç sayıda la, do, re çal. Dörtte re'nin tınlamasını dinle.",
           "bak": "Son ses dizinin en ince sesi mi?",
           "kontrol": "Sesler art arda inceliyor.",
           "kurtarma": "Dördüncü çubukta dur. Hemen altındaki çubuğu gözünle bulup re'yi çal.",
           "ipucu": "Re üstten beşinci çubukta.",
           "en": {
             "baslik": "Add re",
-            "anlatim": "With the right hand, tap bars three, four and five from the top in order. Say la, do, re and play again.",
+            "anlatim": "Play D-T-K--- with the right mallet. Counting from the top, tap bar three (la) for D, four (do) for T and five (re) for K. Play la, do, re on the first three beats. Listen to re ring on four.",
             "bak": "Is the last sound the highest of the three?",
             "kurtarma": "Pause on bar four. Spot the bar just below it and play re.",
             "ipucu": "Re is on bar five from the top."
+          },
+          "hedef": {
+            "desen": "D-T-K---",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "La'ya dön",
-          "anlatim": "Sağ elle eşit aralıklarla la, do, re, do, la çal. Üstten sayınca sıra üç, dört, beş, dört, üç.",
+          "anlatim": "DTKTD--- deseninde sağ tokmakla D için üstten üçüncü (la), T için dördüncü (do), K için beşinci çubuğa (re) vur. “Bir ve iki ve üç” diye sayarak la, do, re, do, la çal. Dörtte bekle.",
           "bak": "Başlangıç ve bitiş sesi aynı mı?",
           "kontrol": "Ses önce inceliyor, sonra başlangıçtaki la'ya dönüyor.",
           "kurtarma": "Dönüş karışırsa yalnızca beşinci çubuktan dördüncüye, oradan üçüncüye çık.",
           "ipucu": "Re'ye bir kez vur.",
           "en": {
             "baslik": "Return to la",
-            "anlatim": "Play la, do, re, do, la with your right hand at even intervals. Counting from the top, use bars three, four, five, four, three.",
+            "anlatim": "In DTKTD---, use the right mallet to tap bar three from the top (la) for D, four (do) for T and five (re) for K. Count “one and two and three” as you play la, do, re, do, la. Rest on four.",
             "bak": "Do the opening and closing sounds match?",
             "kurtarma": "If the return is tricky, just move up from bar five to four and then to three.",
             "ipucu": "Play re just once."
+          },
+          "hedef": {
+            "desen": "DTKTD---",
+            "bolum": 2,
+            "tempo": 54
           }
         }
       ]
@@ -195,35 +220,45 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol el önde",
-          "anlatim": "Üstten dördüncü çubukta do sesini bul. Sol tokmakla vur, ardından sağ tokmakla aynı çubuğa vur. Dur ve tekrarla.",
+          "anlatim": "TT--TT-- deseninde her T, üstten dördüncü çubuktaki do'ya bir vuruş. “Bir ve” derken sol, sağ çal. İkide bekle. “Üç ve” derken yine sol, sağ çal. Dörtte bekle.",
           "bak": "İki tokmak da aynı çubuğa mı değiyor?",
           "kontrol": "İki ayrı vuruşta aynı ses duyuluyor.",
           "kurtarma": "Komşu çubuğa kayarsan her vuruştan önce dördüncü çubuğa bak.",
           "ipucu": "Önce sol, sonra sağ.",
           "en": {
             "baslik": "Left hand first",
-            "anlatim": "Find do on the fourth bar from the top. Strike it with the left mallet, then with the right. Pause and repeat.",
+            "anlatim": "In TT--TT--, each T is a tap on do, the fourth bar from the top. Play left, right on “one and”. Rest on two. Play left, right again on “three and”. Rest on four.",
             "bak": "Do both mallets touch the same bar?",
             "kurtarma": "If you drift to a neighboring bar, look at bar four before each stroke.",
             "ipucu": "Left, then right."
+          },
+          "hedef": {
+            "desen": "TT--TT--",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Aradaki duraklamayı kaldır",
-          "anlatim": "Dördüncü çubukta sol, sağ, sol, sağ çal. Durmadan aynı sırayı bir kez daha çal. Şimdilik yavaş kal.",
+          "anlatim": "TTTTTTTT deseninde her T için üstten dördüncü çubuktaki do'ya vur. Her sayıda sol, her “ve” hecesinde sağ tokmağı kullan. Sol, sağ, sol, sağ sırasını ara vermeden iki kez çal.",
           "bak": "Sağdan sola geçerken ritim aksıyor mu?",
           "kontrol": "İki grup arasında fazladan bekleme duyulmuyor.",
           "kurtarma": "Hızı düşürüp her vuruşta elin adını söyle.",
           "ipucu": "Sağdan sonra hemen sol.",
           "en": {
             "baslik": "Remove the pause",
-            "anlatim": "Play left, right, left, right on bar four. Repeat the sequence once without stopping. Keep it slow for now.",
+            "anlatim": "In TTTTTTTT, tap do on the fourth bar from the top for each T. Use the left mallet on each numbered beat and the right on each “and”. Play left, right, left, right twice without a break.",
             "bak": "Does the pulse stumble between right and left?",
             "kurtarma": "Slow down and name each hand as you play.",
             "ipucu": "Follow right with left."
+          },
+          "hedef": {
+            "desen": "TTTTTTTT",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
@@ -256,51 +291,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üç say bekle",
-          "anlatim": "Birden dörde kadar eşit hızda say. Yalnız dört derken sol elle üstten üçüncü çubuğa vur. Saymayı kesmeden tekrarla.",
+          "anlatim": "------D- deseninde D, sol tokmakla üstten üçüncü çubuktaki la'ya bir vuruş. Her çizgi yarım vuruşluk bekleme. Bir, iki, üç diye sayıp yalnız dörtte la çal. Saymayı kesmeden tekrarla.",
           "bak": "İlk üç sayıda sessizlik var mı?",
           "kontrol": "Her dört sayılık grupta yalnız dörtte la duyuluyor.",
           "kurtarma": "Erken girersen önce çalmadan bir, iki, üç, la diye say.",
           "ipucu": "Üçüncü çubuk, dördüncü sayı.",
           "en": {
             "baslik": "Wait for three beats",
-            "anlatim": "Count evenly from one to four. Only on four, strike the third bar from the top with your left hand. Repeat without breaking the count.",
+            "anlatim": "In ------D-, D means a left mallet tap on la, the third bar from the top. Each dash is half a beat of rest. Count one, two, three and play la only on four. Repeat without breaking the count.",
             "bak": "Are the first three beats silent?",
             "kurtarma": "If you come in early, say one, two, three, la without playing first.",
             "ipucu": "Bar three, beat four."
+          },
+          "hedef": {
+            "desen": "------D-",
+            "bolum": 2,
+            "tempo": 66
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Do ve la'yı sırala",
-          "anlatim": "Birde sağ elle üstten dördüncü çubuğa vur. İki ve üçte bekle. Dörtte sol elle üçüncü çubuğa vur. Baştan al.",
+          "anlatim": "T-----D- deseninde T için sağ tokmakla üstten dördüncü çubuğa (do), D için sol tokmakla üçüncüye (la) vur. Birde do çal, iki ve üçte bekle, dörtte la çal. Sonraki bire ara vermeden geç.",
           "bak": "Dörtten sonraki bir zamanında geliyor mu?",
           "kontrol": "Do'dan sonra boşluk var. La'nın hemen sonraki vuruşunda do geliyor.",
           "kurtarma": "Başa dönerken duruyorsan dört, bir diye sayarak sol ve sağ eli peş peşe çalış.",
           "ipucu": "Do, bekle, bekle, la.",
           "en": {
             "baslik": "Take turns on do and la",
-            "anlatim": "On one, play bar four from the top with your right hand. Wait on two and three. On four, play bar three with your left. Repeat.",
+            "anlatim": "In T-----D-, tap the fourth bar from the top (do) with the right mallet for T and the third (la) with the left for D. Play do on one, wait on two and three, then play la on four. Go straight into the next downbeat.",
             "bak": "Does the next one follow four on time?",
             "kurtarma": "If you pause on the repeat, count four, one and practice left then right in succession.",
             "ipucu": "Do, wait, wait, la."
+          },
+          "hedef": {
+            "desen": "T-----D-",
+            "bolum": 2,
+            "tempo": 66
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Boşlukları doldur",
-          "anlatim": "İlk üç sayıda sağ elle do, re, do çal. Üstten dördüncü, beşinci ve tekrar dördüncü çubukları kullan. Dörtte sol elle üçüncü çubuktaki la'yı ekle.",
+          "anlatim": "T-K-T-D- deseninde sağ tokmakla T için üstten dördüncü (do), K için beşinci çubuğa (re) vur. D için sol tokmakla üçüncü çubuğa (la) vur. Her sayıya bir vuruş koyarak do, re, do, la çal.",
           "bak": "Sol el yalnız la'da mı devreye giriyor?",
           "kontrol": "Sağ elin üç vuruşuna sol el tek vuruşla yanıt veriyor.",
           "kurtarma": "La gecikirse sol tokmağı üçüncü çubuğa vurmaya hazır tut.",
           "ipucu": "Sağ, sağ, sağ, sol.",
           "en": {
             "baslik": "Fill the gaps",
-            "anlatim": "On the first three beats play do, re, do with the right hand. Use bars four, five and four again from the top. On four add la on bar three with the left.",
+            "anlatim": "In T-K-T-D-, use the right mallet to tap bar four from the top (do) for T and bar five (re) for K. Use the left mallet on bar three (la) for D. Play do, re, do, la with one stroke per beat.",
             "bak": "Does the left hand play only on la?",
             "kurtarma": "If la comes late, keep the left mallet ready to play bar three.",
             "ipucu": "Right, right, right, left."
+          },
+          "hedef": {
+            "desen": "T-K-T-D-",
+            "bolum": 2,
+            "tempo": 68
           }
         }
       ]
@@ -317,35 +367,45 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Üstten üçüncü çubuk la, dördüncü do, beşinci re. Dörde sayarken sağ elle do, do, re çal. Dörtte sol elle la çal.",
+          "anlatim": "T-T-K-D- deseninde sağ tokmakla T için üstten dördüncü (do), K için beşinci çubuğa (re) vur. D için sol tokmakla üçüncü çubuğa (la) vur. Dörde kadar sayarken do, do, re, la çal. İlk iki sayıda aynı çubukta kal.",
           "bak": "İlk iki ses aynı mı?",
           "kontrol": "Do iki kez duyuluyor, ardından re ve la geliyor.",
           "kurtarma": "Re'ye erken geçersen dördüncü çubukta iki ayrı vuruş çalış.",
           "ipucu": "Do, do, re, la.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "From the top, bar three is la, four is do and five is re. As you count to four, play do, do, re with the right hand. Play la on four with the left.",
+            "anlatim": "In T-T-K-D-, use the right mallet to tap bar four from the top (do) for T and bar five (re) for K. Use the left mallet on bar three (la) for D. Count to four as you play do, do, re, la. Stay on the same bar for the first two beats.",
             "bak": "Do the first two sounds match?",
             "kurtarma": "If you move to re too early, practice two separate strokes on bar four.",
             "ipucu": "Do, do, re, la."
+          },
+          "hedef": {
+            "desen": "T-T-K-D-",
+            "bolum": 2,
+            "tempo": 68
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Cevabı çal",
-          "anlatim": "Bu kez üstten beşinci çubuktan başla. Sağ elle re, do, do çal. Dördüncü sayıda sol elle üçüncü çubuktaki la'ya dön.",
+          "anlatim": "K-T-T-D- deseninde sağ tokmakla T için üstten dördüncü (do), K için beşinci çubuğa (re) vur. D için sol tokmakla üçüncü çubuğa (la) vur. Her sayıda bir kez vurarak re, do, do, la çal. Bu kez iki do ortada.",
           "bak": "Re'den sonra do iki kez duyuluyor mu?",
           "kontrol": "Cevap ince başlıyor ve la'da bitiyor.",
           "kurtarma": "Do'yu atlarsan önce sağ elle beş, dört, dört sırasını çalış.",
           "ipucu": "Re, do, do, la.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "This time start on bar five from the top. Play re, do, do with the right hand. On beat four return to la on bar three with the left.",
+            "anlatim": "In K-T-T-D-, use the right mallet to tap bar four from the top (do) for T and bar five (re) for K. Use the left mallet on bar three (la) for D. Play re, do, do, la with one stroke per beat. This time the two do strokes are in the middle.",
             "bak": "Do you hear do twice after re?",
             "kurtarma": "If you miss a do, practice bars five, four, four with the right hand first.",
             "ipucu": "Re, do, do, la."
+          },
+          "hedef": {
+            "desen": "K-T-T-D-",
+            "bolum": 2,
+            "tempo": 68
           }
         },
         {

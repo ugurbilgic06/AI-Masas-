@@ -105,19 +105,49 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üst mızrabı dene",
-          "anlatim": "Gövde üzerinde telleri taşıyan parçaya eşik denir. Eşiğin hemen dibinden uzaklaş. Sağ bileğinden küçük bir hareketle boş Yegâh çiftine yukarıdan aşağı tek vuruş yap. Buna üst mızrap denir. Sesi dinle.",
+          "anlatim": "Gövde üzerinde telleri taşıyan parçaya eşik denir. Eşiğin biraz uzağında, boş Yegâh çiftinde A - - - çal. A işaretinde sağ bileğinle küçük bir hareket yapıp iki tele birlikte aşağı vur. Buna üst mızrap denir. Her çizgide bir tık boyunca yeniden vurmadan sesi dinle.",
           "bak": "Mızrap iki tele birlikte değiyor mu?",
           "kontrol": "İki tel tek bir ses gibi çınlıyor.",
           "kurtarma": "İki ayrı tık duyarsan mızrabı yere paralel tutup iki tele birlikte değdir.",
           "ipucu": "Üstten başla, aşağı vur.",
           "en": {
             "baslik": "Try a downstroke",
-            "anlatim": "The bridge supports the strings on the body. Move a little away from it. With a small motion of your right wrist, strike both open Yegâh strings together from above, moving down. This is called üst mızrap. Listen to the sound.",
+            "anlatim": "The bridge supports the strings on the body. A little away from the bridge, play A - - - on the open Yegâh pair. On A, use a small motion of your right wrist to strike both strings together downwards. This is called üst mızrap. For each dash, listen for one click without striking again.",
             "bak": "Does the plectrum touch both strings together?",
             "kurtarma": "If you hear two clicks, keep the plectrum level and touch both strings together.",
-            "ipucu": "Start above and strike down."
+            "ipucu": "Start above and strike down.",
+            "tel": "Open Yegâh pair"
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4,
+            "tel": "Boş Yegâh çifti"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki vuruşu peş peşe çal",
+          "bak": "İkinci vuruştan önce mızrap tele takılıyor mu?",
+          "kontrol": "İlk iki tıkta iki belirgin vuruş duyuluyor. Son iki tıkta ikinci ses çınlıyor.",
+          "kurtarma": "Arada fazladan ses duyarsan mızrabı tellerden biraz uzaklaştırarak yukarı getir.",
+          "ipucu": "Vur, vur, dinle, dinle.",
+          "en": {
+            "baslik": "Play two strokes in a row",
+            "bak": "Does the plectrum catch a string before the second stroke?",
+            "kurtarma": "If you hear an extra sound in between, move the plectrum slightly away from the strings as you bring it up.",
+            "ipucu": "Play, play, listen, listen.",
+            "anlatim": "Play A A - - on the open Yegâh pair. Strike down on one, return without touching the strings and strike down again on two. Listen to the second sound on three and four. Repeat from the start.",
+            "tel": "Open Yegâh pair"
+          },
+          "anlatim": "Boş Yegâh çiftinde A A - - çal. Birde aşağı vur, tele değmeden yukarı dön ve ikide yine aşağı vur. Üç ve dörtte ikinci sesi dinle. Baştan tekrarla.",
+          "hedef": {
+            "vurus": "A A - -",
+            "tempo": 60,
+            "olcu": 4,
+            "tel": "Boş Yegâh çifti"
           }
         }
       ]
@@ -134,32 +164,39 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Çınlamayı izle",
-          "anlatim": "Akordu kontrol et. Boş Yegâh çiftine bir üst mızrap vur. Ses iyice zayıflayana kadar yeni vuruş yapma. Sonra bir kez daha dene.",
+          "anlatim": "Akordu kontrol et. Boş Yegâh çiftinde A - - A çal. Birde aşağı vur. İki ve üçte sesin nasıl azaldığını dinlerken sessizce yukarı dön. Dörtte yeniden aşağı vur ve son sesin sönmesini dinle.",
           "bak": "Sol el tellere değiyor mu?",
           "kontrol": "Ses kesilmeden yavaşça azalıyor.",
           "kurtarma": "Ses aniden kesilirse sol parmaklarını tellerden uzaklaştır.",
           "ipucu": "Sesin sonunu dinle.",
           "en": {
             "baslik": "Follow the ringing sound",
-            "anlatim": "Check tuning. Play one downstroke on the open Yegâh pair. Wait for the sound to fade before striking again. Try it once more.",
+            "anlatim": "Check tuning. Play A - - A on the open Yegâh pair. Strike down on one. On two and three, listen to the sound fade as you return silently upwards. Strike down again on four and listen until the last sound fades.",
             "bak": "Is the left hand touching the strings?",
             "kurtarma": "If the sound stops abruptly, move your left fingers clear of the strings.",
-            "ipucu": "Listen to the end of the sound."
+            "ipucu": "Listen to the end of the sound.",
+            "tel": "Open Yegâh pair"
+          },
+          "hedef": {
+            "vurus": "A - - A",
+            "tempo": 60,
+            "olcu": 4,
+            "tel": "Boş Yegâh çifti"
           }
         },
         {
           "tur": "ritim",
           "baslik": "Bir ve üçte vur",
-          "anlatim": "Metronomla bir, iki, üç, dört say. Boş Yegâh çiftine birde ve üçte aşağı vur. İki ve dörtte sesi uzatırken mızrabı tele değmeden yukarı getir.",
+          "anlatim": "Boş Yegâh çiftinde A - A - çal. Metronomla bir, iki, üç, dört say. Birde ve üçte aşağı vur. İki ve dörtte sesi uzatırken mızrabı tele değmeden yukarı getir.",
           "bak": "Dönüşte mızrap tele değiyor mu?",
           "kontrol": "İki ve dörtte yeni bir vuruş duyulmuyor.",
           "kurtarma": "Dönüşte ses çıkarsa önce tek vuruş ve sessiz dönüş çalış.",
           "ipucu": "Vur, bekle, vur, bekle.",
           "en": {
             "baslik": "Play on one and three",
-            "anlatim": "Count one, two, three, four with the metronome. Play down on the open Yegâh pair on one and three. On two and four let it ring as you bring the plectrum back up without touching the strings.",
+            "anlatim": "Play A - A - on the open Yegâh pair. Count one, two, three, four with the metronome. Strike down on one and three. On two and four let it ring as you bring the plectrum back up without touching the strings.",
             "bak": "Does the plectrum touch the strings on the return?",
             "kurtarma": "If the return makes a sound, practise one stroke and a silent return first.",
             "ipucu": "Play, wait, play, wait.",
@@ -175,14 +212,14 @@
         {
           "tur": "ritim",
           "baslik": "Her tıkta aşağı",
-          "anlatim": "Şimdi boş Yegâh çiftine her tıkta aşağı vur. Tıkların arasında sessizce yukarı dön. Dört sayılık diziyi tekrarla.",
+          "anlatim": "Boş Yegâh çiftinde A A A A çal. Her tıkta aşağı vur. Tıkların arasında sessizce yukarı dön. Dört sayılık diziyi tekrarla.",
           "bak": "Bilek her tıkta aynı yönde mi hareket ediyor?",
           "kontrol": "Vuruşlar eşit aralıklarla duyuluyor.",
           "kurtarma": "Yetişemiyorsan bir ve üçte vurmaya dön. Sonra aradaki tıkları ekle.",
           "ipucu": "Her tıkta bir üst mızrap.",
           "en": {
             "baslik": "Down on every click",
-            "anlatim": "Now play down on the open Yegâh pair on every click. Return silently between clicks. Repeat the four counts.",
+            "anlatim": "Play A A A A on the open Yegâh pair. Strike down on every click. Return silently between clicks. Repeat the four counts.",
             "bak": "Does the wrist move in the same direction on every click?",
             "kurtarma": "If you fall behind, go back to playing on one and three. Then add the clicks in between.",
             "ipucu": "One downstroke per click.",
@@ -209,48 +246,62 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Alttan yukarı vur",
-          "anlatim": "Akordu kontrol et. Mızrabı boş Yegâh çiftinin hemen altına getir. Sağ bileğinle aşağıdan yukarı hafifçe vur. Bu dönüşe alt mızrap denir.",
+          "anlatim": "Akordu kontrol et. Mızrabı boş Yegâh çiftinin hemen altına getir. Y - Y - çal. Y işaretinde sağ bileğinle aşağıdan yukarı hafifçe vur. Buna alt mızrap denir. Her çizgide tellere değmeden çiftin altına dön.",
           "bak": "Uç bir üst tel çiftine ulaşıyor mu?",
           "kontrol": "Yalnızca en alttaki çiftte yukarı vuruş görülüyor.",
           "kurtarma": "Üstteki çifte takılırsan bilek hareketini küçült.",
           "ipucu": "Alttan başla, yukarı vur.",
           "en": {
             "baslik": "Strike from below",
-            "anlatim": "Check tuning. Place the plectrum just below the open Yegâh pair. Use your right wrist to play lightly upwards. This return stroke is called alt mızrap.",
+            "anlatim": "Check tuning. Place the plectrum just below the open Yegâh pair. Play Y - Y -. On Y, use your right wrist to strike lightly upwards. This is called alt mızrap. On each dash, return below the pair without touching the strings.",
             "bak": "Does the tip reach the next pair above?",
             "kurtarma": "If you catch the pair above, make the wrist motion smaller.",
-            "ipucu": "Start below and strike up."
+            "ipucu": "Start below and strike up.",
+            "tel": "Open Yegâh pair"
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "tempo": 60,
+            "olcu": 4,
+            "tel": "Boş Yegâh çifti"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki yönü birleştir",
-          "anlatim": "Boş Yegâh çiftinde önce aşağı vur. Mızrap çiftin altındayken bir an bekle. Şimdi aynı iki tele daha hafif bir vuruşla yukarı dön.",
+          "anlatim": "Boş Yegâh çiftinde A - Y - çal. Birde aşağı vur. İkide mızrabı çiftin altında beklet. Üçte aynı iki tele hafifçe yukarı vur. Dörtte sesi uzat.",
           "bak": "Dönüş aynı çifte mi geliyor?",
           "kontrol": "Aşağı vuruş belirgin, yukarı vuruş daha hafif duyuluyor.",
           "kurtarma": "Dönüş kayboluyorsa tek başına alt mızrabı yeniden dene.",
           "ipucu": "Aşağı belirgin, yukarı hafif.",
           "en": {
             "baslik": "Join the two directions",
-            "anlatim": "Play down on the open Yegâh pair. Pause briefly with the plectrum below the pair. Now return with a lighter upstroke on the same two strings.",
+            "anlatim": "Play A - Y - on the open Yegâh pair. Strike down on one. Keep the plectrum below the pair on two. Play a light upstroke on the same two strings on three. Let the sound ring on four.",
             "bak": "Does the return land on the same pair?",
             "kurtarma": "If the return is inaudible, try the upstroke alone again.",
-            "ipucu": "Clear downstroke, light upstroke."
+            "ipucu": "Clear downstroke, light upstroke.",
+            "tel": "Open Yegâh pair"
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 60,
+            "olcu": 4,
+            "tel": "Boş Yegâh çifti"
           }
         },
         {
           "tur": "ritim",
           "baslik": "Dört tıkta iki gidiş dönüş",
-          "anlatim": "Boş Yegâh çiftinde her tıkta yön değiştir. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı vur.",
+          "anlatim": "Boş Yegâh çiftinde A Y A Y çal. Her tıkta yön değiştir. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı vur.",
           "bak": "İki ve dörtte yön yukarı mı?",
           "kontrol": "Dört ses aralarında eşit süreyle duyuluyor.",
           "kurtarma": "Yukarı vuruş erken gelirse iki yönü çalmadan önce tıklarla birlikte sesli söyle.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "en": {
             "baslik": "Two round trips in four clicks",
-            "anlatim": "Alternate direction on each click on the open Yegâh pair. Play down on one, up on two, down on three and up on four.",
+            "anlatim": "Play A Y A Y on the open Yegâh pair. Alternate direction on each click. Play down on one, up on two, down on three and up on four.",
             "bak": "Do strokes move up on two and four?",
             "kurtarma": "If the upstroke comes early, say the directions aloud with the clicks before playing.",
             "ipucu": "Down, up, down, up.",
@@ -277,32 +328,39 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki vuruşu karşılaştır",
-          "anlatim": "Akordu kontrol et. Boş Yegâh çiftinde aşağı ve yukarı çal. Bir daha dene. Bu kez aşağı vuruşu aynı tutup yukarı vuruşu biraz hafiflet.",
+          "anlatim": "Akordu kontrol et. Boş Yegâh çiftinde A Y - - çal. Birde aşağı, ikide yukarı vur. Üç ve dörtte dönüşün sesini dinle. Kalıbı tekrarlarken aşağı vuruşu aynı tutup yukarı vuruşu biraz hafiflet.",
           "bak": "İkinci denemede dönüş hafifliyor mu?",
           "kontrol": "Dönüş daha yumuşak ama hâlâ duyuluyor.",
           "kurtarma": "Elin kasılırsa ara ver. Sonra mızrabı sıkmadan yeniden tut.",
           "ipucu": "Dönüşü hafiflet.",
           "en": {
             "baslik": "Compare two strokes",
-            "anlatim": "Check tuning. Play down and up on the open Yegâh pair. Try again. This time keep the downstroke the same and soften the upstroke a little.",
+            "anlatim": "Check tuning. Play A Y - - on the open Yegâh pair. Strike down on one and up on two. Listen to the upstroke ring on three and four. Repeat the pattern, keeping the downstroke the same and softening the upstroke a little.",
             "bak": "Is the return lighter on the second try?",
             "kurtarma": "If your hand tenses up, take a break. Then hold the plectrum again without squeezing.",
-            "ipucu": "Soften the return."
+            "ipucu": "Soften the return.",
+            "tel": "Open Yegâh pair"
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "tempo": 60,
+            "olcu": 4,
+            "tel": "Boş Yegâh çifti"
           }
         },
         {
           "tur": "ritim",
           "baslik": "Üç vuruş ve bir uzatma",
-          "anlatim": "Boş Yegâh çiftinde birde aşağı, ikide hafifçe yukarı, üçte aşağı vur. Dörtte üçte çıkan sesi dinle ve tele dokunmadan yukarı dön.",
+          "anlatim": "Boş Yegâh çiftinde A Y A - çal. Birde aşağı, ikide hafifçe yukarı, üçte aşağı vur. Dörtte üçte çıkan sesi dinle ve tele dokunmadan yukarı dön.",
           "bak": "Dörtte dönüş sessiz mi?",
           "kontrol": "Üçte başlayan ses dörde taşıyor.",
           "kurtarma": "Dörtte fazladan ses çıkarsa yalnız üç ve dördü çalış.",
           "ipucu": "Aşağı, yukarı, aşağı, uzat.",
           "en": {
             "baslik": "Three strokes and a hold",
-            "anlatim": "On the open Yegâh pair play down on one, lightly up on two and down on three. On four listen to the sound from beat three and return upwards without touching the strings.",
+            "anlatim": "Play A Y A - on the open Yegâh pair. Strike down on one, lightly up on two and down on three. On four listen to the sound from beat three and return upwards without touching the strings.",
             "bak": "Is the return silent on four?",
             "kurtarma": "If you hear an extra stroke on four, practise just beats three and four.",
             "ipucu": "Down, up, down, hold.",
@@ -318,14 +376,14 @@
         {
           "tur": "ritim",
           "baslik": "Uzatmayı başa al",
-          "anlatim": "Bu kez boş Yegâh çiftine birde aşağı vur. İkide sesi uzatıp sessizce yukarı dön. Üçte aşağı, dörtte hafifçe yukarı vur.",
+          "anlatim": "Boş Yegâh çiftinde A - A Y çal. Birde aşağı vur. İkide sesi uzatıp sessizce yukarı dön. Üçte aşağı, dörtte hafifçe yukarı vur.",
           "bak": "İkide ve dörtte dönüşler nasıl farklı?",
           "kontrol": "İkide yalnız çınlama, dörtte yeni bir ses duyuluyor.",
           "kurtarma": "İkide de vuruyorsan önce bir ve ikiyi tek başına dene.",
           "ipucu": "İkide bekle, dörtte çal.",
           "en": {
             "baslik": "Move the hold to the start",
-            "anlatim": "This time play down on the open Yegâh pair on one. On two let it ring and return silently. Play down on three and lightly up on four.",
+            "anlatim": "Play A - A Y on the open Yegâh pair. Strike down on one. On two let it ring and return silently. Play down on three and lightly up on four.",
             "bak": "How do the returns on two and four differ?",
             "kurtarma": "If you also strike on two, try just beats one and two first.",
             "ipucu": "Wait on two, play on four.",
@@ -354,14 +412,14 @@
         {
           "tur": "ritim",
           "baslik": "Soruyu çal",
-          "anlatim": "Akordu kontrol et. Boş Yegâh çiftinde dört say. Birde aşağı vur, ikide çınlarken sessizce dön. Üçte aşağı, dörtte hafifçe yukarı vur. Bunu soru gibi düşün.",
+          "anlatim": "Akordu kontrol et. Boş Yegâh çiftinde A - A Y çal. Birde aşağı vur, ikide çınlarken sessizce dön. Üçte aşağı, dörtte hafifçe yukarı vur. Bunu soru gibi düşün.",
           "bak": "Dörtte mızrap yukarı çıkıyor mu?",
           "kontrol": "Uzun sesi birbirine yakın iki vuruş izliyor.",
           "kurtarma": "Üçe erken girersen ikiyi yüksek sesle say.",
           "ipucu": "Uzun, kısa, kısa.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Check tuning. Count four on the open Yegâh pair. Play down on one and return silently on two as it rings. Play down on three and lightly up on four. Think of this as the call.",
+            "anlatim": "Check tuning. Play A - A Y on the open Yegâh pair. Play down on one and return silently on two as it rings. Play down on three and lightly up on four. Think of this as the call.",
             "bak": "Does the plectrum move up on four?",
             "kurtarma": "If you come in early on three, count two aloud.",
             "ipucu": "Long, short, short.",
@@ -377,14 +435,14 @@
         {
           "tur": "ritim",
           "baslik": "Cevabı çal",
-          "anlatim": "Boş Yegâh çiftinde yeniden birden say. Birde aşağı, ikide hafifçe yukarı, üçte aşağı vur. Dörtte sesin uzamasına izin ver.",
+          "anlatim": "Boş Yegâh çiftinde yeniden birden sayarak A Y A - çal. Birde aşağı, ikide hafifçe yukarı, üçte aşağı vur. Dörtte sesin uzamasına izin ver.",
           "bak": "Uzatma bu kez sonda mı?",
           "kontrol": "Birbirine yakın iki vuruştan sonra uzun bir ses duyuluyor.",
           "kurtarma": "Soruya dönüyorsan önce kısa, kısa, uzun diye söyle.",
           "ipucu": "Kısa, kısa, uzun.",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "Start counting from one again on the open Yegâh pair. Play down on one, lightly up on two and down on three. Let it ring on four.",
+            "anlatim": "Start counting from one again and play A Y A - on the open Yegâh pair. Play down on one, lightly up on two and down on three. Let it ring on four.",
             "bak": "Is the hold at the end this time?",
             "kurtarma": "If you slip back into the call, say short, short, long first.",
             "ipucu": "Short, short, long.",
@@ -400,14 +458,14 @@
         {
           "tur": "ritim",
           "baslik": "Sekiz sayıda birleştir",
-          "anlatim": "Boş Yegâh çiftinde durmadan sekize kadar say. Birde aşağı vur, ikide sessiz dön. Üçten yediye her sayıda sırayla aşağı, yukarı, aşağı, yukarı, aşağı vur. Sekizde sesi uzat.",
+          "anlatim": "Boş Yegâh çiftinde durmadan sekize kadar sayarak A - A Y A Y A - çal. Birde aşağı vur, ikide sessiz dön. Üçten yediye her sayıda sırayla aşağı, yukarı, aşağı, yukarı, aşağı vur. Sekizde sesi uzat.",
           "bak": "Dörtteki yukarı vuruştan beşteki aşağı vuruşa geçiş akıcı mı?",
           "kontrol": "Soru ile cevap arasında fazladan bekleme duyulmuyor.",
           "kurtarma": "Ortada duraksarsan yalnız dörtte yukarı ve beşte aşağı vuruşu art arda dene.",
           "ipucu": "İki ve sekizde sesi uzat.",
           "en": {
             "baslik": "Join all eight beats",
-            "anlatim": "Count to eight without stopping on the open Yegâh pair. Play down on one and return silently on two. From three through seven play down, up, down, up, down, one stroke per beat. Let it ring on eight.",
+            "anlatim": "Play A - A Y A Y A - on the open Yegâh pair as you count to eight without stopping. Play down on one and return silently on two. From three through seven play down, up, down, up, down, one stroke per beat. Let it ring on eight.",
             "bak": "Does the upstroke on four lead smoothly into the downstroke on five?",
             "kurtarma": "If you hesitate in the middle, practise just the upstroke on four followed by the downstroke on five.",
             "ipucu": "Let it ring on two and eight.",

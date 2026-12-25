@@ -61,19 +61,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re telini çek",
-          "anlatim": "En ince tel La. Yanındaki biraz daha kalın tel Re. Sağ başparmağını klavyenin kenarına daya. Sağ işaret parmağının etli ucuyla klavye üzerinde Re telini hafifçe yana çekip bırak. Ses sönene kadar dinle. Buna pizzicato denir.",
+          "anlatim": "En ince tel La, yanındaki biraz daha kalın tel Re. Sağ başparmağını klavyenin kenarına daya. Klavye üzerinde sağ işaret parmağının etli ucuyla boş Re telini bir kez hafifçe yana çekip bırak. İki vuruş sayarken sesin sönüşünü dinle. Teli böyle parmakla çalmaya pizzicato denir. (D4)",
           "bak": "Sol el tele basıyor mu? Sağ işaret parmağı telden ayrılıyor mu?",
           "kontrol": "Tek bir ses duyuluyor ve yavaşça sönüyor.",
           "kurtarma": "İki tel duyarsan parmağını yalnız Re üzerine koy ve hareketi küçült.",
           "ipucu": "İnce uçtan ikinci tel Re.",
           "en": {
             "baslik": "Pluck the D string",
-            "anlatim": "A is the thinnest string. The next thicker string is D. Rest your right thumb against the edge of the fingerboard. Over the fingerboard, use the pad of your right index finger to pull D slightly sideways and release it. Listen as it fades. This is called pizzicato.",
+            "anlatim": "A is the thinnest string. The next thicker string is D. Rest your right thumb against the edge of the fingerboard. Over the fingerboard, use the pad of your right index finger to pull open D slightly sideways and release it once. Count two beats as you listen to the sound fade. Plucking like this is called pizzicato. (D4)",
             "bak": "Is the left hand pressing a string? Does the right index finger release the string?",
             "kurtarma": "If you hear two strings, place the finger on D alone and use a smaller motion.",
             "ipucu": "D is second from the thin side."
+          },
+          "hedef": {
+            "notalar": "D4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Re ile dört say",
+          "anlatim": "Boş Re telinde Re, Re, Re çal. Sağ işaret parmağınla bir, iki ve üçte teli çek. Dörtte son sesi dinle. (D4 D4 D4)",
+          "bak": "Dörtte parmağın telden uzak mı?",
+          "kontrol": "Son Re bir sonraki vuruşta da tınlıyor.",
+          "kurtarma": "Dörtte de çekiyorsan önce “çek, çek, çek, dinle” diye say.",
+          "ipucu": "Son Re’ye iki vuruş ayır.",
+          "en": {
+            "baslik": "Count to four on D",
+            "anlatim": "Play D, D, D on the open D string. Pluck with your right index finger on one, two and three. Listen to the last note on four. (D4 D4 D4)",
+            "bak": "Is your finger clear of the string on four?",
+            "kurtarma": "If you pluck on four, first say “pluck, pluck, pluck, listen”.",
+            "ipucu": "Give the last D two beats."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 D4 D4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -107,35 +133,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Ortadaki iki tel",
-          "anlatim": "Viyolayı sol omzuna al. Sol elin sapı desteklesin, teller boş kalsın. En kalın Do'nun yanındaki Sol telini sağ işaret parmağınla çek. Ardından en ince La'nın yanındaki Re'yi çek. Sırayı birkaç kez tekrarla.",
+          "anlatim": "Viyolayı sol omzuna al. Sol elin sapı desteklesin, teller boş kalsın. En kalın Do'nun yanındaki Sol telini sağ işaret parmağınla çek. Ardından en ince La'nın yanındaki Re'yi çek. Her vuruşta bir tel çekerek Sol, Re, Sol, Re çal. (G3 D4 G3 D4)",
           "bak": "Parmak ortadaki iki tel arasında mı?",
           "kontrol": "Sol daha kalın, Re daha ince duyuluyor.",
           "kurtarma": "Dış tellere değiyorsan sağ başparmağını klavye kenarına hafifçe daya ve daha küçük çek.",
           "ipucu": "Sol ve Re ortada.",
           "en": {
             "baslik": "The middle pair",
-            "anlatim": "Bring the viola to your left shoulder. Support the neck with your left hand and leave the strings open. With your right index finger, pluck G beside the thickest string, C. Then pluck D beside the thinnest string, A. Repeat the pair a few times.",
+            "anlatim": "Bring the viola to your left shoulder. Support the neck with your left hand and leave the strings open. With your right index finger, pluck G beside the thickest string, C. Then pluck D beside the thinnest string, A. Play G, D, G, D with one pluck per beat. (G3 D4 G3 D4)",
             "bak": "Does the finger move between the middle strings?",
             "kurtarma": "If you catch an outer string, rest your right thumb lightly on the fingerboard edge and pluck with a smaller motion.",
             "ipucu": "G and D are in the middle."
+          },
+          "hedef": {
+            "notalar": "G3 D4 G3 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "baslik": "İnce tellere doğru",
+          "anlatim": "Sağ işaret parmağınla kalından inceye Do, Sol, Re, La çal. Do ve Sol için birer, Re ve La için ikişer vuruş say. Her teli bir kez çek. (C3 G3 D4 A4)",
+          "bak": "Re ve La’da ikinci vuruşu bekliyor musun?",
+          "kontrol": "Sesler inceldikçe çekişlerin arası açılıyor.",
+          "kurtarma": "Acele ediyorsan önce “Do, Sol, Re, bekle, La, bekle” diye say.",
+          "ipucu": "Re ve La’ya zaman ver.",
+          "en": {
+            "baslik": "Towards the thinner strings",
+            "anlatim": "With your right index finger, play C, G, D, A from thickest to thinnest. Count one beat each for C and G and two each for D and A. Pluck each string once. (C3 G3 D4 A4)",
+            "bak": "Do you wait through the second beat on D and A?",
+            "kurtarma": "If you rush, first say “C, G, D, wait, A, wait”.",
+            "ipucu": "Give D and A time to ring."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C3 G3 D4 A4",
+            "sureler": "1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
           "baslik": "Çık ve geri dön",
-          "anlatim": "Yavaşça dört say. Her sayıda bir tel çek. Do, Sol, Re, La. Yeniden dört sayarken La, Re, Sol, Do çal. Dönüşte La'yı yeniden çek.",
+          "anlatim": "Yavaşça dört say. Her sayıda bir tel çek. Do, Sol, Re, La. Yeniden dört sayarken La, Re, Sol, Do çal. Dönüşte La'yı yeniden çek. (C3 G3 D4 A4 A4 D4 G3 C3)",
           "bak": "Sağ işaret parmağı her seferinde komşu tele mi geçiyor, dönüşte La'da mı kalıyor?",
           "kontrol": "Sesler inceliyor, La tekrarlanıyor ve sesler kalınlaşıyor.",
           "kurtarma": "Tel atlıyorsan önce tel adlarını söyle, sonra aynı hızda çek.",
           "ipucu": "Tepede La iki kez duyulsun.",
           "en": {
             "baslik": "Up and back",
-            "anlatim": "Count slowly to four. Pluck once per count. Play C, G, D, A. Count four more beats for A, D, G, C. Pluck A again at the turn.",
+            "anlatim": "Count slowly to four. Pluck once per count. Play C, G, D, A. Count four more beats for A, D, G, C. Pluck A again at the turn. (C3 G3 D4 A4 A4 D4 G3 C3)",
             "bak": "Does the right index finger move to the next string and stay on A at the turn?",
             "kurtarma": "If you skip a string, say the names first, then pluck at that pace.",
             "ipucu": "Hear A twice at the top."
+          },
+          "hedef": {
+            "notalar": "C3 G3 D4 A4 A4 D4 G3 C3",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -145,23 +202,82 @@
       "enstruman": "viyola",
       "seviye": "Çırak",
       "sira": 3,
-      "baslik": "Yayı tanı",
-      "en": "Meet the bow",
-      "alt": "Yayı hazırla ve sağ elini yerleştir.",
-      "alt_en": "Prepare the bow and place your right hand.",
-      "dk": 4,
+      "baslik": "Pizzicato ve yay tutuşu",
+      "en": "Pizzicato and bow hold",
+      "alt": "Re ve La’da ritim çal, sonra yayı hazırla ve tutuşunu dene.",
+      "alt_en": "Pluck a rhythm on D and A, then prepare the bow and try your grip.",
+      "dk": 6,
       "adimlar": [
+        {
+          "tur": "akort",
+          "baslik": "Akordu dinle",
+          "anlatim": "Yayı kutuda bırak. Viyolayı sol dizinin üstünde dik tut, sapı sol elinle destekle. Telleri sağ işaret parmağınla tek tek çek. Akort cihazında kalından inceye Do C3, Sol G3, Re D4, La A4 ve ortada bir ibre ara.",
+          "bak": "Her seferinde tek tel mi titreşiyor?",
+          "kontrol": "Sesler kalından inceye ayrı ayrı duyuluyor.",
+          "kurtarma": "Küçük farkı ilk dersteki ince ayar vidasıyla düzelt. Emin değilsen burgulara dokunma, öğretmenden yardım al.",
+          "ipucu": "Teli çek, dinle, sonra ötekine geç.",
+          "hedef": {},
+          "en": {
+            "baslik": "Listen and check tuning",
+            "anlatim": "Leave the bow in its case. Hold the viola upright on your left thigh and support the neck with your left hand. Pluck each string with your right index finger. From thickest to thinnest, check for C3, G3, D4, A4 and a centred tuner indicator.",
+            "bak": "Is just one string vibrating at a time?",
+            "kurtarma": "Use the fine tuner as in lesson one for small adjustments. If unsure, leave the pegs alone and ask a teacher.",
+            "ipucu": "Pluck, listen, then move on."
+          }
+        },
+        {
+          "baslik": "İkişer kez çek",
+          "anlatim": "Viyolayı sol omzuna al. Sol elin sapı desteklesin, teller boş kalsın. Sağ işaret parmağınla her vuruşta bir kez çekerek Re, Re, La, La çal. (D4 D4 A4 A4)",
+          "bak": "İkinci Re’den sonra en ince tele geçiyor musun?",
+          "kontrol": "Her telde iki eşit çekiş duyuluyor.",
+          "kurtarma": "Tel değiştirirken elin kayıyorsa sağ başparmağını klavye kenarına hafifçe daya.",
+          "ipucu": "İki Re, iki La.",
+          "en": {
+            "baslik": "Pluck in pairs",
+            "anlatim": "Bring the viola to your left shoulder. Support the neck with your left hand and leave the strings open. Play D, D, A, A with one pluck per beat using your right index finger. (D4 D4 A4 A4)",
+            "bak": "Do you move to the thinnest string after the second D?",
+            "kurtarma": "If your hand slips as you change strings, rest your right thumb lightly against the fingerboard edge.",
+            "ipucu": "Two Ds, two As."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 D4 A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Uzun sesi değiştir",
+          "anlatim": "Boş tellerde parmağınla Re, Re, La, ardından La, La, Re çal. Her üçlüde ilk iki sese birer, son sese iki vuruş ver. (D4 D4 A4 A4 A4 D4)",
+          "bak": "İlk uzun La’dan sonra parmağın hâlâ La’ya yakın mı?",
+          "kontrol": "İlk cümlede La, ikincide Re uzun tınlıyor.",
+          "kurtarma": "Dönüş karışırsa önce “La, La, Re, bekle” diye say.",
+          "ipucu": "Her cümlede çek, çek, çek, bekle.",
+          "en": {
+            "baslik": "Switch the long note",
+            "anlatim": "Pluck the open strings D, D, A, then A, A, D. In each group give the first two notes one beat each and the last note two beats. (D4 D4 A4 A4 A4 D4)",
+            "bak": "Is your finger still near A after the first long A?",
+            "kurtarma": "If the return is tricky, first count “A, A, D, wait”.",
+            "ipucu": "For each phrase, pluck, pluck, pluck, wait."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 D4 A4 A4 A4 D4",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
+        },
         {
           "tur": "durus",
           "baslik": "Kıl gerginliğini ayarla",
-          "anlatim": "Viyola kutusunda kalsın. Yayın vidalı ucundaki parçaya topuk denir. Çubuğu topuğa yakın tut, kıllara dokunma. Vidayı azar azar sık. Yayın ortasında kılla çubuk arasında küçük bir boşluk açılınca dur.",
+          "anlatim": "Viyolayı iki elle kutusuna yerleştir. Yayın vidalı ucundaki parçaya topuk denir. Çubuğu topuğa yakın tut, kıllara dokunma. Vidayı azar azar sık. Yayın ortasında kılla çubuk arasında küçük bir boşluk açılınca dur.",
           "bak": "Çubuk hâlâ kıllara doğru kavisli mi?",
           "kontrol": "Ortada boşluk var, çubuk içe kavisli.",
           "kurtarma": "Çubuk düzleşiyorsa vidayı biraz geri çevir. Vida zorlanıyorsa dur.",
           "ipucu": "Çubuğun kavisi kalsın.",
           "en": {
             "baslik": "Set the hair tension",
-            "anlatim": "Leave the viola in its case. The block at the screw end is the frog. Hold the stick near the frog without touching the hair. Tighten the screw gradually. Stop when a small gap opens between hair and stick at the middle.",
+            "anlatim": "Use both hands to put the viola in its case. The block at the screw end is the frog. Hold the stick near the frog without touching the hair. Tighten the screw gradually. Stop when a small gap opens between hair and stick at the middle.",
             "bak": "Does the stick still curve towards the hair?",
             "kurtarma": "If the stick starts to straighten, back the screw off a little. Stop if it resists.",
             "ipucu": "Keep the curve in the stick."
@@ -169,34 +285,18 @@
         },
         {
           "tur": "durus",
-          "baslik": "Başparmak ve orta parmak",
-          "anlatim": "Sol elinle çubuğu ortasından destekle. Sağ başparmağını büküp deri sargının topukla buluştuğu yerde çubuğun altına koy. Sağ orta parmağını karşısına kıvır. Yüzük parmağın topuk üzerinde onun yanına gelsin.",
-          "bak": "Sağ başparmak bükülü mü?",
-          "kontrol": "Başparmakla orta parmak karşı karşıya.",
-          "kurtarma": "Başparmağın kilitlenirse sol el desteğini koru, sağ elini gevşetip yeniden yerleştir.",
-          "ipucu": "Başparmak altta, orta parmak karşıda.",
+          "baslik": "Yayı sağ elinde dengele",
+          "anlatim": "Sol elinle çubuğu ortasından destekle. Sağ başparmağını büküp deri sargının topukla buluştuğu yerde çubuğun altına koy. Sağ orta parmağını karşısına kıvır. Yüzük parmağın topuk üzerinde onun yanına gelsin. Sağ işaret parmağını sargının yay ucuna yakın tarafına koy. Sağ serçe parmağının ucunu vida tarafında çubuğun üstüne yerleştir. Sol el desteklerken sağ bileğini hafifçe oynat.",
+          "bak": "Sağ başparmak bükülü mü? Serçe parmak yuvarlak mı?",
+          "kontrol": "Başparmakla orta parmak karşı karşıya. Bilek hareket ederken parmaklar esniyor.",
+          "kurtarma": "Başparmağın kilitlenirse sol el desteğini koru, sağ elini gevşetip yeniden yerleştir. Omzun kalkıyorsa dur. Sol elin yayı taşırken sağ elini serbest bırakıp tekrar dene.",
+          "ipucu": "Başparmak altta, orta parmak karşıda. Serçe parmağın bükülü kalsın.",
           "en": {
-            "baslik": "Thumb and middle finger",
-            "anlatim": "Support the middle of the stick with your left hand. Curve your right thumb under the stick where the leather grip meets the frog. Curl your right middle finger opposite it. Rest your ring finger beside it over the frog.",
-            "bak": "Is the right thumb bent?",
-            "kurtarma": "If your thumb locks, keep the left hand supporting the bow, relax the right hand and reset.",
-            "ipucu": "Thumb underneath, middle finger opposite."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "Serçe parmakla dengele",
-          "anlatim": "Sağ işaret parmağını sargının yay ucuna yakın tarafına koy. Sağ serçe parmağının ucunu vida tarafında çubuğun üstüne yerleştir. Sol el desteklerken sağ bileğini hafifçe oynat.",
-          "bak": "Serçe parmak yuvarlak mı?",
-          "kontrol": "Bilek hareket ederken parmaklar esniyor.",
-          "kurtarma": "Omzun kalkıyorsa dur. Sol elin yayı taşırken sağ elini serbest bırakıp tekrar dene.",
-          "ipucu": "Serçe parmağın bükülü kalsın.",
-          "en": {
-            "baslik": "Balance with the little finger",
-            "anlatim": "Place your right index finger on the grip towards the bow tip. Rest the tip of your right little finger on top of the stick towards the screw. Keep the left hand supporting the bow and move your right wrist slightly.",
-            "bak": "Is the little finger curved?",
-            "kurtarma": "If your shoulder rises, pause. Let your left hand carry the bow, relax your right hand and try again.",
-            "ipucu": "Keep the little finger curved."
+            "baslik": "Balance the bow in your right hand",
+            "anlatim": "Support the middle of the stick with your left hand. Curve your right thumb under the stick where the leather grip meets the frog. Curl your right middle finger opposite it. Rest your ring finger beside it over the frog. Place your right index finger on the grip towards the bow tip. Rest the tip of your right little finger on top of the stick towards the screw. Keep the left hand supporting the bow and move your right wrist slightly.",
+            "bak": "Is the right thumb bent? Is the little finger curved?",
+            "kurtarma": "If your thumb locks, keep the left hand supporting the bow, relax the right hand and reset. If your shoulder rises, pause. Let your left hand carry the bow, relax your right hand and try again.",
+            "ipucu": "Thumb underneath, middle finger opposite. Keep the little finger curved."
           }
         },
         {
@@ -278,19 +378,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çek ve it",
-          "anlatim": "Boş Re'de yayın ortasından başla. Sağ önkolunu açarak temas noktasını yay üzerinde uca doğru kısa bir mesafe ilerlet. Buna çekmek denir. Önkolunu kapatarak topuk yönüne, ortaya geri dön. Bu da itmek. Boynun ya da kolun zorlanırsa dur.",
+          "anlatim": "Boş Re'de yayın ortasından başla. Sağ önkolunu açarak temas noktasını yay üzerinde uca doğru kısa bir mesafe ilerlet. Buna çekmek denir. Önkolunu kapatarak topuk yönüne, ortaya geri dön. Bu da itmek. Boynun ya da kolun zorlanırsa dur. Re, Re çal. Çekiş ve itiş ikişer vuruş sürsün. (D4 D4)",
           "bak": "Yay iki yönde de köprüye paralel mi?",
           "kontrol": "Gidişte ve dönüşte aynı Re sesi duyuluyor.",
           "kurtarma": "Ses kazınır gibi çıkarsa kola daha az ağırlık ver. Ses cılızsa önce kılların Re'de kaldığını kontrol et.",
           "ipucu": "Ortadan uca doğru çek, ortaya geri it.",
           "en": {
             "baslik": "Down and up",
-            "anlatim": "Start at the middle of the bow on open D. Open your right forearm so the contact point travels a short way along the bow towards the tip. That's a down-bow. Close your forearm to return towards the frog, back to the middle. That's an up-bow. Stop if your neck or arm feels strained.",
+            "anlatim": "Start at the middle of the bow on open D. Open your right forearm so the contact point travels a short way along the bow towards the tip. That's a down-bow. Close your forearm to return towards the frog, back to the middle. That's an up-bow. Stop if your neck or arm feels strained. Play D, D. Take two beats for each stroke. (D4 D4)",
             "bak": "Is the bow parallel to the bridge in both directions?",
             "kurtarma": "If the sound scrapes, transfer less arm weight. If it's weak, first check that the hair stays on D.",
             "ipucu": "Bow down towards the tip and back up to the middle."
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Kısa ve uzun yaylar",
+          "anlatim": "Boş telde Re, Re, Re, Re çal. Birer vuruşta çek ve it. Sonra ikişer vuruşta çek ve it. Uzun seslerde aynı mesafeyi daha yavaş geç. (D4 D4 D4 D4)",
+          "bak": "Her itişte yayın ortasına dönüyor musun?",
+          "kontrol": "İlk iki Re kısa, son iki Re uzun ve kesintisiz.",
+          "kurtarma": "Uzun seste yay erken bitiyorsa harekete daha yavaş başla.",
+          "ipucu": "Bir, bir, iki, iki.",
+          "en": {
+            "baslik": "Short and long strokes",
+            "anlatim": "Play D, D, D, D on the open string. Bow down and up for one beat each. Then bow down and up for two beats each. Cover the same distance more slowly on the long notes. (D4 D4 D4 D4)",
+            "bak": "Do you return to the middle on each up-bow?",
+            "kurtarma": "If you run out of bow on a long note, start the stroke more slowly.",
+            "ipucu": "One, one, two, two."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 D4 D4 D4",
+            "sureler": "1 1 2 2",
+            "tempo": 60
           }
         },
         {
@@ -356,35 +482,66 @@
           }
         },
         {
-          "tur": "durus",
-          "baslik": "Sessizce tel değiştir",
-          "anlatim": "Yayın ortası Re'deyken sağ üst kolunu biraz indir. Yayı çekmeden kılları en ince tel La'ya yatır. Yalnız La'ya değince dur. Kolunu biraz yükseltip Re'ye dön.",
+          "tur": "nota",
+          "baslik": "Susta La’ya geç",
+          "anlatim": "Yayın ortası Re'deyken sağ üst kolunu biraz indir. Yayı çekmeden kılları en ince tel La'ya yatır. Yalnız La'ya değince dur. Kolunu biraz yükseltip Re'ye dön. Şimdi Re, sus, La çal. İlk vuruşta Re’de kısa çek. İkincide yayı durdurup sessizce La’ya geç. Üçüncüde La’da ortaya it. (D4 - A4)",
           "bak": "Omuz rahat mı, yay ortada mı?",
           "kontrol": "Yay tel değiştirirken uzunlamasına kaymıyor.",
           "kurtarma": "İki tele birden değdiğin yerde durakla. La için kolunu biraz daha indir, Re için yükselt.",
           "ipucu": "La için alçal, Re için yüksel.",
           "en": {
-            "baslik": "Change strings silently",
-            "anlatim": "With the bow middle on D, lower your right upper arm slightly. Without drawing the bow, rock the hair onto A, the thinnest string. Stop when it touches A alone. Raise your arm slightly to return to D.",
+            "baslik": "Cross to A during the rest",
+            "anlatim": "With the bow middle on D, lower your right upper arm slightly. Without drawing the bow, rock the hair onto A, the thinnest string. Stop when it touches A alone. Raise your arm slightly to return to D. Now play D, rest, A. On beat one bow down briefly on D. On two stop the bow and cross silently to A. On three bow up to the middle on A. (D4 - A4)",
             "bak": "Is the shoulder relaxed and the bow centred?",
             "kurtarma": "Pause where the hair touches both strings. Lower your arm a little more for A or raise it for D.",
             "ipucu": "Lower for A, raise for D."
+          },
+          "hedef": {
+            "notalar": "D4 - A4",
+            "sureler": "1 1 1",
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki telde kısa yay",
-          "anlatim": "Yayın ortasından Re'de kısa çek, ortaya it. Dur. Sağ kolunu biraz indir. La'da kısa çek, ortaya it. Durup kolunu yükselt ve Re'de aynı çifti tekrarla.",
+          "anlatim": "Yayı durdurup sağ kolunu biraz yükselterek Re’ye dön. Re, Re, sus, La, La, sus, Re, Re çal. Her çiftte bir vuruş çek, bir vuruş ortaya it. Birer vuruşluk suslarda yayı durdur. İlkinde kolunu La için indir, ikincisinde Re için yükselt. (D4 D4 - A4 A4 - D4 D4)",
           "bak": "Tel değişmeden önce yay duruyor mu?",
           "kontrol": "Re, Re, La, La, Re, Re duyuluyor. Geçişte iki ses üst üste binmiyor.",
           "kurtarma": "Çift ses duyarsan sessiz geçişe dön. Tek tele yerleşince daha kısa yay kullan.",
           "ipucu": "Çek, it, dur, tel değiştir.",
           "en": {
             "baslik": "Short strokes on two strings",
-            "anlatim": "From the middle, play a short down-bow on D and bow up to the middle. Stop. Lower your right arm slightly. Play down and back up on A. Stop, raise your arm and repeat the pair on D.",
+            "anlatim": "Stop the bow and raise your right arm slightly to return to D. Play D, D, rest, A, A, rest, D, D. In each pair bow down for one beat and up to the middle for one beat. Stop the bow for each one-beat rest. Lower your arm for A during the first rest and raise it for D during the second. (D4 D4 - A4 A4 - D4 D4)",
             "bak": "Does the bow stop before the string changes?",
             "kurtarma": "If you hear two pitches together, go back to a silent crossing. Settle on one string and use shorter strokes.",
             "ipucu": "Down, up, stop, cross."
+          },
+          "hedef": {
+            "notalar": "D4 D4 - A4 A4 - D4 D4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 54
+          }
+        },
+        {
+          "baslik": "Susları kaldır",
+          "anlatim": "Re, Re, La, La, Re, Re çal. Her sese bir vuruş ver. Her telde kısa çek ve ortaya it. İtiş biter bitmez yayı durdurup kol açını değiştir. Yeni tele sonraki vuruşta başla. (D4 D4 A4 A4 D4 D4)",
+          "bak": "Geçişte sağ omzun rahat mı?",
+          "kontrol": "Tel değişirken vuruşlar eşit kalıyor.",
+          "kurtarma": "İki tel birlikte duyulursa suslu çalışmaya dön.",
+          "ipucu": "Geçişi itişin sonunda yap.",
+          "en": {
+            "baslik": "Leave out the rests",
+            "anlatim": "Play D, D, A, A, D, D with one beat per note. On each string bow down briefly and up to the middle. As each up-bow ends, stop the bow and change your arm angle. Start the new string on the next beat. (D4 D4 A4 A4 D4 D4)",
+            "bak": "Is your right shoulder relaxed as you cross?",
+            "kurtarma": "If both strings sound together, return to the exercise with rests.",
+            "ipucu": "Cross at the end of the up-bow."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 D4 A4 A4 D4 D4",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 50
           }
         },
         {
@@ -450,35 +607,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soruyu çal",
-          "anlatim": "Yavaşça dört say. Yayın ortasından başla. Her sayıya bir kısa yay ver. Re'de çek ve it. Sağ kolunu biraz indir. La'da çek ve it. İtişlerde ortaya dön.",
+          "anlatim": "Yavaşça dört say. Yayın ortasından başla. Her sayıya bir kısa yay ver. Re'de çek ve it. Sağ kolunu biraz indir. La'da çek ve it. İtişlerde ortaya dön. Sıra Re, Re, La, La. (D4 D4 A4 A4)",
           "bak": "La'ya geçerken sağ kol biraz iniyor mu?",
           "kontrol": "Re, Re, La, La eşit aralıklarla duyuluyor.",
           "kurtarma": "Geçişte gecikiyorsan daha yavaş say. Re'deki itiş bitince açıyı değiştir.",
           "ipucu": "Re, Re, La, La.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Count slowly to four. Start at the middle of the bow. Use one short stroke per count. Play down and up on D. Lower your right arm slightly. Play down and up on A. Return to the middle on each up-bow.",
+            "anlatim": "Count slowly to four. Start at the middle of the bow. Use one short stroke per count. Play down and up on D. Lower your right arm slightly. Play down and up on A. Return to the middle on each up-bow. Play D, D, A, A. (D4 D4 A4 A4)",
             "bak": "Does your right arm lower slightly for A?",
             "kurtarma": "If the crossing is late, count more slowly. Change angle as the up-bow on D ends.",
             "ipucu": "D, D, A, A."
+          },
+          "hedef": {
+            "notalar": "D4 D4 A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Yanıtı ekle",
-          "anlatim": "Yanıt için yayın ortasından La'da çek ve it. Sağ kolunu biraz yükseltip Re'de çek ve it. Şimdi Re'den başlayıp her vuruşta bir kısa yayla tamamını çal. Re, Re, La, La. La, La, Re, Re.",
+          "baslik": "Yanıtı çal",
+          "anlatim": "Yayın ortasından başlayıp La, La, Re, Re çal. La’da bir vuruş çek, bir vuruş it. Sağ kolunu biraz yükseltip Re’de aynı hareketi yap. (A4 A4 D4 D4)",
+          "bak": "Re’ye geçmeden önce yay ortada mı?",
+          "kontrol": "Yanıt ince telden başlayıp daha kalın seste bitiyor.",
+          "kurtarma": "Geçiş gürültülüyse yayı durdur ve yalnız Re’ye değdiğini kontrol et.",
+          "ipucu": "La’dan Re’ye dönerken kolunu hafifçe yükselt.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Start at the middle of the bow and play A, A, D, D. On A bow down for one beat and up for one beat. Raise your right arm slightly and repeat the motion on D. (A4 A4 D4 D4)",
+            "bak": "Is the bow at the middle before you cross to D?",
+            "kurtarma": "If the crossing is noisy, stop the bow and check that it touches only D.",
+            "ipucu": "Raise your arm slightly as you return from A to D."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 D4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük yankı’yı çal",
+          "anlatim": "Yay dururken Re’ye dön. Re, Re, La, La, La, La, Re, Re çal. Her vuruşta bir kısa yay kullan. Çek ve it. Ortadaki dört La boyunca aynı telde kal. Son çift için sağ kolunu biraz yükselt. (D4 D4 A4 A4 A4 A4 D4 D4)",
           "bak": "İki cümlenin birleştiği yerde yay La'da kalıyor mu?",
           "kontrol": "Ortada art arda dört La duyuluyor. Ezgi Re'de bitiyor.",
           "kurtarma": "Ortada karışırsa önce dört La'yı tek başına çalış. Çek, it, çek, it. Sonra baştan birleştir.",
           "ipucu": "La'da iki çift, sonra Re'ye dön.",
           "en": {
-            "baslik": "Add the answer",
-            "anlatim": "For the answer, start at the bow middle and play down and up on A. Raise your right arm slightly and play down and up on D. Now start on D and play the whole piece with one short stroke per beat. D, D, A, A. A, A, D, D.",
+            "baslik": "Play Little Echo",
+            "anlatim": "Return to D with the bow still. Play D, D, A, A, A, A, D, D. Use one short stroke per beat, alternating down and up. Stay on the same string for the four middle As. Raise your right arm slightly for the last pair. (D4 D4 A4 A4 A4 A4 D4 D4)",
             "bak": "Does the bow stay on A where the phrases meet?",
             "kurtarma": "If you lose your place, practise the four As alone. Down, up, down, up. Then join the phrases from the start.",
             "ipucu": "Two pairs on A, then back to D."
+          },
+          "hedef": {
+            "notalar": "D4 D4 A4 A4 A4 A4 D4 D4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 56
           }
         },
         {

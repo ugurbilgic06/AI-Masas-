@@ -44,20 +44,25 @@
           "ipucu": "Gözün ortadaki tümsekte olsun."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Strike and lift",
-            "anlatim": "Tap the boss lightly once with the wrapped end. Lift the mallet straight away. Listen until the sound fades.",
+            "anlatim": "Play D-------. For D, tap the boss lightly once with the wrapped tip and lift immediately. Strike on one, count through four and listen until the sound fades. Each dash lasts half a beat with no new strike.",
             "bak": "Does the sound continue after the mallet lifts?",
             "kurtarma": "If the sound cuts off, lift the mallet as soon as it touches the metal.",
             "ipucu": "Stop if the sound hurts your ears."
           },
           "baslik": "Vur ve kaldır",
-          "anlatim": "Sarılı uçla çıkıntıya hafifçe bir kez vur. Tokmağı hemen kaldır. Ses sönene kadar dinle.",
+          "anlatim": "D------- desenini çal. D için sarılı uçla çıkıntıya hafifçe bir kez vur ve tokmağı hemen kaldır. Birde vur, dörde kadar say ve ses sönene dek dinle. Her çizgide yarım vuruş bekle.",
           "bak": "Tokmak kalkınca ses sürüyor mu?",
           "kontrol": "Tek bir vuruş ve ardından azalan bir çınlama duyuluyor.",
           "kurtarma": "Ses kesiliyorsa tokmağı metalin üzerinde bekletmeden kaldır.",
-          "ipucu": "Ses kulağını rahatsız ederse dur."
+          "ipucu": "Ses kulağını rahatsız ederse dur.",
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
         }
       ]
     },
@@ -73,20 +78,25 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Listen to the attack",
-            "anlatim": "Strike the boss of the sléndro gong you checked and lift the mallet immediately. Listen to the start of the sound.",
+            "anlatim": "Play ----D---. Use the sléndro gong you checked. Count one and two and three and four and. For D, strike the boss on three and lift immediately. Listen to the attack. Each dash lasts half a beat with no new strike.",
             "bak": "Do you hear one attack or two in quick succession?",
             "kurtarma": "If you hear two clicks, keep the mallet from falling back. Hold the tip clear of the metal.",
             "ipucu": "Watch the tip after the stroke."
           },
           "baslik": "İlk anı dinle",
-          "anlatim": "Kontrol ettiğin sléndro gongunun çıkıntısına bir kez vurup tokmağı hemen kaldır. Sesin ilk anına kulak ver.",
+          "anlatim": "----D--- desenini çal. Kontrol ettiğin sléndro gongunda çalış. Bir ve iki ve üç ve dört ve diye say. D için üçte çıkıntıya vurup tokmağı hemen kaldır. Sesin ilk anını dinle. Her çizgide yarım vuruş bekle.",
           "bak": "Başta tek bir ses mi, art arda iki ses mi duyuyorsun?",
           "kontrol": "Ses tek bir net vuruşla başlıyor.",
           "kurtarma": "İki tık duyarsan tokmağın geri düşmesini önle. Ucu metalden ayrı tut.",
-          "ipucu": "Vuruştan sonra ucu izle."
+          "ipucu": "Vuruştan sonra ucu izle.",
+          "hedef": {
+            "desen": "----D---",
+            "bolum": 2,
+            "tempo": 60
+          }
         },
         {
           "tur": "serbest",
@@ -105,20 +115,25 @@
           "ipucu": "Söylemek için çınlamanın sonunu bekle."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
-            "baslik": "Two separate rings",
-            "anlatim": "Strike once and lift. When the sound has faded completely, repeat on the same gong. Listen to the second sound until it fades too.",
-            "bak": "Is there silence between the sounds?",
-            "kurtarma": "If the sounds blend, say “one” after the first sound fades, then strike.",
-            "ipucu": "Let your ears tell you when to strike this time."
+            "baslik": "Play on one and three",
+            "anlatim": "Play D---D---. For D, strike the boss of the same gong and lift immediately. Play on one and three. Listen for the second attack as the first sound fades. Each dash lasts half a beat with no new strike.",
+            "bak": "Do you hear the second stroke on three?",
+            "kurtarma": "If the second stroke comes early, count two aloud.",
+            "ipucu": "Keep counting even if the first sound is still ringing."
           },
-          "baslik": "İki ayrı çınlama",
-          "anlatim": "Bir kez vurup tokmağı kaldır. Ses tamamen sönünce aynı gongda vuruşu tekrarla. İkinci sesi de sonuna kadar dinle.",
-          "bak": "İki sesin arasında sessizlik var mı?",
-          "kontrol": "İkinci vuruştan önce kısa bir sessizlik duyuluyor.",
-          "kurtarma": "Sesler birleşirse ilk ses bittikten sonra “bir” de, sonra vur.",
-          "ipucu": "Bu kez ne zaman vuracağını kulağın söylesin."
+          "baslik": "Birde ve üçte çal",
+          "anlatim": "D---D--- desenini çal. D için aynı gongun çıkıntısına vurup tokmağı hemen kaldır. Birde ve üçte çal. İlk ses azalırken ikinci vuruşun başlangıcını dinle. Her çizgide yarım vuruş bekle.",
+          "bak": "İkinci vuruşu üçte duyuyor musun?",
+          "kontrol": "Birde ve üçte iki ayrı ses başlangıcı duyuluyor.",
+          "kurtarma": "İkinci vuruş erken geliyorsa ikiyi sesli say.",
+          "ipucu": "İlk ses sürse de saymaya devam et.",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
+          }
         }
       ]
     },
@@ -150,36 +165,46 @@
           "ipucu": "Dörtten sonra da tempo aynı."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Strike on four",
-            "anlatim": "Use the same sléndro gong. Wait through one, two, three. As you start saying four, strike the boss once and lift the mallet.",
+            "anlatim": "Play ------D-. Wait through one, two, three. For D, strike the boss of the same gong as you start saying four and lift immediately. Each dash lasts half a beat with no new strike.",
             "bak": "Does the attack coincide with the word “four”?",
             "kurtarma": "If you’re late, have the mallet ready over the boss on three.",
             "ipucu": "Strike as you say four."
           },
           "baslik": "Dörtle birlikte vur",
-          "anlatim": "Aynı sléndro gongunda çalış. Bir, iki, üç derken bekle. Dört demeye başlarken ortadaki çıkıntıya bir kez vur ve tokmağı kaldır.",
+          "anlatim": "------D- desenini çal. Bir, iki, üç derken bekle. D için dört demeye başlarken aynı gongun çıkıntısına vurup tokmağı hemen kaldır. Her çizgide yarım vuruş bekle.",
           "bak": "Sesin başlangıcı “dört” sözüyle çakışıyor mu?",
           "kontrol": "İlk üç sayıda vuruş yok. Gong dörtle birlikte duyuluyor.",
           "kurtarma": "Geç kalıyorsan üçte tokmağı çıkıntının üzerinde hazır tut.",
-          "ipucu": "Dört derken vur."
+          "ipucu": "Dört derken vur.",
+          "hedef": {
+            "desen": "------D-",
+            "bolum": 2,
+            "tempo": 64
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Link two groups",
-            "anlatim": "Count to four twice in a row. Strike the same gong on four in each group and lift. Keep counting even if the first sound is still ringing.",
+            "anlatim": "Play ------D-------D-. Count to four twice. For D, strike the boss of the same gong on four in each group and lift immediately. Keep counting even if the first sound is still ringing. Each dash lasts half a beat with no new strike.",
             "bak": "Does one come on time after the first strike?",
             "kurtarma": "If you hesitate when striking, count both groups aloud first, then add the mallet.",
             "ipucu": "Now the count sets the timing."
           },
           "baslik": "İki grubu bağla",
-          "anlatim": "Arka arkaya iki kez dörde say. Her grubun dördünde aynı gonga vurup tokmağı kaldır. İlk ses sürse de saymaya devam et.",
+          "anlatim": "------D-------D- desenini çal. İki kez dörde say. D için her grubun dördünde aynı gongun çıkıntısına vurup tokmağı hemen kaldır. İlk ses sürse de saymaya devam et. Her çizgide yarım vuruş bekle.",
           "bak": "İlk vuruştan sonra “bir” zamanında geliyor mu?",
           "kontrol": "İki vuruş da dörtte duyuluyor ve sayış kesilmiyor.",
           "kurtarma": "Vurunca duraksıyorsan önce iki grubu yalnız sesinle say, sonra tokmağı ekle.",
-          "ipucu": "Şimdi vuruş zamanını sayılar belirliyor."
+          "ipucu": "Şimdi vuruş zamanını sayılar belirliyor.",
+          "hedef": {
+            "desen": "------D-------D-",
+            "bolum": 2,
+            "tempo": 64
+          }
         }
       ]
     },
@@ -211,36 +236,46 @@
           "ipucu": "Gongların yerini değiştirme."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Compare the sounds",
-            "anlatim": "Strike the familiar gong first and lift the mallet. When the ring fades, do the same on its neighbour. Which sounded lower? Point to it.",
+            "anlatim": "Play D-------T-------. For D, tap the familiar gong’s boss. For T, tap the neighbouring gong’s boss. Lift immediately each time. Play the familiar gong on one. Count through four and play its neighbour on the next one. Point to the lower gong. Each dash lasts half a beat with no new strike.",
             "bak": "Can you hear the difference in pitch?",
             "kurtarma": "If one sounds louder, play both lightly and listen again.",
             "ipucu": "Listen for pitch even if the volume differs."
           },
           "baslik": "Sesleri karşılaştır",
-          "anlatim": "Önce alıştığın gonga vur ve tokmağı kaldır. Ses sönünce komşu gongda aynısını yap. Hangisi daha kalın tınladı? Onu göster.",
+          "anlatim": "D-------T------- desenini çal. D için alıştığın gongun, T için komşu gongun çıkıntısına hafifçe vur. Tokmağı hemen kaldır. Birde alıştığın gonga vur. Dörde kadar sayıp sonraki birde komşu gonga vur. Daha kalın ses veren gongu göster. Her çizgide yarım vuruş bekle.",
           "bak": "İki ses arasındaki yükseklik farkını duyuyor musun?",
           "kontrol": "Öğrenci daha kalın sesi duyduğu gongu gösteriyor.",
           "kurtarma": "Biri daha gür çıkıyorsa ikisine de hafifçe vurup tekrar dinle.",
-          "ipucu": "Kalın sesi bulurken gürlüğe aldanma."
+          "ipucu": "Kalın sesi bulurken gürlüğe aldanma.",
+          "hedef": {
+            "desen": "D-------T-------",
+            "bolum": 2,
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Reverse the order",
-            "anlatim": "Now strike the neighbour first and the familiar gong once the sound fades. Lift after each stroke. Point to the higher gong.",
+            "anlatim": "Play T-------D-------. For D, tap the familiar gong’s boss. For T, tap the neighbouring gong’s boss. Lift immediately each time. This time play the neighbour on the first beat of the first group and the familiar gong on the first beat of the next group. Point to the higher gong. Each dash lasts half a beat with no new strike.",
             "bak": "Can you identify the higher sound when the order changes?",
             "kurtarma": "If unsure, listen again and say “high” or “low” after each sound.",
             "ipucu": "Remember where the higher gong is."
           },
           "baslik": "Sırayı tersine çevir",
-          "anlatim": "Şimdi önce komşu gonga, sesi sönünce alıştığın gonga vur. Her vuruştan sonra tokmağı kaldır. İnce sesin geldiği gongu göster.",
+          "anlatim": "T-------D------- desenini çal. D için alıştığın gongun, T için komşu gongun çıkıntısına hafifçe vur. Tokmağı hemen kaldır. İki kez dörde say. İlk gruba komşu gonga, ikinci gruba alıştığın gonga vurarak başla. İnce ses veren gongu göster. Her çizgide yarım vuruş bekle.",
           "bak": "Sıra değişince de ince sesi tanıyor musun?",
           "kontrol": "Öğrenci önceki adımda kalın diye seçtiği gongun eşini gösteriyor.",
           "kurtarma": "Karışırsan iki sesi yeniden dinle ve her birinin ardından “ince” ya da “kalın” de.",
-          "ipucu": "İnce gongun yerini aklında tut."
+          "ipucu": "İnce gongun yerini aklında tut.",
+          "hedef": {
+            "desen": "T-------D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
         }
       ]
     },
@@ -259,49 +294,59 @@
           "tur": "serbest",
           "en": {
             "baslik": "Prepare both targets",
-            "anlatim": "Use your two sléndro gongs. Hold the mallet over the lower gong’s boss as you count to four. Point to the higher gong for the next four counts. Don’t strike yet.",
+            "anlatim": "From now on, D stands for the lower gong and T for the higher gong. Use your two sléndro gongs. Hold the mallet over the lower gong’s boss as you count to four. Point to the higher gong for the next four counts. Don’t strike yet.",
             "bak": "Is the tip over the higher gong in the second group?",
             "kurtarma": "If you lose your place, point to the low and high gongs in order before counting.",
             "ipucu": "Low first, then high."
           },
           "baslik": "İki hedefi hazırla",
-          "anlatim": "Seçtiğin iki sléndro gonguyla çalış. Dörde sayarken tokmağı kalın gongun çıkıntısı üzerinde tut. Sonraki dört sayıda ince gongu göster. Henüz vurma.",
+          "anlatim": "Bu dersten itibaren D kalın gongu, T ince gongu gösterir. Seçtiğin iki sléndro gonguyla çalış. Dörde sayarken tokmağı kalın gongun çıkıntısı üzerinde tut. Sonraki dört sayıda ince gongu göster. Henüz vurma.",
           "bak": "İkinci grupta uç ince gongun üzerinde mi?",
           "kontrol": "Tokmak metale değmeden kalın gongdan inceye geçiyor.",
           "kurtarma": "Hedefi şaşırırsan saymadan önce kalın ve ince gongları sırayla göster.",
           "ipucu": "Önce kalın, sonra ince."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Ask and answer",
-            "anlatim": "Count to four twice. Strike the lower gong on four in the first group and the higher gong on four in the second. Lift immediately each time.",
+            "anlatim": "Play ------D-------T-. For D, strike the lower gong’s boss. For T, strike the higher gong’s boss. Lift immediately after each stroke. Count to four twice. Play low on the first four and answer high on the second four. Each dash lasts half a beat with no new strike.",
             "bak": "Does the pitch rise on the second stroke?",
             "kurtarma": "If the switch makes you late, look at the higher gong’s boss just after the first stroke.",
             "ipucu": "Look ahead of the mallet."
           },
           "baslik": "Sor ve cevapla",
-          "anlatim": "İki kez dörde say. İlk grubun dördünde kalın gonga, ikinci grubun dördünde ince gonga vur. Her seferinde tokmağı hemen kaldır.",
+          "anlatim": "------D-------T- desenini çal. D için kalın gongun, T için ince gongun çıkıntısına vur. Her vuruşta tokmağı hemen kaldır. İki kez dörde say. İlk dörtte kalın çal, ikinci dörtte ince sesle cevap ver. Her çizgide yarım vuruş bekle.",
           "bak": "İkinci vuruşta ses yükseliyor mu?",
           "kontrol": "İlk dörtte kalın, sonraki dörtte ince ses duyuluyor.",
           "kurtarma": "Gong değiştirirken gecikiyorsan ilk vuruştan hemen sonra gözünü ince gongun çıkıntısına çevir.",
-          "ipucu": "Bakışın tokmaktan önce gitsin."
+          "ipucu": "Bakışın tokmaktan önce gitsin.",
+          "hedef": {
+            "desen": "------D-------T-",
+            "bolum": 2,
+            "tempo": 64
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Return from high to low",
-            "anlatim": "Count to four three times. Play only on the fours, going low, high, low. Listen to the final ring.",
+            "anlatim": "Play ------D-------T-------D-. For D, strike the lower gong’s boss. For T, strike the higher gong’s boss. Lift immediately after each stroke. Count to four three times. Play low, high, low only on the fours. Listen to the final ring. Each dash lasts half a beat with no new strike.",
             "bak": "Is the last sound as low as the first?",
             "kurtarma": "If the return is tricky, say low, high, low and point to the gongs without striking.",
             "ipucu": "Finish on the gong you started on."
           },
           "baslik": "İnceden kalına dön",
-          "anlatim": "Üç kez dörde say. Sadece dörtlerde sırayla kalın, ince, kalın çal. Son vuruşun çınlamasını dinle.",
+          "anlatim": "------D-------T-------D- desenini çal. D için kalın gongun, T için ince gongun çıkıntısına vur. Her vuruşta tokmağı hemen kaldır. Üç kez dörde say. Yalnız dörtlerde kalın, ince, kalın çal. Son çınlamayı dinle. Her çizgide yarım vuruş bekle.",
           "bak": "Son ses başlangıçtaki kadar kalın mı?",
           "kontrol": "İki kalın sesin arasında bir ince ses duyuluyor.",
           "kurtarma": "Dönüşte karışırsan vurmadan kalın, ince, kalın diye söyleyip gongları göster.",
-          "ipucu": "Başladığın gongda bitir."
+          "ipucu": "Başladığın gongda bitir.",
+          "hedef": {
+            "desen": "------D-------T-------D-",
+            "bolum": 2,
+            "tempo": 64
+          }
         }
       ]
     },
@@ -333,36 +378,46 @@
           "ipucu": "Kalın ve ince sözlerini birer sayıya sığdır."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Let the gongs answer",
-            "anlatim": "Use the same two gongs. Say one, two, three in each section. On beat four, strike and lift without speaking. Play low, high, high, low in order.",
+            "anlatim": "Play ------D-------T-------T-------D-. For D, strike the lower gong’s boss. For T, strike the higher gong’s boss. Lift immediately after each stroke. Say one, two, three in each section. Play on four without speaking. The order is low, high, high, low. Each dash lasts half a beat with no new strike.",
             "bak": "Can you hear one, two, three between the two high strokes?",
             "kurtarma": "If the high strokes come too close together, lift after the first and say all three counts aloud.",
             "ipucu": "Keep counting even when repeating a gong."
           },
           "baslik": "Sözleri gonglara ver",
-          "anlatim": "Aynı iki gongu kullan. Her bölümde bir, iki, üç de. Dördüncü sayıda konuşmadan vur ve kaldır. Sırayla kalın, ince, ince, kalın çal.",
+          "anlatim": "------D-------T-------T-------D- desenini çal. D için kalın gongun, T için ince gongun çıkıntısına vur. Her vuruşta tokmağı hemen kaldır. Her bölümde bir, iki, üç de. Dörtte konuşmadan çal. Sıra kalın, ince, ince, kalın. Her çizgide yarım vuruş bekle.",
           "bak": "İki ince vuruş arasında bir, iki, üç duyuluyor mu?",
           "kontrol": "Ortadaki iki ince vuruş diğer vuruşlarla eşit aralıkta duyuluyor.",
           "kurtarma": "İnce vuruşlar peş peşe geliyorsa ilkinden sonra tokmağı kaldırıp üç sayıyı sesli söyle.",
-          "ipucu": "Aynı gonga dönsen de saymayı sürdür."
+          "ipucu": "Aynı gonga dönsen de saymayı sürdür.",
+          "hedef": {
+            "desen": "------D-------T-------T-------D-",
+            "bolum": 2,
+            "tempo": 68
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Join two cycles",
-            "anlatim": "Play the four groups twice without a break. Strike only on four in each group. Each cycle goes low, high, high, low. Finish by listening to the last low sound of the second cycle.",
+            "anlatim": "Play ------D-------T-------T-------D-------D-------T-------T-------D-. For D, strike the lower gong’s boss. For T, strike the higher gong’s boss. Lift immediately after each stroke. Play two cycles without a break. In each cycle play low, high, high, low on the fours only. Finish by listening to the last low sound. Each dash lasts half a beat with no new strike.",
             "bak": "Does the spacing stay steady between the two low sounds across the cycle boundary?",
             "kurtarma": "If you switch to high at the restart, practise just the join. One two three low, one two three low. Then play both cycles again.",
             "ipucu": "The cycle ends and starts again on the same gong."
           },
           "baslik": "İki turu birleştir",
-          "anlatim": "Dört grubu ara vermeden iki kez çal. Her grupta yalnız dörtte vur. Her turda sıra kalın, ince, ince, kalın. İkinci turun son kalın sesini dinleyerek bitir.",
+          "anlatim": "------D-------T-------T-------D-------D-------T-------T-------D- desenini çal. D için kalın gongun, T için ince gongun çıkıntısına vur. Her vuruşta tokmağı hemen kaldır. Ara vermeden iki tur çal. Her turda yalnız dörtlerde kalın, ince, ince, kalın çal. Son kalın sesi dinleyerek bitir. Her çizgide yarım vuruş bekle.",
           "bak": "Tur değişirken iki kalın ses arasındaki süre aynı kalıyor mu?",
           "kontrol": "Bir turun sonuyla diğerinin başında iki kalın vuruş duyuluyor. Aralarında üç sayı var.",
           "kurtarma": "Tur başında inceye geçiyorsan yalnız geçişi çalış. Bir iki üç kalın, bir iki üç kalın. Sonra iki turu yeniden çal.",
-          "ipucu": "Tur biterken ve yeniden başlarken aynı gongdasın."
+          "ipucu": "Tur biterken ve yeniden başlarken aynı gongdasın.",
+          "hedef": {
+            "desen": "------D-------T-------T-------D-------D-------T-------T-------D-",
+            "bolum": 2,
+            "tempo": 68
+          }
         }
       ]
     }

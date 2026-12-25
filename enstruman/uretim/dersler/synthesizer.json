@@ -190,58 +190,94 @@
       "enstruman": "synthesizer",
       "seviye": "Çırak",
       "sira": 3,
-      "baslik": "Sesi aç ve koyulaştır",
-      "en": "Brighten and darken the tone",
-      "alt": "Filtrenin etkisini aynı notada duy",
-      "alt_en": "Hear the filter on one note",
+      "baslik": "Filtreyle tınıyı değiştir",
+      "en": "Shape the tone with the filter",
+      "alt": "Do, Re, Mi çıkışını önce koyu, sonra parlak çal",
+      "alt_en": "Play C, D, E with a dark tone, then a bright one",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Parlak sesi tanı",
-          "anlatim": "Sesi düşük tut. FILTER bölümünde RESONANCE en altta kalsın. CUTOFF en üstteyken sağ başparmağınla orta Do’yu uzun çal.",
+          "anlatim": "Sesi düşük tut. FILTER bölümünde RESONANCE en altta kalsın. CUTOFF en üstteyken sağ başparmağınla orta Do’yu dört vuruş tut.",
           "bak": "RESONANCE aşağıda mı?",
           "kontrol": "Do’nun parlak, vızıltılı bir tınısı var.",
           "kurtarma": "Ses dalgalanıyorsa LFO ayarını OFF yap ve OSC bölümünde MOD sürgüsünü indir.",
           "ipucu": "Parlak sesi aklında tut.",
           "en": {
             "baslik": "Hear the bright tone",
-            "anlatim": "Keep the volume low. Leave RESONANCE at minimum in FILTER. With CUTOFF at the top, hold middle C with your right thumb.",
+            "anlatim": "Keep the volume low. Leave RESONANCE at minimum in FILTER. With CUTOFF at the top, hold middle C with your right thumb for four beats.",
             "bak": "Is RESONANCE down?",
             "kurtarma": "If the sound wavers, set LFO to OFF and lower MOD in OSC.",
             "ipucu": "Remember the bright tone."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60,
+            "sureler": "4"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Filtreyi dinle",
-          "anlatim": "Orta Do’yu sağ başparmağınla tut. Sol elinle CUTOFF sürgüsünü yavaşça ortaya indir. Sesin nasıl koyulaştığını dinle.",
+          "anlatim": "Orta Do’yu sağ başparmağınla dört vuruş tut. Sol elinle CUTOFF sürgüsünü yavaşça ortaya indir. Sesin nasıl koyulaştığını dinle.",
           "bak": "Sağ başparmak aynı tuşta mı?",
           "kontrol": "Tuş değişmeden vızıltı azalıyor.",
           "kurtarma": "Ses kaybolursa CUTOFF sürgüsünü biraz yukarı çek.",
           "ipucu": "Sol el filtrede, sağ el Do’da.",
           "en": {
             "baslik": "Listen to the filter",
-            "anlatim": "Hold middle C with your right thumb. With your left hand, slowly lower CUTOFF to the midpoint. Listen as the tone darkens.",
+            "anlatim": "Hold middle C with your right thumb for four beats. With your left hand, slowly lower CUTOFF to the midpoint. Listen as the tone darkens.",
             "bak": "Does the right thumb stay on the same key?",
             "kurtarma": "If the sound disappears, move CUTOFF up a little.",
             "ipucu": "Left hand on the filter, right hand on C."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60,
+            "sureler": "4"
           }
         },
         {
-          "tur": "serbest",
+          "baslik": "Koyu tınıyla yüksel",
+          "anlatim": "CUTOFF ortadayken Do, Re, Mi çal. Do ve Re birer vuruş sürsün. Mi’yi iki vuruş tut.",
+          "bak": "Üçüncü vuruşta orta parmağın Mi’ye basıyor mu?",
+          "kurtarma": "Mi erken bitiyorsa tuşu bırakmadan önce üç ve dört diye say.",
+          "ipucu": "Bir, iki, üçte Mi, dörtte tut.",
+          "kontrol": "Mi sürerken Do ve Re tuşları yukarıda.",
+          "en": {
+            "baslik": "Climb with a dark tone",
+            "anlatim": "With CUTOFF halfway up, play C, D, E. Give C and D one beat each. Hold E for two beats.",
+            "bak": "Does your middle finger play E on beat three?",
+            "kurtarma": "If E ends early, count three and four before releasing the key.",
+            "ipucu": "One, two, E on three, hold on four."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
           "baslik": "İki rengi karşılaştır",
-          "anlatim": "CUTOFF ortadayken Do, Re, Mi çal. Tuşları bırak. CUTOFF sürgüsünü en üste çıkarıp aynı üç notayı tekrar çal.",
+          "anlatim": "Tuşları bırakıp CUTOFF sürgüsünü en üste çıkar. Do, Re, Mi çal. Do ve Re’ye birer vuruş, Mi’ye iki vuruş ver. Önceki tınıyla karşılaştır.",
           "bak": "İki denemede de aynı tuşlar mı kullanılıyor?",
           "kontrol": "İkinci çalışta aynı ezgi daha parlak duyuluyor.",
           "kurtarma": "Farkı seçemiyorsan iki ayarı yalnız orta Do ile karşılaştır.",
           "ipucu": "Yalnız CUTOFF değişsin.",
           "en": {
             "baslik": "Compare two tones",
-            "anlatim": "Play C, D, E with CUTOFF halfway up. Release the keys. Raise CUTOFF fully and play the same three notes again.",
+            "anlatim": "Release the keys and raise CUTOFF fully. Play C, D, E. Give C and D one beat each and E two beats. Compare the tone with the previous step.",
             "bak": "Are the same keys used both times?",
             "kurtarma": "If the difference is hard to hear, compare both settings on middle C alone.",
             "ipucu": "Change only CUTOFF."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "tempo": 60,
+            "sureler": "1 1 2"
           }
         }
       ]
@@ -258,7 +294,7 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Hemen başlayan Do",
           "anlatim": "EG bölümünde A sürgüsünü en alta indir. S en üstte kalsın. Sağ başparmağınla orta Do’ya basıp iki vuruş tut.",
           "bak": "A sürgüsü aşağıda mı?",
@@ -271,10 +307,15 @@
             "bak": "Is A down?",
             "kurtarma": "If the start sounds muted, raise CUTOFF fully.",
             "ipucu": "A controls attack time."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60,
+            "sureler": "2"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yavaşça yükselen ses",
           "anlatim": "Tuşu bırak. A sürgüsünü ortaya getir. Orta Do’ya yeniden bas ve dörde kadar say. Sesin giderek güçlenmesini dinle.",
           "bak": "Tuş ses yükselirken basılı mı?",
@@ -287,22 +328,32 @@
             "bak": "Is the key held as the sound builds?",
             "kurtarma": "If the sound comes in too late, lower A a little.",
             "ipucu": "Give the sound time to build."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60,
+            "sureler": "4"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki farklı Mi",
-          "anlatim": "Sağ orta parmağınla Mi’yi dört vuruş tut ve bırak. A sürgüsünü en alta indir. Aynı Mi’yi dört vuruş daha çal.",
+          "anlatim": "Sağ orta parmağınla Mi’yi dört vuruş tut ve bırak. İki vuruş susarken sol elinle A sürgüsünü en alta indir. Aynı Mi’yi dört vuruş daha çal.",
           "bak": "İki Mi arasında tuş bırakılıyor mu?",
           "kontrol": "İkinci Mi daha çabuk güçleniyor.",
           "kurtarma": "Fark yoksa EG bölümünün sol sürgüsünü en alttaki AEG konumuna getir.",
           "ipucu": "A en alttayken ses hemen başlar.",
           "en": {
             "baslik": "Two ways to start E",
-            "anlatim": "Hold E with your right middle finger for four beats and release. Lower A fully. Play the same E for another four beats.",
+            "anlatim": "Hold E with your right middle finger for four beats and release. During a two-beat rest, lower A fully with your left hand. Play the same E for another four beats.",
             "bak": "Is the key released between the two E notes?",
             "kurtarma": "If both sound alike, move the left EG slider fully down to AEG.",
             "ipucu": "With A fully down, the sound starts immediately."
+          },
+          "hedef": {
+            "notalar": "E4 - E4",
+            "tempo": 60,
+            "sureler": "4 2 4"
           }
         }
       ]
@@ -319,19 +370,24 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kısa bitiş",
-          "anlatim": "EG bölümünde A ve R en altta, S en üstte olsun. Sağ işaret parmağınla orta Do’nun hemen sağındaki Re’ye bas. Bir vuruş sonra bırak ve dinle.",
+          "anlatim": "EG bölümünde A ve R en altta, S en üstte olsun. Sağ işaret parmağını orta Do’nun hemen sağındaki Re’ye koy. Birer vuruşla Re, sus, Re, sus çal. Her susta tuşu bırak.",
           "bak": "İşaret parmağı Re’den kalkıyor mu?",
           "kontrol": "Parmak kalkınca ses hemen kesiliyor.",
           "kurtarma": "Tekrarlar duyarsan EFFECT bölümünde OFF seç.",
           "ipucu": "R, bırakınca sesin sönme süresini ayarlar.",
           "en": {
             "baslik": "A short ending",
-            "anlatim": "In EG, set A and R to minimum and S to maximum. Press D just right of middle C with your right index finger. Let go after one beat and listen.",
+            "anlatim": "In EG, set A and R to minimum and S to maximum. Place your right index finger on D just right of middle C. Play D, rest, D, rest, one beat each. Release the key on each rest.",
             "bak": "Does the index finger lift off D?",
             "kurtarma": "If you hear repeats, set EFFECT to OFF.",
             "ipucu": "R sets how long the sound fades after release."
+          },
+          "hedef": {
+            "notalar": "D4 - D4 -",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
           }
         },
         {
@@ -351,7 +407,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Seslere yer aç",
           "anlatim": "Birer vuruşla Do, Mi, Re, Do çal. Sesler birbirine karışıyorsa R sürgüsünü biraz indirip tekrarla. Sonunda R’yi en alta getir.",
           "bak": "Do’dan Mi’ye geçerken Re tuşu yukarıda mı?",
@@ -364,6 +420,32 @@
             "bak": "Does D stay up as you move from C to E?",
             "kurtarma": "Try just C and E first.",
             "ipucu": "Short release, clear notes."
+          },
+          "hedef": {
+            "notalar": "C4 E4 D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "baslik": "Sustan sonra dön",
+          "anlatim": "R en alttayken Do, Mi, sus, Re, Do çal. İlk üç notaya ve susa birer vuruş ver. Son Do’yu iki vuruş tut.",
+          "bak": "Üçüncü vuruşta bütün tuşlar yukarıda mı?",
+          "kurtarma": "Re erken geliyorsa üçüncü vuruşta sesli olarak “sus” de.",
+          "ipucu": "Üçte sus, dörtte Re.",
+          "kontrol": "Mi kesiliyor, bir vuruş sessizlikten sonra Re başlıyor.",
+          "en": {
+            "baslik": "Come back after a rest",
+            "anlatim": "With R fully down, play C, E, rest, D, C. Give the first three notes and the rest one beat each. Hold the final C for two beats.",
+            "bak": "Are all keys up on beat three?",
+            "kurtarma": "If D comes early, say “rest” aloud on beat three.",
+            "ipucu": "Rest on three, D on four."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 E4 - D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2"
           }
         }
       ]
@@ -443,19 +525,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yankıyı sen yap",
-          "anlatim": "RESONANCE en altta kalsın. Ezgiyi CUTOFF en üstteyken çal. Tuşları bırakıp CUTOFF sürgüsünü ortaya indir. Do, Mi, uzun Re, Mi, Re, uzun Do dizisini aynı hızda tekrarla.",
+          "anlatim": "RESONANCE en altta kalsın. Tuşları bırakıp CUTOFF sürgüsünü ortaya indir. Önceki ezgiyi aynı hızda çal. Do, Mi, uzun Re, Mi, Re, uzun Do. Uzun notalar iki, diğerleri bir vuruş sürsün.",
           "bak": "Filtre iki çalış arasında mı değişiyor?",
           "kontrol": "Aynı ezgi önce parlak, sonra daha koyu duyuluyor.",
           "kurtarma": "İkinci çalışta ses çok zayıfsa CUTOFF sürgüsünü biraz yükselt.",
           "ipucu": "Aynı ezgi, iki tını.",
           "en": {
             "baslik": "Make your own echo",
-            "anlatim": "Keep RESONANCE at minimum. Play the tune with CUTOFF fully up. Release the keys and lower CUTOFF halfway. Repeat C, E, long D, E, D, long C at the same pace.",
+            "anlatim": "Keep RESONANCE at minimum. Release the keys and lower CUTOFF halfway. Play the previous tune at the same pace. C, E, long D, E, D, long C. Hold long notes for two beats and the others for one.",
             "bak": "Does the filter change between performances?",
             "kurtarma": "If the second pass sounds too faint, raise CUTOFF a little.",
             "ipucu": "One tune, two tones."
+          },
+          "hedef": {
+            "notalar": "C4 E4 D4 E4 D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1 2"
           }
         }
       ]

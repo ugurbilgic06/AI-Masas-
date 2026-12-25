@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Sesin sonunu yakala",
-          "anlatim": "Büyük dile bir kez vur. Ses tamamen kaybolunca aynı dile yeniden vur. Bu kez sesin nasıl azaldığını dinle.",
+          "tur": "vurmali",
+          "baslik": "İki vuruş arasında dinle",
+          "anlatim": "D---D--- desenini çal. D büyük dilin ortasına hafif bir tokmak vuruşu, her - ise vurmadan geçen bir sayıdır. Eşit hızda iki kez dörde kadar say. Her turun ilk sayısında vur ve tokmağı sektir. Son vuruştan sonra ses tamamen sönene kadar dinle.",
           "bak": "Tokmak çelikten uzak mı?",
           "kontrol": "Vuruştan sonra ses bir süre devam ediyor.",
           "kurtarma": "Masa da vızıldıyorsa davulun altına bir bez ser.",
           "ipucu": "Vur ve dinle.",
           "en": {
-            "baslik": "Catch the end of the sound",
-            "anlatim": "Tap the large tongue once. When the sound has faded completely, tap it again. Listen to how the tone fades this time.",
+            "baslik": "Listen between two taps",
+            "anlatim": "Play D---D---. D is a gentle mallet tap in the center of the large tongue. Each - is one count without a tap. Count evenly to four twice. Tap on the first count of each round and let the mallet bounce. After the last tap, listen until the tone fades completely.",
             "ipucu": "Tap and listen.",
             "bak": "Is the mallet clear of the steel?",
             "kurtarma": "If the table buzzes along, put a cloth under the drum."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -105,35 +110,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İnceden kalına",
-          "anlatim": "Seçtiğin iki dilden ince ses verene vur. Biraz bekle, sonra kalın ses verene vur. Bu iki dilin yerini aklında tut.",
+          "anlatim": "Tek tokmakla T-D- çal. T ince ses veren dile, D kalın ses veren dile vuruştur. Her - işaretinde bir sayı bekle. İnce sesi dinlerken gözünü kalın dile çevir.",
           "bak": "İnce sesi veren dilden mi başlıyor?",
           "kontrol": "İkinci ses ilkinden daha kalın duyuluyor.",
           "kurtarma": "Sıra karışırsa önce tokmakla iki dili çalmadan göster.",
           "ipucu": "İnce, sonra kalın.",
           "en": {
             "baslik": "High to low",
-            "anlatim": "Tap the higher of your two tongues. Wait a moment, then tap the lower one. Remember where these two tongues are.",
+            "anlatim": "Play T-D- with one mallet. T means tap the high tongue and D means tap the low tongue. Wait one count at each -. Look toward the low tongue as you listen to the high tone.",
             "ipucu": "High, then low.",
             "bak": "Does the player start on the higher tongue?",
             "kurtarma": "If you mix up the order, point to both tongues with the mallet before playing."
+          },
+          "hedef": {
+            "desen": "T-D-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Geri dön",
-          "anlatim": "Şimdi kalın, ince, kalın çal. Her sese aynı zamanı ayır. Son kalın sesi sönene kadar dinle.",
+          "anlatim": "Tek tokmakla D-T-D--- çal. D kalın dile, T ince dile vuruştur. Her - işaretinde bir sayı boyunca vurma. Kalın, ince, kalın çal ve son sesi sönene kadar dinle.",
           "bak": "Tokmak başladığı dile dönüyor mu?",
           "kontrol": "Ortadaki ses iki yanındaki seslerden daha ince.",
           "kurtarma": "Dönüşte şaşırırsan kalın dilin kesik çizgisini gözünle takip et.",
           "ipucu": "Aynı dilde başla ve bitir.",
           "en": {
             "baslik": "Come back",
-            "anlatim": "Now play low, high, low. Give each tone the same amount of time. Let the final low tone fade away.",
+            "anlatim": "Play D-T-D--- with one mallet. D means tap the low tongue and T means tap the high tongue. Leave one count without a tap for each -. Play low, high, low and let the final tone fade.",
             "ipucu": "Start and finish on the same tongue.",
             "bak": "Does the mallet return to the starting tongue?",
             "kurtarma": "If you miss the return, trace the outline of the low tongue with your eyes."
+          },
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -166,40 +181,42 @@
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Sırayla vur",
-          "anlatim": "Dört eşit tık dinle. Sonraki dört tıkta sağ, sol, sağ, sol çal. Her el kendi diline vursun.",
+          "anlatim": "D sağ tokmakla sağdaki dile, T sol tokmakla soldaki dile vuruştur. Dört eşit sayıda DTDT çal. Sağ, sol, sağ, sol. Her vuruştan sonra tokmağı sektir.",
           "bak": "Eller sırayla mı iniyor?",
-          "kontrol": "Tıklarla birlikte düzenli vuruşlar duyuluyor.",
+          "kontrol": "Sağ ve sol vuruşlar eşit aralıklarla duyuluyor.",
           "kurtarma": "Hızlanırsan tokmakları kaldırıp bir tur yalnızca say.",
-          "ipucu": "Bir tık, bir vuruş.",
+          "ipucu": "Her sayıda bir vuruş.",
           "hedef": {
-            "vurus": "X X X X",
-            "tempo": 60
+            "desen": "DTDT",
+            "bolum": 2,
+            "tempo": 50
           },
           "en": {
             "baslik": "Take turns",
-            "anlatim": "Listen to four steady clicks. On the next four, play right, left, right, left. Each hand taps its own tongue.",
-            "ipucu": "One tap per click.",
+            "anlatim": "For D, tap the right tongue with the right mallet. For T, tap the left tongue with the left mallet. Play DTDT over four even counts. Right, left, right, left. Let each mallet bounce after the tap.",
+            "ipucu": "One tap per count.",
             "bak": "Do the hands come down in turn?",
             "kurtarma": "If you speed up, lift the mallets and just count for one round."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Dördü boş bırak",
-          "anlatim": "Birde sağ, ikide sol, üçte sağ elle vur. Dörtte iki tokmak da havada kalsın. Aynı sırayı tekrarla.",
+          "anlatim": "D sağ tokmakla sağdaki dile, T sol tokmakla soldaki dile vuruştur. DTD-DTD- çal. Her turda sağ, sol, sağ diye vur. Dördüncü sayıda (-) iki tokmağı da havada tut.",
           "bak": "Dörtte tokmaklar havada mı?",
-          "kontrol": "Dördüncü tıkta yeni bir vuruş duyulmuyor.",
+          "kontrol": "Her turun dördüncü sayısında yeni bir vuruş duyulmuyor.",
           "kurtarma": "Boşluğu kaçırırsan önce yüksek sesle sağ, sol, sağ, bekle de.",
           "ipucu": "Ses uzasa da yeniden vurma.",
           "hedef": {
-            "vurus": "X X X -",
-            "tempo": 60
+            "desen": "DTD-DTD-",
+            "bolum": 2,
+            "tempo": 50
           },
           "en": {
             "baslik": "Leave beat four open",
-            "anlatim": "Tap with your right on one, left on two and right on three. Keep both mallets up on four. Repeat the sequence.",
+            "anlatim": "For D, tap the right tongue with the right mallet. For T, tap the left tongue with the left mallet. Play DTD-DTD-. Tap right, left, right in each round. Keep both mallets up on the fourth count (-).",
             "ipucu": "Let it ring through the gap.",
             "bak": "Are both mallets up on four?",
             "kurtarma": "If you miss the gap, first say right, left, right, wait aloud."
@@ -219,19 +236,24 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Parmakla dene",
-          "anlatim": "Tokmakları bırak. Sağ işaret parmağının etli ucuyla büyük bir dilin ortasına hafifçe vur. Parmağın hemen geri sıçrasın.",
+          "anlatim": "Tokmakları bırak. D-D- çal. D büyük dilin ortasına sağ işaret parmağının etli ucuyla hafifçe vurmak, - ise bir sayı dinlemektir. Parmağın her vuruştan hemen sonra geri sıçrasın.",
           "bak": "Tek parmak mı değiyor?",
           "kontrol": "Parmak kalkınca ses çınlamaya devam ediyor.",
           "kurtarma": "Ses boğuksa dokunuşu kısalt. Elin yorulursa ara ver.",
           "ipucu": "Kısacık dokun.",
           "en": {
             "baslik": "Try a fingertip",
-            "anlatim": "Put the mallets down. Lightly tap the center of a large tongue with the pad of your right index finger. Let it bounce straight off.",
+            "anlatim": "Put the mallets down. Play D-D-. For D, lightly tap the center of a large tongue with the pad of your right index finger. For -, listen for one count. Let your finger bounce back immediately after each tap.",
             "ipucu": "Make contact briefly.",
             "bak": "Does just one finger touch the tongue?",
             "kurtarma": "If the tone sounds dull, shorten the contact. Rest if your hand gets tired."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
@@ -251,19 +273,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Uzun ve kısa",
-          "anlatim": "Dörde kadar eşit say. Birde sağ tokmakla vur, ikide dinle. Üçte aynı dile tekrar vur, dörtte sol parmağınla sesi kes.",
-          "bak": "Sol parmak dörde kadar bekliyor mu?",
+          "anlatim": "D---D--- çal. D aynı büyük dile sağ tokmakla vuruştur. Her - işaretinde bir sayı boyunca yeni vuruş yapma. İki kez dörde kadar say. İlk turda sesin çınlamasına izin ver. İkinci turda tokmak kalktıktan sonra iki derken sol işaret parmağını dile değdirip sesi kes.",
+          "bak": "Sol parmak yalnızca ikinci turda, ikide mi değiyor?",
           "kontrol": "İkinci vuruşun sesi daha kısa sürüyor.",
           "kurtarma": "İki ses de kısa kalırsa ilk vuruşta sol elini davuldan uzak tut.",
-          "ipucu": "Vur, dinle, vur, kes.",
+          "ipucu": "İlk sesi uzat, ikinciyi kes.",
           "en": {
             "baslik": "Long and short",
-            "anlatim": "Count evenly to four. Tap with the right mallet on one and listen on two. Tap the same tongue again on three and stop it with your left finger on four.",
-            "ipucu": "Tap, listen, tap, stop.",
-            "bak": "Does the left finger wait until four?",
+            "anlatim": "Play D---D---. D means tap the same large tongue with the right mallet. Each - lasts one count without a new tap. Count to four twice. Let the first tone ring. In the second round, once the mallet lifts, touch the tongue with your left index finger on two to stop the tone.",
+            "ipucu": "Let the first tone ring and stop the second.",
+            "bak": "Does your left finger touch only on two in the second round?",
             "kurtarma": "If both tones are short, keep your left hand clear of the drum on the first tap."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -296,35 +323,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Yukarı çık",
-          "anlatim": "Bir, iki, üç, dört diye say. Birde kalın, ikide orta, üçte ince sesi çal. Dörtte ince ses çınlasın.",
+          "anlatim": "Tek tokmak kullan. D harfinde kalın, K harfinde orta, T harfinde ince ses veren dile vur. Dört eşit sayıda DKT- çal. Kalın, orta, ince seslerden sonra dörtte (-) vurma. İnce ses çınlasın.",
           "bak": "Tokmak üç ayrı dile gidiyor mu?",
           "kontrol": "Sesler adım adım inceliyor.",
           "kurtarma": "Ses aşağı iniyorsa dilleri ikişer ikişer karşılaştırıp sırala.",
           "ipucu": "Kalın, orta, ince, bekle.",
           "en": {
             "baslik": "Climb up",
-            "anlatim": "Count one, two, three, four. Play low on one, middle on two and high on three. Let the high tone ring on four.",
+            "anlatim": "Use one mallet. Tap the tongue that gives the low tone for D, the middle tone for K and the high tone for T. Play DKT- over four even counts. After low, middle, high, skip the tap on four (-). Let the high tone ring.",
             "ipucu": "Low, middle, high, wait.",
             "bak": "Does the mallet move to three separate tongues?",
             "kurtarma": "If the pitch drops, compare the tongues in pairs and put them in order."
+          },
+          "hedef": {
+            "desen": "DKT-",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tepeden in",
-          "anlatim": "Aynı hızda iki tur say. İlk turda kalın, orta, ince çal ve bekle. İkinci turda ince, orta, kalın çal ve bekle.",
+          "anlatim": "Tek tokmak kullan. D harfinde kalın, K harfinde orta, T harfinde ince ses veren dile vur. DKT-TKD- çal. Kalın, orta, ince çal ve bir sayı bekle (-). Aynı hızda ince, orta, kalın çal ve bir sayı bekle (-).",
           "bak": "İkinci tur ince dilde mi başlıyor?",
           "kontrol": "Beklemenin iki yanında aynı ince ses duyuluyor.",
           "kurtarma": "Dönüşü kaçırırsan yalnızca ince, bekle, ince kısmını çalış.",
           "ipucu": "Tepedeki sesi yeniden çal.",
           "en": {
             "baslik": "Come down the hill",
-            "anlatim": "Count two rounds at the same pace. Play low, middle, high and wait in the first round. Play high, middle, low and wait in the second.",
+            "anlatim": "Use one mallet. Tap the tongue that gives the low tone for D, the middle tone for K and the high tone for T. Play DKT-TKD-. Play low, middle, high and wait one count (-). At the same pace play high, middle, low and wait one count (-).",
             "ipucu": "Play the top tone again.",
             "bak": "Does the second round start on the high tongue?",
             "kurtarma": "If you miss the turn, practice just high, wait, high."
+          },
+          "hedef": {
+            "desen": "DKT-TKD-",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -341,52 +378,63 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Önceki dersteki üç dili ve tek tokmağı kullan. Dört eşit sayıda kalın, orta, orta, ince çal. İnce sesi dinle.",
+          "anlatim": "Tek tokmak kullan. D harfinde kalın, K harfinde orta, T harfinde ince ses veren dile vur. Önceki dersteki dillerle dört eşit sayıda DKKT çal. Kalın, orta, orta, ince. Son sesi dinle.",
           "bak": "Tokmak ortadaki sesi veren dile iki kez vuruyor mu?",
           "kontrol": "Ortadaki tekrarın ardından ses inceliyor.",
           "kurtarma": "Tekrarı atlarsan iki ve üç derken aynı dile vur.",
           "ipucu": "Kalın, orta, orta, ince.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Use the three tongues from the last lesson and one mallet. Play low, middle, middle, high over four even counts. Listen to the high tone.",
+            "anlatim": "Use one mallet. Tap the tongue that gives the low tone for D, the middle tone for K and the high tone for T. Use the tongues from the previous lesson to play DKKT over four even counts. Low, middle, middle, high. Listen to the last tone.",
             "ipucu": "Low, middle, middle, high.",
             "bak": "Does the mallet tap the middle pitch twice?",
             "kurtarma": "If you skip the repeat, tap the same tongue as you say two and three."
+          },
+          "hedef": {
+            "desen": "DKKT",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Cevabı çal",
-          "anlatim": "Bu kez birde orta, ikide ince, üçte kalın çal. Dörtte vurma. Kalın ses kendi kendine sönsün.",
+          "anlatim": "Tek tokmak kullan. D harfinde kalın, K harfinde orta, T harfinde ince ses veren dile vur. KTD- çal. Orta, ince, kalın çal ve dörtte (-) vurma. Kalın ses kendi kendine sönsün.",
           "bak": "Üçte tokmak kalın dile dönüyor mu?",
           "kontrol": "Cevap kalın bir çınlamayla bitiyor.",
           "kurtarma": "Son ses kesiliyorsa tokmağı ve parmaklarını dilden uzaklaştır.",
           "ipucu": "Orta, ince, kalın, bekle.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "This time play middle on one, high on two and low on three. Skip the tap on four. Let the low tone fade naturally.",
+            "anlatim": "Use one mallet. Tap the tongue that gives the low tone for D, the middle tone for K and the high tone for T. Play KTD-. Play middle, high, low and skip the tap on four (-). Let the low tone fade naturally.",
             "ipucu": "Middle, high, low, wait.",
             "bak": "Does the mallet return to the low tongue on three?",
             "kurtarma": "If the last tone cuts off, lift the mallet and fingers clear of the tongue."
+          },
+          "hedef": {
+            "desen": "KTD-",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Küçük yankıyı çal",
-          "anlatim": "Her tıkta bir adım ilerle. Kalın, orta, orta, ince. Ara vermeden orta, ince, kalın, bekle. Bir tur daha çal ve son sesi dinle.",
+          "anlatim": "Tek tokmak kullan. D harfinde kalın, K harfinde orta, T harfinde ince ses veren dile vur. DKKTKTD- çal. Kalın, orta, orta, ince sesleriyle soruyu sor. Ara vermeden orta, ince, kalın sesleriyle cevap ver. Son sayıda (-) vurma, kalın sesi dinle.",
           "bak": "Soru ile cevap arasına boşluk giriyor mu?",
           "kontrol": "Soru ince biter bitmez cevap orta sesle başlıyor. Sonda yeni vuruş yok.",
           "kurtarma": "Birleştirirken duruyorsan sorunun sonundaki ince sesle cevabın başındaki orta sesi peş peşe çal.",
           "ipucu": "Yalnızca cevabın sonunda bekle.",
           "hedef": {
-            "vurus": "X X X X X X X -",
-            "tempo": 60
+            "desen": "DKKTKTD-",
+            "bolum": 2,
+            "tempo": 50
           },
           "en": {
             "baslik": "Play Little Echo",
-            "anlatim": "Move one step per click. Low, middle, middle, high. Go straight into middle, high, low, wait. Play another round and listen to the final tone.",
+            "anlatim": "Use one mallet. Tap the tongue that gives the low tone for D, the middle tone for K and the high tone for T. Play DKKTKTD-. Ask the question with low, middle, middle, high. Go straight into the answer with middle, high, low. Skip the last tap (-) and listen to the low tone.",
             "ipucu": "Wait only at the end of the answer.",
             "bak": "Is there a gap between question and answer?",
             "kurtarma": "If you pause at the join, play the high tone ending the question and the middle tone starting the answer back to back."

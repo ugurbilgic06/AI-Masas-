@@ -5,11 +5,11 @@
       "enstruman": "biniou",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "Biniou’yu tanı",
-      "en": "Meet the biniou",
-      "alt": "Üç boruyu ayırt et ve tulumu yerleştir",
-      "alt_en": "Identify the three pipes and position the bag",
-      "dk": 4,
+      "baslik": "Biniou’yu tut ve delikleri kapat",
+      "en": "Hold the biniou and cover the holes",
+      "alt": "Üç boruyu tanı, torbayı yerleştir ve her ele üç delik ver",
+      "alt_en": "Identify the three pipes, position the bag and cover three holes with each hand",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -58,20 +58,7 @@
             "kurtarma": "If the bag slips, support it from below with your right hand and reposition it.",
             "ipucu": "Bag under your left arm, drone on your left shoulder."
           }
-        }
-      ]
-    },
-    {
-      "id": "biniou-2",
-      "enstruman": "biniou",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "Altı deliği sessizce kapat",
-      "en": "Cover six holes in silence",
-      "alt": "Her ele üç delik ver",
-      "alt_en": "Give each hand three holes",
-      "dk": 4,
-      "adimlar": [
+        },
         {
           "tur": "durus",
           "baslik": "Sol el yukarıda",
@@ -103,7 +90,20 @@
             "kurtarma": "If your right hand slid up, place your right index finger on the hole just below your left ring finger.",
             "ipucu": "One hole per finger."
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "biniou-2",
+      "enstruman": "biniou",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İlk sesini çal",
+      "en": "Play your first sound",
+      "alt": "Akordu dinle, sonra demi ve levriadı bir ve iki vuruş boyunca birlikte çal",
+      "alt_en": "Listen to the tuning, then sound the drone and levriad together for one beat and then two",
+      "dk": 6,
+      "adimlar": [
         {
           "tur": "durus",
           "baslik": "Tek parmağı oynat",
@@ -119,20 +119,7 @@
             "kurtarma": "If your middle finger lifts too, slow down and lift your ring finger less.",
             "ipucu": "Keep your right middle finger down."
           }
-        }
-      ]
-    },
-    {
-      "id": "biniou-3",
-      "enstruman": "biniou",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "Dem ve ezgi sesini duy",
-      "en": "Hear the drone and chanter",
-      "alt": "Akordu kontrol et ve kısa bir ses tut",
-      "alt_en": "Check tuning and hold a short tone",
-      "dk": 5,
-      "adimlar": [
+        },
         {
           "tur": "durus",
           "baslik": "Çalmadan önce",
@@ -167,6 +154,22 @@
         },
         {
           "tur": "serbest",
+          "baslik": "Bir vuruş çal",
+          "anlatim": "Akort doğrulandıysa tıkaçların takılıyken altı deliği kapat. Sutelle birkaç rahat nefeste torbayı doldur. Sol kolunla torbayı kaburgalarına doğru bastır. İki sesi birlikte duyunca içinden bir vuruş say. Üflemeyi bırak, kolunu gevşet ve dinlen.",
+          "bak": "Demle birlikte ince sesi de duydun mu?",
+          "kurtarma": "Zorlanırsan dur. Dinlendikten sonra parmaklarının delikleri örttüğünü kontrol et.",
+          "ipucu": "Saymaya iki sesle başla.",
+          "kontrol": "Dem ve ince ses bir vuruş boyunca birlikte duyuluyor.",
+          "en": {
+            "baslik": "Play for one beat",
+            "anlatim": "Once the tuning is confirmed, keep your earplugs in and cover all six holes. Fill the bag through the sutell in a few comfortable breaths. Press the bag towards your ribs with your left arm. When you hear both sounds together, count one beat silently. Stop blowing, relax your arm and rest.",
+            "bak": "Did you hear the high sound along with the drone?",
+            "kurtarma": "Stop if you strain. After resting, check that your fingers cover the holes.",
+            "ipucu": "Start counting when you hear both sounds."
+          }
+        },
+        {
+          "tur": "serbest",
           "baslik": "İki vuruş tut",
           "anlatim": "Altı deliği kapat. Sutelle birkaç kez rahatça üfleyip torbayı doldur. Sol kolunla torbayı kaburgalarına doğru bastır. İki sesi duyunca içinden bir, iki say. Üflemeyi bırakıp kolunu gevşet.",
           "bak": "İki ses de sayım boyunca sürüyor mu?",
@@ -184,6 +187,67 @@
       ]
     },
     {
+      "id": "biniou-3",
+      "enstruman": "biniou",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sabit sesi uzat",
+      "en": "Sustain a steady sound",
+      "alt": "İki vuruşluk sesi tekrarla ve aynı tempoda dört vuruşa uzat",
+      "alt_en": "Echo a two-beat sound and extend it to four beats at the same tempo",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Demi dinle",
+          "anlatim": "Tıkaçlarını tak. Altı delik kapalıyken torbayı doldur ve iki sesi başlat. İçinden bir, iki sayarken kalın demi dinle. Üflemeyi bırakıp kolunu gevşet ve sessizce dinlen.",
+          "bak": "Dem ikinci vuruşta da aynı mı kaldı?",
+          "kurtarma": "Dem dalgalanırsa dinlen ve kolunu aniden sıkmadan yeniden dene.",
+          "ipucu": "Kulağını kalın sese ver.",
+          "kontrol": "Dem iki vuruş boyunca dengeli duyuluyor.",
+          "en": {
+            "baslik": "Listen to the drone",
+            "anlatim": "Put in your earplugs. Cover all six holes, fill the bag and start both sounds. Listen to the low drone as you silently count one, two. Stop blowing, relax your arm and rest in silence.",
+            "bak": "Did the drone stay steady on the second beat?",
+            "kurtarma": "If the drone wavers, rest and try again without squeezing suddenly.",
+            "ipucu": "Focus on the low sound."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki vuruşu yankıla",
+          "anlatim": "Az önce çaldığın sesi aynı hızda tekrarla. Altı delik kapalı kalsın. Bu kez iki vuruş boyunca ince sesi dinle, sonra dur ve dinlen.",
+          "bak": "İnce sesin perdesi değişti mi?",
+          "kurtarma": "Ses kayarsa önce delikleri kontrol et, sonra torbaya eşit basınç uygula.",
+          "ipucu": "İkinci vuruşta yeniden üfleyerek vurgu yapma.",
+          "kontrol": "İnce ses iki vuruş boyunca aynı perdede kalıyor.",
+          "en": {
+            "baslik": "Echo the two beats",
+            "anlatim": "Repeat the sound you just played at the same pace. Keep all six holes covered. This time listen to the high sound for two beats, then stop and rest.",
+            "bak": "Did the high sound change pitch?",
+            "kurtarma": "If the pitch drifts, check the holes first, then apply even pressure to the bag.",
+            "ipucu": "Avoid a fresh puff of air to accent the second beat."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dörde kadar uzat",
+          "anlatim": "Torbayı yeniden doldur. Altı delik kapalıyken iki sesi birlikte başlat. Aynı hızda içinden bir, iki, üç, dört say. İkiden sonra sesi kesmeden sürdür. Dördün sonunda dur ve dinlen.",
+          "bak": "İkiden üçe geçerken iki ses de sürdü mü?",
+          "kurtarma": "Zorlanırsan dur, dinlen ve iki vuruşa dön.",
+          "ipucu": "Dört vuruşu tek ses gibi düşün.",
+          "kontrol": "Dem ve levriad dört eşit vuruş boyunca kesilmeden duyuluyor.",
+          "en": {
+            "baslik": "Extend to four",
+            "anlatim": "Refill the bag. Start both sounds with all six holes covered. Silently count one, two, three, four at the same pace. Continue past two without a break. Stop at the end of four and rest.",
+            "bak": "Did both sounds continue from two to three?",
+            "kurtarma": "If you strain, stop, rest and return to two beats.",
+            "ipucu": "Think of the four beats as one sustained sound."
+          }
+        }
+      ]
+    },
+    {
       "id": "biniou-4",
       "enstruman": "biniou",
       "seviye": "Çırak",
@@ -192,7 +256,7 @@
       "en": "Keep the sound going as you breathe",
       "alt": "Sol kolunla hava akışını dengele",
       "alt_en": "Balance airflow with your left arm",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -241,6 +305,22 @@
             "kurtarma": "If the sound jumps, ease your arm a little as soon as you start blowing.",
             "ipucu": "Ease your arm as you blow."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Nefes geçişini tekrarla",
+          "anlatim": "Torbayı doldur ve altı delik kapalıyken çal. Bu kez ince sesi dinle. Kısa bir nefes alırken kol basıncını yavaşça artır, yeniden üflemeye başlayınca azalt. Dur ve sessiz bir yerde dinlen.",
+          "bak": "Yeniden üflerken ince ses yükseldi mi?",
+          "kurtarma": "Ses sıçrarsa nefes ve kol hareketini boş torbayla prova et.",
+          "ipucu": "Kolunu üflemeye başladığın anda gevşet.",
+          "kontrol": "Nefes değişirken ince sesin perdesi sabit kalıyor.",
+          "en": {
+            "baslik": "Repeat the breath change",
+            "anlatim": "Fill the bag and play with all six holes covered. This time listen to the high sound. Gradually increase arm pressure as you take a short breath and ease it as you blow again. Stop and rest somewhere quiet.",
+            "bak": "Did the high sound rise when you resumed blowing?",
+            "kurtarma": "If the pitch jumps, rehearse the breath and arm movement with an empty bag.",
+            "ipucu": "Ease your arm as you start blowing."
+          }
         }
       ]
     },
@@ -253,7 +333,7 @@
       "en": "Move between two sounds",
       "alt": "Dem sürerken altıncı deliği aç ve kapat",
       "alt_en": "Open and close hole six over a steady drone",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -302,6 +382,22 @@
             "kurtarma": "If the returning sound differs, centre your right ring finger over the hole.",
             "ipucu": "Closed, open, hold closed."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yükselişi uzat",
+          "anlatim": "Yalnız sağ yüzük parmağını oynatarak kapalı, açık, açık, kapalı çal. Her konum bir vuruş sürsün. İkide sağ yüzük parmağını kaldır, üçte yukarıda tut, dörtte indir. Sonra dur ve dinlen.",
+          "bak": "Yüksek ses iki vuruş sürdü mü?",
+          "kurtarma": "Erken dönersen üflemeden iki ve üç boyunca parmağını yukarıda tutmayı dene.",
+          "ipucu": "Üçte parmağın kıpırdamasın.",
+          "kontrol": "Dem sürerken yüksek ses ikinci ve üçüncü vuruşları dolduruyor.",
+          "en": {
+            "baslik": "Lengthen the rise",
+            "anlatim": "Play closed, open, open, closed, changing only the sixth hole. Give each position one beat. Lift your right ring finger on two, keep it up on three and lower it on four. Then stop and rest.",
+            "bak": "Did the higher sound last two beats?",
+            "kurtarma": "If you return early, practise keeping your finger up through two and three without blowing.",
+            "ipucu": "Keep your finger still on three."
+          }
         }
       ]
     },
@@ -314,7 +410,7 @@
       "en": "Echo by the shore",
       "alt": "İki kısa cümleyi birbirine bağla",
       "alt_en": "Join two short phrases",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -330,6 +426,22 @@
             "bak": "Does your finger stay still when a position repeats?",
             "kurtarma": "If you lose track, practise just the second group of four slowly.",
             "ipucu": "Hold the sound when the position repeats."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Tıkaçlarını tak ve torbayı doldur. Altıncı delik için kapalı, açık, kapalı, kapalı çal. Her konuma bir vuruş ver. Üçte döndüğün sesi dördün sonuna kadar tut, sonra dur ve dinlen.",
+          "bak": "Yükseliş yalnız ikinci vuruşta mı duyuldu?",
+          "kurtarma": "Dönüş gecikirse önce üflemeden ikide kaldırıp üçte indirmeyi dene.",
+          "ipucu": "Son iki vuruşu birbirine bağla.",
+          "kontrol": "İlk cümlede yalnız ikinci vuruşta altıncı delik açılıyor.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Put in your earplugs and fill the bag. Play closed, open, closed, closed on the sixth hole. Give each position one beat. Sustain the sound you return to on three through the end of four, then stop and rest.",
+            "bak": "Did you hear the rise only on beat two?",
+            "kurtarma": "If the return is late, first practise lifting on two and lowering on three without blowing.",
+            "ipucu": "Join the last two beats."
           }
         },
         {

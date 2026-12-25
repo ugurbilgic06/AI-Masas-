@@ -14,17 +14,17 @@
         {
           "tur": "durus",
           "baslik": "Akort düzenini kontrol et",
-          "anlatim": "Yaygın iki sıralı Do/Fa Heligonka ile başlayacağız. Çalmadan önce çalgının şemasında dış sıranın Do, iç sıranın Fa olduğunu doğrula. Dış sırada on bir düğme olmalı.",
+          "anlatim": "Yaygın iki sıralı Do/Fa Heligonka ile başlayacağız. Çalmadan önce çalgının şemasında dış sıranın Do, iç sıranın Fa olduğunu doğrula. Dış sırada on bir düğme olmalı. Telefonla çalışmak için çalgının eşit tampere akortlu olduğunu ve dış sırada çeneden dördüncü düğmenin kapatırken orta Do (C4) verdiğini doğrula.",
           "bak": "Şemada C ve F yazıyor mu?",
           "kontrol": "Öğrenci dış sırada on bir düğme gösteriyor.",
-          "kurtarma": "Şema farklıysa bu derslerdeki düğme sayılarını kullanma. Kendi modelinin şemasını bir öğretmenle kontrol et.",
-          "ipucu": "C Do, F Fa demek.",
+          "kurtarma": "Şema farklıysa bu derslerdeki düğme sayılarını kullanma. Kendi modelinin şemasını bir öğretmenle kontrol et. Akort veya oktav belirsizse telefonla nota takibini kullanma.",
+          "ipucu": "C Do, F Fa demek. Oktavlar birlikte duyuluyorsa mümkünse yalnız orta oktavdaki dili seç.",
           "en": {
             "baslik": "Check the tuning layout",
-            "anlatim": "We’ll use a common two-row C/F Heligonka. Before playing, check the chart for your instrument. The outer row should be in C and the inner row in F. Look for eleven outer buttons.",
+            "anlatim": "We’ll use a common two-row C/F Heligonka. Before playing, check the chart for your instrument. The outer row should be in C and the inner row in F. Look for eleven outer buttons. For phone practice, confirm that the instrument uses equal temperament and that the fourth outer button from your chin sounds middle C (C4) on the push.",
             "bak": "Does the chart show C and F?",
-            "kurtarma": "If the chart differs, skip these button counts. Check your model’s chart with a teacher.",
-            "ipucu": "C is do and F is fa."
+            "kurtarma": "If the chart differs, skip these button counts. Check your model’s chart with a teacher. If the tuning or octave is unclear, skip phone pitch tracking.",
+            "ipucu": "C is do and F is fa. If octaves sound together, select a middle reed alone if available."
           }
         },
         {
@@ -89,35 +89,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Do sesini dinle",
-          "anlatim": "Hava düğmesiyle körüğü biraz aç, sonra düğmeyi bırak. Sağda dış sıranın dördüncü düğmesine bas. Sol elinle körüğü hafifçe kapatırken Do sesini dinle. Dur ve düğmeyi bırak.",
+          "anlatim": "C4. Hava düğmesiyle körüğü biraz aç, sonra düğmeyi bırak. Sağda dış sıranın dördüncü düğmesine bas. Sol elinle körüğü hafifçe kapatırken Do sesini iki vuruş uzat. Dur ve düğmeyi bırak.",
           "bak": "Ses kesintisiz mi?",
           "kontrol": "Tek bir ses duyuluyor. Hafif bir dalgalanma olabilir.",
           "kurtarma": "Yalnız hava duyarsan hava düğmesini bıraktığından emin ol.",
           "ipucu": "Önce hava al, sonra kapat.",
           "en": {
             "baslik": "Listen to C",
-            "anlatim": "Open the bellows a little with the air button, then release it. Press the fourth outer button on the right. Listen for C as you gently push in with your left hand. Stop and release the button.",
+            "anlatim": "C4. Open the bellows a little with the air button, then release it. Press the fourth outer button on the right. Hold C for two beats as you gently push in with your left hand. Stop and release the button.",
             "bak": "Is the sound continuous?",
             "kurtarma": "If you hear only air, check that you released the air button.",
             "ipucu": "Take in air first, then push."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açarken Re, kapatırken Do",
-          "anlatim": "Dış sıranın dördüncü düğmesini basılı tut. Körüğü açarken Re çal, bir an dur, kapatırken Do çal. Düğmeyi bırak.",
+          "anlatim": "D4 C4. Dış sıranın dördüncü düğmesini basılı tut. Körüğü açarken bir vuruş Re çal. İkinci vuruşta kapatarak Do çal. Düğmeyi bırak.",
           "bak": "Kapatınca ses kalınlaşıyor mu?",
           "kontrol": "Re daha ince, Do daha kalın duyuluyor.",
           "kurtarma": "Ses aynı kalırsa körüğe yakın sıraya kayıp kaymadığına bak.",
           "ipucu": "Düğme aynı, yön değişiyor.",
           "en": {
             "baslik": "Pull for D, push for C",
-            "anlatim": "Hold the fourth outer button. Pull for D, pause briefly, then push for C. Release the button.",
+            "anlatim": "D4 C4. Hold the fourth outer button. Pull for D on beat one and push for C on beat two. Release the button.",
             "bak": "Does the pitch drop on the push?",
             "kurtarma": "If the pitch stays the same, check whether you slipped onto the row nearer the bellows.",
             "ipucu": "Same button, new direction."
+          },
+          "hedef": {
+            "notalar": "D4 C4",
+            "sureler": "1 1",
+            "tempo": 60
           }
         }
       ]
@@ -134,51 +144,87 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki vuruş uzat",
-          "anlatim": "Dış sıranın çeneden dördüncü düğmesine bas. Bir, iki diye eşit sayarken körüğü açıp Re sesini uzat. Sonraki bir, ikide kapatıp Do sesini uzat.",
+          "anlatim": "D4 C4. Dış sıranın çeneden dördüncü düğmesine bas. Bir, iki diye eşit sayarken körüğü açıp Re sesini uzat. Sonraki bir, ikide kapatıp Do sesini uzat.",
           "bak": "İki ses eşit sürüyor mu?",
           "kontrol": "Yön değişimi iki sayımın arasına denk geliyor.",
           "kurtarma": "Körük erken kapanıyorsa açarken biraz daha yol al.",
           "ipucu": "Her yöne iki vuruş.",
           "en": {
             "baslik": "Hold for two beats",
-            "anlatim": "Press the fourth outer button from your chin. Pull and sustain D as you count one, two evenly. Push and sustain C for the next one, two.",
+            "anlatim": "D4 C4. Press the fourth outer button from your chin. Pull and sustain D as you count one, two evenly. Push and sustain C for the next one, two.",
             "bak": "Do both sounds last equally long?",
             "kurtarma": "If the bellows close early, pull a little farther on the way out.",
             "ipucu": "Two beats each way."
+          },
+          "hedef": {
+            "notalar": "D4 C4",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re sesini tekrarla",
-          "anlatim": "Körüğü yavaşça açarken aynı dördüncü düğmeye birde basıp bırak, ikide yeniden basıp bırak. Kapatırken aynı hareketle iki kısa Do çal.",
+          "anlatim": "D4 D4 C4 C4. Körüğü yavaşça açarken aynı dördüncü düğmeye birde basıp bırak, ikide yeniden basıp bırak. Kapatırken aynı hareketle iki kısa Do çal.",
           "bak": "Sesler birbirinden ayrılıyor mu?",
           "kontrol": "İki kısa Re ve ardından iki kısa Do duyuluyor.",
           "kurtarma": "Sesler birleşirse sayımı yavaşlat ve her basıştan sonra düğmeyi tamamen bırak.",
           "ipucu": "Re Re, Do Do.",
           "en": {
             "baslik": "Repeat D",
-            "anlatim": "As you slowly pull, press and release the same fourth button on one, then again on two. Push and do the same for two short Cs.",
+            "anlatim": "D4 D4 C4 C4. As you slowly pull, press and release the same fourth button on one, then again on two. Push and do the same for two short Cs.",
             "bak": "Are the sounds separate?",
             "kurtarma": "If the sounds run together, slow down and release the button fully after each press.",
             "ipucu": "D D, C C."
+          },
+          "hedef": {
+            "notalar": "D4 D4 C4 C4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sessizliği say",
-          "anlatim": "Dört vuruş say. Birde dördüncü düğmeyle açarak Re çal. İkide düğmeyi bırakıp körüğü durdur. Üçte kapatarak Do çal. Dörtte yine sus.",
+          "anlatim": "D4 - C4 -. Kısa çizgi bir vuruşluk sus demek. Dört vuruş say. Birde dördüncü düğmeyle açarak Re çal. İkide düğmeyi bırakıp körüğü durdur. Üçte kapatarak Do çal. Dörtte yine sus.",
           "bak": "Susarken sayım sürüyor mu?",
           "kontrol": "Ses ve sessizlik sırayla geliyor.",
           "kurtarma": "Duraklar kısalırsa önce “çal, sus, çal, sus” diye eşit söyle.",
           "ipucu": "Sessizlik de bir vuruş.",
           "en": {
             "baslik": "Count the silence",
-            "anlatim": "Count four beats. On one, pull for D on button four. On two, release it and stop the bellows. On three, push for C. Rest again on four.",
+            "anlatim": "D4 - C4 -. A dash means a one-beat rest. Count four beats. On one, pull for D on button four. On two, release it and stop the bellows. On three, push for C. Rest again on four.",
             "bak": "Does the count continue during the rests?",
             "kurtarma": "If the rests get short, first say “play, rest, play, rest” evenly.",
             "ipucu": "Each rest takes a beat."
+          },
+          "hedef": {
+            "notalar": "D4 - C4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "D4 D4 C4. Dış sıranın dördüncü düğmesinde körüğü açarken birinci ve ikinci vuruşlarda ayrı ayrı Re çal. Üçte kapatmaya başla ve Do sesini iki vuruş boyunca tut.",
+          "bak": "Son ses dördüncü vuruşun sonuna kadar sürüyor mu?",
+          "kurtarma": "Do erken kesilirse ilk iki vuruşta körüğü biraz daha aç.",
+          "ipucu": "Üçte yön değiştir, dörtte düğmeyi basılı tut.",
+          "kontrol": "İki ayrı Re sesini iki vuruşluk kesintisiz bir Do izliyor.",
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "D4 D4 C4. On the fourth outer button, pull and play separate Ds on beats one and two. Start pushing on three and hold C for two beats.",
+            "bak": "Does the last note last through beat four?",
+            "kurtarma": "If C cuts off early, open the bellows a little more on the first two beats.",
+            "ipucu": "Change direction on three and keep the button down on four."
+          },
+          "hedef": {
+            "notalar": "D4 D4 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -195,51 +241,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Beşinci düğmeyi bul",
-          "anlatim": "Sağ dış sırada çeneden dördüncü düğmeyi bul. Aynı sırada dizine doğru bir düğme ilerle. Bu beşinci düğmeyle körüğü açarak Fa, kapatarak Mi çal.",
+          "anlatim": "F4 E4. Sağ dış sırada çeneden dördüncü düğmeyi bul. Aynı sırada dizine doğru bir düğme ilerle. Bu beşinci düğmeyle körüğü açarak Fa, kapatarak Mi çal. Her sese bir vuruş ver.",
           "bak": "Parmağın aynı sırada mı?",
           "kontrol": "Kapatırken Fa sesinden biraz daha kalın bir Mi duyuluyor.",
           "kurtarma": "Karıştırırsan çeneden beşe kadar yeniden say.",
           "ipucu": "Beşinci düğme diz tarafındaki komşu.",
           "en": {
             "baslik": "Find the fifth button",
-            "anlatim": "Find the fourth button from your chin on the right outer row. Move one button towards your knee in that row. On this fifth button, pull for F and push for E.",
+            "anlatim": "F4 E4. Find the fourth button from your chin on the right outer row. Move one button towards your knee in that row. On this fifth button, pull for F and push for E. Give each note one beat.",
             "bak": "Is your finger still in the same row?",
             "kurtarma": "If unsure, count from your chin to five again.",
             "ipucu": "The fifth button is the neighbour towards your knee."
+          },
+          "hedef": {
+            "notalar": "F4 E4",
+            "sureler": "1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açarken Re ve Fa",
-          "anlatim": "Körüğü açarken dış sırada dördüncü düğmeyle Re çal. Düğmeyi bırakıp açmaya devam et ve beşinciyle Fa çal. Her sese bir vuruş ver.",
+          "anlatim": "D4 F4. Körüğü açarken dış sırada dördüncü düğmeyle Re çal. Düğmeyi bırakıp açmaya devam et ve beşinciyle Fa çal. Her sese bir vuruş ver.",
           "bak": "İki ses boyunca körük açılıyor mu?",
           "kontrol": "Re sesinden Fa sesine çıkarken iki ses üst üste binmiyor.",
           "kurtarma": "İki ses birlikte çıkarsa düğme değişiminde kısa bir boşluk bırak.",
           "ipucu": "Açarken dört, beş.",
           "en": {
             "baslik": "Pull for D and F",
-            "anlatim": "Pull and play D on the fourth outer button. Release it and keep pulling to play F on the fifth. Give each note one beat.",
+            "anlatim": "D4 F4. Pull and play D on the fourth outer button. Release it and keep pulling to play F on the fifth. Give each note one beat.",
             "bak": "Do the bellows open through both notes?",
             "kurtarma": "If the notes overlap, leave a small gap when changing buttons.",
             "ipucu": "Pull on four, then five."
+          },
+          "hedef": {
+            "notalar": "D4 F4",
+            "sureler": "1 1",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kapatırken Mi ve Do",
-          "anlatim": "Körük kapalıysa hava düğmesiyle biraz açıp düğmeyi bırak. Kapatırken beşinci düğmede Mi, ardından dördüncüde Do çal. İkisine de birer vuruş ver.",
+          "anlatim": "E4 C4. Körük kapalıysa hava düğmesiyle biraz açıp düğmeyi bırak. Kapatırken beşinci düğmede Mi, ardından dördüncüde Do çal. İkisine de birer vuruş ver.",
           "bak": "Dönüşte ses kalınlaşıyor mu?",
           "kontrol": "Körük kapanırken Mi ve Do ayrı duyuluyor.",
           "kurtarma": "Do yerine Re duyarsan dördüncü düğmeye geçerken de kapatmayı sürdür.",
           "ipucu": "Kapatırken beş, dört.",
           "en": {
             "baslik": "Push for E and C",
-            "anlatim": "If the bellows are closed, open them a little with the air button and release it. Push for E on the fifth button, then C on the fourth. Give each one beat.",
+            "anlatim": "E4 C4. If the bellows are closed, open them a little with the air button and release it. Push for E on the fifth button, then C on the fourth. Give each one beat.",
             "bak": "Does the pitch drop on the return?",
             "kurtarma": "If you hear D instead of C, keep pushing as you move to the fourth button.",
             "ipucu": "Push on five, then four."
+          },
+          "hedef": {
+            "notalar": "E4 C4",
+            "sureler": "1 1",
+            "tempo": 64
           }
         }
       ]
@@ -256,51 +317,87 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol sesini bul",
-          "anlatim": "Sağ dış sırada çeneden altıncı düğmeyi bul. Beşincinin diz tarafında. Hava düğmesiyle körüğü açıp düğmeyi bırak. Kapatırken beşincide Mi, altıncıda Sol çal.",
+          "anlatim": "E4 G4. Sağ dış sırada çeneden altıncı düğmeyi bul. Beşincinin diz tarafında. Hava düğmesiyle körüğü açıp düğmeyi bırak. Kapatırken beşincide Mi, altıncıda Sol çal. Her sese bir vuruş ver.",
           "bak": "Mi sesinden sonra ses inceliyor mu?",
           "kontrol": "Körük kapanırken Sol sesi Mi sesinden daha ince duyuluyor.",
           "kurtarma": "Ses kalınlaşırsa beşinciden çenene doğru gitmiş olabilirsin. Dizine doğru ilerle.",
           "ipucu": "Altıncı düğmede kapatınca Sol.",
           "en": {
             "baslik": "Find G",
-            "anlatim": "Find the sixth button from your chin on the right outer row, just past the fifth towards your knee. Open with the air button and release it. Push for E on five and G on six.",
+            "anlatim": "E4 G4. Find the sixth button from your chin on the right outer row, just past the fifth towards your knee. Open with the air button and release it. Push for E on five and G on six. Give each note one beat.",
             "bak": "Does the pitch rise after E?",
             "kurtarma": "If the pitch drops, you may have moved towards your chin from five. Move towards your knee.",
             "ipucu": "Push on six for G."
+          },
+          "hedef": {
+            "notalar": "E4 G4",
+            "sureler": "1 1",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üç basamak çık",
-          "anlatim": "Hava düğmesiyle körüğü aç, sonra düğmeyi bırak. Tek kapatışta dış sırada dört, beş, altı çal. Do ve Mi birer vuruş, Sol iki vuruş sürsün.",
+          "anlatim": "C4 E4 G4. Hava düğmesiyle körüğü aç, sonra düğmeyi bırak. Tek kapatışta dış sırada dört, beş, altı çal. Do ve Mi birer vuruş, Sol iki vuruş sürsün.",
           "bak": "Sol iki vuruş sürüyor mu?",
           "kontrol": "Ses basamak basamak inceliyor ve tepede uzuyor.",
           "kurtarma": "Sol yarıda kesilirse başta daha fazla hava al.",
           "ipucu": "Do, Mi, sonra uzun Sol.",
           "en": {
             "baslik": "Climb three steps",
-            "anlatim": "Open with the air button, then release it. In one push play four, five, six on the outer row. Give C and E one beat each and G two beats.",
+            "anlatim": "C4 E4 G4. Open with the air button, then release it. In one push play four, five, six on the outer row. Give C and E one beat each and G two beats.",
             "bak": "Does G last two beats?",
             "kurtarma": "If G cuts out, take in more air at the start.",
             "ipucu": "C, E, hold G."
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4",
+            "sureler": "1 1 2",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Aynı yoldan in",
-          "anlatim": "Yeniden hava alıp hava düğmesini bırak. Kapatırken dış sırada altı, beş, dört çal. Sol ve Mi birer vuruş, Do iki vuruş sürsün.",
+          "anlatim": "G4 E4 C4. Yeniden hava alıp hava düğmesini bırak. Kapatırken dış sırada altı, beş, dört çal. Sol ve Mi birer vuruş, Do iki vuruş sürsün.",
           "bak": "Elin çenene doğru mu ilerliyor?",
           "kontrol": "Ses kalınlaşıyor ve uzun bir Do ile bitiyor.",
           "kurtarma": "İnerken yönü karıştırırsan önce körüğü oynatmadan altı, beş, dört düğmelerine dokun.",
           "ipucu": "El çeneye doğru, körük içeri.",
           "en": {
             "baslik": "Come back down",
-            "anlatim": "Take in air again and release the air button. Push on outer buttons six, five, four. Give G and E one beat each and C two beats.",
+            "anlatim": "G4 E4 C4. Take in air again and release the air button. Push on outer buttons six, five, four. Give G and E one beat each and C two beats.",
             "bak": "Does your hand move towards your chin?",
             "kurtarma": "If you lose your way, first touch six, five, four with the bellows still.",
             "ipucu": "Hand towards chin, bellows in."
+          },
+          "hedef": {
+            "notalar": "G4 E4 C4",
+            "sureler": "1 1 2",
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tek kapatışta çık ve in",
+          "anlatim": "C4 E4 G4 E4 C4. Hava düğmesiyle körüğü açıp düğmeyi bırak. Yavaşça kapatırken dış sırada dört, beş, altı, beş, dört sırasını izle. Do ve Mi birer vuruş, Sol iki vuruş, ardından Mi ve Do birer vuruş sürsün.",
+          "bak": "Sol uzarken körük yavaşça kapanmaya devam ediyor mu?",
+          "kurtarma": "Hava yetmezse dur. Hava düğmesiyle yeniden açıp daha hafif iterek dene.",
+          "ipucu": "Altıncı düğmede ikiye kadar say.",
+          "kontrol": "Körük yön değiştirmeden ezgi uzun Sol sesinden başlangıçtaki Do sesine dönüyor.",
+          "en": {
+            "baslik": "Up and down in one push",
+            "anlatim": "C4 E4 G4 E4 C4. Open the bellows with the air button and release it. Push slowly as you play outer buttons four, five, six, five, four. Give C and E one beat each, G two beats, then E and C one beat each.",
+            "bak": "Do the bellows keep closing slowly as you hold G?",
+            "kurtarma": "If you run out of air, stop. Open again with the air button and try a gentler push.",
+            "ipucu": "Count to two on the sixth button."
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 E4 C4",
+            "sureler": "1 1 2 1 1",
+            "tempo": 64
           }
         }
       ]
@@ -317,51 +414,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Gidiş",
-          "anlatim": "Sağ dış sırada çeneden dördüncü düğmeyle başla. Açarken dört ve beşle Re, Fa çal. Kapatırken beş ve dörtle Mi, Do çal. Her ses bir vuruş.",
+          "anlatim": "D4 F4 E4 C4. Sağ dış sırada çeneden dördüncü düğmeyle başla. Açarken dört ve beşle Re, Fa çal. Kapatırken beş ve dörtle Mi, Do çal. Her ses bir vuruş.",
           "bak": "Yön değişirken parmağın beşincide mi?",
           "kontrol": "Fa sesinden Mi sesine geçerken yalnız körük yön değiştiriyor.",
           "kurtarma": "Ortada takılırsan beşinci düğmede açarak Fa, kapatarak Mi çal.",
           "ipucu": "Re Fa, Mi Do.",
           "en": {
             "baslik": "Outward phrase",
-            "anlatim": "Start on the fourth button from your chin on the right outer row. Pull on four and five for D, F. Push on five and four for E, C. Each note lasts one beat.",
+            "anlatim": "D4 F4 E4 C4. Start on the fourth button from your chin on the right outer row. Pull on four and five for D, F. Push on five and four for E, C. Each note lasts one beat.",
             "bak": "Is your finger on five when you reverse direction?",
             "kurtarma": "If you stumble in the middle, pull for F and push for E on five.",
             "ipucu": "D F, E C."
+          },
+          "hedef": {
+            "notalar": "D4 F4 E4 C4",
+            "sureler": "1 1 1 1",
+            "tempo": 68
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dönüş",
-          "anlatim": "Açarken dış sırada dört ve beşle Re, Fa çal. Kapatmaya geçerken altıncı düğmeyle Sol çal. Kapatmayı sürdürüp dördüncü düğmeyle Do çal. Her ses bir vuruş.",
+          "anlatim": "D4 F4 G4 C4. Açarken dış sırada dört ve beşle Re, Fa çal. Kapatmaya geçerken altıncı düğmeyle Sol çal. Kapatmayı sürdürüp dördüncü düğmeyle Do çal. Her ses bir vuruş.",
           "bak": "Sol sesinden sonra beşinci düğmeyi atlıyor musun?",
           "kontrol": "Sol sesinden doğrudan Do sesine iniliyor.",
           "kurtarma": "Araya Mi girerse körük dururken altıdan çenene doğru iki düğme sayıp dörde dokun.",
           "ipucu": "Re Fa, Sol Do.",
           "en": {
             "baslik": "Return phrase",
-            "anlatim": "Pull on outer buttons four and five for D, F. Switch to pushing as you play G on six. Keep pushing and play C on four. Each note lasts one beat.",
+            "anlatim": "D4 F4 G4 C4. Pull on outer buttons four and five for D, F. Switch to pushing as you play G on six. Keep pushing and play C on four. Each note lasts one beat.",
             "bak": "Do you skip five after G?",
             "kurtarma": "If E slips in, stop the bellows and count two buttons from six towards your chin to touch four.",
             "ipucu": "D F, G C."
+          },
+          "hedef": {
+            "notalar": "D4 F4 G4 C4",
+            "sureler": "1 1 1 1",
+            "tempo": 68
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Gezintiyi tamamla",
-          "anlatim": "İki kez dörde kadar say. Önce Re, Fa, Mi, Do çal. Ara vermeden Re, Fa, Sol, Do ile bitir. Her dörtlüde ilk iki seste aç, sonraki iki seste kapat. Son Do bitince düğmeyi bırak.",
+          "anlatim": "D4 F4 E4 C4 D4 F4 G4 C4. İki kez dörde kadar say. Önce Re, Fa, Mi, Do çal. Ara vermeden Re, Fa, Sol, Do ile bitir. Her dörtlüde ilk iki seste aç, sonraki iki seste kapat. Son Do bitince düğmeyi bırak. Her sese bir vuruş ver.",
           "bak": "İki cümlenin üçüncü sesleri farklı mı?",
           "kontrol": "İlk cümlede Mi, ikincide Sol duyuluyor. İkisi de Do ile bitiyor.",
           "kurtarma": "Bağlantıda durursan dördüncü düğmede kapatarak Do, ardından açarak Re çalış.",
           "ipucu": "Dört beş beş dört, dört beş altı dört.",
           "en": {
             "baslik": "Finish the walk",
-            "anlatim": "Count to four twice. Play D, F, E, C. Go straight into D, F, G, C. In each group pull for the first two notes and push for the next two. Release the button at the end of the final C.",
+            "anlatim": "D4 F4 E4 C4 D4 F4 G4 C4. Count to four twice. Play D, F, E, C. Go straight into D, F, G, C. In each group pull for the first two notes and push for the next two. Release the button at the end of the final C. Give each note one beat.",
             "bak": "Do the two phrases have different third notes?",
             "kurtarma": "If you pause between phrases, practise pushing for C and then pulling for D on four.",
             "ipucu": "Four five five four, four five six four."
+          },
+          "hedef": {
+            "notalar": "D4 F4 E4 C4 D4 F4 G4 C4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 68
           }
         }
       ]

@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İlk tıkı dinle",
-          "anlatim": "Bu kaşıklar akort gerektirmez. Otur ve vurmadan önce aralığa bir daha bak. Alt kaşığı bacağının üstüne hafifçe vur ve kaldır. Elin yorulursa kaşıkları bırakıp dinlen.",
+          "anlatim": "Bu kaşıklar akort gerektirmez. Otur ve vurmadan önce aralığa bir daha bak. D--- deseninde D, bacağa vuruş demek. Birde alt kaşığı bacağının üstüne hafifçe vur ve kaldır. İkiyi sessiz geçir. Her çizgi yarım vuruşluk sessizliktir. Elin yorulursa kaşıkları bırakıp dinlen.",
           "bak": "Kaldırınca kaşıklar yeniden ayrılıyor mu?",
           "kurtarma": "Ses çıkmazsa daha sert vurmadan önce sırtları hizala ve aralığı kontrol et.",
           "ipucu": "Tık sesi iki sırt birbirine değince çıkar.",
           "kontrol": "Hafif bir vuruşta kısa bir tık duyuluyor.",
           "en": {
             "baslik": "Listen for the first click",
-            "anlatim": "These spoons need no tuning. Sit down and check the gap once more before playing. Tap the lower spoon lightly on top of your thigh and lift it. If your hand gets tired, put the spoons down and rest.",
+            "anlatim": "These spoons need no tuning. Sit down and check the gap once more before playing. In D---, D means a thigh tap. On one, tap the lower spoon lightly on top of your thigh and lift it. Stay silent on two. Each dash is half a beat of silence. If your hand gets tired, put the spoons down and rest.",
             "bak": "Do the bowls separate again as you lift them?",
             "kurtarma": "If there’s no sound, check the alignment and gap before trying a harder tap.",
             "ipucu": "The click comes from the backs touching."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -89,61 +94,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Önce say",
-          "anlatim": "Kaşıkları bacağının üstünde havada tut. Eşit aralıklarla bir, iki, üç, dört diye say. Aynı hızda bir tur daha say.",
+          "tur": "vurmali",
+          "baslik": "Her turun başında vur",
+          "anlatim": "D-------D------- deseninde D, bacağa hafif bir vuruş demek. İki kez dörde kadar say. Her turda “bir” derken vur, kalan sayılarda kaşıkları bacağının üstünde havada tut.",
           "bak": "Dörtten sonra bekliyor musun?",
           "kurtarma": "Araya boşluk giriyorsa iki turu tek seferde yavaşça say.",
           "ipucu": "Dörtten bire geçerken de aralık aynı.",
-          "kontrol": "İkinci turdaki bir sayısı gecikmeden geliyor.",
+          "kontrol": "İkinci tık, ikinci turun birine denk geliyor.",
           "en": {
-            "baslik": "Count first",
-            "anlatim": "Hold the spoons in the air above your thigh. Count one, two, three, four evenly. Count another round at the same speed.",
+            "baslik": "Tap at the start of each round",
+            "anlatim": "In D-------D-------, D means a light thigh tap. Count to four twice. Tap on one in each round and hold the spoons above your thigh for the remaining counts.",
             "bak": "Do you pause after four?",
             "kurtarma": "If a gap creeps in, count both rounds slowly in one go.",
             "ipucu": "Keep the same spacing from four to one."
+          },
+          "hedef": {
+            "desen": "D-------D-------",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dört hafif tık",
-          "anlatim": "Ekranda D, bacağa vuruş demek. Birden dörde kadar sayarken her sayıda bacağına bir kez vur. Her vuruştan sonra kaşıkları kaldır.",
+          "anlatim": "D-D-D-D- desenini çal. D bacağa vuruş demek. Birden dörde kadar sayarken her sayıda bacağına bir kez vur. Her vuruştan sonra kaşıkları kaldır.",
           "bak": "Kaşıklar her vuruştan sonra bacaktan ayrılıyor mu?",
           "kurtarma": "Fazladan ses duyarsan boş elini kaşıkların yolundan çek.",
           "ipucu": "Her sayıda bir tık.",
           "kontrol": "Sayılara eşlik eden tıklar eşit aralıklarla duyuluyor.",
           "en": {
             "baslik": "Four light clicks",
-            "anlatim": "On screen, D means a tap on your thigh. Count from one to four and tap your thigh once per count. Lift the spoons after each tap.",
+            "anlatim": "Play D-D-D-D-. D means a thigh tap. Count from one to four and tap your thigh once per count. Lift the spoons after each tap.",
             "bak": "Do the spoons leave your thigh after each tap?",
             "kurtarma": "If you hear extra clicks, move your free hand out of the way.",
             "ipucu": "One click per count."
           },
           "hedef": {
-            "desen": "DDDD",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-D-D-D-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "İki turu bağla",
-          "anlatim": "Bacağına vurarak iki kez dörde kadar say. İkinci turun dördünde vurup dur.",
+          "anlatim": "D-D-D-D-D-D-D-D- desenini çal. D bacağa vuruş demek. Bacağına vurarak iki kez dörde kadar say. İkinci turun dördünde vurup dur.",
           "bak": "İkinci turda elin hızlanıyor mu?",
           "kurtarma": "Hızlanırsan kaşıkları kaldırıp önce saymayı tekrarla.",
           "ipucu": "İkinci tur da ilk tur kadar sakin.",
           "kontrol": "Turlar arasında ritim sürüyor ve bitişte ek tık duyulmuyor.",
           "en": {
             "baslik": "Join two rounds",
-            "anlatim": "Count to four twice while tapping your thigh. Tap on four of the second round and stop.",
+            "anlatim": "Play D-D-D-D-D-D-D-D-. D means a thigh tap. Count to four twice while tapping your thigh. Tap on four of the second round and stop.",
             "bak": "Does your hand speed up in the second round?",
             "kurtarma": "If you speed up, lift the spoons and practise counting again first.",
             "ipucu": "Keep the second round as calm as the first."
           },
           "hedef": {
-            "desen": "DDDDDDDD",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-D-D-D-D-D-D-D-",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -178,43 +188,43 @@
         {
           "tur": "vurmali",
           "baslik": "Gidiş ve dönüş",
-          "anlatim": "Bir derken alt kaşığı bacağına vur. İki derken kaşıkları kaldırıp üst kaşığı avucuna hafifçe vur. Ekranda T, avuca vuruş demek.",
+          "anlatim": "D-T- desenini çal. D bacağa, T avuca vuruş demek. Bir derken alt kaşığı bacağına vur. İki derken kaşıkları kaldırıp üst kaşığı avucuna hafifçe vur.",
           "bak": "Yukarı çıkarken üst kaşık avucuna değiyor mu?",
           "kurtarma": "İkinci tık eksikse avucunu kaşıkların geniş ucuyla hizala.",
           "ipucu": "D aşağı, T yukarı.",
           "kontrol": "Bacağa ve avuca dokununca ayrı ayrı tık duyuluyor.",
           "en": {
             "baslik": "Down and back up",
-            "anlatim": "On one, tap the lower spoon on your thigh. On two, lift the spoons and tap the upper one lightly against your palm. On screen, T means a palm tap.",
+            "anlatim": "Play D-T-. D means a thigh tap and T a palm tap. On one, tap the lower spoon on your thigh. On two, lift the spoons and tap the upper one lightly against your palm.",
             "bak": "Does the upper spoon touch your palm on the way up?",
             "kurtarma": "If the second click is missing, line up your palm with the bowls.",
             "ipucu": "D goes down, T goes up."
           },
           "hedef": {
-            "desen": "DT",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dört sayıda iki dönüş",
-          "anlatim": "Bir ve üçte bacağına, iki ve dörtte avucuna vur. Dörtte avucuna vurunca dur.",
+          "anlatim": "D-T-D-T- desenini çal. D bacağa, T avuca vuruş demek. Bir ve üçte bacağına, iki ve dörtte avucuna vur. Dörtte avucuna vurunca dur.",
           "bak": "Avuç vuruşları sayının önüne geçiyor mu?",
           "kurtarma": "Yukarı erken çıkıyorsan önce yavaşça bacak, avuç, bacak, avuç de.",
           "ipucu": "İki yönde de aynı süreyi kullan.",
           "kontrol": "Aşağı ve yukarı vuruşlar eşit aralıklarla duyuluyor.",
           "en": {
             "baslik": "Two pairs in four counts",
-            "anlatim": "Tap your thigh on one and three, your palm on two and four. Stop after the palm tap on four.",
+            "anlatim": "Play D-T-D-T-. D means a thigh tap and T a palm tap. Tap your thigh on one and three, your palm on two and four. Stop after the palm tap on four.",
             "bak": "Do the palm taps come ahead of the count?",
             "kurtarma": "If you come up early, first say thigh, palm, thigh, palm slowly.",
             "ipucu": "Give both directions equal time."
           },
           "hedef": {
-            "desen": "DTDT",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -226,71 +236,92 @@
       "sira": 4,
       "baslik": "Sessiz sayılar",
       "en": "Silent counts",
-      "alt": "Vuruşu atla, saymayı sürdür",
-      "alt_en": "Skip a tap while keeping the count going",
+      "alt": "Sessiz sayıları koru, aralara hızlı tık çiftleri ekle",
+      "alt_en": "Keep counting through rests and add pairs of quick clicks",
       "dk": 4,
       "adimlar": [
         {
           "tur": "vurmali",
           "baslik": "Bir çal, bir bekle",
-          "anlatim": "Kısa çizgi bir sayılık sessizlik demek. Bir ve üçte bacağına vur. İki ve dörtte kaşıkları havada tutup saymayı sürdür.",
+          "anlatim": "D---D--- desenini çal. D bacağa vuruş demek. Her çizgi yarım vuruşluk sessizliktir. Bir ve üçte bacağına vur. İki ve dörtte kaşıkları havada tutup saymayı sürdür.",
           "bak": "Beklerken kaşıklar avucuna değiyor mu?",
           "kurtarma": "Arada tık duyarsan boş elini yana al.",
           "ipucu": "Sessiz sayıyı da sesli söyle.",
           "kontrol": "İki ve dört denirken kaşık sesi duyulmuyor.",
           "en": {
             "baslik": "Play one, rest one",
-            "anlatim": "A dash means one silent count. Tap your thigh on one and three. On two and four, hold the spoons in the air and keep counting.",
+            "anlatim": "Play D---D---. D means a thigh tap. Each dash is half a beat of silence. Tap your thigh on one and three. On two and four, hold the spoons in the air and keep counting.",
             "bak": "Do the spoons touch your palm as you wait?",
             "kurtarma": "If you hear a click in the gap, move your free hand aside.",
             "ipucu": "Say the silent count aloud too."
           },
           "hedef": {
-            "desen": "D-D-",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dörtte boşluk bırak",
-          "anlatim": "Avucunu yeniden bacağının üstüne getir. Birde bacağa, ikide avuca, üçte bacağa vur. Dörtte avuca değmeden bekle.",
+          "anlatim": "D-T-D--- desenini çal. D bacağa, T avuca vuruş demek. Avucunu yeniden bacağının üstüne getir. Birde bacağa, ikide avuca, üçte bacağa vur. Dörtte avuca değmeden bekle.",
           "bak": "Üçten sonra elin avuca kadar çıkıyor mu?",
           "kurtarma": "Dörtte de vuruyorsan üçten sonra kaşıkları iki yüzeyin arasında durdur.",
           "ipucu": "Üç tık, bir sessizlik.",
           "kontrol": "Bacaktaki üçüncü tıktan sonra dört sayısı sessiz geçiyor.",
           "en": {
             "baslik": "Leave four empty",
-            "anlatim": "Bring your palm back above your thigh. Tap thigh on one, palm on two and thigh on three. Wait on four without touching your palm.",
+            "anlatim": "Play D-T-D---. D means a thigh tap and T a palm tap. Bring your palm back above your thigh. Tap thigh on one, palm on two and thigh on three. Wait on four without touching your palm.",
             "bak": "Does your hand go all the way up after three?",
             "kurtarma": "If you tap on four too, stop the spoons halfway between the surfaces after three.",
             "ipucu": "Three clicks, one rest."
           },
           "hedef": {
-            "desen": "DTD-",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Boşluğu doldur",
-          "anlatim": "İki tur say. İlk turda bacak, avuç, bacak, bekle. İkinci turda bacak, avuç, bacak, avuç çal.",
+          "anlatim": "D-T-D---D-T-D-T- desenini çal. D bacağa, T avuca vuruş demek. İki tur say. İlk turda bacak, avuç, bacak, bekle. İkinci turda bacak, avuç, bacak, avuç çal.",
           "bak": "İkinci turdaki dörtte elin avuca ulaşıyor mu?",
           "kurtarma": "İki tur karışırsa yalnız son sayıları düşün. Önce bekle, sonra avuca vur.",
           "ipucu": "İlk dört sessiz, ikinci dört sesli.",
           "kontrol": "İlk tur boşlukla, ikinci tur avuç sesiyle bitiyor.",
           "en": {
             "baslik": "Fill the gap",
-            "anlatim": "Count two rounds. In the first, play thigh, palm, thigh, rest. In the second, play thigh, palm, thigh, palm.",
+            "anlatim": "Play D-T-D---D-T-D-T-. D means a thigh tap and T a palm tap. Count two rounds. In the first, play thigh, palm, thigh, rest. In the second, play thigh, palm, thigh, palm.",
             "bak": "Does your hand reach your palm on four in the second round?",
             "kurtarma": "If you mix up the rounds, focus on their endings. Rest the first time and tap your palm the next.",
             "ipucu": "The first four is silent, the second four sounds."
           },
           "hedef": {
-            "desen": "DTD-DTDT",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-T-D---D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "İki hızlı tık, bir boşluk",
+          "anlatim": "DT--DT-- deseninde D bacağa, T avuca vuruş demek. “Bir ve iki ve üç ve dört ve” diye say. Bir ve üçte bacağına, hemen ardından gelen “ve”lerde avucuna vur. “İki ve” ile “dört ve” boyunca sus.",
+          "bak": "Avuç tıkı bir sonraki sayıdan önce geliyor mu?",
+          "kurtarma": "Avuca geç kalırsan önce yalnızca “bir ve” diyerek bacak ve avuç vuruşlarını eşleştir.",
+          "ipucu": "Her tık çiftinden sonra elini iki yüzey arasında beklet.",
+          "kontrol": "İki kısa tıkın ardından bir tam vuruş sessizlik duyuluyor.",
+          "en": {
+            "baslik": "Two quick clicks and a rest",
+            "anlatim": "In DT--DT--, D means a thigh tap and T a palm tap. Count “one and two and three and four and”. Tap your thigh on one and three and your palm on the “and” right after each. Rest through “two and” and “four and”.",
+            "bak": "Does the palm click come before the next number?",
+            "kurtarma": "If the palm tap comes late, practise just “one and” with a thigh tap followed by a palm tap.",
+            "ipucu": "Hold your hand between the two surfaces after each pair of clicks."
+          },
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DT--DT--",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -309,64 +340,64 @@
         {
           "tur": "vurmali",
           "baslik": "Eşit sesle başla",
-          "anlatim": "Bacak ve avuç arasında sırayla dört vuruş çal. Şimdilik hepsini aynı hafiflikte tut.",
+          "anlatim": "D-T-D-T- desenini çal. D bacağa, T avuca vuruş demek. Bacak ve avuç arasında sırayla dört vuruş çal. Şimdilik hepsini aynı hafiflikte tut.",
           "bak": "Bir tık diğerlerini bastırıyor mu?",
           "kurtarma": "Yüksek çıkan vuruşu yumuşat.",
           "ipucu": "Önce sesleri eşitle.",
           "kontrol": "Tıkların ses düzeyi birbirine yakın.",
           "en": {
             "baslik": "Start evenly",
-            "anlatim": "Play four taps alternating between thigh and palm. Keep them all equally light for now.",
+            "anlatim": "Play D-T-D-T-. D means a thigh tap and T a palm tap. Play four taps alternating between thigh and palm. Keep them all equally light for now.",
             "bak": "Does one click stand out above the others?",
             "kurtarma": "Soften the louder tap.",
             "ipucu": "Match the volumes first."
           },
           "hedef": {
-            "desen": "DTDT",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Avucu vurgula",
-          "anlatim": "Örneği yalnızca vuruş sırasını ve tempoyu takip etmek için dinle. Vurguyu sen ekle. İki ve dörtte avucuna biraz daha belirgin vur. Bir ve üçte bacağına hafifçe dokun.",
+          "anlatim": "D-T-D-T- desenini çal. D bacağa, T avuca vuruş demek. Örneği yalnızca vuruş sırasını ve tempoyu takip etmek için dinle. Vurguyu sen ekle. İki ve dörtte avucuna biraz daha belirgin vur. Bir ve üçte bacağına hafifçe dokun.",
           "bak": "Vurgulu tıklar erken mi geliyor?",
           "kurtarma": "Vurgular erken geliyorsa yavaşça say ve avucuna tam iki ve dörtte vur. Avucuna sert vuruyorsan vuruşunu yumuşat. Farkı bacak vuruşlarını hafifleterek yarat. Elin acırsa dur.",
           "ipucu": "Vurgu sesi değiştirir, hız aynı kalır.",
           "kontrol": "Avuç tıkları biraz daha belirgin, aralıklar eşit.",
           "en": {
             "baslik": "Accent the palm",
-            "anlatim": "Use the example only as a guide to the sequence and tempo. Add the accents yourself. Give the palm taps on two and four a little more weight. Touch your thigh lightly on one and three.",
+            "anlatim": "Play D-T-D-T-. D means a thigh tap and T a palm tap. Use the example only as a guide to the sequence and tempo. Add the accents yourself. Give the palm taps on two and four a little more weight. Touch your thigh lightly on one and three.",
             "bak": "Do the accents come early?",
             "kurtarma": "If the accents come early, count slowly and tap your palm right on two and four. If you’re hitting your palm hard, ease off and make the contrast by softening the thigh taps. Stop if your hand hurts.",
             "ipucu": "Change the volume and keep the speed steady."
           },
           "hedef": {
-            "desen": "DTDT",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Vurguyu ikinci turda ekle",
-          "anlatim": "Örneği yalnızca vuruş sırasını ve tempoyu takip etmek için dinle. İlk dört sayıda bacak ve avuç vuruşlarını eşit çal. Durmadan ikinci tura geç. Yalnızca ikinci turda iki ve dörtte avuç vuruşlarını vurgula.",
+          "anlatim": "D-T-D-T-D-T-D-T- desenini çal. D bacağa, T avuca vuruş demek. Örneği yalnızca vuruş sırasını ve tempoyu takip etmek için dinle. İlk dört sayıda bacak ve avuç vuruşlarını eşit çal. Durmadan ikinci tura geç. Yalnızca ikinci turda iki ve dörtte avuç vuruşlarını vurgula.",
           "bak": "İkinci turda bacak sesi de yükseliyor mu?",
           "kurtarma": "Farkı duyamıyorsan ikinci turda bir ve üçü daha hafif çal.",
           "ipucu": "İlk tur düz, ikinci tur vurgulu.",
           "kontrol": "İkinci turda avuç sesleri öne çıkıyor ve tempo değişmiyor.",
           "en": {
             "baslik": "Add accents in round two",
-            "anlatim": "Use the example only as a guide to the sequence and tempo. Play thigh and palm evenly for four counts. Go straight into the next round. Only in the second round, accent the palm taps on two and four.",
+            "anlatim": "Play D-T-D-T-D-T-D-T-. D means a thigh tap and T a palm tap. Use the example only as a guide to the sequence and tempo. Play thigh and palm evenly for four counts. Go straight into the next round. Only in the second round, accent the palm taps on two and four.",
             "bak": "Do the thigh taps get louder in the second round too?",
             "kurtarma": "If the difference is hard to hear, play one and three more softly in round two.",
             "ipucu": "Even first, accented second."
           },
           "hedef": {
-            "desen": "DTDTDTDT",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-T-D-T-D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -415,19 +446,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Ritme geri dön",
-          "anlatim": "Bir tarama yap. Bacağına gelen son tıkı bir say. Boş avucunu aşağı çevir. İkide avuca, üçte bacağa, dörtte avuca vur ve dur.",
+          "anlatim": "D-T-D-T- deseninde D bacağa, T avuca vuruş demek. Birden hemen önce parmaklarını tara. Bacağına gelen son tıkı bir say. Boş avucunu aşağı çevir. İkide avuca, üçte bacağa, dörtte avuca vur ve dur.",
           "bak": "Taramanın sonunda bacağa tekrar vuruyor musun?",
           "kurtarma": "Fazladan tık gelirse tarama biter bitmez avuç vuruşuna hazırlan.",
           "ipucu": "Taramanın son tıkı ritmin başı.",
           "kontrol": "Tarama bacakta bitiyor ve ardından avuç, bacak, avuç sesleri geliyor.",
           "en": {
             "baslik": "Return to the beat",
-            "anlatim": "Play a roll. Count the final click on your thigh as one. Turn your free palm down. Tap palm on two, thigh on three and palm on four, then stop.",
+            "anlatim": "In D-T-D-T-, D means a thigh tap and T a palm tap. Start the finger roll just before one. Count its final click on your thigh as one. Turn your free palm down. Tap palm on two, thigh on three and palm on four, then stop.",
             "bak": "Do you tap your thigh again at the end of the roll?",
             "kurtarma": "If there’s an extra click, get ready for the palm tap as soon as the roll ends.",
             "ipucu": "The last click of the roll starts the beat."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Taramadan sonra iki tur çal",
+          "anlatim": "D-T-D---D-T-D-T- deseninde D bacağa, T avuca vuruş demek. Taramayı ilk turun birinde bacağında bitir. Avucunu aşağı çevir. İkide avuca, üçte bacağa vur, dörtte bekle. İkinci turda tarama yapmadan bacak, avuç, bacak, avuç çal.",
+          "bak": "Boşluktan sonra doğrudan bacağına vuruyor musun?",
+          "kurtarma": "İkinci tura geçerken duraksarsan önce taramasız çal. Sonra taramayı yalnızca ilk tıkın önüne ekle.",
+          "ipucu": "İlk turun dördünü sesli sayarken kaşıkları bacağının üstünde hazır tut.",
+          "kontrol": "Tarama ilk bacak vuruşuyla bitiyor. Sessiz dördün ardından dört düzenli tık geliyor.",
+          "en": {
+            "baslik": "Play two rounds after the roll",
+            "anlatim": "In D-T-D---D-T-D-T-, D means a thigh tap and T a palm tap. Finish the roll on your thigh on one of the first round. Turn your palm down. Tap palm on two, thigh on three and rest on four. In the second round, play thigh, palm, thigh, palm without another roll.",
+            "bak": "Do you go straight to your thigh after the rest?",
+            "kurtarma": "If you hesitate going into the second round, play without the roll first. Then add the roll just before the first click only.",
+            "ipucu": "Keep the spoons ready above your thigh as you count the first round’s four aloud."
+          },
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D---D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]

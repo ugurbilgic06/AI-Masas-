@@ -44,19 +44,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dokun ve dinle",
-          "anlatim": "Seçtiğin yere tokmakla çok hafifçe bir kez vur. Tokmağı geri çek ve ses kaybolana kadar dinle. Ses kulağını rahatsız ederse dur.",
+          "anlatim": "D------- deseninde D tokmakla hafif bir vuruş demek. Her sayımda iki işaret var. Çizgide yeniden vurma. Birde seçtiğin yere çok hafifçe vur ve tokmağı geri çek. İki, üç, dört diye say. Ses hâlâ sürüyorsa sönene kadar dinle. Ses kulağını rahatsız ederse dur.",
           "bak": "Tokmak vuruştan sonra yüzeyden ayrılıyor mu?",
           "kontrol": "Tek bir vuruş duyuluyor ve ardından çınlama yavaşça azalıyor.",
           "kurtarma": "Ses hemen kesildiyse tokmağı yüzeye dayamadan yeniden dene.",
           "ipucu": "Tek vuruş yeter.",
           "en": {
             "baslik": "Tap and listen",
-            "anlatim": "Tap your spot very gently once. Draw the mallet back and listen until the sound fades. Stop if the sound hurts your ears.",
+            "anlatim": "In D-------, D means a gentle mallet tap. Each count spans two symbols. A dash means no new tap. On one, tap your spot very gently and draw the mallet back. Count two, three, four. If the gong is still ringing, listen until it fades. Stop if the sound bothers your ears.",
             "bak": "Does the mallet leave the surface after the tap?",
             "kurtarma": "If the sound cuts off, try again without resting the mallet on the gong.",
             "ipucu": "One tap is enough."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 48
           }
         }
       ]
@@ -73,35 +78,45 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İlk noktayı hatırla",
-          "anlatim": "İlk derste bulduğun yere hafifçe vur. İlk temastan sonra alttan gelen uğultuyu dinle.",
+          "anlatim": "D------- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Birde ilk derste bulduğun yere vur. İki, üç ve dörtte ilk temastan sonra kalan uğultuyu dinle.",
           "bak": "Tokmak önceki hedefe geliyor mu?",
           "kontrol": "Vuruşun başlangıcı ve ardından kalan ses ayırt ediliyor.",
           "kurtarma": "Yeri unuttuysan merkezden yaklaşık bir el eni aşağı in. Kenara denk gelirse yarı yolda dur.",
           "ipucu": "Vuruştan sonra ne kalıyor?",
           "en": {
             "baslik": "Recall your first spot",
-            "anlatim": "Tap the spot from lesson one gently. Listen for a low hum after the initial contact.",
+            "anlatim": "In D-------, D means a gentle mallet tap. A dash means no new tap. On one, tap the spot you found in the first lesson. On two, three and four, listen for the hum that follows the initial contact.",
             "bak": "Does the mallet land on the previous spot?",
             "kurtarma": "If you’ve forgotten the spot, go down about one hand’s width from the center. If that reaches the rim, stop halfway.",
             "ipucu": "What lingers after the tap?"
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Biraz yukarı çık",
-          "anlatim": "Ses sönünce ilk noktadan merkeze doğru yaklaşık iki santim yukarı çık. Aynı hafiflikle vur. Uğultu daha mı dolgun, daha mı ince?",
+          "anlatim": "--D----- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Önceki ses sönünce başla. Birde tokmağı ilk noktadan merkeze doğru yaklaşık iki santim yukarı taşı. İkide aynı hafiflikle vur. Üç ve dörtte dinle. Uğultu daha mı dolgun, daha mı ince?",
           "bak": "İkinci nokta merkeze daha yakın mı?",
           "kontrol": "İki vuruşun ses rengi ayrı ayrı duyuluyor.",
           "kurtarma": "Farkı duymadıysan gözünü ilk noktaya çevir ve iki yeri sırayla yeniden dene.",
           "ipucu": "Yalnızca vuruş yerini değiştir.",
           "en": {
             "baslik": "Move up a little",
-            "anlatim": "Once the sound fades, move about two centimeters up toward the center from the first spot. Tap just as gently. Is the hum fuller or thinner?",
+            "anlatim": "In --D-----, D means a gentle mallet tap. A dash means no new tap. Start once the previous sound fades. On one, move the mallet about two centimeters up from the first spot toward the center. On two, tap just as gently. Listen on three and four. Is the hum fuller or thinner?",
             "bak": "Is the second spot closer to the center?",
             "kurtarma": "If you hear no difference, look back at the first spot and try both in order again.",
             "ipucu": "Change only the playing spot."
+          },
+          "hedef": {
+            "desen": "--D-----",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
@@ -134,51 +149,67 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sesi açık bırak",
-          "anlatim": "Seçtiğin yere hafifçe vur. Boş elini gongdan uzak tutarak yavaşça dörde kadar say. Sesin nasıl azaldığını dinle.",
+          "anlatim": "D------- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Birde seçtiğin yere vur ve tokmağı çek. Boş elini gongdan uzak tut. İki, üç, dört diye sayarken sesin nasıl azaldığını dinle.",
           "bak": "Boş el yüzeyden uzakta mı?",
           "kontrol": "Ses kendi kendine azalıyor.",
           "kurtarma": "Çınlama aniden kesilirse tokmağın gonga geri değip değmediğine bak.",
           "ipucu": "Dörde kadar sadece dinle.",
           "en": {
             "baslik": "Let it ring",
-            "anlatim": "Tap your chosen spot gently. Keep your free hand away from the gong and count slowly to four. Listen to the sound fade.",
+            "anlatim": "In D-------, D means a gentle mallet tap. A dash means no new tap. On one, tap your chosen spot and draw the mallet back. Keep your free hand away from the gong. Listen to the sound fade as you count two, three, four.",
             "bak": "Is the free hand clear of the surface?",
             "kurtarma": "If the ringing stops abruptly, check whether the mallet touched the gong again.",
             "ipucu": "Just listen for four counts."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İkide sustur",
-          "anlatim": "Birde hafifçe vur. Tokmağı çek. İkide boş elini küçük gongun yüzeyine koy ve ses sönene kadar orada tut. Buna susturma denir.",
+          "anlatim": "D------- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Birde hafifçe vur. Tokmağı çek. İkide boş elini küçük gongun yüzeyine koy ve ses sönene kadar orada tut. Buna susturma denir.",
           "bak": "Tokmak çekildikten sonra mı el değiyor?",
           "kontrol": "El değince çınlama belirgin biçimde azalıyor.",
           "kurtarma": "Elinle ikinci bir vuruş duyarsan elini yüzeye daha yavaş koy.",
           "ipucu": "Birde tokmak, ikide el.",
           "en": {
             "baslik": "Damp on two",
-            "anlatim": "Tap gently on one. Pull the mallet away. On two, place your free hand on the face of the small gong and leave it there until the sound dies away. This is called damping.",
+            "anlatim": "In D-------, D means a gentle mallet tap. A dash means no new tap. Tap gently on one. Pull the mallet away. On two, place your free hand on the face of the small gong and leave it there until the sound dies away. This is called damping.",
             "bak": "Does the hand touch after the mallet moves away?",
             "kurtarma": "If your hand makes a second impact sound, bring it to the surface more gently.",
             "ipucu": "Mallet on one, hand on two."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Uzun ve kısa",
-          "anlatim": "Elini kaldır. Bir kez vur ve sesi kendiliğinden sönmeye bırak. Sonra aynı yere tekrar vur ve tokmağı çeker çekmez elinle sustur.",
-          "bak": "El yalnızca ikinci vuruştan sonra mı değiyor?",
-          "kontrol": "İkinci ses ilkinden daha kısa ve kuru.",
-          "kurtarma": "İlk ses de kısa kaldıysa başlamadan önce boş elini gongdan ayır.",
-          "ipucu": "Aynı vuruş, farklı süre.",
+          "anlatim": "D-------D------- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Boş elini gongdan kaldır. İlk turda “bir” derken vur ve iki, üç, dört diye sayarken sesi açık bırak. İkinci turda yine “bir” derken aynı yere vur. İkide boş elini yüzeye koy ve dört sayımı bitene kadar orada tut.",
+          "bak": "Her iki turda da “bir” derken mi vuruyorsun? Boş elin ikinci turun ikinci sayımına kadar gongdan uzakta mı?",
+          "kontrol": "Her turun ilk sayımında tek vuruş duyuluyor. İkinci ses ilkinden daha kısa sürüyor.",
+          "kurtarma": "Geç vuruyorsan önce tokmaksız iki tur say. Her turda “bir” yerine “vur” de. İlk ses de kısa kaldıysa başlamadan önce boş elini gongdan ayır.",
+          "ipucu": "İki turda da birde vur. Yalnız ikinci turda ikide sustur.",
           "en": {
             "baslik": "Long and short",
-            "anlatim": "Lift your hand. Tap once and let the sound fade naturally. Then tap the same spot again and damp by hand as soon as the mallet clears the gong.",
-            "bak": "Does the hand touch only after the second tap?",
-            "kurtarma": "If the first sound is short too, take your free hand off the gong before starting.",
-            "ipucu": "Same tap, different lengths."
+            "anlatim": "In D-------D-------, D means a gentle mallet tap. A dash means no new tap. Lift your free hand off the gong. In the first group of four counts, tap on count one and let the gong ring. Start counting from one again and tap the same spot on count one. On two, place your free hand on the surface and keep it there through four.",
+            "bak": "Do you tap on count one in both groups? Does your free hand stay clear until count two of the second group?",
+            "kurtarma": "If you tap late, count two groups of four without the mallet first. Say “tap” instead of “one” in each group. If the first sound is short too, take your free hand off the gong before starting.",
+            "ipucu": "Tap on one in both groups. Damp on two only in the second group.",
+            "kontrol": "You hear a single tap on count one of each group. The second sound is shorter than the first."
+          },
+          "hedef": {
+            "desen": "D-------D-------",
+            "bolum": 2,
+            "tempo": 48
           }
         }
       ]
@@ -197,19 +228,19 @@
         {
           "tur": "vurmali",
           "baslik": "Birde başla",
-          "anlatim": "Her işaret bir sayım sürer. D hafif bir vuruş demek. Çizgide yeniden vurma. Birde vur, iki, üç, dört diye sayarken sesi açık bırak.",
+          "anlatim": "D------- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Birde vur, iki, üç, dört diye sayarken sesi açık bırak.",
           "bak": "Tokmak birden sonra yüzeyden uzak mı?",
           "kontrol": "Dört sayım boyunca yalnızca bir ses başlangıcı duyuluyor.",
           "kurtarma": "Çizgide vuruyorsan önce deseni sesle oku. Vur, bekle, bekle, bekle.",
           "ipucu": "Çizgide çınlama sürebilir.",
           "hedef": {
-            "desen": "D---",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Start on one",
-            "anlatim": "Each symbol lasts one beat. D means a gentle tap. A dash means no new tap. Play on one and let it ring as you count two, three, four.",
+            "anlatim": "In D-------, D means a gentle mallet tap. A dash means no new tap. Tap on one and let the gong ring as you count two, three, four.",
             "bak": "Does the mallet stay clear after one?",
             "kurtarma": "If you play on a dash, speak the pattern first. Tap, wait, wait, wait.",
             "ipucu": "The ring can continue through a dash."
@@ -218,19 +249,19 @@
         {
           "tur": "vurmali",
           "baslik": "Üçte yeniden vur",
-          "anlatim": "Birde ve üçte aynı yere hafifçe vur. İkide ve dörtte sesin sürmesine izin ver.",
+          "anlatim": "D---D--- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Birde ve üçte aynı yere hafifçe vur. İkide ve dörtte sesin sürmesine izin ver.",
           "bak": "İkide ve dörtte tokmak yüzeyden ayrı mı?",
           "kontrol": "İki vuruşun arasında bir boş sayım duyuluyor.",
           "kurtarma": "Üçe erken girersen ikiyi yüksek sesle söyle.",
           "ipucu": "Vur, bekle, vur, bekle.",
           "hedef": {
-            "desen": "D-D-",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Play again on three",
-            "anlatim": "Tap the same spot gently on one and three. Let it ring on two and four.",
+            "anlatim": "In D---D---, D means a gentle mallet tap. A dash means no new tap. Tap the same spot gently on one and three. Let it ring on two and four.",
             "bak": "Is the mallet clear on two and four?",
             "kurtarma": "If you come in early on three, say two aloud.",
             "ipucu": "Tap, wait, tap, wait."
@@ -239,19 +270,19 @@
         {
           "tur": "vurmali",
           "baslik": "İki turu bağla",
-          "anlatim": "Bir ve üçte vurduğun dört sayılık kalıbı ara vermeden iki kez çal. İkinci turda da hafif kal.",
+          "anlatim": "D---D---D---D--- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Bir ve üçte vurduğun dört sayılık kalıbı ara vermeden iki kez çal. İkinci turda da hafif kal.",
           "bak": "Tur değişirken tokmak fazladan vuruyor mu?",
           "kontrol": "Turların birleştiği yerde vuruş aralığı değişmiyor.",
           "kurtarma": "Ses büyüyorsa ikinci turdaki vuruşları hafiflet.",
           "ipucu": "Dörtten sonra hemen bir gelir.",
           "hedef": {
-            "desen": "D-D-D-D-",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D---D---D---D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Link two rounds",
-            "anlatim": "Play the four-beat pattern with taps on one and three twice without a break. Keep the second round gentle too.",
+            "anlatim": "In D---D---D---D---, D means a gentle mallet tap. A dash means no new tap. Play the four-beat pattern with taps on one and three twice without a break. Keep the second round gentle too.",
             "bak": "Is there an extra stroke between rounds?",
             "kurtarma": "If the sound builds, lighten the taps in round two.",
             "ipucu": "One comes right after four."
@@ -273,19 +304,19 @@
         {
           "tur": "vurmali",
           "baslik": "İkiyi bekle",
-          "anlatim": "Gong sessizken başla. “Bir” derken bekle. İki derken hafifçe vur. Üç ve dört boyunca dinle.",
+          "anlatim": "--D----- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Gong sessizken başla. “Bir” derken bekle. İki derken hafifçe vur. Üç ve dört boyunca dinle.",
           "bak": "İlk sayımda tokmak bekliyor mu?",
           "kontrol": "Önce bir sayım sessizlik, sonra tek vuruş duyuluyor.",
           "kurtarma": "Birde vuruyorsan önce tokmaksız say ve yalnız ikide “vur” de.",
           "ipucu": "Bir boş, iki dolu.",
           "hedef": {
-            "desen": "-D--",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "--D-----",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Wait for two",
-            "anlatim": "Start with a silent gong. Say one and wait. Tap gently as you say two. Listen through three and four.",
+            "anlatim": "In --D-----, D means a gentle mallet tap. A dash means no new tap. Start with a silent gong. Say one and wait. Tap gently as you say two. Listen through three and four.",
             "bak": "Does the mallet wait on the first beat?",
             "kurtarma": "If you play on one, count without the mallet first and replace two with “tap.”",
             "ipucu": "Wait on one, play on two."
@@ -294,19 +325,19 @@
         {
           "tur": "vurmali",
           "baslik": "Dördü ekle",
-          "anlatim": "Bir ve üçü sesli say. İki ve dörtte hafifçe vur. Dörtteki sesi açık bırak.",
+          "anlatim": "--D---D- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Bir ve üçü sesli say. İki ve dörtte hafifçe vur. Dörtteki sesi açık bırak.",
           "bak": "İkinci vuruş dörde denk geliyor mu?",
           "kontrol": "İki ve dörtteki vuruşlar arasında üç sayımı duyuluyor.",
           "kurtarma": "Dörde erken giriyorsan üçü de diğer sayılar kadar uzun tut.",
           "ipucu": "Bir, vur, üç, vur.",
           "hedef": {
-            "desen": "-D-D",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "--D---D-",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Add beat four",
-            "anlatim": "Count one and three aloud. Tap gently on two and four. Let the tap on four ring.",
+            "anlatim": "In --D---D-, D means a gentle mallet tap. A dash means no new tap. Count one and three aloud. Tap gently on two and four. Let the tap on four ring.",
             "bak": "Does the second tap fall on four?",
             "kurtarma": "If you play four early, give three as much time as the other beats.",
             "ipucu": "One, tap, three, tap."
@@ -315,19 +346,19 @@
         {
           "tur": "vurmali",
           "baslik": "Yan yana iki ses",
-          "anlatim": "Birde bekle. İkide ve hemen sonraki üçte hafifçe vur. Dörtte yeniden vurma. Çınlamayı dinle.",
+          "anlatim": "--D-D--- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Birde bekle. İkide ve hemen sonraki üçte hafifçe vur. Dörtte yeniden vurma. Çınlamayı dinle.",
           "bak": "Tokmak iki vuruş arasında yüzeyden ayrılıyor mu?",
           "kontrol": "İki ayrı ses başlangıcı art arda duyuluyor.",
           "kurtarma": "Vuruşlar karışıyorsa önce yavaşça “bir, vur, vur, dört” diye söyle.",
           "ipucu": "İkiyle üç arasına boş sayım ekleme.",
           "hedef": {
-            "desen": "-DD-",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "--D-D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Two taps in a row",
-            "anlatim": "Wait on one. Tap gently on two and again on the very next beat, three. Don’t strike on four. Listen to the ring.",
+            "anlatim": "In --D-D---, D means a gentle mallet tap. A dash means no new tap. Wait on one. Tap gently on two and again on the very next beat, three. Don’t strike on four. Listen to the ring.",
             "bak": "Does the mallet leave the surface between taps?",
             "kurtarma": "If the taps blur together, slowly say “one, tap, tap, four” first.",
             "ipucu": "Leave no extra beat between two and three."
@@ -349,19 +380,19 @@
         {
           "tur": "vurmali",
           "baslik": "Çağrı",
-          "anlatim": "Dört sayım bir ölçü olsun. İlk ölçüde yalnız birde hafifçe vur. İki, üç ve dörtte elini değdirmeden saymayı sürdür.",
+          "anlatim": "D------- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Dört sayım bir ölçü olsun. İlk ölçüde yalnız birde hafifçe vur. İki, üç ve dörtte elini değdirmeden saymayı sürdür.",
           "bak": "El gongdan uzakta mı?",
           "kontrol": "Tek vuruştan sonra çınlama serbestçe azalıyor.",
           "kurtarma": "İkinci kez vurmak istersen kalan sayıları sesli söyle.",
           "ipucu": "Çağrı tek vuruş.",
           "hedef": {
-            "desen": "D---",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "The call",
-            "anlatim": "Let four beats make one bar. In the first bar, tap gently on one only. Keep counting two, three, four without touching the gong.",
+            "anlatim": "In D-------, D means a gentle mallet tap. A dash means no new tap. Let four beats make one bar. In the first bar, tap gently on one only. Keep counting two, three, four without touching the gong.",
             "bak": "Is the hand clear of the gong?",
             "kurtarma": "If you feel like tapping again, say the remaining counts aloud.",
             "ipucu": "The call is a single tap."
@@ -370,19 +401,19 @@
         {
           "tur": "vurmali",
           "baslik": "Cevap",
-          "anlatim": "Şimdi ikinci ölçüyü tek başına çal. Birde bekle, iki ve üçte hafifçe vur. Dörtte boş elinle sustur.",
+          "anlatim": "--D-D--- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Şimdi ikinci ölçüyü tek başına çal. Birde bekle, iki ve üçte hafifçe vur. Dörtte boş elinle sustur.",
           "bak": "El üçteki vuruştan sonra dörtte mi değiyor?",
           "kontrol": "Arka arkaya iki vuruş duyuluyor ve dörtte çınlama kesiliyor.",
           "kurtarma": "Erken susturuyorsan üçte tokmağı çekip dört derken elini koy.",
           "ipucu": "Bekle, vur, vur, sustur.",
           "hedef": {
-            "desen": "-DD-",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "--D-D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "The answer",
-            "anlatim": "Now play the second bar by itself. Wait on one, tap gently on two and three, then damp with your free hand on four.",
+            "anlatim": "In --D-D---, D means a gentle mallet tap. A dash means no new tap. Now play the second bar by itself. Wait on one, tap gently on two and three, then damp with your free hand on four.",
             "bak": "Does the hand touch on four after the tap on three?",
             "kurtarma": "If you damp too soon, pull the mallet away on three and place your hand as you say four.",
             "ipucu": "Wait, tap, tap, damp."
@@ -391,22 +422,23 @@
         {
           "tur": "vurmali",
           "baslik": "Çağrı ve cevap",
-          "anlatim": "Elini kaldır. İlk ölçüde birde vur ve sesi açık bırak. Yeniden birden say. Bu kez birde bekle, iki ve üçte vur, dörtte elinle sustur.",
-          "bak": "İkinci ölçünün birinde tokmak bekliyor mu?",
-          "kontrol": "Uzun bir sesin ardından iki yakın vuruş ve belirgin bir bitiş duyuluyor.",
-          "kurtarma": "Cevap erken gelirse ilk ölçünün dördünü ve ikinci ölçünün birini peş peşe sesli say.",
-          "ipucu": "Yalnız ikinci ölçünün dördünde sustur.",
+          "anlatim": "D---------D-D--- deseninde D hafif tokmak vuruşudur. Çizgide yeniden vurma. Elini kaldır. İlk ölçüde birde vur ve sesi açık bırak. Yeniden birden say. Bu kez birde bekle, iki ve üçte vur, dörtte elinle sustur.",
+          "bak": "İkinci ölçünün ilk sayımında tokmak bekliyor mu?",
+          "kontrol": "İlk ölçünün ilk sayımında tek vuruş duyuluyor. İkinci ölçünün ilk sayımında yeni vuruş yok. İki ve üçte birer vuruş duyuluyor, dörtte çınlama kesiliyor.",
+          "kurtarma": "Cevaba erken giriyorsan ilk ölçünün sonundan başlayarak “dört, bir, vur, vur, sustur” diye say.",
+          "ipucu": "İkinci ölçüde birde bekle, iki ve üçte vur, dörtte sustur.",
           "hedef": {
-            "desen": "D----DD-",
-            "tempo": 60,
-            "bolum": 1
+            "desen": "D---------D-D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Call and answer",
-            "anlatim": "Lift your hand. Tap on one in the first bar and let it ring. Start counting from one again. This time wait on one, tap on two and three, and damp by hand on four.",
+            "anlatim": "In D---------D-D---, D means a gentle mallet tap. A dash means no new tap. Lift your hand. Tap on one in the first bar and let it ring. Start counting from one again. This time wait on one, tap on two and three, and damp by hand on four.",
             "bak": "Does the mallet wait on beat one of the second bar?",
-            "kurtarma": "If the answer comes early, count four of the first bar and one of the second aloud in succession.",
-            "ipucu": "Damp only on four of the second bar."
+            "kurtarma": "If the answer comes early, start on the last beat of the first bar and say “four, one, tap, tap, damp.”",
+            "ipucu": "In the second bar, wait on one, tap on two and three, and damp on four.",
+            "kontrol": "You hear one tap on beat one of the first bar. There is no new tap on beat one of the second bar. You hear taps on two and three, and the ringing stops on four."
           }
         }
       ]

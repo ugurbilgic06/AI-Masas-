@@ -70,7 +70,7 @@
       "en": "First sound on the inner string",
       "alt": "Akordu kontrol et ve yayı iki yönde kullan",
       "alt_en": "Check tuning and bow in both directions",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -119,6 +119,22 @@
             "kurtarma": "If the sound gets higher, stop. Rest the hair against just the thick string again.",
             "ipucu": "Return to the middle on the same string."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İç telde gidiş dönüş",
+          "anlatim": "Açık iç telde Fa, Fa çal. Yayın ortasından başlayıp iki vuruş sağa çek, iki vuruş sola it. İlk Fa’yı dinle ve dönüşte aynı sesi aynı süreyle tekrarla.",
+          "bak": "Dönüşteki Fa da iki vuruş sürüyor mu?",
+          "kontrol": "İki Fa eşit sürüyor ve yay ortaya dönüyor.",
+          "kurtarma": "Dönüş erken bitiyorsa sola daha yavaş it.",
+          "ipucu": "İki çek, iki it.",
+          "en": {
+            "baslik": "Bow out and back on the inner string",
+            "anlatim": "Play F, F on the open inner string. Start at the middle of the bow, pull right for two beats and push left for two. Listen to the first F and match its pitch and length on the return.",
+            "bak": "Does the returning F also last two beats?",
+            "kurtarma": "If the return ends early, push left more slowly.",
+            "ipucu": "Pull for two, push for two."
+          }
         }
       ]
     },
@@ -131,7 +147,7 @@
       "en": "Find the outer string’s sound",
       "alt": "İnce teli tek başına duy ve iki sesi karşılaştır",
       "alt_en": "Isolate the thin string and compare the two sounds",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -180,6 +196,22 @@
             "kurtarma": "If the sounds match, pause at the change and check that the hair touches the thin string.",
             "ipucu": "Inner to outer, low to high."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Pesten tize",
+          "anlatim": "Açık tellerde Fa, Fa, Do, Do çal. İç telde bir vuruş sağa çek, bir vuruş sola it. Bir vuruş durup dış tele geç. Duyduğun ritmi dış telde tekrarla.",
+          "bak": "İki Do ile iki Fa aynı ritimde mi?",
+          "kontrol": "Bir vuruşluk boşluktan sonra aynı ritim daha tiz duyuluyor.",
+          "kurtarma": "Geçişte ses çıkarsa sağ elin durana kadar iç telde kal.",
+          "ipucu": "Fa, Fa, sus, Do, Do.",
+          "en": {
+            "baslik": "Low to high",
+            "anlatim": "Play F, F, C, C on the open strings. On the inner string, pull right for one beat and push left for one beat. Pause for one beat to switch to the outer string. Repeat the rhythm you heard on the outer string.",
+            "bak": "Do the two Cs match the rhythm of the two Fs?",
+            "kurtarma": "If the switch makes a sound, stay on the inner string until your right hand stops.",
+            "ipucu": "F, F, rest, C, C."
+          }
         }
       ]
     },
@@ -190,9 +222,9 @@
       "sira": 4,
       "baslik": "Sesi dört vuruşa yay",
       "en": "Sustain a sound for four beats",
-      "alt": "Tek yayda uzun ses ve düzenli dönüş",
-      "alt_en": "One long stroke and a steady return",
-      "dk": 5,
+      "alt": "Dört vuruşluk çekiş, kesintisiz ve susuşlu dönüş",
+      "alt_en": "A four-beat pull and a return with or without a rest",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -241,6 +273,22 @@
             "kurtarma": "If the return is short, push left more slowly.",
             "ipucu": "Pull for four, push for four."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört vuruşluk yay",
+          "anlatim": "Açık iç telde Fa, Fa, Fa çal. İlk Fa için yayın ortasından dört vuruş sağa çek. İkinci Fa için iki vuruş sola it, bir vuruş dur. Son Fa için iki vuruş daha sola iterek ortaya dön. Dinle ve tekrarla.",
+          "bak": "Son iki Fa arasında bir vuruş bekledin mi?",
+          "kontrol": "Uzun sesi aralarında bir vuruşluk boşluk olan iki kısa ses izliyor.",
+          "kurtarma": "Son Fa için yay kalmıyorsa ilk itişte dönüş yolunun yarısında dur.",
+          "ipucu": "Dört çek, iki it, sus, iki it.",
+          "en": {
+            "baslik": "Four beats in one bow",
+            "anlatim": "Play F, F, F on the open inner string. Start at mid-bow and pull right for four beats for the first F. Push left for two beats for the second F and rest for one beat. Push left for two more beats to return to the middle on the last F. Listen and repeat.",
+            "bak": "Did you wait one beat between the last two Fs?",
+            "kurtarma": "If you run out of bow for the last F, stop halfway back on the first push.",
+            "ipucu": "Pull for four, push for two, rest, push for two."
+          }
         }
       ]
     },
@@ -253,7 +301,7 @@
       "en": "One beat of silence",
       "alt": "Yayı durdururken saymayı sürdür",
       "alt_en": "Keep counting while the bow stops",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -302,6 +350,22 @@
             "kurtarma": "If you hear the switch, slow the count and change strings after stopping the bow.",
             "ipucu": "Play, switch, play, switch."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Susuşta tel değişimi",
+          "anlatim": "Açık tellerde Do, sus, Fa, sus çal. Birde dış telde sağa çek. İkide durup iç tele geç. Üçte sola it. Dörtte durup dış tele dön. İlk turu dinle, ikinci turda boşlukları aynı uzunlukta tut.",
+          "bak": "Yeni turun Do’sundan önce bir vuruş susuyor musun?",
+          "kontrol": "Her turda tiz sesi ve pes sesi birer vuruş sessizlik izliyor.",
+          "kurtarma": "Do erken gelirse dört derken yalnızca tel değiştir.",
+          "ipucu": "Dış, sus, iç, sus.",
+          "en": {
+            "baslik": "Switch strings during the rest",
+            "anlatim": "Play C, rest, F, rest on the open strings. Pull right on the outer string on one. Stop and switch to the inner string on two. Push left on three. Stop and switch back to the outer string on four. Listen to the first round and match the rests in the second.",
+            "bak": "Do you rest for one beat before the C of the next round?",
+            "kurtarma": "If C comes early, just switch strings as you count four.",
+            "ipucu": "Outer, rest, inner, rest."
+          }
         }
       ]
     },
@@ -314,7 +378,7 @@
       "en": "Echo on two strings",
       "alt": "Sekiz vuruşluk özgün bir soru ve cevap",
       "alt_en": "An original eight-beat call and response",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -361,6 +425,22 @@
             "anlatim": "Start at mid-bow on the inner string. Count to four twice. Each time pull right for two beats, stop for one beat to switch strings, then push left for one beat. Start the answer immediately on the outer string where the call ends.",
             "bak": "Can you hear the two high sounds in the middle separately?",
             "kurtarma": "If a gap creeps in, practice one beat left followed by two beats right on the outer string.",
+            "ipucu": "Inner, outer, outer, inner."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyı ezberden çal",
+          "anlatim": "Açık tellerde Fa, sus, Do ve ardından Do, sus, Fa çal. Her yarıda iki vuruş sağa çek, bir vuruş durup tel değiştir ve bir vuruş sola it. İlk turu dinle. Sonra gözünü metinden ayırıp aynı ezgiyi tekrarla.",
+          "bak": "Tekrarda da kısa Do’nun hemen ardından uzun Do geliyor mu?",
+          "kontrol": "İkinci turda da ezgi Fa ile başlayıp iki ayrı Do’dan sonra Fa’ya dönüyor.",
+          "kurtarma": "Sırayı unutursan önce tel adlarını söyle, sonra çal.",
+          "ipucu": "İç, dış, dış, iç.",
+          "en": {
+            "baslik": "Play the echo from memory",
+            "anlatim": "On the open strings, play F, rest, C followed by C, rest, F. In each half, pull right for two beats, rest for one beat while switching strings and push left for one beat. Listen to the first round. Then look away from the text and repeat the tune.",
+            "bak": "On the repeat, does the long C still come right after the short C?",
+            "kurtarma": "If you forget the order, say the string names first, then play.",
             "ipucu": "Inner, outer, outer, inner."
           }
         }

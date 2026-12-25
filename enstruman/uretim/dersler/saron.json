@@ -44,19 +44,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çınlamayı dinle",
-          "anlatim": "Üç numaralı tuşa hafifçe bir kez vur. Tokmağı kaldır ve ses kendiliğinden sönene kadar dinle.",
+          "anlatim": "D--- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Üçe hafifçe bir kez vurup tokmağı kaldır. İki sayım boyunca dinle. Ses hâlâ sürüyorsa kendiliğinden sönmesini bekle.",
           "bak": "Vuruştan sonra ses sürüyor mu?",
           "kontrol": "Tek bir vuruşun ardından giderek azalan bir çınlama duyuluyor.",
           "kurtarma": "Ses hemen kesilirse tokmağın tuşta kalmadığına bak.",
           "ipucu": "Ses kulağını rahatsız ederse dur.",
           "en": {
             "baslik": "Listen to the ring",
-            "anlatim": "Strike key three gently once. Lift the mallet and listen until the sound fades away.",
+            "anlatim": "Play D---. Use the mallet in your right hand to strike key 3 for D. Each beat spans two symbols. A dash means no new strike. Strike three gently once and lift the mallet. Listen for two beats. If the sound continues, let it fade naturally.",
             "ipucu": "Stop if the sound hurts your ears.",
             "bak": "Does the sound continue after the strike?",
             "kurtarma": "If the sound cuts off, check that the mallet is off the key."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 52
           }
         }
       ]
@@ -89,35 +94,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çal ve sustur",
-          "anlatim": "Yavaşça bir, iki diye say. Birde sağ elinle üç numaralı tuşa vur ve tokmağı kaldır. İkide sol elinle aynı tuşun kenarını kavra.",
+          "anlatim": "D--- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Yavaşça bir, iki diye say. Birde sağ elinle üç numaralı tuşa vur ve tokmağı kaldır. İkide sol elinle aynı tuşun kenarını kavra.",
           "bak": "Çınlama ne zaman kesiliyor?",
           "kontrol": "Birde başlayan ses ikide kesiliyor.",
           "kurtarma": "Ses sürüyorsa başparmağınla işaret parmağının tuşa birlikte değdiğini kontrol et.",
           "ipucu": "Ses kesilince tuşu bırak.",
           "en": {
             "baslik": "Strike and damp",
-            "anlatim": "Count one, two slowly. On one, strike key three with your right hand and lift the mallet. On two, grasp the edge of that key with your left hand.",
+            "anlatim": "Play D---. Use the mallet in your right hand to strike key 3 for D. Each beat spans two symbols. A dash means no new strike. Count one, two slowly. On one, strike key three with your right hand and lift the mallet. On two, grasp the edge of that key with your left hand.",
             "ipucu": "Release the key once the sound stops.",
             "bak": "When does the ringing stop?",
             "kurtarma": "If it keeps ringing, check that your thumb and index finger touch the key together."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Kısa ve uzun ses",
-          "anlatim": "Üçe vur, bir sayım sonra sustur ve bırak. Üçe yeniden vur. Bu kez iki sayım bekleyip sustur.",
+          "anlatim": "D---D--- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. İlk sayımda üçe vur. İkinci sayımda üçü susturup bırak. Üçüncü sayımda aynı tuşa yeniden vur. Bu kez iki sayım boyunca çınlatıp desen bitince sustur.",
           "bak": "Hangi ses daha uzun sürdü?",
           "kontrol": "Aynı tuştan önce kısa, sonra uzun bir ses duyuluyor.",
           "kurtarma": "Farkı duyamazsan iki denemede de aynı hızda say.",
           "ipucu": "Süreyi sol elin belirliyor.",
           "en": {
             "baslik": "Short and long sounds",
-            "anlatim": "Strike three, damp after one beat and release. Strike three again. This time wait two beats before damping.",
+            "anlatim": "Play D---D---. Use the mallet in your right hand to strike key 3 for D. Each beat spans two symbols. A dash means no new strike. Strike three on beat one. Damp and release it on beat two. Strike the same key again on beat three. Let it ring for two beats and damp it when the pattern ends.",
             "ipucu": "Your left hand controls the duration.",
             "bak": "Which sound lasted longer?",
             "kurtarma": "If the difference is unclear, count at the same speed both times."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 52
           }
         }
       ]
@@ -136,49 +151,59 @@
         {
           "tur": "serbest",
           "baslik": "İkiden üçe",
-          "anlatim": "Birle üç arasındaki ikiye vur. Ses sürerken sağ elindeki tokmağı üçün üzerine getir. Sol elini ikiye değdirmeden kenarında hazır tut.",
+          "anlatim": "Birle üç arasındaki ikiye vur. Ses sürerken sağ elindeki tokmağı üçün üzerine getir. Sol elini ikiye değdirmeden kenarında hazır tut. Tokmak üçün üzerindeyken ikiyi dinle, sonra ikiyi susturup bırak.",
           "bak": "Beklerken iki hâlâ çınlıyor mu?",
           "kontrol": "Tokmak üçün üzerindeyken ikinin sesi sürüyor.",
           "kurtarma": "Ses erken kesilirse sol parmaklarını tuştan biraz uzaklaştır.",
           "ipucu": "Sol el çınlayan tuşu bekler.",
           "en": {
             "baslik": "From two to three",
-            "anlatim": "Strike two, between one and three. While it rings, move the mallet in your right hand over three. Hold your left hand ready at the edge of two without touching it.",
+            "anlatim": "Strike two, between one and three. While it rings, move the mallet in your right hand over three. Hold your left hand ready at the edge of two without touching it. With the mallet over three, listen to two, then damp and release it.",
             "ipucu": "The left hand waits by the ringing key.",
             "bak": "Is two still ringing as you wait?",
             "kurtarma": "If the sound stops early, move your left fingers slightly away from the key."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki el aynı anda",
-          "anlatim": "İkiye yeniden vur. Sağ elinle üçe vurduğun anda sol elinle ikiyi sustur. Üçü bir sayım dinleyip sustur.",
+          "anlatim": "T-D- desenini çal. Sağ elindeki tokmakla T harfinde 2 numaralı tuşa, D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. İkiye yeniden vur. Sağ elinle üçe vurduğun anda sol elinle ikiyi sustur. Üçü bir sayım dinleyip sustur.",
           "bak": "Sesler üst üste biniyor mu?",
           "kontrol": "İkinin sesi biterken üçün sesi başlıyor.",
           "kurtarma": "İki ses karışırsa üçe vurmadan önce sol elini ikinin kenarında hazırla.",
           "ipucu": "Vur ve sustur hareketlerini birlikte yap.",
           "en": {
             "baslik": "Both hands together",
-            "anlatim": "Strike two again. As your right hand strikes three, damp two with your left hand. Listen to three for one beat and damp it.",
+            "anlatim": "Play T-D-. Use the mallet in your right hand to strike key 2 for T, key 3 for D. Each beat spans two symbols. A dash means no new strike. Strike two again. As your right hand strikes three, damp two with your left hand. Listen to three for one beat and damp it.",
             "ipucu": "Strike and damp in one motion.",
             "bak": "Do the sounds overlap?",
             "kurtarma": "If the sounds blur, get your left hand ready at the edge of two before striking three."
+          },
+          "hedef": {
+            "desen": "T-D-",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Geri dön",
-          "anlatim": "Yavaşça iki, üç, iki çal. Her yeni vuruşta bir önceki tuşu sustur. Dönüşteki ikiyi bir sayım sonra sustur.",
+          "anlatim": "T-D-T- desenini çal. Sağ elindeki tokmakla T harfinde 2 numaralı tuşa, D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Yavaşça iki, üç, iki çal. Her yeni vuruşta bir önceki tuşu sustur. Dönüşteki ikiyi bir sayım sonra sustur.",
           "bak": "Dönüşte sol el hangi tuşu tutuyor?",
           "kontrol": "Ses önce inceliyor, sonra başlangıç sesine dönüyor.",
           "kurtarma": "Dönüşte iki boğuksa üçe vurduktan sonra ikiyi bıraktığından emin ol.",
           "ipucu": "Geri dönerken üçü sustur.",
           "en": {
             "baslik": "Come back",
-            "anlatim": "Slowly play two, three, two. Damp the previous key with each new strike. Damp the returning two after one beat.",
+            "anlatim": "Play T-D-T-. Use the mallet in your right hand to strike key 2 for T, key 3 for D. Each beat spans two symbols. A dash means no new strike. Slowly play two, three, two. Damp the previous key with each new strike. Damp the returning two after one beat.",
             "ipucu": "Damp three on the way back.",
             "bak": "Which key does the left hand hold on the way back?",
             "kurtarma": "If two sounds muted on the way back, make sure you release it after striking three."
+          },
+          "hedef": {
+            "desen": "T-D-T-",
+            "bolum": 2,
+            "tempo": 52
           }
         }
       ]
@@ -195,51 +220,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Aradaki hareket",
-          "anlatim": "Üçe vur ve tokmağı kaldır. Sol elinle üçü sustur, bırak ve aynı tuşa tekrar vur. Çınlamayı dinle.",
+          "anlatim": "D---D--- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Birde üçe vurup tokmağı kaldır. İkide sol elinle üçü susturup bırak. Üçüncü sayımda yeniden vur. Dördüncü sayım boyunca dinle, sonra sustur.",
           "bak": "Yeni vuruşta sol el tuştan ayrılmış mı?",
           "kontrol": "Her iki vuruştan sonra da açık bir ses duyuluyor.",
           "kurtarma": "İkinci vuruş boğuksa sol elini çekip durakla, sonra vur.",
           "ipucu": "Önce bırak, sonra vur.",
           "en": {
             "baslik": "The motion in between",
-            "anlatim": "Strike three and lift the mallet. Damp three with your left hand, release it and strike the same key again. Listen to the ring.",
+            "anlatim": "Play D---D---. Use the mallet in your right hand to strike key 3 for D. Each beat spans two symbols. A dash means no new strike. On one, strike three and lift the mallet. On two, damp and release three with your left hand. Strike again on beat three. Listen through beat four, then damp.",
             "ipucu": "Release before striking again.",
             "bak": "Is the left hand clear of the key at the next strike?",
             "kurtarma": "If the second strike sounds dull, pause after withdrawing your left hand, then strike."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Arayı say",
-          "anlatim": "Bir ve iki diye say. Birde üçe vur. Ve derken üçü susturup bırak. İkide tekrar üçe vur. Bir sayım sonra sustur.",
+          "anlatim": "D-D- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Bir ve iki diye say. Birde üçe vur. Ve derken üçü susturup bırak. İkide tekrar üçe vur. Bir sayım sonra sustur.",
           "bak": "Ve derken tokmak bekliyor mu?",
           "kontrol": "Vuruşlar arasında kısa bir sessizlik duyuluyor.",
           "kurtarma": "Yetişemiyorsan kelimeleri daha yavaş söyle.",
           "ipucu": "Ve derken yalnız sol el çalışır.",
           "en": {
             "baslik": "Count the space",
-            "anlatim": "Count one and two. Strike three on one. Damp and release three on the word and. Strike three again on two. Damp after one beat.",
+            "anlatim": "Play D-D-. Use the mallet in your right hand to strike key 3 for D. Each beat spans two symbols. A dash means no new strike. Count one and two. Strike three on one. Damp and release three on the word and. Strike three again on two. Damp after one beat.",
             "ipucu": "Only the left hand acts on the word and.",
             "bak": "Does the mallet wait on the word and?",
             "kurtarma": "If you run out of time, say the words more slowly."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tekrardan geçişe",
-          "anlatim": "Eşit aralıklarla üç, üç, iki çal. Üçe ilk kez vurduktan sonra sesi kesip tuşu bırak. İkiye vururken üçü sustur. Bir sayım sonra ikiyi sustur.",
+          "anlatim": "D-D-T- desenini çal. Sağ elindeki tokmakla T harfinde 2 numaralı tuşa, D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Eşit aralıklarla üç, üç, iki çal. Üçe ilk kez vurduktan sonra sesi kesip tuşu bırak. İkiye vururken üçü sustur. Bir sayım sonra ikiyi sustur.",
           "bak": "İkiye geçerken erken bir boşluk var mı?",
           "kontrol": "Tekrarda kısa bir boşluk duyuluyor, üçten ikiye geçişte boşluk duyulmuyor.",
           "kurtarma": "Geçiş koparsa yalnız üçten ikiye geçip iki eli aynı anda çalıştır.",
           "ipucu": "Tekrarda arada, geçişte yeni vuruşla sustur.",
           "en": {
             "baslik": "From repeat to change",
-            "anlatim": "Play three, three, two evenly. Damp and release three between the two strikes on three. Damp three as you strike two. Damp two after one beat.",
+            "anlatim": "Play D-D-T-. Use the mallet in your right hand to strike key 2 for T, key 3 for D. Each beat spans two symbols. A dash means no new strike. Play three, three, two evenly. Damp and release three between the two strikes on three. Damp three as you strike two. Damp two after one beat.",
             "ipucu": "Damp between repeats and on the new strike when changing keys.",
             "bak": "Is there an early gap before two?",
             "kurtarma": "If the change breaks up, play just three to two with both hands acting together."
+          },
+          "hedef": {
+            "desen": "D-D-T-",
+            "bolum": 2,
+            "tempo": 48
           }
         }
       ]
@@ -256,51 +296,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Beşe uzan",
-          "anlatim": "Dörtle altı arasındaki beşi bul. Üçe vur. Dördü atlayıp beşe vururken üçü sustur. Bir sayım sonra beşi sustur.",
+          "anlatim": "D-K- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa, K harfinde 5 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Dörtle altı arasındaki beşi bul. Üçe vur. Dördü atlayıp beşe vururken üçü sustur. Bir sayım sonra beşi sustur.",
           "bak": "Tokmak dörde değiyor mu?",
           "kontrol": "Üçten beşe geçerken arada başka ses duyulmuyor.",
           "kurtarma": "Dörde vurursan önce çalmadan üçü ve beşi sırayla göster.",
           "ipucu": "Dört arada kalır.",
           "en": {
             "baslik": "Reach for five",
-            "anlatim": "Find five between four and six. Strike three. Skip four and damp three as you strike five. Damp five after one beat.",
+            "anlatim": "Play D-K-. Use the mallet in your right hand to strike key 3 for D, key 5 for K. Each beat spans two symbols. A dash means no new strike. Find five between four and six. Strike three. Skip four and damp three as you strike five. Damp five after one beat.",
             "ipucu": "Four sits in between.",
             "bak": "Does the mallet touch four?",
             "kurtarma": "If you hit four, point to three and five in turn without playing first."
+          },
+          "hedef": {
+            "desen": "D-K-",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çınlamaya yer aç",
-          "anlatim": "Dörde kadar eşit say. Birde üçe vur. İkide hiçbir şey yapma, üç çınlasın. Üçüncü sayımda beşe vururken üçü sustur. Dördüncü sayımda beşi sustur.",
+          "anlatim": "D---K--- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa, K harfinde 5 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Dörde kadar eşit say. Birde üçe vur. İkide hiçbir şey yapma, üç çınlasın. Üçüncü sayımda beşe vururken üçü sustur. Dördüncü sayımda beşi sustur.",
           "bak": "İkinci sayımda ses devam ediyor mu?",
           "kontrol": "Üçün çınlaması beşe kadar sürüyor.",
           "kurtarma": "Ses erken kesilirse ikinci sayımda sol elini tuştan uzak tut.",
           "ipucu": "Beklerken saymayı sürdür.",
           "en": {
             "baslik": "Leave room for the ring",
-            "anlatim": "Count evenly to four. Strike three on beat one. Do nothing on beat two and let three ring. On beat three, strike five and damp three. Damp five on beat four.",
+            "anlatim": "Play D---K---. Use the mallet in your right hand to strike key 3 for D, key 5 for K. Each beat spans two symbols. A dash means no new strike. Count evenly to four. Strike three on beat one. Do nothing on beat two and let three ring. On beat three, strike five and damp three. Damp five on beat four.",
             "ipucu": "Keep counting as you wait.",
             "bak": "Does the sound continue through beat two?",
             "kurtarma": "If the sound stops early, keep your left hand off the key on beat two."
+          },
+          "hedef": {
+            "desen": "D---K---",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dört sayımda dönüş",
-          "anlatim": "Sırayı sesli söyle. Üç, bekle, beş, üç. Şimdi her kelimeye bir sayım vererek çal. Beklerken sesi uzat. Her geçişte önceki tuşu sustur. Sondaki üçü bir sayım sonra sustur.",
+          "anlatim": "D---K-D- desenini çal. Sağ elindeki tokmakla D harfinde 3 numaralı tuşa, K harfinde 5 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Sırayı sesli söyle. Üç, bekle, beş, üç. Şimdi her kelimeye bir sayım vererek çal. Beklerken sesi uzat. Her geçişte önceki tuşu sustur. Sondaki üçü bir sayım sonra sustur.",
           "bak": "Bekle derken yeni bir vuruş geliyor mu?",
           "kontrol": "Uzun sesin ardından iki kısa ses duyuluyor.",
           "kurtarma": "Dönüş aceleye gelirse önce kelimeleri eşit aralıklarla söyle.",
           "ipucu": "Beklemeye bir sayım ayır.",
           "en": {
             "baslik": "Return in four beats",
-            "anlatim": "Say the sequence aloud. Three, wait, five, three. Now play one beat per word. Let the sound ring as you wait. Damp the previous key at each change. Damp the final three after one beat.",
+            "anlatim": "Play D---K-D-. Use the mallet in your right hand to strike key 3 for D, key 5 for K. Each beat spans two symbols. A dash means no new strike. Say the sequence aloud. Three, wait, five, three. Now play one beat per word. Let the sound ring as you wait. Damp the previous key at each change. Damp the final three after one beat.",
             "ipucu": "Wait takes one beat too.",
             "bak": "Is there a new strike on wait?",
             "kurtarma": "If the return feels rushed, say the words evenly first."
+          },
+          "hedef": {
+            "desen": "D---K-D-",
+            "bolum": 2,
+            "tempo": 52
           }
         }
       ]
@@ -317,51 +372,66 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çağrı",
-          "anlatim": "Dört eşit sayımda iki, üç, beş, bekle çal. Tuş değiştirirken önceki sesi sustur. Beşi dördüncü sayım boyunca çınlat, sayım bitince sustur.",
+          "anlatim": "T-D-K--- desenini çal. Sağ elindeki tokmakla T harfinde 2 numaralı tuşa, D harfinde 3 numaralı tuşa, K harfinde 5 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Dört eşit sayımda iki, üç, beş, bekle çal. Tuş değiştirirken önceki sesi sustur. Beşi dördüncü sayım boyunca çınlat, sayım bitince sustur.",
           "bak": "Beşten sonra tokmak duruyor mu?",
           "kontrol": "Yükselen cümlenin en ince sesi uzuyor.",
           "kurtarma": "Beş kısa kalırsa beşe vurduktan sonra içinden bekle de, sonra sustur.",
           "ipucu": "Beş iki sayım sürer.",
           "en": {
             "baslik": "The call",
-            "anlatim": "Play two, three, five, wait over four even beats. Damp the previous sound at each change. Let five ring through beat four and damp it at the end of that beat.",
+            "anlatim": "Play T-D-K---. Use the mallet in your right hand to strike key 2 for T, key 3 for D, key 5 for K. Each beat spans two symbols. A dash means no new strike. Play two, three, five, wait over four even beats. Damp the previous sound at each change. Let five ring through beat four and damp it at the end of that beat.",
             "ipucu": "Five lasts two beats.",
             "bak": "Does the mallet stop after five?",
             "kurtarma": "If five is too short, silently say wait after striking five, then damp."
+          },
+          "hedef": {
+            "desen": "T-D-K---",
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Yanıt",
-          "anlatim": "Aynı hızda üç, üç, iki, bekle çal. Üçü tekrarlamadan önce susturup bırak. İkiye vururken üçü sustur. İkiyi iki sayım çınlatıp sustur.",
+          "anlatim": "D-D-T--- desenini çal. Sağ elindeki tokmakla T harfinde 2 numaralı tuşa, D harfinde 3 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. Aynı hızda üç, üç, iki, bekle çal. Üçü tekrarlamadan önce susturup bırak. İkiye vururken üçü sustur. İkiyi iki sayım çınlatıp sustur.",
           "bak": "Üçün tekrarı açık duyuluyor mu?",
           "kontrol": "Aynı ses iki kez duyuluyor, ardından daha kalın bir ses uzuyor.",
           "kurtarma": "Tekrar boğuksa vuruşların arasında sol elini çekmek için yavaşla.",
           "ipucu": "Yanıta üçü tekrarlayarak başla.",
           "en": {
             "baslik": "The reply",
-            "anlatim": "At the same speed play three, three, two, wait. Damp and release three before repeating it. Damp three as you strike two. Let two ring for two beats and damp it.",
+            "anlatim": "Play D-D-T---. Use the mallet in your right hand to strike key 2 for T, key 3 for D. Each beat spans two symbols. A dash means no new strike. At the same speed play three, three, two, wait. Damp and release three before repeating it. Damp three as you strike two. Let two ring for two beats and damp it.",
             "ipucu": "The reply starts by playing the same key twice.",
             "bak": "Does the repeated three ring clearly?",
             "kurtarma": "If the repeat sounds dull, slow down to lift your left hand between strikes."
+          },
+          "hedef": {
+            "desen": "D-D-T---",
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Küçük yankıyı çal",
-          "anlatim": "İki, üç, beş, bekle. Üç, üç, iki, bekle. İki cümleyi ara vermeden çal. Beşi yanıtın başındaki üçe vururken sustur. Sondaki ikiyi bekleme bitince sustur.",
+          "anlatim": "T-D-K---D-D-T--- desenini çal. Sağ elindeki tokmakla T harfinde 2 numaralı tuşa, D harfinde 3 numaralı tuşa, K harfinde 5 numaralı tuşa vur. Her sayım iki işaret sürer. Kısa çizgide yeni vuruş yapma. İki, üç, beş, bekle. Üç, üç, iki, bekle. Çağrıda her yeni vuruşta önceki tuşu sustur. Beşi bekleme boyunca çınlatıp yanıtın ilk üçüne vururken sustur. Üçü tekrarlamadan önce susturup bırak. İkiye vururken üçü sustur. Son bekleme bitince ikiyi sustur.",
           "bak": "Çağrı ile yanıt arasında tempo değişiyor mu?",
           "kontrol": "Ezgi yükselip başladığı sese dönüyor ve çınlama kesiliyor.",
           "kurtarma": "Cümleleri birleştirirken duruyorsan yalnız beş, bekle, üç geçişini çalış.",
           "ipucu": "Beklerken sesi ve sayımı sürdür.",
           "en": {
             "baslik": "Play Little Echo",
-            "anlatim": "Two, three, five, wait. Three, three, two, wait. Play both phrases without a break. Damp five as you strike the opening three of the reply. Damp the final two when the wait ends.",
+            "anlatim": "Play T-D-K---D-D-T---. Use the mallet in your right hand to strike key 2 for T, key 3 for D, key 5 for K. Each beat spans two symbols. A dash means no new strike. Two, three, five, wait. Three, three, two, wait. In the call, damp the previous key with each new strike. Let five ring through the wait and damp it as you strike the first three of the reply. Damp and release three before repeating it. Damp three as you strike two. Damp two at the end of the final wait.",
             "ipucu": "Keep the sound and the count going as you wait.",
             "bak": "Does the pace change between call and reply?",
             "kurtarma": "If you pause at the join, practise just five, wait, three."
+          },
+          "hedef": {
+            "desen": "T-D-K---D-D-T---",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]

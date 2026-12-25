@@ -76,19 +76,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Fa ile akordu kontrol et",
-          "anlatim": "Fagotta yazılan Fa3, Fa3 duyulur. Önce akort cihazından Fa3 dinle. Referansı sustur. Yalnız fısıltı tuşuna basıp rahatça üfle. Kısa bir Fa tut. Cihazda F görünürken sesi referansla karşılaştır.",
+          "anlatim": "Fagotta yazılan Fa3, Fa3 duyulur. Başlamadan önce akort cihazından Fa3 dinle ve referansı sustur. Yalnız fısıltı tuşuna basıp rahatça üfle. Fa3 sesini iki vuruş tut ve duyduğun örnekle karşılaştır.",
           "bak": "Ses referanstan ince mi, kalın mı?",
           "kontrol": "Duyulan ses örnek Fa ile aynı yükseklikte kalıyor.",
           "kurtarma": "Fark belirginse parmak deliklerini açık tutup tekrar dene. Sürerse öğretmenine danış. Başın dönerse dur.",
           "ipucu": "Önce dinle, sonra üfle.",
           "en": {
             "baslik": "Check tuning on F",
-            "anlatim": "Written F3 sounds as F3 on bassoon. First listen to F3 on a tuner. Stop the reference tone. Press only the whisper key and blow comfortably. Hold a short F. When the tuner shows F, compare your sound with the reference.",
+            "anlatim": "Written F3 sounds as F3 on bassoon. Before starting, listen to F3 on a tuner and stop the reference tone. Press only the whisper key and blow comfortably. Hold F3 for two beats and compare it with the tone you heard.",
             "ipucu": "Listen first, then blow.",
             "bak": "Is your sound higher or lower than the reference?",
             "kurtarma": "If the difference is clear, try again with all finger holes open. If it persists, ask your teacher. Stop if you feel dizzy."
+          },
+          "hedef": {
+            "notalar": "F3",
+            "tempo": 60,
+            "sureler": "2"
           }
         }
       ]
@@ -126,19 +131,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dilinle sesi başlat",
-          "anlatim": "Fa tutuşunda dilinin ucunu kamışın alt yaprağının ucuna hafifçe değdir. Üflerken dilini çek ve Fa sesini dinle.",
+          "anlatim": "Fa tutuşunda dilinin ucunu kamışın alt yaprağının ucuna hafifçe değdir. Üflerken dilini çek. Bir vuruş Fa3 çal, bir vuruş sus. Aynı dil hareketiyle Fa3 çal ve iki vuruş tut.",
           "bak": "Ses ne zaman başlıyor?",
           "kontrol": "Dil çekilince Fa duyuluyor.",
           "kurtarma": "Başlangıç sertse dilini daha hafif değdir.",
           "ipucu": "Dil çekilince ses başlar.",
           "en": {
             "baslik": "Start the sound with your tongue",
-            "anlatim": "With F fingered, lightly touch the tip of the lower reed blade with the tip of your tongue. Draw your tongue away as you blow and listen for F.",
+            "anlatim": "With F fingered, lightly touch the tip of the lower reed blade with the tip of your tongue. Release your tongue as you blow. Play F3 for one beat, rest for one beat, then start F3 with the same tongue motion and hold it for two beats.",
             "ipucu": "Release the tongue to start the note.",
             "bak": "When does the sound start?",
             "kurtarma": "If the start sounds harsh, use a lighter touch."
+          },
+          "hedef": {
+            "notalar": "F3 - F3",
+            "tempo": 60,
+            "sureler": "1 1 2"
           }
         },
         {
@@ -160,6 +170,27 @@
             "notalar": "F3 F3 F3",
             "tempo": 60,
             "sureler": "2 2 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa Fa, bir uzun Fa",
+          "anlatim": "Fa3, Fa3, Fa3 çal. İlk iki sesi birer vuruş, son sesi iki vuruş tut. Her sesi dilinle hafifçe başlat.",
+          "bak": "Son Fa sürerken dördüncü vuruşu sayabiliyor musun?",
+          "kurtarma": "Son ses kısa kalırsa önce ritmi “ta ta taa” diye söyle.",
+          "ipucu": "Son Fa’yı iki say.",
+          "kontrol": "Son Fa üçüncü vuruşta başlıyor ve dördüncü vuruş boyunca sürüyor.",
+          "en": {
+            "baslik": "Two short Fs and a long F",
+            "anlatim": "Play F3, F3, F3. Hold the first two notes for one beat each and the last for two beats. Tongue each note lightly.",
+            "bak": "Can you count beat four while the last F is still sounding?",
+            "kurtarma": "If the last note is too short, say “ta ta taa” before playing.",
+            "ipucu": "Count two on the last F."
+          },
+          "hedef": {
+            "notalar": "F3 F3 F3",
+            "tempo": 60,
+            "sureler": "1 1 2"
           }
         }
       ]
@@ -232,6 +263,27 @@
             "tempo": 60,
             "sureler": "2 2 2"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’de soluklan",
+          "anlatim": "Fa3 ve Mi3 çal, bir vuruş susup nefes al. Mi3 ve Fa3 çal. Son Fa’yı iki vuruş, diğer sesleri birer vuruş tut. Susarken üst deliği kapalı tut.",
+          "bak": "Sustan sonra aynı Mi’yi duyuyor musun?",
+          "kurtarma": "Dönüşte Fa duyarsan sol işaret parmağının deliği örttüğünü kontrol et.",
+          "ipucu": "Susarken parmağın yerinde kalsın.",
+          "kontrol": "Susun iki yanında aynı Mi duyuluyor.",
+          "en": {
+            "baslik": "Breathe on the rest",
+            "anlatim": "Play F3 and E3, then rest for one beat and breathe. Play E3 and F3. Hold the last F for two beats and all other notes for one beat each. Keep the top hole covered during the rest.",
+            "bak": "Do you hear the same E after the rest?",
+            "kurtarma": "If you hear F when you resume, check that your left index finger covers the hole.",
+            "ipucu": "Keep your finger in place during the rest."
+          },
+          "hedef": {
+            "notalar": "F3 E3 - E3 F3",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2"
+          }
         }
       ]
     },
@@ -242,8 +294,8 @@
       "sira": 4,
       "baslik": "Mi’den Re’ye",
       "en": "From E to D",
-      "alt": "Sol orta parmağınla ikinci deliği kapat",
-      "alt_en": "Cover the second hole with your left middle finger",
+      "alt": "Fa’dan Re’ye inip geri dön",
+      "alt_en": "Descend from F to D and back up",
       "dk": 4,
       "adimlar": [
         {
@@ -303,6 +355,27 @@
             "tempo": 60,
             "sureler": "2 2 2"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re’de yön değiştir",
+          "anlatim": "Fa3, Mi3, Re3, Mi3, Fa3 çal. Ortadaki Re’yi iki vuruş, diğer sesleri birer vuruş tut. Dönüşte önce sol orta parmağını, sonra işaret parmağını kaldır.",
+          "bak": "Re’den sonra Mi duyuluyor mu?",
+          "kurtarma": "Mi’yi atlarsan dönüşü üflemeden dene. İşaret parmağın son sese kadar deliği örtsün.",
+          "ipucu": "Re’de iki say.",
+          "kontrol": "İki vuruşluk Re’den sonra ses Mi’ye, ardından Fa’ya çıkıyor.",
+          "en": {
+            "baslik": "Turn around on D",
+            "anlatim": "Play F3, E3, D3, E3, F3. Hold the middle D for two beats and each other note for one beat. On the way up, lift your left middle finger first, then your index finger.",
+            "bak": "Do you hear E after D?",
+            "kurtarma": "If you skip E, practise the return without blowing. Keep your index finger over the hole until the last note.",
+            "ipucu": "Count two on D."
+          },
+          "hedef": {
+            "notalar": "F3 E3 D3 E3 F3",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1"
+          }
         }
       ]
     },
@@ -313,8 +386,8 @@
       "sira": 5,
       "baslik": "Re’den Do’ya",
       "en": "From D to C",
-      "alt": "Sol yüzük parmağını ekle",
-      "alt_en": "Add the left ring finger",
+      "alt": "Yüzük parmağınla Do’yu çal ve Do’dan Mi’ye çık",
+      "alt_en": "Play C with your ring finger and climb from C to E",
       "dk": 5,
       "adimlar": [
         {
@@ -374,6 +447,27 @@
             "tempo": 60,
             "sureler": "1 1 1 2"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’dan çık ve geri dön",
+          "anlatim": "Do3, Re3, Mi3, Re3, Do3 çal. Mi’yi ve son Do’yu ikişer vuruş, diğer sesleri birer vuruş tut. Çıkarken sol yüzük ve orta parmaklarını sırayla kaldır, inerken ters sırayla indir.",
+          "bak": "Son Do ilk Do ile aynı yükseklikte mi?",
+          "kurtarma": "Son Do net çıkmazsa yüzük parmağının üçüncü deliği ya da kapağını tam kapattığını kontrol et.",
+          "ipucu": "İşaret parmağın üst deliği örtsün.",
+          "kontrol": "İlk ve son Do aynı yükseklikte duyuluyor.",
+          "en": {
+            "baslik": "Climb from C and return",
+            "anlatim": "Play C3, D3, E3, D3, C3. Hold E and the final C for two beats each and the other notes for one beat each. Lift your left ring finger and then your middle finger on the way up. Lower them in reverse order on the way down.",
+            "bak": "Is the last C at the same pitch as the first?",
+            "kurtarma": "If the last C is unclear, check that your ring finger fully closes the third hole or its key.",
+            "ipucu": "Keep your index finger over the top hole."
+          },
+          "hedef": {
+            "notalar": "C3 D3 E3 D3 C3",
+            "tempo": 60,
+            "sureler": "1 1 2 1 2"
+          }
         }
       ]
     },
@@ -428,6 +522,27 @@
             "notalar": "E3 D3 D3 C3",
             "tempo": 60,
             "sureler": "1 1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sorudan cevaba geç",
+          "anlatim": "Sorunun son sesi Fa3’ü iki vuruş tut. Bir vuruş susup nefes al. Mi3, Re3, Re3 seslerini birer vuruş çal. Do3’ü iki vuruş tut.",
+          "bak": "Mi sustan hemen sonra başlıyor mu?",
+          "kurtarma": "Cevaba geç kalırsan sus sırasında sol işaret parmağınla üst deliği kapat.",
+          "ipucu": "Susarken Mi’ye hazırlan.",
+          "kontrol": "Fa ile Mi arasında bir vuruş sessizlik duyuluyor.",
+          "en": {
+            "baslik": "Connect the question to the answer",
+            "anlatim": "Hold F3, the last note of the question, for two beats. Rest for one beat and breathe. Play E3, D3, D3 for one beat each. Hold C3 for two beats.",
+            "bak": "Does E start right after the rest?",
+            "kurtarma": "If the answer comes in late, cover the top hole with your left index finger during the rest.",
+            "ipucu": "Prepare E during the rest."
+          },
+          "hedef": {
+            "notalar": "F3 - E3 D3 D3 C3",
+            "tempo": 60,
+            "sureler": "2 1 1 1 1 2"
           }
         },
         {

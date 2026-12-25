@@ -44,19 +44,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Ortadaki Re",
-          "anlatim": "Sapta basmadan çaldığın tele boş tel denir. Sağ işaret parmağınla yalnız orta teli aşağı doğru çekip bırak. Ses sönünce tekrarla. Bu vuruşa tan denir.",
+          "anlatim": "Sapta basmadan çaldığın tele boş tel denir. Birde sağ işaret parmağınla yalnız boş orta teli aşağı çekip bırak. Bu vuruşa tan denir. İki, üç ve dörtte Re sesini dinle. A aşağı vuruşu, kısa çizgi yeniden vurmadan geçen bir tıkı gösterir. (A - - -)",
           "bak": "İşaret parmağı tek tele mi değiyor?",
           "kontrol": "Re tek başına çınlıyor.",
           "kurtarma": "İki ses duyarsan hareketi küçült.",
           "ipucu": "İşaret parmağı aşağı.",
           "en": {
             "baslik": "The middle D",
-            "anlatim": "An open string is one you play without pressing it on the neck. Pluck just the middle string downwards with your right index finger. Repeat when the sound fades. This stroke is called tan.",
+            "anlatim": "An open string is one you play without pressing it on the neck. On one, pluck just the open middle string down with your right index finger. This stroke is called tan. Listen to D on two, three and four. A means a downstroke and a dash means one click without a new stroke. (A - - -)",
             "bak": "Does your index finger touch just one string?",
             "kurtarma": "If you hear two pitches, make the stroke smaller.",
             "ipucu": "Index finger down."
+          },
+          "hedef": {
+            "tempo": 60,
+            "vurus": "A - - -",
+            "olcu": 2
           }
         }
       ]
@@ -73,59 +78,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Önce say",
-          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Yeniden sayarken yalnız birde sağ işaret parmağınla boş orta teli aşağı çal.",
-          "bak": "Ses birle birlikte mi başlıyor?",
-          "kontrol": "Birde Re duyuluyor, sayış sürüyor.",
+          "tur": "ritim",
+          "baslik": "Bir Re, sonra iki Re",
+          "anlatim": "İki kez dörde say. Boş Re telini sağ işaret parmağınla aşağı çal. İlk turda yalnız birde, ikinci turda bir ve üçte çal. Diğer tıklarda saymayı sürdür ve Re’yi dinle. (A - - - A - A -)",
+          "bak": "İkinci turda üçte yeniden çalıyor musun?",
+          "kontrol": "İlk turda tek Re uzuyor, ikinci turda iki Re eşit aralıkla duyuluyor.",
           "kurtarma": "Erken girersen bir tur daha sadece say.",
-          "ipucu": "Birde çal.",
+          "ipucu": "Önce bir, sonra bir ve üç.",
           "en": {
-            "baslik": "Count first",
-            "anlatim": "Count one, two, three, four evenly. Count again and pluck the open middle string down with your right index finger only on one.",
-            "bak": "Does the sound start on one?",
+            "baslik": "One D, then two",
+            "anlatim": "Count to four twice. Pluck the open D string down with your right index finger. Play only on one the first time, then on one and three the second time. Keep counting and listen to D on the other clicks. (A - - - A - A -)",
+            "bak": "Do you play again on three the second time through?",
             "kurtarma": "If you come in early, count another round before playing.",
-            "ipucu": "Play on one."
+            "ipucu": "First on one, then on one and three."
+          },
+          "hedef": {
+            "tempo": 60,
+            "vurus": "A - - - A - A -",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Her sayıda bir Re",
-          "anlatim": "Dört tık boyunca her tıkta boş orta teli sağ işaret parmağınla aşağı çal.",
+          "anlatim": "Dört tık boyunca her tıkta boş orta teli sağ işaret parmağınla aşağı çal. (A A A A)",
           "bak": "Tıkla tel sesi birlikte mi?",
           "kontrol": "Re sesleri eşit aralıklarla geliyor.",
           "kurtarma": "Hızlanırsan önce tıklarla birlikte say.",
           "ipucu": "Her tıkta aşağı.",
           "en": {
             "baslik": "One D per count",
-            "anlatim": "For four clicks, pluck the open middle string down with your right index finger on each click.",
+            "anlatim": "For four clicks, pluck the open middle string down with your right index finger on each click. (A A A A)",
             "bak": "Do the click and the pluck line up?",
             "kurtarma": "If you speed up, count along with the clicks first.",
             "ipucu": "Down on every click."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A A A A"
+            "vurus": "A A A A",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "İki vuruşluk ses",
-          "anlatim": "Aynı telde bir ve üçte aşağı çal. İki ve dörtte yeniden vurma, sesi dinle.",
+          "anlatim": "Aynı telde bir ve üçte aşağı çal. İki ve dörtte yeniden vurma, sesi dinle. (A - A -)",
           "bak": "İki ve dörtte sağ el bekliyor mu?",
           "kontrol": "Her Re bir sonraki tıkta da çınlamaya devam ediyor.",
           "kurtarma": "Ses kesilirse beklerken teli serbest bırak.",
           "ipucu": "Çal, bekle, çal, bekle.",
           "en": {
             "baslik": "A two-beat sound",
-            "anlatim": "On the same string, pluck down on one and three. On two and four, listen without striking again.",
+            "anlatim": "On the same string, pluck down on one and three. On two and four, listen without striking again. (A - A -)",
             "bak": "Does your right hand wait on two and four?",
             "kurtarma": "If the sound cuts off, stay clear of the string while waiting.",
             "ipucu": "Play, wait, play, wait."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A - A -"
+            "vurus": "A - A -",
+            "olcu": 2
           }
         }
       ]
@@ -142,55 +154,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yukarı vuruş",
-          "anlatim": "Sağ başparmağınla boş orta teli yukarı doğru çekip bırak. Bu vuruşa tiao denir. Re sesini dinle ve yeniden dene.",
+          "anlatim": "Bir ve üçte sağ başparmağınla boş orta teli yukarı çekip bırak. Bu vuruşa tiao denir ve Y ile gösterilir. İki ve dörtte Re’yi dinle. (Y - Y -)",
           "bak": "Sağ başparmak yukarı mı gidiyor?",
           "kontrol": "Yukarı vuruşta tek bir Re duyuluyor.",
           "kurtarma": "Komşu tel de çınlarsa daha küçük bir hareket dene.",
           "ipucu": "Başparmak yukarı.",
           "en": {
             "baslik": "Upstroke",
-            "anlatim": "Pluck the open middle string upwards with your right thumb. This stroke is called tiao. Listen to the D and try again.",
+            "anlatim": "On one and three, pluck the open middle string up with your right thumb. This stroke is called tiao and is marked Y. Listen to D on two and four. (Y - Y -)",
             "bak": "Does your right thumb move up?",
             "kurtarma": "If a neighboring string rings too, try a smaller movement.",
             "ipucu": "Thumb up."
+          },
+          "hedef": {
+            "tempo": 60,
+            "vurus": "Y - Y -",
+            "olcu": 2
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki parmak, aynı tel",
-          "anlatim": "Boş Re telinde sağ işaret parmağınla aşağı çal. Bekle, sonra sağ başparmağınla aynı teli yukarı çal. İki sesi karşılaştır.",
+          "anlatim": "Boş Re telinde birde sağ işaret parmağınla aşağı, üçte sağ başparmağınla yukarı çal. İki ve dörtte yeniden vurmadan seslerin rengini karşılaştır. (A - Y -)",
           "bak": "İki parmak da ortadaki tele mi geliyor?",
           "kontrol": "Ses rengi değişse de iki vuruşta da Re duyuluyor.",
           "kurtarma": "Ses incelir ya da kalınlaşırsa orta teli gözünle bul ve tekrar dene.",
           "ipucu": "Aşağı tan, yukarı tiao.",
           "en": {
             "baslik": "Two fingers, one string",
-            "anlatim": "Pluck the open D string down with your right index finger. Wait, then pluck the same string up with your right thumb. Compare the sounds.",
+            "anlatim": "On the open D string, pluck down with your right index finger on one and up with your right thumb on three. On two and four, listen without striking again and compare the tone of the two strokes. (A - Y -)",
             "bak": "Do both fingers find the middle string?",
             "kurtarma": "If the pitch changes, locate the middle string by sight and try again.",
             "ipucu": "Tan down, tiao up."
+          },
+          "hedef": {
+            "tempo": 60,
+            "vurus": "A - Y -",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Sırayla çal",
-          "anlatim": "Boş orta telde her tıkta bir kez çal. Sağ işaret parmağınla aşağı, başparmağınla yukarı çal. Bu çifti bir kez daha yap.",
+          "anlatim": "Boş orta telde her tıkta bir kez çal. Sağ işaret parmağınla aşağı, başparmağınla yukarı çal. Bu çifti bir kez daha yap. (A Y A Y)",
           "bak": "Başparmak tıkı bekliyor mu?",
           "kontrol": "Aşağı ve yukarı vuruşlar eşit aralıklı.",
           "kurtarma": "Yukarı vuruş erken gelirse çalmadan önce yönleri say.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "en": {
             "baslik": "Take turns",
-            "anlatim": "Play once per click on the open middle string. Go down with your right index finger and up with your thumb. Repeat the pair once.",
+            "anlatim": "Play once per click on the open middle string. Go down with your right index finger and up with your thumb. Repeat the pair once. (A Y A Y)",
             "bak": "Does the thumb wait for its click?",
             "kurtarma": "If the upstroke comes early, say the directions in time before playing.",
             "ipucu": "Down, up, down, up."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A Y A Y"
+            "vurus": "A Y A Y",
+            "olcu": 2
           }
         }
       ]
@@ -207,55 +230,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Kenar telleri dinle",
-          "anlatim": "Sağ işaret parmağınla bir kenar telini aşağı çal. Ses sönünce öteki kenar telini aynı şekilde çal. Sapta hiçbir tele basma. Kalın Sol hangi tarafta?",
+          "anlatim": "Sapta tellere basma. Sağ işaret parmağınla birde kalın Sol telini, üçte ince Sol telini aşağı çal. İki ve dörtte yeni bir vuruş yapmadan dinle. İki Sol arasında bir oktav var. (A - A -)",
           "bak": "Orta tel sessiz mi?",
           "kontrol": "Bir Sol ötekinden bir oktav ince duyuluyor.",
           "kurtarma": "Karıştırırsan cihazdan bak. G2 kalın, G3 ince Sol.",
           "ipucu": "İki kenar, iki Sol.",
           "en": {
             "baslik": "Listen to the outer strings",
-            "anlatim": "Pluck either outer string down with your right index finger. When the sound fades, play the other outer string the same way. Leave both strings open. Which side has the low G?",
+            "anlatim": "Leave the strings open. Pluck down with your right index finger on low G on one and high G on three. Listen on two and four without playing again. The two Gs are an octave apart. (A - A -)",
             "bak": "Is the middle string quiet?",
             "kurtarma": "If unsure, check the tuner. G2 is low G and G3 is high G.",
             "ipucu": "Two outer strings, two Gs."
+          },
+          "hedef": {
+            "tempo": 60,
+            "vurus": "A - A -",
+            "olcu": 2
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Kalın Sol ve Re",
-          "anlatim": "Sağ işaret parmağınla boş tellerde aşağı çal. Önce kalın Sol, sonra orta telde Re, sonra yine kalın Sol. Her sesten sonra bir sayı bekle.",
+          "anlatim": "İki kez dörde say. Boş tellerde sağ işaret parmağınla aşağı çal. İlk turda birde kalın Sol, üçte Re çal. İkinci turda birde kalın Sol’a dön. Diğer tıklarda sesi dinle. (A - A - A - - -)",
           "bak": "Re’den sonra aynı kenara dönüyor musun?",
           "kontrol": "Ses incelip başladığı kalın sese dönüyor.",
           "kurtarma": "Dönüşte ince Sol duyarsan Re’den öbür kenara geç.",
           "ipucu": "Kalın Sol, Re, kalın Sol.",
           "en": {
             "baslik": "Low G and D",
-            "anlatim": "Use downward strokes of your right index finger on open strings. Play low G, then D on the middle string, then low G again. Wait one count after each sound.",
+            "anlatim": "Count to four twice. Pluck down on open strings with your right index finger. The first time, play low G on one and D on three. The second time, return to low G on one. Listen on the remaining clicks. (A - A - A - - -)",
             "bak": "Do you return to the same side after D?",
             "kurtarma": "If you return to high G, go from D to the opposite edge instead.",
             "ipucu": "Low G, D, low G."
+          },
+          "hedef": {
+            "tempo": 60,
+            "vurus": "A - A - A - - -",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Re’den ince Sol sesine",
-          "anlatim": "Boş orta telde başla. Sağ işaret parmağınla her tıkta aşağı çal. Re, ince Sol, Re, ince Sol.",
+          "anlatim": "Boş orta telde başla. Sağ işaret parmağınla her tıkta aşağı çal. Re, ince Sol, Re, ince Sol. (A A A A)",
           "bak": "Her Re’den sonra ses inceliyor mu?",
           "kontrol": "Re ile daha ince Sol sırayla duyuluyor.",
           "kurtarma": "Ses kalınlaşırsa diğer kenar telini seç.",
           "ipucu": "Ortadan inceye.",
           "en": {
             "baslik": "From D to high G",
-            "anlatim": "Start on the open middle string. Pluck down with your right index finger on each click. D, high G, D, high G.",
+            "anlatim": "Start on the open middle string. Pluck down with your right index finger on each click. D, high G, D, high G. (A A A A)",
             "bak": "Does the pitch rise after each D?",
             "kurtarma": "If the pitch drops, choose the other outer string.",
             "ipucu": "Middle to high."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A A A A"
+            "vurus": "A A A A",
+            "olcu": 2
           }
         }
       ]
@@ -272,59 +306,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sesleri sırala",
-          "anlatim": "Boş telleri kalından inceye sırala. Sağ işaret parmağınla aşağı doğru kalın Sol, Re, ince Sol çal. Her vuruştan önce sıradaki tele bak.",
+          "anlatim": "Boş tellerde sağ işaret parmağınla aşağı çal. Sekize kadar sayarken birde kalın Sol, üçte Re, beşte ince Sol çal. Aradaki tıklarda sıradaki tele bak. Son üç tıkta ince Sol’u dinle. (A - A - A - - -)",
           "bak": "Re ortada mı?",
           "kontrol": "Her yeni ses öncekinden daha ince.",
           "kurtarma": "Sesler kalınlaşıyorsa öteki kenardan başla.",
           "ipucu": "Kalın, orta, ince.",
           "en": {
             "baslik": "Put the sounds in order",
-            "anlatim": "Play the open strings from low to high. Use your right index finger to pluck down on low G, D, high G. Look at the next string before each stroke.",
+            "anlatim": "Pluck down on open strings with your right index finger. Count to eight and play low G on one, D on three and high G on five. Look at the next string on the clicks between strokes. Listen to high G for the last three clicks. (A - A - A - - -)",
             "bak": "Is D in the middle?",
             "kurtarma": "If the pitches fall, start from the other side.",
             "ipucu": "Low, middle, high."
+          },
+          "hedef": {
+            "tempo": 60,
+            "vurus": "A - A - A - - -",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "İnce Sol sesinden dön",
-          "anlatim": "İnce Sol, Re, kalın Sol çal. Boş tellerde sağ işaret parmağın hep aşağı gitsin. Dörtte bekle.",
+          "anlatim": "İnce Sol, Re, kalın Sol çal. Boş tellerde sağ işaret parmağın hep aşağı gitsin. Dörtte bekle. (A A A -)",
           "bak": "Ses kalınlaşırken parmak hâlâ aşağı mı gidiyor?",
           "kontrol": "Sesler basamak basamak kalınlaşıyor. Dörtte yeni ses başlamıyor.",
           "kurtarma": "Re’yi atlarsan ilk iki tıkta sadece ince Sol ve Re çal.",
           "ipucu": "İnce, orta, kalın, bekle.",
           "en": {
             "baslik": "Come back from high G",
-            "anlatim": "Play high G, D, low G. Keep plucking down with your right index finger on the open strings. Wait on four.",
+            "anlatim": "Play high G, D, low G. Keep plucking down with your right index finger on the open strings. Wait on four. (A A A -)",
             "bak": "Does your finger still go down as the pitch falls?",
             "kurtarma": "If you skip D, play just high G and D on the first two clicks.",
             "ipucu": "High, middle, low, wait."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A A A -"
+            "vurus": "A A A -",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Ortadan geç",
-          "anlatim": "Sağ işaret parmağınla boş tellerde aşağı çal. Kalın Sol, Re, ince Sol, Re. Durmadan aynı sırayı tekrarla.",
+          "anlatim": "Sağ işaret parmağınla boş tellerde aşağı çal. Kalın Sol, Re, ince Sol, Re. Durmadan aynı sırayı tekrarla. (A A A A A A A A)",
           "bak": "Her iki kenar teli arasında Re var mı?",
           "kontrol": "Her iki yönde de orta tel duyuluyor.",
           "kurtarma": "Dönüşte duraklarsan önce ince Sol, Re, kalın Sol geçişini yavaşça çal.",
           "ipucu": "Her dönüşte Re.",
           "en": {
             "baslik": "Pass through the middle",
-            "anlatim": "Pluck down on open strings with your right index finger. Play low G, D, high G, D. Repeat the sequence without stopping.",
+            "anlatim": "Pluck down on open strings with your right index finger. Play low G, D, high G, D. Repeat the sequence without stopping. (A A A A A A A A)",
             "bak": "Is there a D between the two outer strings?",
             "kurtarma": "If you hesitate on the way back, slowly practice high G, D, low G first.",
             "ipucu": "D on the way back."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A A A A A A A A"
+            "vurus": "A A A A A A A A",
+            "olcu": 2
           }
         }
       ]
@@ -343,61 +384,64 @@
         {
           "tur": "ritim",
           "baslik": "Soru",
-          "anlatim": "Boş tellerde sağ işaret parmağınla aşağı çal. Birde kalın Sol, ikide Re, üçte ince Sol çal. Dörtte ince Sol çınlasın.",
+          "anlatim": "Boş tellerde sağ işaret parmağınla aşağı çal. Birde kalın Sol, ikide Re, üçte ince Sol çal. Dörtte ince Sol çınlasın. (A A A -)",
           "bak": "Dörtte yeni bir vuruş var mı?",
           "kontrol": "Yükselen cümle ince Sol üzerinde uzuyor.",
           "kurtarma": "Dörtte de çalıyorsan üçteki sesi dinlerken dört diye say.",
           "ipucu": "Kalın Sol, Re, ince Sol, bekle.",
           "en": {
             "baslik": "Question",
-            "anlatim": "Pluck down on open strings with your right index finger. Play low G on one, D on two and high G on three. Let high G ring on four.",
+            "anlatim": "Pluck down on open strings with your right index finger. Play low G on one, D on two and high G on three. Let high G ring on four. (A A A -)",
             "bak": "Is there a new stroke on four?",
             "kurtarma": "If you strike on four, say four aloud as you listen to the sound from beat three.",
             "ipucu": "Low G, D, high G, wait."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A A A -"
+            "vurus": "A A A -",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Cevap",
-          "anlatim": "Birde boş Re telini sağ işaret parmağınla aşağı, ikide aynı teli sağ başparmağınla yukarı çal. Üçte sağ işaret parmağınla kalın Sol telini aşağı çal. Dörtte bekle.",
+          "anlatim": "Birde boş Re telini sağ işaret parmağınla aşağı, ikide aynı teli sağ başparmağınla yukarı çal. Üçte sağ işaret parmağınla kalın Sol telini aşağı çal. Dörtte bekle. (A Y A -)",
           "bak": "Yukarı vuruş da Re telinde mi?",
           "kontrol": "İki Re’nin ardından kalın Sol çınlıyor.",
           "kurtarma": "Tel erken değişirse önce yalnız Re çiftini çalış.",
           "ipucu": "Re, Re, kalın Sol, bekle.",
           "en": {
             "baslik": "Answer",
-            "anlatim": "On one, pluck open D down with your right index finger. On two, pluck it up with your right thumb. On three, pluck low G down with your right index finger. Wait on four.",
+            "anlatim": "On one, pluck open D down with your right index finger. On two, pluck it up with your right thumb. On three, pluck low G down with your right index finger. Wait on four. (A Y A -)",
             "bak": "Is the upstroke also on the D string?",
             "kurtarma": "If you change strings early, practice just the pair of Ds first.",
             "ipucu": "D, D, low G, wait."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A Y A -"
+            "vurus": "A Y A -",
+            "olcu": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Soruyla cevabı birleştir",
-          "anlatim": "İki kez dörde say. Kalın Sol, Re, ince Sol, bekle. Re, Re, kalın Sol, bekle. Yalnız altıncı vuruşta sağ başparmağınla yukarı çal. Diğer sesleri sağ işaret parmağınla aşağı çal.",
+          "anlatim": "İki kez dörde say. Kalın Sol, Re, ince Sol, bekle. Re, Re, kalın Sol, bekle. Yalnız altıncı vuruşta sağ başparmağınla yukarı çal. Diğer sesleri sağ işaret parmağınla aşağı çal. (A A A - A Y A -)",
           "bak": "Beşinci vuruşta orta tele dönüyor musun?",
           "kontrol": "Soru ince Sol, cevap kalın Sol ile bitiyor.",
           "kurtarma": "Arada fazladan beklersen dörtte ince Sol çınlarken gözünle Re telini bul.",
           "ipucu": "İnce Sol sesinde bekle, Re ile dön.",
           "en": {
             "baslik": "Join question and answer",
-            "anlatim": "Count to four twice. Low G, D, high G, wait. D, D, low G, wait. Pluck up with your right thumb only on beat six. Play the other sounds down with your right index finger.",
+            "anlatim": "Count to four twice. Low G, D, high G, wait. D, D, low G, wait. Pluck up with your right thumb only on beat six. Play the other sounds down with your right index finger. (A A A - A Y A -)",
             "bak": "Do you return to the middle string on beat five?",
             "kurtarma": "If you pause too long, look for the D string as high G rings on four.",
             "ipucu": "Wait on high G, return on D."
           },
           "hedef": {
             "tempo": 60,
-            "vurus": "A A A - A Y A -"
+            "vurus": "A A A - A Y A -",
+            "olcu": 2
           }
         }
       ]

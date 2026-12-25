@@ -76,19 +76,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Akordu dinle",
-          "anlatim": "Çalmaya başlamadan önce akordu kontrol et. Sol tokmakla 7. tuşun, sonra sağla 14. tuşun ortasına hafifçe vur. Her vuruştan hemen sonra tokmağı kaldır. İkinci ses ilkinin daha ince hâli gibi geliyor mu? Her çalışmadan önce bu kontrolü yap.",
+          "anlatim": "D---T--- desenini çal. D sol elle tek vuruş, T sağ elle tek vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Her çalışmadan önce akordu dinle. Birde sol tokmakla 7. tuşun, üçte sağ tokmakla 14. tuşun ortasına hafifçe vur. İkide ve dörtte bekle. Her vuruştan hemen sonra tokmağı kaldır. İkinci ses ilkinin daha ince hâli gibi geliyor mu?",
           "bak": "Tokmaklar vuruştan sonra kalkıyor mu?",
           "kontrol": "Öğrenci aynı sesin kalın ve ince hâlini duyuyor.",
           "kurtarma": "Tuşları tekrar say. Sesler hâlâ uyuşmuyorsa akordu bir ranat ek öğretmenine kontrol ettir.",
           "ipucu": "Önce kalın, sonra ince.",
           "en": {
             "baslik": "Check the tuning by ear",
-            "anlatim": "Before playing, check the tuning. Tap the centre of bar 7 with the left mallet, then bar 14 with the right. Lift each mallet immediately after contact. Does the second sound like a higher version of the first? Check this before each practice.",
+            "anlatim": "Play D---T---. D means strike with the left hand alone. T means strike with the right hand alone. Read two symbols per count. Each hyphen means no new strike. Check the tuning by ear before each practice. On one, tap the centre of bar 7 lightly with the left mallet. On three, tap the centre of bar 14 lightly with the right. Wait on two and four. Lift each mallet immediately after striking. Does the second sound like a higher version of the first?",
             "ipucu": "Low first, then high.",
             "bak": "Do the heads lift after contact?",
             "kurtarma": "Count the bars again. If the sounds still don’t match, have a ranat ek teacher check the tuning."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -121,35 +126,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tek vuruş yap",
-          "anlatim": "İki tokmağı birlikte kaldır. 7 ve 14’e aynı anda, eşit kuvvetle hafifçe vur. İkisini de hemen kaldırıp sesi dinle.",
+          "anlatim": "K------- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. İki tokmağı birlikte kaldır. 7 ve 14’e aynı anda, eşit kuvvetle hafifçe vur. İkisini de hemen kaldırıp sesi dinle. İki, üç ve dörtte yeniden vurma.",
           "bak": "Başlar birlikte mi iniyor?",
           "kontrol": "İki ses aynı anda başlıyor.",
           "kurtarma": "Peş peşe iki tık duyarsan önce havada birlikte inip kalkmayı dene.",
           "ipucu": "Birlikte in, birlikte kalk.",
           "en": {
             "baslik": "Make one stroke",
-            "anlatim": "Raise both mallets together. Tap 7 and 14 at the same time, lightly and with equal force. Lift both immediately and listen.",
+            "anlatim": "Play K-------. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Raise both mallets together. Tap 7 and 14 at the same time, lightly and with equal force. Lift both immediately and listen. Let the sound ring without striking again on two, three or four.",
             "ipucu": "Down together, up together.",
             "bak": "Do the heads land together?",
             "kurtarma": "If you hear two clicks in succession, rehearse moving both down and up together in the air."
+          },
+          "hedef": {
+            "desen": "K-------",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki sesi dengele",
-          "anlatim": "Aynı çifte bir kez daha vur. Ses sönünce tekrarla. Her seferinde hem kalın hem ince sesi dinle.",
+          "anlatim": "K---K--- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Birde ve üçte 7 ve 14’e birlikte hafifçe vur. İkide ve dörtte tokmakları yukarıda tut. Her vuruşta hem kalın hem ince sesi dinle.",
           "bak": "İki baş da hemen kalkıyor mu?",
           "kontrol": "Kalın ve ince ses birlikte seçiliyor.",
           "kurtarma": "Bir ses baskınsa o elin vuruşunu hafiflet.",
           "ipucu": "İki ses de duyulsun.",
           "en": {
             "baslik": "Balance the sounds",
-            "anlatim": "Strike the same pair once more. Repeat when the sound fades. Listen for both the low and high sounds each time.",
+            "anlatim": "Play K---K---. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Tap 7 and 14 lightly together on one and three. Keep the mallets up on two and four. Listen for both the low and high sounds with each strike.",
             "ipucu": "Let both sounds come through.",
             "bak": "Do both heads lift promptly?",
             "kurtarma": "If one sound dominates, lighten that hand’s stroke."
+          },
+          "hedef": {
+            "desen": "K---K---",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -166,51 +181,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dört sayıyı eşitle",
-          "anlatim": "Soldan sayarak sol tokmağı 7’ye, sağı 14’e getir. Yavaşça bir, iki, üç, dört de. Her sayıda iki tuşa birlikte vurup hemen kalk.",
+          "anlatim": "K-K-K-K- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Soldan sayarak sol tokmağı 7’ye, sağı 14’e getir. Yavaşça bir, iki, üç, dört de. Her sayıda iki tuşa birlikte vurup hemen kalk.",
           "bak": "Tokmaklar her sayıda birlikte mi iniyor?",
           "kontrol": "Vuruşların arası eşit duyuluyor.",
           "kurtarma": "Hızlanırsan önce yalnız say, sonra vuruşları ekle.",
           "ipucu": "Her sayıya bir vuruş.",
           "en": {
             "baslik": "Count four evenly",
-            "anlatim": "Counting from the left, bring the left mallet to 7 and the right to 14. Slowly say one, two, three, four. Strike both bars together on each count and lift immediately.",
+            "anlatim": "Play K-K-K-K-. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Counting from the left, bring the left mallet to 7 and the right to 14. Slowly say one, two, three, four. Strike both bars together on each count and lift immediately.",
             "ipucu": "One stroke per count.",
             "bak": "Do both heads land together on each count?",
             "kurtarma": "If you speed up, count aloud first, then add the strokes."
+          },
+          "hedef": {
+            "desen": "K-K-K-K-",
+            "bolum": 2,
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki ve dörtte bekle",
-          "anlatim": "Aynı hızda say. 7 ve 14’e birlikte birde ve üçte vur. İkide ve dörtte tokmakları havada tut. Önceki ses sürebilir.",
+          "anlatim": "K---K--- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Aynı hızda say. 7 ve 14’e birlikte birde ve üçte vur. İkide ve dörtte tokmakları havada tut. Önceki ses sürebilir.",
           "bak": "İkide ve dörtte başlar yukarıda mı?",
           "kontrol": "İki ve dörtte yeni bir vuruş duyulmuyor.",
           "kurtarma": "Susları kaçırırsan vur, bekle, vur, bekle diye say.",
           "ipucu": "Bir ve üçte vur.",
           "en": {
             "baslik": "Wait on two and four",
-            "anlatim": "Count at the same pace. Strike 7 and 14 together on one and three. Hold the mallets clear on two and four. The previous sound can ring on.",
+            "anlatim": "Play K---K---. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Count at the same pace. Strike 7 and 14 together on one and three. Hold the mallets clear on two and four. The previous sound can ring on.",
             "ipucu": "Play on one and three.",
             "bak": "Are the heads up on two and four?",
             "kurtarma": "If you miss the rests, say strike, wait, strike, wait."
+          },
+          "hedef": {
+            "desen": "K---K---",
+            "bolum": 2,
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Susu sona taşı",
-          "anlatim": "Aynı çifte bir, iki ve üçte vur. Dörtte bekle. Saymayı kesmeden aynı dört sayıyı tekrarla.",
+          "anlatim": "K-K-K---K-K-K--- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Aynı çifte bir, iki ve üçte vur. Dörtte bekle. Saymayı kesmeden aynı dört sayıyı tekrarla.",
           "bak": "Dörtte tokmaklar tuşlardan ayrı mı?",
           "kontrol": "Üç vuruşluk gruplar arasında daha uzun bir boşluk duyuluyor.",
           "kurtarma": "Erken başlıyorsan dört sözünü bitirip bir sonraki birde vur.",
           "ipucu": "Vur, vur, vur, bekle.",
           "en": {
             "baslik": "Move the rest to the end",
-            "anlatim": "Strike the same pair on one, two and three. Wait on four. Repeat the four counts without breaking the pulse.",
+            "anlatim": "Play K-K-K---K-K-K---. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Strike the same pair on one, two and three. Wait on four. Repeat the four counts without breaking the pulse.",
             "ipucu": "Strike, strike, strike, wait.",
             "bak": "Are the heads clear on four?",
             "kurtarma": "If you restart early, finish saying four and strike on the next one."
+          },
+          "hedef": {
+            "desen": "K-K-K---K-K-K---",
+            "bolum": 2,
+            "tempo": 64
           }
         }
       ]
@@ -243,35 +273,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Yükselişi dinle",
-          "anlatim": "7 ve 14’e birlikte vur. Başları kaldırıp birer tuş sağa geç. 8 ve 15’in ortasına birlikte vur. Sesin nasıl inceldiğini dinle.",
+          "anlatim": "K---K--- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Birde 7 ve 14’e birlikte vur. İkide tokmaklar havadayken birer tuş sağa geç. Üçte 8 ve 15’in ortasına birlikte vur. Dörtte bekle ve sesin nasıl inceldiğini dinle.",
           "bak": "Sağ el 14’ten 15’e geçti mi?",
           "kontrol": "İkinci çift daha ince duyuluyor.",
           "kurtarma": "Ses bulanıksa geçişte bekle ve iki merkezi de bulunca vur.",
           "ipucu": "Kaldır, sağa geç, vur.",
           "en": {
             "baslik": "Listen to the rise",
-            "anlatim": "Strike 7 and 14 together. Lift and move one bar right. Strike the centres of 8 and 15 together. Listen for the rise in pitch.",
+            "anlatim": "Play K---K---. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. On one, strike 7 and 14 together. On two, move both raised mallets one bar to the right. On three, strike the centres of 8 and 15 together. Wait on four and listen for the rise in pitch.",
             "ipucu": "Lift, move right, strike.",
             "bak": "Did the right hand move from 14 to 15?",
             "kurtarma": "If the sound is muddy, pause during the move and strike once you’ve found both centres."
+          },
+          "hedef": {
+            "desen": "K---K---",
+            "bolum": 2,
+            "tempo": 54
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Başladığın yere dön",
-          "anlatim": "Birde 7 ve 14’e, ikide 8 ve 15’e vur. Üçte birer tuş sola dönüp 7 ve 14’e vur. Dörtte bekle. Her çifti birlikte çal.",
+          "anlatim": "K-K-K--- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Birde 7 ve 14’e, ikide 8 ve 15’e vur. Üçte birer tuş sola dönüp 7 ve 14’e vur. Dörtte bekle. Her çifti birlikte çal.",
           "bak": "Üçte iki el de sola dönüyor mu?",
           "kontrol": "Ses yükselip başladığı sese dönüyor.",
           "kurtarma": "Dönüş gecikirse dört sayıyı da yavaşlat.",
           "ipucu": "Başla, sağa, geri, bekle.",
           "en": {
             "baslik": "Return home",
-            "anlatim": "On one play 7 and 14, on two play 8 and 15. On three move one bar left and play 7 and 14. Wait on four. Strike each pair together.",
+            "anlatim": "Play K-K-K---. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. On one play 7 and 14, on two play 8 and 15. On three move one bar left and play 7 and 14. Wait on four. Strike each pair together.",
             "ipucu": "Home, right, back, wait.",
             "bak": "Do both hands return left on three?",
             "kurtarma": "If the return is late, slow all four counts down."
+          },
+          "hedef": {
+            "desen": "K-K-K---",
+            "bolum": 2,
+            "tempo": 54
           }
         }
       ]
@@ -288,51 +328,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sesleri ayır",
-          "anlatim": "Soldan say. Sol tokmak 7’de, sağ tokmak 14’te olsun. Birde yalnız solla, ikide yalnız sağla vur. Her vuruştan sonra başı hemen kaldır.",
+          "anlatim": "D-T----- desenini çal. D sol elle tek vuruş, T sağ elle tek vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Soldan say. Sol tokmak 7’de, sağ tokmak 14’te olsun. Birde yalnız solla, ikide yalnız sağla vur. Her vuruştan sonra başı hemen kaldır. Üçte ve dörtte bekle.",
           "bak": "Bekleyen el tuşun üstünde mi?",
           "kontrol": "Önce kalın, sonra ince ses ayrı ayrı duyuluyor.",
           "kurtarma": "Eller birlikte inerse vurmadan önce elin adını söyle.",
           "ipucu": "Sol başlar.",
           "en": {
             "baslik": "Separate the sounds",
-            "anlatim": "Count from the left. Set the left mallet over 7 and the right over 14. Strike with the left alone on one and the right alone on two. Lift each head immediately after contact.",
+            "anlatim": "Play D-T-----. D means strike with the left hand alone. T means strike with the right hand alone. Read two symbols per count. Each hyphen means no new strike. Count from the left. Set the left mallet over 7 and the right over 14. Strike with the left alone on one and the right alone on two. Lift each head immediately after contact. Wait on three and four.",
             "ipucu": "Left starts.",
             "bak": "Does the waiting hand stay above its bar?",
             "kurtarma": "If both hands land together, name the hand before striking."
+          },
+          "hedef": {
+            "desen": "D-T-----",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sırayı sürdür",
-          "anlatim": "Dört eşit sayıda sol, sağ, sol, sağ çal. Sol hep 7’ye, sağ hep 14’e vursun. İki ele eşit kuvvet ver.",
+          "anlatim": "D-T-D-T- desenini çal. D sol elle tek vuruş, T sağ elle tek vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Dört eşit sayıda sol, sağ, sol, sağ çal. Sol hep 7’ye, sağ hep 14’e vursun. İki ele eşit kuvvet ver.",
           "bak": "Her el kendi tuşunda mı kalıyor?",
           "kontrol": "Kalın ve ince ses eşit aralıklarla sırayla duyuluyor.",
           "kurtarma": "Sağ el acele ederse sayıları uzatıp her sayıda tek el indir.",
           "ipucu": "Sol, sağ, sol, sağ.",
           "en": {
             "baslik": "Keep alternating",
-            "anlatim": "Play left, right, left, right over four even counts. Keep the left on 7 and the right on 14. Use equal force in both hands.",
+            "anlatim": "Play D-T-D-T-. D means strike with the left hand alone. T means strike with the right hand alone. Read two symbols per count. Each hyphen means no new strike. Play left, right, left, right over four even counts. Keep the left on 7 and the right on 14. Use equal force in both hands.",
             "ipucu": "Left, right, left, right.",
             "bak": "Does each hand stay on its own bar?",
             "kurtarma": "If the right hand rushes, stretch out the counts and lower just one hand per count."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Birlikte bitir",
-          "anlatim": "Aynı tuşlarda birde sol, ikide sağ, üçte iki el birlikte vursun. Dörtte bekle. Ellerin yorulursa ara ver.",
+          "anlatim": "D-T-K--- desenini çal. D sol elle tek vuruş, T sağ elle tek vuruş, K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Aynı tuşlarda birde sol, ikide sağ, üçte iki el birlikte vursun. Dörtte bekle. Ellerin yorulursa ara ver.",
           "bak": "Üçte iki baş birlikte mi iniyor?",
           "kontrol": "İki ayrı sesten sonra iki ses bir arada duyuluyor.",
           "kurtarma": "Üçte yalnız sol inerse önce iki, üç diyerek sağ ve ardından birlikte çalış.",
           "ipucu": "Sol, sağ, birlikte, bekle.",
           "en": {
             "baslik": "Finish together",
-            "anlatim": "On the same bars play left on one, right on two and both together on three. Wait on four. Rest if your hands tire.",
+            "anlatim": "Play D-T-K---. D means strike with the left hand alone. T means strike with the right hand alone. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. On the same bars play left on one, right on two and both together on three. Wait on four. Rest if your hands tire.",
             "ipucu": "Left, right, both, wait.",
             "bak": "Do both heads land together on three?",
             "kurtarma": "If only the left lands on three, practise counts two and three alone, right then both."
+          },
+          "hedef": {
+            "desen": "D-T-K---",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]
@@ -349,51 +404,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Gidişi çal",
-          "anlatim": "Soldan say. Sol tokmağı 7’ye, sağı 14’e getir. Birde bu çifte vur. İkide bir sağdaki 8 ve 15’e birlikte vur. Üçte aynı çifti tekrarla. Dörtte bekle.",
+          "anlatim": "K-K-K--- desenini çal. K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. Soldan say. Sol tokmağı 7’ye, sağı 14’e getir. Birde bu çifte vur. İkide bir sağdaki 8 ve 15’e birlikte vur. Üçte aynı çifti tekrarla. Dörtte bekle.",
           "bak": "Üçte eller 8 ve 15’te mi?",
           "kontrol": "Ses yükseliyor ve ince çift tekrarlanıyor.",
           "kurtarma": "Üçte geri dönüyorsan iki ve üçte aynı yere bak.",
           "ipucu": "Başla, sağa, aynı, bekle.",
           "en": {
             "baslik": "Play the outward phrase",
-            "anlatim": "Count from the left. Bring the left mallet to 7 and the right to 14. Strike this pair on one. On two play 8 and 15 together one bar to the right. Repeat that pair on three. Wait on four.",
+            "anlatim": "Play K-K-K---. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Count from the left. Bring the left mallet to 7 and the right to 14. Strike this pair on one. On two play 8 and 15 together one bar to the right. Repeat that pair on three. Wait on four.",
             "ipucu": "Home, right, same, wait.",
             "bak": "Are the hands on 8 and 15 on three?",
             "kurtarma": "If you return on three, keep looking at the same spot for two and three."
+          },
+          "hedef": {
+            "desen": "K-K-K---",
+            "bolum": 2,
+            "tempo": 54
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dönüşü çal",
-          "anlatim": "8 ve 15’in üstünden başla. Birde yalnız solla 8’e, ikide yalnız sağla 15’e vur. Üçte iki el birer tuş sola geçip 7 ve 14’e birlikte vursun. Dörtte bekle.",
+          "anlatim": "D-T-K--- desenini çal. D sol elle tek vuruş, T sağ elle tek vuruş, K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. 8 ve 15’in üstünden başla. Birde yalnız solla 8’e, ikide yalnız sağla 15’e vur. Üçte iki el birer tuş sola geçip 7 ve 14’e birlikte vursun. Dörtte bekle.",
           "bak": "Sola geçiş sağ el vurduktan sonra mı?",
           "kontrol": "İki ayrı vuruşun ardından başlangıç çifti birlikte duyuluyor.",
           "kurtarma": "Sola erken kayarsan önce 8 ve 15’i sırayla çal, sonra sola geç.",
           "ipucu": "Sol, sağ, sola birlikte, bekle.",
           "en": {
             "baslik": "Play the return phrase",
-            "anlatim": "Start over 8 and 15. Play 8 with the left alone on one and 15 with the right alone on two. On three move both hands one bar left and strike 7 and 14 together. Wait on four.",
+            "anlatim": "Play D-T-K---. D means strike with the left hand alone. T means strike with the right hand alone. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Start over 8 and 15. Play 8 with the left alone on one and 15 with the right alone on two. On three move both hands one bar left and strike 7 and 14 together. Wait on four.",
             "ipucu": "Left, right, both one bar left, wait.",
             "bak": "Does the move left follow the right-hand stroke?",
             "kurtarma": "If you move left early, play 8 and 15 in sequence first, then move left."
+          },
+          "hedef": {
+            "desen": "D-T-K---",
+            "bolum": 2,
+            "tempo": 54
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Geziyi tamamla",
-          "anlatim": "İki kez dörde say. İlk turda 7 ve 14’e birlikte vur, sonra 8 ve 15’e birlikte iki kez vur, bekle. İkinci turda sol 8, sağ 15, birlikte 7 ve 14 çal, bekle. Bitiş sesini dinle.",
+          "anlatim": "K-K-K---D-T-K--- desenini çal. D sol elle tek vuruş, T sağ elle tek vuruş, K iki elle aynı anda vuruş demek. Her sayıda iki işaret oku. Çizgide yeniden vurmadan bekle. İki kez dörde say. İlk turda 7 ve 14’e birlikte vur, sonra 8 ve 15’e birlikte iki kez vur, bekle. İkinci turda sol 8, sağ 15, birlikte 7 ve 14 çal, bekle. Bitiş sesini dinle.",
           "bak": "İlk bekleyişte başlar 8 ve 15’te, son bekleyişte 7 ve 14’te mi?",
           "kontrol": "Başlangıç ve bitişte aynı çift duyuluyor.",
           "kurtarma": "Bölümler karışırsa ilk bekleyişte 8 ve 15’in üzerinde kalıp dönüşe sol elle başla.",
           "ipucu": "İki turda da dörtte bekle.",
           "en": {
             "baslik": "Complete the ride",
-            "anlatim": "Count to four twice. First play 7 and 14 together, then 8 and 15 together twice, then wait. Next play left on 8, right on 15, both on 7 and 14, then wait. Listen to the ending.",
+            "anlatim": "Play K-K-K---D-T-K---. D means strike with the left hand alone. T means strike with the right hand alone. K means strike with both hands together. Read two symbols per count. Each hyphen means no new strike. Count to four twice. First play 7 and 14 together, then 8 and 15 together twice, then wait. Next play left on 8, right on 15, both on 7 and 14, then wait. Listen to the ending.",
             "ipucu": "Rest on four both times.",
             "bak": "Do the heads hover over 8 and 15 at the first rest and 7 and 14 at the last?",
             "kurtarma": "If the phrases get mixed up, stay over 8 and 15 at the first rest and start the return with the left."
+          },
+          "hedef": {
+            "desen": "K-K-K---D-T-K---",
+            "bolum": 2,
+            "tempo": 54
           }
         }
       ]

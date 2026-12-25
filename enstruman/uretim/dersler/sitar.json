@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "Açık telin sesi",
       "en": "The open string sound",
-      "alt": "Mızrabı tak, akordu kontrol et ve tınıyı dinle.",
-      "alt_en": "Fit the pick, check the tuning and listen to the tone.",
+      "alt": "Mızrabı tak, akordu kontrol et ve açık telde Da çal.",
+      "alt_en": "Fit the mizrab, check the tuning and play Da on the open string.",
       "dk": 5,
       "adimlar": [
         {
@@ -105,20 +105,46 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Da vuruşunu dinle",
-          "anlatim": "Açık ezgi teline yine avucuna doğru küçük bir vuruş yap. Buna Da denir. Mızrap teli geçince bekle. Sesin nasıl söndüğünü dinle.",
+          "anlatim": "Y - - - desenini çal. Y, avucuna doğru yukarı yaptığın Da vuruşudur. Her işaret bir sayıdır. Birde açık ezgi teline küçük bir Da vur. Her çizgide yeniden vurmadan say ve sesin sönüşünü dinle.",
           "bak": "Mızrap vuruştan sonra telden ayrılıyor mu?",
           "kontrol": "Tek bir ses başlıyor ve giderek azalıyor.",
           "kurtarma": "Ses hemen kesiliyorsa mızrabı tekrar tele yaslama.",
           "ipucu": "İçe vur ve dinle.",
           "en": {
             "baslik": "Listen to the Da stroke",
-            "anlatim": "Make another small stroke toward your palm on the open melody string. This is called Da. Once the pick clears the string, wait. Listen as the sound fades.",
+            "anlatim": "Play the pattern Y - - -. Y is Da, an upward stroke toward your palm. Each symbol lasts one beat. Play a small Da on the open melody string on one. Count through each dash without striking again and listen to the sound fade.",
             "ipucu": "Pluck inward and listen.",
             "bak": "Does the pick clear the string after the stroke?",
             "kurtarma": "If the sound cuts off, keep the pick from resting back on the string."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 48
           }
+        },
+        {
+          "baslik": "Da vuruşunu tekrarla",
+          "bak": "Üçte aynı tel mi çınlıyor?",
+          "kontrol": "İki Da eşit aralıklarla duyuluyor.",
+          "kurtarma": "Dönüşte tel ses verirse mızrabı telden biraz uzaklaştır.",
+          "ipucu": "Bir ve üçte Da.",
+          "en": {
+            "baslik": "Repeat the Da stroke",
+            "bak": "Does the same string ring on three?",
+            "kurtarma": "If the string sounds on the return, move the pick a little farther from it.",
+            "ipucu": "Da on one and three.",
+            "anlatim": "Play the pattern Y - Y -. Play Da on the open melody string on one and three. On two and four, return the pick to its starting position without touching the string."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "Y - Y -",
+            "olcu": 4,
+            "tempo": 52
+          },
+          "anlatim": "Y - Y - desenini çal. Açık ezgi telinde bir ve üçte Da çal. İki ve dörtte mızrabı tele değdirmeden başlangıç konumuna getir."
         }
       ]
     },
@@ -150,35 +176,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dönüşte Ra çal",
-          "anlatim": "Açık ezgi telinde bir Da çal. Dur. Aynı teli bu kez sağ parmaklarını avucundan uzaklaştırarak çal. Bu dışa vuruş Ra.",
+          "anlatim": "Y - A - desenini çal. Birde açık ezgi telinde yukarı, avucuna doğru Da (Y) çal. İkide bekle. Üçte parmaklarını avucundan uzaklaştırarak aynı tele aşağı doğru vur. Bu, Ra (A) vuruşudur. Dörtte bekle.",
           "bak": "Dönüşte de aynı tel mi çınlıyor?",
           "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Komşu tel duyulursa Ra hareketini kısalt.",
           "ipucu": "Aynı telden geri dön.",
           "en": {
             "baslik": "Play Ra on the return",
-            "anlatim": "Play Da on the open melody string. Pause. Now pluck the same string by moving your right fingers away from your palm. This outward stroke is Ra.",
+            "anlatim": "Play the pattern Y - A -. On one, play Da (Y) upward toward your palm on the open melody string. Wait on two. On three, move your fingers away from your palm to strike the same string downward. This is Ra (A). Wait on four.",
             "ipucu": "Return across the same string.",
             "bak": "Does the same string ring on the return?",
             "kurtarma": "If you hear a neighbouring string, shorten the Ra motion."
+          },
+          "hedef": {
+            "vurus": "Y - A -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Açık ezgi telinde sırayla Da, Ra, Da, Ra çal. Her sayıya bir vuruş koy.",
+          "anlatim": "Y A Y A desenini çal. Yavaşça bir, iki, üç, dört say. Açık ezgi telinde sırayla Da, Ra, Da, Ra çal. Her sayıya bir vuruş koy.",
           "bak": "Dışa vuruşlar da belirgin mi?",
           "kontrol": "Vuruşlar eşit aralıklarla duyuluyor.",
           "kurtarma": "Ra zayıfsa elini sıkmadan tek bir Da ve Ra çiftine dön.",
           "ipucu": "Her sayıda yön değiştir.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Count one, two, three, four slowly. Play Da, Ra, Da, Ra on the open melody string. Give each count one stroke.",
+            "anlatim": "Play the pattern Y A Y A. Count one, two, three, four slowly. Play Da, Ra, Da, Ra on the open melody string. Give each count one stroke.",
             "ipucu": "Change direction on each count.",
             "bak": "Are the outward strokes clear too?",
             "kurtarma": "If Ra sounds weak, return to a single Da and Ra pair with a relaxed hand."
+          },
+          "hedef": {
+            "vurus": "Y A Y A",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -195,51 +231,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Önce sesinle say",
-          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Bir ve ikide sağ elinle dizine hafifçe vur. Üç ve dörtte yalnızca say.",
-          "bak": "Elin üç ve dörtte bekliyor mu?",
-          "kontrol": "Sayma sürerken dizden gelen ses kesiliyor.",
+          "tur": "ritim",
+          "baslik": "Bir vuruş, üç sayı bekle",
+          "anlatim": "Y - - - desenini çal. Bir, iki, üç, dört diye eşit aralıklarla say. Açık ezgi telinde yalnız birde Da çal. İki, üç ve dörtte saymayı sürdür. Sonraki birde yeniden başla.",
+          "bak": "Beklerken saymayı sürdürüyor musun?",
+          "kontrol": "Yeni Da tam birde geliyor.",
           "kurtarma": "Boşluk kısalıyorsa dört sayıyı da daha yavaş söyle.",
-          "ipucu": "El bekler, sayma sürer.",
+          "ipucu": "Dörde kadar say, bire dön.",
           "en": {
-            "baslik": "Count aloud first",
-            "anlatim": "Count one, two, three, four evenly. Tap your knee lightly with your right hand on one and two. Just count on three and four.",
-            "ipucu": "The hand waits, the count continues.",
-            "bak": "Does your hand wait on three and four?",
+            "baslik": "One stroke, three beats of waiting",
+            "anlatim": "Play the pattern Y - - -. Count one, two, three, four evenly. Play Da on the open melody string only on one. Keep counting on two, three and four. Start again on the next one.",
+            "ipucu": "Count to four and return to one.",
+            "bak": "Do you keep counting as you wait?",
             "kurtarma": "If the gap shrinks, say all four counts more slowly."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Tınıya yer aç",
-          "anlatim": "Açık ezgi telinde birde Da, ikide Ra çal. Üç ve dörtte tele dokunma. Sempatik tellerin ana sese katabileceği ince çınlamayı dinle.",
+          "anlatim": "Y A - - desenini çal. Açık ezgi telinde birde Da, ikide Ra çal. Üç ve dörtte tele dokunma. Sempatik tellerin ana sese katabileceği ince çınlamayı dinle.",
           "bak": "Üçte yeni bir vuruş var mı?",
           "kontrol": "Ra sonrasında yeni bir ses başlamıyor.",
           "kurtarma": "Elin kendiliğinden dönüyorsa Ra sonrası mızrabı telden ayrı tut.",
           "ipucu": "Ses sürebilir.",
           "en": {
             "baslik": "Leave room for resonance",
-            "anlatim": "On the open melody string, play Da on one and Ra on two. Leave the string untouched on three and four. Listen for the faint ringing the sympathetic strings can add.",
+            "anlatim": "Play the pattern Y A - -. On the open melody string, play Da on one and Ra on two. Leave the string untouched on three and four. Listen for the faint ringing the sympathetic strings can add.",
             "ipucu": "The sound can keep ringing.",
             "bak": "Is there a new stroke on three?",
             "kurtarma": "If your hand returns automatically, keep the pick clear after Ra."
+          },
+          "hedef": {
+            "vurus": "Y A - -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yeniden bire gir",
-          "anlatim": "Aynı dört sayıyı iki tur çal. Her turda birde Da, ikide Ra çal, üç ve dörtte bekle. Dörtten hemen sonraki sayıda yeni tura gir.",
+          "anlatim": "Y A - - Y A - - desenini çal. Açık ezgi telinde iki tur çal. Her turda birde Da, ikide Ra çal, üç ve dörtte bekle. Dörtten hemen sonraki sayıda yeni tura gir.",
           "bak": "İkinci turdaki Da sayıyla birlikte mi?",
           "kontrol": "İki vuruş çifti arasında iki sayılık boşluk duyuluyor.",
           "kurtarma": "Gecikirsen dörtten bire geçişi önce sesli say.",
           "ipucu": "Dörtten sonra bir.",
           "en": {
             "baslik": "Come back on one",
-            "anlatim": "Play two rounds of the same four counts. In each round play Da on one and Ra on two, then wait on three and four. Start the next round on the count right after four.",
+            "anlatim": "Play the pattern Y A - - Y A - -. Play two rounds on the open melody string. In each round play Da on one and Ra on two, then wait on three and four. Start the next round on the count right after four.",
             "ipucu": "One follows four.",
             "bak": "Does Da land on one in the second round?",
             "kurtarma": "If you come in late, practise counting from four to one aloud."
+          },
+          "hedef": {
+            "vurus": "Y A - - Y A - -",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -272,35 +323,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Teli perdeye değdir",
-          "anlatim": "Sol işaretinle ezgi telini aynı perdeye değecek kadar bastır. Teli yana çekmeden sağ elinle bir Da çal. Ses sönünce parmağını kaldır.",
+          "anlatim": "Y - - - desenini çal. Sol işaretinle ezgi telini aynı perdeye değecek kadar bastır. Teli yana çekmeden birde Da çal. Kalan üç sayıda yeniden vurma. Ses sönünce parmağını kaldır.",
           "bak": "Tel yana kayıyor mu?",
           "kontrol": "Tel düz kalıyor ve basılı ses çınlıyor.",
           "kurtarma": "Ses boğuksa parmağını perdeye yaklaştır. Elin yorulursa dinlen.",
           "ipucu": "Tel perdeye değince daha fazla bastırma.",
           "en": {
             "baslik": "Bring the string to the fret",
-            "anlatim": "Press the melody string with your left index just enough to meet that same fret. Without pulling sideways, play Da with your right hand. Lift your finger when the sound fades.",
+            "anlatim": "Play the pattern Y - - -. Press the melody string with your left index just enough to meet that same fret. Without pulling sideways, play Da on one. Let the sound ring for the remaining three beats. Lift your finger when the sound fades.",
             "ipucu": "Press just enough for the string to meet the fret.",
             "bak": "Does the string move sideways?",
             "kurtarma": "If the sound is muffled, move closer to the fret. Rest if your hand tires."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Açık sese geri dön",
-          "anlatim": "Ezgi telini önce açık, sonra seçtiğin perdede basılı, sonra yine açık çal. Her ses için bir Da kullan. Aralarda mızrabı tele değdirmeden başlangıç konumuna getir.",
+          "anlatim": "Y Y Y - desenini çal. Ezgi telinde birde açık, ikide seçtiğin perdede basılı, üçte yine açık Da çal. Aralarda mızrabı tele değdirmeden başlangıç konumuna getir. Dörtte son sesi dinle.",
           "bak": "Ortadaki ses daha ince mi?",
           "kontrol": "Ses inceliyor ve başladığı yüksekliğe dönüyor.",
           "kurtarma": "Son ses değişmiyorsa sol işaretini telden tamamen kaldır.",
           "ipucu": "Açık, basılı, açık.",
           "en": {
             "baslik": "Go higher and return",
-            "anlatim": "Play the melody string open, then stopped at your chosen fret, then open again. Use Da for each sound. Between strokes, reset the pick without touching the string.",
+            "anlatim": "Play the pattern Y Y Y -. On the melody string, play an open Da on one, a Da at your chosen fret on two and an open Da on three. Between strokes, reset the pick without touching the string. Listen to the last sound on four.",
             "ipucu": "Open, fretted, open.",
             "bak": "Is the middle sound higher?",
             "kurtarma": "If the last sound stays high, lift your left index clear of the string."
+          },
+          "hedef": {
+            "vurus": "Y Y Y -",
+            "olcu": 4,
+            "tempo": 44
           }
         }
       ]
@@ -317,51 +378,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soruyu çal",
-          "anlatim": "Dört eşit sayı tut. Birde açık ezgi telinde Da çal. İkide sol işaretinle sapın üst ucundan ilk kavisli perdeye basıp Ra çal. Üç ve dörtte parmağını kaldırmadan sesin çınlamasına izin ver.",
+          "anlatim": "Y A - - desenini çal. Dört eşit sayı tut. Birde açık ezgi telinde Da çal. İkide sol işaretinle sapın üst ucundan ilk kavisli perdeye basıp Ra çal. Üç ve dörtte parmağını kaldırmadan sesin çınlamasına izin ver.",
           "bak": "Ra ile ses inceliyor mu?",
           "kontrol": "İnce ses boşlukta sürüyor.",
           "kurtarma": "Ra erken geliyorsa yavaşla ve önce sol işaretini perdenin hemen burgular tarafına yerleştir.",
           "ipucu": "Açık Da, basılı Ra.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Count four even beats. On one play Da on the open melody string. On two use your left index at the first curved fret from the top of the neck and play Ra. Let the fretted sound ring through three and four.",
+            "anlatim": "Play the pattern Y A - -. Count four even beats. On one play Da on the open melody string. On two use your left index at the first curved fret from the top of the neck and play Ra. Let the fretted sound ring through three and four.",
             "ipucu": "Open Da, fretted Ra.",
             "bak": "Does the pitch rise on Ra?",
             "kurtarma": "If Ra comes early, slow down and set your left index just on the tuning head side of the fret first."
+          },
+          "hedef": {
+            "vurus": "Y A - -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevabı çal",
-          "anlatim": "Bu kez birde aynı perdede basılı Da çal. Sol işaretini kaldır. İkide açık telde Ra çal. Üç ve dörtte yeniden vurma.",
+          "anlatim": "Y A - - desenini çal. Bu kez birde aynı perdede basılı Da çal. Sol işaretini kaldır. İkide açık telde Ra çal. Üç ve dörtte yeniden vurma.",
           "bak": "Ra açık telden mi geliyor?",
           "kontrol": "Cevap daha kalın sesle bitiyor.",
           "kurtarma": "Açık ses boğuksa sol işaretinin tele değmediğine bak.",
           "ipucu": "Basılı Da, açık Ra.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "This time play a fretted Da at the same fret on one. Lift your left index. Play an open Ra on two. Make no new stroke on three or four.",
+            "anlatim": "Play the pattern Y A - -. This time play a fretted Da at the same fret on one. Lift your left index. Play an open Ra on two. Make no new stroke on three or four.",
             "ipucu": "Fretted Da, open Ra.",
             "bak": "Is Ra on the open string?",
             "kurtarma": "If the open sound is muffled, check that your left index is clear."
+          },
+          "hedef": {
+            "vurus": "Y A - -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki cümleyi bağla",
-          "anlatim": "Dört sayıda soruyu çal. Açık Da, basılı Ra, bekle, bekle. Hemen sonraki dört sayıda cevap ver. Basılı Da, açık Ra, bekle, bekle. Son çınlamayı dinle.",
+          "anlatim": "Y A - - Y A - - desenini çal. Dört sayıda soruyu çal. Açık Da, basılı Ra, bekle, bekle. Hemen sonraki dört sayıda cevap ver. Basılı Da, açık Ra, bekle, bekle. Son çınlamayı dinle.",
           "bak": "Soru ve cevap arasında sol işaret yerinde mi?",
           "kontrol": "Soru yükseliyor, cevap başlangıç sesine dönüyor.",
           "kurtarma": "Geçişte şaşırırsan sorunun Ra vuruşundan cevabın Da vuruşuna kadar aynı perdeye basılı tut.",
           "ipucu": "Ortadaki iki ses aynı perdede.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Play the question over four counts. Open Da, fretted Ra, wait, wait. Answer on the next four counts. Fretted Da, open Ra, wait, wait. Listen to the final resonance.",
+            "anlatim": "Play the pattern Y A - - Y A - -. Play the question over four counts. Open Da, fretted Ra, wait, wait. Answer on the next four counts. Fretted Da, open Ra, wait, wait. Listen to the final resonance.",
             "ipucu": "The two middle sounds share a fret.",
             "bak": "Does your left index stay in place between question and answer?",
             "kurtarma": "If the transition trips you up, hold the same fret from the question’s Ra through the answer’s Da."
+          },
+          "hedef": {
+            "vurus": "Y A - - Y A - -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]

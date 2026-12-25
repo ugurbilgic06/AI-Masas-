@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bir kez vur",
-          "anlatim": "Çubuğu kendi ağırlığıyla alt kenarın ortasına hafifçe indir. Hemen geri kaldır. Ses kaybolana kadar dinle. Ses kulağını rahatsız ederse dur.",
+          "anlatim": "D--- desenini çal. Birde D için çubuğu kendi ağırlığıyla alt kenarın ortasına hafifçe indir ve hemen kaldır. Her çizgide bir sayım boyunca yeniden vurmadan dinle. Dörtten sonra da ses sönene kadar bekle. Ses kulağını rahatsız ederse dur.",
           "bak": "Vuruştan sonra çınlama sürüyor mu?",
           "kontrol": "Tek bir vuruş duyuluyor ve ses yavaşça sönüyor.",
           "kurtarma": "Ses kesikse çubuğu metalin üzerinde bekletmeden kaldır.",
           "ipucu": "Dokun ve kaldır.",
           "en": {
             "baslik": "Strike once",
-            "anlatim": "Let the beater’s weight carry it gently down onto the middle of the base. Lift it away immediately. Listen until the sound fades. Stop if the sound bothers your ears.",
+            "anlatim": "Play the pattern D---. On one, play D by letting the beater’s weight carry it gently down onto the middle of the base. Lift it immediately. Listen for one count on each dash without striking again. After four, wait until the sound fades. Stop if the sound bothers your ears.",
             "ipucu": "Touch and lift.",
             "bak": "Does the ring continue after the initial ping?",
             "kurtarma": "If the sound cuts off, lift the beater without resting it on the metal."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 1,
+            "tempo": 60
           }
         }
       ]
@@ -89,51 +94,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Alt kenarı dinle",
-          "anlatim": "Alt kenarın ortasına hafifçe vur. Çınlama sönünce aynı yere bir kez daha vur.",
+          "anlatim": "D---D--- desenini çal. Her D için alt kenarın ortasına içeriden hafifçe vur ve çubuğu kaldır. Her çizgide bir sayım boyunca çınlamayı dinle. İkinci vuruşu aynı yere yap.",
           "bak": "İki sesin başlangıcı benziyor mu?",
           "kontrol": "İki vuruş benzer tınlıyor.",
           "kurtarma": "Ses değişiyorsa çubuğu her seferinde aynı noktaya indir.",
           "ipucu": "Aynı nokta, aynı hafiflik.",
           "en": {
             "baslik": "Listen to the base",
-            "anlatim": "Tap the middle of the base gently. Once the ring fades, tap the same spot again.",
+            "anlatim": "Play the pattern D---D---. For each D, tap the middle of the base gently from inside and lift the beater. Listen to the ring for one count on each dash. Hit the same spot the second time.",
             "ipucu": "Same spot, same light touch.",
             "bak": "Do the two attacks sound alike?",
             "kurtarma": "If the tone changes, bring the beater down to the same spot each time."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 1,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağ kenarı bul",
-          "anlatim": "Sağ alttaki kapalı köşeden yukarı uzanan kenarı bul. Bu kenarın ortasına dışarıdan hafifçe vur ve çubuğu uzaklaştır.",
+          "anlatim": "T--- desenini çal. Sağ alttaki kapalı köşeden yukarı uzanan kenarı bul. T için bu kenarın ortasına dışarıdan hafifçe vur ve çubuğu uzaklaştır. Üç çizgi boyunca yeniden vurmadan üç sayım dinle.",
           "bak": "Vurduğun kenarın iki ucu da kapalı mı?",
           "kontrol": "Çubuk sağ eğik kenarın dışına bir kez değiyor.",
           "kurtarma": "Açıklığa yakınsan sağ alttaki birleşimden gözünle yukarı doğru izle.",
           "ipucu": "Sağ kenara dışarıdan vur.",
           "en": {
             "baslik": "Find the right side",
-            "anlatim": "Find the side rising from the closed bottom right corner. Tap its middle gently from the outside and move the beater away.",
+            "anlatim": "Play the pattern T---. Find the side rising from the closed bottom right corner. For T, gently tap the middle of that side from outside and move the beater away. Listen for three counts across the three dashes without striking again.",
             "ipucu": "Strike the right side from outside.",
             "bak": "Are both ends of the side you struck joined to another side?",
             "kurtarma": "If you are near the gap, trace upwards from the bottom right joint with your eyes."
+          },
+          "hedef": {
+            "desen": "T---",
+            "bolum": 1,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tını seç",
-          "anlatim": "Önce alt kenarın ortasına içeriden vur. Ses sönünce sağ kenarın ortasına dışarıdan aynı hafiflikle vur. Hoşuna giden sesi tekrar çal.",
+          "anlatim": "D---T--- desenini çal. Birde D için alt kenarın ortasına içeriden, beşte T için sağ kenarın ortasına dışarıdan vur. İki vuruş da aynı hafiflikte olsun. Her çizgide bir sayım dinle. Hangi tınıyı daha çok sevdiğine karar ver.",
           "bak": "Hangi ses daha parlak geliyor?",
-          "kontrol": "Seçtiğin kenara dönünce tanıdık tınıyı duyuyorsun.",
+          "kontrol": "İki kenarı aynı hafiflikle çalıp tınılarını karşılaştırıyorsun.",
           "kurtarma": "Fark azsa vuruşu sertleştirmeden iki yeri yeniden dinle.",
           "ipucu": "Yeri değiştir, şiddeti koru.",
           "en": {
             "baslik": "Choose a tone",
-            "anlatim": "First tap the middle of the base from inside. When the ring fades, tap the middle of the right side from outside just as gently. Repeat the sound you like.",
+            "anlatim": "Play the pattern D---T---. On one, play D by tapping the middle of the base from inside. On five, play T by tapping the middle of the right side from outside. Keep both strokes equally light. Listen for one count on each dash. Decide which tone you prefer.",
             "ipucu": "Change the spot, keep the same force.",
             "bak": "Which sound seems brighter?",
             "kurtarma": "If the difference is slight, listen to both spots again without hitting harder."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 1,
+            "tempo": 60
           }
         }
       ]
@@ -152,61 +172,64 @@
         {
           "tur": "vurmali",
           "baslik": "Birde vur",
-          "anlatim": "Eşit aralıklarla bir, iki, üç, dört say. Yalnız birde alt kenarın ortasına vur. D bir vuruş demek. Çizgide yeniden vurma, ses sürsün.",
+          "anlatim": "D--- desenini çal. Her D için alt kenarın ortasına hafifçe vur ve çubuğu kaldır. Her çizgi bir sayım sürer. Dörde kadar eşit say. Yalnız birde vur ve kalan üç sayımda çınlamayı dinle.",
           "bak": "Dörde kadar sayarken çubuk uzak duruyor mu?",
           "kontrol": "Birden sonra yeni vuruş duyulmuyor.",
           "kurtarma": "İkide tekrar vuruyorsan önce çalmadan dörde kadar say.",
           "ipucu": "Bir vuruş, üç bekleyiş.",
           "en": {
             "baslik": "Strike on one",
-            "anlatim": "Count one, two, three, four evenly. Tap the middle of the base only on one. D means one stroke. On a dash, let the sound ring without striking again.",
+            "anlatim": "Play the pattern D---. For each D, gently tap the middle of the base and lift the beater. Each dash lasts one count. Count evenly to four. Strike only on one and listen to the ring for the remaining three counts.",
             "ipucu": "One stroke, three counts of waiting.",
             "bak": "Does the beater stay clear as you count through four?",
             "kurtarma": "If you strike again on two, count to four first without playing."
           },
           "hedef": {
-            "desen": "D - - -",
-            "bolum": 1
+            "desen": "D---",
+            "bolum": 1,
+            "tempo": 72
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Bir ve üç",
-          "anlatim": "Dörde kadar sayarken birde ve üçte alt kenara vur. İki ve dörtte çubuğu metalden uzak tut.",
+          "anlatim": "D-D- desenini çal. Her D için alt kenarın ortasına hafifçe vur ve çubuğu kaldır. Her çizgi bir sayım sürer. Birde ve üçte vur. İkide ve dörtte çubuğu metalden uzak tut.",
           "bak": "Üçte yeni bir ses başlıyor mu?",
           "kontrol": "İki vuruşun arasında “iki”yi boş sayıyorsun.",
           "kurtarma": "Üçe erken giriyorsan önce “iki” demeyi bitir.",
           "ipucu": "Vur, bekle, vur, bekle.",
           "en": {
             "baslik": "One and three",
-            "anlatim": "Count to four and tap the base on one and three. Keep the beater clear on two and four.",
+            "anlatim": "Play the pattern D-D-. For each D, gently tap the middle of the base and lift the beater. Each dash lasts one count. Strike on one and three. Keep the beater clear on two and four.",
             "ipucu": "Play, wait, play, wait.",
             "bak": "Does a new sound start on three?",
             "kurtarma": "If you come in early on three, finish saying two before you play."
           },
           "hedef": {
-            "desen": "D - D -",
-            "bolum": 1
+            "desen": "D-D-",
+            "bolum": 1,
+            "tempo": 72
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Üçü boş bırak",
-          "anlatim": "Bu kez birde, ikide ve dörtte vur. “Üç” derken de hızını koru ve sesli say.",
+          "anlatim": "DD-D desenini çal. Her D için alt kenarın ortasına hafifçe vur ve çubuğu kaldır. Her çizgi bir sayım sürer. Birde, ikide ve dörtte vur. Üçü de aynı tempoda sesli say.",
           "bak": "Dört erken mi geliyor?",
           "kontrol": "Bir ve iki yakın, iki ile dört arasındaki boşluk daha uzun.",
           "kurtarma": "Dört erkense önce sadece sayıp üçte çubuğu havada tut.",
           "ipucu": "Üçte saymaya devam et.",
           "en": {
             "baslik": "Skip three",
-            "anlatim": "This time strike on one, two and four. Say three aloud at the same pace.",
+            "anlatim": "Play the pattern DD-D. For each D, gently tap the middle of the base and lift the beater. Each dash lasts one count. Strike on one, two and four. Say three aloud at the same pace.",
             "ipucu": "Keep counting on three.",
             "bak": "Does four come early?",
             "kurtarma": "If four comes early, count without playing first and hold the beater up on three."
           },
           "hedef": {
-            "desen": "D D - D",
-            "bolum": 1
+            "desen": "DD-D",
+            "bolum": 1,
+            "tempo": 72
           }
         }
       ]
@@ -239,35 +262,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İkide sustur",
-          "anlatim": "Çubuğu sağ eline al. Birde alt kenara vur ve çubuğu kaldır. İkide sol elinin son üç parmağını metale kapat. Ses kesilince parmaklarını aç.",
+          "anlatim": "D--- desenini çal. Çubuğu sağ eline al. Birde D için alt kenara vur ve çubuğu kaldır. Çizgilerde yeniden vurma. İkide sol elinin son üç parmağını metale kapat. Ses kesilince parmaklarını aç ve dörde kadar say.",
           "bak": "Ses tam ikide kesiliyor mu?",
           "kontrol": "Çınlama sol elin değdiği anda bitiyor.",
           "kurtarma": "Ses sürüyorsa parmaklarının ipe değil metale değdiğini kontrol et.",
           "ipucu": "Sağ el başlatır, sol el bitirir.",
           "en": {
             "baslik": "Dampen on two",
-            "anlatim": "Take the beater in your right hand. Strike the base on one and lift the beater. On two, close the last three fingers of your left hand around the metal. Release when the sound stops.",
+            "anlatim": "Play the pattern D---. Take the beater in your right hand. On one, play D by tapping the base and lifting the beater. Do not strike on the dashes. On two, close the last three fingers of your left hand against the metal. Open them when the ring stops and count through four.",
             "ipucu": "The right hand starts the sound, the left ends it.",
             "bak": "Does the sound stop on two?",
             "kurtarma": "If the sound continues, check that your fingers touch the metal instead of the loop."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 1,
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Kısa ve uzun",
-          "anlatim": "İki kez dörde kadar say. İlk turda birde vur, ikide sustur ve parmaklarını aç. İkinci turda birde vur, dörde kadar çınlat ve dörtte sustur.",
+          "anlatim": "D---D--- desenini çal. İki kez dörde kadar say. Her turun başında D için alt kenara vur ve çubuğu kaldır. Çizgilerde yeniden vurma. İlk turda ikide, ikinci turda dörtte sol elinin son üç parmağıyla metali sustur. Her susturuştan sonra parmaklarını aç.",
           "bak": "İkinci ses daha uzun mu?",
           "kontrol": "İlk ses kısa, ikincisi daha uzun sürüyor.",
           "kurtarma": "İkinci ses boğuksa yeniden vurmadan önce sol parmaklarını metalden ayır.",
           "ipucu": "Her yeni sese serbest başla.",
           "en": {
             "baslik": "Short and long",
-            "anlatim": "Count to four twice. In the first round strike on one, dampen on two and release. In the second round strike on one, let it ring until four and dampen on four.",
+            "anlatim": "Play the pattern D---D---. Count to four twice. At the start of each round, play D by tapping the base and lifting the beater. Do not strike on the dashes. Damp the metal with the last three fingers of your left hand on two in the first round and on four in the second. Open your fingers after each cutoff.",
             "ipucu": "Start each sound with the metal free.",
             "bak": "Is the second sound longer?",
             "kurtarma": "If the second sound is muffled, lift your left fingers off the metal before striking again."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 1,
+            "tempo": 64
           }
         }
       ]
@@ -300,19 +333,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Aşağı ve yukarı",
-          "anlatim": "Aşağı inerken alt kenara, yukarı çıkarken sağ eğik kenarın içine vur. Yavaşça aşağı, yukarı, aşağı, yukarı çal.",
+          "anlatim": "DTDT desenini çal. Sağ alt köşenin içinde D için aşağı inerken alt kenara, T için yukarı çıkarken sağ eğik kenara vur. Dörde kadar say ve her sayımda bir kez vur.",
           "bak": "Yukarı çıkarken de ses geliyor mu?",
           "kontrol": "Hem aşağı inerken hem yukarı çıkarken ses duyuluyor.",
           "kurtarma": "Üstteki kenarı ıskalıyorsan çubuğu kapalı köşeye biraz yaklaştır.",
           "ipucu": "Her yönde bir dokunuş.",
           "en": {
             "baslik": "Down and up",
-            "anlatim": "Strike the base on the way down and the inside of the right sloping side on the way up. Slowly play down, up, down, up.",
+            "anlatim": "Play the pattern DTDT. Inside the bottom right corner, strike the base on the downstroke for D and the sloping right side on the upstroke for T. Count to four and play one stroke per count.",
             "ipucu": "One touch in each direction.",
             "bak": "Do you hear a sound on the way up too?",
             "kurtarma": "If you miss the upper side, move the beater a little closer to the closed corner."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 1,
+            "tempo": 68
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her sayımda iki vuruş",
+          "anlatim": "DTDTDTDT desenini çal. Sağ alt köşenin içinde D için aşağı inerken alt kenara, T için yukarı çıkarken sağ eğik kenara vur. “Bir ve iki ve üç ve dört ve” say. Sayılarda aşağı, her “ve”de yukarı vur. Bileğini gevşek tut.",
+          "bak": "Yukarı vuruş iki sayı arasına denk geliyor mu?",
+          "kontrol": "Aşağı ve yukarı vuruşlar eşit aralıklarla duyuluyor.",
+          "kurtarma": "Vuruşlar sıkışıyorsa önce yalnızca “bir ve” çal.",
+          "ipucu": "Sayıda aşağı, “ve”de yukarı.",
+          "en": {
+            "baslik": "Two strokes per beat",
+            "anlatim": "Play the pattern DTDTDTDT. Inside the bottom right corner, strike the base on the downstroke for D and the sloping right side on the upstroke for T. Count “one and two and three and four and”. Play down on each number and up on each “and”. Keep your wrist loose.",
+            "ipucu": "Down on the number, up on “and”.",
+            "bak": "Does the upstroke fall halfway between counts?",
+            "kurtarma": "If the strokes bunch up, play just “one and” first."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "bolum": 2,
+            "tempo": 76
           }
         },
         {
@@ -347,21 +406,43 @@
         {
           "tur": "vurmali",
           "baslik": "İlk dört sayım",
-          "anlatim": "Alt kenarın ortasına birde vur. İkide çınlamayı dinle. Üçte ve dörtte birer kez daha vur.",
+          "anlatim": "D-DD desenini çal. Her D için alt kenarın ortasına hafifçe vur ve çubuğu kaldır. Her çizgi bir sayım sürer. Birde vur, ikide çınlamayı dinle. Üçte ve dörtte birer kez daha vur.",
           "bak": "Son iki vuruş art arda mı geliyor?",
           "kontrol": "İkide yeni ses başlamıyor, üçte ve dörtte başlıyor.",
           "kurtarma": "Üçle dört arasına boşluk giriyorsa önce bu iki sayımı tek başına çal.",
           "ipucu": "Bir, bekle, üç, dört.",
           "en": {
             "baslik": "The first four counts",
-            "anlatim": "Tap the middle of the base on one. Listen to the ring on two. Tap again on three and four.",
+            "anlatim": "Play the pattern D-DD. For each D, gently tap the middle of the base and lift the beater. Each dash lasts one count. Strike on one and listen to the ring on two. Strike again on three and four.",
             "ipucu": "One, wait, three, four.",
             "bak": "Do the last two strokes come on consecutive beats?",
             "kurtarma": "If you leave a gap between three and four, practise those two beats alone first."
           },
           "hedef": {
-            "desen": "D - D D",
-            "bolum": 1
+            "desen": "D-DD",
+            "bolum": 1,
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Köşeye geçiş",
+          "anlatim": "D-DT desenini çal. Dört, beş, altı, yedi say. D için alt kenara vur. Dörtte ortasına vur, beşte çizgi boyunca vurmadan sağ alt köşenin içine geç. Altıda köşeye yakın bir D çal. Yedide T için yukarı çıkarken sağ eğik kenarın içine vur.",
+          "bak": "Beşte çubuğu metale değdirmeden taşıyabiliyor musun?",
+          "kontrol": "Dörtteki vuruş çınlarken beşte yeni bir ses başlamıyor.",
+          "kurtarma": "Köşeye geçerken metale çarpıyorsan önce dört ve beşi yavaşça prova et.",
+          "ipucu": "Beşte yer değiştir.",
+          "en": {
+            "baslik": "Move into the corner",
+            "anlatim": "Play the pattern D-DT. Count four, five, six, seven. Tap the base for D. Strike its middle on four. On the dash at five, move inside the bottom right corner without striking. Play D near the corner on six. On seven, play T by striking the inside of the sloping right side on the upstroke.",
+            "ipucu": "Change position on five.",
+            "bak": "Can you move the beater on five without touching the metal?",
+            "kurtarma": "If you hit the metal on the way into the corner, practise four and five slowly first."
+          },
+          "hedef": {
+            "desen": "D-DT",
+            "bolum": 1,
+            "tempo": 72
           }
         },
         {

@@ -84,8 +84,8 @@
       "sira": 2,
       "baslik": "İlk Sol sesini çıkar",
       "en": "Your first G",
-      "alt": "Kamışı dudaklarınla sar ve akordu dinle",
-      "alt_en": "Seal around the reed and listen for pitch",
+      "alt": "Örnek Sol sesini dinle, kısa ve uzun Sol çal",
+      "alt_en": "Listen to a reference G and play short and long Gs",
       "dk": 4,
       "adimlar": [
         {
@@ -105,7 +105,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Akort için Sol dinle",
           "anlatim": "Önce La 440 ayarlı bir akort cihazından Sol 4 dinle. Yedi deliği kapat. Dil ucunla kamışın hava girişini ört. Üflemeye başlarken dilini çek ve kısa bir ses çıkar. Referansla karşılaştır.",
           "bak": "Duyduğun ses örnek Sol ile aynı yükseklikte mi?",
@@ -118,22 +118,53 @@
             "ipucu": "The first breath is a tuning check.",
             "bak": "Does your sound match the reference G in pitch?",
             "kurtarma": "If you hear only air, draw the corners of your mouth inward. If the pitch differs, check the holes. If it still differs, have a gralla teacher check the setup."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol notasını uzat",
-          "anlatim": "Rahat bir nefes al. Sol notasını başlat ve içinden bir, iki diye sayarken havayı eşit ver. Dur ve dinlen. Başın dönerse çalışmayı bırak.",
+          "anlatim": "Rahat bir nefes al. Sol 4 (G4) notasını başlat ve içinden bir, iki diye sayarken havayı eşit ver. Dur ve dinlen. Başın dönerse çalışmayı bırak.",
           "bak": "Ses ortada kesiliyor mu?",
           "kontrol": "İki sayım boyunca tek ses duyuluyor.",
           "kurtarma": "Ses sıkışırsa kalın bir “o” der gibi boğazını açıp daha kısa dene.",
           "ipucu": "Tek başlangıç, iki sayım.",
           "en": {
             "baslik": "Hold G",
-            "anlatim": "Take a comfortable breath. Start G and keep the air steady as you count one, two silently. Stop and rest. Stop practising if you feel dizzy.",
+            "anlatim": "Take a comfortable breath. Start G4 and keep the air steady as you count one, two silently. Stop and rest. Stop practising if you feel dizzy.",
             "ipucu": "One attack, two counts.",
             "bak": "Does the sound break in the middle?",
             "kurtarma": "If the sound feels tight, open your throat as for a low “oh” and try a shorter sound."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Bir vuruş dinlen",
+          "anlatim": "Birde Sol 4 (G4) çal, ikide sus. Üçte yeniden Sol 4 çal ve dördün sonuna kadar tut.",
+          "bak": "İkinci Sol daha uzun mu?",
+          "kurtarma": "Sus kaybolursa önce “çal, sus, çal, tut” diye say.",
+          "ipucu": "Susarken delikler kapalı kalsın.",
+          "kontrol": "Kısa ve uzun Sol arasında bir vuruş sessizlik var.",
+          "en": {
+            "baslik": "Rest for one beat",
+            "anlatim": "Play G4 on one and rest on two. Play G4 again on three and hold through four.",
+            "bak": "Is the second G longer?",
+            "kurtarma": "If you lose the rest, say “play, rest, play, hold” first.",
+            "ipucu": "Keep the holes covered during the rest."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 - G4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -145,8 +176,8 @@
       "sira": 3,
       "baslik": "Dille ayrı sesler",
       "en": "Separate notes with the tongue",
-      "alt": "Aynı Sol üzerinde iki farklı ritim çal",
-      "alt_en": "Play two rhythms on the same G",
+      "alt": "Sol üzerinde kısa ve uzun seslerin yerini değiştir",
+      "alt_en": "Move the long note between short notes on G",
       "dk": 3,
       "adimlar": [
         {
@@ -166,35 +197,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki kısa Sol",
-          "anlatim": "Yedi deliği kapat. İçinden “tut, tut” diyerek aynı nefeste iki kısa Sol çal. Her başlangıçta dil ucunu kamıştan çek.",
+          "anlatim": "Yedi deliği kapat. İçinden “tut, tut” diyerek aynı nefeste birer vuruşluk iki Sol 4 (G4) çal. Her başlangıçta dil ucunu kamıştan çek.",
           "bak": "İkinci Sol da temiz başlıyor mu?",
           "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Sesler birleşirse ikinci Sol öncesinde dil ucunla kamış girişini tekrar ört.",
           "ipucu": "Parmaklar sabit, dil hareketli.",
           "en": {
             "baslik": "Two short Gs",
-            "anlatim": "Cover all seven holes. Think “toot, toot” as you play two short Gs in one breath. Release your tongue tip from the reed for each attack.",
+            "anlatim": "Cover all seven holes. Think “toot, toot” as you play two one-beat G4s in one breath. Release your tongue tip from the reed for each attack.",
             "ipucu": "Keep the fingers still and move the tongue.",
             "bak": "Does the second G start cleanly too?",
             "kurtarma": "If the sounds merge, cover the reed opening again with your tongue tip before the second G."
+          },
+          "hedef": {
+            "notalar": "G4 G4",
+            "sureler": "1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kısa, kısa, uzun",
-          "anlatim": "Dörde kadar eşit say. Bir ve ikide kısa birer Sol çal. Üçte yeni bir Sol başlat ve dördün sonuna kadar sürdür.",
+          "anlatim": "Sol 4 (G4) üzerinde çalış. Dörde kadar eşit say. Bir ve ikide kısa birer Sol çal. Üçte yeni bir Sol başlat ve dördün sonuna kadar sürdür.",
           "bak": "Dörtte yeni ses başlıyor mu?",
           "kontrol": "İki kısa sesten sonra tek uzun Sol duyuluyor.",
           "kurtarma": "Dörtte yeniden dil vuruyorsan önce “tut, tut, tuuut” diye söyle.",
           "ipucu": "Dörtte sesi sürdür.",
           "en": {
             "baslik": "Short, short, long",
-            "anlatim": "Count four even beats. Play a short G on each of beats one and two. Start another G on three and hold through beat four.",
+            "anlatim": "Stay on G4. Count four even beats. Play a short G on each of beats one and two. Start another G on three and hold through beat four.",
             "ipucu": "Keep the sound going on four.",
             "bak": "Does a new note start on four?",
             "kurtarma": "If you tongue again on four, say “toot, toot, toooot” first."
+          },
+          "hedef": {
+            "notalar": "G4 G4 G4",
+            "sureler": "1 1 2",
+            "tempo": 72
+          }
+        },
+        {
+          "baslik": "Uzun sesi ortaya al",
+          "anlatim": "Birde kısa bir Sol 4 (G4) çal. İkide yeni bir Sol 4 başlatıp üç boyunca tut. Dörtte kısa bir Sol 4 çal.",
+          "bak": "Üçte dilin hareketsiz mi?",
+          "kurtarma": "Ortadaki ses bölünürse “tut, tuuut, tut” diye söyle.",
+          "ipucu": "Dilini bir, iki ve dörtte çek.",
+          "kontrol": "İki kısa Sol arasında tek uzun Sol duyuluyor.",
+          "en": {
+            "baslik": "Put the long note in the middle",
+            "anlatim": "Play a short G4 on one. Start a new G4 on two and hold through three. Play a short G4 on four.",
+            "bak": "Is your tongue still on three?",
+            "kurtarma": "If the middle note splits, say “toot, toooot, toot”.",
+            "ipucu": "Release your tongue on one, two and four."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4 G4",
+            "sureler": "1 2 1",
+            "tempo": 72
           }
         }
       ]
@@ -206,9 +268,9 @@
       "sira": 4,
       "baslik": "Tek parmakla ses değiştir",
       "en": "Change pitch with one finger",
-      "alt": "En alttaki ön deliği aç ve yeniden kapat",
-      "alt_en": "Open and close the lowest front hole",
-      "dk": 4,
+      "alt": "Suslarda sağ yüzük parmağını kaldır ve Sol için geri indir",
+      "alt_en": "Lift your right ring finger during rests and lower it again for G",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -227,33 +289,80 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "İki sesi karşılaştır",
-          "anlatim": "Kısa bir Sol çal ve dur. Sağ yüzük parmağını kaldırıp aynı şekilde tekrar üfle. Bu daha ince sese bundan sonra üst ses diyeceğiz.",
-          "bak": "İkinci ses daha ince mi?",
-          "kontrol": "Sol sesinin ardından daha ince bir ses duyuluyor.",
-          "kurtarma": "Fark duymuyorsan en alttaki ön deliğin tamamen açıldığına bak.",
-          "ipucu": "Üflemeyi aynı tut.",
+          "baslik": "İki vuruşta hazırlan",
+          "anlatim": "Sol 4 (G4) notasını iki vuruş tut. İki vuruş susarken ilkinde sağ yüzük parmağını kaldır, ikincisinde indir. Sol 4 notasını iki vuruş daha çal.",
+          "bak": "Parmağın ikinci Sol başlamadan yerine geliyor mu?",
+          "kurtarma": "Hava kaçarsa sağ yüzük parmağının etli kısmını deliğe ortala.",
+          "ipucu": "Parmağını yalnız sessizlikte oynat.",
+          "kontrol": "Susun iki yanında aynı kalın Sol duyuluyor.",
           "en": {
-            "baslik": "Compare the sounds",
-            "anlatim": "Play a short G and stop. Lift your right ring finger and blow again the same way. We’ll call this higher sound the upper note.",
-            "ipucu": "Keep the air steady.",
-            "bak": "Is the second sound higher?",
-            "kurtarma": "If you hear no change, check that the lowest front hole is fully open."
+            "baslik": "Prepare in two beats",
+            "anlatim": "Hold G4 for two beats. Rest for two beats, lifting your right ring finger on the first and lowering it on the second. Play G4 for two more beats.",
+            "bak": "Is your finger back before the second G starts?",
+            "kurtarma": "If air leaks, centre the pad of your right ring finger over the hole.",
+            "ipucu": "Move your finger only during the rest."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 - G4",
+            "sureler": "2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Bir vuruşta aç ve kapat",
+          "anlatim": "Birde Sol 4 (G4) çal, ikide sus. Üçte Sol 4 çal, dörtte sus. Her susta sağ yüzük parmağını kaldırıp indir.",
+          "bak": "Sus sırasında ses çıkıyor mu?",
+          "kurtarma": "Yetişemiyorsan hareketi üflemeden dene.",
+          "ipucu": "Parmağını deliğe yakın tut.",
+          "kontrol": "Kısa Sol seslerini sessiz parmak hareketleri izliyor.",
+          "en": {
+            "baslik": "Open and close in one beat",
+            "anlatim": "Play G4 on one, rest on two, play G4 on three and rest on four. Lift and lower your right ring finger during each rest.",
+            "bak": "Do you hear a sound during the rest?",
+            "kurtarma": "If you run out of time, try the movement without blowing.",
+            "ipucu": "Keep your finger close to the hole."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 - G4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Uzun Sol ile dengeyi koru",
+          "anlatim": "Bir vuruş Sol 4 (G4) çal, bir vuruş sus. İki vuruş Sol 4 çal, bir vuruş sus ve bir vuruş Sol 4 ile bitir. Her susta sağ yüzük parmağını kaldırıp indir.",
+          "bak": "Ortadaki Sol sabit mi?",
+          "kurtarma": "Gövde oynarsa sağ başparmağınla arkadan destekle.",
+          "ipucu": "Uzun seste yedi delik de kapalı kalsın.",
+          "kontrol": "Ortadaki Sol kesilmeden iki vuruş sürüyor.",
+          "en": {
+            "baslik": "Keep the long G steady",
+            "anlatim": "Play G4 for one beat and rest for one. Play G4 for two beats, rest for one and finish with one beat of G4. Lift and lower your right ring finger during each rest.",
+            "bak": "Is the middle G steady?",
+            "kurtarma": "If the body moves, support it from behind with your right thumb.",
+            "ipucu": "Keep all seven holes covered during the long note."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 - G4 - G4",
+            "sureler": "1 1 2 1 1",
+            "tempo": 60
           }
         },
         {
           "tur": "serbest",
           "baslik": "Sol notasına geri dön",
-          "anlatim": "Sağ yüzük parmağın havadayken üst sesi başlat. Üflemeyi kesmeden bu parmağı indir. Sol notasını bir sayım dinle.",
+          "anlatim": "Kısa bir Sol çal ve dur. Sağ yüzük parmağını kaldırıp aynı şekilde tekrar üfle. Bu daha ince sese bundan sonra üst ses diyeceğiz. Üst sesi sürdürürken sağ yüzük parmağını indir. Sol notasını bir sayım dinle.",
           "bak": "Ses arada kopmadan pesleşiyor mu?",
           "kontrol": "İnce ses kesilmeden Sol notasına iniyor.",
           "kurtarma": "Sol bulanıksa sağ yüzük parmağının etli kısmını deliğe ortala.",
-          "ipucu": "Bir nefeste aşağı in.",
+          "ipucu": "Fark duymuyorsan en alttaki ön deliğin tamamen açıldığına bak.",
           "en": {
             "baslik": "Return to G",
-            "anlatim": "Start the upper note with your right ring finger raised. Lower that finger while blowing continuously. Listen to G for one beat.",
-            "ipucu": "Come down in one breath.",
+            "anlatim": "Play a short G and stop. Lift your right ring finger and blow again the same way. We’ll call this higher sound the upper note. Lower your right ring finger while sustaining the upper note. Listen to G for one beat.",
+            "ipucu": "If you hear no difference, check that the lowest front hole opens fully.",
             "bak": "Does the pitch fall without a break?",
             "kurtarma": "If G sounds fuzzy, centre the pad of your right ring finger over the hole."
           }
@@ -267,56 +376,87 @@
       "sira": 5,
       "baslik": "Bağlı ve ayrı çal",
       "en": "Play smoothly and separately",
-      "alt": "Aynı üç sesi iki farklı biçimde duy",
-      "alt_en": "Hear the same three notes two ways",
-      "dk": 4,
+      "alt": "Sol üzerinde dil vuruşunu çalış, sonra iki sesi bağla ve ayır",
+      "alt_en": "Practise tonguing on G, then slur and tongue a two-note phrase",
+      "dk": 5,
       "adimlar": [
+        {
+          "baslik": "Tek başlangıç",
+          "anlatim": "Sol 4 (G4) notasını birde dille başlat ve dördün sonuna kadar sürdür. Sonra dinlen.",
+          "bak": "Ses sayarken dalgalanıyor mu?",
+          "kurtarma": "Nefesin yetmezse zorlamadan dur ve dinlen.",
+          "ipucu": "Havayı eşit ver.",
+          "kontrol": "Dört vuruş boyunca tek bir Sol duyuluyor.",
+          "en": {
+            "baslik": "One attack",
+            "anlatim": "Tongue G4 on beat one and sustain it through beat four. Then rest.",
+            "bak": "Does the sound waver as you count?",
+            "kurtarma": "If you run out of air, stop and rest without forcing it.",
+            "ipucu": "Keep the air steady."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "4",
+            "tempo": 80
+          }
+        },
+        {
+          "baslik": "Üçte yeniden başlat",
+          "anlatim": "Sol 4 (G4) notasını iki vuruş tut. Üçte dilinle yeni bir Sol 4 başlat ve iki vuruş tut.",
+          "bak": "İkinci başlangıç üçe denk geliyor mu?",
+          "kurtarma": "Sesler birleşirse üçte kamış girişine dil ucunla hafifçe dokunup çek.",
+          "ipucu": "Parmaklar sabit kalsın.",
+          "kontrol": "İki eşit uzunlukta Sol ayrı ayrı duyuluyor.",
+          "en": {
+            "baslik": "Start again on three",
+            "anlatim": "Hold G4 for two beats. Tongue a new G4 on three and hold for two beats.",
+            "bak": "Does the second attack fall on three?",
+            "kurtarma": "If the notes merge, lightly touch the reed opening with your tongue tip on three and release it.",
+            "ipucu": "Keep your fingers still."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4",
+            "sureler": "2 2",
+            "tempo": 80
+          }
+        },
+        {
+          "baslik": "Üç dil vuruşu",
+          "anlatim": "Bir ve ikide birer vuruş Sol 4 (G4) çal. Üçte Sol 4 notasını yeniden başlat ve iki vuruş tut.",
+          "bak": "Son Sol tek parça mı?",
+          "kurtarma": "Dörtte dil vuruyorsan son sesi tek heceyle söyle.",
+          "ipucu": "Aynı ritmi birazdan iki sesle çalacaksın.",
+          "kontrol": "İki kısa Sol ve bir uzun Sol duyuluyor.",
+          "en": {
+            "baslik": "Three attacks",
+            "anlatim": "Play a one-beat G4 on one and another on two. Start G4 again on three and hold for two beats.",
+            "bak": "Is the last G uninterrupted?",
+            "kurtarma": "If you tongue on four, sing the last note on one syllable.",
+            "ipucu": "You’ll play this rhythm on two pitches next."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4 G4",
+            "sureler": "1 1 2",
+            "tempo": 80
+          }
+        },
         {
           "tur": "serbest",
           "baslik": "Yüksel ve dön",
-          "anlatim": "Yedi delik kapalıyken Sol notasını başlat. İkinci sayımda sağ yüzük parmağını kaldır, üçüncüde indir. Dördün sonuna kadar Sol notasını sürdür. Yalnız başta dil vur.",
-          "bak": "Ortadaki üst sese geçerken boşluk var mı?",
-          "kontrol": "Sol, üst ses ve Sol tek akışta duyuluyor.",
-          "kurtarma": "Geçiş koparsa önce yalnız Sol ile üst sesi bağla.",
-          "ipucu": "Hava sürsün, parmak kalkıp insin.",
-          "en": {
-            "baslik": "Rise and return",
-            "anlatim": "Start G with seven holes covered. Lift your right ring finger on beat two and lower it on three. Hold G through four. Tongue only at the start.",
-            "ipucu": "Keep blowing as the finger rises and falls.",
-            "bak": "Is there a gap going into the middle, higher note?",
-            "kurtarma": "If there is a break, first connect just G to the upper note."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Her sesi ayrı başlat",
-          "anlatim": "Yine Sol, üst ses, Sol çal. Bu kez bir, iki ve üçte dilinle yeni bir ses başlat. Üçteki Sol notasını dördün sonuna dek tut.",
-          "bak": "Dil ve sağ yüzük parmağı aynı anda mı hareket ediyor?",
-          "kontrol": "Üç ayrı başlangıç duyuluyor, araya başka ses girmiyor.",
-          "kurtarma": "Araya kısa bir ses girerse yavaşla. Parmak değişimini “t” ile eşleştir.",
-          "ipucu": "Üç başlangıç, dört vuruş.",
-          "en": {
-            "baslik": "Start each note separately",
-            "anlatim": "Play G, upper note, G again. This time tongue a new note on beats one, two and three. Hold the G on three through beat four.",
-            "ipucu": "Three attacks over four beats.",
-            "bak": "Do the tongue and right ring finger move together?",
-            "kurtarma": "If an extra sound slips in, slow down. Match the finger change to the “t”."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Farkı dinle",
-          "anlatim": "Sol, üst ses, Sol dizisini önce bağlı çal. Dinlen. Aynı diziyi bu kez her sese dil vurarak çal.",
+          "anlatim": "Yedi delik kapalıyken Sol notasını başlat. İkinci sayımda sağ yüzük parmağını kaldır, üçüncüde indir. Dördün sonuna kadar Sol notasını sürdür. Yalnız başta dil vur. Dinlen. Yine Sol, üst ses, Sol çal. Bu kez bir, iki ve üçte dilinle yeni bir ses başlat. Üçteki Sol notasını dördün sonuna dek tut.",
           "bak": "İkinci çalışta seslerin başı daha belirgin mi?",
           "kontrol": "İlk çalışta sesler bağlı, ikincide ayrı duyuluyor.",
-          "kurtarma": "Farkı seçemiyorsan yalnız ilk iki sesi iki biçimde de dene.",
+          "kurtarma": "Araya kısa bir ses girerse yavaşla. Parmak değişimini “t” ile eşleştir.",
           "ipucu": "Değişen şey dilin hareketi.",
           "en": {
-            "baslik": "Hear the difference",
-            "anlatim": "Play G, upper note, G smoothly. Rest. Play the same sequence again, tonguing each note.",
+            "baslik": "Rise and return",
+            "anlatim": "Start G with seven holes covered. Lift your right ring finger on beat two and lower it on three. Hold G through four. Tongue only at the start. Rest. Play G, upper note, G again. This time tongue a new note on beats one, two and three. Hold the G on three through beat four.",
             "ipucu": "Only the tongue motion changes.",
             "bak": "Are the attacks clearer the second time?",
-            "kurtarma": "If the difference is unclear, try just the first two notes both ways."
+            "kurtarma": "If an extra sound slips in, slow down. Match the finger change to the “t”."
           }
         }
       ]
@@ -328,53 +468,84 @@
       "sira": 6,
       "baslik": "Avluda yankı",
       "en": "Courtyard echo",
-      "alt": "İki sesle bir soru ve bir cevap çal",
-      "alt_en": "Play a question and answer with two pitches",
-      "dk": 5,
+      "alt": "Soru ve cevabın ritmini Sol ile çalış, sonra iki sesle çal",
+      "alt_en": "Practise the question and answer rhythms on G, then play them on two pitches",
+      "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Soruyu çal",
-          "anlatim": "Bir ve ikide kısa birer Sol çal. Üçte sağ yüzük parmağını kaldırıp üst sesi dilinle başlat. Dördün sonuna kadar tut.",
-          "bak": "Soru yukarıda mı bitiyor?",
-          "kontrol": "İki kısa Sol sesinin ardından uzun üst ses duyuluyor.",
-          "kurtarma": "Üst ses kısa kalırsa yalnız üç ve dördü çalış.",
-          "ipucu": "Soru yükselir.",
+          "baslik": "Sorudan sonra bekle",
+          "anlatim": "Bir ve ikide kısa birer Sol 4 (G4) çal. Üçte başlayan Sol 4 notasını dördün sonuna kadar tut. Dört vuruş sus ve nefes al.",
+          "bak": "Sessizlik soru kadar sürüyor mu?",
+          "kurtarma": "Erken giriyorsan sus boyunca içinden dörde kadar say.",
+          "ipucu": "Susarken omuzlarını gevşet.",
+          "kontrol": "Soruyla ardından gelen sessizlik aynı uzunlukta.",
           "en": {
-            "baslik": "Play the question",
-            "anlatim": "Play short Gs on one and two. On three lift your right ring finger and tongue the upper note. Hold it through four.",
-            "ipucu": "The question rises.",
-            "bak": "Does the question end high?",
-            "kurtarma": "If the upper note ends early, practise beats three and four alone."
+            "baslik": "Wait after the question",
+            "anlatim": "Play a short G4 on one and another on two. Start G4 on three and hold through four. Rest for four beats and breathe.",
+            "bak": "Does the silence last as long as the question?",
+            "kurtarma": "If you come in early, count to four silently during the rest.",
+            "ipucu": "Relax your shoulders during the rest."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4 G4 -",
+            "sureler": "1 1 2 4",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Cevabı çal",
-          "anlatim": "Sağ yüzük parmağın kalkıkken üst sesi iki vuruş tut. Üçte parmağını indirip bağlı olarak Sol notasına geç. Dörtte dille kısa bir Sol daha başlat.",
-          "bak": "Dörtteki Sol ayrı duyuluyor mu?",
-          "kontrol": "Uzun üst ses Sol notasına bağlanıyor, ardından kısa bir Sol duyuluyor.",
-          "kurtarma": "Son iki Sol birleşirse dörtte içinden “tut” de.",
-          "ipucu": "Üçte parmak, dörtte dil.",
+          "baslik": "Cevabın ritmi",
+          "anlatim": "Sol 4 (G4) notasını iki vuruş tut. Üçte ve dörtte dille birer kısa Sol 4 başlat.",
+          "bak": "Son iki ses birbirinden ayrılıyor mu?",
+          "kurtarma": "Son sesler birleşirse içinden “tut, tut” de.",
+          "ipucu": "Bu kez uzun ses başta.",
+          "kontrol": "Uzun Sol sesini iki kısa Sol izliyor.",
           "en": {
-            "baslik": "Play the answer",
-            "anlatim": "With your right ring finger raised, hold the upper note for two beats. Lower the finger on three to slur down to G. Tongue another short G on four.",
-            "ipucu": "Finger on three, tongue on four.",
-            "bak": "Does the G on four sound separate?",
-            "kurtarma": "If the last two Gs merge, think “toot” on four."
+            "baslik": "Answer rhythm",
+            "anlatim": "Hold G4 for two beats. Tongue a short G4 on three and another on four.",
+            "bak": "Are the last two notes distinct?",
+            "kurtarma": "If they merge, think “toot, toot”.",
+            "ipucu": "This time the long note comes first."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4 G4",
+            "sureler": "2 1 1",
+            "tempo": 72
+          }
+        },
+        {
+          "baslik": "Tek seste yankı",
+          "anlatim": "Sol 4 (G4) ile birer vuruşluk iki ses ve iki vuruşluk bir ses çal. Dört vuruş sus. Yine Sol 4 ile iki vuruşluk bir ses ve birer vuruşluk iki ses çal.",
+          "bak": "Susun iki yanında da uzun Sol duyuyor musun?",
+          "kurtarma": "Cevap karışırsa önce “uzun, kısa, kısa” diye söyle.",
+          "ipucu": "Sus sırasında rahatça nefes al.",
+          "kontrol": "Soru uzun Sol ile bitiyor, cevap uzun Sol ile başlıyor.",
+          "en": {
+            "baslik": "Echo on one pitch",
+            "anlatim": "On G4, play two one-beat notes and one two-beat note. Rest for four beats. Still on G4, play one two-beat note and two one-beat notes.",
+            "bak": "Do you hear a long G on both sides of the rest?",
+            "kurtarma": "If you mix up the answer, say “long, short, short” first.",
+            "ipucu": "Breathe comfortably during the rest."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4 G4 - G4 G4 G4",
+            "sureler": "1 1 2 4 2 1 1",
+            "tempo": 72
           }
         },
         {
           "tur": "serbest",
           "baslik": "Yankıyı tamamla",
-          "anlatim": "Soruyu çal. İki kısa Sol, ardından iki vuruş üst ses. Dört vuruş sus ve rahatça nefes al. Cevapta üst sesi iki vuruş tut. Kesmeden Sol notasına in ve bir vuruş tut. Kısa bir Sol daha çal. Dudakların yorulursa dinlen.",
+          "anlatim": "Bir ve ikide kısa birer Sol çal. Üçte sağ yüzük parmağını kaldırıp üst sesi dilinle başlat. Dördün sonuna kadar tut. Dört vuruş sus ve rahatça nefes al. Sağ yüzük parmağın kalkıkken üst sesi iki vuruş tut. Üçte parmağını indirip bağlı olarak Sol notasına geç. Dörtte dille kısa bir Sol daha başlat. Dudakların yorulursa dinlen.",
           "bak": "Susun iki yanında aynı üst sesi duyuyor musun?",
           "kontrol": "Soru ince seste bitiyor, cevap aynı sesten başlayıp Sol notasında bitiyor.",
           "kurtarma": "Giriş karışırsa sus boyunca sağ yüzük parmağını kalkık tut ve içinden dörde kadar say.",
           "ipucu": "Yukarıda bekle, Sol ile bitir.",
           "en": {
             "baslik": "Complete the echo",
-            "anlatim": "Play the question. Two short Gs, then two beats on the upper note. Rest four beats and breathe comfortably. For the answer, slur from two beats on the upper note to one beat on G, then play another short G. Rest if your lips tire.",
+            "anlatim": "Play short Gs on one and two. On three lift your right ring finger and tongue the upper note. Hold it through four. Rest for four beats and breathe comfortably. With your right ring finger raised, hold the upper note for two beats. Lower the finger on three to slur down to G. Tongue another short G on four. Rest if your lips tire.",
             "ipucu": "Wait on the upper note and finish on G.",
             "bak": "Do you hear the same upper note on either side of the rest?",
             "kurtarma": "If the entry is tricky, keep the right ring finger lifted through the rest and count to four silently."

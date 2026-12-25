@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Beş teli tanı",
       "en": "Meet the five strings",
-      "alt": "Tutuş, akort kontrolü ve ortadaki Sol",
-      "alt_en": "Holding the vihuela, checking tuning and finding the middle G",
+      "alt": "Tutuş, akort kontrolü ve boş tellerde iki kısa ezgi",
+      "alt_en": "Posture, tuning and two short open-string melodies",
       "dk": 5,
       "adimlar": [
         {
@@ -60,19 +60,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol ile Si’yi dinle",
-          "anlatim": "Boş tel, perdeye basmadan çaldığın teldir. Sırayla 3. teli, 2. teli ve yine 3. teli boş çal. Sol, Si, Sol dizisini dinle.",
+          "anlatim": "Boş tel, perdeye basmadan çaldığın teldir. Sırayla 3., 2. ve 3. telleri boş çalarak G4 B3 G4 (Sol, Si, Sol) dizisini çal. İlk iki sese birer vuruş ver, son Sol’u iki vuruş uzat.",
           "bak": "Si’ye geçince ses kalınlaşıyor mu?",
           "kontrol": "Ses ortada kalınlaşıp başladığı Sol sesine dönüyor.",
           "kurtarma": "Önce ortadaki teli bul. Si için yere doğru bir tel ilerle.",
           "ipucu": "Orta tel, alt komşusu, orta tel.",
           "en": {
             "baslik": "Listen to G and B",
-            "anlatim": "An open string is one you play without fretting. Play open strings 3, 2, then 3 again. Listen to G, B, G.",
+            "anlatim": "An open string is one you play without fretting. Play G4 B3 G4 (G, B, G) on open strings 3, 2 and 3 in order. Give the first two notes one beat each and let the last G ring for two beats.",
             "bak": "Does the pitch drop on B?",
             "kurtarma": "Find the middle string first. Move one string toward the floor for B.",
             "ipucu": "Middle, one below, middle."
+          },
+          "hedef": {
+            "notalar": "G4 B3 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört telde gidiş dönüş",
+          "anlatim": "Boş tellerde D4 G4 B3 E4 B3 G4 D4 çal. Tel sırası 4, 3, 2, 1, 2, 3, 4. Her vuruşta bir tel çal ve son Re’yi iki vuruş uzat.",
+          "bak": "En alttaki Mi telinden sonra aynı yoldan dönebiliyor musun?",
+          "kontrol": "Mi bir kez duyuluyor. Ezgi başladığı Re sesinde bitiyor.",
+          "kurtarma": "Dönüşte karışırsan önce boş 1., 2., 3. ve 4. telleri yavaşça sırayla çal.",
+          "ipucu": "Mi’ye gelince yön değiştir.",
+          "en": {
+            "baslik": "Across four strings and back",
+            "anlatim": "Play D4 G4 B3 E4 B3 G4 D4 on open strings 4, 3, 2, 1, 2, 3, 4 in order. Play one string per beat and let the final D ring for two beats.",
+            "bak": "Can you retrace your path after reaching the bottom E string?",
+            "kurtarma": "If you lose your way back, first play open strings 1, 2, 3 and 4 slowly in order.",
+            "ipucu": "Change direction at E."
+          },
+          "hedef": {
+            "notalar": "D4 G4 B3 E4 B3 G4 D4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -84,8 +110,8 @@
       "sira": 2,
       "baslik": "İlk aşağı vuruş",
       "en": "Your first downstroke",
-      "alt": "Beş açık teli tek hareketle tara",
-      "alt_en": "Brush all five open strings in one motion",
+      "alt": "Beş boş teli önce birde, sonra bir ve üçte tara",
+      "alt_en": "Strum five open strings on beat one, then on beats one and three",
       "dk": 4,
       "adimlar": [
         {
@@ -105,32 +131,37 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Beş tel, tek vuruş",
-          "anlatim": "Akordu yeniden kontrol et. Bütün telleri boş bırak. Sağ elinin tırnak uçlarıyla 5. telden 1. tele doğru hafifçe tara. Sesin sönmesini bekle.",
+          "anlatim": "Akordu yeniden kontrol et. Telleri boş bırak. Aşağı vuruş için A, yeni vuruş yapmadığın sayılar için - kullanılır. A - - - desenini çal. Birde sağ elinin tırnak uçlarıyla 5. telden 1. tele hafifçe tara. İki, üç, dört diye sayarken sesi dinle.",
           "bak": "Hareket 1. teli geçiyor mu?",
           "kontrol": "Teller tek bir dolgun vuruş gibi duyuluyor.",
           "kurtarma": "Tırnağın takılırsa tellere daha yüzeysel dokun.",
           "ipucu": "Yukarıdan yere doğru.",
           "en": {
             "baslik": "Five strings, one stroke",
-            "anlatim": "Recheck tuning. Leave all strings open. Lightly brush from string 5 to string 1 with your right fingernail tips. Let the sound fade.",
+            "anlatim": "Recheck tuning. Leave all strings open. A means a downstroke and - means no new stroke. Play A - - -. On one, lightly brush from string 5 to string 1 with your right fingernail tips. Listen as you count two, three, four.",
             "bak": "Does the motion clear string 1?",
             "kurtarma": "If a nail catches, skim the strings more lightly.",
             "ipucu": "From the top toward the floor."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
           "tur": "ritim",
           "baslik": "Bir ve üçte çal",
-          "anlatim": "Bir, iki, üç, dört diye eşit say. Bir ve üçte aşağı vur. İki ve dörtte tellere değmeden elini yukarı getir. Önceki ses sürebilir.",
+          "anlatim": "A - A - desenini çal. Bir, iki, üç, dört diye eşit say. Bir ve üçte aşağı vur. İki ve dörtte tellere değmeden elini yukarı getir. Önceki ses sürebilir.",
           "bak": "Dönüşte yeni ses geliyor mu?",
           "kontrol": "Yalnız bir ve üçte yeni vuruş duyuluyor.",
           "kurtarma": "Dönüş ses çıkarıyorsa elini tellerden biraz uzaklaştır.",
           "ipucu": "Vur, dön, vur, dön.",
           "en": {
             "baslik": "Play on one and three",
-            "anlatim": "Count one, two, three, four evenly. Strum down on one and three. Bring your hand back up clear of the strings on two and four. Let the sound ring.",
+            "anlatim": "Play A - A -. Count one, two, three, four evenly. Strum down on one and three. Bring your hand back up clear of the strings on two and four. Let the sound ring.",
             "bak": "Is there another sound on the return?",
             "kurtarma": "If the return makes a sound, move your hand slightly away from the strings.",
             "ipucu": "Down, reset, down, reset."
@@ -150,8 +181,8 @@
       "sira": 3,
       "baslik": "Mi minör",
       "en": "E minor",
-      "alt": "İki parmakla Em akorunu kur",
-      "alt_en": "Build an Em chord with two fingers",
+      "alt": "İki Si’yi karşılaştır ve Em akorunu kur",
+      "alt_en": "Compare two Bs and form the Em chord",
       "dk": 5,
       "adimlar": [
         {
@@ -171,32 +202,37 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki Si sesini eşleştir",
-          "anlatim": "Akordu kontrol et. Sol orta parmağınla 5. telin ikinci perdesine bas. Bu teli çal, sonra 2. teli boş çal. İkisi de Si.",
+          "anlatim": "Akordu kontrol et. Sol orta parmağınla 5. telin ikinci perdesine bas. Bu teli çal, sonra 2. teli boş çal. İkisi de Si. B3 B3 dizisinde her Si’yi iki vuruş sürdür.",
           "bak": "İki ses aynı yükseklikte mi?",
           "kontrol": "İki telin rengi farklı olsa da aynı Si duyuluyor.",
           "kurtarma": "Üstteki 5. tele bastığını ve alttan ikinci telin boş kaldığını kontrol et.",
           "ipucu": "Üst tel basılı, Si teli boş.",
           "en": {
             "baslik": "Match two Bs",
-            "anlatim": "Check tuning. Press string 5 at fret 2 with your left middle finger. Play it, then play open string 2. Both are B.",
+            "anlatim": "Check tuning. Press string 5 at fret 2 with your left middle finger. Play it, then play open string 2. Both are B. In B3 B3, let each B ring for two beats.",
             "bak": "Do the two notes match in pitch?",
             "kurtarma": "Check that you’re pressing the top string, string 5, and leaving the second from the bottom open.",
             "ipucu": "Top string fretted, B string open."
+          },
+          "hedef": {
+            "notalar": "B3 B3",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
           "tur": "akor",
           "baslik": "Mi minörü duy",
-          "anlatim": "Sol orta parmağın 5. telin ikinci perdesinde kalsın. Sol yüzük parmağını 4. telin ikinci perdesine koy. Diğer teller boş. Birde aşağı vur, dörde kadar sayarken Em akorunu dinle.",
+          "anlatim": "Sol orta parmağın 5. telin ikinci perdesinde kalsın. Sol yüzük parmağını 4. telin ikinci perdesine koy. Diğer teller boş. Em akoruyla A - - - desenini çal. Birde aşağı vur, dörde kadar sayarken Em akorunu dinle.",
           "bak": "İki parmak aynı perde aralığında mı?",
           "kontrol": "Üstteki iki tel basılı, diğer üç tel serbestçe çınlıyor.",
           "kurtarma": "Boğuksa telleri ayrı ayrı çal. Yüzük parmağını 3. tele değmeyecek şekilde yerleştir. Elin ağrırsa ara ver.",
           "ipucu": "Üstteki iki tel, ikinci perde.",
           "en": {
             "baslik": "Hear E minor",
-            "anlatim": "Keep your left middle finger on string 5 at fret 2. Place your left ring finger on string 4 at fret 2. Leave the others open. Strum down on one and listen to Em as you count to four.",
+            "anlatim": "Keep your left middle finger on string 5 at fret 2. Place your left ring finger on string 4 at fret 2. Leave the others open. Play A - - - on Em. Strum down on one and listen to Em as you count to four.",
             "bak": "Are both fingers in the same fret space?",
             "kurtarma": "If it sounds muffled, play each string separately. Keep your ring finger clear of string 3. Rest if your hand hurts.",
             "ipucu": "Top two strings, second fret."
@@ -218,8 +254,8 @@
       "sira": 4,
       "baslik": "La minör",
       "en": "A minor",
-      "alt": "Am için üç parmağı sırayla yerleştir",
-      "alt_en": "Place three fingers in turn for Am",
+      "alt": "Am şeklini kur, Do ve Mi’yi ayrı ayrı çal, sonra akoru tara",
+      "alt_en": "Form Am, play C and E separately, then strum the chord",
       "dk": 5,
       "adimlar": [
         {
@@ -239,32 +275,37 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İşaret parmağını ekle",
-          "anlatim": "Akordu boş tellerde kontrol et. İkinci perdede 4. ve 3. telleri yine orta ve yüzük parmaklarınla tut. Sol işaret parmağını 2. telin ilk perdesine koy. 2. teli, sonra boş 1. teli çal.",
+          "anlatim": "Akordu boş tellerde kontrol et. İkinci perdede 4. ve 3. telleri yine orta ve yüzük parmaklarınla tut. Sol işaret parmağını 2. telin ilk perdesine koy. 2. teli, sonra boş 1. teli çal. C4 E4 dizisinde Do ve Mi’ye ikişer vuruş ver.",
           "bak": "İşaret parmağı üst eşikle ilk bağ arasında mı?",
           "kontrol": "Alttaki iki tel ayrı ayrı net duyuluyor.",
           "kurtarma": "En alttaki tel boğuluyorsa işaret parmağını yalnız 2. tele değecek şekilde düzelt.",
           "ipucu": "İkinci tel, ilk perde.",
           "en": {
             "baslik": "Add the index finger",
-            "anlatim": "Check tuning on open strings. Hold strings 4 and 3 at fret 2 again with your middle and ring fingers. Place your left index finger on string 2 at fret 1. Play string 2, then open string 1.",
+            "anlatim": "Check tuning on open strings. Hold strings 4 and 3 at fret 2 again with your middle and ring fingers. Place your left index finger on string 2 at fret 1. Play string 2, then open string 1. In C4 E4, give C and E two beats each.",
             "bak": "Is the index finger between the nut and the first tie?",
             "kurtarma": "If the bottom string sounds muted, adjust your index finger to touch only string 2.",
             "ipucu": "Second string, first fret."
+          },
+          "hedef": {
+            "notalar": "C4 E4",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
           "tur": "akor",
           "baslik": "La minörü çal",
-          "anlatim": "Am şeklini tut. 5. ve 1. teller boş kalsın. Beş teli bir ve üçte aşağı tara. İki ve dörtte sesin sürmesine izin ver.",
+          "anlatim": "Am şeklini tut. 5. ve 1. teller boş kalsın. Am akoruyla A - A - desenini çal. Beş teli bir ve üçte aşağı tara. İki ve dörtte sesin sürmesine izin ver.",
           "bak": "Dıştaki iki tel serbest mi?",
           "kontrol": "İki vuruşta da aynı akor duyuluyor.",
           "kurtarma": "Ses değişiyorsa vuruşların arasında sol elini oynatmadan tek bir akoru dinle.",
           "ipucu": "Dış teller boş.",
           "en": {
             "baslik": "Play A minor",
-            "anlatim": "Hold Am. Leave strings 5 and 1 open. Brush all five strings downward on one and three. Let them ring on two and four.",
+            "anlatim": "Hold Am. Leave strings 5 and 1 open. Play A - A - on Am. Brush all five strings downward on one and three. Let them ring on two and four.",
             "bak": "Are the two outer strings free?",
             "kurtarma": "If the sound changes, listen to a single chord and keep your left hand still between strokes.",
             "ipucu": "Leave the outer strings open."
@@ -309,14 +350,14 @@
         {
           "tur": "akor",
           "baslik": "Her akora dört sayı",
-          "anlatim": "Akordu kontrol et. Dörde kadar sayarken birde Em akorunu aşağı vuruşla çal. Üç ve dörtte Am’yi hazırla. Yeniden bir dediğinde Am akorunu aşağı vuruşla çal ve dörde kadar dinle.",
+          "anlatim": "Akordu kontrol et. Em Am için her ölçüde A - - - desenini çal. Dörde kadar sayarken birde Em akorunu aşağı vuruşla çal. Üç ve dörtte Am’yi hazırla. Yeniden bir dediğinde Am akorunu aşağı vuruşla çal ve dörde kadar dinle.",
           "bak": "Am yeni sayımın başında hazır mı?",
           "kontrol": "Sayım kesilmeden birlerde iki farklı akor duyuluyor.",
           "kurtarma": "Geç kalırsan Em’den hemen sonra Am’yi hazırlamaya başla.",
           "ipucu": "Birde çal, sonraki akoru hazırla.",
           "en": {
             "baslik": "Four counts per chord",
-            "anlatim": "Check tuning. Count to four and strum Em downward on one. Prepare Am on three and four. Strum Am downward on the next one and listen through four.",
+            "anlatim": "Check tuning. Play A - - - in each bar of Em Am. Count to four and strum Em downward on one. Prepare Am on three and four. Strum Am downward on the next one and listen through four.",
             "bak": "Is Am ready as the new count begins?",
             "kurtarma": "If you’re late, start preparing Am right after sounding Em.",
             "ipucu": "Play on one, prepare the next chord."
@@ -332,14 +373,14 @@
         {
           "tur": "akor",
           "baslik": "Dönüşü ekle",
-          "anlatim": "Em, Am, Em çal. Her akor için dörde kadar say. Bir ve üçte aşağı vur. Dörtte sıradaki şekle geç. Son Em’i çınlamaya bırak.",
+          "anlatim": "Em Am Em için her ölçüde A - A - desenini çal. Her akor için dörde kadar say. Bir ve üçte aşağı vur. Dörtte sıradaki şekle geç. Son Em’i çınlamaya bırak.",
           "bak": "Dörtte sağ el sessiz mi?",
           "kontrol": "Başta ve sonda aynı akor duyuluyor, ortada ses değişiyor.",
           "kurtarma": "Dönüşte takılırsan yalnız Am’den Em’e geç. Dörtte işaret parmağını kaldır.",
           "ipucu": "Bir, üç, değiştir.",
           "en": {
             "baslik": "Add the return",
-            "anlatim": "Play Em, Am, Em. Count to four for each chord. Strum down on one and three. Switch shapes on four. Let the final Em ring.",
+            "anlatim": "Play A - A - in each bar of Em Am Em. Count to four for each chord. Strum down on one and three. Switch shapes on four. Let the final Em ring.",
             "bak": "Is the right hand quiet on four?",
             "kurtarma": "If the return stalls, isolate Am to Em. Lift your index on four.",
             "ipucu": "One, three, switch."
@@ -366,32 +407,37 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yukarı vuruş",
-          "anlatim": "Akordu kontrol et. Teller boşken sağ bileğinden aşağı vur. Bu kez dönerken 1. telden 5. tele doğru hafifçe tara. İki yönü de dinle.",
+          "anlatim": "Akordu kontrol et. Boş tellerde A Y A Y çal. A aşağı, Y yukarı vuruş demek. Bir ve üçte sağ bileğinden aşağı vur. İki ve dörtte 1. telden 5. tele doğru hafifçe tara. İki yönü de dinle.",
           "bak": "Yukarı vuruş yere en yakın telden mi başlıyor?",
           "kontrol": "Aşağı giderken de yukarı dönerken de ses duyuluyor.",
           "kurtarma": "Dönüşte takılırsan yalnız yukarı vuruşu hafifçe dene. Bileğin yorulursa ara ver.",
           "ipucu": "Yukarı çıkarken birden beşe.",
           "en": {
             "baslik": "The upstroke",
-            "anlatim": "Check tuning. With open strings, strum down from your right wrist. This time brush lightly from string 1 to string 5 on the return. Listen to both directions.",
+            "anlatim": "Check tuning. Play A Y A Y on open strings. A means down and Y means up. Strum down from your right wrist on one and three. Brush lightly from string 1 to string 5 on two and four. Listen to both directions.",
             "bak": "Does the upstroke start on the string nearest the floor?",
             "kurtarma": "If you catch a string, try just the upstroke lightly. Rest if your wrist tires.",
             "ipucu": "Up from one to five."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
           "tur": "ritim",
           "baslik": "Üç vuruş ve bir dönüş",
-          "anlatim": "Em’i tut. Birde aşağı, ikide yukarı, üçte aşağı vur. Dörtte elini tellere değmeden yukarı getir. Her sayıya eşit süre ver.",
+          "anlatim": "Em’i tut. A Y A - desenini çal. Birde aşağı, ikide yukarı, üçte aşağı vur. Dörtte elini tellere değmeden yukarı getir. Her sayıya eşit süre ver.",
           "bak": "İki ve dörtteki dönüşler farklı mı?",
           "kontrol": "İkide yukarı vuruş duyuluyor, dörtte yeni ses gelmiyor.",
           "kurtarma": "Dörtte de ses çıkarsa önce üç ve dördü çalış. Aşağı vur ve havadan dön.",
           "ipucu": "Aşağı, yukarı, aşağı, boş.",
           "en": {
             "baslik": "Three strokes and a reset",
-            "anlatim": "Hold Em. Strum down on one, up on two and down on three. On four, bring your hand up clear of the strings. Give each count equal time.",
+            "anlatim": "Hold Em. Play A Y A -. Strum down on one, up on two and down on three. On four, bring your hand up clear of the strings. Give each count equal time.",
             "bak": "Are the returns on two and four different?",
             "kurtarma": "If four sounds too, isolate three and four. Strum down and return through the air.",
             "ipucu": "Down, up, down, reset."
@@ -405,14 +451,14 @@
         {
           "tur": "akor",
           "baslik": "Küçük avlu",
-          "anlatim": "Her dört sayı bir ölçü. Sırayla Em, Am, Am, Em çal. Her ölçüde aşağı, yukarı, aşağı vur ve dörtte sessiz dön. Ortadaki iki ölçü boyunca Am’yi tut. Son Em çınlasın.",
+          "anlatim": "Her dört sayı bir ölçü. Em Am Am Em için her ölçüde A Y A - desenini çal. Her ölçüde aşağı, yukarı, aşağı vur ve dörtte sessiz dön. Ortadaki iki ölçü boyunca Am’yi tut. Son Em çınlasın.",
           "bak": "İkinci ölçüden üçüncüye geçerken sol el sabit mi?",
           "kontrol": "Am iki ölçü sürüyor ve eşlik başladığı Em akorunda bitiyor.",
           "kurtarma": "Sırayı kaybedersen önce her ölçünün yalnızca ilk vuruşunu çal. Sonra iki ve üçteki vuruşları ekle.",
           "ipucu": "Em, iki ölçü Am, Em.",
           "en": {
             "baslik": "Little Courtyard",
-            "anlatim": "Each group of four counts is one bar. Play Em, Am, Am, Em in order. In each bar strum down, up, down and return silently on four. Hold Am through both middle bars. Let the final Em ring.",
+            "anlatim": "Each group of four counts is one bar. Play A Y A - in each bar of Em Am Am Em. In each bar strum down, up, down and return silently on four. Hold Am through both middle bars. Let the final Em ring.",
             "bak": "Does the left hand stay still from bar two to bar three?",
             "kurtarma": "If you lose your place, play only on beat one of each bar. Then add beats two and three.",
             "ipucu": "Em, two bars of Am, Em."

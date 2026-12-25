@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "İki yönde aynı Sol",
       "en": "One G in both directions",
-      "alt": "Gleichton düğmesini bul ve dinle",
-      "alt_en": "Find and hear the Gleichton button",
+      "alt": "Gleichton düğmesini bul ve iki yönde Sol çal",
+      "alt_en": "Find the Gleichton and play G in both directions",
       "dk": 4,
       "adimlar": [
         {
@@ -89,35 +89,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kapatırken Sol çal",
-          "anlatim": "Körük kapalıysa hava düğmesiyle biraz açıp düğmeyi bırak. Sağ orta parmağınla merkeze bas. Sol elinle bas tarafını yavaşça sağa it. Bir vuruş sonra dur ve parmağını kaldır.",
+          "anlatim": "Çalacağın dizi G4. Körük kapalıysa hava düğmesiyle biraz açıp düğmeyi bırak. Sağ orta parmağınla merkeze bas. Sol elinle bas tarafını yavaşça sağa it. Bir vuruş sonra dur ve parmağını kaldır.",
           "bak": "Sağda yalnız merkez mi basılı?",
           "kontrol": "Körük kapanırken tek bir Sol duyuluyor.",
           "kurtarma": "Yalnız hava duyarsan sol avuç dibini hava düğmesinden çek.",
           "ipucu": "Sağa itince körük kapanır.",
           "en": {
             "baslik": "Play G on the push",
-            "anlatim": "If the bellows are closed, open them slightly with the air button and release it. Press home with your right middle finger. Slowly push the bass side to the right with your left hand. Stop after one beat and lift your finger.",
+            "anlatim": "Play G4. If the bellows are closed, open them slightly with the air button and release it. Press home with your right middle finger. Slowly push the bass side to the right with your left hand. Stop after one beat and lift your finger.",
             "ipucu": "Push right to close.",
             "bak": "Is only the home button down on the right?",
             "kurtarma": "If you hear only air, lift the heel of your left hand off the air button."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açarken karşılaştır",
-          "anlatim": "Aynı düğmeye yeniden bas. Bu kez sol elinle körüğü açarken bir vuruş çal. Durup düğmeyi bırak. Az önceki Sol ile karşılaştır.",
+          "anlatim": "Çalacağın dizi G4. Aynı düğmeye yeniden bas. Bu kez sol elinle körüğü açarken bir vuruş çal. Durup düğmeyi bırak. Az önceki Sol ile karşılaştır.",
           "bak": "Yön değişince ses inceldi mi?",
           "kontrol": "Açarken ve kapatırken aynı yükseklikte Sol duyuluyor.",
           "kurtarma": "Farklı ses geldiyse sağ orta parmağının komşu düğmeye kayıp kaymadığına bak.",
           "ipucu": "Gleichton iki yönde de aynı sesi verir.",
           "en": {
             "baslik": "Compare on the pull",
-            "anlatim": "Press the same button again. This time play for one beat while opening the bellows with your left hand. Stop and release. Compare it with the G you just heard.",
+            "anlatim": "Play G4. Press the same button again. This time play for one beat while opening the bellows with your left hand. Stop and release. Compare it with the G you just heard.",
             "ipucu": "The Gleichton keeps its pitch in both directions.",
             "bak": "Did the pitch rise when you changed direction?",
             "kurtarma": "If the pitch changed, check whether your right middle finger slipped to a neighboring button."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "1",
+            "tempo": 60
+          }
+        },
+        {
+          "en": {
+            "baslik": "Two short Gs and a long G",
+            "anlatim": "Play G4 G4 G4. If the bellows are closed, open them a little with the air button and release it. Use your right middle finger on button six to play two separate one-beat Gs on the push. Stop and hold the last G for two beats on the pull.",
+            "bak": "Does the pitch change on the last G?",
+            "kurtarma": "If the first two Gs run together, lift your middle finger slightly between them.",
+            "ipucu": "Two short notes on the push, one long note on the pull."
+          },
+          "baslik": "İki kısa Sol, bir uzun Sol",
+          "anlatim": "Çalacağın dizi G4 G4 G4. Körük kapalıysa hava düğmesiyle biraz açıp düğmeyi bırak. Kapatırken sağ orta parmağınla altıncı düğmede birer vuruşluk iki ayrı Sol çal. Dur ve açarken son Sol’u iki vuruş tut.",
+          "bak": "Son Sol’da perde değişiyor mu?",
+          "kontrol": "Üç Sol aynı perdede duyuluyor. Sonuncusu ilk ikisinin toplamı kadar sürüyor.",
+          "kurtarma": "İlk iki Sol birleşirse arada orta parmağını hafifçe kaldır.",
+          "ipucu": "Kapatırken iki kısa, açarken bir uzun.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -150,35 +181,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi ile başla",
-          "anlatim": "Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Yalnız sağ işaret parmağınla beşe bas. Körüğü kapatırken ikiye kadar say. Durup parmağını kaldır.",
+          "anlatim": "Çalacağın dizi E4. Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Yalnız sağ işaret parmağınla beşe bas. Körüğü kapatırken ikiye kadar say. Durup parmağını kaldır.",
           "bak": "Orta parmak da basıyor mu?",
           "kontrol": "İki vuruş boyunca tek bir Mi duyuluyor.",
           "kurtarma": "İki ses gelirse orta parmağını düğmeden hafifçe kaldır.",
           "ipucu": "Kapatırken Mi.",
           "en": {
             "baslik": "Start with E",
-            "anlatim": "Open the bellows slightly with the air button and release it. Press five with just your right index finger. Count to two as you close the bellows. Stop and lift your finger.",
+            "anlatim": "Play E4. Open the bellows slightly with the air button and release it. Press five with just your right index finger. Count to two as you close the bellows. Stop and lift your finger.",
             "ipucu": "E on the push.",
             "bak": "Is the middle finger pressing too?",
             "kurtarma": "If two notes sound, lift your middle finger slightly off its button."
+          },
+          "hedef": {
+            "notalar": "E4",
+            "sureler": "2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Fa ile yanıtla",
-          "anlatim": "Sağ işaret parmağınla yine beşe bas. Körüğü açarken iki vuruş çal ve dur. Bu Fa, az önceki Mi’den yarım ses ince. Mi ve Fa’yı sırayla yeniden çal.",
+          "anlatim": "Çalacağın dizi F4. Sağ işaret parmağınla yine beşe bas. Körüğü açarken iki vuruş çal ve dur. Bu Fa, az önceki Mi’den yarım ses ince.",
           "bak": "İşaret parmağın beşte kalıyor mu?",
           "kontrol": "Körük açılınca ses biraz inceliyor.",
           "kurtarma": "Ses aynıysa merkezde olabilirsin. Çene yönündeki bitişik düğmeyi kontrol et.",
           "ipucu": "Kapatırken Mi, açarken Fa.",
           "en": {
             "baslik": "Answer with F",
-            "anlatim": "Press five again with your right index finger. Play for two beats while opening the bellows and stop. This F is a semitone higher than the E you just played. Play E then F again.",
+            "anlatim": "Play F4. Press five again with your right index finger. Play for two beats while opening the bellows and stop. This F is a semitone higher than the E you just played.",
             "ipucu": "Push for E, pull for F.",
             "bak": "Does your index finger stay on five?",
             "kurtarma": "If the pitch stays the same, you may be on home. Check the adjacent button toward your chin."
+          },
+          "hedef": {
+            "notalar": "F4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        },
+        {
+          "en": {
+            "baslik": "Play long notes, then short ones on E and F",
+            "anlatim": "Play E4 F4 E4 F4. Keep your right index finger on button five. Push for E and pull for F. Hold each for two beats. Repeat E and F in the same directions for one beat each. Stop the bellows before each change of direction.",
+            "bak": "Do you keep counting at the same pace for the second E and F?",
+            "kurtarma": "If you mix up the directions, count “push, pull” without pressing the button.",
+            "ipucu": "Two, two, one, one."
+          },
+          "baslik": "Mi ile Fa’yı önce uzun, sonra kısa çal",
+          "anlatim": "Çalacağın dizi E4 F4 E4 F4. Sağ işaret parmağın beşte kalsın. Kapatırken Mi, açarken Fa çal. İkisini de ikişer vuruş tut. Aynı yönlerle Mi ve Fa’yı bu kez birer vuruş çal. Her yön değişiminden önce körüğü durdur.",
+          "bak": "İkinci Mi ile Fa’da sayma hızın aynı mı?",
+          "kontrol": "Her açılışta ses yarım ses inceliyor. İkinci çift ilk çiftin yarısı kadar sürüyor.",
+          "kurtarma": "Yönler karışırsa düğmeye basmadan “kapat, aç” diye say.",
+          "ipucu": "İki, iki, bir, bir.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "E4 F4 E4 F4",
+            "sureler": "2 2 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -211,35 +273,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Söylediğini çal",
-          "anlatim": "Do sırasındaki merkeze sağ orta parmağını koy. Bir ve üçte körüğü biraz açarak kısa birer Sol çal. İki ve dörtte düğmeyi bırak ve körüğü durdur.",
+          "anlatim": "Çalacağın dizi G4 - G4 -. Her kısa çizgi bir vuruşluk sus demek. Do sırasındaki merkeze sağ orta parmağını koy. Bir ve üçte körüğü biraz açarak kısa birer Sol çal. İki ve dörtte düğmeyi bırak ve körüğü durdur.",
           "bak": "Suslarda körük duruyor mu?",
           "kontrol": "Kısa Sol seslerinin arası sessiz.",
           "kurtarma": "Sol uzuyorsa “sus” derken parmağını kaldır.",
           "ipucu": "Her Sol için biraz aç.",
           "en": {
             "baslik": "Play what you said",
-            "anlatim": "Place your right middle finger on home in the C row. Play a short G on beats one and three, opening the bellows a little each time. Release the button and stop the bellows on two and four.",
+            "anlatim": "Play G4 - G4 -. Each hyphen means a one-beat rest. Place your right middle finger on home in the C row. Play a short G on beats one and three, opening the bellows a little each time. Release the button and stop the bellows on two and four.",
             "ipucu": "Open a little for each G.",
             "bak": "Do the bellows stop during rests?",
             "kurtarma": "If G lasts too long, lift your finger as you say “rest.”"
+          },
+          "hedef": {
+            "notalar": "G4 - G4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Boşluğu sona taşı",
-          "anlatim": "Şimdi körüğü kapatarak merkezde bir, iki ve üçte ayrı ayrı Sol çal. Her sesten sonra düğmeyi bırak. Dörtte körük hareketsiz kalsın.",
+          "anlatim": "Çalacağın dizi G4 G4 G4 -. Şimdi körüğü kapatarak merkezde bir, iki ve üçte ayrı ayrı Sol çal. Her sesten sonra düğmeyi bırak. Dörtte körük hareketsiz kalsın.",
           "bak": "Dördüncü vuruş sessiz mi?",
           "kontrol": "Üç kısa sesin ardından bir vuruş sessizlik var.",
           "kurtarma": "Körük erken kapanırsa hava düğmesiyle biraz açıp düğmeyi bırak ve baştan dene.",
           "ipucu": "Sol, Sol, Sol, sus.",
           "en": {
             "baslik": "Move the rest to the end",
-            "anlatim": "Now close the bellows and play separate Gs on home on one, two and three. Release the button after each sound. Keep the bellows still on four.",
+            "anlatim": "Play G4 G4 G4 -. Now close the bellows and play separate Gs on home on one, two and three. Release the button after each sound. Keep the bellows still on four.",
             "ipucu": "G, G, G, rest.",
             "bak": "Is beat four silent?",
             "kurtarma": "If the bellows close too soon, open them a little with the air button, release it and start again."
+          },
+          "hedef": {
+            "notalar": "G4 G4 G4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 64
           }
         }
       ]
@@ -272,35 +344,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soruyu çal",
-          "anlatim": "Körüğü hava düğmesiyle biraz aç ve düğmeyi bırak. Kapatırken beş, altı, beş çal. Her sese bir vuruş ver. Dörtte düğmeyi bırakıp dur.",
+          "anlatim": "Çalacağın dizi E4 G4 E4 -. Körüğü hava düğmesiyle biraz aç ve düğmeyi bırak. Kapatırken beş, altı, beş çal. Her sese bir vuruş ver. Dörtte düğmeyi bırakıp dur.",
           "bak": "Üç ses boyunca körük kapanıyor mu?",
           "kontrol": "Mi, Sol, Mi duyuluyor. Ortadaki ses daha ince.",
           "kurtarma": "Sesler üst üste biniyorsa diğer parmak basmadan önce basılı düğmeyi bırak.",
           "ipucu": "Mi, Sol, Mi, sus.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Open the bellows a little with the air button and release it. Play five, six, five on the push. Give each note one beat. Release and stop on four.",
+            "anlatim": "Play E4 G4 E4 -. Open the bellows a little with the air button and release it. Play five, six, five on the push. Give each note one beat. Release and stop on four.",
             "ipucu": "E, G, E, rest.",
             "bak": "Do the bellows close through all three notes?",
             "kurtarma": "If notes overlap, release each button before pressing the next."
+          },
+          "hedef": {
+            "notalar": "E4 G4 E4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Cevabı çal",
-          "anlatim": "Aynı parmak sırasını bu kez körüğü açarak çal. Beş, altı, beş ve bir vuruş sus. Soruyla cevabın ortasındaki sesi karşılaştır.",
+          "anlatim": "Çalacağın dizi F4 G4 F4 -. Aynı parmak sırasını bu kez körüğü açarak çal. Beş, altı, beş ve bir vuruş sus. Soruyla cevabın ortasındaki sesi karşılaştır.",
           "bak": "Altıncı düğmede yine Sol duyuyor musun?",
           "kontrol": "Cevap Fa, Sol, Fa diye duyuluyor. Ortadaki Sol değişmiyor.",
           "kurtarma": "Yine Mi ile başladıysan sol elinin sola doğru çektiğini kontrol et.",
           "ipucu": "Fa, Sol, Fa, sus.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Play the same fingering on the pull. Five, six, five and a one-beat rest. Compare the middle notes of the question and answer.",
+            "anlatim": "Play F4 G4 F4 -. Play the same fingering on the pull. Five, six, five and a one-beat rest. Compare the middle notes of the question and answer.",
             "ipucu": "F, G, F, rest.",
             "bak": "Do you still hear G on button six?",
             "kurtarma": "If you started on E again, check that your left hand is pulling left."
+          },
+          "hedef": {
+            "notalar": "F4 G4 F4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 64
+          }
+        },
+        {
+          "en": {
+            "baslik": "Join the question and answer",
+            "anlatim": "Play E4 G4 E4 - F4 G4 F4 -. Open the bellows a little with the air button and release it. Push for E, G, E. Release the melody button and stop the bellows on four. Pull for F, G, F and rest again on four. Give each note and rest one beat.",
+            "bak": "Does the answer start on the first beat of the next bar?",
+            "kurtarma": "If you start the answer early, silently count “four” on the first rest.",
+            "ipucu": "Five, six, five, rest in both bars."
+          },
+          "baslik": "Soruyla cevabı birleştir",
+          "anlatim": "Çalacağın dizi E4 G4 E4 - F4 G4 F4 -. Körüğü hava düğmesiyle biraz açıp düğmeyi bırak. Kapatırken Mi, Sol, Mi çal. Dörtte düğmeyi bırakıp körüğü durdur. Açarken Fa, Sol, Fa çal ve dörtte yine sus. Her sese ve her susa bir vuruş ver.",
+          "bak": "Cevap sonraki ölçünün ilk vuruşunda mı başlıyor?",
+          "kontrol": "İki ölçüde de ikinci vuruşta Sol duyuluyor ve dördüncü vuruş sessiz kalıyor.",
+          "kurtarma": "Cevaba erken giriyorsan ilk susta içinden “dört” de.",
+          "ipucu": "İki ölçüde de beş, altı, beş, sus.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "E4 G4 E4 - F4 G4 F4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 64
           }
         }
       ]
@@ -317,51 +420,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açılışı çal",
-          "anlatim": "Do sırasında sağ işaret parmağın beşte, orta parmağın altıda olsun. Körüğü açarken birde beşi, ikide altıyı çal. Üçte beşe dön. Dörtte bırakıp dur.",
+          "anlatim": "Çalacağın dizi F4 G4 F4 -. Do sırasında sağ işaret parmağın beşte, orta parmağın altıda olsun. Körüğü açarken birde beşi, ikide altıyı çal. Üçte beşe dön. Dörtte bırakıp dur.",
           "bak": "Dörtte yön değiştirmeden önce duruyor musun?",
           "kontrol": "Fa, Sol, Fa seslerinden sonra kısa bir sessizlik duyuluyor.",
           "kurtarma": "Körük zaten açıksa hava düğmesiyle biraz kapatıp düğmeyi bırak.",
           "ipucu": "Aç, Fa, Sol, Fa, sus.",
           "en": {
             "baslik": "Play the opening",
-            "anlatim": "In the C row, place your right index on five and middle finger on six. On the pull, play five on one and six on two. Return to five on three. Release and stop on four.",
+            "anlatim": "Play F4 G4 F4 -. In the C row, place your right index on five and middle finger on six. On the pull, play five on one and six on two. Return to five on three. Release and stop on four.",
             "ipucu": "Pull, F, G, F, rest.",
             "bak": "Do you stop on four before changing direction?",
             "kurtarma": "If the bellows are already open, close them a little with the air button and release it."
+          },
+          "hedef": {
+            "notalar": "F4 G4 F4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Son Mi’yi uzat",
-          "anlatim": "Körüğü kapatırken birde altıya bas. İkide bırakıp altıya yeniden bas. Üçte beşe geç ve dördün sonuna kadar tut. Sonra durup bırak.",
+          "anlatim": "Çalacağın dizi G4 G4 E4. Körüğü kapatırken birde altıya bas. İkide bırakıp altıya yeniden bas. Üçte beşe geç ve dördün sonuna kadar tut. Sonra durup bırak.",
           "bak": "Dörtte işaret parmağın hâlâ beşte mi?",
           "kontrol": "İki ayrı Sol ve ardından iki vuruşluk kesintisiz Mi duyuluyor.",
           "kurtarma": "Mi bölünüyorsa üç ve dördü sayarken parmağını kaldırma.",
           "ipucu": "Sol, Sol, uzun Mi.",
           "en": {
             "baslik": "Hold the final E",
-            "anlatim": "On the push, press six on one. Release and press six again on two. Switch to five on three and hold through the end of four. Then stop and release.",
+            "anlatim": "Play G4 G4 E4. On the push, press six on one. Release and press six again on two. Switch to five on three and hold through the end of four. Then stop and release.",
             "ipucu": "G, G, long E.",
             "bak": "Is your index still on five on beat four?",
             "kurtarma": "If E breaks, keep your finger down as you count three and four."
+          },
+          "hedef": {
+            "notalar": "G4 G4 E4",
+            "sureler": "1 1 2",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki ölçüyü birleştir",
-          "anlatim": "Başlamadan önce hava düğmesiyle körüğü biraz aç ve düğmeyi bırak. Dörde kadar sayıp başla. Açarken Fa, Sol, Fa, sus. Sustuktan sonra kapatırken Sol, Sol, iki vuruş Mi çal. Aynı hızda bir kez de ezberden dene.",
+          "anlatim": "Çalacağın dizi F4 G4 F4 - G4 G4 E4. Başlamadan önce hava düğmesiyle körüğü biraz aç ve düğmeyi bırak. Dörde kadar sayıp başla. Açarken Fa, Sol, Fa, sus. Sustuktan sonra kapatırken Sol, Sol, iki vuruş Mi çal. Aynı hızda bir kez de ezberden dene.",
           "bak": "Körük yönü yalnız ölçü arasında mı değişiyor?",
           "kontrol": "İlk ölçü sessizlikle, ikinci ölçü uzun Mi ile bitiyor.",
           "kurtarma": "Geçiş zor gelirse yalnız Fa, sus, Sol çalış. Fa için aç, susta dur, Sol için kapat. Hava yetmediği için Mi’yi iki vuruş sürdüremezsen bir sonraki denemeye körük biraz daha açıkken başla.",
           "ipucu": "Önce aç, susta dur, sonra kapat.",
           "en": {
             "baslik": "Join the two bars",
-            "anlatim": "Before you start, use the air button to open the bellows a little, then release the button. Count four beats in. Pull for F, G, F, rest. After the rest, push for G, G and a two-beat E. Try it once more from memory at the same pace.",
+            "anlatim": "Play F4 G4 F4 - G4 G4 E4. Before you start, use the air button to open the bellows a little, then release the button. Count four beats in. Pull for F, G, F, rest. After the rest, push for G, G and a two-beat E. Try it once more from memory at the same pace.",
             "ipucu": "Pull first, stop on the rest, then push.",
             "bak": "Do the bellows change direction only between bars?",
             "kurtarma": "If the change is tricky, practice just F, rest, G. Pull for F, stop on the rest and push for G. If you run out of air before you can hold E for two full beats, start with the bellows a little farther open."
+          },
+          "hedef": {
+            "notalar": "F4 G4 F4 - G4 G4 E4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 64
           }
         }
       ]

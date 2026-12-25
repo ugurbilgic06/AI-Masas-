@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Guzheng ve orta tel",
       "en": "The guzheng and its middle string",
-      "alt": "Otur, akordu kontrol et ve Re sesini dinle.",
-      "alt_en": "Get seated, check the tuning and listen to D.",
+      "alt": "Otur, akordu kontrol et ve orta telde Re çal.",
+      "alt_en": "Get seated, check the tuning and play D on the middle string.",
       "dk": 6,
       "adimlar": [
         {
@@ -76,19 +76,26 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re sesini izle",
-          "anlatim": "Sağ başparmağınla 11. teli bir kez senden uzağa doğru çek. Elini telden ayır. Re sesi kaybolana kadar dinle.",
+          "anlatim": "Sağ başparmağınla 11. teli bir kez senden uzağa doğru çekerek Re çal. Elini telden ayır. Dört vuruş say ve ses kaybolana kadar dinle.",
           "bak": "Başparmak yeniden tele değiyor mu?",
           "kontrol": "Tek bir ses giderek hafifliyor.",
           "kurtarma": "İki ses duyarsan başparmak hareketini küçült.",
           "ipucu": "Sesin sonunu dinle.",
           "en": {
             "baslik": "Follow the sound of D",
-            "anlatim": "Pluck string 11 once away from you with your right thumb. Lift your hand clear. Listen until the D fades.",
+            "anlatim": "Play D by plucking string 11 once away from you with your right thumb. Lift your hand clear. Count four beats and listen until the sound fades.",
             "bak": "Does the thumb touch the string again?",
             "kurtarma": "If you hear two notes, shorten the thumb stroke.",
-            "ipucu": "Listen to the very end."
+            "ipucu": "Listen to the very end.",
+            "yer": "D4 (string 11)"
+          },
+          "hedef": {
+            "notalar": "D4",
+            "sureler": "4",
+            "tempo": 50,
+            "yer": "Re (11. tel)"
           }
         }
       ]
@@ -105,35 +112,49 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İşaret parmağıyla Re",
-          "anlatim": "Sağ işaret parmağını 11. tele, hareketli köprünün sağına getir. Teli kendine doğru çekip bırak. Re sesini dinle ve aynı hareketi tekrarla.",
+          "anlatim": "Sağ işaret parmağını 11. tele, hareketli köprünün sağına getir. Teli kendine doğru çekerek Re, Re çal. Her sesi iki vuruş dinle.",
           "bak": "İşaret parmağı öğrenciye doğru mu geliyor?",
           "kontrol": "İki çekişte de aynı ses duyuluyor.",
           "kurtarma": "Komşu tele takılırsan işaret parmağını daha az kıvır.",
           "ipucu": "İşaret parmağı sana doğru.",
           "en": {
             "baslik": "Play D with your index finger",
-            "anlatim": "Bring your right index finger to string 11, to the right of its movable bridge. Pluck toward you. Listen to D and repeat the motion.",
+            "anlatim": "Bring your right index finger to string 11, to the right of its movable bridge. Pluck toward you to play D, D. Listen to each note for two beats.",
             "bak": "Does the index finger move toward the player?",
             "kurtarma": "If you catch a neighbour, curl your index finger less.",
-            "ipucu": "Index finger toward you."
+            "ipucu": "Index finger toward you.",
+            "yer": "D4 (string 11), D4 (string 11)"
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "2 2",
+            "tempo": 50,
+            "yer": "Re (11. tel), Re (11. tel)"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Başparmakla Mi",
-          "anlatim": "11. telden kendine doğru bir tel geç. Sağ başparmağınla bu 10. teli senden uzağa doğru çek. Şimdi 11. teli işaret parmağınla kendine doğru çek.",
+          "anlatim": "11. telden kendine doğru bir tel geç. Sağ başparmağınla 10. teli senden uzağa çekerek Mi çal. İki vuruş sonra işaret parmağınla 11. teli kendine çekerek Re çal. İki vuruş dinle.",
           "bak": "Başparmak öğrenciye daha yakın telde mi?",
           "kontrol": "Mi’den sonra daha kalın bir Re duyuluyor.",
           "kurtarma": "İkinci ses birinciden daha inceyse 11. teli yeniden bul ve başparmağını sana bir tel daha yakın olan 10. tele getir.",
           "ipucu": "Mi sana daha yakın.",
           "en": {
             "baslik": "Play E with your thumb",
-            "anlatim": "Move one string toward you from 11. Pluck this string, number 10, away from you with your right thumb. Now pluck 11 toward you with your index finger.",
+            "anlatim": "Move one string toward you from 11. Play E by plucking string 10 away from you with your right thumb. Two beats later, play D by plucking string 11 toward you with your index finger. Listen for two beats.",
             "bak": "Is the thumb on the string closer to the player?",
             "kurtarma": "If the second note is higher than the first, find string 11 again and place your thumb on string 10, one string closer to you.",
-            "ipucu": "E is closer to you."
+            "ipucu": "E is closer to you.",
+            "yer": "E4 (string 10), D4 (string 11)"
+          },
+          "hedef": {
+            "notalar": "E4 D4",
+            "sureler": "2 2",
+            "tempo": 50,
+            "yer": "Mi (10. tel), Re (11. tel)"
           }
         },
         {
@@ -173,19 +194,26 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dörde kadar say",
-          "anlatim": "Eşit aralıklarla bir, iki, üç, dört diye say. Birde ve üçte sağ işaret parmağınla 11. teli kendine çek. İkide ve dörtte Re çınlasın.",
-          "bak": "İkide ve dörtte el telden ayrı mı?",
-          "kontrol": "Her çekişten sonra bir vuruş boyunca yeni ses başlamıyor.",
+          "anlatim": "Eşit aralıklarla dörde kadar say. Sağ işaret parmağınla 11. teli kendine çekerek Re, Re, Re çal. İlk ses iki vuruş sürsün. Üçte ve dörtte birer kez çal.",
+          "bak": "İkide el telden ayrı mı?",
+          "kontrol": "Uzun bir sesi iki kısa ses izliyor.",
           "kurtarma": "Erken çalıyorsan önce tele dokunmadan sesli say.",
-          "ipucu": "Çal, bekle, çal, bekle.",
+          "ipucu": "Çal, bekle, çal, çal.",
           "en": {
             "baslik": "Count to four",
-            "anlatim": "Count one, two, three, four evenly. On one and three, pluck string 11 toward you with your right index finger. Let D ring on two and four.",
-            "bak": "Is the hand clear of the string on two and four?",
+            "anlatim": "Count evenly to four. Pluck string 11 toward you with your right index finger to play D, D, D. Let the first note ring for two beats. Pluck once on three and once on four.",
+            "bak": "Is the hand clear of the string on two?",
             "kurtarma": "If you come in early, count aloud without touching the string first.",
-            "ipucu": "Play, wait, play, wait."
+            "ipucu": "Play, wait, play, play.",
+            "yer": "D4 (string 11), D4 (string 11), D4 (string 11)"
+          },
+          "hedef": {
+            "notalar": "D4 D4 D4",
+            "sureler": "2 1 1",
+            "tempo": 50,
+            "yer": "Re (11. tel), Re (11. tel), Re (11. tel)"
           }
         },
         {
@@ -242,10 +270,10 @@
       "enstruman": "guzheng",
       "seviye": "Çırak",
       "sira": 4,
-      "baslik": "Fa diyezi bul",
-      "en": "Find F sharp",
-      "alt": "Mi’den bir tel daha kendine yaklaş.",
-      "alt_en": "Move one string closer to you from E.",
+      "baslik": "Mi ve Fa diyez",
+      "en": "E and F sharp",
+      "alt": "Mi’den Fa diyeze geç ve uzun sesin yerini değiştir.",
+      "alt_en": "Move from E to F sharp and shift the long note to a different beat.",
       "dk": 4,
       "adimlar": [
         {
@@ -308,6 +336,29 @@
             "sureler": "1 1 1 1",
             "tempo": 50,
             "yer": "Fa diyez (9. tel), Mi (10. tel), Fa diyez (9. tel), Mi (10. tel)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun sesi ortaya al",
+          "anlatim": "Birde sağ işaret parmağınla 10. telde Mi, ikide başparmağınla 9. telde Fa diyez çal. Üçte ses çınlasın. Dörtte işaret parmağınla 10. telde Mi çal.",
+          "bak": "Üçte başparmak telden ayrı mı?",
+          "kontrol": "Fa diyez iki vuruş çınlıyor, son Mi dörtte başlıyor.",
+          "kurtarma": "Son sese erken dönüyorsan üçte işaret parmağını 10. telin üzerinde beklet.",
+          "ipucu": "Çal, çal, bekle, çal.",
+          "en": {
+            "baslik": "Put the long note in the middle",
+            "bak": "Is your thumb clear of the string on three?",
+            "kurtarma": "If you return too soon, keep your index finger above string 10 on beat three.",
+            "ipucu": "Play, play, wait, play.",
+            "anlatim": "On one, play E on string 10 with your right index finger. On two, play F sharp on string 9 with your thumb. Let it ring on three. On four, play E on string 10 with your index finger.",
+            "yer": "E4 (string 10), F#4 (string 9), E4 (string 10)"
+          },
+          "hedef": {
+            "notalar": "E4 F#4 E4",
+            "sureler": "1 2 1",
+            "tempo": 50,
+            "yer": "Mi (10. tel), Fa diyez (9. tel), Mi (10. tel)"
           }
         }
       ]
@@ -383,6 +434,29 @@
             "sureler": "1 1 2",
             "tempo": 50,
             "yer": "Fa diyez (9. tel), Re (11. tel), Fa diyez (9. tel)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki sıçramayı birleştir",
+          "anlatim": "İki kez dörde kadar say. İlk bölümde Re, Fa diyez, Re çal ve son sesi iki vuruş dinle. İkinci bölümde Fa diyez, Re çal. İkisi de iki vuruş sürsün. Sağ işaret parmağın 11. teli, başparmağın 9. teli çeksin.",
+          "bak": "Parmaklar 10. tele değmeden hareket ediyor mu?",
+          "kontrol": "İki bölüm de iki vuruşluk Re ile bitiyor.",
+          "kurtarma": "Aradaki tel de çınlarsa dur. Elini gevşetip 11. ve 9. telleri yeniden bul.",
+          "ipucu": "Her dönüşte Re’yi dinle.",
+          "en": {
+            "baslik": "Link two leaps",
+            "bak": "Do your fingers move without touching string 10?",
+            "kurtarma": "If the string in between rings too, stop. Relax your hand and find strings 11 and 9 again.",
+            "ipucu": "Listen to D each time you return.",
+            "anlatim": "Count to four twice. In the first group, play D, F sharp, D and let the last note ring for two beats. In the second group, play F sharp, D for two beats each. Pluck string 11 with your right index finger and string 9 with your thumb.",
+            "yer": "D4 (string 11), F#4 (string 9), D4 (string 11), F#4 (string 9), D4 (string 11)"
+          },
+          "hedef": {
+            "notalar": "D4 F#4 D4 F#4 D4",
+            "sureler": "1 1 2 2 2",
+            "tempo": 50,
+            "yer": "Re (11. tel), Fa diyez (9. tel), Re (11. tel), Fa diyez (9. tel), Re (11. tel)"
           }
         }
       ]

@@ -48,32 +48,39 @@
           "kontrol": "Öğrenci tek bir referans sesi ve ardından sessizlik duyuyor.",
           "en": {
             "baslik": "Prepare to check tuning",
-            "anlatim": "Before each session, blow warm air silently through the horn. Set your tuner to concert pitch. Listen to B-flat 3 (Bb3) as a reference, then stop it. This is written C4. A B-flat instrument sounds a whole step below written pitch.",
+            "anlatim": "Before each session, blow warm air silently through the horn. Set your tuner to concert pitch. Listen to B-flat 3 (Bb3) as a reference, then stop it. This is written C4. A B-flat instrument sounds a whole step below written pitch. In the exercises, “-” means a rest.",
             "bak": "Is it quiet once the reference stops?",
             "kurtarma": "If the tuner is set for a B-flat instrument, switch to concert pitch.",
             "ipucu": "Written C4 sounds B-flat 3."
           },
           "baslik": "Akort kontrolüne hazırlan",
-          "anlatim": "Her çalışmadan önce çalgıya sessizce ılık hava üfle. Akort cihazını konser sesine ayarla. Referans olarak Si bemol3 (Bb3) dinle ve durdur. Bu, yazılı Do4. Si bemol çalgıda ses yazılandan bir tam ton pes duyulur.",
+          "anlatim": "Her çalışmadan önce çalgıya sessizce ılık hava üfle. Akort cihazını konser sesine ayarla. Referans olarak Si bemol3 (Bb3) dinle ve durdur. Bu, yazılı Do4. Si bemol çalgıda ses yazılandan bir tam ton pes duyulur. Alıştırmalarda “-” işareti sus anlamına gelir.",
           "bak": "Referans kesilince sessizlik var mı?",
           "kurtarma": "Cihazda Si bemol çalgı modu açıksa konser moduna geç.",
           "ipucu": "Yazılı Do4, duyulan Si bemol3."
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "kontrol": "Öğrenci hava sesinin yerini alan sabit bir ses duyuyor.",
           "en": {
             "baslik": "Check tuning with your first sound",
-            "anlatim": "Leave all valves up. Rest the mouthpiece at the center of your lightly closed lips without pressing. Breathe in and blow steadily. Let your lips vibrate. Once written C4 settles, compare it with Bb3 on the tuner. Stop and rest if you feel dizzy.",
+            "anlatim": "Leave all valves up. Rest the mouthpiece at the center of your lightly closed lips without pressing. Breathe in and blow steadily. Let your lips vibrate. Hold written C4 for two beats. Once the pitch settles, compare it with Bb3 on the tuner. Stop and rest if you feel dizzy. At concert pitch you hear Bb3.",
             "bak": "Does the pitch match the reference?",
             "kurtarma": "If you hear only air, bring your lips lightly together and retry. If the pitch stays off, ask your teacher for help before making adjustments.",
-            "ipucu": "Open means no valves pressed."
+            "ipucu": "Open means no valves pressed.",
+            "yer": "C4 open"
           },
           "baslik": "İlk sesle akordu kontrol et",
-          "anlatim": "Pistonları serbest bırak. Ağızlığı hafifçe kapalı dudaklarının ortasına bastırmadan koy. Nefes alıp düzenli üfle. Dudakların titreşsin. Yazılı Do4 çal. Ses oturunca akort cihazında Bb3 görünüyor mu diye bak. Başın dönerse dur ve dinlen.",
+          "anlatim": "Pistonları serbest bırak. Ağızlığı hafifçe kapalı dudaklarının ortasına bastırmadan koy. Nefes alıp düzenli üfle. Dudakların titreşsin. Yazılı Do4 sesini iki vuruş tut. Ses oturunca akort cihazında Bb3 görünüyor mu diye bak. Başın dönerse dur ve dinlen. Konser sesinde Bb3 duyulur.",
           "bak": "Ses referansla aynı yükseklikte mi?",
           "kurtarma": "Yalnız hava gelirse dudaklarını hafifçe birleştirip tekrar dene. Ses sürekli farklıysa ayar yapmadan öğretmeninden yardım al.",
-          "ipucu": "Açık demek hiçbir pistona basmamak."
+          "ipucu": "Açık demek hiçbir pistona basmamak.",
+          "hedef": {
+            "notalar": "Bb3",
+            "tempo": 60,
+            "sureler": "2",
+            "yer": "Do4 açık"
+          }
         }
       ]
     },
@@ -109,39 +116,46 @@
           "kontrol": "Ses iki vuruş boyunca bölünmeden duyuluyor.",
           "en": {
             "baslik": "Hold for two",
-            "anlatim": "At 60 beats per minute, start open C4 on one. Hold through two, stop on three and rest through four.",
+            "anlatim": "At 60 beats per minute, start open C4 on one. Hold through two, stop on three and rest through four. At concert pitch you hear Bb3 -.",
             "bak": "Does the sound last through beat two?",
             "kurtarma": "If it cuts off early, play for one beat, rest and extend it.",
             "ipucu": "Start the silence on three.",
-            "yer": "C4 open"
+            "yer": "C4 open, rest"
           },
           "baslik": "İkiye kadar tut",
-          "anlatim": "Dakikada 60 vuruşta “bir” derken açık Do4 çal. İkinci vuruş boyunca sürdür, üçte sus. Dördüncü vuruş boyunca dinlen.",
+          "anlatim": "Dakikada 60 vuruşta “bir” derken açık Do4 çal. İkinci vuruş boyunca sürdür, üçte sus. Dördüncü vuruş boyunca dinlen. Konser sesinde Bb3 - duyulur.",
           "bak": "İkinci vuruş boyunca ses sürüyor mu?",
           "kurtarma": "Erken kesiliyorsa önce tek vuruş çal, dinlenip uzat.",
           "ipucu": "Üçte sessizlik başlasın.",
           "hedef": {
-            "notalar": "Bb3",
+            "notalar": "Bb3 -",
             "tempo": 60,
-            "sureler": "2",
-            "yer": "Do4 açık"
+            "sureler": "2 2",
+            "yer": "Do4 açık, sus"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "kontrol": "Arada belirgin bir sessizlik ve aynı yükseklikte iki ses duyuluyor.",
           "en": {
             "baslik": "Play your echo",
-            "anlatim": "Hold open C4 for two beats and rest for two. Repeat the same pitch for the same length. Take a break if your lips tire.",
+            "anlatim": "Hold open C4 for two beats and rest for two. Repeat the same pitch for the same length. Take a break if your lips tire. At concert pitch you hear Bb3 - Bb3.",
             "bak": "Do the two tones sound alike?",
             "kurtarma": "If the repeat comes out higher, slow your lip vibration.",
-            "ipucu": "Listen first, then repeat."
+            "ipucu": "Listen first, then repeat.",
+            "yer": "C4 open, rest, C4 open"
           },
           "baslik": "Yankını çal",
-          "anlatim": "Açık Do4 sesini iki vuruş tut, iki vuruş dinlen. Aynı sesi aynı uzunlukta tekrarla. Dudakların yorulursa ara ver.",
+          "anlatim": "Açık Do4 sesini iki vuruş tut, iki vuruş dinlen. Aynı sesi aynı uzunlukta tekrarla. Dudakların yorulursa ara ver. Konser sesinde Bb3 - Bb3 duyulur.",
           "bak": "İki ses birbirine benziyor mu?",
           "kurtarma": "Tekrar daha ince çıkarsa dudak titreşimini yavaşlat.",
-          "ipucu": "Önce dinle, sonra tekrarla."
+          "ipucu": "Önce dinle, sonra tekrarla.",
+          "hedef": {
+            "notalar": "Bb3 - Bb3",
+            "tempo": 60,
+            "sureler": "2 2 2",
+            "yer": "Do4 açık, sus, Do4 açık"
+          }
         }
       ]
     },
@@ -154,7 +168,7 @@
       "en": "A gentle tongue attack",
       "alt": "Aynı nefeste Do sesini yenile",
       "alt_en": "Repeat C on one breath",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -177,14 +191,14 @@
           "kontrol": "Aynı perdede iki ayrı başlangıç duyuluyor.",
           "en": {
             "baslik": "Two distinct Cs",
-            "anlatim": "With valves up, play two written C4s on one breath. Make a silent “doo” motion with your tongue on each beat.",
+            "anlatim": "With valves up, play two written C4s on one breath. Make a silent “doo” motion with your tongue on each beat. At concert pitch you hear Bb3 Bb3.",
             "bak": "Do both notes have the same pitch?",
             "kurtarma": "If the second C is harsh, move just your tongue without pushing the air again.",
             "ipucu": "One breath, two starts.",
             "yer": "C4 open, C4 open"
           },
           "baslik": "İki ayrı Do",
-          "anlatim": "Pistonlar açıkken tek nefeste iki yazılı Do4 çal. Her vuruşta dilinle sessizce “du” hareketi yap.",
+          "anlatim": "Pistonlar açıkken tek nefeste iki yazılı Do4 çal. Her vuruşta dilinle sessizce “du” hareketi yap. Konser sesinde Bb3 Bb3 duyulur.",
           "bak": "Sesler aynı perdede mi?",
           "kurtarma": "İkinci Do sertse havayı yeniden itmeden yalnızca dilini oynat.",
           "ipucu": "Tek nefes, iki başlangıç.",
@@ -200,14 +214,14 @@
           "kontrol": "Üçüncü Do kesilmeden uzuyor.",
           "en": {
             "baslik": "Short, short, long",
-            "anlatim": "Play open C4. Start a one-beat C on beats one and two. Start another C on three and hold it through four.",
+            "anlatim": "Play open C4. Start a one-beat C on beats one and two. Start another C on three and hold it through four. At concert pitch you hear Bb3 Bb3 Bb3.",
             "bak": "Does the note restart on four?",
             "kurtarma": "If your tongue moves on four, whisper “doo doo doooo” first.",
             "ipucu": "Just sustain on four.",
             "yer": "C4 open, C4 open, C4 open"
           },
           "baslik": "Kısa, kısa, uzun",
-          "anlatim": "Açık Do4 çal. Birde ve ikide birer vuruşluk Do başlat. Üçte başlayan Do sesini dördüncü vuruş boyunca tut.",
+          "anlatim": "Açık Do4 çal. Birde ve ikide birer vuruşluk Do başlat. Üçte başlayan Do sesini dördüncü vuruş boyunca tut. Konser sesinde Bb3 Bb3 Bb3 duyulur.",
           "bak": "Dörtte ses yeniden mi başlıyor?",
           "kurtarma": "Dörtte dilin kıpırdıyorsa önce “du du duu” diye fısılda.",
           "ipucu": "Dörtte yalnızca uzat.",
@@ -216,6 +230,29 @@
             "tempo": 60,
             "sureler": "1 1 2",
             "yer": "Do4 açık, Do4 açık, Do4 açık"
+          }
+        },
+        {
+          "baslik": "Bir vuruş sus",
+          "anlatim": "Pistonlar açıkken bir vuruş yazılı Do4 çal. İkide sus. Üçte ve dörtte hafif birer “du” ile birer vuruşluk Do4 çal. Konser sesinde Bb3 - Bb3 Bb3 duyulur.",
+          "bak": "Üçüncü vuruşta tam zamanında başladın mı?",
+          "kurtarma": "Erken girersen çalgıyı indirip “du, sus, du, du” diye say.",
+          "ipucu": "Susu içinden say.",
+          "kontrol": "İkinci vuruş sessiz geçiyor, ardından iki ayrı Do duyuluyor.",
+          "en": {
+            "baslik": "Rest for one beat",
+            "anlatim": "With all valves up, play written C4 for one beat. Rest on two. On three and four, play a one-beat C4 each time with a gentle “doo”. At concert pitch you hear Bb3 - Bb3 Bb3.",
+            "bak": "Did you come back in on beat three?",
+            "kurtarma": "If you come in early, lower the horn and count “doo, rest, doo, doo”.",
+            "ipucu": "Count the rest silently.",
+            "yer": "C4 open, rest, C4 open, C4 open"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "Bb3 - Bb3 Bb3",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Do4 açık, sus, Do4 açık, Do4 açık"
           }
         }
       ]
@@ -229,7 +266,7 @@
       "en": "From C to D",
       "alt": "Birinci ve üçüncü pistonu birlikte kullan",
       "alt_en": "Use valves one and three together",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -252,14 +289,14 @@
           "kontrol": "İki dış piston basılıyken tek ve kesintisiz bir ses duyuluyor.",
           "en": {
             "baslik": "Find D",
-            "anlatim": "Listen to concert C4. For written D4, hold down 1 and 3 and play that pitch for two beats. Start with a gentle “doo”.",
+            "anlatim": "Listen to concert C4. For written D4, hold down 1 and 3 and play that pitch for two beats. Start with a gentle “doo”. At concert pitch you hear C4.",
             "bak": "Is your pitch close to the reference?",
             "kurtarma": "If the pitch is much too low, listen again and speed up your lip vibration slightly.",
             "ipucu": "Written D4 sounds C4.",
             "yer": "D4 1+3"
           },
           "baslik": "Re sesini bul",
-          "anlatim": "Konser Do4 sesini dinle. Yazılı Re4 için 1 ve 3 basılıyken bu sesi iki vuruş çal. Hafif bir “du” ile başla.",
+          "anlatim": "Konser Do4 sesini dinle. Yazılı Re4 için 1 ve 3 basılıyken bu sesi iki vuruş çal. Hafif bir “du” ile başla. Konser sesinde C4 duyulur.",
           "bak": "Duyduğun ses örneğe yakın mı?",
           "kurtarma": "Ses çok pes çıkarsa örneği yeniden dinle ve dudak titreşimini biraz hızlandır.",
           "ipucu": "Yazılı Re4, duyulan Do4.",
@@ -275,14 +312,14 @@
           "kontrol": "Ses bir adım yükselip başlangıç sesine dönüyor.",
           "en": {
             "baslik": "Step up and return",
-            "anlatim": "Play written C4, D4, C4. Start open on one, press 1 and 3 on two, release both on three. Hold the returning C for two beats.",
+            "anlatim": "Play written C4, D4, C4. Start open on one, press 1 and 3 on two, release both on three. Hold the returning C for two beats. At concert pitch you hear Bb3 C4 Bb3.",
             "bak": "Is D higher than both Cs?",
             "kurtarma": "If another pitch slips in, time the valve change with “doo”.",
             "ipucu": "Open, outer pair, open.",
             "yer": "C4 open, D4 1+3, C4 open"
           },
           "baslik": "Bir adım çık ve dön",
-          "anlatim": "Yazılı Do4, Re4, Do4 çal. Birde açık başla, ikide 1 ve 3’e bas, üçte ikisini bırak. Döndüğün Do sesini iki vuruş tut.",
+          "anlatim": "Yazılı Do4, Re4, Do4 çal. Birde açık başla, ikide 1 ve 3’e bas, üçte ikisini bırak. Döndüğün Do sesini iki vuruş tut. Konser sesinde Bb3 C4 Bb3 duyulur.",
           "bak": "Re, iki Do sesinden de ince mi?",
           "kurtarma": "Araya başka ses girerse piston değişimini “du” hecesiyle aynı anda yap.",
           "ipucu": "Açık, dış ikisi, açık.",
@@ -291,6 +328,29 @@
             "tempo": 60,
             "sureler": "1 1 2",
             "yer": "Do4 açık, Re4 1+3, Do4 açık"
+          }
+        },
+        {
+          "baslik": "Re sesini tekrarla",
+          "anlatim": "Yazılı Do4, Re4, Re4, Do4 çal. Her sese bir vuruş ver. Açık başla, iki Re boyunca 1 ve 3’ü basılı tut. Son Do için ikisini birlikte bırak. Konser sesinde Bb3 C4 C4 Bb3 duyulur.",
+          "bak": "İki Re ayrı ayrı duyuluyor mu?",
+          "kurtarma": "Re sesleri birleşirse üçüncü vuruşta pistonları oynatmadan hafifçe “du” yap.",
+          "ipucu": "İkinci Re’yi dilinle başlat.",
+          "kontrol": "İki Re arasında pistonlar sabit kalıyor ve son Do açık çalınıyor.",
+          "en": {
+            "baslik": "Repeat D",
+            "anlatim": "Play written C4, D4, D4, C4 for one beat each. Start open, hold 1 and 3 down through both Ds, then release both together for the last C. At concert pitch you hear Bb3 C4 C4 Bb3.",
+            "bak": "Can you hear two distinct Ds?",
+            "kurtarma": "If the Ds run together, make a gentle “doo” motion on beat three without moving the valves.",
+            "ipucu": "Start the second D with your tongue.",
+            "yer": "C4 open, D4 1+3, D4 1+3, C4 open"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "Bb3 C4 C4 Bb3",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Do4 açık, Re4 1+3, Re4 1+3, Do4 açık"
           }
         }
       ]
@@ -304,7 +364,7 @@
       "en": "From D to E",
       "alt": "İşaret parmağını sabit tutarak ses değiştir",
       "alt_en": "Change notes with your index finger held down",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -327,14 +387,14 @@
           "kontrol": "Ağızlığa en yakın iki piston basılıyken sabit bir ses duyuluyor.",
           "en": {
             "baslik": "Listen to E",
-            "anlatim": "Listen to concert D4. For written E4, press 1 and 2 and leave 3 up. Play for two beats.",
+            "anlatim": "Listen to concert D4. For written E4, press 1 and 2 and leave 3 up. Play for two beats. At concert pitch you hear D4.",
             "bak": "Do you hear the same pitch through both beats?",
             "kurtarma": "If the pitch suddenly jumps, stop. Listen to the reference and restart gently.",
             "ipucu": "Written E4 sounds D4.",
             "yer": "E4 1+2"
           },
           "baslik": "Mi sesini dinle",
-          "anlatim": "Konser Re4 sesini dinle. Yazılı Mi4 için 1 ve 2’ye bas, 3 yukarıda kalsın. İki vuruş çal.",
+          "anlatim": "Konser Re4 sesini dinle. Yazılı Mi4 için 1 ve 2’ye bas, 3 yukarıda kalsın. İki vuruş çal. Konser sesinde D4 duyulur.",
           "bak": "İki vuruşta da aynı sesi duyuyor musun?",
           "kurtarma": "Ses başka bir perdeye sıçrarsa dur. Örneği dinleyip hafifçe yeniden başla.",
           "ipucu": "Yazılı Mi4, duyulan Re4.",
@@ -350,14 +410,14 @@
           "kontrol": "Ses Re’den Mi’ye yükselip aynı Re’ye dönüyor.",
           "en": {
             "baslik": "D, E, D",
-            "anlatim": "Play written D4 and E4 for one beat each. Return to D4 for two beats. Keep your right index finger down throughout.",
+            "anlatim": "Play written D4 and E4 for one beat each. Return to D4 for two beats. Keep your right index finger down throughout. At concert pitch you hear C4 D4 C4.",
             "bak": "Is E slightly higher than D?",
             "kurtarma": "If the change sounds blurred, silently practice 1 and 3, then 1 and 2, then 1 and 3 again.",
             "ipucu": "The middle note is highest.",
             "yer": "D4 1+3, E4 1+2, D4 1+3"
           },
           "baslik": "Re, Mi, Re",
-          "anlatim": "Yazılı Re4 ve Mi4 seslerini birer vuruş çal. Re4’e dönüp iki vuruş tut. Sağ işaret parmağın hep basılı kalsın.",
+          "anlatim": "Yazılı Re4 ve Mi4 seslerini birer vuruş çal. Re4’e dönüp iki vuruş tut. Sağ işaret parmağın hep basılı kalsın. Konser sesinde C4 D4 C4 duyulur.",
           "bak": "Mi, Re’den biraz daha ince mi?",
           "kurtarma": "Geçiş bulanıksa önce üflemeden 1 ve 3, sonra 1 ve 2, sonra yine 1 ve 3’e bas.",
           "ipucu": "Ortadaki ses en ince.",
@@ -366,6 +426,29 @@
             "tempo": 60,
             "sureler": "1 1 2",
             "yer": "Re4 1+3, Mi4 1+2, Re4 1+3"
+          }
+        },
+        {
+          "baslik": "Ortadaki Re’yi uzat",
+          "anlatim": "Yazılı Mi4, Re4, Mi4 çal. İlk Mi için 1 ve 2’ye bas. İkide 2’yi bırakıp 3’e bas ve Re’yi iki vuruş tut. Dörtte 3’ü bırakıp 2’ye basarak bir vuruş Mi çal. Konser sesinde D4 C4 D4 duyulur.",
+          "bak": "Üçüncü vuruşta Re kesilmeden sürüyor mu?",
+          "kurtarma": "Mi’ye erken dönersen üflemeden çalış. İki ve üç boyunca 1 ve 3 basılı kalsın.",
+          "ipucu": "Kısa, uzun, kısa.",
+          "kontrol": "Uzun Re’nin iki yanında kısa Mi sesleri duyuluyor.",
+          "en": {
+            "baslik": "Hold the middle D",
+            "anlatim": "Play written E4, D4, E4. Press 1 and 2 for the first E. On beat two, release 2 and press 3. Hold D for two beats. On four, release 3 and press 2 to play E for one beat. At concert pitch you hear D4 C4 D4.",
+            "bak": "Does D continue through beat three without a break?",
+            "kurtarma": "If you return to E early, practice without blowing. Keep 1 and 3 down through beats two and three.",
+            "ipucu": "Short, long, short.",
+            "yer": "E4 1+2, D4 1+3, E4 1+2"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 C4 D4",
+            "tempo": 60,
+            "sureler": "1 2 1",
+            "yer": "Mi4 1+2, Re4 1+3, Mi4 1+2"
           }
         }
       ]
@@ -386,14 +469,14 @@
           "kontrol": "Üç ses yükseliyor ve en ince ses uzuyor.",
           "en": {
             "baslik": "Question",
-            "anlatim": "Play written C4, D4, E4. C is open, D uses 1 and 3, E uses 1 and 2. Give C and D one beat each and E two beats.",
+            "anlatim": "Play written C4, D4, E4. C is open, D uses 1 and 3, E uses 1 and 2. Give C and D one beat each and E two beats. At concert pitch you hear Bb3 C4 D4.",
             "bak": "Do the notes rise step by step?",
             "kurtarma": "Hold 1 down as you move from D to E.",
             "ipucu": "Count two beats on E.",
             "yer": "C4 open, D4 1+3, E4 1+2"
           },
           "baslik": "Soru",
-          "anlatim": "Yazılı Do4, Re4, Mi4 çal. Do açık, Re 1 ve 3, Mi 1 ve 2. Do ve Re birer vuruş, Mi iki vuruş sürsün.",
+          "anlatim": "Yazılı Do4, Re4, Mi4 çal. Do açık, Re 1 ve 3, Mi 1 ve 2. Do ve Re birer vuruş, Mi iki vuruş sürsün. Konser sesinde Bb3 C4 D4 duyulur.",
           "bak": "Sesler basamak basamak yükseliyor mu?",
           "kurtarma": "Re’den Mi’ye geçerken 1’i basılı tut.",
           "ipucu": "Mi sesinde iki say.",
@@ -409,14 +492,14 @@
           "kontrol": "Sesler alçalıyor ve açık Do uzuyor.",
           "en": {
             "baslik": "Answer",
-            "anlatim": "Play written E4, D4, C4. Press 1 and 2 for E, then 1 and 3 for D. Release all valves on beat three and hold open C through four.",
+            "anlatim": "Play written E4, D4, C4. Press 1 and 2 for E, then 1 and 3 for D. Release all valves on beat three and hold open C through four. At concert pitch you hear D4 C4 Bb3.",
             "bak": "Do all valves come up for C?",
             "kurtarma": "If C is too high, listen to the B-flat 3 reference from lesson one and retry.",
             "ipucu": "E, D, long C.",
             "yer": "E4 1+2, D4 1+3, C4 open"
           },
           "baslik": "Cevap",
-          "anlatim": "Yazılı Mi4, Re4, Do4 çal. Mi’de 1 ve 2, Re’de 1 ve 3 basılı. Üçüncü vuruşta hepsini bırak ve açık Do sesini dördüncü vuruş boyunca tut.",
+          "anlatim": "Yazılı Mi4, Re4, Do4 çal. Mi’de 1 ve 2, Re’de 1 ve 3 basılı. Üçüncü vuruşta hepsini bırak ve açık Do sesini dördüncü vuruş boyunca tut. Konser sesinde D4 C4 Bb3 duyulur.",
           "bak": "Do ile birlikte bütün pistonlar kalkıyor mu?",
           "kurtarma": "Do çok ince çıkarsa ilk dersteki Si bemol3 referansını dinleyip yeniden dene.",
           "ipucu": "Mi, Re, uzun Do.",
@@ -428,20 +511,27 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "kontrol": "Yükselen cümleden sonra sessizlik geliyor, alçalan cümle başlangıç sesine dönüyor.",
           "en": {
             "baslik": "Put the phrases together",
-            "anlatim": "Play written C4, D4, E4. Rest for two beats and take an easy breath. Answer with E4, D4, C4. Count one, one, two beats in each phrase.",
+            "anlatim": "Play written C4, D4, E4. Rest for two beats and take an easy breath. Answer with E4, D4, C4. Count one, one, two beats in each phrase. At concert pitch you hear Bb3 C4 D4 - D4 C4 Bb3.",
             "bak": "Does the answer start on the E that ended the question?",
             "kurtarma": "If you miss the opening E of the answer, prepare valves 1 and 2 during the rest.",
-            "ipucu": "Pause on E and return from E."
+            "ipucu": "Pause on E and return from E.",
+            "yer": "C4 open, D4 1+3, E4 1+2, rest, E4 1+2, D4 1+3, C4 open"
           },
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Yazılı Do4, Re4, Mi4 çal. İki vuruş dinlenip rahatça nefes al. Mi4, Re4, Do4 ile cevap ver. Her cümlede bir, bir, iki vuruş say.",
+          "anlatim": "Yazılı Do4, Re4, Mi4 çal. İki vuruş dinlenip rahatça nefes al. Mi4, Re4, Do4 ile cevap ver. Her cümlede bir, bir, iki vuruş say. Konser sesinde Bb3 C4 D4 - D4 C4 Bb3 duyulur.",
           "bak": "Cevap, sorunun bittiği Mi sesiyle mi başlıyor?",
           "kurtarma": "Cevaba başlarken Mi’yi kaçırırsan dinlenirken 1 ve 2’yi hazırla.",
-          "ipucu": "Mi’de dur, Mi’den dön."
+          "ipucu": "Mi’de dur, Mi’den dön.",
+          "hedef": {
+            "notalar": "Bb3 C4 D4 - D4 C4 Bb3",
+            "tempo": 60,
+            "sureler": "1 1 2 2 1 1 2",
+            "yer": "Do4 açık, Re4 1+3, Mi4 1+2, sus, Mi4 1+2, Re4 1+3, Do4 açık"
+          }
         }
       ]
     }

@@ -105,20 +105,50 @@
           "ipucu": "Sol 3, açarken Do."
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "en": {
             "baslik": "Sustain C",
             "anlatim": "Release the buttons. Close with the air lever, then release the lever. Press left 3 and open for two beats, keeping C at the same volume. Release the button and stop.",
             "bak": "Do the bellows open smoothly?",
             "kurtarma": "If the sound surges, pull more gently. Avoid pressing harder on the button.",
-            "ipucu": "One, two, release."
+            "ipucu": "One, two, release.",
+            "yer": "Left hand. C on opening, button 3."
           },
           "baslik": "Do’yu uzat",
           "anlatim": "Düğmeleri bırak. Hava koluyla körüğü kapatıp kolu bırak. Sol 3’e bas, açarken iki vuruş boyunca Do’yu aynı gürlükte tut. Düğmeyi bırakıp dur.",
           "bak": "Körük düzgün açılıyor mu?",
           "kontrol": "Do sesi dalgalanmadan sürüyor.",
           "kurtarma": "Ses birden yükselirse daha yumuşak çek. Düğmeye daha sert basma.",
-          "ipucu": "Bir, iki, bırak."
+          "ipucu": "Bir, iki, bırak.",
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60,
+            "sureler": "2",
+            "yer": "Sol el. Açarken Do 3."
+          }
+        },
+        {
+          "baslik": "Uzun Do, kısa Do",
+          "anlatim": "Hava koluyla körüğü kapatıp kolu bırak. Sol 3 ile açarken iki vuruş Do çal. Üçte düğmeyi bırakıp körüğü durdur. Dörtte yine açarak bir vuruş Do çal ve bırak.",
+          "bak": "Sus boyunca körük hareketsiz mi?",
+          "kurtarma": "İkinci ses erken gelirse üçü sesli sayıp dörtte yeniden bas.",
+          "ipucu": "Do’yu tut, sus, kısa Do.",
+          "kontrol": "İki vuruşluk Do ile kısa Do arasında bir vuruş sessizlik var.",
+          "en": {
+            "baslik": "Long C, short C",
+            "anlatim": "Close the bellows with the air lever and release it. Open on left 3 for two beats of C. On three, release the button and stop the bellows. On four, open again for one beat of C and release.",
+            "bak": "Are the bellows still during the rest?",
+            "kurtarma": "If the second note comes early, count three aloud and press again on four.",
+            "ipucu": "Hold C, rest, short C.",
+            "yer": "Left hand. C on opening, button 3."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 - C4",
+            "tempo": 60,
+            "sureler": "2 1 1",
+            "yer": "Sol el. Açarken Do 3."
+          }
         }
       ]
     },
@@ -150,36 +180,50 @@
           "ipucu": "Bir ve üç."
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "en": {
             "baslik": "Two separate Cs",
             "anlatim": "Open on left 3 for C on one. Release and stop the bellows on two. Open again on the same C on three. Release and stop on four.",
             "bak": "Do the bellows change direction in the gap?",
             "kurtarma": "If another pitch slips in, wait without reversing.",
-            "ipucu": "Play, rest, play, rest."
+            "ipucu": "Play, rest, play, rest.",
+            "yer": "Left hand. C on opening, button 3."
           },
           "baslik": "İki ayrı Do",
           "anlatim": "Sol 3 ile açarken birde Do çal. İkide düğmeyi bırakıp körüğü durdur. Üçte yine açarak aynı Do’yu çal. Dörtte bırakıp dur.",
           "bak": "Arada körük yön değiştiriyor mu?",
           "kontrol": "İki aynı ses arasında sessizlik var.",
           "kurtarma": "Araya başka ses girerse dönüş yapmadan bekle.",
-          "ipucu": "Çal, sus, çal, sus."
+          "ipucu": "Çal, sus, çal, sus.",
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Sol el. Açarken Do 3."
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "en": {
             "baslik": "Short, short, long",
-            "anlatim": "Close with the air lever and release it. Opening on left 3, play short Cs on one and two. Press again on three and hold through four. Then release and stop.",
+            "anlatim": "Close with the air lever and release it. Open on left 3 and play C, C, C. Give the first two Cs one beat each. Hold the third C for two beats, then release and stop.",
             "bak": "Does the sound starting on three break on four?",
             "kurtarma": "If the sounds merge, release the button fully after each short C.",
-            "ipucu": "Keep holding on four."
+            "ipucu": "Keep holding on four.",
+            "yer": "Left hand. C on opening, button 3."
           },
           "baslik": "Kısa, kısa, uzun",
-          "anlatim": "Hava koluyla kapatıp kolu bırak. Açarken sol 3 ile birde ve ikide kısa birer Do çal. Üçte yeniden bas, dört boyunca tut. Sonra bırakıp dur.",
+          "anlatim": "Hava koluyla kapatıp kolu bırak. Açarken sol 3 ile Do, Do, Do çal. İlk iki Do birer vuruş sürsün. Üçüncü Do’yu iki vuruş tut, sonra bırakıp dur.",
           "bak": "Üçte başlayan ses dörtte kesiliyor mu?",
           "kontrol": "İki kısa Do’dan sonra uzun bir Do duyuluyor.",
           "kurtarma": "Sesler birleşirse kısa Do’lardan sonra düğmeyi tamamen bırak.",
-          "ipucu": "Dörtte yeniden basma."
+          "ipucu": "Dörtte yeniden basma.",
+          "hedef": {
+            "notalar": "C4 C4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2",
+            "yer": "Sol el. Açarken Do 3."
+          }
         }
       ]
     },
@@ -195,52 +239,73 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "en": {
             "baslik": "Prepare to reverse",
             "anlatim": "Close with the air lever and release it. Open on left 3 for two beats of C. Stop, release the button and keep the bellows open.",
             "bak": "Are the ends still apart?",
             "kurtarma": "If you closed by mistake, open a little with the air lever and release it.",
-            "ipucu": "Wait with the bellows open."
+            "ipucu": "Wait with the bellows open.",
+            "yer": "Left hand. C on opening, button 3."
           },
           "baslik": "Dönüşe hazırlan",
           "anlatim": "Hava koluyla körüğü kapatıp kolu bırak. Sol 3 ile açarak iki vuruş Do çal. Dur, düğmeyi bırak ve körüğü açık tut.",
           "bak": "İki uç ayrı kaldı mı?",
           "kontrol": "Do bitince körük açık ve hareketsiz.",
           "kurtarma": "Yanlışlıkla kapattıysan hava koluyla biraz açıp kolu bırak.",
-          "ipucu": "Açık bekle."
+          "ipucu": "Açık bekle.",
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60,
+            "sureler": "2",
+            "yer": "Sol el. Açarken Do 3."
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "en": {
             "baslik": "B on closing",
-            "anlatim": "Press left 3 again without touching the air lever. Slowly bring the ends together. Listen for B just below C. Release and stop before the bellows shut.",
+            "anlatim": "Press left 3 again without touching the air lever. Play B for one beat as you slowly close the bellows. Release and stop before the bellows shut.",
             "bak": "Is your finger back on left 3?",
             "kurtarma": "If silent, release the air lever and check that you start with the bellows open.",
-            "ipucu": "Same button, moving inward."
+            "ipucu": "Same button, moving inward.",
+            "yer": "Left hand. B on closing, button 3."
           },
           "baslik": "Kapatırken Si",
-          "anlatim": "Hava koluna dokunmadan sol 3’e yeniden bas. Uçları yavaşça yaklaştır. Do’dan biraz daha kalın olan Si’yi dinle. Körük kapanmadan düğmeyi bırakıp dur.",
+          "anlatim": "Hava koluna dokunmadan sol 3’e yeniden bas. Körüğü yavaşça kapatırken bir vuruş Si çal. Körük tam kapanmadan düğmeyi bırakıp dur.",
           "bak": "Parmak yine sol 3’te mi?",
           "kontrol": "Si, açarken duyulan Do’dan biraz daha kalın.",
           "kurtarma": "Ses çıkmıyorsa hava kolunu bırak ve körüğün açık başladığını kontrol et.",
-          "ipucu": "Aynı düğme, içeri doğru."
+          "ipucu": "Aynı düğme, içeri doğru.",
+          "hedef": {
+            "notalar": "B3",
+            "tempo": 60,
+            "sureler": "1",
+            "yer": "Sol el. Kapatırken Si 3."
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "en": {
             "baslik": "Pair C and B",
             "anlatim": "Close with the air lever and release it. Open on left 3 for two beats of C. Release and pause for one beat. Close on left 3 for one beat of B and release.",
             "bak": "Do you stop before reversing?",
             "kurtarma": "If the change is tricky, rehearse silently with the air lever first.",
-            "ipucu": "Open, wait, close."
+            "ipucu": "Open, wait, close.",
+            "yer": "Left hand. C on opening, button 3. B on closing, button 3."
           },
           "baslik": "Do ve Si’yi eşleştir",
           "anlatim": "Hava koluyla kapatıp kolu bırak. Sol 3 ile iki vuruş açarak Do çal. Düğmeyi bırak, bir vuruş dur. Sol 3 ile kapatarak bir vuruş Si çal ve bırak.",
           "bak": "Dönüşten önce duruyor musun?",
           "kontrol": "Uzun Do, boşluk ve daha kısa Si duyuluyor.",
           "kurtarma": "Dönüş karışırsa önce hava koluyla sessiz prova yap.",
-          "ipucu": "Aç, bekle, kapat."
+          "ipucu": "Aç, bekle, kapat.",
+          "hedef": {
+            "notalar": "C4 - B3",
+            "tempo": 60,
+            "sureler": "2 1 1",
+            "yer": "Sol el. Açarken Do 3. Kapatırken Si 3."
+          }
         }
       ]
     },
@@ -316,6 +381,29 @@
             "sureler": "1 1 2",
             "yer": "Sol el, körük açılırken Do 3, Re 8, Mi 4"
           }
+        },
+        {
+          "baslik": "Mi’den geri dön",
+          "anlatim": "Hava koluyla körüğü kapatıp kolu bırak. Tek açışta sol 3, 8, 4, 8, 3 ile Do, Re, Mi, Re, Do çal. Mi’yi iki vuruş, diğer sesleri birer vuruş tut. Bırakıp dur.",
+          "bak": "Mi’den sonra elin yeniden 8’i buluyor mu?",
+          "kurtarma": "Dönüşte takılırsan körüğü oynatmadan 4, 8, 3’e sırayla dokun.",
+          "ipucu": "Mi uzarken körüğü açmaya devam et.",
+          "kontrol": "Ezgi uzun Mi’den sonra Re üzerinden Do’ya dönüyor.",
+          "en": {
+            "baslik": "Turn back from E",
+            "anlatim": "Close the bellows with the air lever and release it. In one opening stroke, use left buttons 3, 8, 4, 8, 3 to play C, D, E, D, C. Hold E for two beats and each other note for one. Release and stop.",
+            "bak": "Does your hand find 8 again after E?",
+            "kurtarma": "If you stumble on the way back, touch 4, 8, 3 in order with the bellows still.",
+            "ipucu": "Keep opening as you hold E.",
+            "yer": "Left hand. C on opening, button 3. D on opening, button 8. E on opening, button 4."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1",
+            "yer": "Sol el. Açarken Do 3. Açarken Re 8. Açarken Mi 4."
+          }
         }
       ]
     },
@@ -377,20 +465,27 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "en": {
             "baslik": "Question and answer",
-            "anlatim": "Close with the air lever and release it. Open with the left hand playing C, D, long E. Release the buttons, close quietly with the air lever and release it. Open again for E, D, long C. Hold long notes for two beats and the others for one.",
+            "anlatim": "Close with the air lever and release it. Open with the left hand playing C, D, E. Release the buttons. During a four-beat rest, close quietly with the air lever and release it. Open again for E, D, C. In each phrase, give the first two notes one beat each and the last note two beats. Release and stop.",
             "bak": "Are both phrases played on opening strokes?",
             "kurtarma": "If a note sounds during the return, release the left buttons before pressing the air lever.",
-            "ipucu": "Left 3, 8, 4. Silent return. 4, 8, 3."
+            "ipucu": "Left 3, 8, 4. Four beats to return quietly. 4, 8, 3.",
+            "yer": "Left hand. C on opening, button 3. D on opening, button 8. E on opening, button 4."
           },
           "baslik": "Soru ve cevap",
-          "anlatim": "Hava koluyla kapatıp kolu bırak. Sol elde açarak Do, Re, uzun Mi çal. Düğmeleri bırak, hava koluyla sessizce kapat ve kolu bırak. Yeniden açarak Mi, Re, uzun Do çal. Uzun sesleri iki, diğerlerini bir vuruş tut.",
+          "anlatim": "Hava koluyla kapatıp kolu bırak. Sol elde açarak Do, Re, Mi çal. Düğmeleri bırak. Dört vuruş susarken hava koluyla sessizce kapat ve kolu bırak. Yeniden açarak Mi, Re, Do çal. Her cümlede ilk iki sesi birer vuruş, son sesi iki vuruş tut. Bırakıp dur.",
           "bak": "İki cümle de açılarak mı çalınıyor?",
           "kontrol": "Arada sessiz bir dönüş var. İkinci cümle ilk cümlenin bittiği Mi’den başlıyor.",
           "kurtarma": "Dönüşte nota duyarsan hava koluna basmadan önce sol düğmeleri bırak.",
-          "ipucu": "Solda 3, 8, 4. Sessiz dönüş. 4, 8, 3."
+          "ipucu": "Solda 3, 8, 4. Dört vuruş sessiz dönüş. 4, 8, 3.",
+          "hedef": {
+            "notalar": "C4 D4 E4 - E4 D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2 4 1 1 2",
+            "yer": "Sol el. Açarken Do 3. Açarken Re 8. Açarken Mi 4."
+          }
         }
       ]
     }

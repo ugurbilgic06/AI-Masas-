@@ -84,8 +84,8 @@
       "sira": 2,
       "baslik": "İlk açık ses",
       "en": "Your first open tone",
-      "alt": "Dudak titreşiminden akort kontrolüne",
-      "alt_en": "From lip vibration to a tuning check",
+      "alt": "İlk titreşim ve konser Fa3 ile karşılaştırma",
+      "alt_en": "First vibration and comparison with concert F3",
       "dk": 5,
       "adimlar": [
         {
@@ -121,7 +121,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Örnekle karşılaştır",
           "anlatim": "Konser Fa3’ü tekrar dinle. Dinlenip açık sesini çal. Aynı yükseklikteyse bu yazılı Do4’tür. Ses çok farklıysa başka bir doğuşkan, yani aynı borudan çıkan başka bir doğal ses olabilir.",
           "bak": "Sesin örneğe yakın mı, yoksa arada büyük bir fark mı var?",
@@ -134,7 +134,25 @@
             "bak": "Is your tone close or clearly a different pitch?",
             "kurtarma": "If on another harmonic, leave the slide alone and keep your comfortable tone. Only when steady and close to F3, pull the slide slightly if consistently sharp or push it in slightly if flat. Listen again. Never force a stuck slide.",
             "ipucu": "Match the pitch before fine tuning."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Aynı sesi yeniden bul",
+          "anlatim": "Rahat çıkan açık sesi bir vuruş çal. İki vuruş susarken ilk sesi içinden duy. Bir vuruş daha çal ve iki sesin perdesini karşılaştır. Sürgüyü yerinde bırak.",
+          "bak": "İkinci ses ilkinden tiz mi, pes mi, aynı mı?",
+          "kurtarma": "Ses sıçrarsa dinlen. Sağ elini sabit tutup kolay çıkan sesle yeniden dene.",
+          "ipucu": "Önce içinden duy, sonra üfle.",
+          "kontrol": "Aradan sonra ilk sesin perdesi yeniden duyuluyor.",
+          "en": {
+            "baslik": "Match your own pitch",
+            "anlatim": "Play a comfortable open tone for one beat. Hear it in your mind for two silent beats. Play for one more beat and compare the pitches. Leave the slide in place.",
+            "bak": "Is the second tone higher, lower or the same?",
+            "kurtarma": "If the pitch jumps, rest. Keep the right hand still and try again on an easy tone.",
+            "ipucu": "Hear it first, then blow."
+          },
+          "tur": "akort",
+          "hedef": {}
         }
       ]
     },
@@ -145,57 +163,60 @@
       "sira": 3,
       "baslik": "Sesi uzat ve dinle",
       "en": "Hold and listen",
-      "alt": "Bir açık seste süre ve sessizlik",
-      "alt_en": "Duration and silence on one open tone",
+      "alt": "Uzun seste ve suslardan sonra aynı perde",
+      "alt_en": "Steady pitch through long tones and after rests",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Bir ses seç",
-          "anlatim": "Sağ elini kalakta açık konuma getir. Rahat bir ses çal ve bırak. İçinden o sesi duy, sonra tekrar çal.",
+          "anlatim": "Sağ elini kalakta açık konuma getir. Rahat bir ses çal ve bırak. İçinden o sesi duy, sonra tekrar çal. İkinci sesin ilkine göre tiz mi, pes mi, aynı mı olduğunu dinle.",
           "bak": "İkinci giriş daha ince mi, daha kalın mı, aynı mı?",
           "kontrol": "Aradan sonra aynı yükseklikte ses duyuluyor.",
           "kurtarma": "Ses sıçrarsa daha kolay çıkan sesi seçip onu tekrarla.",
           "ipucu": "Duyduğun sesi hatırla.",
           "en": {
             "baslik": "Choose a tone",
-            "anlatim": "Set your right hand in the open position inside the bell. Play an easy tone and release it. Hear it in your mind and play it again.",
+            "anlatim": "Set your right hand in the open position inside the bell. Play an easy tone and release it. Hear it in your mind and play it again. Listen for whether the second tone is higher, lower or the same.",
             "bak": "Is the second entry higher, lower or the same?",
             "kurtarma": "If the pitch jumps, choose the easier tone and repeat it.",
             "ipucu": "Remember the sound."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "İkiye kadar tut",
-          "anlatim": "Yavaşça “bir, iki, üç” say. Şimdi aynı hızda içinden sayarak birde başla, iki boyunca sürdür ve üçte sus.",
+          "anlatim": "Yavaşça “bir, iki, üç” say. Şimdi aynı hızda içinden sayarak birde başla, iki boyunca sürdür ve üçte sus. İkinci vuruşta perdenin ilk vuruşa göre kayıp kaymadığını dinle.",
           "bak": "İkinci vuruşta ses dalgalanıyor mu?",
-          "kontrol": "Üçte sessizlik başlıyor.",
+          "kontrol": "Ses aynı perdede sürüyor ve üçte bitiyor.",
           "kurtarma": "Ses erken biterse önce tek vuruş çal. Dinlenip ikiye uzat.",
           "ipucu": "Birde başla, üçte bırak.",
           "en": {
             "baslik": "Hold for two",
-            "anlatim": "Count slowly to three. Now count silently at that speed. Start on one, sustain through two and release on three.",
+            "anlatim": "Count slowly to three. Now count silently at that speed. Start on one, sustain through two and release on three. Listen for any shift in pitch from beat one to beat two.",
             "bak": "Does the sound waver on beat two?",
             "kurtarma": "If you run out early, play one beat. Rest and extend to two.",
             "ipucu": "Start on one, release on three."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Ses ve boşluk",
-          "anlatim": "Dört vuruş say. Bir ve ikide tek ses tut, üç ve dörtte sus. Boşlukta rahatça nefes alıp aynı kalıbı tekrarla.",
+          "anlatim": "Dört vuruş say. Bir ve ikide tek ses tut, üç ve dörtte sus. Boşlukta rahatça nefes alıp aynı kalıbı tekrarla. Her dönüşte ilk sesin perdesini kulaktan eşleştir.",
           "bak": "Sessizlik ses kadar sürüyor mu?",
           "kontrol": "Eşit uzunlukta ses ve boşluk duyuluyor.",
           "kurtarma": "Girişi kaçırırsan önce kornosuz sayıp sesli ve sessiz bölümleri ayır.",
           "ipucu": "İki çal, iki sus.",
           "en": {
             "baslik": "Sound and space",
-            "anlatim": "Count four beats. Hold one tone through one and two, then rest on three and four. Breathe comfortably in the gap and repeat.",
+            "anlatim": "Count four beats. Hold one tone through one and two, then rest on three and four. Breathe comfortably in the gap and repeat. Match the opening pitch by ear each time you return.",
             "bak": "Does the silence last as long as the tone?",
             "kurtarma": "If you miss the entry, practise counting the sounding and silent parts without the horn.",
             "ipucu": "Two on, two off."
-          }
+          },
+          "hedef": {}
         }
       ]
     },
@@ -206,57 +227,76 @@
       "sira": 4,
       "baslik": "Dille yumuşak giriş",
       "en": "A gentle tongued start",
-      "alt": "Aynı seste iki ayrı başlangıç",
-      "alt_en": "Two distinct starts on one pitch",
+      "alt": "Tek ve çift girişte ses yüksekliğini koru",
+      "alt_en": "Keep the pitch steady on single and repeated attacks",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Heceden havaya",
-          "anlatim": "Kornoyu indir. “Du, du” de. Dil ucunun üst ön dişlerin hemen arkasında damağa değdiği yeri hisset. Şimdi aynı hareketi konuşmadan, yalnız havayla yap.",
+          "anlatim": "Kornoyu indir. “Du, du” de. Dil ucunun üst ön dişlerin hemen arkasında damağa değdiği yeri hisset. Şimdi aynı hareketi konuşmadan, yalnız havayla yap. Dinlenip kornoyu kaldır. Aynı hareketle rahat sesinde iki kısa ses çal.",
           "bak": "Havanın iki ayrı başlangıcını duyuyor musun?",
-          "kontrol": "Art arda iki kısa hava sesi duyuluyor.",
+          "kontrol": "İki kısa hava sesinin ardından aynı ritim kornoda duyuluyor.",
           "kurtarma": "Hava tıkanıyorsa dilinin yalnız ucunu hafifçe değdir ve hemen çek.",
           "ipucu": "Dil ucu değip ayrılsın.",
           "en": {
             "baslik": "From speech to air",
-            "anlatim": "Lower the horn. Say “doo, doo”. Feel the tongue tip touch the roof of your mouth just behind the upper front teeth. Repeat with air alone, without speaking.",
+            "anlatim": "Lower the horn. Say “doo, doo”. Feel the tongue tip touch the roof of your mouth just behind the upper front teeth. Repeat with air alone, without speaking. Rest and lift the horn. Use the same motion to play two short tones on a comfortable pitch.",
             "bak": "Can you hear two separate starts in the air?",
             "kurtarma": "If the air catches, touch lightly with just the tip and release it immediately.",
             "ipucu": "Touch and release."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Tek giriş",
-          "anlatim": "Kornoyu kaldır. Rahat sesini düşün. “Du” der gibi dil ucunu çekerken havayı bırak. Konuşmadan bir vuruş çal.",
+          "anlatim": "Kornoyu kaldır. Rahat sesini düşün. “Du” der gibi dil ucunu çekerken havayı bırak. Konuşmadan bir vuruş çal. Dinlen. Dil kullanmadan bir vuruş çal, sonra “du” ile bir vuruş çal. İki girişin perdesini karşılaştır.",
           "bak": "Korno sesinden önce hava hışırtısı var mı?",
-          "kontrol": "Ses tek seferde başlıyor.",
+          "kontrol": "Dilli ve dilsiz girişlerde aynı perde duyuluyor.",
           "kurtarma": "Önce hava sonra ses geliyorsa kornoyu indir. Dilinle havayı aynı anda serbest bırakmayı dene.",
           "ipucu": "Dil ve hava birlikte.",
           "en": {
             "baslik": "One start",
-            "anlatim": "Lift the horn. Imagine your comfortable tone. Release the air as your tongue tip moves away as in “doo”. Play for one beat without using your voice.",
+            "anlatim": "Lift the horn. Imagine your comfortable tone. Release the air as your tongue tip moves away as in “doo”. Play for one beat without using your voice. Rest. Play one beat without tonguing, then one beat with a “doo” attack. Compare the starting pitches.",
             "bak": "Is there a hiss before the horn tone?",
             "kurtarma": "If air comes first, lower the horn. Practise releasing the air as the tongue moves away.",
             "ipucu": "Coordinate tongue and air."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "İki giriş",
-          "anlatim": "Tek nefeste aynı sesi birde ve ikide “du” hareketiyle başlat. Üç ve dörtte dinlen. Sağ elin yerinde kalsın.",
+          "anlatim": "Tek nefeste aynı sesi birde ve ikide “du” hareketiyle başlat. Üç ve dörtte dinlen. Sağ elin yerinde kalsın. İkinci girişte perdenin değişip değişmediğini dinle.",
           "bak": "İki ses aynı yükseklikte mi?",
           "kontrol": "Aynı perdede iki belirgin giriş duyuluyor.",
           "kurtarma": "İkideki ses sertse önce fısıltıyla “du, du” de. Kornoda daha hafif dil kullan.",
           "ipucu": "Bir, iki, dinlen.",
           "en": {
             "baslik": "Two starts",
-            "anlatim": "In one breath, start the same pitch on beats one and two with the “doo” motion. Rest on three and four. Keep your right hand still.",
+            "anlatim": "In one breath, start the same pitch on beats one and two with the “doo” motion. Rest on three and four. Keep your right hand still. Listen for a pitch change on the second attack.",
             "bak": "Are both tones at the same pitch?",
             "kurtarma": "If the second start is harsh, whisper “doo, doo” first. Use a lighter tongue on the horn.",
             "ipucu": "One, two, rest."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Uzun sese iki kısa cevap",
+          "anlatim": "“Du” hareketiyle bir ses başlatıp iki vuruş tut. İki vuruş dinlen. Aynı perdede birer vuruşluk iki ayrı sesle cevap ver. İki vuruş sus.",
+          "bak": "Kısa seslerden biri uzun sesten daha tiz mi?",
+          "kurtarma": "Ses sıçrarsa önce tek kısa cevap çal. Dil ucunu hafifçe değdir.",
+          "ipucu": "Uzun sesi aklında tut.",
+          "kontrol": "İki kısa girişte de uzun sesin perdesi duyuluyor.",
+          "en": {
+            "baslik": "Answer a long tone with two short ones",
+            "anlatim": "Start a tone with the “doo” motion and hold for two beats. Rest for two beats. Answer on the same pitch with two separate one-beat tones. Rest for two beats.",
+            "bak": "Is either short tone higher than the long one?",
+            "kurtarma": "If the pitch jumps, start with one short answer. Use a light touch with the tongue tip.",
+            "ipucu": "Remember the long tone."
+          },
+          "tur": "akort",
+          "hedef": {}
         }
       ]
     },
@@ -267,8 +307,8 @@
       "sira": 5,
       "baslik": "Kalakta sağ el",
       "en": "Right hand in the bell",
-      "alt": "Açık ve hafif örtülü sesi karşılaştır",
-      "alt_en": "Compare open and slightly covered sounds",
+      "alt": "Sağ elin perdeye ve tınıya etkisi",
+      "alt_en": "How the right hand affects pitch and tone colour",
       "dk": 4,
       "adimlar": [
         {
@@ -288,36 +328,55 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Rengi değiştir",
-          "anlatim": "Rahat bir açık ses çal ve dur. Sağ avucunu karşı duvara biraz yaklaştırıp açıklığı daralt. Aynı üfleyişle tekrar çal. Ses biraz koyulaşıp pesleşebilir.",
+          "anlatim": "Rahat bir açık ses çal ve dur. Sağ avucunu karşı duvara biraz yaklaştırıp açıklığı daralt. Aynı üfleyişle tekrar çal. Ses biraz koyulaşıp pesleşebilir. İlk sesle karşılaştır. Perde farkını sürgüyle düzeltmeye çalışma.",
           "bak": "İki sesin rengi nasıl değişti?",
           "kontrol": "Açık sesin ardından daha örtülü bir ses duyuluyor.",
           "kurtarma": "Ses boğulursa elini açık konuma geri getir. Sonraki denemede daha az kapat.",
           "ipucu": "Küçük bir hareket yeter.",
           "en": {
             "baslik": "Change the colour",
-            "anlatim": "Play an easy open tone and stop. Move your right palm slightly towards the opposite wall to narrow the gap. Play again with the same air. The sound may darken and drop a little in pitch.",
+            "anlatim": "Play an easy open tone and stop. Move your right palm slightly towards the opposite wall to narrow the gap. Play again with the same air. The sound may darken and drop a little in pitch. Compare with the first tone. Leave the slide alone when the pitch changes.",
             "bak": "How did the colour change?",
             "kurtarma": "If the tone chokes, return to the open position. Cover less next time.",
             "ipucu": "A small movement is enough."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Açığa dön",
-          "anlatim": "Bir vuruş hafif örtülü çal, bir vuruş sus. Susarken sağ elini açık konuma döndür. Bir vuruş açık çal.",
+          "anlatim": "Bir vuruş hafif örtülü çal, bir vuruş sus. Susarken sağ elini açık konuma döndür. Bir vuruş açık çal. Son sesin perdesini önceki açık sesle karşılaştır.",
           "bak": "Son seste önceki açık tınıyı duyuyor musun?",
           "kontrol": "Aradan sonra ses yeniden açık duyuluyor.",
           "kurtarma": "Tını hâlâ boğuksa kalağın karnına dayanmadığını ve elinin açıklık bıraktığını kontrol et.",
           "ipucu": "Susarken elini geri al.",
           "en": {
             "baslik": "Return to open",
-            "anlatim": "Play slightly covered for one beat and rest for one. During the rest, return your right hand to the open position. Play open for one beat.",
+            "anlatim": "Play slightly covered for one beat and rest for one. During the rest, return your right hand to the open position. Play open for one beat. Compare the final pitch with the earlier open tone.",
             "bak": "Do you hear the original open colour again?",
             "kurtarma": "If still muffled, check that the bell clears your stomach and your hand leaves a gap.",
             "ipucu": "Reset during the rest."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Açık sesle başla ve bitir",
+          "anlatim": "İki vuruş açık çal, iki vuruş sus. Aynı kalıbı önce hafif örtülü, sonra açık çal. Elini suslarda değiştir. İlk ve son sesin perdesini karşılaştır.",
+          "bak": "Son açık ses ilkine göre nasıl duyuluyor?",
+          "kurtarma": "Son ses pes kalırsa avucunla karşı duvar arasındaki boşluğu yeniden kontrol et.",
+          "ipucu": "Her sus iki vuruş.",
+          "kontrol": "İki açık ses aynı perdede duyuluyor.",
+          "en": {
+            "baslik": "Begin and end open",
+            "anlatim": "Play open for two beats and rest for two. Repeat the pattern slightly covered, then open again. Move your hand during the rests. Compare the first and last pitches.",
+            "bak": "How does the last open tone sound compared with the first?",
+            "kurtarma": "If the last tone stays low, check the gap between your palm and the opposite wall again.",
+            "ipucu": "Each rest lasts two beats."
+          },
+          "tur": "akort",
+          "hedef": {}
         }
       ]
     },
@@ -328,57 +387,76 @@
       "sira": 6,
       "baslik": "Orman çağrısı",
       "en": "Forest call",
-      "alt": "Tek sesle bir çağrı ve ona cevap",
-      "alt_en": "A call and answer on one tone",
+      "alt": "Açık çağrı, örtülü cevap ve ilk sese dönüş",
+      "alt_en": "An open call, a covered answer and a return to the opening pitch",
       "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Çağrıyı söyle",
-          "anlatim": "Kornoyu indir. Dört eşit vuruş say. Birde “du”, ikide “du” de. Üçte başlayan “du”yu dördün sonuna kadar uzat.",
+          "baslik": "Çağrıyı söyle ve çal",
+          "anlatim": "Kornoyu indir. Dört eşit vuruş say. Birde “du”, ikide “du” de. Üçte başlayan “du”yu dördün sonuna kadar uzat. Nefes alıp aynı ritmi kornoda tek bir rahat açık sesle tekrarla.",
           "bak": "Uzun hece iki kısa hecenin toplamı kadar mı?",
-          "kontrol": "İki kısa hecenin ardından bir uzun hece duyuluyor.",
+          "kontrol": "Söylenen kısa, kısa, uzun ritmi kornoda tekrarlanıyor.",
           "kurtarma": "Hızlanıyorsan elinle dizine eşit vuruşlar vur.",
           "ipucu": "Kısa, kısa, uzun.",
           "en": {
-            "baslik": "Speak the call",
-            "anlatim": "Lower the horn. Count four even beats. Say “doo” on one and again on two. Hold the “doo” starting on three through the end of four.",
+            "baslik": "Sing and play the call",
+            "anlatim": "Lower the horn. Count four even beats. Say “doo” on one and again on two. Hold the “doo” starting on three through the end of four. Take a breath and echo the rhythm on one comfortable open horn tone.",
             "bak": "Does the long syllable last as long as the two short ones together?",
             "kurtarma": "If you rush, tap a steady beat on your knee.",
             "ipucu": "Short, short, long."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Açık çağrı",
-          "anlatim": "Sağ elin açık konumda olsun. Rahat sesinde bir ve ikide ayrı ayrı çal. Üçte yeniden başla, dördün sonuna dek tut. Dört vuruş dinlen.",
+          "anlatim": "Sağ elin açık konumda olsun. Rahat sesinde bir ve ikide ayrı ayrı çal. Üçte yeniden başla, dördün sonuna dek tut. Dört vuruş dinlen. Uzun sesin sonunda ilk kısa sesin perdesini hâlâ duyuyor musun? Dinlenince çağrıyı aynı perdeden tekrarla.",
           "bak": "Dördün başında fazladan bir giriş duyuluyor mu?",
           "kontrol": "Üçte başlayan ses dört boyunca kesilmeden sürüyor.",
           "kurtarma": "Dörtte dilin yeniden değiyorsa yalnız üç ve dördü tek sesle çalış.",
           "ipucu": "Dörtte sesi sürdür.",
           "en": {
             "baslik": "Open call",
-            "anlatim": "Set your right hand in the open position. On your comfortable pitch, play separate tones on one and two. Start again on three and hold through four. Rest for four beats.",
+            "anlatim": "Set your right hand in the open position. On your comfortable pitch, play separate tones on one and two. Start again on three and hold through four. Rest for four beats. Does the end of the long tone still match the first short tone? After resting, repeat the call at the same pitch.",
             "bak": "Is there an extra start on four?",
             "kurtarma": "If you tongue again on four, practise just three and four as one sustained tone.",
             "ipucu": "Keep the tone going on four."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Çağrıya cevap ver",
-          "anlatim": "Açık çağrıyı çal. Dört vuruş susarken nefes al ve sağ elinle kalağı hafifçe ört. Cevapta aynı kısa, kısa, uzun ritmini çal. Kornoyu indirip dinlen.",
+          "anlatim": "Açık çağrıyı çal. Dört vuruş susarken nefes al ve sağ elinle kalağı hafifçe ört. Cevapta aynı kısa, kısa, uzun ritmini çal. Kornoyu indirip dinlen. İki uzun sesi karşılaştır. Örtülü cevap biraz pesleşebilir.",
           "bak": "Cevabın ritmi aynı kalırken tınısı değişti mi?",
           "kontrol": "Sessizliğin iki yanında aynı ritim iki farklı tınıyla duyuluyor.",
           "kurtarma": "Cevapta ritim değişirse önce iki bölümü de açık çal. Dinlenip yalnız cevaba el hareketini ekle.",
           "ipucu": "Ritim aynı, cevap daha örtülü.",
           "en": {
             "baslik": "Answer the call",
-            "anlatim": "Play the open call. During four beats of rest, breathe and cover the bell slightly with your right hand. Answer with the same short, short, long rhythm. Lower the horn and rest.",
+            "anlatim": "Play the open call. During four beats of rest, breathe and cover the bell slightly with your right hand. Answer with the same short, short, long rhythm. Lower the horn and rest. Compare the two long tones. The covered answer may sound a little lower.",
             "bak": "Did the colour change while the rhythm stayed the same?",
             "kurtarma": "If the answer changes rhythm, play both parts open first. Rest and add the hand movement only for the answer.",
             "ipucu": "Same rhythm, more covered answer."
-          }
+          },
+          "hedef": {}
+        },
+        {
+          "baslik": "Çağrıyı ilk perdeden tekrarla",
+          "anlatim": "Açık çağrıyı ve hafif örtülü cevabı aralarında dört vuruş susarak çal. Dört vuruş daha dinlenirken elini açıp ilk sesi içinden duy. İlk perdeden bir vuruş kısa, bir vuruş kısa, iki vuruş uzun çal. Kornoyu indirip dinlen.",
+          "bak": "Son çağrı ilk çağrıyla aynı perdeden mi başlıyor?",
+          "kurtarma": "Yorulursan ara ver. Sonra her bölümün yalnız ilk sesini çalarak karşılaştır.",
+          "ipucu": "Susarken açık sesi hatırla.",
+          "kontrol": "Örtülü cevaptan sonra ilk çağrının perdesi ve ritmi geri geliyor.",
+          "en": {
+            "baslik": "Return to the opening pitch",
+            "anlatim": "Play the open call and slightly covered answer with four beats of rest between them. Rest for four more beats, return your hand to the open position and recall the first tone. On the opening pitch, play two short tones of one beat each and a long tone of two beats. Lower the horn and rest.",
+            "bak": "Does the final call start on the same pitch as the first?",
+            "kurtarma": "If you feel tired, take a break. Then compare just the first tone of each part.",
+            "ipucu": "Recall the open tone during the rest."
+          },
+          "tur": "akort",
+          "hedef": {}
         }
       ]
     }

@@ -76,19 +76,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Ortadaki teli çal",
-          "anlatim": "Sağdaki sabit eşiğin (ryūkaku) yaklaşık 3 cm solunda, 7. tele sağ başparmak mızrabının sol kenarını üstten koy. Hafifçe aşağı ve kendinden uzağa doğru it. Mızrabı 6. tele dayayıp dur.",
+          "anlatim": "A - - - desenini çal. Birde 7. teli çal. Sağdaki sabit eşiğin yaklaşık 3 cm solunda sağ başparmak mızrabının sol kenarını tele üstten koy. A işaretinde teli hafifçe aşağı ve kendinden uzağa it, 6. telde dur. Her - işaretinde bir vuruş bekle. İki, üç, dört diye sayarken sesi dinle.",
           "bak": "Başparmağın yukarı sıçrıyor mu?",
           "kurtarma": "İki tel duyuyorsan daha yavaş it ve komşu tele değer değmez dur.",
           "ipucu": "7 çınlasın, 6 dayanak olsun.",
           "kontrol": "Tek ses çınlıyor, mızrap 6. telde duruyor.",
           "en": {
             "baslik": "Play the middle string",
-            "anlatim": "About 3 cm to the left of the fixed right-hand bridge (ryūkaku), set the left edge of your right thumb pick on string 7 from above. Push gently down and away from you. Let the pick come to rest against string 6.",
+            "anlatim": "Play the pattern A - - -. Play string 7 on one. About 3 cm to the left of the fixed right-hand bridge, place the left edge of your right thumb pick on the string from above. On A, push gently down and away from you and stop on string 6. Wait one beat for each - sign. Listen as you count two, three, four.",
             "bak": "Does your thumb bounce up?",
             "kurtarma": "If you hear two strings, push more slowly and stop as soon as you touch the next string.",
             "ipucu": "Let 7 ring and rest on 6."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         }
       ]
@@ -100,8 +105,8 @@
       "sira": 2,
       "baslik": "Aynı sesi yeniden çal",
       "en": "Repeat the same sound",
-      "alt": "Başparmağı durdur ve çınlamayı dinle",
-      "alt_en": "Stop the thumb and listen to the sound fade",
+      "alt": "7. telde çınlamayı dinle ve iki vuruşun gürlüğünü eşleştir",
+      "alt_en": "Listen to string 7 ring and match the volume of two strokes",
       "dk": 4,
       "adimlar": [
         {
@@ -121,35 +126,45 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Sesin sonunu dinle",
-          "anlatim": "7. teli bir kez çal. Başparmağın 6. tele dayansın. Ses duyulmaz olana kadar dinle.",
+          "tur": "ritim",
+          "baslik": "Çınlamayı dinle",
+          "anlatim": "A - - - desenini çal. Birde sağ başparmağınla 7. teli hafifçe aşağı ve kendinden uzağa it. Mızrap 6. telde kalsın. İki, üç ve dörtte yeniden çalmadan sesin nasıl azaldığını dinle.",
           "bak": "Mızrap çalan tele geri değiyor mu?",
           "kurtarma": "Ses kesiliyorsa mızrabı hemen 7. tele geri koyma.",
           "ipucu": "Bırak ses kendi kendine sönsün.",
           "kontrol": "Ses birden kesilmeden yavaşça azalıyor.",
           "en": {
-            "baslik": "Listen to the decay",
-            "anlatim": "Play string 7 once. Rest your thumb against string 6. Listen until the sound fades away.",
+            "baslik": "Listen to the string ring",
+            "anlatim": "Play the pattern A - - -. On one, push string 7 gently down and away from you with your right thumb. Keep the pick resting on 6. Listen to the sound fade through two, three and four without playing again.",
             "bak": "Does the pick touch the ringing string again?",
             "kurtarma": "If the sound cuts off, wait before putting the pick back on 7.",
             "ipucu": "Let the sound fade on its own."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki sesi eşleştir",
-          "anlatim": "7. teli çal, ses sönünce aynı yerden yeniden çal. İki sesin başlangıcını karşılaştır.",
+          "anlatim": "A - A - desenini çal. Birde ve üçte 7. teli aynı noktadan çal. İki ve dörtte bekle. İki sesin başlangıcını karşılaştır.",
           "bak": "İkinci çalışta mızrap aynı noktaya mı geliyor?",
           "kurtarma": "İkinci ses sertse mızrabı önce tele koy, sonra hafifçe it.",
           "ipucu": "Aynı yer, aynı hafif dokunuş.",
           "kontrol": "İki ses de benzer gürlükte başlıyor.",
           "en": {
             "baslik": "Match two sounds",
-            "anlatim": "Play string 7. When it fades, play it again at the same spot. Compare how the two sounds begin.",
+            "anlatim": "Play the pattern A - A -. Play string 7 at the same spot on one and three. Wait on two and four. Compare how the two sounds begin.",
             "bak": "Does the pick return to the same spot for the second stroke?",
             "kurtarma": "If the second sound is harsh, place the pick on the string first, then push gently.",
             "ipucu": "Same spot, same light touch."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 48
           }
         }
       ]
@@ -166,51 +181,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yakındaki komşuyu bul",
-          "anlatim": "7. telden kendine doğru bir tel gel. Bu 8. tel. Sağ başparmağınla 8. teli kendinden uzağa doğru çal ve 7. telde dur.",
+          "anlatim": "A - - - desenini çal. 7. telden kendine doğru bir tel gel. Birde sağ başparmağınla 8. teli aşağı ve kendinden uzağa it. Mızrabı 7. tele daya. İki, üç ve dörtte bekle.",
           "bak": "Çalmadan önce kendine doğru yalnız bir tel geldin mi?",
           "kurtarma": "6. tele geldiysen ortaya dön ve bu kez kendine yaklaş.",
           "ipucu": "8 sana 7’den daha yakın.",
           "kontrol": "Mızrap ortadaki tele dayanıyor.",
           "en": {
             "baslik": "Find the nearer neighbor",
-            "anlatim": "Move one string toward yourself from 7. This is string 8. Play 8 away from you with your right thumb and stop on 7.",
+            "anlatim": "Play the pattern A - - -. Move one string toward you from string 7. On one, push string 8 down and away from you with your right thumb. Rest the pick on 7. Wait on two, three and four.",
             "bak": "Did you move just one string toward yourself before playing?",
             "kurtarma": "If you reached 6, return to the middle and move toward yourself this time.",
             "ipucu": "8 is closer to you than 7."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yükselişi duy",
-          "anlatim": "Önce 7. teli çal. Ses sönünce 8. teli çal. Hangisi daha ince geliyor?",
+          "anlatim": "A - A - desenini çal. Birde 7. teli, üçte 8. teli çal. İki ve dörtte bekle. Hangi ses daha ince?",
           "bak": "İki vuruş da senden uzağa mı gidiyor?",
           "kurtarma": "Ses kalınlaşıyorsa 7’den sonra 6’ya geçmiş olabilirsin. Telleri yeniden say.",
           "ipucu": "El sana yaklaşır, ses incelir.",
           "kontrol": "8. telin sesi 7. telinkinden daha ince.",
           "en": {
             "baslik": "Hear the rise",
-            "anlatim": "Play 7 first. Once it fades, play 8. Which sounds higher?",
+            "anlatim": "Play the pattern A - A -. Play string 7 on one and string 8 on three. Wait on two and four. Which sound is higher?",
             "bak": "Do both strokes travel away from you?",
             "kurtarma": "If the sound drops, you may have moved from 7 to 6. Count again.",
             "ipucu": "Your hand moves closer and the pitch rises."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Ortaya dön",
-          "anlatim": "Sırayla 7, 8, 7 çal. 8’i çalınca mızrabın zaten 7’ye dayanır. Oradan devam et.",
+          "anlatim": "A A A - desenini çal. İlk üç vuruşta sırayla 7, 8, 7 çal. 8’i çalınca mızrabın 7’ye dayanır. Oradan devam et. Dörtte bekle.",
           "bak": "8’den sonra elin fazladan bir tel geçiyor mu?",
           "kurtarma": "Dönüş karışırsa yalnız 8 ve 7’yi art arda çal.",
           "ipucu": "8’den sonra dayandığın teli çal.",
           "kontrol": "Ses yükselip başladığı sese dönüyor.",
           "en": {
             "baslik": "Return to the middle",
-            "anlatim": "Play 7, 8, 7 in order. After you play 8, your pick is already resting on 7. Continue from there.",
+            "anlatim": "Play the pattern A A A -. Play strings 7, 8, 7 in order on the first three beats. After you play 8, the pick rests on 7. Continue from there. Wait on four.",
             "bak": "Does your hand skip an extra string after 8?",
             "kurtarma": "If the return is tricky, just play 8 followed by 7.",
             "ipucu": "After 8, play the string you land on."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -227,51 +257,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Dörde say",
-          "anlatim": "Telleri çalmadan yavaşça bir, iki, üç, dört de. Aynı hızda bir kez daha say.",
+          "tur": "ritim",
+          "baslik": "Dörde sayarak çal",
+          "anlatim": "A A A A desenini çal. Bir, iki, üç, dört diye eşit aralıklarla say. Her sayıda 7. teli bir kez çal. Dörtten sonra aynı hızla bire dön.",
           "bak": "Dörtten sonra hızlanıyor musun?",
           "kurtarma": "Dörtten sonra duruyorsan yavaşla ve dördü söylerken yeniden bire dönmeye hazırlan.",
           "ipucu": "Dörtten sonra yine bir.",
-          "kontrol": "Sayılar eşit aralıklarla duyuluyor.",
+          "kontrol": "7. tel eşit aralıklarla duyuluyor.",
           "en": {
-            "baslik": "Count to four",
-            "anlatim": "Without playing, slowly say one, two, three, four. Count again at the same speed.",
+            "baslik": "Play as you count to four",
+            "anlatim": "Play the pattern A A A A. Count one, two, three, four evenly. Play string 7 once on each count. Go back to one at the same speed after four.",
             "bak": "Do you speed up after four?",
             "kurtarma": "If you pause after four, slow down and anticipate the next one.",
             "ipucu": "After four comes one again."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üçte bekle",
-          "anlatim": "Yine dörde say. Bir, iki ve dört derken 7. teli çal. Üçte yeni bir ses başlatma, çınlamayı dinle.",
+          "anlatim": "A A - A desenini çal. Bir, iki ve dört derken 7. teli çal. Üçte yeni bir ses başlatma, çınlamayı dinle.",
           "bak": "Üç derken başparmağın bekliyor mu?",
           "kurtarma": "Üçte de çalıyorsan önce sesli söyle. Çal, çal, bekle, çal.",
           "ipucu": "Üçü say, teli çalma.",
           "kontrol": "İki ile dört arasında daha uzun bir ara duyuluyor.",
           "en": {
             "baslik": "Wait on three",
-            "anlatim": "Count to four again. Play string 7 on one, two and four. On three, let the sound ring without starting a new note.",
+            "anlatim": "Play the pattern A A - A. Play string 7 on one, two and four. On three, listen to the string ring without striking it again.",
             "bak": "Does your thumb wait on three?",
             "kurtarma": "If you play on three as well, say it aloud first. Play, play, wait, play.",
             "ipucu": "Count three without playing."
+          },
+          "hedef": {
+            "vurus": "A A - A",
+            "olcu": 4,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dörtte tel değiştir",
-          "anlatim": "Bir ve ikide 7. teli çal. Üçte elini 8. telin üzerine getir. Dörtte 8. teli çal.",
+          "anlatim": "A A - A desenini çal. Bir ve ikide 7. teli çal. Üçte çalmadan elini 8. telin üzerine getir. Dörtte 8. teli çal.",
           "bak": "Elin üçte yeni tele hazır mı?",
           "kurtarma": "8. tel erken duyuluyorsa üçte mızrabı telin üstünde beklet.",
           "ipucu": "Üçte hazırlan, dörtte çal.",
           "kontrol": "Aynı ses iki kez geliyor, aradan sonra daha ince bir ses duyuluyor.",
           "en": {
             "baslik": "Change strings on four",
-            "anlatim": "Play 7 on one and two. Move your hand over 8 on three. Play 8 on four.",
+            "anlatim": "Play the pattern A A - A. Play string 7 on one and two. On three, move your hand over string 8 without playing. Play string 8 on four.",
             "bak": "Is your hand ready over the new string on three?",
             "kurtarma": "If 8 sounds early, hold the pick above the string on three.",
             "ipucu": "Get ready on three and play on four."
+          },
+          "hedef": {
+            "vurus": "A A - A",
+            "olcu": 4,
+            "tempo": 56
           }
         }
       ]
@@ -288,51 +333,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "9. teli bul",
-          "anlatim": "Ortadaki 7. telden kendine doğru iki tel say. 9. teli sağ başparmağınla çal ve 8. telde dur.",
+          "anlatim": "A - - - desenini çal. 7. telden kendine doğru iki tel say. Birde sağ başparmağınla 9. teli aşağı ve kendinden uzağa it. Mızrabı 8. tele daya. İki, üç ve dörtte bekle.",
           "bak": "7 ile 9 arasında yalnız 8 mi var?",
           "kurtarma": "Emin değilsen en yakın telden geriye doğru 13, 12, 11, 10, 9 diye say.",
           "ipucu": "9 sana 8’den daha yakın.",
           "kontrol": "Mızrap 8. telde duruyor, tek ses duyuluyor.",
           "en": {
             "baslik": "Find string 9",
-            "anlatim": "Count two strings toward yourself from 7 in the middle. Play 9 with your right thumb and stop on 8.",
+            "anlatim": "Play the pattern A - - -. Count two strings toward you from string 7. On one, push string 9 down and away from you with your right thumb. Rest the pick on 8. Wait on two, three and four.",
             "bak": "Is 8 the only string between 7 and 9?",
             "kurtarma": "If unsure, count back from the nearest string, 13, 12, 11, 10, 9.",
             "ipucu": "9 is closer to you than 8."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki aralığı karşılaştır",
-          "anlatim": "7 ve 8’i çal. Biraz bekle. Şimdi 8 ve 9’u çal. Hangi çiftte sesler birbirine daha yakın?",
+          "anlatim": "A A - - A A - - desenini çal. İki kez dörde say. İlk turda 7, 8, bekle, bekle. İkinci turda 8, 9, bekle, bekle. Hangi çiftte sesler birbirine daha yakın?",
           "bak": "İkinci çift 8. telden mi başlıyor?",
           "kurtarma": "Sesler karışıyorsa her telin sesi sönünce ötekini çal.",
           "ipucu": "7 ile 8 bir tam ses, 8 ile 9 yarım ses.",
           "kontrol": "8’den 9’a çıkarken daha küçük bir yükseliş duyuyorsun.",
           "en": {
             "baslik": "Compare the two intervals",
-            "anlatim": "Play 7 and 8. Pause briefly. Now play 8 and 9. Which pair sounds closer in pitch?",
+            "anlatim": "Play the pattern A A - - A A - -. Count to four twice. First time, play 7, 8, wait, wait. Second time, play 8, 9, wait, wait. Which pair sounds closer in pitch?",
             "bak": "Does the second pair start on 8?",
             "kurtarma": "If the sounds blend together, let each one fade before playing the next.",
             "ipucu": "7 to 8 is a whole step, 8 to 9 a half step."
+          },
+          "hedef": {
+            "vurus": "A A - - A A - -",
+            "olcu": 8,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Basamak basamak in",
-          "anlatim": "9, 8, 7 çal. Her vuruştan sonra başparmağının dayandığı telden devam et. 7’yi çalınca dur.",
+          "anlatim": "A A A - desenini çal. İlk üç vuruşta 9, 8, 7 çal. Her seferinde başparmağının dayandığı telden devam et. Dörtte bekle.",
           "bak": "Başparmak her seferinde bir tel mi ilerliyor?",
           "kurtarma": "Teller tek harekette çınlıyorsa her telde durup bir sayı söyle.",
           "ipucu": "9, 8, 7. Her tele ayrı vuruş.",
           "kontrol": "Üç ayrı ses giderek kalınlaşıyor.",
           "en": {
             "baslik": "Step down",
-            "anlatim": "Play 9, 8, 7. After each stroke, continue on the string your thumb rests against. Stop after playing 7.",
+            "anlatim": "Play the pattern A A A -. Play 9, 8, 7 on the first three beats. Each time, continue from the string your thumb lands on. Wait on four.",
             "bak": "Does your thumb advance one string at a time?",
             "kurtarma": "If the strings sound in one sweep, stop on each string and say a count.",
             "ipucu": "9, 8, 7. One stroke per string."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -349,51 +409,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soru cümlesi",
-          "anlatim": "Yavaşça dörde say. Birde 7, ikide 8 çal. Üçte bekle, dörtte 9 çal.",
+          "anlatim": "A A - A desenini çal. Yavaşça dörde say. Birde 7, ikide 8 çal. Üçte bekle, dörtte 9 çal.",
           "bak": "9. teli çalmadan önce üçü sayıyor musun?",
           "kurtarma": "Acele ediyorsan çalmadan önce tel sırasını ritimle söyle. Yedi, sekiz, bekle, dokuz.",
           "ipucu": "7, 8, bekle, 9.",
           "kontrol": "Sesler yükseliyor ve en ince sesten önce bir boşluk var.",
           "en": {
             "baslik": "The question",
-            "anlatim": "Count slowly to four. Play 7 on one and 8 on two. Wait on three and play 9 on four.",
+            "anlatim": "Play the pattern A A - A. Count slowly to four. Play 7 on one and 8 on two. Wait on three and play 9 on four.",
             "bak": "Do you count three before playing 9?",
             "kurtarma": "If you rush, speak the pattern in rhythm before playing. Seven, eight, wait, nine.",
             "ipucu": "7, 8, wait, 9."
+          },
+          "hedef": {
+            "vurus": "A A - A",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevap cümlesi",
-          "anlatim": "Bu kez birde 9, ikide 8, üçte 7 çal. Dörtte 7. tel çınlamaya devam etsin.",
+          "anlatim": "A A A - desenini çal. Bu kez birde 9, ikide 8, üçte 7 çal. Dörtte 7. tel çınlamaya devam etsin.",
           "bak": "Dörtte mızrap 7. telden uzak mı?",
           "kurtarma": "Son ses kesiliyorsa başparmağını 6. telde bırak.",
           "ipucu": "9, 8, 7, bekle.",
           "kontrol": "İniş ortadaki telde bitiyor ve ses uzuyor.",
           "en": {
             "baslik": "The answer",
-            "anlatim": "This time play 9 on one, 8 on two and 7 on three. Let 7 ring through four.",
+            "anlatim": "Play the pattern A A A -. This time play 9 on one, 8 on two and 7 on three. Let 7 ring through four.",
             "bak": "Is the pick clear of 7 on four?",
             "kurtarma": "If the last sound cuts off, leave your thumb resting on 6.",
             "ipucu": "9, 8, 7, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Kıyıda’yı baştan sona çal",
-          "anlatim": "Aynı hızda iki kez dörde say. İlk dört vuruşta 7, 8, bekle, 9. Sonraki dörtte 9, 8, 7, bekle. İki cümlenin birleştiği yerde 9. teli yeniden çal.",
+          "anlatim": "A A - A A A A - desenini çal. Aynı hızda iki kez dörde say. İlk dört vuruşta 7, 8, bekle, 9. Sonraki dörtte 9, 8, 7, bekle. İki cümlenin birleştiği yerde 9. teli yeniden çal.",
           "bak": "Dörtten bire geçerken 9. teli yeniden çalıyor musun?",
           "kurtarma": "Birleşme zor gelirse yalnızca dört, bir, iki diye sayarak 9, 9, 8 çal. Sonra başa dön.",
           "ipucu": "Dörtte 9, birde yine 9.",
           "kontrol": "En ince ses art arda iki kez duyuluyor. Ezgi başladığı seste bitiyor.",
           "en": {
             "baslik": "Play By the Shore all the way through",
-            "anlatim": "Count to four twice at the same speed. First four beats: 7, 8, wait, 9. Next four: 9, 8, 7, wait. Play 9 again where the phrases meet.",
+            "anlatim": "Play the pattern A A - A A A A -. Count to four twice at the same speed. First four beats: 7, 8, wait, 9. Next four: 9, 8, 7, wait. Play 9 again where the phrases meet.",
             "bak": "Do you play 9 again as four turns into one?",
             "kurtarma": "If the join is tricky, count just four, one, two and play 9, 9, 8. Then start again.",
             "ipucu": "9 on four, 9 again on one."
+          },
+          "hedef": {
+            "vurus": "A A - A A A A -",
+            "olcu": 8,
+            "tempo": 52
           }
         }
       ]

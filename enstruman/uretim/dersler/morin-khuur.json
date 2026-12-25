@@ -84,8 +84,8 @@
       "sira": 2,
       "baslik": "Kalın telde ilk ses",
       "en": "First sound on the thick string",
-      "alt": "Yayı alttan tut ve ortasından başla",
-      "alt_en": "Hold the bow from below and start at the middle",
+      "alt": "Yayı alttan tut, Fa çal ve sessiz vuruşları say",
+      "alt_en": "Hold the bow from below, play F and count the rests",
       "dk": 4,
       "adimlar": [
         {
@@ -123,17 +123,39 @@
         {
           "tur": "serbest",
           "baslik": "Kısa bir Fa çek",
-          "anlatim": "Yayın ortasından başla. Sağ elini sağına doğru götürerek boş Fa telinde kısa bir yay çek ve dur. Sesi dinle.",
+          "anlatim": "Yayın ortasından başla. Sağ elini sağına doğru götürerek boş Fa telinde kısa bir yay çek ve dur. Sesi dinle ve aynı çalışmayı kısa aralarla tekrarla.",
           "bak": "Yay düz bir çizgide mi gidiyor?",
           "kontrol": "Tek bir pes ses duyuyorsun.",
           "kurtarma": "Ses kazınıyorsa baskıyı biraz azaltıp ortadan tekrar çek.",
           "ipucu": "Sağa çek ve dur.",
           "en": {
             "baslik": "Draw a short F",
-            "anlatim": "Start at the middle of the bow. Move your right hand to your right for a short stroke on the open F string and stop. Listen.",
+            "anlatim": "Start at the middle of the bow. Move your right hand to your right for a short stroke on the open F string and stop. Listen and repeat the exercise with short breaks.",
             "bak": "Does the bow travel in a straight line?",
             "kurtarma": "If it scratches, ease the pressure slightly and draw again from the middle.",
             "ipucu": "Pull right and stop."
+          },
+          "hedef": {
+            "sure_sn": 20
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Fa ve sessizlik",
+          "anlatim": "Dört eşit vuruş say. Birde boş Fa telini sağa çek, ikide yayı durdur. Üçte aynı telde sola it, dörtte dur. Sessiz vuruşları da sayarak tekrarla.",
+          "bak": "İkide ve dörtte yay duruyor mu?",
+          "kontrol": "İki kısa Fa arasında bir vuruşluk boşluk var.",
+          "kurtarma": "Aralar kısalıyorsa önce “Fa, sus, Fa, sus” diye say.",
+          "ipucu": "Çek, dur, it, dur.",
+          "en": {
+            "baslik": "F and silence",
+            "anlatim": "Count four steady beats. Pull right on open F on one and stop the bow on two. Push left on the same string on three and stop on four. Repeat, counting the silent beats too.",
+            "bak": "Is the bow still on two and four?",
+            "kurtarma": "If the gaps shrink, say “F, rest, F, rest” first.",
+            "ipucu": "Pull, stop, push, stop."
+          },
+          "hedef": {
+            "sure_sn": 40
           }
         }
       ]
@@ -145,40 +167,46 @@
       "sira": 3,
       "baslik": "Fa sesini sürdür",
       "en": "Sustain the F",
-      "alt": "Aynı telde çekiş ve dönüş",
-      "alt_en": "Pull and return on one string",
+      "alt": "Fa telinde durarak ve durmadan yön değiştir",
+      "alt_en": "Reverse the bow on F with and without a rest",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "İkiye kadar say",
-          "anlatim": "Yayın ortasını boş Fa teline koy. Bir, iki diye eşit sayarken tek harekette sağa çek. İki vuruş bitince dur.",
+          "anlatim": "Yayın ortasını boş Fa teline koy. Bir, iki diye eşit sayarken tek harekette sağa çek. İki vuruş bitince dur. Dinle ve aynı çalışmayı kısa aralarla tekrarla.",
           "bak": "Yayın hızı değişiyor mu?",
           "kontrol": "Fa iki vuruş boyunca kesilmeden sürüyor.",
           "kurtarma": "Yay erken biterse daha yavaş çek.",
           "ipucu": "İki vuruşa tek yay.",
           "en": {
             "baslik": "Count to two",
-            "anlatim": "Place the middle of the bow on open F. Pull right in one motion as you count one, two evenly. Stop after both beats.",
+            "anlatim": "Place the middle of the bow on open F. Pull right in one motion as you count one, two evenly. Stop after both beats. Listen and repeat the exercise with short breaks.",
             "bak": "Does the bow speed change?",
             "kurtarma": "If you run out of bow, pull more slowly.",
             "ipucu": "One stroke for two beats."
+          },
+          "hedef": {
+            "sure_sn": 20
           }
         },
         {
           "tur": "serbest",
           "baslik": "Aynı yoldan geri dön",
-          "anlatim": "Çekişin bittiği yerden yayı sola it. Yine iki vuruş say. Yayın ortasına geldiğinde dur.",
+          "anlatim": "Boş Fa telinde iki vuruş sağa çek. Çekişin bittiği yerden yayı sola it. Yine iki vuruş say. Yayın ortasına geldiğinde dur.",
           "bak": "Dönüşte yay tele dik mi?",
           "kontrol": "Dönüşte de yalnız Fa duyuluyor.",
           "kurtarma": "İnce tel karışırsa dur. Yalnız kalın tele temas et ve daha kısa bir gidiş dönüş dene.",
           "ipucu": "Sola it, ortaya dön.",
           "en": {
             "baslik": "Retrace the stroke",
-            "anlatim": "From the end of your pull, push left for two beats. Stop when the middle of the bow reaches the string again.",
+            "anlatim": "Pull right on open F for two beats. From the end of your pull, push left for two beats. Stop when the middle of the bow reaches the string again.",
             "bak": "Is the bow perpendicular to the string on the way back?",
             "kurtarma": "If the thin string sounds too, stop. Touch only the thick string and try a shorter round trip.",
             "ipucu": "Push left, back to the middle."
+          },
+          "hedef": {
+            "sure_sn": 25
           }
         },
         {
@@ -195,6 +223,28 @@
             "bak": "Does the bow stay on the string as it reverses?",
             "kurtarma": "If you hear a bump, change direction without pressing into the string.",
             "ipucu": "Two beats out, two back."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşte bir vuruş bekle",
+          "anlatim": "Boş Fa telinde bir ve ikide sağa çek. Üçte yayı durdur. Dört ve beşte sola it, altıda dur. Yeniden başlarken aynı hızda say.",
+          "bak": "İki Fa da aynı uzunlukta mı?",
+          "kontrol": "İki vuruşluk her Fa’dan sonra bir vuruş sessizlik duyuluyor.",
+          "kurtarma": "Erken dönüyorsan üçte yüksek sesle “sus” de.",
+          "ipucu": "İki vuruş çal, bir vuruş sus.",
+          "en": {
+            "baslik": "Wait a beat before returning",
+            "anlatim": "Pull right on open F on one and two. Stop on three. Push left on four and five, then stop on six. Keep the same pulse as you start again.",
+            "bak": "Are both Fs the same length?",
+            "kurtarma": "If you return early, say “rest” aloud on three.",
+            "ipucu": "Play for two, rest for one."
+          },
+          "hedef": {
+            "sure_sn": 40
           }
         }
       ]
@@ -206,8 +256,8 @@
       "sira": 4,
       "baslik": "İnce tele geç",
       "en": "Move to the thin string",
-      "alt": "Fa ile Si bemolü sırayla duy",
-      "alt_en": "Hear F and B flat in turn",
+      "alt": "Fa telindeki ritmi Si bemol telinde tekrarla",
+      "alt_en": "Echo the rhythm of the F string on the B flat string",
       "dk": 4,
       "adimlar": [
         {
@@ -229,17 +279,20 @@
         {
           "tur": "serbest",
           "baslik": "Si bemolü dinle",
-          "anlatim": "İnce tel boş kalsın. Yayın ortasından bir vuruş sağa çek, bir vuruş sola it. Fa sesini hatırla.",
+          "anlatim": "İnce Si bemol teli boş kalsın. Yayın ortasından bir vuruş sağa çek, bir vuruş sola it. Fa sesini hatırla. Dinle ve aynı çalışmayı kısa aralarla tekrarla.",
           "bak": "İki yönde de ince tel tek başına mı çalıyor?",
           "kontrol": "Fa sesinden daha tiz bir ses duyuyorsun.",
           "kurtarma": "Alttan Fa duyarsan dur ve yayı kalın telden biraz uzaklaştır.",
           "ipucu": "Si bemol daha tiz.",
           "en": {
             "baslik": "Listen to B flat",
-            "anlatim": "Leave the thin string open. From the middle of the bow, pull right for one beat and push left for one. Recall the sound of F.",
+            "anlatim": "Leave the thin B flat string open. From the middle of the bow, pull right for one beat and push left for one. Recall the sound of F. Listen and repeat the exercise with short breaks.",
             "bak": "Does the thin string sound alone in both directions?",
             "kurtarma": "If you hear F underneath, stop and tilt slightly away from the thick string.",
             "ipucu": "B flat is higher."
+          },
+          "hedef": {
+            "sure_sn": 25
           }
         },
         {
@@ -256,6 +309,28 @@
             "bak": "Does the string change happen while the bow is still?",
             "kurtarma": "If the sounds overlap, wait a beat at the switch and check which string you touch.",
             "ipucu": "F, F. B flat, B flat."
+          },
+          "hedef": {
+            "sure_sn": 35
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İnce telde yankı",
+          "anlatim": "Boş Fa telinde bir vuruş çek, bir vuruş it. İki sesin süresini dinle. Üçüncü vuruşta sessizce ince tele geç. Boş Si bemol telinde aynı ritmi çal. Altıncı vuruşta sessizce Fa teline dön ve tekrarla.",
+          "bak": "Tel değişirken yay duruyor mu?",
+          "kontrol": "İki pes sesi bir vuruşluk aradan sonra aynı ritimde iki tiz ses izliyor.",
+          "kurtarma": "İki tel birlikte duyulursa geçişte yayı durdurup yalnız yeni tele değdiğini kontrol et.",
+          "ipucu": "Fa, Fa, sus. Si bemol, Si bemol, sus.",
+          "en": {
+            "baslik": "Echo on the thin string",
+            "anlatim": "Pull for one beat and push for one on open F. Listen to the length of each sound. Switch silently to the thin string on beat three. Echo the rhythm on open B flat. Return silently to F on beat six and repeat.",
+            "bak": "Is the bow still as you switch strings?",
+            "kurtarma": "If both strings sound, stop the bow as you switch and check that it touches only the new string.",
+            "ipucu": "F, F, rest. B flat, B flat, rest."
+          },
+          "hedef": {
+            "sure_sn": 45
           }
         }
       ]
@@ -267,40 +342,46 @@
       "sira": 5,
       "baslik": "Kısa ve uzun sesler",
       "en": "Short and long sounds",
-      "alt": "Aynı tempoda iki farklı süre",
-      "alt_en": "Two durations at one steady pulse",
+      "alt": "İki boş telde kısa ve uzun sesleri birleştir",
+      "alt_en": "Combine short and long sounds on both open strings",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Dört kısa Fa",
-          "anlatim": "Boş Fa telinde yayın ortasından başla. Birde sağa çek, ikide sola it. Üçte sağa çek, dörtte sola it. Eşit say.",
+          "anlatim": "Boş Fa telinde yayın ortasından başla. Birde sağa çek, ikide sola it. Üçte sağa çek, dörtte sola it. Eşit say. Dinle ve aynı çalışmayı kısa aralarla tekrarla.",
           "bak": "Her sayıda yön değişiyor mu?",
           "kontrol": "Dört kısa Fa eşit aralıklarla duyuluyor.",
           "kurtarma": "Hızlanıyorsan önce yayı durdurup dört sayıyı sesli söyle.",
           "ipucu": "Çek, it, çek, it.",
           "en": {
             "baslik": "Four short Fs",
-            "anlatim": "Start at the middle of the bow on open F. Pull right on one, push left on two, pull right on three and push left on four. Count evenly.",
+            "anlatim": "Start at the middle of the bow on open F. Pull right on one, push left on two, pull right on three and push left on four. Count evenly. Listen and repeat the exercise with short breaks.",
             "bak": "Does the bow reverse on each count?",
             "kurtarma": "If you speed up, stop the bow and count to four aloud first.",
             "ipucu": "Pull, push, pull, push."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
           "tur": "serbest",
           "baslik": "İki uzun Si bemol",
-          "anlatim": "Aynı hızda say. İnce telde yayın ortasından başla. Bir ve ikide sağa çek, üç ve dörtte sola it.",
+          "anlatim": "Aynı hızda say. Boş Si bemol telinde yayın ortasından başla. Bir ve ikide sağa çek, üç ve dörtte sola it.",
           "bak": "Yay yalnız üçüncü vuruşta mı yön değiştiriyor?",
           "kontrol": "Her Si bemol iki vuruş sürüyor.",
           "kurtarma": "İkide yön değiştiriyorsan bir ve ikiyi tek nefeste say.",
           "ipucu": "Bir, iki çek. Üç, dört it.",
           "en": {
             "baslik": "Two long B flats",
-            "anlatim": "Keep counting at the same speed. Start at the middle on the thin string. Pull right on one and two, push left on three and four.",
+            "anlatim": "Keep counting at the same speed. Start at the middle on open B flat. Pull right on one and two, push left on three and four.",
             "bak": "Does the bow reverse only on beat three?",
             "kurtarma": "If you reverse on two, say one and two in one breath.",
             "ipucu": "Pull for one, two. Push for three, four."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
@@ -317,6 +398,28 @@
             "bak": "Is the bow still moving right on four?",
             "kurtarma": "If the long sound ends early, slow the pull starting on three.",
             "ipucu": "Short, short, long."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı ritmi iki telde çal",
+          "anlatim": "Boş Fa telinde bir vuruş çek, bir vuruş it, iki vuruş çek. Ritmi dinle. İnce tele geçip boş Si bemol telinde bir vuruş it, bir vuruş çek, iki vuruş it. Ardından Fa telinden yeniden başla.",
+          "bak": "İnce telde de uzun ses iki vuruş sürüyor mu?",
+          "kontrol": "İki telde de iki kısa sesi bir uzun ses izliyor.",
+          "kurtarma": "Geçişte hızlanırsan iki grubu ayrı çal ve her grupta dörde kadar say.",
+          "ipucu": "Fa ile çekerek, Si bemol ile iterek başla.",
+          "en": {
+            "baslik": "Play the same rhythm on both strings",
+            "anlatim": "On open F, pull for one beat, push for one and pull for two. Listen to the rhythm. Switch to open B flat and push for one beat, pull for one and push for two. Start again on F.",
+            "bak": "Does the long sound last two beats on the thin string too?",
+            "kurtarma": "If you rush the switch, play each group separately and count to four for each.",
+            "ipucu": "Start F with a pull and B flat with a push."
+          },
+          "hedef": {
+            "sure_sn": 45
           }
         }
       ]
@@ -328,40 +431,46 @@
       "sira": 6,
       "baslik": "Bozkırda yankı",
       "en": "Echo on the steppe",
-      "alt": "İki boş telle sekiz vuruşluk özgün ezgi",
-      "alt_en": "An original eight-beat tune on two open strings",
+      "alt": "Sekiz vuruşluk özgün ezgiyi çal ve kulaktan tekrarla",
+      "alt_en": "Play an original eight-beat tune and repeat it by ear",
       "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Çağrıyı çal",
-          "anlatim": "Yayın ortasından kalın telde başla. Birde Fa çek, ikide Fa it. İnce tele geç. Üç ve dört boyunca Si bemolü sağa çek.",
+          "anlatim": "Yayın ortasından kalın telde başla. Birde Fa çek, ikide Fa it. İnce tele geç. Üç ve dört boyunca Si bemolü sağa çek. Dinle ve aynı çalışmayı kısa aralarla tekrarla.",
           "bak": "İkinci Fa bitince ince tele geçiyor musun?",
           "kontrol": "İki kısa pes sesi uzun bir tiz ses izliyor.",
           "kurtarma": "Geçiş zor gelirse ikinci Fa sonunda dur, ince teli bul ve sonra çek.",
           "ipucu": "Fa, Fa, uzun Si bemol.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Start at the middle on the thick string. Pull on F on one and push on F on two. Switch to the thin string. Pull right on B flat through three and four.",
+            "anlatim": "Start at the middle on the thick string. Pull on F on one and push on F on two. Switch to the thin string. Pull right on B flat through three and four. Listen and repeat the exercise with short breaks.",
             "bak": "Do you move to the thin string after the second F?",
             "kurtarma": "If the switch is tricky, stop after the second F, find the thin string and then pull.",
             "ipucu": "F, F, long B flat."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
           "tur": "serbest",
           "baslik": "Yanıtı çal",
-          "anlatim": "Uzun Si bemolün bittiği yerde ince telde kal. Beşte Si bemolü sola it, altıda sağa çek. Kalın tele geç. Yedi ve sekizde Fa sesini sola iterek sürdür.",
+          "anlatim": "Önce çağrıyı çal. Uzun Si bemolün bittiği yerde ince telde kal. Beşte Si bemolü sola it, altıda sağa çek. Kalın tele geç. Yedi ve sekizde Fa sesini sola iterek sürdür.",
           "bak": "Yedide kalın tele döndün mü?",
           "kontrol": "İki kısa tiz sesten sonra pes Fa uzuyor.",
           "kurtarma": "Başlangıç yerini kaybedersen yayın ortasından uzun Si bemolü sağa çekip yanıtı oradan başlat.",
           "ipucu": "Si bemol, Si bemol, uzun Fa.",
           "en": {
             "baslik": "Play the reply",
-            "anlatim": "Stay on the thin string where the long B flat ended. Push left on B flat on five and pull right on six. Switch to the thick string. Sustain F by pushing left through seven and eight.",
+            "anlatim": "Play the call first. Stay on the thin string where the long B flat ended. Push left on B flat on five and pull right on six. Switch to the thick string. Sustain F by pushing left through seven and eight.",
             "bak": "Are you back on the thick string on seven?",
             "kurtarma": "If you lose your starting place, pull a long B flat to the right from the middle and begin the reply there.",
             "ipucu": "B flat, B flat, long F."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
@@ -378,6 +487,28 @@
             "bak": "Do you stay on the same string from beat four to beat five?",
             "kurtarma": "If you pause halfway, isolate the thin string pattern of a long pull, a short push and a short pull.",
             "ipucu": "Two short, one long. Return with the same rhythm."
+          },
+          "hedef": {
+            "sure_sn": 45
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ezgiye kulaktan karşılık ver",
+          "anlatim": "Bozkırda yankı’yı çal ve son Fa’yı dinle. Ardından ekrana bakmadan aynı ezgiyi tekrarla. Fa, Fa, uzun Si bemol, Si bemol, Si bemol, uzun Fa. Kısa sesler birer, uzun sesler ikişer vuruş sürsün.",
+          "bak": "Uzun Si bemolden sonra hangi telde kalıyorsun?",
+          "kontrol": "Yanıt ince telde başlıyor ve uzun Fa ile bitiyor.",
+          "kurtarma": "Yanıtı unutursan önce “Si bemol, Si bemol, uzun Fa” diye söyle, sonra çal.",
+          "ipucu": "Tize çık, aynı ritimle pese dön.",
+          "en": {
+            "baslik": "Echo the tune by ear",
+            "anlatim": "Play Echo on the Steppe and listen to the final F. Then play it again without looking at the screen. F, F, long B flat, B flat, B flat, long F. Give each short sound one beat and each long sound two.",
+            "bak": "Which string do you stay on after the long B flat?",
+            "kurtarma": "If you forget the reply, sing “B flat, B flat, long F” first, then play it.",
+            "ipucu": "Go up, then come down with the same rhythm."
+          },
+          "hedef": {
+            "sure_sn": 60
           }
         }
       ]

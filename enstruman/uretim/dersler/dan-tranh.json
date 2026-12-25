@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "İlk ses",
       "en": "Your first sound",
-      "alt": "Oturuş, sağ el ve akort kontrolü",
-      "alt_en": "Seating, right hand and tuning check",
+      "alt": "Oturuşunu ve akordu kontrol et, sekizinci telde ilk ritmini çal",
+      "alt_en": "Check your posture and tuning, then play your first rhythm on string eight",
       "dk": 6,
       "adimlar": [
         {
@@ -74,6 +74,22 @@
             "bak": "Did you pluck a neighboring string too?",
             "kurtarma": "If you catch two strings, make a smaller thumb movement."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk yankı",
+          "anlatim": "Dört eşit vuruş say. Sağ başparmağınla sekizinci teli birde çal, ikide dinle, üçte yeniden çal, dörtte dinle. Aynı ritmi bir kez daha çal.",
+          "bak": "İkinci ses hangi sayıda başladı?",
+          "kontrol": "Bir ve üçte aynı tel duyuluyor. İki ve dörtte tel çınlamaya devam ediyor.",
+          "kurtarma": "Erken girersen önce çalmadan “çal, dinle, çal, dinle” de.",
+          "ipucu": "Bir ve üçte çal.",
+          "en": {
+            "baslik": "First echo",
+            "anlatim": "Count four even beats. Pluck string eight with your right thumb on one, listen on two, pluck again on three and listen on four. Play the rhythm once more.",
+            "bak": "On which count did the second sound begin?",
+            "kurtarma": "If you come in early, say “play, listen, play, listen” before trying again.",
+            "ipucu": "Play on one and three."
+          }
         }
       ]
     },
@@ -84,8 +100,8 @@
       "sira": 2,
       "baslik": "Aynı telde iki parmak",
       "en": "Two fingers on one string",
-      "alt": "Başparmak ve işaret parmağını sırayla kullan",
-      "alt_en": "Alternate your thumb and index finger",
+      "alt": "Sekizinci telde parmak değiştir ve ritmi tekrarla",
+      "alt_en": "Switch fingers on string eight and repeat the rhythm",
       "dk": 4,
       "adimlar": [
         {
@@ -135,6 +151,22 @@
             "bak": "Does the gap grow when you switch fingers?",
             "kurtarma": "Play once with the thumb and once with the index first. Then repeat the pair."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı ritmi öteki parmakla çal",
+          "anlatim": "Sekizinci telde sağ başparmağınla çal, çal, bekle, çal. Her söze bir vuruş ayır. Ritmi dinle ve sağ işaret parmağınla tekrarla.",
+          "bak": "İki turda da boşluk aynı yerde mi?",
+          "kontrol": "İki parmak da üçüncü vuruşu boş bırakıyor.",
+          "kurtarma": "Parmak değiştirirken ritmi unutursan her turdan önce kalıbı sesli söyle.",
+          "ipucu": "Üçte bekle, dörtte çal.",
+          "en": {
+            "baslik": "Echo the rhythm with the other finger",
+            "anlatim": "On string eight, use your right thumb to play, play, wait, play. Give each word one beat. Listen to the rhythm and repeat it with your right index finger.",
+            "bak": "Is the gap in the same place both times?",
+            "kurtarma": "If you lose the rhythm when switching fingers, say the pattern aloud before each round.",
+            "ipucu": "Wait on three, play on four."
+          }
         }
       ]
     },
@@ -145,8 +177,8 @@
       "sira": 3,
       "baslik": "Komşu tele geçiş",
       "en": "Moving to a neighboring string",
-      "alt": "Sekizinci telden dokuzuncuya git ve geri dön",
-      "alt_en": "Go from string eight to nine and back",
+      "alt": "Sekizden dokuza geç, dokuzu tekrarla ve geri dön",
+      "alt_en": "Move from eight to nine, repeat nine and return",
       "dk": 4,
       "adimlar": [
         {
@@ -196,6 +228,22 @@
             "bak": "Did the opening pitch return?",
             "kurtarma": "If you skip a string on the way back, pause on nine. Locate eight by sight and play it."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşü geciktir",
+          "anlatim": "Sağ başparmağınla dört eşit vuruşta 8, 9, 9, 8 çal. Ortadaki iki sesi dinle. Sonra gözünü tel numaralarından ayırıp aynı cümleyi tekrarla.",
+          "bak": "Dokuzuncu tel kaç kez duyuldu?",
+          "kontrol": "Ortada aynı ses iki kez başlıyor ve cümle sekizinci telde bitiyor.",
+          "kurtarma": "Erken dönersen önce 9, 9, 8 çal. Sonra başa 8 ekle.",
+          "ipucu": "Dokuzu tekrarla.",
+          "en": {
+            "baslik": "Delay the return",
+            "anlatim": "Play 8, 9, 9, 8 in four even beats with your right thumb. Listen to the two middle sounds. Then look away from the numbers and repeat the phrase.",
+            "bak": "How many times did you hear string nine?",
+            "kurtarma": "If you return early, play 9, 9, 8 first. Then add 8 at the start.",
+            "ipucu": "Repeat nine."
+          }
         }
       ]
     },
@@ -206,8 +254,8 @@
       "sira": 4,
       "baslik": "Dört vuruşta boşluk",
       "en": "Space in four beats",
-      "alt": "Ses sürerken saymayı bırakma",
-      "alt_en": "Keep counting while the sound rings",
+      "alt": "Aynı üç sesi çalarken beklediğin vuruşu değiştir",
+      "alt_en": "Play the same three sounds and move the gap",
       "dk": 4,
       "adimlar": [
         {
@@ -257,6 +305,22 @@
             "bak": "Do you start the next round early?",
             "kurtarma": "Say four aloud before starting again."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Boşluğu kaydır",
+          "anlatim": "Sağ başparmağınla önce 8, 9, 8, bekle çal. Ardından 8, bekle, 9, 8 çal. Her sayı ve her bekleme bir vuruş sürsün. İki kalıbı durmadan tekrarla.",
+          "bak": "İkinci kalıpta dokuzuncu tel ne zaman giriyor?",
+          "kontrol": "Dokuzuncu tel ilk kalıpta ikinci, sonrakinde üçüncü vuruşta duyuluyor.",
+          "kurtarma": "Boşluğu kaçırırsan sayarken beklediğin yerde “bekle” de.",
+          "ipucu": "Önce dörtte, sonra ikide bekle.",
+          "en": {
+            "baslik": "Move the gap",
+            "anlatim": "Use your right thumb to play 8, 9, 8, wait. Then play 8, wait, 9, 8. Give each number and each wait one beat. Repeat both patterns without stopping.",
+            "bak": "When does string nine come in during the second pattern?",
+            "kurtarma": "If you miss the gap, say “wait” on that beat as you count.",
+            "ipucu": "Wait on four, then on two."
+          }
         }
       ]
     },
@@ -267,8 +331,8 @@
       "sira": 5,
       "baslik": "Üç telde gezinti",
       "en": "Exploring three strings",
-      "alt": "Yedinci teli ekle ve ortadaki tele dön",
-      "alt_en": "Add string seven and return to the middle string",
+      "alt": "Yedi ve dokuzu çaldıktan sonra sekize dön",
+      "alt_en": "Return to eight after visiting each neighbor",
       "dk": 5,
       "adimlar": [
         {
@@ -318,6 +382,22 @@
             "bak": "Where did you go after nine?",
             "kurtarma": "After nine, move one string toward you and finish there."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki komşuya da uğra",
+          "anlatim": "Sağ başparmağınla 8, 7, 8, bekle çal. Ardından 8, 9, 8, bekle çal. Her sayıya ve beklemeye bir vuruş ayır. İki cümlenin son sesini karşılaştır ve ikisini de ezberden tekrarla.",
+          "bak": "İki cümle de aynı seste mi bitiyor?",
+          "kontrol": "Önce yakın, sonra uzak komşu duyuluyor. İki dönüş de sekizinci telde bitiyor.",
+          "kurtarma": "Yönleri karıştırırsan sekizi bul. İlk turda kendine doğru, ikinci turda uzağa bir tel git.",
+          "ipucu": "Sekizden çık, sekize dön.",
+          "en": {
+            "baslik": "Visit both neighbors",
+            "anlatim": "With your right thumb, play 8, 7, 8, wait. Then play 8, 9, 8, wait. Give each number and each wait one beat. Compare the final sounds and repeat both phrases from memory.",
+            "bak": "Do both phrases end on the same pitch?",
+            "kurtarma": "If you mix up the directions, find eight. Move one string toward you the first time and away the second time.",
+            "ipucu": "Start and finish on eight."
+          }
         }
       ]
     },
@@ -328,8 +408,8 @@
       "sira": 6,
       "baslik": "Küçük yankı",
       "en": "Little Echo",
-      "alt": "İki kısa cümleyi sekiz vuruşta birleştir",
-      "alt_en": "Join two short phrases over eight beats",
+      "alt": "Sekiz vuruşluk soru ve cevabı daha hafif tekrarla",
+      "alt_en": "Repeat the eight-beat call and response more softly",
       "dk": 5,
       "adimlar": [
         {
@@ -378,6 +458,22 @@
             "ipucu": "Wait, then answer on the same string.",
             "bak": "Do you hear the same pitch again after the gap?",
             "kurtarma": "Practice the join alone. Nine, wait, nine. Then play the tune from the start."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyı hafiflet",
+          "anlatim": "Sağ başparmağınla 7, 8, 9, bekle, 9, 8, 7, bekle çal. Her sayı ve her bekleme bir vuruş sürsün. Son sesi dinle. Aynı ezgiyi bu kez daha hafif çal ve hızı koru.",
+          "bak": "Hafif çalarken beklemeler kısaldı mı?",
+          "kontrol": "Ezgi ikinci seferde daha hafif duyuluyor. Her iki turda da beklemeler birer vuruş sürüyor.",
+          "kurtarma": "Hızlanırsan önce yalnız soruyu normal ve hafif çal. Saymayı sürdürerek cevabı ekle.",
+          "ipucu": "Ses hafiflesin, hız aynı kalsın.",
+          "en": {
+            "baslik": "Play a softer echo",
+            "anlatim": "With your right thumb, play 7, 8, 9, wait, 9, 8, 7, wait. Give each number and each wait one beat. Listen to the last sound. Play the tune again more softly at the same pace.",
+            "bak": "Did the waits get shorter when you played more softly?",
+            "kurtarma": "If you speed up, play just the question at your usual volume and then softly. Keep counting as you add the answer.",
+            "ipucu": "Play softer at the same pace."
           }
         }
       ]

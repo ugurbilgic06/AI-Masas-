@@ -68,21 +68,21 @@
       "sira": 2,
       "baslik": "Tulumdan ilk ses",
       "en": "First sound from the bag",
-      "alt": "Akort kontrolü ve kısa bir ses",
-      "alt_en": "A tuning check and a short sound",
-      "dk": 4,
+      "alt": "Akordu dinle, iki ve dört vuruş çal",
+      "alt_en": "Listen to the tuning and play for two and four beats",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
           "baslik": "Önce akordu dinle",
           "en": {
             "baslik": "Hear the tuning first",
-            "anlatim": "Before you first play, have a teacher or maker check the tuning of both chanters and the sounding drone together. Ask them to play in the starting position. The drone is the steady sound in the background.",
+            "anlatim": "Put on hearing protection. Before you first play, have a teacher or maker check the tuning of both chanters and the sounding drone together. Ask them to play in the starting position. The drone is the steady sound in the background.",
             "bak": "How do the pipes sound together?",
             "kurtarma": "If tuning has yet to be checked, practise the hold silently.",
             "ipucu": "Remember the example."
           },
-          "anlatim": "İlk çalışından önce öğretmenine ya da yapımcıya iki ezgi borusunun ve ses veren dem borusunun akordunu birlikte kontrol ettir. Başlangıç tutuşunda çalmasını iste. Dem, arkada süren sabit sestir.",
+          "anlatim": "Kulak koruyucunu tak. İlk çalışından önce öğretmenine ya da yapımcıya iki ezgi borusunun ve ses veren dem borusunun akordunu birlikte kontrol ettir. Başlangıç tutuşunda çalmasını iste. Dem, arkada süren sabit sestir.",
           "bak": "Birlikte çalan borular nasıl duyuluyor?",
           "kontrol": "Öğrenci kontrol sırasında boruların birlikte çıkardığı sesi duyuyor.",
           "kurtarma": "Akort henüz kontrol edilmediyse sessiz tutuşla çalış.",
@@ -118,7 +118,29 @@
           "bak": "Sesler birlikte duyuluyor mu?",
           "kontrol": "Öğrenci kısa bir süre birden çok sesi aynı anda duyuyor.",
           "kurtarma": "Ses çıkmazsa zorlama. Dinlen ve kamışları öğretmenine kontrol ettir.",
-          "ipucu": "Yavaşça bastır, dinle."
+          "ipucu": "Yavaşça bastır, dinle.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa ve uzun ses",
+          "anlatim": "Başlangıç tutuşunda iki vuruş çal. Üflemeyi ve kol baskısını bırakıp dinlen. Aynı hızda dört vuruş çal ve dur. İki çalışta da demi dinle.",
+          "bak": "İkinci çalışta dem ne kadar sürdü?",
+          "kurtarma": "Dört vuruş zor gelirse dur, dinlen ve kısa sesi tekrarla. Başın dönerse hemen dur.",
+          "ipucu": "Uzun seste de aynı hafif baskıyı koru.",
+          "en": {
+            "baslik": "Short and long sounds",
+            "anlatim": "Play for two beats in the starting position. Stop blowing, release arm pressure and rest. Play for four beats at the same pace and stop. Listen for the drone both times.",
+            "bak": "How long did the drone last the second time?",
+            "kurtarma": "If four beats feel difficult, stop, rest and repeat the short sound. Stop immediately if you feel dizzy.",
+            "ipucu": "Keep the same gentle pressure for the longer sound."
+          },
+          "kontrol": "Öğrenci aynı tutuşla kısa ve uzun sesleri birbirinden ayırıyor.",
+          "hedef": {
+            "sure_sn": 30
+          }
         }
       ]
     },
@@ -131,7 +153,7 @@
       "en": "Keep the sound going as you breathe",
       "alt": "Kol baskısıyla hava akışını dengele",
       "alt_en": "Balance airflow with arm pressure",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -147,7 +169,10 @@
           "bak": "Dem dalgalanıyor mu?",
           "kontrol": "Öğrenci arka planda kesintisiz bir ses duyuyor.",
           "kurtarma": "Ses her sayıda kabarıyorsa kolunla vuruş yapmayı bırak.",
-          "ipucu": "Vuruşu içinden say."
+          "ipucu": "Vuruşu içinden say.",
+          "hedef": {
+            "sure_sn": 30
+          }
         },
         {
           "tur": "serbest",
@@ -163,7 +188,10 @@
           "bak": "Nefes alırken boşluk duyuluyor mu?",
           "kontrol": "Öğrenci nefes alırken de sesi duyuyor.",
           "kurtarma": "Ses kesiliyorsa tulumda daha çok hava varken nefes al.",
-          "ipucu": "Nefes alırken kol devrede."
+          "ipucu": "Nefes alırken kol devrede.",
+          "hedef": {
+            "sure_sn": 30
+          }
         },
         {
           "tur": "serbest",
@@ -179,7 +207,29 @@
           "bak": "Üflemeye dönünce ses sıçrıyor mu?",
           "kontrol": "Öğrenci nefesin iki yanında da benzer ses şiddeti duyuyor.",
           "kurtarma": "Ses birden yükseliyorsa yeniden üflerken tulumu fazladan sıkma.",
-          "ipucu": "Kol tulumu izlesin."
+          "ipucu": "Kol tulumu izlesin.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört vuruşta nefes",
+          "anlatim": "Başlangıç tutuşunda çal. Birde üfle, ikide kolunla sesi sürdürürken kısa bir nefes al. Üçte yeniden üfle, dördün sonunda dur. Dinlenip aynı sırayı tekrarla ve bu kez yalnız demi dinle.",
+          "bak": "Üçte yeniden üflerken dem nasıl değişti?",
+          "kurtarma": "Nefesin zorlanırsa dur. Dinlendikten sonra saymadan dene.",
+          "ipucu": "İkide kol devralır, üçte dışa açılır.",
+          "en": {
+            "baslik": "Breathe over four beats",
+            "anlatim": "Play in the starting position. Blow on one, then take a quick breath on two while your arm sustains the sound. Resume blowing on three and stop at the end of four. Rest and repeat the sequence, listening only to the drone this time.",
+            "bak": "What happened to the drone when you resumed blowing on three?",
+            "kurtarma": "Stop if breathing feels strained. After resting, try without counting.",
+            "ipucu": "Your arm takes over on two and moves out on three."
+          },
+          "kontrol": "Öğrenci nefes alıp yeniden üflerken demin kesilmeden sürdüğünü duyuyor.",
+          "hedef": {
+            "sure_sn": 30
+          }
         }
       ]
     },
@@ -192,7 +242,7 @@
       "en": "Two sounds in the right hand",
       "alt": "Kısa boruda bir adım aşağı ve geri",
       "alt_en": "One step down and back on the short pipe",
-      "dk": 3,
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -224,7 +274,10 @@
           "bak": "İnce ses biraz kalınlaşıyor mu?",
           "kontrol": "Öğrenci dem sürerken üst sesin indiğini duyuyor.",
           "kurtarma": "Değişim belirsizse deliğin kenarında açıklık kalıp kalmadığına bak.",
-          "ipucu": "Demi dinleyerek karşılaştır."
+          "ipucu": "Demi dinleyerek karşılaştır.",
+          "hedef": {
+            "sure_sn": 30
+          }
         },
         {
           "tur": "serbest",
@@ -240,7 +293,29 @@
           "bak": "Dönüş sesi ne kadar sürüyor?",
           "kontrol": "Öğrenci inişten sonra başlangıç sesinin iki vuruş sürdüğünü duyuyor.",
           "kurtarma": "Dörtte tekrar kapatıyorsan üç ve dördü tek uzun ses gibi düşün.",
-          "ipucu": "Açık, kapalı, açık tut."
+          "ipucu": "Açık, kapalı, açık tut.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İnişi uzat",
+          "anlatim": "Küçük Çukur’u çal ve dinlen. Şimdi sağ serçe deliğini birde açık tut, ikide kapat, üç boyunca kapalı tut ve dörtte aç. Dördün sonunda dur. İki inişi karşılaştır.",
+          "bak": "Hangi çalışta alçak ses daha uzun sürdü?",
+          "kurtarma": "Erken açıyorsan üflemeden “açık, kapalı, kapalı, açık” diye sayarak dene.",
+          "ipucu": "Sol serçe anahtara basılı kalsın.",
+          "en": {
+            "baslik": "Hold the dip longer",
+            "anlatim": "Play Little Dip and rest. Now leave the right little finger hole open on one, cover it on two, keep it covered through three and uncover it on four. Stop at the end of four. Compare the two dips.",
+            "bak": "When did the lower sound last longer?",
+            "kurtarma": "If you uncover too soon, practise without blowing and say “open, closed, closed, open” in time.",
+            "ipucu": "Keep the key pressed with your left little finger."
+          },
+          "kontrol": "Öğrenci ikinci çalışta alçak sesi iki vuruş tutup dörtte başlangıç sesine dönüyor.",
+          "hedef": {
+            "sure_sn": 30
+          }
         }
       ]
     },
@@ -253,7 +328,7 @@
       "en": "Bass accompaniment in the left hand",
       "alt": "Anahtarla kalın sesi değiştir",
       "alt_en": "Change the low voice with the key",
-      "dk": 3,
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -285,7 +360,10 @@
           "bak": "Kalın ses yükselip geri geliyor mu?",
           "kontrol": "Öğrenci üst ses sürerken basın değiştiğini duyuyor.",
           "kurtarma": "Üst ses de değişiyorsa sağ elin deliklerini yeniden kontrol et.",
-          "ipucu": "Kulağın basta olsun."
+          "ipucu": "Kulağın basta olsun.",
+          "hedef": {
+            "sure_sn": 30
+          }
         },
         {
           "tur": "serbest",
@@ -301,7 +379,29 @@
           "bak": "Bas hangi vuruşta yükseliyor?",
           "kontrol": "Öğrenci üçüncü vuruşta basın yükseldiğini duyuyor.",
           "kurtarma": "Erken bırakıyorsan üflemeden bir ve iki boyunca anahtarı basılı tutmayı dene.",
-          "ipucu": "İki vuruş basılı, bırak, bas."
+          "ipucu": "İki vuruş basılı, bırak, bas.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bası erken değiştir",
+          "anlatim": "Basın Cevabı’nı çal ve dinlen. Bu kez sol serçeyle anahtarı birde basılı tut, ikide bırak, üçte yeniden bas ve dördün sonuna kadar basılı tut. Dur ve bastaki değişimin zamanını ilk çalışınla karşılaştır.",
+          "bak": "Bas ilk çalışta hangi vuruşta, ikinci çalışta hangi vuruşta yükseldi?",
+          "kurtarma": "Sıra karışırsa üflemeden önce üçte, sonra ayrı bir turda ikide bırak.",
+          "ipucu": "Sağ serçe yukarıda kalsın.",
+          "en": {
+            "baslik": "Shift the bass earlier",
+            "anlatim": "Play Bass Reply and rest. This time hold the key down with your left little finger on one, release on two, press again on three and hold through four. Stop and compare the timing of the bass change with your first try.",
+            "bak": "On which beat did the bass rise the first time and the second time?",
+            "kurtarma": "If you mix up the patterns, practise without blowing. Release on three, then on two in a separate round.",
+            "ipucu": "Keep the right little finger raised."
+          },
+          "kontrol": "Öğrenci basın yükselişini üçüncü vuruştan ikinciye taşıyor.",
+          "hedef": {
+            "sure_sn": 30
+          }
         }
       ]
     },
@@ -314,7 +414,7 @@
       "en": "Question and answer",
       "alt": "İki boruyla sekiz vuruşluk özgün ezgi",
       "alt_en": "An original eight-beat tune for both pipes",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -346,7 +446,10 @@
           "bak": "Hangi cümlede kalın ses değişti?",
           "kontrol": "Öğrenci önce üst sesteki inişi, sonra bastaki yükselişi duyuyor.",
           "kurtarma": "İki cümle aynı geliyorsa ikinci cümlede sağ serçeyi yukarıda tut.",
-          "ipucu": "İnce ses sorar, bas cevaplar."
+          "ipucu": "İnce ses sorar, bas cevaplar.",
+          "hedef": {
+            "sure_sn": 40
+          }
         },
         {
           "tur": "serbest",
@@ -362,7 +465,29 @@
           "bak": "İki cümle arasında dem sürüyor mu?",
           "kontrol": "Öğrenci kesintisiz dem üzerinde önce üst sesin, sonra basın değiştiğini duyuyor.",
           "kurtarma": "Nefesin zorlanırsa dur ve dinlen. Cümleleri ayrı çalış.",
-          "ipucu": "İkide sağ, yedide sol."
+          "ipucu": "İkide sağ, yedide sol.",
+          "hedef": {
+            "sure_sn": 40
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Soru ve cevabı ezberden çal",
+          "anlatim": "Soru ve cevap ezgisini çalarken iki değişimi dinle. Sağ serçeyle ikide kapat, üçte aç. Sol serçeyle yedide anahtarı bırak, sekizde bas. Sekizin sonunda dur ve dinlen. Ekrana bakmadan aynı ezgiyi tekrarla.",
+          "bak": "Tekrarda da önce ince ses indi, sonra bas yükseldi mi?",
+          "kurtarma": "Sıra karışırsa iki cümleyi arada dinlenerek ayrı çal. Nefesin zorlanırsa dur.",
+          "ipucu": "İlk dört vuruş sağ elin, sonraki dört sol elin.",
+          "en": {
+            "baslik": "Play Question and Answer from memory",
+            "anlatim": "Listen for both changes as you play Question and Answer. Cover the hole with your right little finger on two and uncover on three. Release the key with your left little finger on seven and press on eight. Stop at the end of eight and rest. Repeat the tune without looking at the screen.",
+            "bak": "On the repeat, did the upper voice dip first and the bass rise later?",
+            "kurtarma": "If you lose the order, play the phrases separately with a rest between them. Stop if breathing feels strained.",
+            "ipucu": "The right hand leads the first four beats and the left leads the next four."
+          },
+          "kontrol": "Öğrenci ekrana bakmadan sağ ve sol elin cümlelerini sırayla çalıyor.",
+          "hedef": {
+            "sure_sn": 40
+          }
         }
       ]
     }

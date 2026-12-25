@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "İlk sesi bul",
       "en": "Find your first sound",
-      "alt": "Hazır bir kaydı başlat ve durdur",
-      "alt_en": "Start and stop a preset sample",
+      "alt": "Bir kaydı başlat, durdur ve tok sesle iki vuruş çal",
+      "alt_en": "Start and stop a sample, then play two thumps",
       "dk": 4,
       "adimlar": [
         {
@@ -74,6 +74,27 @@
           "kontrol": "Çalan kayıt duruyor.",
           "kurtarma": "Ses sürerse EXIT düğmesine hızlıca dört kez bas.",
           "ipucu": "SHIFT ile EXIT birlikte tüm kayıtları durdurur."
+        },
+        {
+          "baslik": "İki tok vuruş",
+          "anlatim": "Turuncu pedlerden kısa, tok bir davul sesi seç. “Bir ve iki ve” say. Birde ve ikide çal. D-D- desenini çal. D için tok sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
+          "bak": "İki dokunuş arasında tek bir “ve” duyuyor musun?",
+          "kurtarma": "Ses tekrarlanırsa SHIFT ile EXIT düğmelerine birlikte bas ve başka bir ped seç.",
+          "ipucu": "Her “ve” derken parmağını kaldır.",
+          "en": {
+            "baslik": "Two thumps",
+            "anlatim": "Choose a short drum thump on an orange pad. Count “one and two and”. Play on one and two. Play D-D-. For D, tap the thump pad. Each symbol lasts half a beat. A dash means no new hit.",
+            "bak": "Do you hear one “and” between taps?",
+            "kurtarma": "If the sound repeats, press SHIFT and EXIT together and choose another pad.",
+            "ipucu": "Lift your finger on each “and”."
+          },
+          "kontrol": "İki kısa ses eşit aralıkla çalınıyor.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 60
+          }
         }
       ]
     },
@@ -105,36 +126,67 @@
           "ipucu": "Bir sonraki sayıya kadar bitecek bir ses seç."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Play four beats",
-            "anlatim": "Slowly count one, two, three, four. Tap the thump pad once on each count. Play another round at the same speed.",
+            "anlatim": "Slowly count one, two, three, four. Tap the thump pad once on each count. Play another round at the same speed. Play D-D-D-D- each round. For D, tap the thump pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Does the next one come too soon after four?",
             "kurtarma": "If you speed up, count a round without playing. Start on the next one.",
             "ipucu": "Space the counts like steady footsteps."
           },
           "baslik": "Dört vuruş çal",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Her sayıda tok sesin pedine bir kez basıp bırak. Aynı hızda bir tur daha çal.",
+          "anlatim": "Yavaşça bir, iki, üç, dört say. Her sayıda tok sesin pedine bir kez basıp bırak. Aynı hızda bir tur daha çal. Her turda D-D-D-D- desenini çal. D için tok sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "Dörtten sonra “bir” derken acele ediyor musun?",
           "kontrol": "Vuruşların arası tur değişirken de eşit duyuluyor.",
           "kurtarma": "Hızlanırsan bir tur yalnız say. Yeniden “bir” derken çalmaya başla.",
-          "ipucu": "Sayıları yürüyüş adımları gibi eşit tut."
+          "ipucu": "Sayıları yürüyüş adımları gibi eşit tut.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "bolum": 2,
+            "tempo": 68
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Rest on two and four",
-            "anlatim": "Count to four again. Play the thump on one and three. On two and four, just say the number. Keep going for two rounds.",
+            "anlatim": "Count to four again. Play the thump on one and three. On two and four, just say the number. Keep going for two rounds. Play D---D--- each round. For D, tap the thump pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Is the pad silent on two and four?",
             "kurtarma": "If three comes early, say two out loud.",
             "ipucu": "Give each rest a full beat."
           },
           "baslik": "İki ve dörtte bekle",
-          "anlatim": "Yine dörde kadar say. Tok sesi birde ve üçte çal. İki ve dörtte yalnızca sayıyı söyle. İki tur sürdür.",
+          "anlatim": "Yine dörde kadar say. Tok sesi birde ve üçte çal. İki ve dörtte yalnızca sayıyı söyle. İki tur sürdür. Her turda D---D--- desenini çal. D için tok sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "İki ve dörtte ped sessiz mi?",
           "kontrol": "Tok vuruşların arasında birer boş vuruş duyuluyor.",
           "kurtarma": "Üç erken gelirse “iki” derken sesini yükselt.",
-          "ipucu": "Boşluk da bir vuruş sürsün."
+          "ipucu": "Boşluk da bir vuruş sürsün.",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 68
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---D-D-",
+            "bolum": 2,
+            "tempo": 68
+          },
+          "baslik": "Dörtte geri dön",
+          "anlatim": "D---D-D- desenini çal. D için tok sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide bekle. Birde çal, ikide sus, üçte ve dörtte çal.",
+          "bak": "Üç ve dört arasındaki süre bir ve üç arasındakinin yarısı mı?",
+          "kontrol": "Boşluk yalnız ikinci sayıda kalıyor.",
+          "kurtarma": "Dördü kaçırırsan önce “bir, sus, üç, dört” diye say.",
+          "ipucu": "İkide elini pedin üzerinde hazır tut.",
+          "en": {
+            "baslik": "Come back on four",
+            "anlatim": "Play D---D-D-. For D, tap the thump pad. Each symbol lasts half a beat. Wait on each dash. Play on one, rest on two and play on three and four.",
+            "bak": "Is the gap from three to four half as long as the gap from one to three?",
+            "kurtarma": "If you miss four, count “one, rest, three, four” first.",
+            "ipucu": "Keep your hand poised above the pad on two."
+          }
         }
       ]
     },
@@ -166,36 +218,67 @@
           "ipucu": "İki pedin numaralarını aklında tut."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Fill the rests with an answer",
-            "anlatim": "Count four even beats. Play the thump on one and three. This time answer with the sharp hit on two and four.",
+            "anlatim": "Count four even beats. Play the thump on one and three. This time answer with the sharp hit on two and four. Play D-T-D-T-. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Does each thump get a sharp answer?",
             "kurtarma": "If you mix up the pads, play just the thump on one and the sharp hit on two, then stop.",
             "ipucu": "Thump, clap, thump, clap."
           },
           "baslik": "Boşluklara cevap koy",
-          "anlatim": "Dört eşit vuruş say. Bir ve üçte tok sesi çal. Bu kez iki ve dörtte keskin sesle cevap ver.",
+          "anlatim": "Dört eşit vuruş say. Bir ve üçte tok sesi çal. Bu kez iki ve dörtte keskin sesle cevap ver. D-T-D-T- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "Her tok sesten sonra keskin ses geliyor mu?",
           "kontrol": "Tok ve keskin vuruşlar sırayla duyuluyor.",
           "kurtarma": "Pedleri karıştırırsan sadece birde tok, ikide keskin çal ve dur.",
-          "ipucu": "Tok, çak, tok, çak."
+          "ipucu": "Tok, çak, tok, çak.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 72
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Delay the answer",
-            "anlatim": "Play the thump on one. Rest on two. Play the thump again on three and the sharp hit on four. Repeat the sequence.",
+            "anlatim": "Play the thump on one. Rest on two. Play the thump again on three and the sharp hit on four. Repeat the sequence. Play D---D-T- each round. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Does the sharp sound come only on four?",
             "kurtarma": "If you play on two as well, say thump, rest, thump, clap first.",
             "ipucu": "Keep counting through the rest."
           },
           "baslik": "Cevabı geciktir",
-          "anlatim": "Birde tok sesi çal. İkide bekle. Üçte yine tok sesi, dörtte keskin sesi çal. Aynı sırayı tekrarla.",
+          "anlatim": "Birde tok sesi çal. İkide bekle. Üçte yine tok sesi, dörtte keskin sesi çal. Aynı sırayı tekrarla. Her turda D---D-T- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "Keskin ses yalnız dörtte mi geliyor?",
           "kontrol": "İkide boşluk, dörtte keskin bir cevap duyuluyor.",
           "kurtarma": "İkide de çalıyorsan önce tok, sus, tok, çak diye söyle.",
-          "ipucu": "Susarken saymayı sürdür."
+          "ipucu": "Susarken saymayı sürdür.",
+          "hedef": {
+            "desen": "D---D-T-",
+            "bolum": 2,
+            "tempo": 72
+          }
+        },
+        {
+          "baslik": "Cevabı öne al",
+          "anlatim": "Birde ve üçte tok çal. Keskin cevabı dörde kadar bekletme, üçün hemen ardından “ve” derken çal. Dörtte sus. D---DT-- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
+          "bak": "Keskin ses dörtten önce mi geliyor?",
+          "kurtarma": "Önce sadece “üç ve dört ve” say. Üçte tok, ilk “ve”de keskin çal.",
+          "ipucu": "Her sayının arasına eşit uzunlukta bir “ve” koy.",
+          "en": {
+            "baslik": "Answer early",
+            "anlatim": "Play the thump on one and three. Bring the sharp reply forward from four to the “and” just after three. Rest on four. Play D---DT--. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
+            "bak": "Does the sharp hit come before four?",
+            "kurtarma": "Start by counting just “three and four and”. Play the thump on three and the sharp hit on the first “and”.",
+            "ipucu": "Space the numbers and the “ands” evenly."
+          },
+          "kontrol": "Üçteki tok sesi yarım vuruş sonra keskin cevap izliyor.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---DT--",
+            "bolum": 2,
+            "tempo": 72
+          }
         }
       ]
     },
@@ -227,36 +310,46 @@
           "ipucu": "Pedin numarasını not et."
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Release to stop",
-            "anlatim": "Without touching another pad, press GATE once. Its light should stay on. Press the chosen pad on one and release on two.",
+            "anlatim": "Without touching another pad, press GATE once. Its light should stay on. Press the chosen pad on one and release on two. Press again on three and release on four. Play D---D---. For D, press the long sample pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Does the sound cut off as your finger lifts?",
             "kurtarma": "If playback continues, stop it with SHIFT and EXIT. Check the pad number and look for a steady GATE light.",
             "ipucu": "With GATE on, listen for the release."
           },
           "baslik": "Bırakınca kes",
-          "anlatim": "Başka pede dokunmadan GATE düğmesine bir kez bas. Işığı sabit yansın. Seçtiğin pede birde bas, ikide bırak.",
+          "anlatim": "Başka pede dokunmadan GATE düğmesine bir kez bas. Işığı sabit yansın. Seçtiğin pede birde bas, ikide bırak. Üçte tekrar bas, dörtte bırak. D---D--- desenini çal. D için uzun kaydın pedine bas. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "Parmağın kalkınca ses kesiliyor mu?",
-          "kontrol": "Öğrenci “iki” derken ses kesiliyor.",
+          "kontrol": "Ses ikide ve dörtte kesiliyor.",
           "kurtarma": "Ses sürerse SHIFT ve EXIT ile durdur. Doğru pede bastığını ve GATE ışığının sabit yandığını kontrol et.",
-          "ipucu": "GATE açıkken bırakma anını dinle."
+          "ipucu": "GATE açıkken bırakma anını dinle.",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 80
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Add a beat",
-            "anlatim": "Press the same pad on one, hold through two and release on three. Listen for the difference. Then press GATE once to turn its light off.",
+            "anlatim": "Press on one, hold through two and release on three. Rest on four. Compare this with the shorter sound. Play D-------. For D, press the long sample pad. Each symbol lasts half a beat. A dash means no new hit. When you finish, press GATE once to turn its light off.",
             "bak": "Does the sound last through beat two this time?",
-            "kurtarma": "If the sample ends before three, count slightly faster for both tries.",
+            "kurtarma": "If the sound ends before three, turn GATE off and restart the lesson with a longer sample.",
             "ipucu": "GATE cannot extend the recording itself."
           },
           "baslik": "Bir vuruş uzat",
-          "anlatim": "Aynı pede birde bas, ikide basılı tut, üçte bırak. Farkı dinle. Sonra GATE düğmesine bir kez basıp ışığını söndür.",
+          "anlatim": "Birde bas, iki boyunca basılı tut ve üçte bırak. Dörtte bekle. Önceki kısa sesle farkı dinle. D------- desenini çal. D için uzun kaydın pedine bas. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma. Bitirince GATE düğmesine bir kez basıp ışığını söndür.",
           "bak": "İkinci vuruş boyunca sesi duyuyor musun?",
           "kontrol": "Ses üçte kesiliyor. Ardından GATE ışığı sönüyor.",
-          "kurtarma": "Kayıt üçten önce bitiyorsa iki denemeyi de biraz daha hızlı sayarak yap.",
-          "ipucu": "GATE kaydın kendi süresini uzatmaz."
+          "kurtarma": "Ses üçten önce biterse GATE ışığını söndür ve daha uzun bir kayıtla derse baştan başla.",
+          "ipucu": "GATE kaydın kendi süresini uzatmaz.",
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 80
+          }
         }
       ]
     },
@@ -267,41 +360,25 @@
       "sira": 5,
       "baslik": "Döngüyü başlat ve durdur",
       "en": "Start and stop a loop",
-      "alt": "LOOP ile tekrarın sınırını dinle",
-      "alt_en": "Hear where a sample repeats with LOOP",
-      "dk": 3,
+      "alt": "LOOP ile tekrarı dinle, sonra iki pedle kendin tekrarla",
+      "alt_en": "Listen to a loop, then repeat a phrase yourself on two pads",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
           "en": {
-            "baslik": "Recognize the start",
-            "anlatim": "Tap the long sample from the last lesson. With GATE and LOOP dark, listen to the end. Imitate the sound you hear at the start.",
-            "bak": "Which sound stands out at the start?",
-            "kurtarma": "If you miss the start, tap the same pad again after the sample ends.",
-            "ipucu": "Remember the very first sound."
-          },
-          "baslik": "Başlangıcı tanı",
-          "anlatim": "Önceki dersteki uzun kaydın pedine basıp bırak. GATE ve LOOP sönükken kaydı sonuna kadar dinle. Başlangıçta duyduğun sesi taklit et.",
-          "bak": "Başlangıçta hangi ses öne çıkıyor?",
-          "kontrol": "Öğrenci kaydın girişini sesiyle taklit ediyor.",
-          "kurtarma": "Girişi kaçırırsan kayıt bitince aynı pede tekrar bas.",
-          "ipucu": "İlk duyduğun sesi aklında tut."
-        },
-        {
-          "tur": "serbest",
-          "en": {
             "baslik": "Catch the repeat",
-            "anlatim": "When the sample ends, press LOOP once. With its light steady, tap the same pad once and lift your hand. Say “now” when the opening returns.",
+            "anlatim": "Tap the long sample from the last lesson. With GATE and LOOP dark, listen to the end. Imitate the sound you hear at the start. When the sample ends, press LOOP once. With its light steady, tap the same pad once and lift your hand. Say “now” when the opening returns.",
             "bak": "Does the opening return without another tap?",
-            "kurtarma": "If the sound cuts off immediately, check GATE. If steadily lit, press it once to turn it off and try the pad again.",
-            "ipucu": "Let the sampler play the repeat."
+            "kurtarma": "If you miss the start, tap the same pad again after the sample ends. If the sound cuts off immediately, check GATE. If steadily lit, press it once to turn it off and try the pad again.",
+            "ipucu": "Remember the very first sound. Let the sampler play the repeat."
           },
           "baslik": "Tekrarı yakala",
-          "anlatim": "Kayıt bitince LOOP düğmesine bir kez bas. Işığı sabit yanarken aynı pede bir kez dokun ve elini çek. Kaydın başını yeniden duyunca “şimdi” de.",
+          "anlatim": "Önceki dersteki uzun kaydın pedine basıp bırak. GATE ve LOOP sönükken kaydı sonuna kadar dinle. Başlangıçta duyduğun sesi taklit et. Kayıt bitince LOOP düğmesine bir kez bas. Işığı sabit yanarken aynı pede bir kez dokun ve elini çek. Kaydın başını yeniden duyunca “şimdi” de.",
           "bak": "Pede yeniden basmadan giriş duyuluyor mu?",
           "kontrol": "Öğrenci elini çektiği hâlde kaydın başı yeniden duyuluyor.",
-          "kurtarma": "Ses hemen kesilirse GATE ışığına bak. Sabit yanıyorsa bir kez basıp söndür ve pedi yeniden dene.",
-          "ipucu": "Tekrarı cihaz çalsın."
+          "kurtarma": "Girişi kaçırırsan kayıt bitince aynı pede tekrar bas. Ses hemen kesilirse GATE ışığına bak. Sabit yanıyorsa bir kez basıp söndür ve pedi yeniden dene.",
+          "ipucu": "İlk duyduğun sesi aklında tut. Tekrarı cihaz çalsın."
         },
         {
           "tur": "serbest",
@@ -318,6 +395,48 @@
           "kontrol": "LOOP sönük ve giriş tekrarlanmıyor.",
           "kurtarma": "Döngü sürerse SHIFT basılıyken EXIT düğmesine bas. LOOP ışığı sabit yanıyorsa söndür.",
           "ipucu": "Önce pedle durdur, sonra LOOP ayarını kapat."
+        },
+        {
+          "baslik": "İki vuruşu tekrarla",
+          "anlatim": "LOOP kapalı kalsın. Üçüncü dersteki iki kısa sesi bul. Birde tok, ikide keskin çal. Üçte ve dörtte aynı sırayı tekrarla. D-T-D-T- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
+          "bak": "Üçte ilk tok ses geri geliyor mu?",
+          "kurtarma": "Sıra karışırsa önce “tok, çak” diye iki kez söyle.",
+          "ipucu": "Tekrarı bu kez parmaklarınla yap.",
+          "en": {
+            "baslik": "Repeat two beats",
+            "anlatim": "Leave LOOP off. Find the two short sounds from lesson three. Play a thump on one and a sharp hit on two. Repeat that order on three and four. Play D-T-D-T-. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
+            "bak": "Does the first thump return on three?",
+            "kurtarma": "If you lose the order, say “thump, clap” twice first.",
+            "ipucu": "Make the repeat with your fingers this time."
+          },
+          "kontrol": "İki ses aynı sırayla geri geliyor.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 72
+          }
+        },
+        {
+          "baslik": "Tekrarı sessizlikle bitir",
+          "anlatim": "Birde tok, ikide keskin çal. Üçte tok sesle yeniden başla. Bu kez dörtte keskin sesi çalmadan bekle ve dur. D-T-D--- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
+          "bak": "Dördü sayarken sessizlik var mı?",
+          "kurtarma": "Elin keskin sese giderse üçten sonra iki elini de pedlerden kaldır.",
+          "ipucu": "Son vuruşu içinden say.",
+          "en": {
+            "baslik": "End the repeat in silence",
+            "anlatim": "Play a thump on one and a sharp hit on two. Start again with a thump on three. This time omit the sharp hit on four and stop. Play D-T-D---. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
+            "bak": "Is there silence as you count four?",
+            "kurtarma": "If you reach for the sharp hit, lift both hands away from the pads after three.",
+            "ipucu": "Count the last beat silently."
+          },
+          "kontrol": "Üçteki tok vuruşun ardından keskin ses gelmiyor.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 72
+          }
         }
       ]
     },
@@ -333,52 +452,67 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Find the thump and sharp hit from lesson three. Count four even beats. Play thump on one, sharp on two and thump on three. Rest on four.",
+            "anlatim": "Find the thump and sharp hit from lesson three. Count four even beats. Play thump on one, sharp on two and thump on three. Rest on four. Play D-T-D---. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Is your hand off the pads as you say four?",
             "kurtarma": "If you play on four too, say thump, clap, thump, rest first.",
             "ipucu": "Leave beat four empty."
           },
           "baslik": "Soruyu çal",
-          "anlatim": "Üçüncü dersteki tok ve keskin sesleri bul. Dört eşit vuruş say. Birde tok, ikide keskin, üçte tok çal. Dörtte bekle.",
+          "anlatim": "Üçüncü dersteki tok ve keskin sesleri bul. Dört eşit vuruş say. Birde tok, ikide keskin, üçte tok çal. Dörtte bekle. D-T-D--- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "Dördü söylerken elin pedlerden ayrı mı?",
           "kontrol": "Üç vuruşun ardından bir vuruşluk boşluk duyuluyor.",
           "kurtarma": "Dördü de çalıyorsan önce tok, çak, tok, sus diye söyle.",
-          "ipucu": "Dördü sessiz geçir."
+          "ipucu": "Dördü sessiz geçir.",
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 76
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Start counting from one again. Play the thump on one and rest on two. Tap and release the sharp pad separately on three and four.",
+            "anlatim": "Start counting from one again. Play the thump on one and rest on two. Tap and release the sharp pad separately on three and four. Play D---T-T-. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Are there two distinct sharp hits at the end?",
             "kurtarma": "If the hits blend, slow down and release the pad you tapped on three before four.",
             "ipucu": "Thump, rest, clap, clap."
           },
           "baslik": "Cevabı çal",
-          "anlatim": "Yeniden birden başla. Birde tok çal, ikide bekle. Üçte ve dörtte keskin sesin pedine ayrı ayrı basıp bırak.",
+          "anlatim": "Yeniden birden başla. Birde tok çal, ikide bekle. Üçte ve dörtte keskin sesin pedine ayrı ayrı basıp bırak. D---T-T- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "Sonda iki ayrı keskin vuruş var mı?",
           "kontrol": "İkideki boşluğun ardından iki keskin ses duyuluyor.",
           "kurtarma": "Sesler birleşirse daha yavaş say ve üçte bastığın pedi dörtten önce bırak.",
-          "ipucu": "Tok, sus, çak, çak."
+          "ipucu": "Tok, sus, çak, çak.",
+          "hedef": {
+            "desen": "D---T-T-",
+            "bolum": 2,
+            "tempo": 76
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "en": {
             "baslik": "Join all eight beats",
-            "anlatim": "Count to four twice without pausing. Play thump, clap, thump, rest in the first round. Play thump, rest, clap, clap in the second. Stop after the last clap.",
+            "anlatim": "Count to four twice without pausing. Play thump, clap, thump, rest in the first round. Play thump, rest, clap, clap in the second. Stop after the last clap. Play D-T-D---D---T-T-. For D, tap the thump pad and for T, tap the sharp pad. Each symbol lasts half a beat. A dash means no new hit.",
             "bak": "Does the next one land on time after four in the first round?",
             "kurtarma": "If you add an extra rest, start on beat three of the first round and practise thump, rest, thump, rest.",
             "ipucu": "Count at the same speed for both rounds."
           },
           "baslik": "Sekiz vuruşu birleştir",
-          "anlatim": "Durmadan iki kez dörde kadar say. İlk turda tok, çak, tok, sus çal. İkinci turda tok, sus, çak, çak çal. Son çaktan sonra dur.",
+          "anlatim": "Durmadan iki kez dörde kadar say. İlk turda tok, çak, tok, sus çal. İkinci turda tok, sus, çak, çak çal. Son çaktan sonra dur. D-T-D---D---T-T- desenini çal. D için tok sesin pedine dokun, T için keskin sesin pedine dokun. Her işaret yarım vuruş sürer. Çizgide yeni vuruş yapma.",
           "bak": "İlk turun dördünden sonra yeni turun ilk vuruşu zamanında geliyor mu?",
           "kontrol": "İlk tur boşlukla, ikinci tur art arda iki keskin vuruşla bitiyor.",
           "kurtarma": "Araya fazladan boşluk girerse ilk turun üçünden başlayarak tok, sus, tok, sus diye çalış.",
-          "ipucu": "İki turda da aynı hızda say."
+          "ipucu": "İki turda da aynı hızda say.",
+          "hedef": {
+            "desen": "D-T-D---D---T-T-",
+            "bolum": 2,
+            "tempo": 76
+          }
         }
       ]
     }

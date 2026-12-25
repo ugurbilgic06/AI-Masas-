@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "İlk çan sesi",
       "en": "Your first bell sound",
-      "alt": "Sağ elle Re’yi hazırla ve çal",
-      "alt_en": "Prepare and play D with your right hand",
+      "alt": "Sağ elle Re’yi hazırla, çal ve ritim tut",
+      "alt_en": "Prepare and play D with your right hand, then keep a beat",
       "dk": 4,
       "adimlar": [
         {
@@ -105,19 +105,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re’yi çal ve dinle",
-          "anlatim": "Re’yi yeniden hazırla. Sağ bileğini küçük, çevik bir hareketle sağa döndürürken elinin serçe tarafını aşağı indir. Tuşu serbest bırak ve sesi dinle.",
+          "anlatim": "Re5’i sağ elle yeniden hazırla. Sağ bileğini küçük, çevik bir hareketle sağa döndürürken elinin serçe tarafını aşağı indir. Tuşu hemen bırak ve dört vuruş boyunca çınlamayı dinle.",
           "bak": "Tuş geri gelirken çanın sesi sürüyor mu?",
           "kontrol": "Tek bir çan vuruşu duyuluyor ve ses giderek azalıyor.",
           "kurtarma": "Ses çıkmazsa ön kolunu aşağı itmeden bilek dönüşünü biraz hızlandır.",
           "ipucu": "Tuşa yukarıdan vurma.",
           "en": {
             "baslik": "Play D and listen",
-            "anlatim": "Prepare D again. Turn your right wrist to the right with a small, quick motion as the little-finger side of your hand goes down. Release the baton and listen.",
+            "anlatim": "Prepare D5 again with your right hand. Turn your right wrist to the right with a small, quick motion as the little-finger side of your hand goes down. Release the baton immediately and listen to the bell ring for four beats.",
             "bak": "Does the bell keep ringing as the baton returns?",
             "kurtarma": "If there’s no sound, turn your wrist a little faster without pushing your forearm down.",
             "ipucu": "Don’t strike from above."
+          },
+          "hedef": {
+            "notalar": "D5",
+            "sureler": "4",
+            "tempo": 48
+          }
+        },
+        {
+          "baslik": "Re ile ritim",
+          "anlatim": "Dört eşit vuruşta Re5, Re5, sus, Re5 çal. Sağ elle her Re’yi çalıp bırak. Üçte tuşu sessizce hazırla.",
+          "bak": "İkinci ve son vuruş arasında daha uzun bir aralık duydun mu?",
+          "kontrol": "İlk iki Re art arda gelir. Son Re’den önce bir sayılık sus vardır.",
+          "kurtarma": "Üçte de çalıyorsan önce tuşa dokunmadan “Re, Re, sus, Re” diye say.",
+          "ipucu": "Her vuruştan sonra tuşun geri gelmesine izin ver.",
+          "en": {
+            "baslik": "Rhythm on D",
+            "anlatim": "Play D5, D5, rest, D5 in four even beats. Play and release each D with your right hand. Silently prepare the baton on three.",
+            "bak": "Did you hear a longer gap between the second and last strikes?",
+            "kurtarma": "If you also play on three, first count “D, D, rest, D” without touching the baton.",
+            "ipucu": "Let the baton return after each strike."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D5 D5 - D5",
+            "sureler": "1 1 1 1",
+            "tempo": 48
           }
         }
       ]
@@ -150,35 +176,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Do’dan Re’ye",
-          "anlatim": "Hazırladığın Do’yu sol bileğini sola çevirip serçe tarafını indirerek çal. Bırak. Sağ elle Re’yi hazırla ve bileğini sağa döndürerek çal.",
+          "anlatim": "Do5 ve Re5’e ikişer vuruş ayır. Birde sol bileğini sola çevirip elinin serçe tarafını indirerek hazırladığın Do’yu çal ve bırak. İkide sağ elle Re’yi hazırla. Üçte sağ bileğini sağa döndürerek çal ve bırak. Dörtte dinle.",
           "bak": "Re’de ses inceldi mi?",
           "kontrol": "Do’nun ardından daha ince bir Re duyuluyor.",
           "kurtarma": "İkisi birlikte çaldıysa Do’yu duyana kadar sağ elini beklet.",
           "ipucu": "Sol el sola, sağ el sağa döner.",
           "en": {
             "baslik": "From C to D",
-            "anlatim": "Play the prepared C by turning your left wrist left and lowering the little-finger side. Release. Prepare D with your right hand and play it by turning your wrist right.",
+            "anlatim": "Give C5 and D5 two beats each. On one, play the prepared C by turning your left wrist left and lowering the little-finger side of your hand. Release. On two, prepare D with your right hand. On three, turn your right wrist right to play and release. Listen on four.",
             "bak": "Did the pitch rise on D?",
             "kurtarma": "If both rang together, wait until you hear C before moving your right hand.",
             "ipucu": "The left wrist turns left, the right wrist turns right."
+          },
+          "hedef": {
+            "notalar": "C5 D5",
+            "sureler": "2 2",
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Eşit adımlar",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Her sayıda bir ses çal. Sol Do, sağ Re, sol Do, sağ Re. Bir el çalarken öteki kendi tuşunu sessizce hazırlasın.",
+          "anlatim": "Dört eşit vuruşta Do5, Re5, Do5, Re5 çal. Do’yu sol, Re’yi sağ elle çal. Bir el çalarken öteki kendi tuşunu sessizce hazırlasın.",
           "bak": "Vuruşların arası eşit mi?",
           "kontrol": "Do ve Re eşit aralıklarla sırayla duyuluyor.",
           "kurtarma": "Acele ediyorsan saymayı yavaşlatıp önce yalnız Do ve Re çal.",
           "ipucu": "Süren çan sesinin içinden yeni vuruşu dinle.",
           "en": {
             "baslik": "Even steps",
-            "anlatim": "Count one, two, three, four slowly. Play one sound per count. Left C, right D, left C, right D. As one hand plays, silently prepare the other baton.",
+            "anlatim": "Play C5, D5, C5, D5 in four even beats. Use your left hand for C and your right for D. As one hand plays, silently prepare the other baton.",
             "bak": "Are the attacks evenly spaced?",
             "kurtarma": "If you rush, slow the count and play just C and D first.",
             "ipucu": "Listen for each new attack through the ringing."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5 D5",
+            "sureler": "1 1 1 1",
+            "tempo": 48
           }
         }
       ]
@@ -195,51 +231,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çınlamayı dinle",
-          "anlatim": "Yavaşça dörde kadar say. Birde sol elle Do çal ve bırak. İki, üç ve dörtte yeni ses çıkarma. Çanın sesini takip et.",
+          "anlatim": "Birde sol elle Do5 çal ve bırak. Ardından üç vuruş sus. İki, üç ve dört diye sayarken çınlamayı dinle.",
           "bak": "Tuş yukarı dönünce ses nasıl değişiyor?",
           "kontrol": "Do’nun sesi giderek hafifliyor.",
           "kurtarma": "Bir vuruş daha duyarsan tuş dönerken elini gevşetip tuştan çek.",
           "ipucu": "Beklerken çınlama sürebilir.",
           "en": {
             "baslik": "Listen to the ringing",
-            "anlatim": "Count slowly to four. On one, play C with your left hand and release. On two, three and four, let the bell ring without playing again.",
+            "anlatim": "On one, play C5 with your left hand and release. Rest for three beats. Listen to the bell ring as you count two, three, four.",
             "bak": "How does the sound change as the baton rises?",
             "kurtarma": "If you hear another attack, relax your hand and lift it clear as the baton returns.",
             "ipucu": "The ringing can continue while you wait."
+          },
+          "hedef": {
+            "notalar": "C5 -",
+            "sureler": "1 3",
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bir ve üç",
-          "anlatim": "Yine dörde kadar say. Birde sol elle Do çal. İkide sağ elle Re’yi sessizce hazırla. Üçte Re’yi çal. Dörtte bekle.",
+          "anlatim": "Dört eşit vuruşta Do5, sus, Re5, sus çal. Birde sol elle çal. İkide sağ elle Re’yi sessizce hazırla. Üçte çal, dörtte bekle.",
           "bak": "İkide yeni bir vuruş duydun mu?",
           "kontrol": "Do ile Re arasında bir vuruşluk boşluk kalıyor.",
           "kurtarma": "Re erken çalarsa ikide tuşu daha az indir.",
           "ipucu": "İkide hazırla, üçte çal.",
           "en": {
             "baslik": "One and three",
-            "anlatim": "Count to four again. Play C with your left hand on one. Silently prepare D with your right on two. Play D on three. Wait on four.",
+            "anlatim": "Play C5, rest, D5, rest in four even beats. Play with your left hand on one. Silently prepare D with your right on two. Play on three and wait on four.",
             "bak": "Did you hear a new attack on two?",
             "kurtarma": "If D rings early, lower the baton less on two.",
             "ipucu": "Prepare on two, play on three."
+          },
+          "hedef": {
+            "notalar": "C5 - D5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bekleyip dön",
-          "anlatim": "Birde sol Do, ikide sağ Re çal. Üçte bekle. Dörtte sol Do’ya dön. Aynı sırayı bir kez daha çal.",
+          "anlatim": "Ara vermeden iki kez dörde kadar say. İlk dört vuruşta Do5, Re5, sus, Do5 çal. Sonraki dört vuruşta Do5, Re5, sus, Do5 çal. Do’yu sol, Re’yi sağ elle çal. Dörtten bire geçerken Do’yu bırakıp yeniden çal.",
           "bak": "Re’den sonraki boşluk belirgin mi?",
           "kontrol": "Re’den Do’ya dönüş, Do’dan Re’ye çıkıştan daha uzun sürüyor.",
           "kurtarma": "Boşluk kaybolursa çalmadan önce eşit hızda Do, Re, bekle, Do de.",
           "ipucu": "Bekle derken de saymaya devam et.",
           "en": {
             "baslik": "Wait and return",
-            "anlatim": "Play left C on one and right D on two. Wait on three. Return to left C on four. Play the pattern once more.",
+            "anlatim": "Count to four twice without pausing. Play C5, D5, rest, C5 for the first four beats. Play C5, D5, rest, C5 for the next four. Use your left hand for C and your right for D. Release C after four and play it again on one.",
             "bak": "Can you hear the longer gap after D?",
             "kurtarma": "If the gap disappears, say C, D, wait, C at a steady pace before playing.",
             "ipucu": "Keep counting through the rest."
+          },
+          "hedef": {
+            "notalar": "C5 D5 - C5 C5 D5 - C5",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 52
           }
         }
       ]
@@ -256,51 +307,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi’yi ayırt et",
-          "anlatim": "Do’nun sağındaki Re’yi bul. Alt sırada bir tuş daha sağa git. Sağ elinle bu Mi tuşunu sessizce hazırla, sonra çalıp bırak.",
+          "anlatim": "Alt sırada Re’nin hemen sağındaki Mi5 tuşunu bul. Sağ elinle sessizce hazırla, çal ve bırak. Dört vuruş boyunca çınlamayı dinle.",
           "bak": "Do ile Mi arasında hangi alt tuş var?",
           "kontrol": "Sağ el Mi’deyken Do ile Mi arasında Re görünüyor.",
           "kurtarma": "Üst sıraya çıktıysan aşağı dön. Re’nin hemen sağındaki alt tuşu seç.",
           "ipucu": "Do, Re, Mi soldan sağa sıralanır.",
           "en": {
             "baslik": "Identify E",
-            "anlatim": "Find D to the right of C. Move one more baton right on the lower row. Silently prepare this E with your right hand, then play and release.",
+            "anlatim": "Find E5 immediately to the right of D on the lower row. Silently prepare it with your right hand, play and release. Listen to the bell ring for four beats.",
             "bak": "Which lower baton lies between C and E?",
             "kurtarma": "If you moved to the upper row, come back down. Choose the lower baton immediately right of D.",
             "ipucu": "C, D and E run from left to right."
+          },
+          "hedef": {
+            "notalar": "E5",
+            "sureler": "4",
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re’den Mi’ye geç",
-          "anlatim": "Sağ elle Re çal ve bırak. Elini gevşetip sağa bir tuş kaydır. Mi’yi sessizce yarıya indir, sonra çal.",
+          "anlatim": "Sağ elle Re5 ve Mi5 çal. Her sese iki vuruş ayır. Birde Re’yi çal ve bırak. İkide elini gevşetip bir tuş sağa kaydır ve Mi’yi sessizce yarıya indir. Üçte çal ve bırak. Dörtte dinle.",
           "bak": "Mi, Re’den daha ince mi?",
           "kontrol": "Sağ el sağa geçiyor ve ses inceliyor.",
           "kurtarma": "Arada başka bir ses duyarsan Re’den elini tamamen kaldırıp sonra sağa geç.",
           "ipucu": "Geçişte elini sıkma.",
           "en": {
             "baslik": "Move from D to E",
-            "anlatim": "Play D with your right hand and release. Relax your hand and move one baton right. Lower E silently halfway, then play.",
+            "anlatim": "Play D5 and E5 with your right hand, giving each note two beats. Play and release D on one. On two, relax your hand, move one baton to the right and silently lower E halfway. Play and release on three. Listen on four.",
             "bak": "Is E higher than D?",
             "kurtarma": "If you hear an extra sound, lift your hand fully off D before moving right.",
             "ipucu": "Keep your hand loose as you move."
+          },
+          "hedef": {
+            "notalar": "D5 E5",
+            "sureler": "2 2",
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Do’ya dönerek yüksel",
-          "anlatim": "Dört eşit sayıda sol Do, sağ Re, sol Do, sağ Mi çal. Sol el yeniden Do çalarken sağ el Mi’yi hazırlasın.",
+          "anlatim": "Dört eşit vuruşta Do5, Re5, Do5, Mi5 çal. Do’yu sol, Re ve Mi’yi sağ elle çal. Üçte sol el yeniden Do çalarken sağ elle Mi’yi hazırla. Mi’yi çalıp bırak ve çınlamayı dinle.",
           "bak": "Sağ elin iki sesi birbirinden farklı mı?",
           "kontrol": "Do iki kez aynı perdeden duyuluyor, sağ el Re’den Mi’ye geçiyor.",
           "kurtarma": "Mi’ye yetişemiyorsan yavaşla. Sol Do’yu çalarken gözün Mi’de olsun.",
           "ipucu": "Sol elin tuşu hep Do.",
           "en": {
             "baslik": "Climb by way of C",
-            "anlatim": "In four even beats play left C, right D, left C, right E. Prepare E with the right hand as the left plays C again.",
+            "anlatim": "Play C5, D5, C5, E5 in four even beats. Play C with your left hand and D and E with your right. On three, prepare E with your right hand as your left plays C again. Play and release E and listen to it ring.",
             "bak": "Are the two right-hand pitches different?",
             "kurtarma": "If you miss E, slow down. Look at E as you play left C.",
             "ipucu": "The left hand always plays C."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5 E5",
+            "sureler": "1 1 1 1",
+            "tempo": 52
           }
         }
       ]
@@ -317,51 +383,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çağrı",
-          "anlatim": "Do’yu sol, Re ve Mi’yi sağ elle çal. Dört eşit sayıda Do, Re, Do, Mi çal. Mi’yi bırakıp çınlamasını dinle.",
+          "anlatim": "Dört eşit vuruşta Do5, Re5, Do5, Mi5 çal. Do’yu sol, Re ve Mi’yi sağ elle çal. Üçte sol el yeniden Do çalarken sağ elle Mi’yi hazırla. Mi’yi çalıp bırak ve çınlamayı dinle.",
           "bak": "Dördüncü sayıda en ince sesi duydun mu?",
           "kontrol": "Çağrı Mi ile bitiyor.",
           "kurtarma": "Mi yerine Re duyarsan üçüncü sayıda sağ elini alt sırada bir tuş sağa taşı.",
           "ipucu": "Sağ el önce Re, sonra Mi çalar.",
           "en": {
             "baslik": "The call",
-            "anlatim": "Use your left hand for C and your right for D and E. Play C, D, C, E in four even beats. Release E and listen to it ring.",
+            "anlatim": "Play C5, D5, C5, E5 in four even beats. Play C with your left hand and D and E with your right. On three, prepare E with your right hand as your left plays C again. Play and release E and listen to it ring.",
             "bak": "Did you hear the highest pitch on beat four?",
             "kurtarma": "If you hear D instead of E, move your right hand one baton right along the lower row on beat three.",
             "ipucu": "The right hand plays D, then E."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5 E5",
+            "sureler": "1 1 1 1",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yanıt",
-          "anlatim": "Yeni bir dörtlü sayım başlat. Birde sol Do, ikide sağ Re çal. Üçte bekle. Dörtte sol Do çalıp bırak.",
+          "anlatim": "Dört eşit vuruşta Do5, Re5, sus, Do5 çal. Birde sol, ikide sağ elle çal. Üçte bekle. Dörtte sol elle Do’yu çalıp bırak.",
           "bak": "Dönüşten önce bir sayım bekledin mi?",
           "kontrol": "Boşluğun ardından daha kalın bir Do duyuluyor.",
           "kurtarma": "Do erken geliyorsa üçte yalnızca tuşu hazırla.",
           "ipucu": "Yanıt Do’da biter.",
           "en": {
             "baslik": "The reply",
-            "anlatim": "Start a new count of four. Play left C on one and right D on two. Wait on three. Play left C on four and release.",
+            "anlatim": "Play C5, D5, rest, C5 in four even beats. Play with your left hand on one and your right on two. Wait on three. Play and release C with your left hand on four.",
             "bak": "Did you wait one beat before returning?",
             "kurtarma": "If C comes early, just prepare the baton on three.",
             "ipucu": "The reply ends on C."
+          },
+          "hedef": {
+            "notalar": "C5 D5 - C5",
+            "sureler": "1 1 1 1",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kulede yankı",
-          "anlatim": "Durmadan iki kez dörde kadar say. Önce Do, Re, Do, Mi. Hemen ardından Do, Re, bekle, Do. Do’ları sol, Re ve Mi’yi sağ elle çal. Bitişte çınlamayı dinle.",
+          "anlatim": "Durmadan iki kez dörde kadar say. Önce Do5, Re5, Do5, Mi5 çal. Hemen ardından Do5, Re5, sus, Do5 çal. Do’ları sol, Re ve Mi’yi sağ elle çal. Bitişte çınlamayı dinle.",
           "bak": "Mi’den sonra hemen Do geldi mi? Boşluk yalnız ikinci grubun üçüncü vuruşunda mı?",
           "kontrol": "Mi’den Do’ya geçişte tempo korunuyor, bitişteki Do’dan önce boşluk duyuluyor.",
           "kurtarma": "İki grup arasında duruyorsan yalnız birleşme yerini çalış. Sağ Mi, sol Do, sağ Re çal.",
           "ipucu": "Mi’den sonra saymaya yeniden birden başla.",
           "en": {
             "baslik": "Tower Echo",
-            "anlatim": "Count to four twice without stopping. Play C, D, C, E. Go straight into C, D, wait, C. Play C with the left hand and D and E with the right. Listen to the final ring.",
+            "anlatim": "Count to four twice without stopping. Play C5, D5, C5, E5. Go straight into C5, D5, rest, C5. Play C with your left hand and D and E with your right. Listen to the final ring.",
             "bak": "Did C follow E on the next beat? Was the only rest on beat three of the second group?",
             "kurtarma": "If you pause between groups, practise just the join. Play right E, left C, right D.",
             "ipucu": "Start counting at one again after E."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5 E5 C5 D5 - C5",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 56
           }
         }
       ]

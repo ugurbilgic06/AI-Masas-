@@ -9,7 +9,7 @@
       "en": "Find your first sound",
       "alt": "Boş proje ve bas davul",
       "alt_en": "An empty project and a kick drum",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -24,7 +24,8 @@
             "anlatim": "We'll use a pad-based groovebox. These lessons use the Novation Circuit Tracks with its factory sounds. Turn down Master Volume. Plug your headphones into the rear jack marked with headphones.",
             "bak": "Which jack holds the plug?",
             "kurtarma": "If it says Sync, unplug and look for the headphone symbol.",
-            "ipucu": "Start at low volume."
+            "ipucu": "Start at low volume.",
+            "kontrol": "The plug is in the jack marked with the headphone symbol."
           }
         },
         {
@@ -40,24 +41,53 @@
             "anlatim": "Start with the unit on and playback stopped. Save any unfinished work first. Press Projects. The lit squares are called pads. Tap a dim blue pad.",
             "bak": "Was your chosen pad dim blue at first?",
             "kurtarma": "Brightly coloured slots are occupied. If none are empty, don't delete any projects.",
-            "ipucu": "Stay in this project for all six lessons."
+            "ipucu": "Stay in this project for all six lessons.",
+            "kontrol": "The selected project lights up white."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Bas davulu dinle",
-          "anlatim": "Drum 1 tuşuna, sonra Note tuşuna bas. Hazır davul sesleri için akort gerekmez. Yukarıdan üçüncü sıranın en solundaki kareye dokun. Kareye tekrar dokunurken sesi rahat duyana kadar yavaşça aç.",
-          "bak": "Parmağın yukarıdan üçüncü sırada mı?",
-          "kontrol": "Tek dokunuşla dolgun bir dum sesi duyuluyor.",
-          "kurtarma": "Ses yoksa kulaklık bağlantısını kontrol et. Sesi birden açma.",
-          "ipucu": "Üst iki sıra zaman, alt iki sıra ses seçer.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
-            "baslik": "Hear the kick",
-            "anlatim": "Press Drum 1, then Note. These drum samples need no tuning. Tap the leftmost pad in the third row from the top. Gradually raise the volume as you tap again until you can hear it comfortably.",
-            "bak": "Is your finger in the third row from the top?",
-            "kurtarma": "If you hear nothing, check the headphone connection. Avoid sudden increases in volume.",
-            "ipucu": "The top two rows set timing. The bottom two choose sounds."
-          }
+            "baslik": "Two kick hits",
+            "bak": "What do you hear between the two thumps?",
+            "kurtarma": "If you hear nothing, check the headphone connection. Avoid sudden increases in volume. If the hits run together, lift your finger on and.",
+            "ipucu": "Use the top two rows for steps. Even with Record off, a quick tap on a lower-row pad changes the sound of the selected track.",
+            "anlatim": "Press Drum 1. If you are not already in Note view, press Note. These drum samples need no tuning. Tap the leftmost pad in the third row from the top. Gradually raise the volume as you tap again until you can hear it comfortably. Count one and two and. Each symbol lasts one syllable. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). Rest on each - sign. Play the pattern D-D-.",
+            "kontrol": "There is one syllable of silence between the two thumps."
+          },
+          "kontrol": "İki dum arasında bir hecelik boşluk var.",
+          "baslik": "İki bas davul vuruşu",
+          "bak": "İki dum arasında ne duyuyorsun?",
+          "kurtarma": "Ses yoksa kulaklık bağlantısını kontrol et. Sesi birden açma. Vuruşlar birleşirse ve derken parmağını kaldır.",
+          "ipucu": "Üst iki sırada adımları seçersin. Record kapalıyken bile alt iki sıraya kısa dokunuş seçili kanalın sesini değiştirir.",
+          "anlatim": "Drum 1 tuşuna bas. Note görünümü açık değilse Note tuşuna bas. Hazır davul sesleri için akort gerekmez. Yukarıdan üçüncü sıranın en solundaki kareye dokun. Kareye tekrar dokunurken sesi rahat duyana kadar yavaşça aç. Bir ve iki ve diye say. Her işaret bir hece sürer. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. Her - işaretinde bekle. D-D- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DD--",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Two quick taps",
+            "bak": "Is your finger off the pad on two?",
+            "kurtarma": "If the second hit is late, say boom boom rest rest first.",
+            "ipucu": "Keep your finger close to the pad for the second tap.",
+            "anlatim": "Count one and two and again. This time play on one and the first and. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). Rest on each - sign. Play the pattern DD--.",
+            "kontrol": "You hear a thump on each of the first two syllables. The last two are silent."
+          },
+          "kontrol": "İlk iki hecede dum duyuluyor, son ikisi sessiz.",
+          "baslik": "Peş peşe iki dokunuş",
+          "bak": "İki derken pad boş mu?",
+          "kurtarma": "İkinci dum gecikirse önce dum dum sus sus diye söyle.",
+          "ipucu": "İkinci dokunuş için parmağını kareye yakın tut.",
+          "anlatim": "Yine bir ve iki ve diye say. Bu kez bir ve derken çal. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. Her - işaretinde bekle. DD-- desenini çal."
         }
       ]
     },
@@ -70,7 +100,7 @@
       "en": "A four-beat loop",
       "alt": "On altı adımda düzenli bir nabız",
       "alt_en": "A steady pulse across sixteen steps",
-      "dk": 4,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -85,39 +115,91 @@
             "anlatim": "With Drum 1 and Note selected, press the triangular Play button. Follow the white light. Read the top row from left to right as 1 through 8, then the next row from left to right as 9 through 16. Press Play to stop.",
             "bak": "Where does the light go after the top row?",
             "kurtarma": "If the light stays still, check that Play is bright green.",
-            "ipucu": "Leave the round Record button off."
+            "ipucu": "Leave the round Record button off.",
+            "kontrol": "The white light continues from the left end of the second row."
           }
         },
         {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 72
+          },
+          "en": {
+            "baslik": "Play on one and three",
+            "bak": "Which count gets the second thump?",
+            "kurtarma": "If you also strike on two, whisper that count.",
+            "ipucu": "Give each symbol one syllable.",
+            "anlatim": "Count one and two and three and four and. Strike on one and three. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). Rest on each - sign. Play the pattern D---D---.",
+            "kontrol": "The second thump falls on three."
+          },
+          "kontrol": "İkinci dum üçe denk geliyor.",
+          "baslik": "Bir ve üçte çal",
+          "bak": "İkinci dum hangi sayıda?",
+          "kurtarma": "İkide de vuruyorsan o sayıyı fısılda.",
+          "ipucu": "Her işaret bir hece sürer.",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Bir ve üçte vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. Her - işaretinde bekle. D---D--- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "bolum": 2,
+            "tempo": 72
+          },
+          "en": {
+            "baslik": "Play all four counts",
+            "bak": "Are the thumps evenly spaced?",
+            "kurtarma": "If you speed up, say each and aloud.",
+            "ipucu": "Keep your wrist loose.",
+            "anlatim": "This time strike on each number and rest on each and. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). Rest on each - sign. Play the pattern D-D-D-D-.",
+            "kontrol": "There is one “and” between consecutive thumps."
+          },
+          "kontrol": "Her iki dum arasında bir ve var.",
+          "baslik": "Dört sayıyı da çal",
+          "bak": "Dum sesleri eşit aralıklı mı?",
+          "kurtarma": "Hızlanırsan ve hecelerini sesli söyle.",
+          "ipucu": "Bileğini gevşek tut.",
+          "anlatim": "Bu kez her sayıda vur, ve derken bekle. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. Her - işaretinde bekle. D-D-D-D- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-D-D-D-D-D-D-",
+            "bolum": 2,
+            "tempo": 80
+          },
+          "en": {
+            "baslik": "Join two bars",
+            "bak": "Did the spacing change at the new bar?",
+            "kurtarma": "If the gap grows, say four and one in one breath.",
+            "ipucu": "Allow time for the last and too.",
+            "anlatim": "Count to four twice. Return to one at the same speed after four. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). Rest on each - sign. Play the pattern D-D-D-D-D-D-D-D-.",
+            "kontrol": "The gap from four to one is the same as the other gaps between beats."
+          },
+          "kontrol": "Dörtten bire geçiş diğer vuruşlarla aynı uzunlukta.",
+          "baslik": "İki ölçüyü bağla",
+          "bak": "Yeni ölçüye girerken aralık değişti mi?",
+          "kurtarma": "Boşluk uzarsa dört ve bir sözlerini tek nefeste söyle.",
+          "ipucu": "Son ve hecesine de zaman ayır.",
+          "anlatim": "Dörde kadar iki kez say. Dörtten sonra aynı hızla bire dön. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. Her - işaretinde bekle. D-D-D-D-D-D-D-D- desenini çal."
+        },
+        {
           "tur": "serbest",
-          "baslik": "Bas davulu yerleştir",
-          "anlatim": "Üst sırada soldan birinci ve beşinci kareye kısaca dokun. Hemen alt sırada aynı iki sütuna dokun. Böylece 1, 5, 9 ve 13. adımlara birer vuruş koydun.",
-          "bak": "İki sırada ışıklar alt alta mı?",
-          "kontrol": "Üst iki sıranın birinci ve beşinci sütunları parlak.",
-          "kurtarma": "Fazladan yanan bir adımı söndürmek için ona tekrar kısa dokun.",
+          "baslik": "Bas davulu yerleştir ve say",
+          "anlatim": "Üst sırada soldan birinci ve beşinci kareye kısaca dokun. Hemen alt sırada aynı iki sütuna dokun. Böylece 1, 5, 9 ve 13. adımlara birer vuruş koydun. Play tuşuna bas. Her dum sesinde bir sayı söyle. Bir, iki, üç, dört. Işık başa dönünce ara vermeden yeniden bir de. Play ile durdur. Projeyi kaydetmek için Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
+          "bak": "Dörtten sonra bekliyor musun?",
+          "kontrol": "Üst iki sıranın birinci ve beşinci sütunları parlak. Dörtten bire geçerken vuruş aralığı değişmiyor.",
+          "kurtarma": "Fazladan yanan bir adımı söndürmek için ona tekrar kısa dokun. Aksama duyarsan durup iki sıradaki parlak adımları karşılaştır.",
           "ipucu": "Her iki vuruş arasında üç boş adım bırak.",
           "en": {
-            "baslik": "Place the kicks",
-            "anlatim": "Briefly tap the first and fifth pads from the left in the top row. Tap the same columns one row below. You now have hits on steps 1, 5, 9 and 13.",
-            "bak": "Do the lights line up vertically?",
-            "kurtarma": "Tap any extra lit step briefly again to turn it off.",
-            "ipucu": "Leave three empty steps between hits."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Döngüyü say",
-          "anlatim": "Play tuşuna bas. Her dum sesinde bir sayı söyle. Bir, iki, üç, dört. Işık başa dönünce ara vermeden yeniden bir de. Play ile durdur. Projeyi kaydetmek için Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
-          "bak": "Dörtten sonra bekliyor musun?",
-          "kontrol": "Dörtten bire geçerken vuruş aralığı değişmiyor.",
-          "kurtarma": "Aksama duyarsan durup iki sıradaki parlak adımları karşılaştır.",
-          "ipucu": "Bir tam tur bir ölçü sürüyor.",
-          "en": {
-            "baslik": "Count the loop",
-            "anlatim": "Press Play. Say one number with each kick. One, two, three, four. When the light returns to the start, say one again without pausing. Press Play to stop. To save the project, press Save, then press it again while it flashes white.",
+            "baslik": "Program the kick and count",
+            "anlatim": "Briefly tap the first and fifth pads from the left in the top row. Tap the same columns one row below. You now have hits on steps 1, 5, 9 and 13. Press Play. Say one number with each kick. One, two, three, four. When the light returns to the start, say one again without pausing. Press Play to stop. To save the project, press Save, then press it again while it flashes white.",
             "bak": "Do you pause after four?",
-            "kurtarma": "If the pulse stumbles, stop and compare the bright steps in both rows.",
-            "ipucu": "One full loop lasts one bar."
+            "kurtarma": "Tap any extra lit step briefly again to turn it off. If the pulse stumbles, stop and compare the bright steps in both rows.",
+            "ipucu": "Leave three empty steps between hits.",
+            "kontrol": "The first and fifth pads in each of the top two rows are bright. The beat stays steady from four to one."
           }
         }
       ]
@@ -131,54 +213,89 @@
       "en": "Answer with the snare",
       "alt": "İki ve dörtte iki ses birlikte",
       "alt_en": "Two sounds together on beats two and four",
-      "dk": 3,
+      "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Trampeti tanı",
-          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Drum 2 tuşuna bas. Note görünümünde yukarıdan üçüncü sırada soldan üçüncü kareye dokun. Bas davuldan daha keskin olan tak sesini dinle.",
-          "bak": "Drum 2 seçili mi?",
-          "kontrol": "Keskin bir trampet sesi duyuluyor.",
-          "kurtarma": "Dum duyarsan üçüncü sırada soldan üç pad sayıp tekrar dene.",
-          "ipucu": "Her davul kanalının adımları ayrı.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "tempo": 72
+          },
           "en": {
             "baslik": "Meet the snare",
-            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. Press Drum 2. In Note view, tap the third pad from the left in the third row from the top. Listen for a sharper crack than the kick.",
-            "bak": "Is Drum 2 selected?",
-            "kurtarma": "If you hear a thump, count three pads from the left in the third row and try again.",
-            "ipucu": "Each drum track has its own steps."
-          }
+            "bak": "Does each tap sound sharp?",
+            "kurtarma": "If you hear a thump, count three pads from the left in the third row and try again. If you hear a double hit, lift your finger after each strike.",
+            "ipucu": "Each drum track has its own steps.",
+            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. Press Drum 2. If you are not already in Note view, press Note. In Note view, tap the third pad from the left in the third row from the top. Listen for a sharper crack than the kick. Count one and two and. Strike on the numbers. With Play and Record off, use the third row from the top in Note view. For T, tap pad 3 from the left (snare). Rest on each - sign. Play the pattern T-T-.",
+            "kontrol": "You hear two short cracks."
+          },
+          "kontrol": "İki kısa tak duyuluyor.",
+          "baslik": "Trampeti tanı",
+          "bak": "Her dokunuşta keskin bir tak var mı?",
+          "kurtarma": "Dum duyarsan üçüncü sırada soldan üç pad sayıp tekrar dene. Çift ses gelirse her vuruştan sonra parmağını kaldır.",
+          "ipucu": "Her davul kanalının adımları ayrı.",
+          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Drum 2 tuşuna bas. Note görünümü açık değilse Note tuşuna bas. Note görünümünde yukarıdan üçüncü sırada soldan üçüncü kareye dokun. Bas davuldan daha keskin olan tak sesini dinle. Bir ve iki ve diye say. Sayılarda vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. T için soldan 3. kareye (trampet) dokun. Her - işaretinde bekle. T-T- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "--T---T-",
+            "bolum": 2,
+            "tempo": 72
+          },
+          "en": {
+            "baslik": "Answer on two and four",
+            "bak": "When does the first crack come in?",
+            "kurtarma": "If you come in early, keep your hand up through one and.",
+            "ipucu": "Stress the counts two and four.",
+            "anlatim": "Count one and two and three and four and. Strike only on two and four. With Play and Record off, use the third row from the top in Note view. For T, tap pad 3 from the left (snare). Rest on each - sign. Play the pattern --T---T-.",
+            "kontrol": "One and three are silent. The snare sounds on two and four."
+          },
+          "kontrol": "Bir ve üç sessiz, iki ve dörtte trampet var.",
+          "baslik": "İki ve dörtte cevap ver",
+          "bak": "İlk tak ne zaman geliyor?",
+          "kurtarma": "Erken girersen bir ve derken elini havada tut.",
+          "ipucu": "İki ve dört sayılarını vurgula.",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Yalnız iki ve dörtte vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. T için soldan 3. kareye (trampet) dokun. Her - işaretinde bekle. --T---T- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 76
+          },
+          "en": {
+            "baslik": "Alternate kick and snare",
+            "bak": "Which sound follows each thump?",
+            "kurtarma": "If a sound repeats, position two fingers over separate pads.",
+            "ipucu": "In the loop the kick will also play on two and four.",
+            "anlatim": "Play kick on one and three and snare on two and four. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). For T, tap pad 3 from the left (snare). Rest on each - sign. Play the pattern D-T-D-T-.",
+            "kontrol": "The kick and snare alternate at even intervals."
+          },
+          "kontrol": "Dum ve tak eşit aralıklarla sırayla duyuluyor.",
+          "baslik": "Dum ve tak sırayla",
+          "bak": "Her dumdan sonra hangi ses geliyor?",
+          "kurtarma": "Aynı ses tekrarlanırsa iki parmağını ayrı padlerin üzerinde hazırla.",
+          "ipucu": "Döngüde iki ve dörtte bas davul da çalacak.",
+          "anlatim": "Bir ve üçte bas davul, iki ve dörtte trampet çal. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. T için soldan 3. kareye (trampet) dokun. Her - işaretinde bekle. D-T-D-T- desenini çal."
         },
         {
           "tur": "serbest",
-          "baslik": "İki ve dördü işaretle",
-          "anlatim": "Üst sırada soldan beşinci kareye kısa dokun. Tam altındaki kareye de kısa dokun. Bunlar 5 ve 13. adımlar.",
-          "bak": "İki ışık aynı sütunda mı?",
-          "kontrol": "Drum 2 kanalında yalnız 5 ve 13. adımlar parlak.",
-          "kurtarma": "Yanlış adımı tekrar dokunarak kapat. Soldan beşinci sütunu bul.",
+          "baslik": "Trampeti ekle ve dinle",
+          "anlatim": "Drum 2 kanalında Note görünümünde üçüncü sırada soldan 3. kareye (trampet) tekrar kısaca dokun. Üst sırada soldan beşinci kareye kısa dokun. Tam altındaki kareye de kısa dokun. Bunlar 5 ve 13. adımlar. Play ile başlat. Bas davulla dörde kadar say. İki ve dört derken trampeti de dinle. Play ile durdur. Projeyi kaydetmek için Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
+          "bak": "Hangi sayılarda tak duyuyorsun?",
+          "kontrol": "Drum 2 kanalında yalnız 5 ve 13. adımlar parlak. İki ve dörtte dum ile tak üst üste geliyor.",
+          "kurtarma": "Yanlış adımı tekrar dokunarak kapat. Soldan beşinci sütunu bul. Trampet tek başına kalıyorsa Drum 1 kanalında 5 ve 13. adımları kontrol et. Eksik olanı ekle.",
           "ipucu": "Adım 5, ikinci vuruşun başı.",
           "en": {
-            "baslik": "Mark two and four",
-            "anlatim": "Briefly tap the fifth pad from the left in the top row. Briefly tap the pad directly below it. These are steps 5 and 13.",
-            "bak": "Are both lights in the same column?",
-            "kurtarma": "Tap a misplaced hit again to remove it. Find the fifth column from the left.",
-            "ipucu": "Step 5 starts beat two."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Birlikte dinle",
-          "anlatim": "Play ile başlat. Bas davulla dörde kadar say. İki ve dört derken trampeti de dinle. Play ile durdur. Projeyi kaydetmek için Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
-          "bak": "Hangi sayılarda tak duyuyorsun?",
-          "kontrol": "İki ve dörtte dum ile tak üst üste geliyor.",
-          "kurtarma": "Trampet tek başına kalıyorsa Drum 1 kanalında 5 ve 13. adımları kontrol et. Eksik olanı ekle.",
-          "ipucu": "Bir ve üçte yalnız bas davul var.",
-          "en": {
-            "baslik": "Hear both tracks",
-            "anlatim": "Press Play. Count to four with the kick. Listen for the snare as you say two and four. Press Play to stop. To save the project, press Save, then press it again while it flashes white.",
+            "baslik": "Add the snare and listen",
+            "anlatim": "In Note view on Drum 2, give pad 3 from the left in row three (snare) another quick tap. Briefly tap the fifth pad from the left in the top row. Briefly tap the pad directly below it. These are steps 5 and 13. Press Play. Count to four with the kick. Listen for the snare as you say two and four. Press Play to stop. To save the project, press Save, then press it again while it flashes white.",
             "bak": "On which counts do you hear the crack?",
-            "kurtarma": "If the snare sounds alone, check steps 5 and 13 on Drum 1. Add any missing kick.",
-            "ipucu": "Only the kick plays on one and three."
+            "kurtarma": "Tap a misplaced hit again to remove it. Find the fifth column from the left. If the snare sounds alone, check steps 5 and 13 on Drum 1. Add any missing kick.",
+            "ipucu": "Step 5 starts beat two.",
+            "kontrol": "Only steps 5 and 13 are bright on Drum 2. The kick and snare sound together on two and four."
           }
         }
       ]
@@ -192,54 +309,89 @@
       "en": "Play between the beats",
       "alt": "Kapalı hi-hat ile ara vuruşlar",
       "alt_en": "Offbeats on the closed hi-hat",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Zil sesini bul",
-          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Drum 3 tuşuna bas. Note görünümünde yukarıdan üçüncü sırada soldan beşinci kareye dokun. Bu kısa çik sesi kapalı hi-hat zilidir.",
-          "bak": "Üçüncü sırada hangi sütuna dokundun?",
-          "kontrol": "Kısa bir metalik ses duyuluyor.",
-          "kurtarma": "Ses uzun sürüyorsa aynı sırada en soldan beşe kadar sayıp yeniden dokun.",
-          "ipucu": "Çik sesinin ne çabuk kesildiğini dinle.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "K-K-",
+            "bolum": 2,
+            "tempo": 72
+          },
           "en": {
-            "baslik": "Find the cymbal",
-            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. Press Drum 3. In Note view, tap the fifth pad from the left in the third row from the top. That short chick is the closed hi-hat.",
-            "bak": "Which column did you tap in the third row?",
-            "kurtarma": "If it rings out, count to five from the far left of that row and tap again.",
-            "ipucu": "Notice how quickly the sound cuts off."
-          }
+            "baslik": "Play the short hi-hat",
+            "bak": "Is there a gap between ticks?",
+            "kurtarma": "If it rings out, count to five from the far left of that row and tap again. If the ticks bunch up, rest on and.",
+            "ipucu": "Tap lightly with your fingertip.",
+            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. Press Drum 3. If you are not already in Note view, press Note. In Note view, tap the fifth pad from the left in the third row from the top. That short chick is the closed hi-hat. Count one and two and. Strike on the numbers. With Play and Record off, use the third row from the top in Note view. For K, tap pad 5 from the left (closed hi-hat). Rest on each - sign. Play the pattern K-K-.",
+            "kontrol": "Each hi-hat sound ends before the next tap."
+          },
+          "kontrol": "Her çik bir sonraki dokunuştan önce kesiliyor.",
+          "baslik": "Kısa zil sesini çal",
+          "bak": "Çik sesleri arasında boşluk var mı?",
+          "kurtarma": "Ses uzun sürüyorsa aynı sırada en soldan beşe kadar sayıp yeniden dokun. Sesler sıkışırsa ve derken bekle.",
+          "ipucu": "Parmak ucuyla hafifçe dokun.",
+          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Drum 3 tuşuna bas. Note görünümü açık değilse Note tuşuna bas. Note görünümünde yukarıdan üçüncü sırada soldan beşinci kareye dokun. Bu kısa çik sesi kapalı hi-hat zilidir. Bir ve iki ve diye say. Sayılarda vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. K için soldan 5. kareye (kapalı hi-hat) dokun. Her - işaretinde bekle. K-K- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "-K-K-K-K",
+            "bolum": 2,
+            "tempo": 72
+          },
+          "en": {
+            "baslik": "Play the ands",
+            "bak": "Is there a tick after four too?",
+            "kurtarma": "If you strike on the numbers, tap them with your foot.",
+            "ipucu": "The first syllable is silent.",
+            "anlatim": "Count one and two and three and four and. Strike only on each and. With Play and Record off, use the third row from the top in Note view. For K, tap pad 5 from the left (closed hi-hat). Rest on each - sign. Play the pattern -K-K-K-K.",
+            "kontrol": "You hear a hi-hat after each number."
+          },
+          "kontrol": "Her sayıdan sonra bir çik geliyor.",
+          "baslik": "Ve hecelerini çal",
+          "bak": "Dörtten sonra da zil var mı?",
+          "kurtarma": "Sayıda vuruyorsan sayıları ayağınla tut.",
+          "ipucu": "İlk hece sessiz.",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Yalnız ve derken vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. K için soldan 5. kareye (kapalı hi-hat) dokun. Her - işaretinde bekle. -K-K-K-K desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DKDKDKDK",
+            "bolum": 2,
+            "tempo": 76
+          },
+          "en": {
+            "baslik": "Interleave kick and hi-hat",
+            "bak": "Does the tick fall halfway between thumps?",
+            "kurtarma": "If the hi-hat is late, keep one hand over each pad.",
+            "ipucu": "Say boom tick first.",
+            "anlatim": "Play kick on the numbers and hi-hat on the ands. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). For K, tap pad 5 from the left (closed hi-hat). Play the pattern DKDKDKDK.",
+            "kontrol": "The kick and hi-hat alternate at even intervals."
+          },
+          "kontrol": "Dum ve çik arasında eşit aralıklar var.",
+          "baslik": "Bas davulla zili sırayla çal",
+          "bak": "Zil iki dumun ortasına geliyor mu?",
+          "kurtarma": "Zil gecikirse her elini bir padin üzerinde tut.",
+          "ipucu": "Önce dum çik diye söyle.",
+          "anlatim": "Sayıları bas davulla, ve hecelerini zille çal. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. K için soldan 5. kareye (kapalı hi-hat) dokun. DKDKDKDK desenini çal."
         },
         {
           "tur": "serbest",
-          "baslik": "Boşlukları doldur",
-          "anlatim": "Üst sırada soldan üçüncü ve yedinci kareye kısa dokun. İkinci sırada da aynı sütunlara dokun. Zil artık 3, 7, 11 ve 15. adımlarda.",
-          "bak": "Her sırada sağdan ikinci pad de parlak mı?",
-          "kontrol": "Üst iki sırada üçüncü ve yedinci sütunlar parlak.",
-          "kurtarma": "Sütunlar kaydıysa yanlış adımları tekrar dokunarak kapat. Her sırayı soldan say.",
+          "baslik": "Zili aralara yerleştir",
+          "anlatim": "Drum 3 kanalında Note görünümünde üçüncü sırada soldan 5. kareye (kapalı hi-hat) tekrar kısaca dokun. Üst sırada soldan üçüncü ve yedinci kareye kısa dokun. İkinci sırada da aynı sütunlara dokun. Zil artık 3, 7, 11 ve 15. adımlarda. Play ile başlat. Bir ve iki ve üç ve dört ve diye say. Sayıları bas davulla, her ve hecesini zille söyle. Play ile durdur. Projeyi kaydetmek için Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
+          "bak": "Zil hangi heceye denk geliyor?",
+          "kontrol": "Üst iki sırada üçüncü ve yedinci sütunlar parlak. Dört ile sonraki bir arasında da çik duyuluyor.",
+          "kurtarma": "Sütunlar kaydıysa yanlış adımları tekrar dokunarak kapat. Her sırayı soldan say. Saymak zor gelirse bir tur yalnız dum ve çik diye eşlik et.",
           "ipucu": "Zil, iki bas davul vuruşunun tam ortasında.",
           "en": {
-            "baslik": "Fill the gaps",
-            "anlatim": "Briefly tap the third and seventh pads from the left in the top row. Tap the same columns in row two. The hi-hat now plays on steps 3, 7, 11 and 15.",
-            "bak": "Is the second pad from the right lit brightly in each row too?",
-            "kurtarma": "If the columns are off, tap the misplaced steps again to clear them. Count each row from the left.",
-            "ipucu": "The hi-hat falls halfway between kicks."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Ve diye say",
-          "anlatim": "Play ile başlat. Bir ve iki ve üç ve dört ve diye say. Sayıları bas davulla, her ve hecesini zille söyle. Play ile durdur. Projeyi kaydetmek için Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
-          "bak": "Zil hangi heceye denk geliyor?",
-          "kontrol": "Dört ile sonraki bir arasında da çik duyuluyor.",
-          "kurtarma": "Saymak zor gelirse bir tur yalnız dum ve çik diye eşlik et.",
-          "ipucu": "Dörtten sonraki ve hecesini unutma.",
-          "en": {
-            "baslik": "Count the ands",
-            "anlatim": "Press Play. Count one and two and three and four and. Say the numbers with the kick and each and with the hi-hat. Press Play to stop. To save the project, press Save, then press it again while it flashes white.",
+            "baslik": "Place the hi-hat between beats",
+            "anlatim": "In Note view on Drum 3, give pad 5 from the left in row three (closed hi-hat) another quick tap. Briefly tap the third and seventh pads from the left in the top row. Tap the same columns in row two. The hi-hat now plays on steps 3, 7, 11 and 15. Press Play. Count one and two and three and four and. Say the numbers with the kick and each and with the hi-hat. Press Play to stop. To save the project, press Save, then press it again while it flashes white.",
             "bak": "Which syllable falls on the hi-hat?",
-            "kurtarma": "If counting is hard, sing just boom and chick along for one loop.",
-            "ipucu": "Remember the and after four."
+            "kurtarma": "If the columns are off, tap the misplaced steps again to clear them. Count each row from the left. If counting is hard, sing just boom and chick along for one loop.",
+            "ipucu": "The hi-hat falls halfway between kicks.",
+            "kontrol": "Columns three and seven are bright in the top two rows. You hear the hi-hat between four and the next one."
           }
         }
       ]
@@ -251,56 +403,108 @@
       "sira": 5,
       "baslik": "Trampeti erkene çek",
       "en": "Move the snare earlier",
-      "alt": "Tek bir değişikliği dinle ve geri al",
-      "alt_en": "Hear one change and undo it",
-      "dk": 3,
+      "alt": "Trampeti elle çal, bir adım kaydır ve geri al",
+      "alt_en": "Play the snare by hand, shift it one step and move it back",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Yerini hatırla",
-          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Drum 2 tuşuna bas. Note görünümünde 13. adımı bul. İkinci sırada soldan beşinci pad. Play ile bir tur dinle ve durdur.",
+          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Drum 2 tuşuna bas. Note görünümü açık değilse Note tuşuna bas. Note görünümünde 13. adımı bul. İkinci sırada soldan beşinci pad. Play ile bir tur dinle ve durdur.",
           "bak": "Dört derken hangi padin üzerinden ışık geçiyor?",
           "kontrol": "Dördüncü vuruşta bas davul ve trampet birlikte duyuluyor.",
-          "kurtarma": "Trampet eksikse Drum 2 kanalında 13. adımı kısa dokunuşla aç.",
+          "kurtarma": "Trampet eksikse Drum 2 kanalında üçüncü sırada soldan 3. kareye kısaca dokun. 5 ve 13. adımlardan yalnızca sönük olanları aç. 12 açıksa kapat.",
           "ipucu": "Üst sıradaki 5. adım yerinde kalacak.",
           "en": {
             "baslik": "Locate the hit",
-            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. Press Drum 2. In Note view, find step 13. It's the fifth pad from the left in row two. Press Play, listen for one loop and stop.",
+            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. Press Drum 2. If you are not already in Note view, press Note. In Note view, find step 13. It's the fifth pad from the left in row two. Press Play, listen for one loop and stop.",
             "bak": "Which pad does the light cross as you say four?",
-            "kurtarma": "If the snare is missing, briefly tap step 13 on Drum 2 to add it.",
-            "ipucu": "Keep step 5 in the top row in place."
+            "kurtarma": "If the snare is missing, briefly tap the third pad from the left in row three on Drum 2. Turn on steps 5 and 13 only if off. Turn off step 12 if it is on.",
+            "ipucu": "Keep step 5 in the top row in place.",
+            "kontrol": "The kick and snare sound together on beat four."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Bir adım sola kaydır",
-          "anlatim": "İkinci sırada soldan beşinci kareye kısa dokunup 13. adımı kapat. Hemen solundaki 12. adımı aç. Play ile dinle.",
-          "bak": "İkinci sırada soldan dördüncü pad mi parlak?",
-          "kontrol": "Trampet dördüncü bas davuldan hemen önce duyuluyor.",
-          "kurtarma": "Peş peşe iki tak duyarsan dur. 12 açık, 13 kapalı olsun. Yeniden başlat.",
-          "ipucu": "Önce tak, hemen ardından dum.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "----T-------T---",
+            "bolum": 2,
+            "tempo": 96
+          },
           "en": {
-            "baslik": "Shift one step left",
-            "anlatim": "Briefly tap the fifth pad from the left in row two to turn off step 13. Turn on step 12 immediately to its left. Press Play to listen.",
-            "bak": "Is the fourth pad from the left in row two bright?",
-            "kurtarma": "If you hear two cracks in succession, stop. Leave 12 on and 13 off. Start again.",
-            "ipucu": "A crack, then a thump right after it."
-          }
+            "baslik": "Five and thirteen",
+            "bak": "Did you strike on the same count in both rows?",
+            "kurtarma": "If you lose count, try just the first eight steps.",
+            "ipucu": "Here you are counting the steps of the loop.",
+            "anlatim": "Each symbol is one step. Fit two steps into each beat. Count from one to eight twice and strike on five in each row. With Play and Record off, use the third row from the top in Note view. For T, tap pad 3 from the left (snare). Rest on each - sign. Play the pattern ----T-------T---.",
+            "kontrol": "The snare sounds on steps 5 and 13."
+          },
+          "kontrol": "Trampet 5 ve 13. adımlarda duyuluyor.",
+          "baslik": "Beş ve on üç",
+          "bak": "İki sırada da aynı sayıda mı vurdun?",
+          "kurtarma": "Saymayı karıştırırsan önce yalnız ilk sekiz adımı dene.",
+          "ipucu": "Burada döngünün adımlarını sayıyorsun.",
+          "anlatim": "Her işaret bir adım. İkişer adımı bir vuruşa sığdır. Birden sekize iki kez say ve her sırada beşte vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. T için soldan 3. kareye (trampet) dokun. Her - işaretinde bekle. ----T-------T--- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "----T------T----",
+            "bolum": 2,
+            "tempo": 96
+          },
+          "en": {
+            "baslik": "Move the second snare hit earlier",
+            "bak": "Which step gets the second hit?",
+            "kurtarma": "If the first hit shifts too, remember five first, then four.",
+            "ipucu": "Change only the second row.",
+            "anlatim": "Count to eight twice again. Strike on five in the first row and four in the second. With Play and Record off, use the third row from the top in Note view. For T, tap pad 3 from the left (snare). Rest on each - sign. Play the pattern ----T------T----.",
+            "kontrol": "The first crack falls on step 5 and the second on step 12."
+          },
+          "kontrol": "İlk tak 5, ikincisi 12. adımda.",
+          "baslik": "İkinci trampet vuruşunu öne al",
+          "bak": "İkinci tak hangi adıma geldi?",
+          "kurtarma": "İlk vuruş da kayarsa önce beş, sonra dört diye hatırla.",
+          "ipucu": "Yalnız ikinci sırayı değiştir.",
+          "anlatim": "Yine sekize kadar iki kez say. İlk sırada beşte, ikinci sırada dörtte vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. T için soldan 3. kareye (trampet) dokun. Her - işaretinde bekle. ----T------T---- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---D---D--TD---",
+            "bolum": 2,
+            "tempo": 96
+          },
+          "en": {
+            "baslik": "Kick right after the snare",
+            "bak": "Is there an empty step between the snare and the last kick?",
+            "kurtarma": "If there is a gap, isolate counts four and five of the second row.",
+            "ipucu": "Keep a finger ready for the final kick. Then you’ll select the snare again on Drum 2.",
+            "anlatim": "Play the kick on steps 1, 5, 9 and 13. This time add snare only on step 12. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). For T, tap pad 3 from the left (snare). Rest on each - sign. Play the pattern D---D---D--TD---.",
+            "kontrol": "The crack and the last thump fall on consecutive steps."
+          },
+          "kontrol": "Tak ve son dum ardışık iki adımda duyuluyor.",
+          "baslik": "Tak sesinden hemen sonra dum",
+          "bak": "Tak ile son dum arasında boş adım var mı?",
+          "kurtarma": "Arada boşluk kalırsa ikinci sıranın dört ve beşini tek başına çal.",
+          "ipucu": "Son dum için bir parmağını bas davulda hazır tut. Ardından Drum 2 için trampeti yeniden seçeceksin.",
+          "anlatim": "Bas davulu 1, 5, 9 ve 13. adımlarda çal. Bu kez yalnız 12. adıma trampet ekle. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. T için soldan 3. kareye (trampet) dokun. Her - işaretinde bekle. D---D---D--TD--- desenini çal."
         },
         {
           "tur": "serbest",
-          "baslik": "Eski hâline dön",
-          "anlatim": "Çalarken ikinci sıradaki 12. adımı kapat. Hemen sağındaki 13. adımı aç. Sonraki turda dört derken iki sesi dinle. Play ile durdur. Projeyi kaydetmek için Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
-          "bak": "Trampet yeniden dörde oturdu mu?",
-          "kontrol": "Dörtte iki ses aynı anda başlıyor.",
-          "kurtarma": "Beyaz ışık adımları örtüyorsa dur. İkinci sırada yalnız soldan beşinci pad parlak kalsın.",
-          "ipucu": "Değişikliği duymak için bir tam tur bekle.",
+          "baslik": "Trampeti kaydır ve geri al",
+          "anlatim": "Play ve Record kapalıyken Drum 2 kanalında Note görünümünde yukarıdan üçüncü sırada soldan 3. kareye (trampet) tekrar kısaca dokun. 5. adımı açık bırak. İkinci sırada soldan beşinci kareye kısa dokunup 13. adımı kapat. Hemen solundaki 12. adımı aç. Play ile bir tur dinle ve durdur. 12. adımı kapatıp 13. adımı aç. Play ile tekrar dinle. Trampeti iki ve dörtte duyunca Play ile durdur. Save tuşuna bas, tuş beyaz yanıp sönerken tekrar bas.",
+          "bak": "İlk turda dörtten hemen önce gelen tak, ikinci turda dum ile aynı anda mı geliyor?",
+          "kontrol": "Trampet ilk turda 5 ve 12. adımlarda, ikinci turda 5 ve 13. adımlarda duyuluyor.",
+          "kurtarma": "Tak yerine dum duyarsan dur. Drum 2 kanalında üçüncü sırada soldan 3. kareye yeniden kısaca dokun. Kaydetmeden önce üst iki sırada yalnız 5 ve 13 parlak olsun. Tekrar dinle.",
+          "ipucu": "Üçüncü sıradan trampeti seç. Yerini değiştirmek için ikinci sırayı kullan.",
           "en": {
-            "baslik": "Restore the beat",
-            "anlatim": "While the loop plays, turn off step 12 in row two. Turn on step 13 immediately to its right. Listen to both sounds on four in the next loop. Press Play to stop. To save the project, press Save, then press it again while it flashes white.",
-            "bak": "Is the snare back on four?",
-            "kurtarma": "If the white light obscures the steps, stop. Leave only the fifth pad from the left bright in row two.",
-            "ipucu": "Give the change a full loop to come around."
+            "baslik": "Shift the snare and move it back",
+            "anlatim": "With Play and Record off in Note view on Drum 2, give the third pad from the left in the third row from the top (snare) another quick tap. Leave step 5 on. Briefly tap the fifth pad from the left in row two to turn off step 13. Turn on step 12 just to its left. Press Play, listen for one loop and stop. Turn off step 12 and turn step 13 back on. Press Play again. Once you hear the snare on two and four, press Play to stop. Press Save, then press it again while it flashes white.",
+            "bak": "Does the snare hit just before four on the first pass and together with the kick on four on the second pass?",
+            "kurtarma": "If you hear a thump instead of a crack, stop. On Drum 2, briefly tap the third pad from the left in row three again. Before saving, make sure only steps 5 and 13 are bright in the top two rows. Listen again.",
+            "ipucu": "Select the snare in row three. Use row two to move the hit.",
+            "kontrol": "The snare sounds on steps 5 and 12 on the first pass, then on steps 5 and 13 on the second."
           }
         }
       ]
@@ -312,56 +516,108 @@
       "sira": 6,
       "baslik": "Üç kanalla kısa performans",
       "en": "A short three-track performance",
-      "alt": "Bas davulla başla, trampeti ve zili sırayla kat",
-      "alt_en": "Start with the kick and bring in the snare and hi-hat in turn",
-      "dk": 4,
+      "alt": "Üç sesi elle çal, sonra kanalları sırayla aç",
+      "alt_en": "Play three sounds by hand, then bring in the tracks one by one",
+      "dk": 6,
       "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "bolum": 2,
+            "tempo": 80
+          },
+          "en": {
+            "baslik": "Set the pulse",
+            "bak": "Do you hear the same sound on every number?",
+            "kurtarma": "If you hear hi-hat, return to the far left of row three.",
+            "ipucu": "Lift your finger on each and.",
+            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. Press Drum 1. If you are not already in Note view, press Note. Count one and two and three and four and. Strike on the numbers. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). Rest on each - sign. Play the pattern D-D-D-D-.",
+            "kontrol": "You hear four evenly spaced thumps."
+          },
+          "kontrol": "Dört eşit aralıklı dum duyuluyor.",
+          "baslik": "Nabzı kur",
+          "bak": "Her sayıda aynı sesi duyuyor musun?",
+          "kurtarma": "Zil gelirse üçüncü sıranın en soluna dön.",
+          "ipucu": "Ve derken parmağını kaldır.",
+          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Drum 1 tuşuna bas. Note görünümü açık değilse Note tuşuna bas. Bir ve iki ve üç ve dört ve diye say. Sayılarda vur. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. Her - işaretinde bekle. D-D-D-D- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 80
+          },
+          "en": {
+            "baslik": "Answer with the snare",
+            "bak": "Which sound did you hear on four?",
+            "kurtarma": "If you lose the order, say boom crack boom crack.",
+            "ipucu": "Leave the ands silent.",
+            "anlatim": "Replace the kick with snare on two and four. Keep the kick on one and three. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). For T, tap pad 3 from the left (snare). Rest on each - sign. Play the pattern D-T-D-T-.",
+            "kontrol": "The last hit of the bar is a snare."
+          },
+          "kontrol": "Ölçü trampetle bitiyor.",
+          "baslik": "Trampetle karşılık ver",
+          "bak": "Dörtte hangi sesi duydun?",
+          "kurtarma": "Sıra karışırsa dum tak dum tak diye söyle.",
+          "ipucu": "Ve hecelerini boş bırak.",
+          "anlatim": "İki ve dörtte bas davul yerine trampet çal. Bir ve üçte bas davulla devam et. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. T için soldan 3. kareye (trampet) dokun. Her - işaretinde bekle. D-T-D-T- desenini çal."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DKTKDKTK",
+            "bolum": 2,
+            "tempo": 80
+          },
+          "en": {
+            "baslik": "Combine all three sounds",
+            "bak": "Does the hi-hat follow both the kick and the snare?",
+            "kurtarma": "If you stumble, repeat the first four symbols slowly.",
+            "ipucu": "After the last hi-hat, you’ll need to select the kick again on Drum 1 before opening Mixer.",
+            "anlatim": "Play kick on one and three and snare on two and four. Add hi-hat on every and. With Play and Record off, use the third row from the top in Note view. For D, tap pad 1 from the left (kick). For T, tap pad 3 from the left (snare). For K, tap pad 5 from the left (closed hi-hat). Play the pattern DKTKDKTK.",
+            "kontrol": "You hear thump, chick, crack, chick twice."
+          },
+          "kontrol": "Dum çik tak çik dizisi iki kez duyuluyor.",
+          "baslik": "Üç sesi birleştir",
+          "bak": "Hem dum hem tak sesinden sonra zil geliyor mu?",
+          "kurtarma": "Takıldıysan ilk dört işareti yavaşça tekrarla.",
+          "ipucu": "Son çik sesinden sonra Mixer’a geçmeden önce Drum 1 için bas davulu yeniden seçmen gerekecek.",
+          "anlatim": "Bir ve üçte bas davul, iki ve dörtte trampet çal. Her ve hecesine zil ekle. Play ve Record kapalıyken Note görünümünde yukarıdan üçüncü sırayı kullan. D için soldan 1. kareye (bas davul) dokun. T için soldan 3. kareye (trampet) dokun. K için soldan 5. kareye (kapalı hi-hat) dokun. DKTKDKTK desenini çal."
+        },
         {
           "tur": "serbest",
           "baslik": "Kanalları hazırla",
-          "anlatim": "Önceki derste kaydettiğin proje açık değilse Projects tuşuna basıp o projenin padine dokun. Çalma durmuşken Mixer tuşuna bas. En üst sırada Drum 2 ve Drum 3 tuşlarının hizasındaki karelere birer kez dokun. Bu iki kanal şimdi sessiz.",
-          "bak": "Drum 1 hizasındaki pad parlak kaldı mı?",
-          "kontrol": "Üst sırada trampet ve zil padleri soluk, bas davul padi parlak.",
-          "kurtarma": "Yanlış kanalı susturduysan aynı kareye tekrar dokun.",
-          "ipucu": "Mixer görünümünde üst sıradaki her pad bir kanalı susturur.",
+          "anlatim": "Play ve Record kapalıyken Drum 1 tuşuna bas. Note görünümü açık değilse Note tuşuna bas. Yukarıdan üçüncü sırada en soldaki kareye (bas davul) kısaca dokun. Dum sesini duyunca Mixer tuşuna bas. Üst sırada Drum 1 soluksa dokunup aç. Drum 2 ve Drum 3 padlerinden parlak olanlara birer kez dokunup bu kanalları sustur.",
+          "bak": "Dum sesini duydun mu? Mixer’da Drum 1 parlak, Drum 2 ve Drum 3 soluk mu?",
+          "kontrol": "Seçtiğin ses bas davul. Mixer üst sırasında Drum 1 parlak, Drum 2 ve Drum 3 soluk.",
+          "kurtarma": "Çik ya da tak duyarsan Drum 1 kanalında Note görünümünde üçüncü sıranın en soluna kısaca dokun. Mixer’da yanlış kanalı susturduysan aynı pade tekrar dokun.",
+          "ipucu": "Sesi Note görünümünde seç. Mixer’da soluk pad sessiz kanalı gösterir.",
           "en": {
             "baslik": "Prepare the tracks",
-            "anlatim": "If the project you saved in the last lesson isn't open, press Projects and tap that project's pad. With playback stopped, press Mixer. In the top row, tap the pads aligned with the Drum 2 and Drum 3 buttons once each. Both tracks are now muted.",
-            "bak": "Is the pad aligned with Drum 1 still bright?",
-            "kurtarma": "If you muted the wrong track, tap its pad again.",
-            "ipucu": "In Mixer view each top-row pad mutes a track."
+            "anlatim": "With Play and Record off, press Drum 1. If you are not already in Note view, press Note. Briefly tap the leftmost pad in the third row from the top (kick). Once you hear the thump, press Mixer. In the top row, tap Drum 1 if dim to unmute it. Check the Drum 2 and Drum 3 pads. Tap each bright one once to mute that track.",
+            "bak": "Did you hear the thump? In Mixer, is Drum 1 bright with Drum 2 and Drum 3 dim?",
+            "kurtarma": "If you hear a chick or a crack, briefly tap the leftmost pad in row three in Note view on Drum 1. If you muted the wrong track in Mixer, tap its pad again.",
+            "ipucu": "Choose the sound in Note view. A dim pad in the top row of Mixer means the track is muted.",
+            "kontrol": "The selected sound is the kick. In the top row of Mixer, Drum 1 is bright and Drum 2 and Drum 3 are dim."
           }
         },
         {
           "tur": "serbest",
-          "baslik": "Trampeti kat",
-          "anlatim": "Play ile başlat. Yalnız bas davulu dinleyerek dörde kadar say. Sonraki birde üst sırada Drum 2 hizasındaki soluk kareye dokun.",
-          "bak": "Trampet hangi sayıda geri geliyor?",
-          "kontrol": "Pad parlıyor ve iki ile dörtte trampet duyuluyor.",
-          "kurtarma": "Zil geldiyse Drum 3 padini yeniden sustur. Drum 2 padini aç.",
-          "ipucu": "Kanalı birde aç, trampeti ikide duy.",
+          "baslik": "Kanalları sırayla aç",
+          "anlatim": "Mixer’da Play ile başlat. Yalnız bas davulu dinleyerek dörde kadar say. Sonraki birde üst sırada Drum 2 hizasındaki soluk kareye dokun. Üçüncü turun başında üst sırada Drum 3 hizasındaki soluk kareye dokun. Bir tur boyunca bir ve iki ve üç ve dört ve diye say. Son ve hecesinden sonra Play ile durdur.",
+          "bak": "İlk turda yalnız dum mu duyuyorsun? Tak ve çik hangi turlarda katılıyor?",
+          "kontrol": "İlk turda yalnız bas davul duyuluyor. İkinci turda iki ve dörtte trampet, üçüncü turda her ve hecesinde zil ekleniyor.",
+          "kurtarma": "İlk turda dum yerine çik duyarsan dur. Drum 1 tuşuna basıp Note görünümünde üçüncü sıranın en soluna kısaca dokun. Mixer’a dön. Drum 1 parlak, Drum 2 ve Drum 3 solukken yeniden başla. İki ve dörtte tak yerine dum gelirse aynı işlemi Drum 2 için üçüncü sırada soldan 3. kareyle yap. Üçüncü turda zil eksikse Mixer’da Drum 3 padine bak. Soluksa dokunup aç.",
+          "ipucu": "İkinci turun başında Drum 2’yi, üçüncü turun başında Drum 3’ü aç.",
           "en": {
-            "baslik": "Bring in the snare",
-            "anlatim": "Press Play. Count to four with just the kick. On the next one, tap the dim top-row pad aligned with Drum 2.",
-            "bak": "On which count does the snare return?",
-            "kurtarma": "If you hear the hi-hat, mute Drum 3 again. Unmute Drum 2.",
-            "ipucu": "Unmute on one and hear the snare on two."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Zille tamamla",
-          "anlatim": "Yeni turun başında üst sırada Drum 3 hizasındaki soluk kareye dokun. Bir tur boyunca bir ve iki ve üç ve dört ve diye say. Son ve hecesinden sonra Play ile durdur.",
-          "bak": "Sayıların arasında çik sesini duyuyor musun?",
-          "kontrol": "Üç davul padi de parlak. Play ile döngü duruyor.",
-          "kurtarma": "Zil gelmezse Mixer üst sırasında Drum 3 padinin parlak olduğuna bak. Soluksa tekrar dokun.",
-          "ipucu": "Bir daha çalarken zili önce katmayı dene.",
-          "en": {
-            "baslik": "Finish with the hi-hat",
-            "anlatim": "At the start of a new loop, tap the dim top-row pad aligned with Drum 3. Count one and two and three and four and for a full loop. Press Play after the final and to stop.",
-            "bak": "Can you hear the chick between counts?",
-            "kurtarma": "If the hi-hat is missing, check that the Drum 3 pad in the top row of Mixer is bright. If dim, tap again.",
-            "ipucu": "Next time try bringing in the hi-hat first."
+            "baslik": "Bring in the tracks one at a time",
+            "anlatim": "In Mixer, press Play. Count to four with just the kick. On the next one, tap the dim top-row pad aligned with Drum 2. At the start of the third loop, tap the dim top-row pad aligned with Drum 3. Count one and two and three and four and for a full loop. Press Play after the final and to stop.",
+            "bak": "Do you hear only the kick at first? When do the snare and hi-hat join in?",
+            "kurtarma": "If you hear a hi-hat instead of the kick in the first loop, stop. Press Drum 1 and briefly tap the leftmost pad in row three in Note view. Return to Mixer. Restart with Drum 1 bright and Drum 2 and Drum 3 dim. If you hear a thump instead of a crack on two and four, repeat the fix on Drum 2 using the third pad from the left in row three. If the hi-hat is missing in the third loop, check Drum 3 in Mixer and tap it if dim.",
+            "ipucu": "Unmute Drum 2 at the start of the second loop and Drum 3 at the start of the third.",
+            "kontrol": "Only the kick plays in the first loop. The snare joins on two and four in the second loop. The hi-hat joins on each and in the third."
           }
         }
       ]

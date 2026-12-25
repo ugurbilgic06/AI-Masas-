@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "La çiftini duy",
-          "anlatim": "Sol elinle hiçbir perdeye basma. Buna açık çalmak diyoruz. Sağ elindeki mızrapla yere en yakın iki tele tek vuruşta dokun. Sesin sönmesini dinle.",
+          "anlatim": "“A - - -” desenini çal. Sol elinle perdeye basmadan çalmaya açık çalmak diyoruz. Dörde kadar say. Birde mızrapla yere en yakın La çiftinin iki teline tek hareketle aşağı vur (A). Her çizgide (-) yeniden vurmadan bir sayı bekle ve sesin sönmesini dinle.",
           "bak": "La ile birlikte komşu Re de duyuluyor mu?",
           "kontrol": "La tek bir ses gibi uzuyor.",
           "kurtarma": "Re de duyulursa mızrabı yalnız en alttaki çifte hizala.",
           "ipucu": "İki tel, tek vuruş.",
           "en": {
             "baslik": "Hear the A pair",
-            "anlatim": "Leave all frets clear with your left hand. This is called playing open. Sound the two strings nearest the floor in one stroke with the pick in your right hand. Listen as the sound fades.",
+            "anlatim": "Play the pattern “A - - -”. Playing without pressing any frets with your left hand is called playing open. Count to four. On one, play both strings of the A pair nearest the floor in one downstroke (A). For each dash (-), wait one beat without striking again and listen to the sound fade.",
             "bak": "Can you hear the neighboring D along with A?",
             "kurtarma": "If D rings too, line the pick up with just the bottom pair.",
             "ipucu": "Two strings, one stroke."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -89,52 +94,88 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sayarak başla",
-          "anlatim": "Yavaşça bir, iki, üç, dört de. Aynı hızda yeniden sayarken her sayıda açık La çiftine bir kez vur.",
+          "anlatim": "“A A A A” desenini çal. Önce dörde kadar eşit aralıklarla say. Yeniden sayarken her sayıda açık La çiftine aşağı vur (A). Mızrabı geri getirirken tellere değme.",
           "bak": "Sayınla vuruşun birlikte mi başlıyor?",
           "kontrol": "La vuruşları eşit aralıklarla geliyor.",
           "kurtarma": "Elin öne geçerse bir tur yalnız say.",
           "ipucu": "Her sayıya bir La.",
           "en": {
             "baslik": "Start by counting",
-            "anlatim": "Count slowly to four. Count again at the same speed, playing the open A pair once on each count.",
+            "anlatim": "Play the pattern “A A A A”. Count evenly to four first. Count again, playing a downstroke (A) on the open A pair on each beat. Bring the pick back without touching the strings.",
             "bak": "Do the count and the stroke start together?",
             "kurtarma": "If your hand races ahead, count one round without playing.",
             "ipucu": "One A per count."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sesi uzat",
-          "anlatim": "Açık La çiftine birde ve üçte vur. İkide ve dörtte yeniden vurma, ses uzasın. Saymayı sürdür.",
+          "anlatim": "“A - A -” desenini çal. Açık La çiftine birde ve üçte vur. İkide ve dörtte yeniden vurma, ses uzasın. Saymayı sürdür.",
           "bak": "İkide eski ses sürüyor mu?",
           "kontrol": "Yeni ses yalnız birde ve üçte başlıyor.",
           "kurtarma": "Her sayıda vuruyorsan önce çalmadan “vur, bekle, vur, bekle” de.",
           "ipucu": "Bir ve üçte vur.",
           "en": {
             "baslik": "Let it ring",
-            "anlatim": "Play the open A pair on one and three. On two and four let it ring without another stroke. Keep counting.",
+            "anlatim": "Play the pattern “A - A -”. Play the open A pair on one and three. On two and four let it ring without another stroke. Keep counting.",
             "bak": "Is the previous sound still ringing on two?",
             "kurtarma": "If you play every count, say “play, wait, play, wait” first without playing.",
             "ipucu": "Play on one and three."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki turu bağla",
-          "anlatim": "İlk dört sayıda her sayıya bir açık La çal. Sonraki dört sayıda yalnız birde ve üçte La çal. Sayma hızın değişmesin.",
+          "anlatim": "“A A A A A - A -” desenini çal. İlk dört sayıda her sayıya bir açık La çal. Sonraki dört sayıda yalnız birde ve üçte La çal. Sayma hızın değişmesin.",
           "bak": "Seyrek çalınca sayman da yavaşlıyor mu?",
           "kontrol": "İkinci turda vuruşların arası açılıyor, sayış düzenli kalıyor.",
           "kurtarma": "İki turu da yüksek sesle sayarak tekrarla.",
           "ipucu": "Vuruşlar seyrekleşir, sayış aynı kalır.",
           "en": {
             "baslik": "Join the two rounds",
-            "anlatim": "Play open A on every count for four counts. For the next four, play A only on one and three. Keep the counting speed steady.",
+            "anlatim": "Play the pattern “A A A A A - A -”. Play open A on every count for four counts. For the next four, play A only on one and three. Keep the counting speed steady.",
             "bak": "Does your counting slow down when you play less often?",
             "kurtarma": "Repeat both rounds counting aloud.",
             "ipucu": "Fewer strokes, same pulse."
+          },
+          "hedef": {
+            "vurus": "A A A A A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
+        },
+        {
+          "baslik": "Dönüşte de çal",
+          "bak": "Yukarı vururken mızrap Re’ye değiyor mu?",
+          "kontrol": "Aşağı ve yukarı vuruşlarda yalnız La duyuluyor.",
+          "kurtarma": "Re de duyulursa yukarı hareketi iki çift arasındaki boşlukta bitir.",
+          "ipucu": "Bileğin rahat, hareketin küçük olsun.",
+          "en": {
+            "baslik": "Play on the return stroke",
+            "bak": "Does the pick touch D on the upstroke?",
+            "kurtarma": "If D rings too, end the upstroke in the gap between the pairs.",
+            "ipucu": "Keep your wrist relaxed and the motion small.",
+            "anlatim": "Play the pattern “A Y A Y”. On the open A pair, play down (A) on one and up (Y) across the same two strings on two. Play down on three and up on four. Keep the beats evenly spaced."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 60
+          },
+          "anlatim": "“A Y A Y” desenini çal. Açık La çiftinde birde aşağı (A), ikide aynı iki tele yukarı (Y) vur. Üçte aşağı, dörtte yukarı vur. Sayılar eşit aralıklı olsun."
         }
       ]
     },
@@ -150,51 +191,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Re çiftini bul",
-          "anlatim": "Yere en yakın La çiftinin hemen üstündeki açık Re çiftine bir kez vur. Kalın ve ince Re seslerini birlikte dinle.",
+          "anlatim": "“A - - -” desenini çal. Yere en yakın La çiftinin hemen üstündeki açık Re çiftine birde aşağı vur. İki, üç, dört diye sayarken kalın ve ince Re seslerini birlikte dinle.",
           "bak": "İki ses birlikte mi başlıyor?",
           "kontrol": "Re çiftinde kalın ve ince ses birlikte duyuluyor.",
           "kurtarma": "Tek tel duyuyorsan iki Re telini gözünle bul ve tek vuruşta ikisini de çal.",
           "ipucu": "Re alttan ikinci çift.",
           "en": {
             "baslik": "Locate the D pair",
-            "anlatim": "Play the open D pair directly above the A pair nearest the floor once. Listen for the low and high D together.",
+            "anlatim": "Play the pattern “A - - -”. On one, play a downstroke on the open D pair just above the A pair nearest the floor. Count two, three, four and listen for the low and high D together.",
             "bak": "Do both pitches start together?",
             "kurtarma": "If you hear one string, locate both D strings visually and play both in one stroke.",
             "ipucu": "D is the second pair from the bottom."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Tınıları karşılaştır",
-          "anlatim": "Önce açık La çal. Ses sönünce açık Re çal. Şimdi sırayı tersine çevir, Re çal ve ses sönünce La çal.",
+          "anlatim": "“A - A - A - A -” desenini çal. İki kez dörde kadar say. İlk turda birde açık La, üçte açık Re çal. İkinci turda birde Re, üçte La çal. İkide ve dörtte yeniden vurmadan dinle.",
           "bak": "Hangi çiftte kalın ses de var?",
           "kontrol": "Re çalınca La’da olmayan kalın bir ses duyuluyor.",
-          "kurtarma": "Sesler karışırsa arada daha uzun bekle.",
+          "kurtarma": "Sesler karışırsa önce her çifti ayrı ayrı dinle.",
           "ipucu": "İki La teli aynı sesi verir, iki Re teli arasında bir oktav vardır.",
           "en": {
             "baslik": "Compare the sounds",
-            "anlatim": "Play open A. When it fades, play open D. Now reverse the order, playing D and then A after D fades.",
+            "anlatim": "Play the pattern “A - A - A - A -”. Count to four twice. Play open A on one and open D on three in the first round. Play D on one and A on three in the second. Listen on two and four without striking again.",
             "bak": "Which pair adds a low sound?",
-            "kurtarma": "If the sounds blend, wait longer between them.",
+            "kurtarma": "If the sounds blend together, listen to each pair separately first.",
             "ipucu": "The two A strings sound in unison, and the two D strings are one octave apart."
+          },
+          "hedef": {
+            "vurus": "A - A - A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Çift değiştir",
-          "anlatim": "Dörde kadar say. Her sayıda bir açık çift çal. Sıra La, Re, La, Re. Aynı sırayı bir kez daha çal.",
+          "anlatim": "“A Y A Y” desenini çal. Dört eşit sayıda açık La, Re, La, Re çal. La’ya aşağı, Re’ye yukarı vur. Re’ye geçerken mızrabı tellerden hafifçe kaldır.",
           "bak": "Çift değiştirirken fazladan bir ses geliyor mu?",
           "kontrol": "La ve Re sırayla, araya başka vuruş girmeden duyuluyor.",
           "kurtarma": "Önce yalnız La ve Re çal, sonra aynı ikiliyi tekrarla.",
           "ipucu": "La altta, Re hemen üstünde.",
           "en": {
             "baslik": "Switch pairs",
-            "anlatim": "Count to four. Play one open pair on each count in the order A, D, A, D. Repeat that order once.",
+            "anlatim": "Play the pattern “A Y A Y”. Play open A, D, A, D over four even beats. Play down on A and up on D. Lift the pick slightly clear of the strings as you move to D.",
             "bak": "Is there an extra sound when you switch pairs?",
             "kurtarma": "Play just A and D first, then repeat that pair of sounds.",
             "ipucu": "A at the bottom, D just above."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -211,51 +267,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Ortadaki Re ve Sol",
-          "anlatim": "Açık Re çiftine vur. Hemen üstündeki açık Sol çiftine geçip bir kez vur. Sol, üstten ikinci çift.",
+          "anlatim": "“A - A -” desenini çal. Birde açık Re çiftine aşağı vur. İkide mızrabı hemen üstündeki Sol çiftine taşı. Üçte açık Sol çal, dörtte dinle. Sol üstten ikinci çift.",
           "bak": "Mızrap ortadaki iki çift arasında mı?",
           "kontrol": "Mızrap Re’den hemen üstteki Sol çiftine geçiyor.",
           "kurtarma": "En üste çıktıysan bir çift aşağı dön.",
           "ipucu": "Ortada üstte Sol, altta Re.",
           "en": {
             "baslik": "D and G in the middle",
-            "anlatim": "Play the open D pair. Move to the open G pair just above it and play it once. G is second from the top.",
+            "anlatim": "Play the pattern “A - A -”. Play a downstroke on open D on one. On two, move the pick to the G pair just above it. Play open G on three and listen on four. G is second from the top.",
             "bak": "Does the pick move between the two middle pairs?",
             "kurtarma": "If you reached the top pair, move down one pair.",
             "ipucu": "In the middle, G above D."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "En üstteki Do",
-          "anlatim": "En üstteki açık Do çiftine vur. İkiye kadar sayıp hemen altındaki Sol çiftini çal. Sonra yeniden Do çal.",
+          "anlatim": "“A A Y -” desenini çal. Birde en üstteki açık Do çiftine, ikide hemen altındaki açık Sol çiftine aşağı vur. Üçte Do’ya dönüp yukarı vur. Dörtte Do uzasın.",
           "bak": "Do’ya dönerken Sol çiftine de vuruyor musun?",
           "kontrol": "Mızrap üstteki iki çift arasında gidip geliyor.",
           "kurtarma": "Do’ya dönmeden önce dur ve en üstteki iki teli bul.",
           "ipucu": "Do, Sol, Do.",
           "en": {
             "baslik": "C at the top",
-            "anlatim": "Play the top open C pair. Count to two, then play G just below it. Return to C and play it again.",
+            "anlatim": "Play the pattern “A A Y -”. Play down on the top open C pair on one and down on the open G pair just below it on two. Return to C and play up on three. Let C ring on four.",
             "bak": "Do you strike G too when returning to C?",
             "kurtarma": "Pause before returning to C and locate the top two strings.",
             "ipucu": "C, G, C."
+          },
+          "hedef": {
+            "vurus": "A A Y -",
+            "olcu": 4,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dört çifti dolaş",
-          "anlatim": "Yere en yakın çiftten başla. Her sayıda bir açık çift çal. La, Re, Sol, Do. Dur. Şimdi Do, Sol, Re, La çal.",
+          "anlatim": "“Y Y Y Y A A A A” desenini çal. Yere en yakın açık çiftten başla. İlk dört sayıda La, Re, Sol, Do çiftlerine sırayla yukarı vur. Ara vermeden sonraki dört sayıda Do, Sol, Re, La çiftlerine aşağı vur.",
           "bak": "Dönüşe de Do ile başladın mı?",
           "kontrol": "Mızrap yan yana çiftleri izliyor ve en alttaki La’da duruyor.",
           "kurtarma": "Ortada yolunu kaybedersen Re ve Sol çiftlerini gösterip baştan başla.",
           "ipucu": "Gidiş Do’da biter, dönüş Do’da başlar.",
           "en": {
             "baslik": "Visit all four pairs",
-            "anlatim": "Start nearest the floor. Play one open pair per count. A, D, G, C. Pause. Now play C, G, D, A.",
+            "anlatim": "Play the pattern “Y Y Y Y A A A A”. Start with the open pair nearest the floor. Play upstrokes on A, D, G, C over the first four beats. Continue without a pause, playing downstrokes on C, G, D, A over the next four beats.",
             "bak": "Did you also start the return on C?",
             "kurtarma": "If you lose your place, point to D and G and start over.",
             "ipucu": "End on C and start back on C."
+          },
+          "hedef": {
+            "vurus": "Y Y Y Y A A A A",
+            "olcu": 4,
+            "tempo": 56
           }
         }
       ]
@@ -272,51 +343,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki farklı gürlük",
-          "anlatim": "Açık La çiftini hafif çal. Ses sönünce aynı çifti biraz daha güçlü çal. Sağ bileğin rahat kalsın.",
+          "anlatim": "“A - A -” desenini çal. Birde açık La çiftine hafifçe aşağı vur. İkide dinle. Üçte aynı çifte biraz daha güçlü aşağı vur, dörtte dinle. Sağ bileğin rahat kalsın.",
           "bak": "İki La arasında gürlük farkı var mı?",
           "kontrol": "İkinci La daha güçlü duyuluyor.",
           "kurtarma": "Elin kasılırsa dinlen. Sonra ilk La’yı daha hafif çal.",
           "ipucu": "Aynı çift, farklı gürlük.",
           "en": {
             "baslik": "Two volume levels",
-            "anlatim": "Play the open A pair softly. Once it fades, play the same pair a little louder. Keep your right wrist relaxed.",
+            "anlatim": "Play the pattern “A - A -”. Play a soft downstroke on open A on one. Listen on two. Play a slightly louder downstroke on the same pair on three and listen on four. Keep your right wrist relaxed.",
             "bak": "Can you hear a difference in volume between the two A sounds?",
             "kurtarma": "If your hand tightens, rest. Then play the first A more softly.",
             "ipucu": "Same pair, different volume."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İlk vuruşu vurgula",
-          "anlatim": "Bir, iki, üç, dört diye sayarken her sayıda açık Re çal. Birde biraz daha güçlü, diğer sayılarda hafif çal. Tekrarla.",
+          "anlatim": "“A Y A Y” desenini çal. Bir, iki, üç, dört diye sayarken her sayıda açık Re çal. Birde biraz daha güçlü, diğer sayılarda hafif çal. Tekrarla.",
           "bak": "Vurgudan sonra hızlanıyor musun?",
           "kontrol": "Her turun başındaki Re öne çıkıyor, aralıklar eşit kalıyor.",
           "kurtarma": "Önce yalnız sayarken “bir” sözcüğünü vurgula.",
           "ipucu": "Güçlü, hafif, hafif, hafif.",
           "en": {
             "baslik": "Accent beat one",
-            "anlatim": "Play open D on each count as you count to four. Play a little louder on one and softly on the other counts. Repeat.",
+            "anlatim": "Play the pattern “A Y A Y”. Play open D on each count as you count to four. Play a little louder on one and softly on the other counts. Repeat.",
             "bak": "Do you speed up after the accent?",
             "kurtarma": "First count without playing and stress the word “one.”",
             "ipucu": "Louder, soft, soft, soft."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Vurguyu çift değiştirirken koru",
-          "anlatim": "Dört eşit sayıda açık Re, La, La, La çal. Yalnız Re’yi vurgula. Ara vermeden aynı sırayı tekrarla.",
+          "anlatim": "“A A Y A” desenini çal. Dört eşit sayıda açık Re, La, La, La çal. Yalnız Re’yi vurgula. Ara vermeden aynı sırayı tekrarla.",
           "bak": "La’ya geçince ses hafifliyor mu?",
           "kontrol": "Vurgulu Re’den sonra hafif La vuruşları duyuluyor.",
           "kurtarma": "Önce vurgulu Re ile hafif La’yı çalış. Sonra iki hafif La daha ekle.",
           "ipucu": "Re önde, La’lar hafif.",
           "en": {
             "baslik": "Keep the accent as you switch",
-            "anlatim": "Play open D, A, A, A over four even counts. Accent only D. Repeat the sequence without a break.",
+            "anlatim": "Play the pattern “A A Y A”. Play open D, A, A, A over four even counts. Accent only D. Repeat the sequence without a break.",
             "bak": "Does the sound soften when you move to A?",
             "kurtarma": "Practice an accented D and a soft A first. Then add two more soft A sounds.",
             "ipucu": "Bring out D and keep the A sounds soft."
+          },
+          "hedef": {
+            "vurus": "A A Y A",
+            "olcu": 4,
+            "tempo": 64
           }
         }
       ]
@@ -333,51 +419,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soruyu çal",
-          "anlatim": "Açık çiftlerde birde Do, ikide Sol, üçte Re çal. Dörtte yeniden vurma. Re uzasın.",
+          "anlatim": "“A A A -” desenini çal. Açık çiftlerde birde Do, ikide Sol, üçte Re çal. Dörtte yeniden vurma. Re uzasın.",
           "bak": "Dörtte mızrap tellere değiyor mu?",
           "kontrol": "Re’nin sesi dörtte yeni vuruş olmadan uzuyor.",
           "kurtarma": "La’ya kadar indiysen Re’de durup dört diye say.",
           "ipucu": "Do, Sol, Re, bekle.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "On open pairs, play C on one, G on two and D on three. Let D ring on four without striking again.",
+            "anlatim": "Play the pattern “A A A -”. On open pairs, play C on one, G on two and D on three. Let D ring on four without striking again.",
             "bak": "Does the pick touch the strings on four?",
             "kurtarma": "If you went all the way to A, stop at D and say four.",
             "ipucu": "C, G, D, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevabı çal",
-          "anlatim": "Birde açık La, ikide Re, üçte Sol, dörtte Re çal. Her sayıya bir vuruş ver.",
+          "anlatim": "“Y Y Y A” desenini çal. Birde açık La, ikide Re, üçte Sol, dörtte Re çal. Her sayıya bir vuruş ver.",
           "bak": "Sol’den sonra hangi çifte döndün?",
           "kontrol": "Cevap en alttaki La’da başlıyor ve Re’de bitiyor.",
           "kurtarma": "Do’ya gittiysen Sol’den bir çift aşağı, Re’ye dön.",
           "ipucu": "La, Re, Sol, Re.",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "Play open A on one, D on two, G on three and D on four. Play once per count.",
+            "anlatim": "Play the pattern “Y Y Y A”. Play open A on one, D on two, G on three and D on four. Play once per count.",
             "bak": "Which pair did you return to after G?",
             "kurtarma": "If you went to C, move one pair down from G to D.",
             "ipucu": "A, D, G, D."
+          },
+          "hedef": {
+            "vurus": "Y Y Y A",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki cümleyi bağla",
-          "anlatim": "İki kez dörde kadar say. İlk turda Do, Sol, Re çal ve dörtte bekle. Hemen sonraki birde La ile gir, Re, Sol, Re ile bitir. Her turun ilk vuruşunu hafifçe vurgula.",
+          "anlatim": "“A A A - Y Y Y A” desenini çal. İki kez dörde kadar say. İlk turda Do, Sol, Re çal ve dörtte bekle. Hemen sonraki birde La ile gir, Re, Sol, Re ile bitir. Her turun ilk vuruşunu hafifçe vurgula.",
           "bak": "Beklemeden sonra La tam birde geliyor mu?",
           "kontrol": "Re uzadıktan sonra vurgulu La duyuluyor. Cümle Re’de bitiyor.",
           "kurtarma": "Önce “üç, dört, bir” sayarken üçte Re çal, dörtte bekle, birde La çal. Sonra baştan dene.",
           "ipucu": "Do ve La’yı vurgula.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Count to four twice. Play C, G, D and wait on four. Come in on the very next one with A and finish with D, G, D. Give beat one of each round a slight accent.",
+            "anlatim": "Play the pattern “A A A - Y Y Y A”. Count to four twice. Play C, G, D and wait on four. Come in on the very next one with A and finish with D, G, D. Give beat one of each round a slight accent.",
             "bak": "Does A come right on one after the wait?",
             "kurtarma": "First count “three, four, one.” Play D on three, wait on four and play A on one. Then try from the beginning.",
             "ipucu": "Accent C and A."
+          },
+          "hedef": {
+            "vurus": "A A A - Y Y Y A",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]

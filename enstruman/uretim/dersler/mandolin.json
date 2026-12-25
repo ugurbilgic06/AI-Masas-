@@ -63,14 +63,14 @@
         {
           "tur": "nota",
           "baslik": "Sol, Re, La, Mi",
-          "anlatim": "Boş çalmak, perdeye basmadan çalmaktır. En kalın çiftten başla. Her tıkta bir çifte aşağı, yere doğru vur. O çiftin iki telini tek harekette çal.",
+          "anlatim": "Boş çalmak, perdeye basmadan çalmaktır. En kalın çiftten başla. Her tıkta bir çifte aşağı, yere doğru vur. O çiftin iki telini tek harekette çal. Sırayla Sol, Re, La, Mi çal (G3 D4 A4 E5).",
           "bak": "Pena bir çifti geçip komşuya taşıyor mu?",
           "kontrol": "Sol, Re, La ve Mi giderek inceliyor.",
           "kurtarma": "Komşu çift de çınlıyorsa vuruşu kısalt.",
           "ipucu": "Bir tık, bir çift.",
           "en": {
             "baslik": "G, D, A, E",
-            "anlatim": "Open means playing without pressing a fret. Start on the thickest pair. Pick one pair per click, moving down toward the floor. Catch both strings of that pair in one stroke.",
+            "anlatim": "Open means playing without pressing a fret. Start on the thickest pair. Pick one pair per click, moving down toward the floor. Catch both strings of that pair in one stroke. Play G, D, A, E in order (G3 D4 A4 E5).",
             "bak": "Does the pick travel past one pair into the next?",
             "kurtarma": "If the next pair rings too, shorten the stroke.",
             "ipucu": "One click, one pair.",
@@ -80,7 +80,33 @@
             "notalar": "G3 D4 A4 E5",
             "konum": "0:0 1:0 2:0 3:0",
             "tempo": 60,
-            "yer": "Sol boş, Re boş, La boş, Mi boş"
+            "yer": "Sol boş, Re boş, La boş, Mi boş",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "baslik": "İnce Mi’den Sol’a dön",
+          "anlatim": "Boş çiftlerde Mi, La, Re, Sol çal (E5 A4 D4 G3). Her tıkta bir çifte aşağı vur. Son Sol’u iki tık boyunca çınlat.",
+          "bak": "Pena her vuruştan önce bir kalın çifte geçiyor mu?",
+          "kontrol": "Sesler kalınlaşıyor ve son Sol uzuyor.",
+          "kurtarma": "Komşu teller de duyulursa her vuruştan sonra penayı tellerden uzaklaştır.",
+          "ipucu": "İnceden kalına, son ses uzun.",
+          "en": {
+            "baslik": "Back from high E to G",
+            "anlatim": "Play the open pairs E, A, D, G (E5 A4 D4 G3). Pick down on one pair per click. Let the last G ring for two clicks.",
+            "bak": "Does the pick move to the next thicker pair before each new stroke?",
+            "kontrol": "The pitches descend and the last G lasts longer.",
+            "kurtarma": "If adjacent strings ring too, lift the pick clear of the strings after each stroke.",
+            "ipucu": "Thin to thick, with a long last note.",
+            "yer": "Open E, A, D and G"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "E5 A4 D4 G3",
+            "sureler": "1 1 1 2",
+            "konum": "3:0 2:0 1:0 0:0",
+            "tempo": 60,
+            "yer": "Mi, La, Re ve Sol boş"
           }
         }
       ]
@@ -97,35 +123,44 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Ortadaki çiftleri bul",
-          "anlatim": "Akordu kontrol et. Kalın Sol çiftinin yanındaki boş Re çiftine aşağı vur. Dur, sonra ince Mi çiftinin yanındaki boş La çiftine aşağı vur.",
+          "anlatim": "Akordu kontrol et. Boş Re ve La çal (D4 A4). Birde kalın Sol çiftinin yanındaki Re’ye, üçte ince Mi çiftinin yanındaki La’ya aşağı vur. Her sesi iki vuruş uzat.",
           "bak": "Pena ortadaki çiftlerde mi?",
           "kontrol": "La, Re’den daha ince duyuluyor.",
           "kurtarma": "Karıştırırsan en kalından başlayıp Sol, Re, La, Mi diye say.",
           "ipucu": "Re kalın tarafa, La ince tarafa yakın.",
           "en": {
             "baslik": "Find the middle pairs",
-            "anlatim": "Check tuning. Pick down on open D next to the thick G pair. Pause, then pick down on open A next to the thin E pair.",
+            "anlatim": "Check tuning. Play open D and A (D4 A4). Pick down on D next to the thick G pair on beat one, then on A next to the thin E pair on beat three. Let each note ring for two beats.",
             "bak": "Is the pick on the middle pairs?",
             "kurtarma": "If unsure, count from the thickest pair, G, D, A, E.",
-            "ipucu": "D is nearer the thick side, A the thin side."
+            "ipucu": "D is nearer the thick side, A the thin side.",
+            "yer": "Open D, open A"
+          },
+          "hedef": {
+            "notalar": "D4 A4",
+            "sureler": "2 2",
+            "konum": "1:0 2:0",
+            "tempo": 60,
+            "yer": "Re boş, La boş"
           }
         },
         {
           "tur": "ritim",
           "baslik": "Re ile dört say",
-          "anlatim": "Bir, iki, üç, dört diye say. Her tıkta boş Re çiftine aşağı vur. Bunu iki tur yap.",
+          "anlatim": "Bir, iki, üç, dört diye say. Her tıkta boş Re çiftine aşağı vur. Bunu iki tur yap (aşağı aşağı aşağı aşağı).",
           "bak": "Pena her sayıda aşağı mı gidiyor?",
           "kontrol": "Re sesleri eşit aralıklarla geliyor.",
           "kurtarma": "Hızlanırsan bir tur yalnız say, sonra penayı ekle.",
           "ipucu": "Her sayıda bir Re.",
           "en": {
             "baslik": "Count four on D",
-            "anlatim": "Count one, two, three, four. Pick down on open D with each click. Do this twice.",
+            "anlatim": "Count one, two, three, four. Pick down on open D with each click. Do this twice (down down down down).",
             "bak": "Does the pick move down on each count?",
             "kurtarma": "If you rush, just count for one round, then add the pick.",
-            "ipucu": "One D per count."
+            "ipucu": "One D per count.",
+            "kontrol": "The D notes sound evenly spaced."
           },
           "hedef": {
             "vurus": "A A A A",
@@ -141,14 +176,14 @@
         {
           "tur": "nota",
           "baslik": "İki Re, iki La",
-          "anlatim": "Her tıkta aşağı vur. Boş Re çiftini iki kez, ardından boş La çiftini iki kez çal.",
+          "anlatim": "Her tıkta aşağı vur. Boş Re çiftini iki kez, ardından boş La çiftini iki kez çal (D4 D4 A4 A4).",
           "bak": "Üçüncü vuruşta pena La çiftine geçiyor mu?",
           "kontrol": "Ses iki vuruştan sonra inceliyor, tempo aynı kalıyor.",
           "kurtarma": "Geçişte iki çift birden duyulursa durup La’yı bul. Sonra baştan dene.",
           "ipucu": "Re, Re, La, La.",
           "en": {
             "baslik": "Two Ds, two As",
-            "anlatim": "Pick down on every click. Play open D twice, then open A twice.",
+            "anlatim": "Pick down on every click. Play open D twice, then open A twice (D4 D4 A4 A4).",
             "bak": "Does the pick move to the A pair on beat three?",
             "kurtarma": "If both pairs sound at the change, pause to find A. Then try again from the start.",
             "ipucu": "D, D, A, A.",
@@ -158,7 +193,8 @@
             "notalar": "D4 D4 A4 A4",
             "konum": "1:0 1:0 2:0 2:0",
             "tempo": 60,
-            "yer": "Re boş, La boş"
+            "yer": "Re boş, La boş",
+            "sureler": "1 1 1 1"
           }
         }
       ]
@@ -191,32 +227,40 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi sesini çıkar",
-          "anlatim": "Re çiftinde ikinci perdeye sol işaret parmağınla bas. İki tele birlikte aşağı vur. Temiz bir Mi duyacak kadar bastır. Elin yorulursa ara ver.",
+          "anlatim": "Re çiftinde ikinci perdeye sol işaret parmağınla bas. Mi, Mi çal (E4 E4). Birde ve üçte iki tele birlikte aşağı vur. Her Mi’yi iki vuruş uzat. Temiz bir Mi duyacak kadar bastır. Elin yorulursa ara ver.",
           "bak": "Sol başparmak sapı sıkıyor mu?",
           "kontrol": "Mi cızırtısız duyuluyor.",
           "kurtarma": "Cızırtı varsa parmak ucunu ikinci metale yaklaştır ve iki tele de değdiğini kontrol et.",
           "ipucu": "Bu Mi, ince boş Mi’den bir oktav kalın.",
           "en": {
             "baslik": "Sound the E",
-            "anlatim": "Press fret two on the D pair with your left index finger. Pick down across both strings together. Use just enough pressure for a clear E. Rest if your hand tires.",
+            "anlatim": "Press fret two on the D pair with your left index finger. Play E, E (E4 E4). Pick down across both strings together on beats one and three. Hold each E for two beats. Use just enough pressure for a clear E. Rest if your hand tires.",
             "bak": "Is the left thumb squeezing the neck?",
             "kurtarma": "If it buzzes, move closer to the second fret wire and check that you cover both strings.",
-            "ipucu": "This E is an octave below the high open E."
+            "ipucu": "This E is an octave below the high open E.",
+            "yer": "Fret two on the D pair"
+          },
+          "hedef": {
+            "notalar": "E4 E4",
+            "sureler": "2 2",
+            "konum": "1:2 1:2",
+            "tempo": 60,
+            "yer": "Re çiftinde 2. perde"
           }
         },
         {
           "tur": "nota",
           "baslik": "Parmağı kaldır ve bas",
-          "anlatim": "Yalnız Re çiftinde kal. Her tıkta aşağı vur. Boş Re, ikinci perdede Mi, boş Re, ikinci perdede Mi çal.",
+          "anlatim": "Yalnız Re çiftinde kal. Her tıkta aşağı vur. Boş Re, ikinci perdede Mi, boş Re, ikinci perdede Mi çal (D4 E4 D4 E4).",
           "bak": "Pena aynı çiftte kalıyor mu?",
           "kontrol": "Ses aynı çiftte önce inceliyor, sonra kalınlaşıyor ve yeniden inceliyor.",
           "kurtarma": "Re boğuksa işaret parmağını tellerden tamamen kaldır.",
           "ipucu": "Boş, iki, boş, iki.",
           "en": {
             "baslik": "Lift and press",
-            "anlatim": "Stay on the D pair. Pick down on each click. Play open D, E at fret two, open D, E at fret two.",
+            "anlatim": "Stay on the D pair. Pick down on each click. Play open D, E at fret two, open D, E at fret two (D4 E4 D4 E4).",
             "bak": "Does the pick stay on the same pair?",
             "kontrol": "On the same pair, the pitch rises, falls, then rises again.",
             "kurtarma": "If D sounds muffled, lift your index finger fully off the strings.",
@@ -226,6 +270,32 @@
           "hedef": {
             "notalar": "D4 E4 D4 E4",
             "konum": "1:0 1:2 1:0 1:2",
+            "tempo": 60,
+            "yer": "Re boş, Mi için Re çiftinde 2. perde",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "baslik": "Uzun Mi, uzun Re",
+          "anlatim": "Re çiftinde boş Re ve ikinci perdedeki Mi ile çal. Re, Re, Mi, Mi, Mi, Re (D4 D4 E4 E4 E4 D4). Her sese aşağı vur. İlk üç sesi kısa, kısa, uzun çal. Son üç seste de aynı ritmi kullan. Kısa bir vuruş, uzun iki vuruş sürsün.",
+          "bak": "Uzun Mi boyunca işaret parmağın yerinde mi?",
+          "kontrol": "İlk dört sayının sonunda Mi, sonraki dört sayının sonunda Re çınlıyor.",
+          "kurtarma": "Uzun seslerde yeniden vuruyorsan önce penayı bırakıp iki kez “bir, iki, üç ve tut” diye say.",
+          "ipucu": "Üçte vur, dörtte dinle.",
+          "en": {
+            "baslik": "Long E, long D",
+            "anlatim": "Use open D and E at fret two on the D pair. Play D, D, E, E, E, D (D4 D4 E4 E4 E4 D4). Pick down for each note. Play the first three notes short, short, long. Repeat that rhythm for the last three. A short note lasts one beat and a long note lasts two.",
+            "bak": "Does your index finger stay in place throughout the long E?",
+            "kontrol": "E rings at the end of the first four counts and D at the end of the next four.",
+            "kurtarma": "If you pick again during long notes, put the pick down and count “one, two, three and hold” twice.",
+            "ipucu": "Pick on three, listen on four.",
+            "yer": "open D, E on the D course at fret 2"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 D4 E4 E4 E4 D4",
+            "sureler": "1 1 2 1 1 2",
+            "konum": "1:0 1:0 1:2 1:2 1:2 1:0",
             "tempo": 60,
             "yer": "Re boş, Mi için Re çiftinde 2. perde"
           }
@@ -246,14 +316,14 @@
         {
           "tur": "nota",
           "baslik": "Soru",
-          "anlatim": "Akordu kontrol et. Her tıkta aşağı vur. Boş Re, Re çiftinde ikinci perdeden Mi çal. Ardından boş La çiftine iki kez vur.",
+          "anlatim": "Akordu kontrol et. Her tıkta aşağı vur. Boş Re, Re çiftinde ikinci perdeden Mi çal. Ardından boş La çiftine iki kez vur (D4 E4 A4 A4).",
           "bak": "Mi için sol işaret parmağı Re çiftine basıyor mu?",
           "kontrol": "Ses iki kez yükseliyor, sonra aynı yükseklikte tekrarlanıyor.",
           "kurtarma": "La’ya geçerken takılırsan Mi’den sonra durup penayı La çiftine getir.",
           "ipucu": "Re, Mi, La, La.",
           "en": {
             "baslik": "Question",
-            "anlatim": "Check tuning. Pick down on each click. Play open D, then E at fret two on the D pair. Next play open A twice.",
+            "anlatim": "Check tuning. Pick down on each click. Play open D, then E at fret two on the D pair. Next play open A twice (D4 E4 A4 A4).",
             "bak": "Does the left index finger press the D pair for E?",
             "kurtarma": "If the move to A is awkward, pause after E and bring the pick to the A pair.",
             "ipucu": "D, E, A, A.",
@@ -263,20 +333,21 @@
             "notalar": "D4 E4 A4 A4",
             "konum": "1:0 1:2 2:0 2:0",
             "tempo": 60,
-            "yer": "Re boş, Mi için Re çiftinde 2. perde, La boş"
+            "yer": "Re boş, Mi için Re çiftinde 2. perde, La boş",
+            "sureler": "1 1 1 1"
           }
         },
         {
           "tur": "nota",
           "baslik": "Cevap",
-          "anlatim": "Boş La ile başla. Re çiftinde ikinci perdeden Mi çal. İşaret parmağını kaldırıp boş Re’yi iki kez çal. Her sese bir tık ayır.",
+          "anlatim": "Boş La ile başla. Re çiftinde ikinci perdeden Mi çal. İşaret parmağını kaldırıp boş Re’yi iki kez çal. Her sese bir tık ayır (A4 E4 D4 D4).",
           "bak": "Mi’den sonra sol işaret parmağı kalkıyor mu?",
           "kontrol": "İniş, tekrarlanan iki Re ile bitiyor.",
           "kurtarma": "İnce Mi duyarsan en ince çifti bırak. Mi’yi Re çiftinde bul.",
           "ipucu": "La, Mi, Re, Re.",
           "en": {
             "baslik": "Answer",
-            "anlatim": "Start with open A. Play E at fret two on the D pair. Lift your index finger and play open D twice. Give each note one click.",
+            "anlatim": "Start with open A. Play E at fret two on the D pair. Lift your index finger and play open D twice. Give each note one click (A4 E4 D4 D4).",
             "bak": "Does the left index finger lift after E?",
             "kurtarma": "If you hear high E, leave the thinnest pair and find E on the D pair.",
             "ipucu": "A, E, D, D.",
@@ -286,20 +357,21 @@
             "notalar": "A4 E4 D4 D4",
             "konum": "2:0 1:2 1:0 1:0",
             "tempo": 60,
-            "yer": "La boş, Mi için Re çiftinde 2. perde, Re boş"
+            "yer": "La boş, Mi için Re çiftinde 2. perde, Re boş",
+            "sureler": "1 1 1 1"
           }
         },
         {
           "tur": "nota",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Her tıkta bir aşağı vuruşla çal. Soru Re, Mi, La, La. Ara vermeden cevapla. La, Mi, Re, Re.",
+          "anlatim": "Her tıkta bir aşağı vuruşla çal. Soru Re, Mi, La, La. Ara vermeden cevapla. La, Mi, Re, Re (D4 E4 A4 A4 A4 E4 D4 D4).",
           "bak": "La çiftinde art arda üç vuruş var mı?",
           "kontrol": "Ortada üç La eşit aralıkla duyuluyor, ezgi Re’de bitiyor.",
           "kurtarma": "Ortada duruyorsan yalnız La, La, La, Mi geçişini yavaşça dene.",
           "ipucu": "Üçüncü La cevabı başlatır.",
           "en": {
             "baslik": "Join the two phrases",
-            "anlatim": "Play one downstroke per click. Ask with D, E, A, A. Answer without a pause with A, E, D, D.",
+            "anlatim": "Play one downstroke per click. Ask with D, E, A, A. Answer without a pause with A, E, D, D (D4 E4 A4 A4 A4 E4 D4 D4).",
             "bak": "Are there three consecutive strokes on the A pair?",
             "kurtarma": "If you pause in the middle, practise just A, A, A, E slowly.",
             "ipucu": "The third A starts the answer.",
@@ -309,7 +381,8 @@
             "notalar": "D4 E4 A4 A4 A4 E4 D4 D4",
             "konum": "1:0 1:2 2:0 2:0 2:0 1:2 1:0 1:0",
             "tempo": 60,
-            "yer": "Re boş, Mi için Re çiftinde 2. perde, La boş"
+            "yer": "Re boş, Mi için Re çiftinde 2. perde, La boş",
+            "sureler": "1 1 1 1 1 1 1 1"
           }
         }
       ]
@@ -360,22 +433,47 @@
         {
           "tur": "akor",
           "baslik": "Tek harekette Sol majör",
-          "anlatim": "Sol majörü tut. Birde penayı kalın Sol çiftinden ince Mi çiftine kadar tek harekette aşağı indir. İki, üç, dört diye sayarken akor çınlasın.",
+          "anlatim": "Sol majörü tut. Birde penayı kalın Sol çiftinden ince Mi çiftine kadar tek harekette aşağı indir. İki, üç, dört diye sayarken akor çınlasın (aşağı - - -).",
           "bak": "Pena çiftler arasında duruyor mu?",
           "kontrol": "Tek bir dolgun akor duyuluyor.",
           "kurtarma": "Pena takılırsa tutuşunu gevşet ve yalnız ucuyla telleri sıyır.",
           "ipucu": "Birde vur, çınlamayı dinle.",
           "en": {
             "baslik": "G major in one sweep",
-            "anlatim": "Hold G major. On one, sweep down from the thick G pair through the thin E pair in one motion. Let the chord ring as you count two, three, four.",
+            "anlatim": "Hold G major. On one, sweep down from the thick G pair through the thin E pair in one motion. Let the chord ring as you count two, three, four (down - - -).",
             "bak": "Does the pick stop between pairs?",
             "kurtarma": "If the pick catches, loosen your grip and brush the strings with just the tip.",
-            "ipucu": "Strum on one and listen to the ring."
+            "ipucu": "Strum on one and listen to the ring.",
+            "kontrol": "You hear one full G major chord."
           },
           "hedef": {
             "akorlar": "G",
             "olcu": 4,
             "vurus": "A - - -",
+            "tempo": 60,
+            "tekrar": 1
+          }
+        },
+        {
+          "baslik": "Birde ve üçte Sol majör",
+          "anlatim": "Sol majörü tut. Birde ve üçte dört çifti aşağı tara (aşağı - aşağı -). İki ve dörtte akor çınlarken penayı tellere değdirmeden geri getir.",
+          "bak": "Pena dönüşte tellere değiyor mu?",
+          "kontrol": "İki tarama arasında fazladan ses duyulmuyor.",
+          "kurtarma": "Dönüşte telleri sıyırırsan penayı gövdeden biraz uzaklaştır.",
+          "ipucu": "Vur, dön, vur, dön.",
+          "en": {
+            "baslik": "G major on one and three",
+            "anlatim": "Hold G major. Strum down across all four pairs on one and three (down - down -). On two and four, bring the pick back clear of the strings as the chord rings.",
+            "bak": "Does the pick touch the strings on the way back?",
+            "kontrol": "There is no extra sound between the two strums.",
+            "kurtarma": "If you brush the strings on the return, move the pick a little farther from the body.",
+            "ipucu": "Strum, return, strum, return."
+          },
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G",
+            "olcu": 4,
+            "vurus": "A - A -",
             "tempo": 60,
             "tekrar": 1
           }
@@ -394,35 +492,44 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Parmakları bir çift kaydır",
-          "anlatim": "Akordu kontrol et. Sol majörü kur. İki parmağı da birer çift kalın tarafa taşı. İşaret parmağın Re çiftinde ikinci, orta parmağın La çiftinde üçüncü perdede olsun. Do majörü çift çift dinle.",
+          "anlatim": "Akordu kontrol et. Sol majörü kur. İki parmağı da birer çift kalın tarafa taşı. İşaret parmağın Re çiftinde ikinci, orta parmağın La çiftinde üçüncü perdede olsun. Do majörü tutarak kalından inceye her tıkta bir çifte aşağı vur. Sol, Mi, Do, Mi çal (G3 E4 C5 E5).",
           "bak": "İki dış çift boş mu?",
           "kontrol": "Boş Sol ve ince Mi serbestçe çınlıyor.",
           "kurtarma": "İnce Mi boğuksa La çiftindeki orta parmağını biraz daha kıvır.",
           "ipucu": "Kalından inceye boş, iki, üç, boş.",
           "en": {
             "baslik": "Move over one pair",
-            "anlatim": "Check tuning. Form G major. Move both fingers one pair toward the thicker strings. Your index goes to fret two on D and your middle finger to fret three on A. Pick through C major one pair at a time.",
+            "anlatim": "Check tuning. Form G major. Move both fingers one pair toward the thicker strings. Your index goes to fret two on D and your middle finger to fret three on A. Hold C major and pick down on one pair per click from thick to thin. Play G, E, C, E (G3 E4 C5 E5).",
             "bak": "Are both outer pairs open?",
             "kurtarma": "If high E sounds muffled, arch your middle finger on the A pair a little more.",
-            "ipucu": "Thick to thin, open, two, three, open."
+            "ipucu": "Thick to thin, open, two, three, open.",
+            "yer": "Open G, D fret 2, A fret 3, open E"
+          },
+          "hedef": {
+            "notalar": "G3 E4 C5 E5",
+            "sureler": "1 1 1 1",
+            "konum": "0:0 1:2 2:3 3:0",
+            "tempo": 60,
+            "yer": "Sol boş, Re 2. perde, La 3. perde, Mi boş"
           }
         },
         {
           "tur": "akor",
           "baslik": "Do majörü çal",
-          "anlatim": "Re çiftinde ikinci, La çiftinde üçüncü perdeye bas. Birde Sol çiftinden ince Mi’ye kadar aşağı vur. İki, üç, dört boyunca akoru tut.",
+          "anlatim": "Do majörü çal. Re çiftinde ikinci, La çiftinde üçüncü perdeye bas. Birde Sol çiftinden ince Mi’ye kadar aşağı vur. İki, üç, dört boyunca akoru tut (aşağı - - -).",
           "bak": "Parmaklar vuruştan sonra yerinde mi?",
           "kontrol": "Do majör tek vuruştan sonra çınlamayı sürdürüyor.",
           "kurtarma": "Ses kesiliyorsa iki parmağını da dört sayana kadar yerinde tut.",
           "ipucu": "Bir kez vur, dört say.",
           "en": {
             "baslik": "Strum C major",
-            "anlatim": "Press fret two on D and fret three on A. On one, strum down from the G pair through high E. Hold the chord through two, three, four.",
+            "anlatim": "Play C major. Press fret two on D and fret three on A. On one, strum down from the G pair through high E. Hold the chord through two, three, four (down - - -).",
             "bak": "Do the fingers stay in place after the strum?",
             "kurtarma": "If the sound cuts off, keep both fingers in place through the count of four.",
-            "ipucu": "Strum once, count four."
+            "ipucu": "Strum once, count four.",
+            "kontrol": "C major keeps ringing after a single strum."
           },
           "hedef": {
             "akorlar": "C",
@@ -435,22 +542,47 @@
         {
           "tur": "akor",
           "baslik": "Sol, Do, yeniden Sol",
-          "anlatim": "Sol majör, Do majör, Sol majör çal. Her akora dört vuruş ayır. Birde aşağı vur, iki ve üçte dinle. Dörtte sıradaki akora geç. Son Sol majörü dört boyunca tut.",
+          "anlatim": "Sol majör, Do majör, Sol majör çal. Her akora dört vuruş ayır. Birde aşağı vur, iki ve üçte dinle. Dörtte sıradaki akora geç. Son Sol majörü dört boyunca tut (aşağı - - -).",
           "bak": "İki parmak birlikte aynı yönde mi ilerliyor?",
           "kontrol": "Ortadaki akor farklı duyuluyor, bitişte başlangıçtaki ses geri geliyor.",
           "kurtarma": "Geçiş gecikirse önce vurmadan dört sayarak parmaklarını dörtte taşı.",
           "ipucu": "Do için kalın tarafa, Sol için ince tarafa.",
           "en": {
             "baslik": "G, C, back to G",
-            "anlatim": "Play G major, C major, G major. Give each chord four beats. Strum down on one, listen on two and three. Move to the next chord on four. Hold the final G major through beat four.",
+            "anlatim": "Play G major, C major, G major. Give each chord four beats. Strum down on one, listen on two and three. Move to the next chord on four. Hold the final G major through beat four (down - - -).",
             "bak": "Do both fingers move together in the same direction?",
             "kurtarma": "If the change is late, practise counting without strumming and move your fingers on four.",
-            "ipucu": "Toward thicker strings for C, thinner for G."
+            "ipucu": "Toward thicker strings for C, thinner for G.",
+            "kontrol": "The middle chord sounds different, and the last chord sounds like the first."
           },
           "hedef": {
             "akorlar": "G C G",
             "olcu": 4,
             "vurus": "A - - -",
+            "tempo": 60,
+            "tekrar": 1
+          }
+        },
+        {
+          "baslik": "Akor değişirken ritmi koru",
+          "anlatim": "Sol majör, Do majör, Sol majör çal. Her akorda aynı deseni bir ölçü çal (aşağı - aşağı -). Birde ve üçte aşağı tara, ikide çınlat. Dörtte parmaklarını sonraki akora taşı. Son ölçüde dörtte Sol majör çınlasın.",
+          "bak": "Yeni akorun ilk vuruşu sayımla birlikte mi geliyor?",
+          "kontrol": "Akor değişse de aşağı vuruşların arası eşit kalıyor.",
+          "kurtarma": "Geçiş gecikirse bir önceki adımda yalnız birde vurarak geçişi dene. Sonra üçteki vuruşu ekle.",
+          "ipucu": "Bir ve üçte vur, dörtte hazırlan.",
+          "en": {
+            "baslik": "Keep the rhythm through the changes",
+            "anlatim": "Play G major, C major, G major. Play the same pattern for one bar per chord (down - down -). Strum down on one and three and let the chord ring on two. Move your fingers to the next chord on four. In the last bar, let G major ring on four.",
+            "bak": "Does the first strum of the new chord land on the count?",
+            "kontrol": "The downstrokes stay evenly spaced as the chords change.",
+            "kurtarma": "If the change is late, go back one step and practise changing with a strum only on one. Then add the strum on three.",
+            "ipucu": "Strum on one and three, prepare on four."
+          },
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G C G",
+            "olcu": 4,
+            "vurus": "A - A -",
             "tempo": 60,
             "tekrar": 1
           }

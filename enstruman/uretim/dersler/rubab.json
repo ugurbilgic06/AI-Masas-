@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Rubapla ilk ses",
       "en": "Your first sound on the rubab",
-      "alt": "Sazı yerleştir, akordu kontrol et ve orta teli dinle.",
-      "alt_en": "Settle the instrument, check tuning and listen to the middle string.",
+      "alt": "Sazı yerleştir, akordu kontrol et ve orta telde önce bir, sonra iki vuruş çal.",
+      "alt_en": "Settle the rubab, check the tuning and play one stroke, then two on the middle string.",
       "dk": 6,
       "adimlar": [
         {
@@ -76,20 +76,46 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Orta teli boş çal",
-          "anlatim": "Sol elinle tele basma. Buna boş tel diyoruz. Mızrabı orta telden aşağı, hafifçe deriye doğru geçir. Ucu birinci tele dayansın. Sesi sonuna kadar dinle.",
+          "anlatim": "Sol elinle tele basma. Buna boş tel diyoruz. Orta telde A - - - çal. A aşağı vuruş, her çizgi bir sayı bekleme demek. Birde mızrabı hafifçe deriye doğru eğerek aşağı vur ve ucu birinci tele daya. İki, üç, dört diye sayarken sesi dinle.",
           "bak": "Mızrap birinci telde durdu mu?",
           "kontrol": "Tek bir vuruş duyuluyor, ardından ses yavaşça sönüyor.",
           "kurtarma": "İki tel birden çaldıysa birinci tele değdiğin anda dur.",
           "ipucu": "Ortayı çal, birincide dur.",
           "en": {
             "baslik": "Play the middle string open",
-            "anlatim": "Leave the string unpressed with your left hand. This is an open string. Pick down through the middle string, angling slightly toward the skin. Rest the tip on string one. Listen until the sound fades.",
+            "anlatim": "Leave the string unpressed with your left hand. This is an open string. Play A - - - on the middle string. A means a downstroke and each dash means wait one count. On one, pick down at a slight angle toward the skin and rest the tip on string one. Listen as you count two, three, four.",
             "ipucu": "Play the middle string, stop on the first.",
             "bak": "Did the pick stop on string one?",
             "kurtarma": "If both strings sounded, stop as soon as you touch string one."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
           }
+        },
+        {
+          "baslik": "Orta telde iki vuruş",
+          "bak": "İkinci vuruş üçe denk geliyor mu?",
+          "kontrol": "İki ve dörtte tel yeniden çalınmadan tınlıyor.",
+          "kurtarma": "Erken vuruyorsan iki derken mızrabı birinci telde beklet.",
+          "ipucu": "Vur, dinle, vur, dinle.",
+          "en": {
+            "baslik": "Two strokes on the middle string",
+            "bak": "Does the second stroke land on three?",
+            "kurtarma": "If you come in early, rest the pick on string one as you say two.",
+            "ipucu": "Play, listen, play, listen.",
+            "anlatim": "Play A - A - on the open middle string. Pick down on one and listen on two. Bring the pick back without touching the strings. Pick down again on three and listen on four."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
+          },
+          "anlatim": "Orta boş telde A - A - çal. Birde aşağı vur, ikide dinle. Mızrabı tellere değdirmeden geri getir. Üçte yeniden aşağı vur, dörtte dinle."
         }
       ]
     },
@@ -105,51 +131,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Kalın teli dinle",
-          "anlatim": "Üçüncü ana teli boş bırak. Sağ elinle aşağı vur ve mızrabı orta tele daya. Kalın sesi dinle.",
+          "anlatim": "Üçüncü boş telde A - A - çal. Birde ve üçte aşağı vurup mızrabı orta tele daya. İkide ve dörtte kalın sesi dinle.",
           "bak": "Uç orta telde mi duruyor?",
           "kontrol": "Mızrap üçüncü teli geçip ikinci telde duruyor.",
           "kurtarma": "Orta tel de çalıyorsa hareketi orta tele değer değmez bitir.",
           "ipucu": "Üçten ikiye dayan.",
           "en": {
             "baslik": "Listen to the low string",
-            "anlatim": "Leave string three open. Pick down with your right hand and rest the pick on the middle string. Listen to the low sound.",
+            "anlatim": "Play A - A - on open string three. On one and three, pick down and rest the pick on the middle string. Listen to the low sound on two and four.",
             "ipucu": "Play three and rest on two.",
             "bak": "Does the tip stop on the middle string?",
             "kurtarma": "If the middle string sounds too, end the stroke as soon as you touch it."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dayandığın teli çal",
-          "anlatim": "Üçüncü boş tele aşağı vur. Bir nefes bekle. Şimdi mızrabın dayandığı orta tele aşağı vurup birinci telde dur.",
+          "anlatim": "İki boş telde A - A - çal. Birde üçüncü tele aşağı vur. İkide mızrabı orta telde beklet. Üçte bu tele aşağı vurup birinci telde dur. Dörtte dinle.",
           "bak": "Ses kalından inceye gidiyor mu?",
           "kontrol": "Kalın sesin ardından daha ince bir ses geliyor.",
-          "kurtarma": "Sesler birleşirse orta telde biraz daha bekle.",
+          "kurtarma": "Sesler birleşirse iki derken mızrabı orta telde tut. Üçte vur.",
           "ipucu": "Kalın, bekle, orta.",
           "en": {
             "baslik": "Play the string you landed on",
-            "anlatim": "Pick down on open string three. Wait a breath. Now pick down on the middle string where the pick rests and stop on string one.",
+            "anlatim": "Play A - A - across two open strings. Pick down on string three on one. Rest the pick on the middle string on two. On three, pick down on that string and stop on string one. Listen on four.",
             "ipucu": "Low, wait, middle.",
             "bak": "Does the pitch rise?",
-            "kurtarma": "If the sounds run together, wait a little longer on the middle string."
+            "kurtarma": "If the sounds run together, keep the pick on the middle string as you say two. Pick on three."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Kalın sese dön",
-          "anlatim": "Boş tellerde üçüncü, ikinci, üçüncü sırasını çal. Her seferinde aşağı vur. Geri dönerken mızrabı tellere değdirmeden üçüncü telin üstüne getir.",
+          "anlatim": "Boş tellerde A A A - çal. Birde üçüncü, ikide ikinci, üçte yine üçüncü tele aşağı vur. Geri dönerken mızrabı tellere değdirmeden üçüncü telin üstüne getir. Dörtte bekle.",
           "bak": "Dönüşte fazladan ses var mı?",
           "kontrol": "Ses yükselip başladığı kalın sese dönüyor.",
-          "kurtarma": "Dönüşte tel takılırsa orta telden sonra durup mızrabı yeniden yerleştir.",
+          "kurtarma": "Dönüşte mızrap takılırsa önce tellere değmeden dönüşü prova et. Sonra aynı sayımla çal.",
           "ipucu": "Kalın, orta, kalın.",
           "en": {
             "baslik": "Return to the low sound",
-            "anlatim": "Play open strings three, two, three. Use downstrokes throughout. On the way back, bring the pick above string three without touching the strings.",
+            "anlatim": "Play A A A - on open strings. Pick down on string three on one, string two on two and string three again on three. Bring the pick back above string three without touching the strings. Wait on four.",
             "ipucu": "Low, middle, low.",
             "bak": "Is there an extra sound on the way back?",
-            "kurtarma": "If you catch a string on the return, pause after the middle string and reset the pick."
+            "kurtarma": "If the pick catches, rehearse the return without touching the strings. Then play with the same count."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 50
           }
         }
       ]
@@ -166,55 +207,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İnce tele geç",
-          "anlatim": "Üç ana telden yere en yakın olanı boş çal. Aşağı vururken mızrabın ucunu deriye dayamadan durdur.",
+          "anlatim": "Yere en yakın ana tel olan birinci teli boş bırak. Bu telde A - A - çal. Birde ve üçte aşağı vururken ucu deriye dayamadan durdur. İkide ve dörtte bekle.",
           "bak": "Uç deriye dayanıyor mu?",
           "kontrol": "İnce ses duyuluyor, mızrap deriye dayanmıyor.",
           "kurtarma": "Uç deriye çarpıyorsa teli geçince hareketi kısalt.",
           "ipucu": "Teli geçince dur.",
           "en": {
             "baslik": "Move to the high string",
-            "anlatim": "Play the melody string nearest the floor open. Pick down and stop without resting the tip on the skin.",
+            "anlatim": "Leave string one, the melody string nearest the floor, open. Play A - A - on it. Pick down on one and three, stopping short of the skin. Wait on two and four.",
             "ipucu": "Stop just past the string.",
             "bak": "Does the tip rest on the skin?",
             "kurtarma": "If the tip hits the skin, shorten the movement after crossing the string."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dönüşü duy",
-          "anlatim": "Birinci boş tele aşağı vur. Aynı teli aşağıdan yukarıya doğru yeniden çal. Yukarı vuruşun daha hafif çıkması doğal.",
+          "anlatim": "Birinci boş telde A Y - - çal. Y yukarı vuruş demek. Birde aşağı vur, ikide aynı teli aşağıdan yukarı çal. Üçte ve dörtte dinle. Yukarı vuruşun daha hafif çıkması doğal.",
           "bak": "Dönüşte aynı tel mi çalıyor?",
           "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Dönüşte orta tel de çalıyorsa birinci teli geçince dur.",
           "ipucu": "Aşağı, hafif yukarı.",
           "en": {
             "baslik": "Hear the return",
-            "anlatim": "Pick down on open string one. Play the same string again from below with an upstroke. It is natural for the upstroke to sound lighter.",
+            "anlatim": "Play A Y - - on open string one. Y means an upstroke. Pick down on one and up on the same string on two. Listen on three and four. A lighter upstroke is natural.",
             "ipucu": "Down, gently up.",
             "bak": "Do you hear the same string on the return?",
             "kurtarma": "If the middle string sounds on the return, stop just past string one."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 50
           }
         },
         {
           "tur": "ritim",
           "baslik": "Yönleri sırala",
-          "anlatim": "Birinci boş telde dört eşit sayı boyunca çal. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı vur.",
+          "anlatim": "Birinci boş telde A Y A Y çal. Dört eşit sayıda sırasıyla aşağı, yukarı, aşağı, yukarı vur.",
           "bak": "Yukarı vuruşlar aceleye geliyor mu?",
           "kontrol": "Vuruşların arası eşit, mızrap yön değiştiriyor.",
           "kurtarma": "Önce yalnız bir ve ikiyi çal. Aynı aralıkla tekrarla.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "en": {
             "baslik": "Alternate directions",
-            "anlatim": "Play open string one for four even counts. Pick down on one, up on two, down on three and up on four.",
+            "anlatim": "Play A Y A Y on open string one. Pick down, up, down, up over four even counts.",
             "ipucu": "Down, up, down, up.",
             "bak": "Are the upstrokes rushed?",
             "kurtarma": "Play just counts one and two first. Repeat with the same spacing."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "A Y A Y"
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -247,35 +299,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sesi yükselt",
-          "anlatim": "Parmağını kaldırıp orta boş tele aşağı vur. Sonra sol işaret parmağınla ilk bağın hemen gerisinde tele bas ve aynı tele tekrar aşağı vur.",
+          "anlatim": "Orta telde A - A - çal. Birde boş tele aşağı vur. İkide sol işaret parmağınla ilk bağın hemen gerisinde tele bas. Üçte aynı tele aşağı vur. Dörtte basılı sesi dinle.",
           "bak": "Basınca ses yükseliyor mu?",
           "kontrol": "Basılı ses boş sesten daha ince ve net duyuluyor.",
           "kurtarma": "Cızırtı varsa parmağını bağın üstüne çıkmadan bağa yaklaştır. Elin yorulursa ara ver.",
           "ipucu": "Aynı tel, iki ses.",
           "en": {
             "baslik": "Raise the pitch",
-            "anlatim": "Lift your finger and pick down on the open middle string. Then press the string just behind the first fret with your left index finger and pick down again on the same string.",
+            "anlatim": "Play A - A - on the middle string. Pick down on the open string on one. On two, press just behind the first fret with your left index finger. Pick down again on three. Listen to the fretted sound on four.",
             "ipucu": "One string, two pitches.",
             "bak": "Does the pitch rise when you press?",
             "kurtarma": "If it buzzes, move closer to the fret without touching it. Rest if your hand tires."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Boş sese dön",
-          "anlatim": "Orta telde boş, ilk perde, boş çal. Her sese ayrı bir aşağı vuruş yap. Son vuruştan önce sol işaret parmağını telden tamamen kaldır.",
+          "anlatim": "Orta telde A A A - çal. Birde boş tele, ikide ilk perdeden bastığın tele aşağı vur. Sol işaret parmağını tamamen kaldırıp üçte boş tele aşağı vur. Dörtte bekle.",
           "bak": "Son ses ilk sesle aynı mı?",
           "kontrol": "Ses yükselip ilk yüksekliğine dönüyor.",
           "kurtarma": "Son ses boğuksa sol parmağının tele değmediğine bak.",
           "ipucu": "Çal, basıp çal, kaldırıp çal.",
           "en": {
             "baslik": "Return to the open sound",
-            "anlatim": "Play open, first fret, open on the middle string. Give each sound its own downstroke. Lift your left index finger fully clear before the final stroke.",
+            "anlatim": "Play A A A - on the middle string. Pick down on the open string on one and at the first fret on two. Lift your left index finger fully clear and pick down on the open string on three. Wait on four.",
             "ipucu": "Play, press and play, lift and play.",
             "bak": "Does the last sound match the first?",
             "kurtarma": "If the last sound is muffled, check that your left finger is clear of the string."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -310,41 +372,43 @@
         {
           "tur": "ritim",
           "baslik": "Tınıya yer aç",
-          "anlatim": "Orta boş tele bir, iki ve üçte aşağı vur. Dörtte yeni vuruş yapma. Sesin nasıl azaldığını dinle. Sempatik teller de kendiliğinden titreşip sesi uzatabilir.",
+          "anlatim": "A A A - desenini çal. Orta boş tele bir, iki ve üçte aşağı vur. Dörtte yeni vuruş yapma. Sesin nasıl azaldığını dinle. Sempatik teller de kendiliğinden titreşip sesi uzatabilir.",
           "bak": "Dörtte yeni bir mızrap sesi var mı?",
           "kontrol": "Dördüncü sayıda yalnız önceki sesin tınısı kalıyor.",
           "kurtarma": "Dörtte de vuruyorsan üçten sonra mızrabı birinci telde beklet.",
           "ipucu": "Dörtte dinle.",
           "en": {
             "baslik": "Let the sound linger",
-            "anlatim": "Pick down on the open middle string on one, two and three. Skip the stroke on four. Listen to the sound fade. Sympathetic strings can vibrate on their own and prolong the sound.",
+            "anlatim": "Play the pattern A A A -. Pick down on the open middle string on one, two and three. Skip the stroke on four. Listen to the sound fade. Sympathetic strings can vibrate on their own and prolong the sound.",
             "ipucu": "Listen on four.",
             "bak": "Is there a fresh pick sound on four?",
             "kurtarma": "If you play on four, leave the pick resting on string one after three."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "A A A -"
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
           "tur": "ritim",
           "baslik": "Birden yeniden başla",
-          "anlatim": "Orta boş telde aynı düzeni iki tur çal. Her turda bir, iki ve üçte aşağı vur, dörtte bekle. Araya fazladan sayı koyma.",
+          "anlatim": "A A A - A A A - desenini çal. Orta boş telde aynı düzeni iki tur çal. Her turda bir, iki ve üçte aşağı vur, dörtte bekle. Araya fazladan sayı koyma.",
           "bak": "Yeni tur tam birde mi başlıyor?",
           "kontrol": "İki tur arasında tek sayılık bekleme duyuluyor.",
           "kurtarma": "Erken giriyorsan dört ve ardından bir diye sesli say.",
           "ipucu": "Üç, bekle, bir.",
           "en": {
             "baslik": "Start again on one",
-            "anlatim": "Play two rounds on the open middle string. In each round pick down on one, two and three, then wait on four. Add no extra count between rounds.",
+            "anlatim": "Play the pattern A A A - A A A -. Play two rounds on the open middle string. In each round pick down on one, two and three, then wait on four. Add no extra count between rounds.",
             "ipucu": "Three, wait, one.",
             "bak": "Does the next round start right on one?",
             "kurtarma": "If you come in early, say four and then one aloud."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "A A A - A A A -"
+            "vurus": "A A A - A A A -",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -361,55 +425,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soruyu çal",
-          "anlatim": "Her sese aşağı vur. Birde üçüncü boş teli, ikide orta boş teli çal. Üçte orta tele sol işaret parmağınla ilk perdeden basıp çal. Dörtte bekle.",
+          "anlatim": "A A A - desenini çal. Her sese aşağı vur. Birde üçüncü boş teli, ikide orta boş teli çal. Üçte orta tele sol işaret parmağınla ilk perdeden basıp çal. Dörtte bekle.",
           "bak": "Sesler adım adım yükseliyor mu?",
           "kontrol": "En ince ses beklemeden hemen önce duyuluyor.",
           "kurtarma": "Son iki ses aynıysa üçüncü sayıda orta tele bastığını kontrol et.",
           "ipucu": "Kalın, orta, bas, bekle.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Use downstrokes. On one play open string three, on two the open middle string. On three fret the middle string at the first fret with your left index finger and play it. Wait on four.",
+            "anlatim": "Play the pattern A A A -. Use downstrokes. On one play open string three, on two the open middle string. On three fret the middle string at the first fret with your left index finger and play it. Wait on four.",
             "ipucu": "Low, middle, press, wait.",
             "bak": "Do the sounds rise in turn?",
             "kurtarma": "If the last two sounds match, check that you press the middle string on beat three."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevabı çal",
-          "anlatim": "Birde orta teli ilk perdeden basılı çal. İkide sol işaret parmağını kaldırıp orta teli boş çal. Üçte üçüncü boş tele geç. Hep aşağı vur. Dörtte bekle.",
+          "anlatim": "A A A - desenini çal. Birde orta teli ilk perdeden basılı çal. İkide sol işaret parmağını kaldırıp orta teli boş çal. Üçte üçüncü boş tele geç. Hep aşağı vur. Dörtte bekle.",
           "bak": "Cevap kalın seste mi bitiyor?",
           "kontrol": "Sesler giderek kalınlaşıyor.",
           "kurtarma": "Dönüş karışırsa önce orta telde basılı ve boş sesleri sırayla çal.",
           "ipucu": "Bas, boş, kalın, bekle.",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "On one play the middle string at the first fret. On two lift your left index finger and play the open middle string. On three play open string three. Use downstrokes throughout. Wait on four.",
+            "anlatim": "Play the pattern A A A -. On one play the middle string at the first fret. On two lift your left index finger and play the open middle string. On three play open string three. Use downstrokes throughout. Wait on four.",
             "ipucu": "Fretted, open, low, wait.",
             "bak": "Does the response end on the low sound?",
             "kurtarma": "If the return is tricky, play just the fretted and open middle string in order."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
           "tur": "ritim",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Hep aşağı vur. Üçüncü boş tel, orta boş tel, orta telde ilk perde, bekle. Parmağını yerinde tut. Orta telde ilk perdeyi yeniden çal, orta boş tele dön, üçüncü boş teli çal ve bekle.",
+          "anlatim": "A A A - A A A - desenini çal. Hep aşağı vur. Üçüncü boş tel, orta boş tel, orta telde ilk perde, bekle. Parmağını yerinde tut. Orta telde ilk perdeyi yeniden çal, orta boş tele dön, üçüncü boş teli çal ve bekle.",
           "bak": "Beklemenin iki yanında aynı sesi duyuyor musun?",
           "kontrol": "Soru ve cevap aynı perdeli sesle birleşiyor. Ezgi başladığı kalın seste bitiyor.",
           "kurtarma": "Bağlantı koparsa orta telde ilk perdeye basılı tutup çal, bir sayı bekle ve yeniden çal.",
           "ipucu": "Parmağın kalsın, mızrap yeniden vursun.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Use downstrokes. Open third string, open middle, first fret on the middle, wait. Keep your finger in place. Play that fretted sound again, then the open middle, then open string three and wait.",
+            "anlatim": "Play the pattern A A A - A A A -. Use downstrokes. Open third string, open middle, first fret on the middle, wait. Keep your finger in place. Play that fretted sound again, then the open middle, then open string three and wait.",
             "ipucu": "Keep the finger down and pick again.",
             "bak": "Do you hear the same pitch on both sides of the pause?",
             "kurtarma": "If the join is tricky, hold the first fret on the middle string, play, wait one beat and play again."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "A A A - A A A -"
+            "vurus": "A A A - A A A -",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]

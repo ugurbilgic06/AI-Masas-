@@ -66,11 +66,11 @@
       "enstruman": "dilruba",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "İlk yay hareketi",
-      "en": "Your first bow stroke",
-      "alt": "Boş telde sesi başlat ve dinle",
-      "alt_en": "Start a sound on the open string and listen",
-      "dk": 4,
+      "baslik": "Boş telde ilk yaylar",
+      "en": "First strokes on the open string",
+      "alt": "Akort kaydını dinle ve kısa yaylarla yanıtla",
+      "alt_en": "Listen to the tuning recording and answer with short strokes",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -119,6 +119,22 @@
           "kontrol": "Boş tel ile kayıttaki ses aynı yükseklikte duyuluyor.",
           "kurtarma": "Fark duyarsan önce doğru teli seçtiğine bak. Fark sürerse devam etmeden akordu yeniden kontrol ettir.",
           "ipucu": "Önce dinle, sonra karşılaştır."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Open string echo",
+            "anlatim": "Listen to the recording. Start at mid-bow and play the open melody string to the right for one beat. Wait one beat. Answer with the same sound to the left for one beat. Wait one beat and repeat.",
+            "bak": "Does the bow stop between the sounds?",
+            "kurtarma": "If you miss the pause, first count “play, wait, play, wait.”",
+            "ipucu": "Right, wait, left, wait."
+          },
+          "baslik": "Boş telde yankı",
+          "anlatim": "Kaydı dinle. Yayın ortasından başlayıp boş ezgi telini bir vuruş sağa çal. Bir vuruş bekle. Aynı sesi bir vuruş sola çalarak yanıtla. Bir vuruş bekle ve tekrarla.",
+          "bak": "İki ses arasında yay duruyor mu?",
+          "kontrol": "İki kısa sesin arasında bir vuruşluk boşluk var.",
+          "kurtarma": "Beklemeyi kaçırırsan önce “çal, bekle, çal, bekle” diye say.",
+          "ipucu": "Sağa, bekle, sola, bekle."
         }
       ]
     },
@@ -129,9 +145,9 @@
       "sira": 3,
       "baslik": "Gidiş ve dönüş",
       "en": "Out and back",
-      "alt": "Boş telde eşit süreler ve suslar",
-      "alt_en": "Equal durations and rests on the open string",
-      "dk": 4,
+      "alt": "Boş telde uzun ve kısa sesler, eşit vuruşlar ve suslar",
+      "alt_en": "Long and short sounds, steady beats and rests on the open string",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -180,6 +196,22 @@
           "kontrol": "İki yay hareketi arasında bir vuruşluk duraklama var.",
           "kurtarma": "Tınlama sürse bile yeni sese dörtte başla.",
           "ipucu": "İki çal, bir bekle, iki çal."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "One long and two short",
+            "anlatim": "Start at mid-bow on the open melody string. Bow right through beats one and two. Play short strokes left on three and right on four. Reverse the directions on the next round. Listen for one long sound and two short ones.",
+            "bak": "Is the bow still moving in the same direction on beat two?",
+            "kurtarma": "If you near the tip, shorten the small strokes and restart at mid-bow.",
+            "ipucu": "Long, short, short."
+          },
+          "baslik": "Uzun ve iki kısa",
+          "anlatim": "Boş ezgi telinde ortadan başla. Bir ve ikide sağa tek yay çek. Üçte sola, dörtte sağa kısa çal. Sonraki turda yönleri tersine çevir. Uzun ve iki kısa sesi dinle.",
+          "bak": "İkinci vuruşta yay aynı yöne gidiyor mu?",
+          "kontrol": "Uzun ses iki vuruş, kısa sesler birer vuruş sürüyor.",
+          "kurtarma": "Yay uca yaklaşırsa kısa hareketleri küçült ve ortadan yeniden başla.",
+          "ipucu": "Uzun, kısa, kısa."
         }
       ]
     },
@@ -190,9 +222,9 @@
       "sira": 4,
       "baslik": "Sol işaret parmağı",
       "en": "The left index finger",
-      "alt": "Boş tel ile hafifçe basılan teli karşılaştır",
-      "alt_en": "Compare the open string with a light finger stop",
-      "dk": 4,
+      "alt": "Boş telden beşinci perdeye çık ve geri dön",
+      "alt_en": "Go from the open string to the fifth fret and back",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -241,6 +273,22 @@
           "kontrol": "Parmakla çalınan ses boş telden daha ince.",
           "kurtarma": "Ses değişmiyorsa parmağın ezgi teline değdiğini kontrol et. Komşu tele geçtiysen ince dış tele dön.",
           "ipucu": "Sağa boş, sola parmakla."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Return to the open string",
+            "anlatim": "On one, bow right on the open melody string. On two, lightly place your left index finger at the fifth fret and bow left. On three, lift your finger and bow right on the open string. Stop on four. Reset to mid-bow and repeat the three sounds in the same order.",
+            "bak": "Do the first and last sounds match?",
+            "kurtarma": "If the last sound is muffled, stop the bow, lift your finger clear and play the open string again.",
+            "ipucu": "Open, fifth, open, rest."
+          },
+          "baslik": "Boş tele geri dön",
+          "anlatim": "Birde boş ezgi telini sağa çal. İkide sol işaret parmağını beşinci perde hizasına hafifçe koyup sola çal. Üçte parmağını kaldır ve boş teli sağa çal. Dörtte dur. Yayı yeniden ortaya getirip üç sesi aynı sırayla tekrarla.",
+          "bak": "İlk ve son ses aynı mı?",
+          "kontrol": "Ortadaki ses daha ince, son ses ilkine dönüyor.",
+          "kurtarma": "Son ses kapalı gelirse yayı durdur, parmağını telden ayırıp boş teli yeniden çal.",
+          "ipucu": "Boş, beş, boş, sus."
         }
       ]
     },
@@ -251,9 +299,9 @@
       "sira": 5,
       "baslik": "Tel boyunca kaydır",
       "en": "Slide along the string",
-      "alt": "İki komşu perde arasında meend",
-      "alt_en": "A meend between adjacent frets",
-      "dk": 4,
+      "alt": "İki komşu perde arasında meend ve tek yayda dönüş",
+      "alt_en": "Meend between adjacent frets and a round trip in one stroke",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -302,6 +350,22 @@
           "kontrol": "Dönüşte ses aşağı doğru kayıyor.",
           "kurtarma": "Beşinci perdeyi geçersen gövdeye doğru geri kayıp beşinci perde hizasında dur.",
           "ipucu": "Burgulara doğru bir perde."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Rise and fall in one stroke",
+            "anlatim": "Place your left index finger at the fifth fret. Bow slowly to the right for four beats. Stay at the fifth on one, slide to the sixth on two, stay there on three and slide back to the fifth on four. Play the same phrase to the left.",
+            "bak": "Is the bow still moving in the same direction as the pitch falls?",
+            "kurtarma": "If you run out of bow, use less bow on the first beat.",
+            "ipucu": "Hold, rise, hold, fall."
+          },
+          "baslik": "Tek yayda çık ve in",
+          "anlatim": "Sol işaret parmağını beşinci perdeye koy. Dört vuruş boyunca yayı yavaşça sağa yürüt. Birde beşinci perdede kal, ikide altıncıya kay, üçte orada kal, dörtte beşinciye kay. Aynı ezgiyi sola çal.",
+          "bak": "Ses inerken yay hâlâ aynı yönde mi?",
+          "kontrol": "Tek yayda ses kesilmeden yükselip başlangıç sesine dönüyor.",
+          "kurtarma": "Yay erken biterse ilk vuruşta daha az yay kullan.",
+          "ipucu": "Kal, çık, kal, in."
         }
       ]
     },
@@ -312,9 +376,9 @@
       "sira": 6,
       "baslik": "Küçük dalga",
       "en": "Little Wave",
-      "alt": "Boş tel, kaydırma ve dönüş",
-      "alt_en": "Open string, slide and return",
-      "dk": 5,
+      "alt": "Dört yaylık ezgiyi çal, iki vuruş bekle ve tekrarla",
+      "alt_en": "Play a four-stroke phrase, wait two beats and repeat",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -363,6 +427,22 @@
           "kontrol": "Ses yükselip alçalıyor ve başladığı boş tel sesine dönüyor.",
           "kurtarma": "Dönüşü kaçırırsan altıncı perdede dur. İnişi tek başına çalıp iki bölümü yeniden birleştir.",
           "ipucu": "Boş, yüksel, in, boş."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "The wave and its echo",
+            "anlatim": "Play Little Wave with two beats per stroke. Bow right on the open string, left sliding from fifth to sixth, right sliding from sixth to fifth, then left on the open string. Wait two beats and listen to the resonance. Repeat the four strokes at the same pace.",
+            "bak": "Do you keep counting silently during the pause?",
+            "kurtarma": "If restarting feels tricky, play just the last open string to the left, wait two beats and start on the open string to the right.",
+            "ipucu": "Four strokes, wait two beats, repeat."
+          },
+          "baslik": "Dalga ve yankısı",
+          "anlatim": "Küçük dalga ezgisini her yaya iki vuruş vererek çal. Sağa boş tel, sola beşten altıya kay, sağa altıdan beşe kay, sola boş tel. İki vuruş bekleyip tınıyı dinle. Aynı dört yayı aynı hızda tekrarla.",
+          "bak": "Beklerken içinden saymaya devam ediyor musun?",
+          "kontrol": "İki cümle arasında iki vuruşluk bir duraklama var.",
+          "kurtarma": "Yeniden başlamak zor gelirse yalnız son boş teli sola çal, iki vuruş bekle ve sağa boş telle başla.",
+          "ipucu": "Dört yay, iki vuruş bekle, tekrarla."
         }
       ]
     }

@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Prima ile ilk La",
       "en": "Your first A on the prima",
-      "alt": "Üçgen gövdeyi yerleştir, akordu kontrol et ve boş La telini çal.",
-      "alt_en": "Settle the triangular body, check tuning and play the open A string.",
+      "alt": "Üçgen gövdeyi yerleştir, akordu kontrol et ve boş La telinde kısa ve uzun sesler çal.",
+      "alt_en": "Settle the triangular body, check tuning and play short and long notes on the open A string.",
       "dk": 6,
       "adimlar": [
         {
@@ -60,19 +60,49 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "La sesini dinle",
-          "anlatim": "Sağ dirseğini üst köşeye hafifçe daya. Sağ başparmağının etli kısmını alt tele koy. Bileğini indirerek parmağını telden aşağı kaydır. La çınlasın. Bileğini kaldırıp bir daha çal.",
+          "anlatim": "Sağ dirseğini üst köşeye hafifçe daya. Sağ başparmağının etli kısmını alt tele koy. Bileğini indirerek parmağını telden aşağı kaydır. Boş telde La, La çal. Her tık bir vuruş. Birde ve üçte çal, ikide ve dörtte bileğini kaldırıp dinle.",
           "bak": "Başparmak yalnız alt teli mi geçiyor?",
           "kurtarma": "Ses hemen kesilirse başparmağını tele geri koymadan önce bekle.",
           "ipucu": "Aşağı kaydır, çınlamayı dinle.",
-          "kontrol": "İki ayrı La duyuluyor, arada ses sönüyor.",
+          "kontrol": "İki La ayrı ayrı duyuluyor ve her biri iki vuruş çınlıyor.",
           "en": {
             "baslik": "Listen to A",
-            "anlatim": "Rest your right elbow lightly on the upper corner. Place the pad of your right thumb on the bottom string. Lower your wrist to glide down across the string. Let A ring. Raise your wrist and play again.",
+            "anlatim": "Rest your right elbow lightly on the upper corner. Place the pad of your right thumb on the bottom string. Lower your wrist to glide down across the string. Play A, A on the open string. Each click is one beat. Play on one and three. Lift your wrist and listen on two and four.",
             "bak": "Does the thumb cross only the bottom string?",
             "kurtarma": "If the sound cuts off, wait before putting your thumb back on the string.",
-            "ipucu": "Glide down and listen to the ring."
+            "ipucu": "Glide down and listen to the ring.",
+            "yer": "A4 open bottom string"
+          },
+          "hedef": {
+            "notalar": "A4 A4",
+            "tempo": 60,
+            "yer": "La4 alt tel boş",
+            "sureler": "2 2"
+          }
+        },
+        {
+          "baslik": "İki kısa La, bir uzun La",
+          "anlatim": "Boş alt telde La, La, La çal. İlk üç tıkta sağ başparmağınla aşağı vur. Son La dördüncü tıkta da çınlasın.",
+          "bak": "Dördüncü tıkta tel serbest mi?",
+          "kurtarma": "Fazladan bir ses çıkarsa önce “çal, çal, çal, dinle” diye say.",
+          "ipucu": "Son La iki vuruş.",
+          "kontrol": "Son La ilk ikisinden uzun duyuluyor.",
+          "en": {
+            "baslik": "Two short As and a long A",
+            "anlatim": "Play A, A, A on the open bottom string. Stroke down with your right thumb on the first three clicks. Let the last A ring through the fourth click.",
+            "bak": "Is the string free on the fourth click?",
+            "kurtarma": "If you play an extra note, first count “play, play, play, listen.”",
+            "ipucu": "The last A lasts two beats.",
+            "yer": "A4 open bottom string"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 A4",
+            "tempo": 60,
+            "yer": "La4 alt tel boş",
+            "sureler": "1 1 2"
           }
         }
       ]
@@ -89,32 +119,39 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Orta telde Mi",
-          "anlatim": "Akordu kontrol et. Sol elinle perdeye basmadan sağ başparmağını orta telden aşağı kaydır. Alt tele değer değmez dur. İki kez dene.",
+          "anlatim": "Akordu kontrol et. Boş orta telde Mi, Mi çal. Birde ve üçte sağ başparmağını orta telden aşağı kaydır. Alt tele değer değmez dur. İkide ve dörtte Mi’yi dinle.",
           "bak": "Başparmak alt telde duruyor mu?",
           "kurtarma": "La da çıkarsa orta telden sonra hareketi küçült.",
           "ipucu": "Mi çal, La telinde dur.",
           "kontrol": "Mi duyuluyor, ardından La gelmiyor.",
           "en": {
             "baslik": "E on the middle string",
-            "anlatim": "Check tuning. Leave the strings open and glide your right thumb down across the middle string. Stop as soon as you touch the bottom string. Try twice.",
+            "anlatim": "Check tuning. Play E, E on the open middle string. On one and three, glide your right thumb down across the middle string. Stop as soon as you touch the bottom string. Listen to E on two and four.",
             "bak": "Does the thumb stop on the bottom string?",
             "kurtarma": "If A sounds too, shorten the motion after crossing the middle string.",
-            "ipucu": "Play E and rest on the A string."
+            "ipucu": "Play E and rest on the A string.",
+            "yer": "E4 open middle string"
+          },
+          "hedef": {
+            "notalar": "E4 E4",
+            "tempo": 60,
+            "yer": "Mi4 orta tel boş",
+            "sureler": "2 2"
           }
         },
         {
           "tur": "nota",
           "baslik": "İkişer vuruş",
-          "anlatim": "Her tık bir vuruş. Birde orta teli çal, ikide dinle. Üçte alt teli çal, dörtte dinle. Aynı sırayı tekrarla.",
+          "anlatim": "Mi, La, Mi, La çal. Her tık bir vuruş. Birde orta teli çal, ikide dinle. Üçte alt teli çal, dörtte dinle. Aynı sırayı tekrarla.",
           "bak": "İki ve dörtte el bekliyor mu?",
           "kurtarma": "Acele edersen önce çalmadan bir, iki, üç, dört say.",
           "ipucu": "Çal, dinle, çal, dinle.",
           "kontrol": "Kalın Mi ile daha ince La sırayla duyuluyor.",
           "en": {
             "baslik": "Two beats each",
-            "anlatim": "Each click is one beat. Play the middle string on one and listen on two. Play the bottom string on three and listen on four. Repeat the sequence.",
+            "anlatim": "Play E, A, E, A. Each click is one beat. Play the middle string on one and listen on two. Play the bottom string on three and listen on four. Repeat the sequence.",
             "bak": "Does the hand wait on two and four?",
             "kurtarma": "If you rush, count one, two, three, four before playing.",
             "ipucu": "Play, listen, play, listen.",
@@ -130,14 +167,14 @@
         {
           "tur": "nota",
           "baslik": "Her tıkta bir ses",
-          "anlatim": "Sağ başparmağınla her tıkta aşağı çal. Sıra orta, alt, alt, orta. İki La arasında elini yeniden kaldır.",
+          "anlatim": "Mi, La, La, Mi çal. Sağ başparmağınla her tıkta aşağı çal. Sıra orta, alt, alt, orta. İki La arasında elini yeniden kaldır.",
           "bak": "İki La için iki hareket var mı?",
           "kurtarma": "Dönüşte üst tele geçersen orta teli gözünle bulup yeniden başla.",
           "ipucu": "Mi, La, La, Mi.",
           "kontrol": "Ortadaki iki La ayrı ayrı duyuluyor ve cümle Mi ile bitiyor.",
           "en": {
             "baslik": "One note per click",
-            "anlatim": "Play down with your right thumb on each click. Go middle, bottom, bottom, middle. Lift your hand again between the two As.",
+            "anlatim": "Play E, A, A, E. Play down with your right thumb on each click. Go middle, bottom, bottom, middle. Lift your hand again between the two As.",
             "bak": "Are there two strokes for the two As?",
             "kurtarma": "If you land on the top string on the way back, locate the middle string by sight and restart.",
             "ipucu": "E, A, A, E.",
@@ -146,7 +183,31 @@
           "hedef": {
             "notalar": "E4 A4 A4 E4",
             "tempo": 60,
-            "yer": "Mi4 orta tel boş, La4 alt tel boş"
+            "yer": "Mi4 orta tel boş, La4 alt tel boş",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "baslik": "İki telde aynı ritim",
+          "anlatim": "Mi, Mi, La, La, La, Mi çal. Her üçlüde ilk iki sese birer, son sese iki vuruş ver. Mi için boş orta teli, La için boş alt teli kullan.",
+          "bak": "Uzun La’dan sonra yine alt telde misin?",
+          "kurtarma": "Teller karışırsa önce yalnız Mi, Mi, La çal ve son sesi dinle.",
+          "ipucu": "İki kısa, bir uzun.",
+          "kontrol": "Aynı ritim önce La’da, sonra Mi’de bitiyor.",
+          "en": {
+            "baslik": "One rhythm on two strings",
+            "anlatim": "Play E, E, A, A, A, E. In each group of three, give the first two notes one beat each and the last note two beats. Use the open middle string for E and the open bottom string for A.",
+            "bak": "Are you still on the bottom string after the long A?",
+            "kurtarma": "If you mix up the strings, start with just E, E, A and listen to the last note.",
+            "ipucu": "Two short, one long.",
+            "yer": "E4 open middle string, A4 open bottom string"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "E4 E4 A4 A4 A4 E4",
+            "tempo": 60,
+            "yer": "Mi4 orta tel boş, La4 alt tel boş",
+            "sureler": "1 1 2 1 1 2"
           }
         }
       ]
@@ -181,14 +242,14 @@
         {
           "tur": "nota",
           "baslik": "La sesini Si yap",
-          "anlatim": "Alt teli boş çal. Sonra ikinci perdeye sol işaret parmağınla basıp aynı teli sağ başparmağınla yeniden çal. Her sesi iki vuruş dinle.",
+          "anlatim": "La, Si çal. Alt teli boş çal. Sonra ikinci perdeye sol işaret parmağınla basıp aynı teli sağ başparmağınla yeniden çal. Her sesi iki vuruş dinle.",
           "bak": "Sağ el aynı telde mi?",
           "kurtarma": "Cızırtı varsa parmak ucunu ikinci çizgiye yaklaştır, metalin üzerine çıkma.",
           "ipucu": "Boş La, ikinci perde Si.",
           "kontrol": "Si, boş La sesinden daha ince duyuluyor.",
           "en": {
             "baslik": "Turn A into B",
-            "anlatim": "Play the bottom string open. Then press fret two with your left index finger and play the same string again with your right thumb. Listen to each note for two beats.",
+            "anlatim": "Play A, B. Play the bottom string open. Then press fret two with your left index finger and play the same string again with your right thumb. Listen to each note for two beats.",
             "bak": "Does the right hand stay on the same string?",
             "kurtarma": "If it buzzes, move closer to the second wire without landing on it.",
             "ipucu": "Open A, fret two B.",
@@ -220,7 +281,31 @@
           "hedef": {
             "notalar": "A4 B4 B4 A4",
             "tempo": 60,
-            "yer": "La4 alt tel boş, Si4 alt tel 2. perde, işaret"
+            "yer": "La4 alt tel boş, Si4 alt tel 2. perde, işaret",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "baslik": "Uzun sesi değiştir",
+          "anlatim": "Alt telde La, Si, La, Si, La, Si çal. İlk La ve ikinci Si iki vuruş, öteki sesler birer vuruş sürsün. Si için işaret parmağınla ikinci perdeye bas.",
+          "bak": "Uzun Si boyunca parmak yerinde mi?",
+          "kurtarma": "Si erken kesilirse iki tık sayana kadar parmağını kaldırma.",
+          "ipucu": "Her üçlüde uzun, kısa, kısa.",
+          "kontrol": "İlk üçlü uzun La, ikinci üçlü uzun Si ile başlıyor.",
+          "en": {
+            "baslik": "Move the long note",
+            "anlatim": "Play A, B, A, B, A, B on the bottom string. Give the first A and the second B two beats each and all other notes one beat each. Press fret two with your index finger for B.",
+            "bak": "Does your finger stay in place throughout the long B?",
+            "kurtarma": "If B cuts off early, keep your finger down until you count two clicks.",
+            "ipucu": "Long, short, short in each group.",
+            "yer": "A4 open bottom string, B4 bottom string fret 2, index"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 B4 A4 B4 A4 B4",
+            "tempo": 60,
+            "yer": "La4 alt tel boş, Si4 alt tel 2. perde, işaret",
+            "sureler": "2 1 1 2 1 1"
           }
         }
       ]
@@ -297,6 +382,29 @@
             "yer": "La4 alt tel boş, Si4 alt tel 2. perde, işaret, Do diyez5 alt tel 4. perde, orta",
             "sureler": "1 1 1 1 2"
           }
+        },
+        {
+          "baslik": "Zirvede iki Do diyez",
+          "anlatim": "Alt telde La, Si, Do diyez, Do diyez, Si, La çal. İlk Do diyez ile son La iki vuruş, diğer sesler birer vuruş sürsün. İki Do diyez için orta parmağını dördüncü perdede tut.",
+          "bak": "İkinci Do diyezi sağ başparmağınla yeniden çalıyor musun?",
+          "kurtarma": "Si’ye erken dönersen iki Do diyezi tek başına çalış. İkinciyi çaldıktan sonra orta parmağını kaldır.",
+          "ipucu": "Uzun Do diyez, kısa Do diyez.",
+          "kontrol": "İki ayrı Do diyez duyuluyor, iniş boş La’da bitiyor.",
+          "en": {
+            "baslik": "Two C sharps at the top",
+            "anlatim": "Play A, B, C sharp, C sharp, B, A on the bottom string. Give the first C sharp and the final A two beats each and the other notes one beat each. Keep your middle finger on fret four for both C sharps.",
+            "bak": "Do you play the second C sharp again with your right thumb?",
+            "kurtarma": "If you return to B early, practise the two C sharps alone. Lift your middle finger after playing the second one.",
+            "ipucu": "Long C sharp, short C sharp.",
+            "yer": "A4 open bottom string, B4 bottom string fret 2, index, C#5 bottom string fret 4, middle"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 B4 C#5 C#5 B4 A4",
+            "tempo": 60,
+            "yer": "La4 alt tel boş, Si4 alt tel 2. perde, işaret, Do diyez5 alt tel 4. perde, orta",
+            "sureler": "1 1 2 1 1 2"
+          }
         }
       ]
     },
@@ -369,7 +477,31 @@
           "hedef": {
             "notalar": "D5 C#5 B4 A4",
             "tempo": 60,
-            "yer": "Re5 alt tel 5. perde, yüzük, Do diyez5 alt tel 4. perde, orta, Si4 alt tel 2. perde, işaret, La4 alt tel boş"
+            "yer": "Re5 alt tel 5. perde, yüzük, Do diyez5 alt tel 4. perde, orta, Si4 alt tel 2. perde, işaret, La4 alt tel boş",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "baslik": "Re’ye dokun ve dön",
+          "anlatim": "Alt telde Do diyez, Re, Do diyez, Si, Do diyez, La çal. Üçüncü ve son sesi ikişer vuruş tut. Diğer seslere birer vuruş ver. Re için yüzük parmağını beşinci perdeye koyup bir tık sonra kaldır.",
+          "bak": "Re’den dönerken orta parmak dördüncü perdede mi?",
+          "kurtarma": "Dönüşte Si duyarsan orta parmağını yerinde tutup yalnız yüzük parmağını kaldır.",
+          "ipucu": "Re kısa, ardından gelen Do diyez uzun.",
+          "kontrol": "Kısa Re’den sonra Do diyez uzuyor, ezgi boş La’da bitiyor.",
+          "en": {
+            "baslik": "Touch D and return",
+            "anlatim": "Play C sharp, D, C sharp, B, C sharp, A on the bottom string. Hold the third and last notes for two beats each. Give the others one beat each. For D, place your ring finger on fret five and lift it one click later.",
+            "bak": "Is your middle finger on fret four as you return from D?",
+            "kurtarma": "If you hear B on the way back, keep your middle finger in place and lift only your ring finger.",
+            "ipucu": "A short D followed by a long C sharp.",
+            "yer": "C#5 bottom string fret 4, middle, D5 bottom string fret 5, ring, B4 bottom string fret 2, index, A4 open bottom string"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C#5 D5 C#5 B4 C#5 A4",
+            "tempo": 60,
+            "yer": "Do diyez5 alt tel 4. perde, orta, Re5 alt tel 5. perde, yüzük, Si4 alt tel 2. perde, işaret, La4 alt tel boş",
+            "sureler": "1 1 2 1 1 2"
           }
         }
       ]
@@ -432,16 +564,39 @@
           }
         },
         {
+          "baslik": "Sorudan yanıta geç",
+          "anlatim": "Alt telde Re, Do diyez, Si, La çal. Re ve Do diyeze ikişer, Si ve La’ya birer vuruş ver. Sırayla yüzük, orta ve işaret parmaklarını kaldır.",
+          "bak": "Si beşinci tıkta mı başlıyor?",
+          "kurtarma": "Geçişte boşluk kalırsa Do diyez boyunca “üç, dört” sayıp beşte orta parmağını kaldır.",
+          "ipucu": "İki uzun sesin ardından iki kısa ses.",
+          "kontrol": "Do diyezden Si’ye geçerken fazladan vuruş eklenmiyor.",
+          "en": {
+            "baslik": "Link the question to the answer",
+            "anlatim": "Play D, C sharp, B, A on the bottom string. Give D and C sharp two beats each, then B and A one beat each. Lift your ring, middle and index fingers in turn.",
+            "bak": "Does B start on the fifth click?",
+            "kurtarma": "If you leave a gap, count “three, four” through C sharp and lift your middle finger on five.",
+            "ipucu": "Two long notes followed by two short ones.",
+            "yer": "D5 bottom string fret 5, ring, C#5 bottom string fret 4, middle, B4 bottom string fret 2, index, A4 open bottom string"
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D5 C#5 B4 A4",
+            "tempo": 60,
+            "yer": "Re5 alt tel 5. perde, yüzük, Do diyez5 alt tel 4. perde, orta, Si4 alt tel 2. perde, işaret, La4 alt tel boş",
+            "sureler": "2 2 1 1"
+          }
+        },
+        {
           "tur": "nota",
           "baslik": "Gezintiyi tamamla",
-          "anlatim": "İki cümleyi ara vermeden çal. Her cümlede dört kısa, iki uzun ses var. Sorunun sonundaki Do diyezi iki vuruş tut. Sonraki tıkta orta parmağını kaldırıp yanıtın Si sesini çal.",
+          "anlatim": "Mi, La, Si, Do diyez, Re, Do diyez çal. Si, La, Si, Do diyez, Si, La ile devam et. İki cümleyi ara vermeden çal. Her cümlede dört kısa, iki uzun ses var. Sorunun sonundaki Do diyezi iki vuruş tut. Sonraki tıkta orta parmağını kaldırıp yanıtın Si sesini çal.",
           "bak": "Cümleler birleşirken işaret parmağı ikinci perdede kalıyor mu?",
           "kurtarma": "Geçişte duraksarsan yalnız birleşme yerini çalış. Re ve Do diyeze ikişer vuruş, Si ve La’ya birer vuruş ver.",
           "ipucu": "Uzun Do diyezden kısa Si’ye geç.",
           "kontrol": "İki cümlede aynı ritim duyuluyor, ezgi boş La’da bitiyor.",
           "en": {
             "baslik": "Finish the walk",
-            "anlatim": "Join the phrases without a pause. Each has four short notes and two long ones. Hold the C sharp at the end of the question for two beats. On the next click, lift your middle finger and play the B that starts the answer.",
+            "anlatim": "Play E, A, B, C sharp, D, C sharp. Continue with B, A, B, C sharp, B, A. Join the phrases without a pause. Each has four short notes and two long ones. Hold the C sharp at the end of the question for two beats. On the next click, lift your middle finger and play the B that starts the answer.",
             "bak": "Does the index stay at fret two as the phrases join?",
             "kurtarma": "If you hesitate, practise just the join. Give D and C sharp two beats each, then B and A one beat each.",
             "ipucu": "Go from a long C sharp to a short B.",

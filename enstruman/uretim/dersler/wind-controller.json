@@ -123,7 +123,7 @@
       "en": "B and silence",
       "alt": "Sesi nefesle başlat, uzat ve kes.",
       "alt_en": "Start, sustain and stop a note with your breath.",
-      "dk": 3,
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -182,6 +182,27 @@
             "sureler": "1 1 1 1",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa Si, uzun Si",
+          "anlatim": "Bir vuruş Si çal, bir vuruş sus. Yeniden Si çal ve iki vuruş tut. Sol işaret parmağın 1 numarada kalsın.",
+          "bak": "Son Si dördüncü vuruşun sonuna kadar sürüyor mu?",
+          "kurtarma": "Son Si kısa kalırsa üç ve dört diye sayarken üflemeyi sürdür.",
+          "ipucu": "İkinci vuruşta yalnız nefesi kes.",
+          "kontrol": "İki Si arasında bir vuruş sessizlik var. İkinci Si ilkinden uzun.",
+          "en": {
+            "baslik": "Short B, long B",
+            "anlatim": "Play B for one beat, rest for one beat, then play B for two beats. Keep your left index finger on key 1.",
+            "bak": "Does the last B sound through the end of beat four?",
+            "kurtarma": "If the last B ends early, keep blowing as you count three and four.",
+            "ipucu": "On beat two, stop only the airflow."
+          },
+          "hedef": {
+            "notalar": "B4 - B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -192,9 +213,9 @@
       "sira": 3,
       "baslik": "La için bir parmak daha",
       "en": "One more finger for A",
-      "alt": "İşaret parmağını tut, orta parmağınla sesi değiştir.",
-      "alt_en": "Keep the index finger down and change pitch with the middle finger.",
-      "dk": 4,
+      "alt": "Orta parmağınla Si ile La arasında geçiş yap.",
+      "alt_en": "Move between B and A with your middle finger.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -253,6 +274,27 @@
             "sureler": "1 1 2",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La sesine dön",
+          "anlatim": "La, Si, La çal. Her sese bir vuruş ver, dördüncü vuruşta sus. Orta parmağını ikinci vuruşta kaldır, üçüncüde indir.",
+          "bak": "İşaret parmağın 1 numarada kalıyor mu?",
+          "kurtarma": "Si duyulmuyorsa 2 numaralı tuşu tamamen bırakıp geçişi yavaşça dene.",
+          "ipucu": "Orta parmağını tuşa yakın tut.",
+          "kontrol": "Si iki La arasında duyuluyor. Dördüncü vuruş sessiz.",
+          "en": {
+            "baslik": "Return to A",
+            "anlatim": "Play A, B, A for one beat each, then rest on beat four. Lift your middle finger on beat two and lower it on beat three.",
+            "bak": "Does your index finger stay on key 1?",
+            "kurtarma": "If you cannot hear B, release key 2 fully and try the change slowly.",
+            "ipucu": "Keep your middle finger close to the key."
+          },
+          "hedef": {
+            "notalar": "A4 B4 A4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -263,9 +305,9 @@
       "sira": 4,
       "baslik": "Sol ile üç ses",
       "en": "Three notes with G",
-      "alt": "Yüzük parmağını ekle ve üç basamak in.",
-      "alt_en": "Add your ring finger and step down through three notes.",
-      "dk": 4,
+      "alt": "Yüzük parmağını ekle, Sol sesine in ve La sesine dön.",
+      "alt_en": "Add your ring finger, descend to G and return to A.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -324,6 +366,27 @@
             "sureler": "1 1 2",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol sesinden geri dön",
+          "anlatim": "Si, La, Sol, La çal. Her nota bir vuruş sürsün. Son La için yalnız yüzük parmağını kaldır.",
+          "bak": "Son vuruşta 1 ve 2 basılı mı?",
+          "kurtarma": "Son ses Si olursa orta parmağını 2 numarada tutup son iki sesi tekrar çal.",
+          "ipucu": "Sol sesinde beklemeden geri dön.",
+          "kontrol": "Sesler eşit sürelerle Sol sesine inip La sesine dönüyor.",
+          "en": {
+            "baslik": "Turn back from G",
+            "anlatim": "Play B, A, G, A for one beat each. Lift only your ring finger for the last A.",
+            "bak": "Are keys 1 and 2 down on the last beat?",
+            "kurtarma": "If you end on B, hold your middle finger on key 2 and play the last two notes again.",
+            "ipucu": "Turn back without lingering on G."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -334,9 +397,9 @@
       "sira": 5,
       "baslik": "Nefesle sesin gücünü değiştir",
       "en": "Shape the volume with your breath",
-      "alt": "Aynı notayı hafif ve güçlü çal, sonra üç sesle yüksel.",
-      "alt_en": "Play one note softly and firmly, then climb through three notes.",
-      "dk": 4,
+      "alt": "Sol sesini iki farklı güçte çal. Yükselirken sesi artır, inerken hafiflet.",
+      "alt_en": "Play G at two volumes. Get louder as you ascend and softer as you descend.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -392,6 +455,27 @@
           },
           "hedef": {
             "notalar": "G4 A4 B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yumuşak iniş",
+          "anlatim": "Si, La, Sol çal. Si ve La birer vuruş, Sol iki vuruş sürsün. Si ile rahatça başla, her yeni notada nefesini biraz hafiflet.",
+          "bak": "Hafif çaldığın Sol kesilmeden sürüyor mu?",
+          "kurtarma": "Sol kesilirse nefesini biraz artır ve iki vuruş boyunca sabit tut.",
+          "ipucu": "Ses hafiflerken tempo aynı kalsın.",
+          "kontrol": "Her nota bir öncekinden daha hafif duyuluyor. Sol iki vuruş sürüyor.",
+          "en": {
+            "baslik": "A gentle descent",
+            "anlatim": "Play B, A, G. Give B and A one beat each and G two beats. Start B at a comfortable volume and ease the airflow slightly with each new note.",
+            "bak": "Does the soft G sound without a break?",
+            "kurtarma": "If G cuts out, increase the airflow slightly and keep it steady for two beats.",
+            "ipucu": "Keep the tempo steady as you get softer."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4",
             "sureler": "1 1 2",
             "tempo": 60
           }

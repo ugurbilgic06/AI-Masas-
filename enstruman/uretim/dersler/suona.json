@@ -7,9 +7,9 @@
       "sira": 1,
       "baslik": "Suonayı tanı",
       "en": "Meet the suona",
-      "alt": "Çalgıyı seç, otur ve sekiz deliği bul.",
-      "alt_en": "Choose your instrument, sit down and find all eight holes.",
-      "dk": 4,
+      "alt": "Sekiz deliği bul, tutuşunu kur ve sağ elinle sessiz bir ritim çalış.",
+      "alt_en": "Find all eight holes, set your grip and practice a silent rhythm with your right hand.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -74,6 +74,22 @@
             "bak": "Is your right little finger centered over its hole?",
             "kurtarma": "If your little finger falls short, place it first. Reach your longer fingers a little farther across the body."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sessiz parmak ritmi",
+          "anlatim": "Üflemeden sekiz deliği kapat. Eşit aralıklarla say. Birde sağ serçeni kaldır, ikide indir. Üçte tekrar kaldır, dörtte indir. Aynı ritmi çana bakmadan tekrarla.",
+          "bak": "Serçen kalkarken yüzük parmağın da kalkıyor mu?",
+          "kurtarma": "Çalgı oynarsa sağ başparmağının desteğini kontrol et ve serçeni deliğe yakın tut.",
+          "ipucu": "Kaldır, kapat, kaldır, kapat.",
+          "kontrol": "Yalnız sağ serçe hareket ediyor ve dörtte tüm delikler kapanıyor.",
+          "en": {
+            "baslik": "Silent finger rhythm",
+            "anlatim": "Cover all eight holes without blowing. Count evenly. Lift your right little finger on one and lower it on two. Lift it again on three and lower it on four. Repeat the rhythm while looking away from the bell.",
+            "bak": "Does your ring finger lift with your little finger?",
+            "kurtarma": "If the instrument moves, check your right thumb support and keep your little finger close to the hole.",
+            "ipucu": "Lift, cover, lift, cover."
+          }
         }
       ]
     },
@@ -84,9 +100,9 @@
       "sira": 2,
       "baslik": "Kamış ve ilk Re",
       "en": "The reed and your first D",
-      "alt": "Kamışı hazırla ve Re ile akordu kontrol et.",
-      "alt_en": "Prepare the reed and check tuning on D.",
-      "dk": 6,
+      "alt": "Kamışı hazırla, Re ile akordu kontrol et ve kısa sesleri tekrarla.",
+      "alt_en": "Prepare the reed, check tuning on D and echo short notes.",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -167,6 +183,22 @@
             "bak": "Do you hear a single tone?",
             "kurtarma": "If there is no sound, ease lip pressure. Make short attempts with rests. If D is still far off once the reed warms up, check the reed fit and hole coverage."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Re ile yankı",
+          "anlatim": "Çalgıyı indirip dört eşit vuruş say. Birde ve üçte “tu” de, ikide ve dörtte sus. Kendi sesini dinle. Şimdi aynı ritmi suonada çal. Re, sus, Re, sus. Her susun başında dilini kamışa değdir.",
+          "bak": "İki Re arasında tam bir vuruş sessizlik var mı?",
+          "kurtarma": "İkinci Re erken gelirse aradaki sessizliği içinden “iki” diye say.",
+          "ipucu": "Bir ve üçte Re.",
+          "kontrol": "İki kısa Re eşit aralıkla başlıyor ve dörtte ses kesiliyor.",
+          "en": {
+            "baslik": "Echo on D",
+            "anlatim": "Lower the instrument and count four even beats. Say “too” on one and three, resting on two and four. Listen to your voice. Now play the same rhythm on the suona. D, rest, D, rest. Touch the reed with your tongue at the start of each rest.",
+            "bak": "Is there a full beat of silence between the two Ds?",
+            "kurtarma": "If the second D comes early, count “two” silently during the gap.",
+            "ipucu": "Play D on one and three."
+          }
         }
       ]
     },
@@ -177,9 +209,9 @@
       "sira": 3,
       "baslik": "Re sesini yönet",
       "en": "Control your D",
-      "alt": "Sesi uzat, kes ve aynı nefeste tekrarla.",
-      "alt_en": "Hold, stop and repeat a note in one breath.",
-      "dk": 4,
+      "alt": "Re’yi uzat, dilinle ayır ve kısa seslerle uzun sesi birleştir.",
+      "alt_en": "Sustain D, separate notes with your tongue and combine short and long notes.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -228,6 +260,22 @@
             "bak": "Can you hear the second D distinctly?",
             "kurtarma": "If the notes merge, first say “too too” evenly without the instrument."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "“Tu tu tuu” derken son heceyi iki vuruş boyunca söyle. Dinlediğin ritmi Re ile çal. Birde Re, ikide Re, üçte Re çal ve son sesi dördüncü vuruşun sonuna kadar sürdür. Dilinle kesip dinlen.",
+          "bak": "Dörtte yeni bir ses başlıyor mu?",
+          "kurtarma": "Son ses bölünürse önce yalnız üç ve dördü tek bir “tuu” ile çal.",
+          "ipucu": "Dörtte dilini oynatma.",
+          "kontrol": "İki kısa Re’yi iki vuruş süren tek bir Re izliyor.",
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "Say “too too too”, holding the last syllable for two beats. Play the rhythm you heard on D. Play D on one, D on two and D on three, holding the last note through four. Stop with your tongue and rest.",
+            "bak": "Does a new note start on four?",
+            "kurtarma": "If the last note splits, play just beats three and four with a single “too”.",
+            "ipucu": "Keep your tongue still on four."
+          }
         }
       ]
     },
@@ -238,9 +286,9 @@
       "sira": 4,
       "baslik": "Re ile Do diyez",
       "en": "D and C sharp",
-      "alt": "Sağ orta parmakla bir basamak in ve çık.",
-      "alt_en": "Move down and back up with your right middle finger.",
-      "dk": 4,
+      "alt": "Re’den Do diyeze in, geri dön ve ortadaki sesi uzat.",
+      "alt_en": "Step down from D to C sharp, return to D and stretch the middle note.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -289,6 +337,22 @@
             "bak": "Do the start and finish match in pitch?",
             "kurtarma": "If an extra sound slips in, slow down. Have your finger in place as your tongue releases."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Do diyezde bekle",
+          "anlatim": "Az önceki Re, Do diyez, Re ezgisini bu kez ortadaki sesi uzatarak çal. Birde Re, ikide Do diyez çal. Üçte Do diyezi sürdür. Dörtte Re’ye dön, bir vuruş sonra dur.",
+          "bak": "Sağ orta parmağın hangi vuruşta kalkıyor?",
+          "kurtarma": "Re erken gelirse üflemeden say. İkide parmağını indir, üçte yerinde tut, dörtte kaldır.",
+          "ipucu": "Do diyez iki vuruş sürsün.",
+          "kontrol": "Ortadaki ses, baştaki ve sondaki seslerin her birinin iki katı sürüyor.",
+          "en": {
+            "baslik": "Hold C sharp",
+            "anlatim": "Play the same D, C sharp, D melody with a longer middle note. Play D on one and C sharp on two. Hold C sharp through three. Return to D on four and stop one beat later.",
+            "bak": "On which beat does your right middle finger lift?",
+            "kurtarma": "If D comes early, count without blowing. Lower your finger on two, keep it down on three and lift it on four.",
+            "ipucu": "Hold C sharp for two beats."
+          }
         }
       ]
     },
@@ -299,9 +363,9 @@
       "sira": 5,
       "baslik": "Si ve La’ya in",
       "en": "Descend to B and A",
-      "alt": "Sağ yüzük ve serçe parmaklarını sırayla indir.",
-      "alt_en": "Lower your right ring and little fingers in turn.",
-      "dk": 5,
+      "alt": "Re’den Si’ye in, ardından Si ile La arasına bir vuruşluk sus koy.",
+      "alt_en": "Descend from D to B, then leave a one-beat rest between B and A.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -350,6 +414,22 @@
             "bak": "Is A lower than B?",
             "kurtarma": "If A fails to sound, center your right little finger pad. Check that your left thumb still seals the back hole."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Susta La’yı hazırla",
+          "anlatim": "Birde Si çal. İkide dilinle sesi kes ve sessizlikte sağ serçeni indir. Üçte La çal, dördüncü vuruşun sonuna kadar sürdür ve dur. Dinlenip aynı Si, sus, La ritmini tekrarla.",
+          "bak": "Serçen inerken bir ses duyuyor musun?",
+          "kurtarma": "Araya ses girerse önce dili kamışa değdir, sonra serçeni indir. Gerekirse daha yavaş say.",
+          "ipucu": "Si kısa, La uzun.",
+          "kontrol": "Bir vuruşluk Si ile iki vuruşluk La arasında bir vuruş sessizlik duyuluyor.",
+          "en": {
+            "baslik": "Prepare A during the rest",
+            "anlatim": "Play B on one. On two, stop with your tongue and lower your right little finger in silence. Play A on three, hold through four and stop. Take a break and repeat the same B, rest, A rhythm.",
+            "bak": "Do you hear a sound as your little finger comes down?",
+            "kurtarma": "If an extra note slips in, touch the reed with your tongue before lowering your little finger. Count more slowly if needed.",
+            "ipucu": "Short B, long A."
+          }
         }
       ]
     },
@@ -360,9 +440,9 @@
       "sira": 6,
       "baslik": "Çanın çağrısı",
       "en": "Call of the bell",
-      "alt": "İki kısa cümleyi bir nefes molasıyla birleştir.",
-      "alt_en": "Join two short phrases with a breath between them.",
-      "dk": 5,
+      "alt": "Çağrıyı ve yanıtı birleştir, sonra kendi kaydını dinleyip ezgiyi tekrarla.",
+      "alt_en": "Join the call and response, then listen to your recording and echo the tune.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -410,6 +490,22 @@
             "ipucu": "Breathe after B, return from A.",
             "bak": "Do the opening and closing Ds match in pitch?",
             "kurtarma": "If the rest feels rushed, pause longer. Once the A fingering is ready, play the answer at your own pace."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi kaydına yanıt ver",
+          "anlatim": "Ses kaydını başlat. Her biri bir vuruş sürecek şekilde Re, Do diyez, Si, sus, La, Si, Do diyez, Re çal. Susta nefes al. Kaydı rahat bir ses düzeyinde dinle. Çalgıyı kaldırıp aynı ezgiyi ezberden tekrarla.",
+          "bak": "Kayıttaki nefes arasıyla çalarken verdiğin ara aynı uzunlukta mı?",
+          "kurtarma": "Yanıt gecikirse kaydı Si’den sonra duraklat. Serçeni indirip La’dan başlayan yanıtı ayrı çalış.",
+          "ipucu": "Sustaki nefesi de ritme kat.",
+          "kontrol": "Ezgiyi tekrarlarken de bir vuruşluk sessizliğin ardından La geliyor.",
+          "en": {
+            "baslik": "Answer your recording",
+            "anlatim": "Start an audio recording. Give each note and rest one beat. Play D, C sharp, B, rest, A, B, C sharp, D. Breathe during the rest. Listen back at a comfortable volume. Lift the instrument and repeat the tune from memory.",
+            "bak": "Does your breathing break last as long as the one on the recording?",
+            "kurtarma": "If the answer comes late, pause playback after B. Lower your little finger and practice the answer starting on A separately.",
+            "ipucu": "Keep the breath in time too."
           }
         }
       ]

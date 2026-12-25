@@ -1,418 +1,539 @@
 {
-  "dersler": [
+ "dersler": [
+  {
+   "id": "duduk-1",
+   "enstruman": "duduk",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "La duduğunu hazırla",
+   "en": "Prepare your A duduk",
+   "alt": "Kamışı tanı, açıklığına bak ve gövdeye tak.",
+   "alt_en": "Identify the reed, check the opening and fit it to the body.",
+   "dk": 3,
+   "adimlar": [
     {
-      "id": "duduk-1",
-      "enstruman": "duduk",
-      "seviye": "Çırak",
-      "sira": 1,
-      "baslik": "La duduğunu hazırla",
-      "en": "Prepare your A duduk",
-      "alt": "Kamışı tanı, açıklığına bak ve gövdeye tak.",
-      "alt_en": "Identify the reed, check the opening and fit it to the body.",
-      "dk": 3,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "kontrol": "Gövde ve kamışın A işaretleri görünüyor.",
-          "en": {
-            "baslik": "Match the key",
-            "anlatim": "We’ll start with an Armenian duduk in A. Check the packaging for the keys of the body and double reed. Both should be in A.",
-            "bak": "Do the keys match?",
-            "kurtarma": "If unmarked, check the maker’s key information before assembly.",
-            "ipucu": "Match an A reed to an A duduk."
-          },
-          "baslik": "Boyu eşleştir",
-          "anlatim": "La boyu Ermeni duduğuyla başlayacağız. Gövde ve çift kamış için kutudaki boy bilgisine bak. İkisi de La olmalı. La, kutuda A harfiyle gösterilir.",
-          "bak": "Boy bilgileri aynı mı?",
-          "kurtarma": "İşaret yoksa takmadan önce yapımcının verdiği boy bilgisini kontrol et.",
-          "ipucu": "La gövdeye La kamış."
-        },
-        {
-          "tur": "durus",
-          "kontrol": "Yaprakların birleşik mi aralık mı olduğu görülüyor.",
-          "en": {
-            "baslik": "Check the tip in the light",
-            "anlatim": "Remove the protective cap. Leave the tuning band around the reed in place. Look for a narrow gap between the blades at the flat tip.",
-            "bak": "Does light show through the tip?",
-            "kurtarma": "If closed, avoid squeezing the sides. We’ll moisten it next.",
-            "ipucu": "Cap off, band on."
-          },
-          "baslik": "Uca ışıkta bak",
-          "anlatim": "Koruyucu kapağı çıkar. Kamışı saran ayar bileziği yerinde kalsın. Yassı uçta iki yaprak arasında ince bir aralık ara.",
-          "bak": "Uçta ışık görünüyor mu?",
-          "kurtarma": "Kapalıysa yanlardan sıkma. Bir sonraki adımda nemlendireceğiz.",
-          "ipucu": "Kapak çıkar, bilezik kalır."
-        },
-        {
-          "tur": "durus",
-          "kontrol": "Kamışın ucunda ince bir açıklık görünüyor.",
-          "en": {
-            "baslik": "Moisten only if closed",
-            "anlatim": "Skip this step if there’s a gap. If the blades stick together, put a few drops of water inside the reed and drain it immediately. Fit the cap. Wait 15 to 20 minutes and remove it.",
-            "bak": "Has a narrow gap appeared?",
-            "kurtarma": "If still closed, don’t force it. Check the maker’s opening instructions.",
-            "ipucu": "Drain the water right away."
-          },
-          "baslik": "Kapalıysa nemlendir",
-          "anlatim": "Aralık varsa bu adımı geç. Yapraklar yapışıksa kamışın içine birkaç damla su koyup hemen boşalt. Kapağı tak. 15 ila 20 dakika bekleyip kapağı çıkar.",
-          "bak": "İnce bir aralık oluştu mu?",
-          "kurtarma": "Hâlâ kapalıysa zorlama. Yapımcının açma talimatına bak.",
-          "ipucu": "Suyu hemen boşalt."
-        },
-        {
-          "tur": "durus",
-          "kontrol": "Gövdeyi kaldırınca kamış yana yatmıyor.",
-          "en": {
-            "baslik": "Fit the reed",
-            "anlatim": "Hold the thick base of the reed. Fit the narrow thread-wrapped end into the top socket with a slight twist. Face the flat tip toward you.",
-            "bak": "Is the reed stable in its socket?",
-            "kurtarma": "If it wobbles or sticks, stop pushing and check the key again.",
-            "ipucu": "Keep pressure off the flat tip."
-          },
-          "baslik": "Kamışı oturt",
-          "anlatim": "Kamışı kalın tabanından tut. İplik sarılı dar ucunu gövdenin üst yuvasına hafifçe döndürerek yerleştir. Yassı uç sana baksın.",
-          "bak": "Kamış yuvada sabit mi?",
-          "kurtarma": "Sallanır ya da sıkışırsa bastırmayı bırakıp boyu yeniden kontrol et.",
-          "ipucu": "Yassı ucu sıkma."
-        }
-      ]
+     "tur": "durus",
+     "kontrol": "Gövde ve kamışın A işaretleri görünüyor.",
+     "en": {
+      "baslik": "Match the key",
+      "anlatim": "We’ll start with an Armenian duduk in A. Check the packaging for the keys of the body and double reed. Both should be in A.",
+      "bak": "Do the keys match?",
+      "kurtarma": "If unmarked, check the maker’s key information before assembly.",
+      "ipucu": "Match an A reed to an A duduk."
+     },
+     "baslik": "Boyu eşleştir",
+     "anlatim": "La boyu Ermeni duduğuyla başlayacağız. Gövde ve çift kamış için kutudaki boy bilgisine bak. İkisi de La olmalı. La, kutuda A harfiyle gösterilir.",
+     "bak": "Boy bilgileri aynı mı?",
+     "kurtarma": "İşaret yoksa takmadan önce yapımcının verdiği boy bilgisini kontrol et.",
+     "ipucu": "La gövdeye La kamış."
     },
     {
-      "id": "duduk-2",
-      "enstruman": "duduk",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "İlk sesle akordu kontrol et",
-      "en": "Check tuning with your first sound",
-      "alt": "Yazılı Sol tutuşunu kur ve duyulan Mi sesini dinle.",
-      "alt_en": "Finger written G and listen for concert E.",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "kontrol": "Sol el kamışa yakın, sağ el aşağıda.",
-          "en": {
-            "baslik": "Count the holes",
-            "anlatim": "Count the eight front holes down from the reed. Cover the upper back hole with your left thumb. Support the body with your right thumb behind front holes 4 and 5.",
-            "bak": "Is the left hand on top?",
-            "kurtarma": "Leave the lower back hole open. Put your left thumb on the upper one.",
-            "ipucu": "Count from the reed."
-          },
-          "baslik": "Delikleri say",
-          "anlatim": "Öndeki sekiz deliği kamıştan aşağı doğru say. Sol başparmağınla arkada kamışa yakın deliği kapat. Sağ başparmağınla gövdeyi 4. ve 5. ön deliğin arkasından destekle.",
-          "bak": "Sol el yukarıda mı?",
-          "kurtarma": "Arkadaki alt delik açık kalsın. Sol başparmağı üst deliğe getir.",
-          "ipucu": "Saymaya kamıştan başla."
-        },
-        {
-          "tur": "durus",
-          "kontrol": "Sol yüzük parmağı ve sağ elin parmakları ön delikleri açık bırakıyor.",
-          "en": {
-            "baslik": "Written G",
-            "anlatim": "Keep your left thumb in place. Cover front holes 1 and 2 with the fleshy middle sections of your left index and middle fingers respectively. Leave the rest open. Set a chromatic tuner to concert pitch.",
-            "bak": "Are only the top two front holes covered?",
-            "kurtarma": "If the third hole is covered, lift your left ring finger.",
-            "ipucu": "One behind, two in front."
-          },
-          "baslik": "Yazılı Sol",
-          "anlatim": "Sol başparmağın yerinde kalsın. Önde 1. deliği sol işaret, 2. deliği sol orta parmağının etli orta kısmıyla kapat. Diğer delikler açık. Akort için kromatik akort cihazını konser sesine ayarla.",
-          "bak": "Önde yalnız üst iki delik mi kapalı?",
-          "kurtarma": "Üçüncü delik kapalıysa sol yüzük parmağını kaldır.",
-          "ipucu": "Arkada bir, önde iki."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Öğrenci hava sesinden ayrılan bir çalgı sesi duyuyor.",
-          "en": {
-            "baslik": "Tuning tone",
-            "anlatim": "Take about 1 cm of the flat tip into your mouth. Seal your lips lightly and relax your jaw. Let your cheeks puff slightly. Finger G, blow a short “poo” and sustain it briefly. Look for E4 on the tuner with your A duduk. Stop and rest if dizzy.",
-            "bak": "Is the jaw relaxed and the tone clear?",
-            "kurtarma": "If silent, release any bite and recheck the tip opening.",
-            "ipucu": "Written G sounds E."
-          },
-          "baslik": "Akort sesi",
-          "anlatim": "Yassı ucu yaklaşık 1 cm ağzına al. Dudaklarını hafifçe kapat, çeneni gevşet. Yanakların hafifçe şişsin. Sol tutuşunda kısa bir “pu” üfle ve sesi biraz uzat. La duduğunda cihazda Mi4 (E4) ara. Başın dönerse dur ve dinlen.",
-          "bak": "Çene rahat mı, ses belirgin mi?",
-          "kurtarma": "Ses çıkmazsa kamışı ısırmayı bırakıp uçtaki açıklığa yeniden bak.",
-          "ipucu": "Yazılı Sol, duyulan Mi."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Tekrarlanan ses kulağa kararlı geliyor.",
-          "en": {
-            "baslik": "Recheck tuning",
-            "anlatim": "Play the same tone again. If E is in tune, leave the band alone. If flat, stop blowing and slide the band slightly toward the body. If sharp, move it toward the flat tip. Try again.",
-            "bak": "Does the fingering stay the same?",
-            "kurtarma": "If pitch wavers, leave the band alone. Try again with the same easy breath.",
-            "ipucu": "Start each session with this check. When done, cap the reed and let it dry in a ventilated case."
-          },
-          "baslik": "Akordu yeniden dinle",
-          "anlatim": "Aynı sesi tekrar üfle. Mi yerindeyse bileziği oynatma. Ses pesse üflemeyi kesip bileziği çok az gövdeye doğru, tizse yassı uca doğru kaydır. Tekrar dene.",
-          "bak": "Denemelerde tutuş aynı mı?",
-          "kurtarma": "Ses dalgalanıyorsa bileziği bırak. Önce aynı rahat nefesle dene.",
-          "ipucu": "Her çalışmaya bu kontrolle başla. Bitirince kamışın kapağını tak ve hava alan kutuda kurut."
-        }
-      ]
+     "tur": "durus",
+     "kontrol": "Kamışın ucunda ince bir açıklık görünüyor.",
+     "en": {
+      "baslik": "Check the gap and moisten if needed",
+      "anlatim": "Remove the protective cap. Leave the tuning band around the reed in place. Look for a narrow gap between the blades at the flat tip. If there’s a gap, go on to fitting the reed. Don’t squeeze the sides. If the blades stick together, put a few drops of water inside the reed and drain it immediately. Fit the cap. Wait 15 to 20 minutes and remove it.",
+      "bak": "Has a narrow gap appeared?",
+      "kurtarma": "If still closed, don’t force it. Check the maker’s opening instructions.",
+      "ipucu": "Drain the water right away."
+     },
+     "baslik": "Açıklığı kontrol et ve gerekirse nemlendir",
+     "anlatim": "Koruyucu kapağı çıkar. Kamışı saran ayar bileziği yerinde kalsın. Yassı uçta iki yaprak arasında ince bir aralık ara. Aralık varsa kamışı takmaya geç. Yanlardan sıkma. Yapraklar yapışıksa kamışın içine birkaç damla su koyup hemen boşalt. Kapağı tak. 15 ila 20 dakika bekleyip kapağı çıkar.",
+     "bak": "İnce bir aralık oluştu mu?",
+     "kurtarma": "Hâlâ kapalıysa zorlama. Yapımcının açma talimatına bak.",
+     "ipucu": "Suyu hemen boşalt."
     },
     {
-      "id": "duduk-3",
-      "enstruman": "duduk",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "İki sayılık dem",
-      "en": "A two-beat drone",
-      "alt": "Tek sesi uzat, dinlen ve sesin gürlüğünü değiştir.",
-      "alt_en": "Hold one tone, rest and vary its volume.",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "serbest",
-          "kontrol": "Kısa sesin ardından sessizlik duyuluyor.",
-          "en": {
-            "baslik": "A short start",
-            "anlatim": "After checking tuning, keep written G. Close the upper back hole and front holes 1 and 2. Blow a short “poo”. Pause and breathe easily.",
-            "bak": "Does the start sound explosive?",
-            "kurtarma": "If the start was harsh, blow more gently.",
-            "ipucu": "Blow briefly and listen."
-          },
-          "baslik": "Kısa giriş",
-          "anlatim": "Akordu kontrol ettikten sonra yazılı Sol tutuşunda kal. Üst arka delik ve önde 1 ile 2 kapalı. Kısa bir “pu” üfle. Sus ve nefesini rahat bırak.",
-          "bak": "Başlangıçta sert bir patlama var mı?",
-          "kurtarma": "Sert başladıysan daha hafif üfle.",
-          "ipucu": "Kısa üfle, dinle."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "İki uzun ses arasında sessiz bir ara duyuluyor.",
-          "en": {
-            "baslik": "Carry the tone",
-            "anlatim": "A sustained accompanying tone is called a drone. Finger G and blow steadily while counting one, two in your head. Rest for two beats and repeat.",
-            "bak": "Does the sound break midway?",
-            "kurtarma": "If short of breath, play for one beat and rest comfortably.",
-            "ipucu": "Keep some air in reserve."
-          },
-          "baslik": "Sesi taşı",
-          "anlatim": "Ezgiye eşlik eden uzun, sabit sese dem denir. Sol tutuşunda içinden “bir, iki” sayarken kesintisiz üfle. İki sayı dinlen, sonra tekrarla.",
-          "bak": "Ses ortada kesiliyor mu?",
-          "kurtarma": "Nefes dar gelirse tek sayı çal ve rahatça dinlen.",
-          "ipucu": "Nefesini tüketme."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Aynı ses önce güçleniyor, sonra hafifliyor.",
-          "en": {
-            "baslik": "Swell and fade",
-            "anlatim": "Start softly on the same G fingering. Increase the air slightly, then ease back. Keep your fingers still.",
-            "bak": "Does the tone grow and soften gradually?",
-            "kurtarma": "If pitch shifts, reduce the volume change. Rest if your lips feel tired.",
-            "ipucu": "A small change is enough."
-          },
-          "baslik": "Sesi büyüt ve küçült",
-          "anlatim": "Aynı Sol tutuşunda hafif başla. Nefesini azıcık artır, sonra yeniden hafiflet. Parmakların yerinde kalsın.",
-          "bak": "Ses giderek güçlenip hafifliyor mu?",
-          "kurtarma": "Perde kayarsa gürlük farkını küçült. Dudakların yorulduysa ara ver.",
-          "ipucu": "Küçük bir değişim yeter."
-        }
-      ]
-    },
-    {
-      "id": "duduk-4",
-      "enstruman": "duduk",
-      "seviye": "Çırak",
-      "sira": 4,
-      "baslik": "Sol’dan Fa’ya in",
-      "en": "Step down from G to F",
-      "alt": "Sol yüzük parmağınla iki ses arasında geçiş yap.",
-      "alt_en": "Switch between two notes with your left ring finger.",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "kontrol": "Önde yan yana üç delik kapalı.",
-          "en": {
-            "baslik": "Find hole 3",
-            "anlatim": "Silently finger written G. Close the upper back hole and front holes 1 and 2. Lower your left ring finger onto hole 3 just below them. This is written F. Leave the remaining holes open.",
-            "bak": "Did only the left ring finger come down?",
-            "kurtarma": "If there’s a gap, count again from the reed.",
-            "ipucu": "Cover hole 3 for F."
-          },
-          "baslik": "Üçüncü deliği bul",
-          "anlatim": "Üflemeden yazılı Sol tutuşunu kur. Üst arka delik ve önde 1 ile 2 kapalı. Sol yüzük parmağını hemen alttaki 3. deliğe indir. Bu yazılı Fa. Diğer delikler açık kalsın.",
-          "bak": "Yalnız sol yüzük parmağı mı indi?",
-          "kurtarma": "Arada boşluk varsa kamıştan başlayarak tekrar say.",
-          "ipucu": "Fa için üçüncü deliği kapat."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Öğrenci ikinci sesin daha kalın olduğunu duyuyor.",
-          "en": {
-            "baslik": "Hear the descent",
-            "anlatim": "Lift your left ring finger and play written G. Rest. Lower it onto hole 3 and play written F. On an A duduk you’ll hear E4 fall to D4.",
-            "bak": "Does F sound lower?",
-            "kurtarma": "If F sounds fuzzy, center the fleshy part of your left ring finger over the hole.",
-            "ipucu": "Use the same easy breath."
-          },
-          "baslik": "İnişi dinle",
-          "anlatim": "Sol yüzük parmağını kaldır ve yazılı Sol çal. Dinlen. Parmağı 3. deliğe indirip yazılı Fa çal. La duduğunda Mi4’ten Re4’e inersin.",
-          "bak": "Fa daha kalın mı?",
-          "kurtarma": "Fa bulanıksa sol yüzük parmağının etli kısmını deliğe ortala.",
-          "ipucu": "Aynı rahat nefesi kullan."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Ses kalınlaşıp başladığı sese dönüyor.",
-          "en": {
-            "baslik": "G F G",
-            "anlatim": "Start on written G. Play G, F, G for one beat each. Lower and lift your left ring finger without breaking the airflow.",
-            "bak": "Does the sound break at the change?",
-            "kurtarma": "If it feels hard, play just G and F. Rest and add the return.",
-            "ipucu": "Open, closed, open."
-          },
-          "baslik": "Sol Fa Sol",
-          "anlatim": "Yazılı Sol ile başla. Birer sayı Sol, Fa, Sol çal. Nefesi kesmeden sol yüzük parmağını indirip kaldır.",
-          "bak": "Geçişte ses kesiliyor mu?",
-          "kurtarma": "Zorlanırsan önce yalnız Sol ve Fa çal. Dinlenip dönüşü ekle.",
-          "ipucu": "Açık, kapalı, açık."
-        }
-      ]
-    },
-    {
-      "id": "duduk-5",
-      "enstruman": "duduk",
-      "seviye": "Çırak",
-      "sira": 5,
-      "baslik": "Sağ eli ezgiye kat",
-      "en": "Bring in the right hand",
-      "alt": "Dördüncü deliği kapatıp yazılı Mi’ye in.",
-      "alt_en": "Cover hole 4 to step down to written E.",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "kontrol": "Sol yüzük ve sağ işaret parmakları komşu deliklerde.",
-          "en": {
-            "baslik": "Right index finger",
-            "anlatim": "Silently finger F. Close the upper back hole and front holes 1, 2 and 3. Lower your right index finger onto hole 4. Leave the lower holes open. This is written E.",
-            "bak": "Is the right index finger covering hole 4?",
-            "kurtarma": "Free your left little finger. Place your right index finger just below your left ring finger.",
-            "ipucu": "Use the right hand for hole 4."
-          },
-          "baslik": "Sağ işaret parmağı",
-          "anlatim": "Üflemeden Fa tutuşunu kur. Üst arka delik ve önde 1, 2, 3 kapalı. Sağ işaret parmağını 4. deliğe indir. Alttaki delikler açık. Bu yazılı Mi.",
-          "bak": "Dördüncü deliği sağ işaret parmağı mı kapatıyor?",
-          "kurtarma": "Sol serçe parmağını serbest bırak. Sağ işaret parmağını sol yüzük parmağının hemen altına getir.",
-          "ipucu": "Dördüncü delik sağ ele ait."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Mi’de ses biraz kalınlaşıyor.",
-          "en": {
-            "baslik": "Compare F and E",
-            "anlatim": "Lift your right index finger and play written F. Rest. Cover hole 4 with that finger and play written E. You hear D4 and C sharp 4. Listen for the small drop.",
-            "bak": "Does the left ring finger stay down?",
-            "kurtarma": "If you hear no difference, check that your right index finger seals the hole.",
-            "ipucu": "Keep the left hand still."
-          },
-          "baslik": "Fa ile Mi’yi karşılaştır",
-          "anlatim": "Sağ işaret parmağını kaldırıp yazılı Fa çal. Dinlen. Aynı parmakla 4. deliği kapatıp yazılı Mi çal. Duyulan sesler Re4 ve Do diyez4. Aradaki küçük inişi dinle.",
-          "bak": "Sol yüzük parmağı yerinde mi?",
-          "kurtarma": "Fark duymazsan sağ işaret parmağının deliği tamamen örttüğüne bak.",
-          "ipucu": "Sol el sabit."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Üç ses aşağı inerken ve yukarı çıkarken ayrı ayrı duyuluyor.",
-          "en": {
-            "baslik": "Three steps",
-            "anlatim": "Play written G, F, E for one beat each. Lower your left ring finger, then your right index finger. Rest. For E, F, G lift your right index finger, then your left ring finger.",
-            "bak": "Do the fingers move one at a time?",
-            "kurtarma": "If the middle F disappears, stay on F for two beats.",
-            "ipucu": "Left leads down, right leads up."
-          },
-          "baslik": "Üç basamak",
-          "anlatim": "Yazılı Sol, Fa, Mi çal. Her sese bir sayı ver. Önce sol yüzük, sonra sağ işaret parmağını indir. Dinlen. Mi, Fa, Sol için sırayla sağ işaret ve sol yüzük parmağını kaldır.",
-          "bak": "Parmaklar sırayla mı hareket ediyor?",
-          "kurtarma": "Ortadaki Fa kayboluyorsa Fa’da iki sayı bekle.",
-          "ipucu": "İnerken sol, çıkarken sağ başlar."
-        }
-      ]
-    },
-    {
-      "id": "duduk-6",
-      "enstruman": "duduk",
-      "seviye": "Çırak",
-      "sira": 6,
-      "baslik": "Vadide yankı",
-      "en": "Echo in the valley",
-      "alt": "Üç yazılı sesle bir soru ve cevap çal.",
-      "alt_en": "Play a question and answer with three written notes.",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "serbest",
-          "kontrol": "Çalgıda ezgi ince seste bitiyor.",
-          "en": {
-            "baslik": "Play the question",
-            "anlatim": "These note names are written pitches. Keep the upper back hole closed. Cover the top four front holes for E, three for F and two for G. Hum E, F, G, then play one beat each.",
-            "bak": "Does the line rise step by step?",
-            "kurtarma": "You can hum an octave lower. When playing, lift your right index finger first, then your left ring finger.",
-            "ipucu": "E, F, G."
-          },
-          "baslik": "Soruyu çal",
-          "anlatim": "Bu ezgide nota adları yazılı. Üst arka delik hep kapalı. Mi için önde dört, Fa için üç, Sol için iki üst deliği kapat. Mi, Fa, Sol diye mırıldan, sonra birer sayı çal.",
-          "bak": "Ses basamak basamak yükseliyor mu?",
-          "kurtarma": "Mırıldanırken bir oktav aşağıdan söyleyebilirsin. Çalarken önce sağ işaret, sonra sol yüzük parmağını kaldır.",
-          "ipucu": "Mi, Fa, Sol."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Cevap uzun ve hafif bir kalın sesle bitiyor.",
-          "en": {
-            "baslik": "Stretch the answer",
-            "anlatim": "Play G, F, E. Give G and F one beat each and E two beats. Soften slightly on E.",
-            "bak": "Does E last longer?",
-            "kurtarma": "If E cuts out, keep the volume steady and work on duration first.",
-            "ipucu": "G, F, hold E."
-          },
-          "baslik": "Cevabı uzat",
-          "anlatim": "Sol, Fa, Mi çal. Sol ve Fa birer sayı, Mi iki sayı sürsün. Mi’de sesi hafifçe azalt.",
-          "bak": "Mi daha uzun mu?",
-          "kurtarma": "Mi kesiliyorsa gürlüğü sabit tutup önce süreyi çalış.",
-          "ipucu": "Sol, Fa, Miii."
-        },
-        {
-          "tur": "serbest",
-          "kontrol": "Yükselen soru ve alçalan cevap arasında kısa bir ara duyuluyor.",
-          "en": {
-            "baslik": "Join the phrases",
-            "anlatim": "Play E, F, G. Rest for one beat and take an easy breath. Answer with G, F, E. Hold only the final E of the answer for two beats. All other notes get one beat.",
-            "bak": "Is there silence between the two Gs?",
-            "kurtarma": "If you need more time to breathe, extend the pause. Start the answer on G again.",
-            "ipucu": "Breathe between the two Gs."
-          },
-          "baslik": "İki cümleyi birleştir",
-          "anlatim": "Mi, Fa, Sol çal. Bir sayı susup rahatça nefes al. Sol, Fa, Mi ile cevap ver. Yalnız cevabın sonundaki Mi’yi iki sayı tut, diğer sesler birer sayı.",
-          "bak": "İki Sol arasında sessizlik var mı?",
-          "kurtarma": "Nefese zaman yetmezse arayı uzat. Cevaba yine Sol ile gir.",
-          "ipucu": "İki Sol arasına nefes koy."
-        },
-        {
-          "tur": "durus",
-          "kontrol": "Kapak yerinde ve kamış koruyucu kutuda.",
-          "en": {
-            "baslik": "Protect the reed",
-            "anlatim": "After each session, carefully fit the reed’s own cap. Let the reed dry in a ventilated protective case.",
-            "bak": "Does the cap cover the flat tip?",
-            "kurtarma": "If the cap won’t fit, don’t force it. Check that it belongs to this reed.",
-            "ipucu": "Each reed has its own cap."
-          },
-          "baslik": "Kamışı koru",
-          "anlatim": "Her çalışmanın sonunda kamışın kendi kapağını dikkatle tak. Kamışı hava alan koruyucu kutusunda kurumaya bırak.",
-          "bak": "Kapak yassı ucu örtüyor mu?",
-          "kurtarma": "Kapak oturmuyorsa zorlama. O kamışa ait kapağı seçtiğini kontrol et.",
-          "ipucu": "Her kamışın kendi kapağı var."
-        }
-      ]
+     "tur": "durus",
+     "kontrol": "Gövdeyi kaldırınca kamış yana yatmıyor.",
+     "en": {
+      "baslik": "Fit the reed",
+      "anlatim": "Hold the thick base of the reed. Fit the narrow thread-wrapped end into the top socket with a slight twist. Face the flat tip toward you.",
+      "bak": "Is the reed stable in its socket?",
+      "kurtarma": "If it wobbles or sticks, stop pushing and check the key again.",
+      "ipucu": "Keep pressure off the flat tip."
+     },
+     "baslik": "Kamışı oturt",
+     "anlatim": "Kamışı kalın tabanından tut. İplik sarılı dar ucunu gövdenin üst yuvasına hafifçe döndürerek yerleştir. Yassı uç sana baksın.",
+     "bak": "Kamış yuvada sabit mi?",
+     "kurtarma": "Sallanır ya da sıkışırsa bastırmayı bırakıp boyu yeniden kontrol et.",
+     "ipucu": "Yassı ucu sıkma."
     }
-  ]
+   ]
+  },
+  {
+   "id": "duduk-2",
+   "enstruman": "duduk",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İlk sesle akordu kontrol et",
+   "en": "Check tuning with your first sound",
+   "alt": "Yazılı Sol ile akordu kontrol et, sonra duyduğun Mi’yi kısa seslerle tekrarla.",
+   "alt_en": "Check tuning on written G, then repeat the concert E you hear in short pulses.",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "kontrol": "Sol el kamışa yakın, sağ el aşağıda.",
+     "en": {
+      "baslik": "Count the holes",
+      "anlatim": "Count the eight front holes down from the reed. Cover the upper back hole with your left thumb. Support the body with your right thumb behind front holes 4 and 5.",
+      "bak": "Is the left hand on top?",
+      "kurtarma": "Leave the lower back hole open. Put your left thumb on the upper one.",
+      "ipucu": "Count from the reed."
+     },
+     "baslik": "Delikleri say",
+     "anlatim": "Öndeki sekiz deliği kamıştan aşağı doğru say. Sol başparmağınla arkada kamışa yakın deliği kapat. Sağ başparmağınla gövdeyi 4. ve 5. ön deliğin arkasından destekle.",
+     "bak": "Sol el yukarıda mı?",
+     "kurtarma": "Arkadaki alt delik açık kalsın. Sol başparmağı üst deliğe getir.",
+     "ipucu": "Saymaya kamıştan başla."
+    },
+    {
+     "tur": "durus",
+     "kontrol": "Sol yüzük parmağı ve sağ elin parmakları ön delikleri açık bırakıyor.",
+     "en": {
+      "baslik": "Written G",
+      "anlatim": "Keep your left thumb in place. Cover front holes 1 and 2 with the fleshy middle sections of your left index and middle fingers respectively. Leave the rest open. Set a chromatic tuner to concert pitch.",
+      "bak": "Are only the top two front holes covered?",
+      "kurtarma": "If the third hole is covered, lift your left ring finger.",
+      "ipucu": "One behind, two in front."
+     },
+     "baslik": "Yazılı Sol",
+     "anlatim": "Sol başparmağın yerinde kalsın. Önde 1. deliği sol işaret, 2. deliği sol orta parmağının etli orta kısmıyla kapat. Diğer delikler açık. Akort için kromatik akort cihazını konser sesine ayarla.",
+     "bak": "Önde yalnız üst iki delik mi kapalı?",
+     "kurtarma": "Üçüncü delik kapalıysa sol yüzük parmağını kaldır.",
+     "ipucu": "Arkada bir, önde iki."
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Öğrenci hava sesinden ayrılan bir çalgı sesi duyuyor.",
+     "en": {
+      "baslik": "Tuning tone",
+      "anlatim": "Take about 1 cm of the flat tip into your mouth. Seal your lips lightly and relax your jaw. Let your cheeks puff slightly. Finger G, blow a short “poo” and sustain it briefly. Look for E4 on the tuner with your A duduk. Stop and rest if dizzy.",
+      "bak": "Is the jaw relaxed and the tone clear?",
+      "kurtarma": "If silent, release any bite and recheck the tip opening.",
+      "ipucu": "Written G sounds E."
+     },
+     "baslik": "Akort sesi",
+     "anlatim": "Yassı ucu yaklaşık 1 cm ağzına al. Dudaklarını hafifçe kapat, çeneni gevşet. Yanakların hafifçe şişsin. Sol tutuşunda kısa bir “pu” üfle ve sesi biraz uzat. La duduğunda cihazda Mi4 (E4) ara. Başın dönerse dur ve dinlen.",
+     "bak": "Çene rahat mı, ses belirgin mi?",
+     "kurtarma": "Ses çıkmazsa kamışı ısırmayı bırakıp uçtaki açıklığa yeniden bak.",
+     "ipucu": "Yazılı Sol, duyulan Mi.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Tekrarlanan ses kulağa kararlı geliyor.",
+     "en": {
+      "baslik": "Recheck tuning",
+      "anlatim": "Play the same tone again. If E is in tune, leave the band alone. If flat, stop blowing and slide the band slightly toward the flat tip. If sharp, move it toward the body. Try again.",
+      "bak": "Does the fingering stay the same?",
+      "kurtarma": "If pitch wavers, leave the band alone. Try again with the same easy breath.",
+      "ipucu": "Start each session with this check. When done, cap the reed and let it dry in a ventilated case."
+     },
+     "baslik": "Akordu yeniden dinle",
+     "anlatim": "Aynı sesi tekrar üfle. Mi yerindeyse bileziği oynatma. Ses pesse üflemeyi kesip bileziği çok az yassı uca doğru, tizse gövdeye doğru kaydır. Tekrar dene.",
+     "bak": "Denemelerde tutuş aynı mı?",
+     "kurtarma": "Ses dalgalanıyorsa bileziği bırak. Önce aynı rahat nefesle dene.",
+     "ipucu": "Her çalışmaya bu kontrolle başla. Bitirince kamışın kapağını tak ve hava alan kutuda kurut.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "İki kısa sesin ardından iki sessiz vuruş duyuluyor.",
+     "hedef": {
+      "sure_sn": 30
+     },
+     "en": {
+      "baslik": "Two short notes",
+      "anlatim": "Keep the written G fingering. Count four steady beats. Blow a short “poo” on one and another on two, then rest on three and four. Listen to the volume of the two notes. Repeat the rhythm at an even volume.",
+      "bak": "Is the second attack harsher than the first?",
+      "kurtarma": "If the second attack is harsh, say “poo poo” softly before playing. Stop and rest if you feel dizzy.",
+      "ipucu": "Two notes, two beats of rest."
+     },
+     "baslik": "İki kısa ses",
+     "anlatim": "Yazılı Sol tutuşunda kal. Dört eşit vuruş say. Bir ve ikide kısa birer “pu” üfle, üç ve dörtte dinlen. İki sesin gürlüğünü dinle. Aynı ritmi eşit gürlükle tekrarla.",
+     "bak": "İkinci ses ilkinden daha sert mi?",
+     "kurtarma": "İkinci ses sertse önce “pu pu” diye hafifçe söyle, sonra çal. Başın dönerse dur ve dinlen.",
+     "ipucu": "İki ses, iki vuruş dinlen."
+    }
+   ]
+  },
+  {
+   "id": "duduk-3",
+   "enstruman": "duduk",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İki sayılık dem",
+   "en": "A two-beat drone",
+   "alt": "Tek sesi iki vuruş tut, kısa seslerle birleştir ve gürlüğünü değiştir.",
+   "alt_en": "Hold one note for two beats, combine it with short notes and vary the volume.",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "kontrol": "Kısa sesin ardından sessizlik duyuluyor.",
+     "en": {
+      "baslik": "A short start",
+      "anlatim": "After checking tuning, keep written G. Close the upper back hole and front holes 1 and 2. Blow a short “poo”. Pause and breathe easily.",
+      "bak": "Does the start sound explosive?",
+      "kurtarma": "If the start was harsh, blow more gently.",
+      "ipucu": "Blow briefly and listen."
+     },
+     "baslik": "Kısa giriş",
+     "anlatim": "Akordu kontrol ettikten sonra yazılı Sol tutuşunda kal. Üst arka delik ve önde 1 ile 2 kapalı. Kısa bir “pu” üfle. Sus ve nefesini rahat bırak.",
+     "bak": "Başlangıçta sert bir patlama var mı?",
+     "kurtarma": "Sert başladıysan daha hafif üfle.",
+     "ipucu": "Kısa üfle, dinle.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "İki uzun ses arasında sessiz bir ara duyuluyor.",
+     "en": {
+      "baslik": "Carry the tone",
+      "anlatim": "A sustained accompanying tone is called a drone. Finger G and blow steadily while counting one, two in your head. Rest for two beats and repeat.",
+      "bak": "Does the sound break midway?",
+      "kurtarma": "If short of breath, play for one beat and rest comfortably.",
+      "ipucu": "Keep some air in reserve."
+     },
+     "baslik": "Sesi taşı",
+     "anlatim": "Ezgiye eşlik eden uzun, sabit sese dem denir. Sol tutuşunda içinden “bir, iki” sayarken kesintisiz üfle. İki sayı dinlen, sonra tekrarla.",
+     "bak": "Ses ortada kesiliyor mu?",
+     "kurtarma": "Nefes dar gelirse tek sayı çal ve rahatça dinlen.",
+     "ipucu": "Nefesini tüketme.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "İki kısa sesin ardından tek bir uzun ses duyuluyor.",
+     "hedef": {
+      "sure_sn": 40
+     },
+     "en": {
+      "baslik": "Two short, one long",
+      "anlatim": "Chant “poo poo pooo”. On written G, give the first two notes one beat each. Hold the third note through beats three and four. Rest for two beats and play the same rhythm again.",
+      "bak": "Does the last note continue through beat four?",
+      "kurtarma": "If the last note breaks, play just the two-beat drone first. Rest and add the short notes at the start.",
+      "ipucu": "Join the last two beats in one breath."
+     },
+     "baslik": "İki kısa, bir uzun",
+     "anlatim": "“Pu pu puu” diye ritmi söyle. Yazılı Sol tutuşunda ilk iki sese birer vuruş ver. Üçüncü sesi üçüncü ve dördüncü vuruşlar boyunca tut. İki vuruş dinlenip aynı ritmi çal.",
+     "bak": "Son ses dördüncü vuruşta da sürüyor mu?",
+     "kurtarma": "Son ses bölünürse önce yalnız iki vuruşluk demi çal. Dinlenip kısa sesleri başa ekle.",
+     "ipucu": "Son iki vuruşu tek nefeste bağla."
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Aynı ses önce güçleniyor, sonra hafifliyor.",
+     "en": {
+      "baslik": "Swell and fade",
+      "anlatim": "Start softly on the same G fingering. Increase the air slightly, then ease back. Keep your fingers still.",
+      "bak": "Does the tone grow and soften gradually?",
+      "kurtarma": "If pitch shifts, reduce the volume change. Rest if your lips feel tired.",
+      "ipucu": "A small change is enough."
+     },
+     "baslik": "Sesi büyüt ve küçült",
+     "anlatim": "Aynı Sol tutuşunda hafif başla. Nefesini azıcık artır, sonra yeniden hafiflet. Parmakların yerinde kalsın.",
+     "bak": "Ses giderek güçlenip hafifliyor mu?",
+     "kurtarma": "Perde kayarsa gürlük farkını küçült. Dudakların yorulduysa ara ver.",
+     "ipucu": "Küçük bir değişim yeter.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    }
+   ]
+  },
+  {
+   "id": "duduk-4",
+   "enstruman": "duduk",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol’dan Fa’ya in",
+   "en": "Step down from G to F",
+   "alt": "Sol yüzük parmağınla yazılı Sol’dan Fa’ya in, Fa’yı uzat ve Sol’a dön.",
+   "alt_en": "Use your left ring finger to move from written G to F, hold F and return to G.",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "kontrol": "Önde ilk üç delik kapalıyken iki vuruşluk Fa tekrar duyuluyor.",
+     "en": {
+      "baslik": "Find hole 3",
+      "anlatim": "Silently finger written G. Close the upper back hole and front holes 1 and 2. Lower your left ring finger onto hole 3 just below them. This is written F. Leave the remaining holes open. Play written F for two beats. Rest and repeat the same note.",
+      "bak": "Did only the left ring finger come down?",
+      "kurtarma": "If there’s a gap, count again from the reed.",
+      "ipucu": "Cover hole 3 for F."
+     },
+     "baslik": "Üçüncü deliği bul",
+     "anlatim": "Üflemeden yazılı Sol tutuşunu kur. Üst arka delik ve önde 1 ile 2 kapalı. Sol yüzük parmağını hemen alttaki 3. deliğe indir. Bu yazılı Fa. Diğer delikler açık kalsın. Yazılı Fa’yı iki vuruş çal. Dinlen ve aynı sesi tekrarla.",
+     "bak": "Yalnız sol yüzük parmağı mı indi?",
+     "kurtarma": "Arada boşluk varsa kamıştan başlayarak tekrar say.",
+     "ipucu": "Fa için üçüncü deliği kapat.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Öğrenci ikinci sesin daha kalın olduğunu duyuyor.",
+     "en": {
+      "baslik": "Hear the descent",
+      "anlatim": "Lift your left ring finger and play written G. Rest. Lower it onto hole 3 and play written F. On an A duduk you’ll hear E4 fall to D4.",
+      "bak": "Does F sound lower?",
+      "kurtarma": "If F sounds fuzzy, center the fleshy part of your left ring finger over the hole.",
+      "ipucu": "Use the same easy breath."
+     },
+     "baslik": "İnişi dinle",
+     "anlatim": "Sol yüzük parmağını kaldır ve yazılı Sol çal. Dinlen. Parmağı 3. deliğe indirip yazılı Fa çal. La duduğunda Mi4’ten Re4’e inersin.",
+     "bak": "Fa daha kalın mı?",
+     "kurtarma": "Fa bulanıksa sol yüzük parmağının etli kısmını deliğe ortala.",
+     "ipucu": "Aynı rahat nefesi kullan.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Ses kalınlaşıp başladığı sese dönüyor.",
+     "en": {
+      "baslik": "G F G",
+      "anlatim": "Start on written G. Play G, F, G for one beat each. Lower and lift your left ring finger without breaking the airflow.",
+      "bak": "Does the sound break at the change?",
+      "kurtarma": "If it feels hard, play just G and F. Rest and add the return.",
+      "ipucu": "Open, closed, open."
+     },
+     "baslik": "Sol Fa Sol",
+     "anlatim": "Yazılı Sol ile başla. Birer sayı Sol, Fa, Sol çal. Nefesi kesmeden sol yüzük parmağını indirip kaldır.",
+     "bak": "Geçişte ses kesiliyor mu?",
+     "kurtarma": "Zorlanırsan önce yalnız Sol ve Fa çal. Dinlenip dönüşü ekle.",
+     "ipucu": "Açık, kapalı, açık.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Uzun Fa’nın iki yanında kısa birer Sol duyuluyor.",
+     "hedef": {
+      "sure_sn": 45
+     },
+     "en": {
+      "baslik": "Hold the middle F",
+      "anlatim": "Hum written G, F, G. Give G one beat, F two beats and the final G one beat. Play what you hummed. Rest and repeat without humming.",
+      "bak": "Does your left ring finger stay down for two beats?",
+      "kurtarma": "If you return to G early, count “two, three” silently on F. Lift your finger on four.",
+      "ipucu": "G on one, F on two, G on four."
+     },
+     "baslik": "Ortadaki Fa’yı uzat",
+     "anlatim": "Yazılı Sol, Fa, Sol ezgisini mırıldan. Sol’a bir, Fa’ya iki, son Sol’a bir vuruş ver. Aynısını çal. Dinlenip bu kez mırıldanmadan tekrarla.",
+     "bak": "Sol yüzük parmağın iki vuruş boyunca yerinde mi?",
+     "kurtarma": "Sol’a erken dönüyorsan Fa’da içinden “iki, üç” say. Dörtte parmağını kaldır.",
+     "ipucu": "Birde Sol, ikide Fa, dörtte Sol."
+    }
+   ]
+  },
+  {
+   "id": "duduk-5",
+   "enstruman": "duduk",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sağ eli ezgiye kat",
+   "en": "Bring in the right hand",
+   "alt": "Dördüncü deliği kapatıp yazılı Mi’ye in. Üç sesle aşağı ve yukarı çal.",
+   "alt_en": "Cover hole 4 to reach written E. Play down and back up using three notes.",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "kontrol": "Sol yüzük ve sağ işaret parmakları komşu delikleri kapatırken Mi iki vuruş sürüyor.",
+     "en": {
+      "baslik": "Right index finger",
+      "anlatim": "Silently finger F. Close the upper back hole and front holes 1, 2 and 3. Lower your right index finger onto hole 4. Leave the lower holes open. This is written E. Play written E for two beats. Rest and repeat the same note.",
+      "bak": "Is the right index finger covering hole 4?",
+      "kurtarma": "Free your left little finger. Place your right index finger just below your left ring finger.",
+      "ipucu": "Use the right hand for hole 4."
+     },
+     "baslik": "Sağ işaret parmağı",
+     "anlatim": "Üflemeden Fa tutuşunu kur. Üst arka delik ve önde 1, 2, 3 kapalı. Sağ işaret parmağını 4. deliğe indir. Alttaki delikler açık. Bu yazılı Mi. Yazılı Mi’yi iki vuruş çal. Dinlen ve aynı sesi tekrarla.",
+     "bak": "Dördüncü deliği sağ işaret parmağı mı kapatıyor?",
+     "kurtarma": "Sol serçe parmağını serbest bırak. Sağ işaret parmağını sol yüzük parmağının hemen altına getir.",
+     "ipucu": "Dördüncü delik sağ ele ait.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Mi’de ses biraz kalınlaşıyor.",
+     "en": {
+      "baslik": "Compare F and E",
+      "anlatim": "Lift your right index finger and play written F. Rest. Cover hole 4 with that finger and play written E. You hear D4 and C sharp 4. Listen for the small drop.",
+      "bak": "Does the left ring finger stay down?",
+      "kurtarma": "If you hear no difference, check that your right index finger seals the hole.",
+      "ipucu": "Keep the left hand still."
+     },
+     "baslik": "Fa ile Mi’yi karşılaştır",
+     "anlatim": "Sağ işaret parmağını kaldırıp yazılı Fa çal. Dinlen. Aynı parmakla 4. deliği kapatıp yazılı Mi çal. Duyulan sesler Re4 ve Do diyez4. Aradaki küçük inişi dinle.",
+     "bak": "Sol yüzük parmağı yerinde mi?",
+     "kurtarma": "Fark duymazsan sağ işaret parmağının deliği tamamen örttüğüne bak.",
+     "ipucu": "Sol el sabit.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Üç ses aşağı inerken ve yukarı çıkarken ayrı ayrı duyuluyor.",
+     "en": {
+      "baslik": "Three steps",
+      "anlatim": "Play written G, F, E for one beat each. Lower your left ring finger, then your right index finger. Rest. For E, F, G lift your right index finger, then your left ring finger.",
+      "bak": "Do the fingers move one at a time?",
+      "kurtarma": "If the middle F disappears, stay on F for two beats.",
+      "ipucu": "Left leads down, right leads up."
+     },
+     "baslik": "Üç basamak",
+     "anlatim": "Yazılı Sol, Fa, Mi çal. Her sese bir sayı ver. Önce sol yüzük, sonra sağ işaret parmağını indir. Dinlen. Mi, Fa, Sol için sırayla sağ işaret ve sol yüzük parmağını kaldır.",
+     "bak": "Parmaklar sırayla mı hareket ediyor?",
+     "kurtarma": "Ortadaki Fa kayboluyorsa Fa’da iki sayı bekle.",
+     "ipucu": "İnerken sol, çıkarken sağ başlar.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "İniş uzun Mi’de, çıkış uzun Sol’da bitiyor.",
+     "hedef": {
+      "sure_sn": 45
+     },
+     "en": {
+      "baslik": "Linger on the last step",
+      "anlatim": "Play written G, F, E. Give G and F one beat each and E two beats. Rest for two beats. Play E, F, G in the same rhythm. Hold the last G for two beats. Rest and repeat both phrases.",
+      "bak": "Can you hear F as a distinct note on the way up?",
+      "kurtarma": "If F disappears, lift your right index finger first. When you hear F, lift your left ring finger.",
+      "ipucu": "End each phrase with a two-beat note."
+     },
+     "baslik": "Son basamakta bekle",
+     "anlatim": "Yazılı Sol, Fa, Mi çal. Sol ve Fa birer vuruş, Mi iki vuruş sürsün. İki vuruş dinlen. Aynı ritimle Mi, Fa, Sol çal. Son Sol’u iki vuruş tut. Dinlenip iki cümleyi tekrarla.",
+     "bak": "Çıkışta Fa’yı ayrı bir ses olarak duyuyor musun?",
+     "kurtarma": "Fa kaybolursa önce sağ işaret parmağını kaldır. Fa’yı duyunca sol yüzük parmağını kaldır.",
+     "ipucu": "Her cümleyi iki vuruşluk sesle bitir."
+    }
+   ]
+  },
+  {
+   "id": "duduk-6",
+   "enstruman": "duduk",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Vadide yankı",
+   "en": "Echo in the valley",
+   "alt": "Üç yazılı sesle soru ve cevap çal, sonra aynı ezgiyi daha hafif tekrarla.",
+   "alt_en": "Play a question and answer with three written notes, then repeat the tune more softly.",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "kontrol": "Çalgıda ezgi ince seste bitiyor.",
+     "en": {
+      "baslik": "Play the question",
+      "anlatim": "These note names are written pitches. Keep the upper back hole closed. Cover the top four front holes for E, three for F and two for G. Hum E, F, G, then play one beat each.",
+      "bak": "Does the line rise step by step?",
+      "kurtarma": "You can hum an octave lower. When playing, lift your right index finger first, then your left ring finger.",
+      "ipucu": "E, F, G."
+     },
+     "baslik": "Soruyu çal",
+     "anlatim": "Bu ezgide nota adları yazılı. Üst arka delik hep kapalı. Mi için önde dört, Fa için üç, Sol için iki üst deliği kapat. Mi, Fa, Sol diye mırıldan, sonra birer sayı çal.",
+     "bak": "Ses basamak basamak yükseliyor mu?",
+     "kurtarma": "Mırıldanırken bir oktav aşağıdan söyleyebilirsin. Çalarken önce sağ işaret, sonra sol yüzük parmağını kaldır.",
+     "ipucu": "Mi, Fa, Sol.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Cevap uzun ve hafif bir kalın sesle bitiyor.",
+     "en": {
+      "baslik": "Stretch the answer",
+      "anlatim": "Play G, F, E. Give G and F one beat each and E two beats. Soften slightly on E.",
+      "bak": "Does E last longer?",
+      "kurtarma": "If E cuts out, keep the volume steady and work on duration first.",
+      "ipucu": "G, F, hold E."
+     },
+     "baslik": "Cevabı uzat",
+     "anlatim": "Sol, Fa, Mi çal. Sol ve Fa birer sayı, Mi iki sayı sürsün. Mi’de sesi hafifçe azalt.",
+     "bak": "Mi daha uzun mu?",
+     "kurtarma": "Mi kesiliyorsa gürlüğü sabit tutup önce süreyi çalış.",
+     "ipucu": "Sol, Fa, Miii.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "Yükselen soru ve alçalan cevap arasında kısa bir ara duyuluyor.",
+     "en": {
+      "baslik": "Join the phrases",
+      "anlatim": "Play E, F, G. Rest for one beat and take an easy breath. Answer with G, F, E. Hold only the final E of the answer for two beats. All other notes get one beat.",
+      "bak": "Is there silence between the two Gs?",
+      "kurtarma": "If you need more time to breathe, extend the pause. Start the answer on G again.",
+      "ipucu": "Breathe between the two Gs."
+     },
+     "baslik": "İki cümleyi birleştir",
+     "anlatim": "Mi, Fa, Sol çal. Bir sayı susup rahatça nefes al. Sol, Fa, Mi ile cevap ver. Yalnız cevabın sonundaki Mi’yi iki sayı tut, diğer sesler birer sayı.",
+     "bak": "İki Sol arasında sessizlik var mı?",
+     "kurtarma": "Nefese zaman yetmezse arayı uzat. Cevaba yine Sol ile gir.",
+     "ipucu": "İki Sol arasına nefes koy.",
+     "hedef": {
+      "sure_sn": 45
+     }
+    },
+    {
+     "tur": "serbest",
+     "kontrol": "İkinci çalışta ezgi hafifliyor ve son Mi yine iki vuruş sürüyor.",
+     "hedef": {
+      "sure_sn": 55
+     },
+     "en": {
+      "baslik": "Echo in the valley",
+      "anlatim": "Play written E, F, G. Take one beat to breathe. Answer with G, F, E. Give the final E two beats and each other note one beat. Rest. Echo the tune by playing it a little more softly in the same rhythm.",
+      "bak": "Is the final E just as long in the echo?",
+      "kurtarma": "If the softer sound breaks, repeat just the answer with a smaller change in volume first.",
+      "ipucu": "Keep the rhythm in the echo."
+     },
+     "baslik": "Vadide yankı",
+     "anlatim": "Yazılı Mi, Fa, Sol çal. Bir vuruş nefes al. Sol, Fa, Mi ile cevap ver. Son Mi iki vuruş, öbür sesler birer vuruş sürsün. Dinlen. Ezgiyi aynı ritimle biraz daha hafif çalarak yankı oluştur.",
+     "bak": "Yankıda son Mi aynı uzunlukta mı?",
+     "kurtarma": "Hafif çalınca ses kesilirse önce yalnız cevabı küçük bir gürlük farkıyla tekrarla.",
+     "ipucu": "Yankıda ritmi koru."
+    },
+    {
+     "tur": "durus",
+     "kontrol": "Kapak yerinde ve kamış koruyucu kutuda.",
+     "en": {
+      "baslik": "Protect the reed",
+      "anlatim": "After each session, carefully fit the reed’s own cap. Let the reed dry in a ventilated protective case.",
+      "bak": "Does the cap cover the flat tip?",
+      "kurtarma": "If the cap won’t fit, don’t force it. Check that it belongs to this reed.",
+      "ipucu": "Each reed has its own cap."
+     },
+     "baslik": "Kamışı koru",
+     "anlatim": "Her çalışmanın sonunda kamışın kendi kapağını dikkatle tak. Kamışı hava alan koruyucu kutusunda kurumaya bırak.",
+     "bak": "Kapak yassı ucu örtüyor mu?",
+     "kurtarma": "Kapak oturmuyorsa zorlama. O kamışa ait kapağı seçtiğini kontrol et.",
+     "ipucu": "Her kamışın kendi kapağı var."
+    }
+   ]
+  }
+ ]
 }

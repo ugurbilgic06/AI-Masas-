@@ -95,6 +95,27 @@
             "sureler": "1 1",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Son Fa'yı uzat",
+          "anlatim": "Açık birinci çiftte Fa3, Fa3, Fa3 çal. Bir, iki, üç derken aşağı vur. Dörtte tekrar vurmadan son sesi dinle.",
+          "bak": "Dörtte pena tellerden uzakta mı?",
+          "kontrol": "İlk iki Fa birer vuruş, son Fa iki vuruş sürüyor.",
+          "kurtarma": "Son Fa kısa kesilirse penayı çiftin altında beklet.",
+          "ipucu": "Üçte vur, dörtte dinle.",
+          "en": {
+            "baslik": "Let the last F ring",
+            "anlatim": "Play F3, F3, F3 on the open first pair. Pick down on one, two and three. Listen on four without striking again.",
+            "bak": "Is the pick clear of the strings on four?",
+            "kurtarma": "If the last F cuts off early, keep the pick below the pair.",
+            "ipucu": "Pick on three, listen on four."
+          },
+          "hedef": {
+            "notalar": "F3 F3 F3",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -169,6 +190,27 @@
           "hedef": {
             "notalar": "C3 F3 F3 C3",
             "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun Do, kısa Fa",
+          "anlatim": "Açık çiftlerde Do3, Fa3, Fa3, Do3 çal. İki Do'yu da ikişer vuruş uzat. Aradaki Fa'lara birer vuruş ayır.",
+          "bak": "İlk Fa üçüncü sayıda mı geliyor?",
+          "kontrol": "İki kısa Fa, iki uzun Do arasında duyuluyor.",
+          "kurtarma": "Fa'ya erken geçersen ikinci sayıda penayı Fa çiftinin üstünde beklet.",
+          "ipucu": "Do'yu uzatırken bir sonraki çifte hazırlan.",
+          "en": {
+            "baslik": "Long C, short F",
+            "anlatim": "Play C3, F3, F3, C3 on the open pairs. Let each C ring for two beats. Give each F one beat.",
+            "bak": "Does the first F come on beat three?",
+            "kurtarma": "If you reach F early, hold the pick above the F pair on beat two.",
+            "ipucu": "Prepare for the next pair while C rings."
+          },
+          "hedef": {
+            "notalar": "C3 F3 F3 C3",
+            "sureler": "2 1 1 2",
             "tempo": 60
           }
         }
@@ -247,6 +289,27 @@
             "sureler": "1 1 1",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa'da bekle",
+          "anlatim": "Açık çiftlerde Sol2, Do3, Fa3, Do3, Sol2 çal. Fa'yı iki vuruş, diğer sesleri birer vuruş çınlat. Her sese aşağı vurarak başla.",
+          "bak": "Fa sürerken pena ikinci çifte hazır mı?",
+          "kontrol": "Çıkış ve iniş arasında tek bir uzun Fa duyuluyor.",
+          "kurtarma": "Dönüşte Fa'yı tekrar çalıyorsan penayı havadan Do'ya taşı.",
+          "ipucu": "Fa'yı bir kez çal, iki say.",
+          "en": {
+            "baslik": "Stay on F",
+            "anlatim": "Play G2, C3, F3, C3, G2 on the open pairs. Let F ring for two beats and each other note for one. Start each note with a downstroke.",
+            "bak": "Is the pick ready at the second pair while F rings?",
+            "kurtarma": "If you repeat F on the way back, lift the pick clear and move it to C.",
+            "ipucu": "Play F once and count two beats."
+          },
+          "hedef": {
+            "notalar": "G2 C3 F3 C3 G2",
+            "sureler": "1 1 2 1 1",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -323,6 +386,27 @@
             "sureler": "1 1 1 1 1 1 1 1",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun sesle cevap ver",
+          "anlatim": "Açık çiftlerde Sol2, Do3, Fa3 çal. Fa3, Do3, Sol2 ile cevap ver. Her cümlede ilk iki ses birer vuruş, son ses iki vuruş sürsün.",
+          "bak": "Cevaba başlarken Fa'ya yeniden vuruyor musun?",
+          "kontrol": "Uzun Fa'nın ardından kısa Fa ile cevap başlıyor.",
+          "kurtarma": "İki Fa birleşirse ilkini çalarken üç, dört say. Yeni birde tekrar vur.",
+          "ipucu": "İki cümlede de bir, iki, üç, dört say.",
+          "en": {
+            "baslik": "Answer with a long ending",
+            "anlatim": "Play G2, C3, F3 on the open pairs. Answer with F3, C3, G2. In each phrase give the first two notes one beat each and the last note two beats.",
+            "bak": "Do you strike F again to start the answer?",
+            "kurtarma": "If the two Fs blend together, count three, four over the first F. Pick again on the next one.",
+            "ipucu": "Count one, two, three, four for each phrase."
+          },
+          "hedef": {
+            "notalar": "G2 C3 F3 F3 C3 G2",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -338,51 +422,66 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki bası ayır",
-          "anlatim": "Akordu kontrol et. Sağ elindeki penayla yerden dördüncü çift Re'ye, sonra beşinci çift La'ya aşağı vur. İkisi de açık. Re2 ve Re3 birlikte, sonra La1 ve La2 birlikte duyulur.",
+          "anlatim": "Akordu kontrol et. A - A - deseninde A aşağı vuruş, çizgi yeni vuruş yapmadan dinleme demek. Birde açık dördüncü çifte (Re2 ve Re3), üçte açık beşinci çifte (La1 ve La2) vur.",
           "bak": "Her bas vuruşunda iki tel birlikte mi çınlıyor?",
           "kontrol": "La bası Re'den daha pes duyuluyor.",
           "kurtarma": "La yerine Mi gelirse en üst çiftten bir çift aşağı in.",
           "ipucu": "Dördüncü Re, beşinci La.",
           "en": {
             "baslik": "Tell the basses apart",
-            "anlatim": "Check tuning. With the pick in your right hand, play downstrokes on the fourth pair from the floor, D, then the fifth, A. Leave both open. Hear D2 and D3 together, then A1 and A2 together.",
+            "anlatim": "Check tuning. In A - A -, A means a downstroke and a dash means listen without striking again. On one play the open fourth pair (D2 and D3). On three play the open fifth pair (A1 and A2).",
             "ipucu": "Four is D, five is A.",
             "bak": "Do both strings ring together on each bass stroke?",
             "kurtarma": "If you get E instead of A, move down one pair from the top."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki çifti tara",
-          "anlatim": "Penayı Sol ile Do arasındaki boşluğa getir. Açık Do ve Fa çiftlerini tek harekette yere doğru tara. Aynı hareketi tekrarla.",
+          "anlatim": "Penayı Sol ile Do arasındaki boşluğa getir. - A - A deseninde bir ve üçte tellere değme. İki ve dörtte açık Do ve Fa çiftlerini tek harekette aşağı tara.",
           "bak": "Do'dan Fa'ya geçerken duruyor musun?",
           "kontrol": "Do ile Fa tek vuruşta birlikte çınlıyor.",
           "kurtarma": "Yalnız Do gelirse hareketi Fa çiftini geçene kadar sürdür.",
           "ipucu": "İki çift, tek tarama.",
           "en": {
             "baslik": "Strum two pairs",
-            "anlatim": "Place the pick in the gap between G and C. Sweep through open C and F toward the floor in one motion. Repeat the stroke.",
+            "anlatim": "Place the pick in the gap between G and C. In - A - A, stay clear of the strings on one and three. On two and four, sweep down through open C and F in one motion.",
             "ipucu": "Two pairs, one sweep.",
             "bak": "Do you pause between C and F?",
             "kurtarma": "If you hear only C, follow through past the F pair."
+          },
+          "hedef": {
+            "vurus": "- A - A",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Basları değiştir",
-          "anlatim": "Dörde kadar say. Birde Re bası, ikide Do ve Fa taraması, üçte La bası, dörtte aynı tarama. Açık tellerle bu ranchera alıştırmasını iki tur çal.",
+          "anlatim": "Ranchera eşliği için açık tellerde A A A A çal. Her vuruş aşağı doğru olsun. Birde Re basına vur, ikide Do ve Fa'yı birlikte tara. Üçte La basına vur, dörtte aynı taramayı yap.",
           "bak": "İki ve dörtte aynı çiftleri mi tarıyorsun?",
           "kontrol": "Tek bas çiftiyle iki çiftin taraması sırayla duyuluyor.",
           "kurtarma": "Geçiş zor gelirse önce Re ve taramayı tekrarla. Sonra La ile dene.",
           "ipucu": "Re, tara, La, tara.",
           "en": {
             "baslik": "Alternate the basses",
-            "anlatim": "Count to four. Play D bass on one, strum C and F on two, play A bass on three, then repeat the strum on four. Play this open-string ranchera exercise twice.",
+            "anlatim": "Play A A A A on open strings for a ranchera accompaniment. Use downstrokes throughout. Play D bass on one, strum C and F together on two, play A bass on three and repeat the strum on four.",
             "ipucu": "D, strum, A, strum.",
             "bak": "Are you strumming the same pairs on two and four?",
             "kurtarma": "If the switch is hard, repeat D and the strum first. Then try it with A."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -399,35 +498,45 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üçe kadar say",
-          "anlatim": "Akordu kontrol et. Açık Re çiftine birde vur. İki ve üçte açık Do ve Fa çiftlerini birlikte aşağı tara. Sağ elini her taramadan sonra sessizce geri getir.",
+          "anlatim": "Akordu kontrol et. A A A deseninde üç kez aşağı vur. Birde açık Re çiftini çal. İki ve üçte açık Do ve Fa çiftlerini birlikte tara. Her vuruştan sonra penayı sessizce geri getir.",
           "bak": "Üçte de tarama var mı?",
           "kontrol": "Re basından sonra iki ayrı tarama duyuluyor.",
           "kurtarma": "İkinci tarama kaybolursa önce tellerden uzakta bir, iki, üç sayarak hareketi prova et.",
           "ipucu": "Re, tara, tara.",
           "en": {
             "baslik": "Count to three",
-            "anlatim": "Check tuning. Play open D on one. Strum open C and F together downward on two and three. Return your right hand silently after each strum.",
+            "anlatim": "Check tuning. Play A A A with three downstrokes. Play the open D pair on one. Strum open C and F together on two and three. Return the pick silently after each stroke.",
             "ipucu": "D, strum, strum.",
             "bak": "Is there a strum on three as well?",
             "kurtarma": "If you lose the second strum, rehearse the motion clear of the strings while counting one, two, three."
+          },
+          "hedef": {
+            "vurus": "A A A",
+            "olcu": 3,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "La ile başla",
-          "anlatim": "Bu kez birde açık La çiftine vur. İki ve üçte yine Do ve Fa'yı birlikte aşağı tara. Üç sayıyı eşit aralıkla söyle.",
+          "anlatim": "A A A desenini açık La basıyla başlat. Birde La'ya aşağı vur. İki ve üçte açık Do ve Fa'yı birlikte aşağı tara. Üç sayıyı eşit aralıkla söyle.",
           "bak": "La'dan sonra pena doğrudan Do'ya geliyor mu?",
           "kontrol": "La'dan sonraki iki tarama eşit aralıklarla geliyor.",
           "kurtarma": "Arada Re veya Sol duyarsan La'dan sonra penayı kaldırıp Do'nun hemen üstüne taşı.",
           "ipucu": "La, tara, tara.",
           "en": {
             "baslik": "Start with A",
-            "anlatim": "This time play open A on one. On two and three, strum C and F together downward again. Space the three counts evenly.",
+            "anlatim": "Start A A A with the open A bass. Pick down on the A pair on one. Strum open C and F together downward on two and three. Space the three counts evenly.",
             "ipucu": "A, strum, strum.",
             "bak": "Does the pick go straight to C after A?",
             "kurtarma": "If D or G slips in, lift the pick after A and move it just above C."
+          },
+          "hedef": {
+            "vurus": "A A A",
+            "olcu": 3,
+            "tempo": 60
           }
         },
         {

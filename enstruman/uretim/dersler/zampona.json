@@ -14,15 +14,15 @@
         {
           "tur": "durus",
           "baslik": "Modelini kontrol et",
-          "anlatim": "Başlangıçta yaygın olan orta boy malta ile çalışacağız. Üflemeden önce etiketten ya da üreticinin şemasından akordu kontrol et. Sol majör, 13 boru ve en kalın ses Re4 olmalı.",
+          "anlatim": "Bu dersler sabit perdeli, eşit tampere akortlu orta boy malta içindir. Etikette veya üreticinin şemasında Sol majör, 13 boru ve en kalın ses olarak Re4 (D4) bilgilerini ara. Nota çalışmalarına yalnızca üretici eşit tampere akordu doğruluyorsa geç.",
           "bak": "Altı ve yedi borulu iki sıra var mı?",
           "kontrol": "İki sıranın açık uçları sayılabiliyor.",
           "kurtarma": "Akort farklıysa bu dersteki nota adlarını kullanmadan önce kendi boru şemanı bul.",
-          "ipucu": "Sol majör etikette G major diye de yazılır.",
+          "ipucu": "Sol majör etikette G major veya Sol mayor diye yazılabilir.",
           "en": {
             "baslik": "Check your model",
-            "anlatim": "We’ll use the medium malta, a common beginner model. Before blowing, check the tuning on the label or maker’s chart. Look for G major, 13 pipes and D4 as the lowest note.",
-            "ipucu": "The label may say Sol mayor for G major.",
+            "anlatim": "These lessons use a medium malta with fixed pitches tuned to equal temperament. Check the label or maker’s chart for G major, 13 pipes and D4 as the lowest note. Only start the note exercises if the maker confirms equal temperament.",
+            "ipucu": "The label may say G major or Sol mayor.",
             "bak": "Can you see rows of six and seven pipes?",
             "kurtarma": "If the tuning differs, find your own pipe chart before using the note names here."
           }
@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Akordu dinleyerek kontrol et",
-          "anlatim": "Bir akort cihazından Sol4 (G4) sesini dinle. Örneği durdur. Yakın sırada soldan ikinci boruyu tekrar çal ve iki sesin yüksekliğini karşılaştır.",
+          "anlatim": "Akort cihazından referans sesini dinleyip durdur. Yakın sırada soldan ikinci boruda bir vuruş Sol4 (G4) çal. Üç vuruş susarken iki sesi karşılaştır.",
           "bak": "Biri diğerinden belirgin biçimde daha ince mi?",
           "kontrol": "Boru sesi örneğe yakın duyuluyor.",
           "kurtarma": "Büyük fark varsa önce sırayı ve soldan saydığın boruyu, sonra modelin akordunu kontrol et.",
-          "ipucu": "Sesin inceliğini dinle, gürlüğünü değil.",
+          "ipucu": "Cihazı Sol4 (G4) sesine ayarla. Sesin inceliğine odaklan.",
           "en": {
             "baslik": "Check the tuning by ear",
-            "anlatim": "Listen to G4 on a tuner with a reference tone. Stop the tone. Play the second pipe from the left in the near row again and compare the pitches.",
-            "ipucu": "Listen for pitch, not volume.",
+            "anlatim": "Listen to the reference tone on a tuner and stop it. Play G4 for one beat on the second pipe from the left in the near row. Rest for three beats and compare the two pitches in your mind.",
+            "ipucu": "Set the tuner to G4. Focus on pitch.",
             "bak": "Is one noticeably higher than the other?",
             "kurtarma": "If the difference is large, check the row and pipe count from the left, then the model’s tuning."
+          },
+          "hedef": {
+            "notalar": "G4 -",
+            "sureler": "1 3",
+            "tempo": 60
           }
         }
       ]
@@ -105,35 +110,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Tek bir tu",
-          "anlatim": "Yakın sırada soldan ikinci boruyu, Sol’ü, alt dudağına getir. Tu der gibi havayı başlat ve kısa bir Sol çal.",
+          "anlatim": "Yakın sırada soldan ikinci boruyu alt dudağına getir. Tu der gibi havayı başlat. Bir vuruş Sol4 çal, iki vuruş sus.",
           "bak": "Sol hemen duyuluyor mu?",
           "kontrol": "Sesin başlangıcı belirgin.",
           "kurtarma": "Önce hava sesi gelirse karşı kenarı yeniden hedefle.",
           "ipucu": "Dilin sesi başlatsın.",
           "en": {
             "baslik": "One too",
-            "anlatim": "Bring G, the second pipe from the left in the near row, to your lower lip. Start the air with a silent too and play a short G.",
+            "anlatim": "Bring the second pipe from the left in the near row to your lower lip. Start the air with a silent too. Play G4 for one beat and rest for two.",
             "ipucu": "Let your tongue start the note.",
             "bak": "Can you hear G right away?",
             "kurtarma": "If air noise comes first, aim for the far rim again."
+          },
+          "hedef": {
+            "notalar": "G4 -",
+            "sureler": "1 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki ayrı Sol",
-          "anlatim": "Aynı boruda tu tu diye iki kısa Sol çal. Arada boruyu oynatma. Sonra çalgıyı indirip dinlen.",
+          "anlatim": "Aynı boruda tu tu diyerek Sol4, Sol4 çal. Her sese bir vuruş ver. Boruyu oynatmadan ikinci sesi dilinle başlat. Çalgıyı indirip iki vuruş dinlen.",
           "bak": "İki başlangıcı ayrı ayrı duyuyor musun?",
           "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Sesler birleşirse araya kısa bir sessizlik koy.",
           "ipucu": "Aynı boru, iki başlangıç.",
           "en": {
             "baslik": "Two distinct Gs",
-            "anlatim": "Play two short Gs on the same pipe with too too. Keep the pipe still between notes. Then lower the instrument and rest.",
+            "anlatim": "Play G4, G4 on the same pipe with a silent too too. Give each note one beat. Start the second note with your tongue, keeping the pipe still. Lower the instrument and rest for two beats.",
             "ipucu": "Same pipe, two starts.",
             "bak": "Can you hear two separate attacks?",
             "kurtarma": "If the notes run together, leave a short silence between them."
+          },
+          "hedef": {
+            "notalar": "G4 G4 -",
+            "sureler": "1 1 2",
+            "tempo": 68
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "Yakın sırada soldan ikinci boruda Sol4, Sol4, Sol4 çal. Bir ve ikide tu ile başla. Üçte yeniden tu de ve sesi dördün sonuna kadar sürdür. Sonra dinlen.",
+          "bak": "Son ses boyunca havan sabit mi?",
+          "kurtarma": "Son ses erken kesilirse ilk iki sesi daha az havayla çal.",
+          "ipucu": "Son iki sayıyı tek nefeste birleştir.",
+          "kontrol": "Son ses ilk iki sesin her birinden daha uzun sürüyor.",
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "Play G4, G4, G4 on the second pipe from the left in the near row. Use a silent too on beats one and two. Tongue again on three and hold through the end of four. Then rest.",
+            "bak": "Is your air steady through the last note?",
+            "kurtarma": "If the last note cuts off early, use less air on the first two.",
+            "ipucu": "Join the last two counts in one breath."
+          },
+          "hedef": {
+            "notalar": "G4 G4 G4",
+            "sureler": "1 1 2",
+            "tempo": 72
           }
         }
       ]
@@ -166,35 +202,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yukarı çık",
-          "anlatim": "Yakın sırada soldan ikinci boruda Sol çal. Havayı kes. Çalgıyı sola kaydırıp soldan üçüncü boruda Si çal.",
+          "anlatim": "Yakın sırada soldan ikinci boruda bir vuruş Sol4 çal. Bir vuruş susarken çalgıyı sola kaydır. Soldan üçüncü boruda bir vuruş Si4 çal.",
           "bak": "Si daha ince geliyor mu?",
           "kontrol": "Sol’ün ardından daha ince bir Si duyuluyor.",
           "kurtarma": "Ses kalınlaştıysa Sol’ün sağındaki daha kısa boruyu bul.",
           "ipucu": "Önce yerleş, sonra üfle.",
           "en": {
             "baslik": "Step up",
-            "anlatim": "Play G on the second pipe from the left in the near row. Stop the air. Slide the instrument left and play B on the third pipe from the left.",
+            "anlatim": "Play G4 for one beat on the second pipe from the left in the near row. Rest for one beat as you slide the instrument left. Play B4 for one beat on the third pipe from the left.",
             "ipucu": "Settle on the pipe before blowing.",
             "bak": "Does B sound higher?",
             "kurtarma": "If the pitch went down, find the shorter pipe to the right of G."
+          },
+          "hedef": {
+            "notalar": "G4 - B4",
+            "sureler": "1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Eve dönüş",
-          "anlatim": "Yakın sırada Sol, Si, Sol çal. Si’den Sol’e dönmek için çalgıyı kendi sağına bir boru kaydır. Her sesi tu ile başlat.",
+          "anlatim": "Yakın sırada Sol4, Si4, Sol4 çal. İlk iki sese birer vuruş ver. Çalgıyı kendi sağına bir boru kaydırıp son sesi iki vuruş tut. Her sesi tu ile başlat.",
           "bak": "Başlangıç ve bitiş aynı mı?",
           "kontrol": "Ses önce inceliyor, sonra başlangıç sesine dönüyor.",
           "kurtarma": "Dönüş zor gelirse yalnız Si ve Sol’ü sırayla çal.",
           "ipucu": "Soldan iki, üç, iki.",
           "en": {
             "baslik": "Back home",
-            "anlatim": "Play G, B, G in the near row. To return from B to G, slide the instrument one pipe to your right. Start each note with too.",
+            "anlatim": "Play G4, B4, G4 in the near row. Give the first two notes one beat each. Slide the instrument one pipe to your right and hold the final note for two beats. Start each note with a silent too.",
             "ipucu": "Count from the left, two, three, two.",
             "bak": "Do the opening and closing notes match?",
             "kurtarma": "If the return is tricky, play just B then G."
+          },
+          "hedef": {
+            "notalar": "G4 B4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -227,35 +273,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bir ses, bir sus",
-          "anlatim": "İçinden dörde kadar say. Yakın sırada soldan ikinci boruda bir ve üçte kısa Sol çal. İki ve dörtte sus.",
+          "anlatim": "Yakın sırada soldan ikinci boruyu kullan. İçinden dörde kadar say. Her biri bir vuruş süren şu diziyi çal. Sol4, sus, Sol4, sus.",
           "bak": "İki ve dört sessiz mi?",
           "kontrol": "İki kısa Sol arasında sessiz bir vuruş var.",
           "kurtarma": "Ses uzarsa bir sonraki sayıya gelmeden havayı kes.",
           "ipucu": "Susarken saymaya devam et.",
           "en": {
             "baslik": "One note, one rest",
-            "anlatim": "Count to four silently. On the second pipe from the left in the near row, play a short G on one and three. Rest on two and four.",
+            "anlatim": "Use the second pipe from the left in the near row. Count to four silently. Play G4, rest, G4, rest, giving each note and rest one beat.",
             "ipucu": "Keep counting through the rests.",
             "bak": "Are two and four silent?",
             "kurtarma": "If the note runs long, stop the air before the next count."
+          },
+          "hedef": {
+            "notalar": "G4 - G4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Susu taşı",
-          "anlatim": "Bu kez birde Sol, ikide Si çal. Üçte susarken Sol’e dön. Dörtte kısa Sol çal ve dinlen.",
+          "anlatim": "Dört vuruşu şöyle böl. Sol4, Si4, sus, Sol4. Her sese ve susa bir vuruş ver. Üçte susarken başlangıç borusuna dön. Sonra dinlen.",
           "bak": "Dönüşte araya bir vuruş sessizlik giriyor mu?",
           "kontrol": "Sol ve Si peş peşe geliyor, sessizlikten sonra Sol duyuluyor.",
           "kurtarma": "Dörtte gecikirsen üç der demez çalgıyı kendi sağına kaydır.",
           "ipucu": "Üçte hazırlan.",
           "en": {
             "baslik": "Move the rest",
-            "anlatim": "This time play G on one and B on two. Move back to G during the rest on three. Play a short G on four and rest.",
+            "anlatim": "Play G4, B4, rest, G4. Give each note and rest one beat. Return to the starting pipe during the rest on beat three. Relax after the last note.",
             "ipucu": "Get ready on three.",
             "bak": "Is there a beat of silence on the way back?",
             "kurtarma": "If you’re late on four, slide the instrument to your right as soon as you count three."
+          },
+          "hedef": {
+            "notalar": "G4 B4 - G4",
+            "sureler": "1 1 1 1",
+            "tempo": 72
           }
         }
       ]
@@ -288,35 +344,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "La’yı karşılaştır",
-          "anlatim": "Yakın sırada soldan ikinci boruda Sol çal. Dur. Uzak sırada soldan üçüncü boruda La çal. Dinlenip aynı yolu geriye dön.",
+          "anlatim": "Soldan sayarak yakında ikinci, uzakta üçüncü boruyu kullan. Sol4, La4 çal. İki vuruş dinlen. La4, Sol4 çalarak geri dön. Her ses bir vuruş sürsün.",
           "bak": "La, Sol’den biraz daha ince mi?",
           "kontrol": "Gidişte ses inceliyor, dönüşte kalınlaşıyor.",
           "kurtarma": "Arada başka ses çıkarsa sıra değiştirirken üflemeyi bırak.",
           "ipucu": "Yakından uzağa, uzaktan yakına.",
           "en": {
             "baslik": "Compare A",
-            "anlatim": "Play G on the second pipe from the left in the near row. Stop. Play A on the third pipe from the left in the far row. Rest and retrace the route.",
+            "anlatim": "Counting from the left, use the second near pipe and the third far pipe. Play G4, A4. Rest for two beats. Come back with A4, G4. Give each note one beat.",
             "ipucu": "Near to far, far to near.",
             "bak": "Is A a little higher than G?",
             "kurtarma": "If another sound slips in, stop blowing as you change rows."
+          },
+          "hedef": {
+            "notalar": "G4 A4 - A4 G4",
+            "sureler": "1 1 2 1 1",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üç basamak",
-          "anlatim": "Sol, La, Si çal. Yakın sırada soldan ikinci, uzak sırada soldan üçüncü, yakın sırada soldan üçüncü boruyu kullan. Aralarda acele etme.",
+          "anlatim": "Sol4, La4, Si4 çal. İlk iki sese birer vuruş ver, son sesi iki vuruş tut. Soldan sayarak yakında ikinci, uzakta üçüncü, yakında üçüncü boruyu kullan.",
           "bak": "Her ses bir öncekinden daha ince mi?",
           "kontrol": "Üç ses basamak basamak yükseliyor.",
           "kurtarma": "La ve Si aynı gelirse yalnız soldan üçüncü boruları uzaktan yakına çal.",
           "ipucu": "Yakın, uzak, yakın.",
           "en": {
             "baslik": "Three steps",
-            "anlatim": "Play G, A, B. Count from the left and use the second near pipe, third far pipe and third near pipe. Take your time between notes.",
+            "anlatim": "Play G4, A4, B4. Give the first two notes one beat each and hold the last for two. Counting from the left, use the second near pipe, third far pipe and third near pipe.",
             "ipucu": "Near, far, near.",
             "bak": "Is each note higher than the one before?",
             "kurtarma": "If A and B sound the same, play just the third pipe from the left in each row, far then near."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4",
+            "sureler": "1 1 2",
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Basamaklardan geri in",
+          "anlatim": "Sol4, La4, Si4 çal. Bir vuruş sus. Si4, La4, Sol4 ile geri in. Son sesi iki vuruş tut, diğer seslere birer vuruş ver.",
+          "bak": "Sustan sonra aynı borudan mı başladın?",
+          "kurtarma": "Dönüşte sırayı şaşırırsan üflemeden yakında üçüncü, uzakta üçüncü ve yakında ikinci boruya geç. Soldan say.",
+          "ipucu": "Susarken yakın sıradaki üçüncü boruda kal.",
+          "kontrol": "Susun iki yanında aynı ses duyuluyor ve ezgi başladığı sese dönüyor.",
+          "en": {
+            "baslik": "Back down the steps",
+            "anlatim": "Play G4, A4, B4. Rest for one beat. Come back down with B4, A4, G4. Hold the final note for two beats and give the others one beat each.",
+            "bak": "Did you restart on the same pipe after the rest?",
+            "kurtarma": "If you lose your way back, move silently to the third near pipe, third far pipe and second near pipe. Count from the left.",
+            "ipucu": "Stay on the third pipe in the near row during the rest."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 - B4 A4 G4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -333,67 +420,87 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re ve Mi’yi tanı",
-          "anlatim": "Yakın sırada soldan dördüncü boruda ince Re çal. Dur. Uzak sırada soldan beşinci boruda ince Mi çal. Sonra dinlen.",
+          "anlatim": "Yakın sırada soldan dördüncü boruda bir vuruş Re5 çal. Bir vuruş sus. Uzak sırada soldan beşinci boruda bir vuruş Mi5 çal. İki vuruş dinlen.",
           "bak": "Mi biraz daha ince mi?",
           "kontrol": "Re’den Mi’ye küçük bir yükseliş duyuluyor.",
           "kurtarma": "Ses çok kalınsa uzun uçtaki borulara dönmüş olabilirsin. Soldan yeniden say.",
           "ipucu": "Re yakında, Mi uzakta.",
           "en": {
             "baslik": "Meet D and E",
-            "anlatim": "Play high D on the fourth pipe from the left in the near row. Stop. Play high E on the fifth pipe from the left in the far row. Then rest.",
+            "anlatim": "Play D5 for one beat on the fourth pipe from the left in the near row. Rest for one beat. Play E5 for one beat on the fifth pipe from the left in the far row. Rest for two beats.",
             "ipucu": "D near, E far.",
             "bak": "Is E a little higher?",
             "kurtarma": "If the sound is very low, you may be back at the long end. Count from the left again."
+          },
+          "hedef": {
+            "notalar": "D5 - E5 -",
+            "sureler": "1 1 1 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soruyu çal",
-          "anlatim": "Her sese bir vuruş ver. Sol, La, Si, Re çal. Dört vuruş dinlen. Re için yakın sırada Si’nin hemen sağındaki boruya geç.",
+          "anlatim": "Her sese bir vuruş ver. Sol4, La4, Si4, Re5 çal. Dört vuruş dinlen. Son ses için yakın sırada bir önceki borunun hemen sağındakini kullan.",
           "bak": "Si’den Re’ye çıkarken aynı sırada mısın?",
           "kontrol": "Soru yükselerek Re’de bitiyor.",
           "kurtarma": "Re’ye geçişi ayrı çalış. Yakın sırada soldan üçüncü ve dördüncü boruları çal.",
           "ipucu": "Yakın, uzak, yakın, yakın.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Give each note one beat. Play G, A, B, D. Rest for four beats. For D, use the pipe just to the right of B in the near row.",
+            "anlatim": "Give each note one beat. Play G4, A4, B4, D5. Rest for four beats. For the last note, use the next pipe to the right in the near row.",
             "ipucu": "Near, far, near, near.",
             "bak": "Do you stay in the same row going from B to D?",
             "kurtarma": "Practice the move to D separately. Play the third and fourth pipes from the left in the near row."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 D5 -",
+            "sureler": "1 1 1 1 4",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Cevabı çal",
-          "anlatim": "Uzak sırada soldan beşinci borudan başla. Mi, Re, Si, Sol çal. Her ses bir vuruş sürsün.",
+          "anlatim": "Uzak sırada soldan beşinci borudan başla. Mi5, Re5, Si4, Sol4 çal. Her ses bir vuruş sürsün.",
           "bak": "Mi’den sonra yakın sırada kalıyor musun?",
           "kontrol": "Cevap ince Mi’den Sol’e kadar alçalıyor.",
           "kurtarma": "Mi’den sonra dur. Yakın sırada soldan dördüncü, üçüncü ve ikinci boruları sırayla çal.",
           "ipucu": "Re, Si, Sol yan yana.",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "Start on the fifth pipe from the left in the far row. Play E, D, B, G. Give each note one beat.",
+            "anlatim": "Start on the fifth pipe from the left in the far row. Play E5, D5, B4, G4. Give each note one beat.",
             "ipucu": "D, B and G are neighbors.",
             "bak": "Do you stay in the near row after E?",
             "kurtarma": "Pause after E. In the near row play the fourth, third and second pipes from the left in order."
+          },
+          "hedef": {
+            "notalar": "E5 D5 B4 G4",
+            "sureler": "1 1 1 1",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yamaçta yankı",
-          "anlatim": "Sol, La, Si, Re çal. Dört vuruş susup rahatça nefes al. Mi, Re, Si, Sol ile cevap ver. Her sese bir vuruş ayır.",
+          "anlatim": "Sol4, La4, Si4, Re5 çal. Dört vuruş susup rahatça nefes al. Mi5, Re5, Si4, Sol4 ile cevap ver. Her sese bir vuruş ayır.",
           "bak": "Cevap seni başladığın Sol’e getiriyor mu?",
           "kontrol": "Yükselen ve alçalan iki bölüm arasında sessizlik duyuluyor.",
           "kurtarma": "Nefesin yetmezse durup dinlen. İki bölümü ayrı ayrı çal.",
           "ipucu": "Soruyu Re’de bırak, cevabı Sol’de bitir.",
           "en": {
             "baslik": "Hillside Echo",
-            "anlatim": "Play G, A, B, D. Rest for four beats and breathe comfortably. Answer with E, D, B, G. Give each note one beat.",
+            "anlatim": "Play G4, A4, B4, D5. Rest for four beats and breathe comfortably. Answer with E5, D5, B4, G4. Give each note one beat.",
             "ipucu": "Leave the call on D and finish the answer on G.",
             "bak": "Does the answer bring you back to the opening G?",
             "kurtarma": "If you run short of breath, stop and rest. Play the two parts separately."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 D5 - E5 D5 B4 G4",
+            "sureler": "1 1 1 1 4 1 1 1 1",
+            "tempo": 64
           }
         }
       ]

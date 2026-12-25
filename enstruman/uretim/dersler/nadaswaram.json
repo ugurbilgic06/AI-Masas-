@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "Kamış ve ilk ses",
       "en": "The reed and your first tone",
-      "alt": "Kamışı tak ve sesini bir örnekle karşılaştır",
-      "alt_en": "Fit the reed and compare your tone to a reference",
+      "alt": "Kamışı tak, örneği dinle ve kısa seslerle cevap ver",
+      "alt_en": "Fit the reed, listen to the reference and answer with short tones",
       "dk": 5,
       "adimlar": [
         {
@@ -125,6 +125,44 @@
           "hedef": {
             "sure_sn": 20
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk sesi tekrarla",
+          "anlatim": "Yedi deliği kapat. Bir sayım çal, iki sayım sus. Arada rahatça nefes al ve ilk sesi içinden duy. Aynı sesi bir sayım daha çal.",
+          "bak": "İkinci ses ilkine benziyor mu?",
+          "kontrol": "Aradan sonra aynı perdede kısa bir ses duyuluyor.",
+          "kurtarma": "Ses değişirse parmaklarını kontrol et ve örneği yeniden dinle.",
+          "ipucu": "Bir çal, iki sus, bir çal.",
+          "en": {
+            "baslik": "Repeat your first tone",
+            "anlatim": "Cover all seven holes. Play for one beat and rest for two. Take an easy breath and imagine the first tone during the rest. Play the same tone again for one beat.",
+            "bak": "Does the second tone sound like the first?",
+            "kurtarma": "If the pitch changes, check your fingers and listen to the reference again.",
+            "ipucu": "Play one, rest two, play one."
+          },
+          "hedef": {
+            "sure_sn": 20
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir vuruş bekle",
+          "anlatim": "Yedi delik kapalıyken içinden dörde kadar say. Birde sus, ikide çal, üçte sus, dörtte çal. Dinlen ve aynı ritmi tekrarla.",
+          "bak": "İlk sesten önce bir vuruş bekledin mi?",
+          "kontrol": "İlk vuruş sessiz geçiyor ve sesler iki ile dörtte başlıyor.",
+          "kurtarma": "Erken girersen önce “sus, çal, sus, çal” diye say. Sonra çalgıyla dene.",
+          "ipucu": "İki ve dörtte çal.",
+          "en": {
+            "baslik": "Wait one beat",
+            "anlatim": "Keep all seven holes covered and count to four silently. Rest on one, play on two, rest on three and play on four. Take a break and repeat the rhythm.",
+            "bak": "Did you wait one beat before playing?",
+            "kurtarma": "If you come in early, say “rest, play, rest, play” first. Then try it on the instrument.",
+            "ipucu": "Play on two and four."
+          },
+          "hedef": {
+            "sure_sn": 20
+          }
         }
       ]
     },
@@ -135,8 +173,8 @@
       "sira": 3,
       "baslik": "Sesi düz tut",
       "en": "Keep the tone steady",
-      "alt": "Tek nefeste iki sayımdan dört sayıma geç",
-      "alt_en": "Go from two counts to four in one breath",
+      "alt": "Tek sesi iki ve dört sayım tut, aralarda nefes al",
+      "alt_en": "Hold one tone for two and four beats and breathe between phrases",
       "dk": 3,
       "adimlar": [
         {
@@ -194,6 +232,25 @@
           },
           "hedef": {
             "sure_sn": 20
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek ses ve ara",
+          "anlatim": "Yedi deliği kapat. İki sayım çal, iki sayım sus ve nefes al. Aynı sesi dört sayım çal. Dinlen, sonra uzun sesi önce çalarak sırayı tersine çevir.",
+          "bak": "Uzun sesin sonunda hâlâ ilk perdeyi duyuyor musun?",
+          "kontrol": "Kısa ve uzun sesin sırası ikinci tekrarda değişiyor.",
+          "kurtarma": "Zorlanırsan kısa sesi bir, uzun sesi iki sayım çal. Arayı uzat.",
+          "ipucu": "Sayım hızını değiştirme.",
+          "en": {
+            "baslik": "One tone and a rest",
+            "anlatim": "Cover all seven holes. Play for two beats, then rest for two and breathe in. Play the same tone for four beats. Rest, then reverse the order by playing the long tone first.",
+            "bak": "Can you still hear the starting pitch at the end of the long tone?",
+            "kurtarma": "If it feels hard, play the short tone for one beat and the long one for two. Extend the rest.",
+            "ipucu": "Keep the beat steady."
+          },
+          "hedef": {
+            "sure_sn": 25
           }
         }
       ]
@@ -262,6 +319,25 @@
           "hedef": {
             "sure_sn": 20
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ortadaki sesi uzat",
+          "anlatim": "İlk altı deliği kapalı tut. Tek nefeste çal. Birde yedinci delik kapalı olsun, ikide aç, üçte açık tut, dörtte kapat. Dur ve dinlen. Aynı ezgiyi tekrarla.",
+          "bak": "Üçte ses kesilmeden sürdü mü?",
+          "kontrol": "Ortadaki perde iki vuruş sürüyor ve ezgi başladığı perdeye dönüyor.",
+          "kurtarma": "Erken dönüyorsan üflemeden dene. Sağ serçeni iki ve üç boyunca havada tut.",
+          "ipucu": "Kapalı, açık, kapalı. Süreler bir, iki, bir.",
+          "en": {
+            "baslik": "Hold the middle tone",
+            "anlatim": "Keep the first six holes covered. Play in one breath. Keep hole seven covered on one, uncover it on two, leave it open on three and cover it on four. Stop and rest. Repeat the tune.",
+            "bak": "Did the tone continue through beat three without a break?",
+            "kurtarma": "If you return early, try without blowing. Keep your right little finger raised through beats two and three.",
+            "ipucu": "Covered, open, covered. Hold for one, two, one."
+          },
+          "hedef": {
+            "sure_sn": 20
+          }
         }
       ]
     },
@@ -272,8 +348,8 @@
       "sira": 5,
       "baslik": "Dille temiz başlangıç",
       "en": "A clean start with the tongue",
-      "alt": "Aynı sesi belirgin biçimde tekrarla",
-      "alt_en": "Repeat one tone with distinct starts",
+      "alt": "Dille başlattığın iki sesi farklı vuruşlarda tekrarla",
+      "alt_en": "Repeat two tongued notes on different beats",
       "dk": 3,
       "adimlar": [
         {
@@ -331,6 +407,25 @@
           },
           "hedef": {
             "sure_sn": 15
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki ritmi sırayla çal",
+          "anlatim": "Yedi delik kapalı kalsın. Her sesi dille başlat ve bir vuruş çal. İlk dört vuruşta çal, sus, çal, sus. Sonraki dört vuruşta çal, çal, sus, sus. Dinlen ve baştan çal.",
+          "bak": "İkinci grupta iki ses birbirine yaklaştı mı?",
+          "kontrol": "İlk grupta aralıklı, ikinci grupta art arda iki giriş duyuluyor.",
+          "kurtarma": "Ritimler karışırsa önce iki grubu da el çırparak dene.",
+          "ipucu": "Önce bir ve üç, sonra bir ve iki.",
+          "en": {
+            "baslik": "Alternate the two rhythms",
+            "anlatim": "Keep all seven holes covered. Tongue each tone and play it for one beat. For the first four beats, play, rest, play, rest. For the next four, play, play, rest, rest. Take a break and play from the start.",
+            "bak": "Did the two tones come closer together in the second group?",
+            "kurtarma": "If you mix up the rhythms, clap both groups first.",
+            "ipucu": "First one and three, then one and two."
+          },
+          "hedef": {
+            "sure_sn": 20
           }
         }
       ]
@@ -417,6 +512,25 @@
           },
           "hedef": {
             "sure_sn": 25
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankının son seslerini uzat",
+          "anlatim": "İlk altı delik kapalı kalsın. Her sese dille başla. Yedinci delikle soruyu çal. Kapalı, kapalı, açık tut, sus. Cevabı çal. Açık, açık, kapalı tut, sus. Her grupta ilk iki ses birer vuruş, son ses iki vuruş, sus bir vuruş sürsün. Dinlen ve ezgiyi ezberden tekrarla.",
+          "bak": "Her iki grupta da üçüncü sesi dördüncü vuruş boyunca tuttun mu?",
+          "kontrol": "Sorunun ve cevabın son sesi iki vuruş sürüyor.",
+          "kurtarma": "Nefesin yetmezse grupları ayrı çal ve arada rahatça nefes al.",
+          "ipucu": "Üçte değiştir, dörtte tut, beşte sus.",
+          "en": {
+            "baslik": "Lengthen the final tones of the echo",
+            "anlatim": "Keep the first six holes covered. Tongue each tone. Play the question using hole seven. Covered, covered, hold open, rest. Play the answer. Open, open, hold covered, rest. In each group, give the first two tones one beat each, the last tone two beats and the rest one beat. Take a break and repeat the tune from memory.",
+            "bak": "Did you hold the third tone through beat four in both groups?",
+            "kurtarma": "If you run short of air, play the groups separately and take an easy breath between them.",
+            "ipucu": "Change on three, hold on four, rest on five."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]

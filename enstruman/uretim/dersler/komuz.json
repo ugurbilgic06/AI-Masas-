@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Komuzu tanı",
       "en": "Meet the komuz",
-      "alt": "Yatay tutuş, akort kontrolü ve ilk açık tel",
-      "alt_en": "A level hold, tuning check and first open string",
+      "alt": "Yatay tutuş, akort kontrolü ve orta telde ilk ritim",
+      "alt_en": "A level hold, tuning check and first rhythm on the middle string",
       "dk": 5,
       "adimlar": [
         {
@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Orta teli dinle",
-          "anlatim": "Sol elinle hiçbir tele basma. Buna açık tel diyoruz. Sağ işaret parmağınla orta teli bir kez çek. Ses sönünce tekrarla.",
+          "anlatim": "A - - -. Sol elin tellere basmasın. Buna açık tel diyoruz. A aşağı vuruş, - ise yeni vuruş yapmadan beklemek demek. Birde sağ işaret parmağınla yalnız orta teli hafifçe aşağı çek. İki, üç, dört diye sayarken sesi dinle.",
           "bak": "Yan tel de çaldı mı?",
           "kontrol": "Tek bir ses duyuluyor ve yavaşça sönüyor.",
           "kurtarma": "İki ses gelirse önce orta teli göster, sonra daha küçük bir hareketle çek.",
-          "ipucu": "Çek ve sonuna kadar dinle.",
+          "ipucu": "Birde çek, üç sayı dinle.",
           "en": {
             "baslik": "Listen to the middle string",
-            "anlatim": "Leave all strings unpressed with your left hand. This is open-string playing. Pluck the middle string once with your right index finger. Repeat when the sound fades.",
-            "ipucu": "Pluck and listen to the end.",
+            "anlatim": "A - - -. Leave the strings unpressed with your left hand. This is open-string playing. A means a downstroke and - means waiting without a new stroke. On one, gently pluck just the middle string downward with your right index finger. Listen as you count two, three, four.",
+            "ipucu": "Pluck on one, listen for three counts.",
             "bak": "Did a neighboring string sound too?",
             "kurtarma": "If two strings sound, point to the middle one first, then use a smaller pluck."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         }
       ]
@@ -89,51 +94,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Alta git ve dön",
-          "anlatim": "Sağ işaret parmağınla açık telleri sırayla çek. Orta, alt, orta. Her telden sonra bir nefeslik bekle.",
+          "anlatim": "A - A - A - - -. Teller açık kalsın. İki kez dörde kadar say. Sağ işaret parmağınla birde orta teli, üçte alt teli aşağı çek. İkinci turda yalnız birde orta teli aşağı çek. Diğer sayılarda sesi dinle.",
           "bak": "Alt tele giderken parmağın yere doğru mu gidiyor?",
           "kontrol": "Başta ve sonda aynı ses duyuluyor.",
           "kurtarma": "Dönüşü kaçırırsan alt telden sonra durup ortayı bul.",
           "ipucu": "Orta, alt, orta.",
           "en": {
             "baslik": "Down and back",
-            "anlatim": "Pluck the open strings in order with your right index finger. Middle, bottom, middle. Wait a breath between plucks.",
+            "anlatim": "A - A - A - - -. Count to four twice. With your right index finger, pluck the open middle string downward on one, the bottom on three and the middle on the next one. Touch just one string per stroke. Listen on the remaining counts.",
             "ipucu": "Middle, bottom, middle.",
             "bak": "Does your finger move toward the floor to reach the bottom string?",
             "kurtarma": "If you miss the return, pause after the bottom string and find the middle."
+          },
+          "hedef": {
+            "vurus": "A - A - A - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üste git ve dön",
-          "anlatim": "Şimdi sağ işaret parmağınla orta, üst, orta çal. Üst tel tavana en yakın olan tel. Teller açık kalsın.",
+          "anlatim": "A - A - A - - -. Teller açık kalsın. İki kez dörde kadar say. Sağ işaret parmağınla birde orta teli, üçte üst teli aşağı çek. İkinci turda yalnız birde orta teli aşağı çek. Diğer sayılarda sesi dinle.",
           "bak": "Üst tele geçtiğinde orta tel boşta mı?",
           "kontrol": "Ortadaki çekişte yalnız üst tele dokunuyorsun.",
           "kurtarma": "İki teli birlikte çekiyorsan üst teli tek başına dene.",
           "ipucu": "Bu kez tavana doğru git.",
           "en": {
             "baslik": "Up and back",
-            "anlatim": "Now play middle, top, middle with your right index finger. The top string is nearest the ceiling. Keep the strings open.",
+            "anlatim": "A - A - A - - -. Count to four twice. With your right index finger, pluck the open middle string downward on one, the top string nearest the ceiling on three and the middle again on the next one. Skip the other counts.",
             "ipucu": "Move toward the ceiling this time.",
             "bak": "Is the middle string clear when you reach the top one?",
             "kurtarma": "If you catch two strings, try the top string alone."
+          },
+          "hedef": {
+            "vurus": "A - A - A - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki dönüşü birleştir",
-          "anlatim": "Yavaşça orta, alt, orta, üst, orta de. Sonra her kelimede sağ işaret parmağınla söylediğin açık teli çek.",
+          "anlatim": "A A A - A A A -. İlk dört sayıda orta, alt, orta çal ve bekle. Sonraki dört sayıda orta, üst, orta çal ve bekle. Her vuruşta sağ işaret parmağınla yalnız sıradaki açık teli aşağı çek.",
           "bak": "Dış tellerin arasında ortaya dönüyor musun?",
           "kontrol": "Her dış telden sonra orta telin sesi geri geliyor.",
           "kurtarma": "Sıra karışırsa telleri çalmadan sırayla göster.",
           "ipucu": "Her yol ortaya döner.",
           "en": {
             "baslik": "Join the trips",
-            "anlatim": "Slowly say middle, bottom, middle, top, middle. Then pluck the named open string with your right index finger on each word.",
+            "anlatim": "A A A - A A A -. On the first four counts, play middle, bottom, middle and wait. On the next four, play middle, top, middle and wait. On each stroke, pluck only the next open string downward with your right index finger.",
             "ipucu": "Always return to the middle.",
             "bak": "Do you return to the middle between outer strings?",
             "kurtarma": "If you lose the order, point to the strings in sequence without playing."
+          },
+          "hedef": {
+            "vurus": "A A A - A A A -",
+            "tempo": 60,
+            "olcu": 4
           }
         }
       ]
@@ -166,25 +186,30 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üç teli tara",
-          "anlatim": "Şimdi sağ işaret parmağını üst telden alt tele doğru hafifçe gezdir. Üç açık tele de tek harekette dokun. Elini tellere değmeden geri getir.",
+          "anlatim": "A - - -. Birde sağ işaret parmağınla üç açık teli üst telden alt tele doğru tek harekette hafifçe tara. İki, üç, dört diye sayarken elini tellere değmeden geri getir.",
           "bak": "Dönüşte yeniden ses geliyor mu?",
           "kontrol": "Tek bir dolgun vuruş duyuluyor.",
           "kurtarma": "Sesler ayrı ayrı geliyorsa orta telde beklemeden devam et.",
           "ipucu": "Aşağı çal, sessiz dön.",
           "en": {
             "baslik": "Brush across all three",
-            "anlatim": "Now brush lightly from the top string to the bottom with your right index finger. Touch all three open strings in one motion. Return without touching them.",
+            "anlatim": "A - - -. On one, lightly brush all three open strings from top to bottom in one motion with your right index finger. Bring your hand back without touching the strings as you count two, three, four.",
             "ipucu": "Play down, return silently.",
             "bak": "Do you hear another stroke on the return?",
             "kurtarma": "If you hear separate plucks, keep moving past the middle string."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Dört adım",
-          "anlatim": "Birden dörde kadar eşit aralıklarla say. Her sayıda sağ işaret parmağınla üç açık teli aşağı tara. Sayıların arasında sessizce dön.",
+          "anlatim": "A A A A. Birden dörde kadar eşit aralıklarla say. Her sayıda sağ işaret parmağınla üç açık teli aşağı tara. Sayıların arasında sessizce dön.",
           "bak": "Vuruş araları eşit mi?",
           "kontrol": "Her sayıyla birlikte tek vuruş duyuluyor.",
           "kurtarma": "Yetişemiyorsan önce aynı sayışı tellerin önünde sessizce dene.",
@@ -196,7 +221,7 @@
           },
           "en": {
             "baslik": "Four steps",
-            "anlatim": "Count evenly from one to four. On each count brush down across all three open strings with your right index finger. Return silently between counts.",
+            "anlatim": "A A A A. Count evenly from one to four. On each count brush down across all three open strings with your right index finger. Return silently between counts.",
             "ipucu": "Down on every count.",
             "bak": "Are the strokes evenly spaced?",
             "kurtarma": "If you fall behind, rehearse the count silently in front of the strings first."
@@ -216,41 +241,51 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Alttan başla",
-          "anlatim": "Sağ başparmağını alt telin hemen altına getir. Alt, orta ve üst açık teli tek harekette tavana doğru tara. Sesin sönmesini bekle.",
+          "anlatim": "Y - - -. Y yukarı vuruş demek. Sağ başparmağını alt telin hemen altına getir. Birde alt, orta ve üst açık teli tek harekette tavana doğru tara. İki, üç ve dörtte sesi dinle.",
           "bak": "Hareket alt telden mi başlıyor?",
           "kontrol": "Başparmak üç telin üzerinden yukarı geçiyor.",
           "kurtarma": "Alt tel atlanıyorsa başlamadan önce başparmağınla o teli göster.",
           "ipucu": "Yukarı çıkarken başparmak.",
           "en": {
             "baslik": "Start at the bottom",
-            "anlatim": "Bring your right thumb just below the bottom string. Brush the bottom, middle and top open strings toward the ceiling in one motion. Let the sound fade.",
+            "anlatim": "Y - - -. Y means an upstroke. Place your right thumb just below the bottom string. On one, brush the bottom, middle and top open strings toward the ceiling in one motion. Listen on two, three and four.",
             "ipucu": "Thumb on the way up.",
             "bak": "Does the stroke start at the bottom string?",
             "kurtarma": "If you skip the bottom string, point to it with your thumb before starting."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Bir gidiş, bir dönüş",
-          "anlatim": "Sağ işaret parmağınla üç açık teli aşağı tara. Dur. Sağ başparmağınla aynı telleri yukarı tara. İki sesi dinle.",
+          "anlatim": "A - Y -. Birde sağ işaret parmağınla üç açık teli aşağı tara. İkide bekle. Üçte sağ başparmağınla aynı telleri yukarı tara. Dörtte bekle.",
           "bak": "Yön değişince parmak da değişiyor mu?",
           "kontrol": "Aşağıda işaret parmağı, yukarıda başparmak çalıyor.",
           "kurtarma": "İki vuruş da aynı parmakla oluyorsa önce havada işaret, başparmak diye prova et.",
           "ipucu": "İşaret aşağı, başparmak yukarı.",
           "en": {
             "baslik": "Down and back up",
-            "anlatim": "Brush down across all three open strings with your right index finger. Pause. Brush up across the same strings with your right thumb. Listen to both sounds.",
+            "anlatim": "A - Y -. On one, brush all three open strings downward with your right index finger. Wait on two. On three, brush the same strings upward with your right thumb. Wait on four.",
             "ipucu": "Index down, thumb up.",
             "bak": "Do you change fingers when you change direction?",
             "kurtarma": "If you use the same finger twice, rehearse in the air saying index, thumb."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Dönüşü say",
-          "anlatim": "Dörde kadar say. Bir ve üçte sağ işaret parmağınla aşağı, iki ve dörtte sağ başparmağınla yukarı çal. Her seferinde üç açık teli tara.",
+          "anlatim": "A Y A Y. Dörde kadar say. Bir ve üçte sağ işaret parmağınla aşağı, iki ve dörtte sağ başparmağınla yukarı çal. Her seferinde üç açık teli tara.",
           "bak": "Yukarı vuruşu erken mi yapıyorsun?",
           "kontrol": "Aşağı ve yukarı vuruşlar eşit aralıklarla duyuluyor.",
           "kurtarma": "Acele ediyorsan sadece bir ve ikiyi çalış, sonra dört sayıya dön.",
@@ -262,7 +297,7 @@
           },
           "en": {
             "baslik": "Count the return",
-            "anlatim": "Count to four. On one and three brush down with your right index finger. On two and four brush up with your right thumb. Brush all three open strings each time.",
+            "anlatim": "A Y A Y. Count to four. On one and three brush down with your right index finger. On two and four brush up with your right thumb. Brush all three open strings each time.",
             "ipucu": "Down, up, down, up.",
             "bak": "Does the upstroke come early?",
             "kurtarma": "If you rush, practice just one and two, then return to four counts."
@@ -284,7 +319,7 @@
         {
           "tur": "ritim",
           "baslik": "Arada bekle",
-          "anlatim": "Bir ve üçte sağ işaret parmağınla üç açık teli aşağı tara. İki ve dörtte saymayı sürdür, elini tellere değmeden yukarı getir. Ses uzasın.",
+          "anlatim": "A - A -. Bir ve üçte sağ işaret parmağınla üç açık teli aşağı tara. İki ve dörtte saymayı sürdür, elini tellere değmeden yukarı getir. Ses uzasın.",
           "bak": "Dönüşte teller hâlâ titreşiyor mu?",
           "kontrol": "İki ve dörtte yeni bir vuruş duyulmuyor.",
           "kurtarma": "Dönüşte ses çıkıyorsa sağ elini önce tellerden uzaklaştır.",
@@ -296,7 +331,7 @@
           },
           "en": {
             "baslik": "Leave a gap",
-            "anlatim": "On one and three brush down across all three open strings with your right index finger. On two and four keep counting and lift your hand clear of the strings. Let the sound ring.",
+            "anlatim": "A - A -. On one and three brush down across all three open strings with your right index finger. On two and four keep counting and lift your hand clear of the strings. Let the sound ring.",
             "ipucu": "Play, wait, play, wait.",
             "bak": "Are the strings still ringing on the return?",
             "kurtarma": "If the return makes a sound, move your right hand away from the strings first."
@@ -305,7 +340,7 @@
         {
           "tur": "ritim",
           "baslik": "Dörtte bekle",
-          "anlatim": "Üç açık telde birde sağ işaret parmağınla aşağı, ikide sağ başparmağınla yukarı, üçte yine işaret parmağınla aşağı çal. Dörtte sesi dinle.",
+          "anlatim": "A Y A -. Üç açık telde birde sağ işaret parmağınla aşağı, ikide sağ başparmağınla yukarı, üçte yine işaret parmağınla aşağı çal. Dörtte sesi dinle.",
           "bak": "Dörtte başparmağın tellere değiyor mu?",
           "kontrol": "Üçte başlayan ses dörde uzuyor.",
           "kurtarma": "Fazladan vuruyorsan dört yerine yüksek sesle bekle de.",
@@ -317,7 +352,7 @@
           },
           "en": {
             "baslik": "Wait on four",
-            "anlatim": "Across all three open strings play down with your right index finger on one, up with your right thumb on two and down with your index finger on three. Listen on four.",
+            "anlatim": "A Y A -. Across all three open strings play down with your right index finger on one, up with your right thumb on two and down with your index finger on three. Listen on four.",
             "ipucu": "Down, up, down, wait.",
             "bak": "Does your thumb touch the strings on four?",
             "kurtarma": "If you add a stroke, say wait aloud instead of four."
@@ -326,7 +361,7 @@
         {
           "tur": "ritim",
           "baslik": "Yeniden başla",
-          "anlatim": "Açık tellerde aşağı, yukarı, aşağı, bekle dizisini iki kez çal. Dörtte sağ elini sessizce üst telin üzerine getir. Yeniden bir derken aşağı vur.",
+          "anlatim": "A Y A - A Y A -. Açık tellerde aşağı, yukarı, aşağı, bekle dizisini iki kez çal. Dörtte sağ elini sessizce üst telin üzerine getir. Yeniden bir derken aşağı vur.",
           "bak": "Beklerken sayış yavaşlıyor mu?",
           "kontrol": "Yeni turun ilk vuruşu sayışla birlikte geliyor.",
           "kurtarma": "Araya fazladan zaman giriyorsa üç, dört, bir diye sayıp aşağı, bekle, aşağı çalış.",
@@ -338,7 +373,7 @@
           },
           "en": {
             "baslik": "Start again",
-            "anlatim": "Play down, up, down, wait twice on the open strings. On four bring your right hand silently back above the top string. Play down on the next one.",
+            "anlatim": "A Y A - A Y A -. Play down, up, down, wait twice on the open strings. On four bring your right hand silently back above the top string. Play down on the next one.",
             "ipucu": "Get ready on four, play on one.",
             "bak": "Does the count slow during the wait?",
             "kurtarma": "If you leave extra time, count three, four, one and practice down, wait, down."
@@ -358,25 +393,30 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Çağrı",
-          "anlatim": "Dört eşit sayı tut. Sağ işaret parmağınla birde orta, ikide alt, üçte orta açık teli çek. Dörtte çalmadan bekle.",
+          "anlatim": "A A A -. Sağ işaret parmağınla birde orta, ikide alt, üçte orta açık teli aşağı çek. Her seferinde tek tel çal. Dörtte bekle.",
           "bak": "Üçte orta tele döndün mü?",
           "kontrol": "Aynı tek tel sesi çağrının başında ve sonunda duyuluyor.",
           "kurtarma": "Alt telden dönerken şaşırırsan orta, alt, orta, bekle diye söyle.",
           "ipucu": "Orta, alt, orta, bekle.",
           "en": {
             "baslik": "The call",
-            "anlatim": "Count four steady beats. With your right index finger pluck the open middle string on one, bottom on two and middle on three. Wait on four without playing.",
+            "anlatim": "A A A -. With your right index finger, pluck the open middle string downward on one, the bottom on two and the middle on three. Play one string at a time. Wait on four.",
             "ipucu": "Middle, bottom, middle, wait.",
             "bak": "Are you back on the middle string on three?",
             "kurtarma": "If you lose your way back, say middle, bottom, middle, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Yankı",
-          "anlatim": "Şimdi üç açık telle daha hafif cevap ver. Sağ işaret parmağınla aşağı, başparmağınla yukarı, işaret parmağınla aşağı çal. Dörtte sesi bırak, uzasın.",
+          "anlatim": "A Y A -. Şimdi üç açık telle daha hafif cevap ver. Sağ işaret parmağınla aşağı, başparmağınla yukarı, işaret parmağınla aşağı çal. Dörtte sesi bırak, uzasın.",
           "bak": "Yankı çağrıdan daha hafif mi?",
           "kontrol": "Üç tel birlikte duyuluyor ve cevap hafif kalıyor.",
           "kurtarma": "Cevap fazla güçlüyse önce tek bir hafif aşağı vuruş dene.",
@@ -388,26 +428,31 @@
           },
           "en": {
             "baslik": "The echo",
-            "anlatim": "Now answer more softly on all three open strings. Play down with your right index finger, up with your thumb and down with your index finger. Let the sound ring on four.",
+            "anlatim": "A Y A -. Now answer more softly on all three open strings. Play down with your right index finger, up with your thumb and down with your index finger. Let the sound ring on four.",
             "ipucu": "Brush all three lightly.",
             "bak": "Is the echo softer than the call?",
             "kurtarma": "If the answer is too loud, try one gentle downstroke first."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dağ yankısını çal",
-          "anlatim": "İki kez dörde kadar say. İlk turda orta, alt, orta çek ve bekle. İkinci turda üç açık teli hafifçe aşağı, yukarı, aşağı tara ve bekle. Son sesi dinle.",
+          "anlatim": "A A A - A Y A -. İki kez dörde kadar say. İlk turda sağ işaret parmağınla orta, alt, orta açık tellerini tek tek aşağı çek ve dörtte bekle. İkinci turda üç açık teli hafifçe tara. İşaret parmağınla aşağı, başparmağınla yukarı, işaret parmağınla aşağı çal. Dörtte son sesi dinle.",
           "bak": "Tek telden üç tele geçerken sayış aynı mı?",
           "kontrol": "Tek tek gelen sesleri daha hafif, dolgun bir cevap izliyor.",
           "kurtarma": "Geçişte duruyorsan ilk turun dördünde sağ işaret parmağını üst telin üzerine hazırla.",
           "ipucu": "Tek telle çağır, üç telle cevap ver.",
           "en": {
             "baslik": "Play Mountain Echo",
-            "anlatim": "Count to four twice. First pluck middle, bottom, middle and wait. Then brush all three open strings softly down, up, down and wait. Listen to the final sound.",
+            "anlatim": "A A A - A Y A -. Count to four twice. First, pluck the open strings downward one at a time with your right index finger, middle, bottom, middle. Wait on four. Next, brush all three open strings softly, down with your index finger, up with your thumb and down with your index finger. Listen on four.",
             "ipucu": "Call on one string at a time, answer on three.",
             "bak": "Does the pulse stay steady as you switch to strumming?",
             "kurtarma": "If you stall at the change, get your right index finger ready above the top string on four of the first round."
+          },
+          "hedef": {
+            "vurus": "A A A - A Y A -",
+            "tempo": 60,
+            "olcu": 4
           }
         }
       ]

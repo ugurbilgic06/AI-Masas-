@@ -100,9 +100,9 @@
       "sira": 2,
       "baslik": "İlk sesin Si",
       "en": "Your first B",
-      "alt": "Dudaklarını yerleştir ve sesi uzat",
-      "alt_en": "Set your lips and sustain a note",
-      "dk": 5,
+      "alt": "Dudaklarını yerleştir, Si’yi uzat ve susla böl",
+      "alt_en": "Set your lips, sustain B and add a rest",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -160,14 +160,14 @@
         {
           "tur": "nota",
           "baslik": "Bir vuruş daha",
-          "anlatim": "Alto saksafonda yazılı Si çal. Bu kez üçe kadar sayarken havayı eşit ver. Sonra dinlen.",
+          "anlatim": "Alto saksafonda yazılı Si çal. Bu kez üçe kadar sayarken havayı eşit ver. Sonra dinlen. Duyulan ses Re 4.",
           "ipucu": "Sesi yükseltmeden uzat.",
           "bak": "Ses sonuna doğru dalgalanıyor mu?",
           "kontrol": "Ses baştan sona aynı yükseklikte duyuluyor.",
           "kurtarma": "Nefesin yetmezse iki vuruşa dön.",
           "en": {
             "baslik": "One more beat",
-            "anlatim": "Play written B on alto sax. This time keep the air even as you count to three. Then rest.",
+            "anlatim": "Play written B on alto sax. This time keep the air even as you count to three. Then rest. It sounds as concert D4.",
             "ipucu": "Hold the sound without getting louder.",
             "bak": "Does the tone waver at the end?",
             "kurtarma": "If you run short of air, go back to two beats."
@@ -177,6 +177,48 @@
             "tempo": 60,
             "sureler": "3"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İkinci vuruş sessiz geçiyor, son ses üç ve dört boyunca sürüyor.",
+          "en": {
+            "baslik": "Rest for one beat",
+            "anlatim": "Play written B, rest for one beat, then play B again. Give the first B one beat and the second two. At concert pitch: D4, rest, D4.",
+            "ipucu": "Keep your index finger down through the rest.",
+            "bak": "Does the second note start on beat three?",
+            "kurtarma": "If you come in early, count “play, rest, play, hold” first."
+          },
+          "hedef": {
+            "notalar": "D4 - D4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          },
+          "baslik": "Bir vuruş sus",
+          "anlatim": "Yazılı Si çal, bir vuruş sus, sonra yine Si çal. İlk Si bir vuruş, ikincisi iki vuruş sürsün. Duyulan sesler: Re 4, sus, Re 4.",
+          "ipucu": "Susarken de işaret parmağın tuşta kalsın.",
+          "bak": "İkinci ses üçüncü vuruşta mı başlıyor?",
+          "kurtarma": "Erken girersen önce “çal, sus, çal, tut” diye say."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İlk iki ses kısa, son ses ikisinin toplamı kadar uzun.",
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "Play written B, B, B. Give the first two notes one beat each and hold the last for two. Start each note by gently releasing your tongue from the reed. At concert pitch: D4, D4, D4.",
+            "ipucu": "Keep your finger still and the air steady.",
+            "bak": "Can you hear three distinct attacks?",
+            "kurtarma": "If the notes run together, try two short Bs first, lightly touching the reed with your tongue between them."
+          },
+          "hedef": {
+            "notalar": "D4 D4 D4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          },
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "Yazılı Si, Si, Si çal. İlk iki sesi birer vuruş çal, son sesi iki vuruş tut. Her sesi dilini kamıştan hafifçe çekerek başlat. Duyulan sesler: Re 4, Re 4, Re 4.",
+          "ipucu": "Parmağını oynatmadan havayı sabit tut.",
+          "bak": "Üç sesin başlangıcını ayrı ayrı duyuyor musun?",
+          "kurtarma": "Sesler birleşirse önce iki kısa Si çalarken dilini arada kamışa hafifçe değdir."
         }
       ]
     },
@@ -187,9 +229,9 @@
       "sira": 3,
       "baslik": "Si’den La’ya",
       "en": "From B to A",
-      "alt": "Orta parmağınla sesi değiştir",
-      "alt_en": "Change notes with your middle finger",
-      "dk": 4,
+      "alt": "Orta parmağınla Si ve La arasında gidip gel",
+      "alt_en": "Move between B and A with your middle finger",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -231,14 +273,14 @@
         {
           "tur": "nota",
           "baslik": "İn ve geri dön",
-          "anlatim": "Alto saksafonda yazılı Si, La, Si çal. İlk iki sese birer vuruş ver. Son Si’yi iki vuruş tut.",
+          "anlatim": "Alto saksafonda yazılı Si, La, Si çal. İlk iki sese birer vuruş ver. Son Si’yi iki vuruş tut. Duyulan sesler: Re 4, Do 4, Re 4.",
           "ipucu": "Orta parmağını indir, kaldır.",
           "bak": "İlk ve son ses aynı mı?",
           "kontrol": "Ses kalınlaşıp başladığı yere dönüyor.",
           "kurtarma": "Dönüşte takılırsan önce üflemeden parmak değiştir.",
           "en": {
             "baslik": "Step down and back",
-            "anlatim": "Play written B, A, B on alto sax. Give the first two notes one beat each. Hold the last B for two beats.",
+            "anlatim": "Play written B, A, B on alto sax. Give the first two notes one beat each. Hold the last B for two beats. At concert pitch: D4, C4, D4.",
             "ipucu": "Lower your middle finger, then lift it.",
             "bak": "Do the first and last notes match?",
             "kurtarma": "If the return is tricky, practise the change without blowing."
@@ -248,6 +290,27 @@
             "tempo": 60,
             "sureler": "1 1 2"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İki kez aynı tempoda La’dan Si’ye çıkıyorsun.",
+          "en": {
+            "baslik": "Repeat from A",
+            "anlatim": "Play written A, B, A, B. Give each note one beat. At concert pitch: C4, D4, C4, D4.",
+            "ipucu": "Lift your middle finger on beats two and four.",
+            "bak": "Do both pairs have the same rhythm?",
+            "kurtarma": "If the second pair comes late, keep your middle finger closer to the key."
+          },
+          "hedef": {
+            "notalar": "C4 D4 C4 D4",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          },
+          "baslik": "La’dan başlayarak tekrarla",
+          "anlatim": "Yazılı La, Si, La, Si çal. Her sese bir vuruş ver. Duyulan sesler: Do 4, Re 4, Do 4, Re 4.",
+          "ipucu": "Orta parmağını ikinci ve dördüncü vuruşlarda kaldır.",
+          "bak": "İki çift aynı ritimde mi?",
+          "kurtarma": "İkinci çift gecikirse orta parmağını tuşa daha yakın tut."
         }
       ]
     },
@@ -258,9 +321,9 @@
       "sira": 4,
       "baslik": "Sol notasına in",
       "en": "One step down to G",
-      "alt": "Yüzük parmağını La’ya ekle",
-      "alt_en": "Add your ring finger to A",
-      "dk": 4,
+      "alt": "Yüzük parmağını ekle, üç sesle inip çık",
+      "alt_en": "Add your ring finger and play three notes down and up",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -302,14 +365,14 @@
         {
           "tur": "nota",
           "baslik": "Üç basamak in",
-          "anlatim": "Alto saksafonda yazılı Si, La, Sol çal. Si ve La birer vuruş, Sol iki vuruş sürsün.",
+          "anlatim": "Alto saksafonda yazılı Si, La, Sol çal. Si ve La birer vuruş, Sol iki vuruş sürsün. Duyulan sesler: Re 4, Do 4, Si bemol 3.",
           "ipucu": "Her geçişte bir parmak ekle.",
           "bak": "Ortadaki La duyuluyor mu?",
           "kontrol": "Birbirinden ayrılan üç ses sırayla kalınlaşıyor.",
           "kurtarma": "La kaybolursa orta parmağını indirip bir vuruş bekle, sonra yüzük parmağını indir.",
           "en": {
             "baslik": "Walk down three steps",
-            "anlatim": "Play written B, A, G on alto sax. Give B and A one beat each and G two beats.",
+            "anlatim": "Play written B, A, G on alto sax. Give B and A one beat each and G two beats. At concert pitch: D4, C4, B-flat 3.",
             "ipucu": "Add one finger at a time.",
             "bak": "Can you hear the A in the middle?",
             "kurtarma": "If A disappears, lower your middle finger and wait one beat before adding your ring finger."
@@ -319,6 +382,48 @@
             "tempo": 60,
             "sureler": "1 1 2"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "La ikinci ve üçüncü vuruşları dolduruyor.",
+          "en": {
+            "baslik": "Linger on A",
+            "anlatim": "Play written G, A, G. Give each G one beat and hold the middle A for two. At concert pitch: B-flat 3, C4, B-flat 3.",
+            "ipucu": "Put your ring finger back down on beat four.",
+            "bak": "Is the long note in the middle?",
+            "kurtarma": "If you return to G early, count “two, three” silently on A."
+          },
+          "hedef": {
+            "notalar": "Bb3 C4 Bb3",
+            "tempo": 60,
+            "sureler": "1 2 1"
+          },
+          "baslik": "La’da bekle",
+          "anlatim": "Yazılı Sol, La, Sol çal. Sol notalarına birer vuruş ver, ortadaki La’yı iki vuruş tut. Duyulan sesler: Si bemol 3, Do 4, Si bemol 3.",
+          "ipucu": "Yüzük parmağını dördüncü vuruşta geri indir.",
+          "bak": "Uzun ses ortada mı?",
+          "kurtarma": "Sol notasına erken dönersen La’da içinden “iki, üç” say."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Ses adım adım kalınlaşıp aynı yoldan başlangıca dönüyor.",
+          "en": {
+            "baslik": "Down and back up",
+            "anlatim": "Play written B, A, G, A, B. Give the first four notes one beat each. Hold the last B for two. At concert pitch: D4, C4, B-flat 3, C4, D4.",
+            "ipucu": "Coming back from G, lift your ring finger first, then your middle finger.",
+            "bak": "Can you hear A on the way back up?",
+            "kurtarma": "If you skip A, first practise G, A, B without blowing."
+          },
+          "hedef": {
+            "notalar": "D4 C4 Bb3 C4 D4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2"
+          },
+          "baslik": "Üç basamakta gidiş dönüş",
+          "anlatim": "Yazılı Si, La, Sol, La, Si çal. İlk dört notaya birer vuruş ver. Son Si’yi iki vuruş tut. Duyulan sesler: Re 4, Do 4, Si bemol 3, Do 4, Re 4.",
+          "ipucu": "Sol notasından dönerken önce yüzük parmağını, sonra orta parmağını kaldır.",
+          "bak": "Dönüşte La’yı duyuyor musun?",
+          "kurtarma": "La’yı atlarsan önce Sol, La, Si geçişini üflemeden dene."
         }
       ]
     },
@@ -329,9 +434,9 @@
       "sira": 5,
       "baslik": "La’dan Do’ya",
       "en": "From A to C",
-      "alt": "Orta parmağın sabitken işaret parmağını kaldır",
-      "alt_en": "Lift your index finger while keeping your middle finger down",
-      "dk": 4,
+      "alt": "Orta parmağın sabitken Do’ya çık ve ritmi değiştir",
+      "alt_en": "Keep your middle finger down, move up to C and vary the rhythm",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -373,14 +478,14 @@
         {
           "tur": "nota",
           "baslik": "Do’ya çık, La’ya dön",
-          "anlatim": "Alto saksafonda yazılı La, Do, La çal. İlk iki notayı birer vuruş çal, son La’yı iki vuruş uzat.",
+          "anlatim": "Alto saksafonda yazılı La, Do, La çal. İlk iki notayı birer vuruş çal, son La’yı iki vuruş uzat. Duyulan sesler: Do 4, Mi bemol 4, Do 4.",
           "ipucu": "İşaret parmağın kalksın, sonra insin.",
           "bak": "En ince ses ortada mı?",
           "kontrol": "Ortadaki ses yükseliyor ve son ses ilkine benziyor.",
           "kurtarma": "Dönüşte başka bir ses duyarsan orta parmağının basılı kaldığına bak.",
           "en": {
             "baslik": "Go up to C and back to A",
-            "anlatim": "Play written A, C, A on alto sax. Play the first two notes for one beat each and hold the final A for two.",
+            "anlatim": "Play written A, C, A on alto sax. Play the first two notes for one beat each and hold the final A for two. At concert pitch: C4, E-flat 4, C4.",
             "ipucu": "Lift your index finger, then lower it.",
             "bak": "Is the middle note the highest?",
             "kurtarma": "If you hear another note on the way back, check that your middle finger stays down."
@@ -390,6 +495,27 @@
             "tempo": 60,
             "sureler": "1 1 2"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İki Do arasında bir vuruş sessizlik duyuluyor.",
+          "en": {
+            "baslik": "Repeat C after the rest",
+            "anlatim": "Play written A, C. Rest for one beat. Play written C, A. Hold the final A for two beats and give each other note one beat. At concert pitch: C4, E-flat 4, rest, E-flat 4, C4.",
+            "ipucu": "Keep only your left middle finger down during the rest.",
+            "bak": "Is the pitch the same on both sides of the rest?",
+            "kurtarma": "If you hear A instead of the second C, keep your index finger up until the last note."
+          },
+          "hedef": {
+            "notalar": "C4 Eb4 - Eb4 C4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2"
+          },
+          "baslik": "Sustan sonra Do’yu tekrarla",
+          "anlatim": "Yazılı La, Do çal. Bir vuruş sus. Yazılı Do, La çal. Son La iki vuruş, diğer sesler birer vuruş sürsün. Duyulan sesler: Do 4, Mi bemol 4, sus, Mi bemol 4, Do 4.",
+          "ipucu": "Susarken yalnız sol orta parmağın basılı kalsın.",
+          "bak": "Susun iki yanındaki ses aynı mı?",
+          "kurtarma": "İkinci Do yerine La duyarsan işaret parmağını son notaya kadar yukarıda tut."
         }
       ]
     },
@@ -400,21 +526,21 @@
       "sira": 6,
       "baslik": "Dört notayla soru ve cevap",
       "en": "Call and response with four notes",
-      "alt": "İki kısa cümleyi arada nefes alarak çal",
-      "alt_en": "Play two short phrases with a breath between them",
-      "dk": 5,
+      "alt": "İki cümle arasında nefes al, sonra sorunun ritmini değiştir",
+      "alt_en": "Breathe between phrases, then change the rhythm of the call",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "nota",
           "baslik": "Soruyu çal",
-          "anlatim": "Alto saksafonda yazılı Si, La, Do, La çal. Her notaya bir vuruş ver. Sonunda durup nefes al.",
+          "anlatim": "Alto saksafonda yazılı Si, La, Do, La çal. Her notaya bir vuruş ver. Sonunda durup nefes al. Duyulan sesler: Re 4, Do 4, Mi bemol 4, Do 4.",
           "ipucu": "La’dan Do’ya geçerken işaret parmağını kaldır.",
           "bak": "Vuruşlar eşit mi?",
           "kontrol": "Do’dan sonra La’ya acele etmeden dönüyorsun.",
           "kurtarma": "Ritim karışırsa önce nota adlarını eşit aralıklarla söyle.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Play written B, A, C, A on alto sax. Give each note one beat. Stop and take a breath at the end.",
+            "anlatim": "Play written B, A, C, A on alto sax. Give each note one beat. Stop and take a breath at the end. At concert pitch: D4, C4, E-flat 4, C4.",
             "ipucu": "Lift your index finger to move from A to C.",
             "bak": "Are the beats even?",
             "kurtarma": "If you lose the beat, say the note names evenly first."
@@ -428,14 +554,14 @@
         {
           "tur": "nota",
           "baslik": "Cevabı çal",
-          "anlatim": "Alto saksafonda yazılı Si, La, Sol çal. Si ve La’ya birer vuruş ver. Sol notasını iki vuruş tut.",
+          "anlatim": "Alto saksafonda yazılı Si, La, Sol çal. Si ve La’ya birer vuruş ver. Sol notasını iki vuruş tut. Duyulan sesler: Re 4, Do 4, Si bemol 3.",
           "ipucu": "Sol çalarken içinden üç, dört say.",
           "bak": "Son ses daha uzun mu?",
           "kontrol": "Cümle uzun ve kalın bir sesle bitiyor.",
           "kurtarma": "Sol kısa kalırsa başlamadan önce rahatça nefes al.",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "Play written B, A, G on alto sax. Give B and A one beat each. Hold G for two beats.",
+            "anlatim": "Play written B, A, G on alto sax. Give B and A one beat each. Hold G for two beats. At concert pitch: D4, C4, B-flat 3.",
             "ipucu": "Count three, four silently on G.",
             "bak": "Is the final note longer?",
             "kurtarma": "If G ends early, take an easy breath before starting."
@@ -449,14 +575,14 @@
         {
           "tur": "nota",
           "baslik": "İkisini birleştir",
-          "anlatim": "Alto saksafonda yazılı Si, La, Do, La çal. İki vuruş susup nefes al. Yazılı Si, La, Sol ile cevap ver. Her nota bir vuruş, son Sol iki vuruş.",
+          "anlatim": "Alto saksafonda yazılı Si, La, Do, La çal. İki vuruş susup nefes al. Yazılı Si, La, Sol ile cevap ver. Her nota bir vuruş, son Sol iki vuruş. Duyulan sesler: Re 4, Do 4, Mi bemol 4, Do 4, sus, Re 4, Do 4, Si bemol 3.",
           "ipucu": "Arada sessizce bir, iki say.",
           "bak": "İki cümle arasında sessizlik duyuluyor mu?",
           "kontrol": "Kısa bir sessizlikten sonra cevap başlıyor ve uzun bir sesle bitiyor.",
           "kurtarma": "Nefesin sıkışırsa dur. Cümleleri ayrı ayrı çalış.",
           "en": {
             "baslik": "Put both together",
-            "anlatim": "On alto sax play written B, A, C, A. Rest for two beats and breathe. Answer with written B, A, G. Each note gets one beat except the final G, which gets two.",
+            "anlatim": "On alto sax play written B, A, C, A. Rest for two beats and breathe. Answer with written B, A, G. Each note gets one beat except the final G, which gets two. At concert pitch: D4, C4, E-flat 4, C4, rest, D4, C4, B-flat 3.",
             "ipucu": "Count one, two silently in the gap.",
             "bak": "Can you hear a pause between the phrases?",
             "kurtarma": "If you feel short of breath, stop. Practise the phrases separately."
@@ -466,6 +592,27 @@
             "tempo": 60,
             "sureler": "1 1 1 1 2 1 1 2"
           }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Soruda Do, cevapta Sol uzuyor.",
+          "en": {
+            "baslik": "Stretch the C in the call",
+            "anlatim": "Play written B, A, C, A. Rest for two beats and breathe. Answer with written B, A, G. Give C and the final G two beats each and all other notes one beat each. At concert pitch: D4, C4, E-flat 4, C4, rest, D4, C4, B-flat 3.",
+            "ipucu": "Count “three, four” on C and play A on five.",
+            "bak": "Did the response keep its rhythm as the call grew longer?",
+            "kurtarma": "If you rush after C, play the call alone over five beats first."
+          },
+          "hedef": {
+            "notalar": "D4 C4 Eb4 C4 - D4 C4 Bb3",
+            "tempo": 60,
+            "sureler": "1 1 2 1 2 1 1 2"
+          },
+          "baslik": "Soruda Do’yu uzat",
+          "anlatim": "Yazılı Si, La, Do, La çal. İki vuruş susup nefes al. Yazılı Si, La, Sol ile cevap ver. Do ve son Sol iki vuruş, diğer notalar birer vuruş sürsün. Duyulan sesler: Re 4, Do 4, Mi bemol 4, Do 4, sus, Re 4, Do 4, Si bemol 3.",
+          "ipucu": "Do’da “üç, dört” say, La’yı beşte çal.",
+          "bak": "Soru uzarken cevap aynı ritimde kaldı mı?",
+          "kurtarma": "Do’dan sonra acele edersen önce soruyu tek başına beş vuruşta çal."
         }
       ]
     }

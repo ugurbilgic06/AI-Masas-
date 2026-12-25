@@ -5,10 +5,10 @@
       "enstruman": "sogeum",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "Sogeum’u tanı",
-      "en": "Meet the sogeum",
-      "alt": "Üfleme deliğini bul ve iki elini yerleştir",
-      "alt_en": "Find the blowing hole and place both hands",
+      "baslik": "Sogeum’da ilk ses",
+      "en": "Your first sound on the sogeum",
+      "alt": "Ellerini ve dudağını yerleştir, kısa bir İm çal",
+      "alt_en": "Position your hands and lower lip, then play a short Im",
       "dk": 5,
       "adimlar": [
         {
@@ -58,35 +58,6 @@
           "kontrol": "Her el üç deliği örtüyor. Parmaklar hafif kıvrık.",
           "kurtarma": "Bir deliğin kenarı görünüyorsa bastırmadan parmak yastığını deliğin ortasına kaydır.",
           "ipucu": "Her ele üç delik."
-        }
-      ]
-    },
-    {
-      "id": "sogeum-2",
-      "enstruman": "sogeum",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "İlk sesin İm",
-      "en": "Your first tone, Im",
-      "alt": "Hava sesinden belirgin bir tona geç",
-      "alt_en": "Turn an airy hiss into a clear tone",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "baslik": "Akort kontrolüne hazırlan",
-          "en": {
-            "baslik": "Prepare for a tuning check",
-            "anlatim": "Look for a B-flat marking on the flute or its case. It may read Bb or B♭. Cover the six finger holes and check that the tuning hole at the far end is open.",
-            "bak": "Is the tuning hole to the right of your right ring finger?",
-            "kurtarma": "If there is no marking, check the maker’s description for the model.",
-            "ipucu": "Keep your finger off the tuning hole."
-          },
-          "anlatim": "Çalgının ya da kutusunun üzerindeki Si bemol işaretini ara. Bb veya B♭ yazabilir. Altı parmak deliğini kapat ve uçtaki akort deliğinin açık olduğunu kontrol et.",
-          "bak": "Akort deliği sağ yüzük parmağının sağında mı?",
-          "kontrol": "Sağ yüzük parmağı altıncı deliği örtüyor, akort deliği açık.",
-          "kurtarma": "İşaret yoksa model bilgisini üreticinin açıklamasından kontrol et.",
-          "ipucu": "Akort deliğini parmağınla kapatma."
         },
         {
           "tur": "durus",
@@ -109,16 +80,48 @@
           "baslik": "İm sesini bul",
           "en": {
             "baslik": "Find Im",
-            "anlatim": "With all six holes covered, blow gently as if whispering “hü”. Let some air enter the hole and some pass over it. Play a short tone and rest. Stop immediately if you feel dizzy.",
+            "anlatim": "With all six holes covered, blow gently as if whispering “hü”. Let some air enter the hole and some pass over it. Play a short Im and rest. Stop immediately if you feel dizzy.",
             "bak": "Can you hear a distinct tone in the hiss?",
             "kurtarma": "If you hear only air, centre your lower lip again. Keep your upper lip clear of the hole.",
             "ipucu": "Use a short, gentle breath."
           },
-          "anlatim": "Altı delik kapalıyken sessizce “hü” der gibi hafifçe üfle. Havanın bir kısmı deliğe girsin, bir kısmı dışarı geçsin. Kısa bir ses çıkarıp dinlen. Başın dönerse hemen dur.",
+          "anlatim": "Altı delik kapalıyken sessizce “hü” der gibi hafifçe üfle. Havanın bir kısmı deliğe girsin, bir kısmı dışarı geçsin. Kısa bir İm çalıp dinlen. Başın dönerse hemen dur.",
           "bak": "Hışırtının içinde belirgin bir ses duyuyor musun?",
           "kontrol": "Hava sesinin içinden kısa bir flüt sesi duyuluyor.",
           "kurtarma": "Yalnız hava duyarsan alt dudağını yeniden ortala. Üst dudağın deliği örtmesin.",
-          "ipucu": "Kısa ve hafif üfle."
+          "ipucu": "Kısa ve hafif üfle.",
+          "hedef": {
+            "sure_sn": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "sogeum-2",
+      "enstruman": "sogeum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İm’i dinle ve tekrarla",
+      "en": "Listen to Im and echo it",
+      "alt": "İm’i örnek sesle karşılaştır ve kısa yanıtlar çal",
+      "alt_en": "Compare Im with a reference and play short replies",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Akort kontrolüne hazırlan",
+          "en": {
+            "baslik": "Prepare for a tuning check",
+            "anlatim": "Look for a B-flat marking on the flute or its case. It may read Bb or B♭. Cover the six finger holes and check that the tuning hole at the far end is open.",
+            "bak": "Is the tuning hole to the right of your right ring finger?",
+            "kurtarma": "If there is no marking, check the maker’s description for the model.",
+            "ipucu": "Keep your finger off the tuning hole."
+          },
+          "anlatim": "Çalgının ya da kutusunun üzerindeki Si bemol işaretini ara. Bb veya B♭ yazabilir. Altı parmak deliğini kapat ve uçtaki akort deliğinin açık olduğunu kontrol et.",
+          "bak": "Akort deliği sağ yüzük parmağının sağında mı?",
+          "kontrol": "Sağ yüzük parmağı altıncı deliği örtüyor, akort deliği açık.",
+          "kurtarma": "İşaret yoksa model bilgisini üreticinin açıklamasından kontrol et.",
+          "ipucu": "Akort deliğini parmağınla kapatma."
         },
         {
           "tur": "serbest",
@@ -134,7 +137,48 @@
           "bak": "Sesin örnekten çok daha ince mi?",
           "kontrol": "Öğrenci İm ile örnek sesin birbirine yakın mı uzak mı olduğunu duyuyor.",
           "kurtarma": "Ses çok inceyse daha hafif üfle. Fark sürerse deliklerin tam kapandığını ve çalgının modelini kontrol et.",
-          "ipucu": "Önce örneği, sonra kendini dinle."
+          "ipucu": "Önce örneği, sonra kendini dinle.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İm’e yanıt ver",
+          "en": {
+            "baslik": "Answer Im",
+            "anlatim": "Cover all six holes. Play Im for one beat and rest for two. Answer with an Im of the same length. Lower the flute and breathe comfortably. Stop immediately if you feel dizzy.",
+            "bak": "Is your reply as short as the first sound?",
+            "kurtarma": "If the reply runs long, count “play, rest, rest, play” first.",
+            "ipucu": "Blow gently for both sounds."
+          },
+          "anlatim": "Altı deliği kapat. Bir vuruş İm çal, iki vuruş dinlen. Duyduğun sesi aynı uzunlukta bir İm ile yanıtla. Çalgıyı indirip rahatça nefes al. Başın dönerse hemen dur.",
+          "bak": "Yanıt ilk ses kadar kısa mı?",
+          "kontrol": "Aradan sonra aynı uzunlukta bir İm duyuluyor.",
+          "kurtarma": "Yanıt uzarsa önce “çal, sus, sus, çal” diye say.",
+          "ipucu": "İki seste de hafif üfle.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki kısa İm",
+          "en": {
+            "baslik": "Two short Im sounds",
+            "anlatim": "Count “Im, Im, rest, rest” at a steady pace. Play that rhythm with all six holes covered. Restart the air gently for the second Im. Listen to the pause and repeat the pattern.",
+            "bak": "Can you hear the start of the second Im?",
+            "kurtarma": "If the sounds blend together, end the first Im a little earlier.",
+            "ipucu": "Keep your fingers still."
+          },
+          "anlatim": "“İm, İm, sus, sus” diye eşit hızda say. Altı delik kapalıyken aynı ritmi çal. İkinci İm için nefesi hafifçe yeniden başlat. Arayı dinle ve kalıbı tekrarla.",
+          "bak": "İkinci İm’in başlangıcını duyuyor musun?",
+          "kontrol": "İki ayrı kısa İm’i iki vuruşluk sessizlik izliyor.",
+          "kurtarma": "Sesler birleşirse ilk İm’i biraz erken kes.",
+          "ipucu": "Parmaklarını oynatma.",
+          "hedef": {
+            "sure_sn": 30
+          }
         }
       ]
     },
@@ -154,32 +198,38 @@
           "baslik": "İki vuruş sürdür",
           "en": {
             "baslik": "Hold for two beats",
-            "anlatim": "Cover all six finger holes. Play Im continuously as you count one, two evenly in your head. Then rest.",
+            "anlatim": "Cover all six finger holes. Play Im continuously as you count one, two evenly in your head. Then rest. Recall the sound and play it again just as gently.",
             "bak": "Does the pitch change on beat two?",
             "kurtarma": "If the pitch jumps up, ease your breath and start again with one beat.",
             "ipucu": "Two beats in one breath."
           },
-          "anlatim": "Altı parmak deliğini ört. İçinden eşit hızda bir, iki sayarken İm’i kesmeden üfle. Sonra dinlen.",
+          "anlatim": "Altı parmak deliğini ört. İçinden eşit hızda bir, iki sayarken İm’i kesmeden üfle. Sonra dinlen. Sesi hatırla ve aynı hafiflikte yeniden çal.",
           "bak": "İkinci vuruşta ses değişiyor mu?",
           "kontrol": "İki vuruş boyunca tek bir ses duyuluyor.",
           "kurtarma": "Ses yukarı sıçrarsa nefesini hafiflet ve tek vuruştan yeniden başla.",
-          "ipucu": "İki vuruş, tek nefes."
+          "ipucu": "İki vuruş, tek nefes.",
+          "hedef": {
+            "sure_sn": 30
+          }
         },
         {
           "tur": "serbest",
           "baslik": "Sessizliği duy",
           "en": {
             "baslik": "Hear the silence",
-            "anlatim": "Play Im for one beat. Rest for one beat. Play Im for one more beat and stop. Keep your fingers in place.",
+            "anlatim": "Play Im for one beat. Rest for one beat. Play Im for one more beat and stop. Keep your fingers in place. Rest on beat four and repeat the rhythm.",
             "bak": "Is there a gap between the sounds?",
             "kurtarma": "If the sounds run together, try resting for two beats first.",
             "ipucu": "Play, rest, play."
           },
-          "anlatim": "İm’i bir vuruş çal. Bir vuruş sus. Yeniden bir vuruş İm çal ve dur. Parmakların yerinde kalsın.",
+          "anlatim": "İm’i bir vuruş çal. Bir vuruş sus. Yeniden bir vuruş İm çal ve dur. Parmakların yerinde kalsın. Dördüncü vuruşta sus ve aynı ritmi tekrarla.",
           "bak": "İki ses arasında boşluk var mı?",
           "kontrol": "İki kısa sesin arasında sessizlik duyuluyor.",
           "kurtarma": "Sesler birleşirse önce iki vuruş susarak dene.",
-          "ipucu": "Çal, sus, çal."
+          "ipucu": "Çal, sus, çal.",
+          "hedef": {
+            "sure_sn": 30
+          }
         },
         {
           "tur": "serbest",
@@ -195,7 +245,29 @@
           "bak": "İkinci İm daha uzun mu?",
           "kontrol": "Kısa bir ses ve aradan sonra daha uzun bir ses duyuluyor.",
           "kurtarma": "Süreler karışırsa önce çalmadan “çal, sus, çal, tut” diye say.",
-          "ipucu": "Son vuruşta sesi kesmeden sürdür."
+          "ipucu": "Son vuruşta sesi kesmeden sürdür.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Uzunla başla",
+          "en": {
+            "baslik": "Start with the long sound",
+            "anlatim": "Count “Im, hold, rest, Im”. Sustain the first Im for two beats, rest for one and play the last Im for one beat. Rest and repeat the rhythm from memory.",
+            "bak": "Is the first Im longer this time?",
+            "kurtarma": "If the sound stops on beat two, hum through the first two counts in one breath.",
+            "ipucu": "Keep the air flowing on “hold”."
+          },
+          "anlatim": "“İm, tut, sus, İm” diye say. İlk İm’i iki vuruş sürdür, bir vuruş sus ve son İm’i bir vuruş çal. Dinlenip aynı ritmi ezberden tekrarla.",
+          "bak": "Bu kez ilk İm mi daha uzun?",
+          "kontrol": "Uzun İm’den sonra bir vuruş boşluk ve kısa bir İm duyuluyor.",
+          "kurtarma": "İkinci vuruşta ses kesilirse ilk iki sayıyı tek nefeste mırıldan.",
+          "ipucu": "“Tut” derken yeniden üfleme.",
+          "hedef": {
+            "sure_sn": 30
+          }
         }
       ]
     },
@@ -231,32 +303,57 @@
           "baslik": "Nam’ı dinle",
           "en": {
             "baslik": "Listen to Nam",
-            "anlatim": "Play a short Im with all six holes covered and stop. Lift only your right ring finger. Play a short Nam with the same gentle breath.",
+            "anlatim": "Play a short Im with all six holes covered and stop. Lift only your right ring finger. Play a short Nam with the same gentle breath. Rest. Repeat Im and Nam in that order to hear the difference again.",
             "bak": "Is Nam higher than Im?",
             "kurtarma": "If you hear no change, uncover hole six completely. Keep the other five covered.",
             "ipucu": "Keep your breath steady."
           },
-          "anlatim": "Altı delik kapalıyken kısa bir İm çal ve dur. Yalnız sağ yüzük parmağını kaldır. Aynı hafif nefesle kısa bir Nam çal.",
+          "anlatim": "Altı delik kapalıyken kısa bir İm çal ve dur. Yalnız sağ yüzük parmağını kaldır. Aynı hafif nefesle kısa bir Nam çal. Dinlen. İm ile Nam arasındaki farkı yeniden duymak için ikisini aynı sırayla tekrarla.",
           "bak": "Nam, İm’den daha ince mi?",
           "kontrol": "İm’den sonra daha ince bir ses duyuluyor.",
           "kurtarma": "Fark duymuyorsan altıncı deliği tümüyle aç. Diğer beş deliği örtülü tut.",
-          "ipucu": "Nefesin aynı kalsın."
+          "ipucu": "Nefesin aynı kalsın.",
+          "hedef": {
+            "sure_sn": 35
+          }
         },
         {
           "tur": "serbest",
           "baslik": "İm’e geri dön",
           "en": {
             "baslik": "Return to Im",
-            "anlatim": "Play Im, Nam, Im. Give each tone one beat and rest one beat between tones. Lift your right ring finger in the first rest and lower it in the second.",
+            "anlatim": "Play Im, Nam, Im. Give each tone one beat and rest one beat between tones. Lift your right ring finger in the first rest and lower it in the second. Rest and play the same tune from memory.",
             "bak": "Does the final Im sound like the opening Im?",
             "kurtarma": "If the return sounds airy, centre your right ring finger over hole six.",
             "ipucu": "Closed, open, closed."
           },
-          "anlatim": "İm, Nam, İm çal. Her sesi bir vuruş tut, aralarda birer vuruş sus. İlk arada sağ yüzük parmağını kaldır, ikinci arada indir.",
+          "anlatim": "İm, Nam, İm çal. Her sesi bir vuruş tut, aralarda birer vuruş sus. İlk arada sağ yüzük parmağını kaldır, ikinci arada indir. Dinlen ve aynı ezgiyi ezberden çal.",
           "bak": "Son İm, baştaki İm gibi mi duyuluyor?",
           "kontrol": "Ses yükselip başlangıçtaki yüksekliğe dönüyor.",
           "kurtarma": "Dönüşte hava sesi gelirse sağ yüzük parmağını altıncı deliğe ortala.",
-          "ipucu": "Kapalı, açık, kapalı."
+          "ipucu": "Kapalı, açık, kapalı.",
+          "hedef": {
+            "sure_sn": 35
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Nam’da bekle",
+          "en": {
+            "baslik": "Linger on Nam",
+            "anlatim": "Count “Im, Nam, hold, Im” and play it. Cover all six holes for Im. Lift your right ring finger on beat two and sustain Nam for two beats. Lower the finger on beat four to play Im. Rest and repeat.",
+            "bak": "Does Nam last through beat three?",
+            "kurtarma": "If you return early, count without blowing and lower your finger on “four”.",
+            "ipucu": "Keep five holes covered throughout Nam."
+          },
+          "anlatim": "“İm, Nam, tut, İm” diye say ve çal. İm’de altı deliği ört. İkinci vuruşta sağ yüzük parmağını kaldır, Nam’ı iki vuruş sürdür. Dördüncüde parmağını indirip İm çal. Dinlen ve tekrarla.",
+          "bak": "Nam üçüncü vuruş boyunca sürüyor mu?",
+          "kontrol": "İki kısa İm arasında kesintisiz bir Nam duyuluyor.",
+          "kurtarma": "Erken dönüyorsan üflemeden say ve parmağını “dört” derken indir.",
+          "ipucu": "Nam boyunca beş delik kapalı.",
+          "hedef": {
+            "sure_sn": 35
+          }
         }
       ]
     },
@@ -265,10 +362,10 @@
       "enstruman": "sogeum",
       "seviye": "Çırak",
       "sira": 5,
-      "baslik": "Hwang’a yüksel",
-      "en": "Climb to Hwang",
-      "alt": "Sol eli sabit tutarak üç sesi sırala",
-      "alt_en": "Play three pitches with the left hand in place",
+      "baslik": "Hwang’a çık ve geri dön",
+      "en": "Climb to Hwang and back",
+      "alt": "Sol elini sabit tutarak İm, Nam ve Hwang çal",
+      "alt_en": "Keep your left hand still as you play Im, Nam and Hwang",
       "dk": 5,
       "adimlar": [
         {
@@ -292,32 +389,57 @@
           "baslik": "Nam ile Hwang’ı karşılaştır",
           "en": {
             "baslik": "Compare Nam and Hwang",
-            "anlatim": "Cover the first five holes and play Nam. Stop. Lift your right index and middle fingers together and play Hwang gently.",
+            "anlatim": "Cover the first five holes and play Nam. Stop. Lift your right index and middle fingers together and play Hwang gently. Rest and echo the Nam, Hwang pair you just heard.",
             "bak": "Is Hwang higher than Nam?",
             "kurtarma": "If the tone is fuzzy, check that your left ring finger seals hole three.",
             "ipucu": "Keep the right ring finger lifted."
           },
-          "anlatim": "İlk beş deliği kapatıp Nam çal. Dur. Sağ işaret ve orta parmağını birlikte kaldırıp hafifçe Hwang çal.",
+          "anlatim": "İlk beş deliği kapatıp Nam çal. Dur. Sağ işaret ve orta parmağını birlikte kaldırıp hafifçe Hwang çal. Dinlen ve duyduğun Nam, Hwang ikilisini tekrarla.",
           "bak": "Hwang, Nam’dan daha ince mi?",
           "kontrol": "Nam’ın ardından daha ince bir Hwang duyuluyor.",
           "kurtarma": "Ses bulanıksa sol yüzük parmağının üçüncü deliği tam örttüğünü kontrol et.",
-          "ipucu": "Sağ yüzük parmağı havada kalır."
+          "ipucu": "Sağ yüzük parmağı havada kalır.",
+          "hedef": {
+            "sure_sn": 40
+          }
         },
         {
           "tur": "serbest",
           "baslik": "Üç basamak çık",
           "en": {
             "baslik": "Climb three steps",
-            "anlatim": "Play Im, Nam, Hwang. Give each tone one beat with one silent beat between tones. Start with six holes closed. Lift your right ring finger first, then your right index and middle fingers.",
+            "anlatim": "Play Im, Nam, Hwang. Give each tone one beat with one silent beat between tones. Start with six holes closed. Lift your right ring finger first, then your right index and middle fingers. Rest and play the same sequence without looking.",
             "bak": "Is each new tone higher?",
             "kurtarma": "If a change trips you up, practise that pair alone, then start again.",
             "ipucu": "Six covered, five covered, three covered."
           },
-          "anlatim": "İm, Nam, Hwang çal. Her sese bir vuruş, aralara birer vuruş sessizlik ver. Altı delik kapalı başla. Önce sağ yüzük, sonra sağ işaret ve orta parmağını kaldır.",
+          "anlatim": "İm, Nam, Hwang çal. Her sese bir vuruş, aralara birer vuruş sessizlik ver. Altı delik kapalı başla. Önce sağ yüzük, sonra sağ işaret ve orta parmağını kaldır. Dinlenip aynı sırayı bakmadan çal.",
           "bak": "Her yeni ses biraz daha ince mi?",
           "kontrol": "Birbirinden ayrılan üç ses giderek inceliyor.",
           "kurtarma": "Bir geçiş takılırsa o iki sesi ayrı çalış, sonra baştan çal.",
-          "ipucu": "Altı kapalı, beş kapalı, üç kapalı."
+          "ipucu": "Altı kapalı, beş kapalı, üç kapalı.",
+          "hedef": {
+            "sure_sn": 40
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç basamak in",
+          "en": {
+            "baslik": "Go down three steps",
+            "anlatim": "Count “Hwang, rest, Nam, rest, Im, hold” and play it. Start with the first three holes covered. Lower your right index and middle fingers in the first rest and your right ring finger in the second. Hold Im for two beats. Rest and repeat.",
+            "bak": "Can you hear Nam between the two rests?",
+            "kurtarma": "If you get Im instead of Nam, leave hole six open during the first rest.",
+            "ipucu": "Three covered, five covered, six covered."
+          },
+          "anlatim": "“Hwang, sus, Nam, sus, İm, tut” diye say ve çal. İlk üç delik kapalı başla. İlk arada sağ işaret ve orta parmağını, ikinci arada sağ yüzük parmağını indir. İm’i iki vuruş sürdür. Dinlen ve tekrarla.",
+          "bak": "Nam iki sessizliğin arasında duyuluyor mu?",
+          "kontrol": "İnişte Nam ayrı duyuluyor ve son İm uzuyor.",
+          "kurtarma": "Nam yerine İm çıkarsa ilk arada altıncı deliği açık bırak.",
+          "ipucu": "Üç kapalı, beş kapalı, altı kapalı.",
+          "hedef": {
+            "sure_sn": 40
+          }
         }
       ]
     },
@@ -337,32 +459,38 @@
           "baslik": "Çıkışı çal",
           "en": {
             "baslik": "Play the ascent",
-            "anlatim": "Start with all six holes closed. Play Im on beat one and Nam on beat two. Move to Hwang on beat three and sustain it through beat four.",
+            "anlatim": "Start with all six holes closed. Play Im on beat one and Nam on beat two. Move to Hwang on beat three and sustain it through beat four. Rest and repeat the ascent in the same rhythm.",
             "bak": "Can you still hear Hwang on beat four?",
             "kurtarma": "If the change feels rushed, count more slowly. Keep all three right-hand holes open for Hwang.",
             "ipucu": "Im, Nam, Hwang, hold."
           },
-          "anlatim": "Altı delik kapalı başla. Birinci vuruşta İm, ikincide Nam çal. Üçüncüde Hwang’a geç ve dördüncü vuruş boyunca aynı sesi sürdür.",
+          "anlatim": "Altı delik kapalı başla. Birinci vuruşta İm, ikincide Nam çal. Üçüncüde Hwang’a geç ve dördüncü vuruş boyunca aynı sesi sürdür. Dinlenip çıkışı aynı ritimle tekrarla.",
           "bak": "Hwang’ı dördüncü vuruşta da duyuyor musun?",
           "kontrol": "İki kısa sesten sonra daha uzun ve ince bir ses duyuluyor.",
           "kurtarma": "Geçişe yetişemiyorsan saymayı yavaşlat. Hwang’da sağ elin üç deliği de açık kalsın.",
-          "ipucu": "İm, Nam, Hwang, tut."
+          "ipucu": "İm, Nam, Hwang, tut.",
+          "hedef": {
+            "sure_sn": 45
+          }
         },
         {
           "tur": "serbest",
           "baslik": "Yankıyla aşağı in",
           "en": {
             "baslik": "Bring the echo down",
-            "anlatim": "With only the first three holes closed, play Hwang for one beat. Lower your right index and middle fingers for one beat of Nam. Lower your right ring finger too and hold Im for two beats.",
+            "anlatim": "With only the first three holes closed, play Hwang for one beat. Lower your right index and middle fingers for one beat of Nam. Lower your right ring finger too and hold Im for two beats. Rest and repeat the descent in the same rhythm.",
             "bak": "Is hole six open for Nam?",
             "kurtarma": "If Nam disappears, keep your right ring finger lifted until beat three.",
             "ipucu": "Hwang, Nam, Im, hold."
           },
-          "anlatim": "Yalnız ilk üç delik kapalıyken bir vuruş Hwang çal. Sağ işaret ve orta parmağını indirip bir vuruş Nam çal. Sağ yüzük parmağını da indirip İm’i iki vuruş tut.",
+          "anlatim": "Yalnız ilk üç delik kapalıyken bir vuruş Hwang çal. Sağ işaret ve orta parmağını indirip bir vuruş Nam çal. Sağ yüzük parmağını da indirip İm’i iki vuruş tut. Dinlenip inişi aynı ritimle tekrarla.",
           "bak": "Nam’da altıncı delik açık mı?",
           "kontrol": "Ses basamak basamak kalınlaşıyor ve İm’de uzuyor.",
           "kurtarma": "Nam arada kaybolursa sağ yüzük parmağını üçüncü vuruşa kadar havada tut.",
-          "ipucu": "Hwang, Nam, İm, tut."
+          "ipucu": "Hwang, Nam, İm, tut.",
+          "hedef": {
+            "sure_sn": 45
+          }
         },
         {
           "tur": "serbest",
@@ -378,7 +506,29 @@
           "bak": "Aranın iki yanında aynı ince sesi duyuyor musun?",
           "kontrol": "Ezgi yükseliyor, sessizlikten sonra aynı ince sesten başlayıp İm’e dönüyor.",
           "kurtarma": "Aradan sonra yanlış ses çıkarsa sessizlikte sol elin üç deliği kapalı, sağ elin üç deliği açık kalsın.",
-          "ipucu": "Hwang’da dinlen, Hwang’la dön."
+          "ipucu": "Hwang’da dinlen, Hwang’la dön.",
+          "hedef": {
+            "sure_sn": 45
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyı ezberden çal",
+          "en": {
+            "baslik": "Play the echo from memory",
+            "anlatim": "Say it first, then play without looking. “Im, Nam, Hwang, hold, rest, rest, Hwang, Nam, Im, hold.” Give each word one beat. Breathe in the pause. Rest and repeat the tune without saying it first.",
+            "bak": "Does the final sound of each phrase last two beats?",
+            "kurtarma": "If you lose the order, say and play just the descent, then add the ascent at the start.",
+            "ipucu": "Sustain the same sound on “hold”."
+          },
+          "anlatim": "Önce söyle, sonra bakmadan çal. “İm, Nam, Hwang, tut, sus, sus, Hwang, Nam, İm, tut.” Her sözcüğe bir vuruş ver. Arada nefes al. Dinlenip ezgiyi bu kez söylemeden tekrarla.",
+          "bak": "İki cümlenin de son sesi iki vuruş sürüyor mu?",
+          "kontrol": "Çıkış Hwang’da, dönüş İm’de uzuyor. İki cümle arasında iki vuruş sessizlik var.",
+          "kurtarma": "Sıra karışırsa yalnız dönüşü söyleyip çal, sonra çıkışı başına ekle.",
+          "ipucu": "“Tut” boyunca aynı sesi sürdür.",
+          "hedef": {
+            "sure_sn": 45
+          }
         }
       ]
     }

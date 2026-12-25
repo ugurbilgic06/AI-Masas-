@@ -14,14 +14,14 @@
         {
           "tur": "durus",
           "baslik": "Tutuş",
-          "anlatim": "Bu derslerde 17 bambu borulu geleneksel Japon gagaku shō’sunu kullan. Boruların 15’i ses verir. Alttaki yuvarlak hazneyi iki avucunla kavra. Borular yukarı, ağızlık sana baksın.",
+          "anlatim": "Geleneksel Japon gagaku shō’sunun 17 bambu borusundan 15’i ses verir. Nota çalışmaları için aynı kotsu ve otsu düzenine sahip, sabit perdeli, eşit tampere modern shō kullan. Alttaki yuvarlak hazneyi iki avucunla kavra. Borular yukarı, ağızlık sana baksın.",
           "bak": "Hazne iki avucunda mı?",
           "kontrol": "İki el hazneyi destekliyor, ağızlık öğrenciye dönük.",
           "kurtarma": "Ellerin borulara çıktıysa avuçlarını hazneye indir.",
           "ipucu": "Avuçların hazneyi taşısın.",
           "en": {
             "baslik": "Holding the shō",
-            "anlatim": "Use a traditional Japanese gagaku shō with 17 bamboo pipes for these lessons. Fifteen pipes sound. Cup the round chamber at the base in both hands. Point the pipes up and the mouthpiece toward you.",
+            "anlatim": "Fifteen of the traditional Japanese gagaku shō’s 17 bamboo pipes sound. For the note exercises, use a fixed-pitch modern shō in equal temperament with the same kotsu and otsu layout. Cup the round chamber at the base in both hands. Point the pipes up and the mouthpiece toward you.",
             "ipucu": "Support the chamber with your palms.",
             "bak": "Is the chamber in both palms?",
             "kurtarma": "If your hands have crept up the pipes, lower your palms to the chamber."
@@ -62,14 +62,14 @@
         {
           "tur": "durus",
           "baslik": "Çalmaya hazırlık",
-          "anlatim": "Bu derslerde referans La4, 430 Hz. İlk sesinden önce çalgının bu akortta olduğunu yapımcıdan veya öğretmeninden doğrula. Her çalışmadan önce ve sonra shō’yu yapımcının tarifine göre ısıt. Isıtıcının sıcak yüzeyine dokunma.",
+          "anlatim": "Geleneksel 430 Hz (La4) modelinde nota adımlarını atla. İlk sesten önce yapımcıdan veya öğretmeninden akort düzenini ve referans sesini doğrula. Her çalışmadan önce ve sonra shō’yu yapımcının tarifine göre ısıt. Isıtıcının sıcak yüzeyine dokunma.",
           "bak": "Ağızlığı dudaklarına götürmeden hazırlığı tamamladın mı?",
           "kontrol": "Hazırlık sırasında ağızlık dudaklardan uzakta.",
           "kurtarma": "Akorttan veya ısıtma yönteminden emin değilsen sessiz parmak çalışmasıyla yetin.",
           "ipucu": "Nemli dil titreşmeyebilir.",
           "en": {
             "baslik": "Getting ready to play",
-            "anlatim": "These lessons use A4 at 430 Hz. Before your first sound, confirm this tuning with the maker or your teacher. Warm the shō before and after each session as directed by the maker. Keep clear of the heater’s hot surface.",
+            "anlatim": "Skip the note steps on the traditional 430 Hz (A4) model. Before your first sound, confirm the temperament and reference pitch with the maker or your teacher. Warm the shō before and after each session as directed by the maker. Do not touch the heater’s hot surface.",
             "ipucu": "A damp reed may fail to vibrate.",
             "bak": "Have you finished preparing before bringing the mouthpiece to your lips?",
             "kurtarma": "If unsure about tuning or warming, stick to silent fingering."
@@ -84,56 +84,92 @@
       "sira": 2,
       "baslik": "Kotsu ile ilk ses",
       "en": "First sound on kotsu",
-      "alt": "Sesin başlamasını ve kesilmesini dinle",
-      "alt_en": "Listen for the start and end of the sound",
+      "alt": "La’yı başlat, kes ve farklı sürelerde çal",
+      "alt_en": "Start and stop A, then vary its length",
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kısa bir La",
-          "anlatim": "Isıtma ve akort kontrolünden sonra yalnız kotsu’yu sol yüzük parmağınla kapat. Ağızlıktan bir sayım rahatça nefes ver. Yazılı La3, duyulan La4’tür. Başın dönerse dur ve normal nefese dön.",
+          "anlatim": "Isıtma ve akort kontrolünden sonra yalnız kotsu’yu sol yüzük parmağınla kapat. Ağızlıktan bir sayım rahatça nefes ver. Yazılı La3, duyulan La4’tür. Başın dönerse dur ve normal nefese dön. (A4)",
           "bak": "Tek bir ses duyuyor musun?",
           "kontrol": "Kısa, tek bir ses duyuluyor.",
           "kurtarma": "Yalnız hava duyarsan deliği tam kapat. Ses hâlâ yoksa zorlamadan dur ve nem kontrolü için yardım al.",
           "ipucu": "Kısa bir nefes yeter.",
           "en": {
             "baslik": "A short A",
-            "anlatim": "After warming and checking tuning, cover only kotsu with your left ring finger. Breathe out comfortably through the mouthpiece for one count. Written A3 sounds as A4. Stop and breathe normally if you feel dizzy.",
+            "anlatim": "After warming and checking tuning, cover only kotsu with your left ring finger. Breathe out comfortably through the mouthpiece for one count. Written A3 sounds as A4. Stop and breathe normally if you feel dizzy. (A4)",
             "ipucu": "One short breath is enough.",
             "bak": "Do you hear a single tone?",
             "kurtarma": "If you hear only air, cover the hole completely. If it stays silent, stop without forcing and get help checking for moisture."
+          },
+          "hedef": {
+            "notalar": "A4",
+            "sureler": "1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Parmağınla sesi kes",
-          "anlatim": "Kotsu kapalıyken nefes ver. İçinden bir, iki diye say. İkide nefesin sürerken sol yüzük parmağını kaldır. Sonra dinlen.",
+          "anlatim": "Yalnız kotsu kapalıyken bir sayım La çal. İkide nefesin sürerken sol yüzük parmağını kaldır ve bir sayım sus. Sonra dinlen. (A4 -)",
           "bak": "Delik açılınca ses kesildi mi?",
           "kontrol": "Hava akarken borunun sesi kesiliyor.",
           "kurtarma": "Bir ses sürüyorsa başka bir deliği kapatan parmağın var mı bak.",
           "ipucu": "İkide deliği aç.",
           "en": {
             "baslik": "Cut off the sound with your finger",
-            "anlatim": "Breathe out with kotsu covered. Count one, two silently. Lift your left ring finger on two while the air is still flowing. Then rest.",
+            "anlatim": "Play A for one beat with only kotsu covered. On beat two, lift your left ring finger while the air still flows and rest for one beat. Then relax. (A4 -)",
             "ipucu": "Uncover on two.",
             "bak": "Did the tone stop as the hole opened?",
             "kurtarma": "If a tone continues, check whether another finger is covering a hole."
+          },
+          "hedef": {
+            "notalar": "A4 -",
+            "sureler": "1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kısa ve uzun",
-          "anlatim": "Kotsu’yu bir sayım çal. Ağızlıktan ayrılıp normal nefes al. Aynı sesi bu kez iki sayım sürdür.",
+          "anlatim": "Kotsu’da bir sayım La çal. Ağızlıktan ayrılıp iki sayım normal nefes al. La’yı bu kez iki sayım sürdür. (A4 - A4)",
           "bak": "İkinci ses daha uzun mu?",
           "kontrol": "Arada sessizlik var, ikinci La daha uzun.",
           "kurtarma": "İki ses eşit geliyorsa önce aynı hızda bir, sonra bir iki diye say.",
           "ipucu": "Aynı ses, farklı süre.",
           "en": {
             "baslik": "Short and long",
-            "anlatim": "Play kotsu for one count. Come off the mouthpiece and take a normal breath. Hold the same tone for two counts this time.",
+            "anlatim": "Play A on kotsu for one beat. Move off the mouthpiece and breathe normally for two beats. Hold A for two beats this time. (A4 - A4)",
             "ipucu": "Same pitch, different lengths.",
             "bak": "Is the second tone longer?",
             "kurtarma": "If both sound equally long, first say one, then one two at the same pace."
+          },
+          "hedef": {
+            "notalar": "A4 - A4",
+            "sureler": "1 2 2",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "Kotsu’da bir sayım La çal, bir sayım sus. Bunu tekrarla. Son La’yı iki sayım tut. Her susta deliği aç. (A4 - A4 - A4)",
+          "bak": "Son La öncekilerden uzun mu?",
+          "kontrol": "İki kısa La’dan sonra uzun bir La duyuluyor.",
+          "kurtarma": "Suslar kısalırsa önce üflemeden parmağını sayımla kaldırıp indir.",
+          "ipucu": "La, sus, La, sus, La, tut.",
+          "en": {
+            "baslik": "Two short notes and a long one",
+            "anlatim": "On kotsu, play A for one beat and rest for one. Repeat this pair. Hold the final A for two beats. Uncover the hole during each rest. (A4 - A4 - A4)",
+            "bak": "Is the last A longer than the others?",
+            "kurtarma": "If the rests get shorter, practise lifting and lowering your finger in time without blowing.",
+            "ipucu": "A, rest, A, rest, A, hold."
+          },
+          "hedef": {
+            "notalar": "A4 - A4 - A4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 72
           }
         }
       ]
@@ -145,56 +181,71 @@
       "sira": 3,
       "baslik": "Nefes yönünü değiştir",
       "en": "Change breath direction",
-      "alt": "Kotsu’yu nefes alırken de duy",
-      "alt_en": "Hear kotsu on the inward breath too",
+      "alt": "La’yı iki nefes yönünde çal ve bağla",
+      "alt_en": "Play and connect A in both breath directions",
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İçe doğru",
-          "anlatim": "Isınmış shō’da yalnız kotsu’yu sol yüzük parmağınla kapat. Ağızlıktan bir sayım hafifçe nefes al, sonra ağızlıktan ayrıl. Başın dönerse çalışmayı bırak.",
+          "anlatim": "Isınmış shō’da yalnız kotsu’yu sol yüzük parmağınla kapat. Bir sayım hafifçe nefes alarak La çal, sonra ağızlıktan ayrıl. Başın dönerse çalışmayı bırak. (A4)",
           "bak": "Nefes alırken La duyuluyor mu?",
           "kontrol": "İçe nefeste tek ses duyuluyor.",
           "kurtarma": "Ses çıkmazsa daha güçlü çekmeden önce deliğin tam kapandığına bak.",
           "ipucu": "Rahat bir nefes al.",
           "en": {
             "baslik": "Breathing in",
-            "anlatim": "On the warmed shō, cover only kotsu with your left ring finger. Breathe in gently through the mouthpiece for one count, then move away. Stop practising if you feel dizzy.",
+            "anlatim": "On the warmed shō, cover only kotsu with your left ring finger. Breathe in gently to play A for one beat, then move away from the mouthpiece. Stop practising if you feel dizzy. (A4)",
             "ipucu": "Take an easy breath.",
             "bak": "Can you hear A as you breathe in?",
             "kurtarma": "If there is no tone, check the seal instead of pulling in harder."
+          },
+          "hedef": {
+            "notalar": "A4",
+            "sureler": "1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki yönü karşılaştır",
-          "anlatim": "Kotsu’da bir sayım nefes ver. Ağızlıktan ayrılıp dinlen. Kotsu’yu yeniden kapatıp bir sayım nefes al. İki sesin inceliğini karşılaştır.",
+          "anlatim": "Kotsu’da nefes vererek bir sayım La çal. Ağızlıktan ayrılıp iki sayım dinlen. Kotsu’yu yeniden kapatıp nefes alarak bir sayım La çal. İki sesi karşılaştır. (A4 - A4)",
           "bak": "Seslerden biri daha ince mi?",
           "kontrol": "İki yönde de aynı perde duyuluyor.",
           "kurtarma": "Ses değiştiyse sol yüzük parmağının komşu deliğe kayıp kaymadığına bak.",
           "ipucu": "Perdeyi dinle.",
           "en": {
             "baslik": "Compare both directions",
-            "anlatim": "Breathe out through kotsu for one count. Move off the mouthpiece and rest. Cover kotsu again and breathe in for one count. Compare the pitches.",
+            "anlatim": "Breathe out to play A on kotsu for one beat. Move off the mouthpiece and rest for two beats. Cover kotsu again and breathe in to play A for one beat. Compare the pitches. (A4 - A4)",
             "ipucu": "Listen for pitch.",
             "bak": "Is one tone higher?",
             "kurtarma": "If the pitch changed, check whether your left ring finger slipped to a neighbouring hole."
+          },
+          "hedef": {
+            "notalar": "A4 - A4",
+            "sureler": "1 2 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Tek sesi sürdür",
-          "anlatim": "Kotsu’yu kapalı tut. Bir sayım nefes verip bir sayım nefes al. Araya bilerek sus koyma. Ağızlığı bırakıp normal nefese dön.",
+          "anlatim": "Kotsu’yu kapalı tutarak La’yı iki sayım sürdür. İlk sayımda nefes ver, ikincide nefes al. Araya bilerek sus koyma. Ağızlığı bırakıp normal nefese dön. (A4)",
           "bak": "Yön değişirken ses nasıl bağlanıyor?",
           "kontrol": "Kısa bir geçişle aynı ses sürüyor.",
           "kurtarma": "Arada uzun bir boşluk kalıyorsa daha kısa ve rahat nefeslerle dene.",
           "ipucu": "Parmak sabit, nefes yön değiştiriyor.",
           "en": {
             "baslik": "Sustain one tone",
-            "anlatim": "Keep kotsu covered. Breathe out for one count and in for one count. Leave no deliberate rest between them. Release the mouthpiece and breathe normally.",
+            "anlatim": "Keep kotsu covered and sustain A for two beats. Breathe out on the first beat and in on the second. Leave no deliberate rest between them. Release the mouthpiece and breathe normally. (A4)",
             "ipucu": "Keep the finger still as the breath changes direction.",
             "bak": "How does the tone carry across the change?",
             "kurtarma": "If there is a long gap, try shorter, easier breaths."
+          },
+          "hedef": {
+            "notalar": "A4",
+            "sureler": "2",
+            "tempo": 72
           }
         }
       ]
@@ -206,8 +257,8 @@
       "sira": 4,
       "baslik": "Otsu ile tanış",
       "en": "Meet otsu",
-      "alt": "Sağ işaret parmağıyla Mi çal",
-      "alt_en": "Play E with your right index finger",
+      "alt": "Sağ işaret parmağınla Mi çal ve La’ya dön",
+      "alt_en": "Play E with your right index finger and return to A",
       "dk": 4,
       "adimlar": [
         {
@@ -227,35 +278,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi’yi dinle",
-          "anlatim": "Isınmış shō’da yalnız otsu kapalıyken bir sayım nefes ver. Yazılı Mi4, duyulan Mi5’tir. Parmağını kaldırıp dinlen.",
+          "anlatim": "Isınmış shō’da yalnız otsu kapalıyken bir sayım nefes ver. Yazılı Mi4, duyulan Mi5’tir. Parmağını kaldırıp dinlen. (E5)",
           "bak": "Tek başına Mi geliyor mu?",
           "kontrol": "Tek bir ses duyulup kesiliyor.",
           "kurtarma": "İki ses duyarsan sağ işaret parmağını ge deliğinden uzaklaştırıp yalnız otsu’yu kapat.",
           "ipucu": "Sağ işaret parmağı yalnız otsu’da.",
           "en": {
             "baslik": "Listen to E",
-            "anlatim": "On the warmed shō, breathe out for one count with only otsu covered. Written E4 sounds as E5. Lift your finger and rest.",
+            "anlatim": "On the warmed shō, breathe out for one count with only otsu covered. Written E4 sounds as E5. Lift your finger and rest. (E5)",
             "ipucu": "Right index finger on otsu alone.",
             "bak": "Do you hear E on its own?",
             "kurtarma": "If you hear two tones, move your right index finger clear of ge and cover only otsu."
+          },
+          "hedef": {
+            "notalar": "E5",
+            "sureler": "1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "La’dan Mi’ye",
-          "anlatim": "Sol yüzük parmağınla yalnız kotsu’yu kapatıp kısa bir La çal. Bırak ve nefeslen. Sağ işaret parmağınla yalnız otsu’yu kapatıp kısa bir Mi çal.",
+          "anlatim": "Sol yüzük parmağınla yalnız kotsu’yu kapatıp bir sayım La çal. Bırak ve iki sayım dinlen. Sağ işaret parmağınla yalnız otsu’yu kapatıp bir sayım Mi çal. (A4 - E5)",
           "bak": "Mi, La’dan daha ince mi?",
           "kontrol": "La’dan daha ince bir Mi duyuluyor.",
           "kurtarma": "İki ses aynıysa sağ elinle Mi’ye geçerken sol yüzük parmağını kaldırdığını kontrol et.",
           "ipucu": "Önce sol el, sonra sağ el.",
           "en": {
             "baslik": "From A to E",
-            "anlatim": "Cover only kotsu with your left ring finger and play a short A. Release and breathe. Cover only otsu with your right index finger and play a short E.",
+            "anlatim": "Cover only kotsu with your left ring finger and play A for one beat. Release and rest for two beats. Cover only otsu with your right index finger and play E for one beat. (A4 - E5)",
             "ipucu": "Left hand first, then right.",
             "bak": "Is E higher than A?",
             "kurtarma": "If the tones sound the same, check that your left ring finger lifts as you switch to E with your right hand."
+          },
+          "hedef": {
+            "notalar": "A4 - E5",
+            "sureler": "1 2 1",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’den La’ya in",
+          "anlatim": "Yalnız otsu ile bir sayım Mi çal. Bir sayım susarken sağ işaret parmağını kaldır ve sol yüzük parmağınla kotsu’yu kapat. La’yı iki sayım tut. (E5 - A4)",
+          "bak": "Alttaki ses daha uzun mu?",
+          "kontrol": "Kısa Mi ve bir sayım sustan sonra uzun La duyuluyor.",
+          "kurtarma": "Geçişte iki ses duyarsan sus sırasında önce otsu’yu aç.",
+          "ipucu": "Susarken el değiştir.",
+          "en": {
+            "baslik": "Step down from E to A",
+            "anlatim": "Play E on otsu alone for one beat. Rest for one beat as you lift your right index finger and cover kotsu with your left ring finger. Hold A for two beats. (E5 - A4)",
+            "bak": "Does the lower note last longer?",
+            "kurtarma": "If the notes overlap, uncover otsu first during the rest.",
+            "ipucu": "Switch hands during the rest."
+          },
+          "hedef": {
+            "notalar": "E5 - A4",
+            "sureler": "1 1 2",
+            "tempo": 72
           }
         }
       ]
@@ -267,8 +349,8 @@
       "sira": 5,
       "baslik": "İki sesi birleştir",
       "en": "Combine two tones",
-      "alt": "La sürerken Mi’yi ekle ve bırak",
-      "alt_en": "Add and release E over a sustained A",
+      "alt": "La ve Mi’yi ayrı çalış, sonra La sürerken Mi’yi ekle ve bırak",
+      "alt_en": "Practise A and E separately, then add and release E over a sustained A",
       "dk": 4,
       "adimlar": [
         {
@@ -285,6 +367,48 @@
             "ipucu": "Keep the left hand still.",
             "bak": "Did your left ring finger stay in place?",
             "kurtarma": "If both hands open together, cradle the chamber in your palms and slow the movement."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’nın süresini koru",
+          "anlatim": "Yalnız kotsu’yu kapat. İki sayım La çal, iki sayım dinlen, iki sayım daha La çal. Sağ işaret parmağın otsu’nun hemen üzerinde beklesin. (A4 - A4)",
+          "bak": "İki La aynı uzunlukta mı?",
+          "kontrol": "İki eşit La arasında iki sayım sessizlik var.",
+          "kurtarma": "Mi de duyarsan sağ işaret parmağını delikten biraz uzaklaştır.",
+          "ipucu": "Sol el La’yı tutar.",
+          "en": {
+            "baslik": "Keep A steady",
+            "anlatim": "Cover only kotsu. Play A for two beats, rest for two, then play A for two more. Keep your right index finger just above the otsu hole. (A4 - A4)",
+            "bak": "Are the two A notes the same length?",
+            "kurtarma": "If you hear E too, move your right index finger a little farther from the hole.",
+            "ipucu": "The left hand holds A."
+          },
+          "hedef": {
+            "notalar": "A4 - A4",
+            "sureler": "2 2 2",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’nin girişini çalış",
+          "anlatim": "Kotsu açık kalsın. Bir sayım sus, ikinci sayımda yalnız otsu’yu kapatıp bir sayım Mi çal. Parmağını kaldır ve bir sayım sus. (- E5 -)",
+          "bak": "Mi yalnız ikinci sayımda mı duyuldu?",
+          "kontrol": "Mi’nin önünde ve arkasında birer sayım sessizlik var.",
+          "kurtarma": "Erken girersen önce üflemeden bir, Mi, üç diye say.",
+          "ipucu": "İkide kapat, üçte aç.",
+          "en": {
+            "baslik": "Practise the E entrance",
+            "anlatim": "Leave kotsu open. Rest for one beat. On beat two, cover only otsu and play E for one beat. Lift your finger and rest for one beat. (- E5 -)",
+            "bak": "Did E sound only on beat two?",
+            "kurtarma": "If you come in early, count one, E, three without blowing first.",
+            "ipucu": "Cover on two, uncover on three."
+          },
+          "hedef": {
+            "notalar": "- E5 -",
+            "sureler": "1 1 1",
+            "tempo": 72
           }
         },
         {
@@ -328,36 +452,83 @@
       "sira": 6,
       "baslik": "Kısa bir soru ve cevap",
       "en": "A short question and answer",
-      "alt": "İki küçük cümleyi araya sus koyarak çal",
-      "alt_en": "Play two short phrases with a rest between them",
+      "alt": "Soruyu önce tek sesle, sonra çift sesle cevapla",
+      "alt_en": "Answer first with single notes, then with two notes together",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soruyu çal",
-          "anlatim": "Isınmış shō’da bir sayım yalnız kotsu’yu çal. İkide kotsu’yu açıp otsu’yu kapat. Mi’yi bir sayım çal ve dur.",
+          "anlatim": "Isınmış shō’da bir sayım yalnız kotsu’yu çal. İkide kotsu’yu açıp otsu’yu kapat. Mi’yi bir sayım çal ve dur. (A4 E5)",
           "bak": "La ile Mi ayrı ayrı duyuluyor mu?",
           "kontrol": "Birer sayımlık La ve Mi duyuluyor.",
           "kurtarma": "Sesler üst üste biniyorsa sağ işaret parmağını indirmeden hemen önce sol yüzük parmağını kaldır.",
           "ipucu": "Birde La, ikide Mi.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "On the warmed shō, play kotsu alone for one count. On two, uncover kotsu and cover otsu. Play E for one count and stop.",
+            "anlatim": "On the warmed shō, play kotsu alone for one count. On two, uncover kotsu and cover otsu. Play E for one count and stop. (A4 E5)",
             "ipucu": "A on one, E on two.",
             "bak": "Do you hear A and E separately?",
             "kurtarma": "If the tones overlap, lift your left ring finger just before lowering your right index finger."
+          },
+          "hedef": {
+            "notalar": "A4 E5",
+            "sureler": "1 1",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’den cevap ver",
+          "anlatim": "Bir sayım yalnız otsu ile Mi çal. İkide otsu’yu açıp kotsu’yu kapat. La’yı iki sayım sürdür ve dinlen. (E5 A4)",
+          "bak": "La’yı üçüncü sayımın sonuna kadar duyuyor musun?",
+          "kontrol": "Kısa Mi’den sonra La iki sayım sürüyor.",
+          "kurtarma": "La erken kesilirse sol yüzük parmağını üç bitene kadar kaldırma.",
+          "ipucu": "Mi, La, tut.",
+          "en": {
+            "baslik": "Answer from E",
+            "anlatim": "Play E on otsu alone for one beat. On beat two, uncover otsu and cover kotsu. Hold A for two beats and rest. (E5 A4)",
+            "bak": "Can you hear A through the end of beat three?",
+            "kurtarma": "If A cuts off early, keep your left ring finger down until beat three ends.",
+            "ipucu": "E, A, hold."
+          },
+          "hedef": {
+            "notalar": "E5 A4",
+            "sureler": "1 2",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soruyu ve cevabı çal",
+          "anlatim": "Birer sayım La ve Mi çal. İki sayım dinlen. Bir sayım Mi, iki sayım La çal. La için yalnız kotsu’yu, Mi için yalnız otsu’yu kapat. (A4 E5 - E5 A4)",
+          "bak": "Sustan sonra hangi sesle başladın?",
+          "kontrol": "Soru Mi’de bitiyor, cevap Mi ile başlayıp uzun La’da bitiyor.",
+          "kurtarma": "Cevabı La ile başlatırsan sus sırasında sağ işaret parmağını otsu’ya hazırla.",
+          "ipucu": "Mi’yi susun iki yanında duy.",
+          "en": {
+            "baslik": "Play the question and answer",
+            "anlatim": "Play A and E for one beat each. Rest for two beats. Play E for one beat and A for two. Cover only kotsu for A and only otsu for E. (A4 E5 - E5 A4)",
+            "bak": "Which note did you start on after the rest?",
+            "kurtarma": "If you start the answer on A, get your right index finger ready over otsu during the rest.",
+            "ipucu": "Listen for E on both sides of the rest."
+          },
+          "hedef": {
+            "notalar": "A4 E5 - E5 A4",
+            "sureler": "1 1 2 1 2",
+            "tempo": 72
           }
         },
         {
           "tur": "serbest",
-          "baslik": "Cevabı çal",
+          "baslik": "Cevaba çift ses kat",
           "anlatim": "Bir sayım yalnız kotsu, bir sayım kotsu ile otsu, bir sayım yine yalnız kotsu çal. Sol yüzük parmağın üç sayım boyunca yerinde kalsın.",
           "bak": "Mi yalnız ortada mı duyuldu?",
           "kontrol": "Kesintisiz La’ya ortada Mi katılıyor.",
           "kurtarma": "Mi sona taşarsa üç derken sağ işaret parmağını kaldır.",
           "ipucu": "La, La ile Mi, La.",
           "en": {
-            "baslik": "Play the answer",
+            "baslik": "Add two tones together in the answer",
             "anlatim": "Play kotsu alone for one count, kotsu and otsu together for one, then kotsu alone for one. Keep your left ring finger in place for all three counts.",
             "ipucu": "A, A with E, A.",
             "bak": "Did E sound only in the middle?",
@@ -366,14 +537,14 @@
         },
         {
           "tur": "serbest",
-          "baslik": "İki cümleyi bağla",
+          "baslik": "Çift sesli cevapla bitir",
           "anlatim": "Birer sayımla La, Mi çal. Ağızlıktan ayrılıp iki sayım dinlen. Sonra birer sayımla La, La ile Mi birlikte, La çal. Nefesin yetmezse molayı uzat.",
           "bak": "Sessizlikten sonra çift sesi nerede duyuyorsun?",
           "kontrol": "İki cümle arasında sessizlik var. Cevabın ortasında çift ses duyuluyor.",
           "kurtarma": "Sıra karışırsa önce çalgısız söyle. La, Mi. Sus, sus. La, ikisi, La.",
           "ipucu": "Çalışma bitince shō’yu tarif edildiği gibi yeniden ısıt.",
           "en": {
-            "baslik": "Join the phrases",
+            "baslik": "Finish with the two-tone answer",
             "anlatim": "Play A then E for one count each. Come off the mouthpiece and rest for two counts. Then play A, A with E, and A for one count each. Extend the rest if you need more air.",
             "ipucu": "Warm the shō again as directed after practice.",
             "bak": "Where do you hear the two tones together after the rest?",

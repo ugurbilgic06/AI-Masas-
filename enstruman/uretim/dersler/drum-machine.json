@@ -30,42 +30,42 @@
         {
           "tur": "vurmali",
           "baslik": "Tek bir düm",
-          "anlatim": "Tempo değerini dakikada 80 vuruşa, yani 80 BPM’e ayarla. Bas davulun adı Kick. Bu satırda en soldaki kutuya dokun ve çalmayı başlat. Desende D bir düm, çizgi boş bir adım.",
+          "anlatim": "Tempoyu dakikada 80 vuruşa (80 BPM) ayarla. D------- deseninde her işaret iki kutu sürer. D için bas davul (Kick) satırında ilk kutuya dokun, çizgilerde yeni ses ekleme. Çift numaralı kutuları boş bırak. Döngüyü çal.",
           "bak": "Her turda tek bir tok ses geliyor mu?",
           "kontrol": "Her turda bir tok ses ve ardından bir boşluk duyuluyor.",
           "kurtarma": "Fazladan ses duyarsan durdur. İlk kutu dışındaki dolu kutulara tekrar dokun.",
           "ipucu": "En soldaki kutu 1.",
           "en": {
             "baslik": "One thump",
-            "anlatim": "Set the tempo to 80 beats per minute, or 80 BPM. The bass drum is called Kick. Tap the leftmost box in that row and start playback. In the pattern, D is a thump and a dash is an empty step.",
+            "anlatim": "Set the tempo to 80 beats per minute (80 BPM). In D------- each symbol lasts two boxes. For D, tap the first box in the bass drum (Kick) row. Add no new sound on a dash. Leave even-numbered boxes empty. Play the loop.",
             "bak": "Do you hear one low thump per loop?",
             "kurtarma": "If you hear extra sounds, stop. Tap any filled boxes other than the first one again.",
             "ipucu": "The far left box is step 1."
           },
           "hedef": {
-            "desen": "D--- ---- ---- ----",
-            "bolum": 4,
+            "desen": "D-------",
+            "bolum": 2,
             "tempo": 80
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Tam ortaya bir düm daha",
-          "anlatim": "Durdur. Kick satırında 1 açık kalsın. Soldan sayıp 9’u da aç. Yeniden başlat ve iki tur dinle.",
+          "anlatim": "Durdur. D---D--- desenindeki her D için Kick satırında bir kutu aç. 1 açık kalsın, 9’a da dokun. Yeniden çal ve iki tur boyunca dümlerle birlikte dizine hafifçe vur.",
           "bak": "9’dan tekrar 1’e kadar geçen süre, 1’den 9’a kadar olanla aynı mı?",
           "kontrol": "İki düm eşit aralıklarla tekrarlanıyor.",
           "kurtarma": "Aralıklar aksıyorsa eklediğin kutuyu kapat. Sağ yarının ilk kutusunu aç.",
           "ipucu": "Sekiz kutu geçince ikinci düm gelir.",
           "en": {
             "baslik": "Another thump halfway through",
-            "anlatim": "Stop. Keep Kick 1 on. Count from the left and turn on 9 as well. Start again and listen for two loops.",
+            "anlatim": "Stop. For each D in D---D---, turn on a box in the Kick row. Keep 1 on and tap 9 too. Play again and tap your knee gently with the kicks for two loops.",
             "bak": "Does 9 back to 1 take as long as 1 to 9?",
             "kurtarma": "If the gaps are uneven, turn off the box you added. Turn on the first box of the right half.",
             "ipucu": "The second thump comes eight steps later."
           },
           "hedef": {
-            "desen": "D--- ---- D--- ----",
-            "bolum": 4,
+            "desen": "D---D---",
+            "bolum": 2,
             "tempo": 80
           }
         }
@@ -101,42 +101,42 @@
         {
           "tur": "vurmali",
           "baslik": "Dümlerle say",
-          "anlatim": "Çalmayı başlat. 1. kutudaki dümle birlikte “bir” de. Sonraki dümlerde iki, üç, dört diye say. Döngü başa sarınca yeniden “bir” de.",
+          "anlatim": "D-D-D-D- deseninde her D için Kick satırında bir kutu aç (1, 5, 9, 13). Çalmayı başlat. İlk dümle “bir” de. Sonraki dümlerde iki, üç, dört diye say. Başa dönünce yeniden “bir” de.",
           "bak": "“Dört” derken 13. kutu mu çalıyor?",
           "kontrol": "Her sayı bir dümle birlikte duyuluyor.",
           "kurtarma": "Sayın erken bitiyorsa her yeni sayı için bir sonraki dümü bekle.",
           "ipucu": "Bir düm, bir sayı.",
           "en": {
             "baslik": "Count with the kicks",
-            "anlatim": "Start playback. Say one with the kick on step 1. Count two, three, four with the next kicks. Say one again as the loop restarts.",
+            "anlatim": "For each D in D-D-D-D-, turn on a box in the Kick row (1, 5, 9, 13). Start playback. Say “one” with the first kick. Count two, three, four with the next kicks. Say “one” again as the loop restarts.",
             "bak": "Is step 13 playing when you say four?",
             "kurtarma": "If you finish early, wait for the next kick before saying each number.",
             "ipucu": "One number per kick."
           },
           "hedef": {
-            "desen": "D--- D--- D--- D---",
-            "bolum": 4,
+            "desen": "D-D-D-D-",
+            "bolum": 2,
             "tempo": 80
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dördü içinden duy",
-          "anlatim": "Durdur ve yalnız Kick 13’ü kapat. Yeniden çal. Bir, iki, üç, dört diye aynı hızda saymayı sürdür.",
+          "anlatim": "Durdur ve Kick 13’ü kapat. D-D-D--- deseninde D için Kick satırında 1, 5 ve 9’u açık bırak. Yeniden çal. Dördüncü vuruşta da aynı hızda saymayı sürdür.",
           "bak": "“Dört” dediğinde bas davul susuyor mu?",
           "kontrol": "“Dört” tek başına duyuluyor. Sonraki “bir” dümle çakışıyor.",
           "kurtarma": "Bir sonraki düm erken geliyorsa “üç” ile sonraki “bir”in tam ortasında “dört” de.",
           "ipucu": "Boşluk da bir vuruş sürer.",
           "en": {
             "baslik": "Feel the silent fourth beat",
-            "anlatim": "Stop and turn off only Kick 13. Play again. Keep counting one, two, three, four at the same speed.",
+            "anlatim": "Stop and turn off Kick 13. For D in D-D-D---, leave steps 1, 5 and 9 on in the Kick row. Play again. Keep counting at the same speed through beat four.",
             "bak": "Is the kick silent on four?",
             "kurtarma": "If the next kick seems early, place four halfway between three and the next one.",
             "ipucu": "The rest lasts a beat too."
           },
           "hedef": {
-            "desen": "D--- D--- D--- ----",
-            "bolum": 4,
+            "desen": "D-D-D---",
+            "bolum": 2,
             "tempo": 80
           }
         }
@@ -154,51 +154,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Alkışı tek başına dinle",
-          "anlatim": "Boş bir ölçüde tempoyu 80 BPM’e ayarla. Alkış sesi için Clap satırında 5 ve 13’ü aç. Çal ve bir tur dinle.",
+          "anlatim": "80 BPM’de boş bir ölçü aç. --T---T- desenindeki T harfleri için alkış (Clap) satırında 5 ve 13’e dokun. Çal ve ilk kutudan itibaren dörde kadar say. Alkışlarla birlikte el çırp.",
           "bak": "İki kısa alkış duyuyor musun?",
           "kontrol": "Bir turda iki ayrı alkış duyuluyor.",
           "kurtarma": "Metal bir tıs gelirse zil kutularını kapat ve Clap yazısını bul.",
           "ipucu": "Clap el çırpma sesidir.",
           "en": {
             "baslik": "Listen to the clap alone",
-            "anlatim": "Set an empty bar to 80 BPM. Turn on 5 and 13 in the Clap row for a handclap sound. Play and listen for one loop.",
+            "anlatim": "Open an empty bar at 80 BPM. For the two T symbols in --T---T-, tap 5 and 13 in the Clap row. Play and count to four starting at the first box. Clap along with the handclaps.",
             "bak": "Do you hear two short claps?",
             "kurtarma": "If you hear a metallic hiss, turn off the hat boxes and find the Clap label.",
             "ipucu": "Clap sounds like hands clapping."
+          },
+          "hedef": {
+            "desen": "--T---T-",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sırayla çaldır",
-          "anlatim": "Durdur. Alkışlar kalsın. Kick satırında 1 ve 9’u aç. Çalarken düm, şak, düm, şak diye eşlik et.",
+          "anlatim": "Durdur. D-T-D-T- deseninde T için Clap 5 ve 13’ü açık bırak. D için Kick 1 ve 9’a dokun. Çalarken “düm, şak, düm, şak” diye eşlik et.",
           "bak": "Dümle şak sırayla mı geliyor?",
           "kontrol": "Tok sesle alkış sırayla duyuluyor.",
           "kurtarma": "Sesler çakışırsa Kick 1 ve 9’u, Clap 5 ve 13’ü kontrol et.",
           "ipucu": "Dümle başla.",
           "en": {
             "baslik": "Take turns",
-            "anlatim": "Stop. Keep the claps. Turn on 1 and 9 in the Kick row. Say boom, clap, boom, clap as it plays.",
+            "anlatim": "Stop. For T in D-T-D-T-, leave Clap 5 and 13 on. For D, tap Kick 1 and 9. Say “boom, clap, boom, clap” as it plays.",
             "bak": "Do the kick and clap alternate?",
             "kurtarma": "If the sounds overlap, check Kick 1 and 9 and Clap 5 and 13.",
             "ipucu": "Start with the kick."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Aynı anda iki ses",
-          "anlatim": "Durdur. Kick satırına 5 ve 13’ü de ekle. Tekrar çal ve dümlerle say. İki ve dörtte alkışı dinle.",
+          "anlatim": "Durdur. D - DT - D - DT - deseninde D için Kick 1, 5, 9 ve 13’ü, T için Clap 5 ve 13’ü aç. DT iki sesi aynı sütunda çaldırır. Yeniden çal ve dümlerle say. İki ve dörtte alkışı dinle.",
           "bak": "Alkışın altında düm de var mı?",
           "kontrol": "Bas davul düzenli sürüyor, iki ve dörtte alkış da duyuluyor.",
           "kurtarma": "Alkış kaybolduysa 5 ve 13’te hem Clap hem Kick kutularını aç.",
           "ipucu": "Aynı sütundaki sesler birlikte çalar.",
           "en": {
             "baslik": "Two sounds at once",
-            "anlatim": "Stop. Add 5 and 13 to the Kick row too. Play again and count with the kicks. Listen for the clap on two and four.",
+            "anlatim": "Stop. For D in D - DT - D - DT -, turn on Kick 1, 5, 9 and 13. For T, turn on Clap 5 and 13. DT plays both sounds in the same column. Play again and count with the kicks. Listen for the clap on two and four.",
             "bak": "Can you hear a kick under the clap?",
             "kurtarma": "If the clap disappears, turn on both Clap and Kick at 5 and 13.",
             "ipucu": "Sounds in one column play together."
+          },
+          "hedef": {
+            "desen": "D - DT - D - DT -",
+            "bolum": 2,
+            "tempo": 80
           }
         }
       ]
@@ -215,51 +230,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Düzenli başla",
-          "anlatim": "80 BPM’de boş bir ölçü aç. Kick satırında 1, 5, 9 ve 13’ü açıp çal. Dümlerle birlikte dörde kadar say.",
+          "anlatim": "80 BPM’de boş bir ölçü aç. D-D-D-D- desenindeki her D için Kick satırında bir kutuya dokun (1, 5, 9, 13). Çal ve dümlerle birlikte dörde kadar say.",
           "bak": "Dört düm eşit aralıklı mı?",
           "kontrol": "Yalnızca eşit aralıklı dümler duyuluyor.",
           "kurtarma": "Arada başka bir ses duyarsan diğer satırlardaki dolu kutuları kapat.",
           "ipucu": "Önce yalnız bas davulu dinle.",
           "en": {
             "baslik": "Start steady",
-            "anlatim": "Open an empty bar at 80 BPM. Turn on Kick 1, 5, 9 and 13 and start playback. Count to four with the kicks.",
+            "anlatim": "Open an empty bar at 80 BPM. For each D in D-D-D-D-, tap a box in the Kick row (1, 5, 9, 13). Play and count to four with the kicks.",
             "bak": "Are the four kicks evenly spaced?",
             "kurtarma": "If you hear another sound in between, turn off any filled boxes in the other rows.",
             "ipucu": "Listen to the kick alone first."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İlk aralığı doldur",
-          "anlatim": "Durdur. Kapalı zil için Closed Hat satırını bul. Bu satırda yalnız 3’ü aç. Çal ve ilk iki düm arasındaki kısa tısı dinle.",
+          "anlatim": "Durdur. DKD-D-D- deseninde D için Kick 1, 5, 9 ve 13’ü açık bırak. K için kapalı zil (Closed Hat) satırında 3’e dokun. Çal ve ilk iki düm arasındaki kısa tısı dinle.",
           "bak": "Tıs iki dümün tam ortasında mı?",
           "kontrol": "İlk iki dümün ortasında kısa bir zil sesi duyuluyor.",
           "kurtarma": "Tıs ilk düme yakınsa 2’den 3’e, ikinciye yakınsa 4’ten 3’e taşı.",
           "ipucu": "1, 3, 5 diye izle.",
           "en": {
             "baslik": "Fill the first gap",
-            "anlatim": "Stop. Find the Closed Hat row for the closed hi-hat. Turn on only 3 in this row. Play and listen for the short tick between the first two kicks.",
+            "anlatim": "Stop. For D in DKD-D-D-, leave Kick 1, 5, 9 and 13 on. For K, tap 3 in the Closed Hat row. Play and listen for the short tick between the first two kicks.",
             "bak": "Is the tick halfway between the kicks?",
             "kurtarma": "If it’s closer to the first kick, move it from 2 to 3. If closer to the second, move it from 4 to 3.",
             "ipucu": "Follow steps 1, 3, 5."
+          },
+          "hedef": {
+            "desen": "DKD-D-D-",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Her aralıkta bir tıs",
-          "anlatim": "Durdur. Closed Hat 3 kalsın, 7, 11 ve 15’i de aç. Çalarken “bir ve iki ve üç ve dört ve” diye say. Her tısta “ve” de.",
+          "anlatim": "Durdur. DKDKDKDK deseninde D için Kick 1, 5, 9 ve 13’ü açık bırak. K için Closed Hat 3’e 7, 11 ve 15’i ekle. Çalarken “bir ve iki ve üç ve dört ve” diye say. Her tısta “ve” de.",
           "bak": "Dörtten sonra da bir tıs geliyor mu?",
           "kontrol": "Son dümle yeni turun ilk dümü arasında da zil duyuluyor.",
           "kurtarma": "Döngünün sonunda boşluk kalırsa sağdan ikinci kutuyu, yani 15’i aç.",
           "ipucu": "Sayılar dümle, “ve” sözü zille.",
           "en": {
             "baslik": "A tick in every gap",
-            "anlatim": "Stop. Keep Closed Hat 3 and add 7, 11 and 15. Count one and two and three and four and as it plays. Say “and” with each tick.",
+            "anlatim": "Stop. For D in DKDKDKDK, leave Kick 1, 5, 9 and 13 on. For K, keep Closed Hat 3 and add 7, 11 and 15. Count “one and two and three and four and” as it plays. Say “and” with each tick.",
             "bak": "Is there a tick after four too?",
             "kurtarma": "If the end feels empty, turn on the second box from the right, step 15.",
             "ipucu": "Numbers go with kicks, “and” goes with hats."
+          },
+          "hedef": {
+            "desen": "DKDKDKDK",
+            "bolum": 2,
+            "tempo": 80
           }
         }
       ]
@@ -276,19 +306,24 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Uzayan sesi bul",
-          "anlatim": "80 BPM’de boş bir ölçü aç. Açık zil için Open Hat satırında yalnız 1’i aç. Çal ve tısın nasıl söndüğünü dinle.",
+          "anlatim": "80 BPM’de boş bir ölçü aç. H------- desenindeki H için açık zil (Open Hat) satırında yalnız 1’e dokun. Çal ve tısın nasıl söndüğünü dinle.",
           "bak": "Ses başladıktan sonra bir süre uzuyor mu?",
           "kontrol": "İlk kutuda bir zil sesi başlıyor ve giderek sönüyor.",
           "kurtarma": "Çok kısa bir tık gelirse Closed Hat satırının boş olduğuna bak.",
           "ipucu": "Açık zilde iki zil birbirinden ayrı durur.",
           "en": {
             "baslik": "Find the ringing sound",
-            "anlatim": "Open an empty bar at 80 BPM. Turn on only Open Hat 1 for an open hi-hat. Play and listen to the hiss fade.",
+            "anlatim": "Open an empty bar at 80 BPM. For H in H-------, tap only step 1 in the Open Hat row. Play and listen to the hiss fade.",
             "bak": "Does the sound ring for a while after it starts?",
             "kurtarma": "If you hear a very short tick, check that the Closed Hat row is empty.",
             "ipucu": "Open means the cymbals are apart."
+          },
+          "hedef": {
+            "desen": "H-------",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {
@@ -308,19 +343,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bir kutu daha bekle",
-          "anlatim": "Durdur. Closed Hat 2’yi kapatıp 3’ü aç. Açık zil yine 1’de kalsın. Çal ve önceki turla karşılaştır.",
+          "anlatim": "Durdur. HK------ deseninde H için Open Hat 1’i açık bırak. K için Closed Hat 2’yi kapatıp 3’ü aç. Çal ve tısın süresini önceki turla karşılaştır.",
           "bak": "Kısa tık öncekinden daha geç mi geliyor?",
           "kontrol": "Açık zille kapalı zil arasındaki süre uzuyor.",
           "kurtarma": "Farkı duyamazsan 3’ü kapatıp 2’yi yeniden aç ve dinle.",
           "ipucu": "Yalnız kapalı zilin yerini değiştir.",
           "en": {
             "baslik": "Wait one more step",
-            "anlatim": "Stop. Turn off Closed Hat 2 and turn on 3. Keep the open hat on 1. Play and compare with the previous loop.",
+            "anlatim": "Stop. For H in HK------, leave Open Hat 1 on. For K, turn off Closed Hat 2 and turn on 3. Play and compare the length of the hiss with the previous loop.",
             "bak": "Does the short tick arrive later now?",
             "kurtarma": "If the difference is hard to hear, turn off 3, switch 2 back on and listen.",
             "ipucu": "Move only the closed hat."
+          },
+          "hedef": {
+            "desen": "HK------",
+            "bolum": 2,
+            "tempo": 80
           }
         }
       ]
@@ -337,51 +377,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Düm ve şak",
-          "anlatim": "80 BPM’de boş bir ölçü aç. Kick 1 ve 9’u, Clap 5 ve 13’ü aç. Çal ve iki tur boyunca bir, iki, üç, dört diye say.",
+          "anlatim": "80 BPM’de boş bir ölçü aç. D-T-D-T- deseninde D için Kick 1 ve 9’a, T için Clap 5 ve 13’e dokun. Çal ve iki tur boyunca bir, iki, üç, dört diye say.",
           "bak": "İki ve dörtte yalnız alkış mı duyuyorsun?",
           "kontrol": "Bir ve üçte düm, iki ve dörtte alkış duyuluyor.",
           "kurtarma": "Alkışla birlikte düm gelirse Kick 5 ve 13’ü kapat.",
           "ipucu": "Bir ve üçte düm var.",
           "en": {
             "baslik": "Kick and clap",
-            "anlatim": "Open an empty bar at 80 BPM. Turn on Kick 1 and 9 and Clap 5 and 13. Play and count one, two, three, four for two loops.",
+            "anlatim": "Open an empty bar at 80 BPM. For D in D-T-D-T-, tap Kick 1 and 9. For T, tap Clap 5 and 13. Play and count one, two, three, four for two loops.",
             "bak": "Do you hear just the clap on two and four?",
             "kurtarma": "If a kick sounds with the clap, turn off Kick 5 and 13.",
             "ipucu": "The kick lands on one and three."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İlk yarıya zil ekle",
-          "anlatim": "Durdur. Closed Hat satırında 3 ve 7’yi aç. Yeniden çal. “Bir ve iki ve üç, dört” diye say. “Ve” derken zilleri dinle.",
+          "anlatim": "Durdur. DKTKD-T- deseninde D için Kick 1 ve 9’u, T için Clap 5 ve 13’ü açık bırak. K için Closed Hat 3 ve 7’ye dokun. Yeniden çal. “Bir ve iki ve üç, dört” diye say. “Ve” derken zilleri dinle.",
           "bak": "Üçten sonra ziller susuyor mu?",
           "kontrol": "İlk iki ana vuruşun ardından zil geliyor, son ikisinin ardından gelmiyor.",
           "kurtarma": "İkinci yarıda tıs varsa Closed Hat satırında 9’dan 16’ya kadar olan kutuları boşalt.",
           "ipucu": "Ölçünün ikinci yarısı daha sade.",
           "en": {
             "baslik": "Add hats to the first half",
-            "anlatim": "Stop. Turn on Closed Hat 3 and 7. Play again. Count one and two and three, four. Listen for hats only when you say “and”.",
+            "anlatim": "Stop. For D in DKTKD-T-, leave Kick 1 and 9 on. For T, keep Clap 5 and 13 on. For K, tap Closed Hat 3 and 7. Play again. Count “one and two and three, four”. Listen for hats when you say “and”.",
             "bak": "Are the hats silent from beat three onward?",
             "kurtarma": "If you hear a tick in the second half, clear steps 9 through 16 in the Closed Hat row.",
             "ipucu": "The second half is simpler."
+          },
+          "hedef": {
+            "desen": "DKTKD-T-",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Alkışa cevap ver",
-          "anlatim": "Durdur ve Kick 15’i aç. Diğer kutuları olduğu gibi bırak. Çal. Dörtteki alkıştan sonra gelen dümü ve yeni turun ilk dümünü dinle.",
+          "anlatim": "Durdur. DKTKD-TD deseninde D için Kick 1 ve 9’a 15’i ekle. T için Clap 5 ve 13’ü, K için Closed Hat 3 ve 7’yi açık bırak. Çal. Dörtteki alkıştan sonra gelen dümü ve yeni turun ilk dümünü dinle.",
           "bak": "Başa dönerken birbirine yakın iki düm var mı?",
           "kontrol": "Dörtteki alkıştan sonra iki yakın düm duyuluyor.",
           "kurtarma": "Dümler birbirine çok yakınsa eklediğin kutunun 16 yerine 15’te olduğuna bak.",
           "ipucu": "13’te şak, 15’te düm, 1’de düm.",
           "en": {
             "baslik": "Answer the clap",
-            "anlatim": "Stop and turn on Kick 15. Leave the other boxes as they are. Play. Listen for the kick after the clap on four and the first kick of the new loop.",
+            "anlatim": "Stop. For D in DKTKD-TD, add step 15 to Kick 1 and 9. For T, keep Clap 5 and 13 on. For K, keep Closed Hat 3 and 7 on. Play. Listen for the kick after the clap on four and the first kick of the new loop.",
             "bak": "Do you hear two close kicks across the loop boundary?",
             "kurtarma": "If the kicks sound too close, check that the added kick is on 15 instead of 16.",
             "ipucu": "Clap on 13, kick on 15, kick on 1."
+          },
+          "hedef": {
+            "desen": "DKTKD-TD",
+            "bolum": 2,
+            "tempo": 80
           }
         },
         {

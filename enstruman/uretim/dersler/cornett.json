@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "İlk La sesi",
       "en": "Your first A",
-      "alt": "Referansı dinle ve dudak titreşimini bul",
-      "alt_en": "Listen to the reference and find the lip vibration",
+      "alt": "Dudak titreşimini bul ve açık La'yı örnekle eşleştir",
+      "alt_en": "Find the lip vibration and match open A to the reference",
       "dk": 5,
       "adimlar": [
         {
@@ -121,7 +121,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "İki sesi karşılaştır",
           "anlatim": "La4 örneğini tekrar dinle. Örneği durdurup tüm delikler açıkken kısa bir La çal. Kendi sesin örnekten ince mi, kalın mı, dinle.",
           "bak": "İki ses aynı yükseklikte mi?",
@@ -134,6 +134,24 @@
             "ipucu": "Listen to A before each attempt.",
             "bak": "Are the two pitches alike?",
             "kurtarma": "If the gap is large, check the holes. Keep contact light and change lip tension slightly. If the gap grows, try the other direction."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "hedef": {},
+          "baslik": "La'yı yeniden bul",
+          "anlatim": "La4 örneğini dinleyip durdur. Tüm delikler açıkken kısa bir La çal. Çalgıyı indirip dinlen. Örneği açmadan bir La daha çal, ardından La4'ü dinle.",
+          "bak": "İkinci La örnekten daha ince mi, daha kalın mı, yoksa aynı mı?",
+          "kontrol": "Öğrenci ikinci La'nın yüksekliğini örnekle karşılaştırıyor.",
+          "kurtarma": "Ses değişirse ağızlığı rahat ettiği yere hafifçe yerleştir. La4'ü dinleyip hemen ardından çal.",
+          "ipucu": "İkinci La'yı önce içinden duy.",
+          "en": {
+            "baslik": "Find A again",
+            "anlatim": "Listen to A4 and stop the reference. Play a short A with all holes open. Lower the instrument and rest. Play another A from memory, then listen to A4.",
+            "bak": "Is your second A higher, lower or the same as the reference?",
+            "kurtarma": "If the pitch changes, place the mouthpiece lightly where it feels comfortable. Listen to A4 and play right after it.",
+            "ipucu": "Hear the second A in your head first."
           }
         }
       ]
@@ -145,57 +163,60 @@
       "sira": 3,
       "baslik": "La'yı uzat",
       "en": "Sustain A",
-      "alt": "Sesi iki vuruş boyunca koru",
-      "alt_en": "Hold the sound for two beats",
+      "alt": "La'yı bir vuruştan ikiye uzatırken ses yüksekliğini koru",
+      "alt_en": "Keep A at the same pitch as you extend it from one beat to two",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Nabzı duy",
-          "anlatim": "La4 örneğini dinle. Sonra eşit aralıklarla bir, iki, üç, dört say. Aynı hızda bir kez daha say.",
-          "bak": "Dört derken hızlanıyor musun?",
-          "kontrol": "Sayılar eşit aralıklarla duyuluyor.",
+          "tur": "akort",
+          "baslik": "Bir vuruşluk yankı",
+          "anlatim": "Cihazdan La4'ü bir vuruş dinleyip durdur. Dört eşit vuruş say. Sonraki birde tüm delikler açıkken La çal, ikide kes. Dörde kadar dinlenip örneği tekrar dinle.",
+          "bak": "Çaldığın La örnekle aynı yükseklikte mi?",
+          "kontrol": "Öğrenci bir vuruşluk La'yı örnekle karşılaştırıyor.",
           "kurtarma": "Acele edersen daha yavaş başla.",
           "ipucu": "Her sayıya aynı süreyi ver.",
           "en": {
-            "baslik": "Feel the pulse",
-            "anlatim": "Listen to the A4 reference. Then count one, two, three, four evenly. Count again at the same speed.",
+            "baslik": "A one-beat echo",
+            "anlatim": "Listen to A4 on the tuner for one beat and stop it. Count four even beats. On the next one, play A with all holes open and stop on two. Rest through four and listen to the reference again.",
             "ipucu": "Give each count equal time.",
-            "bak": "Do you speed up on four?",
+            "bak": "Does your A match the reference pitch?",
             "kurtarma": "If you rush, start slower."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "İkiye kadar sürdür",
-          "anlatim": "Tüm delikleri açık tut. İçinden sayarken birde La'ya başla, ikide sürdür, üçte kes. Üçüncü ve dördüncü vuruşta dinlen.",
-          "bak": "İkide ses yeniden mi başlıyor?",
-          "kontrol": "İki vuruş boyunca tek bir kesintisiz ses duyuluyor.",
+          "anlatim": "Tüm delikleri açık tut. İçinden sayarken birde La'ya başla, ikide sürdür, üçte kes. Üçüncü ve dördüncü vuruşta dinlen. La4 örneğini yeniden dinle. Uzattığın La ile karşılaştır.",
+          "bak": "La'yı uzatınca örnekten uzaklaştın mı?",
+          "kontrol": "İki vuruşluk La'nın perdesi örnekle karşılaştırılıyor.",
           "kurtarma": "Ses kesilirse saymayı biraz hızlandır. Daha sert üfleme.",
           "ipucu": "Bir ses, iki vuruş.",
           "en": {
             "baslik": "Hold through two",
-            "anlatim": "Keep all holes open. Count silently. Start A on one, hold through two and stop on three. Rest through three and four.",
+            "anlatim": "Keep all holes open. Count silently. Start A on one, hold through two and stop on three. Rest through three and four. Listen to the A4 reference again. Compare it with the A you held.",
             "ipucu": "One sound, two beats.",
-            "bak": "Does the sound restart on two?",
+            "bak": "Did the pitch drift away from the reference as you held A?",
             "kurtarma": "If the sound breaks, count a little faster. Avoid blowing harder."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Sesin sonunu dinle",
-          "anlatim": "La4'ü dinle. İki vuruşluk La'yı tekrar çal. Başlangıçla bitişi karşılaştır. Dudakların yorulursa ara ver.",
-          "bak": "Ses biterken inceliyor ya da kalınlaşıyor mu?",
-          "kontrol": "Sesin başı ve sonu aynı yükseklikte duyuluyor.",
+          "anlatim": "La4'ü dinleyip örneği durdur. Birde La çal, ikide sürdür, üçte kes. Dörtte dinlenirken sesin başıyla sonunu karşılaştır. La4 örneğini aç ve son duyduğun sesle karşılaştır. Dudakların yorulursa ara ver.",
+          "bak": "Sesin sonunda La4'e göre incelme veya kalınlaşma duyuyor musun?",
+          "kontrol": "Öğrenci sesin sonunda perde değişip değişmediğini ayırt ediyor.",
           "kurtarma": "Ses kayarsa tek vuruşa dön. Rahatladığında ikinci vuruşu ekle.",
           "ipucu": "Sonuna kadar aynı La.",
           "en": {
             "baslik": "Listen to the ending",
-            "anlatim": "Listen to A4. Play the two-beat A again. Compare the beginning with the end. Rest if your lips get tired.",
+            "anlatim": "Listen to A4 and stop the reference. Play A on one, hold through two and stop on three. Rest on four and compare the start and end of your note. Play the A4 reference and compare it with the end of your note. Rest if your lips get tired.",
             "ipucu": "Keep the same A to the end.",
-            "bak": "Does the pitch rise or fall at the end?",
+            "bak": "Does the end sound higher or lower than A4?",
             "kurtarma": "If the pitch drifts, go back to one beat. Add the second when comfortable."
-          }
+          },
+          "hedef": {}
         }
       ]
     },
@@ -206,57 +227,60 @@
       "sira": 4,
       "baslik": "Ses ve sessizlik",
       "en": "Sound and silence",
-      "alt": "La'ların arasına bir vuruşluk sus koy",
-      "alt_en": "Leave a one-beat rest between As",
+      "alt": "Bir vuruş sustuktan sonra aynı La'ya dön",
+      "alt_en": "Return to the same A after a one-beat rest",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Önce söyle",
-          "anlatim": "Dört eşit vuruş say. Birde ve üçte “la” de. İkiyi ve dördü içinden say.",
-          "bak": "İki hece arasında boşluk var mı?",
-          "kontrol": "İki kısa hece arasında bir vuruş sessizlik duyuluyor.",
+          "tur": "akort",
+          "baslik": "Söyle ve çal",
+          "anlatim": "Dört eşit vuruş say. Birde ve üçte “la” de. İkiyi ve dördü içinden say. La4 örneğini dinleyip durdur. Tüm delikler açıkken söylediğin ritmi La ile çal. Örneği yeniden dinle.",
+          "bak": "İlk La'nın yüksekliği örnekle uyuşuyor mu?",
+          "kontrol": "Öğrenci birde ve üçte La çalıp ilk sesi örnekle karşılaştırıyor.",
           "kurtarma": "Önce “la, sus, la, sus” de. Sonra susları sessiz say.",
           "ipucu": "Bir ve üç sesli.",
           "en": {
-            "baslik": "Say it first",
-            "anlatim": "Count four even beats. Say “la” on one and three. Count two and four silently.",
+            "baslik": "Sing and play",
+            "anlatim": "Count four even beats. Say “la” on one and three. Count two and four silently. Listen to A4 and stop the reference. With all holes open, play the rhythm you sang on A. Listen to the reference again.",
             "ipucu": "Sound on one and three.",
-            "bak": "Is there a gap between syllables?",
+            "bak": "Does your first A match the reference pitch?",
             "kurtarma": "Say “la, rest, la, rest” first. Then count the rests silently."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
-          "baslik": "Bir vuruş çal",
-          "anlatim": "La4'ü dinle. Tüm delikler açıkken birde La çal, ikinin başında kes. İkinci, üçüncü ve dördüncü vuruşlarda sessiz kal.",
-          "bak": "Ses ikiye taşıyor mu?",
-          "kontrol": "Kısa La'dan sonra üç vuruş sessizlik var.",
+          "tur": "akort",
+          "baslik": "Aradan sonra La'yı bul",
+          "anlatim": "La4 örneğini dinleyip durdur. Tüm delikler açıkken birde La çal, ikinin başında kes. İkinci, üçüncü ve dördüncü vuruşlarda sessiz kal. Sonraki birde örneği dinlemeden bir vuruş La çal. Ardından La4'ü açıp karşılaştır.",
+          "bak": "Üç vuruşluk aradan sonraki La örneğe göre nasıl?",
+          "kontrol": "Öğrenci üç vuruşluk aradan sonra çaldığı La'yı örnekle karşılaştırıyor.",
           "kurtarma": "Kesme anını bulmak için önce “la, iki, üç, dört” de.",
           "ipucu": "İkide sessizlik başlar.",
           "en": {
-            "baslik": "Play one beat",
-            "anlatim": "Listen to A4. With all holes open, play A on one and stop as two begins. Stay silent on beats two, three and four.",
+            "baslik": "Find A after a pause",
+            "anlatim": "Listen to A4 and stop the reference. With all holes open, play A on one and stop as two begins. Stay silent on beats two, three and four. On the next one, play A for one beat from memory. Then play the A4 reference and compare.",
             "ipucu": "Silence starts on two.",
-            "bak": "Does the sound spill into two?",
+            "bak": "How does A after the three-beat break compare with the reference?",
             "kurtarma": "To find the cutoff, say “la, two, three, four” first."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Üçte geri dön",
-          "anlatim": "Birde La çal, ikide sus. Üçte aynı La'yı tekrar çal, dörtte sus. Parmakların deliklerden uzak kalsın.",
-          "bak": "İkinci La tam üçte mi geliyor?",
-          "kontrol": "İki ayrı La eşit uzunlukta duyuluyor.",
+          "anlatim": "La4'ü dinleyip örneği durdur. Tüm delikler açıkken birde La çal, ikide sus. Üçte aynı La'yı tekrar çal, dörtte sus. Örneği yeniden dinle ve bu kez üçüncü vuruştaki La'ya odaklan.",
+          "bak": "Üçte çaldığın La örnekle aynı yükseklikte mi?",
+          "kontrol": "Öğrenci bir vuruşluk sustan sonraki La'yı örnekle karşılaştırıyor.",
           "kurtarma": "Erken girersen ikiyi içinden tam sayıp sonra üfle.",
           "ipucu": "Çal, sus, çal, sus.",
           "en": {
             "baslik": "Come back on three",
-            "anlatim": "Play A on one, rest on two. Play the same A on three and rest on four. Keep your fingers clear of the holes.",
+            "anlatim": "Listen to A4 and stop the reference. With all holes open, play A on one and rest on two. Play A again on three and rest on four. Listen to the reference again, focusing this time on the A on beat three.",
             "ipucu": "Play, rest, play, rest.",
-            "bak": "Does the second A come right on three?",
+            "bak": "Does the A on three match the reference pitch?",
             "kurtarma": "If you come in early, count all of two silently before blowing."
-          }
+          },
+          "hedef": {}
         }
       ]
     },
@@ -267,41 +291,43 @@
       "sira": 5,
       "baslik": "Kısa ve uzun La",
       "en": "Short and long As",
-      "alt": "Aynı sesle iki farklı ritim çal",
-      "alt_en": "Play two rhythms on the same pitch",
+      "alt": "Kısa ve uzun seslerde La'nın perdesini koru",
+      "alt_en": "Keep short and long notes at the same A pitch",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Kısa başla",
-          "anlatim": "La4'ü dinle. Yedi delik açıkken birde La çal, ikide sus. Üçte yeni bir La'ya başla ve dördün sonuna kadar tut.",
-          "bak": "Hangi La daha uzun?",
-          "kontrol": "Üçte başlayan La, birdekinin iki katı sürüyor.",
+          "anlatim": "La4 örneğini dinleyip durdur. Yedi delik açıkken birde La çal, ikide sus. Üçte yeni bir La'ya başla ve dördün sonuna kadar tut. La4 örneğini tekrar dinle ve uzun sesin sonuyla karşılaştır.",
+          "bak": "Uzun La'nın sonu örneğe göre inceldi mi, kalınlaştı mı?",
+          "kontrol": "Uzun La'nın sonu referansla karşılaştırılıyor.",
           "kurtarma": "İkinci sesi erken kesersen önce üç ve dört boyunca tek bir “la” söyle.",
           "ipucu": "Kısa, sus, uzun.",
           "en": {
             "baslik": "Start short",
-            "anlatim": "Listen to A4. With all seven holes open, play A on one and rest on two. Start another A on three and hold to the end of four.",
+            "anlatim": "Listen to A4 and stop the reference. With all seven holes open, play A on one and rest on two. Start another A on three and hold to the end of four. Listen to the A4 reference again and compare it with the end of the long note.",
             "ipucu": "Short, rest, long.",
-            "bak": "Which A lasts longer?",
+            "bak": "Did the long A end higher or lower than the reference?",
             "kurtarma": "If you cut the second sound short, say one sustained “la” through three and four first."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Uzun başla",
-          "anlatim": "Dinlen. Bu kez La'yı bir ve iki boyunca tut. Üçte sus. Dörtte bir vuruş La çal.",
-          "bak": "Üçüncü vuruş boş mu?",
-          "kontrol": "Uzun La ile kısa La arasında bir vuruş boşluk duyuluyor.",
+          "anlatim": "Dinlen. La4 örneğini dinleyip durdur. Yedi delik açıkken La'yı bir ve iki boyunca tut. Üçte sus. Dörtte bir vuruş La çal. Örneği açıp kısa La ile karşılaştır.",
+          "bak": "Kısa La örnekle aynı yükseklikte mi?",
+          "kontrol": "Öğrenci dörtteki kısa La'yı örnekle karşılaştırıyor.",
           "kurtarma": "Dörtteki sesi kaçırırsan önce “bir, iki, sus, la” diye say.",
           "ipucu": "Uzun, sus, kısa.",
           "en": {
             "baslik": "Start long",
-            "anlatim": "Rest. This time hold A through one and two. Rest on three. Play a one-beat A on four.",
+            "anlatim": "Rest. Listen to A4 and stop the reference. With all seven holes open, hold A through one and two. Rest on three. Play a one-beat A on four. Play the reference and compare it with the short A.",
             "ipucu": "Long, rest, short.",
-            "bak": "Is beat three silent?",
+            "bak": "Does the short A match the reference pitch?",
             "kurtarma": "If you miss the sound on four, count “one, two, rest, la” first."
-          }
+          },
+          "hedef": {}
         },
         {
           "tur": "serbest",
@@ -328,41 +354,43 @@
       "sira": 6,
       "baslik": "La ile soru cevap",
       "en": "A question and answer on A",
-      "alt": "İki kısa cümleyi araya sus koyarak birleştir",
-      "alt_en": "Join two short phrases with a rest between them",
+      "alt": "İki kısa La'ya bir ölçü sonra uzun ve kısa La ile cevap ver",
+      "alt_en": "Answer two short As a bar later with a long A and a short A",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Soruyu çal",
-          "anlatim": "La4'ü dinle. Bütün delikler açık kalsın. Birde ve üçte birer vuruş La çal. İki ve dört sessiz geçsin.",
-          "bak": "İki kısa ses birbirine benziyor mu?",
-          "kontrol": "Aralıklı iki kısa La duyuluyor.",
+          "anlatim": "La4 örneğini dinleyip durdur. Bütün delikler açık kalsın. Birde ve üçte birer vuruş La çal. İki ve dört sessiz geçsin. La4'ü tekrar dinle. İki girişin de örnekle aynı yükseklikte olup olmadığını kontrol et.",
+          "bak": "Hangi giriş örneğe daha yakın, yoksa ikisi de aynı mı?",
+          "kontrol": "Öğrenci iki kısa La'nın perdesini referansla karşılaştırıyor.",
           "kurtarma": "Sesler farklıysa arka deliğin de açık olduğunu kontrol et ve örneği yeniden dinle.",
           "ipucu": "Soru iki kısa La.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Listen to A4. Leave all holes open. Play a one-beat A on one and another on three. Keep two and four silent.",
+            "anlatim": "Listen to A4 and stop the reference. Leave all holes open. Play a one-beat A on one and another on three. Keep two and four silent. Listen to A4 again. Check whether both entries match the reference pitch.",
             "ipucu": "The question has two short As.",
-            "bak": "Do the two short sounds match?",
+            "bak": "Which entry is closer to the reference, or are they the same?",
             "kurtarma": "If they differ, check that the back hole is open too and listen to the reference again."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Cevabı çal",
-          "anlatim": "Birde La'ya başla, ikide sürdür. Üçte sus. Dörtte kısa bir La ile bitir.",
-          "bak": "Dörtteki La ayrı duyuluyor mu?",
-          "kontrol": "Uzun sesin ardından sessizlik ve kısa bir La duyuluyor.",
+          "anlatim": "La4 örneğini dinleyip durdur. Dört vuruş bekle. Tüm delikler açıkken birde La'ya başla, ikide sürdür. Üçte sus. Dörtte kısa bir La ile bitir. La4'ü açıp cevabın ilk sesiyle karşılaştır.",
+          "bak": "Bekledikten sonra uzun La'ya örnekle aynı perdeden girdin mi?",
+          "kontrol": "Öğrenci bir ölçü bekledikten sonra başladığı La'yı örnekle karşılaştırıyor.",
           "kurtarma": "Sus kaybolursa üçü içinden belirgin say.",
           "ipucu": "Cevap uzun başlar.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Start A on one and hold through two. Rest on three. Finish with a short A on four.",
+            "anlatim": "Listen to A4 and stop the reference. Wait four beats. With all holes open, start A on one and hold through two. Rest on three. Finish with a short A on four. Play the A4 reference and compare it with the first note of your answer.",
             "ipucu": "The answer starts long.",
-            "bak": "Is the A on four distinct?",
+            "bak": "After the wait, did your long A start at the reference pitch?",
             "kurtarma": "If the rest disappears, give three a clear silent count."
-          }
+          },
+          "hedef": {}
         },
         {
           "tur": "serbest",

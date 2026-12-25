@@ -74,6 +74,27 @@
             "kurtarma": "If the pitches do not match or you are unsure of the octave, leave the pegs alone. Have a Đàn nguyệt teacher check the tuning before continuing.",
             "ipucu": "Thick G, thin C."
           }
+        },
+        {
+          "baslik": "İki teli sırayla çal",
+          "bak": "İkinci tıkta mızrap tellerden uzak mı?",
+          "kontrol": "Önce pes Sol, sonra tiz Do duyuluyor. Arada yeni bir vuruş yok.",
+          "kurtarma": "İki tel birden çınlarsa bilek hareketini küçült.",
+          "ipucu": "A aşağı vuruş demek. Çizgide yeniden vurma.",
+          "en": {
+            "baslik": "Play the strings in turn",
+            "bak": "Is the pick clear of the strings on click two?",
+            "kurtarma": "If both strings sound at once, shorten your wrist motion.",
+            "ipucu": "A means a downstroke. Skip the stroke on a dash.",
+            "anlatim": "Leave both strings open. A means pick down and a dash means wait without picking. Play A - A - with a downstroke on the thick string (G) on one and the thin string (C) on three. Listen on two and four."
+          },
+          "tur": "ritim",
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "anlatim": "Teller açık kalsın. A aşağı vuruşu, çizgi vurmadan beklemeyi gösterir. A - A - deseninde birde kalın tele (Sol), üçte ince tele (Do) aşağı vur. İki ve dörtte sesi dinle."
         }
       ]
     },
@@ -89,48 +110,58 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sol sesini dinle",
-          "anlatim": "Akordu kontrol ettikten sonra mızrabı köprüden sapa doğru 7 ile 8 cm uzağa getir. Açık kalın tele aşağı vur. Ses sönene kadar dinle.",
+          "anlatim": "Akordu kontrol et. Mızrabı köprüden sapa doğru 7 ile 8 cm uzağa getir. A - - - deseninde ilk tıkta açık kalın tele aşağı vur. Sonraki üç tıkta yeniden vurmadan Sol sesini dinle.",
           "bak": "İnce tel de hareket ediyor mu?",
           "kontrol": "Tek bir pes ses duyuluyor.",
           "kurtarma": "İki tel birden çınlarsa sağ bileğinin hareketini küçült.",
           "ipucu": "Kalın tele bir kez vur.",
           "en": {
             "baslik": "Listen to G",
-            "anlatim": "After checking tuning, move the pick 7 to 8 cm from the bridge toward the neck. Pick down on the open thick string. Listen until the sound fades.",
+            "anlatim": "Check the tuning. Move the pick 7 to 8 cm from the bridge toward the neck. Play A - - - by picking down on the open thick string on the first click. Listen to G for the next three clicks without picking again.",
             "bak": "Does the thin string move too?",
             "kurtarma": "If both strings ring, make a smaller right wrist motion.",
             "ipucu": "Pick the thick string once."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Do sesini bul",
-          "anlatim": "Mızrabı açık ince tele getir. Bir kez aşağı vur. Ses sönünce aynı telde tekrarla.",
+          "anlatim": "Açık ince telde A - A - desenini çal. Bir ve üçte aşağı vur. İki ve dörtte Do sesini dinle.",
           "bak": "Mızrap iki kez de ince tele mi değiyor?",
           "kontrol": "İki vuruşta da aynı tiz ses geliyor.",
           "kurtarma": "Pes ses karışırsa vurmadan önce ince teli gözünle bul.",
           "ipucu": "İnce tel daha tiz.",
           "en": {
             "baslik": "Find C",
-            "anlatim": "Bring the pick to the open thin string. Pick down once. When the sound fades, repeat on that string.",
+            "anlatim": "Play A - A - on the open thin string. Pick down on one and three. Listen to C on two and four.",
             "bak": "Does the pick touch the thin string both times?",
             "kurtarma": "If a low sound creeps in, locate the thin string by sight before picking.",
             "ipucu": "The thin string sounds higher."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Açık kalın tele her tıkta bir kez aşağı vur. Dörde kadar say. Mızrabı geri getirirken tele değme.",
+          "anlatim": "Açık kalın tele her tıkta bir kez aşağı vur. Dörde kadar say. Mızrabı geri getirirken tele değme. Vuruş deseni A A A A.",
           "bak": "Dönüşte ikinci bir ses geliyor mu?",
           "kontrol": "Her tıkta tek bir Sol duyuluyor.",
           "kurtarma": "Fazladan ses gelirse dönüşü telden biraz uzakta yap.",
           "ipucu": "Her tıkta aşağı.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Pick down on the open thick string once per click. Count to four. Clear the string on the return.",
+            "anlatim": "Pick down on the open thick string once per click. Count to four. Clear the string on the return. The picking pattern is A A A A.",
             "bak": "Do you hear another sound on the return?",
             "kurtarma": "If you hear an extra sound, move a little farther from the string on the return.",
             "ipucu": "Down on each click."
@@ -155,48 +186,58 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yukarı vur",
-          "anlatim": "Akordu kontrol et. Mızrabı açık ince telin yere bakan tarafına getir. Sağ bileğini gevşet ve mızrabı yukarı geçir. Sesi dinle.",
+          "anlatim": "Akordu kontrol et. Y yukarı vuruşu gösterir. Mızrabı açık ince telin yere bakan tarafına getir. Bileğini gevşet. Y - Y - deseninde bir ve üçte yukarı vur. İki ve dörtte tele değmeden başlangıç yerine dön.",
           "bak": "Mızrap ince teli aşağıdan yukarı geçiyor mu?",
           "kontrol": "Yukarı harekette tek bir Do duyuluyor.",
           "kurtarma": "Mızrap takılırsa elini gevşet ve daha küçük bir hareket dene.",
           "ipucu": "İnce telin altından başla.",
           "en": {
             "baslik": "Pick up",
-            "anlatim": "Check tuning. Place the pick on the side of the open thin string facing the floor. Relax your right wrist and pick upward. Listen.",
+            "anlatim": "Check the tuning. Y means an upstroke. Start on the side of the open thin string facing the floor. Relax your wrist. Play Y - Y - by picking up on one and three. Return without touching the string on two and four.",
             "bak": "Does the pick cross the thin string from below?",
             "kurtarma": "If it catches, relax your hand and try a smaller motion.",
             "ipucu": "Start below the thin string."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki sesi eşitle",
-          "anlatim": "Açık ince tele bir kez aşağı, bir kez yukarı vur. Dur ve iki vuruşun sesini karşılaştır. Çifti yeniden çal.",
+          "anlatim": "Açık ince telde A Y - - desenini çal. Birde aşağı, ikide yukarı vur. Üç ve dörtte vurmadan iki sesin gürlüğünü karşılaştır.",
           "bak": "Hangi yön daha gür duyuluyor?",
           "kontrol": "İki ses benzer güçte duyuluyor.",
           "kurtarma": "Daha gür çıkan vuruşu hafiflet.",
           "ipucu": "Aynı tel, aynı gürlük.",
           "en": {
             "baslik": "Match the volume",
-            "anlatim": "Pick down once and up once on the open thin string. Pause and compare the two sounds. Play the pair again.",
+            "anlatim": "Play A Y - - on the open thin string. Pick down on one and up on two. On three and four, compare the volume of the two sounds without picking again.",
             "bak": "Which direction sounds louder?",
             "kurtarma": "Soften the louder stroke.",
             "ipucu": "Same string, same volume."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Yönleri sırala",
-          "anlatim": "Açık ince telde dört tık boyunca sırayla aşağı, yukarı, aşağı, yukarı vur. Her tıkta yalnız bir hareket yap.",
+          "anlatim": "Açık ince telde dört tık boyunca sırayla aşağı, yukarı, aşağı, yukarı vur. Her tıkta yalnız bir hareket yap. Vuruş deseni A Y A Y.",
           "bak": "Yukarı vuruş tıktan önce mi geliyor?",
           "kontrol": "Do sesleri eşit aralıklarla geliyor.",
           "kurtarma": "Hızlanırsan önce tıklarla birlikte yönleri söyle, sonra çal.",
           "ipucu": "Bir ve üç aşağı, iki ve dört yukarı.",
           "en": {
             "baslik": "Alternate directions",
-            "anlatim": "On the open thin string, play down, up, down, up over four clicks. Make just one stroke per click.",
+            "anlatim": "On the open thin string, play down, up, down, up over four clicks. Make just one stroke per click. The picking pattern is A Y A Y.",
             "bak": "Does the upstroke come before the click?",
             "kurtarma": "If you rush, say the directions with the clicks before playing.",
             "ipucu": "Down on one and three, up on two and four."
@@ -221,32 +262,37 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki Sol, iki Do",
-          "anlatim": "Akordu kontrol et. Teller açık kalsın. Kalın tele iki kez aşağı vur. Dur, ince teli bul ve ona da iki kez aşağı vur.",
+          "anlatim": "Akordu kontrol et. Açık tellerde A A - - A A - - desenini çal. İlk ölçüde bir ve ikide kalın tele aşağı vur. Üç ve dörtte vurmadan ince tele geç. İkinci ölçüde bir ve ikide ince tele aşağı vur. Üç ve dörtte dinle.",
           "bak": "Tel değişimi hangi vuruştan sonra geliyor?",
           "kontrol": "İki pes sesi iki tiz ses izliyor.",
           "kurtarma": "Sıra karışırsa önce telleri çalmadan mızrapla göster.",
           "ipucu": "İki kalın, iki ince.",
           "en": {
             "baslik": "Two Gs, two Cs",
-            "anlatim": "Check tuning. Leave both strings open. Pick down twice on the thick string. Pause, find the thin string and pick down twice there too.",
+            "anlatim": "Check the tuning. Play A A - - A A - - on open strings. In the first bar, pick down on the thick string on one and two. Move to the thin string without picking on three and four. In the second bar, pick down on the thin string on one and two. Listen on three and four.",
             "bak": "After which stroke do you change strings?",
             "kurtarma": "If you lose the order, point to the strings with the pick before playing.",
             "ipucu": "Two thick, two thin."
+          },
+          "hedef": {
+            "vurus": "A A - - A A - -",
+            "tempo": 60,
+            "olcu": 4
           }
         },
         {
           "tur": "ritim",
           "baslik": "Durmadan değiştir",
-          "anlatim": "Dört tık say. Bir ve ikide açık kalın tele, üç ve dörtte açık ince tele aşağı vur. İkiden sonra saymayı sürdür.",
+          "anlatim": "Dört tık say. Bir ve ikide açık kalın tele, üç ve dörtte açık ince tele aşağı vur. İkiden sonra saymayı sürdür. Vuruş deseni A A A A.",
           "bak": "Üçüncü tıkta mızrap ince telde mi?",
           "kontrol": "Tel değişirken vuruşların arası açılmıyor.",
           "kurtarma": "Geç kalırsan ikinci vuruş biter bitmez gözünü ince tele çevir.",
           "ipucu": "Üçte ince tele geç.",
           "en": {
             "baslik": "Change without pausing",
-            "anlatim": "Count four clicks. Pick down on the open thick string on one and two, then on the open thin string on three and four. Keep counting after two.",
+            "anlatim": "Count four clicks. Pick down on the open thick string on one and two, then on the open thin string on three and four. Keep counting after two. The picking pattern is A A A A.",
             "bak": "Is the pick at the thin string on click three?",
             "kurtarma": "If you arrive late, look at the thin string as soon as the second stroke ends.",
             "ipucu": "Switch to thin on three."
@@ -260,14 +306,14 @@
         {
           "tur": "ritim",
           "baslik": "Her tıkta tel değiştir",
-          "anlatim": "Açık tellerde kalın, ince, kalın, ince sırasıyla çal. Her tıkta bir kez aşağı vur.",
+          "anlatim": "Açık tellerde kalın, ince, kalın, ince sırasıyla çal. Her tıkta bir kez aşağı vur. Vuruş deseni A A A A.",
           "bak": "Sağ el her vuruştan sonra diğer tele geçiyor mu?",
           "kontrol": "Ses sırayla yükselip alçalıyor ve tizde bitiyor.",
           "kurtarma": "Yetişemezsen tıklar olmadan yavaşça dene.",
           "ipucu": "Sol, Do, Sol, Do.",
           "en": {
             "baslik": "Switch on every click",
-            "anlatim": "Play the open strings in order, thick, thin, thick, thin. Pick down once per click.",
+            "anlatim": "Play the open strings in order, thick, thin, thick, thin. Pick down once per click. The picking pattern is A A A A.",
             "bak": "Does your right hand change strings after each stroke?",
             "kurtarma": "If you fall behind, try slowly without clicks.",
             "ipucu": "G, C, G, C."
@@ -292,51 +338,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Köprüye yaklaş",
-          "anlatim": "Akordu kontrol et. Köprüden sapa doğru 7 ile 8 cm uzakta açık kalın tele aşağı vur. Sonra köprüye yaklaş. Bu kez köprüden 3 ile 4 cm uzakta aynı tele aynı güçle vur.",
+          "anlatim": "Akordu kontrol et. Açık kalın telde A - A - desenini çal. Birde köprüden sapa doğru 7 ile 8 cm uzakta aşağı vur. İkide köprüye yaklaş. Üçte köprüden 3 ile 4 cm uzakta aynı güçle aşağı vur. Dörtte tınıyı dinle.",
           "bak": "Yalnızca vuruş yeri mi değişti?",
           "kontrol": "Köprüye yakın vuruş daha keskin duyuluyor.",
           "kurtarma": "Farkı duyamazsan her sesin sönmesini bekle.",
           "ipucu": "Köprüye yakın ses daha keskin.",
           "en": {
             "baslik": "Move closer to the bridge",
-            "anlatim": "Check tuning. Pick down on the open thick string 7 to 8 cm from the bridge toward the neck. Move closer to the bridge. Pick the same string with the same force 3 to 4 cm from the bridge.",
+            "anlatim": "Check the tuning. Play A - A - on the open thick string. On one, pick down 7 to 8 cm from the bridge toward the neck. Move closer to the bridge on two. On three, pick down with the same force 3 to 4 cm from the bridge. Listen to the tone on four.",
             "bak": "Did only the picking point change?",
             "kurtarma": "If the difference is hard to hear, let each sound fade.",
             "ipucu": "Closer to the bridge sounds sharper in tone."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 50,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sapa doğru ilerle",
-          "anlatim": "Köprüden sapa doğru 15 ile 16 cm ilerle. Açık kalın tele aşağı vur. Sonra köprüden 7 ile 8 cm uzakta tekrar çal.",
+          "anlatim": "Açık kalın telde A - A - desenini çal. Birde köprüden sapa doğru 15 ile 16 cm uzakta aşağı vur. İkide elini köprüye doğru kaydır. Üçte köprüden 7 ile 8 cm uzakta aynı güçle aşağı vur. Dörtte tınıları karşılaştır.",
           "bak": "Mesafeyi her seferinde köprüden mi ölçüyorsun?",
           "kontrol": "Sapa yakın ses daha yumuşak, geri dönünce daha dolgun.",
           "kurtarma": "Ses zayıflarsa daha sert vurma. Aynı güçle iki yeri yeniden karşılaştır.",
           "ipucu": "Sapa doğru gittikçe tını yumuşar.",
           "en": {
             "baslik": "Move toward the neck",
-            "anlatim": "Move 15 to 16 cm from the bridge toward the neck. Pick down on the open thick string. Play again 7 to 8 cm from the bridge.",
+            "anlatim": "Play A - A - on the open thick string. On one, pick down 15 to 16 cm from the bridge toward the neck. Move your hand toward the bridge on two. On three, pick down with the same force 7 to 8 cm from the bridge. Compare the tones on four.",
             "bak": "Do you measure from the bridge each time?",
             "kurtarma": "If the sound gets weaker, avoid hitting harder. Compare both spots again with equal force.",
             "ipucu": "The tone softens toward the neck."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 50,
+            "olcu": 4
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Keskin sesten yumuşak sese",
-          "anlatim": "Açık kalın tele üç kez aşağı vur. Köprüden sapa doğru sırasıyla 4, 8 ve 16 cm uzaklıktan çal. Her sesten sonra tınıyı bir sözcükle tarif et.",
+          "anlatim": "Açık kalın telde A - A - A - - - desenini çal. Köprüden sapa doğru ölç. İlk ölçüde birde 4 cm, üçte 8 cm uzakta aşağı vur. İkinci ölçüde yalnız birde 16 cm uzakta aşağı vur. Çizgilerde vurmadan dinle. Sonunda her tınıyı bir sözcükle tarif et.",
           "bak": "Üç vuruş da aynı telde mi?",
           "kontrol": "Sol sesi aynı kalırken tını değişiyor.",
           "kurtarma": "Yerler karışırsa her vuruştan önce köprüyü yeniden bul.",
           "ipucu": "Keskin, dolgun, yumuşak.",
           "en": {
             "baslik": "From crisp to soft",
-            "anlatim": "Play three downstrokes on the open thick string. Pick 4, 8 and 16 cm from the bridge toward the neck, in that order. Describe each tone in one word.",
+            "anlatim": "Play A - A - A - - - on the open thick string. Measure from the bridge toward the neck. In the first bar, pick down at 4 cm on one and 8 cm on three. In the second bar, pick down at 16 cm on one only. Listen without picking on each dash. At the end, describe each tone in one word.",
             "bak": "Are all three strokes on the same string?",
             "kurtarma": "If you mix up the spots, find the bridge again before each stroke.",
             "ipucu": "Crisp, full, soft."
+          },
+          "hedef": {
+            "vurus": "A - A - A - - -",
+            "tempo": 50,
+            "olcu": 4
           }
         }
       ]
@@ -355,14 +416,14 @@
         {
           "tur": "ritim",
           "baslik": "Soruyu çal",
-          "anlatim": "Akordu kontrol et. Köprüden sapa doğru 8 cm uzakta çal. Açık tellerde birde Sol, ikide Sol, üçte Do çal. Hep aşağı vur. Dörtte yeniden vurma, Do çınlasın.",
+          "anlatim": "Akordu kontrol et. Köprüden sapa doğru 8 cm uzakta çal. Açık tellerde birde Sol, ikide Sol, üçte Do çal. Hep aşağı vur. Dörtte yeniden vurma, Do çınlasın. Vuruş deseni A A A -.",
           "bak": "Dörtte mızrap bekliyor mu?",
           "kontrol": "Pes başlayan soru tizde uzuyor.",
           "kurtarma": "Dörtte de vuruyorsan o tıkta içinden “bekle” de.",
           "ipucu": "Sol, Sol, Do, bekle.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Check tuning. Play 8 cm from the bridge toward the neck. On open strings play G on one, G on two and C on three. Use downstrokes. On four let C ring without picking again.",
+            "anlatim": "Check tuning. Play 8 cm from the bridge toward the neck. On open strings play G on one, G on two and C on three. Use downstrokes. On four let C ring without picking again. The picking pattern is A A A -.",
             "bak": "Does the pick wait on four?",
             "kurtarma": "If you pick on four, think “wait” on that click.",
             "ipucu": "G, G, C, wait."
@@ -376,14 +437,14 @@
         {
           "tur": "ritim",
           "baslik": "Cevabı çal",
-          "anlatim": "Bu kez açık ince telden başla. Birde Do, ikide Do, üçte açık kalın telde Sol çal. Hep aşağı vur. Dörtte Sol çınlasın.",
+          "anlatim": "Bu kez açık ince telden başla. Birde Do, ikide Do, üçte açık kalın telde Sol çal. Hep aşağı vur. Dörtte Sol çınlasın. Vuruş deseni A A A -.",
           "bak": "Üçte kalın tele geçtin mi?",
           "kontrol": "Cevap pes seste bitiyor.",
           "kurtarma": "Soruya dönüyorsan başlamadan önce ince teli göster.",
           "ipucu": "Do, Do, Sol, bekle.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Start on the open thin string this time. Play C on one, C on two and open thick G on three. Use downstrokes. Let G ring on four.",
+            "anlatim": "Start on the open thin string this time. Play C on one, C on two and open thick G on three. Use downstrokes. Let G ring on four. The picking pattern is A A A -.",
             "bak": "Did you switch to the thick string on three?",
             "kurtarma": "If you slip back into the question, point to the thin string before starting.",
             "ipucu": "C, C, G, wait."
@@ -397,14 +458,14 @@
         {
           "tur": "ritim",
           "baslik": "İki ölçüyü birleştir",
-          "anlatim": "Açık tellerde her sesi aşağı vuruşla çal. İlk dört tıkta Sol, Sol, Do, bekle. Sonraki dört tıkta Do, Do, Sol, bekle. Araya fazladan tık koyma.",
+          "anlatim": "Açık tellerde her sesi aşağı vuruşla çal. İlk dört tıkta Sol, Sol, Do, bekle. Sonraki dört tıkta Do, Do, Sol, bekle. Araya fazladan tık koyma. Vuruş deseni A A A - A A A -.",
           "bak": "İkinci ölçü Do ile mi başlıyor?",
           "kontrol": "Soru tizde asılı kalıyor, cevap peste bitiyor.",
           "kurtarma": "Geçişte duraksarsan ilk ölçünün dördüncü tıkında mızrabı ince teldeki yeni vuruşa hazırla.",
           "ipucu": "Do çınlarken ince telde kal.",
           "en": {
             "baslik": "Join the two bars",
-            "anlatim": "Use downstrokes on open strings. For the first four clicks play G, G, C, wait. For the next four play C, C, G, wait. Keep going without adding a click.",
+            "anlatim": "Use downstrokes on open strings. For the first four clicks play G, G, C, wait. For the next four play C, C, G, wait. Keep going without adding a click. The picking pattern is A A A - A A A -.",
             "bak": "Does the second bar start on C?",
             "kurtarma": "If you hesitate, get ready to pick the thin string again on beat four of the first bar.",
             "ipucu": "Stay on the thin string while C rings."

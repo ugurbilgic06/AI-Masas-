@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "İlk tutuş ve akort kontrolü",
       "en": "Holding and checking your tiple",
-      "alt": "Dört tel grubunu tanı ve akordu dinle",
-      "alt_en": "Identify four courses and check the tuning",
+      "alt": "Dört grubu tanı, akordu kontrol et ve ilk Mi’yi çal",
+      "alt_en": "Identify the four courses, check the tuning and play your first E",
       "dk": 6,
       "adimlar": [
         {
@@ -58,6 +58,27 @@
             "bak": "Is just one string vibrating at a time?",
             "kurtarma": "If two strings sound together, wait for them to fade and try one again."
           }
+        },
+        {
+          "bak": "Her ses iki sayım boyunca sürüyor mu?",
+          "kontrol": "İkinci Mi ilkinden iki sayım sonra başlıyor.",
+          "kurtarma": "Erken çalıyorsan ikinci sayımı sesli söyle.",
+          "ipucu": "Çal, dinle, çal, dinle.",
+          "en": {
+            "bak": "Does each sound last two counts?",
+            "kurtarma": "If you play too soon, say the second count aloud.",
+            "ipucu": "Play, listen, play, listen.",
+            "baslik": "Two Es on one string",
+            "anlatim": "Leave the string nearest the floor open. Play E4 E4 with your right index finger. Pluck on one and three, letting each note ring for two counts."
+          },
+          "baslik": "Tek telde iki Mi",
+          "anlatim": "Yere en yakın teli boş bırak. Sağ işaret parmağınla Mi4 Mi4 çal. Birde ve üçte teli çek, her sesi iki sayım uzat.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "E4 E4",
+            "sureler": "2 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -73,19 +94,24 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Üç Mi, tek hareket",
-          "anlatim": "Sol elinle perdeye basma. Sağ işaret parmağınla yere en yakın üç Mi telini tek harekette çal. Ses sönene dek dinle.",
+          "tur": "nota",
+          "baslik": "Üç Mi telinde kısa ve uzun sesler",
+          "anlatim": "Boş Mi grubunda Mi4 Mi4 Mi4 çal. Her seferinde sağ işaret parmağınla üç teli tek harekette çal. İlk iki sese birer sayım ayır, son sesi iki sayım uzat.",
           "bak": "Parmak yalnız Mi grubuna mı değiyor?",
-          "kontrol": "Tek bir parlak Mi sesi uzuyor.",
+          "kontrol": "İki kısa Mi’nin ardından son Mi iki sayım çınlıyor.",
           "kurtarma": "Si de duyulursa hareketi Mi grubuyla sınırla.",
           "ipucu": "Üç tele birden dokun.",
           "en": {
-            "baslik": "Three Es in one motion",
-            "anlatim": "Leave the strings open. Play the three E strings nearest the floor in one motion with your right index finger. Listen until the sound fades.",
+            "baslik": "Short and long notes on the three E strings",
+            "anlatim": "Play E4 E4 E4 on the open E course. Brush all three strings in one motion with your right index finger each time. Give the first two notes one beat each and let the last ring for two beats.",
             "ipucu": "Catch all three strings.",
             "bak": "Does your finger touch only the E course?",
             "kurtarma": "If B rings too, keep the motion within the E course."
+          },
+          "hedef": {
+            "notalar": "E4 E4 E4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         },
         {
@@ -105,19 +131,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi’ye geri dön",
-          "anlatim": "Sağ işaret parmağınla boş grupları Mi, Si, Si, Mi sırasıyla çal. Her gruba bir sayım ayır. Son Mi’yi uzat.",
+          "anlatim": "Sağ işaret parmağınla boş tellerde Mi4 Si3 Si3 Mi4 çal. Her grubun yalnız orta telini çek. İlk üç sese birer sayım ayır, son Mi’yi iki sayım uzat.",
           "bak": "El Mi’den bir grup yukarı gidip dönüyor mu?",
           "kontrol": "Ortada iki ayrı Si, sonda tek Mi duyuluyor.",
           "kurtarma": "Dönüşte şaşırırsan önce sıralamayı telleri göstererek söyle.",
           "ipucu": "Mi, iki Si, Mi.",
           "en": {
             "baslik": "Return to E",
-            "anlatim": "Play the open courses E, B, B, E with your right index finger. Give each one a beat. Let the final E ring.",
+            "anlatim": "Play E4 B3 B3 E4 on open strings with your right index finger. Pluck only the middle string of each course. Give the first three notes one beat each and hold the final E for two beats.",
             "ipucu": "E, two Bs, E.",
             "bak": "Does your hand go up one course from E and return?",
             "kurtarma": "If you lose the way back, point to the courses and say the sequence first."
+          },
+          "hedef": {
+            "notalar": "E4 B3 B3 E4",
+            "sureler": "1 1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -134,51 +165,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re ve Sol’u bul",
-          "anlatim": "En üstteki Re grubunu sağ işaret parmağınla çal. Bir grup aşağı inip Sol’u çal. İkisini de boş bırak.",
+          "anlatim": "En üstteki Re grubunun ve hemen altındaki Sol grubunun orta tellerini boş bırak. Sağ işaret parmağınla Re3 Sol3 Re3 Sol3 çal. Her sesi iki sayım uzat.",
           "bak": "Re ile Sol yan yana mı?",
           "kontrol": "Üstteki iki gruptan sırayla iki farklı ses geliyor.",
           "kurtarma": "Si’ye kadar indiysen bir grup yukarı dön.",
           "ipucu": "Üstte Re, hemen altında Sol.",
           "en": {
             "baslik": "Find D and G",
-            "anlatim": "Play the top D course with your right index finger. Move down one course and play G. Leave both open.",
+            "anlatim": "Use the open middle strings of the top D course and the G course just below it. Play D3 G3 D3 G3 with your right index finger. Let each note ring for two beats.",
             "ipucu": "D on top, G just below.",
             "bak": "Are D and G next to each other?",
             "kurtarma": "If you reach B, move back up one course."
+          },
+          "hedef": {
+            "notalar": "D3 G3 D3 G3",
+            "sureler": "2 2 2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dört basamak",
-          "anlatim": "Birden dörde kadar eşit aralıklarla say. Sağ işaret parmağınla her sayıda bir boş grup çal. Re, Sol, Si, Mi diye aşağı in.",
+          "anlatim": "Birden dörde kadar eşit sayarken Re3 Sol3 Si3 Mi4 çal. En üst gruptan başla. Sağ işaret parmağınla her sayıda bir grubun boş orta telini çek ve sıradaki gruba in.",
           "bak": "Her sayıda bir sonraki gruba geçiyor musun?",
           "kontrol": "Dört ayrı ses başlangıcı duyuluyor.",
           "kurtarma": "Grup atlarsan Re ve Sol’u, ardından Si ve Mi’yi ikili çalış.",
           "ipucu": "Her sayıda bir grup.",
           "en": {
             "baslik": "Four steps",
-            "anlatim": "Count evenly from one to four. Play one open course per count with your right index finger. Go down through D, G, B, E.",
+            "anlatim": "Count evenly from one to four and play D3 G3 B3 E4. Start at the top course. On each beat, pluck the open middle string of one course with your right index finger and move down to the next.",
             "ipucu": "One course per count.",
             "bak": "Do you move to the next course on each count?",
             "kurtarma": "If you skip a course, practice D and G as a pair, then B and E."
+          },
+          "hedef": {
+            "notalar": "D3 G3 B3 E4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Tek vuruşta birleştir",
-          "anlatim": "Sağ elini Re’den Mi’ye doğru tek harekette indir. Boş teller birlikte çınlasın. Elini tellerden uzakta başlangıca getir.",
+          "anlatim": "Boş tellerde A - A - desenini çal. Birde ve üçte sağ elini Re’den Mi’ye tek harekette indir. İkide ve dörtte teller çınlarken elini tellere değmeden geri getir. A aşağı vuruşu, kısa çizgi yeni vuruş yapmadan beklemeyi gösterir.",
           "bak": "Dönüş sessiz mi?",
-          "kontrol": "Tek vuruş duyuluyor, dönüşte yeni ses başlamıyor.",
+          "kontrol": "Her aşağı vuruşta dört grup birlikte çınlıyor, dönüşte yeni ses başlamıyor.",
           "kurtarma": "Ses basamak basamak gelirse gruplar arasında beklemeden geç.",
           "ipucu": "Aşağı çal, sessiz dön.",
           "en": {
             "baslik": "Join them in one stroke",
-            "anlatim": "Sweep your right hand down from D to E in one motion. Let the open strings ring together. Return without touching them.",
+            "anlatim": "Play A - A - on open strings. On one and three, sweep your right hand down from D to E in one motion. On two and four, return without touching the strings as they ring. A means strum down. A dash means wait without striking again.",
             "ipucu": "Play down, return silently.",
             "bak": "Is the return silent?",
             "kurtarma": "If the sounds come in steps, move between courses without pausing."
+          },
+          "hedef": {
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 60
           }
         }
       ]
@@ -190,8 +236,8 @@
       "sira": 4,
       "baslik": "İlk akorun Do majör",
       "en": "Your first chord in C major",
-      "alt": "İki parmağı sırayla yerleştir",
-      "alt_en": "Place two fingers one at a time",
+      "alt": "Si’den Do’ya geç ve iki parmakla Do majör çal",
+      "alt_en": "Move from B to C and play C major with two fingers",
       "dk": 7,
       "adimlar": [
         {
@@ -211,38 +257,46 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Si grubundan Do çıkar",
-          "anlatim": "Yerden ikinci grup olan Si’nin üç teline sol işaret parmağınla birinci perdede bas. Sağ işaret parmağınla bu grubu çal. Sol işaret parmağını kaldırıp aynı grubu yeniden çal.",
+          "anlatim": "Yerden ikinci grup olan Si’nin üç teline sol işaret parmağınla birinci perdede bas. Sağ işaret parmağınla yalnız orta teli çekerek Do4 Si3 Do4 Si3 çal. Do için bas, Si için kaldır. Her sese iki sayım ayır.",
           "bak": "Parmak ilk metalin hemen yanında mı?",
           "kontrol": "Basılı Do’dan boş Si’ye geçince ses biraz pesleşiyor.",
           "kurtarma": "Cızırtı varsa parmağını metalin üstüne çıkmadan ona yaklaştır.",
           "ipucu": "Si grubu, birinci perde.",
           "en": {
             "baslik": "Turn B into C",
-            "anlatim": "Press all three strings of B, the second course from the floor, at fret one with your left index finger. Play the course with your right index finger. Lift your left index and play the same course again.",
+            "anlatim": "Press all three strings of the B course, second from the floor, at fret one with your left index finger. Pluck only the middle string with your right index finger to play C4 B3 C4 B3. Press for C and lift for B. Give each note two beats.",
             "ipucu": "B course, fret one.",
             "bak": "Is your finger right beside the first wire?",
             "kurtarma": "If it buzzes, move closer to the wire without landing on it."
+          },
+          "hedef": {
+            "notalar": "C4 B3 C4 B3",
+            "sureler": "2 2 2 2",
+            "tempo": 60
           }
         },
         {
           "tur": "akor",
           "baslik": "Do majörü kur",
-          "anlatim": "Sol işaret parmağını Si grubunda birinci perdeye geri koy. Sol orta parmağınla en üstteki Re grubunun üç teline ikinci perdede bas. Sol ve Mi grupları boş kalsın. Sağ elinle yukarıdan aşağı çal.",
+          "anlatim": "Sol işaret parmağını Si grubunda birinci perdeye geri koy. Sol orta parmağınla en üstteki Re grubunun üç teline ikinci perdede bas. Sol ve Mi grupları boş kalsın. Do majör (C) akorunu A - - deseniyle çal. Birde sağ elinle aşağı vur, iki ve üçte akoru çınlat.",
           "bak": "Sol ve Mi grupları serbest mi?",
           "kontrol": "Dört grup da takılmadan çınlıyor.",
           "kurtarma": "Boğuk ses varsa grupları tek tek çal. Komşu tele değen parmağı düzelt.",
           "ipucu": "İşaret Si’de bir, orta Re’de iki.",
           "en": {
             "baslik": "Form C major",
-            "anlatim": "Put your left index back on B at fret one. With your left middle finger press the three strings of the top D course at fret two. Leave G and E open. Strum down with your right hand.",
+            "anlatim": "Put your left index back on B at fret one. With your left middle finger press the three strings of the top D course at fret two. Leave G and E open. Play C major (C) using A - -. Strum down with your right hand on one and let the chord ring through two and three.",
             "ipucu": "Index on B at one, middle on D at two.",
             "bak": "Are G and E clear?",
             "kurtarma": "If the sound is muffled, play each course separately. Adjust any finger touching a neighboring string."
           },
           "hedef": {
-            "akorlar": "C"
+            "akorlar": "C",
+            "olcu": 3,
+            "vurus": "A - -",
+            "tempo": 60
           }
         }
       ]
@@ -261,14 +315,14 @@
         {
           "tur": "ritim",
           "baslik": "Birde aşağı",
-          "anlatim": "Telleri boş bırak. Bir, iki, üç diye eşit say. Birde sağ elinle Re’den Mi’ye in. İki ve üçte yeniden vurma. Elini sessizce geri getir ve tekrarla.",
+          "anlatim": "A - - A - - desenini çal. Telleri boş bırak. Bir, iki, üç diye eşit say. Birde sağ elinle Re’den Mi’ye in. İki ve üçte yeniden vurma. Elini sessizce geri getir ve tekrarla.",
           "bak": "El yalnız birde mi çalıyor?",
           "kontrol": "Vuruşların arasında iki sayım geçiyor.",
           "kurtarma": "Erken girersen iki ve üçü sesli say.",
           "ipucu": "Birde çal, iki ve üçte bekle.",
           "en": {
             "baslik": "Down on one",
-            "anlatim": "Leave the strings open. Count one, two, three evenly. On one sweep your right hand down from D to E. Make no new stroke on two or three. Return silently and repeat.",
+            "anlatim": "Play the pattern A - - A - -. Leave the strings open. Count one, two, three evenly. On one sweep your right hand down from D to E. Make no new stroke on two or three. Return silently and repeat.",
             "ipucu": "Play on one, wait on two and three.",
             "bak": "Does the hand play only on one?",
             "kurtarma": "If you come in early, say two and three aloud."
@@ -282,14 +336,14 @@
         {
           "tur": "ritim",
           "baslik": "Başparmakla yukarı",
-          "anlatim": "Birde sağ elinle aşağı çal. İkide sağ başparmağınla Mi’den Re’ye doğru yukarı çal. Üçte bekle. Aynı sırayı tekrarla.",
+          "anlatim": "A Y - A Y - desenini çal. Birde sağ elinle aşağı çal. İkide sağ başparmağınla Mi’den Re’ye doğru yukarı çal. Üçte bekle. Aynı sırayı tekrarla. Y yukarı vuruşu gösterir.",
           "bak": "Başparmak Mi’den mi başlıyor?",
           "kontrol": "Aşağı ve yukarı vuruşun ardından bir sayım boş kalıyor.",
           "kurtarma": "Başparmak takılırsa tellere daha hafif dokun.",
           "ipucu": "Aşağı, yukarı, bekle.",
           "en": {
             "baslik": "Up with the thumb",
-            "anlatim": "Strum down with your right hand on one. On two sweep your right thumb up from E to D. Wait on three. Repeat the sequence.",
+            "anlatim": "Play the pattern A Y - A Y -. Strum down with your right hand on one. On two sweep your right thumb up from E to D. Wait on three. Repeat the sequence. Y means strum up.",
             "ipucu": "Down, up, wait.",
             "bak": "Does the thumb start at E?",
             "kurtarma": "If the thumb catches, brush the strings more lightly."
@@ -303,14 +357,14 @@
         {
           "tur": "ritim",
           "baslik": "İki kez yukarı",
-          "anlatim": "Birde aşağı, ikide sağ başparmakla yukarı çal. Başparmağı tellere değmeden Mi’nin altına getir. Üçte tekrar yukarı çal. İki ölçü sürdür.",
+          "anlatim": "A Y Y A Y Y desenini çal. Birde aşağı, ikide sağ başparmakla yukarı çal. Başparmağı tellere değmeden Mi’nin altına getir. Üçte tekrar yukarı çal. İki ölçü sürdür.",
           "bak": "İki yukarı vuruş arasında el sessizce iniyor mu?",
           "kontrol": "Her ölçüde eşit aralıklı üç vuruş duyuluyor.",
           "kurtarma": "Araya fazladan ses girerse iki yukarı vuruşu yavaşça çalış.",
           "ipucu": "Aşağı, yukarı, yukarı.",
           "en": {
             "baslik": "Two upstrokes",
-            "anlatim": "Play down on one and up with your right thumb on two. Bring the thumb back below E without touching the strings. Play up again on three. Keep going for two bars.",
+            "anlatim": "Play the pattern A Y Y A Y Y. Play down on one and up with your right thumb on two. Bring the thumb back below E without touching the strings. Play up again on three. Keep going for two bars.",
             "ipucu": "Down, up, up.",
             "bak": "Does your hand drop silently between upstrokes?",
             "kurtarma": "If an extra sound slips in, practice the two upstrokes slowly."
@@ -337,33 +391,36 @@
         {
           "tur": "akor",
           "baslik": "Akoru yeniden bul",
-          "anlatim": "Sol işaret parmağını Si grubunda birinci perdeye, sol orta parmağını Re grubunda ikinci perdeye koy. Sağ işaret parmağınla en üstten yere doğru her grubu ayrı çal. Ardından dört tel grubunu her vuruşta yukarıdan aşağı tek seferde çal.",
+          "anlatim": "Sol işaret parmağını Si grubunda birinci perdeye, sol orta parmağını Re grubunda ikinci perdeye koy. Sağ işaret parmağınla en üstten yere doğru her grubu ayrı çal. Ardından Do majör (C) akorunu A A A deseniyle çal. Üç sayımın her birinde dört gruba birden aşağı vur.",
           "bak": "İki parmak da yerinde kalıyor mu?",
           "kontrol": "Sırayla Mi, Sol, Do, Mi duyuluyor.",
           "kurtarma": "Boş Sol kısılıyorsa iki yanındaki parmakların Sol tellerine değip değmediğine bak.",
           "ipucu": "Üstten alta Mi, Sol, Do, Mi.",
           "en": {
             "baslik": "Find the chord again",
-            "anlatim": "Set your left index on B at fret one and your left middle finger on D at fret two. Play each course separately with your right index finger from the top toward the floor. Then strum all four courses in one downstroke on each beat.",
+            "anlatim": "Set your left index on B at fret one and your left middle finger on D at fret two. Play each course separately with your right index finger from the top toward the floor. Then play C major (C) using A A A. Strum down across all four courses on each of the three beats.",
             "ipucu": "Top to bottom, E, G, C, E.",
             "bak": "Do both fingers stay in place?",
             "kurtarma": "If open G is muted, check whether either finger beside it touches the G strings."
           },
           "hedef": {
-            "akorlar": "C"
+            "akorlar": "C",
+            "olcu": 3,
+            "vurus": "A A A",
+            "tempo": 60
           }
         },
         {
           "tur": "ritim",
           "baslik": "Birinci vuruşu öne çıkar",
-          "anlatim": "Do majörü tut. Birde sağ elinle aşağı çal. İki ve üçte sağ başparmakla daha hafif yukarı çal. İki ölçü boyunca saymayı sürdür.",
+          "anlatim": "A Y Y A Y Y desenini çal. Do majörü tut. Birde sağ elinle aşağı çal. İki ve üçte sağ başparmakla daha hafif yukarı çal. İki ölçü boyunca saymayı sürdür.",
           "bak": "Yukarı vuruşlar daha hafif mi?",
           "kontrol": "Her üçlüde ilk vuruş belirgin, aralıklar eşit.",
           "kurtarma": "Vurgu yaparken hızlanırsan yalnız yukarı vuruşları hafiflet.",
           "ipucu": "Güçlü, hafif, hafif.",
           "en": {
             "baslik": "Bring out beat one",
-            "anlatim": "Hold C major. Strum down with your right hand on one. Play lighter upstrokes with your right thumb on two and three. Keep counting for two bars.",
+            "anlatim": "Play the pattern A Y Y A Y Y. Hold C major. Strum down with your right hand on one. Play lighter upstrokes with your right thumb on two and three. Keep counting for two bars.",
             "ipucu": "Strong, light, light.",
             "bak": "Are the upstrokes lighter?",
             "kurtarma": "If accenting makes you rush, just soften the upstrokes."
@@ -377,14 +434,14 @@
         {
           "tur": "ritim",
           "baslik": "Son akoru dinle",
-          "anlatim": "Do majörde üç ölçü aşağı, yukarı, yukarı çal. Dördüncü ölçüde yalnız birde aşağı vur. İki ve üç boyunca akoru tut. Ses sönünce sol elini gevşet.",
+          "anlatim": "A Y Y A Y Y A Y Y A - - desenini çal. Do majörde üç ölçü aşağı, yukarı, yukarı çal. Dördüncü ölçüde yalnız birde aşağı vur. İki ve üç boyunca akoru tut. Ses sönünce sol elini gevşet.",
           "bak": "Son vuruştan sonra sağ el tellerden uzak mı?",
           "kontrol": "Son akor yeni bir vuruş olmadan uzuyor.",
           "kurtarma": "Bitişi kaçırırsan önce sadece üçüncü ve dördüncü ölçüyü birleştir.",
           "ipucu": "Dördüncü ölçüde bir kez vur.",
           "en": {
             "baslik": "Listen to the closing chord",
-            "anlatim": "Play down, up, up for three bars on C major. In bar four play only a downstroke on one. Hold the chord through two and three. Relax your left hand as the sound fades.",
+            "anlatim": "Play the pattern A Y Y A Y Y A Y Y A - -. Play down, up, up for three bars on C major. In bar four play only a downstroke on one. Hold the chord through two and three. Relax your left hand as the sound fades.",
             "ipucu": "One stroke in bar four.",
             "bak": "Does the right hand stay clear after the last stroke?",
             "kurtarma": "If you miss the ending, first link just bars three and four."

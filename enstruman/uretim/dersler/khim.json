@@ -105,35 +105,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol elle vur ve kaldır",
-          "anlatim": "Sol çubuğu eşikle paralel tut. Bileğinden küçük bir hareketle yakın grubun üç teline aynı anda bir kez vur. Çubuğun hemen geri sekmesine izin ver. Sesin sönmesini dinle.",
+          "anlatim": "D--- deseninde D ile yakın gruba vur. Her çizgide bir sayı bekle. Her sayımda bir işaret ilerle. Bir metronom vuruşuna iki sayı sığdır. Sol çubuğu eşikle paralel tut. Birde küçük bir bilek hareketiyle üç tele birlikte vur ve çubuğu hemen kaldır. İki, üç, dört diye sayarken sesin sönüşünü dinle.",
           "bak": "Çubuk başı tellerden hemen ayrılıyor mu?",
           "kontrol": "Vuruştan sonra ses çınlayarak azalıyor.",
           "kurtarma": "Ses kesikse çubuğu tellerin üzerinde tutma. Değer değmez kaldır.",
           "ipucu": "Dokun ve kaldır.",
           "en": {
             "baslik": "Strike and lift with the left hand",
-            "anlatim": "Hold the left beater parallel to the bridge. With a small wrist motion, strike all three strings of the near course together once. Let the beater rebound immediately. Listen as the sound fades.",
+            "anlatim": "In D---, strike near for D. Wait one count for each dash. Read one symbol per count. Fit two counts into each metronome beat. Hold the left beater parallel to the bridge. On one, strike all three strings together with a small wrist motion and lift the beater immediately. Listen to the sound fade as you count two, three, four.",
             "ipucu": "Touch and lift.",
             "bak": "Does the head leave the strings immediately?",
             "kurtarma": "If the sound cuts off, lift the beater the moment it touches the strings."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağ elle aynı sesi bul",
-          "anlatim": "Sol çubuğu kenara çek. Sağ çubukla yakın grupta aynı yere bir kez vur. Çınlama bitince sol elle, ardından sağ elle tekrar dene.",
+          "anlatim": "D-D- deseninde D ile yakın gruba vur. Her çizgide bir sayı bekle. Sol çubuğu kenara çek. Birde sağ çubukla aynı yere vur ve hemen kaldır. İkide bekle. Üçte sol elle aynı yere vur ve dörtte bekle. İki sesi karşılaştır.",
           "bak": "İki elden de aynı ses mi geliyor?",
           "kontrol": "El değişince sesin perdesi değişmiyor.",
           "kurtarma": "Farklı bir ses gelirse dur. Her iki çubuğu sırayla aynı üç telin üzerine getir.",
           "ipucu": "El değişsin, yer aynı kalsın.",
           "en": {
             "baslik": "Match the sound with the right hand",
-            "anlatim": "Move the left beater aside. Strike the same spot on the near course once with the right beater. When the sound fades, try again with the left hand, then the right.",
+            "anlatim": "In D-D-, strike near for D. Wait one count for each dash. Move the left beater aside. On one, strike the same spot with the right beater and lift it immediately. Wait on two. Strike the same spot with the left on three and wait on four. Compare the two sounds.",
             "ipucu": "Switch hands, keep the spot.",
             "bak": "Do both hands produce the same pitch?",
             "kurtarma": "If the pitch changes, stop. Bring each beater in turn over the same three strings."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 48
           }
         }
       ]
@@ -150,51 +160,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bir çift vuruş",
-          "anlatim": "Sağ eşikte sana en yakın üçlü grubu bul. Eşiğin bir buçuk santim solunda önce sol, sonra sağ elle vur. Sol çubuk tellerden ayrılınca sağ çubuğu indir.",
+          "anlatim": "DD deseninde D ile yakın gruba vur. Sağ eşikte sana en yakın üçlü grubu bul. Eşiğin bir buçuk santim solunda önce sol, sonra sağ elle vur. Sol çubuk tellerden ayrılınca sağ çubuğu indir.",
           "bak": "Çubuklar sırayla mı iniyor?",
           "kontrol": "İki ayrı vuruş duyuluyor.",
           "kurtarma": "Çubuklar çarpışırsa araya kısa bir bekleme koy.",
           "ipucu": "Sol kalkar, sağ iner.",
           "en": {
             "baslik": "A pair of strokes",
-            "anlatim": "Find the nearest three-string course on the right bridge. Play a centimetre and a half to its left, left hand first, then right. Lower the right beater once the left clears the strings.",
+            "anlatim": "In DD, strike near for D. Find the nearest three-string course on the right bridge. Play a centimetre and a half to its left, left hand first, then right. Lower the right beater once the left clears the strings.",
             "ipucu": "Left lifts, right comes down.",
             "bak": "Do the beaters come down in turn?",
             "kurtarma": "If the beaters collide, pause briefly between strokes."
+          },
+          "hedef": {
+            "desen": "DD",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sesleri dengele",
-          "anlatim": "Yakın grupta sol, sağ diye birkaç kez tekrarla. Çubukları aynı yüksekliğe kaldır. Hangi elin daha gür çıktığını dinle.",
+          "anlatim": "DD--DD-- deseninde D ile yakın gruba vur. Her çizgide bir sayı bekle. Sol, sağ çal. İki sayı bekle ve aynı çifti tekrarla. Son iki sayıda sesin çınlamasına izin ver. Çubukları aynı yüksekliğe kaldır ve hangi elin daha gür çıktığını dinle.",
           "bak": "Bir el ötekini bastırıyor mu?",
           "kontrol": "İki elin vuruşları benzer gürlükte duyuluyor.",
           "kurtarma": "Gür çıkan elinle daha hafif vurup çifti yeniden çal.",
           "ipucu": "İki el, eşit gürlük.",
           "en": {
             "baslik": "Balance the strokes",
-            "anlatim": "Repeat left, right a few times on the near course. Lift both beaters to the same height. Listen for the louder hand.",
+            "anlatim": "In DD--DD--, strike near for D. Wait one count for each dash. Play left, right. Wait two counts and repeat the pair. Let the sound ring for the last two counts. Lift the beaters to the same height and listen for the louder hand.",
             "ipucu": "Two hands, equal volume.",
             "bak": "Does one hand overpower the other?",
             "kurtarma": "Play more lightly with the louder hand and repeat the pair."
+          },
+          "hedef": {
+            "desen": "DD--DD--",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dörde kadar say",
-          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Yakın grupta her sayıya bir vuruş koy. Sol, sağ, sol, sağ. Aynı sırayla bir tur daha çal.",
+          "anlatim": "DDDDDDDD deseninde D ile yakın gruba vur. Bir, iki, üç, dört diye eşit aralıklarla say. Yakın grupta her sayıya bir vuruş koy. Sol, sağ, sol, sağ. Aynı sırayla bir tur daha çal.",
           "bak": "Son iki vuruş birbirine yaklaşıyor mu?",
           "kontrol": "Vuruşlar sayımla birlikte, eşit aralıklarla geliyor.",
           "kurtarma": "Hızlanırsan önce sadece say. Sonra ellerini bu sayışa kat.",
           "ipucu": "Her sayıda bir vuruş.",
           "en": {
             "baslik": "Count to four",
-            "anlatim": "Count one, two, three, four evenly. Play one stroke per count on the near course. Left, right, left, right. Play another round in the same order.",
+            "anlatim": "In DDDDDDDD, strike near for D. Count one, two, three, four evenly. Play one stroke per count on the near course. Left, right, left, right. Play another round in the same order.",
             "ipucu": "One stroke per count.",
             "bak": "Do the last two strokes get closer together?",
             "kurtarma": "If you speed up, count alone first. Then add your hands."
+          },
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -227,35 +252,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki sesi karşılaştır",
-          "anlatim": "Sol elle yakına, sağ elle ortaya vur. İki vuruş da sağ eşiğin bir buçuk santim solunda olsun. Ortadaki sesin nasıl inceldiğini dinle.",
+          "anlatim": "DT deseninde D için sol elle yakına, T için sağ elle ortaya vur. İki vuruş da sağ eşiğin bir buçuk santim solunda olsun. Ortadaki sesin nasıl inceldiğini dinle.",
           "bak": "Sağ çubuk senden biraz daha uzakta mı?",
           "kontrol": "Önce kalın, sonra daha ince bir ses duyuluyor.",
           "kurtarma": "Aynı sesi duyarsan sağ çubuğun bir sonraki dayanağa geçtiğini kontrol et.",
           "ipucu": "Sol yakın, sağ orta.",
           "en": {
             "baslik": "Compare the pitches",
-            "anlatim": "Play near with the left hand and middle with the right. Strike a centimetre and a half to the left of the right bridge both times. Listen for the higher pitch on middle.",
+            "anlatim": "In DT, strike near with the left hand for D and middle with the right for T. Strike a centimetre and a half to the left of the right bridge both times. Listen for the higher pitch on middle.",
             "ipucu": "Left near, right middle.",
             "bak": "Is the right beater slightly farther from you?",
             "kurtarma": "If you hear the same pitch, check that the right beater moved to the next support."
+          },
+          "hedef": {
+            "desen": "DT",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Geri dön",
-          "anlatim": "Dört eşit sayıda yakın, orta, orta, yakın çal. Eller sol, sağ, sol, sağ gitsin. Üçüncü sayıda sol el de ortaya gelir.",
+          "anlatim": "DTTD deseninde D ile yakın gruba, T ile orta gruba vur. Dört eşit sayıda yakın, orta, orta, yakın çal. Eller sol, sağ, sol, sağ gitsin. Üçüncü sayıda sol el de ortaya gelir.",
           "bak": "Ortadaki iki vuruş aynı gruba mı geliyor?",
           "kontrol": "İnce ses iki kez duyuluyor, ardından başlangıç sesi geri geliyor.",
           "kurtarma": "Erken dönüyorsan önce ortada sağ, sol çal. Sonra dört vuruşu birleştir.",
           "ipucu": "Ortada el değiştir.",
           "en": {
             "baslik": "Come back",
-            "anlatim": "On four even counts play near, middle, middle, near. Use left, right, left, right. On count three the left hand also moves to middle.",
+            "anlatim": "In DTTD, strike near for D, middle for T. On four even counts play near, middle, middle, near. Use left, right, left, right. On count three the left hand also moves to middle.",
             "ipucu": "Switch hands on middle.",
             "bak": "Do both middle strokes land on the same course?",
             "kurtarma": "If you return too soon, play right, left on middle alone. Then put all four strokes together."
+          },
+          "hedef": {
+            "desen": "DTTD",
+            "bolum": 2,
+            "tempo": 48
           }
         }
       ]
@@ -267,56 +302,71 @@
       "sira": 5,
       "baslik": "Bir sayıyı boş bırak",
       "en": "Leave one count open",
-      "alt": "Çınlama sürerken ritmi koru",
-      "alt_en": "Keep time as the strings ring",
+      "alt": "Bir ve iki sayılık boşluklarda ritmi koru",
+      "alt_en": "Keep time through gaps of one or two counts",
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki vur, iki bekle",
-          "anlatim": "Sağ eşikteki en yakın grupta dörde kadar say. Birde sol, ikide sağ elle vur. Üç ve dört derken yeniden vurma. Teller çınlasın.",
+          "anlatim": "DD-- deseninde D ile yakın gruba vur. Her çizgide bir sayı bekle. Sağ eşikteki en yakın grupta dörde kadar say. Birde sol, ikide sağ elle vur. Üç ve dört derken yeniden vurma. Teller çınlasın.",
           "bak": "Beklerken çubukları tellere değdirmeden havada tutuyor musun?",
           "kontrol": "Üç ve dörtte yalnızca önceki sesin kuyruğu duyuluyor.",
           "kurtarma": "Ses aniden kesiliyorsa sağ çubuğu ikinci vuruştan hemen sonra kaldır.",
           "ipucu": "Beklerken de say.",
           "en": {
             "baslik": "Play two, wait two",
-            "anlatim": "Count to four on the nearest course on the right bridge. Play left on one and right on two. Make no new stroke on three or four. Let the strings ring.",
+            "anlatim": "In DD--, strike near for D. Wait one count for each dash. Count to four on the nearest course on the right bridge. Play left on one and right on two. Make no new stroke on three or four. Let the strings ring.",
             "ipucu": "Keep counting while you wait.",
             "bak": "Do you hold the beaters above the strings without touching them while you wait?",
             "kurtarma": "If the sound stops abruptly, lift the right beater immediately after the second stroke."
+          },
+          "hedef": {
+            "desen": "DD--",
+            "bolum": 2,
+            "tempo": 54
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Boşluktan sonra gir",
-          "anlatim": "Yakın grupta birde sol elle vur. İkiyi boş bırak. Üçte sağ elle vur. Dördü boş bırak. Sayıları aynı hızda söyle.",
+          "anlatim": "D-D- deseninde D ile yakın gruba vur. Her çizgide bir sayı bekle. Yakın grupta birde sol elle vur. İkiyi boş bırak. Üçte sağ elle vur. Dördü boş bırak. Sayıları aynı hızda söyle.",
           "bak": "Sağ el üçü bekliyor mu?",
           "kontrol": "Vuruşlar bir ve üçle birlikte duyuluyor.",
           "kurtarma": "Sağ el erken gelirse iki derken çubukları havada tut.",
           "ipucu": "Bir ve üçte vur.",
           "en": {
             "baslik": "Come in after the gap",
-            "anlatim": "On the near course play left on one. Leave two open. Play right on three. Leave four open. Count at a steady pace.",
+            "anlatim": "In D-D-, strike near for D. Wait one count for each dash. On the near course play left on one. Leave two open. Play right on three. Leave four open. Count at a steady pace.",
             "ipucu": "Play on one and three.",
             "bak": "Does the right hand wait for three?",
             "kurtarma": "If the right hand comes in early, hold both beaters up as you say two."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 54
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Cevabı değiştir",
-          "anlatim": "Birde sol elle yakına vur. İkide bekle. Üçte sağ elle bir grup uzağa, ortaya vur. Dörtte bekle. Aynı kalıbı tekrarla.",
+          "anlatim": "D-T-D-T- deseninde D ile yakın gruba, T ile orta gruba vur. Her çizgide bir sayı bekle. Birde sol elle yakına vur. İkide bekle. Üçte sağ elle bir grup uzağa, ortaya vur. Dörtte bekle. Aynı kalıbı tekrarla.",
           "bak": "Boş sayılarda yeni bir vuruş duyuluyor mu?",
           "kontrol": "Kalın ve ince sesler aralarında birer boş sayıyla duyuluyor.",
           "kurtarma": "Geç kalıyorsan iki derken gözünü orta gruba taşı.",
           "ipucu": "İkide bak, üçte vur.",
           "en": {
             "baslik": "Change the answer",
-            "anlatim": "Play near with the left hand on one. Wait on two. On three play middle, one course farther away, with the right hand. Wait on four. Repeat the pattern.",
+            "anlatim": "In D-T-D-T-, strike near for D, middle for T. Wait one count for each dash. Play near with the left hand on one. Wait on two. On three play middle, one course farther away, with the right hand. Wait on four. Repeat the pattern.",
             "ipucu": "Look on two, play on three.",
             "bak": "Is there a new stroke on either open count?",
             "kurtarma": "If you come in late, look at middle as you say two."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 54
           }
         }
       ]
@@ -333,67 +383,87 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üçüncü grubu ekle",
-          "anlatim": "Sağ eşikte kendinden uzağa doğru üç dayanak say. Bunlara yakın, orta ve uzak diyelim. Uzak, bu üçlünün sonuncusu. Sol elle ortaya, sağ elle uzağa vur.",
+          "anlatim": "Sağ eşikte kendinden uzağa doğru üç dayanak say. Bunlara yakın, orta ve uzak diyelim. Uzak, bu üçlünün sonuncusu. TK deseninde T ile orta gruba, K ile uzak gruba vur. Sol elle ortaya, sağ elle uzağa vur.",
           "bak": "Uzak grup sana en yakın uçtan üçüncü mü?",
           "kontrol": "Ortadan uzağa geçince ses inceliyor.",
           "kurtarma": "Fazla ilerlediysen ortaya dön. Senden uzağa yalnız bir grup geç.",
           "ipucu": "Uzak, sağ eşikteki üçüncü grup.",
           "en": {
             "baslik": "Add the third course",
-            "anlatim": "Count three supports on the right bridge starting nearest you. Call them near, middle and far. Far is the last of these three. Play middle with your left hand and far with your right.",
+            "anlatim": "Count three supports on the right bridge starting nearest you. Call them near, middle and far. Far is the last of these three. In TK, strike the middle course for T and the far course for K. Play middle with your left hand and far with your right.",
             "ipucu": "Far is the third course on the right bridge.",
             "bak": "Is far the third course from the end nearest you?",
             "kurtarma": "If you overshoot, return to middle. Move just one course away from you."
+          },
+          "hedef": {
+            "desen": "TK",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Dört eşit sayıda yakın, orta, uzak, orta çal. Eller sol, sağ, sol, sağ. Sağ el iki kez aynı yere, ortaya iner.",
+          "anlatim": "DTKT deseninde D ile yakın gruba, T ile orta gruba, K ile uzak gruba vur. Dört eşit sayıda yakın, orta, uzak, orta çal. Eller sol, sağ, sol, sağ. Sağ el iki kez aynı yere, ortaya iner.",
           "bak": "Sol el yakından uzağa geçiyor mu?",
           "kontrol": "Ses basamak basamak inceliyor ve bir basamak geri dönüyor.",
           "kurtarma": "Uzağı kaçırırsan ikinci sayıda sağ el ortaya vururken üçüncü gruba bak.",
           "ipucu": "Sağ el ortayı bulsun.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "On four even counts play near, middle, far, middle. Use left, right, left, right. The right hand lands on middle both times.",
+            "anlatim": "In DTKT, strike near for D, middle for T, far for K. On four even counts play near, middle, far, middle. Use left, right, left, right. The right hand lands on middle both times.",
             "ipucu": "Keep the right hand on middle for its strokes.",
             "bak": "Does the left hand move from near to far?",
             "kurtarma": "If you miss far, look at the third course as the right hand plays middle on count two."
+          },
+          "hedef": {
+            "desen": "DTKT",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Cevabı çal",
-          "anlatim": "Birde sol elle ortaya, ikide sağ elle yakına vur. Üç ve dört boyunca yeniden vurma. Yakın grubun çınlamasını dinle.",
+          "anlatim": "TD-- deseninde D ile yakın gruba, T ile orta gruba vur. Her çizgide bir sayı bekle. Birde sol elle ortaya, ikide sağ elle yakına vur. Üç ve dört boyunca yeniden vurma. Yakın grubun çınlamasını dinle.",
           "bak": "Son sesin çınlamasına zaman kalıyor mu?",
           "kontrol": "Ses kalınlaşıyor ve yeni bir vuruş gelmeden sönüyor.",
           "kurtarma": "Son sesi kısa kesiyorsan sağ çubuğu kaldırıp üç ve dördü sesli say.",
           "ipucu": "Yakına dön ve dinle.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "On one play middle with the left hand. On two play near with the right. Make no new stroke on three or four. Listen to the near course ring.",
+            "anlatim": "In TD--, strike near for D, middle for T. Wait one count for each dash. On one play middle with the left hand. On two play near with the right. Make no new stroke on three or four. Listen to the near course ring.",
             "ipucu": "Return to near and listen.",
             "bak": "Does the last sound have time to ring?",
             "kurtarma": "If you cut the final sound short, lift the right beater and count three and four aloud."
+          },
+          "hedef": {
+            "desen": "TD--",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Sol elle başla ve her vuruşta el değiştir. Yakın, orta, uzak, orta. Ara vermeden orta, yakın, bekle, bekle. Her söze bir sayı ayır.",
+          "anlatim": "DTKTTD-- deseninde D ile yakın gruba, T ile orta gruba, K ile uzak gruba vur. Her çizgide bir sayı bekle. Sol elle başla ve her vuruşta el değiştir. Yakın, orta, uzak, orta çal. Ara vermeden orta, yakın çal ve iki sayı bekle.",
           "bak": "İki cümlenin birleştiği yerde orta grup iki kez duyuluyor mu?",
           "kontrol": "Ortada iki eşit vuruş duyuluyor. Ezgi yakın grupta bitiyor.",
           "kurtarma": "Birleşirken duruyorsan yalnızca orta, orta, yakın çal. Sağ, sol, sağ kullan. Sonra baştan dene.",
           "ipucu": "Ortada sağ, sonra sol.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Start with the left hand and switch hands on every stroke. Near, middle, far, middle. Go straight on to middle, near, wait, wait. Give each word one count.",
+            "anlatim": "In DTKTTD--, strike near for D, middle for T, far for K. Wait one count for each dash. Start with the left hand and switch hands on every stroke. Play near, middle, far, middle. Go straight on to middle, near and wait two counts.",
             "ipucu": "On middle play right, then left.",
             "bak": "Do you hear middle twice where the phrases meet?",
             "kurtarma": "If you pause at the join, play just middle, middle, near with right, left, right. Then try from the start."
+          },
+          "hedef": {
+            "desen": "DTKTTD--",
+            "bolum": 2,
+            "tempo": 48
           }
         }
       ]

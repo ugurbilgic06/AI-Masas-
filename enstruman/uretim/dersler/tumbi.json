@@ -44,20 +44,25 @@
           "ipucu": "Açık tel sesini kaydet."
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "One downstroke",
-            "anlatim": "Keep your left hand clear of the string. Pluck down once with your right index finger. Listen as the sound fades. Before future sessions, compare this sound with your recording.",
+            "anlatim": "Play “A - - -” on the open string. Keep your left hand clear of the string. On one, pluck down with your right index finger (A). Each dash (-) means wait one count without plucking again. Listen to the sound fade as you count two, three, four. Before future sessions, compare this sound with your recording.",
             "bak": "Does the sound fade after it starts?",
             "kurtarma": "If the sound cuts off, check whether your finger touches the string again. If the pitch is higher or lower than the recording, have the tuning checked again.",
             "ipucu": "Pluck once and listen."
           },
           "baslik": "Bir kez aşağı",
-          "anlatim": "Sol elini telden uzak tut. Sağ işaret parmağınla teli bir kez aşağı doğru çekip bırak. Sesin sönüşünü dinle. Sonraki çalışmalardan önce bu sesi kaydınla karşılaştır.",
+          "anlatim": "Açık telde “A - - -” desenini çal. Sol elini telden uzak tut. Birde sağ işaret parmağınla teli aşağı çekip bırak (A). Her çizgide (-) yeniden çekmeden bir sayı bekle. İki, üç, dört diye sayarken sesin sönüşünü dinle. Sonraki çalışmalardan önce bu sesi kaydınla karşılaştır.",
           "bak": "Ses başladıktan sonra yavaşça azalıyor mu?",
           "kontrol": "Tek bir ses duyuluyor ve giderek azalıyor.",
           "kurtarma": "Ses hemen kesilirse parmağının tele geri değip değmediğine bak. Ses kayıttan daha ince ya da kalınsa akordu yeniden kontrol ettir.",
-          "ipucu": "Bir kez çek ve dinle."
+          "ipucu": "Bir kez çek ve dinle.",
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 52
+          }
         }
       ]
     },
@@ -73,52 +78,67 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "The upstroke",
-            "anlatim": "Bring your right index finger just below the open string. Pluck upwards once.",
+            "anlatim": "Play “Y - - -” on the open string. Bring your right index finger just below the string. Pluck up on one (Y). Let the string ring on two, three and four.",
             "bak": "Did your finger finish above the string?",
             "kurtarma": "If you heard two sounds, avoid touching the string on the way down.",
             "ipucu": "Start below the string."
           },
           "baslik": "Yukarı çekiş",
-          "anlatim": "Açık telin altına sağ işaret parmağını getir. Teli yukarı doğru bir kez çekip bırak.",
+          "anlatim": "Açık telde “Y - - -” desenini çal. Sağ işaret parmağını telin altına getir. Birde yukarı çekip bırak (Y). İki, üç ve dörtte teli çınlamaya bırak.",
           "bak": "Parmağın telin üstünde mi durdu?",
           "kontrol": "Parmak yukarı geçerken tek ses duyuluyor.",
           "kurtarma": "İki ses çıktıysa aşağı dönerken tele değme.",
-          "ipucu": "Alttan başla."
+          "ipucu": "Alttan başla.",
+          "hedef": {
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 56
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Down and back",
-            "anlatim": "Pluck the open string downwards. When the sound fades, pluck upwards with the same finger. Listen to the start of each sound.",
+            "anlatim": "Play “A - Y -” on the open string. Pluck down on one (A). Keep your finger below the string on two. Pluck up with the same finger on three (Y). Listen to the string ring on four.",
             "bak": "Can you hear the upstroke too?",
             "kurtarma": "If the return is silent, pause after the downstroke. Check that your finger is below the string, then pluck up.",
             "ipucu": "Down, wait, up."
           },
           "baslik": "Gidiş ve dönüş",
-          "anlatim": "Açık teli aşağı çek. Ses sönünce aynı parmakla yukarı çek. İki sesin başlangıcını dinle.",
+          "anlatim": "Açık telde “A - Y -” desenini çal. Birde aşağı çek (A). İkide parmağını telin altında beklet. Üçte aynı parmakla yukarı çek (Y). Dörtte telin çınlamasını dinle.",
           "bak": "Yukarı dönerken de sesi duyuyor musun?",
           "kontrol": "Aşağı ve yukarı hareketlerinde ayrı sesler duyuluyor.",
           "kurtarma": "Dönüş sessizse aşağı çekişten sonra dur. Parmağını telin altında görüp yukarı çek.",
-          "ipucu": "Aşağı, bekle, yukarı."
+          "ipucu": "Aşağı, bekle, yukarı.",
+          "hedef": {
+            "vurus": "A - Y -",
+            "olcu": 4,
+            "tempo": 56
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Four even beats",
-            "anlatim": "Count slowly to four. Play down on one and three, up on two and four. Rest if your hand feels tired.",
+            "anlatim": "Play “A Y A Y” on the open string. Count slowly to four. Play down on one and three, up on two and four. Rest if your hand feels tired.",
             "bak": "Are the sounds evenly spaced?",
             "kurtarma": "If the upstroke comes late, slow the count and practise just two beats first.",
             "ipucu": "Down, up, down, up."
           },
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Bir ve üçte aşağı, iki ve dörtte yukarı çal. Elin yorulursa ara ver.",
+          "anlatim": "Açık telde “A Y A Y” desenini çal. Yavaşça bir, iki, üç, dört say. Bir ve üçte aşağı, iki ve dörtte yukarı çal. Elin yorulursa ara ver.",
           "bak": "Seslerin arası eşit mi?",
           "kontrol": "Dört ses düzenli aralıklarla geliyor.",
           "kurtarma": "Yukarı çekiş gecikirse sayımı yavaşlat ve önce iki vuruş çalış.",
-          "ipucu": "Aşağı, yukarı, aşağı, yukarı."
+          "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 56
+          }
         }
       ]
     },
@@ -134,52 +154,67 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Every other beat",
-            "anlatim": "Count four even beats. Play down on one and up on three. Let the string ring on two and four without plucking again.",
+            "anlatim": "Play “A - Y -” on the open string. Count four even beats. Play down on one and up on three. Let the string ring on two and four without plucking again.",
             "bak": "Does a new sound start on two or four?",
             "kurtarma": "If the gaps get shorter, say two and four aloud too.",
             "ipucu": "Down on one, up on three."
           },
           "baslik": "İki sayıda bir",
-          "anlatim": "Dörde kadar eşit say. Birde aşağı, üçte yukarı çal. İki ve dörtte yeniden çekmeden telin çınlamasına izin ver.",
+          "anlatim": "Açık telde “A - Y -” desenini çal. Dörde kadar eşit say. Birde aşağı, üçte yukarı çal. İki ve dörtte yeniden çekmeden telin çınlamasına izin ver.",
           "bak": "İki ve dörtte yeni bir ses başlıyor mu?",
           "kontrol": "Yalnız bir ve üçte yeni ses başlıyor.",
           "kurtarma": "Boşluklar kısalıyorsa iki ve dördü de sesli söyle.",
-          "ipucu": "Birde aşağı, üçte yukarı."
+          "ipucu": "Birde aşağı, üçte yukarı.",
+          "hedef": {
+            "vurus": "A - Y -",
+            "olcu": 4,
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Two sounds together",
-            "anlatim": "Now play down on one and up on two. Count three and four without plucking again.",
+            "anlatim": "Play “A Y - -” on the open string. Now play down on one and up on two. Count three and four without plucking again.",
             "bak": "Do the two plucks come on consecutive beats?",
             "kurtarma": "If you played on three too, keep your finger above the string after the upstroke on two.",
             "ipucu": "Play, play, wait, wait."
           },
           "baslik": "Yan yana iki ses",
-          "anlatim": "Şimdi birde aşağı, ikide yukarı çal. Üç ve dört derken teli yeniden çekme.",
+          "anlatim": "Açık telde “A Y - -” desenini çal. Şimdi birde aşağı, ikide yukarı çal. Üç ve dört derken teli yeniden çekme.",
           "bak": "İki çekiş peş peşe mi geliyor?",
           "kontrol": "İlk iki sayıda ses başlıyor, sonraki iki sayıda tel serbestçe çınlıyor.",
           "kurtarma": "Üçte de çaldıysan ikide yukarı çıktıktan sonra parmağını telin üstünde beklet.",
-          "ipucu": "Çal, çal, bekle, bekle."
+          "ipucu": "Çal, çal, bekle, bekle.",
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Back to the start",
-            "anlatim": "Play down on one and up on two. Wait on three and four. Keep counting and repeat the four beats once.",
+            "anlatim": "Play “A Y - - A Y - -” on the open string. Play down on one and up on two. Wait on three and four. Keep counting and repeat the four beats once.",
             "bak": "Does the second round start just after four?",
             "kurtarma": "If you came in early, count two rounds without playing. Nod on each one.",
             "ipucu": "Finish four, return to one."
           },
           "baslik": "Başa dön",
-          "anlatim": "Birde aşağı, ikide yukarı çal. Üç ve dörtte bekle. Sayımı kesmeden aynı dörtlüyü bir kez daha çal.",
+          "anlatim": "Açık telde “A Y - - A Y - -” desenini çal. Birde aşağı, ikide yukarı çal. Üç ve dörtte bekle. Sayımı kesmeden aynı dörtlüyü bir kez daha çal.",
           "bak": "İkinci tur tam dört sayısından sonra mı başlıyor?",
           "kontrol": "İki seslik grupların arasında iki sayılık boşluk var.",
           "kurtarma": "Erken başladıysan önce çalmadan iki tur say. Her birde başınla işaret ver.",
-          "ipucu": "Dördü tamamla, bire dön."
+          "ipucu": "Dördü tamamla, bire dön.",
+          "hedef": {
+            "vurus": "A Y - - A Y - -",
+            "olcu": 8,
+            "tempo": 60
+          }
         }
       ]
     },
@@ -195,52 +230,67 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Add an and",
-            "anlatim": "Without plucking, count “one and two and”. Keep the numbers evenly spaced. Place each “and” halfway between numbers. Repeat twice.",
-            "bak": "Does each syllable take the same time?",
+            "anlatim": "Play “A - Y -” on the open string. First count “one and two and” evenly. Now match each symbol to one word. Pluck down on one and up on two. Wait on each “and” without plucking again.",
+            "bak": "Are you plucking only on the numbers?",
             "kurtarma": "If the “and” is too short, say each syllable slowly on its own.",
             "ipucu": "One and two and."
           },
           "baslik": "Araya ve ekle",
-          "anlatim": "Teli çekmeden “bir ve iki ve” diye say. “Bir” ve “iki” eşit aralıkta gelsin. Her “ve” tam iki sayı arasına düşsün. İki tur tekrarla.",
-          "bak": "Sözcükler eşit aralıklarla mı geliyor?",
-          "kontrol": "Sayımda eşit aralıklarla dört sözcük duyuluyor.",
+          "anlatim": "Açık telde “A - Y -” desenini çal. Önce “bir ve iki ve” diye eşit aralıklarla say. Şimdi her sözcüğe bir işaret denk getir. Birde aşağı, ikide yukarı çek. Her “ve” hecesinde teli yeniden çekmeden bekle.",
+          "bak": "Yalnız sayılarda mı çekiyorsun?",
+          "kontrol": "İki çekişin arasına bir “ve” sığıyor.",
           "kurtarma": "“Ve” çok kısa kalırsa her sözcüğü ayrı ayrı yavaşça söyle.",
-          "ipucu": "Bir ve iki ve."
+          "ipucu": "Bir ve iki ve.",
+          "hedef": {
+            "vurus": "A - Y -",
+            "olcu": 4,
+            "tempo": 88
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Fill the spaces",
-            "anlatim": "Play the open string while counting “one and two and”. Pluck down on the numbers and up on each “and”.",
+            "anlatim": "Play “A Y A Y” on the open string. Count “one and two and”. Pluck down on the numbers and up on each “and”.",
             "bak": "Do the upstrokes land on “and”?",
             "kurtarma": "If your hand gets ahead, play just one and, then put both beats together.",
             "ipucu": "Down on the number, up in between."
           },
           "baslik": "Araları doldur",
-          "anlatim": "Açık telde “bir ve iki ve” diye sayarak çal. Sayılarda aşağı, her “ve” hecesinde yukarı çek.",
+          "anlatim": "Açık telde “A Y A Y” desenini çal. “bir ve iki ve” diye sayarak çal. Sayılarda aşağı, her “ve” hecesinde yukarı çek.",
           "bak": "Yukarı çekişler “ve” hecesiyle çakışıyor mu?",
           "kontrol": "İki sayı boyunca dört eşit çekiş duyuluyor.",
           "kurtarma": "Elin sayımı geçerse yalnız “bir ve” kısmını çal, sonra iki vuruşu birleştir.",
-          "ipucu": "Sayıda aşağı, arada yukarı."
+          "ipucu": "Sayıda aşağı, arada yukarı.",
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 88
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "A pair and a single",
-            "anlatim": "Play down on one, up on the following and, then down on two. Wait on the second “and”.",
+            "anlatim": "Play “A Y A -” on the open string. Play down on one, up on the following “and”, then down on two. Wait on the second “and”.",
             "bak": "Is the final “and” empty?",
             "kurtarma": "If a fourth sound slips in, stop your finger below the string on two.",
             "ipucu": "Down, up, down, wait."
           },
           "baslik": "Çift ve tek",
-          "anlatim": "Birde aşağı, hemen ardından “ve” derken yukarı, ikide aşağı çal. İkinci “ve” hecesinde bekle.",
+          "anlatim": "Açık telde “A Y A -” desenini çal. Birde aşağı, hemen ardından “ve” derken yukarı, ikide aşağı çal. İkinci “ve” hecesinde bekle.",
           "bak": "Son “ve” hecesi boş mu?",
           "kontrol": "Üç çekişten sonra yarım vuruşluk boşluk duyuluyor.",
           "kurtarma": "Dördüncü ses çıkarsa ikide parmağını telin altında durdur.",
-          "ipucu": "Aşağı, yukarı, aşağı, bekle."
+          "ipucu": "Aşağı, yukarı, aşağı, bekle.",
+          "hedef": {
+            "vurus": "A Y A -",
+            "olcu": 4,
+            "tempo": 88
+          }
         }
       ]
     },
@@ -256,52 +306,67 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Count one and two and on the open string. Play down on one and up on the first “and”. Wait through two and.",
+            "anlatim": "Play “A Y - -” on the open string. Count “one and two and”. Play down on one and up on the first “and”. Wait through “two and”.",
             "bak": "Are both plucks finished before two?",
             "kurtarma": "If the upstroke slips onto two, practise both directions in the air while saying one and.",
             "ipucu": "Pair first, then wait."
           },
           "baslik": "Soruyu çal",
-          "anlatim": "Açık telde “bir ve iki ve” diye say. Birde aşağı, ilk “ve” sözcüğünde yukarı çal. “İki ve” derken bekle.",
+          "anlatim": "Açık telde “A Y - -” desenini çal. “bir ve iki ve” diye say. Birde aşağı, ilk “ve” sözcüğünde yukarı çal. “İki ve” derken bekle.",
           "bak": "İki sayısına gelmeden iki çekiş de bitti mi?",
           "kontrol": "İlk vuruşta iki çekiş duyuluyor, ikinci vuruşta yeni ses başlamıyor.",
           "kurtarma": "Yukarı çekiş ikiye kayarsa “bir ve” derken iki yönü de havada göster.",
-          "ipucu": "Önce çift, sonra bekle."
+          "ipucu": "Önce çift, sonra bekle.",
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 88
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "This time wait through one and. Play down on two and up on the following and.",
+            "anlatim": "Play “- - A Y” on the open string. This time wait through “one and”. Play down on two and up on the following “and”.",
             "bak": "Does the first sound start right on two?",
             "kurtarma": "If you come in early, hold your right index finger above the string through one and.",
             "ipucu": "Wait first, then play the pair."
           },
           "baslik": "Cevabı çal",
-          "anlatim": "Bu kez “bir ve” derken bekle. İkide aşağı, hemen ardından “ve” derken yukarı çal.",
+          "anlatim": "Açık telde “- - A Y” desenini çal. Bu kez “bir ve” derken bekle. İkide aşağı, hemen ardından “ve” derken yukarı çal.",
           "bak": "İlk ses tam ikide mi başlıyor?",
           "kontrol": "İlk vuruş boş, ikinci vuruşta iki çekiş duyuluyor.",
           "kurtarma": "Erken girersen “bir ve” derken sağ işaret parmağını telin üstünde beklet.",
-          "ipucu": "Önce bekle, sonra çift."
+          "ipucu": "Önce bekle, sonra çift.",
+          "hedef": {
+            "vurus": "- - A Y",
+            "olcu": 4,
+            "tempo": 88
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Answer on four",
-            "anlatim": "Count “one and two and three and four and”. Play down on one and up on the next and. Wait through beats two and three. Play down on four and up on the final and.",
+            "anlatim": "Play “A Y - - - - A Y” on the open string. Count “one and two and three and four and”. Play down on one and up on the next “and”. Wait through beats two and three. Play down on four and up on the final “and”.",
             "bak": "Are there two full empty beats between the pairs?",
             "kurtarma": "If the answer comes on three, practise counting two and three and aloud on their own.",
             "ipucu": "Call on one, answer on four."
           },
           "baslik": "Dörtte cevap ver",
-          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Birde aşağı, hemen ardından yukarı çal. İki ve üç boyunca bekle. Dörtte aşağı, son “ve” sözcüğünde yukarı çal.",
+          "anlatim": "Açık telde “A Y - - - - A Y” desenini çal. Bir ve iki ve üç ve dört ve diye say. Birde aşağı, hemen ardından yukarı çal. İki ve üç boyunca bekle. Dörtte aşağı, son “ve” sözcüğünde yukarı çal.",
           "bak": "Çiftlerin arasında iki tam vuruş boş mu?",
           "kontrol": "Bir ve dörtte birer çift duyuluyor.",
           "kurtarma": "Cevap üçte gelirse önce “iki ve üç ve” kısmını tek başına sesli say.",
-          "ipucu": "Birde sor, dörtte cevapla."
+          "ipucu": "Birde sor, dörtte cevapla.",
+          "hedef": {
+            "vurus": "A Y - - - - A Y",
+            "olcu": 8,
+            "tempo": 88
+          }
         }
       ]
     },
@@ -317,52 +382,67 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "The first four beats",
-            "anlatim": "Say “and” after each number. Play down on one and up on the next and. Wait on beat two. Play down on three and up on four. Leave the space between three and four empty.",
+            "anlatim": "Play “A Y - - A - Y -” on the open string. Say “and” after each number. Play down on one and up on the next “and”. Wait on beat two. Play down on three and up on four. Leave the space between three and four empty.",
             "bak": "Do you hear two separate beats after the opening pair?",
             "kurtarma": "If you played a pair on three too, count “three and” but pluck down only on three.",
             "ipucu": "Pair, wait, down, up."
           },
           "baslik": "İlk dört vuruş",
-          "anlatim": "Her sayıdan sonra “ve” söyle. Birde aşağı, sonraki “ve” sözcüğünde yukarı çal. İkide bekle. Üçte aşağı, dörtte yukarı çal. Üç ve dördün arasına çekiş ekleme.",
+          "anlatim": "Açık telde “A Y - - A - Y -” desenini çal. Her sayıdan sonra “ve” söyle. Birde aşağı, sonraki “ve” sözcüğünde yukarı çal. İkide bekle. Üçte aşağı, dörtte yukarı çal. Üç ve dördün arasına çekiş ekleme.",
           "bak": "Baştaki çiftin ardından iki ayrı vuruş duyuyor musun?",
           "kontrol": "Hızlı çiftin ardından bir vuruş boş kalıyor, sonra üç ve dörtte tek çekiş duyuluyor.",
           "kurtarma": "Üçte de çift çaldıysan “üç ve” derken yalnız üçte aşağı çek.",
-          "ipucu": "Çift, bekle, aşağı, yukarı."
+          "ipucu": "Çift, bekle, aşağı, yukarı.",
+          "hedef": {
+            "vurus": "A Y - - A - Y -",
+            "olcu": 8,
+            "tempo": 88
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "The next four beats",
-            "anlatim": "Start counting from one again. Play down on one and up on two. Play down on three and up on the following and. Let the string ring throughout beat four.",
+            "anlatim": "Play “A - Y - A Y - -” on the open string. Start counting from one again. Play down on one and up on two. Play down on three and up on the following “and”. Let the string ring throughout beat four.",
             "bak": "Is the pair on three this time?",
             "kurtarma": "If you played on four too, keep your finger above the string after the pair on three.",
             "ipucu": "Down, up, pair, wait."
           },
           "baslik": "İkinci dört vuruş",
-          "anlatim": "Yeniden birden say. Birde aşağı, ikide yukarı çal. Üçte aşağı, hemen ardından “ve” derken yukarı çal. Dördün tamamında teli çınlamaya bırak.",
+          "anlatim": "Açık telde “A - Y - A Y - -” desenini çal. Yeniden birden say. Birde aşağı, ikide yukarı çal. Üçte aşağı, hemen ardından “ve” derken yukarı çal. Dördün tamamında teli çınlamaya bırak.",
           "bak": "Çift çekiş bu kez üçte mi?",
           "kontrol": "İki tek çekişin ardından bir çift geliyor, dörtte yeni ses yok.",
           "kurtarma": "Dörtte de çaldıysan üçteki çiftin sonunda parmağını telin üstünde beklet.",
-          "ipucu": "Aşağı, yukarı, çift, bekle."
+          "ipucu": "Aşağı, yukarı, çift, bekle.",
+          "hedef": {
+            "vurus": "A - Y - A Y - -",
+            "olcu": 8,
+            "tempo": 88
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Join the two parts",
-            "anlatim": "Fit each pair into one beat on the open string. Start each pair down and finish up. For the first four beats play a pair, wait, play down, then up. Go straight into down, up, a pair and a final rest.",
+            "anlatim": "Play “A Y - - A - Y - A - Y - A Y - -” on the open string. Count “one and two and three and four and” in each section. Fit each pair into one beat. Start each pair down and finish up. For the first four beats play a pair, wait, play down, then up. Go straight into down, up, a pair and a final rest.",
             "bak": "Does the count stay steady where the parts meet?",
             "kurtarma": "If you stumble at the join, play beat four of the first part and beat one of the second in sequence. Then try from the beginning.",
             "ipucu": "Pair, wait, down, up. Down, up, pair, wait."
           },
           "baslik": "İki bölümü birleştir",
-          "anlatim": "Açık telde her çifti bir vuruşa sığdır. Her çifte aşağı başlayıp yukarı bitir. İlk dört vuruşta çift, bekle, aşağı, yukarı çal. Ara vermeden aşağı, yukarı, çift, bekle ile bitir.",
+          "anlatim": "Açık telde “A Y - - A - Y - A - Y - A Y - -” desenini çal. Her bölümde “bir ve iki ve üç ve dört ve” diye say. Her çifti bir vuruşa sığdır. Her çifte aşağı başlayıp yukarı bitir. İlk dört vuruşta çift, bekle, aşağı, yukarı çal. Ara vermeden aşağı, yukarı, çift, bekle ile bitir.",
           "bak": "Bölümler birleşirken sayım aynı hızda mı?",
           "kontrol": "İlk bölümün yukarı çekişini bir vuruş sonra ikinci bölümün aşağı çekişi izliyor.",
           "kurtarma": "Birleşirken takılırsan ilk bölümün son vuruşunu ve ikinci bölümün ilk vuruşunu art arda çal. Sonra baştan dene.",
-          "ipucu": "Çift, bekle, aşağı, yukarı. Aşağı, yukarı, çift, bekle."
+          "ipucu": "Çift, bekle, aşağı, yukarı. Aşağı, yukarı, çift, bekle.",
+          "hedef": {
+            "vurus": "A Y - - A - Y - A - Y - A Y - -",
+            "olcu": 16,
+            "tempo": 88
+          }
         }
       ]
     }

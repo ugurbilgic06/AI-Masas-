@@ -66,10 +66,10 @@
       "enstruman": "kanun",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Sağ elle ilk ses",
-      "en": "Your first sound with the right hand",
-      "alt": "Mızrapları tak ve üç teli tek harekette çal.",
-      "alt_en": "Fit the picks and play three strings in one motion.",
+      "baslik": "Sağ elle ilk ses ve iki ritim",
+      "en": "Your first sound and two rhythms with the right hand",
+      "alt": "Mızrapları tak, üç teli tek harekette çal ve iki farklı ritim dene.",
+      "alt_en": "Fit the picks, play three strings in one motion and try two rhythms.",
       "dk": 4,
       "adimlar": [
         {
@@ -119,6 +119,38 @@
           "bak": "Tek bir başlangıç mı duydun, yoksa birkaç ayrı tık mı?",
           "kurtarma": "Komşu sıra da duyulursa hareketi yalnızca seçtiğin üçlüyü geçecek kadar kısalt.",
           "ipucu": "Üç tel, tek hareket."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Listen between strokes",
+            "anlatim": "On the home course, play, wait, play, wait with your right hand. Count evenly to four. Play all three strings in one motion on one and three. Listen on two and four. Repeat the rhythm.",
+            "bak": "Does the second stroke land on three?",
+            "kurtarma": "If you come in early, say the rhythm aloud before playing.",
+            "ipucu": "Play on one and three."
+          },
+          "kontrol": "İki vuruş arasında bir sayı boyunca yeni ses başlamıyor.",
+          "baslik": "İki vuruş arasını dinle",
+          "anlatim": "Ana sırada sağ elle çal, bekle, çal, bekle. Dörde kadar eşit hızda say. Birde ve üçte üç teli tek hareketle çal. İkide ve dörtte sesi dinle. Aynı ritmi tekrarla.",
+          "bak": "İkinci vuruş tam üçte mi geliyor?",
+          "kurtarma": "Erken giriyorsan önce ritmi sesli söyle, sonra çal.",
+          "ipucu": "Bir ve üçte çal."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Two quick strokes, then a long pause",
+            "anlatim": "On the home course, play, play, wait, wait with your right hand. Play on one and two. Listen to the second sound fade on three and four. Keep counting and play the pattern again.",
+            "bak": "Do you wait two beats after the second stroke?",
+            "kurtarma": "If you start early, count three and four aloud.",
+            "ipucu": "Listen after two."
+          },
+          "kontrol": "İlk iki vuruş birbirine yakın, ardından daha uzun bir boşluk duyuluyor.",
+          "baslik": "İki kısa vuruş, uzun bekleyiş",
+          "anlatim": "Ana sırada sağ elle çal, çal, bekle, bekle. Birde ve ikide çal. Üçte ve dörtte ikinci sesin sönüşünü dinle. Saymayı sürdürüp kalıbı yeniden çal.",
+          "bak": "İkinci sesin ardından iki sayı bekliyor musun?",
+          "kurtarma": "Erken başlıyorsan üç ve dördü sesli say.",
+          "ipucu": "İkiden sonra dinle."
         }
       ]
     },
@@ -129,21 +161,21 @@
       "sira": 3,
       "baslik": "Sol elle cevap",
       "en": "Answer with the left hand",
-      "alt": "Aynı sırada iki elin sesini karşılaştır.",
-      "alt_en": "Compare both hands on the same course.",
+      "alt": "İki elin sesini karşılaştır ve sağ elin ritmini solla tekrarla.",
+      "alt_en": "Compare the sound of each hand and echo the rhythm of your right hand with your left.",
       "dk": 3,
       "adimlar": [
         {
           "tur": "serbest",
           "en": {
-            "baslik": "Prepare the left hand",
+            "baslik": "Your first sound with the left hand",
             "anlatim": "Find the home course. Keep your right hand still. Play the same three strings in one stroke with the left pick. Wait for the sound to fade.",
             "bak": "Did your right hand stay silent?",
             "kurtarma": "If you landed on a neighboring course, trace the home course leftward from the bridge.",
             "ipucu": "Left hand alone this time."
           },
           "kontrol": "Yalnız sol işaret parmağı vuruş yapıyor.",
-          "baslik": "Sol eli hazırla",
+          "baslik": "Sol elle ilk ses",
           "anlatim": "Ana sırayı bul. Sağ elin beklesin. Sol mızrapla aynı üç teli tek harekette çal. Sesin sönmesini bekle.",
           "bak": "Sağ elin sessiz kaldı mı?",
           "kurtarma": "Yan sıraya geçtiysen ana sırayı eşikten sola doğru gözünle izle.",
@@ -180,6 +212,22 @@
           "bak": "Bir el diğerini bastırıyor mu?",
           "kurtarma": "Daha yüksek çıkan sesi bir sonraki denemede hafiflet.",
           "ipucu": "Soldan başla."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Echo with the left hand",
+            "anlatim": "On the home course, play right, right, wait, wait. Answer over the next four beats with left, left, wait, wait. Match the rhythm and volume of the right hand.",
+            "bak": "Do both left-hand strokes sound like the right-hand strokes?",
+            "kurtarma": "If your left hand rushes, count one and two aloud for each hand.",
+            "ipucu": "Same course, same rhythm."
+          },
+          "kontrol": "El değişince vuruş aralığı ve gürlük korunuyor.",
+          "baslik": "Sol elle yankı yap",
+          "anlatim": "Ana sırada sağ, sağ, bekle, bekle kalıbını çal. Sonraki dört sayıda sol, sol, bekle, bekle diye cevap ver. Sağ elin ritmini ve gürlüğünü sol elle tekrarla.",
+          "bak": "Sol elin iki sesi de sağ elinkiler gibi mi duyuluyor?",
+          "kurtarma": "Sol el acele ediyorsa iki el için de bir ve ikiyi sesli say.",
+          "ipucu": "Aynı sırada aynı ritim."
         }
       ]
     },
@@ -190,25 +238,25 @@
       "sira": 4,
       "baslik": "Dört sayıda el değiştir",
       "en": "Alternate hands over four beats",
-      "alt": "Aynı sırada eşit aralıklarla çal.",
-      "alt_en": "Play evenly on one course.",
+      "alt": "Aynı sırada eşit aralıklarla çal, sonra ikinci sayıda bekle.",
+      "alt_en": "Play evenly on one course, then skip the stroke on beat two.",
       "dk": 3,
       "adimlar": [
         {
           "tur": "serbest",
           "en": {
-            "baslik": "Count first",
-            "anlatim": "Hold the picks above the strings. Slowly count one, two, three, four. Count another round at the same speed.",
-            "bak": "Does one come on time after four?",
+            "baslik": "Count and play the first beat",
+            "anlatim": "Hold the picks above the strings. Slowly count one, two, three, four. Count another round at the same speed while playing right, wait, wait, wait on the home course. Listen to the sound fade through beat four.",
+            "bak": "Does your counting speed change after you play on one?",
             "kurtarma": "If you speed up, imagine each beat as a walking step.",
-            "ipucu": "Go straight from four to one."
+            "ipucu": "Play on one and listen on the remaining beats."
           },
-          "kontrol": "İki tur arasında fazladan boşluk duyulmuyor.",
-          "baslik": "Önce say",
-          "anlatim": "Mızrapları tellerin üzerinde beklet. Yavaşça bir, iki, üç, dört diye say. Aynı hızda bir tur daha say.",
-          "bak": "Dörtten sonraki bir zamanında geliyor mu?",
+          "kontrol": "İkinci turda yalnız birde vuruş duyuluyor ve sayılar eşit aralıklarla sürüyor.",
+          "baslik": "Say ve ilk vuruşu çal",
+          "anlatim": "Mızrapları tellerin üzerinde beklet. Yavaşça bir, iki, üç, dört diye say. Aynı hızda bir tur daha sayarken ana sırada sağ, bekle, bekle, bekle kalıbını çal. Sesin dördün sonuna kadar nasıl azaldığını dinle.",
+          "bak": "Birde çaldıktan sonra sayma hızın değişiyor mu?",
           "kurtarma": "Hızlanıyorsan her sayıyı yürüyüş adımı gibi düşün.",
-          "ipucu": "Dört, bir diye devam et."
+          "ipucu": "Birde çal, kalan sayılarda dinle."
         },
         {
           "tur": "serbest",
@@ -241,6 +289,22 @@
           "bak": "Tur değişirken hızın aynı mı?",
           "kurtarma": "Geç kalıyorsan saymayı yavaşlatıp iki turu yeniden bağla.",
           "ipucu": "Dörtte sol, birde sağ."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Leave a beat in the middle",
+            "anlatim": "On the home course, play right, wait, left, right. Keep counting through two without playing. Listen to the last two strokes. Then play the pattern again from the start.",
+            "bak": "Are three and four closer together than one and three?",
+            "kurtarma": "If you play on two, say “wait” aloud on that beat.",
+            "ipucu": "The left hand comes in on three."
+          },
+          "kontrol": "İkide ses sürüyor, üç ve dörtte ayrı vuruşlar duyuluyor.",
+          "baslik": "Araya bir bekleme koy",
+          "anlatim": "Ana sırada sağ, bekle, sol, sağ çal. İkide vurmadan saymaya devam et. Son iki vuruşu dinle. Sonra aynı kalıbı baştan çal.",
+          "bak": "Üç ve dört birbirine bir ve üçten daha yakın mı?",
+          "kurtarma": "İkide de çalıyorsan o sayıda yüksek sesle bekle de.",
+          "ipucu": "Sol el üçte girer."
         }
       ]
     },
@@ -251,8 +315,8 @@
       "sira": 5,
       "baslik": "Komşu sıraya geç",
       "en": "Move to the neighboring course",
-      "alt": "İki sırayı ayırt et ve başladığın sese dön.",
-      "alt_en": "Tell two courses apart and return to your starting pitch.",
+      "alt": "İki sırayı ayırt et ve başladığın sese dönen ezgiyi kulaktan tekrarla.",
+      "alt_en": "Tell two courses apart and repeat by ear a tune that returns to its starting pitch.",
       "dk": 4,
       "adimlar": [
         {
@@ -302,6 +366,22 @@
           "bak": "Bir ve üçte aynı sesi duydun mu?",
           "kurtarma": "Dörtte tekrar çalıyorsan üçten sonra iki mızrabı da tellerin üzerinde beklet.",
           "ipucu": "Ana, yakın, ana, bekle."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Repeat the return by ear",
+            "anlatim": "Play home, near, home, wait using right, left, right, wait. Hum the tune as the last sound fades. Then play it again without saying the hand names.",
+            "bak": "Does the tune you hum return to its starting pitch?",
+            "kurtarma": "If you miss the return, first play near with the left hand and home with the right.",
+            "ipucu": "The first and last pitches match."
+          },
+          "kontrol": "Tekrarda da yalnız ortadaki ses değişiyor.",
+          "baslik": "Dönüşü kulaktan tekrarla",
+          "anlatim": "Ana, yakın, ana, bekle kalıbını sağ, sol, sağ, bekle diye çal. Son ses sönerken ezgiyi mırıldan. Sonra el adlarını söylemeden aynı ezgiyi yeniden çal.",
+          "bak": "Mırıldandığın ezgi başladığın sese dönüyor mu?",
+          "kurtarma": "Dönüşü kaçırırsan önce yakın sırayı solla, ana sırayı sağla çal.",
+          "ipucu": "İlk ve son ses aynı."
         }
       ]
     },
@@ -312,8 +392,8 @@
       "sira": 6,
       "baslik": "Küçük bir soru ve cevap",
       "en": "A little question and answer",
-      "alt": "İki sırada sekiz sayılık özgün bir ezgi çal.",
-      "alt_en": "Play an original eight-beat tune on two courses.",
+      "alt": "İki sırada sekiz sayılık özgün bir ezgi çal, ardından cevabı mırıldanıp tekrarla.",
+      "alt_en": "Play an original eight-beat tune on two courses, then hum and replay the answer.",
       "dk": 4,
       "adimlar": [
         {
@@ -363,6 +443,22 @@
           "bak": "Soru yakın sırada, cevap ana sırada mı bitti?",
           "kurtarma": "Arada fazladan bekliyorsan önce el adlarını ve bekle sözünü aynı hızda söyle. Sonra çal.",
           "ipucu": "Üçte önce sol, ikinci turda sağ."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Play the answer from memory",
+            "anlatim": "Keep your right hand on home and your left on near. Play the question as right, left, left, wait. Over the next four beats, hum the answer to right, left, right, wait. Then play that answer on the qanun.",
+            "bak": "Does the answer you play end on the pitch you hummed?",
+            "kurtarma": "If you mix up the ending, play home with the right hand and hum that pitch. Then try the answer again.",
+            "ipucu": "The left finishes the question and the right finishes the answer."
+          },
+          "kontrol": "Mırıldanılan ve çalınan cevap ana sıranın sesiyle bitiyor.",
+          "baslik": "Cevabı ezberden çal",
+          "anlatim": "Sağ el ana sırada, sol el yakın sırada kalsın. Sağ, sol, sol, bekle diye soruyu çal. Sonraki dört sayıda sağ, sol, sağ, bekle diye cevabı mırıldan. Ardından aynı cevabı kanunda çal.",
+          "bak": "Çaldığın cevap mırıldandığın sesle mi bitiyor?",
+          "kurtarma": "Bitiş karışırsa ana sırayı sağ elle çal ve o sesi mırıldan. Sonra cevabı yeniden dene.",
+          "ipucu": "Soruyu sol, cevabı sağ bitirir."
         }
       ]
     }

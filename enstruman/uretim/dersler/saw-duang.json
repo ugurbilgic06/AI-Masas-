@@ -84,9 +84,9 @@
       "sira": 2,
       "baslik": "Kalın telde ilk ses",
       "en": "First sound on the low string",
-      "alt": "Yayı sağa çek, aynı telde sola dön.",
-      "alt_en": "Draw right and return left on the same string.",
-      "dk": 3,
+      "alt": "Kalın telde yayı iki yönde kullan, sonra araya bir vuruş sessizlik koy.",
+      "alt_en": "Bow both ways on the thick string, then add a one-beat rest.",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -135,6 +135,22 @@
             "bak": "Do you hear a higher sound on the return?",
             "kurtarma": "If you hear a higher sound, stop. Draw the hair back toward you against the thicker string."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol sesini tekrarla",
+          "anlatim": "Kalın açık telde bir vuruş sağa Sol çal. İkinci vuruşta yayı durdur ve ilk sesi aklında duy. Üçüncü vuruşta sola aynı uzunlukta Sol çal. Dördüncüde sus. Aynı dört vuruşu tekrarla.",
+          "bak": "Sessizlikler eşit mi?",
+          "kurtarma": "Arada ses duyarsan yayı durdurduğunda sağ elini sabit tut.",
+          "ipucu": "Sol, sus, Sol, sus.",
+          "en": {
+            "baslik": "Echo Sol",
+            "anlatim": "On the open thick string, play Sol to the right for one beat. Stop on beat two and imagine the first sound. On three, play Sol to the left for the same length. Rest on four. Repeat the four beats.",
+            "bak": "Are the rests equal?",
+            "kurtarma": "If you hear sound during a rest, keep your right hand still when you stop the bow.",
+            "ipucu": "Sol, rest, Sol, rest."
+          },
+          "kontrol": "İki Sol arasında bir vuruş sessizlik duyuluyor."
         }
       ]
     },
@@ -145,9 +161,9 @@
       "sira": 3,
       "baslik": "İnce telin sesi",
       "en": "The high string’s sound",
-      "alt": "Dış telde Re sesini iki yönde sürdür.",
-      "alt_en": "Sustain Re in both directions on the outer string.",
-      "dk": 3,
+      "alt": "İnce telde eşit sürelerle başla, sonra uzun ve kısa Re seslerinin sırasını değiştir.",
+      "alt_en": "Start with equal strokes on the thin string, then swap long and short Re sounds.",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -196,6 +212,22 @@
             "bak": "Is the return shorter?",
             "kurtarma": "If you finish early, cover the same bow length more slowly."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Re ile ritmi tersine çevir",
+          "anlatim": "İnce açık telde sağa iki vuruş Re, sola bir vuruş Re çal. Dinlediğin ritmi tersine çevir. Sağa bir vuruş Re, sola iki vuruş Re çal. Her seferinde aynı yay yolunu kullan.",
+          "bak": "İkinci çiftte uzun ses sona geldi mi?",
+          "kurtarma": "Süreler karışırsa önce “uzun kısa, kısa uzun” de. Kısa seste yayı hızlandır.",
+          "ipucu": "Uzun, kısa, kısa, uzun.",
+          "en": {
+            "baslik": "Reverse the rhythm on Re",
+            "anlatim": "On the open thin string, play Re right for two beats and Re left for one. Reverse the rhythm you heard. Play Re right for one beat and Re left for two. Use the same length of bow each time.",
+            "bak": "Does the long sound come last in the second pair?",
+            "kurtarma": "If you mix up the lengths, say “long short, short long” first. Bow faster on the short sound.",
+            "ipucu": "Long, short, short, long."
+          },
+          "kontrol": "İlk ve son Re, ortadaki iki Re’den uzun sürüyor."
         }
       ]
     },
@@ -204,11 +236,11 @@
       "enstruman": "saw-duang",
       "seviye": "Çırak",
       "sira": 4,
-      "baslik": "Bir yayda Sol, dönüşte Re",
-      "en": "Sol out, Re back",
-      "alt": "Yön değiştirirken diğer tele geç.",
-      "alt_en": "Switch strings as you reverse direction.",
-      "dk": 3,
+      "baslik": "Sol ve Re arasında geçiş",
+      "en": "Switch between Sol and Re",
+      "alt": "Önce her seste, sonra iki seste bir tel değiştir.",
+      "alt_en": "Switch strings first on every sound, then every other sound.",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
@@ -257,6 +289,22 @@
             "bak": "Is there a gap going from Re back to Sol?",
             "kurtarma": "If there’s a gap, count more slowly. Draw the hair toward you with your ring finger as Re ends."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı sesi iki yönde çal",
+          "anlatim": "Sol, Sol, Re, Re çal. Her sese bir vuruş ver. Kalın telde sağa ve sola çal, sonra ince telde aynı hareketi yap. Dört sesi dinle ve sırayı ezberden tekrarla.",
+          "bak": "İkinci Sol bitmeden Re duyuluyor mu?",
+          "kurtarma": "Erken geçiyorsan sola dönüşü bitirip dur. Sonra ince tele geç ve sağa başla.",
+          "ipucu": "Aynı telde git ve dön.",
+          "en": {
+            "baslik": "Play each sound in both directions",
+            "anlatim": "Play Sol, Sol, Re, Re. Give each sound one beat. Bow right and left on the thick string, then do the same on the thin string. Listen to the four sounds and repeat the sequence from memory.",
+            "bak": "Do you hear Re before the second Sol ends?",
+            "kurtarma": "If you switch early, finish the leftward stroke and stop. Then switch to the thin string and start to the right.",
+            "ipucu": "Go out and back on the same string."
+          },
+          "kontrol": "İki pes sesin ardından iki tiz ses duyuluyor."
         }
       ]
     },
@@ -267,9 +315,9 @@
       "sira": 5,
       "baslik": "Uzun ve kısa sesler",
       "en": "Long and short sounds",
-      "alt": "Aynı yay yolunu farklı sürelerde geç.",
-      "alt_en": "Cover the same bow length in different durations.",
-      "dk": 4,
+      "alt": "Aynı yay yolunda iki uzun ve iki kısa ses çal, sonra sırayı tersine çevir.",
+      "alt_en": "Use the same bow length for two long and two short sounds, then reverse the order.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -318,6 +366,22 @@
             "bak": "On which beat do the short sounds begin?",
             "kurtarma": "If you switch early, keep bowing left on the thick string through beat four."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa seslerle başla",
+          "anlatim": "Bu kez Re, Re, Sol, Sol çal. İnce telde birde sağa, ikide sola çal. Kalın telde üç ve dörtte sağa, beş ve altıda sola çal. Altıya kadar aynı hızda sayarak tekrarla.",
+          "bak": "Sol başlayınca sayışın yavaşlıyor mu?",
+          "kurtarma": "Önce altıya kadar düzenli say. Çalarken üçte yalnızca yayı yavaşlat.",
+          "ipucu": "Kısa Re, kısa Re, uzun Sol, uzun Sol.",
+          "en": {
+            "baslik": "Start with short sounds",
+            "anlatim": "This time play Re, Re, Sol, Sol. On the thin string bow right on one and left on two. On the thick string bow right on three and four and left on five and six. Repeat while counting steadily to six.",
+            "bak": "Does your count slow down when Sol starts?",
+            "kurtarma": "Count steadily to six first. As you play, slow only the bow on three.",
+            "ipucu": "Short Re, short Re, long Sol, long Sol."
+          },
+          "kontrol": "Sayış değişmeden iki kısa Re’yi iki uzun Sol izliyor."
         }
       ]
     },
@@ -328,9 +392,9 @@
       "sira": 6,
       "baslik": "İki telli ezgi",
       "en": "A two-string tune",
-      "alt": "“Kıyıda” adlı alıştırmayı iki cümlede çal.",
-      "alt_en": "Play the study “By the Shore” in two phrases.",
-      "dk": 4,
+      "alt": "“Kıyıda” adlı ezginin iki cümlesini ayrı ayrı çalış, sonra ezberden çal.",
+      "alt_en": "Practise both phrases of “By the Shore” separately, then play from memory.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -379,6 +443,22 @@
             "bak": "Can you hear the pause and the long ending?",
             "kurtarma": "If you mix up the phrases, move the hair to the thin string during the rest. The answer starts on Re."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kıyıda’yı ezberden çal",
+          "anlatim": "Sol, Re, Re, Sol çal. Bir vuruş sus. Re, Sol, Re, Sol çal. Son Sol iki vuruş, diğer sesler birer vuruş sürsün. Şimdi ekrana bakmadan tekrarla. Her cümleye sağa başla ve her seste yön değiştir.",
+          "bak": "Sessizlikten sonra hangi telle başladın?",
+          "kurtarma": "Cevabı unutursan önce Re, Sol, Re, Sol diye söyle. Sonra ince telde sağa başla.",
+          "ipucu": "Soruda iki Re yan yana, cevapta teller sırayla.",
+          "en": {
+            "baslik": "Play By the Shore from memory",
+            "anlatim": "Play Sol, Re, Re, Sol. Rest one beat. Play Re, Sol, Re, Sol. Hold the final Sol for two beats and all other sounds for one each. Now repeat without looking at the screen. Start each phrase to the right and reverse on every sound.",
+            "bak": "Which string did you start on after the rest?",
+            "kurtarma": "If you forget the answer, say Re, Sol, Re, Sol first. Then start to the right on the thin string.",
+            "ipucu": "Two consecutive Re sounds in the question, alternating strings in the answer."
+          },
+          "kontrol": "Aradan sonra cevap ince telde başlıyor ve uzun bir Sol ile bitiyor."
         }
       ]
     }

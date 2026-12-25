@@ -60,19 +60,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İlk vuruş",
-          "anlatim": "Akort kontrolü tamamlandıysa sağ işaret parmağınla iki açık teli tek harekette yere doğru tara. Sesin yavaşça sönmesini dinle.",
+          "anlatim": "“A - - -” desenini çal. Akordu kontrol ettikten sonra dörde kadar say. Birde sağ işaret parmağınla iki açık teli tek harekette aşağı tara (A). Her çizgide (-) bir sayı boyunca yeniden vurmadan sesin sönmesini dinle.",
           "bak": "Parmağın iki teli de geçti mi?",
           "kontrol": "İki tel tek vuruşta birlikte çınlıyor.",
           "kurtarma": "Ses boğuksa sol parmaklarını tellerden uzaklaştırıp yeniden dene.",
           "ipucu": "Bir kez çal ve dinle.",
           "en": {
             "baslik": "First stroke",
-            "anlatim": "Once the tuning is checked, brush across both open strings toward the floor with your right index finger in one motion. Listen as the sound fades.",
+            "anlatim": "Play the pattern “A - - -”. After checking the tuning, count to four. On one, brush down across both open strings in one motion with your right index finger (A). For each dash (-), listen to the sound fade for one beat without striking again.",
             "ipucu": "Play once and listen.",
             "bak": "Did your finger cross both strings?",
             "kurtarma": "If the sound is muffled, move your left fingers clear of the strings and try again."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kez aşağı",
+          "anlatim": "“A - A -” desenini çal. Birde ve üçte sağ işaret parmağınla iki açık teli aşağı tara. İkide ve dörtte tellere değmeden elini yukarı getir.",
+          "bak": "İkide elini kaldırırken tellere yeniden değiyor musun?",
+          "kontrol": "Yalnız birde ve üçte yeni vuruş duyuluyor.",
+          "kurtarma": "Dönüşte ses çıkıyorsa parmağını tellerden biraz uzaklaştır.",
+          "ipucu": "Çal, kaldır, çal, kaldır.",
+          "en": {
+            "baslik": "Two downstrokes",
+            "bak": "Do you touch the strings again as you lift your hand on two?",
+            "kurtarma": "If the return makes a sound, move your finger a little farther away from the strings.",
+            "ipucu": "Play, lift, play, lift.",
+            "anlatim": "Play the pattern “A - A -”. On one and three, brush down across both open strings with your right index finger. On two and four, bring your hand back up without touching the strings."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -89,51 +115,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Aşağı yolu bul",
-          "anlatim": "Sağ işaret parmağını iki açık telin üstüne getir. Yere doğru iki teli de geç ve dur. Elin yorulursa ara ver.",
+          "anlatim": "“A -” desenini çal. Birde sağ işaret parmağınla iki açık teli aşağı tara. İkide tellerin altında dur. Elin yorulursa ara ver.",
           "bak": "Parmağın nerede durdu?",
           "kontrol": "Sağ işaret parmağı iki telin de aşağısında duruyor.",
           "kurtarma": "Bir tele takılırsan elini gevşetip daha hafif tara.",
           "ipucu": "Aşağı in ve bekle.",
           "en": {
             "baslik": "Find the downstroke",
-            "anlatim": "Bring your right index finger above both open strings. Brush across both toward the floor and stop. Rest if your hand gets tired.",
+            "anlatim": "Play the pattern “A -”. On one, brush down across both open strings with your right index finger. On two, pause below the strings. Rest if your hand gets tired.",
             "ipucu": "Go down and wait.",
             "bak": "Where did your finger stop?",
             "kurtarma": "If you catch a string, relax your hand and brush more lightly."
+          },
+          "hedef": {
+            "vurus": "A -",
+            "olcu": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Aynı parmakla dön",
-          "anlatim": "Şimdi sağ işaret parmağını tellerin altından tavana doğru geçir. İki teli de duy. İki yönde yalnız işaret parmağını kullandığın bu vuruşa chertma denir.",
+          "anlatim": "“Y -” desenini çal. Birde sağ işaret parmağınla iki açık teli aşağıdan yukarı tara (Y). İkide bekle ve iki teli de dinle. İki yönde de yalnız işaret parmağını kullandığın vuruşa chertma denir.",
           "bak": "Dönüşte tellere hangi parmak değdi?",
           "kontrol": "Yukarı vuruşta yalnız sağ işaret parmağı telleri tarıyor.",
           "kurtarma": "Başparmağın da değiyorsa dönüşü yavaşça tek başına çalış.",
           "ipucu": "Aynı parmak yukarı.",
           "en": {
             "baslik": "Return with the same finger",
-            "anlatim": "Now brush upward from below the strings toward the ceiling with your right index finger. Listen for both strings. Using just the index finger in both directions is called chertma.",
+            "anlatim": "Play the pattern “Y -”. On one, brush up across both open strings from below with your right index finger (Y). On two, wait and listen for both strings. Using just the index finger in both directions is called chertma.",
             "ipucu": "Same finger up.",
             "bak": "Which finger touched the strings on the return?",
             "kurtarma": "If your thumb touches too, practise the return slowly on its own."
+          },
+          "hedef": {
+            "vurus": "Y -",
+            "olcu": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki sesi eşitle",
-          "anlatim": "Bir derken aşağı, iki derken yukarı çal. İki vuruşta da sağ işaret parmağını kullan. Dur, dinle ve çifti tekrarla.",
+          "anlatim": "“A Y - -” desenini çal. Sağ işaret parmağınla birde aşağı, ikide yukarı çal. Üçte ve dörtte yeniden vurmadan iki vuruşun gürlüğünü karşılaştır.",
           "bak": "Dönüş sesi daha mı hafif?",
           "kontrol": "İki vuruş benzer gürlükte duyuluyor.",
           "kurtarma": "Aşağı vuruş baskınsa onu hafiflet.",
           "ipucu": "Bir aşağı, iki yukarı.",
           "en": {
             "baslik": "Balance the two sounds",
-            "anlatim": "Play down on one and up on two. Use your right index finger for both strokes. Pause, listen and repeat the pair.",
+            "anlatim": "Play the pattern “A Y - -”. With your right index finger, play down on one and up on two. On three and four, compare the volume of the two strokes without playing again.",
             "ipucu": "One down, two up.",
             "bak": "Is the return quieter?",
             "kurtarma": "If the downstroke stands out, soften it."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 56
           }
         }
       ]
@@ -166,35 +207,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sayıları çal",
-          "anlatim": "Sağ işaret parmağınla iki açık teli her sayıda bir kez tara. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı çal.",
+          "anlatim": "“A Y A Y” desenini çal. Sağ işaret parmağınla iki açık teli her sayıda bir kez tara. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı çal.",
           "bak": "Üçte hangi yöne gidiyorsun?",
           "kontrol": "Bir ve üçte sağ el aşağı iniyor.",
           "kurtarma": "Yön karışırsa bir ve ikiyi çal. Aynı hareketleri üç ve dörtte tekrarla.",
           "ipucu": "Tek sayılarda aşağı.",
           "en": {
             "baslik": "Play the count",
-            "anlatim": "Brush both open strings once per beat with your right index finger. Play down on one, up on two, down on three and up on four.",
+            "anlatim": "Play the pattern “A Y A Y”. Brush both open strings once per beat with your right index finger. Play down on one, up on two, down on three and up on four.",
             "ipucu": "Down on odd numbers.",
             "bak": "Which way do you move on three?",
             "kurtarma": "If you lose direction, play one and two. Repeat those motions on three and four."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki turu bağla",
-          "anlatim": "Aşağı, yukarı, aşağı, yukarı dizisini sağ işaret parmağınla iki tur çal. İkinci tura ara vermeden gir.",
+          "anlatim": "“A Y A Y A Y A Y” desenini çal. Aşağı, yukarı, aşağı, yukarı dizisini sağ işaret parmağınla iki tur çal. İkinci tura ara vermeden gir.",
           "bak": "İkinci turun başında fazladan ses var mı?",
           "kontrol": "Dörtteki yukarı vuruşu birdeki aşağı vuruş aynı aralıkla izliyor.",
           "kurtarma": "Geçiş aksarsa yalnız üç, dört, bir, iki bölümünü çal.",
           "ipucu": "Dört yukarı, bir aşağı.",
           "en": {
             "baslik": "Link two rounds",
-            "anlatim": "Play down, up, down, up twice with your right index finger. Start the second round without a break.",
+            "anlatim": "Play the pattern “A Y A Y A Y A Y”. Play down, up, down, up twice with your right index finger. Start the second round without a break.",
             "ipucu": "Four up, one down.",
             "bak": "Is there an extra sound at the start of round two?",
             "kurtarma": "If the join is uneven, play just three, four, one, two."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "olcu": 8,
+            "tempo": 60
           }
         }
       ]
@@ -211,51 +262,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki parmağı hazırla",
-          "anlatim": "Sağ işaret parmağınla başparmağını birbirine yaklaştır. Öteki parmakların hafif bükülü kalsın. Sağ işaret parmağınla iki açık teli aşağı tara.",
+          "anlatim": "“A -” desenini çal. Sağ işaret parmağınla başparmağını birbirine yaklaştır. Öteki parmakların hafif bükülü kalsın. Birde sağ işaret parmağınla iki açık teli aşağı tara. İkide bekle.",
           "bak": "Sağ elin rahat mı?",
           "kontrol": "Aşağı vuruşta işaret parmağı telleri geçiyor.",
           "kurtarma": "Parmakların kasılırsa dur, elini dinlendir.",
           "ipucu": "Parmaklar yakın ve gevşek.",
           "en": {
             "baslik": "Prepare two fingers",
-            "anlatim": "Bring your right index finger and thumb close together. Keep the other fingers slightly curved. Brush down across both open strings with your right index finger.",
+            "anlatim": "Play the pattern “A -”. Bring your right index finger and thumb close together. Keep the other fingers slightly curved. On one, brush down across both open strings with your right index finger. Wait on two.",
             "ipucu": "Fingers close and loose.",
             "bak": "Is your right hand relaxed?",
             "kurtarma": "If your fingers tense up, stop and rest your hand."
+          },
+          "hedef": {
+            "vurus": "A -",
+            "olcu": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Başparmağı dinle",
-          "anlatim": "Bu kez aşağı vuruştan sonra sağ başparmağınla iki teli tavana doğru tara. Dönüşün sesini dinle.",
+          "anlatim": "“A Y” desenini çal. Birde sağ işaret parmağınla iki açık teli aşağı tara. İkide sağ başparmağınla iki teli yukarı tara. Dönüşün sesini dinle.",
           "bak": "Yukarı çıkarken hangi parmak tellere değiyor?",
           "kontrol": "Yukarı vuruşta sağ başparmak iki teli de geçiyor.",
           "kurtarma": "İşaret parmağın da çalıyorsa aşağıda durup yalnız başparmakla dön.",
           "ipucu": "Yukarı çıkarken başparmak.",
           "en": {
             "baslik": "Listen to the thumb",
-            "anlatim": "This time, after the downstroke, brush both strings toward the ceiling with your right thumb. Listen to the return.",
+            "anlatim": "Play the pattern “A Y”. On one, brush down across both open strings with your right index finger. On two, brush up across both strings with your right thumb. Listen to the return.",
             "ipucu": "Thumb on the way up.",
             "bak": "Which finger touches the strings on the way up?",
             "kurtarma": "If the index finger also plays, pause below the strings and return with just the thumb."
+          },
+          "hedef": {
+            "vurus": "A Y",
+            "olcu": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yakka vuruşu",
-          "anlatim": "Bu yakka çalışmasında sağ işaret parmağınla aşağı, sağ başparmağınla yukarı çal. Bir, iki, üç, dört sayarken bu çifti iki kez yap.",
+          "anlatim": "“A Y A Y” desenini çal. Bu yakka çalışmasında sağ işaret parmağınla aşağı, sağ başparmağınla yukarı çal. Bir, iki, üç, dört sayarken bu çifti iki kez yap.",
           "bak": "Dörtte hangi parmak çalıyor?",
           "kontrol": "İki ve dörtte başparmak yukarı çıkıyor.",
           "kurtarma": "Karıştırırsan yavaşça işaret, başparmak diyerek çal.",
           "ipucu": "İşaret aşağı, başparmak yukarı.",
           "en": {
             "baslik": "The yakka stroke",
-            "anlatim": "In this yakka exercise, play down with your right index finger and up with your right thumb. Play the pair twice as you count one, two, three, four.",
+            "anlatim": "Play the pattern “A Y A Y”. In this yakka exercise, play down with your right index finger and up with your right thumb. Play the pair twice as you count one, two, three, four.",
             "ipucu": "Index down, thumb up.",
             "bak": "Which finger plays on four?",
             "kurtarma": "If you mix them up, play slowly while saying index, thumb."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 56
           }
         }
       ]
@@ -272,51 +338,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sesi uzat",
-          "anlatim": "Birde sağ işaret parmağınla iki açık teli aşağı tara. İkide yeni vuruş yapma. Tellerin çınlamasını dinle.",
+          "anlatim": "“A -” desenini çal. Birde sağ işaret parmağınla iki açık teli aşağı tara. İkide yeni vuruş yapma. Tellerin çınlamasını dinle.",
           "bak": "İkide yeni bir ses başlıyor mu?",
           "kontrol": "İkide önceki ses azalarak sürüyor.",
           "kurtarma": "Ses kesiliyorsa iki elinin de tellere değmediğine bak.",
           "ipucu": "Birde çal, ikide dinle.",
           "en": {
             "baslik": "Let it ring",
-            "anlatim": "On one, brush down across both open strings with your right index finger. On two, make no new stroke. Listen to the strings ring.",
+            "anlatim": "Play the pattern “A -”. On one, brush down across both open strings with your right index finger. On two, make no new stroke. Listen to the strings ring.",
             "ipucu": "Play on one, listen on two.",
             "bak": "Does a new sound start on two?",
             "kurtarma": "If the sound cuts off, check that both hands are clear of the strings."
+          },
+          "hedef": {
+            "vurus": "A -",
+            "olcu": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dönüşü geciktir",
-          "anlatim": "Birde sağ işaret parmağınla aşağı çal. İkide bekle. Üçte sağ başparmağınla yukarı çal. Dörtte bekle.",
+          "anlatim": "“A - Y -” desenini çal. Birde sağ işaret parmağınla aşağı çal. İkide bekle. Üçte sağ başparmağınla yukarı çal. Dörtte bekle.",
           "bak": "Başparmak üçü bekliyor mu?",
           "kontrol": "Bir ve üçte yeni ses duyuluyor.",
           "kurtarma": "Erken dönüyorsan iki derken başparmağını tellerin aşağısında tut.",
           "ipucu": "Aşağı, bekle, yukarı, bekle.",
           "en": {
             "baslik": "Delay the return",
-            "anlatim": "Play down with your right index finger on one. Wait on two. Play up with your right thumb on three. Wait on four.",
+            "anlatim": "Play the pattern “A - Y -”. Play down with your right index finger on one. Wait on two. Play up with your right thumb on three. Wait on four.",
             "ipucu": "Down, wait, up, wait.",
             "bak": "Does your thumb wait for three?",
             "kurtarma": "If you return early, keep your thumb below the strings as you say two."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dört vuruştan ikiye",
-          "anlatim": "Sağ işaret parmağınla aşağı, başparmağınla yukarı çal. İlk turda dört sayının hepsinde çal. Sonraki turda yalnız birde aşağı, üçte yukarı çal.",
+          "anlatim": "“A Y A Y A - Y -” desenini çal. Sağ işaret parmağınla aşağı, başparmağınla yukarı çal. İlk turda dört sayının hepsinde çal. Sonraki turda yalnız birde aşağı, üçte yukarı çal.",
           "bak": "İkinci turda sayman yavaşladı mı?",
           "kontrol": "Sayma aynı hızda sürerken vuruşların arası açılıyor.",
           "kurtarma": "Tempo değişirse iki turu da önce yüksek sesle say, sonra çalarak tekrarla.",
           "ipucu": "Aynı hızda say.",
           "en": {
             "baslik": "From four strokes to two",
-            "anlatim": "Play down with your right index finger and up with your thumb. Play on all four beats in the first round. In the next round play only down on one and up on three.",
+            "anlatim": "Play the pattern “A Y A Y A - Y -”. Play down with your right index finger and up with your thumb. Play on all four beats in the first round. In the next round play only down on one and up on three.",
             "ipucu": "Keep counting at the same pace.",
             "bak": "Did your counting slow down in the second round?",
             "kurtarma": "If the tempo changes, count both rounds aloud first, then repeat while playing."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A - Y -",
+            "olcu": 8,
+            "tempo": 60
           }
         }
       ]
@@ -333,51 +414,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soruyu sor",
-          "anlatim": "İki açık telde yalnız sağ işaret parmağını kullan. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı çal. Bu senin sorun.",
+          "anlatim": "“A Y A Y” desenini çal. İki açık telde yalnız sağ işaret parmağını kullan. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı çal. Bu senin sorun.",
           "bak": "İki dönüşte de işaret parmağını mı kullandın?",
           "kontrol": "Dört eşit aralıklı vuruş duyuluyor.",
           "kurtarma": "Başparmak devreye girerse önce yalnız aşağı ve yukarı çiftini işaret parmağınla çal.",
           "ipucu": "Soruda tek parmak.",
           "en": {
             "baslik": "Ask the question",
-            "anlatim": "Use only your right index finger on both open strings. Play down on one, up on two, down on three and up on four. That’s your question.",
+            "anlatim": "Play the pattern “A Y A Y”. Use only your right index finger on both open strings. Play down on one, up on two, down on three and up on four. That’s your question.",
             "ipucu": "One finger for the question.",
             "bak": "Did you use your index finger for both returns?",
             "kurtarma": "If your thumb takes over, play just one down-up pair with your index finger first."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevabı ver",
-          "anlatim": "Birde sağ işaret parmağınla aşağı, ikide sağ başparmağınla yukarı çal. Üçte sağ işaret parmağınla aşağı çal. Dörtte ses sürsün.",
+          "anlatim": "“A Y A -” desenini çal. Birde sağ işaret parmağınla aşağı, ikide sağ başparmağınla yukarı çal. Üçte sağ işaret parmağınla aşağı çal. Dörtte ses sürsün.",
           "bak": "Dörtte elin tellerin aşağısında mı?",
           "kontrol": "Üçteki vuruşun ardından yeni ses başlamıyor.",
           "kurtarma": "Fazladan vuruş gelirse dört yerine bekle de.",
           "ipucu": "İşaret, başparmak, işaret, bekle.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Play down with your right index finger on one and up with your right thumb on two. Play down with your right index finger on three. Let it ring on four.",
+            "anlatim": "Play the pattern “A Y A -”. Play down with your right index finger on one and up with your right thumb on two. Play down with your right index finger on three. Let it ring on four.",
             "ipucu": "Index, thumb, index, wait.",
             "bak": "Is your hand below the strings on four?",
             "kurtarma": "If you add a stroke, say wait instead of four."
+          },
+          "hedef": {
+            "vurus": "A Y A -",
+            "olcu": 4,
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Tek seferde çal",
-          "anlatim": "İki kez dörde say. İlk turda sağ işaret parmağınla aşağı, yukarı, aşağı, yukarı çal. Hemen ardından sağ işaret parmağınla aşağı, başparmağınla yukarı, işaret parmağınla aşağı çal. Dörtte bekle ve sesi dinle.",
+          "anlatim": "“A Y A Y A Y A -” desenini çal. İki kez dörde say. İlk turda sağ işaret parmağınla aşağı, yukarı, aşağı, yukarı çal. Hemen ardından sağ işaret parmağınla aşağı, başparmağınla yukarı, işaret parmağınla aşağı çal. Dörtte bekle ve sesi dinle.",
           "bak": "Cevapta yukarı vuruşu başparmak mı yaptı?",
           "kontrol": "Soruda dört düzenli vuruş, cevapta üç vuruş ve uzayan bir ses duyuluyor.",
           "kurtarma": "Geçişte duruyorsan sorunun son iki sayısını cevabın ilk iki sayısına bağla. Sonra baştan çal.",
           "ipucu": "Dört vuruş sor, üç vuruşla cevapla.",
           "en": {
             "baslik": "Play it through",
-            "anlatim": "Count to four twice. Play down, up, down, up with your right index finger in the first round. Go straight into right index down, thumb up, index down. Wait on four and listen.",
+            "anlatim": "Play the pattern “A Y A Y A Y A -”. Count to four twice. Play down, up, down, up with your right index finger in the first round. Go straight into right index down, thumb up, index down. Wait on four and listen.",
             "ipucu": "Ask with four strokes, answer with three.",
             "bak": "Did the thumb play the upstroke in the answer?",
             "kurtarma": "If you pause at the join, link the last two beats of the question to the first two of the answer. Then play from the start."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A -",
+            "olcu": 8,
+            "tempo": 64
           }
         }
       ]

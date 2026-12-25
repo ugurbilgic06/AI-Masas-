@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Korayı kucağına al",
       "en": "Hold your kora",
-      "alt": "Tutuş, tel sıraları ve akort kontrolü",
-      "alt_en": "Hand position, string rows and a tuning check",
+      "alt": "Tutuş, akort ve tutamaklarda ilk vuruşlar",
+      "alt_en": "Grip, tuning and first taps on the posts",
       "dk": 5,
       "adimlar": [
         {
@@ -30,33 +30,17 @@
         {
           "tur": "durus",
           "baslik": "Tutamakları kavra",
-          "anlatim": "Telleri taşıyan köprünün iki yanındaki tahta tutamakları bul. Her elinle kendi tarafındaki tutamağı orta, yüzük ve serçe parmaklarınla tut.",
+          "anlatim": "Telleri taşıyan köprünün iki yanındaki tahta tutamakları bul. Her elinle kendi tarafındaki tutamağı orta, yüzük ve serçe parmaklarınla tut. Kendi sağına ve soluna bak. Her sırada sana en yakın teli bul. Soldakine sol başparmağınla, sağdakine sağ başparmağınla sessizce dokun. Köprüde boş çentik varsa atla.",
           "bak": "Başparmaklar ve işaret parmakları serbest mi?",
           "kontrol": "İki elde de üç parmak tutamağı sarıyor.",
           "kurtarma": "Elin yorulursa ara ver. Yeniden başlarken tutamağı daha hafif kavra.",
           "ipucu": "Üç parmak tutar, ikisi çalar.",
           "en": {
             "baslik": "Hold the hand posts",
-            "anlatim": "Find the wooden posts on either side of the bridge that supports the strings. Hold the post on each side with the middle, ring and little fingers of that hand.",
+            "anlatim": "Find the wooden posts on either side of the bridge that supports the strings. Hold the post on each side with the middle, ring and little fingers of that hand. Left and right are from your point of view. Find the string closest to you in each row. Silently touch the left one with your left thumb and the right one with your right thumb. Skip any empty notch on the bridge.",
             "ipucu": "Three fingers hold, two play.",
             "bak": "Are the thumbs and index fingers free?",
             "kurtarma": "Rest if your hand gets tired. Use a lighter grip when you start again."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "İki yakın teli bul",
-          "anlatim": "Kendi sağına ve soluna bak. Her sırada sana en yakın teli bul. Soldakine sol başparmağınla, sağdakine sağ başparmağınla sessizce dokun.",
-          "bak": "İki başparmak da kendi sırasının yakın ucunda mı?",
-          "kontrol": "Her başparmakla öğrenci arasında aynı sırada başka tel yok.",
-          "kurtarma": "Köprüdeki boş çentiği atla. Yalnız telleri say.",
-          "ipucu": "Her sıradan sana en yakın tel.",
-          "en": {
-            "baslik": "Find the two near strings",
-            "anlatim": "Left and right are from your point of view. Find the string closest to you in each row. Silently touch the left one with your left thumb and the right one with your right thumb.",
-            "ipucu": "The closest string in each row.",
-            "bak": "Are both thumbs at the near ends of their rows?",
-            "kurtarma": "Skip any empty notch on the bridge. Count only strings."
           }
         },
         {
@@ -74,6 +58,48 @@
             "bak": "Is each string compared with its own sample?",
             "kurtarma": "If you have no recording or hear a difference, ask your teacher to check the tuning before you play."
           }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 48
+          },
+          "kontrol": "İki hafif tık arasında eşit bir sayım var.",
+          "en": {
+            "baslik": "Listen to the left post",
+            "bak": "Is the body steady?",
+            "kurtarma": "If the body moves, stop and balance it again.",
+            "ipucu": "Tap lightly with your fingertip.",
+            "anlatim": "Play D-D- with your index fingers. D is a light tap on the left post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Keep three fingers on the post. Count one and two and. Tap on the numbers and wait on each “and”."
+          },
+          "baslik": "Sol tutamağın sesini dinle",
+          "bak": "Gövde sabit mi?",
+          "kurtarma": "Gövde oynarsa durup yeniden dengele.",
+          "ipucu": "Parmak ucunla hafifçe vur.",
+          "anlatim": "D-D- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Üç parmağın tutamakta kalsın. Bir ve iki ve diye say. Sayılarda vur, “ve” derken bekle."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 48
+          },
+          "kontrol": "İki tutamaktan sırayla birer tık geliyor.",
+          "en": {
+            "baslik": "Call from left to right",
+            "bak": "Are the strings quiet?",
+            "kurtarma": "If you catch a string, shorten the movement.",
+            "ipucu": "Keep your grip loose.",
+            "anlatim": "Play D-T- with your index fingers. D is a light tap on the left post, T is a light tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Start on the left on one and answer on the right on two. Repeat the pair."
+          },
+          "baslik": "Soldan sağa seslen",
+          "bak": "Teller sessiz mi?",
+          "kurtarma": "Tele değersen hareketi küçült.",
+          "ipucu": "Tutamakları sıkma.",
+          "anlatim": "D-T- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş, T sağ tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Birde soldan başla, ikide sağdan cevap ver. Aynı ikiliyi tekrarla."
         }
       ]
     },
@@ -84,53 +110,100 @@
       "sira": 2,
       "baslik": "Bas sesin izini sür",
       "en": "Follow the bass sound",
-      "alt": "Sol başparmakla iki komşu tel",
-      "alt_en": "Two neighbouring strings with the left thumb",
+      "alt": "Sol tutamakta ritim, iki komşu telde ezgi",
+      "alt_en": "A rhythm on the left post and a tune on two adjacent strings",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Bas telini dinle",
-          "anlatim": "Solda sana en yakın tel bas telin. Sol başparmağınla bir kez çal. Ses kaybolana kadar bekle.",
-          "bak": "Başparmak tek tele mi değiyor?",
-          "kontrol": "Tek bir kalın ses duyulup yavaşça sönüyor.",
-          "kurtarma": "İki ses duyarsan başparmağını yalnız bas teline yerleştirip daha küçük bir hareketle çal.",
-          "ipucu": "Sesin sonunu dinle.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "kontrol": "İki tık arasında bir tam boş vuruş duyuluyor.",
           "en": {
-            "baslik": "Listen to the bass string",
-            "anlatim": "The left string closest to you is your bass string. Pluck it once with your left thumb. Wait until the sound fades away.",
-            "ipucu": "Listen to the end of the sound.",
-            "bak": "Does the thumb touch just one string?",
-            "kurtarma": "If you hear two sounds, place your thumb on the bass string alone and make a smaller movement."
-          }
+            "baslik": "Count between bass notes",
+            "bak": "Does the finger wait on two?",
+            "kurtarma": "First count tap, wait, tap, wait.",
+            "ipucu": "Count through the gap.",
+            "anlatim": "Play D---D--- with your index fingers. D is a light tap on the left post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Count to four. Tap on one and three. Wait through two and four."
+          },
+          "baslik": "Basın arasını say",
+          "bak": "İkide parmak bekliyor mu?",
+          "kurtarma": "Önce vur, bekle, vur, bekle diye say.",
+          "ipucu": "Boşlukta da say.",
+          "anlatim": "D---D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Dörde say. Birde ve üçte vur. İki ve dört boyunca bekle."
         },
         {
           "tur": "serbest",
-          "baslik": "Komşuyu bul",
-          "anlatim": "Solda bas telinden başlayıp senden uzağa doğru bir tel ilerle. Bu tele komşu diyelim. Akordunu örnekle kontrol et. Sol başparmağınla önce bası, sonra komşuyu çal.",
+          "baslik": "Bas ve komşu teli dinle",
+          "anlatim": "Solda sana en yakın tel bas telin. Sol başparmağınla birde ve üçte çal. İki ve dörtte sesin sönüşünü dinle. Solda bas telinden başlayıp senden uzağa doğru bir tel ilerle. Bu tele komşu diyelim. Akordunu örnekle kontrol et. Sol başparmağınla önce bası, sonra komşuyu çal.",
           "bak": "İki tel arasında başka tel var mı?",
           "kontrol": "Bastan sonra daha ince bir ses duyuluyor.",
-          "kurtarma": "Aynı sesi duyarsan bas telini yeniden bul ve hemen yanındaki tele geç.",
+          "kurtarma": "İki ses duyarsan başparmağını yalnız bas teline yerleştirip daha küçük bir hareketle çal. Aynı sesi duyarsan bas telini yeniden bul ve hemen yanındaki tele geç.",
           "ipucu": "Aynı sırada bir tel uzağa.",
           "en": {
-            "baslik": "Find the neighbour",
-            "anlatim": "Start at the left bass string and move one string away from you. Call this string the neighbour. Check its tuning against the sample. Use your left thumb to play the bass, then the neighbour.",
+            "baslik": "Listen to the bass and its neighbour",
+            "anlatim": "The left string closest to you is your bass string. Pluck it with your left thumb on one and three. Listen to the sound fade on two and four. Start at the left bass string and move one string away from you. Call this string the neighbour. Check its tuning against the sample. Use your left thumb to play the bass, then the neighbour.",
             "ipucu": "One string farther away in the same row.",
             "bak": "Is there another string between the two?",
-            "kurtarma": "If you hear the same sound, find the bass again and move to the very next string."
+            "kurtarma": "If you hear two sounds, place your thumb on the bass string alone and make a smaller movement. If you hear the same sound, find the bass again and move to the very next string."
           }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-----",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "kontrol": "İki tıktan sonra iki vuruş boş kalıyor.",
+          "en": {
+            "baslik": "Make room for two notes",
+            "bak": "Are three and four silent?",
+            "kurtarma": "Count three and four aloud after the second tap.",
+            "ipucu": "Play for two beats and listen for two.",
+            "anlatim": "Play D-D----- with your index fingers. D is a light tap on the left post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Tap on one and two. Silently say bass, neighbour on three and four."
+          },
+          "baslik": "İki ses için yer aç",
+          "bak": "Üç ve dört sessiz mi?",
+          "kurtarma": "İkinci tıktan sonra üç ve dördü sesli say.",
+          "ipucu": "İki vuruş çal, iki vuruş dinle.",
+          "anlatim": "D-D----- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Bir ve ikide vur. Üç ve dörtte içinden bas, komşu diye söyle."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-D---",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "kontrol": "Üç eşit aralıklı tık duyuluyor.",
+          "en": {
+            "baslik": "Prepare the return",
+            "bak": "Is the last tap on three?",
+            "kurtarma": "If you lose the order, speak the words alone first.",
+            "ipucu": "Leave four empty.",
+            "anlatim": "Play D-D-D--- with your index fingers. D is a light tap on the left post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Say bass, neighbour, bass as you tap the first three counts. Wait on four."
+          },
+          "baslik": "Dönüşü hazırla",
+          "bak": "Son tık üçte mi?",
+          "kurtarma": "Sıra karışırsa önce yalnız sözcükleri söyle.",
+          "ipucu": "Dördü boş bırak.",
+          "anlatim": "D-D-D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. İlk üç sayıda vururken bas, komşu, bas de. Dörtte bekle."
         },
         {
           "tur": "serbest",
           "baslik": "Basa dön",
-          "anlatim": "Sol başparmağınla bas, komşu, bas çal. Her sesten sonra bir nefes kadar bekle. Aynı yolu bir kez daha izle.",
+          "anlatim": "Sol başparmağınla dört vuruşta bas, komşu, bas, bekle çal. Son bası çınlamaya bırak. Aynı cümleyi duyduğun gibi tekrarla.",
           "bak": "Başparmak başladığı tele dönüyor mu?",
           "kontrol": "Ses incelip başlangıçtaki kalın sese dönüyor.",
           "kurtarma": "Dönüşte şaşırırsan solda sana en yakın teli gözünle bul.",
           "ipucu": "Kalın, ince, kalın.",
           "en": {
             "baslik": "Return to the bass",
-            "anlatim": "Play bass, neighbour, bass with your left thumb. Wait a breath after each sound. Trace the same path once more.",
+            "anlatim": "Use your left thumb to play bass, neighbour, bass, wait over four beats. Let the last bass ring. Repeat the phrase as you heard it.",
             "ipucu": "Low, high, low.",
             "bak": "Does the thumb return to the starting string?",
             "kurtarma": "If you lose your place on the way back, look for the closest string on the left."
@@ -145,53 +218,105 @@
       "sira": 3,
       "baslik": "İki başparmak sırayla",
       "en": "Take turns with your thumbs",
-      "alt": "Yakın tellerde düzenli vuruşlar",
-      "alt_en": "A steady beat on the near strings",
+      "alt": "Tutamaklardan yakın tellere dört eşit vuruş",
+      "alt_en": "Four steady beats from the posts to the near strings",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Sağ eli dinle",
-          "anlatim": "Sağ sırada sana en yakın teli sağ başparmağınla çal. Ses sönünce aynı teli yeniden çal.",
-          "bak": "Sol başparmak bekliyor mu?",
-          "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
-          "kurtarma": "Ses değiştiyse sağ sıranın sana en yakın ucuna dön.",
-          "ipucu": "Sağ el aynı teli bulsun.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "kontrol": "Sağdan eşit güçte iki tık geliyor.",
           "en": {
-            "baslik": "Listen to the right hand",
-            "anlatim": "Pluck the nearest string in the right row with your right thumb. When the sound fades, play it again.",
-            "ipucu": "Find the same string again.",
-            "bak": "Does the left thumb wait?",
-            "kurtarma": "If the pitch changed, return to the near end of the right row."
+            "baslik": "Two taps on the right",
+            "bak": "Does the left hand wait?",
+            "kurtarma": "If the second tap is loud, keep your finger close to the post.",
+            "ipucu": "Return to the same spot.",
+            "anlatim": "Play T-T- with your index fingers. T is a light tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Count to two and tap on each number. Match the second tap to the first."
+          },
+          "baslik": "Sağdaki iki tık",
+          "bak": "Sol el bekliyor mu?",
+          "kurtarma": "İkinci tık sertse parmağını tutamağa yakın tut.",
+          "ipucu": "Aynı noktaya dön.",
+          "anlatim": "T-T- desenini işaret parmaklarınla çal. T sağ tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. İkiye sayarken her sayıda vur. İkinci tık ilkine benzesin."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-----",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "baslik": "İkiliyi içinden tekrarla",
+          "anlatim": "D-T----- desenini işaret parmaklarınla çal. D sol tutamağa, T sağ tutamağa hafif bir vuruş demek. Her işaret yarım vuruş sürer. Her “-” işaretinde bekle. Birde sola, ikide sağa vur. Üç ve dörtte aynı ikiliyi içinden tekrarla.",
+          "bak": "İki tıktan sonra eller bekliyor mu?",
+          "kontrol": "İki tık ve ardından iki boş vuruş duyuluyor.",
+          "kurtarma": "Erken girersen üç ve dördü sesli say.",
+          "ipucu": "Sol, sağ, bekle, bekle.",
+          "en": {
+            "baslik": "Repeat the pair in your head",
+            "anlatim": "Play D-T----- with your index fingers. D means a light tap on the left post and T a light tap on the right post. Each symbol lasts half a beat. Wait on each “-” sign. Tap left on one and right on two. Repeat the pair in your head on three and four.",
+            "bak": "Do both hands wait after the two taps?",
+            "kurtarma": "If you come in early, count three and four aloud.",
+            "ipucu": "Left, right, wait, wait."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Soldan sağa geç",
-          "anlatim": "Sol başparmağınla bas telini çal. Sağ başparmağınla sağdaki yakın telden cevap ver. Bu ikiliyi yavaşça tekrarla.",
-          "bak": "Her el kendi yakın telinde mi?",
-          "kontrol": "Kalın sesle daha ince cevap ayrı ayrı duyuluyor.",
-          "kurtarma": "Sesler birlikte başlıyorsa sağ eli çalmadan önce içinden bir say.",
-          "ipucu": "Sol sorar, sağ cevaplar.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "kontrol": "Sağ vuruş iki sol vuruşun arasına geliyor.",
           "en": {
-            "baslik": "Move from left to right",
-            "anlatim": "Play the bass string with your left thumb. Answer on the near right string with your right thumb. Repeat this pair slowly.",
-            "ipucu": "Left asks, right answers.",
-            "bak": "Is each hand on its own near string?",
-            "kurtarma": "If the sounds start together, count one silently before playing the right string."
-          }
+            "baslik": "Come back to the left",
+            "bak": "Does the left hand return on three?",
+            "kurtarma": "Play one and three with the left first, then add the right.",
+            "ipucu": "Right hand on two.",
+            "anlatim": "Play D-T-D--- with your index fingers. D is a light tap on the left post, T is a light tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Play as you count left, right, left, wait. Rest the right hand on four."
+          },
+          "baslik": "Sola geri dön",
+          "bak": "Üçte sol el geri geliyor mu?",
+          "kurtarma": "Önce sol elle bir ve üçü çal, sonra sağı ekle.",
+          "ipucu": "Sağ el ikide.",
+          "anlatim": "D-T-D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş, T sağ tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Sol, sağ, sol, bekle diye sayarak çal. Dörtte sağ eli dinlendir."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "kontrol": "El değişirken vuruş araları korunuyor.",
+          "en": {
+            "baslik": "Play all four",
+            "bak": "Is the transition from four to one even?",
+            "kurtarma": "Slowly say four, one and play just the transition.",
+            "ipucu": "Left, right, left, right.",
+            "anlatim": "Play D-T-D-T- with your index fingers. D is a light tap on the left post, T is a light tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Switch hands on every count. After the right tap on four, go straight back to one."
+          },
+          "baslik": "Dördü de çal",
+          "bak": "Dörtten bire geçiş eşit mi?",
+          "kurtarma": "Yavaşça dört, bir diyerek yalnız geçişi çal.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "anlatim": "D-T-D-T- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş, T sağ tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Her sayıda el değiştir. Dörtte sağdan sonra ara vermeden bire dön."
         },
         {
           "tur": "serbest",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Yakın tellerde her sayıya bir ses ver. Başparmakların sol, sağ, sol, sağ sırasıyla çalsın. Durmadan bir tur daha dön.",
+          "anlatim": "Sağ sırada sana en yakın teli sağ başparmağınla çal. Ses sönünce aynı teli yeniden çal. Yavaşça bir, iki, üç, dört say. Yakın tellerde her sayıya bir ses ver. Başparmakların sol, sağ, sol, sağ sırasıyla çalsın. Durmadan bir tur daha dön.",
           "bak": "Dörtten bire geçerken boşluk uzuyor mu?",
           "kontrol": "Eller değişirken vuruş araları eşit duyuluyor.",
           "kurtarma": "Önce yalnız say, sonra aynı hızda elleri ekle.",
           "ipucu": "Bir ve üç solda.",
           "en": {
             "baslik": "Four even beats",
-            "anlatim": "Slowly count one, two, three, four. Play one sound per count on the near strings. Use your thumbs in order, left, right, left, right. Repeat without stopping.",
+            "anlatim": "Pluck the nearest string in the right row with your right thumb. When the sound fades, play it again. Slowly count one, two, three, four. Play one sound per count on the near strings. Use your thumbs in order, left, right, left, right. Repeat without stopping.",
             "ipucu": "Left on one and three.",
             "bak": "Does the gap widen from four to one?",
             "kurtarma": "Count alone first, then add your hands at the same speed."
@@ -206,53 +331,100 @@
       "sira": 4,
       "baslik": "İnce bir cevap",
       "en": "A high reply",
-      "alt": "Sağ işaret parmağıyla en ince ses",
-      "alt_en": "The highest sound with the right index finger",
+      "alt": "Sağ tutamakta vurgu, ince telde cevap",
+      "alt_en": "An accent on the right post and a reply on the high string",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "İnce teli seç",
-          "anlatim": "Koranın akort şemasında sağ sıranın en ince sesini bul. Bu tele ince tel diyelim. Şemadaki yerini köprüde bul ve sağ işaret parmağınla akort örneğine göre kontrol et.",
+          "baslik": "İnce teli bul ve çal",
+          "anlatim": "Koranın akort şemasında sağ sıranın en ince sesini bul. Bu tele ince tel diyelim. Şemadaki yerini köprüde bul ve sağ işaret parmağınla akort örneğine göre kontrol et. Sağ işaret parmağınla ince teli hafifçe çekip bırak. Ses sönünce tekrarla. Diğer üç parmağın tutamakta kalsın.",
           "bak": "Parmak şemada gösterilen telde mi?",
           "kontrol": "Telin sesi örnekteki ince sesle örtüşüyor.",
-          "kurtarma": "Şemanın hangi yönden çizildiği belirsizse öğretmeninden teli göstermesini iste.",
+          "kurtarma": "Şemanın hangi yönden çizildiği belirsizse öğretmeninden teli göstermesini iste. Komşu tele değiyorsan önce ince tele sessizce dokun, sonra hafifçe çal.",
           "ipucu": "En ince sesi şemadan bul.",
           "en": {
-            "baslik": "Pick out the high string",
-            "anlatim": "Find the highest pitch in the right row on your kora’s tuning chart. Call this the high string. Locate it on the bridge and check it against the tuning sample with your right index finger.",
+            "baslik": "Find and play the high string",
+            "anlatim": "Find the highest pitch in the right row on your kora’s tuning chart. Call this the high string. Locate it on the bridge and check it against the tuning sample with your right index finger. Gently pull and release the high string with your right index finger. Repeat when the sound fades. Keep the other three fingers on the post.",
             "ipucu": "Find the highest pitch on the chart.",
             "bak": "Is the finger on the string shown on the chart?",
-            "kurtarma": "If the viewing angle of the chart is unclear, ask your teacher to point out the string."
+            "kurtarma": "If the viewing angle of the chart is unclear, ask your teacher to point out the string. If you catch another string, touch the high string silently first, then pluck gently."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "İşaret parmağınla çal",
-          "anlatim": "Sağ işaret parmağınla ince teli hafifçe çekip bırak. Ses sönünce tekrarla. Diğer üç parmağın tutamakta kalsın.",
-          "bak": "Sağ başparmak bekliyor mu?",
-          "kontrol": "İnce ses tek başına çınlıyor.",
-          "kurtarma": "Komşu tele değiyorsan önce ince tele sessizce dokun, sonra hafifçe çal.",
-          "ipucu": "İnce teli tek başına dinle.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-K-",
+            "bolum": 2,
+            "tempo": 48
+          },
+          "kontrol": "İkinci tık ilkinden biraz daha güçlü duyuluyor.",
           "en": {
-            "baslik": "Play with your index finger",
-            "anlatim": "Gently pull and release the high string with your right index finger. Repeat when the sound fades. Keep the other three fingers on the post.",
-            "ipucu": "Listen to the high string alone.",
-            "bak": "Does the right thumb wait?",
-            "kurtarma": "If you catch another string, touch the high string silently first, then pluck gently."
-          }
+            "baslik": "Bring out the second sound",
+            "bak": "Does the second tap stand out?",
+            "kurtarma": "If you hear no difference, soften the first tap.",
+            "ipucu": "Soften the first sound to bring out the accent.",
+            "anlatim": "Play T-K- with your index fingers. T is a light tap on the right post, K is a slightly accented tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Tap lightly on one. Give two a slight accent with a relaxed finger."
+          },
+          "baslik": "İkinci sesi öne çıkar",
+          "bak": "İkinci tık ayırt ediliyor mu?",
+          "kurtarma": "Farkı duymuyorsan ilk tıkı hafiflet.",
+          "ipucu": "Vurgu için ilk sesi hafiflet.",
+          "anlatim": "T-K- desenini işaret parmaklarınla çal. T sağ tutamağa hafif bir vuruş, K sağ tutamağa biraz daha belirgin bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Birde hafifçe vur. İkide parmağını kasmadan küçük bir vurgu yap."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-K-----",
+            "bolum": 2,
+            "tempo": 48
+          },
+          "kontrol": "Vurgudan sonra iki boş vuruş geliyor.",
+          "en": {
+            "baslik": "Listen to the reply",
+            "bak": "Does the accent fall on the word high?",
+            "kurtarma": "If you restart early, say three, four during the gap.",
+            "ipucu": "The high sound comes second.",
+            "anlatim": "Play T-K----- with your index fingers. T is a light tap on the right post, K is a slightly accented tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Tap as you say near on one and high on two. Imagine the two sounds on three and four."
+          },
+          "baslik": "Cevabı dinle",
+          "bak": "Vurgu ince sözcüğüne denk geliyor mu?",
+          "kurtarma": "Erken dönersen boşta üç, dört de.",
+          "ipucu": "İnce ses ikinci sırada.",
+          "anlatim": "T-K----- desenini işaret parmaklarınla çal. T sağ tutamağa hafif bir vuruş, K sağ tutamağa biraz daha belirgin bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Birde yakın, ikide ince derken vur. Üç ve dörtte bu iki sesi içinden duy."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-K-T---",
+            "bolum": 2,
+            "tempo": 48
+          },
+          "kontrol": "Yalnız ortadaki tık öne çıkıyor.",
+          "en": {
+            "baslik": "Accent the middle tap",
+            "bak": "Is the third tap light again?",
+            "kurtarma": "If the last tap is loud, relax your finger after two.",
+            "ipucu": "Save the accent for two.",
+            "anlatim": "Play T-K-T--- with your index fingers. T is a light tap on the right post, K is a slightly accented tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Count near, high, near, wait. Keep the first and last taps equally light."
+          },
+          "baslik": "Ortadaki vurgu",
+          "bak": "Üçte yeniden hafif çalıyor musun?",
+          "kurtarma": "Son tık sertse ikiden sonra parmağını gevşet.",
+          "ipucu": "Vurguyu ikiye sakla.",
+          "anlatim": "T-K-T--- desenini işaret parmaklarınla çal. T sağ tutamağa hafif bir vuruş, K sağ tutamağa biraz daha belirgin bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Yakın, ince, yakın, bekle diye say. İlk ve son tık aynı hafiflikte olsun."
         },
         {
           "tur": "serbest",
           "baslik": "Sağ elde iki ses",
-          "anlatim": "Sağ başparmağınla sağdaki yakın teli çal. Sağ işaret parmağınla ince teli çal. Başparmağınla yakın tele dön.",
+          "anlatim": "Sağ başparmağınla sağdaki yakın teli çal. Sağ işaret parmağınla ince teli çal. Başparmağınla yakın tele dön. Her sese bir vuruş ver. Dörtte bekle ve duyduğun cümleyi tekrarla.",
           "bak": "İki parmak sırayla mı çalıyor?",
           "kontrol": "Ortadaki ses ötekilerden daha ince duyuluyor.",
           "kurtarma": "Elin gerilirse dinlen. İki tele ayrı ayrı git.",
           "ipucu": "Başparmak, işaret, başparmak.",
           "en": {
             "baslik": "Two sounds in the right hand",
-            "anlatim": "Play the near right string with your right thumb. Play the high string with your right index finger. Return to the near string with your thumb.",
+            "anlatim": "Play the near right string with your right thumb. Play the high string with your right index finger. Return to the near string with your thumb. Give each sound one beat. Wait on four and repeat the phrase you heard.",
             "ipucu": "Thumb, index, thumb.",
             "bak": "Do the fingers take turns?",
             "kurtarma": "Rest if your hand feels tense. Reach for each string separately."
@@ -267,56 +439,87 @@
       "sira": 5,
       "baslik": "Bir vuruş bekle",
       "en": "Wait one beat",
-      "alt": "Ses sürerken saymaya devam et",
-      "alt_en": "Keep counting while a string rings",
+      "alt": "Boş vuruşlar ve iki farklı cevap",
+      "alt_en": "Empty beats and two different replies",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Boş vuruşu duy",
-          "anlatim": "Dörde kadar eşit say. Birde sol başparmağınla bası çal. İkide bekle. Üçte yine bası çal, dörtte bekle.",
-          "bak": "Beklerken parmak telden uzak mı?",
-          "kontrol": "Bas sesi boş vuruşa uzanıyor.",
-          "kurtarma": "Ses kesiliyorsa başparmağını yeniden çalacağın ana kadar tele değdirme.",
-          "ipucu": "Beklerken saymayı sürdür.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "kontrol": "Tık ve bekle sözcüğü sırayla duyuluyor.",
           "en": {
             "baslik": "Hear the empty beat",
-            "anlatim": "Count evenly to four. Play the bass with your left thumb on one. Wait on two. Play the bass again on three and wait on four.",
-            "ipucu": "Keep counting as you wait.",
-            "bak": "Does the finger stay clear of the string while waiting?",
-            "kurtarma": "If the sound cuts off, keep your thumb off the string until you play again."
-          }
+            "bak": "Are the empty beats equal?",
+            "kurtarma": "If you speed up, say “and” after each count.",
+            "ipucu": "The gap takes a beat too.",
+            "anlatim": "Play D---D--- with your index fingers. D is a light tap on the left post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Tap on one and three. Say wait aloud on two and four."
+          },
+          "baslik": "Boş vuruşu duy",
+          "bak": "Boş vuruşlar eşit mi?",
+          "kurtarma": "Hızlanırsan her sayının ardından “ve” de.",
+          "ipucu": "Boşluk da bir vuruş.",
+          "anlatim": "D---D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Birde ve üçte vur. İki ve dörtte sesli olarak bekle de."
         },
         {
-          "tur": "serbest",
-          "baslik": "İkiye cevap ekle",
-          "anlatim": "Birde sol başparmakla bası, ikide sağ başparmakla sağ yakın teli, üçte yine sol başparmakla bası çal. Dörtte yeni ses ekleme.",
-          "bak": "Dörtte iki el de bekliyor mu?",
-          "kontrol": "Üç sesin ardından bas çınlamaya devam ediyor.",
-          "kurtarma": "Dörtte sağ el de çalıyorsa o vuruşta yüksek sesle “bekle” de.",
-          "ipucu": "Sol, sağ, sol, bekle.",
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "kontrol": "Sağ el yalnız ikide duyuluyor.",
           "en": {
-            "baslik": "Add an answer on two",
-            "anlatim": "Play the bass with your left thumb on one, the near right string with your right thumb on two and the bass again with your left thumb on three. Add no new sound on four.",
-            "ipucu": "Left, right, left, wait.",
-            "bak": "Do both hands wait on four?",
-            "kurtarma": "If your right hand plays on four, say “wait” aloud on that beat."
-          }
+            "baslik": "Add a reply on two",
+            "bak": "Is the right tap halfway between the others?",
+            "kurtarma": "If you miss two, say left, right, left, wait first.",
+            "ipucu": "Both hands wait on four.",
+            "anlatim": "Play D-T-D--- with your index fingers. D is a light tap on the left post, T is a light tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Tap left on one and three. Answer softly on the right on two. Wait on four."
+          },
+          "baslik": "İkiye cevap ekle",
+          "bak": "Sağdaki tık tam ortada mı?",
+          "kurtarma": "İkiyi kaçırırsan önce sol, sağ, sol, bekle de.",
+          "ipucu": "Dörtte iki el de bekler.",
+          "anlatim": "D-T-D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş, T sağ tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Bir ve üçte sola vur. İkide sağdan hafifçe cevap ver. Dörtte bekle."
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-K-D---",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "kontrol": "Sağdaki vurguya rağmen sayım eşit kalıyor.",
+          "en": {
+            "baslik": "Accent the reply",
+            "bak": "Does three come early after the accent?",
+            "kurtarma": "Play two and three slowly in succession.",
+            "ipucu": "Keep the same pace through the accent.",
+            "anlatim": "Play D-K-D--- with your index fingers. D is a light tap on the left post, K is a slightly accented tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Accent the reply on two. Keep the left taps equally light on one and three. Leave four empty."
+          },
+          "baslik": "Cevabı vurgula",
+          "bak": "Vurgudan sonra üç erken mi geliyor?",
+          "kurtarma": "İki ve üçü yavaşça art arda çal.",
+          "ipucu": "Vurgu hızı değiştirmesin.",
+          "anlatim": "D-K-D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş, K sağ tutamağa biraz daha belirgin bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. İkideki cevabı vurgula. Bir ve üçte sol el aynı hafiflikte çalsın. Dördü boş bırak."
         },
         {
           "tur": "serbest",
-          "baslik": "Cevabı değiştir",
-          "anlatim": "Aynı dört vuruşu tekrarla. Bu kez ikide sağ işaret parmağınla ince teli çal. Bir ve üçte sol başparmakla bası çal, dörtte bekle.",
-          "bak": "İkide sağ işaret parmağı mı çalıyor?",
+          "baslik": "İki cevabı karşılaştır",
+          "anlatim": "Dörde kadar eşit say. Birde sol başparmağınla bası çal. İkide bekle. Üçte yine bası çal, dörtte bekle. İkinci turda birde sol başparmakla bası, ikide sağ başparmakla sağ yakın teli, üçte yine sol başparmakla bası çal. Dörtte yeni ses ekleme. Üçüncü tura geç. Bu kez ikide sağ işaret parmağınla ince teli çal. Bir ve üçte sol başparmakla bası çal, dörtte bekle.",
+          "bak": "Üçüncü turda sağ işaret parmağı mı cevap veriyor?",
           "kontrol": "İki bas sesi arasında ince bir cevap duyuluyor.",
-          "kurtarma": "Sırayı kaçırırsan önce bas, ince, bas, bekle diye söyle.",
+          "kurtarma": "Ses kesiliyorsa başparmağını yeniden çalacağın ana kadar tele değdirme. Sırayı kaçırırsan önce bas, ince, bas, bekle diye söyle.",
           "ipucu": "Yalnız cevap değişiyor.",
           "en": {
-            "baslik": "Change the answer",
-            "anlatim": "Repeat the four beats. This time play the high string with your right index finger on two. Play the bass with your left thumb on one and three, then wait on four.",
+            "baslik": "Compare the two replies",
+            "anlatim": "Count evenly to four. Play the bass with your left thumb on one. Wait on two. Play the bass again on three and wait on four. On the second pass, play the bass with your left thumb on one, the near right string with your right thumb on two and the bass again with your left thumb on three. Add no new sound on four. Start the third pass. This time play the high string with your right index finger on two. Play the bass with your left thumb on one and three, then wait on four.",
             "ipucu": "Only the answer changes.",
-            "bak": "Does the right index finger play on two?",
-            "kurtarma": "If you lose the order, say “bass, high, bass, wait” first."
+            "bak": "Does the right index finger answer on the third pass?",
+            "kurtarma": "If the sound cuts off, keep your thumb off the string until you play again. If you lose the order, say “bass, high, bass, wait” first."
           }
         }
       ]
@@ -328,10 +531,31 @@
       "sira": 6,
       "baslik": "Kabak ve yankı",
       "en": "Gourd and echo",
-      "alt": "İki kısa cümleden özgün bir ezgi",
-      "alt_en": "An original tune in two short phrases",
+      "alt": "İki ritimden sekiz vuruşluk özgün bir ezgiye",
+      "alt_en": "From two rhythms to an original eight-beat tune",
       "dk": 5,
       "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-D---",
+            "bolum": 2,
+            "tempo": 52
+          },
+          "kontrol": "Soru üç tık ve bir boş vuruştan oluşuyor.",
+          "en": {
+            "baslik": "Rhythm of the question",
+            "bak": "Does wait last a beat?",
+            "kurtarma": "Count four aloud after the last tap.",
+            "ipucu": "The left hand asks.",
+            "anlatim": "Play D-D-D--- with your index fingers. D is a light tap on the left post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Say bass, neighbour, bass, wait and tap on the first three words."
+          },
+          "baslik": "Sorunun ritmi",
+          "bak": "Bekle bir vuruş sürüyor mu?",
+          "kurtarma": "Son tıktan sonra dördü sesli say.",
+          "ipucu": "Soruyu sol el sorar.",
+          "anlatim": "D-D-D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Bas, komşu, bas, bekle derken ilk üç sözcükte vur."
+        },
         {
           "tur": "serbest",
           "baslik": "Soruyu çal",
@@ -349,6 +573,27 @@
           }
         },
         {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-K-D---",
+            "bolum": 2,
+            "tempo": 52
+          },
+          "kontrol": "Sağdaki vurgunun ardından soldan hafif bir tık geliyor.",
+          "en": {
+            "baslik": "Rhythm of the answer",
+            "bak": "Do you switch hands on three?",
+            "kurtarma": "Play only two and three to find the transition.",
+            "ipucu": "Right, right, left, wait.",
+            "anlatim": "Play T-K-D--- with your index fingers. D is a light tap on the left post, T is a light tap on the right post, K is a slightly accented tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Count near right, high, bass, wait. Play the first two beats on the right, switch to the left on three and wait on four."
+          },
+          "baslik": "Yanıtın ritmi",
+          "bak": "Üçte el değişiyor mu?",
+          "kurtarma": "Geçişi bulmak için yalnız iki ve üçü çal.",
+          "ipucu": "Sağ, sağ, sol, bekle.",
+          "anlatim": "T-K-D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş, T sağ tutamağa hafif bir vuruş, K sağ tutamağa biraz daha belirgin bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. Sağ yakın, ince, bas, bekle diye say. İlk iki vuruşu sağda çal, üçte sola geç, dörtte bekle."
+        },
+        {
           "tur": "serbest",
           "baslik": "Yanıtı çal",
           "anlatim": "Sağ başparmakla sağ yakın teli, sağ işaret parmağıyla ince teli, sol başparmakla bası çal. Dördüncü vuruşta bekle.",
@@ -363,6 +608,27 @@
             "bak": "Does the right thumb play first in the right hand?",
             "kurtarma": "If switching hands is hard, practise just the move from high to bass slowly."
           }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-D---T-K-D---",
+            "bolum": 2,
+            "tempo": 52
+          },
+          "kontrol": "Yanıt ilk boş vuruşun hemen ardından başlıyor.",
+          "en": {
+            "baslik": "Link all eight beats",
+            "bak": "Do both gaps last one beat each?",
+            "kurtarma": "Practise the transition left, wait, right on its own.",
+            "ipucu": "Keep the same pace for both groups of four.",
+            "anlatim": "Play D-D-D---T-K-D--- with your index fingers. D is a light tap on the left post, T is a light tap on the right post, K is a slightly accented tap on the right post. Pause on each “-” sign. Divide each beat into two equal parts. Each symbol lasts one part. Count to four twice. Left, left, left, wait. Right, accented right, left, wait. Move straight into the second one."
+          },
+          "baslik": "Sekiz vuruşu bağla",
+          "bak": "İki boşluk da birer vuruş mu?",
+          "kurtarma": "Geçişte sol, bekle, sağ bölümünü ayrı çalış.",
+          "ipucu": "İki dörtlük grupta aynı hız.",
+          "anlatim": "D-D-D---T-K-D--- desenini işaret parmaklarınla çal. D sol tutamağa hafif bir vuruş, T sağ tutamağa hafif bir vuruş, K sağ tutamağa biraz daha belirgin bir vuruş demek. Her “-” işaretinde bekle. Her vuruşu iki eşit parçaya böl. Her işaret bir parça sürer. İki kez dörde say. Sol, sol, sol, bekle. Sağ, vurgulu sağ, sol, bekle. İkinci bire ara vermeden gir."
         },
         {
           "tur": "serbest",

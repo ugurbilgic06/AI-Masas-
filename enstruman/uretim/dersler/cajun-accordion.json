@@ -13,34 +13,18 @@
       "adimlar": [
         {
           "tur": "durus",
-          "baslik": "Akordu doğrula",
-          "anlatim": "En yaygın modelle çalışacağız. Çalmadan önce etiketten ya da üretici bilgisinden çalgının Do (C) akortlu olduğunu doğrula. Otur, çalgıyı kucağına al. On düğmeli tek sıra sağında, iki eşlik düğmesi solunda olsun.",
-          "bak": "Tek sıra hangi tarafta?",
-          "kontrol": "On düğme sağda görünüyor.",
-          "kurtarma": "Ton belirsizse çalmadan önce yapımcıya sor.",
+          "baslik": "Do düzenini ve tutuşu kontrol et",
+          "anlatim": "En yaygın modelle çalışacağız. Çalmadan önce etiketten ya da üretici bilgisinden çalgının Do (C) akortlu olduğunu doğrula. Otur, çalgıyı kucağına al. On düğmeli tek sıra sağında, iki eşlik düğmesi solunda olsun. Sol elini geniş kayışın, sağ başparmağını küçük halkanın içinden geçir. Çenene en yakın ezgi düğmesini bir say. Dizine doğru sayarak sağ işaret parmağını üçüncü düğmeye koy. Elin yorulursa ara ver.",
+          "bak": "İşaret parmağının üstünde kaç düğme var?",
+          "kontrol": "On düğme sağda görünüyor. Parmağın çene tarafında iki düğme kalıyor.",
+          "kurtarma": "Ton belirsizse çalmadan önce yapımcıya sor. Elin sıkışırsa sağ başparmağını düğme tahtasının yan kenarına yasla.",
           "ipucu": "Do düzeni, sağda on düğme.",
           "en": {
-            "baslik": "Check the key",
-            "anlatim": "We’ll use the most common model. Before playing, check the label or maker’s specifications to confirm the accordion is tuned to C. Sit with it on your lap. Keep the single row of ten buttons on your right and the two accompaniment buttons on your left.",
-            "bak": "Which side has the single row?",
-            "kurtarma": "If the key is unclear, ask the maker before playing.",
-            "ipucu": "Key of C, ten buttons on the right."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "Ellerini yerleştir",
-          "anlatim": "Sol elini geniş kayışın, sağ başparmağını küçük halkanın içinden geçir. Çenene en yakın ezgi düğmesini bir say. Dizine doğru sayarak sağ işaret parmağını üçüncü düğmeye koy. Elin yorulursa ara ver.",
-          "bak": "İşaret parmağının üstünde kaç düğme var?",
-          "kontrol": "Parmağın çene tarafında iki düğme kalıyor.",
-          "kurtarma": "Elin sıkışırsa sağ başparmağını düğme tahtasının yan kenarına yasla.",
-          "ipucu": "Çeneden dize say.",
-          "en": {
-            "baslik": "Set your hands",
-            "anlatim": "Slip your left hand through the wide strap and your right thumb through the small loop. Count the melody button nearest your chin as one. Count toward your knee and rest your right index finger on button three. Take a break if your hand tires.",
+            "baslik": "Check the key of C and your grip",
+            "anlatim": "We’ll use the most common model. Before playing, check the label or maker’s specifications to confirm the accordion is tuned to C. Sit with it on your lap. Keep the single row of ten buttons on your right and the two accompaniment buttons on your left. Slip your left hand through the wide strap and your right thumb through the small loop. Count the melody button nearest your chin as one. Count toward your knee and rest your right index finger on button three. Take a break if your hand tires.",
             "bak": "How many buttons are above the index finger?",
-            "kurtarma": "If your hand feels cramped, rest your right thumb against the side of the button board.",
-            "ipucu": "Count from chin to knee."
+            "kurtarma": "If the key is unclear, ask the maker before playing. If your hand feels cramped, rest your right thumb against the side of the button board.",
+            "ipucu": "Key of C, ten buttons on the right."
           }
         },
         {
@@ -82,59 +66,93 @@
       "enstruman": "cajun-accordion",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Bir düğme, iki ses",
-      "en": "One button, two notes",
-      "alt": "Üçüncü düğmede Re ve Do",
-      "alt_en": "D and C on button three",
+      "baslik": "İtişte ve çekişte iki el",
+      "en": "Both hands on the push and pull",
+      "alt": "Sağda Re ve Do, solda Sol majör ve Do majör",
+      "alt_en": "D and C on the right, G major and C major on the left",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Çekerek Re çal",
-          "anlatim": "Sağ işaret parmağınla üçüncü düğmeye bas. Sol elinle körüğü biraz aç. Re sesini bir sayım boyunca dinle, sonra dur.",
-          "bak": "Sol el sola gidiyor mu?",
-          "kontrol": "Körük açılırken tek bir ezgi sesi duyuluyor.",
-          "kurtarma": "Yalnız hava sesi gelirse sol avucunu hava düğmesinden kaldır.",
-          "ipucu": "Çekince Re.",
-          "en": {
-            "baslik": "Pull for D",
-            "anlatim": "Press button three with your right index finger. Open the bellows a little with your left hand. Listen to D for one beat, then stop.",
-            "bak": "Does the left hand move left?",
-            "kurtarma": "If you hear only air, lift your left palm off the air button.",
-            "ipucu": "Pull for D."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Aynı düğmede geri dön",
-          "anlatim": "Üçüncü düğmeyi basılı tut. Bir sayım çek, bir sayım it. Re sesinden Do sesine inişi dinle.",
-          "bak": "Yön değişirken parmak yerinde mi?",
-          "kontrol": "İtişte ses kalınlaşıyor.",
-          "kurtarma": "Ses yükseliyorsa önce körüğü açtığından emin ol.",
-          "ipucu": "Parmak sabit, yön değişir.",
-          "en": {
-            "baslik": "Return on the same button",
-            "anlatim": "Hold button three. Pull for one beat and push for one beat. Listen for the drop from D to C.",
-            "bak": "Does the finger stay put as direction changes?",
-            "kurtarma": "If the pitch rises, make sure you open the bellows first.",
-            "ipucu": "Same finger, new direction."
-          }
-        },
-        {
-          "tur": "serbest",
           "baslik": "Dört vuruş say",
-          "anlatim": "Üçüncü düğmede birde çek, ikide it, üçte çek, dörtte it. Re, Do, Re, Do diye içinden söyle.",
+          "anlatim": "Sağ işaret parmağınla üçüncü düğmeyi basılı tut. Bir vuruş çekip bir vuruş it. Re ile Do’yu dinle, sonra aynı inişi tekrarla. Re, Do, Re, Do diye say.",
           "bak": "Her sayıda yön değişiyor mu?",
           "kontrol": "Aynı iniş iki kez eşit aralıklarla duyuluyor.",
           "kurtarma": "Hızlanırsan önce çalmadan çek, it, çek, it diye say.",
           "ipucu": "Her vuruşa bir yön.",
           "en": {
             "baslik": "Count four beats",
-            "anlatim": "On button three, pull on one, push on two, pull on three and push on four. Sing D, C, D, C in your head.",
+            "anlatim": "Hold button three with your right index finger. Pull for one beat and push for one beat. Listen to D and C, then repeat the drop. Count D, C, D, C.",
             "bak": "Does the direction change on each count?",
             "kurtarma": "If you speed up, say pull, push, pull, push before playing.",
             "ipucu": "One direction per beat."
           }
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G",
+            "olcu": 2,
+            "vurus": "A A",
+            "tempo": 54
+          },
+          "en": {
+            "baslik": "Two short chords on the pull",
+            "anlatim": "Release the right buttons. Lift your palm off the air button. Press the left button nearer your chin with your left index finger. Pull gently for G major (G). In A A, press and release once per A. Stop the bellows while the button is up.",
+            "bak": "Do the bellows open on both sounds?",
+            "kurtarma": "If you hear a single bass note, find the button nearer your chin.",
+            "ipucu": "One press per A."
+          },
+          "kontrol": "Aynı akor iki ayrı vuruşta duyuluyor.",
+          "baslik": "Çekişte iki kısa akor",
+          "anlatim": "Sağ düğmeleri bırak. Hava düğmesinden avucunu kaldır. Soldaki ikilinin çene tarafındaki düğmesine sol işaret parmağınla bas. Hafifçe çekerek Sol majör (G) çal. A A deseninde her A için düğmeye yeniden basıp bırak. Düğme boşken körüğü durdur.",
+          "bak": "İki seste de körük açılıyor mu?",
+          "kurtarma": "Tek bas sesi gelirse çeneye yakın düğmeyi bul.",
+          "ipucu": "A başına bir basış."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C",
+            "olcu": 2,
+            "vurus": "A A",
+            "tempo": 54
+          },
+          "en": {
+            "baslik": "Answer on the push",
+            "anlatim": "If needed, open the bellows slightly with the air button and release it. Push on the same left chord button for C major (C). Press and release once per beat for A A.",
+            "bak": "Is the left hand moving inward?",
+            "kurtarma": "If the bellows close, stop and make room with the air button.",
+            "ipucu": "Press twice on the push."
+          },
+          "kontrol": "İki kısa Do majör akoru eşit aralıkla geliyor.",
+          "baslik": "İtişte yanıt ver",
+          "anlatim": "Gerekirse hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Aynı sol akor düğmesinde içeri iterek Do majör (C) çal. A A için her vuruşta bir kez basıp bırak.",
+          "bak": "Sol el gövdeye yaklaşıyor mu?",
+          "kurtarma": "Körük kapanırsa durup hava düğmesiyle yeniden yer aç.",
+          "ipucu": "İterken iki kez bas."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G C G C",
+            "olcu": 1,
+            "vurus": "A",
+            "tempo": 54
+          },
+          "en": {
+            "baslik": "Reverse on every beat",
+            "anlatim": "Play G C G C on the left chord button. Give each chord one beat (A). Pull for G major and push for C major. Repeat the pair.",
+            "bak": "Does your index finger stay on the same button as you reverse?",
+            "kurtarma": "Start with just one pull and one push.",
+            "ipucu": "Pull, push, pull, push."
+          },
+          "kontrol": "Aynı akor çifti iki kez duyuluyor.",
+          "baslik": "Her vuruşta yön değiştir",
+          "anlatim": "Sol akor düğmesinde G C G C çal. Her akora bir vuruş (A) ver. Sol majör için çek, Do majör için it. İkiliyi tekrarla.",
+          "bak": "Yön değişirken işaret parmağın aynı düğmede mi?",
+          "kurtarma": "Önce yalnız çekiş ve itişi bir kez çal.",
+          "ipucu": "Çek, it, çek, it."
         }
       ]
     },
@@ -143,59 +161,93 @@
       "enstruman": "cajun-accordion",
       "seviye": "Çırak",
       "sira": 3,
-      "baslik": "Yan yana iki düğme",
-      "en": "Two neighboring buttons",
-      "alt": "Do, Re, Mi ve Fa ile kısa bir çıkış",
-      "alt_en": "A short climb through C, D, E and F",
+      "baslik": "Dört ses ve bir sus",
+      "en": "Four notes and a rest",
+      "alt": "Do, Re, Mi, Fa çıkışı ve iki vuruşluk akor kalıpları",
+      "alt_en": "A C, D, E, F climb and two-beat chord patterns",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Orta parmağını yerleştir",
-          "anlatim": "Sağ işaret parmağın üçüncü düğmede kalsın. Orta parmağını hemen diz tarafındaki dördüncü düğmeye koy. Körük dururken bu iki düğmeye sırayla basıp bırak.",
+          "tur": "serbest",
+          "baslik": "Üçten dörde geç",
+          "anlatim": "Sağ işaret parmağın üçüncü düğmede kalsın. Orta parmağını hemen diz tarafındaki dördüncü düğmeye koy. Körük dururken bu iki düğmeye sırayla basıp bırak. Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Her sese bir vuruş ver. Üçüncü düğmede it ve çek. Üçü bırakıp dördüncü düğmede it ve çek. Do, Re, Mi, Fa diye yüksel.",
           "bak": "Parmakların arasında boş düğme var mı?",
-          "kontrol": "İki parmak bitişik düğmelere sırayla basıyor.",
+          "kontrol": "Her yeni ses bir öncekinden daha ince.",
           "kurtarma": "Arada düğme varsa orta parmağını işaret parmağına yaklaştır.",
           "ipucu": "Üçte işaret, dörtte orta.",
           "en": {
-            "baslik": "Place your middle finger",
-            "anlatim": "Keep your right index finger on button three. Rest your middle finger on button four, the next one toward your knee. With the bellows still, press and release each in turn.",
+            "baslik": "Move from three to four",
+            "anlatim": "Keep your right index finger on button three. Rest your middle finger on button four, the next one toward your knee. With the bellows still, press and release each in turn. Open the bellows slightly with the air button and release it. Give each note one beat. Push and pull on button three. Release three, then push and pull on button four. Climb through C, D, E, F.",
             "bak": "Is there an unused button between the fingers?",
             "kurtarma": "If there is a gap, move your middle finger toward your index finger.",
             "ipucu": "Index on three, middle on four."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Mi ve Fa seslerini dinle",
-          "anlatim": "Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Yalnız dördüncü düğmeye bas. Bir vuruş iterek Mi, bir vuruş çekerek Fa çal.",
-          "bak": "İşaret parmağı da basıyor mu?",
-          "kontrol": "Çekişte Mi sesinden daha ince bir Fa duyuluyor.",
-          "kurtarma": "İki ses üst üste gelirse işaret parmağını kaldır.",
-          "ipucu": "Dörtte it, sonra çek.",
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G C G",
+            "olcu": 1,
+            "vurus": "A",
+            "tempo": 56
+          },
           "en": {
-            "baslik": "Listen to E and F",
-            "anlatim": "Open the bellows a little with the air button and release it. Press only button four. Push for one beat for E and pull for one beat for F.",
-            "bak": "Is the index finger pressing too?",
-            "kurtarma": "If two notes overlap, lift your index finger.",
-            "ipucu": "On four, push then pull."
-          }
+            "baslik": "Play the directions of the climb",
+            "anlatim": "Open the bellows slightly with the air button and release it. Rest the right hand. Play C G C G on the left chord button. Press once per chord (A). Push for C major, pull for G major and repeat.",
+            "bak": "Are you pushing on beat three?",
+            "kurtarma": "Count push, pull first.",
+            "ipucu": "Start on the push."
+          },
+          "kontrol": "Çıkıştaki itiş ve çekiş sırası akorlarda da duyuluyor.",
+          "baslik": "Çıkışın yönlerini çal",
+          "anlatim": "Körüğü hava düğmesiyle biraz açıp düğmeyi bırak. Sağ eli dinlendir. Sol akor düğmesinde C G C G çal. Her akorda bir kez bas (A). Do majör için it, Sol majör için çek ve tekrarla.",
+          "bak": "Üçüncü vuruşta itiyor musun?",
+          "kurtarma": "Önce it, çek diye say.",
+          "ipucu": "İtişle başla."
         },
         {
-          "tur": "serbest",
-          "baslik": "Dört sesle yüksel",
-          "anlatim": "Her sese bir vuruş ver. Üçüncü düğmede it ve çek. Üçü bırakıp dördüncü düğmede it ve çek. Do, Re, Mi, Fa diye yüksel.",
-          "bak": "Düğme değişince körük tekrar kapanıyor mu?",
-          "kontrol": "Her yeni ses bir öncekinden daha ince.",
-          "kurtarma": "Geçişte takılırsan yalnız Re ve Mi çalış. Üçte çek, dörtte it.",
-          "ipucu": "İki ses çal, sonra düğme değiştir.",
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G",
+            "olcu": 2,
+            "vurus": "A A",
+            "tempo": 56
+          },
           "en": {
-            "baslik": "Climb four notes",
-            "anlatim": "Give each note one beat. Push and pull on button three. Release three, then push and pull on button four. Climb through C, D, E, F.",
-            "bak": "Do the bellows start closing again at the button change?",
-            "kurtarma": "If the change trips you up, isolate D and E. Pull on three, push on four.",
-            "ipucu": "Play two notes before switching buttons."
-          }
+            "baslik": "Keep each direction for two beats",
+            "anlatim": "If you need room to push, open the bellows slightly with the air button and release it. Play C G on the left chord button. Use A A for each chord. Push for two short C major chords and pull for two short G major chords.",
+            "bak": "Do you reverse only on beat three?",
+            "kurtarma": "If you reverse on the second press, count one, two aloud.",
+            "ipucu": "Two pushes, two pulls."
+          },
+          "kontrol": "Dört basış iki eşit grup oluşturuyor.",
+          "baslik": "Yönü iki vuruş koru",
+          "anlatim": "İtişe yer yoksa hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Sol akor düğmesinde C G çal. Her akorda A A desenini uygula. İterek iki kısa Do majör, çekerek iki kısa Sol majör çal.",
+          "bak": "Yalnız üçüncü vuruşta mı yön değişiyor?",
+          "kurtarma": "İkinci basışta yön değişiyorsa bir, iki diye sesli say.",
+          "ipucu": "İki itiş, iki çekiş."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G C G",
+            "olcu": 2,
+            "vurus": "A -",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "Leave beat two silent",
+            "anlatim": "If you need room to push, open the bellows slightly with the air button and release it. Play C G C G with your left hand. Use A - for each chord. A means a short press and the dash means a one-beat rest. Press and release on one, stop the bellows and rest on two. Push for C major and pull for G major.",
+            "bak": "Are the bellows still during the rest?",
+            "kurtarma": "If the gap shrinks, say two aloud.",
+            "ipucu": "Play, rest, reverse."
+          },
+          "kontrol": "Her kısa akordan sonra bir vuruş sessizlik var.",
+          "baslik": "İkinci vuruşu boş bırak",
+          "anlatim": "İtişe yer yoksa hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Sol elde C G C G çal. Her akorda A - desenini uygula. A kısa bir basış, çizgi bir vuruşluk sus demek. Birde basıp bırak, ikide körüğü durdur ve sus. Do majörde it, Sol majörde çek.",
+          "bak": "Susarken körük sabit mi?",
+          "kurtarma": "Boşluk kısalırsa ikiyi sesli söyle.",
+          "ipucu": "Çal, sus, yön değiştir."
         }
       ]
     },
@@ -206,57 +258,107 @@
       "sira": 4,
       "baslik": "İnce Do’ya çık",
       "en": "Climb to high C",
-      "alt": "Sol ve La’dan geçip bir oktavı tamamla",
-      "alt_en": "Play G and A on the way to a full octave",
+      "alt": "Bir oktavlık dizi ve aynı körük yönleriyle akor çalışması",
+      "alt_en": "A one-octave scale and chords with the same bellows directions",
       "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Beşinci düğmede Sol ve La",
-          "anlatim": "Sağ orta parmağın dördüncü düğmedeyken yüzük parmağını dizine doğru bir sonraki düğmeye koy. Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Yalnız beşinci düğmede iterek Sol, çekerek La çal.",
+          "baslik": "Sol’den ince Do’ya",
+          "anlatim": "Sağ orta parmağın dördüncü düğmedeyken yüzük parmağını dizine doğru bir sonraki düğmeye koy. Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Yalnız beşinci düğmede iterek Sol çal. Sağ serçe parmağını beşin diz tarafındaki altıncı düğmeye yerleştir. Beşte çekerek La çal. Çekmeye devam ederken beşi bırakıp altıya basarak Si çal. Altıda iterek ince Do’ya çık.",
           "bak": "Yüzük parmağı orta parmağın hemen yanında mı?",
-          "kontrol": "Beşinci düğmede çekince ses yükseliyor.",
-          "kurtarma": "Fa duyarsan dördüncü düğmeyi bırakıp çenenden başlayarak yeniden say.",
+          "kontrol": "La, Si ve ince Do art arda yükseliyor.",
+          "kurtarma": "Si atlanıyorsa yalnız beşten altıya çekerek geç. Sonra itişi ekle.",
           "ipucu": "Beşte it ve çek.",
           "en": {
-            "baslik": "G and A on button five",
-            "anlatim": "With your right middle finger resting on four, place your ring finger on the next button toward your knee. Open the bellows slightly with the air button and release it. On button five alone, push for G and pull for A.",
+            "baslik": "From G to high C",
+            "anlatim": "With your right middle finger resting on four, place your ring finger on the next button toward your knee. Open the bellows slightly with the air button and release it. On button five alone, push for G. Place your right little finger on six, just past five toward your knee. Pull on five for A. Keep pulling as you release five and press six for B. Push on six to reach high C.",
             "bak": "Is the ring finger right next to the middle finger?",
-            "kurtarma": "If you hear F, release four and count again from your chin.",
+            "kurtarma": "If you skip B, practice pulling from five to six alone. Then add the push.",
             "ipucu": "Push and pull on five."
           }
         },
         {
           "tur": "serbest",
-          "baslik": "Çekişi sürdür",
-          "anlatim": "Sağ serçe parmağını beşin diz tarafındaki altıncı düğmeye yerleştir. Beşte çekerek La çal. Çekmeye devam ederken beşi bırakıp altıya basarak Si çal. Altıda iterek ince Do’ya çık.",
-          "bak": "La ile Si arasında körük açılmaya devam ediyor mu?",
-          "kontrol": "La, Si ve ince Do art arda yükseliyor.",
-          "kurtarma": "Si atlanıyorsa yalnız beşten altıya çekerek geç. Sonra itişi ekle.",
-          "ipucu": "La ve Si aynı çekişte.",
-          "en": {
-            "baslik": "Keep pulling",
-            "anlatim": "Place your right little finger on six, just past five toward your knee. Pull on five for A. Keep pulling as you release five and press six for B. Push on six to reach high C.",
-            "bak": "Do the bellows keep opening from A to B?",
-            "kurtarma": "If you skip B, practice pulling from five to six alone. Then add the push.",
-            "ipucu": "A and B share a pull."
-          }
-        },
-        {
-          "tur": "serbest",
           "baslik": "Do’dan Do’ya",
-          "anlatim": "Körüğü hava düğmesiyle biraz açıp düğmeyi bırak. Üçte it, çek. Dörtte it, çek. Beşte it, çek. Altıda çek, it. Her sese bir vuruş ver.",
+          "anlatim": "Körüğü hava düğmesiyle biraz açıp düğmeyi bırak. Üçte it, çek. Dörtte it, çek. Beşte it, çek. Altıda çek, it. Her sese bir vuruş ver. Do, Re, Mi, Fa, Sol, La, Si, ince Do diye dinle ve tekrarla.",
           "bak": "Altıncı düğmeye hangi yönde geçiyorsun?",
           "kontrol": "Sekiz ses pes Do’dan ince Do’ya kesintisiz yükseliyor.",
           "kurtarma": "Son iki ses aşağı inerse altıda önce çekip sonra it.",
           "ipucu": "Yalnız altıda önce çek.",
           "en": {
             "baslik": "From C to C",
-            "anlatim": "Open the bellows a little with the air button and release it. On three, push, pull. On four, push, pull. On five, push, pull. On six, pull, push. Give each note one beat.",
+            "anlatim": "Open the bellows a little with the air button and release it. On three, push, pull. On four, push, pull. On five, push, pull. On six, pull, push. Give each note one beat. Listen for C, D, E, F, G, A, B, high C and repeat.",
             "bak": "Which way are the bellows moving as you reach six?",
             "kurtarma": "If the last two notes descend, pull first on six and then push.",
             "ipucu": "Only six starts with a pull."
           }
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G G C",
+            "olcu": 1,
+            "vurus": "A",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "Directions of the last four notes",
+            "anlatim": "If you need room to push, open the bellows slightly with the air button and release it. Release the right buttons. Play C G G C on the left chord button. Press once per beat (A). Push for C major, pull twice for G major and push for C major.",
+            "bak": "Do you keep pulling for the middle two chords?",
+            "kurtarma": "If you reverse in the middle, practice just the two pulls.",
+            "ipucu": "Push, pull, pull, push."
+          },
+          "kontrol": "İki ayrı Sol majör aynı yönde duyuluyor.",
+          "baslik": "Son dört sesin yönleri",
+          "anlatim": "İtişe yer yoksa hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Sağ düğmeleri bırak. Sol akor düğmesinde C G G C çal. Her vuruşta bir basış (A) yap. Do majör için it, Sol majör için iki kez çek, Do majör için it.",
+          "bak": "Ortadaki iki akorda çekiş sürüyor mu?",
+          "kurtarma": "Ortada yön değişirse yalnız iki çekişi çalış.",
+          "ipucu": "İt, çek, çek, it."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G C G C G G C",
+            "olcu": 1,
+            "vurus": "A",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "Eight beats of the scale",
+            "anlatim": "If you need room to push, open the bellows slightly with the air button and release it. Play C G C G C G G C on the left chord button. Give each chord one beat (A). Push for C major and pull for G major. Press in the same direction on beats six and seven.",
+            "bak": "Is the last push on eight?",
+            "kurtarma": "If you lose the order, isolate the last four beats.",
+            "ipucu": "Pull on six and seven."
+          },
+          "kontrol": "Sekiz basışın sonunda başlangıç akoru geri geliyor.",
+          "baslik": "Dizinin sekiz vuruşu",
+          "anlatim": "İtişe yer yoksa hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Sol akor düğmesinde C G C G C G G C çal. Her akora bir vuruş (A) ver. Do majörde it, Sol majörde çek. Altı ve yedide aynı yönde yeniden bas.",
+          "bak": "Son itiş sekizde mi?",
+          "kurtarma": "Sıra karışırsa son dört vuruşu ayrı çal.",
+          "ipucu": "Altı ve yedi çekiş."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G G C",
+            "olcu": 3,
+            "vurus": "A - A",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Two presses in three counts",
+            "anlatim": "If you need room to push, open the bellows slightly with the air button and release it. Play C G G C with your left hand. Use A - A on each chord. Press and release on one and three, stopping the bellows on two. Push for C major and pull for G major.",
+            "bak": "Does the next one come right after three?",
+            "kurtarma": "If the bellows open too far, shorten the pulls.",
+            "ipucu": "One, rest, three."
+          },
+          "kontrol": "Sessizlik yalnız ikinci vuruşta duyuluyor.",
+          "baslik": "Üç sayıda iki basış",
+          "anlatim": "İtişe yer yoksa hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Sol elde C G G C çal. Her akorda A - A desenini kullan. Bir ve üçte basıp bırak, ikide körüğü durdur. Do majörde it, Sol majörde çek.",
+          "bak": "Üçten sonra beklemeden bire dönüyor musun?",
+          "kurtarma": "Körük çok açılırsa çekişleri kısalt.",
+          "ipucu": "Bir, sus, üç."
         }
       ]
     },
@@ -267,8 +369,8 @@
       "sira": 5,
       "baslik": "Sol elde bas ve akor",
       "en": "Bass and chord in the left hand",
-      "alt": "İki düğmeyle düzenli eşlik",
-      "alt_en": "Steady accompaniment with two buttons",
+      "alt": "Akoru farklı vuruşlara yerleştir ve basla birleştir",
+      "alt_en": "Shift the chord to different beats and combine it with bass",
       "dk": 5,
       "adimlar": [
         {
@@ -288,20 +390,70 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Akoru ayırt et",
-          "anlatim": "Serçe parmağını kaldır. Sol işaret parmağınla ikilinin çene tarafındaki düğmesine bas. Bir vuruş çekerek Sol majör, bir vuruş iterek Do majör çal.",
-          "bak": "İşaret parmağı hangi düğmede?",
-          "kontrol": "Bas sesinden farklı olarak birkaç ses birlikte duyuluyor.",
-          "kurtarma": "Hava sesi baskınsa avucunu arkadaki hava düğmesinden çek.",
-          "ipucu": "İşaret parmağı akor çalar.",
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G C",
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 60
+          },
           "en": {
-            "baslik": "Recognize the chord",
-            "anlatim": "Lift your little finger. Press the button nearer your chin in the pair with your left index finger. Pull for one beat for G major and push for one beat for C major.",
-            "bak": "Which button is under the index finger?",
-            "kurtarma": "If you mostly hear air, lift your palm off the air button on the back.",
-            "ipucu": "Index finger for chords."
-          }
+            "baslik": "Play the chord on one and three",
+            "anlatim": "Lift your little finger. Play G C with your left index finger on the button nearer your chin. Pull for G major and push for C major. Use A - A - per chord. Press and release on one and three, stopping the bellows on two and four.",
+            "bak": "Is your little finger off the bass button?",
+            "kurtarma": "If you mostly hear air, lift your palm off the air button.",
+            "ipucu": "Play on odd counts."
+          },
+          "kontrol": "Basın ardından akorun sesleri birlikte duyuluyor.",
+          "baslik": "Akoru bir ve üçte çal",
+          "anlatim": "Serçe parmağını kaldır. Solda çeneye yakın düğmeye işaret parmağınla basarak G C çal. Sol majörde çek, Do majörde it. Her akorda A - A - uygula. Bir ve üçte basıp bırak, iki ve dörtte körüğü durdur.",
+          "bak": "Serçe parmağın bas düğmesinden kalktı mı?",
+          "kurtarma": "Hava sesi baskınsa avucunu hava düğmesinden kaldır.",
+          "ipucu": "Tek sayılarda çal."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G C",
+            "olcu": 4,
+            "vurus": "- A - A",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Move the chord to two and four",
+            "anlatim": "Play G C on the left chord button. Use - A - A for each chord. Keep the bellows still on one and three. Press and release on two and four, pulling for G major and pushing in the next bar for C major.",
+            "bak": "Is the first beat silent?",
+            "kurtarma": "If you come in early, say one aloud.",
+            "ipucu": "Rest, play, rest, play."
+          },
+          "kontrol": "Akorlar yalnız çift sayılarda duyuluyor.",
+          "baslik": "Akoru iki ve dörde taşı",
+          "anlatim": "Sol akor düğmesinde G C çal. Her akorda - A - A uygula. Bir ve üçte körük sabit kalsın. İki ve dörtte Sol majör için çekerek, sonraki ölçüde Do majör için iterek basıp bırak.",
+          "bak": "İlk vuruş sessiz mi?",
+          "kurtarma": "Erken girersen bir sayısını yüksek sesle söyle.",
+          "ipucu": "Sus, çal, sus, çal."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G C G C",
+            "olcu": 2,
+            "vurus": "- A",
+            "tempo": 62
+          },
+          "en": {
+            "baslik": "Leave room for the bass",
+            "anlatim": "Play G C G C with your left hand. For - A on each chord, rest on one and press and release the chord button on two. Pull for G major and push for C major. Hold the bellows still during rests.",
+            "bak": "Do you reverse every two counts?",
+            "kurtarma": "If you drift into counting four, restart counting one, two.",
+            "ipucu": "Imagine the bass, play the chord."
+          },
+          "kontrol": "Her akordan önce bir vuruşluk boşluk var.",
+          "baslik": "Bas için yer bırak",
+          "anlatim": "Sol elde G C G C çal. Her akorda - A için birde sus, ikide akor düğmesine basıp bırak. Sol majörde çek, Do majörde it. Susarken körüğü oynatma.",
+          "bak": "Her iki sayımda yön değişiyor mu?",
+          "kurtarma": "Dört saymaya dönersen bir, iki diye sayarak yeniden başla.",
+          "ipucu": "Bası düşün, akoru çal."
         },
         {
           "tur": "serbest",
@@ -328,53 +480,87 @@
       "sira": 6,
       "baslik": "Dere kıyısı",
       "en": "By the Creek",
-      "alt": "Sağ elle sekiz vuruşluk özgün bir ezgi",
-      "alt_en": "An original eight-beat tune for the right hand",
+      "alt": "Sekiz vuruşluk ezgi ve aynı yönlerde sol el akorları",
+      "alt_en": "An eight-beat tune and left-hand chords using the same bellows directions",
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "İlk cümleyi çal",
-          "anlatim": "Sol elinle yalnız körüğü yönet. Hava düğmesiyle biraz açıp düğmeyi bırak. Sağ elde üçte it, üçte çek, dörtte it, beşte it. Her vuruşta bir ses çal. Do, Re, Mi, Sol.",
-          "bak": "Dörtten beşe geçerken itiş sürüyor mu?",
-          "kontrol": "Mi’den Sol’e çıkarken araya Fa girmiyor.",
-          "kurtarma": "Körük erken kapanırsa dur. Hava düğmesiyle biraz daha açıp düğmeyi bırak ve yeniden başla.",
-          "ipucu": "Mi ve Sol aynı itişte.",
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G C C",
+            "olcu": 1,
+            "vurus": "A",
+            "tempo": 60
+          },
           "en": {
-            "baslik": "Play the opening phrase",
-            "anlatim": "Use your left hand only for the bellows. Open them a little with the air button and release it. With your right hand, push on three, pull on three, push on four, push on five. Play one note per beat. C, D, E, G.",
-            "bak": "Does the push continue from four to five?",
-            "kurtarma": "If the bellows close too soon, stop. Open them a little more with the air button, release it and restart.",
-            "ipucu": "E and G share a push."
-          }
+            "baslik": "Opening chords",
+            "anlatim": "Open the bellows a little with the air button and release it. Play C G C C on the left chord button alone. Give each chord one beat (A). Push for C major and pull for G major. Play the last two pushes separately.",
+            "bak": "Do the bellows close on the last two presses?",
+            "kurtarma": "If the bellows close too soon, stop and open them a little more with the air button.",
+            "ipucu": "Push, pull, push, push."
+          },
+          "kontrol": "Son iki Do majör birbirinden ayrılıyor.",
+          "baslik": "İlk cümlenin akorları",
+          "anlatim": "Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Yalnız sol akor düğmesinde C G C C çal. Her akora bir vuruş (A) ver. Do majörde it, Sol majörde çek. Son iki itişi ayrı çal.",
+          "bak": "Son iki basışta körük kapanıyor mu?",
+          "kurtarma": "Körük erken kapanırsa durup hava düğmesiyle biraz daha aç.",
+          "ipucu": "İt, çek, it, it."
         },
         {
-          "tur": "serbest",
-          "baslik": "Yanıtı çal",
-          "anlatim": "Beşinci düğmede çekerek La çal. Dörde geçip çekerek Fa, üçe geçip çekerek Re çal. Üçte iterek Do’ya dön. Her sese bir vuruş ver.",
-          "bak": "Üçüncü düğmeye kadar çekiş sürüyor mu?",
-          "kontrol": "La’dan Do’ya doğru her ses bir öncekinden kalın duyuluyor.",
-          "kurtarma": "Körük çok açılırsa daha kısa hareketlerle dene.",
-          "ipucu": "Üç vuruş çek, bir vuruş it.",
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "G G G C",
+            "olcu": 1,
+            "vurus": "A",
+            "tempo": 60
+          },
           "en": {
-            "baslik": "Play the answer",
-            "anlatim": "Pull on five for A. Move to four and pull for F, then to three and pull for D. Push on three to return to C. Give each note one beat.",
-            "bak": "Does the pull continue through the move to three?",
-            "kurtarma": "If the bellows open too far, use shorter strokes.",
-            "ipucu": "Pull for three beats, push for one."
-          }
+            "baslik": "Answer with three pulls",
+            "anlatim": "Play G G G C on the left chord button. Press and release once per beat (A). Make three short pulls for G major and push on the last beat for C major.",
+            "bak": "Did you wait until four to push?",
+            "kurtarma": "If the bellows open too far, make smaller pulls.",
+            "ipucu": "Pull, pull, pull, push."
+          },
+          "kontrol": "Üç kısa Sol majörün ardından Do majör duyuluyor.",
+          "baslik": "Üç çekişle yanıt ver",
+          "anlatim": "Sol akor düğmesinde G G G C çal. Her vuruşta bir kez basıp bırak (A). Sol majör için üç kısa çekiş yap, son vuruşta Do majör için it.",
+          "bak": "İtişi dörde kadar beklettin mi?",
+          "kurtarma": "Körük çok açılıyorsa çekişleri küçült.",
+          "ipucu": "Çek, çek, çek, it."
+        },
+        {
+          "tur": "akor",
+          "hedef": {
+            "akorlar": "C G C C G G G C",
+            "olcu": 1,
+            "vurus": "A",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Join both phrases on the left",
+            "anlatim": "Open the bellows slightly with the air button and release it. Play C G C C G G G C on the left chord button. Give each chord one beat (A). Push for C major and pull for G major. Move from four to five without a pause.",
+            "bak": "Are you pulling on beat five?",
+            "kurtarma": "If you pause, practice going from the push on beat four to the pull on beat five.",
+            "ipucu": "Push on four, pull on five."
+          },
+          "kontrol": "İki cümle boyunca vuruşlar eşit aralıklı.",
+          "baslik": "İki cümleyi solda birleştir",
+          "anlatim": "Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Sol akor düğmesinde C G C C G G G C çal. Her akora bir vuruş (A) ver. Do majörde it, Sol majörde çek. Dörtten beşe duraksamadan geç.",
+          "bak": "Beşinci vuruşta çekiyor musun?",
+          "kurtarma": "Arada durursan dörtte itip beşte çekerek geçişi çalış.",
+          "ipucu": "Dörtte it, beşte çek."
         },
         {
           "tur": "serbest",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Körüğü hava düğmesiyle biraz açıp düğmeyi bırak. Her sese bir vuruş ver. Üçte it, çek. Dörtte it. Beşte it, çek. Dörtte çek. Üçte çek, it. Do, Re, Mi, Sol ile La, Fa, Re, Do arasına ara verme.",
+          "anlatim": "Sol elinle yalnız körüğü yönet. Körüğü hava düğmesiyle biraz açıp düğmeyi bırak. Her sese bir vuruş ver. Üçte it, çek. Dörtte it. Beşte it, çek. Dörtte çek. Üçte çek, it. Do, Re, Mi, Sol ile La, Fa, Re, Do arasına ara verme.",
           "bak": "Beşinci düğmede yüzük parmağı yerinde kalıyor mu?",
           "kontrol": "Ezgi La’ya kadar yükselip başladığı Do’ya dönüyor.",
           "kurtarma": "Arada duruyorsan beşte itip çekerek yalnız Sol ve La’yı çal. Sonra iki cümleyi yeniden birleştir.",
           "ipucu": "Beşte yön değiştir, üçte bitir.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Open the bellows a little with the air button and release it. Give each note one beat. Push and pull on three. Push on four. Push and pull on five. Pull on four. Pull and push on three. Join C, D, E, G to A, F, D, C without a pause.",
+            "anlatim": "Use your left hand only for the bellows. Open the bellows a little with the air button and release it. Give each note one beat. Push and pull on three. Push on four. Push and pull on five. Pull on four. Pull and push on three. Join C, D, E, G to A, F, D, C without a pause.",
             "bak": "Does the ring finger stay on five for both notes?",
             "kurtarma": "If you pause in the middle, isolate G and A by pushing and pulling on five. Then join the phrases again.",
             "ipucu": "Reverse on five, finish on three."

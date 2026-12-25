@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Chande ile ilk ses",
       "en": "Your first sound on the chande",
-      "alt": "Badagu Thittu tipi, iki baget ve akort kontrolü",
-      "alt_en": "The Badagu Thittu drum, two sticks and a tuning check",
+      "alt": "Badagu Thittu Chande’yi hazırla, akordu kontrol ettir ve iki bagetle ilk vuruşlarını çal",
+      "alt_en": "Set up the Badagu Thittu chande, have the tuning checked and play your first strokes with both sticks",
       "dk": 5,
       "adimlar": [
         {
@@ -74,6 +74,27 @@
             "bak": "Does just one stick touch the head?",
             "kurtarma": "If the pitch is clearly higher or lower, stop and have the tuning checked again."
           }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki bageti sırayla dinle",
+          "anlatim": "D---T--- deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Kulak koruyucunu çıkarmadan iki kez dörde kadar say. İlk grupta “bir” derken sağla, ikinci grupta “bir” derken solla vur. Aralarda sesin sönüşünü dinle.",
+          "bak": "Her vuruştan sonra üç sayı bekliyor musun?",
+          "kontrol": "Her grubun başında tek bir vuruş duyuluyor.",
+          "kurtarma": "Sol el erken gelirse sağla vurduktan sonra iki, üç, dört diye sesli say.",
+          "ipucu": "Yalnızca bir derken vur.",
+          "en": {
+            "baslik": "Listen to each stick in turn",
+            "anlatim": "In D---T---, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Keep your hearing protection on and count to four twice. Play right on one in the first group and left on one in the second. Listen to the sound fade between strokes.",
+            "ipucu": "Play only when you say one.",
+            "bak": "Do you wait three counts after each stroke?",
+            "kurtarma": "If the left hand comes in early, count two, three, four aloud after the right stroke."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 2,
+            "tempo": 36
+          }
         }
       ]
     },
@@ -105,35 +126,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki sesi ayır",
-          "anlatim": "Birde sağ bagetle, ikide sol bagetle üst deriye hafifçe vur. Üç ve dörtte yalnız say.",
+          "anlatim": "DT-- deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Birde sağla, ikide solla vur. Üç ve dörtte yalnız say.",
           "bak": "Sol baget ikiyi bekliyor mu?",
           "kontrol": "İki ayrı vuruşun ardından yalnız sayma sesi geliyor.",
           "kurtarma": "Sesler birleşiyorsa saymayı yavaşlat. Sol bageti iki diyene kadar beklet.",
           "ipucu": "Sağ, sol, bekle, bekle.",
           "en": {
             "baslik": "Separate the two sounds",
-            "anlatim": "Tap the upper head lightly with the right stick on one and the left on two. Just count on three and four.",
+            "anlatim": "In DT--, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Play right on one and left on two. Just count on three and four.",
             "ipucu": "Right, left, wait, wait.",
             "bak": "Does the left stick wait for two?",
             "kurtarma": "If the sounds blend, count more slowly. Wait until you say two to play the left stick."
+          },
+          "hedef": {
+            "desen": "DT--",
+            "bolum": 2,
+            "tempo": 40
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dördü tamamla",
-          "anlatim": "Şimdi üçte sağ, dörtte sol ekle. Sağ, sol, sağ, sol çal. Bir tur dinlenip tekrarla.",
+          "anlatim": "DTDT deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Sağ, sol, sağ, sol çal. Dört vuruş arasındaki süreyi eşit tut.",
           "bak": "Üçte sağ baget geri geliyor mu?",
           "kontrol": "Bagetler sırayla iniyor, vuruş aralıkları eşit.",
           "kurtarma": "Ortada duruyorsan sağ, sol derken araya nefes boşluğu koymadan aynı ikiliyi tekrarla.",
           "ipucu": "Üçte yine sağ.",
           "en": {
             "baslik": "Fill all four counts",
-            "anlatim": "Now add right on three and left on four. Play right, left, right, left. Rest for one round and repeat.",
+            "anlatim": "In DTDT, tap the upper head lightly with the right stick for D and the left stick for T. Play right, left, right, left. Keep the four strokes evenly spaced.",
             "ipucu": "Right again on three.",
             "bak": "Does the right stick return on three?",
             "kurtarma": "If you pause halfway, say right, left twice without taking a breath between pairs."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 2,
+            "tempo": 40
           }
         }
       ]
@@ -166,35 +197,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üçte sol elle dön",
-          "anlatim": "Birde sağla vur. İkide bagetleri beklet. Üçte solla vur. Dörtte yalnız say.",
+          "anlatim": "D-T- deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Birde sağla vur. İkide bagetleri beklet. Üçte solla vur. Dörtte yalnız say.",
           "bak": "İkide bagetler duruyor mu?",
           "kontrol": "Bir ve üçte vuruş duyuluyor, iki ve dörtte yeni vuruş yok.",
           "kurtarma": "Sol erken geliyorsa iki sözünü sesli söyle ve üçü bekle.",
           "ipucu": "Bir sağ, üç sol.",
           "en": {
             "baslik": "Return with the left on three",
-            "anlatim": "Play right on one. Hold both sticks still on two. Play left on three. Just count on four.",
+            "anlatim": "In D-T-, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Play right on one. Hold both sticks still on two. Play left on three. Just count on four.",
             "ipucu": "Right on one, left on three.",
             "bak": "Are the sticks still on two?",
             "kurtarma": "If the left comes in early, say two aloud and wait for three."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 40
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sona bir ses ekle",
-          "anlatim": "Birde sağla vur, ikiyi boş bırak. Üçte sol ve dörtte sağ çal. Ses sönene kadar dinle.",
+          "anlatim": "D-TD deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Birde sağla vur, ikiyi boş bırak. Üçte sol ve dörtte sağ çal. Ses sönene kadar dinle.",
           "bak": "Son iki vuruş art arda mı?",
           "kontrol": "İlk sesten sonra boşluk, ardından birbirine daha yakın iki ses duyuluyor.",
           "kurtarma": "Dört gecikirse yalnız üç, dört sayarak sol, sağ çal. Sonra baştan dene.",
           "ipucu": "Sağ, bekle, sol, sağ.",
           "en": {
             "baslik": "Add a final stroke",
-            "anlatim": "Play right on one and rest on two. Play left on three and right on four. Listen until the sound fades.",
+            "anlatim": "In D-TD, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Play right on one and rest on two. Play left on three and right on four. Listen until the sound fades.",
             "ipucu": "Right, wait, left, right.",
             "bak": "Are the last two strokes on consecutive counts?",
             "kurtarma": "If four is late, count just three, four and play left, right. Then start again."
+          },
+          "hedef": {
+            "desen": "D-TD",
+            "bolum": 2,
+            "tempo": 40
           }
         }
       ]
@@ -227,35 +268,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol ve sağ",
-          "anlatim": "Birde sol, ikide sağ çal. Üç ve dörtte bekle. Yeni tura yine solla başla. İkide sağla bitir.",
+          "anlatim": "TD--TD-- deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Birde sol, ikide sağ çal. Üç ve dörtte bekle. Aynı sırayı bir kez daha çal.",
           "bak": "Boşluktan sonra hangi el başlıyor?",
           "kontrol": "İki vuruşluk her grup solla başlıyor.",
           "kurtarma": "Boşlukta üç, dört diye sayarken gözün sol bagette olsun.",
           "ipucu": "Her ikili soldan başlar.",
           "en": {
             "baslik": "Left and right",
-            "anlatim": "Play left on one and right on two. Rest on three and four. Start the next round with the left again. Finish with the right on two.",
+            "anlatim": "In TD--TD--, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Play left on one and right on two. Rest on three and four. Repeat the same sequence once.",
             "ipucu": "Start each pair with the left.",
             "bak": "Which hand starts after the gap?",
             "kurtarma": "Watch the left stick as you count three, four during the gap."
+          },
+          "hedef": {
+            "desen": "TD--TD--",
+            "bolum": 2,
+            "tempo": 40
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dört sesi bağla",
-          "anlatim": "Aradaki iki sus yerine üçte sol, dörtte sağ çal. Sol, sağ, sol, sağ dizisini durmadan iki tur tekrarla.",
+          "anlatim": "TDTDTDTD deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Aradaki iki sus yerine üçte sol, dörtte sağ çal. Sol, sağ, sol, sağ dizisini durmadan iki tur tekrarla.",
           "bak": "Dörtten bire geçerken ara uzuyor mu?",
           "kontrol": "Dörtte sağdan sonraki birde sola aynı hızda geçiliyor.",
           "kurtarma": "Geçişi tek başına çalış. Dört derken sağla, bir derken solla vur.",
           "ipucu": "Dört sağ, bir sol.",
           "en": {
             "baslik": "Link four strokes",
-            "anlatim": "Fill the two rests with left on three and right on four. Play left, right, left, right for two rounds without stopping.",
+            "anlatim": "In TDTDTDTD, tap the upper head lightly with the right stick for D and the left stick for T. Fill the two rests with left on three and right on four. Play left, right, left, right for two rounds without stopping.",
             "ipucu": "Four right, one left.",
             "bak": "Does the gap stretch from four to one?",
             "kurtarma": "Practise the transition alone. Play right as you say four and left as you say one."
+          },
+          "hedef": {
+            "desen": "TDTDTDTD",
+            "bolum": 2,
+            "tempo": 40
           }
         }
       ]
@@ -272,51 +323,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Üçe kadar say",
-          "anlatim": "Vurmadan bir, iki, üç, bir, iki, üç say. Her “bir” dediğinde sesini biraz yükselt.",
-          "bak": "Üçten sonra hemen bir geliyor mu?",
-          "kontrol": "Sesli sayımda iki ayrı üçlü duyuluyor.",
+          "tur": "vurmali",
+          "baslik": "Üçlülerin başını çal",
+          "anlatim": "D--T-- deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Bir, iki, üç, bir, iki, üç say. İlk kez “bir” derken sağla, ikinci kez “bir” derken solla vur. İki ve üçte yalnız say.",
+          "bak": "İkinci kez bir derken sol baget mi iniyor?",
+          "kontrol": "İki vuruş arasında iki sayı boş kalıyor.",
           "kurtarma": "Dört ekliyorsan bir, iki, üç sözlerini tek bir grup gibi söyle ve hemen tekrarla.",
           "ipucu": "Üçten sonra bir.",
           "en": {
-            "baslik": "Count to three",
-            "anlatim": "Without playing, count one, two, three, one, two, three. Stress each one with your voice.",
+            "baslik": "Play the start of each group of three",
+            "anlatim": "In D--T--, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Count one, two, three, one, two, three. Play right on the first one and left on the next one. Just count on two and three.",
             "ipucu": "One follows three.",
-            "bak": "Does one come straight after three?",
+            "bak": "Does the left stick come down the second time you say one?",
             "kurtarma": "If you add four, say one, two, three as a single group and repeat immediately."
+          },
+          "hedef": {
+            "desen": "D--T--",
+            "bolum": 2,
+            "tempo": 42
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki üçlüyü ayır",
-          "anlatim": "Sağ, sol, sağ çal. Bir, iki, üç sayarak dinlen. Sonra sol, sağ, sol çal.",
+          "anlatim": "DTD---TDT--- deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Sağ, sol, sağ çal. Bir, iki, üç sayarak dinlen. Sol, sağ, sol çal ve yine üç sayı dinlen.",
           "bak": "İkinci üçlü sol bagetle mi başlıyor?",
           "kontrol": "İlk üçlü sağla, ikinci üçlü solla başlayıp bitiyor.",
           "kurtarma": "Sırayı karıştırırsan dinlenirken sıradaki üçlünün el adlarını söyle.",
           "ipucu": "Başladığın elle grubu bitir.",
           "en": {
             "baslik": "Separate the two groups",
-            "anlatim": "Play right, left, right. Rest while counting one, two, three. Then play left, right, left.",
+            "anlatim": "In DTD---TDT---, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Play right, left, right. Rest while counting one, two, three. Play left, right, left and rest for another three counts.",
             "ipucu": "End each group with the hand that started it.",
             "bak": "Does the second group start with the left stick?",
             "kurtarma": "If you lose the order, say the hand names for the next group during the rest."
+          },
+          "hedef": {
+            "desen": "DTD---TDT---",
+            "bolum": 2,
+            "tempo": 42
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üçlüleri birleştir",
-          "anlatim": "Dinlenme sayımlarını çıkar. Bir, iki, üç, bir, iki, üç sayarken sağ, sol, sağ, sol, sağ, sol çal.",
+          "anlatim": "DTDTDT deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Dinlenme sayımlarını çıkar. Bir, iki, üç, bir, iki, üç sayarken sağ, sol, sağ, sol, sağ, sol çal.",
           "bak": "İkinci üçlünün başında sol baget mi iniyor?",
           "kontrol": "Eller kesintisiz değişiyor, ilk üçlü sağla, ikinci üçlü solla başlıyor.",
           "kurtarma": "Ortada takılırsan ilk üçlünün son vuruşuyla ikinci üçlünün ilk vuruşunu tek başına çalış. Sağdan sola geç.",
           "ipucu": "Sayı başa döner, eller sırayla gider.",
           "en": {
             "baslik": "Join the groups",
-            "anlatim": "Remove the rest. Count one, two, three, one, two, three as you play right, left, right, left, right, left.",
+            "anlatim": "In DTDTDT, tap the upper head lightly with the right stick for D and the left stick for T. Remove the rest. Count one, two, three, one, two, three as you play right, left, right, left, right, left.",
             "ipucu": "The count resets. The hands keep alternating.",
             "bak": "Does the left stick land on the second one?",
             "kurtarma": "If you stumble halfway, play just three and the following one. Go from right to left."
+          },
+          "hedef": {
+            "desen": "DTDTDT",
+            "bolum": 2,
+            "tempo": 42
           }
         }
       ]
@@ -333,51 +399,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Yakshagana’da Chande sahneye girişlere eşlik eder. Kendi giriş ritmimiz için dört say. Birde sağ, ikide sol, üçte sağ çal. Dörtte bekle.",
+          "anlatim": "DTD- deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Yakshagana’da Chande sahneye girişlere eşlik eder. Kendi giriş ritmimiz için dört say. Birde sağ, ikide sol, üçte sağ çal. Dörtte bekle.",
           "bak": "Dörtte yeni bir vuruş var mı?",
           "kontrol": "Üç eşit vuruşun ardından bir sayı boş kalıyor.",
           "kurtarma": "Fazladan vuruyorsan dört yerine bekle de.",
           "ipucu": "Sağ, sol, sağ, bekle.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "The chande accompanies stage entrances in Yakshagana. Count to four for our own entrance rhythm. Play right on one, left on two and right on three. Rest on four.",
+            "anlatim": "In DTD-, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. The chande accompanies stage entrances in Yakshagana. Count to four for our own entrance rhythm. Play right on one, left on two and right on three. Rest on four.",
             "ipucu": "Right, left, right, wait.",
             "bak": "Is there a new stroke on four?",
             "kurtarma": "If you add a stroke, say wait instead of four."
+          },
+          "hedef": {
+            "desen": "DTD-",
+            "bolum": 2,
+            "tempo": 44
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Cevabı çal",
-          "anlatim": "Bu kez birde sol çal. İkiyi boş bırak. Üçte sağ, dörtte sol çal ve dur.",
+          "anlatim": "T-DT deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. Bu kez birde sol çal. İkiyi boş bırak. Üçte sağ, dörtte sol çal ve dur.",
           "bak": "Boşluk ilk vuruşun hemen ardından mı?",
           "kontrol": "Sol vuruştan sonra boşluk, ardından sağ ve sol duyuluyor.",
           "kurtarma": "Sus sona kayıyorsa önce sol, bekle, sağ, sol de. Sonra aynı sırayla çal.",
           "ipucu": "Sol, bekle, sağ, sol.",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "This time play left on one. Rest on two. Play right on three and left on four, then stop.",
+            "anlatim": "In T-DT, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. This time play left on one. Rest on two. Play right on three and left on four, then stop.",
             "ipucu": "Left, wait, right, left.",
             "bak": "Does the gap come right after the first stroke?",
             "kurtarma": "If the rest slips to the end, say left, wait, right, left first. Then play in that order."
+          },
+          "hedef": {
+            "desen": "T-DT",
+            "bolum": 2,
+            "tempo": 44
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Girişi tamamla",
-          "anlatim": "İki kez dörde kadar say. İlk turda sağ, sol, sağ, bekle. İkinci turda sol, bekle, sağ, sol. Son sol vuruştan sonra dur ve sesi dinle.",
+          "anlatim": "DTD-T-DT deseninde D için sağ bagetle, T için sol bagetle üst deriye hafifçe vur. Her çizgide bir sayı bekle. İki kez dörde kadar say. İlk turda sağ, sol, sağ, bekle. İkinci turda sol, bekle, sağ, sol. Son sol vuruştan sonra dur ve sesi dinle.",
           "bak": "İlk turun dördü ile ikinci turun ikisi boş mu?",
           "kontrol": "İki sus arasında tek bir sol vuruş duyuluyor. Cümle sol elle bitiyor.",
           "kurtarma": "Geçiş karışırsa dört, bir, iki say. Yalnız birde solla vur. Sonra iki turu yeniden bağla.",
           "ipucu": "İki susun arasında bir sol.",
           "en": {
             "baslik": "Complete the entrance",
-            "anlatim": "Count to four twice. First round, right, left, right, wait. Second round, left, wait, right, left. Stop after the final left stroke and listen.",
+            "anlatim": "In DTD-T-DT, tap the upper head lightly with the right stick for D and the left stick for T. Rest for one count per dash. Count to four twice. First round, right, left, right, wait. Second round, left, wait, right, left. Stop after the final left stroke and listen.",
             "ipucu": "One left stroke between the rests.",
             "bak": "Are four in the first round and two in the second round both rests?",
             "kurtarma": "If the transition is tricky, count four, one, two. Play only the left on one. Then join both rounds again."
+          },
+          "hedef": {
+            "desen": "DTD-T-DT",
+            "bolum": 2,
+            "tempo": 44
           }
         }
       ]

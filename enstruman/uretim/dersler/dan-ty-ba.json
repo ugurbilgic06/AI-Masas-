@@ -68,8 +68,8 @@
       "sira": 2,
       "baslik": "Kalın Do",
       "en": "Low C",
-      "alt": "Tek bir boş telden temiz ses al.",
-      "alt_en": "Get a clear sound on one open string.",
+      "alt": "Boş kalın Do telinde tek vuruşu ve eşit aralıklı vuruşları çalış.",
+      "alt_en": "Practice a single stroke and evenly spaced strokes on open low C.",
       "dk": 4,
       "adimlar": [
         {
@@ -89,35 +89,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bir kez çal",
-          "anlatim": "Sağ bileğini hafifçe oynatıp kalın Do’yu penayla bir kez çal. Sesin yavaşça sönmesini dinle.",
+          "anlatim": "Sağ bileğini hafifçe oynatıp boş kalın Do telini (C3) bir kez çal. Dörde kadar sayarken sesin sönmesini dinle.",
           "bak": "Fa telinin de çınlayıp çınlamadığını dinle.",
           "kurtarma": "Komşu tel de çınlarsa penanın hareketini küçült.",
           "ipucu": "Pena tele yakın kalsın.",
           "kontrol": "Tek bir ses duyuluyor.",
           "en": {
             "baslik": "Play once",
-            "anlatim": "Use a small movement of your right wrist to pick low C once. Listen as the sound fades.",
+            "anlatim": "With a small movement of your right wrist, pick open low C (C3) once. Listen to it fade as you count to four.",
             "bak": "Listen for any ringing from the F string.",
             "kurtarma": "If the next string rings too, shorten the stroke.",
             "ipucu": "Keep the pick close."
+          },
+          "hedef": {
+            "notalar": "C3",
+            "sureler": "4",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki sesi karşılaştır",
-          "anlatim": "Kalın Do’yu çal, içinden ikiye kadar say ve aynı teli yeniden çal. Seslerin başlangıcını karşılaştır.",
+          "anlatim": "Boş kalın Do telinde C3 C3 çal. Birde ve üçte vur, ikide ve dörtte tel çınlasın. İki sesin başlangıcını karşılaştır.",
           "bak": "İkinci ses ilkinden daha mı güçlü?",
           "kurtarma": "İkinci ses sertse sağ kolunu gevşetip yeniden dene.",
           "ipucu": "Aynı tel, aynı gürlük.",
           "kontrol": "İki ses de benzer gürlükte başlıyor.",
           "en": {
             "baslik": "Compare two sounds",
-            "anlatim": "Pick low C, count to two silently and pick the same string again. Compare how the sounds begin.",
+            "anlatim": "Play C3 C3 on the open low C string. Pick on one and three and let the string ring on two and four. Compare how the two sounds begin.",
             "bak": "Is the second sound louder than the first?",
             "kurtarma": "If the second sound is harsh, relax your right arm and try again.",
             "ipucu": "Same string, same volume."
+          },
+          "hedef": {
+            "notalar": "C3 C3",
+            "sureler": "2 2",
+            "tempo": 60
           }
         }
       ]
@@ -134,51 +144,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kalın Do’dan Fa’ya",
-          "anlatim": "Akordu kontrol et. En kalın teli boş çal. Hemen yanındaki Fa3 telini de boş çal.",
+          "anlatim": "Akordu kontrol et. Boş tellerde C3 F3 çal. Birde kalın Do’ya, üçte hemen yanındaki Fa’ya vur. Her sesi iki vuruş boyunca dinle.",
           "bak": "Do’dan Fa’ya geçince ses yükseliyor mu?",
           "kurtarma": "Tel atladıysan en kalın tele dön ve yalnızca bir tel ilerle.",
           "ipucu": "Fa, kalın Do’nun komşusu.",
           "kontrol": "Fa, kalın Do’dan daha tiz duyuluyor.",
           "en": {
             "baslik": "From low C to F",
-            "anlatim": "Check tuning. Play the thickest string open. Play the adjacent F3 string open too.",
+            "anlatim": "Check tuning. Play C3 F3 on open strings. Pick low C on one and the adjacent F on three. Listen to each sound for two beats.",
             "bak": "Does the pitch rise from C to F?",
             "kurtarma": "If you skipped a string, return to the thickest and move across just one string.",
             "ipucu": "F is next to low C."
+          },
+          "hedef": {
+            "notalar": "C3 F3",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki orta tel",
-          "anlatim": "Önce kalın Do’ya komşu Fa’yı, sonra ince Do’ya komşu Sol3’ü boş çal. Aradaki küçük ses farkını dinle.",
+          "anlatim": "İki orta teli boş çal. Her sayıda bir sesle F3 G3 F3 G3 çal. Fa kalın Do’nun, Sol ince Do’nun yanında. Sesler arasındaki küçük farkı dinle.",
           "bak": "İki orta telden hangisi daha tiz?",
           "kurtarma": "Farkı duyamazsan sırayla çalarken cihazda F3 ve G3’ü kontrol et.",
           "ipucu": "Ortada kalından inceye Fa, Sol.",
           "kontrol": "Sol, Fa’dan biraz daha tiz duyuluyor.",
           "en": {
             "baslik": "The middle pair",
-            "anlatim": "Play open F next to low C, then open G3 next to high C. Listen for the small change in pitch.",
+            "anlatim": "Use the two open middle strings. Play F3 G3 F3 G3, one note per count. F is next to low C and G is next to high C. Listen for the small change in pitch.",
             "bak": "Which middle string sounds higher?",
             "kurtarma": "If the change is hard to hear, check for F3 and G3 on the tuner as you alternate strings.",
             "ipucu": "The middle pair goes F, G from thick to thin."
+          },
+          "hedef": {
+            "notalar": "F3 G3 F3 G3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İnce Do’ya ulaş",
-          "anlatim": "Boş telleri kalından inceye sırayla çal. Kalın Do, Fa, Sol, ince Do. Her sesten önce penayı sıradaki tele yaklaştır.",
+          "anlatim": "Boş tellerde kalından inceye C3 F3 G3 C4 çal. Her sayıda bir tele vur. Her vuruştan önce penayı sıradaki tele yaklaştır.",
           "bak": "Her geçişte sesin yönünü dinle.",
           "kurtarma": "Bir ses tekrarlanırsa dur. Az önce çaldığın telin ince tarafındaki komşusuna geç.",
           "ipucu": "Her telde bir ses.",
           "kontrol": "Sesler adım adım tizleşiyor.",
           "en": {
             "baslik": "Reach high C",
-            "anlatim": "Play the open strings from thickest to thinnest. Low C, F, G, high C. Bring the pick close to the next string before each sound.",
+            "anlatim": "Play C3 F3 G3 C4 on open strings from thickest to thinnest. Pick one string per count. Bring the pick close to the next string before each stroke.",
             "bak": "Listen for the direction of each pitch change.",
             "kurtarma": "If a sound repeats, stop. Move to the thinner neighbor of the string you just played.",
             "ipucu": "One sound per string."
+          },
+          "hedef": {
+            "notalar": "C3 F3 G3 C4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -190,56 +215,71 @@
       "sira": 4,
       "baslik": "Pena yönünü değiştir",
       "en": "Reverse the stroke",
-      "alt": "Fa telinde gidiş ve dönüşü eşitle.",
-      "alt_en": "Balance both stroke directions on F.",
+      "alt": "Fa ve Sol tellerinde gidiş ve dönüşü eşitle.",
+      "alt_en": "Balance both stroke directions on F and G.",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Gidiş ve dönüş",
-          "anlatim": "Akordu kontrol et. Kalın Do’nun yanındaki boş Fa telini ince Do yönüne doğru çal. Sonra aynı teli kalın Do yönüne doğru çal.",
+          "anlatim": "Akordu kontrol et. Kalın Do’nun yanındaki boş Fa telinde F3 F3 çal. Birde ince Do yönüne, üçte kalın Do yönüne vur.",
           "bak": "Dönüşte başka bir tel de duyuluyor mu?",
           "kurtarma": "Komşu tele değersen bileğinin hareketini küçült. Elin yorulursa dinlen.",
           "ipucu": "Yön değişir, tel aynı kalır.",
           "kontrol": "İki yönde de yalnız Fa duyuluyor.",
           "en": {
             "baslik": "Out and back",
-            "anlatim": "Check tuning. Pick open F next to low C toward high C. Then pick the same string toward low C.",
+            "anlatim": "Check tuning. Play F3 F3 on the open F string next to low C. Pick toward high C on one and toward low C on three.",
             "bak": "Do you hear another string on the way back?",
             "kurtarma": "If you touch a neighboring string, make a smaller wrist movement. Rest if your hand tires.",
             "ipucu": "Change direction, stay on F."
+          },
+          "hedef": {
+            "notalar": "F3 F3",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Dörde kadar eşit say. Her sayıda boş Fa’yı çal. Sırayla inceye, kalına, inceye, kalına doğru vur.",
+          "anlatim": "Dörde kadar eşit say. Boş Fa telinde F3 F3 F3 F3 çal. Her sayıda bir kez vur. Sırayla inceye, kalına, inceye, kalına doğru git.",
           "bak": "Vuruşları kendi sayışınla karşılaştır.",
           "kurtarma": "Dönüş aceleye gelirse yavaşça tek bir gidiş ve dönüş yap.",
           "ipucu": "Her sayıya bir vuruş.",
           "kontrol": "Vuruşların arası eşit.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Count evenly to four. Play open F on each count. Pick toward the thin side, thick side, thin side, thick side.",
+            "anlatim": "Count evenly to four. Play F3 F3 F3 F3 on open F. Pick once per count, toward the thin side, thick side, thin side, thick side.",
             "bak": "Compare the strokes with your count.",
             "kurtarma": "If you rush the return, play just one slow pair.",
             "ipucu": "One stroke per count."
+          },
+          "hedef": {
+            "notalar": "F3 F3 F3 F3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol telinde tekrarla",
-          "anlatim": "İnce Do’nun yanındaki boş Sol’a geç. İnceye doğru başlayıp her sayıda yön değiştirerek dört vuruş çal.",
+          "anlatim": "İnce Do’nun yanındaki boş Sol telinde G3 G3 G3 G3 çal. İnceye doğru başla. Her sayıda bir kez vur ve sonraki vuruşta yön değiştir.",
           "bak": "Kalına doğru vururken ses zayıflıyor mu?",
           "kurtarma": "Dönüşte ses kaybolursa penayı tele yakın tutup yavaşça geri getir.",
           "ipucu": "Sol telinde kal.",
           "kontrol": "Dönüş vuruşları da net duyuluyor.",
           "en": {
             "baslik": "Repeat on G",
-            "anlatim": "Move to open G next to high C. Start toward the thin side and play four strokes, reversing direction on each new count.",
+            "anlatim": "Play G3 G3 G3 G3 on the open G string next to high C. Start toward the thin side. Pick once per count, reversing direction with each new stroke.",
             "bak": "Does the sound weaken as you pick toward the thick side?",
             "kurtarma": "If the return is silent, bring the pick back slowly, keeping it close to the string.",
             "ipucu": "Stay on G."
+          },
+          "hedef": {
+            "notalar": "G3 G3 G3 G3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -256,63 +296,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "ritim",
+          "tur": "nota",
           "baslik": "Bir çal, bir bekle",
-          "anlatim": "Akordu kontrol et. Dörde kadar say. Boş kalın Do’yu birde ve üçte çal. İki ve dörtte yeniden vurma, ses uzasın.",
+          "anlatim": "Akordu kontrol et. Boş kalın Do telinde C3 C3 çal. Birde ve üçte vur. İki ve dörtte yeniden vurma, ses uzasın.",
           "bak": "İki ve dörtte yeni bir ses başlıyor mu?",
           "kurtarma": "Her sayıda vuruyorsan önce çalmadan “çal, bekle, çal, bekle” de.",
           "ipucu": "Beklerken saymayı sürdür.",
           "kontrol": "İki ve dörtte önceki ses sönüyor.",
           "en": {
             "baslik": "Play one, wait one",
-            "anlatim": "Check tuning. Count to four. Pick open low C on one and three. Let it ring without another stroke on two and four.",
+            "anlatim": "Check tuning. Play C3 C3 on open low C. Pick on one and three. Let the sound ring without another stroke on two and four.",
             "bak": "Does a new sound start on two or four?",
             "kurtarma": "If you play on every count, first say “play, wait, play, wait” without playing.",
             "ipucu": "Keep counting as you wait."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "V - V -"
+            "notalar": "C3 C3",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "ritim",
-          "baslik": "Üç kez çal",
-          "anlatim": "Boş Fa telini bir, iki ve üçte çal. Dörtte bekle. Kalıbı bir kez daha çal.",
+          "tur": "nota",
+          "baslik": "Üçlü vuruşu tekrarla",
+          "anlatim": "Boş Fa telinde F3 F3 F3 F3 F3 F3 çal. İki kez dörde kadar say. Her seferinde bir, iki ve üçte vur. Dörtte Fa çınlasın.",
           "bak": "Kalıp tekrarlanmadan önceki arayı dinle.",
           "kurtarma": "Erken başlıyorsan dört sayısını sesli söyle, sonra bire dön.",
           "ipucu": "Dörtte yeni ses yok.",
           "kontrol": "Üçüncü vuruştan sonra daha uzun bir ara duyuluyor.",
           "en": {
-            "baslik": "Play three times",
-            "anlatim": "Play open F on one, two and three. Wait on four. Play the pattern once more.",
+            "baslik": "Repeat the three strokes",
+            "anlatim": "Play F3 F3 F3 F3 F3 F3 on open F. Count to four twice. Each time, pick on one, two and three. Let F ring on four.",
             "bak": "Listen to the gap before the pattern repeats.",
             "kurtarma": "If you restart early, say four aloud before returning to one.",
             "ipucu": "No new sound on four."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "V V V - V V V -"
+            "notalar": "F3 F3 F3 F3 F3 F3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "ritim",
+          "tur": "nota",
           "baslik": "Beklerken tel değiştir",
-          "anlatim": "Bir ve ikide boş Fa’yı çal. Üçte vurmadan penayı Sol’a yaklaştır. Dörtte boş Sol’u çal.",
+          "anlatim": "Boş tellerde F3 F3 G3 çal. Bir ve ikide Fa’ya vur. Üçte Fa çınlarken penayı Sol’a yaklaştır. Dörtte Sol’u çal.",
           "bak": "Sol’u duyduğunda hangi sayıyı söylüyorsun?",
           "kurtarma": "Sol erken duyulursa üçte penayı tele değdirmeden beklet.",
           "ipucu": "Üçte hazırlan, dörtte çal.",
           "kontrol": "İki Fa’dan sonra Sol tam dörtte geliyor.",
           "en": {
             "baslik": "Change strings while waiting",
-            "anlatim": "Play open F on one and two. On three, move the pick close to G without playing. Play open G on four.",
+            "anlatim": "Play F3 F3 G3 on open strings. Pick F on one and two. On three, bring the pick close to G while F rings. Play G on four.",
             "bak": "Which number are you saying when G sounds?",
             "kurtarma": "If G sounds early, hold the pick just clear of the string on three.",
             "ipucu": "Get ready on three, play on four."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "V V - V"
+            "notalar": "F3 F3 G3",
+            "sureler": "1 2 1",
+            "tempo": 60
           }
         }
       ]
@@ -329,63 +372,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "ritim",
+          "tur": "nota",
           "baslik": "Soruyu çal",
-          "anlatim": "Akordu kontrol et. Birde kalın Do, ikide Fa, üçte Sol çal. Dörtte Sol çınlasın. Teller boş kalsın.",
+          "anlatim": "Akordu kontrol et. Boş tellerde C3 F3 G3 çal. Birde kalın Do, ikide Fa, üçte Sol çal. Dörtte Sol çınlasın.",
           "bak": "Dörtte yeni bir pena vuruşu duyuyor musun?",
           "kurtarma": "İnce Do’ya da vuruyorsan üçte Sol’u çaldıktan sonra elini beklet.",
           "ipucu": "Kalın Do, Fa, Sol, bekle.",
           "kontrol": "Yükselen cümle Sol’da duruyor.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Check tuning. Play low C on one, F on two and G on three. Let G ring on four. Use open strings.",
+            "anlatim": "Check tuning. Play C3 F3 G3 on open strings. Pick low C on one, F on two and G on three. Let G ring on four.",
             "bak": "Do you hear a new pick stroke on four?",
             "kurtarma": "If you also hit high C, pause your hand after playing G on three.",
             "ipucu": "Low C, F, G, wait."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "V V V -"
+            "notalar": "C3 F3 G3",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "ritim",
+          "tur": "nota",
           "baslik": "Cevabı çal",
-          "anlatim": "En ince telden başla. Her sayıda bir boş tel çal. Birde ince Do, ikide Sol, üçte Fa, dörtte kalın Do.",
+          "anlatim": "En ince telden başlayıp boş tellerde C4 G3 F3 C3 çal. Birde ince Do, ikide Sol, üçte Fa, dörtte kalın Do çal.",
           "bak": "Cevabın başındaki ve sonundaki Do’ları karşılaştır.",
           "kurtarma": "Ortada takılırsan ince Do’nun yanındaki Sol’u bul. Oradan Fa’ya ve kalın Do’ya geç.",
           "ipucu": "İnce Do, Sol, Fa, kalın Do.",
           "kontrol": "Cevap ince Do’dan kalın Do’ya iniyor.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Start on the thinnest string. Play one open string per count. High C on one, G on two, F on three, low C on four.",
+            "anlatim": "Start on the thinnest string and play C4 G3 F3 C3 on open strings. Pick high C on one, G on two, F on three and low C on four.",
             "bak": "Compare the Cs at the start and end of the answer.",
             "kurtarma": "If you get stuck in the middle, find G next to high C. Move from there to F and low C.",
             "ipucu": "High C, G, F, low C."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "V V V V"
+            "notalar": "C4 G3 F3 C3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "ritim",
+          "tur": "nota",
           "baslik": "Kıyıda yankı",
-          "anlatim": "İki kez dörde kadar say. Önce kalın Do, Fa, Sol çal ve bir vuruş bekle. Ardından ince Do, Sol, Fa, kalın Do çal. Son kalın Do’nun sönmesini dinle.",
+          "anlatim": "Boş tellerde C3 F3 G3 C4 G3 F3 C3 çal. İki kez dörde kadar say. İlk turda bir, iki ve üçte vur, dörtte Sol çınlasın. İkinci turda ince Do’dan başlayıp her sayıda bir tel çal. Son kalın Do’nun sönmesini dinle.",
           "bak": "Sol ile ince Do arasındaki beklemeyi dinle.",
           "kurtarma": "Cevaba geç kalırsan beklediğin sayıda penayı ince Do’ya yaklaştır.",
           "ipucu": "Sol çınlarken ince Do’ya hazırlan.",
-          "kontrol": "Sorudan sonra kısa bir boşluk ve ardından inen cevap duyuluyor.",
+          "kontrol": "Sol iki vuruş sürüyor, ardından cevap ince Do’dan kalın Do’ya iniyor.",
           "en": {
             "baslik": "Echo by the shore",
-            "anlatim": "Count to four twice. Play low C, F, G and wait one beat. Then play high C, G, F, low C. Listen to the final low C fade away.",
+            "anlatim": "Play C3 F3 G3 C4 G3 F3 C3 on open strings. Count to four twice. The first time, pick on one, two and three and let G ring on four. The second time, start on high C and pick one string per count. Listen to the final low C fade.",
             "bak": "Listen for the pause between G and high C.",
             "kurtarma": "If the answer comes in late, bring the pick close to high C during the waiting count.",
             "ipucu": "Get ready for high C while G rings."
           },
           "hedef": {
-            "tempo": 60,
-            "vurus": "V V V - V V V V"
+            "notalar": "C3 F3 G3 C4 G3 F3 C3",
+            "sureler": "1 1 2 1 1 1 1",
+            "tempo": 60
           }
         }
       ]

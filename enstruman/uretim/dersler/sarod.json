@@ -105,35 +105,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Aşağı vur ve dinle",
-          "anlatim": "Sa telini mızrapla aşağı doğru bir kez çal. Bu vuruşun adı Da. Ses kaybolana kadar yeniden vurma.",
+          "anlatim": "Boş Sa'da A - - - desenini çal. A aşağı vuruş demek, adı Da. Her çizgide bir sayı boyunca yeni vuruş yapma. Birde Da vur, iki, üç ve dörtte tınıyı dinle.",
           "bak": "Başta tek bir vuruş duyuyor musun?",
           "kontrol": "Tek bir vuruştan sonra ses giderek hafifliyor.",
           "kurtarma": "Yan tele de vurduysan mızrabı Sa'ya daha yakın başlat ve hareketi kısalt.",
           "ipucu": "Da aşağı gider.",
           "en": {
             "baslik": "Play down and listen",
-            "anlatim": "Play Sa once with a downward pick stroke. This stroke is called Da. Wait for the sound to fade before playing again.",
+            "anlatim": "Play A - - - on open Sa. A means a downstroke called Da. Each dash means one beat without a new stroke. Play Da on one and listen to the string ring on two, three and four.",
             "ipucu": "Da goes down.",
             "bak": "Do you hear one clear attack?",
             "kurtarma": "If you hit a neighbour, start closer to Sa and shorten the stroke."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki ayrı Da",
-          "anlatim": "Boş Sa'da bir Da çal. Ses sönünce mızrabı tele değdirmeden yukarı getir. Bir Da daha çal.",
+          "anlatim": "Boş Sa'da A - A - desenini çal. Birde ve üçte Da vur. İki ve dörtte mızrabı tele değdirmeden yukarı getir.",
           "bak": "Yukarı dönerken tel ses verdi mi?",
           "kontrol": "İki vuruş arasında yeni bir ses başlamıyor.",
           "kurtarma": "Dönüş duyulursa önce mızrabı telden uzaklaştır, sonra yukarı getir.",
           "ipucu": "Dönüş sessiz olsun.",
           "en": {
             "baslik": "Two separate Da strokes",
-            "anlatim": "Play Da on open Sa. When it fades, bring the pick back up clear of the string. Play another Da.",
+            "anlatim": "Play A - A - on open Sa. Play Da on one and three. On two and four bring the pick back up clear of the string.",
             "ipucu": "Keep the return silent.",
             "bak": "Did the string sound on the way back up?",
             "kurtarma": "If you hear the return, move the pick clear of the string before lifting it."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 48
           }
         }
       ]
@@ -150,51 +160,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yukarı vuruş",
-          "anlatim": "Sağ elindeki mızrabı boş Sa telinin hemen altına getir. Yukarı doğru bir kez çal. Bu vuruşa Ra diyoruz.",
+          "anlatim": "Mızrabı boş Sa telinin hemen altına getir. Y - - - deseninde Y yukarı vuruş demek, adı Ra. Birde Ra vur. İki, üç ve dörtte tınıyı dinle.",
           "bak": "Mızrap aşağıdan mı başlıyor?",
           "kontrol": "Mızrap yukarı geçerken tek ses başlıyor.",
           "kurtarma": "Mızrap takılırsa dur. Teli daha kısa bir hareketle geç.",
           "ipucu": "Ra yukarı gider.",
           "en": {
             "baslik": "The upstroke",
-            "anlatim": "Place the pick in your right hand just below open Sa. Play upwards once. We call this stroke Ra.",
+            "anlatim": "Place the pick just below open Sa. In the pattern Y - - -, Y means an upstroke called Ra. Play Ra on one. Listen to the string ring on two, three and four.",
             "ipucu": "Ra goes up.",
             "bak": "Does the pick start below the string?",
             "kurtarma": "If the pick catches, stop. Cross the string with a shorter motion."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dönüşü seslendir",
-          "anlatim": "Boş Sa'da bir Da çal. Mızrap telin altında kalsın. Şimdi aynı teli yukarı doğru Ra ile çal.",
+          "anlatim": "Boş Sa'da A Y - - desenini çal. Birde Da vur ve mızrabı telin altında bırak. İkide aynı tele Ra vur. Üç ve dörtte yeniden vurma.",
           "bak": "İki vuruşta da aynı perdeyi duyuyor musun?",
           "kontrol": "Aşağı ve yukarı vuruşta aynı perde duyuluyor.",
           "kurtarma": "Ses inceldiyse Ma'ya geçmiş olabilirsin. Sa'yı yeniden bul.",
           "ipucu": "Tek tel, iki yön.",
           "en": {
             "baslik": "Sound the return",
-            "anlatim": "Play Da on open Sa. Leave the pick below the string. Now play Ra upwards on the same string.",
+            "anlatim": "Play A Y - - on open Sa. Play Da on one and leave the pick below the string. Play Ra on the same string on two. Let it ring on three and four.",
             "ipucu": "One string, two directions.",
             "bak": "Do both strokes have the same pitch?",
             "kurtarma": "If the pitch rises, you may have moved to Ma. Find Sa again."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Boş Sa'da her sayıya bir vuruş koy. Da, Ra, Da, Ra çal.",
+          "anlatim": "Boş Sa'da A Y A Y desenini çal. Bir, iki, üç, dört diye eşit aralıklarla sayarken Da, Ra, Da, Ra vur. İki yönde de aynı ses gücünü koru.",
           "bak": "Yukarı vuruşlar daha zayıf mı?",
           "kontrol": "İki yönde de ses benzer güçte duyuluyor.",
           "kurtarma": "Ra kayboluyorsa yavaşla ve yalnız bir Da ile bir Ra'yı karşılaştır.",
           "ipucu": "Bir ve üç aşağı, iki ve dört yukarı.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Count slowly to four. Play one stroke per count on open Sa. Play Da, Ra, Da, Ra.",
+            "anlatim": "Play A Y A Y on open Sa. Count one, two, three, four evenly as you play Da, Ra, Da, Ra. Match the volume in both directions.",
             "ipucu": "Down on one and three, up on two and four.",
             "bak": "Are the upstrokes quieter?",
             "kurtarma": "If Ra gets lost, slow down and compare just one Da and one Ra."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]
@@ -211,51 +236,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Ma'yı tek başına duy",
-          "anlatim": "İki çelik ana telden ince olanı bul. Sol elinle basmadan sağ elindeki mızrapla bu tele bir Da vur. Ma'yı dinle.",
+          "anlatim": "İki çelik ana telden ince olanı bul. Bu teli boş bırak ve A - - - desenini çal. Birde Ma'ya Da vur. İki, üç ve dörtte Ma'yı dinle.",
           "bak": "Mızrap yalnız Ma'yı mı geçiyor?",
           "kontrol": "Mızrap ince çelik ana teli tek başına çalıyor.",
           "kurtarma": "Sa teline de vurursan mızrabın yolunu kısaltıp Ma'yı yeniden çal.",
           "ipucu": "İnce çelik ana tel Ma.",
           "en": {
             "baslik": "Hear Ma on its own",
-            "anlatim": "Find the thinner of the two steel melody strings. Leave it open and play one Da with the pick in your right hand. Listen to Ma.",
+            "anlatim": "Find the thinner of the two steel melody strings. Leave it open and play A - - -. Play Da on Ma on one. Listen to Ma on two, three and four.",
             "ipucu": "Ma is the thinner steel melody string.",
             "bak": "Does the pick cross only Ma?",
             "kurtarma": "If you strike Sa too, shorten the stroke and play Ma again."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sesin yükselişini dinle",
-          "anlatim": "Önce boş Sa'ya bir Da vur. Ses hafifleyince mızrabı tellerden ayır. Boş Ma'ya bir Da vur.",
+          "anlatim": "Boş tellerde A - A - desenini çal. Birde Sa'ya Da vur. İkide mızrabı tellerden ayırıp Ma'ya geç. Üçte Ma'ya Da vur, dörtte Ma çınlasın.",
           "bak": "İkinci ses daha ince mi?",
           "kontrol": "İki ayrı vuruş duyuluyor ve ses yükseliyor.",
           "kurtarma": "Aynı sesi duyduysan telleri köprüye kadar izle ve geçişi sessizce dene.",
           "ipucu": "Sa'dan Ma'ya çık.",
           "en": {
             "baslik": "Listen for the rise",
-            "anlatim": "Play one Da on open Sa. As the sound fades, lift the pick clear of the strings. Play one Da on open Ma.",
+            "anlatim": "Play A - A - on the open strings. Play Da on Sa on one. On two lift the pick clear of the strings and move to Ma. Play Da on Ma on three and let Ma ring on four.",
             "ipucu": "Rise from Sa to Ma.",
             "bak": "Is the second sound higher?",
             "kurtarma": "If the pitch stayed the same, trace the strings to the bridge and rehearse the change silently."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Sa'ya geri dön",
-          "anlatim": "Her sese bir Da ver. Boş Sa, boş Ma, boş Sa çal. Her vuruştan sonra bir nefeslik zaman bırak.",
+          "anlatim": "Boş tellerde A A A - desenini çal. Birde Sa'ya, ikide Ma'ya, üçte yeniden Sa'ya Da vur. Dörtte Sa çınlasın.",
           "bak": "Başlangıç ve bitiş aynı mı duyuluyor?",
           "kontrol": "Ortadaki ses daha ince, bitiş başlangıçla aynı perdede.",
           "kurtarma": "Dönüşte şaşırırsan yalnız Ma ve ardından Sa çal.",
           "ipucu": "Çık ve başladığın sese dön.",
           "en": {
             "baslik": "Return to Sa",
-            "anlatim": "Use one Da per sound. Play open Sa, open Ma, open Sa. Leave a breath between strokes.",
+            "anlatim": "Play A A A - on the open strings. Play Da on Sa on one, Ma on two and Sa again on three. Let Sa ring on four.",
             "ipucu": "Rise and return to your starting pitch.",
             "bak": "Do the beginning and ending sound alike?",
             "kurtarma": "If the return is tricky, play just Ma followed by Sa."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 48
           }
         }
       ]
@@ -288,35 +328,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Birde ve üçte vur",
-          "anlatim": "Boş Sa'da birde Da, üçte Ra çal. İki ve dörtte yeniden vurma. Teli susturmadan saymaya devam et.",
+          "anlatim": "A - Y - desenini çal. Boş Sa'da birde Da, üçte Ra çal. İki ve dörtte yeniden vurma. Teli susturmadan saymaya devam et.",
           "bak": "İki ve dörtte yeni vuruş var mı?",
           "kontrol": "Ses birde ve üçte başlıyor, ikide ve dörtte uzuyor.",
           "kurtarma": "Erken dönüyorsan ikiyi söylerken mızrabı telin altında beklet.",
           "ipucu": "Vurma, tınıyı dinle.",
           "en": {
             "baslik": "Play on one and three",
-            "anlatim": "On open Sa play Da on one and Ra on three. Skip the strokes on two and four. Keep counting and let the string ring.",
+            "anlatim": "Play the pattern A - Y -. On open Sa play Da on one and Ra on three. Skip the strokes on two and four. Keep counting and let the string ring.",
             "ipucu": "Skip the stroke and listen to the ring.",
             "bak": "Is there a new stroke on two or four?",
             "kurtarma": "If you return early, hold the pick below the string while saying two."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "olcu": 4,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üç vuruş ve bir bekleme",
-          "anlatim": "Boş Sa'da birde Da, ikide Ra, üçte Da çal. Dörtte mızrabı sessizce yukarı al. Aynı turu tekrarla.",
+          "anlatim": "A Y A - desenini çal. Boş Sa'da birde Da, ikide Ra, üçte Da çal. Dörtte mızrabı sessizce yukarı al. Aynı turu tekrarla.",
           "bak": "Dörtte mızrap tele değiyor mu?",
           "kontrol": "Üç vuruştan sonra tel çınlarken yeni tur başlıyor.",
           "kurtarma": "Dörtte ses çıkarsa dönüşten önce mızrabı telden ayır.",
           "ipucu": "Dörtte sessizce hazırlan.",
           "en": {
             "baslik": "Three strokes and a wait",
-            "anlatim": "On open Sa play Da on one, Ra on two and Da on three. On four bring the pick up silently. Repeat the round.",
+            "anlatim": "Play the pattern A Y A -. On open Sa play Da on one, Ra on two and Da on three. On four bring the pick up silently. Repeat the round.",
             "ipucu": "Reset silently on four.",
             "bak": "Does the pick touch the string on four?",
             "kurtarma": "If you strike on four, move clear of the string before returning."
+          },
+          "hedef": {
+            "vurus": "A Y A -",
+            "olcu": 4,
+            "tempo": 56
           }
         }
       ]
@@ -333,51 +383,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soruyu Ma'da bitir",
-          "anlatim": "Dört say. Birde boş Sa'ya Da, ikide aynı tele Ra vur. Üçte boş Ma'ya Da vur. Dörtte Ma çınlasın.",
+          "anlatim": "A Y A - desenini çal. Dört say. Birde boş Sa'ya Da, ikide aynı tele Ra vur. Üçte boş Ma'ya Da vur. Dörtte Ma çınlasın.",
           "bak": "Yüksek ses üçte mi başlıyor?",
           "kontrol": "Aynı perdedeki iki vuruştan sonra daha ince bir ses uzuyor.",
           "kurtarma": "Tel değişimi gecikirse ikiden üçe geçişi yavaşça ayrı çalış.",
           "ipucu": "Sa, Sa, Ma, bekle.",
           "en": {
             "baslik": "End the question on Ma",
-            "anlatim": "Count to four. On one play Da on open Sa, on two play Ra on that same string. On three play Da on open Ma. Let Ma ring on four.",
+            "anlatim": "Play the pattern A Y A -. Count to four. On one play Da on open Sa, on two play Ra on that same string. On three play Da on open Ma. Let Ma ring on four.",
             "ipucu": "Sa, Sa, Ma, wait.",
             "bak": "Does the higher sound begin on three?",
             "kurtarma": "If the change is late, practise the move from two to three slowly on its own."
+          },
+          "hedef": {
+            "vurus": "A Y A -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevabı Sa'da bitir",
-          "anlatim": "Yeniden dört say. Birde boş Ma'ya Da, ikide aynı tele Ra vur. Üçte boş Sa'ya Da vur. Dörtte Sa çınlasın.",
+          "anlatim": "A Y A - desenini çal. Yeniden dört say. Birde boş Ma'ya Da, ikide aynı tele Ra vur. Üçte boş Sa'ya Da vur. Dörtte Sa çınlasın.",
           "bak": "Üçte başlangıçtan daha kalın bir ses geliyor mu?",
           "kontrol": "İki Ma vuruşundan sonra Sa uzuyor.",
           "kurtarma": "Ma'da kaldıysan yalnız Ma'daki Ra ile Sa'daki Da'yı art arda çal.",
           "ipucu": "Ma, Ma, Sa, bekle.",
           "en": {
             "baslik": "End the answer on Sa",
-            "anlatim": "Count to four again. Play Da on open Ma on one and Ra on that string on two. Play Da on open Sa on three. Let Sa ring on four.",
+            "anlatim": "Play the pattern A Y A -. Count to four again. Play Da on open Ma on one and Ra on that string on two. Play Da on open Sa on three. Let Sa ring on four.",
             "ipucu": "Ma, Ma, Sa, wait.",
             "bak": "Is beat three lower than the start?",
             "kurtarma": "If you stayed on Ma, isolate the Ra on Ma followed by the Da on Sa."
+          },
+          "hedef": {
+            "vurus": "A Y A -",
+            "olcu": 4,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki cümleyi bağla",
-          "anlatim": "Her turda Da, Ra, Da çal ve dörtte sessizce hazırlan. İlk tur Sa, Sa, Ma, bekle. İkinci tur Ma, Ma, Sa, bekle. Bitişte Sa'nın sönüşünü dinle.",
+          "anlatim": "A Y A - A Y A - desenini çal. Her turda Da, Ra, Da çal ve dörtte sessizce hazırlan. İlk tur Sa, Sa, Ma, bekle. İkinci tur Ma, Ma, Sa, bekle. Bitişte Sa'nın sönüşünü dinle.",
           "bak": "Soruyla cevap arasında bir sayılık bekleme duyuluyor mu?",
           "kontrol": "Ma uzuyor, cevap aynı Ma'dan başlıyor ve Sa'da bitiyor.",
           "kurtarma": "Bağlantı koparsa ilk turun üçünden başla. Ma, bekle, Ma, Ma diye çalış.",
           "ipucu": "Ma'da kal, sonra Sa'ya dön.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "Play Da, Ra, Da each round and reset silently on four. First round, Sa, Sa, Ma, wait. Second round, Ma, Ma, Sa, wait. Listen to the final Sa fade.",
+            "anlatim": "Play the pattern A Y A - A Y A -. Play Da, Ra, Da each round and reset silently on four. First round, Sa, Sa, Ma, wait. Second round, Ma, Ma, Sa, wait. Listen to the final Sa fade.",
             "ipucu": "Stay on Ma, then return to Sa.",
             "bak": "Do you hear a one-beat wait between question and answer?",
             "kurtarma": "If the join breaks, start on beat three of the first round. Practise Ma, wait, Ma, Ma."
+          },
+          "hedef": {
+            "vurus": "A Y A - A Y A -",
+            "olcu": 4,
+            "tempo": 52
           }
         }
       ]

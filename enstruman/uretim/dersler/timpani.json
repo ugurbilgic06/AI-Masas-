@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "İlk sesin",
       "en": "Your first sound",
-      "alt": "Tutuş, vuruş yeri ve Do 3 kontrolü",
-      "alt_en": "Grip, playing spots and a C3 check",
+      "alt": "Tutuş, vuruş yerleri ve ilk Do 3",
+      "alt_en": "Grip, playing spots and your first C3",
       "dk": 5,
       "adimlar": [
         {
@@ -58,6 +58,27 @@
             "bak": "Is the drum lower, higher or the same?",
             "kurtarma": "If the pitch differs or you're unsure, ask your teacher to tune the drum to C3 before continuing. Listen again."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do 3’ü dinle",
+          "anlatim": "Do 3 (C3) çal. Birde sağdaki noktaya sağ bagetle hafifçe vur. Baget geri sekerken ikiye kadar say ve sesin uzamasını dinle.",
+          "bak": "İkide hâlâ Do 3’ü duyuyor musun?",
+          "kontrol": "Tek vuruşun sesi ikinci sayıda da sürüyor.",
+          "kurtarma": "Ses hemen kesilirse sapı biraz gevşet ve baget başını deriden uzaklaştır.",
+          "ipucu": "Bir kez vur, iki sayı dinle.",
+          "en": {
+            "baslik": "Listen to C3",
+            "anlatim": "Play C3. On one, tap the right spot gently with the right mallet. Count through two as the mallet rebounds and listen to the note ring.",
+            "bak": "Can you still hear C3 on two?",
+            "kurtarma": "If the sound cuts off, loosen your grip a little and lift the mallet head clear of the drumhead.",
+            "ipucu": "Strike once and listen for two beats."
+          },
+          "hedef": {
+            "notalar": "C3",
+            "sureler": "2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -68,8 +89,8 @@
       "sira": 2,
       "baslik": "Sesin uzasın",
       "en": "Let the drum ring",
-      "alt": "Baget başını kaldırıp indir ve vuruştan sonra serbestçe sekmesine izin ver",
-      "alt_en": "Raise and lower the mallet head and let it rebound after each stroke",
+      "alt": "Bageti serbestçe sektir ve iki elin tınısını karşılaştır",
+      "alt_en": "Let the mallets rebound and compare the tone of both hands",
       "dk": 4,
       "adimlar": [
         {
@@ -90,35 +111,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sağ elle tek ses",
-          "anlatim": "Sağ bagetin başını sağdaki noktanın üstüne getir. Hafifçe vur. Baget geri sekerken sesin nasıl uzadığını dinle.",
+          "anlatim": "Do 3 (C3) çal. Birde sağ bagetle sağdaki noktaya hafifçe vur. Baget geri sekerken dört sayı boyunca sesi dinle.",
           "bak": "Baget deriden hemen ayrılıyor mu?",
           "kontrol": "Tek bir vuruştan sonra ses uzuyor.",
           "kurtarma": "Ses boğuksa merkeze kaymış olabilirsin. Kenardan 8 cm içeriye dön ve sapı gevşek tut.",
           "ipucu": "Vur ve sekmesine izin ver.",
           "en": {
             "baslik": "One sound with the right hand",
-            "anlatim": "Bring the right mallet over the right spot. Tap gently. Listen to the sound continuing as the mallet rebounds.",
+            "anlatim": "Play C3. On one, tap the right spot gently with the right mallet. Listen for four beats as the mallet rebounds.",
             "ipucu": "Strike and let it bounce.",
             "bak": "Does the mallet leave the head right away?",
             "kurtarma": "If the sound is dull, you may have drifted toward the center. Return to 8 cm from the edge and relax your grip."
+          },
+          "hedef": {
+            "notalar": "C3",
+            "sureler": "4",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol elle yanıt ver",
-          "anlatim": "Sağ elle bir kez vur. Ses sönünce sol elle soldaki noktaya aynı hafiflikle vur. İki sesin rengini karşılaştır.",
+          "anlatim": "D-T- desenini çal. D sağ, T sol bagetle tek vuruş demek. Çizgide yeniden vurma. Birde sağdaki noktaya, üçte soldaki noktaya aynı hafiflikle vur. İki ve dörtte sesin uzamasına izin ver. İki sesin rengini karşılaştır.",
           "bak": "İki ses de dolgun mu?",
           "kontrol": "İki elde de ses açık ve benzer tınlıyor.",
           "kurtarma": "Bir ses ince ve cılızsa o bageti kenardan biraz içeri, 8 cm çizgisine taşı.",
           "ipucu": "Her el kendi noktasında.",
           "en": {
             "baslik": "Answer with the left hand",
-            "anlatim": "Strike once with your right hand. When the sound fades, tap the left spot just as gently with your left hand. Compare the tone of the two sounds.",
+            "anlatim": "Play D-T-. D means one stroke with the right mallet and T means one with the left. A dash means no new stroke. Tap the right spot on one and the left spot on three, equally gently. Let the sounds ring on two and four. Compare their tone.",
             "ipucu": "Each hand has its own spot.",
             "bak": "Do both sounds ring fully?",
             "kurtarma": "If one sound is thin, move that mallet a little farther in to the 8 cm mark."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol elle başla",
+          "anlatim": "Do 3, Do 3 (C3 C3) çal. Birde sol elle, üçte sağ elle vur. Her sesi iki sayı boyunca dinle.",
+          "bak": "El değiştirirken sesin gürlüğü değişiyor mu?",
+          "kontrol": "İki ses aynı gürlükte ve eşit aralıkla duyuluyor.",
+          "kurtarma": "Daha gür çıkan bageti deriye biraz daha yakın tutarak başla.",
+          "ipucu": "İki baget de serbestçe seksin.",
+          "en": {
+            "baslik": "Start with the left hand",
+            "anlatim": "Play C3 C3. Strike with the left hand on one and the right on three. Listen to each note for two beats.",
+            "bak": "Does the volume change when you switch hands?",
+            "kurtarma": "Start the louder mallet a little closer to the drumhead.",
+            "ipucu": "Let both mallets rebound freely."
+          },
+          "hedef": {
+            "notalar": "C3 C3",
+            "sureler": "2 2",
+            "tempo": 66
           }
         }
       ]
@@ -154,41 +206,64 @@
         {
           "tur": "vurmali",
           "baslik": "Dört adım",
-          "anlatim": "Her D bir vuruş. Birden dörde sayarken sağ, sol, sağ, sol çal. Dörtteki sol vuruştan sonra sesi dinle.",
+          "anlatim": "DTDT desenini çal. D sağ bagetle tek vuruş, T sol bagetle tek vuruş demek. Birden dörde sayarken sağ, sol, sağ, sol çal. Dörtteki sol vuruştan sonra sesi dinle.",
           "bak": "Vuruşlar sayılarla birlikte mi geliyor?",
           "kontrol": "Vuruşlar eşit aralıklarla duyuluyor.",
           "kurtarma": "Sol el gecikiyorsa daha yavaş say.",
           "ipucu": "Her sayıya bir vuruş.",
           "en": {
             "baslik": "Four steps",
-            "anlatim": "Each D is a stroke. Count to four and play right, left, right, left. Listen after the left stroke on four.",
+            "anlatim": "Play DTDT. D means one stroke with the right mallet and T means one with the left. Count to four and play right, left, right, left. Listen after the left stroke on four.",
             "ipucu": "One stroke per count.",
             "bak": "Do the strokes land on the counts?",
             "kurtarma": "If your left hand is late, count more slowly."
           },
           "hedef": {
-            "desen": "DDDD",
-            "bolum": 1
+            "desen": "DTDT",
+            "bolum": 1,
+            "tempo": 68
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Sol elle başla",
-          "anlatim": "Bu kez sol, sağ, sol, sağ çal. Aynı sırayı ara vermeden bir kez daha çal. İki elin sesini eşitle.",
+          "anlatim": "TDTDTDTD desenini çal. D sağ bagetle tek vuruş, T sol bagetle tek vuruş demek. Bu kez sol, sağ, sol, sağ çal. Aynı sırayı ara vermeden bir kez daha çal. İki elin sesini eşitle.",
           "bak": "Bir el sürekli daha mı yüksek çıkıyor?",
           "kontrol": "El değişince ses şiddeti belirgin biçimde değişmiyor.",
           "kurtarma": "Daha gür çıkan eli hafiflet ve dört sayıyla yeniden dene.",
           "ipucu": "İki el, aynı gürlük.",
           "en": {
             "baslik": "Start with the left hand",
-            "anlatim": "Play left, right, left, right this time. Repeat that order once without a break. Match the volume of both hands.",
+            "anlatim": "Play TDTDTDTD. D means one stroke with the right mallet and T means one with the left. Play left, right, left, right this time. Repeat that order once without a break. Match the volume of both hands.",
             "ipucu": "Two hands, same volume.",
             "bak": "Is one hand consistently louder?",
             "kurtarma": "Play more gently with the louder hand and try four counts again."
           },
           "hedef": {
-            "desen": "DDDDDDDD",
-            "bolum": 1
+            "desen": "TDTDTDTD",
+            "bolum": 1,
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç vuruş ve bir boşluk",
+          "anlatim": "DTD-TDT- desenini çal. D sağ, T sol bagetle tek vuruş demek. Çizgide yeniden vurma. Bir, iki, üçte sağ, sol, sağ çal. Dörtte sesi dinle. Sonraki dört sayıda sol, sağ, sol çal ve son sayıyı boş bırak.",
+          "bak": "Boşluktan sonra sol el zamanında giriyor mu?",
+          "kontrol": "Her grubun dördüncü sayısında yalnızca önceki vuruşun sesi sürüyor.",
+          "kurtarma": "Dörtte saymayı sürdür ve sol bageti soldaki noktanın üstünde hazır tut.",
+          "ipucu": "Her gruba farklı elle başla.",
+          "en": {
+            "baslik": "Three strokes and a gap",
+            "anlatim": "Play DTD-TDT-. D means one stroke with the right mallet and T means one with the left. A dash means no new stroke. Play right, left, right on one, two, three. Listen on four. Over the next four beats, play left, right, left and leave the last beat empty.",
+            "bak": "Does the left hand come in on time after the gap?",
+            "kurtarma": "Keep counting on four and hold the left mallet ready above the left spot.",
+            "ipucu": "Start each group with a different hand."
+          },
+          "hedef": {
+            "desen": "DTD-TDT-",
+            "bolum": 1,
+            "tempo": 72
           }
         }
       ]
@@ -221,39 +296,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İkide sustur",
-          "anlatim": "Birde sağ elle vur. İkide sol elinin üç parmağını soldaki noktaya koy. Ses kesilene kadar orada tut.",
+          "anlatim": "Do 3 çal ve bir sayı sus (C3 -). Birde sağ elle vur. İkide sol elinin üç parmağını soldaki noktaya koy. Ses kesilene kadar orada tut.",
           "bak": "İkide yeni bir ses çıkıyor mu?",
           "kontrol": "Ses ikinci sayıda ek bir tık duyulmadan kesiliyor.",
           "kurtarma": "Tık duyarsan parmaklarını deriye tek tek yuvarlayarak indir.",
           "ipucu": "Dokun, bastırma.",
           "en": {
             "baslik": "Damp on two",
-            "anlatim": "Strike with your right hand on one. On two, place the three fingers of your left hand on the left spot. Keep them there until the sound stops.",
+            "anlatim": "Play C3 and rest for one beat (C3 -). Strike with your right hand on one. On two, place the three fingers of your left hand on the left spot. Keep them there until the sound stops.",
             "ipucu": "Touch without pressing.",
             "bak": "Is there a new sound on two?",
             "kurtarma": "If you hear a tap, roll your fingers onto the head one after another."
+          },
+          "hedef": {
+            "notalar": "C3 -",
+            "sureler": "1 1",
+            "tempo": 60
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dörde kadar uzat",
-          "anlatim": "Çizgi yeni vuruş yok demek. Birde sağ elle vur. İki ve üçte ses uzasın. Dörtte sol parmaklarınla sustur.",
+          "anlatim": "D--- desenini çal. D sağ bagetle tek vuruş demek. Çizgide yeniden vurma. Birde sağ elle vur. İki ve üçte ses uzasın. Dörtte sol parmaklarınla sustur.",
           "bak": "Üçte hâlâ ses var mı?",
           "kontrol": "Ses üçte sürüyor ve dörtte kesiliyor.",
           "kurtarma": "Erken susturuyorsan dört diyene kadar sol parmaklarını havada tut.",
           "ipucu": "Dörtte yalnız parmaklar.",
           "en": {
             "baslik": "Let it ring until four",
-            "anlatim": "A dash means no new stroke. Strike with your right hand on one. Let it ring through two and three. Damp with your left fingers on four.",
+            "anlatim": "Play D---. D means one right mallet stroke. A dash means no new stroke. Strike with your right hand on one. Let it ring through two and three. Damp with your left fingers on four.",
             "ipucu": "Fingers only on four.",
             "bak": "Can you still hear the sound on three?",
             "kurtarma": "If you damp too early, keep your left fingers up until you say four."
           },
           "hedef": {
             "desen": "D---",
-            "bolum": 1
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki sayı ses, iki sayı sus",
+          "anlatim": "Do 3 çal ve sus (C3 -). Birde sağ elle vur, ikide dinle. Üçte sol elinin üç parmağıyla sustur ve dördüncü sayı boyunca parmaklarını deride tut.",
+          "bak": "Üçte başlayan sessizlik dörtte sürüyor mu?",
+          "kontrol": "Ses iki sayı sürüyor, ardından iki sayı sessizlik geliyor.",
+          "kurtarma": "Ses erken kesiliyorsa ikide parmaklarını derinin hemen üstünde beklet.",
+          "ipucu": "Birde vur, üçte sustur.",
+          "en": {
+            "baslik": "Two beats of sound, two beats of rest",
+            "anlatim": "Play C3 and rest (C3 -). Strike with your right hand on one and listen on two. Damp with three fingers of your left hand on three and keep them on the head through four.",
+            "bak": "Does the silence that starts on three continue through four?",
+            "kurtarma": "If the sound stops early, hover your fingers just above the head on two.",
+            "ipucu": "Strike on one, damp on three."
+          },
+          "hedef": {
+            "notalar": "C3 -",
+            "sureler": "2 2",
+            "tempo": 60
           }
         }
       ]
@@ -272,61 +374,85 @@
         {
           "tur": "vurmali",
           "baslik": "İki uzun ses",
-          "anlatim": "Dört eşit sayı say. Birde ve üçte sağ elle vur. İki ve dörtte deriye dokunmadan sesi dinle.",
+          "anlatim": "D-D- desenini çal. D sağ bagetle tek vuruş demek. Çizgide yeniden vurma. Dört eşit sayı say. Birde ve üçte sağ elle vur. İki ve dörtte deriye dokunmadan sesi dinle.",
           "bak": "Boş sayılarda ses uzuyor mu?",
           "kontrol": "İki vuruşun ardından da çınlama duyuluyor.",
           "kurtarma": "Ses hemen kesilirse iki bagetin de deriden ayrıldığını kontrol et.",
           "ipucu": "Bir ve üçte vur.",
           "en": {
             "baslik": "Two long sounds",
-            "anlatim": "Count four even beats. Strike with your right hand on one and three. On two and four, listen without touching the head.",
+            "anlatim": "Play D-D-. D means one right mallet stroke. A dash means no new stroke. Count four even beats. Strike with your right hand on one and three. On two and four, listen without touching the head.",
             "ipucu": "Strike on one and three.",
             "bak": "Does the sound continue between strokes?",
             "kurtarma": "If the sound cuts off, check that both mallets are clear of the head."
           },
           "hedef": {
             "desen": "D-D-",
-            "bolum": 1
+            "bolum": 1,
+            "tempo": 66
           }
         },
         {
           "tur": "vurmali",
           "baslik": "İki kısa ses",
-          "anlatim": "Yine birde ve üçte sağ elle vur. Bu kez iki ve dörtte sol parmaklarınla sustur. Üçte vurmadan önce parmaklarını kaldır.",
+          "anlatim": "D-D- desenini çal. D sağ bagetle tek vuruş demek. Çizgide yeniden vurma. Yine birde ve üçte sağ elle vur. Bu kez iki ve dörtte sol parmaklarınla sustur. Üçte vurmadan önce parmaklarını kaldır.",
           "bak": "İki ve dörtte sessizlik var mı?",
           "kontrol": "İki kısa ses arasında belirgin bir sessizlik duyuluyor.",
           "kurtarma": "Üçteki ses boğuksa sol parmaklarını daha erken kaldır.",
           "ipucu": "Sağ çalar, sol susturur.",
           "en": {
             "baslik": "Two short sounds",
-            "anlatim": "Strike again with your right hand on one and three. This time damp with your left fingers on two and four. Lift them before striking on three.",
+            "anlatim": "Play D-D-. D means one right mallet stroke. A dash means no new stroke. Strike again with your right hand on one and three. This time damp with your left fingers on two and four. Lift them before striking on three.",
             "ipucu": "Right plays, left damps.",
             "bak": "Are two and four silent?",
             "kurtarma": "If the stroke on three is muffled, lift your left fingers sooner."
           },
           "hedef": {
             "desen": "D-D-",
-            "bolum": 1
+            "bolum": 1,
+            "tempo": 66
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Kısa ve uzun",
-          "anlatim": "Birde sağ elle vur, ikide sol parmaklarınla sustur. Parmaklarını kaldır. Üçte sağ elle tekrar vur ve dörtte sesin uzamasına izin ver.",
+          "anlatim": "D-D- desenini çal. D sağ bagetle tek vuruş demek. Çizgide yeniden vurma. Birde sağ elle vur, ikide sol parmaklarınla sustur. Parmaklarını kaldır. Üçte sağ elle tekrar vur ve dörtte sesin uzamasına izin ver.",
           "bak": "Üçte başlayan ses daha mı uzun?",
           "kontrol": "Kısa bir sesin ardından uzun bir ses duyuluyor.",
           "kurtarma": "İkisini de susturuyorsan dörtte sol elini yukarıda tut.",
           "ipucu": "İkide kes, dörtte dinle.",
           "en": {
             "baslik": "Short and long",
-            "anlatim": "Strike with your right hand on one and damp with your left fingers on two. Lift your fingers. Strike again with your right hand on three and let it ring through four.",
+            "anlatim": "Play D-D-. D means one right mallet stroke. A dash means no new stroke. Strike with your right hand on one and damp with your left fingers on two. Lift your fingers. Strike again with your right hand on three and let it ring through four.",
             "ipucu": "Stop on two, listen on four.",
             "bak": "Is the sound starting on three longer?",
             "kurtarma": "If you cut both sounds short, keep your left hand up on four."
           },
           "hedef": {
             "desen": "D-D-",
-            "bolum": 1
+            "bolum": 1,
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Önce uzun, sonra kısa",
+          "anlatim": "Do 3, Do 3 ve sus (C3 C3 -). Birde sağ elle vur, ikide ses uzasın. Üçte yine sağ elle vur, dörtte sol elinin üç parmağıyla sustur.",
+          "bak": "İkinci ses ilkinden kısa mı?",
+          "kontrol": "İlk ses iki sayı, ikinci ses bir sayı sürüyor. Dörtte sessizlik duyuluyor.",
+          "kurtarma": "İlk sesi de kesiyorsan sol parmaklarını üçteki vuruşa kadar yukarıda tut.",
+          "ipucu": "İkide dinle, dörtte sustur.",
+          "en": {
+            "baslik": "Long first, then short",
+            "anlatim": "Play C3 C3 and rest (C3 C3 -). Strike with your right hand on one and let it ring on two. Strike again with your right hand on three and damp with three fingers of your left hand on four.",
+            "bak": "Is the second note shorter than the first?",
+            "kurtarma": "If you cut the first note short too, keep your left fingers up until the stroke on three.",
+            "ipucu": "Listen on two, damp on four."
+          },
+          "hedef": {
+            "notalar": "C3 C3 -",
+            "sureler": "2 1 1",
+            "tempo": 66
           }
         }
       ]
@@ -338,28 +464,50 @@
       "sira": 6,
       "baslik": "Kısa bir tremolo",
       "en": "A short roll",
-      "alt": "Tek vuruşları birleştir ve parçayı bitir",
-      "alt_en": "Connect single strokes and finish the piece",
+      "alt": "Sekizlik vuruşlardan tremoloya geç ve dörtte sustur",
+      "alt_en": "Move from eighth notes to a roll and damp on four",
       "dk": 6,
       "adimlar": [
         {
           "tur": "vurmali",
           "baslik": "Sekiz tek vuruş",
-          "anlatim": "Sağ elle başla. Bir ve iki ve üç ve dört ve diye say. Sayılarda sağ, her “ve”de sol elle hafifçe vur. Elin yorulursa ara ver.",
+          "anlatim": "DTDTDTDT desenini çal. D sağ bagetle tek vuruş, T sol bagetle tek vuruş demek. Sağ elle başla. Bir ve iki ve üç ve dört ve diye say. Sayılarda sağ, her “ve”de sol elle hafifçe vur. Elin yorulursa ara ver.",
           "bak": "Her el bir kez vurup çekiliyor mu?",
           "kontrol": "Sekiz ayrı, dengeli vuruş duyuluyor.",
           "kurtarma": "Çift ses çıkarsa yavaşla ve her bagetin bir kez sekip yükselmesine izin ver.",
           "ipucu": "Sayı sağ, “ve” sol.",
           "en": {
             "baslik": "Eight single strokes",
-            "anlatim": "Start with your right hand. Count one and two and three and four and. Tap gently with your right hand on the numbers and your left on each “and”. Rest if your hand gets tired.",
+            "anlatim": "Play DTDTDTDT. D means one stroke with the right mallet and T means one with the left. Start with your right hand. Count one and two and three and four and. Tap gently with your right hand on the numbers and your left on each “and”. Rest if your hand gets tired.",
             "ipucu": "Numbers right, “and” left.",
             "bak": "Does each hand strike once and lift away?",
             "kurtarma": "If you hear doubles, slow down and let each mallet rebound clear after one stroke."
           },
           "hedef": {
-            "desen": "DDDDDDDD",
-            "bolum": 2
+            "desen": "DTDTDTDT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tremoloya hazırlık",
+          "anlatim": "D---DTDT desenini çal. D sağ, T sol bagetle tek vuruş demek. Çizgide yeniden vurma. Bir ve iki ve üç ve dört ve diye say. Birde sağ elle vur, ikide sol parmaklarınla sustur ve kaldır. “Üç ve dört ve” derken sağ, sol, sağ, sol çal.",
+          "bak": "Son dört vuruş eşit aralıklı mı?",
+          "kontrol": "Tek sesten sonra sessizlik geliyor ve üçte dört eşit vuruş başlıyor.",
+          "kurtarma": "Üçte geç kalırsan ikinin “ve”sinde sol parmaklarını kaldırıp iki bageti hazırla.",
+          "ipucu": "Boşlukta da “ve”leri say.",
+          "en": {
+            "baslik": "Prepare for the roll",
+            "anlatim": "Play D---DTDT. D means one stroke with the right mallet and T means one with the left. A dash means no new stroke. Count one and two and three and four and. Strike with the right hand on one, damp with your left fingers on two and lift them. Play right, left, right, left on three and four and.",
+            "bak": "Are the last four strokes evenly spaced?",
+            "kurtarma": "If you come in late on three, lift your left fingers on the “and” of two and get both mallets ready.",
+            "ipucu": "Count the offbeats through the gap."
+          },
+          "hedef": {
+            "desen": "D---DTDT",
+            "bolum": 2,
+            "tempo": 72
           }
         },
         {

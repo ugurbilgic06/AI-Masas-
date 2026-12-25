@@ -5,10 +5,10 @@
       "enstruman": "pedal-steel-guitar",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "E9 başında ilk hazırlık",
-      "en": "Getting ready at the E9",
-      "alt": "Otur, telleri say ve akordu denetle.",
-      "alt_en": "Sit down, count the strings and check tuning.",
+      "baslik": "E9 başında ilk akor",
+      "en": "Your first chord on E9",
+      "alt": "Otur, akordu denetle ve açık tellerde mi majör çal.",
+      "alt_en": "Sit down, check the tuning and play E major on open strings.",
       "dk": 6,
       "adimlar": [
         {
@@ -30,34 +30,18 @@
         {
           "tur": "durus",
           "en": {
-            "baslik": "Put on three picks",
-            "anlatim": "Put a plastic pick on your right thumb and metal picks on your right index and middle fingers. Hold your palm just above the pickup, the sensor beneath the strings.",
+            "baslik": "Put on the picks and find the strings",
+            "anlatim": "Put a plastic pick on your right thumb and metal picks on your right index and middle fingers. Hold your palm just above the pickup, the sensor beneath the strings. The farthest string is 1 and the closest is 10. Count toward yourself from the far side. Quietly place your right thumb on string 6, index on 5 and middle on 4.",
             "bak": "Which finger has the plastic pick?",
-            "kurtarma": "If a finger hurts, stop and take the pick off.",
+            "kurtarma": "If a finger hurts, stop and take the pick off. If you lose your place, count 10, 9, 8, 7, 6 from the nearest string.",
             "ipucu": "Plastic on the thumb."
           },
-          "baslik": "Üç penayı tak",
-          "anlatim": "Sağ başparmağına plastik pena, sağ işaret ve orta parmaklarına metal pena tak. Avucunu manyetiğin, yani tellerin altındaki ses alıcısının hemen üstünde tut.",
+          "baslik": "Penaları tak ve telleri bul",
+          "anlatim": "Sağ başparmağına plastik pena, sağ işaret ve orta parmaklarına metal pena tak. Avucunu manyetiğin, yani tellerin altındaki ses alıcısının hemen üstünde tut. En uzaktaki tel 1, sana en yakın tel 10. Uzaktan kendine doğru say. Sağ başparmağını 6. tele, işaretini 5. tele, orta parmağını 4. tele sessizce koy.",
           "bak": "Plastik pena hangi parmakta?",
-          "kontrol": "Sağ başparmakta plastik, diğer iki parmakta metal pena görünüyor.",
-          "kurtarma": "Parmağın ağrırsa dur ve penayı çıkar.",
+          "kontrol": "Sağ başparmakta plastik, diğer iki parmakta metal pena görünüyor. Penalar yan yana üç telde, orta parmak en uzakta.",
+          "kurtarma": "Parmağın ağrırsa dur ve penayı çıkar. Karışırsa sana en yakın telden 10, 9, 8, 7, 6 diye say.",
           "ipucu": "Plastik pena başparmakta."
-        },
-        {
-          "tur": "durus",
-          "en": {
-            "baslik": "Locate the middle strings",
-            "anlatim": "The farthest string is 1 and the closest is 10. Count toward yourself from the far side. Quietly place your right thumb on string 6, index on 5 and middle on 4.",
-            "bak": "Is your thumb on the nearest of the three strings?",
-            "kurtarma": "If you lose your place, count 10, 9, 8, 7, 6 from the nearest string.",
-            "ipucu": "Thumb 6, index 5, middle 4."
-          },
-          "baslik": "Ortadaki telleri bul",
-          "anlatim": "En uzaktaki tel 1, sana en yakın tel 10. Uzaktan kendine doğru say. Sağ başparmağını 6. tele, işaretini 5. tele, orta parmağını 4. tele sessizce koy.",
-          "bak": "Üç telden sana en yakın olanı başparmağının altında mı?",
-          "kontrol": "Penalar yan yana üç telde, orta parmak en uzakta.",
-          "kurtarma": "Karışırsa sana en yakın telden 10, 9, 8, 7, 6 diye say.",
-          "ipucu": "Başparmak 6, işaret 5, orta 4."
         },
         {
           "tur": "serbest",
@@ -74,6 +58,28 @@
           "kontrol": "Teller ayrı ayrı duyuluyor ve sesler giderek inceliyor.",
           "kurtarma": "Önceki sesin sönmesini bekle. Ad hâlâ farklıysa teli germeden önce E9 bilen birinden yardım al.",
           "ipucu": "6 sol diyez, 5 si, 4 mi."
+        },
+        {
+          "tur": "akor",
+          "baslik": "Üç teli birlikte çek",
+          "anlatim": "E | A - - -. Pedallar ve diz kolları boşta kalsın. Desende A, üç teli birlikte çal demek. Kısa çizgide yeniden çalma. Birde başparmakla 6. teli dışa, işaretle 5. ve orta parmakla 4. teli kendine doğru aynı anda çek. Mi majörü (E) dört sayım dinle.",
+          "bak": "Üç ses birlikte mi başlıyor?",
+          "kurtarma": "Sesler sırayla gelirse önce üç penayı tellere sessizce yerleştir.",
+          "ipucu": "Bir kez çek, dörde kadar dinle.",
+          "kontrol": "Üç tel tek akor olarak duyuluyor.",
+          "en": {
+            "baslik": "Pick three strings together",
+            "anlatim": "E | A - - -. Keep pedals and knee levers released. A in the pattern means pick all three strings together. A dash means no new attack. On one, pick string 6 away from you with your thumb while pulling 5 and 4 toward you with your index and middle fingers. Listen to E major (E) for four beats.",
+            "bak": "Do all three notes start together?",
+            "kurtarma": "If the notes come one by one, rest all three picks on the strings first.",
+            "ipucu": "Pick once and listen through four."
+          },
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 48
+          }
         }
       ]
     },
@@ -83,58 +89,92 @@
       "seviye": "Çırak",
       "sira": 2,
       "baslik": "Sesin sonunu seç",
-      "en": "Choose when a note ends",
-      "alt": "Sağ elinle uzun ve kısa sesler çıkar.",
-      "alt_en": "Use your right hand to make long and short sounds.",
+      "en": "Choose when to stop the sound",
+      "alt": "Avuçla susturmayı önce tek telde, sonra mi majörde dene.",
+      "alt_en": "Try palm blocking on one string, then on E major.",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
           "en": {
-            "baslik": "Let it ring",
-            "anlatim": "Leave pedals and knee levers released. Pick string 6 once away from you with your right thumb. Let it ring as you count to two.",
+            "baslik": "Let string 6 ring, then mute it",
+            "anlatim": "Leave pedals and knee levers released. Pick string 6 once away from you with your right thumb. Let it ring as you count to two. Keep your right little finger straight in line with your palm. Pick string 6 with your thumb. On two, lower the little finger and that edge of your palm onto the strings.",
             "bak": "Can you still hear the note on two?",
-            "kurtarma": "If it cuts off right away, lift your palm off the strings.",
+            "kurtarma": "If it cuts off right away, lift your palm off the strings. If it keeps ringing, check that the edge of your palm touches string 6.",
             "ipucu": "Pick once and listen."
           },
-          "baslik": "Sesi uzat",
-          "anlatim": "Pedallar ve diz kolları boşta kalsın. Sağ başparmağınla 6. teli kendinden uzağa doğru bir kez çal. İkiye kadar sayarken tel titreşsin.",
+          "baslik": "6. teli uzat ve sustur",
+          "anlatim": "Pedallar ve diz kolları boşta kalsın. Sağ başparmağınla 6. teli kendinden uzağa doğru bir kez çal. İkiye kadar sayarken tel titreşsin. Sağ serçe parmağını avucunla aynı hizada düz tut. 6. teli başparmakla çal. İki derken avucunun serçe tarafını ve serçe parmağını tellere indir.",
           "bak": "İki derken hâlâ ses var mı?",
-          "kontrol": "Tek vuruşun sesi ikiye kadar sürüyor.",
-          "kurtarma": "Ses hemen kesilirse avucunu tellerden kaldır.",
+          "kontrol": "Tek vuruşun sesi ikiye kadar sürüyor. Ses avuç tele değince kesiliyor.",
+          "kurtarma": "Ses hemen kesilirse avucunu tellerden kaldır. Ses sürerse avucunun kenarının 6. tele değdiğine bak.",
           "ipucu": "Bir kez çal, dinle."
         },
         {
-          "tur": "serbest",
+          "tur": "akor",
+          "baslik": "İki sayım ses, iki sayım sessizlik",
+          "anlatim": "E | A - - -. Pedalsız 6, 5 ve 4. telleri birde birlikte çal. Mi majörü iki sayım uzat. Üçte avucunun serçe tarafıyla üç teli sustur ve dörtte sessiz kal.",
+          "bak": "Üçte tüm teller susuyor mu?",
+          "kurtarma": "Bir tel çınlarsa avuç kenarını üç tele de değdir.",
+          "ipucu": "Birde çal, üçte kes.",
+          "kontrol": "Son iki sayım sessiz.",
           "en": {
-            "baslik": "Mute with your palm",
-            "anlatim": "Keep your right little finger straight in line with your palm. Pick string 6 with your thumb. On two, lower the little finger and that edge of your palm onto the strings.",
-            "bak": "Does the sound stop on contact?",
-            "kurtarma": "If it keeps ringing, check that the edge of your palm touches string 6.",
-            "ipucu": "Pick on one, mute on two."
+            "baslik": "Two beats of sound, two of silence",
+            "anlatim": "E | A - - -. With pedals up, pick strings 6, 5 and 4 together on one. Hold E major for two beats. Block all three strings with the little finger side of your palm on three and stay silent on four.",
+            "bak": "Do all strings stop on three?",
+            "kurtarma": "If a string rings on, bring the edge of your palm across all three.",
+            "ipucu": "Play on one, stop on three."
           },
-          "baslik": "Avuçla sustur",
-          "anlatim": "Sağ serçe parmağını avucunla aynı hizada düz tut. 6. teli başparmakla çal. İki derken avucunun serçe tarafını ve serçe parmağını tellere indir.",
-          "bak": "Elin değdiği anda ses duruyor mu?",
-          "kontrol": "Ses avuç tele değince kesiliyor.",
-          "kurtarma": "Ses sürerse avucunun kenarının 6. tele değdiğine bak.",
-          "ipucu": "Birde çal, ikide sustur."
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 52
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "akor",
+          "baslik": "Kısa ve uzun",
+          "anlatim": "E | A - A -. Pedalsız 6, 5 ve 4. tellerde mi majörü birde birlikte çal ve hemen sustur. İkide bekle. Üçte aynı akoru yeniden çal, dört boyunca uzat ve sonra sustur.",
+          "bak": "İkinci akor daha uzun mu?",
+          "kurtarma": "Uzun ses de kısa kalırsa üçte çalmadan önce avucunu kaldır.",
+          "ipucu": "Kısa, bekle, uzun.",
+          "kontrol": "İlk akor kısa kesiliyor, ikincisi dört boyunca sürüyor.",
           "en": {
             "baslik": "Short and long",
-            "anlatim": "Count four even beats. On one, pick string 6 and mute immediately. Rest on two. On three, pick the same string again, hold through four and then mute.",
-            "bak": "Can you hear silence between the sounds?",
+            "anlatim": "E | A - A -. With pedals up, pick strings 6, 5 and 4 together for E major on one and mute immediately. Wait on two. Play the same chord on three, let it ring through four and then mute.",
+            "bak": "Is the second chord longer?",
             "kurtarma": "If the long sound is short too, lift your palm before picking on three.",
-            "ipucu": "Short, rest, long."
+            "ipucu": "Short, wait, long."
           },
-          "baslik": "Kısa ve uzun",
-          "anlatim": "Dörde kadar eşit say. Birde 6. teli çalıp hemen sustur. İkide sessiz kal. Üçte aynı teli yeniden çal, dört boyunca uzat ve sonra sustur.",
-          "bak": "İki ses arasında sessizlik duyuyor musun?",
-          "kontrol": "Kısa bir ses ve boşluktan sonra uzun bir ses geliyor.",
-          "kurtarma": "Uzun ses de kısa kalırsa üçte çalmadan önce avucunu kaldır.",
-          "ipucu": "Kısa, boş, uzun."
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Araya boşluk koy",
+          "anlatim": "E | A A - A. Pedalsız 6, 5 ve 4. telleri birlikte çekerek birde ve ikide kısa birer mi majör çal. Her birini hemen sustur. Üçte bekle, dörtte bir kısa mi majör daha çal.",
+          "bak": "Üç sessiz mi?",
+          "kurtarma": "Erken girersen üçü yüksek sesle say.",
+          "ipucu": "Çal, çal, bekle, çal.",
+          "kontrol": "İki kısa akorun ardından boşluk ve tek akor duyuluyor.",
+          "en": {
+            "baslik": "Leave a gap",
+            "anlatim": "E | A A - A. With pedals up, pick strings 6, 5 and 4 together for a short E major on one and again on two. Mute each immediately. Wait on three and play another short E major on four.",
+            "bak": "Is three silent?",
+            "kurtarma": "If you come in early, say three aloud.",
+            "ipucu": "Play, play, wait, play."
+          },
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "A A - A",
+            "tempo": 56
+          }
         }
       ]
     },
@@ -144,58 +184,70 @@
       "seviye": "Çırak",
       "sira": 3,
       "baslik": "Üç telde gidiş dönüş",
-      "en": "Out and back on three strings",
-      "alt": "Tek tek çal, sesleri birbirinden ayır.",
-      "alt_en": "Pick one string at a time and separate the sounds.",
+      "en": "A round trip on three strings",
+      "alt": "Mi majörün seslerini sırayla çal, sonra akorla cevap ver.",
+      "alt_en": "Pick the notes of E major in turn, then answer with the chord.",
       "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
           "en": {
-            "baslik": "Thumb and index",
-            "anlatim": "Play without pedals. Pick 6 away from you with your right thumb and palm mute. Lift your hand, pull 5 toward you with your right index and mute.",
-            "bak": "Does B sound separate from G#?",
-            "kurtarma": "If the sounds overlap, wait one beat after muting.",
-            "ipucu": "First 6, then 5."
-          },
-          "baslik": "Başparmak ve işaret",
-          "anlatim": "Pedalsız çal. Sağ başparmakla 6. teli dışa çek ve avuçla sustur. Elini kaldırıp sağ işaretle 5. teli kendine çek ve sustur.",
-          "bak": "Si sesi sol diyezden ayrı mı geliyor?",
-          "kontrol": "İki ayrı ses duyuluyor, si daha ince.",
-          "kurtarma": "Sesler karışırsa susturduktan sonra bir sayım bekle.",
-          "ipucu": "Önce 6, sonra 5."
-        },
-        {
-          "tur": "serbest",
-          "en": {
-            "baslik": "Add the middle finger",
-            "anlatim": "Go up through 6, 5, 4. Use your right thumb, index and middle finger in order. Palm mute after each string.",
+            "baslik": "The way back",
+            "anlatim": "Keep the pedals up. Go up through 6, 5, 4. Use your right thumb, index and middle finger in order. Palm mute after each string. Count slowly and evenly. Play one string per count in the order 6, 5, 4, 5, 6. Mute between sounds. Use index and thumb on the way back.",
             "bak": "Does your middle finger pull string 4 toward you?",
-            "kurtarma": "If you miss E, find the string just beyond 5, farther from you.",
+            "kurtarma": "If you miss E, find the string just beyond 5, farther from you. If you get stuck at the top, practice just the descent on 4, 5, 6.",
             "ipucu": "Middle finger for E."
           },
-          "baslik": "Orta parmağı ekle",
-          "anlatim": "6, 5, 4 sırasıyla çık. Sağ başparmak, işaret ve orta parmağı sırayla kullan. Her telden sonra avuçla sustur.",
+          "baslik": "Dönüş yolu",
+          "anlatim": "Pedalsız çal. 6, 5, 4 sırasıyla çık. Sağ başparmak, işaret ve orta parmağı sırayla kullan. Her telden sonra avuçla sustur. Yavaş ve eşit say. Her sayıda bir tel çal. Sıran 6, 5, 4, 5, 6. Aralarda sustur. Dönüşte işaret ve başparmağı kullan.",
           "bak": "Orta parmağın 4. teli kendine doğru çekiyor mu?",
-          "kontrol": "Sol diyez, si ve mi sırayla ve ayrı ayrı duyuluyor.",
-          "kurtarma": "Mi gelmezse 5. telin sana uzak tarafındaki komşusunu bul.",
+          "kontrol": "Sol diyez, si ve mi sırayla ve ayrı ayrı duyuluyor. Ses yükselip başladığı sese dönüyor.",
+          "kurtarma": "Mi gelmezse 5. telin sana uzak tarafındaki komşusunu bul. Tepede takılırsan yalnızca 4, 5, 6 inişini çalış.",
           "ipucu": "Mi için orta parmak."
         },
         {
-          "tur": "serbest",
+          "tur": "akor",
+          "baslik": "Üç parmağı buluştur",
+          "anlatim": "E | A - A -. Pedalsız 6, 5 ve 4. tellerde mi majörü birde ve üçte birlikte çal. İkide ve dörtte avuçla sustur. Az önce tek tek duyduğun sesleri akorun içinde dinle.",
+          "bak": "İnce mi de duyuluyor mu?",
+          "kurtarma": "Mi eksikse orta parmağını 4. tele yeniden yerleştir.",
+          "ipucu": "Çal, kes, çal, kes.",
+          "kontrol": "İki akor da üç telle başlıyor.",
           "en": {
-            "baslik": "The way back",
-            "anlatim": "Count slowly and evenly. Play one string per count in the order 6, 5, 4, 5, 6. Mute between sounds. Use index and thumb on the way back.",
-            "bak": "Do you hear the highest sound just once?",
-            "kurtarma": "If you get stuck at the top, practice just the descent on 4, 5, 6.",
-            "ipucu": "Up to E, back to G#."
+            "baslik": "Bring three fingers together",
+            "anlatim": "E | A - A -. With pedals up, pick strings 6, 5 and 4 together for E major on one and three. Palm block on two and four. Listen for the individual notes you just played within the chord.",
+            "bak": "Can you hear the high E too?",
+            "kurtarma": "If E is missing, reset your middle finger on string 4.",
+            "ipucu": "Play, stop, play, stop."
           },
-          "baslik": "Dönüş yolu",
-          "anlatim": "Yavaş ve eşit say. Her sayıda bir tel çal. Sıran 6, 5, 4, 5, 6. Aralarda sustur. Dönüşte işaret ve başparmağı kullan.",
-          "bak": "En ince sesi bir kez duyuyor musun?",
-          "kontrol": "Ses yükselip başladığı sese dönüyor.",
-          "kurtarma": "Tepede takılırsan yalnızca 4, 5, 6 inişini çalış.",
-          "ipucu": "Miye çık, sol diyeze dön."
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Uzun sese kısa cevap",
+          "anlatim": "E | A - A A. Pedalsız 6, 5 ve 4. telleri birlikte çek. Birde mi majörü çal ve iki boyunca uzat. Üçte ve dörtte aynı akoru kısa çal, her seferinde avuçla kes.",
+          "bak": "Sonda iki ayrı akor duyuyor musun?",
+          "kurtarma": "Son sesler birleşirse üçte çalar çalmaz sustur.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "kontrol": "Uzun akoru iki kısa akor izliyor.",
+          "en": {
+            "baslik": "A short reply to a long sound",
+            "anlatim": "E | A - A A. Pick strings 6, 5 and 4 together with pedals up. Play E major on one and sustain through two. Play the same chord briefly on three and four, palm blocking after each.",
+            "bak": "Do you hear two distinct chords at the end?",
+            "kurtarma": "If the last sounds merge, mute immediately after picking on three.",
+            "ipucu": "Long, short, short."
+          },
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "A - A A",
+            "tempo": 56
+          }
         }
       ]
     },
@@ -204,59 +256,93 @@
       "enstruman": "pedal-steel-guitar",
       "seviye": "Çırak",
       "sira": 4,
-      "baslik": "Üç sesten bir akora",
-      "en": "From three notes to a chord",
-      "alt": "Açık tellerde mi majörü duy.",
-      "alt_en": "Hear E major on open strings.",
+      "baslik": "Mi majörde vurgu",
+      "en": "Accents in E major",
+      "alt": "Sesleri üst üste bırak, sonra akorun vurgusunu değiştir.",
+      "alt_en": "Let the notes overlap, then move the accent in the chord pattern.",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
           "en": {
-            "baslik": "Let the sounds overlap",
-            "anlatim": "Leave pedals and knee levers alone. Pick 6 with your right thumb, 5 with your index and 4 with your middle finger in sequence. This time let them ring together.",
+            "baslik": "First in sequence, then together",
+            "anlatim": "Leave pedals and knee levers alone. Pick 6 with your right thumb, 5 with your index and 4 with your middle finger in sequence. This time let them ring together. Palm mute the strings and lift your hand. Pick 6 away from you with your right thumb and 5 toward you with your index at the same time.",
             "bak": "Can you still hear B when E begins?",
-            "kurtarma": "If notes cut off, keep your palm just above the pickup.",
+            "kurtarma": "If notes cut off, keep your palm just above the pickup. If they start separately, touch both picks to the strings before playing.",
             "ipucu": "Three starts, one chord."
           },
-          "baslik": "Sesleri üst üste bırak",
-          "anlatim": "Pedallara ve diz kollarına dokunma. Sağ başparmakla 6, işaretle 5, orta parmakla 4. teli sırayla çal. Bu kez aralarda susturma.",
+          "baslik": "Önce sırayla, sonra birlikte",
+          "anlatim": "Pedallara ve diz kollarına dokunma. Sağ başparmakla 6, işaretle 5, orta parmakla 4. teli sırayla çal. Bu kez aralarda susturma. Avucunla telleri susturup elini kaldır. Sağ başparmakla 6. teli dışa, işaretle 5. teli kendine doğru aynı anda çek.",
           "bak": "Mi başlarken si hâlâ duyuluyor mu?",
-          "kontrol": "Sesler sırayla girip birlikte sürüyor.",
-          "kurtarma": "Sesler kesilirse avucunu manyetiğin hemen üstünde tut.",
+          "kontrol": "Sesler sırayla girip birlikte sürüyor. Tek bir başlangıçta iki ses duyuluyor.",
+          "kurtarma": "Sesler kesilirse avucunu manyetiğin hemen üstünde tut. Ayrı başlıyorlarsa çalmadan önce iki penayı da tellere değdir.",
           "ipucu": "Üç giriş, tek akor."
         },
         {
-          "tur": "serbest",
-          "en": {
-            "baslik": "Pair two strings",
-            "anlatim": "Palm mute the strings and lift your hand. Pick 6 away from you with your right thumb and 5 toward you with your index at the same time.",
-            "bak": "Do the two strings start together?",
-            "kurtarma": "If they start separately, touch both picks to the strings before playing.",
-            "ipucu": "Both fingers together."
-          },
-          "baslik": "İki teli birleştir",
-          "anlatim": "Avucunla telleri susturup elini kaldır. Sağ başparmakla 6. teli dışa, işaretle 5. teli kendine doğru aynı anda çek.",
-          "bak": "İki tel birlikte mi başlıyor?",
-          "kontrol": "Tek bir başlangıçta iki ses duyuluyor.",
-          "kurtarma": "Ayrı başlıyorlarsa çalmadan önce iki penayı da tellere değdir.",
-          "ipucu": "İki parmak aynı anda."
-        },
-        {
-          "tur": "serbest",
+          "tur": "akor",
+          "baslik": "Mi majörü çal",
+          "anlatim": "E | A -. Pedallar boşta kalsın. Başparmakla 6, işaretle 5, orta parmakla 4. teli aynı anda çal. Mi majörü iki sayım dinle, sonra avuçla sustur.",
+          "bak": "Üç ses de sona kadar sürüyor mu?",
+          "kurtarma": "Mi eksikse önce 4. teli tek başına çal, sonra üç teli birleştir.",
+          "ipucu": "İki sayım boyunca avuç yukarıda.",
+          "kontrol": "Akor iki sayım çınlıyor.",
           "en": {
             "baslik": "Play E major",
-            "anlatim": "Add your right middle finger on 4. Play 6 with your thumb, 5 with your index and 4 with your middle finger all at once. Listen to E major for two beats, then palm mute.",
-            "bak": "Does the high E start with the chord?",
+            "anlatim": "E | A -. Keep pedals up. Pick string 6 with your thumb, 5 with your index and 4 with your middle finger together. Listen to E major for two beats, then palm block.",
+            "bak": "Do all three notes last to the end?",
             "kurtarma": "If E is missing, play 4 alone first, then combine the three strings.",
-            "ipucu": "6, 5 and 4 together."
+            "ipucu": "Keep your palm up for both beats."
           },
-          "baslik": "Mi majörü çal",
-          "anlatim": "Sağ orta parmağını 4. tele ekle. Başparmakla 6, işaretle 5, orta parmakla 4. teli aynı anda çal. Mi majörü iki sayım dinle, sonra avuçla sustur.",
-          "bak": "İnce mi de akorla birlikte başlıyor mu?",
-          "kontrol": "Üç ses birlikte başlayıp birlikte kesiliyor.",
-          "kurtarma": "Mi eksikse önce 4. teli tek başına çal, sonra üç teli birleştir.",
-          "ipucu": "6, 5 ve 4 birlikte."
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 2,
+            "vurus": "A -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Bir ve üçü vurgula",
+          "anlatim": "E | A A A A. Pedalsız 6, 5 ve 4. telleri birlikte çekerek her sayıda mi majör çal. Bir ve üçü belirgin, iki ve dördü hafif çal.",
+          "bak": "Hafif akorlar da zamanında mı?",
+          "kurtarma": "Hızlanırsan önce hepsini hafif çal.",
+          "ipucu": "Belirgin, hafif, belirgin, hafif.",
+          "kontrol": "Vurgu değişirken sayımlar eşit kalıyor.",
+          "en": {
+            "baslik": "Accent one and three",
+            "anlatim": "E | A A A A. With pedals up, pick strings 6, 5 and 4 together for E major on every beat. Accent one and three and play two and four softly.",
+            "bak": "Are the soft chords still on time?",
+            "kurtarma": "If you speed up, play them all softly first.",
+            "ipucu": "Strong, soft, strong, soft."
+          },
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "A A A A",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "İki ve dörtte cevap ver",
+          "anlatim": "E | - A - A. Pedalsız bekle. Bir ve üçte telleri avucunla sessiz tut. İki ve dörtte 6, 5 ve 4. telleri birlikte çekerek kısa birer mi majör çal ve hemen sustur.",
+          "bak": "İlk akor ikide mi geliyor?",
+          "kurtarma": "Erken başlarsan bir derken avucunu tellerde tut.",
+          "ipucu": "Bekle, çal, bekle, çal.",
+          "kontrol": "Yalnız iki ve dörtte akor duyuluyor.",
+          "en": {
+            "baslik": "Answer on two and four",
+            "anlatim": "E | - A - A. Keep pedals up. Hold the strings silent with your palm on one and three. On two and four pick strings 6, 5 and 4 together for a short E major and mute immediately.",
+            "bak": "Does the first chord land on two?",
+            "kurtarma": "If you start early, keep your palm on the strings as you say one.",
+            "ipucu": "Wait, play, wait, play."
+          },
+          "hedef": {
+            "akorlar": "E",
+            "olcu": 4,
+            "vurus": "- A - A",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -265,10 +351,10 @@
       "enstruman": "pedal-steel-guitar",
       "seviye": "Çırak",
       "sira": 5,
-      "baslik": "Pedalla sesi bük",
-      "en": "Bend a note with a pedal",
-      "alt": "Sol ayağınla tek vuruştan iki ses çıkar.",
-      "alt_en": "Use your left foot to get two pitches from one pick stroke.",
+      "baslik": "Pedallarla la majör",
+      "en": "A major with pedals",
+      "alt": "İki telde sesin nasıl yükseldiğini dinle, sonra A ve B ile la majör çal.",
+      "alt_en": "Hear the pitch rise on two strings, then play A major with pedals A and B.",
       "dk": 6,
       "adimlar": [
         {
@@ -290,34 +376,84 @@
         {
           "tur": "serbest",
           "en": {
-            "baslik": "From G# to A with pedal B",
-            "anlatim": "Leave the knee levers released. Pick open string 6 once with your right thumb. While it rings, press only pedal B with your left foot. Listen to A, palm mute and release the pedal.",
+            "baslik": "Try pedals B and A separately",
+            "anlatim": "Leave the knee levers released. Pick open string 6 once with your right thumb. While it rings, press only pedal B with your left foot. Listen to A, palm mute and release the pedal. To go from B to C# with pedal A, start with pedals up. Pick 5 once with your right index. Press only pedal A with your left foot. Let B rise to C#. Release while it rings, then mute.",
             "bak": "Does the pitch rise without another pick stroke?",
-            "kurtarma": "If the pitch stays put, check string 6 and pedal B again. Never force the pedal.",
-            "ipucu": "String first, then B."
+            "kurtarma": "If the pitch stays put, check string 6 and pedal B again. Never force the pedal. If the note fades too soon, press the pedal just after picking.",
+            "ipucu": "Pedal B on string 6, pedal A on string 5."
           },
-          "baslik": "B ile sol diyezden laya",
-          "anlatim": "Diz kollarına dokunma. Sağ başparmakla açık 6. teli bir kez çal. Ses sürerken sol ayağınla yalnız B pedalına bas. La sesini dinle, avuçla sustur ve pedalı bırak.",
+          "baslik": "B ve A pedallarını ayrı ayrı dene",
+          "anlatim": "Diz kollarına dokunma. Sağ başparmakla açık 6. teli bir kez çal. Ses sürerken sol ayağınla yalnız B pedalına bas. La sesini dinle, avuçla sustur ve pedalı bırak. A ile si sesinden do diyeze geçmek için pedallar boşta başla. Sağ işaretle 5. teli bir kez çal. Sol ayağınla yalnız A pedalına bas. Si, do diyeze çıksın. Ses sürerken pedalı bırak, sonra sustur.",
           "bak": "Yeniden vurmadan ses inceliyor mu?",
-          "kontrol": "Sol diyez kesilmeden laya yükseliyor.",
-          "kurtarma": "Ses değişmezse 6. teli ve B pedalını tekrar bul. Pedalı zorlama.",
-          "ipucu": "Önce tel, sonra B."
+          "kontrol": "6. telde sol diyez la sesine çıkıyor. 5. telde si do diyeze yükselip geri dönüyor.",
+          "kurtarma": "Ses değişmezse 6. teli ve B pedalını tekrar bul. Pedalı zorlama. Ses erkenden sönerse pedala çaldıktan hemen sonra bas.",
+          "ipucu": "6. telde B, 5. telde A."
         },
         {
-          "tur": "serbest",
+          "tur": "akor",
+          "baslik": "La majörü dinle",
+          "anlatim": "A | A - - -. Soldaki A la majör, desendeki A birlikte çekiş demek. Diz kolları boşta kalsın. Sol ayağınla A ve B pedallarına birlikte basıp tut. Birde 6, 5 ve 4. telleri birlikte çal. Dört sayım sonra sustur, ardından pedalları bırak.",
+          "bak": "Ses kaymadan mı başlıyor?",
+          "kurtarma": "Kayma varsa çalmadan önce iki pedalı da basılı tut.",
+          "ipucu": "Bas, çal, sustur, bırak.",
+          "kontrol": "La majör sabit duyuluyor.",
           "en": {
-            "baslik": "Change pitch with pedal A",
-            "anlatim": "Start with pedals up. Pick 5 once with your right index. Press only pedal A with your left foot. Let B rise to C#. Release while it rings, then mute.",
-            "bak": "Did you return to B on release?",
-            "kurtarma": "If the note fades too soon, press the pedal just after picking.",
-            "ipucu": "On 5, press and release A."
+            "baslik": "Listen to A major",
+            "anlatim": "A | A - - -. The A on the left means A major. A in the pattern means pick together. Leave knee levers released. Press and hold pedals A and B together with your left foot. Pick strings 6, 5 and 4 together on one. After four beats mute, then release the pedals.",
+            "bak": "Does the sound start without a slide?",
+            "kurtarma": "If it slides, hold both pedals down before picking.",
+            "ipucu": "Press, pick, mute, release."
           },
-          "baslik": "A ile si sesinden do diyeze",
-          "anlatim": "Pedalları serbest bırak. Sağ işaretle 5. teli bir kez çal. Sol ayağınla yalnız A pedalına bas. Si, do diyeze çıksın. Ses sürerken pedalı bırak, sonra sustur.",
-          "bak": "Pedalı bırakınca siye döndün mü?",
-          "kontrol": "Tek vuruşla ses yükselip geri dönüyor.",
-          "kurtarma": "Ses erkenden sönerse pedala çaldıktan hemen sonra bas.",
-          "ipucu": "5. telde A'ya bas ve bırak."
+          "hedef": {
+            "akorlar": "A",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Ayağı sabit tut",
+          "anlatim": "A | A - A -. A ve B pedalları basılıyken 6, 5 ve 4. telleri birlikte çekerek birde ve üçte la majör çal. İki ve dörtte avuçla sustur. Dörtte susturduktan sonra pedalları bırak.",
+          "bak": "İki akor aynı mı duyuluyor?",
+          "kurtarma": "Ses değişirse sol topuğunu yerde tut.",
+          "ipucu": "Ayak sabit, avuç hareketli.",
+          "kontrol": "Aynı la majör iki kez duyuluyor.",
+          "en": {
+            "baslik": "Keep your foot steady",
+            "anlatim": "A | A - A -. Hold pedals A and B down and pick strings 6, 5 and 4 together for A major on one and three. Palm block on two and four. Release the pedals after muting on four.",
+            "bak": "Do the two chords sound the same?",
+            "kurtarma": "If the pitch changes, keep your left heel on the floor.",
+            "ipucu": "Steady foot, moving palm."
+          },
+          "hedef": {
+            "akorlar": "A",
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "İki akoru karşılaştır",
+          "anlatim": "E A | A - - -. Her akora dört sayım ayır. İlk ölçüde pedalsız mi majör, ikincide A ve B basılıyken la majör çal. Her ölçünün birinde 6, 5 ve 4. telleri birlikte çek, üçte sustur. Dörtte pedalları sonraki akora hazırla. Sonda bırak.",
+          "bak": "Geçiş sessiz mi?",
+          "kurtarma": "Kayma duyarsan ayağını oynatmadan önce telleri sustur.",
+          "ipucu": "Önce sustur, sonra bas.",
+          "kontrol": "Mi majör ve la majör arasında sessizlik var.",
+          "en": {
+            "baslik": "Compare the two chords",
+            "anlatim": "E A | A - - -. Give each chord four beats. Play E major with pedals up in the first bar and A major with pedals A and B down in the second. Pick strings 6, 5 and 4 together on beat one of each bar and mute on three. Prepare the pedals on four. Release at the end.",
+            "bak": "Is the change silent?",
+            "kurtarma": "If you hear a slide, mute before moving your foot.",
+            "ipucu": "Mute before pressing."
+          },
+          "hedef": {
+            "akorlar": "E A",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 52
+          }
         }
       ]
     },
@@ -328,57 +464,91 @@
       "sira": 6,
       "baslik": "Eve dönüş",
       "en": "Coming home",
-      "alt": "Mi majörden la majöre geç ve geri dön.",
-      "alt_en": "Move from E major to A major and back.",
+      "alt": "Mi majörden la majöre geç ve geri dön. Sonra aynı geçişi tek çekişle çal.",
+      "alt_en": "Move from E major to A major and back. Then play the same changes with one pick attack.",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akor",
+          "baslik": "La majörden mi majöre",
+          "anlatim": "A E | A -. A ve B basılıyken 6, 5 ve 4. telleri birlikte çekerek la majör çal. İkide sustur ve pedalları bırak. Sonraki ölçünün birinde aynı tellerde mi majör çal, ikide sustur.",
+          "bak": "Mi majöre dönerken kayma var mı?",
+          "kurtarma": "Geçişte kayma duyarsan pedallara bırakmadan önce sesi tamamen kes.",
+          "ipucu": "Basılı başla, boşta bitir.",
+          "kontrol": "La majörden sonra mi majör temiz başlıyor.",
           "en": {
-            "baslik": "Compare two chords",
-            "anlatim": "Use no bar or knee levers. Play 6, 5 and 4 together with your right thumb, index and middle finger. Mute E major. Press and hold A and B together with your left foot. Play the same strings. That’s A major. Mute and release.",
-            "bak": "Is there silence between the chords?",
-            "kurtarma": "If you hear a bend, mute fully before pressing the pedals.",
-            "ipucu": "Play, mute, press, play."
+            "baslik": "From A major to E major",
+            "anlatim": "A E | A -. With pedals A and B down, pick strings 6, 5 and 4 together for A major. Mute on two and release the pedals. On one of the next bar play E major on the same strings and mute on two.",
+            "bak": "Is there a slide on the return to E major?",
+            "kurtarma": "If you hear a bend, mute fully before releasing the pedals.",
+            "ipucu": "Start down, finish up."
           },
-          "baslik": "İki akoru karşılaştır",
-          "anlatim": "Çubuk ve diz kolları olmadan çalış. Sağ başparmak, işaret ve orta parmakla 6, 5 ve 4. telleri birlikte çal. Mi majörü sustur. Sol ayağınla A ve B'ye birlikte basıp tut. Aynı telleri çal. Bu la majör. Susturup pedalları bırak.",
-          "bak": "İki akor arasında sessizlik var mı?",
-          "kontrol": "Aynı tellerden iki farklı akor ayrı ayrı duyuluyor.",
-          "kurtarma": "Geçişte kayma duyarsan pedallara basmadan önce sesi tamamen kes.",
-          "ipucu": "Çal, sustur, bas, çal."
+          "hedef": {
+            "akorlar": "A E",
+            "olcu": 2,
+            "vurus": "A -",
+            "tempo": 52
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "akor",
+          "baslik": "Üç ölçüde dönüş",
+          "anlatim": "E A E | A - A -. Her ölçüde bir ve üçte 6, 5 ve 4. telleri birlikte çal, iki ve dörtte sustur. İlk ölçü pedalsız mi majör, ikinci ölçü A ve B basılı la majör, son ölçü pedalsız mi majör. Pedalları dörtte susturduktan sonra değiştir.",
+          "bak": "Son ölçü ilkiyle aynı mı?",
+          "kurtarma": "Dönüş gecikirse dörtte iki pedalı birlikte bırak.",
+          "ipucu": "Her akoru iki kez çal.",
+          "kontrol": "Aynı ritimle mi majöre dönülüyor.",
           "en": {
-            "baslik": "Connect the chords",
-            "anlatim": "With pedals up, play 6, 5 and 4 together. This time press A and B together with your left foot without muting. Once you hear A major, mute and then release.",
-            "bak": "Does the chord change on one pick stroke?",
-            "kurtarma": "If the change happens in two stages, mute and practice pressing both pedals together.",
-            "ipucu": "Pick once, change with your foot."
+            "baslik": "Return in three bars",
+            "anlatim": "E A E | A - A -. In each bar pick strings 6, 5 and 4 together on one and three and mute on two and four. Play E major with pedals up, A major with pedals A and B down, then E major with pedals up. Change pedals after muting on four.",
+            "bak": "Does the last bar match the first?",
+            "kurtarma": "If the return is late, release both pedals together on four.",
+            "ipucu": "Play each chord twice."
           },
-          "baslik": "Akorları bağla",
-          "anlatim": "Pedallar boşta 6, 5 ve 4. telleri birlikte çal. Bu kez susturmadan sol ayağınla A ve B'ye aynı anda bas. La majörü duyunca sustur, sonra pedalları bırak.",
-          "bak": "Akor tek vuruşla değişiyor mu?",
-          "kontrol": "İkinci bir pena sesi olmadan akor değişiyor.",
-          "kurtarma": "Geçiş ikiye bölünürse telleri susturup iki pedala birlikte basmayı dene.",
-          "ipucu": "El bir kez çalar, ayak değiştirir."
+          "hedef": {
+            "akorlar": "E A E",
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Çift çekişle dönüş",
+          "anlatim": "E A E | A A - -. Her ölçüde 6, 5 ve 4. telleri birde ve ikide birlikte çek. İkinci akoru üç boyunca uzat, dörtte sustur. Sırayla birer ölçü pedalsız mi majör, A ve B basılı la majör ve pedalsız mi majör çal. Pedalları sessizlikte değiştir.",
+          "bak": "Üçte ikinci akor hâlâ duyuluyor mu?",
+          "kurtarma": "Üçte yeniden çalıyorsan penaları tellerden uzak tut.",
+          "ipucu": "Çal, çal, uzat, kes.",
+          "kontrol": "Her ölçüde çift çekişten sonra ses uzuyor.",
+          "en": {
+            "baslik": "Return with paired attacks",
+            "anlatim": "E A E | A A - -. In each bar pick strings 6, 5 and 4 together on one and two. Sustain the second chord through three and mute on four. Play one bar each of E major with pedals up, A major with pedals A and B down and E major with pedals up. Change pedals in the silence.",
+            "bak": "Is the second chord still ringing on three?",
+            "kurtarma": "If you pick again on three, keep the picks clear of the strings.",
+            "ipucu": "Pick, pick, hold, stop."
+          },
+          "hedef": {
+            "akorlar": "E A E",
+            "olcu": 4,
+            "vurus": "A A - -",
+            "tempo": 60
+          }
         },
         {
           "tur": "serbest",
           "en": {
             "baslik": "Return in four beats",
-            "anlatim": "Count four even beats. On one, play 6, 5 and 4 together with pedals up. On two, press A and B together. On three, release both together. On four, palm mute. Repeat the phrase.",
-            "bak": "Do you hear the opening chord again on three?",
-            "kurtarma": "If you miss the return, first play, press, release and mute without counting. Then add the count.",
-            "ipucu": "E, A, E, silence."
+            "anlatim": "With pedals up, play 6, 5 and 4 together. This time press A and B together with your left foot without muting. Once you hear A major, mute and then release. Count four even beats. On one, play 6, 5 and 4 together with pedals up. On two, press A and B together. On three, release both together. On four, palm mute. Repeat the phrase.",
+            "bak": "Does the chord change on one pick stroke?",
+            "kurtarma": "If the change happens in two stages, mute and practice pressing both pedals together. If you miss the return, first play, press, release and mute without counting. Then add the count.",
+            "ipucu": "Pick once, change with your foot."
           },
           "baslik": "Dört sayıda dönüş",
-          "anlatim": "Dörde kadar eşit say. Birde pedallar boşta 6, 5 ve 4. telleri birlikte çal. İkide A ve B'ye birlikte bas. Üçte ikisini birlikte bırak. Dörtte avucunla sustur. Aynı cümleyi tekrarla.",
-          "bak": "Üçte başlangıç akorunu yeniden duyuyor musun?",
-          "kontrol": "Mi majör la majöre geçiyor, mi majöre dönüyor ve kesiliyor.",
-          "kurtarma": "Dönüşü duyamazsan önce saymadan çal, bas, bırak ve sustur. Sonra saymayı ekle.",
-          "ipucu": "Mi, la, mi, sessizlik."
+          "anlatim": "Pedallar boşta 6, 5 ve 4. telleri birlikte çal. Bu kez susturmadan sol ayağınla A ve B'ye aynı anda bas. La majörü duyunca sustur, sonra pedalları bırak. Dörde kadar eşit say. Birde pedallar boşta 6, 5 ve 4. telleri birlikte çal. İkide A ve B'ye birlikte bas. Üçte ikisini birlikte bırak. Dörtte avucunla sustur. Aynı cümleyi tekrarla.",
+          "bak": "Akor tek vuruşla değişiyor mu?",
+          "kontrol": "İkinci bir pena sesi olmadan akor değişiyor. Mi majör la majöre geçiyor, mi majöre dönüyor ve kesiliyor.",
+          "kurtarma": "Geçiş ikiye bölünürse telleri susturup iki pedala birlikte basmayı dene. Dönüşü duyamazsan önce saymadan çal, bas, bırak ve sustur. Sonra saymayı ekle.",
+          "ipucu": "El bir kez çalar, ayak değiştirir."
         }
       ]
     }

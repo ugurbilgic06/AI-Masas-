@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Akordu kulakla kontrol et",
-          "anlatim": "Her çalışmadan önce bu kontrolü yap. Kabağı karnından ayır, taşı telden uzak tut. Bağ ipinin hemen üstünde, taş hizasının altında tele iki kez hafifçe vur. Her seferinde çubuk geri seksin.",
+          "anlatim": "D-D- desenini çal. Her çalışmadan önce bu kontrolü yap. Her vuruşu iki eşit parçaya böl. D için kabağı karnından ayır, taşı geri çek ve ipin hemen üstünde, taş hizasının altında tele hafifçe vur. Çubuk geri seksin. Her çizgide vurmadan dinle.",
           "bak": "İki ses de aynı yükseklikte çınlıyor mu?",
           "kontrol": "Açık ses iki vuruşta da aynı perdede duyuluyor.",
           "kurtarma": "Taşı geri çekip yeniden dene. Ses hâlâ kayıyorsa dur ve akordu bir berimbau öğretmenine kontrol ettir.",
           "ipucu": "Kendi yayının açık sesini dinle.",
           "en": {
             "baslik": "Check tuning by ear",
-            "anlatim": "Do this check before each practice. Keep the gourd off your belly and the stone off the wire. Tap the wire twice just above the cord and below the level of the stone. Let the stick bounce back each time.",
+            "anlatim": "Play the pattern D-D-. Do this check before each practice. Divide each beat into two equal parts. For D, keep the gourd off your belly, pull the stone back and tap the wire just above the cord, below the level of the stone. Let the stick rebound. Listen without striking on each dash.",
             "ipucu": "Listen to your own bow’s open tone.",
             "bak": "Do both tones ring at the same pitch?",
             "kurtarma": "Pull the stone back and try again. If the pitch still drifts, stop and have a berimbau teacher check the tuning."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -89,55 +94,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tek bir dom",
-          "anlatim": "Kabak karnından, taş telden ayrı olsun. İpin hemen üstünde tele bir kez vur. Çubuk geri sekince ses sönene kadar dinle. Bu açık sese solto denir.",
+          "anlatim": "D--- desenini çal. D için kabağı karnından ve taşı telden uzak tutup ipin hemen üstünden tele bir kez vur. Çubuğu sektir. Bu açık sese solto ya da dom diyeceğiz. Üç çizgi boyunca yeniden vurmadan çınlamayı dinle.",
           "bak": "Vuruştan sonra tel çınlıyor mu?",
           "kontrol": "Kısa vuruşun ardından uzayan bir ses duyuluyor.",
           "kurtarma": "Ses kesiliyorsa çubuğu biraz daha gevşek tutup telden sekmesine izin ver.",
           "ipucu": "Vur ve dinle.",
           "en": {
             "baslik": "One dom",
-            "anlatim": "Keep the gourd off your belly and the stone off the wire. Strike the wire once just above the cord. Let the stick rebound and listen until the sound fades. This open tone is called solto.",
+            "anlatim": "Play the pattern D---. For D, keep the gourd away from your belly and the stone off the wire. Strike once just above the cord and let the stick rebound. We’ll call this open tone solto or dom. Listen to it ring through all three dashes without striking again.",
             "ipucu": "Strike and listen.",
             "bak": "Does the wire ring after the strike?",
             "kurtarma": "If the sound cuts off, loosen your grip a little and let the stick bounce off the wire."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "İki eşit vuruş",
-          "anlatim": "Yavaşça bir, iki diye say. Her sayıda ipin hemen üstünde bir dom çal. Aynı hızda bir kez daha tekrarla.",
+          "tur": "vurmali",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "DDDD desenini çal. “Bir ve iki ve” diye eşit aralıklarla say. Her hecede bir D çal. Taş telden, kabak karnından ayrı kalsın. Her dom için ipin hemen üstünden vurup çubuğu sektir.",
           "bak": "Dom seslerinin arası eşit mi?",
           "kontrol": "Açık sesler düzenli aralıklarla duyuluyor.",
           "kurtarma": "Hızlanıyorsan önce yalnız say, sonra çubuğu sayına uydur.",
           "ipucu": "Her sayıya bir dom.",
           "en": {
-            "baslik": "Two even strokes",
-            "anlatim": "Count one, two slowly. Play one dom just above the cord on each count. Repeat once at the same pace.",
+            "baslik": "Four even strokes",
+            "anlatim": "Play the pattern DDDD. Count “one and two and” evenly. Play D on each syllable. Keep the stone off the wire and the gourd off your belly. For each dom, strike just above the cord and let the stick rebound.",
             "ipucu": "One dom per count.",
             "bak": "Are the dom sounds evenly spaced?",
             "kurtarma": "If you speed up, count alone first, then match the stick to your count."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Araya boşluk koy",
-          "anlatim": "Dört eşit sayı say. Birde ve üçte açık ses çal. İkide ve dörtte yeni vuruş yapmadan teli dinle. İki tur çal.",
+          "anlatim": "D-D-D-D- desenini çal. D için taşı telden, kabağı karnından uzak tutup ipin hemen üstünden dom çal. Her çizgide bir sayı boyunca vurmadan dinle. Dörde kadar sayıp aynı sırayı tekrarla.",
           "bak": "İki ve dörtte çubuk telden uzak mı?",
           "kontrol": "Her açık vuruştan sonra bir sayılık boşluk var.",
           "kurtarma": "Boşluk kısalıyorsa iki ve dört sayılarını sesli söyle.",
           "ipucu": "D açık ses, çizgi bir sayılık boşluk.",
           "en": {
             "baslik": "Leave a gap",
-            "anlatim": "Count four even beats. Play open on one and three. On two and four, listen to the wire without striking again. Play two rounds.",
+            "anlatim": "Play the pattern D-D-D-D-. For D, keep the stone off the wire and the gourd away from your belly. Strike just above the cord for dom. On each dash, listen for one count without striking. Count to four and repeat the sequence.",
             "ipucu": "D means open tone. A dash means wait one count.",
             "bak": "Is the stick clear of the wire on two and four?",
             "kurtarma": "If the gaps shrink, say two and four out loud."
           },
           "hedef": {
-            "desen": "D-D-",
-            "bolum": 1
+            "desen": "D-D-D-D-",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -170,35 +186,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İnce sesi bul",
-          "anlatim": "Taşı bastırırken hemen üstünden tele vur ve çubuğu sektir. Bu basılı sese preso denir. Şimdi taşı geri çek ve ipin hemen üstünden açık ses çal.",
+          "anlatim": "T-D- desenini çal. Kabağı karnından ayrı tut. T için taşı tele bastırıp hemen üstünden vur ve çubuğu sektir. Bu ince sese preso ya da dim denir. D için taşı geri çekip ipin hemen üstünden dom çal. Çizgilerde sesleri dinle.",
           "bak": "Basılı ses açık sesten daha ince mi?",
           "kontrol": "Önce ince, ardından daha kalın bir ses duyuluyor.",
           "kurtarma": "İnce ses cızırdıyorsa vurmadan önce taşı tele daha sıkı bastır.",
           "ipucu": "İnce sese dim diyelim.",
           "en": {
             "baslik": "Find the high tone",
-            "anlatim": "With the stone pressed firmly, strike the wire just above it and let the stick rebound. This pressed tone is called preso. Now pull the stone back and play open just above the cord.",
+            "anlatim": "Play the pattern T-D-. Keep the gourd off your belly. For T, press the stone to the wire, strike just above it and let the stick rebound. This higher tone is called preso or dim. For D, pull the stone back and strike just above the cord for dom. Listen on the dashes.",
             "ipucu": "Call the high tone dim.",
             "bak": "Is the pressed tone higher than the open tone?",
             "kurtarma": "If the high tone buzzes, press the stone more firmly before striking."
+          },
+          "hedef": {
+            "desen": "T-D-",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dom ve dim",
-          "anlatim": "Birde taşı geri çekip ipin hemen üstünden dom çal. İkide taşı bastırıp taşın hemen üstünden dim çal. Kabağı karnından ayrı tutarak bu ikiliyi tekrarla.",
+          "anlatim": "DTDT desenini çal. Kabağı karnından ayrı tut. D için taşı geri çekip ipin hemen üstünden dom çal. T için taşı bastırıp hemen üstünden dim çal. Aynı ikiliyi beklemeden tekrarla.",
           "bak": "Her dom sesinden sonra ses inceliyor mu?",
           "kontrol": "Kalın ve ince sesler sırayla duyuluyor.",
           "kurtarma": "Sesler karışırsa her vuruştan önce durup taşın konumunu hazırla.",
           "ipucu": "Dom aşağıda, dim yukarıda.",
           "en": {
             "baslik": "Dom and dim",
-            "anlatim": "On one, pull the stone back and play dom just above the cord. On two, press the stone and play dim just above it. Repeat the pair with the gourd off your belly.",
+            "anlatim": "Play the pattern DTDT. Keep the gourd off your belly. For D, pull the stone back and strike just above the cord for dom. For T, press the stone firmly and strike just above it for dim. Repeat the pair without pausing.",
             "ipucu": "Dom lower on the wire, dim higher up.",
             "bak": "Does the pitch rise after each dom?",
             "kurtarma": "If the tones blur together, pause before each strike to set the stone."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -231,35 +257,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çi sesini dinle",
-          "anlatim": "Taşı hafifçe değdirirken taşın hemen üstünden tele vur. Çubuğu sektir. Telin taşa çarparak çıkardığı cızırtıya chiado denir.",
+          "anlatim": "K-K- desenini çal. K için kabağı karnına yasla, taşı tele hafifçe değdir ve taşın hemen üstünden vur. Çubuğu sektir. Telin taşa çarparak çıkardığı bu çi sesine chiado denir. Her çizgide vurmadan dinle.",
           "bak": "Kısa bir çi sesi duyuyor musun?",
           "kontrol": "Vuruşla birlikte belirgin bir cızırtı duyuluyor.",
           "kurtarma": "Net bir dim duyarsan baskıyı azalt. Taş telden ayrıldıysa yeniden hafifçe değdir.",
           "ipucu": "Tel taşa hafifçe çarpsın.",
           "en": {
             "baslik": "Listen for chi",
-            "anlatim": "With the stone barely touching, strike the wire just above the stone. Let the stick bounce. The buzz of the wire against the stone is called chiado.",
+            "anlatim": "Play the pattern K-K-. For K, rest the gourd against your belly, touch the stone lightly to the wire and strike just above the stone. Let the stick rebound. The wire buzzes against the stone to make a chi sound called chiado. Listen without striking on each dash.",
             "ipucu": "Let the wire rattle against the stone.",
             "bak": "Do you hear a short chi sound?",
             "kurtarma": "If you hear a clear dim, ease the pressure. If the stone has left the wire, bring it back into light contact."
+          },
+          "hedef": {
+            "desen": "K-K-",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çiden dime geç",
-          "anlatim": "Kabak karnındayken hafif temasla çi çal. Kabağı karnından ayırıp taşı bastır ve dim çal. İki vuruşu da taşın hemen üstünden yap.",
+          "anlatim": "KT-KT- desenini çal. K için kabağı karnına yaslayıp taşı hafifçe değdirerek çi çal. T için kabağı açıp taşı bastırarak dim çal. İki sesi de taşın hemen üstünden vur. Çizgide bir sayı bekleyip çi için hazırlan.",
           "bak": "İkinci vuruşta cızırtı kayboluyor mu?",
           "kontrol": "Cızırtının ardından temiz bir ince ses geliyor.",
           "kurtarma": "Dim de cızırdıyorsa iki vuruş arasında bekle ve taşı iyice bastır.",
           "ipucu": "Aynı yer, farklı baskı.",
           "en": {
             "baslik": "Switch from chi to dim",
-            "anlatim": "Play chi with the gourd against your belly and a light touch. Move the gourd away, press the stone firmly and play dim. Strike just above the stone both times.",
+            "anlatim": "Play the pattern KT-KT-. For K, cover the gourd with your belly and touch the stone lightly to the wire for chi. For T, uncover the gourd and press firmly for dim. Strike just above the stone for both sounds. Wait one count on each dash and prepare for chi.",
             "ipucu": "Same spot, different pressure.",
             "bak": "Does the buzz disappear on the second stroke?",
             "kurtarma": "If dim still buzzes, pause between strokes and press the stone firmly."
+          },
+          "hedef": {
+            "desen": "KT-KT-",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -276,51 +312,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki açık sesi karşılaştır",
-          "anlatim": "Taşı telden ayrı tut. Kabağı karnından uzaklaştırıp ipin hemen üstünden dom çal. Şimdi kabağı karnına yasla ve aynı yerden tekrar vur.",
+          "anlatim": "D-D- desenini çal. Her D için taşı telden uzak tutup ipin hemen üstünden vur. İlkinde kabak karnından ayrı, ikincisinde karnına yaslı olsun. Çizgilerde vurmadan dinle.",
           "bak": "Kabak kapanınca ses nasıl değişti?",
           "kontrol": "İkinci ses daha boğuk duyuluyor.",
           "kurtarma": "Fark belirsizse kabağın ağzını karnına tam yasla ve iki vuruşu aynı güçle yap.",
           "ipucu": "Yalnız kabağın konumu değişsin.",
           "en": {
             "baslik": "Compare two open strokes",
-            "anlatim": "Keep the stone off the wire. Move the gourd away from your belly and play dom just above the cord. Now rest the gourd against your belly and strike the same spot again.",
+            "anlatim": "Play the pattern D-D-. For each D, keep the stone off the wire and strike just above the cord. Hold the gourd away from your belly for the first stroke and against it for the second. Listen without striking on the dashes.",
             "ipucu": "Change only the gourd position.",
             "bak": "How did the tone change when you covered the gourd?",
             "kurtarma": "If the change is subtle, cover the opening fully with your belly and use equal force on both strokes."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tek vuruşta aç",
-          "anlatim": "Taş telden ayrı, kabak karnına yaslı olsun. İpin hemen üstünde tele bir kez vur. Tel hâlâ titreşirken kabağı hızla karnından ayır.",
+          "anlatim": "D--- desenini çal. Kabağı karnına yasla. D için taşı telden uzak tutup ipin hemen üstünden bir kez vur. Çubuk sekerken kabağı hızla karnından ayır. Üç çizgi boyunca yeniden vurmadan dinle.",
           "bak": "Tek vuruştan sonra ses açılıyor mu?",
           "kontrol": "İkinci bir vuruş olmadan tını değişiyor.",
           "kurtarma": "Ses önce sönüyorsa çubuk seker sekmez kabağı uzaklaştır.",
           "ipucu": "Bir kez vur, hemen aç.",
           "en": {
             "baslik": "Open on one stroke",
-            "anlatim": "Keep the stone clear and the gourd against your belly. Strike once just above the cord. Quickly move the gourd away while the wire is still vibrating.",
+            "anlatim": "Play the pattern D---. Rest the gourd against your belly. For D, keep the stone off the wire and strike once just above the cord. Move the gourd away quickly as the stick rebounds. Listen through all three dashes without striking again.",
             "ipucu": "Strike once and open right away.",
             "bak": "Does the sound open up after a single strike?",
             "kurtarma": "If the sound fades too soon, move the gourd away as soon as the stick rebounds."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 52
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çınlamayı kısalt",
-          "anlatim": "Kabağı karnından ayırıp dom çal. Ses sürerken kabağı karnına yasla. Taşı telden uzak tut. Sonra bir dom daha çal ve bu kez kabağı açık bırak.",
+          "anlatim": "D---D--- desenini çal. Her D için kabağı aç, taşı geri çek ve ipin hemen üstünden dom çal. İlk vuruşun ardından ilk çizgide kabağı karnına yasla. İkinci vuruştan sonra açık bırak. Çizgilerde yalnızca dinle.",
           "bak": "Hangi vuruş daha uzun çınladı?",
           "kontrol": "Kabak açık kaldığında çınlama daha uzun duyuluyor.",
           "kurtarma": "İki ses de kısa kalıyorsa çubuğun vuruştan sonra tele dayanmadığını kontrol et.",
           "ipucu": "Önce kapat, sonra açık bırak.",
           "en": {
             "baslik": "Shorten the ring",
-            "anlatim": "Play dom with the gourd away from your belly. Cover it against your belly while the sound rings. Keep the stone off the wire. Then play another dom and leave the gourd open this time.",
+            "anlatim": "Play the pattern D---D---. For each D, uncover the gourd, pull the stone back and strike just above the cord for dom. Cover the gourd against your belly on the first dash after the first stroke. Leave it open after the second stroke. Listen without striking on the dashes.",
             "ipucu": "Cover on the first stroke, stay open on the next.",
             "bak": "Which stroke rang longer?",
             "kurtarma": "If both sounds are short, check that the stick leaves the wire after each strike."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -355,61 +406,64 @@
         {
           "tur": "vurmali",
           "baslik": "İlk dört sayı",
-          "anlatim": "Yayı yeniden al. Birde açık dom, ikide basılı dim çal. Üçte kabağı karnına yasla, taşı hafifçe değdirip çi çal. Dörtte vurma.",
+          "anlatim": "DTK- desenini çal. Yayı yeniden al. Kabak açıkken dom ve dim çal, sonra çi ile bitir. D için kabağı açıp taşı geri çek ve ipin hemen üstünden dom çal. T için kabağı açıp taşı bastır, K için kabağı kapatıp taşı hafifçe değdir. Dim (T) ve çi (K) için taşın hemen üstünden vur. Çizgide kabağı açıp taşı geri çekerek bir sayı bekle.",
           "bak": "Dim sesinden sonra çi geliyor mu?",
           "kontrol": "İnce sesin ardından cızırtı ve bir sayılık boşluk duyuluyor.",
           "kurtarma": "Çi yerine dim gelirse üçte taşın baskısını azalt.",
           "ipucu": "Dom, dim, çi, bekle.",
           "en": {
             "baslik": "First four counts",
-            "anlatim": "Pick up the bow again. Play open dom on one and pressed dim on two. On three, cover the gourd against your belly and touch the wire lightly for chi. Rest on four.",
+            "anlatim": "Play the pattern DTK-. Pick up the bow again. Play dom and dim with the gourd open, then finish with chi. For D, uncover the gourd, pull the stone back and strike just above the cord for dom. For T, uncover the gourd and press the stone firmly against the wire. For K, cover the gourd and touch the wire lightly with the stone. Strike just above the stone for dim (T) and chi (K). On each dash, uncover the gourd and pull the stone back as you wait one count.",
             "ipucu": "Dom, dim, chi, wait.",
             "bak": "Does chi follow dim?",
             "kurtarma": "If you hear dim instead of chi, ease the pressure on three."
           },
           "hedef": {
             "desen": "DTK-",
-            "bolum": 1
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
           "tur": "vurmali",
           "baslik": "İkinci dört sayı",
-          "anlatim": "Kabağı açıp taşı geri çek. Birde dom çal. İkide kabağı kapatıp hafif temasla çi çal. Üçte kabağı açıp taşı bastırarak dim çal. Dörtte bekle.",
+          "anlatim": "DKT- desenini çal. Açık dom ile başla. Çi sesinden sonra kabağı açıp dim çal. D için kabağı açıp taşı geri çek ve ipin hemen üstünden dom çal. T için kabağı açıp taşı bastır, K için kabağı kapatıp taşı hafifçe değdir. Dim (T) ve çi (K) için taşın hemen üstünden vur. Çizgide kabağı açıp taşı geri çekerek bir sayı bekle.",
           "bak": "Boşluktan hemen önce dim duyuluyor mu?",
           "kontrol": "Cızırtıdan sonra ince ses geliyor, dörtte yeni vuruş yok.",
           "kurtarma": "Geçiş zor gelirse yavaşla. Çi ve dim için taşın hemen üstünden vur.",
           "ipucu": "Dom, çi, dim, bekle.",
           "en": {
             "baslik": "Next four counts",
-            "anlatim": "Uncover the gourd and pull the stone back. Play dom on one. On two, cover the gourd and use a light touch for chi. On three, uncover it and press firmly for dim. Wait on four.",
+            "anlatim": "Play the pattern DKT-. Start with an open dom. After chi, uncover the gourd for dim. For D, uncover the gourd, pull the stone back and strike just above the cord for dom. For T, uncover the gourd and press the stone firmly against the wire. For K, cover the gourd and touch the wire lightly with the stone. Strike just above the stone for dim (T) and chi (K). On each dash, uncover the gourd and pull the stone back as you wait one count.",
             "ipucu": "Dom, chi, dim, wait.",
             "bak": "Do you hear dim just before the rest?",
             "kurtarma": "Slow down if the switch is tricky. Strike just above the stone for both chi and dim."
           },
           "hedef": {
             "desen": "DKT-",
-            "bolum": 1
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Başa dön",
-          "anlatim": "Dom, dim, çi, bekle. Dom, çi, dim, bekle. Bu sekiz sayıyı iki tur çal. Her boşlukta kabağı açıp taşı geri çekerek sıradaki dom sesine hazırlan.",
+          "anlatim": "DTK-DKT-DTK-DKT- desenini çal. Sekiz sayılık diziyi iki tur çal. İlk dört sayıda dom, dim, çi, bekle. Sonraki dört sayıda dom, çi, dim, bekle. D için kabağı açıp taşı geri çek ve ipin hemen üstünden dom çal. T için kabağı açıp taşı bastır, K için kabağı kapatıp taşı hafifçe değdir. Dim (T) ve çi (K) için taşın hemen üstünden vur. Çizgide kabağı açıp taşı geri çekerek bir sayı bekle.",
           "bak": "Başa dönerken hızın aynı kalıyor mu?",
           "kontrol": "Her boşluktan sonra dom aynı tempoda geliyor.",
           "kurtarma": "Başa erken dönüyorsan boşlukta yüksek sesle dört de. Elin yorulursa yayı bırakıp dinlen.",
           "ipucu": "Boşlukta dom için hazırlan.",
           "en": {
             "baslik": "Loop back",
-            "anlatim": "Dom, dim, chi, wait. Dom, chi, dim, wait. Play these eight counts twice. During each rest, uncover the gourd and pull the stone back for the next dom.",
+            "anlatim": "Play the pattern DTK-DKT-DTK-DKT-. Play the eight-count sequence twice. For the first four counts play dom, dim, chi, rest. For the next four play dom, chi, dim, rest. For D, uncover the gourd, pull the stone back and strike just above the cord for dom. For T, uncover the gourd and press the stone firmly against the wire. For K, cover the gourd and touch the wire lightly with the stone. Strike just above the stone for dim (T) and chi (K). On each dash, uncover the gourd and pull the stone back as you wait one count.",
             "ipucu": "Get ready for dom during the rest.",
             "bak": "Does your pace stay steady as you loop back?",
             "kurtarma": "If you restart too early, say four aloud during the rest. Put the bow down and rest if your hand gets tired."
           },
           "hedef": {
-            "desen": "DTK- DKT-",
-            "bolum": 1
+            "desen": "DTK-DKT-DTK-DKT-",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]

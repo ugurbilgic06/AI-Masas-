@@ -74,6 +74,27 @@
             "bak": "Does the beater leave the strings?",
             "kurtarma": "If you get another note, recheck the chart. If the needle is off center or the sound wavers, have a teacher correct the tuning before playing."
           }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Do’yu iki kez çal",
+          "anlatim": "Dörde kadar say. Birde ve üçte orta Do’ya hafifçe vur. İkide ve dörtte çınlamayı dinle. D---D--- deseninde D sağ tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
+          "bak": "İkinci vuruştan önce Do çınlıyor mu?",
+          "kontrol": "İki hafif vuruş arasında Do çınlıyor.",
+          "kurtarma": "Ses kesilirse her vuruştan sonra bileğini gevşetip tokmağı serbest bırakmadan telden kaldır.",
+          "ipucu": "Vur, dinle, vur, dinle.",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Play C twice",
+            "bak": "Is C ringing before the second strike?",
+            "kurtarma": "If the sound cuts off, relax your wrist after each strike and lift the beater off the strings without letting go.",
+            "ipucu": "Tap, listen, tap, listen.",
+            "anlatim": "Count to four. Tap middle C lightly on one and three. Listen to it ring on two and four. In D---D---, D means a right beater strike. Wait half a beat for each dash."
+          }
         }
       ]
     },
@@ -105,32 +126,42 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol elle tek ses",
-          "anlatim": "Orta Do’nun akordunu kontrol et. Sağ tokmağı kenara çek. Sol bileğinle küçük bir yay çizip aynı Do grubuna bir kez vur. Sesin sönmesini bekle.",
+          "anlatim": "Orta Do’nun akordunu kontrol et. Sağ tokmağı kenara çek. Birde sol bileğinle küçük bir yay çizip orta Do’ya vur. Dörde kadar sayarken sesi dinle. T------- deseninde T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Sol tokmak geri sekiyor mu?",
           "kontrol": "Do tek vuruştan sonra çınlıyor.",
           "kurtarma": "Ses kesiliyorsa tokmağı telin üstünde tutma. Bileğini gevşet.",
           "ipucu": "Vur ve dinle.",
+          "hedef": {
+            "desen": "T-------",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "One left-hand note",
-            "anlatim": "Check middle C’s tuning. Move the right beater aside. Make a small arc with your left wrist and tap the same C group once. Wait for the sound to fade.",
+            "anlatim": "Check the tuning of middle C. Move the right beater aside. On one, make a small arc with your left wrist and tap middle C. Listen as you count through four. In T-------, T means a left beater strike. Wait half a beat for each dash.",
             "ipucu": "Tap and listen.",
             "bak": "Does the left beater rebound?",
             "kurtarma": "If the note cuts off, avoid resting the beater on the strings. Relax your wrist."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağ çalsın, sol yanıtlasın",
-          "anlatim": "Orta Do’ya sağla vur. Ses hafifleyince solla aynı noktaya vur. Bu ikiliyi birkaç kez tekrarla. İki elin sesini karşılaştır.",
+          "anlatim": "Birde sağ tokmakla orta Do’ya vur. Üçte sol tokmakla aynı noktaya vur. İki sesin gürlüğünü karşılaştır. D---T--- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "İki baş aynı noktaya mı geliyor?",
           "kontrol": "İki Do benzer gürlükte duyuluyor.",
           "kurtarma": "Daha yüksek çıkan elde hareketi küçült.",
           "ipucu": "Aynı yer, aynı gürlük.",
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "Right calls, left answers",
-            "anlatim": "Strike middle C with the right. As it fades, strike the same spot with the left. Repeat the pair a few times. Compare the two sounds.",
+            "anlatim": "Tap middle C with the right beater on one. Tap the same spot with the left on three. Compare the volume of the two notes. In D---T---, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "Same spot, same volume.",
             "bak": "Do both heads reach the same spot?",
             "kurtarma": "Make a smaller motion with the louder hand."
@@ -166,45 +197,66 @@
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Her sayıda Do",
-          "anlatim": "Metronomla dört kez orta Do çal. Birde sağ, ikide sol, üçte sağ, dörtte sol. Aynı hızda bir tur daha çal.",
+          "anlatim": "Metronomun her tıkında orta Do çal. Sırayla sağ, sol, sağ, sol vur. D-T-D-T- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Eller sırayla mı iniyor?",
           "kontrol": "Her tıkla bir Do duyuluyor.",
           "kurtarma": "Önce yalnız bir ve ikiyi çal, sonra diğerlerini ekle.",
           "ipucu": "Sağ, sol, sağ, sol.",
           "hedef": {
-            "vurus": "A A A A",
-            "tempo": 60,
-            "olcu": 4
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "C on every beat",
-            "anlatim": "Play middle C four times with the metronome. Right on one, left on two, right on three, left on four. Repeat at the same pace.",
+            "anlatim": "Play middle C on each metronome click. Strike right, left, right, left. In D-T-D-T-, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "Right, left, right, left.",
             "bak": "Do the hands take turns?",
             "kurtarma": "Play just beats one and two first, then add the others."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Üçte dinle",
-          "anlatim": "Orta Do’da birde sağ, ikide sol vur. Üçte yalnız çınlamayı dinle. Dörtte sağla yeniden vur ve dur.",
+          "anlatim": "Orta Do’da birde sağ, ikide sol vur. Üçte yalnız çınlamayı dinle. Dörtte sağla yeniden vur ve dur. D-T---D- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Üçte tokmaklar tellerden uzak mı?",
           "kontrol": "Üçte yeni ses başlamıyor, dörtte Do yeniden duyuluyor.",
           "kurtarma": "Dört erken gelirse üçü yüksek sesle say.",
           "ipucu": "Sağ, sol, bekle, sağ.",
           "hedef": {
-            "vurus": "A A - A",
-            "tempo": 60,
-            "olcu": 4
+            "desen": "D-T---D-",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Listen on three",
-            "anlatim": "On middle C, play right on one and left on two. On three, just listen to the ringing. Play right on four and stop.",
+            "anlatim": "On middle C, play right on one and left on two. On three, just listen to the ringing. Play right on four and stop. In D-T---D-, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "Right, left, wait, right.",
             "bak": "Are the beaters clear on three?",
             "kurtarma": "If four comes early, count three aloud."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kısa vuruş",
+          "anlatim": "Orta Do’da birde sağla, hemen ardından “ve”de solla, ikide sağla vur. Üç ve dört boyunca dinle. DTD----- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
+          "bak": "Sol tokmak iki tıkın tam ortasında mı vuruyor?",
+          "kontrol": "İlk iki Do birbirine yakın, üçüncü Do ikinci tıkla duyuluyor.",
+          "kurtarma": "Önce tokmakları beklet. Tıklarla birlikte bir ve iki ve diye sayıp sonra çal.",
+          "ipucu": "Bir, ve, iki, bekle.",
+          "hedef": {
+            "desen": "DTD-----",
+            "bolum": 2,
+            "tempo": 50
+          },
+          "en": {
+            "baslik": "Two quick taps",
+            "bak": "Does the left beater strike halfway between clicks?",
+            "kurtarma": "Hold the beaters still first. Count one and two and with the clicks, then play.",
+            "ipucu": "One, and, two, wait.",
+            "anlatim": "On middle C, strike with the right on one, the left on the following “and” and the right on two. Listen through three and four. In DTD-----, D means a right beater strike and T a left beater strike. Wait half a beat for each dash."
           }
         }
       ]
@@ -237,37 +289,42 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki ayrı hedef",
-          "anlatim": "Sağla orta Do çal. Sol tokmağın başını Re grubunun eşikten yaklaşık 3 cm uzağındaki noktasına getir ve vur. Durup sesleri karşılaştır.",
+          "anlatim": "Birde sağla orta Do çal. İkide sol tokmağı Re grubunda eşikten yaklaşık 3 cm uzağa getir. Üçte Re’ye vur. Dörtte iki sesi karşılaştır. D---T--- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Sol tokmak Re’ye mi indi?",
           "kontrol": "Ses Do’dan Re’ye yükseliyor.",
           "kurtarma": "İki ses aynıysa vurmadan önce Do ve Re’yi sırayla göster.",
           "ipucu": "Sağ Do, sol Re.",
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "Two different targets",
-            "anlatim": "Play middle C with the right. Aim the left beater head at the D group about 3 cm from the bridge and strike. Stop and compare the sounds.",
+            "anlatim": "Play middle C with the right on one. On two, aim the left beater at the D group about 3 cm from the bridge. Strike D on three. Compare the two pitches on four. In D---T---, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "Right C, left D.",
             "bak": "Did the left beater land on D?",
             "kurtarma": "If they sound the same, point to C and D in turn before striking."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Do’ya dön",
-          "anlatim": "Dört say. Birde sağla Do, ikide solla Re, üçte sağla Do çal. Dörtte vurma. Son Do’nun çınlamasını dinle.",
+          "anlatim": "Dört say. Birde sağla Do, ikide solla Re, üçte sağla Do çal. Dörtte vurma. Son Do’nun çınlamasını dinle. D-T-D--- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Sağ aynı Do’ya dönüyor mu?",
           "kontrol": "Ses yükselip başlangıç sesine dönüyor.",
           "kurtarma": "Dönüşte şaşırırsan sol el çalarken sağ tokmağı Do üzerinde hazır tut.",
           "ipucu": "Do, Re, Do, bekle.",
           "hedef": {
-            "vurus": "A A A -",
-            "tempo": 60,
-            "olcu": 4
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Return to C",
-            "anlatim": "Count four. Play C with the right on one, D with the left on two and C with the right on three. Skip four. Listen to the last C ring.",
+            "anlatim": "Count four. Play C with the right on one, D with the left on two and C with the right on three. Skip four. Listen to the last C ring. In D-T-D---, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "C, D, C, wait.",
             "bak": "Does the right return to the same C?",
             "kurtarma": "If you miss the return, keep the right beater ready over C while the left plays."
@@ -303,37 +360,42 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağ eli Mi’ye taşı",
-          "anlatim": "Sağla Do, solla Re çal. Sağ tokmağı Do’dan Mi’ye taşı ve vur. Mi çınlarken dur.",
+          "anlatim": "Birde sağla Do, ikide solla Re çal. Sağ tokmağı Do’dan Mi’ye taşı ve üçte vur. Dörtte Mi’yi dinle. D-T-D--- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Sağ tokmak Do’dan Mi’ye geçiyor mu?",
           "kontrol": "Üç ayrı ses basamak basamak yükseliyor.",
           "kurtarma": "Mi’yi kaçırırsan Re’den sonra bekle, Mi grubuna bakıp vur.",
           "ipucu": "Sağ Do, sol Re, sağ Mi.",
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "Move the right hand to E",
-            "anlatim": "Play C with the right and D with the left. Move the right beater from C to E and strike. Stop as E rings.",
+            "anlatim": "Play C with the right on one and D with the left on two. Move the right beater from C to E and strike on three. Listen to E on four. In D-T-D---, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "Right C, left D, right E.",
             "bak": "Does the right beater move from C to E?",
             "kurtarma": "If you miss E, pause after D and look at the E group before striking."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "Merdivenden in",
-          "anlatim": "Bu kez sağla Mi’den başla. İkide solla Re, üçte sağla Do çal. Dörtte bekle. İnişi bir daha çal.",
+          "anlatim": "Birde sağla Mi, ikide solla Re, üçte sağla Do çal. Dörtte bekle. D-T-D--- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Sol el Re’de mi kalıyor?",
           "kontrol": "Mi’den Do’ya iki basamaklı iniş duyuluyor.",
           "kurtarma": "Do erken geliyorsa Re’yi söylerken sol elle vur.",
           "ipucu": "Mi, Re, Do, bekle.",
           "hedef": {
-            "vurus": "A A A -",
-            "tempo": 60,
-            "olcu": 4
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Walk down",
-            "anlatim": "Start on E with the right this time. Play D with the left on two and C with the right on three. Wait on four. Play the descent again.",
+            "anlatim": "Play E with the right on one, D with the left on two and C with the right on three. Wait on four. In D-T-D---, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "E, D, C, wait.",
             "bak": "Does the left hand stay over D?",
             "kurtarma": "If C comes early, say D as you strike with the left."
@@ -353,58 +415,63 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "İlk ölçü",
-          "anlatim": "Önce C4, D4 ve E4’ün akordunu kontrol et. İlk ölçüyü her sayıya bir ses gelecek şekilde çal. Sağ Do, sol Re, sağ Mi, sol Re.",
+          "anlatim": "Önce C4, D4 ve E4’ün akordunu kontrol et. İlk ölçüyü her sayıya bir ses gelecek şekilde çal. Sağ Do, sol Re, sağ Mi, sol Re. D-T-D-T- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Sol tokmak iki kez aynı Re’ye geliyor mu?",
           "kontrol": "Ezgi Mi’ye çıkıp Re’ye iniyor.",
           "kurtarma": "Mi’den sonra duruyorsan sol tokmağı Re üstünde hazır tut.",
           "ipucu": "Do, Re, Mi, Re.",
           "hedef": {
-            "vurus": "A A A A",
-            "tempo": 60,
-            "olcu": 4
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "First bar",
-            "anlatim": "Check the tuning of C4, D4 and E4 first. Play one note per beat in the first bar. Right C, left D, right E, left D.",
+            "anlatim": "Check the tuning of C4, D4 and E4 first. Play one note per beat in the first bar. Right C, left D, right E, left D. In D-T-D-T-, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "C, D, E, D.",
             "bak": "Does the left beater return to the same D twice?",
             "kurtarma": "If you stop after E, keep the left beater ready over D."
           }
         },
         {
-          "tur": "ritim",
+          "tur": "vurmali",
           "baslik": "İkinci ölçü",
-          "anlatim": "Sağla Mi, solla Re, sağla Do çal. Dörtte iki tokmağı da tellerden uzak tut. Do çınlasın.",
+          "anlatim": "Sağla Mi, solla Re, sağla Do çal. Dörtte iki tokmağı da tellerden uzak tut. Do çınlasın. D-T-D--- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Dörtte yeni vuruş var mı?",
           "kontrol": "Son Do dördüncü vuruşa taşınıyor.",
           "kurtarma": "Fazladan vuruyorsan dörtte yalnızca say.",
           "ipucu": "Mi, Re, Do, bekle.",
           "hedef": {
-            "vurus": "A A A -",
-            "tempo": 60,
-            "olcu": 4
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 60
           },
           "en": {
             "baslik": "Second bar",
-            "anlatim": "Play E with the right, D with the left and C with the right. Keep both beaters off the strings on four. Let C ring.",
+            "anlatim": "Play E with the right, D with the left and C with the right. Keep both beaters off the strings on four. Let C ring. In D-T-D---, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "E, D, C, wait.",
             "bak": "Is there another strike on four?",
             "kurtarma": "If you add a strike, just count on four."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bambu yankısını çal",
-          "anlatim": "Her ölçüyü bir kez çal. Sağla başla ve el değiştirerek sürdür. Do, Re, Mi, Re ardından ara vermeden Mi, Re, Do, bekle. Son Do sönene kadar dinle.",
+          "anlatim": "Her ölçüyü bir kez çal. Sağla başla ve el değiştirerek sürdür. Do, Re, Mi, Re ardından ara vermeden Mi, Re, Do, bekle. Son Do sönene kadar dinle. D-T-D-T-D-T-D--- deseninde D sağ tokmakla, T sol tokmakla vuruşu gösterir. Her çizgide yarım vuruş boyunca bekle.",
           "bak": "Ölçüler arasında fazladan bekliyor mu?",
           "kontrol": "Re’den Mi’ye geçerken tempo korunuyor, ezgi Do’da bitiyor.",
           "kurtarma": "Geçiş koparsa ilk ölçünün son Re’sini solla, ikinci ölçünün ilk Mi’sini sağla art arda çal. Sonra baştan dene.",
           "ipucu": "Do, Re, Mi, Re. Mi, Re, Do, bekle.",
+          "hedef": {
+            "desen": "D-T-D-T-D-T-D---",
+            "bolum": 2,
+            "tempo": 60
+          },
           "en": {
             "baslik": "Play Bamboo Echo",
-            "anlatim": "Play each bar once. Start with the right and alternate hands. Play C, D, E, D and go straight into E, D, C, wait. Listen until the final C fades.",
+            "anlatim": "Play each bar once. Start with the right and alternate hands. Play C, D, E, D and go straight into E, D, C, wait. Listen until the final C fades. In D-T-D-T-D-T-D---, D means a right beater strike and T a left beater strike. Wait half a beat for each dash.",
             "ipucu": "C, D, E, D. E, D, C, wait.",
             "bak": "Is there an extra pause between bars?",
             "kurtarma": "If the join breaks, play the last D of bar one with the left and the opening E of bar two with the right in succession. Then try from the start."

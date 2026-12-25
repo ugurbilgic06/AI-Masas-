@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Kucakta üç tel",
       "en": "Three strings on your lap",
-      "alt": "Çalgıyı yerleştir, akordu kontrol et ve açık telleri dinle.",
-      "alt_en": "Settle the instrument, check the tuning and listen to the open strings.",
+      "alt": "Çalgıyı yerleştir, akordu kontrol et ve açık telleri tek tek ve birlikte çal.",
+      "alt_en": "Settle the instrument, check the tuning and play the open strings separately and together.",
       "dk": 6,
       "adimlar": [
         {
@@ -60,6 +60,27 @@
           }
         },
         {
+          "baslik": "Açık tel sesleri",
+          "bak": "Her seferinde tek tel mi duyuyorsun?",
+          "kontrol": "Sesler kalından inceye yükseliyor.",
+          "kurtarma": "İki tel birlikte çınlarsa başparmağının hareketini küçült.",
+          "ipucu": "Bas, orta, ezgi.",
+          "en": {
+            "baslik": "Open string sounds",
+            "bak": "Do you hear just one string at a time?",
+            "kurtarma": "If two strings ring together, use a smaller thumb movement.",
+            "ipucu": "Bass, middle, melody.",
+            "anlatim": "Use your right thumb to play the open strings one at a time from far to near. Let each note in D3 A3 D4 ring for two beats. As you change strings, lightly touch the previous one to stop its sound."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D3 A3 D4",
+            "sureler": "2 2 2",
+            "tempo": 48
+          },
+          "anlatim": "Sağ başparmağınla açık telleri uzaktan yakına tek tek çal. Re3, La3, Re4 (D3 A3 D4) seslerinin her birini iki sayım dinle. Sonraki tele geçerken önceki tele hafifçe dokunup sesi durdur."
+        },
+        {
           "tur": "serbest",
           "baslik": "Tek hareketle üç tel",
           "anlatim": "Sol elini tellerden çek. Sağ başparmağını sağdaki çalma oyuğu üzerinde ezgi telinden başlayıp orta telden geçerek bas teline doğru gezdir. Sesin sönmesini dinle.",
@@ -84,8 +105,8 @@
       "sira": 2,
       "baslik": "Dört sayıda düzen",
       "en": "Four steady beats",
-      "alt": "Açık tellerde eşit vuruşları ve uzun sesi ayırt et.",
-      "alt_en": "Explore even beats and a sustained sound on open strings.",
+      "alt": "Açık tellerde eşit vuruşlarla başla, uzun sesin yerini değiştir.",
+      "alt_en": "Start with even strokes on open strings, then move the long note.",
       "dk": 4,
       "adimlar": [
         {
@@ -105,36 +126,67 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Her sayıda bir vuruş",
-          "anlatim": "Teller açık kalsın. Her sayıda sağ başparmağınla yakından uzağa üç teli tara. Elini tellerin üzerinden sessizce geri getir. Dört sayıyı tekrarla.",
+          "anlatim": "Dört sayıda A A A A çal. Her A için sağ başparmağınla üç açık teli yakından uzağa tara. Elini tellerin üzerinden sessizce geri getir.",
           "bak": "Dönüşte tellere değiyor musun?",
           "kontrol": "Her sayıda tek vuruş duyuluyor.",
           "kurtarma": "Araya fazladan ses girerse dönüşte başparmağını biraz kaldır.",
           "ipucu": "Gidişte çal, dönüşte sessiz kal.",
           "en": {
             "baslik": "One sweep per beat",
-            "anlatim": "Keep the strings open. On each count sweep your right thumb across all three strings from near to far. Bring your hand back quietly above the strings. Repeat the four counts.",
+            "anlatim": "Play A A A A over four beats. For each A, sweep your right thumb across all three open strings from near to far. Return silently above the strings.",
             "ipucu": "Play out, return quietly.",
             "bak": "Do you touch the strings on the way back?",
             "kurtarma": "If you hear an extra sound, lift your thumb a little on the return."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dördü dinle",
-          "anlatim": "Bir, iki ve üçte açık telleri tara. Dört derken yeniden vurma. Üçte başlayan ses uzasın. Sonraki birde yeniden başla.",
+          "anlatim": "A A A - deseninde her A için sağ başparmağınla üç açık teli yakından uzağa tara. Dördüncü sayıda çizgiye gelince yeniden vurma. Üçte başlayan ses uzasın.",
           "bak": "Dörtte ses sürüyor mu?",
           "kontrol": "Üçüncü vuruş ötekilerden uzun duyuluyor.",
           "kurtarma": "Dörtte de vuruyorsan o sayıda elini tellerin üzerinde beklet.",
           "ipucu": "Bir, iki, üç, dinle.",
           "en": {
             "baslik": "Listen on four",
-            "anlatim": "Sweep the open strings on one, two and three. Skip the stroke on four. Let the sound from three ring out. Start again on the next one.",
+            "anlatim": "Play A A A - on all three open strings. For each A, sweep your right thumb from near to far. At the dash on beat four, skip the stroke and let the sound from beat three ring on.",
             "ipucu": "One, two, three, listen.",
             "bak": "Does the sound carry through four?",
             "kurtarma": "If you play on four, hold your hand above the strings for that count."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 56
           }
+        },
+        {
+          "baslik": "Uzun sesi başa al",
+          "bak": "İkinci sayıda tel hâlâ çınlıyor mu?",
+          "kontrol": "Uzun Re’yi iki kısa Re izliyor.",
+          "kurtarma": "Erken vuruyorsan önce bir, bekle, üç, dört diye say.",
+          "ipucu": "Vur, bekle, vur, vur.",
+          "en": {
+            "baslik": "Start with the long note",
+            "bak": "Is the string still ringing on beat two?",
+            "kurtarma": "If you play too soon, count one, wait, three, four first.",
+            "ipucu": "Play, wait, play, play.",
+            "anlatim": "Play D4 D4 D4 on the open melody string alone. Let the first note ring for two beats. Play a one-beat D on three and another on four."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D4 D4 D4",
+            "sureler": "2 1 1",
+            "tempo": 56
+          },
+          "anlatim": "Yalnız açık ezgi telinde Re4, Re4, Re4 (D4 D4 D4) çal. İlk sesi iki sayım uzat. Üçte ve dörtte birer sayımlık Re çal."
         }
       ]
     },
@@ -166,35 +218,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi’yi duy",
-          "anlatim": "Sol işaret parmağının ucuyla en yakın tele birinci metal çubuğun hemen solunda bas. Sağ başparmağınla sadece bu teli çal. Mi sesini temiz duyacak kadar bastır. Elin ağrırsa ara ver.",
+          "anlatim": "Sol işaret parmağının ucuyla en yakın tele birinci metal çubuğun hemen solunda bas. Sağ başparmağınla sadece bu telde Mi4, Mi4 (E4 E4) çal. Her sesi iki sayım tut. Mi sesini temiz duyacak kadar bastır. Elin ağrırsa ara ver.",
           "bak": "Parmak ucu metalin hemen solunda mı?",
           "kontrol": "Mi cızırdamadan duyuluyor.",
           "kurtarma": "Cızırtı varsa parmağını metalin üstüne çıkmadan ona yaklaştır.",
           "ipucu": "Metalin hemen soluna bas.",
           "en": {
             "baslik": "Hear E",
-            "anlatim": "Press the nearest string just to the left of the first metal fret with your left index fingertip. Play only that string with your right thumb. Use just enough pressure for a clear E. Rest if your hand hurts.",
+            "anlatim": "Press the nearest string just to the left of the first metal fret with your left index fingertip. Play E4 E4 on that string alone with your right thumb. Hold each note for two beats. Use just enough pressure for a clear E. Rest if your hand hurts.",
             "ipucu": "Press just left of the fret.",
             "bak": "Is your fingertip just left of the metal fret?",
             "kurtarma": "If it buzzes, move closer to the fret without landing on it."
+          },
+          "hedef": {
+            "notalar": "E4 E4",
+            "sureler": "2 2",
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açık, bas, aç",
-          "anlatim": "Yalnız ezgi telinde sıfır, bir, sıfır çal. Açık Re’den sonra birinci perdeye basıp Mi çal. Parmağını kaldırıp açık Re’yi yeniden çal.",
+          "anlatim": "Yalnız ezgi telinde Re4, Mi4, Re4 (D4 E4 D4) çal. Birde açık teli çal, ikide birinci perdeye basıp çal. Üçte parmağını kaldırıp açık teli çal ve dört boyunca dinle.",
           "bak": "Son Re’de sol parmağın telden ayrıldı mı?",
           "kontrol": "Ses yükselip başladığı Re’ye dönüyor.",
           "kurtarma": "Dönüşte Re boğuksa parmak ucunun tele değmediğine bak.",
           "ipucu": "Re, Mi, Re.",
           "en": {
             "baslik": "Open, press, release",
-            "anlatim": "Play zero, one, zero on the melody string alone. After the open D, press at fret one and play E. Lift your finger and play open D again.",
+            "anlatim": "Play D4 E4 D4 on the melody string alone. Play the open string on one and fret one on two. On three, lift your finger and play the open string. Let it ring through four.",
             "ipucu": "D, E, D.",
             "bak": "Is your left finger off the string for the final D?",
             "kurtarma": "If the returning D sounds dull, check that your fingertip clears the string."
+          },
+          "hedef": {
+            "notalar": "D4 E4 D4",
+            "sureler": "1 1 2",
+            "tempo": 56
           }
         }
       ]
@@ -211,51 +273,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi’den Fa diyeze",
-          "anlatim": "Ezgi telinde birinci perdeyi çal. Sol işaret parmağını sağa taşı. İkinci metal çubuğun hemen soluna basıp aynı teli yeniden çal. Bu ses Fa diyez.",
+          "anlatim": "Ezgi telinde Mi4 ve Fa diyez4 (E4 F#4) çal. Birinci perdeyi iki sayım dinle. Sol işaret parmağını sağa taşı, ikinci metal çubuğun hemen soluna basıp aynı teli çal. Bu sesi de iki sayım tut.",
           "bak": "Aynı telde mi kaldın?",
           "kontrol": "Fa diyez Mi’den ince duyuluyor.",
           "kurtarma": "Ses değişmediyse parmağının birinci çubuğu geçtiğini kontrol et.",
           "ipucu": "Bir perde sağa, Fa diyeze.",
           "en": {
             "baslik": "From E to F sharp",
-            "anlatim": "Play fret one on the melody string. Move your left index finger to the right. Press just left of the second metal fret and play the same string again. This is F sharp.",
+            "anlatim": "Play E4 F#4 on the melody string. Let fret one ring for two beats. Move your left index finger right, press just left of the second metal fret and play the same string. Hold this note for two beats too.",
             "ipucu": "One fret right to F sharp.",
             "bak": "Did you stay on the same string?",
             "kurtarma": "If the pitch stays the same, check that your finger went past the first fret."
+          },
+          "hedef": {
+            "notalar": "E4 F#4",
+            "sureler": "2 2",
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Basamakları in",
-          "anlatim": "Sağ başparmağınla yalnız ezgi telini çal. İkinci perdeden başla, sola dönüp birinci perdeyi çal, sonra teli açık çal. Her sese iki sayım ver.",
+          "anlatim": "Ezgi telinde Fa diyez4, Mi4, Re4 (F#4 E4 D4) çal. Sağ başparmağınla yalnız ezgi telini çal. İkinci perdeden başla, sola dönüp birinci perdeyi çal, sonra teli açık çal. Her sese iki sayım ver.",
           "bak": "Her seste ikiye kadar sayıyor musun?",
           "kontrol": "Fa diyez, Mi ve Re basamak basamak kalınlaşıyor.",
           "kurtarma": "Mi kaybolursa önce ikinci perdeyi, ardından birinci perdeyi çal.",
           "ipucu": "İki, bir, sıfır.",
           "en": {
             "baslik": "Walk down",
-            "anlatim": "Play just the melody string with your right thumb. Start at fret two, move left to fret one, then play the open string. Give each note two beats.",
+            "anlatim": "Play F#4 E4 D4 on the melody string. Play just the melody string with your right thumb. Start at fret two, move left to fret one, then play the open string. Give each note two beats.",
             "ipucu": "Two, one, zero.",
             "bak": "Do you count to two on each note?",
             "kurtarma": "If E disappears, practice just frets two and one in turn."
+          },
+          "hedef": {
+            "notalar": "F#4 E4 D4",
+            "sureler": "2 2 2",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çık ve dön",
-          "anlatim": "Ezgi telinde sıfır, bir, iki, bir, sıfır çal. Her sayıda bir ses çıkar. Sondaki açık Re’yi iki sayım dinle.",
+          "anlatim": "Ezgi telinde Re4, Mi4, Fa diyez4, Mi4, Re4 (D4 E4 F#4 E4 D4) çal. Perde sırası sıfır, bir, iki, bir, sıfır. İlk dört sese birer sayım, son açık Re’ye iki sayım ver.",
           "bak": "İkinci perdeden sonra sola döndün mü?",
           "kontrol": "En ince ses ortada bir kez duyuluyor.",
           "kurtarma": "Dönüşte takılırsan çalmadan önce perde sayılarını sırayla söyle.",
           "ipucu": "Tepe noktası ikinci perde.",
           "en": {
             "baslik": "Up and back",
-            "anlatim": "Play zero, one, two, one, zero on the melody string. Play one note per beat. Let the final open D ring for two beats.",
+            "anlatim": "Play D4 E4 F#4 E4 D4 on the melody string using frets zero, one, two, one, zero. Give the first four notes one beat each and the final open D two beats.",
             "ipucu": "Fret two is the peak.",
             "bak": "Did you move left after fret two?",
             "kurtarma": "If you stumble on the way back, say the fret numbers in order before playing."
+          },
+          "hedef": {
+            "notalar": "D4 E4 F#4 E4 D4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 56
           }
         }
       ]
@@ -272,19 +349,24 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üçüncü perdede Sol",
-          "anlatim": "Ezgi telinde ikinci perdeyi çal. Sol işaret parmağını sağa, üçüncü metal çubuğun hemen soluna taşı. Aynı teli çal ve Sol sesini dinle.",
+          "anlatim": "Ezgi telinde Fa diyez4 ve Sol4 (F#4 G4) çal. Ezgi telinde ikinci perdeyi çal. Sol işaret parmağını sağa, üçüncü metal çubuğun hemen soluna taşı. Aynı teli çal ve Sol sesini dinle. Her sese iki sayım ver.",
           "bak": "Parmağın ikinci ve üçüncü çubuk arasında mı?",
           "kontrol": "Sol, Fa diyezden biraz daha ince duyuluyor.",
           "kurtarma": "Yerini şaşırırsan üst eşikten sağa üç metal çubuk say.",
           "ipucu": "Üçüncü perde Sol.",
           "en": {
             "baslik": "G at fret three",
-            "anlatim": "Play fret two on the melody string. Move your left index finger right to just left of the third metal fret. Play the same string and listen for G.",
+            "anlatim": "Play F#4 G4 on the melody string. Play fret two on the melody string. Move your left index finger right to just left of the third metal fret. Play the same string and listen for G. Give each note two beats.",
             "ipucu": "Fret three gives G.",
             "bak": "Is your finger between the second and third frets?",
             "kurtarma": "If you lose your place, count three metal frets to the right of the nut."
+          },
+          "hedef": {
+            "notalar": "F#4 G4",
+            "sureler": "2 2",
+            "tempo": 48
           }
         },
         {
@@ -304,19 +386,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Eşlik sabit kalsın",
-          "anlatim": "Ezgi telinde üç, iki, bir, sıfır sırasını izle. Her sayıda üç teli birlikte tara. Değişen ince sesin altında açık La ve kalın Re’yi dinle.",
+          "anlatim": "Ezgi telinde üç, iki, bir, sıfır sırasıyla Sol, Fa diyez, Mi, Re çal. Sağ elde A A A A desenini kullan. Her A için başparmağınla üç teli yakından uzağa tara. Ezginin altında açık La ve kalın Re’yi dinle.",
           "bak": "Sol elin yalnız yakın telde mi?",
           "kontrol": "Ezgi inerken iki kalın ses aynı kalıyor.",
           "kurtarma": "Ezgiyi seçemiyorsan önce tek telde in, sonra eşliği ekle.",
           "ipucu": "Ezgi iner, eşlik aynı kalır.",
           "en": {
             "baslik": "Keep the drones steady",
-            "anlatim": "Follow three, two, one, zero on the melody string. Sweep all three strings on each beat. Listen for open A and low D beneath the changing high note.",
+            "anlatim": "Play G, F sharp, E, D on the melody string using frets three, two, one, zero. Play A A A A with your right hand. For each A, sweep your thumb across all three strings from near to far. Listen for open A and low D under the melody.",
             "ipucu": "The melody descends, the drones stay steady.",
             "bak": "Is your left hand on the nearest string only?",
             "kurtarma": "If the melody is hard to hear, play the descent on one string first, then add the drones."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 48
           }
         }
       ]
@@ -333,67 +420,87 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soruyu çal",
-          "anlatim": "Yalnız ezgi telinde dört say. Birde açık Re, ikide birinci perdede Mi, üçte üçüncü perdede Sol çal. Dörtte Sol sesini basılı tut, yeniden vurma.",
+          "anlatim": "Re, Mi, Sol (D4 E4 G4) çal. Yalnız ezgi telinde dört say. Birde açık Re, ikide birinci perdede Mi, üçte üçüncü perdede Sol çal. Dörtte Sol sesini basılı tut, yeniden vurma.",
           "bak": "İlk cümlede ikinci perdeyi atladın mı?",
           "kontrol": "Re ve Mi’den sonra uzun bir Sol duyuluyor.",
           "kurtarma": "Sol sesine geç kalırsan birinci ve üçüncü perde arasında yavaşça gidip gel.",
           "ipucu": "Sıfır, bir, üç, tut.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "Count four on the melody string alone. Play open D on one, E at fret one on two and G at fret three on three. Hold G on four without striking again.",
+            "anlatim": "Play D4 E4 G4. Count four on the melody string alone. Play open D on one, E at fret one on two and G at fret three on three. Hold G on four without striking again.",
             "ipucu": "Zero, one, three, hold.",
             "bak": "Did you skip fret two in the first phrase?",
             "kurtarma": "If G comes late, move slowly between frets one and three."
+          },
+          "hedef": {
+            "notalar": "D4 E4 G4",
+            "sureler": "1 1 2",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Cevabı çal",
-          "anlatim": "Yine sadece ezgi telini çal. Birde ikinci perdede Fa diyez, ikide birinci perdede Mi, üçte açık Re çal. Dörtte Re’yi dinle.",
+          "anlatim": "Fa diyez, Mi, Re (F#4 E4 D4) çal. Yine sadece ezgi telini çal. Birde ikinci perdede Fa diyez, ikide birinci perdede Mi, üçte açık Re çal. Dörtte Re’yi dinle.",
           "bak": "Üçte sol parmağın kalkıyor mu?",
           "kontrol": "Cevap uzun bir açık Re ile bitiyor.",
           "kurtarma": "Re erken kesilirse dört boyunca ellerini telden uzak tut.",
           "ipucu": "İki, bir, sıfır, tut.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "Stay on the melody string alone. Play F sharp at fret two on one, E at fret one on two and open D on three. Listen to D on four.",
+            "anlatim": "Play F#4 E4 D4. Stay on the melody string alone. Play F sharp at fret two on one, E at fret one on two and open D on three. Listen to D on four.",
             "ipucu": "Two, one, zero, hold.",
             "bak": "Does your left finger lift on three?",
             "kurtarma": "If D cuts off early, keep both hands clear of the string through four."
+          },
+          "hedef": {
+            "notalar": "F#4 E4 D4",
+            "sureler": "1 1 2",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Ezgi telinde sıfır, bir, üç, tut. Hemen ardından iki, bir, sıfır, tut. Her perde sayısında bir kez çal. Tut dediğinde ses bir sayım daha sürsün.",
+          "anlatim": "Re, Mi, Sol ve ardından Fa diyez, Mi, Re (D4 E4 G4 F#4 E4 D4) çal. Ezgi telinde sıfır, bir, üç, tut. Hemen ardından iki, bir, sıfır, tut. Her perde sayısında bir kez çal. Tut dediğinde ses bir sayım daha sürsün.",
           "bak": "Uzun Sol sesinden sonra ikinci perdeye geçtin mi?",
           "kontrol": "İki cümle araya fazladan bekleme girmeden bağlanıyor.",
           "kurtarma": "Bağlantı koparsa üçüncü perdeyi iki sayım tutup ikinci perdeye geçmeyi çalış.",
           "ipucu": "Sol uzar, Fa diyez cevap verir.",
           "en": {
             "baslik": "Join the phrases",
-            "anlatim": "On the melody string play zero, one, three, hold. Go straight into two, one, zero, hold. Play once per fret number. Let each held note ring for one extra beat.",
+            "anlatim": "Play D4 E4 G4 F#4 E4 D4. On the melody string play zero, one, three, hold. Go straight into two, one, zero, hold. Play once per fret number. Let each held note ring for one extra beat.",
             "ipucu": "G rings out, F sharp answers.",
             "bak": "Did you move to fret two after the long G?",
             "kurtarma": "If the join breaks, practice holding fret three for two beats and moving to fret two."
+          },
+          "hedef": {
+            "notalar": "D4 E4 G4 F#4 E4 D4",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yankıyı üç telle çal",
-          "anlatim": "Sol elinle yalnız ezgi telinde aynı sırayı izle. Sıfır, bir, üç, tut. İki, bir, sıfır, tut. Her sayıda sağ başparmağınla üç teli tara, tut dediğinde yeniden vurma.",
+          "anlatim": "Ezgi telinde Re, Mi, Sol ve ardından Fa diyez, Mi, Re çal. Perde sırası sıfır, bir, üç, tut, iki, bir, sıfır, tut. Sağ elde A A A - A A A - desenini çal. Her A için başparmağınla üç teli yakından uzağa tara. Her çizgide yeniden vurmadan sesi uzat.",
           "bak": "İki uzun seste de sağ elin bekliyor mu?",
           "kontrol": "Eşlik sabit kalıyor. İlk cümle uzun Sol, ikinci cümle uzun Re ile bitiyor.",
           "kurtarma": "Ritim bozulursa aynı vuruşları açık tellerde dene, sonra ezgiyi geri ekle.",
           "ipucu": "Her cümlenin sonunda sesi uzat.",
           "en": {
             "baslik": "Play the echo on three strings",
-            "anlatim": "Keep the same pattern on the melody string alone with your left hand. Zero, one, three, hold. Two, one, zero, hold. Sweep all three strings with your right thumb on each number, skipping the holds.",
+            "anlatim": "Play D, E, G followed by F sharp, E, D on the melody string. Use zero, one, three, hold, two, one, zero, hold. Play A A A - A A A - with your right hand. For each A, sweep your thumb across all three strings from near to far. At each dash, let the sound ring without another stroke.",
             "ipucu": "Let the last sound of each phrase ring.",
             "bak": "Does your right hand wait on both long notes?",
             "kurtarma": "If the pulse slips, try the same strokes on open strings, then add the melody back."
+          },
+          "hedef": {
+            "vurus": "A A A - A A A -",
+            "olcu": 4,
+            "tempo": 56
           }
         }
       ]

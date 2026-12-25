@@ -44,20 +44,46 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Açık sesi duy",
-          "anlatim": "Sol elini deriden çek. Sağ elindeki tokmakla üst deriye hafifçe bir kez vur. Tokmağı kaldır ve sesin sönmesini bekle.",
+          "anlatim": "D--- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Birde üst deriye hafifçe vur ve tokmağı hemen kaldır. İkide sesin sönüşünü dinle.",
           "bak": "Vuruştan sonra deriye bir şey değiyor mu?",
           "kontrol": "Tokmak kalkınca pes ses bir süre devam ediyor.",
           "kurtarma": "Ses hemen kesilirse sol elini ve tokmağı deriden uzak tutarak yeniden dene.",
           "ipucu": "Bir kez vur, sonrasını dinle.",
           "en": {
             "baslik": "Hear the open tone",
-            "anlatim": "Lift your left hand clear. Tap the top head gently once with the mallet in your right hand. Lift the mallet and wait for the sound to fade.",
+            "anlatim": "Play the pattern D---. For D (open), lift your left hand clear and strike with the mallet in your right hand. Each symbol lasts half a beat. A dash means no mallet strike. Tap the top head gently on one and lift the mallet immediately. Listen to the sound fade on two.",
             "bak": "Is anything touching the head after the stroke?",
             "kurtarma": "If the sound cuts off, try again with both your left hand and the mallet clear after the stroke.",
             "ipucu": "Strike once and listen to the decay."
+          },
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 2
           }
+        },
+        {
+          "baslik": "İki açık sesi eşleştir",
+          "bak": "İki vuruştan sonra da tokmak deriden kalkıyor mu?",
+          "kontrol": "İki ses de benzer şiddette başlıyor ve serbestçe çınlıyor.",
+          "kurtarma": "İkinci ses daha güçlü gelirse tokmağı iki kez de aynı yükseklikten indir.",
+          "ipucu": "Aynı yükseklik, aynı hafif dokunuş.",
+          "en": {
+            "baslik": "Match two open tones",
+            "bak": "Does the mallet come off the head after both strokes?",
+            "kurtarma": "If the second tone is louder, start both strokes from the same height.",
+            "ipucu": "Same height, same light touch.",
+            "anlatim": "Play the pattern D---D---. For D (open), lift your left hand clear and strike with the mallet in your right hand. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two, three, four”. Tap the same spot gently on one and three. Listen on two and four."
+          },
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "anlatim": "D---D--- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. “Bir, iki, üç, dört” say. Birde ve üçte aynı yere hafifçe vur. İkide ve dörtte sesleri dinle."
         }
       ]
     },
@@ -89,40 +115,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İkiye gir",
-          "anlatim": "Rio sambasında primeira ikinci vuruşu belirtir. “Bir” derken bekle. “İki” derken sağ elinle tek açık vuruş yap. Sol elin deriden uzakta kalsın.",
+          "anlatim": "--D- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Rio sambasında primeira ikinci vuruşu belirtir. Birde bekle, ikide açık vur.",
           "bak": "Tokmak hangi sayıda deriye değiyor?",
           "kontrol": "Davul sesi “iki” sözüyle başlıyor.",
           "kurtarma": "Birde vuruyorsan önce “bir, dum” de. Sonra dum yerine çal.",
           "ipucu": "Bir bekle, iki vur.",
           "en": {
             "baslik": "Come in on two",
-            "anlatim": "In Rio samba the primeira marks beat two. Wait as you say “one”. Play one open stroke with your right hand as you say “two”. Keep your left hand clear.",
+            "anlatim": "Play the pattern --D-. For D (open), lift your left hand clear and strike with the mallet in your right hand. Each symbol lasts half a beat. A dash means no mallet strike. In Rio samba the primeira marks beat two. Wait on one and play open on two.",
             "bak": "On which count does the mallet touch the head?",
             "kurtarma": "If you strike on one, say “one, boom” first. Then play in place of “boom”.",
             "ipucu": "Wait on one, strike on two."
+          },
+          "hedef": {
+            "desen": "--D-",
+            "tempo": 60,
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "İki tur bağla",
-          "anlatim": "Her işaret bir sayıdır. Çizgide yeni vuruş yok, D açık vuruş. İki kez “bir, iki” say ve her ikide açık çal.",
+          "anlatim": "--D---D- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. İki kez “bir, iki” say. Her birde bekle, her ikide açık vur.",
           "bak": "İki açık sesin arasındaki birde tokmak havada mı?",
           "kontrol": "İki pes vuruş arasında bir sayı boş geçiyor.",
           "kurtarma": "Arka arkaya vuruyorsan aradaki “bir”i sesli söyle.",
           "ipucu": "Her ikide bir dum.",
           "en": {
             "baslik": "Link two rounds",
-            "anlatim": "Each symbol lasts one count. A dash means no new stroke and D means an open stroke. Count “one, two” twice and play open on each two.",
+            "anlatim": "Play the pattern --D---D-. For D (open), lift your left hand clear and strike with the mallet in your right hand. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two” twice. Wait on each one and play open on each two.",
             "bak": "Is the mallet clear on the one between open strokes?",
             "kurtarma": "If you strike twice in a row, say the intervening “one” aloud.",
             "ipucu": "A boom on every two."
           },
           "hedef": {
-            "desen": "-D-D",
+            "desen": "--D---D-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -139,56 +170,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bir sayı uzat",
-          "anlatim": "Birde sağ elinle açık vur. İkide sol elini üst deriye koyup sesi kes. Sağ elinle tekrar vurma.",
+          "anlatim": "D--- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Birde açık vur. İkide sol elini üst deriye yumuşakça koyup sesi kes.",
           "bak": "Sol el ne zaman deriye geliyor?",
           "kontrol": "Birde başlayan ses ikide kesiliyor.",
           "kurtarma": "İkide yeni bir ses çıkıyorsa sol elini daha yumuşak koy.",
           "ipucu": "Birde vur, ikide dokun.",
           "en": {
             "baslik": "Let it ring for one beat",
-            "anlatim": "Play an open stroke with your right hand on one. On two, place your left hand on the top head to stop the sound. Don’t strike again with your right hand.",
+            "anlatim": "Play the pattern D---. For D (open), lift your left hand clear and strike with the mallet in your right hand. Each symbol lasts half a beat. A dash means no mallet strike. Play open on one. On two, gently place your left hand on the top head to stop the sound.",
             "bak": "When does the left hand touch the head?",
             "kurtarma": "If you hear another attack on two, place your left hand more gently.",
             "ipucu": "Strike on one, touch on two."
+          },
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 2
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki süreyi karşılaştır",
-          "anlatim": "“Bir, iki” sayarken birde açık vur, sesi kendi hâline bırak. Tekrar say. Bu kez birde açık vurup ikide sol elinle sustur.",
+          "anlatim": "D---D--- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. İki kez “bir, iki” say. İlk birde açık vur ve ikide sesin çınlamasına izin ver. İkinci birde yine açık vur ama bu kez ikide sol elinle sustur.",
           "bak": "İki denemede de ses açık mı başlıyor?",
           "kontrol": "İkinci denemedeki ses daha erken bitiyor.",
-          "kurtarma": "Farkı duyamıyorsan biraz daha hızlı say ki ikide ses hâlâ sürsün.",
+          "kurtarma": "Farkı duyamıyorsan ilk ikide sol elini deriden uzakta tut, ikinci ikide tam sayıyla birlikte deriye koy.",
           "ipucu": "Başlangıç aynı, bitiş farklı.",
           "en": {
             "baslik": "Compare two lengths",
-            "anlatim": "Count “one, two”, strike open on one and let it fade. Count again. This time strike open on one and mute with your left hand on two.",
+            "anlatim": "Play the pattern D---D---. For D (open), lift your left hand clear and strike with the mallet in your right hand. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two” twice. Play open on the first one and let it ring through two. Play open again on the next one, then mute with your left hand on two.",
             "bak": "Do both strokes start open?",
-            "kurtarma": "If you can’t hear a difference, count a little faster so the tone is still ringing on two.",
+            "kurtarma": "If the difference is hard to hear, keep your left hand clear on the first two and place it on the head exactly on the second two.",
             "ipucu": "Same start, different endings."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 60,
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "İkide çal, birde kes",
-          "anlatim": "“Bir, iki, bir, iki, bir” say. İlk birde bekle. Her ikide açık vur. Ardından gelen birde sol elinle sesi kes. Sonraki açık vuruştan önce elini kaldır.",
+          "anlatim": "--D---D--- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. “Bir, iki, bir, iki, bir” say. İlk birde bekle. Her ikide açık vur. Ardından gelen birde sol elinle sesi kes. Sonraki açık vuruştan önce elini kaldır.",
           "bak": "Sol el ikinci açık vuruştan önce kalkıyor mu?",
           "kontrol": "İki ses de açık başlıyor ve bir sonraki birde kesiliyor.",
           "kurtarma": "İkinci ses boğuksa ikinci “iki” gelmeden sol elini çek.",
           "ipucu": "İkide aç, birde kes.",
           "en": {
             "baslik": "Play on two and stop on one",
-            "anlatim": "Count “one, two, one, two, one”. Wait on the first one. Play open on each two. Mute with your left hand on the following one. Lift it before the next open stroke.",
+            "anlatim": "Play the pattern --D---D---. For D (open), lift your left hand clear and strike with the mallet in your right hand. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two, one, two, one”. Wait on the first one. Play open on each two. Mute with your left hand on the following one. Lift it before the next open stroke.",
             "bak": "Does the left hand lift before the second open stroke?",
             "kurtarma": "If the second tone is muffled, lift your left hand before the second “two”.",
             "ipucu": "Open on two, stop on one."
           },
           "hedef": {
-            "desen": "-D-D-",
+            "desen": "--D---D---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -221,40 +262,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Kısa sesi çıkar",
-          "anlatim": "Sol elin deride kalsın. Sağ elindeki tokmakla boş alana hafifçe vur ve tokmağı kaldır. Bu kapalı vuruşun sesini dinle.",
+          "anlatim": "K--- desenini çal. K (kapalı) için sol elin derideyken tokmakla boş alana vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Sağ elindeki tokmakla birde hafifçe vur ve tokmağı kaldır. İkide kısa sesin nasıl bittiğini dinle.",
           "bak": "Tokmak değdiği anda sol el deride mi?",
           "kontrol": "Kısa ve tok bir ses duyuluyor.",
           "kurtarma": "Ses uzuyorsa vurmadan önce sol elini deriye yerleştir ve vuruş boyunca orada tut.",
           "ipucu": "Önce sol el, sonra tokmak.",
           "en": {
             "baslik": "Make a short sound",
-            "anlatim": "Keep your left hand on the head. Tap the clear area gently with the mallet in your right hand and lift the mallet. Listen to this closed stroke.",
+            "anlatim": "Play the pattern K---. For K (closed), keep your left hand on the head and strike a clear spot with the mallet. Each symbol lasts half a beat. A dash means no mallet strike. Tap gently on one with the mallet in your right hand and lift it. On two, listen for how quickly the sound has faded.",
             "bak": "Is your left hand on the head at impact?",
             "kurtarma": "If it rings, place your left hand on the head before striking and keep it there through the stroke.",
             "ipucu": "Left hand first, then mallet."
+          },
+          "hedef": {
+            "desen": "K---",
+            "tempo": 60,
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Kapalı ve açık",
-          "anlatim": "K kapalı, D açık vuruş. “Bir, iki, üç, dört” say. Birde kapalı vur, ikide sol elini kaldır, üçte açık vur, dörtte dinle.",
+          "anlatim": "K---D--- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. K (kapalı) için sol elin derideyken tokmakla boş alana vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. “Bir, iki, üç, dört” say. Birde kapalı vur, ikide sol elini kaldır, üçte açık vur, dörtte dinle.",
           "bak": "Sağ el iki vuruşta da aynı yere mi vuruyor?",
           "kontrol": "Birde kısa, üçte daha uzun bir ses duyuluyor.",
           "kurtarma": "İkisi de kısaysa üçte sol elinin deriye değmediğine bak.",
           "ipucu": "K kısa, D uzun.",
           "en": {
             "baslik": "Closed and open",
-            "anlatim": "K means closed and D means open. Count “one, two, three, four”. Play closed on one, lift your left hand on two, play open on three and listen on four.",
+            "anlatim": "Play the pattern K---D---. For D (open), lift your left hand clear and strike with the mallet in your right hand. For K (closed), keep your left hand on the head and strike a clear spot with the mallet. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two, three, four”. Play closed on one, lift your left hand on two, play open on three and listen on four.",
             "bak": "Does the right hand strike the same spot both times?",
             "kurtarma": "If both are short, check that your left hand is clear on three.",
             "ipucu": "Short K, long D."
           },
           "hedef": {
-            "desen": "K-D-",
+            "desen": "K---D---",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -289,43 +335,43 @@
         {
           "tur": "vurmali",
           "baslik": "Araya boşluk koyma",
-          "anlatim": "Sol elini deriye koy. Sağ elinle birde kapalı vur. İkiye gelmeden sol elini çek ve ikide sağ elinle açık vur.",
+          "anlatim": "K-D- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. K (kapalı) için sol elin derideyken tokmakla boş alana vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Sol elini deriye koy. Sağ elinle birde kapalı vur. İkiye gelmeden sol elini çek ve ikide sağ elinle açık vur.",
           "bak": "Her sayıda bir tokmak vuruşu var mı?",
           "kontrol": "Kısa sesi bir vuruş sonra açık ses izliyor.",
           "kurtarma": "İki gecikiyorsa daha yavaş say ve sol elini birden hemen sonra kaldır.",
           "ipucu": "Bir kısa, iki uzun.",
           "en": {
             "baslik": "Play on consecutive beats",
-            "anlatim": "Place your left hand on the head. Play closed with your right hand on one. Lift your left hand before two and play open with your right hand on two.",
+            "anlatim": "Play the pattern K-D-. For D (open), lift your left hand clear and strike with the mallet in your right hand. For K (closed), keep your left hand on the head and strike a clear spot with the mallet. Each symbol lasts half a beat. A dash means no mallet strike. Place your left hand on the head. Play closed with your right hand on one. Lift your left hand before two and play open with your right hand on two.",
             "bak": "Is there one mallet stroke per count?",
             "kurtarma": "If two comes late, count more slowly and lift your left hand just after one.",
             "ipucu": "One short, two long."
           },
           "hedef": {
-            "desen": "KD",
+            "desen": "K-D-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Üç çifti birleştir",
-          "anlatim": "Üç kez “bir, iki” say. Sağ elin her sayıda vursun. Her birde sol elin deride olsun, her ikiden önce kalksın. Son ikiyi çınlamaya bırak.",
+          "anlatim": "K-D-K-D-K-D- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. K (kapalı) için sol elin derideyken tokmakla boş alana vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Üç kez “bir, iki” say. Sağ elin her sayıda vursun. Her birde sol elin deride olsun, her ikiden önce kalksın. Son ikiyi çınlamaya bırak.",
           "bak": "Yeni birde sol el geri geliyor mu?",
           "kontrol": "Kısa ve uzun sesler sırayla duyuluyor.",
           "kurtarma": "Açık sesler peş peşe gelirse tek çifte dön. Sonra bir çift daha ekle.",
           "ipucu": "Her birde sol el geri gelir.",
           "en": {
             "baslik": "Join three pairs",
-            "anlatim": "Count “one, two” three times. Strike with your right hand on every count. Keep your left hand on the head on each one and lift it before each two. Let the last two ring.",
+            "anlatim": "Play the pattern K-D-K-D-K-D-. For D (open), lift your left hand clear and strike with the mallet in your right hand. For K (closed), keep your left hand on the head and strike a clear spot with the mallet. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two” three times. Strike with your right hand on every count. Keep your left hand on the head on each one and lift it before each two. Let the last two ring.",
             "bak": "Does the left hand return on each new one?",
             "kurtarma": "If you hear consecutive open tones, go back to one pair. Then add another.",
             "ipucu": "Bring the left hand back on every one."
           },
           "hedef": {
-            "desen": "KDKDKD",
+            "desen": "K-D-K-D-K-D-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]
@@ -344,64 +390,64 @@
         {
           "tur": "vurmali",
           "baslik": "Boşluğu doldur",
-          "anlatim": "İki kez “bir, iki” say. İlk turda birde bekle, ikide açık vur. İkinci turda birde kapalı, ikide açık vur.",
+          "anlatim": "--D-K-D- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. K (kapalı) için sol elin derideyken tokmakla boş alana vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. İki kez “bir, iki” say. İlk turda birde bekle, ikide açık vur. İkinci turda birde kapalı, ikide açık vur.",
           "bak": "Kapalı ses hangi turda geliyor?",
           "kontrol": "İlk bir boş geçiyor, ikinci birde kısa ses geliyor.",
           "kurtarma": "İlk birde de vuruyorsan önce “bekle, dum, tek, dum” diye söyle.",
           "ipucu": "Bekle, dum, tek, dum.",
           "en": {
             "baslik": "Fill the space",
-            "anlatim": "Count “one, two” twice. In the first round wait on one and play open on two. In the second play closed on one and open on two.",
+            "anlatim": "Play the pattern --D-K-D-. For D (open), lift your left hand clear and strike with the mallet in your right hand. For K (closed), keep your left hand on the head and strike a clear spot with the mallet. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two” twice. In the first round wait on one and play open on two. In the second play closed on one and open on two.",
             "bak": "Which round has the closed sound?",
             "kurtarma": "If you strike on the first one too, say “wait, boom, tap, boom” first.",
             "ipucu": "Wait, boom, tap, boom."
           },
           "hedef": {
-            "desen": "-DKD",
+            "desen": "--D-K-D-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Boşluğa dön",
-          "anlatim": "Bu kez ilk turda birde kapalı, ikide açık vur. İkinci turun ilk vuruşunda sadece sol elinle sesi kes. İkiden önce elini kaldırıp ikide açık vur.",
+          "anlatim": "K-D---D- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. K (kapalı) için sol elin derideyken tokmakla boş alana vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Bu kez ilk turda birde kapalı, ikide açık vur. İkinci turun ilk vuruşunda sadece sol elinle sesi kes. İkiden önce elini kaldırıp ikide açık vur.",
           "bak": "İkinci turun ilk vuruşunda tokmak havada mı?",
           "kontrol": "İki açık vuruş arasında ses kesiliyor, yeni vuruş duyulmuyor.",
           "kurtarma": "Fazladan vuruyorsan “kes” derken yalnız sol elini hareket ettir.",
           "ipucu": "Tek, dum, kes, dum.",
           "en": {
             "baslik": "Bring back the space",
-            "anlatim": "This time play closed on one and open on two in the first round. On beat one of the second round, just mute with your left hand. Lift it before two and play open on two.",
+            "anlatim": "Play the pattern K-D---D-. For D (open), lift your left hand clear and strike with the mallet in your right hand. For K (closed), keep your left hand on the head and strike a clear spot with the mallet. Each symbol lasts half a beat. A dash means no mallet strike. This time play closed on one and open on two in the first round. On beat one of the second round, just mute with your left hand. Lift it before two and play open on two.",
             "bak": "Is the mallet clear on beat one of the second round?",
             "kurtarma": "If you add a stroke, move only your left hand as you say “stop”.",
             "ipucu": "Tap, boom, stop, boom."
           },
           "hedef": {
-            "desen": "KD-D",
+            "desen": "K-D---D-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dört turda bitir",
-          "anlatim": "Dört kez “bir, iki” say. Her ikide açık vur. İlk birde bekle, ikinci ve üçüncü turun ilk vuruşunda kapalı vur. Son turun ilk vuruşunda sadece sol elinle sustur. Son ikiden önce elini çek ve son sesi uzat.",
+          "anlatim": "--D-K-D-K-D---D- desenini çal. D (açık) için sol elini deriden çekip sağ elindeki tokmakla vur. K (kapalı) için sol elin derideyken tokmakla boş alana vur. Her işaret yarım vuruş sürer. Çizgide tokmak vurmaz. Dört kez “bir, iki” say. Her ikide açık vur. İlk birde bekle, ikinci ve üçüncü turun ilk vuruşunda kapalı vur. Son turun ilk vuruşunda sadece sol elinle sustur. Son ikiden önce elini çek ve son sesi uzat.",
           "bak": "Tokmak hangi turlarda birde de vuruyor?",
           "kontrol": "Ortadaki iki turda kısa ses duyuluyor. Son açık ses kendiliğinden sönüyor.",
           "kurtarma": "Geçişte duruyorsan önce “bekle, dum, tek, dum” de. Hemen ardından “tek, dum, kes, dum” diye devam et. Sonra çal.",
           "ipucu": "İkiler hep açık.",
           "en": {
             "baslik": "Finish in four rounds",
-            "anlatim": "Count “one, two” four times. Play open on every two. Wait on the first one and play closed on beat one of rounds two and three. On one of the last round just mute with your left hand. Lift it before the final two and let the last tone ring.",
+            "anlatim": "Play the pattern --D-K-D-K-D---D-. For D (open), lift your left hand clear and strike with the mallet in your right hand. For K (closed), keep your left hand on the head and strike a clear spot with the mallet. Each symbol lasts half a beat. A dash means no mallet strike. Count “one, two” four times. Play open on every two. Wait on the first one and play closed on beat one of rounds two and three. On one of the last round just mute with your left hand. Lift it before the final two and let the last tone ring.",
             "bak": "In which rounds does the mallet also strike on one?",
             "kurtarma": "If you pause at the join, say “wait, boom, tap, boom” followed immediately by “tap, boom, stop, boom”. Then play it.",
             "ipucu": "Every two is open."
           },
           "hedef": {
-            "desen": "-DKDKD-D",
+            "desen": "--D-K-D-K-D---D-",
             "tempo": 60,
-            "bolum": 1
+            "bolum": 2
           }
         }
       ]

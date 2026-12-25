@@ -68,9 +68,9 @@
       "sira": 2,
       "baslik": "İlk titreşim",
       "en": "Your first buzz",
-      "alt": "Rahat nefes ve kısa bir ses",
-      "alt_en": "An easy breath and a short tone",
-      "dk": 4,
+      "alt": "Nefes al, kısa bir ses çal ve tekrarla",
+      "alt_en": "Breathe in, play a short tone and repeat it",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -119,6 +119,25 @@
             "kurtarma": "If you hear only air, rest. Centre the mouthpiece, firm your lips a little and try again without forcing.",
             "ipucu": "Shape tü with your tongue."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk sesini yankıla",
+          "anlatim": "Rahatça çıkan kısa bir ses çal. Sesin nasıl başladığını dinle. Boruyu indirip dinlen. Yeniden nefes al ve aynı kısa sesi “tü” ile tekrarla.",
+          "bak": "İkinci ses de ilki gibi rahat başlıyor mu?",
+          "kontrol": "Kısa bir aradan sonra aynı ses yeniden rahatça başlıyor.",
+          "kurtarma": "Ses zor çıkıyorsa ara ver. Ağızlığı bastırmadan yeniden dene.",
+          "ipucu": "İlk sesin sana örnek olsun.",
+          "hedef": {
+            "sure_sn": 25
+          },
+          "en": {
+            "baslik": "Echo your first tone",
+            "anlatim": "Play a short tone that comes easily. Listen to how it starts. Lower the horn and rest. Take a fresh breath and repeat the same short tone with “tü”.",
+            "bak": "Does the second tone start as easily as the first?",
+            "kurtarma": "If the tone feels forced, take a break. Try again without pressing the mouthpiece against your lips.",
+            "ipucu": "Use your first tone as a model."
+          }
         }
       ]
     },
@@ -129,9 +148,9 @@
       "sira": 3,
       "baslik": "Sesi sürdür",
       "en": "Sustain a tone",
-      "alt": "Bir vuruştan iki vuruşa",
-      "alt_en": "From one beat to two",
-      "dk": 3,
+      "alt": "Bir ve iki vuruşluk sesler, sustan sonra giriş",
+      "alt_en": "One- and two-beat tones and coming in after a rest",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
@@ -180,6 +199,25 @@
             "kurtarma": "If you run short of breath, go back to one beat. Extend the tone without forcing.",
             "ipucu": "One start, two beats."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Susu dinle, sonra gir",
+          "anlatim": "Dört eşit vuruş say. Birde sus, ikide rahat sesini başlat, üç boyunca sürdür ve dörtte kes. Dinlen. Aynı ritmi bu kez içinden sayarak çal.",
+          "bak": "Ses başlamadan önce bir tam vuruş geçiyor mu?",
+          "kontrol": "İlk vuruş sessiz kalıyor ve ses iki vuruş sürüyor.",
+          "kurtarma": "Erken giriyorsan önce “sus, tüü, sus” diye söyle. “Tüü” iki vuruş sürsün.",
+          "ipucu": "Birde bekle, ikide başla.",
+          "hedef": {
+            "sure_sn": 30
+          },
+          "en": {
+            "baslik": "Listen to the rest, then come in",
+            "anlatim": "Count four steady beats. Rest on one, start a comfortable tone on two, hold through three and stop on four. Rest. Play the same rhythm again, counting silently this time.",
+            "bak": "Does a full beat pass before the tone starts?",
+            "kurtarma": "If you come in early, say “rest, tüü, rest” first. Let “tüü” last two beats.",
+            "ipucu": "Wait on one, start on two."
+          }
         }
       ]
     },
@@ -190,9 +228,9 @@
       "sira": 4,
       "baslik": "İki ayrı başlangıç",
       "en": "Two distinct starts",
-      "alt": "Aynı sesi dille yeniden başlat",
-      "alt_en": "Restart the same tone with your tongue",
-      "dk": 3,
+      "alt": "Aynı sesi dilinle yeniden başlat, aradaki susları say",
+      "alt_en": "Tongue the same pitch again and count the rests",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
@@ -241,6 +279,25 @@
             "kurtarma": "If you hear one long tone, lower the horn and say tü tü. Then play more slowly.",
             "ipucu": "Two tü sounds in one breath."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi sona taşı",
+          "anlatim": "Tek bir rahat sesle birde ve ikide birer vuruş çal. Üçte ve dörtte sus. Sonraki dört vuruşta önce iki vuruş sus, sonra üçte ve dörtte aynı ikiliyi çal.",
+          "bak": "İki çift arasında kaç sessiz vuruş saydın?",
+          "kontrol": "İki ses çifti arasında dört sessiz vuruş var.",
+          "kurtarma": "Arayı kısaltıyorsan boruyu indir ve “üç, dört, bir, iki” diye say. Ardından ikiliyi çal.",
+          "ipucu": "Arada saymayı sürdür.",
+          "hedef": {
+            "sure_sn": 35
+          },
+          "en": {
+            "baslik": "Move the pair to the end",
+            "anlatim": "On one comfortable pitch, play a one-beat tone on one and another on two. Rest on three and four. In the next four beats, rest for two beats, then repeat the pair on three and four.",
+            "bak": "How many silent beats did you count between the pairs?",
+            "kurtarma": "If you shorten the gap, lower the horn and count “three, four, one, two”. Then play the pair.",
+            "ipucu": "Keep counting through the gap."
+          }
         }
       ]
     },
@@ -251,9 +308,9 @@
       "sira": 5,
       "baslik": "Kısa ve uzun sesler",
       "en": "Short and long tones",
-      "alt": "Aynı seste süreleri değiştir",
-      "alt_en": "Vary the duration on one pitch",
-      "dk": 4,
+      "alt": "Tek seste süreleri değiştir, uzun sesi başa, ortaya ve sona taşı",
+      "alt_en": "Move the long tone to the start, middle and end on one pitch",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -302,6 +359,25 @@
             "kurtarma": "If you tongue too early, practise chanting a long tü followed by a short tü.",
             "ipucu": "Tongue on one and three."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Uzun sesi ortaya al",
+          "anlatim": "“Tü, tüü, tü” diye söyle ve ritmi dinle. Boruda aynı sesle birde kısa çal, ikide yeniden başla ve üç boyunca sürdür. Dörtte bir kısa sesle bitir. Dinlenip aynı ritmi tekrarla.",
+          "bak": "İlk ve son ses eşit uzunlukta mı?",
+          "kontrol": "Ortadaki ses iki vuruş, dıştakiler birer vuruş sürüyor.",
+          "kurtarma": "Son sese erken geçersen iki ve üç boyunca tek bir “tüü” söyle.",
+          "ipucu": "Kısa, uzun, kısa.",
+          "hedef": {
+            "sure_sn": 35
+          },
+          "en": {
+            "baslik": "Put the long tone in the middle",
+            "anlatim": "Say “tü, tüü, tü” and listen to the rhythm. On one pitch on the horn, play a short tone on one, start again on two and hold through three. Finish with a short tone on four. Rest and repeat the rhythm.",
+            "bak": "Are the first and last tones the same length?",
+            "kurtarma": "If the last tone comes early, say one continuous “tüü” through beats two and three.",
+            "ipucu": "Short, long, short."
+          }
         }
       ]
     },
@@ -312,9 +388,9 @@
       "sira": 6,
       "baslik": "Ormanda yankı",
       "en": "Forest Echo",
-      "alt": "Tek sesle bir çağrı ve cevap çal",
-      "alt_en": "Play a call and response on one pitch",
-      "dk": 4,
+      "alt": "Tek sesle çağrı ve cevap çal, çağrıyı bellekten tekrarla",
+      "alt_en": "Play a call and response on one pitch, then repeat the call from memory",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -362,6 +438,25 @@
             "bak": "Does the pace change after the rest?",
             "kurtarma": "If you mix up the order, set the horn down and chant both phrases with the rest in between.",
             "ipucu": "End the call long and start the answer long."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çağrıyı geri getir",
+          "anlatim": "Tek sesle kısa, kısa, uzun çal. Dört vuruş dinlen. Uzun, kısa, kısa diye cevap ver. Dört vuruş daha dinlenip ilk çağrıyı belleğinden tekrarla. Kısalar birer, uzunlar ikişer vuruş sürsün.",
+          "bak": "Son çağrıda uzun ses yine sonda mı?",
+          "kontrol": "İlk ve son çağrının ritmi aynı, ortadaki cevap uzun sesle başlıyor.",
+          "kurtarma": "Çağrıyı unutursan önce “tü tü tüü” diye söyle, sonra boruda tekrarla.",
+          "ipucu": "Çağrı, cevap, çağrı.",
+          "hedef": {
+            "sure_sn": 45
+          },
+          "en": {
+            "baslik": "Bring back the call",
+            "anlatim": "On one pitch, play short, short, long. Rest for four beats. Answer with long, short, short. Rest for four more beats and repeat the first call from memory. Give each short tone one beat and each long tone two.",
+            "bak": "Is the long tone at the end again in the final call?",
+            "kurtarma": "If you forget the call, say “tü tü tüü” first, then repeat it on the horn.",
+            "ipucu": "Call, answer, call."
           }
         }
       ]

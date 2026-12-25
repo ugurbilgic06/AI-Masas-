@@ -7,9 +7,9 @@
       "sira": 1,
       "baslik": "Kamışı hazırla ve ilk sesi bul",
       "en": "Prepare the reed and find your first sound",
-      "alt": "Dokuz deliği tanı, La sesini dinle ve karşılaştır.",
-      "alt_en": "Locate the nine holes, listen to A and compare.",
-      "dk": 6,
+      "alt": "Dokuz deliği tanı, La sesini dinle ve kısa seslerle yanıt ver.",
+      "alt_en": "Locate the nine holes, listen to A and answer with short tones.",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -90,6 +90,22 @@
           "kontrol": "Hava hışırtısından ayrı bir kamış sesi duyuyorsun.",
           "kurtarma": "Yalnız hava gelirse uçtaki açıklığa bak. Ses tizse dudak baskını biraz azalt, pestse hafifçe artır.",
           "ipucu": "Önce kısa üfle, sonra dinle."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk La",
+          "anlatim": "430 Hz La sesini yeniden dinle ve kapat. Yalnız sağ serçen kalkıkken bir vuruş üfle, bir vuruş sus. Kendi sesini dinle ve aynı kısa La ile cevap ver. Dille vurma.",
+          "bak": "İkinci ses ilkiyle aynı yükseklikte mi?",
+          "kontrol": "Kısa bir sessizliğin iki yanında benzer iki ses duyuyorsun.",
+          "kurtarma": "Ses değişirse arada kamışı dudaklarının arasında sabit tut.",
+          "ipucu": "Çal, sus, cevap ver.",
+          "en": {
+            "baslik": "First A",
+            "anlatim": "Listen to A at 430 Hz again and switch it off. With only your right little finger raised, blow for one beat and rest for one. Listen to your sound and answer with the same short A. Start without tonguing.",
+            "bak": "Is the second sound at the same pitch as the first?",
+            "kurtarma": "If the pitch changes, keep the reed steady between your lips during the rest.",
+            "ipucu": "Play, rest, answer."
+          }
         }
       ]
     },
@@ -100,9 +116,9 @@
       "sira": 2,
       "baslik": "Sesi nefesle yönet",
       "en": "Control the sound with your breath",
-      "alt": "Dili kullanmadan başla, sesi sürdür ve bırak.",
-      "alt_en": "Start without tonguing, sustain and release.",
-      "dk": 3,
+      "alt": "Dille vurmadan başla, kısa ve uzun sesler arasındaki susu say.",
+      "alt_en": "Start without tonguing and count the rest between short and long tones.",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
@@ -139,18 +155,34 @@
         {
           "tur": "serbest",
           "en": {
-            "baslik": "Leave a rest",
-            "anlatim": "Play for one beat, stop the airflow and rest for two beats. Then sustain the same sound for two beats. Keep your fingers in place.",
+            "baslik": "A one-beat rest",
+            "anlatim": "Play for one beat, stop the airflow and rest for one beat. Then hold the same sound for two beats. Keep your fingers in place.",
             "bak": "Can you hear a gap?",
-            "kurtarma": "If the sounds run together, lower the instrument and count two silent beats.",
-            "ipucu": "Short, rest, long."
+            "kurtarma": "If the sounds run together, lower the instrument and count out the one-beat rest.",
+            "ipucu": "One beat of silence."
           },
-          "baslik": "Sessizlik bırak",
-          "anlatim": "Bir vuruş çal, nefesi kes ve iki vuruş sus. Sonra aynı sesi iki vuruş sürdür. Parmaklarını yerinde tut.",
+          "baslik": "Bir vuruş sus",
+          "anlatim": "Bir vuruş çal, nefesi kes ve bir vuruş sus. Sonra aynı sesi iki vuruş sürdür. Parmaklarını yerinde tut.",
           "bak": "Arada sessizlik duyuluyor mu?",
           "kontrol": "Kısa sesle uzun ses arasında belirgin bir boşluk var.",
-          "kurtarma": "Sesler birleşirse çalgıyı indirip susarken iki vuruş say.",
-          "ipucu": "Kısa, sus, uzun."
+          "kurtarma": "Sesler birleşirse çalgıyı indirip bir vuruşluk boşluğu say.",
+          "ipucu": "Bir vuruşluk sessizlik."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa, sus, uzun",
+          "anlatim": "Sağ serçen kalkık kalsın. Bir vuruş çal, iki vuruş sus, iki vuruş çal. Son sesin süresini dinle. Rahatça nefes alıp aynı ritmi tekrarla.",
+          "bak": "Sessizlik son ses kadar sürüyor mu?",
+          "kontrol": "Tekrarda da kısa sesten sonra uzun ses kadar boşluk bırakıyorsun.",
+          "kurtarma": "Sus kısalırsa önce ritmi “ta, sus, sus, ta-a” diye söyle.",
+          "ipucu": "Susu da say.",
+          "en": {
+            "baslik": "Short, rest, long",
+            "anlatim": "Keep your right little finger raised. Play for one beat, rest for two and play for two. Listen to the length of the last sound. Take a comfortable breath and repeat the rhythm.",
+            "bak": "Does the rest last as long as the final sound?",
+            "kurtarma": "If the rest gets shorter, say “ta, rest, rest, ta-a” first.",
+            "ipucu": "Count the rest too."
+          }
         }
       ]
     },
@@ -161,40 +193,24 @@
       "sira": 3,
       "baslik": "Sağ serçeyle iki ses",
       "en": "Two sounds with the right little finger",
-      "alt": "En alt deliği açıp kapatarak sesin yönünü değiştir.",
-      "alt_en": "Change pitch by opening and closing the lowest hole.",
-      "dk": 4,
+      "alt": "Sağ serçenle sesi incelt, ilk sese dönüp iki vuruş tut.",
+      "alt_en": "Lift your right little finger to raise the pitch, then return and hold for two beats.",
+      "dk": 5,
       "adimlar": [
-        {
-          "tur": "durus",
-          "en": {
-            "baslik": "Find the bottom hole",
-            "anlatim": "Cover all nine holes. Without blowing, lift and lower only your right little finger. Keep your right ring finger on the hole just above it.",
-            "bak": "Does your right ring finger stay in place?",
-            "kurtarma": "If both fingers lift, stop your little finger just above its hole.",
-            "ipucu": "Ring finger still, little finger moving."
-          },
-          "baslik": "En alt deliği bul",
-          "anlatim": "Dokuz deliği kapat. Üflemeden yalnız sağ serçeni kaldır ve indir. Sağ yüzük parmağın hemen üstteki delikte kalsın.",
-          "bak": "Sağ yüzük parmağın yerinde mi?",
-          "kontrol": "Yalnız en alttaki ön delik açılıp kapanıyor.",
-          "kurtarma": "İki parmak kalkarsa serçeni deliğin hemen üzerinde durdur.",
-          "ipucu": "Yüzük sabit, serçe hareketli."
-        },
         {
           "tur": "serbest",
           "en": {
             "baslik": "Listen for the lower sound",
-            "anlatim": "Prepare the reed. Play briefly with only your right little finger up. Stop. Lower it and blow again with all holes covered. Keep your lips in the same position.",
-            "bak": "Did the pitch drop when all holes closed?",
-            "kurtarma": "If you hear no difference, check for an exposed edge under your little finger.",
+            "anlatim": "Cover all nine holes. Without blowing, lift and lower only your right little finger. Keep your right ring finger on the hole just above it. Prepare the reed. Play briefly with only your right little finger up. Stop. Lower it and blow again with all holes covered. Keep your lips in the same position.",
+            "bak": "Does your right ring finger stay in place? Did the pitch drop when all holes closed?",
+            "kurtarma": "If both fingers lift, stop your little finger just above its hole. If you hear no difference, check for an exposed edge under your little finger.",
             "ipucu": "Closing lowers the pitch."
           },
           "baslik": "Kalın sesi dinle",
-          "anlatim": "Kamışı hazırla. Yalnız sağ serçe kalkıkken kısa bir ses çal. Dur. Serçeyi indirip bütün delikler kapalıyken yeniden üfle. Dudaklarını aynı konumda tut.",
-          "bak": "Tüm delikler kapanınca ses kalınlaştı mı?",
+          "anlatim": "Dokuz deliği kapat. Üflemeden yalnız sağ serçeni kaldır ve indir. Sağ yüzük parmağın hemen üstteki delikte kalsın. Kamışı hazırla. Yalnız sağ serçe kalkıkken kısa bir ses çal. Dur. Serçeyi indirip bütün delikler kapalıyken yeniden üfle. Dudaklarını aynı konumda tut.",
+          "bak": "Sağ yüzük parmağın yerinde mi? Tüm delikler kapanınca ses kalınlaştı mı?",
           "kontrol": "Serçeyi indirince daha kalın bir ses duyuyorsun.",
-          "kurtarma": "Fark duymazsan serçe parmağının altından delik kenarı görünüyor mu diye bak.",
+          "kurtarma": "İki parmak kalkarsa serçeni deliğin hemen üzerinde durdur. Fark duymazsan serçe parmağının altından delik kenarı görünüyor mu diye bak.",
           "ipucu": "Kapatınca kalınlaşır."
         },
         {
@@ -212,6 +228,22 @@
           "kontrol": "Ses kesilmeden incelip başlangıçtaki kalın sese dönüyor.",
           "kurtarma": "Geçiş koparsa önce sadece kapalıdan açığa geç.",
           "ipucu": "Kapalı, açık, kapalı."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşü uzat",
+          "anlatim": "Tüm delikler kapalıyken bir vuruş çal. İkinci vuruşta sağ serçeyi kaldır, üçüncüde indir ve dördüncü vuruşun sonuna kadar üfle. Son sesi dinle. Nefes alıp aynı sesle yeniden başla ve cümleyi tekrarla.",
+          "bak": "Son sesle yeni başlangıç birbirine benziyor mu?",
+          "kontrol": "İlk sese dönüp onu iki vuruş boyunca sürdürüyorsun.",
+          "kurtarma": "Son ses kayarsa serçenin deliği tam örttüğünü kontrol et.",
+          "ipucu": "Bir, bir, iki.",
+          "en": {
+            "baslik": "Hold the return",
+            "anlatim": "Play one beat with all holes covered. Lift your right little finger on beat two, lower it on beat three and blow through the end of beat four. Listen to the last sound. Breathe and repeat the phrase starting on that same sound.",
+            "bak": "Does the new beginning sound like the ending?",
+            "kurtarma": "If the last sound drifts, check that your little finger seals the hole.",
+            "ipucu": "One, one, two."
+          }
         }
       ]
     },
@@ -222,40 +254,24 @@
       "sira": 4,
       "baslik": "Üç basamak",
       "en": "Three steps",
-      "alt": "Sağ yüzük parmağını ekleyerek çık ve in.",
-      "alt_en": "Add the right ring finger to go up and down.",
-      "dk": 4,
+      "alt": "Sağ yüzük parmağını ekle, üç vuruşta çıkıp üç vuruşta in.",
+      "alt_en": "Add your right ring finger, then play three beats up and three down.",
+      "dk": 5,
       "adimlar": [
-        {
-          "tur": "durus",
-          "en": {
-            "baslik": "Distinguish the two lowest holes",
-            "anlatim": "Cover every hole. Without blowing, lift the right little finger first, then the right ring finger. Keep the right middle finger on the third front hole from the bottom.",
-            "bak": "Is the right thumb covering its back hole?",
-            "kurtarma": "If the middle finger lifts too, slow down and center it on its hole.",
-            "ipucu": "Little finger first, ring finger next."
-          },
-          "baslik": "Alttaki iki deliği ayır",
-          "anlatim": "Tüm delikleri kapat. Üflemeden çalış. Önce sağ serçeyi, ardından sağ yüzük parmağını kaldır. Sağ orta parmak alttan üçüncü ön deliği örtsün.",
-          "bak": "Sağ başparmak arka deliği örtüyor mu?",
-          "kontrol": "Önde yalnız alttaki iki delik açık.",
-          "kurtarma": "Orta parmak da kalkarsa hareketi yavaşlat ve o parmağı deliğe ortala.",
-          "ipucu": "Serçe önce, yüzük sonra."
-        },
         {
           "tur": "serbest",
           "en": {
             "baslik": "Go up one more step",
-            "anlatim": "With the reed ready, blow with only the right little finger lifted. Keep blowing and lift the right ring finger too. Listen to the two sounds and stop.",
-            "bak": "Does the little finger stay up for both sounds?",
-            "kurtarma": "If the pitch slides, try again with steady lip pressure.",
+            "anlatim": "Cover every hole. Without blowing, lift the right little finger first, then the right ring finger. Keep the right middle finger on the third front hole from the bottom. Lower your right ring finger again. With the reed ready, blow with only the right little finger lifted. Keep blowing and lift the right ring finger too. Listen to the two sounds and stop.",
+            "bak": "Is the right thumb covering its back hole? Does the little finger stay up for both sounds?",
+            "kurtarma": "If the middle finger lifts too, slow down and center it on its hole. If the pitch slides, try again with steady lip pressure.",
             "ipucu": "Keep the little finger up."
           },
           "baslik": "Bir basamak daha çık",
-          "anlatim": "Hazır kamışla yalnız sağ serçe kalkıkken üfle. Nefesi sürdürürken sağ yüzük parmağını da kaldır. İki sesi dinle ve dur.",
-          "bak": "Serçe iki ses boyunca yukarıda mı?",
+          "anlatim": "Tüm delikleri kapat. Üflemeden çalış. Önce sağ serçeyi, ardından sağ yüzük parmağını kaldır. Sağ orta parmak alttan üçüncü ön deliği örtsün. Sağ yüzüğü geri indir. Kamış hazırken yalnız sağ serçe kalkık durumda üfle. Nefesi sürdürürken sağ yüzük parmağını da kaldır. İki sesi dinle ve dur.",
+          "bak": "Sağ başparmak arka deliği örtüyor mu? Serçe iki ses boyunca yukarıda mı?",
           "kontrol": "Yüzük parmağı kalkınca ses bir kez daha inceliyor.",
-          "kurtarma": "Ses kayarsa dudak baskını sabit tutarak tekrar dene.",
+          "kurtarma": "Orta parmak da kalkarsa hareketi yavaşlat ve o parmağı deliğe ortala. Ses kayarsa dudak baskını sabit tutarak tekrar dene.",
           "ipucu": "Serçe açık kalsın."
         },
         {
@@ -273,6 +289,22 @@
           "kontrol": "Birbirini izleyen üç ses giderek kalınlaşıyor.",
           "kurtarma": "Ortadaki sesi kaçırırsan yalnız yüzüğü indirip o sesi uzat.",
           "ipucu": "Önce yüzüğü indir."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç basamak",
+          "anlatim": "Tüm delikler kapalı başla. Birinci vuruşta üfle, ikinci vuruşta sağ serçeyi, üçüncüde sağ yüzüğü de kaldır. Dur ve nefes al. İki parmak havadayken bir vuruş çal, ikinci vuruşta yüzüğü, üçüncüde serçeyi indir. Çıkışı ve inişi dinleyip tekrarla.",
+          "bak": "İniş, çıkışın bittiği sesten mi başlıyor?",
+          "kontrol": "İki cümlenin ortasında da yalnız sağ serçen havada.",
+          "kurtarma": "İniş karışırsa nefes alırken iki parmağını da yukarıda beklet.",
+          "ipucu": "Üç vuruş çık, üç vuruş in.",
+          "en": {
+            "baslik": "Three steps",
+            "anlatim": "Start with all holes covered. Blow on beat one, lift your right little finger on beat two and add your right ring finger on beat three. Stop and breathe. Play one beat with both fingers raised, lower the ring finger on beat two and the little finger on beat three. Listen to the rise and fall and repeat.",
+            "bak": "Does the descent start where the ascent ended?",
+            "kurtarma": "If the descent gets confusing, keep both fingers up as you breathe.",
+            "ipucu": "Three beats up, three beats down."
+          }
         }
       ]
     },
@@ -283,9 +315,9 @@
       "sira": 5,
       "baslik": "Sesin ucunu bük",
       "en": "Bend the end of a sound",
-      "alt": "Enbai tekniğine küçük bir kaydırmayla başla.",
-      "alt_en": "Explore enbai with a small pitch slide.",
-      "dk": 3,
+      "alt": "Bir sesi düz bitir, diğerini enbai ile aşağı kaydır ve ikisini karşılaştır.",
+      "alt_en": "End one tone steadily, slide the other down with enbai and compare the two.",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
@@ -334,6 +366,22 @@
           "kontrol": "Ses yavaşça alçalıp yeniden yükseliyor.",
           "kurtarma": "Dönüş sertse kamışı daha yavaş geri getir.",
           "ipucu": "Parmaklar sabit kalsın."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Düz ses ve enbai",
+          "anlatim": "Yalnız sağ serçen kalkıkken iki vuruş düz çal. İki vuruş dinlen. Aynı sesle yeniden başla ve ikinci vuruşta kamışı çok az dışarı kaydır. İki bitişi dinle. Dudakların rahatsa kamışı ilk konumuna getirip ikisini tekrarla.",
+          "bak": "Kayma yalnız ikinci sesin sonunda mı duyuluyor?",
+          "kontrol": "İlk ses düz bitiyor, ikinci ses hafifçe alçalıyor.",
+          "kurtarma": "Kayma erken başlıyorsa ilk vuruş boyunca kamışı sabit tut.",
+          "ipucu": "Aynı başlangıç, iki ayrı bitiş.",
+          "en": {
+            "baslik": "Steady tone and enbai",
+            "anlatim": "With only your right little finger raised, play a steady tone for two beats. Rest for two beats. Start again on the same pitch and slide the reed out very slightly on the second beat. Listen to the two endings. If your lips feel comfortable, return the reed to its starting position and repeat the pair.",
+            "bak": "Do you hear the slide only at the end of the second tone?",
+            "kurtarma": "If the slide starts early, hold the reed still throughout beat one.",
+            "ipucu": "Same start, two different endings."
+          }
         }
       ]
     },
@@ -344,9 +392,9 @@
       "sira": 6,
       "baslik": "Kıyıda yankı",
       "en": "Echo by the shore",
-      "alt": "İki kısa cümleyi bir ezgide birleştir.",
-      "alt_en": "Join two short phrases into a tune.",
-      "dk": 5,
+      "alt": "İki cümleyi birleştir, kaydını dinle ve ezgiyi tekrarla.",
+      "alt_en": "Join the two phrases, listen to your recording and repeat the tune.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -395,6 +443,22 @@
           "kontrol": "Ezgi yükseliyor, kısa bir sessizlikten sonra başladığı sese dönüyor.",
           "kurtarma": "Ara seni şaşırtırsa susarken iki parmağı da yukarıda tut ve içinden ikiye kadar say.",
           "ipucu": "Yüksel, bekle, geri dön."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyı tekrarla",
+          "anlatim": "Kıyıda yankı’yı çalarken kendini kaydet. Kaydı dinle ve kapat. Tüm delikler kapalı başla. Sağ serçeyi, sonra sağ yüzüğü kaldırarak bir, bir, iki vuruş çal. İki vuruş sus. İki parmak havada başla, önce yüzüğü sonra serçeyi indirerek aynı ritimle yanıt ver.",
+          "bak": "Kayıttaki sessizliği tekrarda da duyuyor musun?",
+          "kontrol": "Soru ve yanıtın son sesleri eşit sürüyor.",
+          "kurtarma": "Yanıt erken gelirse kaydı dinlerken aradaki iki vuruşu sesli say.",
+          "ipucu": "Önce dinle, sonra yankıla.",
+          "en": {
+            "baslik": "Echo the tune",
+            "anlatim": "Record yourself playing Echo by the shore. Listen to the recording and switch it off. Start with all holes covered. Play for one, one and two beats, lifting your right little finger and then your right ring finger. Rest for two beats. Start with both fingers up and answer in the same rhythm, lowering the ring finger and then the little finger.",
+            "bak": "Can you hear the same pause as in the recording when you repeat the tune?",
+            "kurtarma": "If the answer comes early, count the two beats aloud as you listen to the recording.",
+            "ipucu": "Listen first, then echo."
+          }
         }
       ]
     }

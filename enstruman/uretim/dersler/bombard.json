@@ -121,35 +121,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bir vuruş çal",
-          "anlatim": "Sabit Si bemolü dinle. “Te” ile Si bemolü bir vuruş çal, ardından üç vuruş sus. Sesi referansla karşılaştır.",
+          "anlatim": "Sabit Si bemolü dinleyip referansı kapat. Altı delik kapalıyken “te” ile Si bemolü bir vuruş çal, üç vuruş sus. Sesi az önce duyduğun Si bemolle karşılaştır.",
           "bak": "Ses hemen başlıyor mu?",
           "kontrol": "Kısa sesin ardından sessizlik duyuluyor.",
           "kurtarma": "Önce hava sesi gelirse dilini çekerken havayı hazır tut.",
           "ipucu": "Bir çal, üç sus.",
           "en": {
             "baslik": "Play one beat",
-            "anlatim": "Listen to the B-flat drone. Start B-flat with “te” for one beat, then rest for three. Compare with the drone.",
+            "anlatim": "Listen to the B-flat drone and turn it off. Cover all six holes. Start B-flat with “te” and play for one beat, then rest for three. Compare your note with the B-flat you just heard.",
             "ipucu": "Play one, rest three.",
             "bak": "Does the note speak promptly?",
             "kurtarma": "If air comes first, have the air ready as the tongue releases."
+          },
+          "hedef": {
+            "notalar": "Bb4 -",
+            "sureler": "1 3",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki vuruşa uzat",
-          "anlatim": "Referansı kapat. Si bemolü tek “te” ile başlat. İçinden bir, iki sayarken havayı sabit tut. Çalgıyı indirip dinlen.",
+          "anlatim": "Si bemolü tek “te” ile başlat. İçinden bir, iki sayarken havayı sabit tut. İki vuruşun sonunda çalgıyı indirip dinlen.",
           "bak": "Sesin ortasında kesinti var mı?",
           "kontrol": "İki vuruş boyunca tek ses duyuluyor.",
           "kurtarma": "Dudakların yorulursa ara ver, sonra bir vuruşa dön.",
           "ipucu": "İkinci vuruşta dilini oynatma.",
           "en": {
             "baslik": "Stretch to two beats",
-            "anlatim": "Stop the drone. Start B-flat with one “te”. Keep the air steady as you count one, two silently. Lower the instrument and rest.",
+            "anlatim": "Start B-flat with one “te”. Keep the air steady as you count one, two silently. After two beats, lower the instrument and rest.",
             "ipucu": "Keep your tongue still on beat two.",
             "bak": "Is there a break in the middle?",
             "kurtarma": "If your lips tire, pause and return to one beat."
+          },
+          "hedef": {
+            "notalar": "Bb4",
+            "sureler": "2",
+            "tempo": 72
+          }
+        },
+        {
+          "baslik": "Kısa çal, uzun cevap ver",
+          "anlatim": "Si bemolü bir vuruş çal, bir vuruş sus. Yeniden “te” diyerek Si bemolü iki vuruş tut.",
+          "bak": "İkinci ses ilkinden iki kat uzun mu?",
+          "kurtarma": "İkinci sesi erken kesiyorsan üflemeden “te, sus, te-e” diye say.",
+          "ipucu": "Son sesi üçte başlat, dört boyunca sürdür.",
+          "en": {
+            "baslik": "Play short, answer long",
+            "anlatim": "Play B-flat for one beat, then rest for one. Start B-flat again with “te” and hold it for two beats.",
+            "bak": "Is the second note twice as long as the first?",
+            "kurtarma": "If you cut the second note short, count “te, rest, te-e” without blowing.",
+            "ipucu": "Start the last note on three and hold through four."
+          },
+          "kontrol": "Kısa Si bemolle uzun Si bemol arasında bir vuruş sessizlik var.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "Bb4 - Bb4",
+            "sureler": "1 1 2",
+            "tempo": 72
           }
         }
       ]
@@ -182,23 +213,28 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yükselişi dinle",
-          "anlatim": "Tıkaçların takılıyken Si bemolü sabit sesle kontrol et. Referansı kapat. Altıncı deliği açıp “te” ile kısa bir Do çal.",
+          "anlatim": "Tıkaçların takılıyken Si bemolü sabit sesle kontrol et. Referansı kapat. Altıncı deliği açıp “te” ile Do sesini bir vuruş çal, bir vuruş sus.",
           "bak": "Do daha ince mi?",
           "kontrol": "Si bemolden daha ince bir ses duyuluyor.",
           "kurtarma": "Fark belirsizse sağ yüzük parmağının deliği gölgelemediğine bak.",
           "ipucu": "Önce deliği aç, sonra çal.",
           "en": {
             "baslik": "Listen for the rise",
-            "anlatim": "With earplugs in, check B-flat against the drone. Stop the drone. Open hole six and play a short C with “te”.",
+            "anlatim": "With earplugs in, check B-flat against the drone. Turn it off. Open hole six and start C with “te”. Play for one beat and rest for one.",
             "ipucu": "Open the hole before playing.",
             "bak": "Is C higher?",
             "kurtarma": "If unclear, check that your right ring finger fully clears the hole."
+          },
+          "hedef": {
+            "notalar": "C5 -",
+            "sureler": "1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çık ve dön",
           "anlatim": "Si bemol, Do, Si bemol çal. Her sese bir vuruş ver. Yalnız başta “te” yap, havayı kesmeden sağ yüzük parmağını kaldırıp geri koy.",
           "bak": "Dönüşte başlangıç sesini duyuyor musun?",
@@ -211,6 +247,32 @@
             "ipucu": "Three notes in one breath.",
             "bak": "Do you hear the starting pitch again?",
             "kurtarma": "If the return is unclear, practice opening and closing hole six silently."
+          },
+          "hedef": {
+            "notalar": "Bb4 C5 Bb4",
+            "sureler": "1 1 1",
+            "tempo": 72
+          }
+        },
+        {
+          "baslik": "Do sesinde bekle",
+          "anlatim": "Dinlen. Si bemol, Do, Si bemol seslerini bağla. İlk sesi bir vuruş çal, Do sesini iki vuruş tut ve son sesi bir vuruş çal.",
+          "bak": "Sağ yüzük parmağın dördüncü vuruşta mı iniyor?",
+          "kurtarma": "Erken dönüyorsan üflemeden say ve altıncı deliği iki ile üç boyunca açık tut.",
+          "ipucu": "İkide kaldır, dörtte kapat.",
+          "en": {
+            "baslik": "Linger on C",
+            "anlatim": "Rest. Slur B-flat, C, B-flat. Play the first note for one beat, hold C for two beats and play the last note for one beat.",
+            "bak": "Does your right ring finger come down on beat four?",
+            "kurtarma": "If you return too early, count without blowing and keep hole six open through beats two and three.",
+            "ipucu": "Lift on two, cover on four."
+          },
+          "kontrol": "Ortadaki Do iki vuruş kesintisiz duyuluyor.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "Bb4 C5 Bb4",
+            "sureler": "1 2 1",
+            "tempo": 72
           }
         }
       ]
@@ -243,7 +305,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üç basamak çık",
           "anlatim": "Kulak tıkaçlarını takıp sabit Si bemolle akordu kontrol et. Referansı kapat. Si bemol, Do, Re çal. Her vuruşta bir ses çalarken sağ elinde önce yüzük, sonra orta parmağını kaldır.",
           "bak": "Arada Do belirgin mi?",
@@ -252,26 +314,57 @@
           "ipucu": "Yüzük, sonra orta.",
           "en": {
             "baslik": "Climb three steps",
-            "anlatim": "Put in your earplugs and check tuning with a B-flat drone. Stop the drone. Play B-flat, C, D, one note per beat. Lift your right ring finger first, then your middle finger.",
+            "anlatim": "Put in your earplugs and check tuning with a B-flat drone. Turn it off. Play B-flat, C, D, one note per beat. Lift your right ring finger first, then your middle finger.",
             "ipucu": "Ring, then middle.",
             "bak": "Is the C in between clear?",
             "kurtarma": "If C disappears, keep the middle finger down until the D beat."
+          },
+          "hedef": {
+            "notalar": "Bb4 C5 D5",
+            "sureler": "1 1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Geri in",
-          "anlatim": "Dinlen. Beşinci ve altıncı delikler açıkken “te” ile Re çal. Sağ orta parmağını koyarak Do'ya, ardından sağ yüzük parmağını koyarak Si bemole in. Sesleri bağla.",
+          "anlatim": "Dinlen. Re, Do, Si bemol seslerini birer vuruş bağla. Beşinci ve altıncı delikler açıkken “te” ile başla. Sırayla sağ orta ve yüzük parmaklarını indir.",
           "bak": "İnişte hava kesiliyor mu?",
           "kontrol": "Re'den Si bemole inerken Do duyuluyor.",
           "kurtarma": "İki parmak birlikte iniyorsa Do'da bir vuruş daha kal.",
           "ipucu": "Önce beşi, sonra altıyı kapat.",
           "en": {
             "baslik": "Come back down",
-            "anlatim": "Rest. With holes five and six open, start D with “te”. Put down your right middle finger for C, then your right ring finger for B-flat. Slur the notes.",
+            "anlatim": "Rest. Slur D, C, B-flat for one beat each. Start with “te” with holes five and six open. Lower your right middle finger, then your right ring finger.",
             "ipucu": "Close five, then six.",
             "bak": "Does the air stop on the way down?",
             "kurtarma": "If both fingers land together, stay on C for an extra beat."
+          },
+          "hedef": {
+            "notalar": "D5 C5 Bb4",
+            "sureler": "1 1 1",
+            "tempo": 72
+          }
+        },
+        {
+          "baslik": "Do’dan Re’ye çık ve dön",
+          "anlatim": "Dinlen. Do, Re, Do seslerini birer vuruş bağla, dördüncü vuruşta sus. Altıncı delik açık kalsın. Yalnız sağ orta parmağını kaldırıp indir.",
+          "bak": "İlk ve son Do aynı mı duyuluyor?",
+          "kurtarma": "Dönüşte ses değişik gelirse beşinci deliği tam kapattığını kontrol et.",
+          "ipucu": "Yüzük parmağını yukarıda tut.",
+          "en": {
+            "baslik": "Step from C to D and back",
+            "anlatim": "Rest. Slur C, D, C for one beat each, then rest on beat four. Keep hole six open. Lift and lower only your right middle finger.",
+            "bak": "Do the first and last C sound the same?",
+            "kurtarma": "If the returning note sounds different, check that you fully cover hole five.",
+            "ipucu": "Keep your ring finger raised."
+          },
+          "kontrol": "Re’den sonra başlangıçtaki Do duyuluyor ve ardından sessizlik geliyor.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C5 D5 C5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 72
           }
         }
       ]
@@ -288,51 +381,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Aynı sesi tekrarla",
-          "anlatim": "Tıkaçlarını tak. Sabit sesle Si bemolü kontrol edip referansı kapat. Altı delik kapalıyken tek nefeste “te te” ile iki kısa Si bemol çal.",
+          "anlatim": "Tıkaçlarını tak. Sabit sesle Si bemolü kontrol edip referansı kapat. Altı delik kapalıyken tek nefeste “te te” ile Si bemol, Si bemol çal. Her sese bir vuruş ver.",
           "bak": "İki başlangıç da net mi?",
           "kontrol": "Aynı perdede iki ayrı ses duyuluyor.",
           "kurtarma": "Sesler birleşirse ikinci “te” için dilini kamış ucuna hafifçe dokundur.",
           "ipucu": "Parmaklar sabit, dil hareketli.",
           "en": {
             "baslik": "Repeat one pitch",
-            "anlatim": "Put in your earplugs. Check B-flat against the drone and turn it off. Cover all six holes and play two short B-flats in one breath with “te te”.",
+            "anlatim": "Put in your earplugs. Check B-flat against the drone and turn it off. Cover all six holes and play B-flat, B-flat in one breath with “te te”. Give each note one beat.",
             "ipucu": "Still fingers, moving tongue.",
             "bak": "Are both attacks clear?",
             "kurtarma": "If the notes merge, lightly touch the reed tip for the second “te”."
+          },
+          "hedef": {
+            "notalar": "Bb4 Bb4",
+            "sureler": "1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Do'ya bağla",
-          "anlatim": "Si bemolü “te” ile başlat. İkinci vuruşta sağ yüzük parmağını kaldır. Dili tekrar kullanmadan Do'ya geç.",
+          "anlatim": "Si bemol, Do çal. İlk vuruşta “te” ile başla. İkinci vuruşta sağ yüzük parmağını kaldırıp dili tekrar kullanmadan Do sesini bir vuruş çal.",
           "bak": "Ses değişirken yeni bir “te” geliyor mu?",
           "kontrol": "Tek başlangıçtan sonra ses inceliyor.",
           "kurtarma": "Arada boşluk varsa hava akışını iki vuruş boyunca sürdür.",
           "ipucu": "Bir dil vuruşu, iki perde.",
           "en": {
             "baslik": "Slur up to C",
-            "anlatim": "Start B-flat with “te”. Lift the right ring finger on beat two. Move to C without tonguing again.",
+            "anlatim": "Play B-flat, C. Start with “te” on beat one. On beat two, lift your right ring finger and play C for one beat without tonguing again.",
             "ipucu": "One attack, two pitches.",
             "bak": "Do you hear another “te” as the pitch changes?",
             "kurtarma": "If there is a gap, sustain the airflow through both beats."
+          },
+          "hedef": {
+            "notalar": "Bb4 C5",
+            "sureler": "1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bu kez Do'yu ayır",
-          "anlatim": "Dinlenip yine Si bemol, Do çal. Bu kez sağ yüzük parmağın kalktığı anda ikinci “te”yi yap. Önceki geçişle karşılaştır.",
+          "anlatim": "Dinlenip yine Si bemol, Do çal. Her sese bir vuruş ver. Bu kez sağ yüzük parmağın kalktığı anda ikinci “te”yi yap. Önceki geçişle karşılaştır.",
           "bak": "Do'nun başı daha belirgin mi?",
           "kontrol": "Do ayrı bir dil vuruşuyla başlıyor.",
           "kurtarma": "Araya kısa bir ses girerse yavaşla, parmakla dili aynı anda hareket ettir.",
           "ipucu": "Parmak ve dil birlikte.",
           "en": {
             "baslik": "Now tongue the C",
-            "anlatim": "Rest and play B-flat, C again. This time give the second “te” just as your right ring finger lifts. Compare with the previous transition.",
+            "anlatim": "Rest and play B-flat, C again, one beat each. This time give the second “te” just as your right ring finger lifts. Compare with the previous transition.",
             "ipucu": "Finger and tongue together.",
             "bak": "Is the start of C clearer?",
             "kurtarma": "If an extra note slips in, slow down and move finger and tongue together."
+          },
+          "hedef": {
+            "notalar": "Bb4 C5",
+            "sureler": "1 1",
+            "tempo": 72
           }
         }
       ]
@@ -365,7 +473,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soruyu çal",
           "anlatim": "Tıkaçlarını takıp Si bemolü sabit sesle karşılaştır. Referansı kapat. Si bemol, Do, Re çal. Her vuruşu “te” ile başlat. Dördüncü vuruşta sus.",
           "bak": "Re'den sonra boşluk var mı?",
@@ -378,10 +486,15 @@
             "ipucu": "Three notes, one rest.",
             "bak": "Is there space after D?",
             "kurtarma": "If D is late, lift your right middle finger with the third “te”."
+          },
+          "hedef": {
+            "notalar": "Bb4 C5 D5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Cevabı bağla",
           "anlatim": "Re ile başla. Tek “te” ile Re, Do, Si bemol çal. Her sese bir vuruş ver. Dördüncü vuruşta sus.",
           "bak": "İniş tek nefeste mi?",
@@ -394,22 +507,32 @@
             "ipucu": "Tongue only D in the answer.",
             "bak": "Is the descent in one breath?",
             "kurtarma": "If the last note breaks up, center your right ring finger over hole six."
+          },
+          "hedef": {
+            "notalar": "D5 C5 Bb4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Si bemol, Do, Re seslerini ayrı çal. Bir vuruş susup nefes al. Re, Do, Si bemol seslerini bağla. Bir vuruş sus ve çalgıyı indir.",
+          "anlatim": "Her sese bir vuruş ver. Si bemol, Do, Re seslerini ayrı çal. Bir vuruş susup nefes al. Re, Do, Si bemol seslerini bağla. Bir vuruş sus ve çalgıyı indir.",
           "bak": "Sessizliğin iki yanında da Re duyuluyor mu?",
           "kontrol": "Soru Re'de bitiyor, cevap Re'den başlayıp Si bemolde bitiyor.",
           "kurtarma": "Nefesin yetmezse arayı uzat. Rahatlayınca cevaba başla.",
           "ipucu": "Re'de dur, Re'den dön.",
           "en": {
             "baslik": "Put both phrases together",
-            "anlatim": "Tongue B-flat, C, D separately. Rest one beat and breathe. Slur D, C, B-flat. Rest one beat and lower the instrument.",
+            "anlatim": "Give each note one beat. Tongue B-flat, C, D separately. Rest one beat and breathe. Slur D, C, B-flat. Rest one beat and lower the instrument.",
             "ipucu": "Stop on D, return from D.",
             "bak": "Do you hear D on both sides of the pause?",
             "kurtarma": "If short of breath, extend the pause. Start the answer when comfortable."
+          },
+          "hedef": {
+            "notalar": "Bb4 C5 D5 - D5 C5 Bb4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 72
           }
         }
       ]

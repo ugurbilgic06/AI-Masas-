@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Kucağında tekerlekli lir",
       "en": "The hurdy-gurdy on your lap",
-      "alt": "Çalgıyı yerleştir ve açık Sol sesini kontrol et",
-      "alt_en": "Position the instrument and check open G",
+      "alt": "Çalgıyı yerleştir, akordu kontrol et ve açık Sol çal",
+      "alt_en": "Settle the instrument, check the tuning and play open G",
       "dk": 6,
       "adimlar": [
         {
@@ -58,6 +58,27 @@
             "bak": "Can you hear another tone too?",
             "kurtarma": "If G4 isn’t centered, stop. Confirm the string and get your teacher’s help tuning before playing."
           }
+        },
+        {
+          "baslik": "İki vuruş açık Sol",
+          "bak": "İkinci vuruşta ses sürüyor mu?",
+          "kontrol": "İki vuruş boyunca tek bir Sol duyuluyor.",
+          "kurtarma": "Ses erken kesilirse topuzun hareketini ikinci vuruşun sonuna kadar sürdür.",
+          "ipucu": "İki sayı, tek ses.",
+          "en": {
+            "baslik": "Open G for two beats",
+            "bak": "Is the note still sounding on beat two?",
+            "kurtarma": "If the sound cuts out early, keep the knob moving through the end of beat two.",
+            "ipucu": "Two counts, one note.",
+            "anlatim": "Turn the crank clockwise with no keys pressed. Hold open G for two beats. Stop the crank at the end of beat two. (G4)"
+          },
+          "tur": "nota",
+          "anlatim": "Tuşlara basmadan kolu saat yönünde çevir. Açık Sol sesini iki vuruş boyunca sürdür. İkinci vuruş bitince kolu durdur. (G4)",
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -66,10 +87,10 @@
       "enstruman": "hurdy-gurdy",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Kesintisiz bir ses",
-      "en": "One continuous tone",
-      "alt": "Sağ elle eşit hızda dönmeyi öğren",
-      "alt_en": "Learn to turn evenly with your right hand",
+      "baslik": "Sesi sürdür ve yeniden başlat",
+      "en": "Sustain and restart the sound",
+      "alt": "Açık Sol çalarken turları birleştir ve bir vuruş sus",
+      "alt_en": "Link turns on open G and rest for one beat",
       "dk": 4,
       "adimlar": [
         {
@@ -89,35 +110,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Turları birleştir",
-          "anlatim": "Tuşlara dokunma. Sağ elinle iki turu durmadan birbirine bağla. Tekerlek yay gibi teli sürter. Tur değişirken sesi dinle.",
+          "anlatim": "Tuşlara dokunma. Tekerlek yay gibi teli sürter. Açık Sol sesini dört vuruş sürdür. İlk iki vuruşta bir tur, sonraki iki vuruşta bir tur daha yap. Tepeden geçerken sesi kesme. (G4)",
           "bak": "Tepede ses kesiliyor mu?",
           "kontrol": "İki tur boyunca tek bir uzun ses duyuluyor.",
           "kurtarma": "Tepede bekliyorsan bu kez topuzun tepeyi geçişine odaklan.",
           "ipucu": "Tepe bir geçiş noktası.",
           "en": {
             "baslik": "Join the turns",
-            "anlatim": "Leave the keys alone. Link two turns with your right hand without stopping. The wheel bows the string. Listen as one turn leads into the next.",
+            "anlatim": "Leave the keys free. The wheel bows the string. Sustain open G for four beats. Make one turn over the first two beats and another over the next two. Keep the sound going as you pass the top. (G4)",
             "ipucu": "Keep moving through the top.",
             "bak": "Does the tone break at the top?",
             "kurtarma": "If you pause at the top, focus on moving past it."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "4",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Dört sayıda tek ses",
-          "anlatim": "Açık Sol çalarken içinden eşit aralıklarla bir, iki, üç, dört say. Dört bitince kolu durdur. Elin yorulursa ara ver.",
-          "bak": "Ses her sayıda kabarıyor mu?",
-          "kontrol": "Ses belirgin biçimde dalgalanmadan sürüyor.",
-          "kurtarma": "Dalgalanıyorsa saymayı bırakıp düzgün bir daireye dön. Sonra yeniden say.",
-          "ipucu": "Sayıları kolunla vurgulama.",
+          "tur": "nota",
+          "baslik": "Bir vuruş sus",
+          "anlatim": "Dörde kadar eşit say. İlk iki vuruşta açık Sol çal. Üçte kolu durdur ve bir vuruş sus. Dörtte saat yönünde yeniden çevirip bir vuruş açık Sol çal. Elin yorulursa ara ver. (G4 - G4)",
+          "bak": "Üçüncü vuruş sessiz mi?",
+          "kontrol": "Sessizlikten sonra kısa bir Sol duyuluyor.",
+          "kurtarma": "Sus sırasında ses sürerse önce kolu durdurup yeniden başlatmayı dene. Sonra eşit sayarak çal.",
+          "ipucu": "İki vuruş çal, bir sus, bir çal.",
           "en": {
-            "baslik": "One tone for four counts",
-            "anlatim": "Play open G and silently count one, two, three, four evenly. Stop the crank after four. Rest if your hand gets tired.",
-            "ipucu": "Keep the beats out of the crank motion.",
-            "bak": "Does the sound swell on each count?",
-            "kurtarma": "If it pulses, stop counting and return to a smooth circle. Then count again."
+            "baslik": "Rest for one beat",
+            "anlatim": "Count evenly to four. Play open G for the first two beats. Stop the crank on three and rest for one beat. On four, turn clockwise again and play open G for one beat. Take a break if your hand gets tired. (G4 - G4)",
+            "ipucu": "Play for two beats, rest for one, play for one.",
+            "bak": "Is beat three silent?",
+            "kurtarma": "If the sound continues during the rest, first practice stopping and restarting the crank. Then play while counting evenly."
+          },
+          "hedef": {
+            "notalar": "G4 - G4",
+            "sureler": "2 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -150,35 +181,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol sesinden La sesine",
-          "anlatim": "Açık Sol akordunu kontrol et. Sağ elinle düzgün çevirirken açık Sol sesini dinle. Sol elinle La tuşuna basılı tut. Sesin inceldiğini dinle, sonra kolu durdur.",
+          "anlatim": "Açık Sol akordunu kontrol et. Sağ elinle düzgün çevirirken iki vuruş açık Sol çal. Sol elinle La tuşuna basıp iki vuruş La çal. Sesin inceldiğini dinle, sonra kolu durdur. (G4 A4)",
           "bak": "Tuşa basınca ses inceliyor mu?",
           "kontrol": "Açık sesten daha ince bir ses duyuluyor.",
           "kurtarma": "Ses değişmiyorsa dur ve alt sıranın en solundaki tuşu yeniden bul.",
           "ipucu": "Sağ el aynı hızda.",
           "en": {
             "baslik": "From G to A",
-            "anlatim": "Check open G tuning. Listen to open G as your right hand turns evenly. Hold the A key down with your left hand. Listen for the rise in pitch, then stop the crank.",
+            "anlatim": "Check open G tuning. Turn evenly with your right hand and play open G for two beats. Press the A key with your left hand and play A for two beats. Listen for the rise in pitch, then stop the crank. (G4 A4)",
             "ipucu": "Keep the right hand steady.",
             "bak": "Does the pitch rise when you press?",
             "kurtarma": "If the pitch stays the same, stop and locate the far-left lower key again."
+          },
+          "hedef": {
+            "notalar": "G4 A4",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol sesine dön",
-          "anlatim": "Açık Sol ile başla. İki sayı sonra La tuşuna bas. İki sayı tutup bırak. Açık Sol sesini iki sayı daha sürdür.",
+          "anlatim": "Açık Sol ile başla. İki sayı sonra La tuşuna bas. İki sayı tutup bırak. Açık Sol sesini iki sayı daha sürdür. (G4 A4 G4)",
           "bak": "Başlangıç ve bitiş aynı mı?",
           "kontrol": "Ses yükselip başladığı sese dönüyor.",
           "kurtarma": "La sürüyorsa sol elini tuştan tamamen çek ve tuşun dönüşünü izle.",
           "ipucu": "Sol, La, Sol. Her ses iki sayı.",
           "en": {
             "baslik": "Return to G",
-            "anlatim": "Start on open G. After two counts press A. Hold for two counts and release. Keep open G sounding for two more counts.",
+            "anlatim": "Start on open G. After two counts press A. Hold for two counts and release. Keep open G sounding for two more counts. (G4 A4 G4)",
             "ipucu": "G, A, G. Two counts each.",
             "bak": "Do the start and end sound alike?",
             "kurtarma": "If A continues, take your left hand fully off the key and watch it return."
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4",
+            "sureler": "2 2 2",
+            "tempo": 60
           }
         }
       ]
@@ -211,35 +252,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki ayrı yükseliş",
-          "anlatim": "Açık Sol akordunu kontrol et. Kolu eşit hızda çevir. Sol elinle La tuşuna basıp bırak. Açık Sol sesini duyunca Si tuşuna basıp bırak.",
+          "anlatim": "Açık Sol akordunu kontrol et. Kolu eşit hızda çevir. Sol, La, Sol, Si, Sol çal. Her sesi iki vuruş sürdür. La ve Si tuşlarını bıraktığında açık teli dinle. (G4 A4 G4 B4 G4)",
           "bak": "Hangi tuş daha ince ses veriyor?",
           "kontrol": "Sol sesinden Si sesine çıkış daha büyük duyuluyor.",
           "kurtarma": "İki çıkış aynıysa dur. Si için La tuşunun hemen sağındaki alt tuşu seç.",
           "ipucu": "Sol, La, Sol, Si, Sol.",
           "en": {
             "baslik": "Two different rises",
-            "anlatim": "Check open G tuning. Turn evenly. Press and release A with your left hand. When you hear open G, press and release B.",
+            "anlatim": "Check open G tuning. Turn evenly. Play G, A, G, B, G for two beats each. Listen to the open string when you release the A and B keys. (G4 A4 G4 B4 G4)",
             "ipucu": "G, A, G, B, G.",
             "bak": "Which key sounds higher?",
             "kurtarma": "If both rises sound alike, stop. For B choose the lower key immediately right of A."
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4 B4 G4",
+            "sureler": "2 2 2 2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Doğrudan geçiş",
-          "anlatim": "La tuşuna basılıyken kolu çevir. İki sayı sonra La tuşunu bırakırken Si tuşuna bas. İki sayı Si çal ve kolu durdur.",
+          "anlatim": "La tuşuna basılıyken kolu çevir. İki sayı sonra La tuşunu bırakırken Si tuşuna bas. İki sayı Si çal ve kolu durdur. (A4 B4)",
           "bak": "Arada açık Sol duyuluyor mu?",
           "kontrol": "La ile Si arasında açık Sol duyulmuyor.",
           "kurtarma": "Araya Sol girerse kolu durdurup bırakma ve basma hareketlerini aynı anda dene.",
           "ipucu": "Biri kalkarken diğeri insin.",
           "en": {
             "baslik": "A direct change",
-            "anlatim": "Start cranking with A held down. After two counts release A as you press B. Play B for two counts and stop the crank.",
+            "anlatim": "Start cranking with A held down. After two counts release A as you press B. Play B for two counts and stop the crank. (A4 B4)",
             "ipucu": "Release one as you press the other.",
             "bak": "Can you hear open G in between?",
             "kurtarma": "If G slips in, stop the crank and practice releasing and pressing at the same instant."
+          },
+          "hedef": {
+            "notalar": "A4 B4",
+            "sureler": "2 2",
+            "tempo": 60
           }
         }
       ]
@@ -256,51 +307,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dört vuruşu hazırla",
-          "anlatim": "Açık Sol akordunu kontrol et. Kolu düzgün çevirirken bir, iki, üç, dört diye eşit say. Her sayı bir vuruş. Açık Sol sesini dört vuruş boyunca sürdür.",
+          "anlatim": "Açık Sol akordunu kontrol et. Kolu düzgün çevirirken bir, iki, üç, dört diye eşit say. Her sayı bir vuruş. Açık Sol sesini dört vuruş boyunca sürdür. (G4)",
           "bak": "Sayılar eşit aralıklı mı?",
           "kontrol": "Tek ses boyunca sayış düzenli duyuluyor.",
           "kurtarma": "Sonlara doğru hızlanıyorsan kolu durdurup önce sesli say.",
           "ipucu": "Dört eşit vuruş.",
           "en": {
             "baslik": "Prepare four beats",
-            "anlatim": "Check open G tuning. Count one, two, three, four evenly while cranking smoothly. Each count is one beat. Sustain open G for four beats.",
+            "anlatim": "Check open G tuning. Count one, two, three, four evenly while cranking smoothly. Each count is one beat. Sustain open G for four beats. (G4)",
             "ipucu": "Four equal beats.",
             "bak": "Are the counts evenly spaced?",
             "kurtarma": "If you speed up near the end, stop cranking and count aloud first."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "4",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yukarı çık",
-          "anlatim": "Birde açık Sol çal. İkide La tuşuna bas. Üçte La tuşundan Si tuşuna geç. Dört boyunca Si tuşunu basılı tut, sonra kolu durdur.",
+          "anlatim": "Birde açık Sol çal. İkide La tuşuna bas. Üçte La tuşundan Si tuşuna geç. Dört boyunca Si tuşunu basılı tut, sonra kolu durdur. (G4 A4 B4)",
           "bak": "Dörtte yeni bir ses başlıyor mu?",
           "kontrol": "Si sesi önceki seslerin her birinden uzun sürüyor.",
           "kurtarma": "Si kısa kalıyorsa üç ve dört derken aynı tuşta kal.",
           "ipucu": "Sol, La, iki vuruş Si.",
           "en": {
             "baslik": "Climb up",
-            "anlatim": "Play open G on one. Press A on two. Change from A to B on three. Hold B through four, then stop the crank.",
+            "anlatim": "Play open G on one. Press A on two. Change from A to B on three. Hold B through four, then stop the crank. (G4 A4 B4)",
             "ipucu": "G, A, two beats of B.",
             "bak": "Does a new tone start on four?",
             "kurtarma": "If B ends early, stay on the same key as you say three and four."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Aşağı in",
-          "anlatim": "Si tuşuna basarak başla. Birde Si çal, ikide hemen soldaki La tuşuna geç. Üçte tuşu bırak ve dört bitene kadar açık Sol çal.",
+          "anlatim": "Si tuşuna basarak başla. Birde Si çal, ikide hemen soldaki La tuşuna geç. Üçte tuşu bırak ve dört bitene kadar açık Sol çal. (B4 A4 G4)",
           "bak": "Ses iki basamakta iniyor mu?",
           "kontrol": "İki kısa sesin ardından uzun bir Sol duyuluyor.",
           "kurtarma": "La duyulmuyorsa Si tuşunun geri geldiğine bak ve daha yavaş say.",
           "ipucu": "Si, La, iki vuruş Sol.",
           "en": {
             "baslik": "Come down",
-            "anlatim": "Start with B pressed. Play B on one, change to A immediately to its left on two. Release on three and play open G through four.",
+            "anlatim": "Start with B pressed. Play B on one, change to A immediately to its left on two. Release on three and play open G through four. (B4 A4 G4)",
             "ipucu": "B, A, two beats of G.",
             "bak": "Does the pitch descend in two steps?",
             "kurtarma": "If A is missing, check that B returns and count more slowly."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -317,51 +383,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İlk dört vuruş",
-          "anlatim": "Açık Sol akordunu kontrol et. Birde açık Sol çal, ikide La tuşuna bas, üçte bırak, dörtte yeniden La tuşuna bas. Dört bitince dur.",
+          "anlatim": "Açık Sol akordunu kontrol et. Her vuruşta bir ses çal. Birde açık Sol, ikide La, üçte tuşu bırakıp açık Sol, dörtte yeniden La çal. Dört bitince dur. (G4 A4 G4 A4)",
           "bak": "La sesi hangi vuruşlarda geliyor?",
           "kontrol": "İki ve dörtte aynı ince ses duyuluyor.",
           "kurtarma": "Sesler karışırsa yalnız Sol ve La çal. Aynısını hemen tekrarla.",
           "ipucu": "Sol, La, Sol, La.",
           "en": {
             "baslik": "The opening four beats",
-            "anlatim": "Check open G tuning. Play open G on one, press A on two, release on three and press A again on four. Stop after four.",
+            "anlatim": "Check open G tuning. Play one note per beat. Play open G on one, A on two, release the key for open G on three and play A again on four. Stop after four. (G4 A4 G4 A4)",
             "ipucu": "G, A, G, A.",
             "bak": "On which beats do you hear A?",
             "kurtarma": "If you lose the pattern, play just G and A. Repeat that pair immediately."
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Son dört vuruş",
-          "anlatim": "Bu kez beşten say. Beşte Si, altıda La çal. Yedide La tuşunu bırak. Açık Sol sesini sekiz bitene kadar sürdür.",
+          "anlatim": "Bu kez beşten say. Beşte Si, altıda La çal. Yedide La tuşunu bırak. Açık Sol sesini sekiz bitene kadar sürdür. (B4 A4 G4)",
           "bak": "Sekizde ses sürüyor mu?",
           "kontrol": "Ezgi uzun bir açık Sol sesiyle bitiyor.",
           "kurtarma": "Erken duruyorsan yedi ve sekizi sesli sayarken kolu çevir.",
           "ipucu": "Si, La, uzun Sol.",
           "en": {
             "baslik": "The closing four beats",
-            "anlatim": "Count from five this time. Play B on five and A on six. Release A on seven. Sustain open G through eight.",
+            "anlatim": "Count from five this time. Play B on five and A on six. Release A on seven. Sustain open G through eight. (B4 A4 G4)",
             "ipucu": "B, A, long G.",
             "bak": "Is the tone still sounding on eight?",
             "kurtarma": "If you stop early, keep turning as you say seven and eight aloud."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çemberi tamamla",
-          "anlatim": "Kolu hiç durdurmadan çal. Birden dörde Sol, La, Sol, La. Beşte Si, altıda La, yedi ve sekizde tek uzun Sol. Sekiz bitince kolu durdur ve elini dinlendir.",
+          "anlatim": "Kolu hiç durdurmadan çal. Birden dörde Sol, La, Sol, La. Beşte Si, altıda La, yedi ve sekizde tek uzun Sol. Sekiz bitince kolu durdur ve elini dinlendir. (G4 A4 G4 A4 B4 A4 G4)",
           "bak": "Dörtten beşe geçerken ses kesiliyor mu?",
           "kontrol": "Ezgi kesilmeden en ince sese çıkıp başlangıç sesine dönüyor.",
           "kurtarma": "Birleşme yerinde duruyorsan yalnız dört, beş, altıyı La, Si, La olarak çalış. Sonra baştan çal.",
           "ipucu": "Dörtte La, beşte Si.",
           "en": {
             "baslik": "Complete the circle",
-            "anlatim": "Play without stopping the crank. On beats one through four play G, A, G, A. Play B on five, A on six and one long G on seven and eight. Stop after eight and rest your hand.",
+            "anlatim": "Play without stopping the crank. On beats one through four play G, A, G, A. Play B on five, A on six and one long G on seven and eight. Stop after eight and rest your hand. (G4 A4 G4 A4 B4 A4 G4)",
             "ipucu": "A on four, B on five.",
             "bak": "Does the sound break between four and five?",
             "kurtarma": "If you pause at the join, practice just beats four, five and six as A, B, A. Then play from the start."
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4 A4 B4 A4 G4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
           }
         }
       ]

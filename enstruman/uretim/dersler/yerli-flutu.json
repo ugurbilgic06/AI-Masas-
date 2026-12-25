@@ -7,9 +7,9 @@
       "sira": 1,
       "baslik": "Flütü tanı ve akordu kontrol et",
       "en": "Meet the flute and check its tuning",
-      "alt": "Altı deliği bul ve kalın La sesini dinle.",
-      "alt_en": "Find the six holes and listen to low A.",
-      "dk": 4,
+      "alt": "Altı deliği bul, kalın La’yı dinle ve tekrarla.",
+      "alt_en": "Find the six holes, listen to low A and echo it.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -58,6 +58,22 @@
             "bak": "Is the low sound steady or does it suddenly jump higher?",
             "kurtarma": "If it squeaks, ease off and check the seals. If A is slightly sharp, blow more gently. If slightly flat, add a little air."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kalın La yankısı",
+          "anlatim": "Bütün delikleri kapat. Kalın La çalarken içinden iki say. İki sayım susup rahatça nefes al. İlk sesi hatırla ve aynı yumuşaklıkta iki sayım kalın La çal.",
+          "bak": "İkinci La ilk ses kadar yumuşak mı?",
+          "kontrol": "İki kalın La arasında sessizlik duyuluyor.",
+          "kurtarma": "Nefesin yetmezse her La için bir sayımla başla.",
+          "ipucu": "Susarken parmaklarını yerinde tut.",
+          "en": {
+            "baslik": "Low A echo",
+            "anlatim": "Cover all the holes. Play low A for two silent counts. Rest for two counts and breathe comfortably. Recall the first sound and echo it with an equally gentle low A for two counts.",
+            "ipucu": "Keep your fingers in place during the rest.",
+            "bak": "Is the second A as gentle as the first?",
+            "kurtarma": "If you run short of breath, start with one count for each A."
+          }
         }
       ]
     },
@@ -68,9 +84,9 @@
       "sira": 2,
       "baslik": "La'dan Do'ya",
       "en": "From A to C",
-      "alt": "Tek parmakla sesi değiştir ve geri dön.",
-      "alt_en": "Change pitch with one finger and return.",
-      "dk": 3,
+      "alt": "Tek parmakla Do’ya çık ve dönüşte kalın La’yı uzat.",
+      "alt_en": "Lift one finger for C and hold low A longer on the way back.",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
@@ -91,14 +107,14 @@
         {
           "tur": "serbest",
           "baslik": "Do'yu duy",
-          "anlatim": "Tüm delikler kapalıyken kalın La çal. Durup nefes al. Yalnız 6. deliği açıp aynı yumuşak nefesle Do çal.",
+          "anlatim": "Tüm delikler kapalıyken kalın La çal. Durup nefes al. Yalnız 6. deliği açıp aynı yumuşak nefesle Do çal. Her sesi iki sayım tut. Dinlenip aynı ikiliyi tekrar çal.",
           "bak": "Do, kalın La'dan daha ince mi?",
           "kontrol": "Arada kısa bir sessizlik ve ardından daha ince bir ses duyuluyor.",
           "kurtarma": "Do boğuksa sağ yüzük parmağını deliğin üzerinden tamamen çek.",
           "ipucu": "La kapalı, Do için 6 açık.",
           "en": {
             "baslik": "Listen for C",
-            "anlatim": "Play low A with all holes closed. Pause for breath. Open only hole 6 and play C with the same gentle breath.",
+            "anlatim": "Play low A with all holes closed. Pause for breath. Open only hole 6 and play C with the same gentle breath. Hold each note for two counts. Rest and play the pair again.",
             "ipucu": "All closed for A, 6 open for C.",
             "bak": "Does C sound higher than low A?",
             "kurtarma": "If C sounds muffled, clear the hole completely with your right ring finger."
@@ -119,6 +135,22 @@
             "bak": "Do you hear the starting pitch again on the way back?",
             "kurtarma": "If the returning A cracks, center your right ring finger pad over the hole."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dalganın sonunu uzat",
+          "anlatim": "Kalın La, Do, kalın La çal. İlk iki sese birer sayım ver, son La’yı iki sayım tut. İki sayım dinlen. Duyduğun dalgayı bu kez gözünü metinden ayırarak tekrarla.",
+          "bak": "Son La boyunca 6. delik kapalı mı?",
+          "kontrol": "İki kısa sesin ardından uzun bir kalın La duyuluyor.",
+          "kurtarma": "Son ses kısalıyorsa Do’dan sonra 6’yı kapat ve nefesi iki sayım sürdür.",
+          "ipucu": "Bir, iki, üçte dön ve dört boyunca tut.",
+          "en": {
+            "baslik": "Stretch the end of the wave",
+            "anlatim": "Play low A, C, low A. Give the first two notes one count each and hold the last A for two. Rest for two counts. Repeat the wave you heard, looking away from the text.",
+            "ipucu": "Return on three and hold through four.",
+            "bak": "Is hole 6 closed throughout the last A?",
+            "kurtarma": "If the last note ends early, close 6 after C and keep the air flowing for two counts."
+          }
         }
       ]
     },
@@ -129,21 +161,21 @@
       "sira": 3,
       "baslik": "Sağ elle Re ve Mi",
       "en": "D and E with the right hand",
-      "alt": "Sağ elin üç deliğini sırayla açıp kapat.",
-      "alt_en": "Open and close the three right-hand holes in order.",
-      "dk": 4,
+      "alt": "Sağ elle Do’dan Mi’ye çık. Kalın La’ya inişi ve Mi’den Re’ye dönüşü çalış.",
+      "alt_en": "Climb from C to E with your right hand. Practise descending to low A and returning from E to D.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Do'dan Re'ye",
-          "anlatim": "Yalnız 6 açıkken Do çal. Sağ orta parmağını kaldırıp 5'i de aç. Bu ses Re. Sağ işaret parmağın 4'te kalsın.",
+          "anlatim": "Yalnız 6 açıkken Do çal. Sağ orta parmağını kaldırıp 5'i de aç. Bu ses Re. Sağ işaret parmağın 4'te kalsın. Do ve Re’yi birer sayım çal. Nefes alıp aynı geçişi tekrarla.",
           "bak": "Sağ yüzük parmağın yukarıda kaldı mı?",
           "kontrol": "Do'dan Re'ye geçerken ses bir basamak yükseliyor.",
           "kurtarma": "Ses fazla sıçrarsa sağ işaret parmağınla 4'ü yeniden ört.",
           "ipucu": "Re için 5 ve 6 açık.",
           "en": {
             "baslik": "From C to D",
-            "anlatim": "Play C with only 6 open. Lift your right middle finger to open 5 as well. This is D. Keep your right index finger on 4.",
+            "anlatim": "Play C with only 6 open. Lift your right middle finger to open 5 as well. This is D. Keep your right index finger on 4. Play C and D for one count each. Breathe and repeat the transition.",
             "ipucu": "Open 5 and 6 for D.",
             "bak": "Did your right ring finger stay up?",
             "kurtarma": "If the pitch jumps too far, reseal 4 with your right index finger."
@@ -180,6 +212,22 @@
             "bak": "Does the pitch fall each time a finger lands?",
             "kurtarma": "If you lose the order, practice E and D first. Then add C and low A."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Re’ye dön",
+          "anlatim": "Do, Re, Mi, Re çal. Her sese bir sayım ayır. Dinlen ve son Re’yi hatırla. Bu kez son Re’yi iki sayım tutarak aynı diziyi çal.",
+          "bak": "Mi’den Re’ye inerken yalnız sağ işaret parmağın mı iniyor?",
+          "kontrol": "Çıkışın ardından ses bir basamak inip Re’de kalıyor.",
+          "kurtarma": "Do’ya kadar inersen 5’i açık tutarak Mi, Re geçişini dene.",
+          "ipucu": "6 hep açık kalsın.",
+          "en": {
+            "baslik": "Return to D",
+            "anlatim": "Play C, D, E, D for one count each. Rest and recall the last D. Play the same sequence again, holding the last D for two counts this time.",
+            "ipucu": "Keep 6 open throughout.",
+            "bak": "Does only your right index finger come down from E to D?",
+            "kurtarma": "If you drop to C, practise E to D with 5 open."
+          }
         }
       ]
     },
@@ -190,21 +238,21 @@
       "sira": 4,
       "baslik": "Sol elle Sol ve ince La",
       "en": "G and high A with the left hand",
-      "alt": "Üçüncü deliği kapalı tutarak diziyi tamamla.",
-      "alt_en": "Complete the scale with hole 3 closed.",
-      "dk": 4,
+      "alt": "Üçüncü deliği kapalı tutarak ince La’ya çık ve Sol üzerinden Mi’ye dön.",
+      "alt_en": "Keep hole 3 closed as you climb to high A and return through G to E.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Mi'den Sol sesine",
-          "anlatim": "1, 2 ve 3 kapalı, sağ elin delikleri açıkken Mi çal. Sol orta parmağını kaldırarak 2'yi aç. Sol sesini dinle.",
+          "anlatim": "1, 2 ve 3 kapalı, sağ elin delikleri açıkken Mi çal. Sol orta parmağını kaldırarak 2'yi aç. Sol sesini dinle. Mi’yi bir, Sol sesini iki sayım tut. Nefes alıp tekrarla.",
           "bak": "Sol işaret ve yüzük parmakların yerinde mi?",
           "kontrol": "Sol sesinde yalnız 1 ve 3 kapalı görünüyor.",
           "kurtarma": "Sol yüzük parmağın da kalkıyorsa önce üflemeden 2'yi açıp kapat.",
           "ipucu": "Sol için 1 ve 3 kapalı.",
           "en": {
             "baslik": "From E to G",
-            "anlatim": "Play E with 1, 2 and 3 closed and the right-hand holes open. Lift your left middle finger to open 2. Listen to G.",
+            "anlatim": "Play E with 1, 2 and 3 closed and the right-hand holes open. Lift your left middle finger to open 2. Listen to G. Hold E for one count and G for two. Breathe and repeat.",
             "ipucu": "Close 1 and 3 for G.",
             "bak": "Are your left index and ring fingers still in place?",
             "kurtarma": "If your left ring finger lifts too, practice opening and closing 2 without blowing."
@@ -241,6 +289,22 @@
             "bak": "After E, did you keep 3 closed and open 2?",
             "kurtarma": "If you stumble after E, leave the right-hand holes open and practice just E, G and high A."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol üzerinden geri dön",
+          "anlatim": "Mi, Sol, ince La çal. Mi ve Sol birer sayım, ince La iki sayım sürsün. Nefes al. Aynı ritimle ince La, Sol, Mi çal. İnişi dinle ve tekrarla.",
+          "bak": "Dönüşte önce 1, sonra 2 kapanıyor mu?",
+          "kontrol": "İnce La’dan sonra Sol duyuluyor ve Mi uzuyor.",
+          "kurtarma": "Sol kaybolursa 3 kapalıyken yalnız 1’i kapatıp Sol sesinde bekle.",
+          "ipucu": "Sağ elin delikleri açık kalsın.",
+          "en": {
+            "baslik": "Come back through G",
+            "anlatim": "Play E, G, high A. Give E and G one count each and high A two. Breathe. Play high A, G, E in the same rhythm. Listen to the descent and repeat it.",
+            "ipucu": "Keep the right-hand holes open.",
+            "bak": "On the way down, does 1 close before 2?",
+            "kurtarma": "If you skip G, keep 3 closed, close just 1 and pause on G."
+          }
         }
       ]
     },
@@ -251,9 +315,9 @@
       "sira": 5,
       "baslik": "Dille ses başlat",
       "en": "Start notes with your tongue",
-      "alt": "Mi üzerinde kısa ve uzun sesleri ayır.",
-      "alt_en": "Separate short and long notes on E.",
-      "dk": 3,
+      "alt": "Mi üzerinde kısa sesleri, uzun sesleri ve susları çalış.",
+      "alt_en": "Practise short notes, long notes and rests on E.",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
@@ -274,14 +338,14 @@
         {
           "tur": "serbest",
           "baslik": "Aynı sesi tekrarla",
-          "anlatim": "Mi parmaklarını koru. Tek nefeste iki kez sessizce du yap. Arada yalnız dilin havayı bir an kessin.",
+          "anlatim": "Mi parmaklarını koru. Tek nefeste iki kez sessizce du yap. Arada yalnız dilin havayı bir an kessin. Her Mi’ye bir vuruş ver. İki vuruş susup aynı ritmi tekrarla.",
           "bak": "Parmakların sabit mi? İki başlangıcı duyuyor musun?",
           "kontrol": "Aynı yükseklikte iki ayrı Mi duyuluyor.",
           "kurtarma": "Sesler birleşiyorsa ikinci Mi'den hemen önce dil ucunu tekrar damağına değdir.",
           "ipucu": "Tek nefes, iki du.",
           "en": {
             "baslik": "Repeat the same pitch",
-            "anlatim": "Keep the E fingering. Make two unvoiced doo motions in one breath. Let just your tongue interrupt the air briefly between them.",
+            "anlatim": "Keep the E fingering. Make two unvoiced doo motions in one breath. Let just your tongue interrupt the air briefly between them. Give each E one beat. Rest for two beats and repeat the rhythm.",
             "ipucu": "One breath, two doos.",
             "bak": "Are your fingers still? Can you hear both attacks?",
             "kurtarma": "If the notes blend together, touch your tongue tip to the roof of your mouth again just before the second E."
@@ -302,6 +366,22 @@
             "bak": "Does the sound continue on beat four?",
             "kurtarma": "If you restart on four, practice holding one E through beats three and four alone."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sessiz vuruş",
+          "anlatim": "Mi çal, sus, Mi çal, Mi çal. Her biri bir vuruş sürsün. Her Mi’ye sessiz du ile başla. Nefes alıp aynı ritmi tekrarla. İkinci vuruştaki boşluğu dinle.",
+          "bak": "Üçüncü vuruşta Mi yeniden başlıyor mu?",
+          "kontrol": "Bir sessiz vuruşun ardından iki ayrı Mi duyuluyor.",
+          "kurtarma": "Erken girersen önce içinden du, sus, du, du say.",
+          "ipucu": "Susarken de saymayı sürdür.",
+          "en": {
+            "baslik": "A silent beat",
+            "anlatim": "Play E, rest, play E, play E. Give each one beat. Start each E with an unvoiced doo. Breathe and repeat the rhythm. Listen for the gap on beat two.",
+            "ipucu": "Keep counting through the rest.",
+            "bak": "Does E start again on beat three?",
+            "kurtarma": "If you come in early, silently count doo, rest, doo, doo first."
+          }
         }
       ]
     },
@@ -312,9 +392,9 @@
       "sira": 6,
       "baslik": "Dere kıyısında",
       "en": "By the brook",
-      "alt": "Kısa bir soru ve cevap çal, sonra soruyu değiştir.",
-      "alt_en": "Play a short call and response, then vary the call.",
-      "dk": 4,
+      "alt": "İki farklı soru çal ve ikisine de aynı ezgiyle cevap ver.",
+      "alt_en": "Play two different calls and answer both with the same tune.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -378,6 +458,22 @@
             "ipucu": "Change the call, keep the answer.",
             "bak": "Does your new call end higher than the C it started on?",
             "kurtarma": "If starting the answer after E is tricky, close 4 with your right index finger during the pause to prepare D."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki soruya aynı cevap",
+          "anlatim": "Kalın La, Do, Re çal. İki sayım susup nefes al ve Re, Do, kalın La ile cevap ver. Dinlen. Şimdi Do, Re, Mi çal. Aynı arayı verip aynı cevabı tekrarla. Her cümlede ilk iki ses birer, son ses iki sayım sürsün.",
+          "bak": "İkinci sorunun sonu ilkinden daha ince mi?",
+          "kontrol": "İki farklı sorunun ardından aynı iniş ve uzun kalın La duyuluyor.",
+          "kurtarma": "İkinci cevaba Mi ile girersen arada 4’ü kapatıp 5 ve 6’yı açık bırak.",
+          "ipucu": "Her cevaba Re ile gir.",
+          "en": {
+            "baslik": "One answer to two calls",
+            "anlatim": "Play low A, C, D. Rest for two counts, breathe and answer with D, C, low A. Rest. Now play C, D, E. Take the same pause and repeat the same answer. In each phrase give the first two notes one count each and the last note two.",
+            "ipucu": "Begin each answer on D.",
+            "bak": "Does the second call end higher than the first?",
+            "kurtarma": "If you start the second answer on E, close 4 during the pause and leave 5 and 6 open."
           }
         }
       ]

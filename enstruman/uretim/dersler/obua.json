@@ -121,8 +121,8 @@
       "sira": 2,
       "baslik": "La sesini uzat",
       "en": "Sustain an A",
-      "alt": "Sesi kesmeden iki vuruştan üçe çık",
-      "alt_en": "Go from two beats to three without a break",
+      "alt": "La sesini iki ve üç vuruş tut, arada sus",
+      "alt_en": "Hold A for two and three beats with a rest in between",
       "dk": 3,
       "adimlar": [
         {
@@ -182,6 +182,27 @@
             "sureler": "3",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki La arasında sus",
+          "anlatim": "İki vuruş La çal. İki vuruş susarken parmaklarını yerinde tut. Sonra üç vuruş La çal.",
+          "bak": "İkinci La daha uzun mu?",
+          "kontrol": "İki vuruşluk sessizlikten sonra La üç vuruş sürüyor.",
+          "kurtarma": "Erken başlıyorsan susarken içinden bir, iki diye say.",
+          "ipucu": "Susarken de say.",
+          "en": {
+            "baslik": "Rest between two As",
+            "anlatim": "Play A for two beats. Keep your fingers in place as you rest for two beats. Then play A for three beats.",
+            "ipucu": "Keep counting through the rest.",
+            "bak": "Is the second A longer?",
+            "kurtarma": "If you come in early, count one, two silently during the rest."
+          },
+          "hedef": {
+            "notalar": "A4 - A4",
+            "sureler": "2 2 3",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -190,10 +211,10 @@
       "enstruman": "obua",
       "seviye": "Çırak",
       "sira": 3,
-      "baslik": "La’dan Si’ye",
-      "en": "From A to B",
-      "alt": "Sol orta parmakla sesi incelt",
-      "alt_en": "Raise the pitch with your left middle finger",
+      "baslik": "La’dan Si’ye ve geri",
+      "en": "From A to B and back",
+      "alt": "Sol orta parmağını kaldırıp indir",
+      "alt_en": "Lift and lower your left middle finger",
       "dk": 4,
       "adimlar": [
         {
@@ -251,6 +272,27 @@
           "hedef": {
             "notalar": "A4 B4",
             "sureler": "1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortadaki La’yı uzat",
+          "anlatim": "Bir vuruş Si çal. Sol orta parmağını indirip La’yı iki vuruş tut. Parmağını kaldırıp bir vuruş Si çal. Üç sesi bağla.",
+          "bak": "Son Si dördüncü vuruşta mı geliyor?",
+          "kontrol": "İki kısa Si arasında kesintisiz, iki vuruşluk bir La duyuluyor.",
+          "kurtarma": "Si’ye erken dönüyorsan ikinci ve üçüncü vuruşlarda orta parmağını basılı tut.",
+          "ipucu": "Kısa, uzun, kısa.",
+          "en": {
+            "baslik": "Hold the middle A",
+            "anlatim": "Play B for one beat. Lower your left middle finger and hold A for two beats. Lift it and play B for one beat. Slur all three notes.",
+            "ipucu": "Short, long, short.",
+            "bak": "Does the final B come on beat four?",
+            "kurtarma": "If you return to B early, keep your middle finger down on beats two and three."
+          },
+          "hedef": {
+            "notalar": "B4 A4 B4",
+            "sureler": "1 2 1",
             "tempo": 60
           }
         }
@@ -324,6 +366,27 @@
             "sureler": "1 1 2",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnişi tersine çevir",
+          "anlatim": "Bir vuruş La, iki vuruş Sol çal. İki vuruş sus. Bir vuruş Sol, iki vuruş La çal. Her ikiliyi bağla.",
+          "bak": "Sustan sonraki Sol daha kısa mı?",
+          "kontrol": "İlk ikili Sol sesine iniyor, ikinci ikili La’ya çıkıyor.",
+          "kurtarma": "Dönüşte zorlanırsan sus boyunca sol yüzük parmağını basılı tut.",
+          "ipucu": "İki kez kısa, uzun.",
+          "en": {
+            "baslik": "Reverse the descent",
+            "anlatim": "Play A for one beat and G for two. Rest for two beats. Play G for one beat and A for two. Slur each pair.",
+            "ipucu": "Short, long twice.",
+            "bak": "Is the G after the rest shorter?",
+            "kurtarma": "If the return is awkward, keep your left ring finger down through the rest."
+          },
+          "hedef": {
+            "notalar": "A4 G4 - G4 A4",
+            "sureler": "1 2 2 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -378,14 +441,14 @@
         {
           "tur": "nota",
           "baslik": "Geri in",
-          "anlatim": "Dinlen. Sol işaret parmağınla Si çal. İkinci vuruşta orta parmağını, üçüncüde yüzük parmağını ekle. Sol sesini iki vuruş sürdür.",
+          "anlatim": "Dinlen. Sol işaret parmağınla Si çal. İkinci vuruşta orta parmağını indirip La çal. Üçüncüde yüzük parmağını da indir. Sol sesini iki vuruş sürdür.",
           "bak": "Her yeni parmak inerken önceki yerinde mi?",
           "kontrol": "Si’den La’ya, La’dan Sol sesine kesintisiz bir iniş duyuluyor.",
           "kurtarma": "Geçişte ses koparsa Si ile La’yı tek nefeste bağla, sonra Sol sesini ekle.",
           "ipucu": "Önce orta, sonra yüzük.",
           "en": {
             "baslik": "Come back down",
-            "anlatim": "Rest. Play B with your left index finger down. Add your middle finger on beat two and your ring finger on beat three. Sustain G for two beats.",
+            "anlatim": "Rest. Play B with your left index finger down. Add your middle finger for A on beat two and your ring finger on beat three. Sustain G for two beats.",
             "ipucu": "Middle finger first, then ring.",
             "bak": "Does each finger stay down as the next one lands?",
             "kurtarma": "If the sound breaks, join B to A in one breath, then add G."
@@ -393,6 +456,27 @@
           "hedef": {
             "notalar": "B4 A4 G4",
             "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Durmadan çık ve in",
+          "anlatim": "Sol, La, Si, La seslerini birer vuruş çal. Son Sol sesini iki vuruş tut. Si’de durmadan bütün sesleri bağla.",
+          "bak": "Si’den inerken önce orta parmağın mı iniyor?",
+          "kontrol": "Çıkış ve iniş aynı hızda, son Sol iki vuruş sürüyor.",
+          "kurtarma": "Parmakların birlikte iniyorsa dönüşü önce üflemeden çalış.",
+          "ipucu": "Orta parmak, sonra yüzük parmağı.",
+          "en": {
+            "baslik": "Climb and descend in one breath",
+            "anlatim": "Play G, A, B, A for one beat each. Hold the final G for two beats. Slur the whole phrase without stopping on B.",
+            "ipucu": "Middle finger, then ring finger.",
+            "bak": "Does your middle finger come down first as you descend from B?",
+            "kurtarma": "If your fingers come down together, practise the turn without blowing first."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 A4 G4",
+            "sureler": "1 1 1 1 2",
             "tempo": 60
           }
         }
@@ -468,6 +552,27 @@
           },
           "hedef": {
             "notalar": "A4 B4 A4 - G4 A4 B4",
+            "sureler": "1 1 2 2 2 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aynı soruya inen yanıt",
+          "anlatim": "La ve Si’yi birer vuruş, La’yı iki vuruş çal. İki vuruş sus. Yanıtta Si’yi iki vuruş tut, sonra La ve Sol seslerini birer vuruş çal. Her cümleyi bağlı çal.",
+          "bak": "Yanıt uzun Si ile başlayıp Sol ile bitiyor mu?",
+          "kontrol": "Sorudan sonra iki vuruş sessizlik var. Yanıt basamak basamak iniyor.",
+          "kurtarma": "Yanıta yanlış sesle başlıyorsan susarken Si için yalnız sol işaret parmağını basılı tut.",
+          "ipucu": "Uzun Si, kısa La, kısa Sol.",
+          "en": {
+            "baslik": "A descending answer to the same question",
+            "anlatim": "Play A and B for one beat each, then A for two beats. Rest for two beats. To answer, hold B for two beats, then play A and G for one beat each. Slur each phrase.",
+            "ipucu": "Long B, short A, short G.",
+            "bak": "Does the answer start on a long B and end on G?",
+            "kurtarma": "If you start the answer on the wrong note, keep only your left index finger down for B during the rest."
+          },
+          "hedef": {
+            "notalar": "A4 B4 A4 - B4 A4 G4",
             "sureler": "1 1 2 2 2 1 1",
             "tempo": 60
           }

@@ -66,41 +66,25 @@
       "enstruman": "nyckelharpa",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Yayı tut ve akordu denetle",
-      "en": "Hold the bow and check tuning",
-      "alt": "Boş telleri akort cihazıyla tek tek dinle.",
-      "alt_en": "Check each open string with a tuner.",
-      "dk": 6,
+      "baslik": "Yayı tut ve boş telleri çal",
+      "en": "Hold the bow and play open strings",
+      "alt": "Akordu denetle, La ve Do tellerinde kısa yaylar çek.",
+      "alt_en": "Check tuning and play short strokes on A and C.",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
-          "baslik": "Sağ elde halka",
-          "anlatim": "Sağ başparmağının ucunu orta parmağının tırnağa en yakın eklemine değdir. İki parmakla gevşek bir halka yap.",
-          "bak": "Başparmak bükülü mü?",
-          "kontrol": "İki parmak yuvarlak bir halka oluşturuyor.",
-          "kurtarma": "Başparmağın kilitlenirse elini açıp yeniden dene.",
-          "ipucu": "Halkayı sıkma.",
-          "en": {
-            "baslik": "Make a ring with your right hand",
-            "anlatim": "Touch the tip of your right thumb to the joint nearest your middle fingernail. Form a loose ring.",
-            "bak": "Is the thumb bent?",
-            "kurtarma": "If your thumb locks, open your hand and try again.",
-            "ipucu": "Keep the ring loose."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "Yayın topuğunu bul",
-          "anlatim": "Yayın tutulan ucundaki parçaya topuk denir. Halkayı aralayıp yay çubuğunu içine al. Başparmağının ucu hem çubuğa hem topuğun kenarına değsin. Öteki parmakları çubuğun üzerine bırak.",
+          "baslik": "Yayı gevşek bir halkayla tut",
+          "anlatim": "Sağ başparmağının ucunu orta parmağının tırnağa en yakın eklemine değdir. İki parmakla gevşek bir halka yap. Yayın tutulan ucundaki parçaya topuk denir. Halkayı aralayıp yay çubuğunu içine al. Başparmağının ucu hem çubuğa hem topuğun kenarına değsin. Öteki parmakları çubuğun üzerine bırak.",
           "bak": "Sağ elin parmakları rahatça kıvrılıyor mu?",
-          "kontrol": "Başparmak topuğun yanında bükülü duruyor.",
-          "kurtarma": "Elin yorulursa yayı bırakıp dinlen.",
+          "kontrol": "İki parmak yuvarlak bir halka oluşturuyor. Başparmak topuğun yanında bükülü duruyor.",
+          "kurtarma": "Başparmağın kilitlenirse elini açıp yeniden dene. Elin yorulursa yayı bırakıp dinlen.",
           "ipucu": "Başparmak topuğun yanında.",
           "en": {
-            "baslik": "Find the frog",
-            "anlatim": "The block at the hand end is the frog. Open the ring to fit the bow stick inside. Touch both the stick and the edge of the frog with your thumb tip. Let the other fingers drape over the stick.",
+            "baslik": "Hold the bow with a relaxed ring",
+            "anlatim": "Touch the tip of your right thumb to the joint nearest your middle fingernail. Form a loose ring. The block at the hand end is the frog. Open the ring to fit the bow stick inside. Touch both the stick and the edge of the frog with your thumb tip. Let the other fingers drape over the stick.",
             "bak": "Do the right fingers curve naturally?",
-            "kurtarma": "If your hand tires, put the bow down and rest.",
+            "kurtarma": "If your thumb locks, open your hand and try again. If your hand tires, put the bow down and rest.",
             "ipucu": "Thumb beside the frog."
           }
         },
@@ -123,18 +107,81 @@
         {
           "tur": "serbest",
           "baslik": "Önce akort kontrolü",
-          "anlatim": "Kromatik akort cihazını aç. Tuşlara basmadan her tele topuğa yakın başlayıp uca doğru kısa bir yay çek. La telinden komşu tele sırayla ilerle. Sırayla La4 (A4), Do4 (C4), Sol3 (G3) ve Do3 (C3) görmelisin. Her çalışmadan önce bunu tekrarla.",
+          "anlatim": "Kromatik akort cihazını eşit tampere ve La4 = 440 Hz ayarına getir. Tuşlara basmadan her tele topuğa yakın başlayıp uca doğru kısa bir yay çek. La telinden komşu tele sırayla ilerle. Sırayla La4 (A4), Do4 (C4), Sol3 (G3) ve Do3 (C3) görmelisin. Telefonla nota çalışmalarını yalnız bu ayarda doğruladığın boş tellerde yap. Her çalışmadan önce bunu tekrarla.",
           "bak": "Her kontrolde yalnız bir tele mi değiyorsun?",
           "kontrol": "Her telden tek ve kararlı bir ses duyuluyor.",
           "kurtarma": "Gösterge oynarsa tek teli yeniden dene. Akort uyuşmuyorsa çalmadan önce öğretmeninden yardım al.",
           "ipucu": "İnceden kalına La, Do, Sol, Do.",
           "en": {
             "baslik": "Check tuning first",
-            "anlatim": "Turn on a chromatic tuner. With all keys released, give each string a short stroke from near the frog toward the tip. Start on A and move one string at a time. Look for A4, C4, G3, C3. Repeat before each practice.",
+            "anlatim": "Set a chromatic tuner to equal temperament and A4 = 440 Hz. With all keys released, give each string a short stroke from near the frog toward the tip. Start on A and move one string at a time. Look for A4, C4, G3, C3. Use only open strings verified at this setting for phone listening exercises. Repeat before each practice.",
             "bak": "Are you touching just one string at a time?",
             "kurtarma": "If the reading jumps, isolate the string and retry. If tuning differs, get help from your teacher before playing.",
             "ipucu": "High to low, A, C, G, C."
           }
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 -",
+            "sureler": "1 1",
+            "tempo": 52
+          },
+          "kontrol": "İkinci vuruşta yay hareketsiz.",
+          "en": {
+            "baslik": "First stroke and rest",
+            "anlatim": "Play A4 - on open A. Start near the frog, bow toward the tip for one beat and stop for one beat.",
+            "bak": "Does the bow stop during the rest?",
+            "kurtarma": "If the sound scratches, relax your right hand.",
+            "ipucu": "Play on one, stop on two."
+          },
+          "baslik": "İlk yay ve sus",
+          "anlatim": "Boş La telinde A4 - çal. Topuğa yakın başla, bir vuruş uca doğru çal ve bir vuruş dur.",
+          "bak": "Susta yay duruyor mu?",
+          "kurtarma": "Ses kazınırsa sağ elini gevşet.",
+          "ipucu": "Birde çal, ikide dur."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4",
+            "sureler": "1 1",
+            "tempo": 52
+          },
+          "kontrol": "İki yönde de yalnız La duyuluyor.",
+          "en": {
+            "baslik": "Return on A",
+            "anlatim": "Play A4 A4 on open A. Bow toward the tip for one beat and back toward the frog for one beat without lifting.",
+            "bak": "Are you on the same string on the return?",
+            "kurtarma": "If another string sounds, adjust the bow angle.",
+            "ipucu": "Retrace your path."
+          },
+          "baslik": "La telinde geri dön",
+          "anlatim": "Boş La telinde A4 A4 çal. Bir vuruş uca git, yayı kaldırmadan bir vuruş topuğa dön.",
+          "bak": "Dönüşte aynı telde misin?",
+          "kurtarma": "Başka tel duyarsan yay açısını düzelt.",
+          "ipucu": "Aynı yolu izle."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "1 1",
+            "tempo": 52
+          },
+          "kontrol": "Her iki yayda da yalnız Do duyuluyor.",
+          "en": {
+            "baslik": "Neighbouring C string",
+            "anlatim": "Play C4 C4 on the open C next to A. Bow one beat toward the tip and one toward the frog.",
+            "bak": "Can you hear A as well?",
+            "kurtarma": "Stop and set the bow on C alone.",
+            "ipucu": "Release the keys."
+          },
+          "baslik": "Komşu Do teli",
+          "anlatim": "La’nın yanındaki boş Do telinde C4 C4 çal. Bir vuruş uca, bir vuruş topuğa git.",
+          "bak": "La da duyuluyor mu?",
+          "kurtarma": "Yayı durdurup yalnız Do teline yerleştir.",
+          "ipucu": "Tuşları bırak."
         }
       ]
     },
@@ -144,58 +191,94 @@
       "seviye": "Çırak",
       "sira": 3,
       "baslik": "Boş La telinde yay",
-      "en": "Bow the open A string",
-      "alt": "Tek telde yön değiştir ve düzenli vuruşlar çal.",
-      "alt_en": "Change direction and play steady beats on one string.",
-      "dk": 4,
+      "en": "Bowing on open A",
+      "alt": "Yön değiştir, eşit vuruşları ve susları çalış.",
+      "alt_en": "Change direction and practise even beats and rests.",
+      "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Tek sesi dinle",
-          "anlatim": "Akordu kontrol et. Tuşları serbest bırak. La telinde köprüyle tuş kutusunun ortasına, topuğa yakın yerleş. Uca doğru kısa bir yay çek ve dur.",
-          "bak": "Yay aynı noktadan geçiyor mu?",
-          "kontrol": "La sesi kesilmeden sürüyor.",
-          "kurtarma": "Yay köprüye kayarsa aynada tele dik durduğunu kontrol et.",
-          "ipucu": "Tek tel, düz yay.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4",
+            "sureler": "2 2",
+            "tempo": 56
+          },
+          "kontrol": "İki ses de iki vuruş sürüyor.",
           "en": {
-            "baslik": "Listen to one note",
-            "anlatim": "Check tuning. Release the keys. Start near the frog on A, halfway between the bridge and keybox. Bow briefly toward the tip and stop.",
-            "bak": "Does the bow stay at the same contact point?",
-            "kurtarma": "If you drift toward the bridge, use a mirror to check that the bow is perpendicular to the string.",
-            "ipucu": "One string, straight bow."
-          }
+            "baslik": "Long strokes both ways",
+            "anlatim": "Check tuning. Play A4 A4 on open A. Start near the frog midway between bridge and keybox. Bow two beats toward the tip and two toward the frog.",
+            "bak": "Does the bow drift toward the bridge?",
+            "kurtarma": "Use a mirror to check that the bow is perpendicular to the string.",
+            "ipucu": "Count to two each way."
+          },
+          "baslik": "Uzun gidiş ve dönüş",
+          "anlatim": "Akordu denetle. Boş La telinde A4 A4 çal. Köprüyle tuş kutusunun ortasında topuğa yakın başla. İki vuruş uca, iki vuruş topuğa git.",
+          "bak": "Yay köprüye kayıyor mu?",
+          "kurtarma": "Aynada yayın tele dik olduğunu kontrol et.",
+          "ipucu": "Her yönde ikiye say."
         },
         {
-          "tur": "serbest",
-          "baslik": "Aynı yoldan dön",
-          "anlatim": "Boş La telinde topuğa yakın başla. Uca doğru kısa bir yay çek. Yayı kaldırmadan topuğa doğru geri dön.",
-          "bak": "Dönüşte yay komşu tele kayıyor mu?",
-          "kontrol": "Gidiş ve dönüşte aynı La duyuluyor.",
-          "kurtarma": "Dönüşte başka ses duyarsan dur ve yayın açısını yeniden ayarla.",
-          "ipucu": "Dönüşte de La.",
-          "en": {
-            "baslik": "Retrace the stroke",
-            "anlatim": "Start near the frog on open A. Bow briefly toward the tip. Return toward the frog without lifting the bow.",
-            "bak": "Does the bow catch the next string on the return?",
-            "kurtarma": "If another note sounds on the return, stop and reset the bow angle.",
-            "ipucu": "Keep A on the return."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Dört eşit vuruş",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Boş La telinde topuğa yakın başla. Bir ve üçte uca, iki ve dörtte topuğa doğru çal.",
-          "bak": "Yön değişimi sayıyla birlikte mi?",
-          "kontrol": "La sesleri eşit aralıklarla başlıyor.",
-          "kurtarma": "Hızlanırsan önce yalnız say, sonra yayı ekle.",
-          "ipucu": "Her sayıda yön değiştir.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 56
+          },
+          "kontrol": "Her vuruşta yön değişiyor.",
           "en": {
             "baslik": "Four even beats",
-            "anlatim": "Count slowly to four. Start near the frog on open A. Bow toward the tip on one and three, toward the frog on two and four.",
-            "bak": "Does each change match the count?",
-            "kurtarma": "If you speed up, count alone first, then add the bow.",
-            "ipucu": "Change direction on each count."
-          }
+            "anlatim": "Play A4 A4 A4 A4 on open A. Bow toward the tip on one and three and toward the frog on two and four.",
+            "bak": "Are the beats even?",
+            "kurtarma": "If you speed up, count without playing first.",
+            "ipucu": "One stroke per note."
+          },
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "Boş La telinde A4 A4 A4 A4 çal. Bir ve üçte uca, iki ve dörtte topuğa git.",
+          "bak": "Vuruşlar eşit mi?",
+          "kurtarma": "Hızlanırsan önce yalnız say.",
+          "ipucu": "Her sese bir yay."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 - A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 56
+          },
+          "kontrol": "Yay üçüncü vuruşta yeniden hareket ediyor.",
+          "en": {
+            "baslik": "Rest on beat two",
+            "anlatim": "Play A4 - A4 A4 on open A. Bow toward the tip on one, stop on two, return toward the frog on three and bow toward the tip on four.",
+            "bak": "Do you keep counting through the rest?",
+            "kurtarma": "If you come in early, speak the rhythm first.",
+            "ipucu": "Count two silently."
+          },
+          "baslik": "İkinci vuruşta sus",
+          "anlatim": "Boş La telinde A4 - A4 A4 çal. Birde uca git, ikide dur, üçte topuğa dön, dörtte uca git.",
+          "bak": "Susta saymaya devam ediyor musun?",
+          "kurtarma": "Erken girersen önce ritmi söyle.",
+          "ipucu": "İkiyi içinden say."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 A4",
+            "sureler": "2 1 1",
+            "tempo": 60
+          },
+          "kontrol": "Uzun sesi iki kısa ses izliyor.",
+          "en": {
+            "baslik": "Long, short, short",
+            "anlatim": "Play A4 A4 A4 on open A. Sustain two beats toward the tip. Then bow one beat toward the frog and one toward the tip.",
+            "bak": "Does the first stroke last until beat three?",
+            "kurtarma": "If you run out of bow, slow the first stroke.",
+            "ipucu": "One and two share a stroke."
+          },
+          "baslik": "Uzun, kısa, kısa",
+          "anlatim": "Boş La telinde A4 A4 A4 çal. Uca doğru iki vuruş sürdür. Sonra bir vuruş topuğa, bir vuruş uca git.",
+          "bak": "İlk yay üçüncü vuruşa kadar sürüyor mu?",
+          "kurtarma": "Yay yetmezse ilk hareketi yavaşlat.",
+          "ipucu": "Bir ve iki aynı yayda."
         }
       ]
     },
@@ -204,55 +287,102 @@
       "enstruman": "nyckelharpa",
       "seviye": "Çırak",
       "sira": 4,
-      "baslik": "La telinde Si'yi bul",
-      "en": "Find B on the A string",
-      "alt": "Si bemolü geç ve işaret parmağınla Si'ye bas.",
-      "alt_en": "Skip B flat and play B with your index finger.",
-      "dk": 4,
+      "baslik": "La, Si ve uzun La",
+      "en": "A, B and a long A",
+      "alt": "Ritmi boş telde kur, sonra ikinci tuşla Si ekle.",
+      "alt_en": "Set the rhythm on an open string, then add B with the second key.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
-          "baslik": "Sol eli yerleştir",
-          "anlatim": "Yayı bırak. Sol başparmağının iki eklemi arasını sapın kenarına hafifçe değdir. Bileğini düz tutup parmaklarını üst sıraya doğru kıvır.",
-          "bak": "Sol bilek önkolla aynı hizada mı?",
-          "kontrol": "Sol başparmak sapın kenarında ve bilek düz.",
-          "kurtarma": "Sol elin sapı sıkıyorsa çalgıyı sağ kolunla dengele.",
-          "ipucu": "Başparmak hafifçe değsin.",
-          "en": {
-            "baslik": "Place your left hand",
-            "anlatim": "Put the bow down. Lightly touch the neck edge with the part between your left thumb joints. Keep your wrist straight and curl your fingers toward the top row.",
-            "bak": "Is the left wrist in line with the forearm?",
-            "kurtarma": "If you grip the neck, balance the instrument with your right arm.",
-            "ipucu": "Use a light thumb contact."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "İkinci tuşu seç",
-          "anlatim": "Üst sırada burguların olduğu uçtan köprüye doğru say. Birinci tuş Si bemol, ikinci tuş Si. Sol işaret parmağınla ikinci tuşa basıp bırak.",
+          "baslik": "Sol eli yerleştir ve Si tuşunu bul",
+          "anlatim": "Yayı bırak. Sol başparmağının iki eklemi arasını sapın kenarına hafifçe değdir. Bileğini düz tutup parmaklarını üst sıraya doğru kıvır. Üst sırada burguların olduğu uçtan köprüye doğru say. Birinci tuş Si bemol, ikinci tuş Si. Sol işaret parmağınla ikinci tuşa basıp bırak.",
           "bak": "İşaret parmağı hangi tuşa basıyor?",
-          "kontrol": "Burgulara en yakın tuş yerinde kalırken yanındaki hareket ediyor.",
-          "kurtarma": "İki tuş birlikte oynarsa parmağını ikinci tuşun ortasına al.",
+          "kontrol": "Sol başparmak sapın kenarında ve bilek düz. Burgulara en yakın tuş yerinde kalırken yanındaki hareket ediyor.",
+          "kurtarma": "Sol elin sapı sıkıyorsa çalgıyı sağ kolunla dengele. İki tuş birlikte oynarsa parmağını ikinci tuşun ortasına al.",
           "ipucu": "Si üst sırada ikinci tuş.",
           "en": {
-            "baslik": "Pick the second key",
-            "anlatim": "Count along the top row from the tuning pegs toward the bridge. Key one is B flat, key two is B. Press and release key two with your left index finger.",
+            "baslik": "Place your left hand and find the B key",
+            "anlatim": "Put the bow down. Lightly touch the neck edge with the part between your left thumb joints. Keep your wrist straight and curl your fingers toward the top row. Count along the top row from the tuning pegs toward the bridge. Key one is B flat, key two is B. Press and release key two with your left index finger.",
             "bak": "Which key does the index finger press?",
-            "kurtarma": "If both move, center your finger on key two.",
+            "kurtarma": "If you grip the neck, balance the instrument with your right arm. If both move, center your finger on key two.",
             "ipucu": "B is key two on the top row."
           }
         },
         {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 - A4",
+            "sureler": "1 1 1 1",
+            "tempo": 56
+          },
+          "kontrol": "Son ses dördüncü vuruşta başlıyor.",
+          "en": {
+            "baslik": "Make time for the key",
+            "anlatim": "Check tuning. Play A4 A4 - A4 on open A. Bow toward the tip on one and the frog on two. Rest on three and bow toward the tip on four.",
+            "bak": "Does the bow stop on three?",
+            "kurtarma": "If the rest gets short, say three aloud.",
+            "ipucu": "Keep the left hand relaxed."
+          },
+          "baslik": "Tuş için zaman aç",
+          "anlatim": "Akordu denetle. Boş La telinde A4 A4 - A4 çal. Birde uca, ikide topuğa git. Üçte sus, dörtte uca git.",
+          "bak": "Üçte yay duruyor mu?",
+          "kurtarma": "Sus kısalırsa üçü sesli say.",
+          "ipucu": "Sol el gevşek kalsın."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 A4",
+            "sureler": "1 1 2",
+            "tempo": 56
+          },
+          "kontrol": "Son La tek yayda iki vuruş sürüyor.",
+          "en": {
+            "baslik": "Hold the last note",
+            "anlatim": "Play A4 A4 A4 on open A. Bow one beat toward the tip, one toward the frog and two toward the tip.",
+            "bak": "Does the last note break?",
+            "kurtarma": "Practise the last two beats alone.",
+            "ipucu": "Three and four share a stroke."
+          },
+          "baslik": "Son sesi uzat",
+          "anlatim": "Boş La telinde A4 A4 A4 çal. Bir vuruş uca, bir vuruş topuğa, iki vuruş uca git.",
+          "bak": "Son ses kesiliyor mu?",
+          "kurtarma": "Son iki vuruşu tek başına çalış.",
+          "ipucu": "Üç ve dört tek yay."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 A4 A4 A4 A4",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          },
+          "kontrol": "Tekrarda ritim değişmiyor.",
+          "en": {
+            "baslik": "Repeat the rhythm",
+            "anlatim": "Play A4 A4 A4 A4 A4 A4 on open A. Play short, short, long twice. Short notes last one beat and long notes two. Start toward the tip and reverse on each note.",
+            "bak": "Does the repeat start toward the frog?",
+            "kurtarma": "If the direction gets confusing, play notes three and four in succession with separate strokes.",
+            "ipucu": "The second pattern starts in reverse."
+          },
+          "baslik": "Ritmi tekrarla",
+          "anlatim": "Boş La telinde A4 A4 A4 A4 A4 A4 çal. Kısa, kısa, uzun kalıbını iki kez çal. Kısalar birer, uzunlar ikişer vuruş. Uca doğru başla ve her seste yön değiştir.",
+          "bak": "Tekrara topuğa doğru mu başlıyorsun?",
+          "kurtarma": "Yön karışırsa üçüncü ve dördüncü sesi bağlamadan art arda çal.",
+          "ipucu": "İkinci kalıp ters yönde başlar."
+        },
+        {
           "tur": "serbest",
           "baslik": "La, Si, La",
-          "anlatim": "Akordu kontrol et. La telinde topuğa yakın başla. Uca doğru boş La çal. Dur, ikinci tuşa bas ve dönüşte Si çal. Dur, tuşu bırak ve uca doğru yeniden La çal.",
+          "anlatim": "Akordu kontrol et. La telinde topuğa yakın başla. Uca doğru boş La çal. Dur, ikinci tuşa bas ve dönüşte Si çal. Dur, tuşu bırak ve uca doğru yeniden La çal. La ve Si birer vuruş, son La iki vuruş sürsün.",
           "bak": "Dönüşte ikinci tuş basılı mı?",
           "kontrol": "Ses yükselip başlangıçtaki La'ya dönüyor.",
           "kurtarma": "Si sesi sürüyorsa son La'dan önce tuşun geri çıktığını kontrol et.",
           "ipucu": "Boş, iki, boş.",
           "en": {
             "baslik": "A, B, A",
-            "anlatim": "Check tuning. Start near the frog on A. Bow open A toward the tip. Stop, press key two and play B on the return. Stop, release the key and play A toward the tip again.",
+            "anlatim": "Check tuning. Start near the frog on A. Bow open A toward the tip. Stop, press key two and play B on the return. Stop, release the key and play A toward the tip again. Give A and B one beat each and the final A two beats.",
             "bak": "Is key two down on the return?",
             "kurtarma": "If B persists, check that the key has returned before the final A.",
             "ipucu": "Open, two, open."
@@ -265,11 +395,11 @@
       "enstruman": "nyckelharpa",
       "seviye": "Çırak",
       "sira": 5,
-      "baslik": "Si'den Do'ya",
-      "en": "From B to C",
-      "alt": "İki komşu tuş arasında parmak değiştir.",
-      "alt_en": "Switch fingers between adjacent keys.",
-      "dk": 4,
+      "baslik": "Boş tellerden Si ve Do'ya",
+      "en": "From open strings to B and C",
+      "alt": "Tel değiştir, ardından La telinde komşu tuşları çal.",
+      "alt_en": "Cross strings, then play adjacent keys on the A string.",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -288,34 +418,102 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Komşu sesleri dinle",
-          "anlatim": "Akordu kontrol et. La telinde topuğa yakın başla. İşaret parmağınla ikinci tuşa basıp uca doğru Si çal. Dur, işaret parmağını kaldır. Orta parmağınla üçüncü tuşa basıp dönüşte Do çal.",
-          "bak": "İki parmak sırayla mı basıyor?",
-          "kontrol": "Do, Si'den biraz daha ince duyuluyor.",
-          "kurtarma": "Aynı sesi duyarsan yayı durdur ve üçüncü tuşun La teline değdiğine bak.",
-          "ipucu": "İşaret Si, orta Do.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 C4",
+            "sureler": "2 2",
+            "tempo": 52
+          },
+          "kontrol": "İki ayrı ses duyuluyor.",
           "en": {
-            "baslik": "Hear the neighboring notes",
-            "anlatim": "Check tuning. Start near the frog on A. Press key two with your index finger and bow B toward the tip. Stop and lift your index finger. Press key three with your middle finger and play C on the return.",
-            "bak": "Do the fingers take turns?",
-            "kurtarma": "If the pitch stays the same, stop the bow and check that key three makes contact with A.",
-            "ipucu": "Index for B, middle for C."
-          }
+            "baslik": "Two open strings",
+            "anlatim": "Check tuning. Play A4 C4 on open strings. Bow A toward the tip for two beats. On the return play the neighbouring C for two beats.",
+            "bak": "Do both strings sound together?",
+            "kurtarma": "Try the crossing without drawing the bow first.",
+            "ipucu": "Change the angle at the turn."
+          },
+          "baslik": "İki boş tel",
+          "anlatim": "Akordu denetle. Boş tellerde A4 C4 çal. İki vuruş uca doğru La çal. Dönüşte komşu Do telini iki vuruş çal.",
+          "bak": "İki tel birlikte mi duyuluyor?",
+          "kurtarma": "Geçişi önce yayı yürütmeden dene.",
+          "ipucu": "Açıyı dönüşte değiştir."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 G3 C4",
+            "sureler": "1 1 2",
+            "tempo": 52
+          },
+          "kontrol": "İlk ve son ses aynı yükseklikte.",
+          "en": {
+            "baslik": "Visit the G string",
+            "anlatim": "Play C4 G3 C4 on open strings. Start on the C next to A. Bow toward the tip for one beat, return on G for one beat, then bow toward the tip on C for two beats.",
+            "bak": "Did you return to the same C string?",
+            "kurtarma": "If you hear low C, move from G toward A.",
+            "ipucu": "G lies between the two C strings."
+          },
+          "baslik": "Sol teline uğra",
+          "anlatim": "Boş tellerde C4 G3 C4 çal. La’nın yanındaki Do telinden başla. Bir vuruş uca git, Sol telinde bir vuruş geri dön. Do telinde iki vuruş uca git.",
+          "bak": "Aynı Do teline döndün mü?",
+          "kurtarma": "Kalın Do duyarsan Sol telinden La yönüne geç.",
+          "ipucu": "Sol iki Do telinin arasında."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 C4 A4",
+            "sureler": "1 1 2",
+            "tempo": 56
+          },
+          "kontrol": "La’ya dönüşte Do kesiliyor.",
+          "en": {
+            "baslik": "Return to open A",
+            "anlatim": "Play A4 C4 A4 on open strings. Give A and C one beat each and the final A two beats. Start toward the tip and reverse at each crossing.",
+            "bak": "Does the final A ring freely?",
+            "kurtarma": "If the crossing feels abrupt, shorten the first two strokes.",
+            "ipucu": "Use the open C string here, not a key."
+          },
+          "baslik": "Boş La’ya dön",
+          "anlatim": "Boş tellerde A4 C4 A4 çal. La ve Do birer vuruş, son La iki vuruş. Uca doğru başla ve her tel değişiminde yön değiştir.",
+          "bak": "Son La rahatça uzuyor mu?",
+          "kurtarma": "Geçiş sertse ilk iki yayı kısalt.",
+          "ipucu": "Bu Do boş telde, tuşta değil."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 C4 - C4 G3 C4",
+            "sureler": "1 1 1 1 1 2",
+            "tempo": 52
+          },
+          "kontrol": "Susun iki yanında aynı Do duyuluyor.",
+          "en": {
+            "baslik": "Return after a rest",
+            "anlatim": "Play A4 C4 - C4 G3 C4 on open strings. Play A and C, rest one beat, then play C, G, C. Hold the last C for two beats and the others for one each. Start toward the tip and reverse on every note.",
+            "bak": "Do you hear C again after the rest?",
+            "kurtarma": "If you cross to the wrong string, keep the bow on C throughout the rest.",
+            "ipucu": "Return to the string next to A for the final C."
+          },
+          "baslik": "Sustan sonra geri dön",
+          "anlatim": "Boş tellerde A4 C4 - C4 G3 C4 çal. La ve Do çal, bir vuruş sus. Do, Sol, Do ile bitir. Son Do iki vuruş, diğer sesler birer vuruş. Uca doğru başla, her seste yön değiştir.",
+          "bak": "Sustan sonra yine Do mu duyuluyor?",
+          "kurtarma": "Yanlış tele geçersen sus boyunca yayı Do telinde beklet.",
+          "ipucu": "Son Do için La’nın yanındaki tele dön."
         },
         {
           "tur": "serbest",
-          "baslik": "Do'dan aşağı in",
-          "anlatim": "La telinde topuğa yakın başla. Uca doğru üçüncü tuşta Do çal. Üçüncü tuşu bırakıp ikinci tuşta dönüş yayıyla Si çal. İkinci tuşu bırakıp uca doğru boş La çal.",
+          "baslik": "Si, Do ve Do, Si, La",
+          "anlatim": "Akordu kontrol et. La telinde topuğa yakın başla. İşaret parmağınla ikinci tuşa basıp uca doğru Si çal. Dur, işaret parmağını kaldır. Orta parmağınla üçüncü tuşa basıp dönüşte Do çal. Dur. La telinde topuğa yakın başla. Uca doğru üçüncü tuşta Do çal. Üçüncü tuşu bırakıp ikinci tuşta dönüş yayıyla Si çal. İkinci tuşu bırakıp uca doğru boş La çal.",
           "bak": "Si'ye geçerken orta parmak kalkıyor mu?",
-          "kontrol": "Do, Si ve La basamak basamak kalınlaşıyor.",
-          "kurtarma": "Si kaybolursa Do'dan sonra durup parmak değişimini sessizce yap.",
+          "kontrol": "Do, Si'den biraz daha ince duyuluyor. Do, Si ve La basamak basamak kalınlaşıyor.",
+          "kurtarma": "Aynı sesi duyarsan yayı durdur ve üçüncü tuşun La teline değdiğine bak. Si kaybolursa Do'dan sonra durup parmak değişimini sessizce yap.",
           "ipucu": "Üç, iki, boş.",
           "en": {
-            "baslik": "Step down from C",
-            "anlatim": "Start near the frog on A. Bow C on key three toward the tip. Release three and play B on key two on the return. Release two and bow open A toward the tip.",
+            "baslik": "B, C and C, B, A",
+            "anlatim": "Check tuning. Start near the frog on A. Press key two with your index finger and bow B toward the tip. Stop and lift your index finger. Press key three with your middle finger and play C on the return. Pause. Start near the frog on A. Bow C on key three toward the tip. Release three and play B on key two on the return. Release two and bow open A toward the tip.",
             "bak": "Does the middle finger lift for B?",
-            "kurtarma": "If B disappears, pause after C and switch fingers silently.",
+            "kurtarma": "If the pitch stays the same, stop the bow and check that key three makes contact with A. If B disappears, pause after C and switch fingers silently.",
             "ipucu": "Three, two, open."
           }
         }
@@ -326,41 +524,109 @@
       "enstruman": "nyckelharpa",
       "seviye": "Çırak",
       "sira": 6,
-      "baslik": "Kısa ezgi, Kıyıda",
-      "en": "A short tune, By the Shore",
-      "alt": "İki cümleyi birleştir ve son La'yı uzat.",
-      "alt_en": "Join two phrases and hold the final A.",
-      "dk": 5,
+      "baslik": "Kıyıda",
+      "en": "By the Shore",
+      "alt": "Ritmi boş tellerde çal, sonra ezginin iki cümlesini birleştir.",
+      "alt_en": "Play the rhythm on open strings, then join the two phrases of the tune.",
+      "dk": 7,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "İlk cümleyi çal",
-          "anlatim": "Akordu kontrol et. La telinde topuğa yakın başla. La, Si, Do, Si çal. Her sese bir vuruş ver. İlk La'da uca doğru git ve her notada yön değiştir.",
-          "bak": "Do'dan sonra işaret parmağı ikinci tuşa dönüyor mu?",
-          "kontrol": "Ses Do'ya kadar yükselip Si'ye iniyor.",
-          "kurtarma": "Dönüş karışırsa yalnız Do ve ardından gelen Si'yi çal.",
-          "ipucu": "Boş, iki, üç, iki.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 C4 C4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "kontrol": "Tel değişirken vuruşlar eşit kalıyor.",
           "en": {
-            "baslik": "Play the opening phrase",
-            "anlatim": "Check tuning. Start near the frog on A. Play A, B, C, B for one beat each. Bow the opening A toward the tip and reverse for each note.",
-            "bak": "Does the index finger return to key two after C?",
-            "kurtarma": "If the descent is tricky, play just C and the B that follows.",
-            "ipucu": "Open, two, three, two."
-          }
+            "baslik": "First phrase rhythm",
+            "anlatim": "Check tuning. Play A4 A4 C4 C4 on open strings. Give each note one beat. Start toward the tip and change direction on each note.",
+            "bak": "Do you cross to C on three?",
+            "kurtarma": "If you arrive late, shorten the second stroke.",
+            "ipucu": "Go out and back on each string."
+          },
+          "baslik": "İlk cümlenin ritmi",
+          "anlatim": "Akordu denetle. Boş tellerde A4 A4 C4 C4 çal. Her sese bir vuruş ver. Uca doğru başla ve her notada yön değiştir.",
+          "bak": "Üçte Do teline geçiyor musun?",
+          "kurtarma": "Geç kalırsan ikinci yayı kısalt.",
+          "ipucu": "Her telde git ve dön."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 C4 A4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "kontrol": "Son ses iki vuruş kesintisiz sürüyor.",
+          "en": {
+            "baslik": "Answer rhythm",
+            "anlatim": "Play C4 C4 A4 on open strings. On C bow one beat toward the tip and one toward the frog. On A bow two beats toward the tip.",
+            "bak": "Does A start on beat three?",
+            "kurtarma": "If A is late, change angle at the end of the return stroke.",
+            "ipucu": "Use one stroke for the last two beats."
+          },
+          "baslik": "Yanıtın ritmi",
+          "anlatim": "Boş tellerde C4 C4 A4 çal. Do telinde bir vuruş uca, bir vuruş topuğa git. La telinde iki vuruş uca git.",
+          "bak": "La üçüncü vuruşta mı başlıyor?",
+          "kurtarma": "La gecikirse dönüş yayının sonunda açıyı değiştir.",
+          "ipucu": "Son iki vuruş tek yay."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 64
+          },
+          "kontrol": "Yeni ölçüye ara vermeden geçiliyor.",
+          "en": {
+            "baslik": "Phrase transition",
+            "anlatim": "Play A4 A4 A4 A4 on open A. Count three, four, one, two. Start toward the tip on three and reverse on each beat.",
+            "bak": "Do you hesitate on one?",
+            "kurtarma": "If you pause, play four and one back to back.",
+            "ipucu": "Keep counting past four."
+          },
+          "baslik": "Cümle geçişi",
+          "anlatim": "Boş La telinde A4 A4 A4 A4 çal. Üç, dört, bir, iki diye say. Üçte uca doğru başla ve her vuruşta yön değiştir.",
+          "bak": "Birde duraksıyor musun?",
+          "kurtarma": "Geçişte durursan dört ve biri art arda çal.",
+          "ipucu": "Dörtten sonra saymaya devam et."
+        },
+        {
+          "tur": "nota",
+          "hedef": {
+            "notalar": "A4 A4 C4 C4 C4 C4 A4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "kontrol": "İkinci cümle aynı tempoda başlıyor.",
+          "en": {
+            "baslik": "Join the phrases on open strings",
+            "anlatim": "Play A4 A4 C4 C4 C4 C4 A4 on open strings. Count to four twice. Start toward the tip and reverse on each note. Hold the final A for two beats and all other notes for one each.",
+            "bak": "Did you start the second count without pausing?",
+            "kurtarma": "If you lose track of the C notes, play on C while counting three, four, one, two.",
+            "ipucu": "The C notes connect the phrases."
+          },
+          "baslik": "İki cümleyi boş tellerde çal",
+          "anlatim": "Boş tellerde A4 A4 C4 C4 C4 C4 A4 çal. İki kez dörde say. Uca doğru başla, her seste yön değiştir. Son La iki vuruş, ötekiler birer vuruş.",
+          "bak": "İkinci sayışa ara vermeden geçtin mi?",
+          "kurtarma": "Do sayısı karışırsa üç, dört, bir, iki diye sayarak Do telinde çal.",
+          "ipucu": "Do sesleri iki cümleyi birleştirir."
         },
         {
           "tur": "serbest",
-          "baslik": "Yanıtı çal",
-          "anlatim": "La telinde topuğa yakın başla. Uca doğru Do, dönüşte Si çal. Tuşları bırak. Uca doğru tek yayda La'yı iki vuruş sürdür. Do ve Si birer vuruş.",
+          "baslik": "İki cümleyi ayrı ayrı çal",
+          "anlatim": "Akordu kontrol et. La telinde topuğa yakın başla. La, Si, Do, Si çal. Her sese bir vuruş ver. İlk La'da uca doğru git ve her notada yön değiştir. Dur. La telinde topuğa yakın başla. Uca doğru Do, dönüşte Si çal. Tuşları bırak. Uca doğru tek yayda La'yı iki vuruş sürdür. Do ve Si birer vuruş.",
           "bak": "La boyunca yayın yönü aynı mı?",
-          "kontrol": "La, önceki seslerden daha uzun duyuluyor.",
-          "kurtarma": "La erken bitiyorsa üçüncü ve dördüncü vuruşu tek yayda ayrıca çalış.",
+          "kontrol": "Ses Do'ya kadar yükselip Si'ye iniyor. La, önceki seslerden daha uzun duyuluyor.",
+          "kurtarma": "Dönüş karışırsa yalnız Do ve ardından gelen Si'yi çal. La erken bitiyorsa üçüncü ve dördüncü vuruşu tek yayda ayrıca çalış.",
           "ipucu": "Do, Si, uzun La.",
           "en": {
-            "baslik": "Play the answer",
-            "anlatim": "Start near the frog on A. Bow C toward the tip and B on the return. Release the keys. Sustain A for two beats in one stroke toward the tip. Give C and B one beat each.",
+            "baslik": "Play the phrases separately",
+            "anlatim": "Check tuning. Start near the frog on A. Play A, B, C, B for one beat each. Bow the opening A toward the tip and reverse for each note. Pause. Start near the frog on A. Bow C toward the tip and B on the return. Release the keys. Sustain A for two beats in one stroke toward the tip. Give C and B one beat each.",
             "bak": "Does the bow keep its direction throughout A?",
-            "kurtarma": "If A ends early, practice beats three and four alone in one stroke.",
+            "kurtarma": "If the descent is tricky, play just C and the B that follows. If A ends early, practice beats three and four alone in one stroke.",
             "ipucu": "C, B, long A."
           }
         },

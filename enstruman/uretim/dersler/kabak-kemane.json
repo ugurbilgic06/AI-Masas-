@@ -68,9 +68,9 @@
       "sira": 2,
       "baslik": "İlk açık tel sesi",
       "en": "Your first open string",
-      "alt": "Akordu kontrol ettir ve en ince telde yay çek.",
-      "alt_en": "Have the tuning checked and draw the bow on the thinnest string.",
-      "dk": 5,
+      "alt": "Akordu kontrol ettir ve en ince telde birer vuruş çalıp sus.",
+      "alt_en": "Have the tuning checked, then alternate one beat of sound with one beat of rest on the thinnest string.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -120,6 +120,23 @@
             "bak": "Does the sound suddenly get louder when you change direction?",
             "kurtarma": "If you hear a squeak, ease the pressure and try again at mid-bow. If the bow slides across the string without making a sound, the bow hair may need rosin."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çek, bekle, it, bekle",
+          "anlatim": "Birinci açık telde yayın ortasından başla. Dört eşit vuruş say. Birde sağa kısa bir yay çek, ikide dur, üçte sola iterek ortaya dön, dörtte dur. Şimdi aynı ritmi saymadan tekrarla.",
+          "bak": "İki sessizlik aynı uzunlukta mı?",
+          "kontrol": "Ses ve sessizlik sırayla birer vuruş sürüyor.",
+          "kurtarma": "Beklerken ses çıkıyorsa yayı telde hareketsiz tut.",
+          "ipucu": "Ses, sus, ses, sus.",
+          "hedef": {},
+          "en": {
+            "baslik": "Draw, rest, push, rest",
+            "anlatim": "Start at mid-bow on open string one. Count four even beats. Draw a short stroke to the right on one, rest on two, push left back to the middle on three and rest on four. Repeat the rhythm without counting.",
+            "ipucu": "Play, rest, play, rest.",
+            "bak": "Are the two rests equally long?",
+            "kurtarma": "If you hear a sound during a rest, hold the bow still on the string."
+          }
         }
       ]
     },
@@ -130,9 +147,9 @@
       "sira": 3,
       "baslik": "Yayı paylaştır",
       "en": "Divide the bow",
-      "alt": "Yarım yaydan tam yaya geç ve sesi dengede tut.",
-      "alt_en": "Go from half to full bows and keep the sound even.",
-      "dk": 4,
+      "alt": "Yarım ve tam yaylarla iki kısa, bir uzun ses çal.",
+      "alt_en": "Use half and whole bows to play two short sounds and one long sound.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -184,6 +201,23 @@
             "bak": "Does the volume change on the return?",
             "kurtarma": "If the return is louder, avoid pressing harder as you push. If the return is quieter, keep the bow hair in contact with the string and push at the same speed as you drew the bow."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "Birinci açık telde topuktan başla. Birde ortaya çek, ikide topuğa it. Üç ve dört boyunca tek çekişle uca git. Uçtan başlayıp yönleri tersine çevirerek aynı ritmi tekrarla.",
+          "bak": "Uçtan başladığında da uzun ses sonda mı?",
+          "kontrol": "Her iki yönde iki kısa sesi tek bir uzun ses izliyor.",
+          "kurtarma": "Uzun ses erken bitiyorsa üçüncü vuruşun sonunda yayın ortasına gel.",
+          "ipucu": "Yarım, yarım, tam yay.",
+          "hedef": {},
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "Start at the heel on open string one. Draw to the middle on one and push back to the heel on two. Draw to the tip in one stroke over three and four. Repeat the rhythm from the tip with the bow directions reversed.",
+            "ipucu": "Half bow, half bow, whole bow.",
+            "bak": "Does the long sound still come last when you start at the tip?",
+            "kurtarma": "If the long sound ends early, aim to reach mid-bow at the end of beat three."
+          }
         }
       ]
     },
@@ -194,9 +228,9 @@
       "sira": 4,
       "baslik": "İkinci tele geçiş",
       "en": "Moving to string two",
-      "alt": "Yayı yatay tutarak kemaneyi dizinde döndür.",
-      "alt_en": "Keep the bow level and turn the kemane on your knee.",
-      "dk": 5,
+      "alt": "Yayı yatay tut ve iki açık telde aynı ritmi çal.",
+      "alt_en": "Keep the bow level and play the same rhythm on two open strings.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -247,6 +281,23 @@
             "bak": "Does the bow tilt during the change?",
             "kurtarma": "If the sounds overlap, wait longer at the tip. Return once only string two touches the bow."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki ince, iki kalın",
+          "anlatim": "Birinci açık telde yayın ortasından bir vuruş sağa çek, bir vuruş sola it. Yay durunca kemaneyi ikinci açık tele çevir. Aynı ritmi kalın telde çal. Birinci tele dönüp tekrarla.",
+          "bak": "İkinci çiftin iki sesi de kalın mı?",
+          "kontrol": "İki ince sesi aynı uzunlukta iki kalın ses izliyor.",
+          "kurtarma": "Geçişte teller karışıyorsa her çiftten sonra bir vuruş bekleyip çevrimi sessiz yap.",
+          "ipucu": "Ortaya dönünce tel değiştir.",
+          "hedef": {},
+          "en": {
+            "baslik": "Two high, two low",
+            "anlatim": "From mid-bow on open string one, draw right for one beat and push left for one beat. Stop the bow and turn the kemane to open string two. Play the same rhythm on the lower string. Return to string one and repeat.",
+            "ipucu": "Change strings when you return to the middle.",
+            "bak": "Are both sounds in the second pair lower?",
+            "kurtarma": "If the strings sound together, rest for a beat after each pair and make the change silently."
+          }
         }
       ]
     },
@@ -257,22 +308,22 @@
       "sira": 5,
       "baslik": "Bir uzun, iki kısa",
       "en": "One long, two short",
-      "alt": "Dört vuruşu üç yay hareketine böl.",
-      "alt_en": "Fit three bow strokes into four beats.",
-      "dk": 4,
+      "alt": "Dört vuruşluk ritmi önce söyle, sonra iki açık telde çal.",
+      "alt_en": "Sing the four-beat rhythm, then play it on two open strings.",
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Sayıları yerleştir",
-          "anlatim": "Yayı dinlendir. Eşit aralıklarla bir, iki, üç, dört say. Şimdi aynı hızda bir ve iki boyunca tek bir uzun “taaa” söyle. Üçte ve dörtte ayrı ayrı “ta” de.",
+          "anlatim": "Yayı dinlendir. Eşit aralıklarla bir, iki, üç, dört say. Şimdi aynı hızda bir ve iki boyunca tek bir uzun “taaa” söyle. Üçte ve dörtte ayrı ayrı “ta” de. Şimdi birinci açık telde yayın ortasına yakın kısa hareketlerle aynı ritmi çal. İki vuruş çek, bir vuruş it, bir vuruş çek.",
           "bak": "İkide yeni bir hece başlıyor mu?",
-          "kontrol": "Uzun heceden sonra iki eşit kısa hece duyuluyor.",
+          "kontrol": "Söylerken de çalarken de uzun sesi iki eşit kısa ses izliyor.",
           "kurtarma": "Kısalar hızlanırsa yeniden dört eşit sayı say.",
           "ipucu": "Taaa, ta, ta.",
           "hedef": {},
           "en": {
             "baslik": "Place the beats",
-            "anlatim": "Rest the bow. Count one, two, three, four evenly. At the same pace, say one long “taa” over beats one and two. Say a separate “ta” on three and on four.",
+            "anlatim": "Rest the bow. Count one, two, three, four evenly. At the same pace, say one long “taa” over beats one and two. Say a separate “ta” on three and on four. Now play the same rhythm with small strokes near mid-bow on open string one. Draw for two beats, push for one and draw for one.",
             "ipucu": "Taa, ta, ta.",
             "bak": "Do you start a new syllable on two?",
             "kurtarma": "If the short sounds rush, count four even beats again."
@@ -311,6 +362,23 @@
             "bak": "Is your first change of direction on beat three?",
             "kurtarma": "If the long sound breaks, keep moving through the middle on two."
           }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ritmi ikinci tele taşı",
+          "anlatim": "Birinci açık telde topuktan uca iki vuruş çek, bir vuruş ortaya it, bir vuruş uca çek. Uçta ikinci açık tele geç. İki vuruş topuğa it, bir vuruş ortaya çek, bir vuruş topuğa it.",
+          "bak": "Kalın telde de ilk ses iki vuruş sürüyor mu?",
+          "kontrol": "Her iki telde de uzun, kısa, kısa duyuluyor.",
+          "kurtarma": "İkinci telde yönü karıştırırsan uçta dur ve ilk itişi tek başına çalış.",
+          "ipucu": "Aynı ritim, ters yön.",
+          "hedef": {},
+          "en": {
+            "baslik": "Echo the rhythm on string two",
+            "anlatim": "On open string one, draw from heel to tip for two beats, push to the middle for one and draw to the tip for one. At the tip switch to open string two. Push to the heel for two beats, draw to the middle for one and push to the heel for one.",
+            "ipucu": "Same rhythm, opposite direction.",
+            "bak": "Does the first sound on the lower string also last two beats?",
+            "kurtarma": "If you lose the direction on string two, pause at the tip and practise the first push on its own."
+          }
         }
       ]
     },
@@ -321,9 +389,9 @@
       "sira": 6,
       "baslik": "İki telde Yankı",
       "en": "Echo on two strings",
-      "alt": "Özgün bir ezgide ince sese kalın sesle cevap ver.",
-      "alt_en": "Answer a high sound with a low one in an original tune.",
-      "dk": 5,
+      "alt": "Yankı’nın ince çağrısını ve kalın cevabını birleştir.",
+      "alt_en": "Join the high call and low answer in Echo.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -357,6 +425,23 @@
             "ipucu": "The answer ends at the heel.",
             "bak": "Is the long sound at the end this time?",
             "kurtarma": "If the last sound ends early, use beat three to reach the middle and beat four to reach the heel."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Geçişi dört vuruşta çalış",
+          "anlatim": "Yankı’nın çağrısındaki son iki sesi ve cevabındaki ilk iki sesi çal. Birinci açık telde uçtan ortaya it, uca çek. İkinci açık tele geç, ortaya it, uca çek. Her ses bir vuruş sürsün.",
+          "bak": "Tel değiştirirken üçüncü vuruş gecikiyor mu?",
+          "kontrol": "Dört kısa ses eşit aralıklarla başlıyor ve üçüncü seste tel değişiyor.",
+          "kurtarma": "Üçüncü ses gecikirse daha yavaş say ve ikinci vuruşun sonunda çevrimi yap.",
+          "ipucu": "İt, çek, tel değiştir, it, çek.",
+          "hedef": {},
+          "en": {
+            "baslik": "Practise the change in four beats",
+            "anlatim": "Play the last two sounds of the call and the first two of the answer in Echo. On open string one, push from the tip to the middle and draw back to the tip. Switch to open string two, push to the middle and draw back to the tip. Give each sound one beat.",
+            "ipucu": "Push, draw, change strings, push, draw.",
+            "bak": "Does the third beat come late when you change strings?",
+            "kurtarma": "If the third sound is late, count more slowly and change strings at the end of beat two."
           }
         },
         {

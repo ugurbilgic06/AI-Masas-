@@ -13,34 +13,18 @@
       "adimlar": [
         {
           "tur": "durus",
-          "baslik": "Sol bacağına yerleştir",
-          "anlatim": "Standart iki telli erhuyla başlıyoruz. Yay takılı, kılları reçineli olsun. Sandalyenin önüne dik otur, ayaklarını yere bas. Ses kutusunu sol uyluğuna, karnına yakın koy.",
-          "bak": "Omuzların rahat mı?",
-          "kontrol": "Kutu sol uylukta sabit duruyor.",
-          "kurtarma": "Kutu sallanıyorsa karnına yaklaştır.",
-          "ipucu": "Ayaklar yerde, omuzlar rahat.",
+          "baslik": "Erhuyu yerleştir ve telleri bul",
+          "anlatim": "Standart iki telli erhuyla başlıyoruz. Yay takılı, kılları reçineli olsun. Sandalyenin önüne dik otur, ayaklarını yere bas. Ses kutusunu sol uyluğuna, karnına yakın koy. Sapı sol başparmağınla işaret parmağının arasına hafifçe yasla. Sana yakın tel iç tel, uzaktaki dış tel. Yay kıllarının ikisinin arasından geçtiğine bak.",
+          "bak": "Omuzların rahat mı? Sol parmakların tellerden uzak mı?",
+          "kontrol": "Kutu sol uylukta sabit duruyor. Sap destekli, teller serbest.",
+          "kurtarma": "Kutu sallanıyorsa karnına yaklaştır. Sapı sıkıyorsan sol başparmağını gevşet.",
+          "ipucu": "Ayaklar yerde, omuzlar rahat. Tele basmazsan o tel açıktır.",
           "en": {
-            "baslik": "Rest it on your left thigh",
-            "anlatim": "Start with a standard two-string erhu with the bow fitted and the hair rosined. Sit tall near the front of a chair with your feet flat. Set the soundbox on your left thigh close to your belly.",
-            "ipucu": "Feet flat, shoulders relaxed.",
-            "bak": "Are your shoulders relaxed?",
-            "kurtarma": "If the box rocks, bring it closer to your belly."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "İç ve dış teli bul",
-          "anlatim": "Sapı sol başparmağınla işaret parmağının arasına hafifçe yasla. Sana yakın tel iç tel, uzaktaki dış tel. Yay kıllarının ikisinin arasından geçtiğine bak.",
-          "bak": "Sol parmakların tellerden uzak mı?",
-          "kontrol": "Sap destekli, teller serbest.",
-          "kurtarma": "Sapı sıkıyorsan sol başparmağını gevşet.",
-          "ipucu": "Tele basmazsan o tel açıktır.",
-          "en": {
-            "baslik": "Find the inner and outer strings",
-            "anlatim": "Rest the neck lightly in the web between your left thumb and index finger. The near string is the inner one, the far string is the outer one. Look for the bow hair between them.",
-            "ipucu": "An open string has no finger pressing it.",
-            "bak": "Are your left fingers clear of the strings?",
-            "kurtarma": "If you grip the neck, relax your left thumb."
+            "baslik": "Position the erhu and find the strings",
+            "anlatim": "Start with a standard two-string erhu with the bow fitted and the hair rosined. Sit tall near the front of a chair with your feet flat. Set the soundbox on your left thigh close to your belly. Rest the neck lightly in the web between your left thumb and index finger. The near string is the inner one, the far string is the outer one. Look for the bow hair between them.",
+            "ipucu": "Feet flat, shoulders relaxed. An open string has no finger pressing it.",
+            "bak": "Are your shoulders relaxed? Are your left fingers clear of the strings?",
+            "kurtarma": "If the box rocks, bring it closer to your belly. If you grip the neck, relax your left thumb."
           }
         },
         {
@@ -76,20 +60,38 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "İki teli kontrol et",
-          "anlatim": "Her çalışmadan önce akort aletini aç. Sol elle tellere basma. Topuğa yakın başla, sağ elini sağa götürerek iç teli kısa çal. Dur, dış tele geç ve sola dön. İç tel Re4 (D4), dış tel La4 (A4) göstermeli.",
-          "bak": "İki telde de ibre ortada mı?",
-          "kontrol": "İç tel daha kalın, dış tel daha ince duyuluyor.",
+          "tur": "akort",
+          "baslik": "İç telin akordunu dinle",
+          "anlatim": "Her çalışmadan önce ayrı bir kromatik akort aleti aç. Telleri açık bırak. Topuktan ortaya iki vuruşta sağa Re çal. İbreyi izle, sonra aynı Re’yi iki vuruşta sola çal. İki yönde de Re4 (D4) ara.",
+          "bak": "Dönüşte de ibre Re4’te ortalanıyor mu?",
+          "kontrol": "İç telde her iki yay yönünde de Re4 duyuluyor.",
+          "kurtarma": "İbre sabitlenmiyorsa yayı eşit hızda yürüt. Akort tutmuyorsa çalmadan önce öğretmeninden yardım al.",
+          "ipucu": "İç tel sana yakın.",
+          "en": {
+            "baslik": "Listen to the tuning of the inner string",
+            "anlatim": "Before each practice, turn on a separate chromatic tuner. Leave the strings open. Bow right from frog to middle for two beats on D. Watch the needle, then play the same D for two beats to the left. Look for D4 in both directions.",
+            "ipucu": "The inner string is closer to you.",
+            "bak": "Does the needle center on D4 on the return too?",
+            "kurtarma": "If the needle wavers, use an even bow speed. If the strings are out of tune, have a teacher help before you play."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "baslik": "Dış telin akordunu karşılaştır",
+          "anlatim": "Topuktan ortaya sağa iki vuruş Re çal. Dur, dış tele geç ve sola iki vuruş La ile dön. Akort aletinde önce Re4 (D4), sonra La4 (A4) ara. Aynı çifti tekrar çalıp seslerin farkını dinle.",
+          "bak": "İbre iki telde de ortalanıyor mu?",
+          "kontrol": "İç telde Re4, dış telde daha ince La4 duyuluyor.",
           "kurtarma": "İbre sabitlenmiyorsa yayı eşit hızda yürüt. Akort tutmuyorsa çalmadan önce öğretmeninden yardım al.",
           "ipucu": "İçte Re, dışta La.",
           "en": {
-            "baslik": "Check both strings",
-            "anlatim": "Before each practice, turn on a tuner. Leave both strings open. Start near the frog and move your right hand right for a short stroke on the inner string. Stop, switch to the outer string and return left. Look for D4 on the inner string and A4 on the outer.",
+            "baslik": "Compare the tuning of the outer string",
+            "anlatim": "Bow right from frog to middle for two beats on D. Stop, switch to the outer string and return left for two beats on A. Look for D4 then A4 on the tuner. Play the pair again and listen to the difference.",
             "ipucu": "D inside, A outside.",
-            "bak": "Is the needle centered for each string?",
+            "bak": "Does the needle center on both strings?",
             "kurtarma": "If the needle wavers, use an even bow speed. If the strings are out of tune, have a teacher help before you play."
-          }
+          },
+          "hedef": {}
         }
       ]
     },
@@ -100,53 +102,55 @@
       "sira": 2,
       "baslik": "Dış telde uzun La",
       "en": "A long A on the outer string",
-      "alt": "Sağa çek, sola dön ve sesin gücünü koru",
-      "alt_en": "Bow right, return left and keep the volume steady",
+      "alt": "Kısa ve uzun yaylarda La akordunu kontrol et, sesin gücünü koru",
+      "alt_en": "Check the tuning of A on short and long strokes and keep the volume steady",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "La ile başla",
-          "anlatim": "İki telin akordunu kontrol et. Sağ orta parmağınla çubuğu hafifçe ileri it. Dış telde topuktan ortaya kadar sağa çek. İçinden bir, iki diye say ve dur.",
-          "bak": "Yay tellere dik mi?",
-          "kontrol": "İki vuruş boyunca tek bir ince ses duyuluyor.",
+          "tur": "akort",
+          "baslik": "Sağa çekerken La akordu",
+          "anlatim": "Ayrı bir kromatik akort aletiyle iki açık teli kontrol et. Sağ orta parmağınla çubuğu hafifçe ileri it. Dış telde topuktan ortaya sağa iki vuruş La çal, sola iki vuruş La ile dön. Tekrarında sağa çekerken akort aletinde La4 (A4) ara.",
+          "bak": "Ortaya yaklaşırken ibre La4’te sabit mi?",
+          "kontrol": "Sağa çekiş boyunca La4 sabit kalıyor.",
           "kurtarma": "Kalın ses karışırsa dur ve kılları yalnız dış tele yasla.",
           "ipucu": "İki sayıda ortaya gel.",
           "en": {
-            "baslik": "Start on A",
-            "anlatim": "Check the tuning of both strings. Ease the stick away with your right middle finger. On the outer string, bow right from the frog to the middle. Count one, two silently and stop.",
+            "baslik": "Check A on the rightward stroke",
+            "anlatim": "Check both open strings with a separate chromatic tuner. Ease the stick away with your right middle finger. On the outer string, bow right from frog to middle for two beats on A and return left for two beats on A. Repeat and look for A4 on the tuner as you bow right.",
             "ipucu": "Reach the middle in two beats.",
-            "bak": "Is the bow perpendicular to the strings?",
+            "bak": "Is the needle steady on A4 near mid-bow?",
             "kurtarma": "If a lower tone creeps in, stop and rest the hair against just the outer string."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
-          "baslik": "La ile geri dön",
-          "anlatim": "Dış telde yayın ortasından başla. Sağ elini iki vuruşta sola götür, topuğa gelince dur.",
-          "bak": "Dönüşte yay kutuda kalıyor mu?",
-          "kontrol": "Dönüşte de aynı ince ses duyuluyor.",
+          "tur": "akort",
+          "baslik": "Kısa ve uzun La’yı karşılaştır",
+          "anlatim": "Topuktan ortaya sağa iki vuruş La çal. Aynı yolu sola dört vuruşta tek La ile dön. Akort aletinde kısa La ile uzun La’nın sonunu karşılaştır. İkisinde de La4 (A4) ara.",
+          "bak": "Yavaş dönüşte ibre La4’ten kayıyor mu?",
+          "kontrol": "Kısa ve uzun yayda La4 aynı yükseklikte duyuluyor.",
           "kurtarma": "Ses zayıflarsa yayın kutudan kalkmadığına bak.",
           "ipucu": "Ortadan topuğa, sola.",
           "en": {
-            "baslik": "Return on A",
-            "anlatim": "Start at mid-bow on the outer string. Move your right hand left over two beats and stop at the frog.",
+            "baslik": "Compare short and long A",
+            "anlatim": "Bow right from frog to middle for two beats on A. Cover the same distance going left on one four-beat A. Compare the short A with the end of the long A on the tuner. Look for A4 on both.",
             "ipucu": "Middle to frog, moving left.",
-            "bak": "Does the bow stay on the box on the return?",
+            "bak": "Does the needle drift from A4 on the slow return?",
             "kurtarma": "If the tone fades, check that the bow stays on the box."
-          }
+          },
+          "hedef": {}
         },
         {
           "tur": "serbest",
           "baslik": "Dört vuruşa yay",
-          "anlatim": "Dış telde topuktan uca doğru dört vuruşta sağa çek. Dört vuruşta sola dön. Her yönde ikinci vuruşun sonunda yayın ortasına gel.",
+          "anlatim": "Dış telde topuktan uca doğru dört vuruşta sağa çek. Dört vuruşta sola dön. Her yönde ikinci vuruşun sonunda yayın ortasına gel. Bir tur dinleyerek çal. Sonra ekrana bakmadan aynı kalıbı tekrarla.",
           "bak": "Ses birden yükseliyor mu?",
           "kontrol": "Gidişte ve dönüşte sesin gücü benzer.",
           "kurtarma": "Yay erken biterse başta daha yavaş çek.",
           "ipucu": "Hızı eşit tut.",
           "en": {
             "baslik": "Stretch it to four beats",
-            "anlatim": "On the outer string, bow right from the frog toward the tip over four beats. Return left over four. Reach mid-bow as you finish beat two in each direction.",
+            "anlatim": "On the outer string, bow right from the frog toward the tip over four beats. Return left over four. Reach mid-bow as you finish beat two in each direction. Listen as you play through once. Then repeat the pattern without looking at the screen.",
             "ipucu": "Keep the speed even.",
             "bak": "Does the volume jump?",
             "kurtarma": "If you run out of bow, start more slowly."
@@ -161,53 +165,55 @@
       "sira": 3,
       "baslik": "İç telde yumuşak Re",
       "en": "A gentle D on the inner string",
-      "alt": "İç tele geç ve yön değiştirirken Re sesini koru",
-      "alt_en": "Move to the inner string and keep D sounding as you reverse",
+      "alt": "Yay yönünü ve süreyi değiştirirken Re akordunu kontrol et",
+      "alt_en": "Check the tuning of D as you vary bow direction and duration",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Re sesini bul",
-          "anlatim": "İki telin akordunu kontrol et. Sağ orta ve yüzük parmaklarınla kılları kendine yaklaştır. İç telde topuktan ortaya iki vuruşta sağa çek.",
-          "bak": "Sol parmakların tellerden uzak mı?",
-          "kontrol": "La sesinden daha kalın bir ses duyuluyor.",
+          "tur": "akort",
+          "baslik": "İç telde Re akordu",
+          "anlatim": "Ayrı bir kromatik akort aletiyle iki açık teli kontrol et. Sağ orta ve yüzük parmaklarınla kılları kendine yaklaştır. İç telde topuktan ortaya iki vuruş sağa Re çal. İki vuruş sola Re ile dön. Bir kez daha çal ve akort aletinde iki Re’yi karşılaştır.",
+          "bak": "İki yönde de Re4 (D4) görüyor musun?",
+          "kontrol": "İç tel gidişte ve dönüşte Re4 veriyor.",
           "kurtarma": "La duyarsan çubuğu ileri itmeyi bırak ve iç tele yeniden temas et.",
           "ipucu": "Re sana yakın telde.",
           "en": {
-            "baslik": "Find D",
-            "anlatim": "Check both strings with a tuner. Draw the hair toward you with your right middle and ring fingers. Bow right on the inner string from frog to middle over two beats.",
+            "baslik": "Check the tuning of the inner D",
+            "anlatim": "Check both open strings with a separate chromatic tuner. Draw the hair toward you with your right middle and ring fingers. Bow right on the inner string from frog to middle for two beats on D. Return left for two beats on D. Play again and compare the two Ds on the tuner.",
             "ipucu": "D is on the string closer to you.",
-            "bak": "Are your left fingers clear of the strings?",
+            "bak": "Do you see D4 in both directions?",
             "kurtarma": "If you hear A, stop pushing the stick away and find the inner string again."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
-          "baslik": "Teması koru",
-          "anlatim": "İç telde yayın ortasından topuğa iki vuruşta sola dön. Kılların iç tele hafifçe yaslanmasına izin ver.",
-          "bak": "Dönüşte ince bir ses araya giriyor mu?",
-          "kontrol": "Dönüş boyunca Re duyuluyor.",
+          "tur": "akort",
+          "baslik": "Uzun Re’den sonra akordu dinle",
+          "anlatim": "İç telde topuktan ortaya dört vuruş sağa Re çal. Sola bir vuruş Re, sağa bir vuruş Re çal. İki vuruş sola Re ile topuğa dön. Akort aletinde ilk ve son Re’yi karşılaştır.",
+          "bak": "Son Re’de ibre yine Re4’te mi?",
+          "kontrol": "İlk ve son ses Re4, aradaki iki Re kısa.",
           "kurtarma": "Ses kazınır gibi çıkarsa kılları kendine daha hafif çek.",
-          "ipucu": "Sola dönerken de iç telde kal.",
+          "ipucu": "Dört, bir, bir, iki say.",
           "en": {
-            "baslik": "Keep contact",
-            "anlatim": "On the inner string, return left from the middle to the frog over two beats. Let the hair rest lightly against the inner string.",
-            "ipucu": "Stay on the inner string as you return left.",
-            "bak": "Does a high sound slip in on the return?",
+            "baslik": "Check the pitch after a long D",
+            "anlatim": "On the inner string, bow right from frog to middle for four beats on D. Play D for one beat left and D for one beat right. Return left to the frog on a two-beat D. Compare the first and last D on the tuner.",
+            "ipucu": "Count four, one, one, two.",
+            "bak": "Is the needle back on D4 for the last D?",
             "kurtarma": "If it sounds scratchy, draw the hair toward you more gently."
-          }
+          },
+          "hedef": {}
         },
         {
           "tur": "serbest",
           "baslik": "İki uzun Re",
-          "anlatim": "İç telde topuktan uca doğru dört sayıda sağa çek. Beklemeden dört sayıda sola dön. Yön değişiminde sesi dinle.",
+          "anlatim": "İç telde topuktan uca doğru dört sayıda sağa çek. Beklemeden dört sayıda sola dön. Yön değişiminde sesi dinle. Bir tur dinleyerek çal. Sonra ekrana bakmadan aynı kalıbı tekrarla.",
           "bak": "Yön değişince ses kesiliyor mu?",
           "kontrol": "İki Re arasında belirgin bir boşluk yok.",
           "kurtarma": "Dönüş zor gelirse topukla orta arasında iki sayıda gidip iki sayıda dön.",
           "ipucu": "Yön değişsin, tel aynı kalsın.",
           "en": {
             "baslik": "Two long Ds",
-            "anlatim": "On the inner string, bow right from the frog toward the tip for four counts. Return left for four without waiting. Listen at the change of direction.",
+            "anlatim": "On the inner string, bow right from the frog toward the tip for four counts. Return left for four without waiting. Listen at the change of direction. Listen as you play through once. Then repeat the pattern without looking at the screen.",
             "ipucu": "Change direction on the same string.",
             "bak": "Is there a gap at the turn?",
             "kurtarma": "If the turn is tricky, use just the frog to the middle for two counts each way."
@@ -222,53 +228,55 @@
       "sira": 4,
       "baslik": "Re ile La arasında",
       "en": "Between D and A",
-      "alt": "Yay yönü değişirken öteki tele geç",
-      "alt_en": "Switch strings as the bow changes direction",
+      "alt": "İki yönde tel değiştir, akordu kontrol et ve Re, La, La, Re çal",
+      "alt_en": "Cross strings both ways, check tuning and play D, A, A, D",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Re’den La’ya çık",
-          "anlatim": "İki telin akordunu kontrol et. Topuktan ortaya sağa iki vuruş Re çal. Dur, kılları kendine çekmeyi bırak. Çubuğu hafifçe ileri it ve topuğa doğru sola iki vuruş La çal.",
-          "bak": "Tel değişirken yay duruyor mu?",
-          "kontrol": "Kalın sesi ince ses izliyor.",
+          "tur": "akort",
+          "baslik": "Re’den La’ya akort kontrolü",
+          "anlatim": "Ayrı bir kromatik akort aletiyle iki açık teli kontrol et. Topuktan ortaya sağa iki vuruş Re çal. Dur, kılları kendine çekmeyi bırak. Çubuğu hafifçe ileri it ve sola iki vuruş La ile topuğa dön. Tekrarında akort aletinden önce Re4 (D4), sonra La4 (A4) sesini doğrula.",
+          "bak": "Dış tele geçince ibre La4’te ortalanıyor mu?",
+          "kontrol": "Re4’ten sonra temiz bir La4 duyuluyor.",
           "kurtarma": "İki ses karışırsa sola dönmeden dış tele yerleş.",
           "ipucu": "Sağa Re, sola La.",
           "en": {
-            "baslik": "Go up from D to A",
-            "anlatim": "Check the tuning of both strings. Bow right from frog to middle for two beats on D. Stop and release the inward pull on the hair. Ease the stick away and bow left to the frog for two beats on A.",
+            "baslik": "Check tuning from D to A",
+            "anlatim": "Check both open strings with a separate chromatic tuner. Bow right from frog to middle for two beats on D. Stop and release the inward pull on the hair. Ease the stick away and return left to the frog for two beats on A. Repeat and check for D4 then A4 on the tuner.",
             "ipucu": "D to the right, A to the left.",
-            "bak": "Does the bow stop for the string change?",
+            "bak": "Does the needle center on A4 as you switch to the outer string?",
             "kurtarma": "If the sounds blend, settle on the outer string before moving left."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
-          "baslik": "La’dan Re’ye in",
-          "anlatim": "Topuktan ortaya sağa iki vuruş La çal. Dur, ileri baskıyı bırak. Kılları kendine yaklaştırıp sola iki vuruş Re ile topuğa dön.",
-          "bak": "İç tele geçerken omzun kalkıyor mu?",
-          "kontrol": "İnce sesi kalın ses izliyor.",
+          "tur": "akort",
+          "baslik": "La’dan Re’ye akort kontrolü",
+          "anlatim": "Topuktan ortaya sağa iki vuruş La çal. Dur, ileri baskıyı bırak. Kılları kendine yaklaştırıp sola iki vuruş Re ile dön. Akort aletinde La4 (A4) ve Re4 (D4) ara. Aynı çifti her sese dört vuruş vererek tekrarla.",
+          "bak": "Uzun dönüşte Re4 sabit mi?",
+          "kontrol": "La4 ve Re4 uzadığında da akort değişmiyor.",
           "kurtarma": "Omzun kalkarsa gevşe ve tel değişimini önce sessiz dene.",
           "ipucu": "Sağa La, sola Re.",
           "en": {
-            "baslik": "Go down from A to D",
-            "anlatim": "Bow right from frog to middle for two beats on A. Stop and release the outward pressure. Bring the hair toward you and return left to the frog for two beats on D.",
+            "baslik": "Check tuning from A to D",
+            "anlatim": "Bow right from frog to middle for two beats on A. Stop and release the outward pressure. Bring the hair toward you and return left for two beats on D. Look for A4 and D4 on the tuner. Repeat the pair with four beats per note.",
             "ipucu": "A to the right, D to the left.",
-            "bak": "Does your shoulder rise as you switch to the inner string?",
+            "bak": "Is D4 steady on the long return?",
             "kurtarma": "If your shoulder rises, relax and try the switch silently first."
-          }
+          },
+          "hedef": {}
         },
         {
           "tur": "serbest",
           "baslik": "Çık ve geri in",
-          "anlatim": "Topukla orta arasında çal. Sağa Re, sola La, sağa La, sola Re. Her ses iki vuruş sürsün. İki La arasında yalnızca yön değiştir.",
+          "anlatim": "Topukla orta arasında çal. Sağa Re, sola La, sağa La, sola Re. Her ses iki vuruş sürsün. İki La arasında yalnızca yön değiştir. Bir tur dinleyerek çal. Sonra ekrana bakmadan aynı kalıbı tekrarla.",
           "bak": "İki La boyunca dış telde misin?",
           "kontrol": "Ortada iki ince ses, başta ve sonda kalın ses duyuluyor.",
           "kurtarma": "Sıra karışırsa önce Re La, sonra La Re çiftini ayrı çalış.",
           "ipucu": "Re, La, La, Re.",
           "en": {
             "baslik": "Go up and back down",
-            "anlatim": "Play between frog and middle. Bow right on D, left on A, right on A, left on D. Give each sound two beats. Between the two As, change only direction.",
+            "anlatim": "Play between frog and middle. Bow right on D, left on A, right on A, left on D. Give each sound two beats. Between the two As, change only direction. Listen as you play through once. Then repeat the pattern without looking at the screen.",
             "ipucu": "D, A, A, D.",
             "bak": "Do you stay on the outer string for both As?",
             "kurtarma": "If you lose the order, practice D A and then A D separately."
@@ -283,53 +291,55 @@
       "sira": 5,
       "baslik": "Ses ve sessizlik",
       "en": "Sound and silence",
-      "alt": "Yayı durdururken içinden saymayı sürdür",
-      "alt_en": "Keep counting while the bow rests",
+      "alt": "Sus boyunca say ve ardından gelen sesin akordunu kontrol et",
+      "alt_en": "Count through each rest and check the pitch that follows",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Bir vuruş bekle",
-          "anlatim": "İki telin akordunu kontrol et. Dört eşit vuruş say. İç telde topuktan ortaya birde sağa Re çal, ikide dur, üçte sola Re ile dön, dörtte dur.",
-          "bak": "İki ve dörtte yay sabit mi?",
-          "kontrol": "İki Re arasında sessizlik duyuluyor.",
+          "tur": "akort",
+          "baslik": "Sustan sonra Re akordu",
+          "anlatim": "Ayrı bir kromatik akort aletiyle iki açık teli kontrol et. İç telde topuktan ortaya sağa iki vuruş Re çal. Bir vuruş sus. Sola iki vuruş Re ile dön, bir vuruş sus. Akort aletinde iki Re’yi karşılaştır. Sonra aynı sırayla Re, sus, Re, sus çal. Bu kez her biri bir vuruş sürsün.",
+          "bak": "Sustan sonra Re4 (D4) geri geliyor mu?",
+          "kontrol": "Susun iki yanında aynı Re4 duyuluyor.",
           "kurtarma": "Arayı kaçırırsan önce çalmadan bir, sus, üç, sus diye say.",
           "ipucu": "Yay dursun, saymaya devam et.",
           "en": {
-            "baslik": "Wait one beat",
-            "anlatim": "Check the tuning of both strings. Count four even beats. On the inner string, bow right from frog to middle on D on one, stop on two, return left on D on three and stop on four.",
+            "baslik": "Check D after a rest",
+            "anlatim": "Check both open strings with a separate chromatic tuner. On the inner string, bow right from frog to middle for two beats on D. Rest one beat. Return left on D for two beats and rest one beat. Compare the two Ds on the tuner. Then play D, rest, D, rest in the same order, one beat each.",
             "ipucu": "Stop the bow and keep counting.",
-            "bak": "Is the bow still on two and four?",
+            "bak": "Does D4 return after the rest?",
             "kurtarma": "If you miss the gap, say one, rest, three, rest without playing first."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
-          "baslik": "Susta tel değiştir",
-          "anlatim": "Topuktan başla. Birde sağa ortaya kadar Re çal. İkide yay dururken dış tele geç. Üçte sola La ile dön. Dörtte durup iç tele geç.",
-          "bak": "La tam üçte mi başlıyor?",
-          "kontrol": "Re ve La arasında fazladan ses yok.",
+          "tur": "akort",
+          "baslik": "Sessiz geçişten sonra La akordu",
+          "anlatim": "Topuktan ortaya sağa iki vuruş Re çal. Bir vuruş susarken dış tele geç. Sola iki vuruş La ile dön. Bir vuruş susarken iç tele geç. Akort aletinde Re4 (D4) ve La4 (A4) seslerini kontrol et. Ardından Re, sus, La, sus çal. Her biri bir vuruş sürsün.",
+          "bak": "Sessizlikten sonra ibre La4’te ortalanıyor mu?",
+          "kontrol": "Re4 ile La4 arasında bir vuruş sessizlik var.",
           "kurtarma": "Geçiş duyuluyorsa tel değiştirmeden önce sağa hareketi tamamen durdur.",
           "ipucu": "Re, sus, La, sus.",
           "en": {
-            "baslik": "Switch during the rest",
-            "anlatim": "Start at the frog. On one, bow right to the middle on D. On two, switch to the outer string with the bow still. On three, return left on A. On four, stop and switch to the inner string.",
+            "baslik": "Check A after a silent crossing",
+            "anlatim": "Bow right from frog to middle for two beats on D. Switch to the outer string during a one-beat rest. Return left for two beats on A. Switch back during a one-beat rest. Check D4 and A4 on the tuner. Then play D, rest, A, rest, one beat each.",
             "ipucu": "D, rest, A, rest.",
-            "bak": "Does A start right on three?",
+            "bak": "Does the needle center on A4 after the silence?",
             "kurtarma": "If you hear the switch, stop moving right completely before changing strings."
-          }
+          },
+          "hedef": {}
         },
         {
           "tur": "serbest",
           "baslik": "La’yı uzat",
-          "anlatim": "Birde topuktan ortaya sağa Re çal. İkide dur ve dış tele geç. Üç ve dört boyunca tek yayda sola La çalarak topuğa dön.",
+          "anlatim": "Birde topuktan ortaya sağa Re çal. İkide dur ve dış tele geç. Üç ve dört boyunca tek yayda sola La çalarak topuğa dön. Bir tur dinleyerek çal. Sonra ekrana bakmadan aynı kalıbı tekrarla.",
           "bak": "Dörtte yay hâlâ sola gidiyor mu?",
           "kontrol": "Sessizlikten sonra La, Re’den uzun duyuluyor.",
           "kurtarma": "La erken biterse sola daha yavaş dön.",
           "ipucu": "Kısa Re, sus, uzun La.",
           "en": {
             "baslik": "Hold A longer",
-            "anlatim": "On one, bow right from frog to middle on D. On two, stop and switch to the outer string. Hold A through three and four in one leftward stroke back to the frog.",
+            "anlatim": "On one, bow right from frog to middle on D. On two, stop and switch to the outer string. Hold A through three and four in one leftward stroke back to the frog. Listen as you play through once. Then repeat the pattern without looking at the screen.",
             "ipucu": "Short D, rest, long A.",
             "bak": "Is the bow still moving left on four?",
             "kurtarma": "If A ends early, return left more slowly."
@@ -344,53 +354,55 @@
       "sira": 6,
       "baslik": "İki telde yankı",
       "en": "Echo on two strings",
-      "alt": "Kısa ve uzun seslerle bir soru ve cevap çal",
-      "alt_en": "Play a question and answer with short and long sounds",
+      "alt": "Soru ve cevabın son seslerini kontrol et, sonra ikisini birleştir",
+      "alt_en": "Check the final pitches of the question and answer, then join them together",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Soruyu çal",
-          "anlatim": "İki telin akordunu kontrol et. Topuktan başla. Birde sağa ortaya kadar Re, ikide sola topuğa Re çal. Üç ve dörtte dış telde sağa ortaya kadar tek uzun La çal.",
-          "bak": "Uzun La bitince yayın ortasında mısın?",
-          "kontrol": "İki kısa Re’den sonra tek uzun La duyuluyor.",
+          "tur": "akort",
+          "baslik": "Sorunun sonundaki La’yı kontrol et",
+          "anlatim": "Ayrı bir kromatik akort aletiyle iki açık teli kontrol et. Dış telde topuktan ortaya sağa iki vuruş La çal, sola iki vuruş La ile topuğa dön. Akort aletinde La4 (A4) sesini doğrula. Şimdi topuktan ortaya sağa bir vuruş Re, sola topuğa bir vuruş Re, sağa ortaya iki vuruş La çal. Son La’yı ilk La ile karşılaştır.",
+          "bak": "Soru biterken ibre yine La4’te mi?",
+          "kontrol": "İki kısa Re’den sonra La4 ilk La ile aynı yükseklikte duyuluyor.",
           "kurtarma": "La kısa kalırsa aynı yolu iki kat sürede al.",
           "ipucu": "Re, Re, uzun La.",
           "en": {
-            "baslik": "Play the question",
-            "anlatim": "Check both strings with a tuner. Start at the frog. On one, bow right to the middle on D. On two, return left to the frog on D. On three and four, bow right to the middle on one long outer-string A.",
+            "baslik": "Check the A that ends the question",
+            "anlatim": "Check both open strings with a separate chromatic tuner. On the outer string, play A for two beats right from frog to middle and A for two beats left back to the frog. Check A4 on the tuner. Now bow right from frog to middle for one beat on D, left to the frog for one beat on D and right to the middle for two beats on A. Compare the last A with the first.",
             "ipucu": "D, D, long A.",
-            "bak": "Do you finish the long A at mid-bow?",
+            "bak": "Is the needle back on A4 at the end of the question?",
             "kurtarma": "If A is too short, take twice as long to cover the same distance."
-          }
+          },
+          "hedef": {}
         },
         {
-          "tur": "serbest",
-          "baslik": "Cevabı çal",
-          "anlatim": "Dış telde ortadan başla. Birde sola topuğa La, ikide sağa ortaya La çal. Üç ve dörtte iç telde sola topuğa kadar tek uzun Re çal.",
-          "bak": "Uzun Re boyunca iç telde misin?",
-          "kontrol": "İki kısa La’dan sonra tek uzun Re duyuluyor.",
+          "tur": "akort",
+          "baslik": "Cevabın sonundaki Re’yi kontrol et",
+          "anlatim": "Ortadan başla. İç telde sola iki vuruş Re çal, sağa iki vuruş Re ile dön. Akort aletinde Re4 (D4) sesini doğrula. Dış telde sola topuğa bir vuruş La, sağa ortaya bir vuruş La, iç telde sola topuğa iki vuruş Re çal. Son Re’yi ilk Re ile karşılaştır.",
+          "bak": "Cevap biterken ibre yeniden Re4’te mi?",
+          "kontrol": "İki kısa La’dan sonra Re4 ilk Re ile aynı yükseklikte duyuluyor.",
           "kurtarma": "Re’ye geçiş karışırsa yayın ortasında dur ve kılları kendine yaklaştır.",
           "ipucu": "La, La, uzun Re.",
           "en": {
-            "baslik": "Play the answer",
-            "anlatim": "Start at mid-bow on the outer string. On one, bow left to the frog on A. On two, bow right to the middle on A. On three and four, play one long inner-string D going left to the frog.",
+            "baslik": "Check the D that ends the answer",
+            "anlatim": "Start at mid-bow. Play the inner D for two beats left and two beats right. Check D4 on the tuner. On the outer string play A for one beat left to the frog and A for one beat right to the middle. On the inner string play D for two beats left to the frog. Compare the last D with the first.",
             "ipucu": "A, A, long D.",
-            "bak": "Do you stay on the inner string throughout the long D?",
+            "bak": "Is the needle back on D4 at the end of the answer?",
             "kurtarma": "If the switch to D is tricky, stop at the middle and bring the hair toward you."
-          }
+          },
+          "hedef": {}
         },
         {
           "tur": "serbest",
           "baslik": "Yankıyı birleştir",
-          "anlatim": "Topuktan sağa başla. Topukla orta arasında her seste yön değiştir. Re, Re, uzun La çal. Ortada bir vuruş bekle. Sola başlayarak La, La, uzun Re ile cevap ver. Kısalar bir, uzunlar iki vuruş.",
+          "anlatim": "Topuktan sağa başla. Topukla orta arasında her seste yön değiştir. Re, Re, uzun La çal. Ortada bir vuruş bekle. Sola başlayarak La, La, uzun Re ile cevap ver. Kısalar bir, uzunlar iki vuruş. Bir tur dinleyerek çal. Sonra ekrana bakmadan aynı kalıbı tekrarla.",
           "bak": "Beklerken dış telde kalıyor musun?",
           "kontrol": "Soru ince seste, cevap kalın seste bitiyor.",
           "kurtarma": "Cevaba erken girersen uzun La’dan sonra bir kez sus de, sonra sola dön.",
           "ipucu": "Re Re La, sus, La La Re.",
           "en": {
             "baslik": "Put the echo together",
-            "anlatim": "Start at the frog moving right. Alternate directions between frog and middle for each sound. Play D, D, long A. Wait one beat at the middle. Start left and answer with A, A, long D. Short sounds last one beat and long ones last two.",
+            "anlatim": "Start at the frog moving right. Alternate directions between frog and middle for each sound. Play D, D, long A. Wait one beat at the middle. Start left and answer with A, A, long D. Short sounds last one beat and long ones last two. Listen as you play through once. Then repeat the pattern without looking at the screen.",
             "ipucu": "D D A, rest, A A D.",
             "bak": "Do you stay on the outer string during the rest?",
             "kurtarma": "If the answer comes early, say rest once after the long A, then return left."

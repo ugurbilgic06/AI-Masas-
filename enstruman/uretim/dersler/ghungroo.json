@@ -82,58 +82,73 @@
       "enstruman": "ghungroo",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Tek adım, tek başlangıç",
-      "en": "One step, one clear sound",
-      "alt": "Tabanı bir bütün olarak indir",
-      "alt_en": "Land with the whole sole at once",
+      "baslik": "Tam tabanla tek ses",
+      "en": "One clear sound per step",
+      "alt": "Her ayağı ayrı çalış, sonra araya bir vuruşluk sus koy",
+      "alt_en": "Practise each foot separately, then leave a beat of rest between steps",
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağ ayakla dene",
-          "anlatim": "Bağların kaymadığını kontrol et. Dik dur. Sağ ayağını azıcık kaldır, topukla ayağın önünü birlikte yere indir. Dur ve dinle.",
+          "anlatim": "Bağların kaymadığını kontrol et. Dik dur. Bir ve üçte sağ ayağını azıcık kaldırıp topukla ayağın önünü birlikte indir. İki ve dörtte zilleri dinle. D---D--- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Topuk ve ayağın önü ayrı ayrı mı vuruyor?",
           "kontrol": "Sağ taban yere tek harekette değiyor.",
           "kurtarma": "İki ayrı temas duyarsan ayağını daha az kaldır ve tabanını düz indir.",
           "ipucu": "Topuk ve ön taban birlikte.",
           "en": {
             "baslik": "Try the right foot",
-            "anlatim": "Check that the cords stay in place. Stand tall. Lift your right foot slightly and lower the heel and forefoot together. Stop and listen.",
+            "anlatim": "Check that the cords stay in place. Stand tall. On one and three, lift your right foot slightly and lower the heel and forefoot together. Listen to the bells on two and four. Play D---D---. Each symbol lasts half a beat. On D, step lightly on the whole sole of your right foot. Wait without stepping on each “-”.",
             "ipucu": "Heel and forefoot together.",
             "bak": "Do the heel and forefoot land separately?",
             "kurtarma": "If you hear two contacts, lift less and lower the sole flat."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol ayağı dinle",
-          "anlatim": "Şimdi sol ayağını hafifçe kaldır. Gövdeni aşağı bırakmadan tam taban bas. Ziller susana kadar bekle.",
+          "anlatim": "Bir ve üçte sol ayağını hafifçe kaldırıp gövdeni aşağı bırakmadan bas. İki ve dörtte sesin sönüşünü dinle. T---T--- desenini çal. Her işaret yarım vuruş sürer. T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Adımda gövden aşağı iniyor mu?",
           "kontrol": "Gövde dik kalıyor ve sol bilekten şıngırtı geliyor.",
           "kurtarma": "Sert bir çarpma duyarsan daha hafif bas. Hareketi diz ve ayak bileğinden yap.",
           "ipucu": "Gövden dik kalsın.",
           "en": {
             "baslik": "Listen to the left foot",
-            "anlatim": "Now lift your left foot slightly. Land flat without dropping your torso. Wait for the bells to fade.",
+            "anlatim": "On one and three, lift your left foot slightly and step without dropping your torso. Listen to the sound fade on two and four. Play T---T---. Each symbol lasts half a beat. On T, step lightly on the whole sole of your left foot. Wait without stepping on each “-”.",
             "ipucu": "Stay tall.",
             "bak": "Does your torso dip as you step?",
             "kurtarma": "If you hear a thud, step more lightly. Move from the knee and ankle."
+          },
+          "hedef": {
+            "desen": "T---T---",
+            "bolum": 2,
+            "tempo": 48
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki sesi ayır",
-          "anlatim": "Sağla bas, sesin sönmesini bekle. Solla bas, yine bekle. Bu çifti bir kez daha çal.",
-          "bak": "Yeni adımı önceki şıngırtı bittiğinde mi atıyorsun?",
-          "kontrol": "Adımların arasında sessizlik duyuluyor.",
-          "kurtarma": "Sesler karışıyorsa bekleme süresini uzat.",
+          "anlatim": "Sağla bas, bir vuruş bekle. Solla bas, bir vuruş bekle. Bu çifti bir kez daha çal. D---T---D---T--- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
+          "bak": "Her adımdan sonra bir vuruş bekliyor musun?",
+          "kontrol": "Adımların arasındaki vuruşta yeni bir zil sesi başlamıyor.",
+          "kurtarma": "Erken basıyorsan “sağ, bekle, sol, bekle” diye say.",
           "ipucu": "Bas, dinle, bekle.",
           "en": {
             "baslik": "Separate the sounds",
-            "anlatim": "Step with your right foot and wait for the sound to fade. Step with your left and wait again. Play the pair once more.",
+            "anlatim": "Step right, rest for one beat. Step left, rest for one beat. Play the pair once more. Play D---T---D---T---. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Step, listen, wait.",
-            "bak": "Does each new step come after the previous jingle fades?",
-            "kurtarma": "If the sounds blend, wait longer."
+            "bak": "Do you wait one beat after each step?",
+            "kurtarma": "If you step too soon, count “right, wait, left, wait”."
+          },
+          "hedef": {
+            "desen": "D---T---D---T---",
+            "bolum": 2,
+            "tempo": 48
           }
         }
       ]
@@ -166,35 +181,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Ta ve Thei",
-          "anlatim": "Bağları kontrol edip dik dur. Ta derken sağ, Thei derken sol tabanını yere indir. Durup aynı çifti tekrarla.",
+          "anlatim": "Bağları kontrol edip dik dur. Ta derken sağ, Thei derken sol tabanını indir. İki vuruş bekle. Aynı çifti çalıp iki vuruş daha bekle. D-T-----D-T----- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Ta ile sağ ayak aynı anda mı geliyor?",
           "kontrol": "Ta sağ adımla, Thei sol adımla duyuluyor.",
           "kurtarma": "Ayaklar karışırsa önce “sağ, sol” diyerek bas.",
           "ipucu": "Ta sağ, Thei sol.",
           "en": {
             "baslik": "Ta and Thei",
-            "anlatim": "Check the ties and stand tall. Land flat on the right as you say Ta and on the left as you say Thei. Pause and repeat the pair.",
+            "anlatim": "Check the ties and stand tall. Step right on Ta and left on Thei. Rest for two beats. Repeat the pair and rest for two more beats. Play D-T-----D-T-----. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Ta right, Thei left.",
             "bak": "Does your right foot land on Ta?",
             "kurtarma": "If you mix up the feet, step while saying “right, left” first."
+          },
+          "hedef": {
+            "desen": "D-T-----D-T-----",
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Dörtlüyü tamamla",
-          "anlatim": "Ta sağ, ilk Thei sol, ikinci Thei sağ, Tat sol. Şimdi yalnız heceleri söyleyerek bu sırayla tam taban bas.",
+          "anlatim": "Ta sağ, ilk Thei sol, ikinci Thei sağ, Tat sol. Şimdi yalnız heceleri söyleyerek bu sırayla tam taban bas. D-T-D-T- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Tat derken sol ayak mı iniyor?",
           "kontrol": "Sağla başlayan dörtlü solda bitiyor.",
           "kurtarma": "İkinci Thei kayboluyorsa yavaşla ve sağ ayağını üçüncü sayıda indir.",
           "ipucu": "Sağ, sol, sağ, sol.",
           "en": {
             "baslik": "Complete the group of four",
-            "anlatim": "Ta right, first Thei left, second Thei right, Tat left. Now say just the syllables and step flat in that order.",
+            "anlatim": "Ta right, first Thei left, second Thei right, Tat left. Now say just the syllables and step flat in that order. Play D-T-D-T-. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Right, left, right, left.",
             "bak": "Does the left foot land on Tat?",
             "kurtarma": "If you lose the second Thei, slow down and land on your right foot on count three."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -227,35 +252,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sol ve sağ",
-          "anlatim": "Bağları kontrol et. Aa derken sol ayağını, ilk Thei derken sağ ayağını hafifçe kaldırıp tam taban bas.",
+          "anlatim": "Bağları kontrol et. Aa derken sol ayağını, ilk Thei derken sağ ayağını hafifçe kaldırıp tam taban bas. İki vuruş bekle. T-D----- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "İlk şıngırtı soldan mı geliyor?",
           "kontrol": "Sol ayak sağdan önce yere değiyor.",
           "kurtarma": "Sağla başladıysan dur. Sol ayağına bakıp Aa ile yeniden başla.",
           "ipucu": "Aa sol, Thei sağ.",
           "en": {
             "baslik": "Left and right",
-            "anlatim": "Check the ties. Lift slightly and land flat with your left foot on Aa and your right on the first Thei.",
+            "anlatim": "Check the ties. Lift slightly and land flat with your left foot on Aa and your right on the first Thei. Rest for two beats. Play T-D-----. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Aa left, Thei right.",
             "bak": "Does the first jingle come from the left?",
             "kurtarma": "If you started on the right, stop. Look at your left foot and start again on Aa."
+          },
+          "hedef": {
+            "desen": "T-D-----",
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağda bitir",
-          "anlatim": "Aa sol, ilk Thei sağ, ikinci Thei sol, Tat sağ. Dört adımı eşit aralıklarla çal. Biraz dinlenip tekrarla.",
+          "anlatim": "Aa sol, ilk Thei sağ, ikinci Thei sol, Tat sağ. Dört adımı eşit aralıklarla çal. T-D-T-D- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "İkinci Thei ile Tat arasında hızlanıyor musun?",
           "kontrol": "Sol ayakla başlayan dörtlü sağda bitiyor.",
           "kurtarma": "Son adım erken gelirse önce yalnız “Thei, Tat” diyerek sol ve sağ bas.",
           "ipucu": "Sol, sağ, sol, sağ.",
           "en": {
             "baslik": "Finish on the right",
-            "anlatim": "Aa left, first Thei right, second Thei left, Tat right. Play four evenly spaced steps. Rest briefly and repeat.",
+            "anlatim": "Aa left, first Thei right, second Thei left, Tat right. Play four evenly spaced steps. Play T-D-T-D-. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Left, right, left, right.",
             "bak": "Do you speed up between the second Thei and Tat?",
             "kurtarma": "If the last step comes early, practise just “Thei, Tat” with left and right steps."
+          },
+          "hedef": {
+            "desen": "T-D-T-D-",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -272,51 +307,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Geçişi dinle",
-          "anlatim": "Bağları kontrol et. İlk dörtlünün sonundaki Tat için solla bas. Sol ayağını yeniden hafifçe kaldırıp ikinci dörtlünün başındaki Aa için yine solla bas.",
+          "anlatim": "Bağları kontrol et. İlk dörtlünün sonundaki Tat için solla bas. Sol ayağını yeniden hafifçe kaldırıp ikinci dörtlünün başındaki Aa için yine solla bas. T-T- desenini çal. Her işaret yarım vuruş sürer. T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Sol tabanın iki temas arasında yerden ayrılıyor mu?",
           "kontrol": "Sol ayak iki kez iniyor, sağ ayak yerde kalıyor.",
           "kurtarma": "Tek ses duyarsan yavaşla. Aa öncesinde sol ayağını yeniden kaldır.",
           "ipucu": "Tat sol, Aa yine sol.",
           "en": {
             "baslik": "Listen to the transition",
-            "anlatim": "Check the ties. Step left on Tat at the end of the first group. Lift your left foot slightly again and step left on Aa at the start of the second group.",
+            "anlatim": "Check the ties. Step left on Tat at the end of the first group. Lift your left foot slightly again and step left on Aa at the start of the second group. Play T-T-. Each symbol lasts half a beat. On T, step lightly on the whole sole of your left foot. Wait without stepping on each “-”.",
             "ipucu": "Tat left, Aa left again.",
             "bak": "Does your left sole leave the floor between contacts?",
             "kurtarma": "If you hear just one sound, slow down. Lift your left foot again before Aa."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Ortadaki dört adım",
-          "anlatim": "Üçten altıya kadar say. Üçte sağ, dörtte sol, beşte sol, altıda sağ bas. Sayıları eşit tut.",
+          "anlatim": "Üçten altıya kadar say. Üçte sağ, dörtte sol, beşte sol, altıda sağ bas. Sayıları eşit tut. D-T-T-D- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Dörtle beşin arasına fazladan bir adım giriyor mu?",
           "kontrol": "İki sol adımın arasında sağdan bir vuruş duyulmuyor.",
           "kurtarma": "Araya sağ ayak giriyorsa yalnız dört ve beşi solda çalış.",
           "ipucu": "Sağ, sol, sol, sağ.",
           "en": {
             "baslik": "The middle four steps",
-            "anlatim": "Count from three to six. Step right on three, left on four, left on five and right on six. Keep the counts even.",
+            "anlatim": "Count from three to six. Step right on three, left on four, left on five and right on six. Keep the counts even. Play D-T-T-D-. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Right, left, left, right.",
             "bak": "Is there an extra step between four and five?",
             "kurtarma": "If the right foot slips in, practise just four and five on the left."
+          },
+          "hedef": {
+            "desen": "D-T-T-D-",
+            "bolum": 2,
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sekizi çal",
-          "anlatim": "Birden sekize kadar yavaşça say. Sağ, sol, sağ, sol diye başla. Ara vermeden sol, sağ, sol, sağ diye tamamla.",
+          "anlatim": "Birden sekize kadar yavaşça say. Sağ, sol, sağ, sol diye başla. Ara vermeden sol, sağ, sol, sağ diye tamamla. D-T-D-T-T-D-T-D- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Beşinci vuruş solda, sekizinci sağda mı?",
           "kontrol": "Dördüncü ve beşinci adım solda, sekizinci adım sağda görülüyor.",
           "kurtarma": "Ortada duraklıyorsan üçten altıya kadar olan bölümü yavaşça tekrarla.",
           "ipucu": "Dört ve beş sol, sekiz sağ.",
           "en": {
             "baslik": "Play all eight",
-            "anlatim": "Count slowly from one to eight. Start right, left, right, left. Continue without a pause with left, right, left, right.",
+            "anlatim": "Count slowly from one to eight. Start right, left, right, left. Continue without a pause with left, right, left, right. Play D-T-D-T-T-D-T-D-. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Four and five left, eight right.",
             "bak": "Is beat five on the left and beat eight on the right?",
             "kurtarma": "If you hesitate in the middle, repeat beats three to six slowly."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-T-D-T-D-",
+            "bolum": 2,
+            "tempo": 56
           }
         }
       ]
@@ -333,51 +383,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sekizden dokuza",
-          "anlatim": "Bağları kontrol et. Sekiz derken sağ tabanınla bas. Aynı ayağı hafifçe kaldırıp dokuzda tekrar indir. Dokuzda ikinci sekizli başlar.",
+          "anlatim": "Bağları kontrol et. Sekiz derken sağ tabanınla bas. Aynı ayağı hafifçe kaldırıp dokuzda tekrar indir. Dokuzda ikinci sekizli başlar. D-D- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Dokuzda sağ ayak yeniden iniyor mu?",
           "kontrol": "Sekiz ve dokuzda sağ ayaktan iki ayrı vuruş geliyor.",
           "kurtarma": "Sola geçtiysen “Tat, Ta” diyerek iki kez sağla bas.",
           "ipucu": "Sekiz sağ, dokuz sağ.",
           "en": {
             "baslik": "From eight to nine",
-            "anlatim": "Check the ties. Land flat on your right foot on eight. Lift the same foot slightly and land again on nine. Nine starts the second group of eight.",
+            "anlatim": "Check the ties. Land flat on your right foot on eight. Lift the same foot slightly and land again on nine. Nine starts the second group of eight. Play D-D-. Each symbol lasts half a beat. On D, step lightly on the whole sole of your right foot. Wait without stepping on each “-”.",
             "ipucu": "Eight right, nine right.",
             "bak": "Does the right foot land again on nine?",
             "kurtarma": "If you switched to the left, say “Tat, Ta” and step twice on the right."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bir çevrim çal",
-          "anlatim": "Teentaal çevrimi on altı vuruş sürer. Sağ, sol, sağ, sol, sol, sağ, sol, sağ dizisini ara vermeden iki kez çal. Her sekizlide “Ta, Thei, Thei, Tat, Aa, Thei, Thei, Tat” de.",
+          "anlatim": "Teentaal çevrimi on altı vuruş sürer. Sağ, sol, sağ, sol, sol, sağ, sol, sağ dizisini ara vermeden iki kez çal. Her sekizlide “Ta, Thei, Thei, Tat, Aa, Thei, Thei, Tat” de. D-T-D-T-T-D-T-D-D-T-D-T-T-D-T-D- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "İkinci sekizli aynı hızda mı başlıyor?",
           "kontrol": "İki sekizlinin arasında fazladan bekleme duyulmuyor.",
           "kurtarma": "Geçişte hız değişirse sekiz ve dokuzdaki iki sağ adımı daha yavaş çalış.",
           "ipucu": "İki sekizli, tek tempo.",
           "en": {
             "baslik": "Play one cycle",
-            "anlatim": "A Teentaal cycle lasts sixteen beats. Play right, left, right, left, left, right, left, right twice without pausing. Say “Ta, Thei, Thei, Tat, Aa, Thei, Thei, Tat” for each group of eight.",
+            "anlatim": "A Teentaal cycle lasts sixteen beats. Play right, left, right, left, left, right, left, right twice without pausing. Say “Ta, Thei, Thei, Tat, Aa, Thei, Thei, Tat” for each group of eight. Play D-T-D-T-T-D-T-D-D-T-D-T-T-D-T-D-. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Two groups of eight, one steady pace.",
             "bak": "Does the second group of eight start at the same pace?",
             "kurtarma": "If the pace changes at the join, practise the two right steps on eight and nine more slowly."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-T-D-T-D-D-T-D-T-T-D-T-D-",
+            "bolum": 2,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İlk vuruşa dön",
-          "anlatim": "Çevrimin ilk vuruşuna sam denir. Sekiz adımlık diziyi iki kez daha çal. On altıncı vuruşta sağla bitir. Hemen ardından yeni çevrimin ilk vuruşuna yine sağla bas ve dur. Zilleri dinle.",
+          "anlatim": "Çevrimin ilk vuruşuna sam denir. Sekiz adımlık diziyi iki kez daha çal. On altıncı vuruşta sağla bitir. Hemen ardından yeni çevrimin ilk vuruşuna yine sağla bas ve dur. Zilleri dinle. D-T-D-T-T-D-T-D-D-T-D-T-T-D-T-D-D- desenini çal. Her işaret yarım vuruş sürer. D işaretinde sağ, T işaretinde sol ayağınla hafifçe tam taban bas. Her “-” işaretinde yeni adım atmadan bekle.",
           "bak": "Yeni çevrimin ilk vuruşundan sonra duruyor musun?",
           "kontrol": "Son iki adım sağda, ardından yalnız zillerin sönen sesi duyuluyor.",
           "kurtarma": "Dönüşü kaçırırsan yalnız “on beş, on altı, bir” sayarak sol, sağ, sağ bas.",
           "ipucu": "On altıda sağ, başa dönünce yine sağ.",
           "en": {
             "baslik": "Return to beat one",
-            "anlatim": "The first beat of the cycle is called sam. Play the eight-step sequence twice more. Finish beat sixteen on the right. Step right again on beat one of the next cycle and stop. Listen to the bells.",
+            "anlatim": "The first beat of the cycle is called sam. Play the eight-step sequence twice more. Finish beat sixteen on the right. Step right again on beat one of the next cycle and stop. Listen to the bells. Play D-T-D-T-T-D-T-D-D-T-D-T-T-D-T-D-D-. Each symbol lasts half a beat. On D, step with your right foot. On T, use your left. Land lightly on the whole sole. Wait without stepping on each “-”.",
             "ipucu": "Right on sixteen, right again on the return to one.",
             "bak": "Do you stop after the first beat of the new cycle?",
             "kurtarma": "If you miss the return, count just “fifteen, sixteen, one” and step left, right, right."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-T-D-T-D-D-T-D-T-T-D-T-D-D-",
+            "bolum": 2,
+            "tempo": 60
           }
         }
       ]

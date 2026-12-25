@@ -58,6 +58,22 @@
             "bak": "Can you hear a buzz joining the air sound?",
             "kurtarma": "If you hear only air, ease the mouthpiece pressure, bring your lips together again and try gently."
           }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Find your first pitch again",
+            "anlatim": "Play a comfortable note and listen to its pitch. Lower the bugle and rest. Raise it again and play a short “too” at the same pitch.",
+            "bak": "Is the second note higher, lower or the same?",
+            "kurtarma": "If the pitch changes, rest. Return to the lip opening you used the first time.",
+            "ipucu": "Let the mouthpiece touch your lips lightly."
+          },
+          "baslik": "İlk sesi yeniden bul",
+          "anlatim": "Rahat bir ses çıkar ve yüksekliğini dinle. Borazanı indirip dinlen. Yeniden kaldır ve “tu” ile aynı sesi kısa çal.",
+          "bak": "İkinci ses ilkine göre daha tiz mi, daha pes mi, aynı mı?",
+          "kurtarma": "Ses değişirse dinlen. İlk üflemedeki dudak açıklığına dön.",
+          "ipucu": "Ağızlık dudaklarına hafifçe değsin.",
+          "kontrol": "Arada dinlendikten sonra aynı yükseklikte kısa bir ses duyuluyor."
         }
       ]
     },
@@ -70,53 +86,69 @@
       "en": "Hold a steady tone",
       "alt": "Nefesini iki vuruştan dört vuruşa yay",
       "alt_en": "Stretch your breath from two beats to four",
-      "dk": 3,
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Havanın akışını dinle",
-          "anlatim": "Borazanı indir. Burnundan rahatça nefes al. Aynayı buğulandırır gibi avucuna doğru iki sayıda nefes ver.",
-          "bak": "Hava tek seferde mi çıkıyor?",
-          "kontrol": "Kesintisiz bir nefes sesi duyuluyor.",
+          "baslik": "Nefesten sese",
+          "anlatim": "Borazanı indir. Burnundan rahatça nefes al. Aynayı buğulandırır gibi avucuna doğru iki sayıda nefes ver. Yeniden nefes alıp borazanla iki vuruş çal ve dinlen.",
+          "bak": "Ses de nefesin gibi kesintisiz mi?",
+          "kontrol": "Hava ve ardından borazan sesi ikişer vuruş kesintisiz sürüyor.",
           "kurtarma": "Nefesin başta tükeniyorsa daha yavaş ver.",
           "ipucu": "Başın dönerse dur ve normal nefes al.",
           "en": {
-            "baslik": "Listen to the airflow",
-            "anlatim": "Lower the bugle. Breathe in comfortably through your nose. Breathe out toward your palm for two counts as if fogging a mirror.",
+            "baslik": "From breath to sound",
+            "anlatim": "Lower the bugle. Breathe in comfortably through your nose. Breathe out toward your palm for two counts as if fogging a mirror. Take a fresh breath, play the bugle for two beats and rest.",
             "ipucu": "If you feel dizzy, stop and breathe normally.",
-            "bak": "Does the air come out in one stream?",
+            "bak": "Is your sound as continuous as your breath?",
             "kurtarma": "If you run out early, let the air out more slowly."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "İkiye kadar tut",
-          "anlatim": "Borazanı kaldır. Rahat çıkan bir sesi “tu” ile başlat. İçinden bir, iki diye sayarken aynı sesi sürdür. İki vuruş dinlen.",
-          "bak": "İkide ses başka bir perdeye atlıyor mu?",
-          "kontrol": "İki sayım boyunca tek bir ses duyuluyor.",
+          "tur": "akort",
+          "baslik": "İki vuruşluk yankı",
+          "anlatim": "Rahat bir sesi “tu” ile başlat. İki vuruş tutup yüksekliğini dinle. İki vuruş dinlen, sonra aynı perdeyi iki vuruş çal.",
+          "bak": "Yankı ilk sesle aynı perdeden mi başlıyor?",
+          "kontrol": "İki uzun ses aynı perdeden başlıyor.",
           "kurtarma": "Ses değişiyorsa dudaklarının şeklini koruyup daha hafif çal.",
           "ipucu": "İkide yeniden dil vurma.",
           "en": {
-            "baslik": "Hold for two",
-            "anlatim": "Raise the bugle. Start a comfortable tone with “too”. Keep it going as you count one, two silently. Rest for two beats.",
+            "baslik": "Two-beat echo",
+            "anlatim": "Start a comfortable note with “too”. Hold it for two beats and listen to its pitch. Rest for two beats, then match that pitch for two beats.",
             "ipucu": "Do not tongue again on two.",
-            "bak": "Does the pitch jump on two?",
+            "bak": "Does the echo start on the same pitch?",
             "kurtarma": "If the pitch changes, keep your lip shape steady and play more softly."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
+          "en": {
+            "baslik": "Short to long",
+            "anlatim": "Play for one beat and rest for one. Repeat the pitch you heard for two beats. Rest for four beats.",
+            "bak": "Does the pitch drift at the end of the long note?",
+            "kurtarma": "If the pitch drops, keep the air steady to the end.",
+            "ipucu": "Keep the short note in mind."
+          },
+          "baslik": "Kısadan uzuna",
+          "anlatim": "Bir vuruş çal, bir vuruş sus. Duyduğun sesi iki vuruş uzatarak tekrarla. Dört vuruş dinlen.",
+          "bak": "Uzun sesin sonunda perde kayıyor mu?",
+          "kurtarma": "Ses pesleşirse havayı sonuna kadar eşit ver.",
+          "ipucu": "Kısa sesi kulağında tut.",
+          "kontrol": "Kısa ses ve uzun ses aynı yükseklikte duyuluyor."
+        },
+        {
+          "tur": "akort",
           "baslik": "Dörde uzat",
-          "anlatim": "Aynı sesi bu kez dört eşit vuruş boyunca tut. Dördün sonunda havayı kes. Borazanı indirip çaldığın kadar dinlen.",
-          "bak": "Ses sona doğru zayıflıyor mu?",
-          "kontrol": "Ses dördün sonuna kadar kesilmeden sürüyor.",
+          "anlatim": "İki vuruş çal ve dinlen. Duyduğun perdeyi bu kez dört eşit vuruş tut. Dördün sonunda havayı kes. Borazanı indirip çaldığın kadar dinlen.",
+          "bak": "Son vuruşta hâlâ ilk sesi mi duyuyorsun?",
+          "kontrol": "Ses dört vuruş boyunca aynı perdede sürüyor.",
           "kurtarma": "Zorlanırsan iki vuruşa dön. Rahatladığında bir vuruş ekle.",
           "ipucu": "Gürleştirmeden uzat.",
           "en": {
             "baslik": "Extend to four",
-            "anlatim": "Hold the same tone for four even beats. Stop the air at the end of beat four. Lower the bugle and rest as long as you played.",
+            "anlatim": "Play for two beats and rest. Match the pitch you heard for four even beats. Stop the air at the end of four. Lower the bugle and rest as long as you played.",
             "ipucu": "Make it longer without getting louder.",
-            "bak": "Does the sound fade toward the end?",
+            "bak": "Do you still hear the original pitch on the last beat?",
             "kurtarma": "If it feels strained, return to two beats. Add a beat when it feels easy."
           }
         }
@@ -135,51 +167,67 @@
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Sessiz “ta”",
-          "anlatim": "Borazanı indir. Dil ucunu üst ön dişlerinin hemen arkasına değdir. Sesini kullanmadan “ta” der gibi dilini çekip havayı bırak.",
+          "baslik": "“Ta” ile ilk ses",
+          "anlatim": "Borazanı indir. Dil ucunu üst ön dişlerinin hemen arkasına değdir. Sesini kullanmadan “ta” der gibi dilini çekip havayı bırak. Şimdi borazanı kaldır. Aynı hareketle kısa bir ses çal ve dinlen.",
           "bak": "Hava ne zaman başlıyor?",
-          "kontrol": "Dil çekilince kısa bir hava sesi duyuluyor.",
+          "kontrol": "Dil çekilince borazan sesi başlıyor.",
           "kurtarma": "Boğazından ses geliyorsa “ta”yı fısıltı kadar hafif dene.",
           "ipucu": "Havayı dilin serbest bıraksın.",
           "en": {
-            "baslik": "Silent “tah”",
-            "anlatim": "Lower the bugle. Touch the tip of your tongue just behind your upper front teeth. Release the air by moving your tongue away as if saying “tah” without voicing it.",
+            "baslik": "First note with “tah”",
+            "anlatim": "Lower the bugle. Touch the tip of your tongue just behind your upper front teeth. Release the air by moving your tongue away as if saying “tah” without voicing it. Now raise the bugle. Play a short note with the same motion and rest.",
             "ipucu": "Let the tongue release the air.",
             "bak": "When does the air start?",
             "kurtarma": "If you hear your voice, try “tah” as lightly as a whisper."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Tek başlangıç",
-          "anlatim": "Borazanı kaldır. Nefes al ve aynı dil hareketiyle rahat bir sesi başlat. İki vuruş sürdürüp dinlen.",
-          "bak": "Sesten önce uzun bir hışırtı var mı?",
-          "kontrol": "Borazan sesi doğrudan başlıyor.",
+          "tur": "akort",
+          "baslik": "Başlangıçları eşle",
+          "anlatim": "Kısa bir “ta” çal ve dinle. Dinlenip aynı perdeyi “ta” ile yeniden başlat. İki vuruş sürdürüp dinlen.",
+          "bak": "İkinci ses doğrudan ilk perdeye oturuyor mu?",
+          "kontrol": "İki ses de aynı perdeden, hışırtısız başlıyor.",
           "kurtarma": "Önce hava kaçıyorsa üflemeye dilini çektiğin anda başla.",
           "ipucu": "“Ta”yı söylemeden çal.",
           "en": {
-            "baslik": "One clear start",
-            "anlatim": "Raise the bugle. Breathe in and use the same tongue motion to start a comfortable note. Hold for two beats and rest.",
+            "baslik": "Match the attacks",
+            "anlatim": "Play a short “tah” and listen. Rest and start the same pitch again with “tah”. Hold for two beats and rest.",
             "ipucu": "Play “tah” without speaking.",
-            "bak": "Is there a long hiss before the note?",
+            "bak": "Does the second note start right on the first pitch?",
             "kurtarma": "If air escapes first, start blowing just as you release your tongue."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Bir nefeste iki ses",
-          "anlatim": "Tek nefes al. Birde ve ikide aynı perdeyi “ta, ta” diye başlat. Arada dil ucunu üst dişlerinin arkasına geri getir. Üç ve dörtte dinlen.",
-          "bak": "İki başlangıç birbirinden ayrılıyor mu?",
+          "anlatim": "Tek nefeste birde ve ikide aynı sesi “ta, ta” diye çal. Arada dil ucunu üst dişlerinin arkasına getir. Üç ve dörtte dinlen. İlk sesi aklında tutup ikiliyi aynı perdeden tekrarla.",
+          "bak": "Her iki girişte de aynı perdeyi duyuyor musun?",
           "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Sesler birleşiyorsa daha yavaş say ve dilinin geri dönüşünü hisset.",
           "ipucu": "Dudakların sabit kalsın.",
           "en": {
             "baslik": "Two notes in one breath",
-            "anlatim": "Take one breath. Play the same pitch on one and two with “tah, tah”. Return your tongue tip behind your upper teeth between notes. Rest on three and four.",
+            "anlatim": "In one breath play “tah, tah” on the same pitch on beats one and two. Return the tongue tip behind your upper teeth between notes. Rest on three and four. Remember the first pitch and repeat the pair at that pitch.",
             "ipucu": "Keep your lips steady.",
-            "bak": "Can you hear two distinct starts?",
+            "bak": "Do you hear the same pitch on both attacks?",
             "kurtarma": "If the notes blend, count more slowly and feel the tongue return."
           }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "Play a note, listen and rest. Match its pitch with short notes on one and two. Start the same note again on three and hold through four.",
+            "bak": "Is the long note at the same pitch as the short ones?",
+            "kurtarma": "If the last note jumps, rest. Try more slowly with steady lips.",
+            "ipucu": "Do not tongue on four."
+          },
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "Bir ses çal, dinle ve dinlen. O perdeyi birde ve ikide kısa kısa çal. Üçte aynı sesi yeniden başlatıp dördün sonuna kadar tut.",
+          "bak": "Uzun ses kısa seslerle aynı yükseklikte mi?",
+          "kurtarma": "Son ses sıçrarsa dinlen. Dudaklarını oynatmadan daha yavaş dene.",
+          "ipucu": "Dörtte dil vurma.",
+          "kontrol": "İki kısa ses ve bir uzun ses aynı perdede duyuluyor."
         }
       ]
     },
@@ -190,41 +238,57 @@
       "sira": 4,
       "baslik": "Susları say",
       "en": "Count the rests",
-      "alt": "Aynı perdede iki farklı ritim çal",
-      "alt_en": "Play two rhythms on one pitch",
-      "dk": 3,
+      "alt": "Aynı perdede üç farklı ritim çal",
+      "alt_en": "Play three rhythms on one pitch",
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
           "baslik": "Dört vuruşu kur",
-          "anlatim": "Borazanı düz ve güvenli bir yüzeye bırak. Bir, iki, üç, dört diye eşit aralıklarla say. Yeniden sayarken yalnız birde ve üçte el çırp.",
-          "bak": "İki ve dörtte ellerin ayrı mı?",
-          "kontrol": "Alkışlar bir ve üçe denk geliyor.",
+          "anlatim": "Borazanı düz ve güvenli bir yüzeye bırak. Bir, iki, üç, dört diye eşit aralıklarla say. Yeniden sayarken yalnız birde ve üçte el çırp. Borazanı kaldırıp aynı ritmi çal. Birde ve üçte çal, ikide ve dörtte sus.",
+          "bak": "Borazan sesleri alkışlarla aynı vuruşlara mı denk geliyor?",
+          "kontrol": "Alkışlar ve ardından borazan sesleri bir ve üçe denk geliyor.",
           "kurtarma": "Alkışlar sıklaşıyorsa aradaki sayıları da yüksek sesle söyle.",
           "ipucu": "Susarken saymaya devam et.",
           "en": {
             "baslik": "Set up four beats",
-            "anlatim": "Set the bugle down on a safe, flat surface. Count one, two, three, four evenly. Count again and clap only on one and three.",
+            "anlatim": "Set the bugle down on a safe, flat surface. Count one, two, three, four evenly. Count again and clap only on one and three. Raise the bugle and play the same rhythm. Play on one and three, rest on two and four.",
             "ipucu": "Keep counting through the rests.",
-            "bak": "Are your hands apart on two and four?",
+            "bak": "Do the bugle notes fall on the same beats as the claps?",
             "kurtarma": "If the claps get closer together, say the intervening counts aloud too."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Çal ve bekle",
-          "anlatim": "Borazanı alıp çalma konumuna getir. İçinden say. Birde bir vuruş çal, ikide sus. Üçte aynı sesi bir vuruş çal, dörtte sus.",
-          "bak": "İkide tam bir vuruş boşluk var mı?",
-          "kontrol": "Kısa seslerin ardından eşit boşluklar duyuluyor.",
-          "kurtarma": "Ses uzuyorsa sus başlarken dil ucunu üst dişlerinin arkasına getir.",
+          "tur": "akort",
+          "baslik": "Sustan sonra aynı ses",
+          "anlatim": "Borazanı kaldır. Birde bir vuruş çal ve dinle. İkide susarken sesi aklında tut. Üçte aynı perdeyi bir vuruş çal, dörtte sus.",
+          "bak": "Üçte ilk perdeyi yeniden buldun mu?",
+          "kontrol": "Bir ve üçte aynı perde duyuluyor, iki ve dört sessiz kalıyor.",
+          "kurtarma": "Üçte ses değişirse ilk sesi biraz daha hafif çal ve susarken dudaklarının şeklini koru.",
           "ipucu": "Çal, sus, çal, sus.",
           "en": {
-            "baslik": "Play and wait",
-            "anlatim": "Pick up the bugle and raise it to playing position. Count silently. Play for one beat on one and rest on two. Play the same note for one beat on three and rest on four.",
+            "baslik": "Match the note after the rest",
+            "anlatim": "Raise the bugle. Play for one beat on one and listen. Keep the pitch in mind as you rest on two. Match it for one beat on three and rest on four.",
             "ipucu": "Play, rest, play, rest.",
-            "bak": "Is there a full beat of silence on two?",
-            "kurtarma": "If a note runs over, bring your tongue tip behind your upper teeth as the rest starts."
+            "bak": "Did you find the first pitch again on three?",
+            "kurtarma": "If the pitch changes on three, play the first note a little more softly and keep your lip shape during the rest."
           }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Wait two beats",
+            "anlatim": "Play a short note on one. Hear it in your head as you rest on two and three. Match its pitch for one beat on four.",
+            "bak": "Did the pitch change after the longer gap?",
+            "kurtarma": "If you lose the pitch, try a one-beat rest first.",
+            "ipucu": "Count evenly through the rest."
+          },
+          "baslik": "İki vuruş bekle",
+          "anlatim": "Birde kısa bir ses çal. İki ve üçte susarken o sesi içinden duy. Dörtte aynı perdeyi bir vuruş çal.",
+          "bak": "Uzun boşluktan sonra ses değişti mi?",
+          "kurtarma": "Perdeyi unutursan önce tek vuruşluk susla dene.",
+          "ipucu": "Sus boyunca eşit say.",
+          "kontrol": "İki vuruşluk sessizliğin ardından ilk ses geri geliyor."
         },
         {
           "tur": "serbest",
@@ -256,18 +320,18 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Alt sesi seç",
-          "anlatim": "Rahat bir ses çal ve dinle. Bunu alt sesin olarak kullan. Örneğin Si bemol borazanda yazılı Sol 4, Fa 4 duyulur. Basılacak piston yok.",
-          "bak": "Ses aynı yükseklikte kalıyor mu?",
-          "kontrol": "Başlangıç sesi dalgalanmadan sürüyor.",
+          "anlatim": "Rahat bir ses çal ve dinle. Dinlenip aynı perdeyi yeniden bul. Bu senin alt sesin. Si bemol borazanda örneğin yazılı Sol 4, Fa 4 duyulur. Basılacak piston yok.",
+          "bak": "İkinci denemede aynı perdeyi duydun mu?",
+          "kontrol": "Alt ses dinlenmeden önce ve sonra aynı yükseklikte duyuluyor.",
           "kurtarma": "Ses çok tiz ve yorucuysa dudaklarını biraz gevşetip daha pes bir ses dene.",
           "ipucu": "Rahat çıkan sesi aklında tut.",
           "en": {
             "baslik": "Choose the lower note",
-            "anlatim": "Play a comfortable note and listen. Use it as your lower note. For example, written G4 sounds as F4 on a B-flat bugle. There are no valves to press.",
+            "anlatim": "Play a comfortable note and listen. Rest and match that pitch again. This is your lower note. On a B-flat bugle, for example, written G4 sounds as F4. There are no valves to press.",
             "ipucu": "Remember the comfortable pitch.",
-            "bak": "Does the pitch stay steady?",
+            "bak": "Did you hear the same pitch on your second try?",
             "kurtarma": "If the pitch feels high and tiring, relax your lips a little and try a lower note."
           }
         },
@@ -288,18 +352,34 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Aynı nefeste dön",
-          "anlatim": "Alt sesten üst sese geç. Sonra dudaklarını biraz gevşetip alt sese dön. Yalnız başlangıçta dil vur.",
-          "bak": "Dönüşte ses kopuyor mu?",
+          "tur": "akort",
+          "en": {
+            "baslik": "Find the upper note again",
+            "anlatim": "Slur from the lower note to the upper one and listen to the upper pitch. Rest. Repeat the slur and compare the pitch you reach with the first upper note.",
+            "bak": "Did both slurs end at the same pitch?",
+            "kurtarma": "If it feels difficult, lower the bugle and rest. Repeat the lower note without forcing the upper one.",
+            "ipucu": "Speed up the air without pressing the mouthpiece in."
+          },
+          "baslik": "Üst sesi yeniden bul",
+          "anlatim": "Alt sesten üst sese bağla ve üst sesi dinle. Dinlen. Aynı geçişi tekrarla ve ulaştığın sesi ilk üst sesle karşılaştır.",
+          "bak": "İki çıkış aynı perdede mi bitti?",
+          "kurtarma": "Zorlanırsan borazanı indirip dinlen. Üst sesi zorlamadan alt sesi tekrarla.",
+          "ipucu": "Ağızlığı bastırmadan havayı hızlandır.",
+          "kontrol": "İki bağlı çıkış aynı üst seste bitiyor."
+        },
+        {
+          "tur": "akort",
+          "baslik": "Alt sese dönüş",
+          "anlatim": "Alt sesi bir vuruş çal ve dinle. İkide üst sese bağla. Dudaklarını biraz gevşetip üçte ilk perdeye dön ve dörtte sus. Yalnız başlangıçta dil vur.",
+          "bak": "Dönüşte ilk perdeyi kesintisiz buldun mu?",
           "kontrol": "Ses yükselip kesintisiz biçimde başladığı perdeye dönüyor.",
           "kurtarma": "Üstte kalırsan dilini biraz indir. Yorulduysan dinlenip başka bir gün dene.",
           "ipucu": "Tek “ta” ile çık ve dön.",
           "en": {
-            "baslik": "Return in the same breath",
-            "anlatim": "Move from the lower to the upper note. Then relax your lips a little to return to the lower note. Tongue only the start.",
+            "baslik": "Back to the lower note",
+            "anlatim": "Play the lower note for one beat and listen. Slur up on two. Relax your lips slightly to match your first pitch on three and rest on four. Tongue only the start.",
             "ipucu": "Go up and back on a single “tah”.",
-            "bak": "Is there a break on the way down?",
+            "bak": "Did you return to the first pitch without a break?",
             "kurtarma": "If you stay on the upper note, lower your tongue a little. If tired, rest and try another day."
           }
         }
@@ -317,36 +397,52 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Çağrıyı başlat",
-          "anlatim": "Önceki dersteki alt sesi iki vuruş tutup dinlen. Şimdi aynı sesi birde ve ikide ayrı ayrı çal. Üç ve dörtte sus.",
-          "bak": "İkinci girişten sonra sus ne kadar sürüyor?",
-          "kontrol": "İki kısa sesi iki vuruş sessizlik izliyor.",
-          "kurtarma": "Boşluk kısalıyorsa çalmadan önce “ta, ta, üç, dört” diye say.",
+          "anlatim": "Önceki dersteki alt sesi iki vuruş tut ve dinle. Dinlen. Birde ve ikide duyduğun perdeyi iki ayrı kısa sesle tekrarla. Üç ve dörtte sus.",
+          "bak": "İki kısa ses de uzun sesin perdesinde mi?",
+          "kontrol": "Uzun sesle aynı perdede iki kısa ses ve ardından iki vuruş sessizlik duyuluyor.",
+          "kurtarma": "İkinci ses tizleşirse dudaklarını sabit tut ve yalnız dil ucunu hareket ettir.",
           "ipucu": "İki ses, iki vuruş sus.",
           "en": {
             "baslik": "Start the call",
-            "anlatim": "Hold the lower note from the previous lesson for two beats and rest. Now play that pitch separately on one and two. Rest on three and four.",
+            "anlatim": "Hold the lower note from the previous lesson for two beats and listen. Rest. Match that pitch with two separate short notes on one and two. Rest on three and four.",
             "ipucu": "Two notes, two beats of rest.",
-            "bak": "How long is the rest after the second entry?",
-            "kurtarma": "If the rest gets shorter, count “tah, tah, three, four” before playing."
+            "bak": "Do both short notes match the long note in pitch?",
+            "kurtarma": "If the second pitch rises, keep your lips steady and move just the tip of your tongue."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "akort",
           "baslik": "Yanıtı bağla",
-          "anlatim": "Birde alt sesi başlat. İkide üst sese bağla. Üçte alt sese dön ve dördün sonuna kadar tut. Hepsini bir nefeste çal.",
-          "bak": "Dörtte yeni bir başlangıç duyuluyor mu?",
-          "kontrol": "İnişten sonra alt ses iki vuruş sürüyor.",
-          "kurtarma": "Dörtte yeniden dil vuruyorsan önce yalnız üç ve dördü tek sesle çalış.",
+          "anlatim": "Birde alt sesi dinleyerek çal. İkide üst sese bağla. Üçte ilk perdeye dön ve dördün sonuna kadar tut. Hepsini bir nefeste çal.",
+          "bak": "Son iki vuruşta ilk perdeyi duyuyor musun?",
+          "kontrol": "İlk perde dönüşte iki vuruş sürüyor.",
+          "kurtarma": "Dönüşte perdeyi bulamazsan önce alt sesi tek başına çal ve dinle. Dinlendikten sonra geçişi yavaşça tekrarla.",
           "ipucu": "Alt, üst, alt sesi uzat.",
           "en": {
             "baslik": "Slur the answer",
-            "anlatim": "Start low on one. Slur up on two. Return to the lower note on three and hold through the end of four. Play in one breath.",
+            "anlatim": "Play the lower note on one and listen to its pitch. Slur up on two. Match the first pitch on three and hold through the end of four. Play in one breath.",
             "ipucu": "Low, high, hold the low note.",
-            "bak": "Do you hear a new attack on four?",
-            "kurtarma": "If you tongue again on four, practise just three and four as one sustained note."
+            "bak": "Do you hear the first pitch on the last two beats?",
+            "kurtarma": "If you miss the returning pitch, play the lower note alone and listen. Rest, then repeat the slur slowly."
           }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Match the start of the answer",
+            "anlatim": "Play short low notes on one and two. Keep the last pitch in mind as you breathe on three and four. At the start of the next bar, match that pitch for two beats and rest.",
+            "bak": "Does the answer start at the same pitch after the breath?",
+            "kurtarma": "If the entry goes high, rest and try with just one short note first.",
+            "ipucu": "Keep the mouthpiece contact light as you start the answer."
+          },
+          "baslik": "Yanıtın girişini eşle",
+          "anlatim": "Alt sesi birde ve ikide kısa çal. Üç ve dörtte nefes alırken son sesi aklında tut. Yeni ölçünün başında o perdeyi iki vuruş tutup dinlen.",
+          "bak": "Nefesten sonra yanıt aynı perdeden mi başlıyor?",
+          "kurtarma": "Giriş tizleşirse dinlen ve önce tek kısa sesle dene.",
+          "ipucu": "Yanıta geçerken ağızlığı hafif tut.",
+          "kontrol": "Yanıt çağrının son sesiyle aynı perdeden başlıyor."
         },
         {
           "tur": "serbest",

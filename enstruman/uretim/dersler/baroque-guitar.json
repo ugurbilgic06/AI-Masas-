@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Dokuz tel, beş sıra",
       "en": "Nine strings, five courses",
-      "alt": "Gitarı tut, akordu kontrol et ve açık Mi telini çal.",
-      "alt_en": "Hold the guitar, check tuning and play open E.",
+      "alt": "Tutuşunu ve akordu kontrol et. Tek Mi’yi çek, sonra beş sırayı tara.",
+      "alt_en": "Check your hold and tuning. Pluck the single E, then brush all five courses.",
       "dk": 5,
       "adimlar": [
         {
@@ -58,6 +58,28 @@
             "kurtarma": "If course two sounds too, shorten the motion. Rest if your hand gets tired.",
             "ipucu": "Pluck and listen."
           }
+        },
+        {
+          "tur": "ritim",
+          "en": {
+            "baslik": "One stroke, a long ring",
+            "anlatim": "Bring your right hand over the fingerboard where the neck meets the body. On A, turn your wrist slightly and brush down from open A to E with the fleshy side of your thumb. For each - let one click pass without another stroke. Play A - - - for two measures.",
+            "bak": "Is your forearm still?",
+            "kurtarma": "If your thumb catches, lighten your touch.",
+            "ipucu": "Brush on one, listen for three clicks."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 52,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Bir vuruş, uzun çınlama",
+          "anlatim": "Sağ elini sapın gövdeyle birleştiği yerde klavyenin üstüne getir. A işaretinde bileğini hafifçe döndürüp başparmağının etli yanıyla açık La’dan Mi’ye doğru aşağı tara. Her - işaretinde bir tık boyunca yeniden vurma. A - - - desenini iki ölçü çal.",
+          "bak": "Önkolun sakin mi?",
+          "kurtarma": "Başparmağın takılırsa tellere daha hafif dokun.",
+          "ipucu": "Birde tara, üç tık dinle.",
+          "kontrol": "İlk tıktan sonra beş sıra birlikte çınlıyor."
         }
       ]
     },
@@ -66,59 +88,71 @@
       "enstruman": "baroque-guitar",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Çift telden tek ses",
-      "en": "One sound from a pair",
-      "alt": "Si çiftini birlikte çek ve tek Mi teliyle karşılaştır.",
-      "alt_en": "Pluck the B pair together and compare it with the single E.",
+      "baslik": "Si çifti ve tek Mi",
+      "en": "The B pair and single E",
+      "alt": "Si ile Mi’yi ayrı ayrı dinle, sonra iki sırayı birlikte tara.",
+      "alt_en": "Listen to B and E separately, then brush both courses together.",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Si çiftini seç",
-          "anlatim": "Akordu kontrol et. Tek Mi telinin hemen üstündeki iki yakın teli bul. Sağ işaret parmağını bu çiftin üzerine getir. Sol elin telleri açık bıraksın.",
-          "bak": "Parmak alttan ikinci sırada mı?",
-          "kontrol": "Parmağın altında Si çiftinin iki teli görünüyor.",
-          "kurtarma": "Ortadaki çifte geldiysen bir sıra yere doğru dön.",
-          "ipucu": "Mi’nin hemen üstü Si.",
-          "en": {
-            "baslik": "Locate the B pair",
-            "anlatim": "Check tuning. Find the two closely spaced strings just above the single E. Bring your right index finger over this pair. Leave the strings open with your left hand.",
-            "bak": "Is the finger over the second course from the bottom?",
-            "kurtarma": "If you reached the middle pair, move one course toward the floor.",
-            "ipucu": "B is just above E."
-          }
-        },
-        {
           "tur": "serbest",
-          "baslik": "İki teli birlikte çek",
-          "anlatim": "Sağ işaret parmağının etli ucuyla Si çiftini tek harekette çek. Sesin başlangıcını dinle. Çınlama hafifleyince yeniden dene.",
-          "bak": "İki tel de titreşiyor mu?",
-          "kontrol": "Si sesi tek seferde başlıyor.",
+          "en": {
+            "baslik": "From the pair to the single string",
+            "anlatim": "Check tuning. Use the pad of your right index finger to pluck the open B pair just above the single E in one motion. As the sound fades, pluck open E. Pause and repeat.",
+            "bak": "Do both B strings vibrate?",
+            "kurtarma": "If you hear two attacks, angle your right hand slightly more across the strings.",
+            "ipucu": "Pair first, then single string."
+          },
+          "baslik": "Çiftten tek tele",
+          "anlatim": "Akordu kontrol et. Tek Mi’nin hemen üstündeki açık Si çiftini sağ işaret parmağının etli ucuyla tek harekette çek. Ses hafifleyince açık Mi’yi çek. Dur ve tekrarla.",
+          "bak": "Si çiftinde iki tel de titreşiyor mu?",
           "kurtarma": "İki ayrı başlangıç duyarsan sağ elini tellere biraz daha eğik tut.",
-          "ipucu": "Çifti tek sıra gibi çek.",
-          "en": {
-            "baslik": "Pluck both strings together",
-            "anlatim": "Pluck the B pair in one motion with the pad of your right index finger. Listen to the attack. Try again as the sound fades.",
-            "bak": "Do both strings vibrate?",
-            "kurtarma": "If you hear two attacks, angle your right hand a little more across the strings.",
-            "ipucu": "Pluck the pair as a unit."
-          }
+          "ipucu": "Önce çift, sonra tek tel.",
+          "kontrol": "Si tek seferde başlıyor, ardından daha ince Mi duyuluyor."
         },
         {
-          "tur": "serbest",
-          "baslik": "Si ile Mi’yi karşılaştır",
-          "anlatim": "Sağ işaret parmağınla açık Si çiftini, ardından açık Mi telini çek. Dur ve aynı sırayı tekrarla. Hangi ses daha ince?",
-          "bak": "El ikinci sıradan birinciye mi gidiyor?",
-          "kontrol": "Mi, Si’den daha ince duyuluyor.",
-          "kurtarma": "Sesler karışırsa Si iyice hafifleyene kadar bekle.",
-          "ipucu": "Önce çift, sonra tek tel.",
+          "tur": "ritim",
           "en": {
-            "baslik": "Compare B and E",
-            "anlatim": "Use your right index to pluck the open B pair and then the open E string. Pause and repeat in the same order. Which sounds higher?",
-            "bak": "Does the hand move from course two to one?",
-            "kurtarma": "If the sounds blend, wait for B to fade further.",
-            "ipucu": "Pair first, single string next."
-          }
+            "baslik": "Down across two courses",
+            "anlatim": "Brush down from the open B pair to E with your right thumb. On two and four, return to B without touching the strings. Play A - A - for two measures.",
+            "bak": "Does your thumb start on B?",
+            "kurtarma": "If you hear G too, find the first pair above the single string.",
+            "ipucu": "Brush, return, brush, return."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 52,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "İki sırada iniş",
+          "anlatim": "Sağ başparmağınla açık Si çiftinden Mi’ye aşağı tara. İki ve dörtte elini tellere değmeden Si’ye geri getir. A - A - desenini iki ölçü çal.",
+          "bak": "Başparmağın Si’den mi başlıyor?",
+          "kurtarma": "Sol da duyulursa tek telden yukarı doğru ilk çifti bul.",
+          "ipucu": "Tara, dön, tara, dön.",
+          "kontrol": "Bir ve üçte Si ile Mi birlikte duyuluyor."
+        },
+        {
+          "tur": "ritim",
+          "en": {
+            "baslik": "Two close strokes",
+            "anlatim": "On one and two brush down from open B to E with your right thumb. Lift clear of the strings between strokes. Listen to the ring on three and four. Play A A - - for two measures.",
+            "bak": "Do you touch E on the return?",
+            "kurtarma": "If the second stroke is late, stop your thumb just below E.",
+            "ipucu": "Two small motions, two clicks to listen."
+          },
+          "hedef": {
+            "vurus": "A A - -",
+            "tempo": 52,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Yakın iki vuruş",
+          "anlatim": "Bir ve ikide sağ başparmağınla açık Si’den Mi’ye aşağı tara. Arada elini tellerin üzerinden kaldır. Üç ve dörtte çınlamayı dinle. A A - - desenini iki ölçü çal.",
+          "bak": "Dönüşte Mi’ye değiyor musun?",
+          "kurtarma": "İkinci vuruşa geç kalırsan başparmağını Mi’nin hemen altında durdur.",
+          "ipucu": "İki kısa hareket, iki tık dinleme.",
+          "kontrol": "İki yakın vuruşun ardından uzun bir çınlama geliyor."
         }
       ]
     },
@@ -129,41 +163,25 @@
       "sira": 3,
       "baslik": "En pes ses nerede?",
       "en": "Where is the lowest sound?",
-      "alt": "Ortadaki Sol’u bul ve beş sırayı kulakla izle.",
-      "alt_en": "Find the middle G and follow all five courses by ear.",
+      "alt": "Beş açık sırayı dinle. Yukarı taramayı ortadaki Sol’da bitir.",
+      "alt_en": "Listen to all five open courses. End each upstroke on the middle G.",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Ortadaki çifti dinle",
-          "anlatim": "Akordu kontrol et. Sağ işaret parmağınla açık Si çiftini çek. Bir sıra yukarı, üçüncü sıraya geç ve açık Sol çiftini çek.",
-          "bak": "Sol çiftinin iki yanında ikişer sıra var mı?",
-          "kontrol": "Sol, Si’den daha pes duyuluyor.",
-          "kurtarma": "Kaybolursan alttan Mi, Si, Sol diye say.",
-          "ipucu": "Sol tam ortada.",
           "en": {
-            "baslik": "Listen to the middle pair",
-            "anlatim": "Check tuning. Pluck the open B pair with your right index. Move up one course to the third and pluck the open G pair.",
-            "bak": "Are there two courses on each side of the G pair?",
-            "kurtarma": "If you lose your place, count E, B, G from the bottom.",
-            "ipucu": "G is right in the middle."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Sol’dan Re’ye çık",
-          "anlatim": "Sağ başparmağınla açık üçüncü sırayı çek. Sonra hemen üstündeki dördüncü sırayı aynı parmakla çek. Elin yukarı giderken sesi izle.",
-          "bak": "Başparmak ortadan bir sıra yukarı geçti mi?",
-          "kontrol": "Re sesi Sol’dan daha ince geliyor.",
+            "baslik": "Listen to B, G and D",
+            "anlatim": "Check tuning. Pluck open B and then the middle G with your right index finger. Repeat G with your right thumb and pluck open D just above it.",
+            "bak": "Are there two courses on either side of G?",
+            "kurtarma": "If you also hear a low D, check the tuning of the fourth pair with your teacher.",
+            "ipucu": "Count E, B, G from the bottom."
+          },
+          "baslik": "Si, Sol ve Re’yi dinle",
+          "anlatim": "Akordu kontrol et. Sağ işaret parmağınla açık Si’yi, sonra ortadaki Sol’u çek. Sağ başparmağınla Sol’u tekrarla ve hemen üstündeki açık Re’yi çek.",
+          "bak": "Sol’un iki yanında ikişer sıra var mı?",
           "kurtarma": "Pes bir Re de duyarsan dördüncü çiftin akordunu öğretmeninle kontrol et.",
-          "ipucu": "Üçüncü sıra Sol, dördüncü Re.",
-          "en": {
-            "baslik": "Go up from G to D",
-            "anlatim": "Pluck open course three with your right thumb. Then use the same thumb on course four just above it. Follow the pitch as your hand moves up.",
-            "bak": "Did the thumb move one course up from the middle?",
-            "kurtarma": "If you also hear a low D, check the fourth course tuning with your teacher.",
-            "ipucu": "Course three is G, four is D."
-          }
+          "ipucu": "Alttan Mi, Si, Sol diye say.",
+          "kontrol": "Sol hem Si’den hem Re’den daha pes duyuluyor."
         },
         {
           "tur": "serbest",
@@ -180,6 +198,50 @@
             "kurtarma": "If you miss the change of direction, play just D, G, B.",
             "ipucu": "Listen for the lowest pitch in the middle."
           }
+        },
+        {
+          "tur": "ritim",
+          "en": {
+            "baslik": "Stop on G",
+            "anlatim": "On Y, brush up from open E through B to G with your right index finger. Turn your wrist slightly. Let the next three clicks pass without a new stroke. Play Y - - - for two measures.",
+            "bak": "Does your finger stop at the middle pair?",
+            "kurtarma": "If you touch D, shorten the motion. Rest if your wrist gets tired.",
+            "ipucu": "From E to the middle."
+          },
+          "hedef": {
+            "vurus": "Y - - -",
+            "tempo": 52,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Sol’da dur",
+          "anlatim": "Y işaretinde sağ işaret parmağınla açık Mi’den Si üzerinden Sol’a yukarı tara. Bileğini hafifçe döndür. Kalan üç tıkta yeniden vurma. Y - - - desenini iki ölçü çal.",
+          "bak": "Parmağın ortadaki çiftte mi duruyor?",
+          "kurtarma": "Re’ye değersen hareketi küçült. Bileğin yorulursa dinlen.",
+          "ipucu": "Mi’den ortaya.",
+          "kontrol": "Yukarı taramanın sonunda pes Sol duyuluyor."
+        },
+        {
+          "tur": "ritim",
+          "en": {
+            "baslik": "Two returns to the middle",
+            "anlatim": "On one and three brush up from open E to G with your right index finger. On two and four return silently over the strings to E. Play Y - Y - for two measures.",
+            "bak": "Does each upstroke start on the single string?",
+            "kurtarma": "If the return makes a sound, move your finger a little farther from the strings.",
+            "ipucu": "Up, return, up, return."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "tempo": 56,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Ortaya iki dönüş",
+          "anlatim": "Bir ve üçte sağ işaret parmağınla açık Mi’den Sol’a yukarı tara. İki ve dörtte tellerin üzerinden sessizce Mi’ye dön. Y - Y - desenini iki ölçü çal.",
+          "bak": "Her çıkış tek telden mi başlıyor?",
+          "kurtarma": "Dönüşte ses çıkarsa parmağını tellerden biraz uzaklaştır.",
+          "ipucu": "Yukarı, dön, yukarı, dön.",
+          "kontrol": "İki çıkışta da aynı üç sıra çınlıyor."
         }
       ]
     },
@@ -190,41 +252,53 @@
       "sira": 4,
       "baslik": "Üç sesle soru ve cevap",
       "en": "A question and answer on three pitches",
-      "alt": "Açık Sol, Si ve Mi ile kısa bir ezgi çal.",
-      "alt_en": "Play a short tune on open G, B and E.",
+      "alt": "Sol, Si ve Mi ile çaldığın ezginin ritmini iki yönde tara.",
+      "alt_en": "Play a tune on G, B and E and brush its rhythm in both directions.",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Soruyu çal",
-          "anlatim": "Akordu kontrol et. Dörde kadar eşit say. Sağ işaret parmağınla birde açık Sol, ikide Si, üçte Mi çal. Dörtte Mi çınlasın.",
-          "bak": "Üçüncü sıradan tek tele doğru mu gidiyorsun?",
-          "kontrol": "Ezgi yükseliyor ve Mi uzuyor.",
-          "kurtarma": "Önce çalmadan “Sol, Si, Mi, bekle” diye say.",
-          "ipucu": "Dörtte tekrar çekme.",
+          "tur": "ritim",
           "en": {
-            "baslik": "Play the question",
-            "anlatim": "Check tuning. Count four steady beats. Use your right index to pluck open G on one, B on two and E on three. Let E ring on four.",
-            "bak": "Are you moving from course three toward the single string?",
-            "kurtarma": "First say “G, B, E, wait” without playing.",
-            "ipucu": "No new pluck on four."
-          }
+            "baslik": "The rhythm of the question",
+            "anlatim": "Check tuning. On the first three clicks brush down from open G to E with your right thumb. Listen to the ring on four. Play A A A - for two measures.",
+            "bak": "Does your thumb return to the middle each time?",
+            "kurtarma": "If the return makes a sound, lift your thumb slightly.",
+            "ipucu": "Down, down, down, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "tempo": 56,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Sorunun ritmi",
+          "anlatim": "Akordu kontrol et. İlk üç tıkta sağ başparmağınla açık Sol’dan Mi’ye aşağı tara. Dörtte çınlamayı dinle. A A A - desenini iki ölçü çal.",
+          "bak": "Başparmak her seferinde ortaya dönüyor mu?",
+          "kurtarma": "Dönüşte ses çıkarsa başparmağını hafifçe kaldır.",
+          "ipucu": "Aşağı, aşağı, aşağı, bekle.",
+          "kontrol": "Üç eşit aralıklı inişten sonra son ses uzuyor."
         },
         {
-          "tur": "serbest",
-          "baslik": "Cevabı çal",
-          "anlatim": "Şimdi tek telden başla. Sağ işaret parmağınla açık Mi, Si, Sol çal. Her sese bir vuruş ver, Sol’u dördüncü vuruşta da dinle.",
-          "bak": "El birinci sıradan üçüncüye geliyor mu?",
-          "kontrol": "Cevap pes Sol’da bitiyor.",
-          "kurtarma": "Sol’u geçersen ortadaki çifte geri dön.",
-          "ipucu": "Tek telden ortaya.",
+          "tur": "ritim",
           "en": {
-            "baslik": "Play the answer",
-            "anlatim": "Now start on the single string. Pluck open E, B, G with your right index. Give each a beat and let G ring through beat four.",
-            "bak": "Does the hand move from course one to three?",
-            "kurtarma": "If you go past G, return to the middle pair.",
-            "ipucu": "Single string to middle pair."
-          }
+            "baslik": "The rhythm of the answer",
+            "anlatim": "Play the same rhythm in reverse direction. On the first three clicks brush up from open E to G with your right index finger. Leave four without a new stroke. Play Y Y Y - for two measures.",
+            "bak": "Is your wrist relaxed?",
+            "kurtarma": "If your hand tenses, rest and then use a lighter touch.",
+            "ipucu": "Up, up, up, wait."
+          },
+          "hedef": {
+            "vurus": "Y Y Y -",
+            "tempo": 56,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Cevabın ritmi",
+          "anlatim": "Aynı ritmi ters yönde çal. İlk üç tıkta sağ işaret parmağınla açık Mi’den Sol’a yukarı tara. Dörtte yeniden vurma. Y Y Y - desenini iki ölçü çal.",
+          "bak": "Bileğin rahat mı?",
+          "kurtarma": "Elin gerilirse dinlen, sonra tellere daha hafif dokun.",
+          "ipucu": "Yukarı, yukarı, yukarı, bekle.",
+          "kontrol": "Üç hafif çıkışın ardından dördüncü tıkta çınlama sürüyor."
         },
         {
           "tur": "serbest",
@@ -256,48 +330,82 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Beş sırayı aşağı tara",
-          "anlatim": "Akordu kontrol et. Teller açık kalsın. Sağ elini sapın gövdeyle birleştiği yerde klavyenin üstüne getir. Bileğini hafifçe döndürerek sağ başparmağının etli yanıyla beşinci sıradan birinciye doğru tara.",
+          "anlatim": "Akordu kontrol et. Teller açık kalsın. Sağ elini sapın gövdeyle birleştiği yerde klavyenin üstüne getir. Bir ve üçte bileğini hafifçe döndürerek sağ başparmağının etli yanıyla beşinci sıradan birinciye aşağı tara. Aralarda sessizce dön. A - A - desenini iki ölçü çal.",
           "bak": "Önkol sakin mi?",
           "kontrol": "Beş sıra tek bir dolgun vuruş gibi duyuluyor.",
           "kurtarma": "Sesler tek tek ayrılıyorsa başparmağını sıralar arasında durdurma.",
           "ipucu": "La’dan Mi’ye, yere doğru.",
           "en": {
             "baslik": "Brush down across all five courses",
-            "anlatim": "Check tuning. Leave the strings open. Bring your right hand over the fingerboard where the neck meets the body. Turn your wrist gently to brush from course five to one with the flesh of your right thumb.",
+            "anlatim": "Check tuning. Leave the strings open. Bring your right hand over the fingerboard at the neck joint. On one and three turn your wrist slightly and brush down from course five to one with the fleshy side of your right thumb. Return silently between strokes. Play A - A - for two measures.",
             "bak": "Is the forearm still?",
             "kurtarma": "If the sounds separate, keep the thumb moving between courses.",
             "ipucu": "From A to E, toward the floor."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 2,
+            "tel": "Açık sıralar"
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üç sırayı yukarı tara",
-          "anlatim": "Sağ işaret parmağınla açık Mi’den başla. Bileğini ters yönde hafifçe döndür. Mi, Si ve Sol’u tek hareketle yukarı tara.",
+          "anlatim": "Bir ve üçte sağ işaret parmağınla açık Mi’den başla. Bileğini ters yönde hafifçe döndürerek Mi, Si ve Sol’u tek hareketle yukarı tara. İki ve dörtte sessizce dön. Y - Y - desenini iki ölçü çal.",
           "bak": "Hareket ortadaki çiftte bitiyor mu?",
           "kontrol": "Yukarı vuruş daha hafif duyuluyor.",
           "kurtarma": "Re’ye de değiyorsan dönüşü küçült. Bileğin yorulursa dinlen.",
           "ipucu": "Mi’den Sol’a kadar.",
           "en": {
             "baslik": "Brush up across three courses",
-            "anlatim": "Start on open E with your right index. Turn your wrist gently in the opposite direction. Brush upward across E, B and G in one motion.",
+            "anlatim": "On one and three start on open E with your right index finger. Turn your wrist slightly in the opposite direction to brush up across E, B and G in one motion. Return silently on two and four. Play Y - Y - for two measures.",
             "bak": "Does the stroke end at the middle pair?",
             "kurtarma": "If you catch D too, turn less. Rest if your wrist gets tired.",
             "ipucu": "From E as far as G."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "tempo": 60,
+            "olcu": 2,
+            "tel": "Açık sıralar"
           }
         },
         {
           "tur": "ritim",
+          "en": {
+            "baslik": "Come up on four",
+            "anlatim": "On one and three brush down across all five open courses with your right thumb. Return silently on two. On four brush up from E to G with your right index finger. Play A - A Y for two measures.",
+            "bak": "Is your index finger close to E after three?",
+            "kurtarma": "If the upstroke is late, practise three and four on their own.",
+            "ipucu": "Down, wait, down, up."
+          },
+          "hedef": {
+            "vurus": "A - A Y",
+            "tempo": 60,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Dörtte yukarı dön",
+          "anlatim": "Bir ve üçte sağ başparmağınla beş açık sırayı aşağı tara. İkide sessizce dön. Dörtte sağ işaret parmağınla Mi’den Sol’a yukarı tara. A - A Y desenini iki ölçü çal.",
+          "bak": "Üçten sonra işaret parmağın Mi’ye yakın mı?",
+          "kurtarma": "Çıkış gecikirse üç ve dördü tek başına çalış.",
+          "ipucu": "Aşağı, bekle, aşağı, yukarı.",
+          "kontrol": "İlk iniş uzuyor, ikinci inişi hafif bir çıkış izliyor."
+        },
+        {
+          "tur": "ritim",
           "baslik": "Yönleri sırala",
-          "anlatim": "Her tıkta bir kez tara. Sağ başparmakla beş sıra aşağı, sağ işaret parmağıyla üç sıra yukarı. Aynı ikiliyi bir kez daha çal. Bu dört vuruşu iki tur yap.",
+          "anlatim": "Her tıkta açık telleri tara. Sağ başparmakla beş sıra aşağı, sağ işaret parmağıyla üç sıra yukarı. Aynı ikiliyi tekrarla. A Y A Y desenini iki ölçü çal.",
           "bak": "Başparmak aşağı, işaret parmağı yukarı mı gidiyor?",
           "kontrol": "Dolgun ve hafif vuruşlar eşit aralıklarla sırayla geliyor.",
           "kurtarma": "Yetişemezsen önce tellere değmeden yönleri prova et.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "en": {
             "baslik": "Alternate directions",
-            "anlatim": "Brush once per click. Right thumb down across five courses, right index up across three. Play that pair again. Do two rounds of these four beats.",
+            "anlatim": "Brush the open strings on each click. Right thumb down across five courses, right index up across three. Repeat the pair. Play A Y A Y for two measures.",
             "bak": "Does the thumb go down and the index up?",
             "kurtarma": "If you fall behind, rehearse the directions clear of the strings first.",
             "ipucu": "Down, up, down, up."
@@ -325,14 +433,14 @@
         {
           "tur": "ritim",
           "baslik": "Dördüncü vuruşu boş bırak",
-          "anlatim": "Akordu kontrol et. Açık tellerde sağ başparmakla aşağı, işaret parmağıyla yukarı, başparmakla aşağı tara. Dörtte yeniden vurma. İki tur çal.",
+          "anlatim": "Akordu kontrol et. Açık tellerde sağ başparmakla aşağı, işaret parmağıyla yukarı, başparmakla aşağı tara. Dörtte yeniden vurma. A Y A - desenini iki ölçü çal.",
           "bak": "Dörtte sağ el tellerden uzakta mı?",
           "kontrol": "Üçüncü vuruş dörde taşarken yeni ses başlamıyor.",
           "kurtarma": "Dörtte elini tellerin üzerinden sessizce başlangıca getir.",
           "ipucu": "Aşağı, yukarı, aşağı, bekle.",
           "en": {
             "baslik": "Leave beat four open",
-            "anlatim": "Check tuning. On open strings strum down with your right thumb, up with your index, down with your thumb. Let beat four pass without a new stroke. Play two rounds.",
+            "anlatim": "Check tuning. On open strings strum down with your right thumb, up with your index, down with your thumb. Let beat four pass without a new stroke. Play A Y A - for two measures.",
             "bak": "Is the right hand clear of the strings on four?",
             "kurtarma": "On four bring your hand silently back over the strings to the start.",
             "ipucu": "Down, up, down, wait."
@@ -343,6 +451,50 @@
             "olcu": 2,
             "tel": "Açık sıralar"
           }
+        },
+        {
+          "tur": "ritim",
+          "en": {
+            "baslik": "Wait on three, come back in on four",
+            "anlatim": "Brush down from open G to E with your right thumb, then up from E to G with your index finger. On three return to E without touching the strings. Brush up again on four. Play A Y - Y for two measures.",
+            "bak": "Does your index finger return silently to the single string on three?",
+            "kurtarma": "If you play down on four, practise the silent return and upstroke on the last two clicks first.",
+            "ipucu": "Down, up, wait, up."
+          },
+          "hedef": {
+            "vurus": "A Y - Y",
+            "tempo": 60,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Üçte bekle, dörtte dön",
+          "anlatim": "Açık Sol’dan Mi’ye sağ başparmakla aşağı, Mi’den Sol’a işaret parmağıyla yukarı tara. Üçte tellere değmeden Mi’ye dön. Dörtte yeniden yukarı tara. A Y - Y desenini iki ölçü çal.",
+          "bak": "Üçte işaret parmağın tek tele sessizce dönüyor mu?",
+          "kurtarma": "Dörtte iniş yapıyorsan önce son iki tıkta sessiz dönüşü ve yukarı taramayı çalış.",
+          "ipucu": "Aşağı, yukarı, bekle, yukarı.",
+          "kontrol": "İki yukarı vuruş arasında bir tık boyunca yeni ses başlamıyor."
+        },
+        {
+          "tur": "ritim",
+          "en": {
+            "baslik": "Pick up the dance tempo",
+            "anlatim": "Pick up the pace. Brush down across five open courses with your right thumb, up across three with your index finger and down across five with your thumb. Relax your hand on four. Play A Y A - for two measures.",
+            "bak": "Is your hand clear of the strings on four?",
+            "kurtarma": "If you start the next measure early, say “wait” aloud on four.",
+            "ipucu": "Full, light, full, wait."
+          },
+          "hedef": {
+            "vurus": "A Y A -",
+            "tempo": 66,
+            "olcu": 2,
+            "tel": "Açık sıralar"
+          },
+          "baslik": "Dans temposuna geç",
+          "anlatim": "Biraz hızlan. Sağ başparmağınla beş açık sıra aşağı, işaret parmağınla üç sıra yukarı, başparmağınla beş sıra aşağı tara. Dörtte elini gevşet. A Y A - desenini iki ölçü çal.",
+          "bak": "Dörtte elin tellerden uzak mı?",
+          "kurtarma": "Yeni ölçüye erken girersen dörtte yüksek sesle “bekle” de.",
+          "ipucu": "Dolgun, hafif, dolgun, bekle.",
+          "kontrol": "Hafif çıkış iki dolgun inişin arasına denk geliyor."
         },
         {
           "tur": "serbest",

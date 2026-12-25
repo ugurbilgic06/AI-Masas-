@@ -66,42 +66,26 @@
       "enstruman": "flut",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Flütü kur ve dengele",
-      "en": "Assemble and balance the flute",
-      "alt": "Üç parçayı birleştir ve ellerini yerleştir.",
-      "alt_en": "Join the three pieces and position your hands.",
+      "baslik": "Flütü kur ve ilk Si’yi çal",
+      "en": "Assemble the flute and play your first B",
+      "alt": "Flütü dengele, Si’yi uzat ve bir vuruş susarak tekrarla.",
+      "alt_en": "Balance the flute, hold B and repeat it after a one-beat rest.",
       "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
-          "baslik": "Başlığı gövdeye tak",
-          "anlatim": "Uzun, tuşlu parçayı üstteki düz bölümden tut. Başlığı hafifçe çevirerek bu uca tak. Üfleme deliğini ana tuş sırasının ortasıyla hizala.",
-          "bak": "Delik ana tuş sırasıyla aynı hizada mı?",
-          "kontrol": "Üfleme deliği ve ana tuşlar aynı çizgide görünüyor.",
-          "kurtarma": "Parçalar zor geçiyorsa dur. Zorlayarak itme.",
-          "ipucu": "Tuşları sıkma.",
+          "baslik": "Flütü birleştir ve hizala",
+          "anlatim": "Uzun, tuşlu parçayı üstteki düz bölümden tut. Başlığı hafifçe çevirerek bu uca tak. Üfleme deliğini ana tuş sırasının ortasıyla hizala. Kısa, tuşlu parçayı gövdenin boş ucuna hafifçe çevirerek tak. Ayaktaki uzun metal çubuğu gövdenin son tuşunun ortasıyla hizala.",
+          "bak": "Delik ana tuş sırasıyla aynı hizada mı? Çubuk son gövde tuşunun ortasını gösteriyor mu?",
+          "kontrol": "Üfleme deliği ve ana tuşlar aynı çizgide görünüyor. Çubuğun uzantısı son gövde tuşunun ortasından geçiyor.",
+          "kurtarma": "Parçalar zor geçiyorsa dur. Zorlayarak itme. Hiza kaydıysa tuşları sıkmadan ayağı biraz döndür.",
+          "ipucu": "Tuşları sıkma. Ayaktaki çubuğu gözünle takip et.",
           "en": {
-            "baslik": "Fit the headjoint",
-            "anlatim": "Hold the long keyed body by the plain section at the top. Gently twist the headjoint into this end. Align the blowing hole with the centre of the main row of keys.",
-            "ipucu": "Avoid gripping the keys.",
-            "bak": "Does the hole line up with the main row of keys?",
-            "kurtarma": "If the parts resist, stop. Don’t force them together."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "Ayak parçasını hizala",
-          "anlatim": "Kısa, tuşlu parçayı gövdenin boş ucuna hafifçe çevirerek tak. Ayaktaki uzun metal çubuğu gövdenin son tuşunun ortasıyla hizala.",
-          "bak": "Çubuk son gövde tuşunun ortasını gösteriyor mu?",
-          "kontrol": "Çubuğun uzantısı son gövde tuşunun ortasından geçiyor.",
-          "kurtarma": "Hiza kaydıysa tuşları sıkmadan ayağı biraz döndür.",
-          "ipucu": "Ayaktaki çubuğu gözünle takip et.",
-          "en": {
-            "baslik": "Align the footjoint",
-            "anlatim": "Gently twist the short keyed piece onto the free end of the body. Line up the long rod on the footjoint with the centre of the last body key.",
-            "ipucu": "Follow the footjoint rod with your eyes.",
-            "bak": "Does the rod point to the centre of the last body key?",
-            "kurtarma": "If the alignment is off, turn the footjoint slightly without gripping the keys."
+            "baslik": "Assemble and align the flute",
+            "anlatim": "Hold the long keyed body by the plain section at the top. Gently twist the headjoint into this end. Align the blowing hole with the centre of the main row of keys. Gently twist the short keyed piece onto the free end of the body. Line up the long rod on the footjoint with the centre of the last body key.",
+            "ipucu": "Avoid gripping the keys. Follow the footjoint rod with your eyes.",
+            "bak": "Does the hole line up with the main row of keys? Does the rod point to the centre of the last body key?",
+            "kurtarma": "If the parts resist, stop. Don’t force them together. If the alignment is off, turn the footjoint slightly without gripping the keys."
           }
         },
         {
@@ -135,20 +119,7 @@
             "bak": "Does the head tip forward? Do the shoulders rise?",
             "kurtarma": "If your hands tire, lower the flute and rest. Avoid squeezing the keys as you lift it again."
           }
-        }
-      ]
-    },
-    {
-      "id": "flut-3",
-      "enstruman": "flut",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "İlk nota Si",
-      "en": "Your first note, B",
-      "alt": "Si sesini bul, uzat ve dilinle yeniden başlat.",
-      "alt_en": "Find B, sustain it and start it again with your tongue.",
-      "dk": 5,
-      "adimlar": [
+        },
         {
           "tur": "durus",
           "baslik": "Si için üç tuşa bas",
@@ -188,15 +159,49 @@
         },
         {
           "tur": "nota",
+          "baslik": "Bir vuruş sus",
+          "anlatim": "Bir vuruş Si çal, bir vuruş sus, bir vuruş Si çal. Susarken parmaklarını yerinde tut.",
+          "bak": "Susarken Si konumunu koruyor musun?",
+          "kurtarma": "Erken başlıyorsan flütü indirip “tu, sus, tu” diye say.",
+          "ipucu": "İkinci Si üçüncü vuruşta başlar.",
+          "kontrol": "İki kısa Si arasında bir vuruş sessizlik var.",
+          "en": {
+            "baslik": "Rest for one beat",
+            "anlatim": "Play B for one beat, rest for one beat, then play B for one beat. Keep your fingers in place during the rest.",
+            "bak": "Do you keep the B fingering during the rest?",
+            "kurtarma": "If you come in early, lower the flute and count “too, rest, too”.",
+            "ipucu": "The second B starts on beat three."
+          },
+          "hedef": {
+            "notalar": "B4 - B4",
+            "tempo": 60,
+            "sureler": "1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flut-3",
+      "enstruman": "flut",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Si ile ritim",
+      "en": "Rhythm on B",
+      "alt": "Si’yi dilinle yeniden başlat ve uzun sesin yerini değiştir.",
+      "alt_en": "Tongue repeated Bs and move the long note to a different beat.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
           "baslik": "Dilinle yeniden başlat",
-          "anlatim": "Si parmaklarını koru. Hava akarken dilinle “tu tu” der gibi her vuruşta bir Si başlat.",
+          "anlatim": "Si için sol başparmak, sol işaret ve sağ serçeyle bas. Hava akarken “tu tu” der gibi bir vuruş Si, ardından bir vuruş daha Si çal.",
           "bak": "Tuşlar basılı kalıyor mu?",
           "kontrol": "Aynı yükseklikte iki ayrı ses başlangıcı duyuyorsun.",
           "kurtarma": "Sesler birleşirse önce başlıkla “tu tu” dene, sonra Si’ye dön.",
           "ipucu": "Parmaklar sabit, dil hareketli.",
           "en": {
             "baslik": "Start again with your tongue",
-            "anlatim": "Keep the B fingering. With the air flowing, move your tongue as if saying “too too” to start a B on each beat.",
+            "anlatim": "For B, press with your left thumb, left index finger and right little finger. Keep the air flowing and play B for one beat, then B for one more beat, as if saying “too too”.",
             "ipucu": "Keep fingers still and move the tongue.",
             "bak": "Do the keys stay down?",
             "kurtarma": "If the sounds blend, practise “too too” on the headjoint alone, then return to B."
@@ -205,6 +210,48 @@
             "notalar": "B4 B4",
             "tempo": 60,
             "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Son Si’yi uzat",
+          "anlatim": "Si, Si, Si çal. İlk iki Si’ye birer vuruş ver. Son Si’yi iki vuruş tut.",
+          "bak": "Son seste dilin yeniden hareket ediyor mu?",
+          "kurtarma": "Son ses bölünüyorsa önce “tu tu tuu” diye söyle.",
+          "ipucu": "Dördüncü vuruşta yalnızca havayı sürdür.",
+          "kontrol": "İki kısa Si’nin ardından tek bir uzun Si duyuluyor.",
+          "en": {
+            "baslik": "Hold the last B",
+            "anlatim": "Play B, B, B. Give the first two Bs one beat each. Hold the last B for two beats.",
+            "bak": "Does your tongue move again during the last note?",
+            "kurtarma": "If the last note splits, say “too too tooo” first.",
+            "ipucu": "Just keep the air flowing on beat four."
+          },
+          "hedef": {
+            "notalar": "B4 B4 B4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun başla",
+          "anlatim": "Si, Si, Si çal. İlk Si’yi iki vuruş tut. Sonraki iki Si’yi “tu tu” ile birer vuruş çal.",
+          "bak": "İlk Si boyunca dudakların aynı konumda mı?",
+          "kurtarma": "İkinci sese erken geçiyorsan önce “tu” hecesini iki vuruş uzat.",
+          "ipucu": "İkinci Si’ye üçüncü vuruşta başla.",
+          "kontrol": "Uzun Si’yi eşit süreli iki kısa Si izliyor.",
+          "en": {
+            "baslik": "Start long",
+            "anlatim": "Play B, B, B. Hold the first B for two beats. Play the next two Bs for one beat each with “too too”.",
+            "bak": "Do your lips stay in place throughout the first B?",
+            "kurtarma": "If you start the second note early, practise stretching “too” over two beats first.",
+            "ipucu": "Start the second B on beat three."
+          },
+          "hedef": {
+            "notalar": "B4 B4 B4",
+            "tempo": 60,
+            "sureler": "2 1 1"
           }
         }
       ]
@@ -216,8 +263,8 @@
       "sira": 4,
       "baslik": "Si’den La’ya",
       "en": "From B to A",
-      "alt": "Sol orta parmakla sesi bir basamak indir.",
-      "alt_en": "Use your left middle finger to move down one step.",
+      "alt": "Sol orta parmağınla Si ve La arasında gidip gel.",
+      "alt_en": "Use your left middle finger to move between B and A.",
       "dk": 4,
       "adimlar": [
         {
@@ -277,6 +324,27 @@
             "tempo": 60,
             "sureler": "1 1 2"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’ya geri dön",
+          "anlatim": "La, Si, Si, La çal. İlk üç notayı birer vuruş çal, son La’yı iki vuruş tut. İki Si’yi dilinle ayır.",
+          "bak": "İki Si boyunca sol orta parmağın yukarıda mı?",
+          "kurtarma": "Araya La giriyorsa önce orta parmağını kaldırıp iki Si’yi art arda çal.",
+          "ipucu": "Orta parmağını son La’da indir.",
+          "kontrol": "İki ayrı Si duyuluyor ve ezgi başladığı La’ya dönüyor.",
+          "en": {
+            "baslik": "Return to A",
+            "anlatim": "Play A, B, B, A. Give the first three notes one beat each and hold the last A for two beats. Separate the two Bs with your tongue.",
+            "bak": "Does your left middle finger stay up for both Bs?",
+            "kurtarma": "If an A slips in, lift your middle finger and practise the two Bs in a row first.",
+            "ipucu": "Lower your middle finger on the final A."
+          },
+          "hedef": {
+            "notalar": "A4 B4 B4 A4",
+            "tempo": 60,
+            "sureler": "1 1 1 2"
+          }
         }
       ]
     },
@@ -287,8 +355,8 @@
       "sira": 5,
       "baslik": "La’dan Sol notasına",
       "en": "From A to G",
-      "alt": "Sol yüzük parmağını ekle ve üç notayı sırala.",
-      "alt_en": "Add your left ring finger and play three notes in order.",
+      "alt": "Sol yüzük parmağını ekle, üç notayla inip çık.",
+      "alt_en": "Add your left ring finger and play down and up using three notes.",
       "dk": 4,
       "adimlar": [
         {
@@ -347,6 +415,27 @@
             "notalar": "B4 A4 G4",
             "tempo": 60,
             "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İn, nefes al ve çık",
+          "anlatim": "Si, La, Sol çal. Bir vuruş susup nefes al. Sol, La, Si çal. Son Si’yi iki vuruş, diğer notaları birer vuruş tut. Çıkarken önce sol yüzük parmağını, sonra orta parmağını kaldır.",
+          "bak": "Nefes alırken yüzük parmağın tuşta kalıyor mu?",
+          "kurtarma": "Dönüşte La’yı atlıyorsan çıkışı önce üflemeden çalış.",
+          "ipucu": "Susun iki yanında da Sol var.",
+          "kontrol": "İnişin sonundaki Sol kısa bir aradan sonra yeniden duyuluyor ve ezgi Si’ye çıkıyor.",
+          "en": {
+            "baslik": "Descend, breathe and climb",
+            "anlatim": "Play B, A, G. Rest for one beat and breathe. Play G, A, B. Hold the last B for two beats and give the other notes one beat each. On the way up, lift your left ring finger first, then your middle finger.",
+            "bak": "Does your ring finger stay on the key as you breathe?",
+            "kurtarma": "If you skip A on the way back, practise the ascent without blowing first.",
+            "ipucu": "There is a G on each side of the rest."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4 - G4 A4 B4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1 1 2"
           }
         }
       ]
@@ -426,19 +515,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki cümleyi birleştir",
-          "anlatim": "Sol, Sol, La, Si çal. Durup nefes al. Si, La, La, Sol ile cevap ver. Her cümlenin son sesini iki vuruş, diğerlerini birer vuruş tut.",
+          "anlatim": "Sol, Sol, La, Si çal. İki vuruş susup nefes al. Si, La, La, Sol ile cevap ver. Her cümlenin son sesini iki vuruş, diğerlerini birer vuruş tut.",
           "bak": "Nefes alırken Si konumu korunuyor mu?",
           "kontrol": "İlk cümle yükseliyor, kısa bir aradan sonra ikincisi başlangıç sesine dönüyor.",
           "kurtarma": "Nefesin yetmiyorsa durup dinlen ve cümleleri ayrı ayrı çalış.",
           "ipucu": "Sorunun bittiği Si’den cevaba başla.",
           "en": {
             "baslik": "Put the phrases together",
-            "anlatim": "Play G, G, A, B. Pause for breath. Answer with B, A, A, G. Hold the last note of each phrase for two beats and the others for one each.",
+            "anlatim": "Play G, G, A, B. Rest for two beats and breathe. Answer with B, A, A, G. Hold the last note of each phrase for two beats and the others for one each.",
             "ipucu": "Start the answer on the B that ends the question.",
             "bak": "Does the B fingering stay in place during the breath?",
             "kurtarma": "If you run short of air, stop to rest and practise the phrases separately."
+          },
+          "hedef": {
+            "notalar": "G4 G4 A4 B4 - B4 A4 A4 G4",
+            "tempo": 60,
+            "sureler": "1 1 1 2 2 1 1 1 2"
           }
         }
       ]

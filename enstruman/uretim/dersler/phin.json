@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "Phin ve üç boş tel",
       "en": "The phin and its three open strings",
-      "alt": "Oturuş, pena ve Mi-La-Mi akort kontrolü",
-      "alt_en": "Posture, pick grip and an E-A-E tuning check",
+      "alt": "Oturuş, Mi-La-Mi akort kontrolü ve ilk aşağı vuruş",
+      "alt_en": "Posture, E-A-E tuning check and first downstroke",
       "dk": 5,
       "adimlar": [
         {
@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İnce Mi’yi dinle",
-          "anlatim": "Birinci teli boş bırak, yani sol elin tele değmesin. Sağ bileğinden küçük bir hareketle penayı telden aşağı geçir. Sesin sönmesini bekle.",
+          "anlatim": "[A - - -] İnce Mi telini boş bırak, sol elin tele değmesin. Birde sağ bileğinden küçük bir hareketle penayı aşağı geçir. İki, üç, dört diye sayarken sesi dinle. A aşağı vuruşu, kısa çizgi yeniden vurmadan saymayı gösterir.",
           "bak": "Orta tel de titreşiyor mu?",
           "kontrol": "Tek bir ince ses duyuluyor ve giderek hafifliyor.",
           "kurtarma": "La da duyulursa penayı ince tele daha yakın başlat.",
           "ipucu": "Bir kez çal ve dinle.",
           "en": {
             "baslik": "Listen to high E",
-            "anlatim": "Leave string 1 open, with your left hand clear of the string. Use a small right wrist motion to pick down through the string. Wait for the sound to fade.",
+            "anlatim": "[A - - -] Leave the high E string open, keeping your left hand clear. On one, pick down with a small motion of your right wrist. Listen as you count two, three, four. A means a downstroke and a dash means count without picking again.",
             "bak": "Is the middle string vibrating too?",
             "kurtarma": "If you hear A too, start the pick closer to the thin string.",
             "ipucu": "Pick once and listen."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -89,57 +94,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yukarı vuruş",
-          "anlatim": "Akordu ilk dersteki gibi kontrol et. Penayı boş ince Mi telinin hemen altına getir. Sağ bileğini oynatıp penayı tavana doğru telden geçir.",
+          "anlatim": "[Y - Y -] Akordu ilk dersteki gibi kontrol et. Penayı boş ince Mi telinin hemen altına getir. Birde ve üçte sağ bileğinle tavana doğru vur. Y yukarı vuruşu gösterir. İki ve dörtte tele değmeden başlangıç konumuna dön.",
           "bak": "Pena orta tele ulaşıyor mu?",
           "kontrol": "Yukarı vuruşta yalnız ince Mi duyuluyor.",
           "kurtarma": "La da çalıyorsa yukarı hareketi kısalt.",
           "ipucu": "İnce telin altından başla.",
           "en": {
             "baslik": "The upstroke",
-            "anlatim": "Check the tuning as in lesson one. Place the pick just below the open high E string. Move your right wrist to pick through the string toward the ceiling.",
+            "anlatim": "[Y - Y -] Check tuning as in lesson one. Start just below the open high E string. On one and three, use your right wrist to pick toward the ceiling. Y means an upstroke. On two and four, return to the starting position without touching the string.",
             "bak": "Does the pick reach the middle string?",
             "kurtarma": "If A sounds too, shorten the upstroke.",
             "ipucu": "Start below the thin string."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Gidiş ve dönüş",
-          "anlatim": "Bir derken boş ince Mi telini yukarı çal. İki derken aynı teli yere doğru çal. Biraz bekle ve bu çifti tekrarla.",
+          "anlatim": "[Y A - -] Boş ince Mi telinde birde yukarı, ikide yere doğru aşağı vur. Üç ve dörtte yeniden vurmadan say. Başa dön.",
           "bak": "Dönüşte aynı tele değiyor musun?",
           "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Dönüş boş geçerse yukarı vuruştan sonra durup pena ucuna bak.",
           "ipucu": "Bir yukarı, iki aşağı.",
           "en": {
             "baslik": "Out and back",
-            "anlatim": "Pick the open high E string up on one. Pick the same string toward the floor on two. Pause briefly and repeat the pair.",
+            "anlatim": "[Y A - -] On open high E, pick up on one and down toward the floor on two. Count three and four without picking again. Repeat.",
             "bak": "Do you catch the same string on the way back?",
             "kurtarma": "If you miss the return stroke, pause after the upstroke and look at the pick tip.",
             "ipucu": "Up on one, down on two."
+          },
+          "hedef": {
+            "vurus": "Y A - -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
           "tur": "ritim",
           "baslik": "Dört eşit vuruş",
-          "anlatim": "Boş ince Mi telinde her tıkta bir kez çal. Yukarı, aşağı, yukarı, aşağı. Dörde kadar say ve başa dön.",
+          "anlatim": "[Y A Y A] Boş ince Mi telinde her tıkta bir kez çal. Yukarı, aşağı, yukarı, aşağı. Dörde kadar say ve başa dön.",
           "bak": "Bileğin her tıkta yön değiştiriyor mu?",
           "kontrol": "Sesler eşit aralıklarla geliyor.",
           "kurtarma": "Acele ediyorsan önce tıklarla birlikte yönleri sesli söyle.",
           "ipucu": "Bir ve üç yukarı.",
           "en": {
             "baslik": "Four even strokes",
-            "anlatim": "Pick the open high E string once per click. Go up, down, up, down. Count to four and start again.",
+            "anlatim": "[Y A Y A] Pick the open high E string once per click. Go up, down, up, down. Count to four and start again.",
             "bak": "Does your wrist change direction on each click?",
             "kurtarma": "If you rush, say the directions aloud with the clicks first.",
             "ipucu": "Up on one and three."
           },
           "hedef": {
             "vurus": "Y A Y A",
-            "tempo": 60,
             "olcu": 4,
-            "tel": "1. tel boş (Mi)"
+            "tempo": 60
           }
         }
       ]
@@ -158,45 +172,43 @@
         {
           "tur": "ritim",
           "baslik": "İki vuruştan sonra bekle",
-          "anlatim": "Akordu kontrol et. Boş ince Mi telinde birde yukarı, ikide aşağı çal. Üç ve dört derken yeniden vurma. Tel çınlasın.",
+          "anlatim": "[Y A - -] Akordu kontrol et. Boş ince Mi telinde birde yukarı, ikide aşağı çal. Üç ve dört derken yeniden vurma. Tel çınlasın.",
           "bak": "Üçte pena tele değiyor mu?",
           "kontrol": "İki vuruşun ardından ses kendiliğinden azalıyor.",
           "kurtarma": "Erken başlıyorsan üç ve dördü sesli say.",
           "ipucu": "Yukarı, aşağı, bekle, bekle.",
           "en": {
             "baslik": "Wait after two strokes",
-            "anlatim": "Check tuning. On open high E, pick up on one and down on two. Count three and four without picking again. Let the string ring.",
+            "anlatim": "[Y A - -] Check tuning. On open high E, pick up on one and down on two. Count three and four without picking again. Let the string ring.",
             "bak": "Does the pick touch the string on three?",
             "kurtarma": "If you restart early, say three and four aloud.",
             "ipucu": "Up, down, wait, wait."
           },
           "hedef": {
             "vurus": "Y A - -",
-            "tempo": 60,
             "olcu": 4,
-            "tel": "1. tel boş (Mi)"
+            "tempo": 60
           }
         },
         {
           "tur": "ritim",
           "baslik": "La ile cevap ver",
-          "anlatim": "Penayı ortadaki boş La teline taşı. Birde bekle, ikide aşağı çal. Üçte bekle, dörtte yine aşağı çal.",
+          "anlatim": "[- A - A] Penayı ortadaki boş La teline taşı. Birde bekle, ikide aşağı çal. Üçte bekle, dörtte yine aşağı çal.",
           "bak": "Pena dönüşte La teline takılıyor mu?",
           "kontrol": "La yalnız iki ve dört sayılarında yeniden duyuluyor.",
           "kurtarma": "Dönüşte de ses çıkıyorsa penayı tellerden biraz uzaklaştırarak geri getir.",
           "ipucu": "İki ve dört aşağı.",
           "en": {
             "baslik": "Answer on A",
-            "anlatim": "Move the pick to the open middle A string. Wait on one, pick down on two. Wait on three, pick down again on four.",
+            "anlatim": "[- A - A] Move the pick to the open middle A string. Wait on one, pick down on two. Wait on three, pick down again on four.",
             "bak": "Does the pick catch the A string on the return?",
             "kurtarma": "If the return makes a sound, bring the pick back slightly clear of the strings.",
             "ipucu": "Down on two and four."
           },
           "hedef": {
             "vurus": "- A - A",
-            "tempo": 60,
             "olcu": 4,
-            "tel": "2. tel boş (La)"
+            "tempo": 60
           }
         },
         {
@@ -229,51 +241,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Orta telden ince tele",
-          "anlatim": "Akordu kontrol et. Boş La telini aşağı çal. İkiye kadar say. Yeni bir sayışta boş ince Mi telini aşağı çal ve yine ikiye kadar say.",
+          "anlatim": "[A - A -] Akordu kontrol et. Birde boş La telini aşağı çal. İkide penayı ince tele hazırla. Üçte boş ince Mi’yi aşağı çal. Dörtte dinle.",
           "bak": "La’dan sonra pena ince tele erken değiyor mu?",
           "kontrol": "La ve ince Mi ayrı zamanlarda başlıyor.",
           "kurtarma": "İki tel birlikte çalıyorsa La’dan hemen sonra bileğini durdur.",
           "ipucu": "La, bekle, ince Mi, bekle.",
           "en": {
             "baslik": "Middle to thin",
-            "anlatim": "Check tuning. Pick down on open A and count to two. Start a new count with a downstroke on open high E and count to two again.",
+            "anlatim": "[A - A -] Check tuning. Pick open A down on one. On two, get the pick ready over the thin string. Pick open high E down on three. Listen on four.",
             "bak": "Does the pick touch high E too soon after A?",
             "kurtarma": "If both strings sound together, stop your wrist just after A.",
             "ipucu": "A, wait, high E, wait."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Kalın Mi’yi ekle",
-          "anlatim": "Üç teli de boş bırak. Birde kalın Mi’yi aşağı çal. Penayı tellerden uzaklaştırıp La’ya değmeden La ile ince Mi arasına getir. İkide La’yı yukarı çal. Penayı yine tellere değdirmeden aynı aralığa getir. Üçte ince Mi’yi aşağı çal. Dörtte bekle.",
+          "anlatim": "[A Y A -] Üç teli de boş bırak. Birde kalın Mi’yi aşağı çal. Penayı tellerden uzaklaştırıp La’ya değmeden La ile ince Mi arasına getir. İkide La’yı yukarı çal. Penayı yine tellere değdirmeden aynı aralığa getir. Üçte ince Mi’yi aşağı çal. Dörtte bekle.",
           "bak": "Başlangıçta pena en kalın telde mi?",
           "kontrol": "Ses kalın Mi’den La’ya, oradan ince Mi’ye yükseliyor.",
           "kurtarma": "Orta teli kaçırıyorsan her vuruştan önce durup sıradaki teli bul.",
           "ipucu": "Üç, iki, bir. Dörtte bekle.",
           "en": {
             "baslik": "Add low E",
-            "anlatim": "Leave all three strings open. Pick low E down on one. Lift the pick away from the strings and move it past A into the gap between A and high E without touching either string. Pick A up on two. Return the pick to the same gap without touching the strings. Pick high E down on three. Wait on four.",
+            "anlatim": "[A Y A -] Leave all three strings open. Pick low E down on one. Lift the pick away from the strings and move it past A into the gap between A and high E without touching either string. Pick A up on two. Return the pick to the same gap without touching the strings. Pick high E down on three. Wait on four.",
             "bak": "Does the pick start at the thickest string?",
             "kurtarma": "If you miss the middle string, pause before each stroke to locate the next string.",
             "ipucu": "Strings three, two, one. Wait on beat four."
+          },
+          "hedef": {
+            "vurus": "A Y A -",
+            "olcu": 4,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "La’ya dön",
-          "anlatim": "Bu kez ince Mi’yi aşağı çaldıktan sonra penayı kaldırıp ince Mi’ye değmeden La ile ince Mi arasına getir. Dörtte boş La telini yukarı çal. Baştan dene. Kalın Mi, La, ince Mi, La. Her sayıya bir ses koy.",
+          "anlatim": "[A Y A Y] Telleri boş bırak. Birde kalın Mi’yi aşağı, ikide La’yı yukarı, üçte ince Mi’yi aşağı çal. Penayı tellere değdirmeden La ile ince Mi arasına getir. Dörtte La’yı yukarı çal.",
           "bak": "Dörtte pena ortadaki tele dönüyor mu?",
           "kontrol": "Sesler yükselip dördüncü vuruşta La’ya iniyor.",
           "kurtarma": "Dönüş karışırsa yalnız ince Mi’yi aşağı ve La’yı yukarı çalış.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "en": {
             "baslik": "Return to A",
-            "anlatim": "This time, after the downstroke on high E, lift the pick clear of high E and move it into the gap between A and high E. Pick open A up on four. Start again. Low E, A, high E, A. Play one sound per count.",
+            "anlatim": "[A Y A Y] Keep the strings open. Pick low E down on one, A up on two and high E down on three. Move the pick into the gap between A and high E without touching the strings. Pick A up on four.",
             "bak": "Does the pick return to the middle string on four?",
             "kurtarma": "If the return is tricky, practise just high E down and A up.",
             "ipucu": "Down, up, down, up."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 50
           }
         }
       ]
@@ -322,19 +349,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
+          "baslik": "Mi’den Fa’ya iki sayıda geç",
+          "anlatim": "[A - A -] Birde boş ince Mi’yi aşağı çal. İkide yeniden vurmadan sol işaret parmağını ilk perdenin üzerine hazırla. Üçte perdenin hemen soluna hafifçe basıp Fa’yı aşağı çal. Dörtte parmağını yerinde tut ve dinle.",
+          "bak": "İkide parmağın tele erken değiyor mu?",
+          "kontrol": "Boş Mi iki vuruş çınlıyor, ardından Fa iki vuruş sürüyor.",
+          "kurtarma": "Mi erken kesilirse parmak ucunu üçe kadar telin biraz üzerinde tut.",
+          "ipucu": "Mi, hazırla, Fa, dinle.",
+          "en": {
+            "baslik": "Take two beats to move from E to F",
+            "anlatim": "[A - A -] Pick open high E down on one. On two, hover your left index finger over the first fret without picking again. On three, press lightly just to the left of the fret and pick F down. On four, keep your finger in place and listen.",
+            "bak": "Does your finger touch the string too soon on two?",
+            "kurtarma": "If E cuts off early, keep your fingertip just above the string until three.",
+            "ipucu": "E, get ready, F, listen."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "ritim",
           "baslik": "Mi, Fa, Mi",
-          "anlatim": "İnce telde her sesi aşağı çal. Birde boş Mi, ikide ilk perdede Fa. Üçte parmağını kaldırıp boş Mi’yi yeniden çal. Dörtte dinle.",
+          "anlatim": "[A A A -] İnce telde her sesi aşağı çal. Birde boş Mi, ikide ilk perdede Fa. Üçte parmağını kaldırıp boş Mi’yi yeniden çal. Dörtte dinle.",
           "bak": "Üçte sol işaret parmağın telden ayrılıyor mu?",
           "kontrol": "Ses biraz yükselip başladığı Mi’ye dönüyor.",
           "kurtarma": "Mi boğuksa sol parmağını tamamen kaldırdıktan sonra vur.",
           "ipucu": "Boş, bas, boş, dinle.",
           "en": {
             "baslik": "E, F, E",
-            "anlatim": "Use downstrokes on the thin string. On one play open E, on two play F at the first fret. On three lift your finger and pick open E again. Listen on four.",
+            "anlatim": "[A A A -] Use downstrokes on the thin string. On one play open E, on two play F at the first fret. On three lift your finger and pick open E again. Listen on four.",
             "bak": "Is your left index finger clear of the string on three?",
             "kurtarma": "If E sounds muffled, lift your left finger completely before picking.",
             "ipucu": "Open, press, open, listen."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 50
           }
         }
       ]
@@ -351,35 +404,45 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Soru cümlesi",
-          "anlatim": "Akordu kontrol et. Her sesi aşağı çal. Birde orta tel boş La, ikide ince tel boş Mi, üçte ince tel ilk perde Fa. Dörtte parmağını yerinde tut ve Fa’yı dinle.",
+          "anlatim": "[A A A -] Akordu kontrol et. Her sesi aşağı çal. Birde orta tel boş La, ikide ince tel boş Mi, üçte ince tel ilk perde Fa. Dörtte parmağını yerinde tut ve Fa’yı dinle.",
           "bak": "Dörtte pena bekliyor mu?",
           "kontrol": "Çıkışın sonunda Fa uzuyor.",
           "kurtarma": "Fa erken kesilirse dördü sayana kadar sol işaret parmağını kaldırma.",
           "ipucu": "La, ince Mi, Fa, bekle.",
           "en": {
             "baslik": "The question",
-            "anlatim": "Check tuning. Use downstrokes throughout. On one play open A on the middle string, on two open E on the thin string, on three first-fret F on the thin string. Keep your finger down and listen to F on four.",
+            "anlatim": "[A A A -] Check tuning. Use downstrokes throughout. On one play open A on the middle string, on two open E on the thin string, on three first-fret F on the thin string. Keep your finger down and listen to F on four.",
             "bak": "Does the pick wait on four?",
             "kurtarma": "If F cuts off early, keep your left index finger down through beat four.",
             "ipucu": "A, high E, F, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 55
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Cevap cümlesi",
-          "anlatim": "Sol işaret parmağını kaldır. Boş telleri aşağı çal. Birde ince Mi, ikide La, üçte kalın Mi. Dörtte kalın Mi’nin çınlamasını dinle.",
+          "anlatim": "[A A A -] Sol işaret parmağını kaldır. Boş telleri aşağı çal. Birde ince Mi, ikide La, üçte kalın Mi. Dörtte kalın Mi’nin çınlamasını dinle.",
           "bak": "Üçte en kalın tele ulaştın mı?",
           "kontrol": "Cevap ince Mi’den kalın Mi’ye iniyor.",
           "kurtarma": "İki Mi karışırsa önce telleri sırayla göster. İnce, orta, kalın.",
           "ipucu": "İnce Mi, La, kalın Mi, bekle.",
           "en": {
             "baslik": "The answer",
-            "anlatim": "Lift your left index finger. Pick down on the open strings. Play high E on one, A on two and low E on three. Listen to low E ring on four.",
+            "anlatim": "[A A A -] Lift your left index finger. Pick down on the open strings. Play high E on one, A on two and low E on three. Listen to low E ring on four.",
             "bak": "Did you reach the thickest string on three?",
             "kurtarma": "If you mix up the two E strings, point to each string in order first. Thin, middle, thick.",
             "ipucu": "High E, A, low E, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 55
           }
         },
         {

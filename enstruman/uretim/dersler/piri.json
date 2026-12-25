@@ -84,9 +84,9 @@
       "sira": 2,
       "baslik": "Kamıştan ilk ses",
       "en": "Your first tone",
-      "alt": "Kamışı hazırla ve en pes sesi dinle",
-      "alt_en": "Prepare the reed and listen to the lowest tone",
-      "dk": 5,
+      "alt": "Kamışı hazırla, ilk sesi dinle ve tekrarla",
+      "alt_en": "Prepare the reed, listen to your first tone and repeat it",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -151,6 +151,22 @@
           "kontrol": "Hava uğultusundan ayrı, belirgin bir kamış sesi duyuluyor.",
           "kurtarma": "Ses çıkmazsa dudak baskısını azalt. Ses tizse dudaklarını uca, pesse tele doğru azıcık kaydırıp tekrar dene.",
           "ipucu": "Sesi tutturmak için zorlama."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Echo your first tone",
+            "anlatim": "Keep all eight holes covered. Play for one beat and rest for two. Repeat the tone you heard for the same length of time and rest.",
+            "bak": "Does the second tone start like the first?",
+            "kurtarma": "If air escapes, rest. Gently seal your lips around the reed without biting and try again.",
+            "ipucu": "Keep your fingers still during the rest."
+          },
+          "baslik": "İlk sesin yankısı",
+          "anlatim": "Sekiz deliği kapalı tut. Bir vuruş çal, iki vuruş dinlen. Duyduğun sesi aynı uzunlukta tekrar çal ve dinlen.",
+          "bak": "İkinci ses de ilki gibi mi başlıyor?",
+          "kurtarma": "Hava kaçıyorsa dinlen. Kamışı ısırmadan dudaklarını çevresine hafifçe kapatıp yeniden dene.",
+          "ipucu": "Arada parmaklarını oynatma.",
+          "kontrol": "Aralarında iki vuruş boşluk olan iki kısa ses duyuluyor."
         }
       ]
     },
@@ -163,7 +179,7 @@
       "en": "Sound and silence",
       "alt": "Tek sesle kısa ve uzun süreler",
       "alt_en": "Short and long tones on one pitch",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -212,6 +228,22 @@
           "kontrol": "Aralarında boşluk olan kısa ve uzun iki ses duyuluyor.",
           "kurtarma": "Süreler karışırsa önce dizine eşit vuruşlar vurup kalıbı sesinle dene.",
           "ipucu": "Kısa, sus, uzun, dinlen."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Long, short, short",
+            "anlatim": "Cover all holes. Hold one tone on beats one and two, rest on three, play a short tone on four, rest on five and play a short tone on six. Rest and repeat the rhythm without counting.",
+            "bak": "Can you hear a gap between the two short tones at the end?",
+            "kurtarma": "If the last two tones run together, say “play, rest, play” first. Then play that part.",
+            "ipucu": "The long tone lasts two beats and each short tone lasts one."
+          },
+          "baslik": "Uzun, kısa, kısa",
+          "anlatim": "Tüm delikleri kapat. Bir ve ikide tek ses çal, üçte sus, dörtte kısa çal, beşte sus, altıda kısa çal. Dinlenip aynı ritmi saymadan tekrarla.",
+          "bak": "Sondaki iki kısa sesin arasında boşluk duyuyor musun?",
+          "kurtarma": "Son iki ses birleşirse önce “çal, sus, çal” diye say. Sonra bu bölümü üfle.",
+          "ipucu": "Uzun ses iki vuruş, kısa sesler birer vuruş.",
+          "kontrol": "Uzun sesi birbirinden ayrı iki kısa ses izliyor."
         }
       ]
     },
@@ -224,7 +256,7 @@
       "en": "Two tones with the right little finger",
       "alt": "En alttaki deliği aç ve kapat",
       "alt_en": "Open and close the bottom hole",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
@@ -273,6 +305,22 @@
           "kontrol": "Ses kesilmeden yukarı çıkıyor.",
           "kurtarma": "Ses koparsa önce delikleri kapalı tutarak iki vuruş üfle. Dinlenip serçe hareketini ekle.",
           "ipucu": "Nefes sürsün, serçe kalksın."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Rise and return",
+            "anlatim": "On beat one, blow with all holes covered. Keep blowing, open only hole 8 on two and close it again on three. Rest on four. Take a break and repeat the tune you heard.",
+            "bak": "Do the first and last tones sound the same?",
+            "kurtarma": "If the last tone stays high, check that your right little finger fully covers hole 8.",
+            "ipucu": "Only the middle tone is high."
+          },
+          "baslik": "Yüksel ve geri dön",
+          "anlatim": "Birde tüm delikler kapalıyken üfle. Nefesi kesmeden ikide yalnız 8’i aç, üçte yeniden kapat. Dörtte sus. Dinlenip duyduğun ezgiyi tekrarla.",
+          "bak": "İlk sesle son ses aynı mı?",
+          "kurtarma": "Son ses tiz kalırsa sağ serçenin 8’i tam örttüğünü kontrol et.",
+          "ipucu": "Yalnız ortadaki ses tiz.",
+          "kontrol": "Ses bir basamak yükselip başlangıç sesine dönüyor."
         }
       ]
     },
@@ -285,7 +333,7 @@
       "en": "Three steps",
       "alt": "Sağ yüzük parmağıyla bir ses daha ekle",
       "alt_en": "Add a tone with your right ring finger",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -334,6 +382,22 @@
           "kontrol": "Ses iki adımda pesleşiyor.",
           "kurtarma": "İki parmak birlikte iniyorsa önce üflemeden 7’yi kapatıp bir sayım bekle.",
           "ipucu": "Önce yüzük, sonra serçe."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Meet in the middle",
+            "anlatim": "Cover all holes. Blow on one and open hole 8 on two. Rest for two beats, keeping 8 open and opening 7 as well. Blow again on one, close only 7 on two and stop at the start of three.",
+            "bak": "Do both phrases end on the same tone?",
+            "kurtarma": "If the endings differ, play a short tone with only hole 8 open. Listen for that tone at the end of both phrases.",
+            "ipucu": "Approach from below the first time and from above the second time."
+          },
+          "baslik": "Orta seste buluş",
+          "anlatim": "Tüm delikleri kapat. Birde üfle, ikide 8’i aç. İki vuruş dinlenirken 8 açık kalsın, 7’yi de aç. Yeniden birde üfle, ikide yalnız 7’yi kapat ve üçün başında dur.",
+          "bak": "İki cümle de aynı seste mi bitiyor?",
+          "kurtarma": "Bitişler farklıysa yalnız 8 açıkken kısa bir ses çal. İki cümlenin sonunda bu sesi dinle.",
+          "ipucu": "İlkinde alttan, ikincisinde üstten gel.",
+          "kontrol": "Yükselen ve inen iki kısa cümle aynı orta seste bitiyor."
         }
       ]
     },
@@ -344,9 +408,9 @@
       "sira": 6,
       "baslik": "Küçük yankı",
       "en": "Little Echo",
-      "alt": "Üç sesle bir soru ve bir cevap çal",
-      "alt_en": "Play a question and answer with three tones",
-      "dk": 5,
+      "alt": "Üç sesle bir soru ve iki farklı ritimde cevap çal",
+      "alt_en": "Play a three-tone question and answer it in two different rhythms",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -395,6 +459,22 @@
           "kontrol": "Aynı tiz ses aranın iki yanında duyuluyor, ardından ezgi pesleşiyor.",
           "kurtarma": "Arada parmakların kapanıyorsa beklemeyi uzat. İki alt delik açıkken cevaba gir.",
           "ipucu": "Yüksel, sus, aynı sesten dön."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Change the rhythm of the answer",
+            "anlatim": "Play the rising question. Rest on four and breathe in. Begin the answer with only holes 7 and 8 open. Hold the first tone for two beats, close 7 on three and 8 on four. Stop at the end of four. Rest and play the original answer again.",
+            "bak": "How did the position of the long tone change between the answers?",
+            "kurtarma": "If you lose the rhythm, say “long, short, short” first. Then play the descent with that rhythm.",
+            "ipucu": "In the new answer your right ring finger comes down on three."
+          },
+          "baslik": "Cevabın ritmini değiştir",
+          "anlatim": "Yükselen soruyu çal. Dörtte susup nefes al. Cevaba yalnız 7 ve 8 açıkken gir. İlk sesi iki vuruş tut, üçte 7’yi, dörtte 8’i kapat. Dördün sonunda dur. Dinlenip ilk cevabı tekrar çal.",
+          "bak": "İki cevapta uzun sesin yeri nasıl değişti?",
+          "kurtarma": "Ritim karışırsa önce “uzun, kısa, kısa” diye söyle. Sonra inişi bu ritimle çal.",
+          "ipucu": "Yeni cevapta sağ yüzük parmağın üçte iner.",
+          "kontrol": "Yeni cevapta tiz ses, ilk cevapta pes ses uzun sürüyor."
         },
         {
           "tur": "durus",

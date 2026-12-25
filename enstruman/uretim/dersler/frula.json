@@ -14,14 +14,14 @@
         {
           "tur": "durus",
           "baslik": "Modeli kontrol et",
-          "anlatim": "Tüm parmak delikleri kapalıyken Re5 (D5) sesi veren tek parça bir Re majör frula kullanacağız. Üflemeden önce üreticinin akort bilgisinde Re (D) yazdığını doğrula. Önde altı, arkada bir parmak deliği ara.",
+          "anlatim": "Bu dersler, tüm parmak delikleri kapalıyken Re5 (D5) veren tek parça, eşit tampere akortlu Re majör frula içindir. Üflemeden önce üreticinin akort bilgisini kontrol et. Önde altı, arkada bir parmak deliği ara.",
           "bak": "Arkada başparmak deliği var mı?",
           "kontrol": "Önde altı delik ve arkada tek başparmak deliği görünüyor.",
           "kurtarma": "Ağızlıktaki dikdörtgen pencereyi sayma.",
           "ipucu": "Boy tek başına akordu göstermez.",
           "en": {
             "baslik": "Check the model",
-            "anlatim": "We’ll use a one-piece D major frula that sounds D5 with all finger holes covered. Before blowing, confirm the maker lists the key as D. Look for six front finger holes and one on the back.",
+            "anlatim": "These lessons use a one-piece D major frula tuned to equal temperament that sounds D5 with all finger holes covered. Check the maker’s tuning information before blowing. Look for six front finger holes and one on the back.",
             "ipucu": "Length alone won’t tell you the key.",
             "bak": "Is there a thumb hole on the back?",
             "kurtarma": "Leave the rectangular window by the mouthpiece out of the count."
@@ -58,6 +58,27 @@
             "bak": "Does the pitch match the reference D?",
             "kurtarma": "If the pitch jumps up, blow more gently. If it still differs, check the holes and model again."
           }
+        },
+        {
+          "baslik": "İki kısa Re",
+          "bak": "İki ses arasında bir vuruş sessizlik var mı?",
+          "kontrol": "İkinci Re ilk sesle aynı perdeden başlıyor.",
+          "kurtarma": "Ses incelirse frulayı indir, dinlen ve daha hafif üfle.",
+          "ipucu": "Susarken parmaklarını yerinde tut.",
+          "en": {
+            "baslik": "Two short Ds",
+            "bak": "Is there one beat of silence between the notes?",
+            "kurtarma": "If the pitch rises, lower the frula, rest and blow more gently.",
+            "ipucu": "Keep your fingers in place during the rest.",
+            "anlatim": "Cover all seven holes. Play D for one beat, rest for one beat and play D for one beat."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D5 - D5",
+            "sureler": "1 1 1",
+            "tempo": 60
+          },
+          "anlatim": "Yedi deliği kapat. Bir vuruş Re çal, bir vuruş sus ve bir vuruş Re çal."
         }
       ]
     },
@@ -73,51 +94,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kısa Re",
-          "anlatim": "Sol başparmak arkada, altı ön delik kapalı olsun. Hafifçe bir vuruş Re üfle. Sonra frulayı indirip dinlen.",
+          "anlatim": "Sol başparmağınla arka deliği kapat, altı ön deliği de ört. Hafifçe Re çal, sus, Re çal, sus. Her birine bir vuruş ver. Sonra frulayı indirip dinlen.",
           "bak": "Üfleme boyunca tek ses duyuluyor mu?",
           "kontrol": "Kısa Re tek perdede duyuluyor.",
           "kurtarma": "Hışırtı duyarsan parmaklarını deliklerin ortasına getir.",
           "ipucu": "Önce delikleri kapat, sonra üfle.",
           "en": {
             "baslik": "A short D",
-            "anlatim": "Cover the back hole with your left thumb and all six front holes with your fingers. Blow a gentle D for one beat. Lower the frula and rest.",
+            "anlatim": "Cover the back hole with your left thumb and all six front holes with your fingers. Play gently. Play D, rest, play D, rest. Give each one beat. Then lower the frula and rest.",
             "ipucu": "Cover the holes before blowing.",
             "bak": "Do you hear one pitch throughout?",
             "kurtarma": "If you hear a hiss, center your fingers over the holes."
+          },
+          "hedef": {
+            "notalar": "D5 - D5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki vuruşluk Re",
-          "anlatim": "Aynı tutuşla içinden bir, iki diye sayarken Re sesini sürdür. Üçte dur.",
+          "anlatim": "Aynı tutuşla iki vuruş Re çal. Üçte sus, dörtte bir vuruş Re çal.",
           "bak": "İkiye geçerken ses kesiliyor mu?",
           "kontrol": "Re iki vuruş boyunca kesilmeden duyuluyor.",
-          "kurtarma": "Nefesin yetmiyorsa sayışı biraz hızlandır.",
+          "kurtarma": "Nefesin yetmezse durup dinlen. Yeniden denerken daha az hava kullan.",
           "ipucu": "İkide yeniden başlama.",
           "en": {
             "baslik": "A two-beat D",
-            "anlatim": "Keep the same fingering and sustain D while counting one, two silently. Stop on three.",
+            "anlatim": "Keep the same fingering. Play D for two beats. Rest on three and play D for one beat on four.",
             "ipucu": "Keep going through beat two.",
             "bak": "Does the sound break on beat two?",
-            "kurtarma": "If you run short of air, count a little faster."
+            "kurtarma": "If you run short of air, stop and rest. Use less air when you try again."
+          },
+          "hedef": {
+            "notalar": "D5 - D5",
+            "sureler": "2 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sessizliği say",
-          "anlatim": "İki vuruş Re çal, iki vuruş sus. Bu sırayı bir kez daha çal.",
+          "anlatim": "İki vuruş Re çal, iki vuruş sus. Yeniden iki vuruş Re çal, iki vuruş sus.",
           "bak": "İki Re arasında tam iki vuruş boşluk var mı?",
           "kontrol": "İki uzun ses arasında belirgin bir sessizlik var.",
           "kurtarma": "Önce sesli olarak bir, iki, sus, sus de.",
           "ipucu": "Susarken de say.",
           "en": {
             "baslik": "Count the silence",
-            "anlatim": "Play D for two beats and rest for two. Repeat once.",
+            "anlatim": "Play D for two beats and rest for two. Play D again for two beats and rest for two.",
             "ipucu": "Keep counting through the rest.",
             "bak": "Are there two full beats between the Ds?",
             "kurtarma": "First say one, two, rest, rest aloud."
+          },
+          "hedef": {
+            "notalar": "D5 - D5 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
           }
         }
       ]
@@ -150,23 +186,28 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki sesi karşılaştır",
-          "anlatim": "Tüm delikleri kapatıp kısa bir Re çal. Dur, sağ yüzük parmağını kaldır ve aynı hafif nefesle Mi çal.",
+          "anlatim": "Tüm delikleri kapatıp bir vuruş Re çal. Bir vuruş susarken sağ yüzük parmağını kaldır. Aynı hafif nefesle bir vuruş Mi çal.",
           "bak": "Mi, Re’den biraz daha ince mi?",
           "kontrol": "Re’den Mi’ye küçük bir yükseliş duyuluyor.",
           "kurtarma": "Büyük bir sıçrama duyarsan üflemeyi hafiflet.",
           "ipucu": "Sesi parmağınla değiştir.",
           "en": {
             "baslik": "Compare the pitches",
-            "anlatim": "Cover all holes and play a short D. Stop, lift your right ring finger and play E with the same gentle breath.",
+            "anlatim": "Cover all holes and play D for one beat. Rest for one beat while lifting your right ring finger. Play E for one beat with the same gentle breath.",
             "ipucu": "Let your finger change the pitch.",
             "bak": "Is E a little higher than D?",
             "kurtarma": "If you hear a large jump, blow more gently."
+          },
+          "hedef": {
+            "notalar": "D5 - E5",
+            "sureler": "1 1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Eve dönüş",
           "anlatim": "Bir vuruş Re, bir vuruş Mi, iki vuruş Re çal. Mi’den Re’ye dönerken sağ yüzük parmağınla altıncı deliği kapat.",
           "bak": "Bitiş sesi başlangıçla aynı mı?",
@@ -179,6 +220,11 @@
             "ipucu": "Hold the returning D.",
             "bak": "Does the ending match the starting pitch?",
             "kurtarma": "If the return sounds unclear, pause after E and cover the hole fully."
+          },
+          "hedef": {
+            "notalar": "D5 E5 D5",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -211,7 +257,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi ile Fa diyezi dinle",
           "anlatim": "Yalnız altıncı delik açıkken Mi çal. Beşinciyi de açıp Fa diyez çal. Her sesi iki vuruş tut.",
           "bak": "Fa diyez Mi’den daha ince mi?",
@@ -224,10 +270,15 @@
             "ipucu": "Keep your right ring finger raised.",
             "bak": "Is F sharp higher than E?",
             "kurtarma": "If the pitch stays the same, check that your right middle finger clears the hole."
+          },
+          "hedef": {
+            "notalar": "E5 F#5",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üç basamak in",
           "anlatim": "Fa diyezle başla. Sağ orta parmağını indirip Mi, ardından sağ yüzük parmağını indirip Re çal. Her sese bir vuruş ver.",
           "bak": "Ortadaki Mi ayrı duyuluyor mu?",
@@ -240,6 +291,11 @@
             "ipucu": "Middle finger first, then ring finger.",
             "bak": "Can you hear the E in the middle?",
             "kurtarma": "If you skipped to D, pause on E and check that only hole six is open."
+          },
+          "hedef": {
+            "notalar": "F#5 E5 D5",
+            "sureler": "1 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -272,7 +328,7 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Soruyu çal",
           "anlatim": "Tüm delikler kapalı başla. Re, Mi, Fa diyez çal. Her biri bir vuruş. Dörtte susarken alttaki iki deliği açık tut.",
           "bak": "Ses yükseldikten sonra dörtte kesiliyor mu?",
@@ -285,10 +341,15 @@
             "ipucu": "Your fingers are ready for the answer.",
             "bak": "Does the rising phrase stop on four?",
             "kurtarma": "If F sharp runs long, practice playing just on three and resting on four."
+          },
+          "hedef": {
+            "notalar": "D5 E5 F#5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 68
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Cevabı çal",
           "anlatim": "Yalnız beşinci ve altıncı delikler açık olsun. Birde Fa diyez, ikide Mi, üçte Re çal. Dörtte sus.",
           "bak": "Re üçüncü vuruşa denk geliyor mu?",
@@ -301,7 +362,33 @@
             "ipucu": "Use the rhythm of the call.",
             "bak": "Does D land on beat three?",
             "kurtarma": "If you rush, count four without blowing and lower the fingers in sequence."
+          },
+          "hedef": {
+            "notalar": "F#5 E5 D5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 68
           }
+        },
+        {
+          "baslik": "Soruyu ve cevabı birleştir",
+          "bak": "Cevap, bir vuruşluk sessizlikten sonra mı başlıyor?",
+          "kontrol": "İki cümlede de üç sesin ardından bir vuruş sessizlik var.",
+          "kurtarma": "Cevaba erken giriyorsan aradaki sessizlikte içinden dört de.",
+          "ipucu": "Arada alttaki iki deliği açık tut.",
+          "en": {
+            "baslik": "Join the question and answer",
+            "bak": "Does the answer start after one beat of silence?",
+            "kurtarma": "If you come in early, silently count four during the rest between phrases.",
+            "ipucu": "Keep the two lowest holes open between phrases.",
+            "anlatim": "Play D, E, F sharp and rest. Then play F sharp, E, D and rest. Give each note and each rest one beat."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "D5 E5 F#5 - F#5 E5 D5 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 68
+          },
+          "anlatim": "Re, Mi, Fa diyez çal ve sus. Ardından Fa diyez, Mi, Re çal ve sus. Her nota ve her sus bir vuruş sürsün."
         }
       ]
     },
@@ -317,7 +404,7 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yokuş yukarı",
           "anlatim": "Tüm delikleri kapat. Bir vuruş Re, bir vuruş Mi, iki vuruş Fa diyez çal. Ardından iki vuruş dinlen.",
           "bak": "Fa diyez dördüncü vuruş boyunca sürüyor mu?",
@@ -330,26 +417,36 @@
             "ipucu": "Start F sharp on three and stop when four ends.",
             "bak": "Does F sharp last through beat four?",
             "kurtarma": "If you stop early, practice holding just F sharp through three and four."
+          },
+          "hedef": {
+            "notalar": "D5 E5 F#5 -",
+            "sureler": "1 1 2 2",
+            "tempo": 68
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dönemeç",
-          "anlatim": "Yalnız altıncı delik açıkken Mi ile başla. Mi, Fa diyez, Mi, Re çal. Her sese bir vuruş ver.",
+          "anlatim": "Yalnız altıncı deliği açık bırak. Mi, Fa diyez, Mi, Re çal. Her sese bir vuruş ver.",
           "bak": "Fa diyezden sonra Mi’ye dönüyor musun?",
           "kontrol": "Ses önce yükseliyor, sonra iki basamak iniyor.",
           "kurtarma": "Mi kayboluyorsa sağ yüzük parmağını dördüncü vuruşa kadar havada tut.",
           "ipucu": "Sağ orta parmak kalkar ve geri iner.",
           "en": {
             "baslik": "Around the bend",
-            "anlatim": "Start on E with only hole six open. Play E, F sharp, E, D for one beat each.",
+            "anlatim": "Leave only hole six open. Play E, F sharp, E, D for one beat each.",
             "ipucu": "Your right middle finger lifts and comes back down.",
             "bak": "Do you return to E after F sharp?",
             "kurtarma": "If E disappears, keep your right ring finger up until beat four."
+          },
+          "hedef": {
+            "notalar": "E5 F#5 E5 D5",
+            "sureler": "1 1 1 1",
+            "tempo": 68
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki cümleyi birleştir",
           "anlatim": "Re, Mi, Fa diyez çal. Süreler bir, bir, iki vuruş. İki vuruş dinlenip nefes al. Ardından Mi, Fa diyez, Mi, Re çal. Her biri bir vuruş.",
           "bak": "Aradan sonra Mi ile başlayıp Re’de bitiriyor musun?",
@@ -362,6 +459,11 @@
             "ipucu": "Leave only hole six open during the rest.",
             "bak": "Do you start on E after the rest and finish on D?",
             "kurtarma": "If you hear F sharp after the rest, cover hole five with your right middle finger during the rest."
+          },
+          "hedef": {
+            "notalar": "D5 E5 F#5 - E5 F#5 E5 D5",
+            "sureler": "1 1 2 2 1 1 1 1",
+            "tempo": 68
           }
         }
       ]

@@ -62,17 +62,38 @@
         {
           "tur": "serbest",
           "baslik": "Akordu dinle",
-          "anlatim": "Kromatik akort cihazını konser sesine ayarla. Sağda uzun sıranın beşinci düğmesine bas. Körüğü yavaşça açarken Mi bemol (Eb), durup kapatırken Re (D) ara. Cihaz Re diyez (D#) de gösterebilir, bu Mi bemoldür.",
+          "anlatim": "Kromatik akort cihazını konser sesine ayarla. Sağda uzun sıranın beşinci düğmesine bas. Körüğü yavaşça açarken Mi bemol (Eb), durup kapatırken Re (D) ara. Cihaz Re diyez (D#) de gösterebilir, bu Mi bemoldür. Oktavı da kontrol et. Bu alıştırmalar açarken Eb4 (D#4), kapatırken D4 veren düzen içindir.",
           "bak": "Yön değişirken parmak aynı yerde mi?",
           "kontrol": "Açarken çıkan ses kapatırken biraz pesleşir.",
           "kurtarma": "Adlar uyuşmazsa sırayı ve sayımı kontrol et. Fark sürerse çalgıyı bir uzmana göster.",
           "ipucu": "Açarken Mi bemol, kapatırken Re.",
           "en": {
             "baslik": "Check the tuning",
-            "anlatim": "Set a chromatic tuner to concert pitch. Press the fifth button in the long right-hand row. Look for E-flat (Eb) as you gently open the bellows, then pause and look for D as you close. D-sharp (D#) also means E-flat.",
+            "anlatim": "Set a chromatic tuner to concert pitch. Press the fifth button in the long right-hand row. Look for E-flat (Eb) as you gently open the bellows, then pause and look for D as you close. D-sharp (D#) also means E-flat. Check the octave too. These exercises use a layout that gives Eb4 (D#4) opening and D4 closing.",
             "bak": "Does the finger stay in place as direction changes?",
             "kurtarma": "If the names differ, check the row and count. If they still differ, have a specialist check the instrument.",
             "ipucu": "E-flat out, D in."
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Two notes for the tuning check",
+            "anlatim": "Eb4 D4. On button five of the long right row, open for one beat of E-flat. Release and press again, then close for one beat of D.",
+            "bak": "Does your index finger return to the same button?",
+            "kurtarma": "If reversing is tricky, stop the bellows between notes.",
+            "ipucu": "Open on one, close on two."
+          },
+          "baslik": "Akort için iki ses",
+          "anlatim": "Eb4 D4. Sağdaki uzun sıranın beşinci düğmesinde açarken bir vuruş Mi bemol çal. Düğmeyi bırakıp yeniden bas ve kapatırken bir vuruş Re çal.",
+          "bak": "İşaret parmağın aynı düğmeye mi dönüyor?",
+          "kurtarma": "Yön değişimi zor gelirse iki ses arasında körüğü durdur.",
+          "ipucu": "Birde aç, ikide kapat.",
+          "kontrol": "İkinci ses ilkinden biraz daha kalın.",
+          "hedef": {
+            "notalar": "Eb4 D4",
+            "sureler": "1 1",
+            "tempo": 54
           }
         }
       ]
@@ -89,51 +110,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi bemolü uzat",
-          "anlatim": "Sağ işaret parmağınla uzun sırada yukarıdan beşinci düğmeye bas. Sol elinle körüğü açarken yavaşça bir, iki say. İkiden sonra parmağını kaldır ve dur.",
+          "anlatim": "Eb4. Sağ işaret parmağınla uzun sırada yukarıdan beşinci düğmeye bas. Sol elinle körüğü açarken yavaşça bir, iki say. İkiden sonra parmağını kaldır ve dur.",
           "bak": "Körük iki sayıda da açılıyor mu?",
           "kontrol": "Mi bemol iki sayı boyunca kesilmeden duyulur.",
           "kurtarma": "Ses erken sönüyorsa daha yavaş açarak yeniden dene.",
           "ipucu": "Bir ses, iki sayım.",
           "en": {
             "baslik": "Sustain E-flat",
-            "anlatim": "Press the fifth button from the top of the long row with your right index finger. Open the bellows with your left hand as you slowly count one, two. Lift your finger after two and stop.",
+            "anlatim": "Eb4. Press the fifth button from the top of the long row with your right index finger. Open the bellows with your left hand as you slowly count one, two. Lift your finger after two and stop.",
             "bak": "Are the bellows opening on both counts?",
             "kurtarma": "If the sound fades early, try opening more slowly.",
             "ipucu": "One note, two counts."
+          },
+          "hedef": {
+            "notalar": "Eb4",
+            "sureler": "2",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re ile dön",
-          "anlatim": "Körük açıkken aynı beşinci düğmeye yeniden bas. Sol tarafı içeri getirirken iki say. Parmağını kaldır ve dur.",
+          "anlatim": "D4. Körük açıkken aynı beşinci düğmeye yeniden bas. Sol tarafı içeri getirirken iki say. Parmağını kaldır ve dur.",
           "bak": "Sol taraf sağa doğru geliyor mu?",
           "kontrol": "Öncekinden biraz daha kalın bir ses duyulur.",
           "kurtarma": "Körük kapandıysa hava düğmesiyle sessizce biraz açıp düğmeyi bırak.",
           "ipucu": "Geri gelirken Re.",
           "en": {
             "baslik": "Return on D",
-            "anlatim": "With the bellows open, press the same fifth button again. Count to two as you bring the left end in. Lift your finger and stop.",
+            "anlatim": "D4. With the bellows open, press the same fifth button again. Count to two as you bring the left end in. Lift your finger and stop.",
             "bak": "Is the left end moving to the right?",
             "kurtarma": "If the bellows have closed, open them a little silently with the air button, then release it.",
             "ipucu": "D on the way in."
+          },
+          "hedef": {
+            "notalar": "D4",
+            "sureler": "2",
+            "tempo": 56
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Ara ver ve yanıtla",
-          "anlatim": "Sağda aynı düğmede açarak iki sayım Mi bemol çal. Düğmeyi bırak, körüğü bir sayım sabit tut. Yeniden basıp kapatarak iki sayım Re çal.",
+          "anlatim": "Eb4 - D4. Sağda aynı düğmede açarak iki sayım Mi bemol çal. Düğmeyi bırak, körüğü bir sayım sabit tut. Yeniden basıp kapatarak iki sayım Re çal.",
           "bak": "Arada parmak kalkıyor mu?",
           "kontrol": "İki uzun sesin arasında kısa bir sessizlik var.",
           "kurtarma": "Arada ses duyarsan boş sayımda içinden “sus” de ve düğmeyi bırakmış ol.",
           "ipucu": "İki çal, bir sus, iki çal.",
           "en": {
             "baslik": "Pause and answer",
-            "anlatim": "On the same right-hand button, play E-flat for two counts opening. Release it and keep the bellows still for one count. Press again and play D for two counts closing.",
+            "anlatim": "Eb4 - D4. On the same right-hand button, play E-flat for two counts opening. Release it and keep the bellows still for one count. Press again and play D for two counts closing.",
             "bak": "Does the finger lift during the pause?",
             "kurtarma": "If sound leaks through, think “rest” on the silent count and keep the button released.",
             "ipucu": "Play two, rest one, play two."
+          },
+          "hedef": {
+            "notalar": "Eb4 - D4",
+            "sureler": "2 1 2",
+            "tempo": 56
           }
         }
       ]
@@ -166,35 +202,66 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açarken yüksel",
-          "anlatim": "Körüğü açarken sağ işaretle beşinci düğmede Mi bemol çal. Bırakıp orta parmakla altıncıda Sol çal. Her sese bir sayım ver ve dur.",
+          "anlatim": "Eb4 G4. Körüğü açarken sağ işaretle beşinci düğmede Mi bemol çal. Bırakıp orta parmakla altıncıda Sol çal. Her sese bir sayım ver ve dur.",
           "bak": "İşaret parmağı kalkıyor mu?",
           "kontrol": "Mi bemolden sonra daha ince bir Sol duyulur.",
           "kurtarma": "İki ses üst üste gelirse aralarına kısa bir boşluk koy.",
           "ipucu": "Açarken beş, altı.",
           "en": {
             "baslik": "Go up while opening",
-            "anlatim": "As you open, play E-flat on button five with your right index. Release it and play G on six with your middle finger. Give each note one count and stop.",
+            "anlatim": "Eb4 G4. As you open, play E-flat on button five with your right index. Release it and play G on six with your middle finger. Give each note one count and stop.",
             "bak": "Does the index lift?",
             "kurtarma": "If the sounds overlap, leave a small gap between them.",
             "ipucu": "Five, six opening."
+          },
+          "hedef": {
+            "notalar": "Eb4 G4",
+            "sureler": "1 1",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kapatırken in",
-          "anlatim": "Körüğü kapatırken sağ orta parmakla altıncı düğmede Fa çal. Bırak, işaretle beşincide Re çal. İkisine de birer sayım ver.",
+          "anlatim": "F4 D4. Körüğü kapatırken sağ orta parmakla altıncı düğmede Fa çal. Bırak, işaretle beşincide Re çal. İkisine de birer sayım ver.",
           "bak": "Önce orta parmak mı basıyor?",
           "kontrol": "Fa sesinden Re sesine iniş duyulur.",
           "kurtarma": "Sol duyuyorsan dur. Körüğü biraz açık tutup içeri doğru başla.",
           "ipucu": "Kapatırken altı, beş.",
           "en": {
             "baslik": "Go down while closing",
-            "anlatim": "As you close, play F on six with your right middle finger. Release it and play D on five with your index. Give each one count.",
+            "anlatim": "F4 D4. As you close, play F on six with your right middle finger. Release it and play D on five with your index. Give each one count.",
             "bak": "Does the middle finger press first?",
             "kurtarma": "If you hear G, stop. Start with the bellows slightly open and move inward.",
             "ipucu": "Six, five closing."
+          },
+          "hedef": {
+            "notalar": "F4 D4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "Eb4 G4 F4 D4. Give each note one beat. Open for E-flat on five and G on six. Release and press six again. Close for F on six and D on five.",
+            "bak": "Is your middle finger over button six as you reverse?",
+            "kurtarma": "If you hear G instead of F, start beat three moving inward.",
+            "ipucu": "Five, six, six, five."
+          },
+          "baslik": "Çıkış ve iniş",
+          "anlatim": "Eb4 G4 F4 D4. Her sese bir vuruş ver. Açarken beşinci düğmede Mi bemol, altıncıda Sol çal. Altıncıyı bırakıp yeniden bas. Kapatırken altıncıda Fa, beşincide Re çal.",
+          "bak": "Yön değişirken orta parmağın altıncı düğmede mi?",
+          "kurtarma": "Fa yerine Sol çıkarsa üçüncü vuruşa içeri doğru başla.",
+          "ipucu": "Beş, altı, altı, beş.",
+          "kontrol": "Sol ile Fa ayrı duyulur ve ezgi Re ile biter.",
+          "hedef": {
+            "notalar": "Eb4 G4 F4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         }
       ]
@@ -211,51 +278,87 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol sesini iki kez çal",
-          "anlatim": "Sağ orta parmağını uzun sırada yukarıdan altıncı düğmeye koy. Körüğü açarken bir ve iki diye say. Her sayıda bir kez basıp hemen bırak.",
+          "anlatim": "G4 G4. Sağ orta parmağını uzun sırada yukarıdan altıncı düğmeye koy. Körüğü açarken bir ve iki diye say. Her sayıda bir kez basıp hemen bırak.",
           "bak": "Parmak her vuruştan sonra kalkıyor mu?",
           "kontrol": "Aynı yükseklikte iki kısa Sol duyulur.",
           "kurtarma": "Sesler birleşirse yavaş say ve arada düğmenin geri gelmesini bekle.",
           "ipucu": "Bas, bırak, bas, bırak.",
           "en": {
             "baslik": "Play G twice",
-            "anlatim": "Place your right middle finger on the sixth button from the top of the long row. Count one, two as you open. Press once on each beat and release immediately.",
+            "anlatim": "G4 G4. Place your right middle finger on the sixth button from the top of the long row. Count one, two as you open. Press once on each beat and release immediately.",
             "bak": "Does the finger lift after each beat?",
             "kurtarma": "If the notes merge, slow down and let the button spring back between beats.",
             "ipucu": "Press, lift, press, lift."
+          },
+          "hedef": {
+            "notalar": "G4 G4",
+            "sureler": "1 1",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Fa sesini tut",
-          "anlatim": "Aynı altıncı düğmeye sağ orta parmakla bas. Körüğü kapatırken üç, dört diye say. Dördün sonuna kadar basılı tut.",
+          "anlatim": "F4. Aynı altıncı düğmeye sağ orta parmakla bas. Körüğü kapatırken üç, dört diye say. Dördün sonuna kadar basılı tut.",
           "bak": "Dörtte parmak hâlâ basıyor mu?",
           "kontrol": "Fa sesi dördün başında yeniden başlamaz.",
           "kurtarma": "Fa bölünüyorsa üç ve dördü tek nefeste say.",
           "ipucu": "Fa iki vuruş sürsün.",
           "en": {
             "baslik": "Hold F",
-            "anlatim": "Press the same sixth button with your right middle finger. Count three, four as you close. Hold through the end of four.",
+            "anlatim": "F4. Press the same sixth button with your right middle finger. Count three, four as you close. Hold through the end of four.",
             "bak": "Is the finger still down on four?",
             "kurtarma": "If F breaks, say three and four in one breath.",
             "ipucu": "Let F last two beats."
+          },
+          "hedef": {
+            "notalar": "F4",
+            "sureler": "2",
+            "tempo": 64
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
+          "en": {
+            "baslik": "Four beats on one button",
+            "anlatim": "G4 G4 F4. On button six, open for G on one and G again on two. Press again as you start closing on three and hold F through beat four.",
+            "bak": "Do you reverse on three?",
+            "kurtarma": "If F ends early, close more slowly.",
+            "ipucu": "Tap twice on the way out, hold on the way in."
+          },
+          "baslik": "Tek düğmede dört vuruş",
+          "anlatim": "G4 G4 F4. Altıncı düğmede açarken birde Sol, ikide tekrar Sol çal. Üçte kapatmaya başlarken aynı düğmeye yeniden bas ve Fa sesini dördün sonuna kadar tut.",
+          "bak": "Üçte yön değişiyor mu?",
+          "kurtarma": "Fa erken biterse körüğü daha yavaş kapat.",
+          "ipucu": "Açarken iki kez bas, kapatırken tut.",
+          "kontrol": "İki kısa Sol sesini kesintisiz bir Fa izler.",
+          "hedef": {
+            "notalar": "G4 G4 F4",
+            "sureler": "1 1 2",
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "nota",
           "baslik": "İki kısa, bir uzun",
-          "anlatim": "Sağda uzun sırada açarken birde beşinci düğmeden Mi bemol, ikide altıncıdan Sol çal. İkisini de kısa kes. Kapatırken üçte beşinciye dön ve Re sesini dördün sonuna kadar tut.",
+          "anlatim": "Eb4 G4 D4. Sağda uzun sırada açarken birde beşinci düğmeden Mi bemol, ikide altıncıdan Sol çal. İkisini de kısa kes. Kapatırken üçte beşinciye dön ve Re sesini dördün sonuna kadar tut.",
           "bak": "Körük üçte yön değiştiriyor mu?",
           "kontrol": "İki kısa sesten sonra uzun ve daha kalın bir ses gelir.",
           "kurtarma": "Yön karışırsa önce “aç, aç, kapat, tut” diye say. Tutarken kapatmayı sürdür.",
           "ipucu": "Mi bemol, Sol, uzun Re.",
           "en": {
             "baslik": "Two short, one long",
-            "anlatim": "On the long right row, open for E-flat on five on beat one and G on six on beat two. Keep both short. Close on beat three, returning to five for D through beat four.",
+            "anlatim": "Eb4 G4 D4. On the long right row, open for E-flat on five on beat one and G on six on beat two. Keep both short. Close on beat three, returning to five for D through beat four.",
             "bak": "Do the bellows reverse on three?",
             "kurtarma": "If you mix up directions, first say “out, out, in, hold”. Keep closing as you hold.",
             "ipucu": "E-flat, G, long D."
+          },
+          "hedef": {
+            "notalar": "Eb4 G4 D4",
+            "sureler": "1 1 2",
+            "tempo": 64
           }
         }
       ]
@@ -267,8 +370,8 @@
       "sira": 5,
       "baslik": "Sol elde bas ve akor",
       "en": "Bass and chord in the left hand",
-      "alt": "Si bemol basını ve akorunu sırayla çal",
-      "alt_en": "Alternate B-flat bass and chord",
+      "alt": "Ritmi sağda çalış, solda Si bemol bası ve majör akoru sırala",
+      "alt_en": "Practise the rhythm on the right, then alternate B-flat bass and major chord on the left",
       "dk": 5,
       "adimlar": [
         {
@@ -304,6 +407,48 @@
           }
         },
         {
+          "tur": "nota",
+          "en": {
+            "baslik": "Play the bass beats on the right",
+            "anlatim": "Eb4 - D4 -. Leave the left buttons free. On button five of the long right row, open for E-flat on one, rest on two. Close for D on three, rest on four. Release the button and stop the bellows during rests.",
+            "bak": "Are beats two and four silent?",
+            "kurtarma": "If you miss the rests, relax your hand and count silently on two and four.",
+            "ipucu": "Bass falls on one and three."
+          },
+          "baslik": "Basın vuruşlarını sağda çal",
+          "anlatim": "Eb4 - D4 -. Sol eldeki düğmeleri bırak. Sağ uzun sırada beşinci düğmeyle birde açarak Mi bemol çal, ikide sus. Üçte kapatarak Re çal, dörtte sus. Suslarda düğmeyi bırak ve körüğü durdur.",
+          "bak": "İki ve dört sessiz mi?",
+          "kurtarma": "Susları kaçırırsan iki ve dörtte elini gevşetip içinden say.",
+          "ipucu": "Basın yeri bir ve üç.",
+          "kontrol": "Bir ve üçte ses gelir, akor için birer vuruş boş kalır.",
+          "hedef": {
+            "notalar": "Eb4 - D4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Fill in the chord beats",
+            "anlatim": "Eb4 G4 D4 F4. Play one note per beat with the right hand alone. Open for E-flat on five and G on six. Close for D on five and F on six. Cut beats two and four short.",
+            "bak": "Does your middle finger lift promptly on two and four?",
+            "kurtarma": "If you lose the order, start with your index finger in both directions.",
+            "ipucu": "Count bass, chord, bass, chord silently."
+          },
+          "baslik": "Akorun vuruşlarını ekle",
+          "anlatim": "Eb4 G4 D4 F4. Yalnız sağ elde her vuruşta bir ses çal. Açarken beşinci düğmede Mi bemol, altıncıda Sol çal. Kapatırken beşincide Re, altıncıda Fa çal. İki ve dörtteki sesleri kısa kes.",
+          "bak": "İki ve dörtte orta parmak hemen kalkıyor mu?",
+          "kurtarma": "Sıra karışırsa her iki yönde de işaret parmağıyla başla.",
+          "ipucu": "İçinden bas, akor, bas, akor diye say.",
+          "kontrol": "Her çiftte ikinci ses daha ince ve kısa.",
+          "hedef": {
+            "notalar": "Eb4 G4 D4 F4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
           "tur": "serbest",
           "baslik": "Bas ve akoru sırala",
           "anlatim": "Soldaki dış sırada açarken birde dördüncü düğmeye, ikide üçüncüye kısa bas. Kapatırken üçte dördüncüye, dörtte üçüncüye kısa bas. Her basıştan sonra bırak.",
@@ -333,19 +478,45 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sağ elde dört vuruş",
-          "anlatim": "Sağdaki uzun sırada yukarıdan beşinciye işaretini, altıncıya orta parmağını koy. Açarken Mi bemol ve Sol, kapatırken Fa ve Re çal. Her sese bir vuruş ver. Sol ile Fa arasında altıncı düğmeyi bırakıp yeniden bas.",
+          "anlatim": "Eb4 G4 F4 D4. Sağdaki uzun sırada yukarıdan beşinciye işaretini, altıncıya orta parmağını koy. Açarken Mi bemol ve Sol, kapatırken Fa ve Re çal. Her sese bir vuruş ver. Sol ile Fa arasında altıncı düğmeyi bırakıp yeniden bas.",
           "bak": "Yön değişimi Sol ile Fa arasında mı?",
           "kontrol": "Ezgi yükselir, sonra iki adımda iner.",
           "kurtarma": "Dönüşte zorlanırsan Sol sesinden sonra durup Fa ile içeri başla.",
           "ipucu": "Aç beş altı, kapat altı beş.",
           "en": {
             "baslik": "Four beats in the right hand",
-            "anlatim": "On the long right row, put your index on five from the top and middle finger on six. Open for E-flat and G, close for F and D. Give each a beat. Release and press six again between G and F.",
+            "anlatim": "Eb4 G4 F4 D4. On the long right row, put your index on five from the top and middle finger on six. Open for E-flat and G, close for F and D. Give each a beat. Release and press six again between G and F.",
             "bak": "Does direction change between G and F?",
             "kurtarma": "If the turn is tricky, pause after G and start inward with F.",
             "ipucu": "Out five six, in six five."
+          },
+          "hedef": {
+            "notalar": "Eb4 G4 F4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 68
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "F and D before adding bass",
+            "anlatim": "F4 D4. Open a little with the air button and release it. Keep the left buttons free. As you close, play F on six and D on five in the long right row, one beat each.",
+            "bak": "Does your middle finger lift when F ends?",
+            "kurtarma": "If you run out of air before D, close more slowly during F.",
+            "ipucu": "You will add bass to F next."
+          },
+          "baslik": "Bastan önce Fa ve Re",
+          "anlatim": "F4 D4. Hava düğmesiyle körüğü biraz açıp düğmeyi bırak. Sol eldeki düğmelere basmadan kapatırken sağ uzun sırada altıncı düğmede Fa, beşincide Re çal. Her sese bir vuruş ver.",
+          "bak": "Fa bitince orta parmağın kalkıyor mu?",
+          "kurtarma": "Re için hava kalmazsa Fa sırasında daha yavaş kapat.",
+          "ipucu": "Bası birazdan Fa ile ekleyeceksin.",
+          "kontrol": "Fa ve Re aynı kapanışta ayrı ayrı duyulur.",
+          "hedef": {
+            "notalar": "F4 D4",
+            "sureler": "1 1",
+            "tempo": 68
           }
         },
         {

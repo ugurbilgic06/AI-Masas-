@@ -44,20 +44,25 @@
           "ipucu": "Önce akort, sonra tezene."
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Listen to the near string",
-            "anlatim": "Call the string closest to you the near string. In line with the sound hole, move the pick away from you across just this string. Listen as the sound fades.",
+            "anlatim": "Play the pattern “A - - -”. Call the string closest to you the near string. A means one stroke away from you with the pick in your right hand. Count one beat without striking again for each dash. On one, strike only the near string in line with the sound hole. Listen to it fade as you count two, three, four.",
             "bak": "Did the neighbouring string sound too?",
             "kurtarma": "If you hear two sounds, shorten the stroke. Take a break if your hand tires.",
             "ipucu": "One string, short stroke."
           },
           "baslik": "Yakın teli dinle",
-          "anlatim": "Sana en yakın tele yakın tel diyelim. Ses deliği hizasında tezeneyle yalnız bu tele kendinden uzağa doğru vur. Sesin yavaşça sönmesini dinle.",
+          "anlatim": "“A - - -” desenini çal. Sana en yakın tele yakın tel diyelim. A, sağ elindeki tezeneyle kendinden uzağa doğru tek vuruş demek. Her çizgide yeniden vurmadan bir sayı bekle. Birde ses deliği hizasında yalnız yakın tele vur. İki, üç, dört diye sayarken sesin sönüşünü dinle.",
           "bak": "Komşu tel de çaldı mı?",
           "kontrol": "Tek bir ses duyuluyor ve giderek hafifliyor.",
           "kurtarma": "İki ses duyarsan hareketi kısalt. Elin yorulursa ara ver.",
-          "ipucu": "Tek tel, kısa hareket."
+          "ipucu": "Tek tel, kısa hareket.",
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 1,
+            "tempo": 48
+          }
         }
       ]
     },
@@ -89,36 +94,46 @@
           "ipucu": "Orta tel sana en yakın ikinci tel."
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Listen to the neighbour",
-            "anlatim": "After checking tuning with your teacher or the maker, play the near string. When it fades, play the middle string. Use the pick in your right hand and stroke away from you both times.",
-            "bak": "Do the pitches differ?",
+            "anlatim": "Play the pattern “A - A -”. Check tuning with your teacher or the maker before you start. Play the near string on one and the middle string on three. Move the pick in your right hand away from you on both strokes. Listen without striking on two and four.",
+            "bak": "Is one pitch higher than the other?",
             "kurtarma": "If you hear the same pitch, follow the middle string with your eyes and bring the pick to that string alone.",
             "ipucu": "Near, then middle."
           },
           "baslik": "Komşuyu dinle",
-          "anlatim": "Akordu öğretmeninle ya da çalgı ustasıyla kontrol ettikten sonra yakın tele vur. Ses sönünce orta tele vur. İki vuruşu da sağ elindeki tezeneyle kendinden uzağa doğru yap.",
+          "anlatim": "“A - A -” desenini çal. Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Birde yakın tele, üçte orta tele vur. İki vuruşta da sağ elindeki tezeneyi kendinden uzağa hareket ettir. İkide ve dörtte vurmadan dinle.",
           "bak": "Biri diğerinden daha ince mi?",
           "kontrol": "Birbirinden ayrı iki farklı ses duyuluyor.",
           "kurtarma": "Aynı sesi duyarsan orta teli gözünle izle ve tezeneyi yalnız o tele getir.",
-          "ipucu": "Yakın, sonra orta."
+          "ipucu": "Yakın, sonra orta.",
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 1,
+            "tempo": 48
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Come back home",
-            "anlatim": "Play near, middle, near. Wait a moment after each sound. Stop when you hear the starting pitch again.",
+            "anlatim": "Play the pattern “A A A -”. Count one, two, three evenly as you play near, middle, near. On four, listen for the return of the first sound without striking again.",
             "bak": "Do the beginning and ending match?",
             "kurtarma": "If you lose your way back, find the string closest to you again.",
             "ipucu": "Near, middle, near."
           },
           "baslik": "Eve dön",
-          "anlatim": "Yakın, orta, yakın çal. Her sesten sonra bir an bekle. Başladığın sesi geri duyunca dur.",
+          "anlatim": "“A A A -” desenini çal. Bir, iki, üç diye eşit aralıklarla sayarken yakın, orta, yakın çal. Dörtte yeniden vurmadan ilk sesin geri dönüşünü dinle.",
           "bak": "Başlangıç ve bitiş aynı mı?",
           "kontrol": "Aradaki ses değişiyor, bitişte başlangıç sesi geri geliyor.",
           "kurtarma": "Dönüşte kaybolursan sana en yakın teli yeniden bul.",
-          "ipucu": "Yakın, orta, yakın."
+          "ipucu": "Yakın, orta, yakın.",
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 1,
+            "tempo": 48
+          }
         }
       ]
     },
@@ -134,52 +149,67 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Stop the sound",
-            "anlatim": "Check tuning with your teacher or the maker before you start. Play the string nearest you with the pick in your right hand. While it rings, lightly touch that same string with a finger of your left hand.",
+            "anlatim": "Play the pattern “A - - -”. Check tuning with your teacher or the maker before you start. On one, play the string nearest you with the pick in your right hand. Listen to it ring on two. On three, lightly touch the same string with a finger of your left hand. Listen to the silence on four.",
             "bak": "Does the sound stop on contact?",
             "kurtarma": "If it keeps ringing, trace the string you played with your right hand towards the left and touch that string.",
             "ipucu": "Right hand plays, left hand mutes."
           },
           "baslik": "Sesi kes",
-          "anlatim": "Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Sağ elindeki tezeneyle sana en yakın tele vur. Ses sürerken sol elinin bir parmağını aynı tele hafifçe değdir.",
+          "anlatim": "“A - - -” desenini çal. Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Birde sağ elindeki tezeneyle sana en yakın tele vur. İkide çınlamayı dinle. Üçte sol elinin bir parmağını aynı tele hafifçe değdir. Dörtte sessizliği dinle.",
           "bak": "Dokununca ses kesiliyor mu?",
           "kontrol": "Sol el tele değdiğinde çınlama bitiyor.",
           "kurtarma": "Ses sürüyorsa sağ elinle çaldığın teli gözünle sola doğru takip et ve o tele dokun.",
-          "ipucu": "Sağ el çalar, sol el susturur."
+          "ipucu": "Sağ el çalar, sol el susturur.",
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 1,
+            "tempo": 48
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Long and short",
-            "anlatim": "Lift your left hand off the string. Play the near string and let it fade. Play it again and mute it immediately with your left hand.",
+            "anlatim": "Play the pattern “A - A -”. Lift your left hand off the string. Play the near string on one and let it ring through two. Play it again on three and mute it with your left hand as soon as the pick clears the string. Wait on four.",
             "bak": "Which sound was shorter?",
             "kurtarma": "If the second sound is missing, wait for the pick to clear the string before muting.",
             "ipucu": "Let it ring, then play it short."
           },
           "baslik": "Uzun ve kısa",
-          "anlatim": "Sol elini telden kaldır. Yakın tele vur ve sesin sönmesini bekle. Aynı tele yeniden vurup hemen sol elinle sustur.",
+          "anlatim": "“A - A -” desenini çal. Sol elini telden kaldır. Birde yakın tele vur ve ikide çınlamasına izin ver. Üçte aynı tele yeniden vurup tezene telden ayrılır ayrılmaz sol elinle sustur. Dörtte bekle.",
           "bak": "Hangi ses daha kısa sürdü?",
           "kontrol": "İkinci vuruşun sesi daha kısa sürüyor.",
           "kurtarma": "İkinci ses hiç çıkmazsa önce tezenenin telden ayrılmasını bekle.",
-          "ipucu": "Çınlat, sonra kısa çal."
+          "ipucu": "Çınlat, sonra kısa çal.",
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 1,
+            "tempo": 48
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "One beat of silence",
-            "anlatim": "Count one, two, three, four evenly. Play the near string on one and mute on two. On three, lift your left hand and play the same string. Mute on four.",
+            "anlatim": "Play the pattern “A - A -”. Count one, two, three, four evenly. Play the near string on one and mute on two. On three, lift your left hand and play the same string. Mute on four.",
             "bak": "Does silence start on two and four?",
             "kurtarma": "If you lose count, repeat just one and two.",
             "ipucu": "Play, mute, play, mute."
           },
           "baslik": "Bir vuruş sessizlik",
-          "anlatim": "Eşit aralıklarla bir, iki, üç, dört say. Birde yakın tele vur, ikide sustur. Üçte sol elini kaldırıp aynı tele vur, dörtte sustur.",
+          "anlatim": "“A - A -” desenini çal. Eşit aralıklarla bir, iki, üç, dört say. Birde yakın tele vur, ikide sustur. Üçte sol elini kaldırıp aynı tele vur, dörtte sustur.",
           "bak": "İki ve dörtte sessizlik başlıyor mu?",
           "kontrol": "Çınlama ile sessizlik sırayla duyuluyor.",
           "kurtarma": "Sayılar karışırsa yalnız bir ve ikiyi tekrarla.",
-          "ipucu": "Çal, sustur, çal, sustur."
+          "ipucu": "Çal, sustur, çal, sustur.",
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 1,
+            "tempo": 56
+          }
         }
       ]
     },
@@ -211,36 +241,46 @@
           "ipucu": "Yalnız sana en yakın üç tel."
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Three distinct sounds",
-            "anlatim": "Check tuning with your teacher or the maker before you start. Play near, middle, far with the pick in your right hand. Use a separate stroke away from you for each string.",
+            "anlatim": "Play the pattern “A A A -”. Check tuning with your teacher or the maker before you start. Play near, middle, far on the first three counts. Use a separate stroke away from you with the pick in your right hand for each string. On four, listen to the far string without striking again.",
             "bak": "Can you hear each string start?",
             "kurtarma": "If the sounds run together, pause after each stroke and locate the next string by sight.",
             "ipucu": "A separate stroke for each string."
           },
           "baslik": "Üç ayrı ses",
-          "anlatim": "Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Sağ elindeki tezeneyle yakın, orta, uzak çal. Her tele ayrı bir hareketle kendinden uzağa doğru vur.",
+          "anlatim": "“A A A -” desenini çal. Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. İlk üç sayıda yakın, orta, uzak çal. Sağ elindeki tezeneyle her tele ayrı ayrı kendinden uzağa vur. Dörtte vurmadan uzak teli dinle.",
           "bak": "Her telin başlangıcı duyuluyor mu?",
           "kontrol": "Üç ses ayrı ayrı başlıyor.",
           "kurtarma": "Sesler birleşirse her vuruştan sonra durup sıradaki teli gözünle bul.",
-          "ipucu": "Her tele ayrı vuruş."
+          "ipucu": "Her tele ayrı vuruş.",
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 1,
+            "tempo": 48
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Change direction",
-            "anlatim": "Play near, middle, far, middle, near. Reverse the string order on the way back but keep stroking away from you.",
+            "anlatim": "Play the pattern “A A A A A - - -”. Count to four twice. Play near, middle, far, middle in the first four beats. Keep stroking away from you as you reverse the string order. Play the near string on the next count of one and listen to it ring for the remaining three beats.",
             "bak": "Did you hear the middle string on the way back?",
             "kurtarma": "If you jumped straight from far to near, practise just far, middle, near.",
             "ipucu": "Play the far string once."
           },
           "baslik": "Yön değiştir",
-          "anlatim": "Yakın, orta, uzak, orta, yakın çal. Dönüşte telleri ters sırayla seç ama tezeneyle yine kendinden uzağa vur.",
+          "anlatim": "“A A A A A - - -” desenini çal. İki kez dörde kadar say. İlk dörtte yakın, orta, uzak, orta çal. Tel sırası dönerken tezeneyle yine kendinden uzağa vur. Yeniden bir dediğinde yakın tele vur ve kalan üç sayıda çınlamasını dinle.",
           "bak": "Dönüşte orta tel duyuldu mu?",
           "kontrol": "Uzak tel bir kez duyuluyor, ardından orta ve yakın geliyor.",
           "kurtarma": "Uzak telden doğrudan yakın tele geçtiysen yalnız uzak, orta, yakın çalış.",
-          "ipucu": "Uzak tele bir kez vur."
+          "ipucu": "Uzak tele bir kez vur.",
+          "hedef": {
+            "vurus": "A A A A A - - -",
+            "olcu": 1,
+            "tempo": 48
+          }
         }
       ]
     },
@@ -256,52 +296,67 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Set the pulse",
-            "anlatim": "Check tuning with your teacher or the maker before you start. Slowly count one, two, three, four. On each count, play the string nearest you once with the pick in your right hand.",
+            "anlatim": "Play the pattern “A A A A”. Check tuning with your teacher or the maker before you start. Slowly count one, two, three, four. On each count, play the string nearest you once with the pick in your right hand.",
             "bak": "Are the strokes evenly spaced?",
             "kurtarma": "If you speed up, count to four without playing first, then add the string.",
             "ipucu": "One sound per count."
           },
           "baslik": "Nabzı kur",
-          "anlatim": "Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Bir, iki, üç, dört diye yavaşça say. Her sayıda sağ elindeki tezeneyle sana en yakın tele bir kez vur.",
+          "anlatim": "“A A A A” desenini çal. Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Bir, iki, üç, dört diye yavaşça say. Her sayıda sağ elindeki tezeneyle sana en yakın tele bir kez vur.",
           "bak": "Vuruş araları eşit mi?",
           "kontrol": "Sesler düzenli aralıklarla başlıyor.",
           "kurtarma": "Hızlanırsan önce çalmadan dört say, sonra teli ekle.",
-          "ipucu": "Her sayıya bir ses."
+          "ipucu": "Her sayıya bir ses.",
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 1,
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Play a call",
-            "anlatim": "Use the three strings nearest you. Play near, middle, far, middle in four even beats. Keep counting as you turn back from the far string.",
+            "anlatim": "Play the pattern “A A A A”. Use the three strings nearest you. Play near, middle, far, middle in four even beats. Keep counting as you turn back from the far string.",
             "bak": "Was there an extra pause on the way back?",
             "kurtarma": "If the return is late, slowly alternate between far and middle.",
             "ipucu": "Near, middle, far, middle."
           },
           "baslik": "Çağrı çal",
-          "anlatim": "Sana en yakın üç teli kullan. Dört eşit vuruşta yakın, orta, uzak, orta çal. Uzak telden dönerken saymayı sürdür.",
+          "anlatim": "“A A A A” desenini çal. Sana en yakın üç teli kullan. Dört eşit vuruşta yakın, orta, uzak, orta çal. Uzak telden dönerken saymayı sürdür.",
           "bak": "Dönüşte fazladan bekledin mi?",
           "kontrol": "Orta tel ikinci ve dördüncü vuruşlarda duyuluyor.",
           "kurtarma": "Dönüş gecikirse uzak ve orta telleri sırayla yavaşça çal.",
-          "ipucu": "Yakın, orta, uzak, orta."
+          "ipucu": "Yakın, orta, uzak, orta.",
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 1,
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Add the echo",
-            "anlatim": "Play near, middle, far, middle. Immediately repeat the pattern with lighter pick strokes. Keep counting at the same speed.",
+            "anlatim": "Play the pattern “A A A A”. Play one stroke per beat for two measures. Play near, middle, far, middle in the first measure. Repeat the same order immediately with lighter pick strokes in the second measure. Keep counting at the same speed.",
             "bak": "Did the pace change as the echo grew softer?",
             "kurtarma": "If the echo disappears, compare a normal stroke and a lighter one on the near string.",
             "ipucu": "Same speed, softer sound."
           },
           "baslik": "Yankıyı ekle",
-          "anlatim": "Yakın, orta, uzak, orta çal. Hemen aynı sırayı tezeneyle daha hafif çal. Sayma hızını koru.",
+          "anlatim": "“A A A A” desenini çal. İki ölçü boyunca her sayıda bir kez vur. İlk ölçüde yakın, orta, uzak, orta çal. İkinci ölçüde aynı sırayı beklemeden, daha hafif tezene vuruşlarıyla tekrarla. Sayma hızını koru.",
           "bak": "Yankı hafiflerken hız değişti mi?",
           "kontrol": "Aynı ezgi aynı hızda daha hafif tekrarlanıyor.",
           "kurtarma": "Yankı duyulmuyorsa yakın telde normal ve hafif vuruşu karşılaştır.",
-          "ipucu": "Aynı hız, daha hafif ses."
+          "ipucu": "Aynı hız, daha hafif ses.",
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 2,
+            "tempo": 60
+          }
         }
       ]
     },
@@ -317,52 +372,67 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "First phrase",
-            "anlatim": "Check tuning with your teacher or the maker before you start. On the three strings nearest you, play near, near, middle, far with one sound per count.",
+            "anlatim": "Play the pattern “A A A A”. Check tuning with your teacher or the maker before you start. On the three strings nearest you, play near, near, middle, far with one sound per count.",
             "bak": "Did the same string sound twice at the start?",
             "kurtarma": "If you move to the middle string too soon, practise the two near strokes alone.",
             "ipucu": "Near, near, middle, far."
           },
           "baslik": "İlk cümle",
-          "anlatim": "Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Sana en yakın üç telde her sayıya bir ses gelecek şekilde yakın, yakın, orta, uzak çal.",
+          "anlatim": "“A A A A” desenini çal. Başlamadan önce akordu öğretmeninle ya da çalgı ustasıyla kontrol et. Sana en yakın üç telde her sayıya bir ses gelecek şekilde yakın, yakın, orta, uzak çal.",
           "bak": "Başta aynı tel iki kez duyuldu mu?",
           "kontrol": "İki aynı sesin ardından iki farklı ses geliyor.",
           "kurtarma": "Orta tele erken geçersen yakın telde iki vuruşu tek başına çalış.",
-          "ipucu": "Yakın, yakın, orta, uzak."
+          "ipucu": "Yakın, yakın, orta, uzak.",
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 1,
+            "tempo": 56
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Answer and ending",
-            "anlatim": "Count four even beats. Play middle on one, far on two and near on three. On four, mute the near string with your left hand.",
+            "anlatim": "Play the pattern “A A A -”. Count four even beats. Play middle on one, far on two and near on three. On four, mute the near string with your left hand.",
             "bak": "Was there a new sound on four?",
             "kurtarma": "If you play again on four, stop your right hand after three.",
             "ipucu": "Middle, far, near, mute."
           },
           "baslik": "Cevap ve bitiş",
-          "anlatim": "Dört eşit vuruş say. Birde orta, ikide uzak, üçte yakın tele vur. Dörtte sol elinle yakın teli sustur.",
+          "anlatim": "“A A A -” desenini çal. Dört eşit vuruş say. Birde orta, ikide uzak, üçte yakın tele vur. Dörtte sol elinle yakın teli sustur.",
           "bak": "Dörtte yeni bir ses çıktı mı?",
           "kontrol": "Yakın telin sesi dörtte kesiliyor.",
           "kurtarma": "Dörtte yeniden vuruyorsan üçten sonra sağ elini durdur.",
-          "ipucu": "Orta, uzak, yakın, sustur."
+          "ipucu": "Orta, uzak, yakın, sustur.",
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 1,
+            "tempo": 56
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "en": {
             "baslik": "Echo by the shore",
-            "anlatim": "Count to four twice. For the first four beats play near, near, middle, far. Answer more softly without a pause. Play middle, far, near and mute the near string with your left hand on four.",
+            "anlatim": "Play the pattern “A A A A A A A -”. Count to four twice. For the first four beats play near, near, middle, far. Answer more softly without a pause. Play middle, far, near and mute the near string with your left hand on four.",
             "bak": "Did the answer start right away and sound softer?",
             "kurtarma": "If you pause, practise moving from the far string at the end of the first phrase to the middle string that starts the answer. Then play from the beginning.",
             "ipucu": "Go straight from far to middle."
           },
           "baslik": "Kıyıda yankı",
-          "anlatim": "İki kez dörde kadar say. İlk dörtte yakın, yakın, orta, uzak çal. Ara vermeden daha hafif cevap ver. Orta, uzak, yakın çal ve dörtte yakın teli sol elinle sustur.",
+          "anlatim": "“A A A A A A A -” desenini çal. İki kez dörde kadar say. İlk dörtte yakın, yakın, orta, uzak çal. Ara vermeden daha hafif cevap ver. Orta, uzak, yakın çal ve dörtte yakın teli sol elinle sustur.",
           "bak": "Cevap beklemeden ve daha hafif başladı mı?",
           "kontrol": "İki cümle aralıksız geliyor ve son vuruşta yakın tel susuyor.",
           "kurtarma": "Arada duruyorsan ilk cümlenin uzak telinden cevabın orta teline geçişi çalış. Sonra baştan çal.",
-          "ipucu": "Uzak telden orta tele beklemeden geç."
+          "ipucu": "Uzak telden orta tele beklemeden geç.",
+          "hedef": {
+            "vurus": "A A A A A A A -",
+            "olcu": 1,
+            "tempo": 56
+          }
         }
       ]
     }

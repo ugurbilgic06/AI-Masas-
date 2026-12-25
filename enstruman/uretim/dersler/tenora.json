@@ -125,6 +125,27 @@
             "sureler": "1",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir çal, bir sus",
+          "anlatim": "Yazılı Sol4 basışını koru. Birde “ta” ile başla, ikide sus. Üçte aynı sesi yeniden çal, dörtte sus. Duyulan sıra Fa4, sus, Fa4, sus. Her biri bir vuruş.",
+          "bak": "İki kısa sesin arasında bir vuruş sessizlik var mı?",
+          "kurtarma": "İkinci ses erken gelirse önce “ta, sus, ta, sus” diye say.",
+          "ipucu": "Susarken parmaklarını yerinde tut.",
+          "kontrol": "Sesler birde ve üçte başlıyor, ikide ve dörtte kesiliyor.",
+          "en": {
+            "baslik": "Alternate sound and silence",
+            "anlatim": "Keep the written G4 fingering. Start with “ta” on one and rest on two. Play the same note again on three and rest on four. You hear F4, rest, F4, rest. Each lasts one beat.",
+            "bak": "Is there a full beat of silence between the two short notes?",
+            "kurtarma": "If the second note comes early, count “ta, rest, ta, rest” first.",
+            "ipucu": "Keep your fingers in place during the rests."
+          },
+          "hedef": {
+            "notalar": "F4 - F4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -140,19 +161,24 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Nabzı bul",
-          "anlatim": "Çalgıyı bırak. Eşit aralıklarla bir, iki, üç, dört diye say. Bir ve ikide kesintisiz “aa” de, üç ve dörtte sus. İçinden saymayı sürdür.",
-          "bak": "Ses nerede bitiyor?",
-          "kontrol": "Üçün başında sessizlik duyuluyor.",
-          "kurtarma": "Süre karışırsa önce dört sayıyı sesli söyle.",
-          "ipucu": "İki sesli, iki sessiz.",
+          "tur": "nota",
+          "baslik": "Sesin ardından say",
+          "anlatim": "Yazılı Sol4 bas. Birde “ta” ile bir vuruş çal. İkide sesi kes ve içinden iki, üç, dört diye say. Duyulan Fa4’ten sonra üç vuruş sus.",
+          "bak": "Sesi kesince sayışın hızlanıyor mu?",
+          "kurtarma": "Çalgıyı güvenle bırakıp dört eşit vuruş say. İlkinde “ta” de, kalanları içinden say.",
+          "ipucu": "Ses biter, sayış sürer.",
+          "kontrol": "Fa4 bir vuruş sürüyor, sonraki üç vuruş sessiz kalıyor.",
           "en": {
-            "baslik": "Find the pulse",
-            "anlatim": "Put the instrument down. Count one, two, three, four evenly. Say one continuous “ah” on one and two, then rest on three and four. Keep counting silently.",
-            "ipucu": "Two sounding, two silent.",
-            "bak": "Where does the sound end?",
-            "kurtarma": "If you lose track, say all four counts aloud first."
+            "baslik": "Keep counting after the note",
+            "anlatim": "Finger written G4. Play one beat with “ta” on one. Stop on two and count two, three, four silently. The sounding F4 is followed by three beats of rest.",
+            "bak": "Does your counting speed up when the sound stops?",
+            "kurtarma": "Set the instrument down safely and count four even beats. Say “ta” on the first and count the rest silently.",
+            "ipucu": "The sound stops, the count continues."
+          },
+          "hedef": {
+            "notalar": "F4 -",
+            "sureler": "1 3",
+            "tempo": 60
           }
         },
         {
@@ -171,8 +197,8 @@
             "kurtarma": "If the sound breaks, keep your tongue still on beat two."
           },
           "hedef": {
-            "notalar": "F4",
-            "sureler": "2",
+            "notalar": "F4 -",
+            "sureler": "2 2",
             "tempo": 60
           }
         },
@@ -192,8 +218,8 @@
             "kurtarma": "If you run short of air, return to two beats and rest."
           },
           "hedef": {
-            "notalar": "F4",
-            "sureler": "3",
+            "notalar": "F4 -",
+            "sureler": "3 1",
             "tempo": 60
           }
         }
@@ -206,24 +232,29 @@
       "sira": 4,
       "baslik": "Dille ayır",
       "en": "Separate with the tongue",
-      "alt": "Aynı seste iki başlangıç",
-      "alt_en": "Two attacks on one pitch",
+      "alt": "Aynı seste sus ve dil vuruşları",
+      "alt_en": "Rests and tonguing on one pitch",
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Heceleri söyle",
-          "anlatim": "Çalgısız çalış. Birde “ta”, ikide “ta” de. Üç ve dörtte sessizce say.",
-          "bak": "Heceler eşit aralıklı mı?",
-          "kontrol": "İki ayrı heceyi sessizlik izliyor.",
-          "kurtarma": "İkinci hece aceleye gelirse önce bir, iki diye say.",
-          "ipucu": "Ta, ta, sus, sus.",
+          "tur": "nota",
+          "baslik": "Sustan sonra iki “ta”",
+          "anlatim": "Yazılı Sol4 bas. Birde çal, ikide sus. Üçte ve dörtte dilinle ayrı ayrı “ta” yaparak çal. Her vuruşta sırayla Fa4, sus, Fa4, Fa4 duy.",
+          "bak": "Sustan sonraki iki ses ayrı ayrı başlıyor mu?",
+          "kurtarma": "Son iki ses birleşirse çalgısız “ta, sus, ta, ta” de. Sonra aynı ritmi üfle.",
+          "ipucu": "Son iki vuruşta yalnız dilin hareket etsin.",
+          "kontrol": "İkinci vuruş sessiz kalıyor, üçüncü ve dördüncü vuruşlarda ayrı başlangıçlar duyuluyor.",
           "en": {
-            "baslik": "Speak the syllables",
-            "anlatim": "Without the instrument, say “ta” on one and “ta” on two. Count three and four silently.",
-            "ipucu": "Ta, ta, rest, rest.",
-            "bak": "Are the syllables evenly spaced?",
-            "kurtarma": "If the second syllable rushes, count one, two first."
+            "baslik": "Two “ta” attacks after a rest",
+            "anlatim": "Finger written G4. Play on one and rest on two. Tongue each note separately with “ta” on three and four. You hear F4, rest, F4, F4, one beat each.",
+            "bak": "Do the two notes after the rest start separately?",
+            "kurtarma": "If the last two notes run together, say “ta, rest, ta, ta” without the instrument. Then play that rhythm.",
+            "ipucu": "Move only your tongue on the last two beats."
+          },
+          "hedef": {
+            "notalar": "F4 - F4 F4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
         },
         {
@@ -242,8 +273,8 @@
             "kurtarma": "If they merge, repeat “ta, ta” without the instrument."
           },
           "hedef": {
-            "notalar": "F4 F4",
-            "sureler": "1 1",
+            "notalar": "F4 F4 -",
+            "sureler": "1 1 2",
             "tempo": 60
           }
         },
@@ -263,8 +294,8 @@
             "kurtarma": "If you restart on three, say “ta, taa” first."
           },
           "hedef": {
-            "notalar": "F4 F4",
-            "sureler": "1 2",
+            "notalar": "F4 F4 -",
+            "sureler": "1 2 1",
             "tempo": 60
           }
         }
@@ -334,8 +365,29 @@
             "kurtarma": "If the sound breaks, slow the change and avoid tonguing A4 again."
           },
           "hedef": {
-            "notalar": "F4 G4",
-            "sureler": "1 2",
+            "notalar": "F4 G4 -",
+            "sureler": "1 2 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yüksel ve geri dön",
+          "anlatim": "Yazılı Sol4, La4, Sol4 çal. Birde “ta” ile başla, ikide La4’e bağla. Üçte Sol4’e dön ve dört boyunca tut. Duyulan Fa4, Sol4, Fa4 sırasını bir, bir, iki vuruş çal.",
+          "bak": "Dönüşte hava kesiliyor mu?",
+          "kurtarma": "Dönüş takılırsa önce iki basış arasında üflemeden gidip gel. Sonra tek nefeste dene.",
+          "ipucu": "Yalnız ilk sese dil vur.",
+          "kontrol": "Ses kesilmeden yükselip başlangıç perdesine dönüyor ve orada iki vuruş sürüyor.",
+          "en": {
+            "baslik": "Rise and return",
+            "anlatim": "Play written G4, A4, G4. Start with “ta” on one and slur to A4 on two. Return to G4 on three and hold through four. The sounding notes are F4, G4, F4 for one, one and two beats.",
+            "bak": "Does the air stop on the way back?",
+            "kurtarma": "If the return feels awkward, move between the fingerings without blowing first. Then try on one breath.",
+            "ipucu": "Tongue only the first note."
+          },
+          "hedef": {
+            "notalar": "F4 G4 F4",
+            "sureler": "1 1 2",
             "tempo": 60
           }
         }

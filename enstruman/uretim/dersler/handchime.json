@@ -89,8 +89,8 @@
       "sira": 2,
       "baslik": "Sesi zamanında kes",
       "en": "Stop the sound on time",
-      "alt": "Aynı Do ile uzun ses ve sessizlik çalış.",
-      "alt_en": "Practise sustain and silence on the same C.",
+      "alt": "Do’yu iki ve dört vuruş uzat, sustan sonra yeniden çal.",
+      "alt_en": "Hold C for two and four beats, then practice coming back in after a rest.",
       "dk": 4,
       "adimlar": [
         {
@@ -110,19 +110,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İki vuruş ses, iki vuruş sessizlik",
-          "anlatim": "Dörde kadar eşit aralıklarla say. Birde sol elle Do çal, ikide dinle. Üç derken sustur. Dört boyunca sessiz kal.",
+          "anlatim": "Do ve sus (C5 -) için dörde kadar eşit aralıklarla say. Birde sol elle Do çal, ikide dinle. Üçte sustur ve dört bitene kadar sessiz kal.",
           "bak": "Ses hangi sayıda kesiliyor?",
           "kontrol": "Üç ve dört sessiz geçiyor.",
           "kurtarma": "Geç kalıyorsan ikide omza dönmeye başla.",
           "ipucu": "Üçte sustur.",
           "en": {
             "baslik": "Two beats of sound, two of silence",
-            "anlatim": "Count four even beats. Ring C with your left hand on one and listen on two. Damp as you say three. Stay silent through four.",
+            "anlatim": "Count four even beats for C and a rest (C5 -). Ring C with your left hand on one and listen on two. Damp on three and stay silent through four.",
             "bak": "On which count does the sound stop?",
             "kurtarma": "If you are late, start returning to your shoulder on two.",
             "ipucu": "Damp on three."
+          },
+          "hedef": {
+            "notalar": "C5 -",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
@@ -143,6 +148,27 @@
           "hedef": {
             "notalar": "C5 C5",
             "sureler": "2 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir vuruşluk sus",
+          "anlatim": "Sol elle Do, sus, Do (C5 - C5) çal. Birde vur, ikide omzunda sustur. Üçte yeniden çal ve dört bitince sustur.",
+          "bak": "İkide Do hâlâ duyuluyor mu?",
+          "kurtarma": "Erken giriyorsan ikide sustururken içinden “sus” de, üçte çal.",
+          "ipucu": "İçinden “çal, sus, çal, dinle” de.",
+          "kontrol": "İki Do arasında bir vuruş sessizlik var. İkinci Do iki vuruş sürüyor.",
+          "en": {
+            "baslik": "A one-beat rest",
+            "anlatim": "Play C, rest, C (C5 - C5) with your left hand. Ring on one, damp at your shoulder on two. Ring again on three and damp after four.",
+            "bak": "Can you still hear C on two?",
+            "kurtarma": "If you come in early, think “rest” as you damp on two, then ring on three.",
+            "ipucu": "Think “ring, rest, ring, listen.”"
+          },
+          "hedef": {
+            "notalar": "C5 - C5",
+            "sureler": "1 1 2",
             "tempo": 60
           }
         }
@@ -216,6 +242,27 @@
             "sureler": "2 2 2",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sustan sonra Re ile dön",
+          "anlatim": "Do, Re, sus, Re, Do (C5 D5 - D5 C5) için iki kez dörde kadar say. İlk ölçüde birde sol Do, ikide sağ Re çal. Üçte Re’yi sustur, dörtte bekle. İkinci ölçüde birde sağ Re, ikide sol Do çal. El değiştirirken önceki sesi, dört bitince son Do’yu sustur.",
+          "bak": "Sustan sonra hangi el başlıyor?",
+          "kurtarma": "Erken giriyorsan sus boyunca sağ omzunda iki vuruş say.",
+          "ipucu": "Susun iki yanında da Re var.",
+          "kontrol": "İki vuruşluk sessizlikten sonra sağ Re duyuluyor. Son Do üç vuruş sürüyor.",
+          "en": {
+            "baslik": "Come back in on D",
+            "anlatim": "Count two bars of four for C, D, rest, D, C (C5 D5 - D5 C5). In the first bar, ring left C on one and right D on two. Damp D on three and wait through four. In the second bar, ring right D on one and left C on two. Damp the previous note as you switch hands and the last C after four.",
+            "bak": "Which hand starts after the rest?",
+            "kurtarma": "If you come in early, count two beats with the chime at your right shoulder during the rest.",
+            "ipucu": "D comes on both sides of the rest."
+          },
+          "hedef": {
+            "notalar": "C5 D5 - D5 C5",
+            "sureler": "1 1 2 1 3",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -287,6 +334,27 @@
             "sureler": "2 2 2 2",
             "tempo": 60
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aynı ezgi, yeni ritim",
+          "anlatim": "Re, Mi, Mi, Re (D5 E5 E5 D5) çal. Birde sol Re, ikide sağ Mi çalarken Re’yi sustur. Üçte sağ Mi’yi yeniden çal ve dört boyunca dinle. Sonraki birde Mi’yi sustururken sol Re çal. Dört vuruş sonra sustur.",
+          "bak": "Hangi Mi daha uzun sürüyor?",
+          "kurtarma": "İki Mi birleşiyorsa ilk vuruştan sonra tokmağın geri sekmesine izin ver.",
+          "ipucu": "Süreleri “bir, bir, iki, dört” diye hatırla.",
+          "kontrol": "İkinci Mi ilkinden uzun, son Re ise dört vuruş sürüyor.",
+          "en": {
+            "baslik": "Same tune, new rhythm",
+            "anlatim": "Play D, E, E, D (D5 E5 E5 D5). Ring left D on one, then damp D as you ring right E on two. Ring right E again on three and listen through four. On the next one, damp E as you ring left D. Damp after four beats.",
+            "bak": "Which E lasts longer?",
+            "kurtarma": "If the two Es blend together, let the clapper rebound after the first strike.",
+            "ipucu": "Remember the lengths as “one, one, two, four.”"
+          },
+          "hedef": {
+            "notalar": "D5 E5 E5 D5",
+            "sureler": "1 1 2 4",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -319,6 +387,27 @@
           "hedef": {
             "notalar": "C5 E5",
             "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’den sonra bir nefes",
+          "anlatim": "Mi, sus, Do, Mi (E5 - C5 E5) çal. Birde sağ Mi çal, ikide sağ omzunda sustur. Üçte sol Do çal. Dörtte Do’yu sustururken sağ Mi çal ve vuruş bitince sustur.",
+          "bak": "Üçte yalnız Do mu duyuluyor?",
+          "kurtarma": "Mi sürüyorsa ikide çatalın iki ucunu sağ omzuna hafifçe değdir.",
+          "ipucu": "İkide bekle, üçte solla gir.",
+          "kontrol": "İkinci vuruş sessiz geçiyor. Do ve son Mi ayrı ayrı duyuluyor.",
+          "en": {
+            "baslik": "A breath after E",
+            "anlatim": "Play E, rest, C, E (E5 - C5 E5). Ring right E on one and damp at your right shoulder on two. Ring left C on three. On four, damp C as you ring right E, then damp at the end of the beat.",
+            "bak": "Do you hear only C on three?",
+            "kurtarma": "If E keeps ringing, gently touch both fork tips to your right shoulder on two.",
+            "ipucu": "Wait on two, come in with the left on three."
+          },
+          "hedef": {
+            "notalar": "E5 - C5 E5",
+            "sureler": "1 1 1 1",
             "tempo": 60
           }
         },

@@ -142,19 +142,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Isınınca akordu kontrol et",
-          "anlatim": "Isındıktan sonra Fa2’yi orta gürlükte tut. Akort cihazında sesin pes mi tiz mi olduğuna bak. Bu bir ön kontrol. Ana akort sürgüsünü öğretmeninle kontrol et.",
+          "anlatim": "Isındıktan sonra açık Fa2’yi orta gürlükte iki vuruş tut. Akort cihazında sesin pes mi tiz mi olduğuna bak. Bu bir ön kontrol. Ana akort sürgüsünü öğretmeninle kontrol et.",
           "bak": "Ses sabitken gösterge nerede duruyor?",
           "kontrol": "Öğrenci Fa’yı örnekle karşılaştırınca belirgin bir yükseklik farkı duymuyor.",
           "kurtarma": "Ses sürekli tizse öğretmeninle ana sürgüyü biraz dışarı çek, pesse içeri it. Tekrar dinle. Sürgü sıkışmışsa zorlama.",
           "ipucu": "Önce doğru oktavı bul.",
           "en": {
             "baslik": "Check tuning once warm",
-            "anlatim": "After warming up, hold F2 at medium volume. Check whether the tuner reads flat or sharp. This is a preliminary check. Check the main tuning slide with your teacher.",
+            "anlatim": "After warming up, hold open F2 at medium volume for two beats. Check whether the tuner reads flat or sharp. This is a preliminary check. Check the main tuning slide with your teacher.",
             "ipucu": "Find the right octave first.",
             "bak": "Where does the indicator settle on a steady tone?",
             "kurtarma": "If consistently sharp, pull the main slide out slightly with your teacher. If flat, push it in. Listen again. Never force a stuck slide."
+          },
+          "hedef": {
+            "notalar": "F2",
+            "sureler": "2",
+            "tempo": 72
           }
         }
       ]
@@ -232,6 +237,27 @@
             "sureler": "1 1 2",
             "tempo": 72
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dördüncü vuruşta dön",
+          "anlatim": "Pistonları yukarıda tut. Birer vuruşla Fa2, Fa2, sus, Fa2 çal. Sustaki nefesini kısa ve rahat al.",
+          "bak": "Son ses tam dörtte mi başlıyor?",
+          "kontrol": "Üçüncü vuruş sessiz, son Fa kısa.",
+          "kurtarma": "Erken girersen önce “bir, iki, sus, dört” diye say.",
+          "ipucu": "Susarken de içinden say.",
+          "en": {
+            "baslik": "Come back on beat four",
+            "anlatim": "Keep the valves up. Play F2, F2, rest, F2 for one beat each. Take a short, easy breath during the rest.",
+            "ipucu": "Keep counting through the rest.",
+            "bak": "Does the last note start right on four?",
+            "kurtarma": "If you come in early, count “one, two, rest, four” aloud first."
+          },
+          "hedef": {
+            "notalar": "F2 F2 - F2",
+            "sureler": "1 1 1 1",
+            "tempo": 72
+          }
         }
       ]
     },
@@ -301,6 +327,27 @@
           "hedef": {
             "notalar": "F2 E2 F2",
             "sureler": "1 1 1",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’den cevap ver",
+          "anlatim": "Birer vuruş Fa2, Mi2 çal. Bir vuruş susarken ikinci pistonu basılı tut ve nefes al. Bir vuruş Mi2 çal, sonra pistonu bırakıp Fa2’yi iki vuruş tut.",
+          "bak": "Sustan sonra aynı Mi’yi duyuyor musun?",
+          "kontrol": "Susun iki yanında aynı Mi duyuluyor, son Fa uzuyor.",
+          "kurtarma": "Sustan sonra Fa çıkarsa orta parmağını basılı tutarak yalnız Mi2, sus, Mi2 çalış.",
+          "ipucu": "İkinci Mi bitince parmağını kaldır.",
+          "en": {
+            "baslik": "Answer on E",
+            "anlatim": "Play F2 and E2 for one beat each. Rest for one beat with valve two down and breathe in. Play E2 for one beat, then release the valve and hold F2 for two beats.",
+            "ipucu": "Lift your finger as the second E ends.",
+            "bak": "Do you hear the same E after the rest?",
+            "kurtarma": "If F comes out after the rest, keep your middle finger down and practice just E2, rest, E2."
+          },
+          "hedef": {
+            "notalar": "F2 E2 - E2 F2",
+            "sureler": "1 1 1 1 2",
             "tempo": 72
           }
         }
@@ -374,6 +421,27 @@
             "sureler": "1 1 1 1 1",
             "tempo": 72
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi bemolü tekrarla",
+          "anlatim": "Birer vuruşla Fa2, Mi bemol2, Mi bemol2, Fa2 çal. İkide birinci pistona bas. Üçte pistonu bırakmadan sesi dilinle yeniden başlat. Dörtte pistonu bırak.",
+          "bak": "İki Mi bemolün başlangıcı ayrı ayrı duyuluyor mu?",
+          "kontrol": "Mi bemol aynı yükseklikte tekrarlanıyor ve ezgi açık Fa’ya dönüyor.",
+          "kurtarma": "Sesler birleşirse birinci pistonu basılı tutup yalnız iki Mi bemolü hafifçe dille.",
+          "ipucu": "Üçte yalnız dilin hareket etsin.",
+          "en": {
+            "baslik": "Repeat E-flat",
+            "anlatim": "Play F2, Eb2, Eb2, F2 for one beat each. Press valve one on beat two. On three, tongue the note again with the valve still down. Release it on four.",
+            "ipucu": "Move only your tongue on three.",
+            "bak": "Can you hear a separate attack on each E-flat?",
+            "kurtarma": "If the notes run together, hold valve one down and gently tongue just the two E-flats."
+          },
+          "hedef": {
+            "notalar": "F2 Eb2 Eb2 F2",
+            "sureler": "1 1 1 1",
+            "tempo": 72
+          }
         }
       ]
     },
@@ -384,8 +452,8 @@
       "sira": 6,
       "baslik": "Üç sesli küçük yürüyüş",
       "en": "A little three-note march",
-      "alt": "İki kısa cümleyi bir nefes arasıyla birleştir",
-      "alt_en": "Join two short phrases with a breath between them",
+      "alt": "İki kısa cümleyi birleştir ve uzun Fa’nın yerini değiştir",
+      "alt_en": "Join two short phrases and move the long F",
       "dk": 5,
       "adimlar": [
         {
@@ -448,6 +516,27 @@
           "hedef": {
             "notalar": "F2 E2 Eb2 - Eb2 E2 F2",
             "sureler": "1 1 1 1 1 1 2",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yürüyüşün ritmini değiştir",
+          "anlatim": "İlk ölçüde Fa2’yi iki vuruş tut, sonra birer vuruş Mi2, Mi bemol2 çal. İkinci ölçünün ilk vuruşunda susup nefes al. Kalan vuruşlarda sırayla Mi bemol2, Mi2, Fa2 çal.",
+          "bak": "İkinci ölçüde Mi bemol tam ikide mi giriyor?",
+          "kontrol": "İlk Fa uzun, ikinci ölçü susla başlıyor ve son Fa tek vuruş sürüyor.",
+          "kurtarma": "Eski ritme dönersen önce ikinci ölçüyü “sus, Mi bemol, Mi, Fa” diye eşit vuruşlarla söyle.",
+          "ipucu": "Bu kez uzun Fa başta.",
+          "en": {
+            "baslik": "Change the rhythm of the march",
+            "anlatim": "In the first bar, hold F2 for two beats, then play E2 and Eb2 for one beat each. Rest and breathe on beat one of the second bar. Play Eb2, E2, F2 on the remaining beats in order.",
+            "ipucu": "This time the long F comes first.",
+            "bak": "Does E-flat enter on beat two of the second bar?",
+            "kurtarma": "If you slip back into the old rhythm, say the second bar in even beats first, “rest, E-flat, E, F.”"
+          },
+          "hedef": {
+            "notalar": "F2 E2 Eb2 - Eb2 E2 F2",
+            "sureler": "2 1 1 1 1 1 1",
             "tempo": 72
           }
         }

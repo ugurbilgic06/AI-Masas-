@@ -60,6 +60,27 @@
           "ipucu": "Uzaktan yakına üç eş ses, sonra iki oktav basamağı."
         },
         {
+          "baslik": "Açık Sol ile nabız tut",
+          "bak": "Yalnız en uzaktaki tel mi titreşiyor?",
+          "kontrol": "İki kısa Sol’un ardından son Sol iki vuruş çınlıyor.",
+          "kurtarma": "Yan tel de duyulursa penayı birinci ve ikinci tel arasına yerleştir.",
+          "ipucu": "Çal, çal, çal, dinle.",
+          "en": {
+            "baslik": "Keep time on open G",
+            "bak": "Is only the farthest string vibrating?",
+            "kurtarma": "If the next string sounds too, place the pick between strings one and two.",
+            "ipucu": "Play, play, play, listen.",
+            "anlatim": "With no key pressed, play G, G, G on string one alone, the farthest string from you. Give the first two Gs one beat each and let the last G ring for two beats. Pick away from you each time and return through the air."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G4 G4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "anlatim": "Tuşa basmadan yalnız en uzaktaki birinci telde Sol, Sol, Sol çal. İlk iki Sol birer vuruş, son Sol iki vuruş sürsün. Her seferinde penayı senden uzağa vurup havadan geri getir."
+        },
+        {
           "tur": "serbest",
           "baslik": "Açık Sol’u duy",
           "en": {
@@ -105,36 +126,46 @@
           "ipucu": "Bu derslerde hep noktasız beyaz tuşları kullan."
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Do’yu çal",
           "en": {
             "baslik": "Play C",
-            "anlatim": "Hold 1 down with your left ring finger while sweeping away from you across the four melody strings with your right hand. Listen to C.",
-            "bak": "Is the key down when the pick touches the strings?",
+            "anlatim": "Hold down white key 1 without a dot with your left ring finger. Play C, C on string one alone, the farthest string. Pick outward on beats one and three. Let each C ring for two beats.",
+            "bak": "Is the key down when the pick touches the string?",
             "kurtarma": "Press the key, wait a moment, then play.",
             "ipucu": "Key first, then pick."
           },
-          "anlatim": "Sol yüzük parmağınla 1’i basılı tutarken sağ elinle dört ezgi telini senden uzağa doğru çal. Do’yu dinle.",
-          "bak": "Pena tellere değdiğinde tuş basılı mı?",
+          "anlatim": "Sol yüzük parmağınla noktasız beyaz 1’i basılı tut. Yalnız en uzaktaki birinci telde Do, Do çal. Birde ve üçte dışa vur. Her Do iki vuruş çınlasın.",
+          "bak": "Pena tele değdiğinde tuş basılı mı?",
           "kontrol": "Do temiz başlıyor ve tuş basılıyken çınlıyor.",
           "kurtarma": "Önce tuşa bas, kısa bir an bekle, sonra çal.",
-          "ipucu": "Önce tuş, sonra pena."
+          "ipucu": "Önce tuş, sonra pena.",
+          "hedef": {
+            "notalar": "C5 C5",
+            "sureler": "2 2",
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol ile Do’yu karşılaştır",
           "en": {
             "baslik": "Compare G and C",
-            "anlatim": "Release all keys and play open G. Press 1 and play C. Release the key and play open G again. Lift the pick clear on each return.",
+            "anlatim": "Play G, C, G on string one. Pick the open string on one, press key 1 and pick on two, then release it and pick the open string on three. Let the last G ring through beat four. Return the pick through the air.",
             "bak": "Does the pick touch the strings on the return?",
             "kurtarma": "If you hear an extra sound on the return, lift the pick a little higher.",
             "ipucu": "G, C, G."
           },
-          "anlatim": "Tuşları bırakıp açık Sol çal. Sonra 1’e basıp Do çal. Tuşu bırak ve yeniden açık Sol çal. Her seferinde penayı havadan geri getir.",
+          "anlatim": "Birinci telde Sol, Do, Sol çal. Birde teli açık çal, ikide 1’e basıp çal, üçte tuşu bırakıp açık teli çal. Dörtte son Sol çınlasın. Penayı havadan geri getir.",
           "bak": "Pena dönerken tellere değiyor mu?",
           "kontrol": "Ortadaki Do daha ince, iki Sol aynı yükseklikte duyuluyor.",
           "kurtarma": "Dönüşte fazladan ses duyarsan penayı biraz daha kaldır.",
-          "ipucu": "Sol, Do, Sol."
+          "ipucu": "Sol, Do, Sol.",
+          "hedef": {
+            "notalar": "G4 C5 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -166,36 +197,46 @@
           "ipucu": "Re, Do’nun sağında."
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bir adım çık ve dön",
           "en": {
             "baslik": "Step up and back",
-            "anlatim": "Play C, D, C. Press 1, 2, 1 in turn with your left hand. Sweep across the four melody strings once per key, outward, away from you.",
+            "anlatim": "Play C, D, C on string one. Press keys 1, 2, 1 in order and pick outward once per note. Give the first two notes one beat each. Hold the last C for two beats.",
             "bak": "Does the key change come before the stroke?",
             "kurtarma": "If you hear D on the way back, check that you released 2.",
             "ipucu": "One, two, one."
           },
-          "anlatim": "Do, Re, Do çal. Sol elinle sırayla 1, 2, 1 tuşlarına bas. Her tuşta dört ezgi telini bir kez dışa, yani senden uzağa doğru çal.",
+          "anlatim": "Birinci telde Do, Re, Do çal. Sırayla 1, 2, 1 tuşlarına basıp her ses için bir kez dışa vur. İlk iki sese birer vuruş ver. Son Do’yu iki vuruş tut.",
           "bak": "Tuş değişimi pena vuruşundan önce mi?",
           "kontrol": "Ses bir basamak yükselip başladığı yere dönüyor.",
           "kurtarma": "Dönüşte Re duyulursa 2’yi bıraktığını kontrol et.",
-          "ipucu": "Bir, iki, bir."
+          "ipucu": "Bir, iki, bir.",
+          "hedef": {
+            "notalar": "C5 D5 C5",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Re’yi tekrarla",
           "en": {
             "baslik": "Repeat D",
-            "anlatim": "Play C, D, D, C. Hold 2 through both Ds. Make two separate outward strokes with your right hand on that key.",
+            "anlatim": "Play C, D, D, C on string one, one beat per note. Hold down key 2 for both Ds and make two separate outward strokes. Return to key 1 for the last C.",
             "bak": "Does the key lift between the Ds?",
             "kurtarma": "First hold just 2 and play twice.",
             "ipucu": "The left hand stays, the right repeats."
           },
-          "anlatim": "Do, Re, Re, Do çal. İki Re boyunca 2’yi basılı tut. Sağ elinle aynı tuşta iki ayrı dışa vuruş yap.",
+          "anlatim": "Birinci telde Do, Re, Re, Do çal. Her sese bir vuruş ver. İki Re boyunca 2’yi basılı tutup iki ayrı dışa vuruş yap. Son Do için 1’e dön.",
           "bak": "İki Re arasında tuş kalkıyor mu?",
           "kontrol": "Ortada aynı yükseklikte iki ayrı ses duyuluyor.",
           "kurtarma": "Önce yalnızca 2’yi basılı tutup iki kez çal.",
-          "ipucu": "Sol el bekler, sağ el tekrarlar."
+          "ipucu": "Sol el bekler, sağ el tekrarlar.",
+          "hedef": {
+            "notalar": "C5 D5 D5 C5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -211,20 +252,25 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dört eşit vuruş",
           "en": {
             "baslik": "Four steady beats",
-            "anlatim": "Hold the plain white 1. Silently count four steady beats. On each beat, sweep outward once across the four melody strings. Stop after the fourth beat.",
+            "anlatim": "Hold down white key 1 without a dot. Play C, C, C, C on string one. Count four steady beats and pick outward once on each beat.",
             "bak": "Does the pick move in the same direction on each beat?",
             "kurtarma": "First count four steady beats silently without playing.",
             "ipucu": "One C per beat."
           },
-          "anlatim": "Noktasız beyaz 1’i basılı tut. İçinden dörde kadar eşit say. Her sayıda dört ezgi telini bir kez dışa çal. Dördüncü vuruştan sonra dur.",
+          "anlatim": "Noktasız beyaz 1’i basılı tut. Birinci telde Do, Do, Do, Do çal. Dörde kadar eşit sayarken her sayıda bir kez dışa vur.",
           "bak": "Pena her vuruşta aynı yönde mi gidiyor?",
           "kontrol": "Do sesleri eşit aralıklarla duyuluyor.",
           "kurtarma": "Önce çalmadan içinden dörde kadar eşit say.",
-          "ipucu": "Her sayıda bir Do."
+          "ipucu": "Her sayıda bir Do.",
+          "hedef": {
+            "notalar": "C5 C5 C5 C5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
         },
         {
           "tur": "serbest",
@@ -243,20 +289,25 @@
           "ipucu": "Hafif bir dokunuş yeter."
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çal, bekle, sustur",
           "en": {
             "baslik": "Play, wait, mute",
-            "anlatim": "Hold 1. Count four steady beats. Play C on beat one and let it ring on two. Mute with the base of your right thumb on three and stay silent on four.",
+            "anlatim": "On string one, play C for two beats, then rest for two beats. Hold down key 1. Pick outward on one and let the note ring on two. Mute with the base of your right thumb on three and stay silent on four.",
             "bak": "On which count does the hand touch the strings?",
             "kurtarma": "If you mute early, keep your right hand clear of the strings as you say two.",
             "ipucu": "Listen on two, mute on three."
           },
-          "anlatim": "1’i basılı tut. Dörde kadar eşit say. Birde Do çal, ikide çınlasın. Üçte sağ başparmak köküyle sustur, dörtte sessiz kal.",
+          "anlatim": "Birinci telde iki vuruş Do çal, ardından iki vuruş sus. 1’i basılı tut. Birde dışa vur, ikide ses çınlasın. Üçte sağ başparmak köküyle sustur ve dörtte sessiz kal.",
           "bak": "El tellere hangi sayıda değiyor?",
           "kontrol": "Do iki vuruş sürüyor, ardından sessizlik geliyor.",
           "kurtarma": "Erken susturuyorsan iki derken sağ elini tellerden uzak tut.",
-          "ipucu": "İkide dinle, üçte sustur."
+          "ipucu": "İkide dinle, üçte sustur.",
+          "hedef": {
+            "notalar": "C5 -",
+            "sureler": "2 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -288,36 +339,46 @@
           "ipucu": "Mi, Re’nin sağında."
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üç basamak",
           "en": {
             "baslik": "Three steps",
-            "anlatim": "Press 1, 2, 3 in order. Sweep outward once across the four melody strings on each key. Hold 3 while you listen to E.",
+            "anlatim": "Play C, D, E on string one. Press keys 1, 2, 3 in order and pick outward once per key. Give C and D one beat each. Hold down key 3 for two beats as E rings.",
             "bak": "Is the new key down on each stroke?",
             "kurtarma": "If E sounds unclear, play just D and E slowly.",
             "ipucu": "C, D, E."
           },
-          "anlatim": "Sırayla 1, 2, 3’e bas. Her tuşta dört ezgi telini bir kez dışa çal. Mi’yi dinlerken 3’ü basılı tut.",
+          "anlatim": "Birinci telde Do, Re, Mi çal. Sırayla 1, 2, 3’e basıp her tuşta bir kez dışa vur. Do ve Re birer vuruş sürsün. Mi çınlarken 3’ü iki vuruş basılı tut.",
           "bak": "Her vuruşta yeni tuş basılı mı?",
           "kontrol": "Do’dan Re’ye, Re’den Mi’ye ses yükseliyor.",
           "kurtarma": "Mi belirsizse yalnız Re ve Mi’yi yavaşça çal.",
-          "ipucu": "Do, Re, Mi."
+          "ipucu": "Do, Re, Mi.",
+          "hedef": {
+            "notalar": "C5 D5 E5",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Mi’den geri dön",
           "en": {
             "baslik": "Come back from E",
-            "anlatim": "Play E, D, C. Give each note one beat. Let C ring for one more beat while holding 1.",
+            "anlatim": "Play E, D, C on string one. Press keys 3, 2, 1 in order. Give E and D one beat each. Hold key 1 for two beats for the final C.",
             "bak": "Is the pick still on beat four?",
             "kurtarma": "If you hear an extra C, just listen on beat four.",
             "ipucu": "Three, two, one, hold."
           },
-          "anlatim": "Mi, Re, Do çal. Her sese bir vuruş ver. Do’yu bir vuruş daha uzat. Bu sırada 1’i basılı tut.",
+          "anlatim": "Birinci telde Mi, Re, Do çal. Sırayla 3, 2, 1’e bas. Mi ve Re’ye birer vuruş ver. Son Do için 1’i iki vuruş basılı tut.",
           "bak": "Dördüncü vuruşta pena bekliyor mu?",
           "kontrol": "Ses basamak basamak iniyor ve Do daha uzun sürüyor.",
           "kurtarma": "Fazladan Do duyarsan dördüncü vuruşta yalnızca dinle.",
-          "ipucu": "Üç, iki, bir, uzat."
+          "ipucu": "Üç, iki, bir, uzat.",
+          "hedef": {
+            "notalar": "E5 D5 C5",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -333,52 +394,67 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Çağrı",
           "en": {
             "baslik": "Call",
-            "anlatim": "On the plain white keys, play C, D, E, E. Give each note one beat. Hold 3 for both Es and pick outward twice.",
+            "anlatim": "On string one, use the white keys without dots to play C, D, E, E. Give each note one beat. Hold down key 3 and pick outward twice for the two Es.",
             "bak": "Does the left hand stay still as E repeats?",
             "kurtarma": "First say 1, 2, 3, 3 in a steady rhythm.",
             "ipucu": "One, two, three, three."
           },
-          "anlatim": "Noktasız beyaz tuşlarda Do, Re, Mi, Mi çal. Her sese bir vuruş ver. İki Mi için 3’ü basılı tutup iki kez dışa çal.",
+          "anlatim": "Birinci telde noktasız beyaz tuşlarla Do, Re, Mi, Mi çal. Her sese bir vuruş ver. İki Mi için 3’ü basılı tutup iki kez dışa vur.",
           "bak": "Mi tekrarlanırken sol el sabit mi?",
           "kontrol": "Yükselen cümle iki ayrı Mi ile bitiyor.",
           "kurtarma": "Önce 1, 2, 3, 3 diye eşit aralıklarla söyle.",
-          "ipucu": "Bir, iki, üç, üç."
+          "ipucu": "Bir, iki, üç, üç.",
+          "hedef": {
+            "notalar": "C5 D5 E5 E5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yanıt",
           "en": {
             "baslik": "Answer",
-            "anlatim": "Play D, C, D, C with four steady outward strokes. One beat after the final C, mute the strings with the base of your right thumb.",
+            "anlatim": "Play D, C, D, C on string one with four even outward strokes. Let the last C ring for one beat, then mute it with the base of your right thumb.",
             "bak": "Does the left hand move from 2 to 1 twice?",
             "kurtarma": "If you mix up the start, find the plain 2 first.",
             "ipucu": "Two, one, two, one."
           },
-          "anlatim": "Re, Do, Re, Do çal. Dört eşit dışa vuruş yap. Son Do’dan sonra bir vuruş geçince telleri sağ başparmak kökünle sustur.",
+          "anlatim": "Birinci telde Re, Do, Re, Do çal. Dört eşit dışa vuruş yap. Son Do’yu bir vuruş çınlatıp sağ başparmak kökünle sustur.",
           "bak": "Sol el 2’den 1’e iki kez dönüyor mu?",
           "kontrol": "Aynı iniş iki kez duyuluyor ve ses kesiliyor.",
           "kurtarma": "Başlangıcı karıştırırsan önce noktasız 2’yi bul.",
-          "ipucu": "İki, bir, iki, bir."
+          "ipucu": "İki, bir, iki, bir.",
+          "hedef": {
+            "notalar": "D5 C5 D5 C5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Küçük Çan’ı çal",
           "en": {
             "baslik": "Play Little Bell",
-            "anlatim": "Play without a gap. C, D, E, E followed by D, C, D, C. Use one outward stroke per note. Hold the final C for one beat and mute.",
+            "anlatim": "Play C, D, E, E, D, C, D, C on string one without a break. Pick outward once per beat, one note per stroke. Hold the last C for one beat, then mute it.",
             "bak": "Does the tempo change between the second E and D?",
             "kurtarma": "If you pause between phrases, practise E, E, D on its own.",
             "ipucu": "One two three three, two one two one."
           },
-          "anlatim": "Ara vermeden çal. Do, Re, Mi, Mi ardından Re, Do, Re, Do. Her sese bir dışa vuruş ver. Son Do’yu bir vuruş tutup sustur.",
+          "anlatim": "Birinci telde ara vermeden Do, Re, Mi, Mi, Re, Do, Re, Do çal. Her vuruşta penayı dışa vurarak bir ses çal. Son Do’yu bir vuruş tutup sustur.",
           "bak": "İkinci Mi’den Re’ye geçerken tempo değişiyor mu?",
           "kontrol": "İki Mi’den sonra yanıt beklemeden başlıyor ve ezgi Do’da bitiyor.",
           "kurtarma": "Birleşme yerinde duruyorsan Mi, Mi, Re geçişini tek başına çalış.",
-          "ipucu": "Bir iki üç üç, iki bir iki bir."
+          "ipucu": "Bir iki üç üç, iki bir iki bir.",
+          "hedef": {
+            "notalar": "C5 D5 E5 E5 D5 C5 D5 C5",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
         }
       ]
     }

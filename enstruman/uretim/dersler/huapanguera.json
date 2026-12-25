@@ -44,19 +44,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kalın Sol’u duy",
-          "anlatim": "Penayı sağ başparmağınla işaret parmağının dış kenarı arasında tut. Penanın ucu biraz dışarıda kalsın. Sol elinle perdeye basmadan dış kenardaki beşinci sıranın iki telini tek geçişte çal. Sesin sönmesini bekle.",
+          "anlatim": "Penayı sağ başparmağınla işaret parmağının dış kenarı arasında tut. Penanın ucu biraz dışarıda kalsın. Sol elinle perdeye basmadan dış kenardaki beşinci sıranın iki telini tek geçişte çal. Kalın Sol’u iki kez çal (G2 G2). Her Sol’u dört sayı boyunca dinle.",
           "bak": "Pena yalnız dıştaki çifte mi değiyor?",
           "kontrol": "Tek bir dolgun bas sesi duyuluyor.",
           "kurtarma": "Yanındaki Re de duyulursa penayı Sol çiftinden hemen sonra kaldır.",
           "ipucu": "Dıştaki çift, tek hareket.",
           "en": {
             "baslik": "Hear low G",
-            "anlatim": "Hold the pick between your right thumb and the outer edge of your right index finger. Leave a little of the tip exposed. Without fretting with your left hand, play both strings of the outer fifth course in one stroke. Let the sound fade.",
+            "anlatim": "Hold the pick between your right thumb and the outer edge of your right index finger. Leave a little of the tip exposed. Without fretting with your left hand, play both strings of the outer fifth course in one stroke. Play low G twice (G2 G2). Listen to it fade for four counts after each stroke.",
             "bak": "Does the pick touch only the outer pair?",
             "kurtarma": "If you hear the neighboring D too, lift the pick just past the G pair.",
             "ipucu": "Outer pair, one motion."
+          },
+          "hedef": {
+            "notalar": "G2 G2",
+            "sureler": "4 4",
+            "tempo": 60
           }
         }
       ]
@@ -68,57 +73,93 @@
       "sira": 2,
       "baslik": "İki bas sesi",
       "en": "Two bass notes",
-      "alt": "Kalın Sol ile yanındaki Re’yi sırayla çal.",
-      "alt_en": "Alternate low G with the neighboring D.",
+      "alt": "Sol ve Re’yi sırayla çal, sonra üçüncü sıradaki Sol’a çıkıp geri dön.",
+      "alt_en": "Alternate G and D, then climb to G on course three and back.",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Bir sıra içeri geç",
-          "anlatim": "Beşinci sırayı gözünle bul. Hemen yanındaki çift dördüncü sıra. Sağ elindeki penayla yalnız bu çifti boş çal. Bu ses Re.",
+          "anlatim": "Beşinci sıranın hemen içindeki çift dördüncü sıradır. Sağ elindeki penayla yalnız bu boş çifti iki kez çal (D3 D3). Her Re iki sayı sürsün.",
           "bak": "Dıştaki çift hareketsiz mi?",
           "kontrol": "Re tek başına duyuluyor.",
           "kurtarma": "Ortadaki çifte geçtiysen dışa doğru bir sıra dön.",
           "ipucu": "Re dıştan ikinci çift.",
           "en": {
             "baslik": "Move one course inward",
-            "anlatim": "Locate course five by sight. The next pair inward is course four. Use the pick in your right hand to play just this open pair. That’s D.",
+            "anlatim": "The pair just inside course five is course four. Use the pick in your right hand to play only this open pair twice (D3 D3). Give each D two counts.",
             "bak": "Does the outer pair stay still?",
             "kurtarma": "If you reached the middle pair, move one course back toward the edge.",
             "ipucu": "D is the second pair from the paired edge."
+          },
+          "hedef": {
+            "notalar": "D3 D3",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Sol’dan Re’ye",
-          "anlatim": "Boş beşinci sırayı çal. Ses söndüğünde boş dördüncü sırayı çal. Şimdi sesleri aynı sırayla mırıldan.",
+          "anlatim": "Boş beşinci ve dördüncü sıralarda Sol ve Re çal (G2 D3). Her sese iki sayı ver. Sonra aynı sırayla mırıldan.",
           "bak": "İkinci sesin yükseldiğini duyuyor musun?",
           "kontrol": "Önce kalın Sol, ardından daha ince Re duyuluyor.",
           "kurtarma": "Sesine daha uygunsa iki sesi de bir oktav aşağıdan ya da yukarıdan mırıldan.",
           "ipucu": "Sol, sonra Re.",
           "en": {
             "baslik": "From G to D",
-            "anlatim": "Play open course five. When it fades, play open course four. Now hum the sounds in that order.",
+            "anlatim": "Play G and D on open courses five and four (G2 D3). Give each note two counts. Then hum them in order.",
             "bak": "Can you hear the second pitch rise?",
             "kurtarma": "Hum both notes an octave lower or higher if that suits your voice.",
             "ipucu": "G, then D."
+          },
+          "hedef": {
+            "notalar": "G2 D3",
+            "sureler": "2 2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Dört sayıda bas",
-          "anlatim": "Yavaşça bir, iki, üç, dört say. Her sayıda bir çift çal. Sıra beş, dört, beş, dört. Teller boş kalsın.",
+          "anlatim": "Yavaşça bir, iki, üç, dört say. Her sayıda bir çift çal. Sıra beş, dört, beş, dört. Teller boş kalsın. Sol, Re, Sol, Re çal (G2 D3 G2 D3).",
           "bak": "Pena iki komşu çift arasında mı gidip geliyor?",
           "kontrol": "Bas sesleri eşit aralıklarla kalından inceye gidip tekrarlanıyor.",
           "kurtarma": "Geçiş gecikirse saymayı yavaşlat.",
           "ipucu": "Sol, Re, Sol, Re.",
           "en": {
             "baslik": "Four bass pulses",
-            "anlatim": "Count slowly to four. Play one pair per count. Use courses five, four, five, four. Keep the strings open.",
+            "anlatim": "Count slowly to four. Play one pair per count. Use courses five, four, five, four. Keep the strings open. Play G, D, G, D (G2 D3 G2 D3).",
             "bak": "Does the pick travel between adjacent pairs?",
             "kurtarma": "If the change is late, slow the count.",
             "ipucu": "G, D, G, D."
+          },
+          "hedef": {
+            "notalar": "G2 D3 G2 D3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
           }
+        },
+        {
+          "en": {
+            "baslik": "Between two Gs",
+            "bak": "Is the middle G higher than the first?",
+            "kurtarma": "For the higher G, move one course inward from the D pair.",
+            "ipucu": "Five, four, three, four, five.",
+            "anlatim": "Play G, D, G, D, G on open courses (G2 D3 G3 D3 G2). Go from five to three and back. Hold the middle G for two counts and the last G for three. Give the other notes one count each."
+          },
+          "kontrol": "Ezgi yükselip başladığı kalın Sol’a dönüyor.",
+          "baslik": "İki Sol arasında",
+          "bak": "Ortadaki Sol ilkinden daha ince mi?",
+          "kurtarma": "İnce Sol için Re çiftinden bir sıra içeri geç.",
+          "ipucu": "Beş, dört, üç, dört, beş.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G2 D3 G3 D3 G2",
+            "sureler": "1 1 2 1 3",
+            "tempo": 60
+          },
+          "anlatim": "Boş sıralarda Sol, Re, Sol, Re, Sol çal (G2 D3 G3 D3 G2). Beşten üçe ilerle ve geri dön. Ortadaki Sol’u iki, son Sol’u üç sayı uzat. Diğer seslere birer sayı ver."
         }
       ]
     },
@@ -150,35 +191,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Tek geçişte beş sıra",
-          "anlatim": "Sol elinle perdeye basma. Sağ elinle penayı beşinci sıradan birinciye doğru hafifçe aşağı geçir. Elin yorulursa ara ver.",
+          "anlatim": "Sol elinle perdeye basma. Sağ elinle penayı beşinci sıradan birinciye doğru hafifçe aşağı geçir. Elin yorulursa ara ver. A - - - deseninde A aşağı tarama, her çizgi yeni vuruş yapmadan geçen bir sayıdır. Birde tara, kalan üç sayıda dinle.",
           "bak": "Pena ince Mi’yi geçiyor mu?",
           "kontrol": "Basla başlayan taramanın sonunda ince teller de duyuluyor.",
           "kurtarma": "Pena takılırsa elini gevşet ve penayı hafifçe eğ.",
           "ipucu": "Beşten bire hafifçe.",
           "en": {
             "baslik": "Five courses in one stroke",
-            "anlatim": "Leave the strings open with your left hand. With your right hand, sweep the pick lightly down from course five to one. Rest if your hand tires.",
+            "anlatim": "Leave the strings open with your left hand. With your right hand, sweep the pick lightly down from course five to one. Rest if your hand tires. In A - - -, A means a downstrum and each dash is a count without a new stroke. Strum on one and listen for the next three counts.",
             "bak": "Does the pick clear high E?",
             "kurtarma": "If the pick catches, relax your hand and tilt the pick slightly.",
             "ipucu": "Lightly from five to one."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Dönüşü sessiz yap",
-          "anlatim": "Bir kez aşağı tara. Penayı tellerden uzaklaştırıp beşinci sıraya geri getir. Bir kez daha aşağı tara.",
+          "anlatim": "A - A - desenini çal. Bir ve üçte boş telleri beşten bire aşağı tara. İki ve dörtte penayı tellere değdirmeden beşinci sıraya geri getir.",
           "bak": "Dönüşte pena tellere değiyor mu?",
           "kontrol": "İki tarama arasında yeni bir vuruş duyulmuyor.",
           "kurtarma": "Arada ses çıkarsa geri dönmeden önce penayı tellerden biraz daha uzaklaştır.",
           "ipucu": "Aşağı çal, havadan dön.",
           "en": {
             "baslik": "Return silently",
-            "anlatim": "Strum down once. Lift the pick away from the strings and return to course five. Strum down again.",
+            "anlatim": "Play A - A -. Strum the open strings down from five to one on beats one and three. On two and four, bring the pick back to course five without touching the strings.",
             "bak": "Does the pick touch the strings on the return?",
             "kurtarma": "If you hear an extra sound, lift the pick farther away before returning.",
             "ipucu": "Play down, return through the air."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
           }
         }
       ]
@@ -195,51 +246,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Birde bas",
-          "anlatim": "Bir, iki, üç diye eşit aralıklarla say. Yalnız birde boş beşinci sırayı çal. İki ve üçte Sol çınlasın. Aynı şekilde tekrarla.",
+          "anlatim": "Kalın Sol’u iki kez çal (G2 G2). Bir, iki, üç diye eşit aralıklarla say. Yalnız birde boş beşinci sırayı çal. İki ve üçte Sol çınlasın. Aynı şekilde tekrarla.",
           "bak": "Yeni bas tam birde mi geliyor?",
           "kontrol": "İki bas arasında iki sayı boyunca ses uzuyor.",
           "kurtarma": "Erken girersen iki ve üçü sesli söyle.",
           "ipucu": "Sol, bekle, bekle.",
           "en": {
             "baslik": "Bass on one",
-            "anlatim": "Count one, two, three evenly. Play open course five only on one. Let G ring through two and three. Repeat.",
+            "anlatim": "Play low G twice (G2 G2). Count one, two, three evenly. Play open course five only on one. Let G ring through two and three. Repeat.",
             "bak": "Does the next bass land on one?",
             "kurtarma": "If you come in early, say two and three aloud.",
             "ipucu": "G, wait, wait."
+          },
+          "hedef": {
+            "notalar": "G2 G2",
+            "sureler": "3 3",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İkide tara",
-          "anlatim": "Birde beşinci sırayı çal. İkide beşten bire bütün boş telleri aşağı tara. Üçte çalmadan geri dön.",
+          "anlatim": "A A - deseninde her A aşağı vuruştur. Birde yalnız beşinci sıradaki boş çifti çal. İkide beşten bire bütün boş telleri tara. Üçte havadan geri dön.",
           "bak": "Bas ve tarama ayrı ayrı duyuluyor mu?",
           "kontrol": "Tek bası geniş bir tarama izliyor.",
           "kurtarma": "Bas da tarama gibi çıkarsa birde yalnız dıştaki çifti çal.",
           "ipucu": "Bas, tara, bekle.",
           "en": {
             "baslik": "Strum on two",
-            "anlatim": "Play course five on one. On two, strum all open strings down from five to one. Return silently on three.",
+            "anlatim": "In A A -, each A is a downstroke. On one, play only the open fifth pair. On two, sweep all open strings from five to one. On three, return through the air.",
             "bak": "Can you hear the bass and strum separately?",
             "kurtarma": "If the bass sounds like a strum, play only the outer pair on one.",
             "ipucu": "Bass, strum, wait."
+          },
+          "hedef": {
+            "vurus": "A A -",
+            "olcu": 3,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Üçe bir tarama ekle",
-          "anlatim": "Birde boş beşinci sırayı çal. İki ve üçte bütün telleri aşağı tara. Her taramadan sonra havadan dön. Bu üçlüyü tekrarla.",
+          "anlatim": "A A A desenini üç aşağı vuruşla çal. Birde yalnız boş beşinci sıraya vur. İki ve üçte beşten bire bütün telleri tara. Her seferinde havadan dön. Üçlüyü tekrarla.",
           "bak": "Üçüncü vuruştan sonra elin basa hazır mı?",
           "kontrol": "Bir bas ve iki tarama düzenli tekrarlanıyor.",
           "kurtarma": "Taramalar birbirine yaklaşırsa her sayıyı aynı uzunlukta söyle.",
           "ipucu": "Bas, tara, tara.",
           "en": {
             "baslik": "Add a strum on three",
-            "anlatim": "Play open course five on one. Strum down across all strings on two and three. Return through the air after each strum. Repeat the group.",
+            "anlatim": "Play A A A with three downstrokes. On one, strike only open course five. On two and three, sweep all strings from five to one. Return through the air each time. Repeat the group.",
             "bak": "Is your hand ready for the bass after beat three?",
             "kurtarma": "If the strums bunch up, give each count equal time.",
             "ipucu": "Bass, strum, strum."
+          },
+          "hedef": {
+            "vurus": "A A A",
+            "olcu": 3,
+            "tempo": 60
           }
         }
       ]
@@ -256,35 +322,45 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Re ile başla",
-          "anlatim": "Birde boş dördüncü sırayı çal. İki ve üçte beşinci sıradan başlayarak bütün boş telleri aşağı tara.",
+          "anlatim": "A A A deseninde birde yalnız dördüncü sıradaki boş çifte aşağı vur. İki ve üçte beşinci sıradan başlayarak bütün boş telleri aşağı tara.",
           "bak": "Bastan sonra pena dıştaki çifte dönüyor mu?",
           "kontrol": "Re’nin ardından iki dolgun tarama geliyor.",
           "kurtarma": "Tarama eksikse Re’den sonra penayı bir sıra dışarı taşı.",
           "ipucu": "Dördüncü sırada bas, beşinciden tarama.",
           "en": {
             "baslik": "Start on D",
-            "anlatim": "Play open course four on one. On two and three, strum down across all open strings starting at course five.",
+            "anlatim": "Play A A A. On one, pick down on the open fourth pair alone. On two and three, strum down across all open strings starting at course five.",
             "bak": "Does the pick return to the outer pair after the bass?",
             "kurtarma": "If the strum sounds thin, move the pick one course outward after D.",
             "ipucu": "Bass on course four, strum from course five."
+          },
+          "hedef": {
+            "vurus": "A A A",
+            "olcu": 3,
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Geçişi çalış",
-          "anlatim": "Birde kalın Sol çal, ikide aşağı tara. Üçte çalmadan penayı dördüncü sıraya getir. Sonraki birde Re çal ve dinle.",
+          "anlatim": "A A - A - - desenini iki üçlük grup halinde çal. Birde boş beşinci sıraya aşağı vur, ikide aşağı tara, üçte havadan dördüncü sıraya geç. Yeni birde yalnız boş dördüncü sıraya aşağı vur. İki ve üçte Re’yi dinle.",
           "bak": "Üçte pena Re çiftine hazır mı?",
           "kontrol": "Taramadan sonraki bas ilk bastan daha ince duyuluyor.",
           "kurtarma": "Yine Sol duyarsan beşinci sıradan bir sıra içeri geç.",
           "ipucu": "Üçte Re’ye hazırlan.",
           "en": {
             "baslik": "Practice the change",
-            "anlatim": "Play low G on one and strum down on two. On three, move silently to course four. Play D on the next one and listen.",
+            "anlatim": "Play A A - A - - in two groups of three. Pick down on open course five on one, strum down on two and move silently to course four on three. On the next one, pick down on open course four alone. Listen to D on two and three.",
             "bak": "Is the pick ready over the D pair on three?",
             "kurtarma": "If you hear G again, move one course inward from course five.",
             "ipucu": "Prepare for D on three."
+          },
+          "hedef": {
+            "vurus": "A A - A - -",
+            "olcu": 3,
+            "tempo": 60
           }
         },
         {
@@ -317,36 +393,67 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Bası öne çıkar",
-          "anlatim": "Kalın Sol çal, ardından iki kez aşağı tara. Basın sesini koru, iki taramayı hafiflet. Aynısını Re ile yap.",
+          "anlatim": "A A A A A A desenini iki üçlük grup halinde aşağı vuruşlarla çal. İlk gruba boş beşinci sırayla, ikinci gruba boş dördüncü sırayla başla. Her iki grupta da iki ve üçte bütün telleri hafifçe tara.",
           "bak": "Taramalar bası örtüyor mu?",
           "kontrol": "Her üçlünün başındaki bas belirgin duyuluyor.",
           "kurtarma": "Bası duymuyorsan daha sert vurmak yerine taramaları hafiflet.",
           "ipucu": "Bası dinle, hafif tara.",
           "en": {
             "baslik": "Bring out the bass",
-            "anlatim": "Play low G followed by two downstrums. Keep the bass volume steady and soften both strums. Do the same with D.",
+            "anlatim": "Play A A A A A A in two groups of three downstrokes. On beat one, play only open course five in the first group and only open course four in the second. In both groups, strum all strings lightly on two and three.",
             "bak": "Do the strums cover the bass?",
             "kurtarma": "If the bass gets lost, soften the strums instead of hitting harder.",
             "ipucu": "Listen for the bass, strum lightly."
+          },
+          "hedef": {
+            "vurus": "A A A A A A",
+            "olcu": 3,
+            "tempo": 66
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Bitişe yer aç",
-          "anlatim": "Re, tara, tara çal. Sonraki birde yalnız kalın Sol çal. İki ve üçte bekle, Sol’un sönüşünü dinle.",
+          "anlatim": "A A A A - - deseninde boş dördüncü sıraya aşağı vur, ardından iki hafif aşağı tarama yap. Sonraki birde yalnız boş beşinci sıraya aşağı vur. İki ve üçte kalın Sol’un sönüşünü dinle.",
           "bak": "Son Sol’dan sonra pena tellerden uzak mı?",
           "kontrol": "Son basın ardından tarama duyulmuyor.",
           "kurtarma": "Elin taramaya giderse son Sol’dan sonra iki ve üçü yüksek sesle say.",
           "ipucu": "Son Sol tek başına.",
           "en": {
             "baslik": "Make room for the ending",
-            "anlatim": "Play D, strum, strum. On the next one, play only low G. Wait on two and three and listen to G fade.",
+            "anlatim": "Play A A A A - -. Pick down on open course four, then strum down lightly twice. On the next one, pick down on open course five alone. Listen to low G fade on two and three.",
             "bak": "Does the pick stay clear after the final G?",
             "kurtarma": "If you start another strum, count two and three aloud after the final G.",
             "ipucu": "Let the last G stand alone."
+          },
+          "hedef": {
+            "vurus": "A A A A - -",
+            "olcu": 3,
+            "tempo": 66
           }
+        },
+        {
+          "en": {
+            "baslik": "Play the bass line",
+            "bak": "Does each bass note start a new group of three?",
+            "kurtarma": "Try it on course five alone first, counting one, two, three.",
+            "ipucu": "Alternate five and four.",
+            "anlatim": "Leave out the strums for now. Play G, D, G, D, G on open courses five and four (G2 D3 G2 D3 G2). Start each note on one and let it ring on two and three."
+          },
+          "kontrol": "Baslar eşit sürelerle ilerleyip Sol’da bitiyor.",
+          "baslik": "Eşliğin baslarını çal",
+          "bak": "Her bas yeni bir üçlünün başında mı?",
+          "kurtarma": "Önce bir, iki, üç sayarak yalnız beşinci sırada dene.",
+          "ipucu": "Beş ve dört arasında gidip gel.",
+          "tur": "nota",
+          "hedef": {
+            "notalar": "G2 D3 G2 D3 G2",
+            "sureler": "3 3 3 3 3",
+            "tempo": 66
+          },
+          "anlatim": "Taramaları şimdilik bırak. Boş beşinci ve dördüncü sıralarda Sol, Re, Sol, Re, Sol çal (G2 D3 G2 D3 G2). Her sesi birde başlat, iki ve üçte çınlat."
         },
         {
           "tur": "serbest",

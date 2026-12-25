@@ -60,19 +60,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Trampeti dinle",
-          "anlatim": "Dizlerinin arasındaki yuvarlak ped trampet. Sağ bagetle çembere değmeden çalma yüzeyine hafifçe vur. Ses kesilince sol bagetle dene.",
+          "anlatim": "Dizlerinin arasındaki yuvarlak ped trampet. Metronomu dakikada 50 vuruşa ayarla. T-T- deseninde her işaret bir tık sürer. T için çembere değmeden pedin yüzeyine hafifçe vur, - işaretinde dinle. Birde sağ, üçte sol bageti kullan.",
           "bak": "İki elden de aynı trampet sesini duyuyor musun?",
           "kontrol": "İki vuruşta da kısa bir trampet sesi duyuluyor.",
           "kurtarma": "Yalnızca plastik tıkırtısı duyuyorsan modülün sesini azar azar aç.",
           "ipucu": "İki baget de aynı pede.",
           "en": {
             "baslik": "Listen to the snare",
-            "anlatim": "The round pad between your knees is the snare. Tap its playing surface lightly with the right stick, clear of the rim. Once the sound fades, try the left stick.",
+            "anlatim": "The round pad between your knees is the snare. Set the metronome to 50 bpm. In T-T- each symbol lasts one click. For T, tap the playing surface lightly, clear of the rim. On -, listen. Use the right stick on one and the left on three.",
             "ipucu": "Both sticks on the same pad.",
             "bak": "Do you hear the same snare sound from both hands?",
             "kurtarma": "If all you hear is the plastic tap, raise the module volume a little at a time."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -107,41 +112,43 @@
         {
           "tur": "vurmali",
           "baslik": "Elleri değiştir",
-          "anlatim": "Her tıkta trampete bir kez vur. Birde sağ, ikide sol, üçte sağ, dörtte sol. Aynı sırayla bir ölçü daha çal.",
+          "anlatim": "TTTT deseninde her T bir trampet vuruşu. Her tıkta bir kez vur. Birde sağ, ikide sol, üçte sağ, dörtte sol. Aynı sırayla bir ölçü daha çal.",
           "bak": "Bagetler sırayla mı iniyor?",
           "kontrol": "Sağ ve sol el sırayla aynı pede vuruyor.",
           "kurtarma": "Eller karışırsa sayılar yerine sağ, sol, sağ, sol de.",
           "ipucu": "Her ölçüye sağ elle başla.",
           "en": {
             "baslik": "Alternate hands",
-            "anlatim": "Hit the snare once per click. Right on one, left on two, right on three, left on four. Repeat for another bar.",
+            "anlatim": "In TTTT each T is a snare hit. Play once per click. Right on one, left on two, right on three, left on four. Repeat for another bar.",
             "ipucu": "Start each bar with your right hand.",
             "bak": "Do the sticks come down in turn?",
             "kurtarma": "If you mix up the hands, say right, left, right, left instead of numbers."
           },
           "hedef": {
             "desen": "TTTT",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dörtte sus",
-          "anlatim": "Trampette bir, iki, üç diye sağ, sol, sağ çal. Dört derken yalnızca tıkı dinle. Birde sağ elle yeniden gir.",
+          "anlatim": "TTT- deseninde T trampet vuruşu, - bir tık sus demek. İlk üç tıkta sağ, sol, sağ çal. Dörtte tıkı dinle. Birde sağ elle yeniden gir.",
           "bak": "Dörtte trampet susuyor mu?",
           "kontrol": "Üçüncü vuruşla yeni ölçü arasında bir tık boş kalıyor.",
           "kurtarma": "Erken giriyorsan dört derken iki bageti de pedden uzak tut.",
           "ipucu": "Susarken de say.",
           "en": {
             "baslik": "Rest on four",
-            "anlatim": "Play right, left, right on the snare on one, two, three. Listen to just the click as you say four. Come back in with your right hand on one.",
+            "anlatim": "In TTT-, T is a snare hit and - is a one-click rest. Play right, left, right on the first three clicks. Listen to the click on four. Start again with your right hand on one.",
             "ipucu": "Keep counting through the rest.",
             "bak": "Is the snare silent on four?",
             "kurtarma": "If you come in early, keep both sticks clear of the pad as you say four."
           },
           "hedef": {
             "desen": "TTT-",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -158,59 +165,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Topuğunu dayayarak çal",
-          "anlatim": "Sağ ayağının tabanını bas davul pedalına yerleştir. Topuğun pedalda kalsın. Ayak bileğinden hareketle ayağının önünü aşağı bastır, sonra pedalı bırak.",
+          "anlatim": "Sağ ayağının tabanını bas davul pedalına yerleştir. Topuğun pedalda kalsın. D--- deseninde D için bilekten hareketle ayağının önünü aşağı bastırıp bas davulu çal. Pedalı bırak. Her - işaretinde bir tık bekle.",
           "bak": "Topuğun pedalla temas ediyor mu?",
           "kontrol": "Sağ ayak basınca tok bir davul sesi duyuluyor.",
           "kurtarma": "Zil sesi geliyorsa sağdaki bas davul pedalını bul.",
           "ipucu": "Bagetler şimdilik beklesin.",
           "en": {
             "baslik": "Play heel down",
-            "anlatim": "Rest the sole of your right foot on the kick pedal. Keep your heel on the pedal. Move from the ankle to press down with the front of your foot, then release.",
+            "anlatim": "Rest the sole of your right foot on the kick pedal. Keep your heel down. In D---, play D by moving from the ankle and pressing the ball of your foot down to sound the kick. Release the pedal. Wait one click for each -.",
             "ipucu": "Let the sticks rest for now.",
             "bak": "Does your heel stay in contact with the pedal?",
             "kurtarma": "If you hear a cymbal, locate the kick pedal on the right."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Bir ve üçte bas",
-          "anlatim": "Yavaşça dörde say. Sağ ayağınla birde ve üçte bas davulu çal. İki ve dörtte pedalı bırak. Bir ölçü daha tekrarla.",
+          "anlatim": "Tıklarla birlikte dörde say. D-D- deseninde D için sağ ayakla bas davulu çal, - işaretinde pedalı bırak. Bir ve üçte bas, iki ve dörtte bırak. Bir ölçü daha tekrarla.",
           "bak": "Tok sesler arasında bir sayı boş mu?",
           "kontrol": "İki ve dörtte yeni bir bas davul sesi gelmiyor.",
           "kurtarma": "Her sayıda basıyorsan önce bas, bırak, bas, bırak diye söyle.",
           "ipucu": "Basarken de bırakırken de aynı hızda say.",
           "en": {
             "baslik": "Kick on one and three",
-            "anlatim": "Count slowly to four. Play the kick with your right foot on one and three. Release the pedal on two and four. Repeat for one more bar.",
+            "anlatim": "Count to four with the clicks. In D-D-, play the kick with your right foot for D and release the pedal on -. Press on one and three, release on two and four. Repeat for another bar.",
             "ipucu": "Count steadily through each press and release.",
             "bak": "Is there one empty count between low hits?",
             "kurtarma": "If you play every count, say press, release, press, release first."
           },
           "hedef": {
             "desen": "D-D-",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Sol elle cevap ver",
-          "anlatim": "Bir ve üçte sağ ayakla bas davulu çal. İki ve dörtte sol bagetle trampete vur. Düm, tak, düm, tak diye iki ölçü çal.",
+          "anlatim": "DTDT deseninde D için sağ ayakla bas davulu çal, T için sol bagetle trampete vur. Her tıkta bir harf çal. İki ölçü boyunca düm, tak, düm, tak diye say.",
           "bak": "El ve ayak sırayla mı çalıyor?",
           "kontrol": "Tok bas davul sesiyle keskin trampet sesi dönüşümlü geliyor.",
           "kurtarma": "Sesler üst üste binerse yalnızca birde bas, ikide vur ve dur.",
           "ipucu": "Sağ ayak, sol el.",
           "en": {
             "baslik": "Answer with your left hand",
-            "anlatim": "Play the kick with your right foot on one and three. Hit the snare with your left stick on two and four. Play boom, tap, boom, tap for two bars.",
+            "anlatim": "In DTDT, play the kick with your right foot for D and strike the snare with your left stick for T. Play one letter per click. Count boom, tap, boom, tap for two bars.",
             "ipucu": "Right foot, left hand.",
             "bak": "Do hand and foot take turns?",
             "kurtarma": "If the sounds overlap, just press on one, tap on two and stop."
           },
           "hedef": {
             "desen": "DTDT",
-            "bolum": 4
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -227,55 +241,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Açık zili dinle",
-          "anlatim": "Solda, sol pedalın üzerindeki zil pedi hi-hat. Sol pedalı tamamen bırak. Sağ bagetle bu zile bir kez vur ve sesin uzamasını dinle.",
+          "anlatim": "Solda, sol pedalın üzerindeki zil pedi hi-hat. Sol pedalı tamamen bırak. K--- deseninde K için sağ bagetle açık hi-hat’e vur. Her - işaretinde bir tık boyunca zilin uzayan sesini dinle.",
           "bak": "Zil sesi vuruştan sonra sürüyor mu?",
           "kontrol": "Baget uzaklaşınca zil sesi bir süre duyuluyor.",
           "kurtarma": "Ses hemen kesiliyorsa sol ayağının pedala baskı yapmadığını kontrol et.",
           "ipucu": "Tek vuruş yap ve dinle.",
           "en": {
             "baslik": "Listen to the open hi-hat",
-            "anlatim": "The cymbal pad on the left above the left pedal is the hi-hat. Release the left pedal completely. Strike this cymbal once with the right stick and listen to the sound ring out.",
+            "anlatim": "The cymbal pad above the left pedal is the hi-hat. Release the left pedal completely. In K---, strike the open hi-hat with your right stick for K. For each -, listen to the ringing sound for one click.",
             "ipucu": "Play once and listen.",
             "bak": "Does the cymbal ring after the hit?",
             "kurtarma": "If the sound cuts off, check that your left foot is putting no pressure on the pedal."
+          },
+          "hedef": {
+            "desen": "K---",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Zili kapat",
-          "anlatim": "Sol pedalı basılı tut. Pedal sesi geçince aynı zile sağ bagetle vur. Bu kısa sesi az önceki açık sesle karşılaştır.",
+          "anlatim": "Sol pedalı basılı tut. Pedal sesi geçince K--- desenini çal. K için sağ bagetle kapalı hi-hat’e vur. Her - işaretinde bir tık bekle. Bu kısa sesi az önceki açık sesle karşılaştır.",
           "bak": "Pedal basılıyken ses kısaldı mı?",
           "kontrol": "Kapalı hi-hat kısa bir çik sesi veriyor.",
           "kurtarma": "Ses uzuyorsa sol pedalı tam bastırıp tekrar vur.",
           "ipucu": "Önce kapat, sonra vur.",
           "en": {
             "baslik": "Close the hi-hat",
-            "anlatim": "Hold the left pedal down. Once the pedal sound fades, hit the same cymbal with your right stick. Compare this short sound with the open sound you just heard.",
+            "anlatim": "Hold the left pedal down. Once the pedal sound fades, play K---. For K, strike the closed hi-hat with your right stick. Wait one click for each -. Compare this short sound with the open sound you just heard.",
             "ipucu": "Close first, then strike.",
             "bak": "Did the sound get shorter with the pedal down?",
             "kurtarma": "If it still rings, press the left pedal all the way down and strike again."
+          },
+          "hedef": {
+            "desen": "K---",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dört kısa vuruş",
-          "anlatim": "Sol pedal basılı kalsın. Metronomu dakikada 50 vuruşa ayarla. Sağ elle her tıkta kapalı hi-hat çal. Dörde sayıp tekrarla.",
+          "anlatim": "Sol pedal basılı kalsın. KKKK deseninde her K için sağ elle kapalı hi-hat’e vur. Dakikada 50 vuruşta her tıkta bir kez çal. Dörde sayıp tekrarla.",
           "bak": "Her zil sesi kısa mı?",
           "kontrol": "Eşit aralıklı kısa zil sesleri duyuluyor.",
           "kurtarma": "Arada uzun ses çıkarsa sol ayağını sabit tutarak yeniden dene.",
           "ipucu": "Sol ayak sabit, sağ el çalar.",
           "en": {
             "baslik": "Four short hits",
-            "anlatim": "Keep the left pedal down. Set the metronome to 50 beats per minute. Play the closed hi-hat with your right hand on each click. Count to four and repeat.",
+            "anlatim": "Keep the left pedal down. In KKKK, strike the closed hi-hat with your right hand for each K. Play once per click at 50 bpm. Count to four and repeat.",
             "ipucu": "Left foot steady, right hand playing.",
             "bak": "Is each cymbal sound short?",
             "kurtarma": "If a hit rings out, try again with your left foot steady."
           },
           "hedef": {
-            "desen": "HHHH",
-            "bolum": 4
+            "desen": "KKKK",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -292,51 +317,66 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Sağ el ve sağ ayak",
-          "anlatim": "Sol pedalı basılı tut. Sağ elle her sayıda hi-hat çal. Bir ve üçte sağ ayağınla aynı anda bas davulu ekle. İki ve dörtte yalnız zil çalsın.",
+          "anlatim": "Sol pedalı basılı tut. DKDK deseninde her tıkta bir harf çal. D için sağ elle hi-hat’e vururken sağ ayakla bas davulu da çal. K için yalnız sağ elle hi-hat’e vur. Bir ve üçte elinle ayağın birlikte insin.",
           "bak": "Birde zil ve bas davul birlikte mi başlıyor?",
           "kontrol": "Bir ve üçte kısa zil sesiyle tok ses aynı anda başlıyor.",
           "kurtarma": "İki ayrı vuruş duyarsan yalnızca birde el ve ayağı birlikte dene.",
           "ipucu": "Birlikte, zil, birlikte, zil.",
           "en": {
             "baslik": "Right hand and right foot",
-            "anlatim": "Hold the left pedal down. Play the hi-hat with your right hand on every count. Add the kick with your right foot at the same instant on one and three. Play only hi-hat on two and four.",
+            "anlatim": "Hold the left pedal down. Play one letter of DKDK per click. For D, hit the hi-hat with your right hand and play the kick with your right foot together. For K, play just the hi-hat with your right hand. Hand and foot land together on one and three.",
             "ipucu": "Together, hat, together, hat.",
             "bak": "Do the hi-hat and kick start together on one?",
             "kurtarma": "If you hear two separate attacks, practise just the hand and foot together on one."
+          },
+          "hedef": {
+            "desen": "DKDK",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki eli buluştur",
-          "anlatim": "Sağ ayağı dinlendir. Sol pedal basılı kalsın. Sağ elin sol elinin üzerinden geçsin. Sağ elle her sayıda hi-hat çal. İki ve dörtte sol elle trampeti ekle.",
+          "anlatim": "Sol pedalı basılı tut. Sağ ayağı dinlendir. Sağ elin sol elinin üzerinden geçsin. KTKT deseninde her tıkta bir harf çal. K için sağ elle yalnız hi-hat’e vur. T için sağ elle hi-hat’e, sol elle trampete aynı anda vur. İki ve dörtte iki elin birlikte insin.",
           "bak": "Bagetler birbirine değmeden iniyor mu?",
           "kontrol": "İki ve dörtte trampetle zil birlikte duyuluyor.",
           "kurtarma": "Bagetler çarpışırsa dur. Sağ eli solun üstüne getirip yalnızca ikiyi çal.",
           "ipucu": "Sağ el üstte, sol el trampette.",
           "en": {
             "baslik": "Bring the hands together",
-            "anlatim": "Rest your right foot. Keep the left pedal down. Cross your right hand over your left. Play hi-hat with your right hand on each count. Add the snare with your left on two and four.",
+            "anlatim": "Hold the left pedal down. Rest your right foot. Cross your right hand over your left. Play one letter of KTKT per click. For K, play just the hi-hat with your right hand. For T, hit the hi-hat with your right hand and the snare with your left together. Both hands land on two and four.",
             "ipucu": "Right hand above, left hand on snare.",
             "bak": "Do the sticks come down without touching each other?",
             "kurtarma": "If the sticks collide, stop. Place your right hand above your left and play just beat two."
+          },
+          "hedef": {
+            "desen": "KTKT",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İlk ritmini çal",
-          "anlatim": "Sol pedalı basılı tut. Sağ elle her sayıda hi-hat çal. Bir ve üçte sağ ayakla bas davulu, iki ve dörtte sol elle trampeti ekle. İki ölçü çal.",
+          "anlatim": "Sol pedalı basılı tut. DTDT desenini iki ölçü çal. Her tıkta sağ elle kapalı hi-hat’e vur. D için zile sağ ayakla bas davulu ekle. T için zile sol elle trampeti ekle. Bir ve üçte D, iki ve dörtte T çal.",
           "bak": "Trampet girince sağ el çalmaya devam ediyor mu?",
           "kontrol": "Düm ve tak sırayla gelirken her sayıda kısa zil sesi duyuluyor.",
           "kurtarma": "Zil kesilirse önce yalnız sağ eli çal. Sonra ayağı, en son trampeti ekle.",
           "ipucu": "Sağ el hiç ara vermesin.",
           "en": {
             "baslik": "Play your first beat",
-            "anlatim": "Hold the left pedal down. Play hi-hat with your right hand on every count. Add the kick with your right foot on one and three and the snare with your left hand on two and four. Play two bars.",
+            "anlatim": "Hold the left pedal down. Play DTDT for two bars. Hit the closed hi-hat with your right hand on every click. For D, add the right-foot kick to the hi-hat. For T, add the left-hand snare to the hi-hat. Play D on one and three, T on two and four.",
             "ipucu": "Keep the right hand going.",
             "bak": "Does your right hand keep playing when the snare comes in?",
             "kurtarma": "If the hi-hat drops out, play just the right hand first. Add the foot, then the snare."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 2,
+            "tempo": 50
           }
         }
       ]
@@ -355,37 +395,64 @@
         {
           "tur": "vurmali",
           "baslik": "Sayıların arasını doldur",
-          "anlatim": "Sol pedalı basılı tut. Metronomu dakikada 50 vuruşa ayarla. “Bir ve iki ve üç ve dört ve” diye say. Sayıları tıklarla birlikte söyle. Aralara eşit aralıklarla “ve” ekle. Sağ elle her sözcükte hi-hat çal.",
+          "anlatim": "Sol pedalı basılı tut. Metronomu dakikada 50 vuruşa ayarla. “Bir ve iki ve üç ve dört ve” diye say. Sayıları tıklarla birlikte, “ve”leri iki tıkın tam ortasında söyle. KKKKKKKK deseninde her K için sağ elle kapalı hi-hat’e vur. Her sözcüğe bir vuruş düşsün.",
           "bak": "İki tık arasındaki zil tam ortada mı?",
           "kontrol": "Her tıkta ve iki tıkın tam ortasında birer kısa zil sesi duyuluyor.",
           "kurtarma": "Aralıklar eşit değilse önce çalmadan say, sonra sağ eli ekle.",
           "ipucu": "Her tıkta bir zil, arada bir zil daha.",
           "en": {
             "baslik": "Fill the gaps",
-            "anlatim": "Hold the left pedal down. Set the metronome to 50 beats per minute. Count “one and two and three and four and”. Say the numbers with the clicks. Put each “and” halfway between clicks. Play the hi-hat with your right hand on every word.",
+            "anlatim": "Hold the left pedal down. Set the metronome to 50 bpm. Count “one and two and three and four and”. Say the numbers on the clicks and each “and” halfway between clicks. In KKKKKKKK, play the closed hi-hat with your right hand for each K. Play one hit per word.",
             "ipucu": "One hi-hat on each click, one more in between.",
             "bak": "Is the extra hi-hat halfway between clicks?",
             "kurtarma": "If the spacing is uneven, count without playing first, then add your right hand."
           },
           "hedef": {
-            "desen": "HHHHHHHH",
-            "bolum": 8
+            "desen": "KKKKKKKK",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Bas davulu yerleştir",
-          "anlatim": "Sol pedalı basılı tut. Sağ elle hem sayılarda hem de “ve” derken hi-hat çal. Sağ ayakla yalnızca bir ve üçte bas davulu çal.",
+          "anlatim": "Sol pedalı basılı tut. “Bir ve iki ve üç ve dört ve” diye sayarken DKKKDKKK desenini çal. Her sözcükte bir harf ilerle. D için sağ elle hi-hat’e vururken sağ ayakla bas davulu da çal. K için yalnız sağ elle hi-hat’e vur. Bas davul bir ve üçe denk gelsin.",
           "bak": "Sağ ayak aradaki zil vuruşlarını da izliyor mu?",
           "kontrol": "“Ve” derken yalnızca zil duyuluyor. Bas davul bir ve üçte geliyor.",
           "kurtarma": "Ayak hızlanırsa aradaki zilleri çıkar. Ayak düzene girince geri ekle.",
           "ipucu": "Ayak yalnız bir ve üçte.",
           "en": {
             "baslik": "Place the kick",
-            "anlatim": "With the left pedal down, play hi-hat with your right hand on the numbers and the “ands”. Play the kick with your right foot only on counts one and three.",
+            "anlatim": "Hold the left pedal down. Play DKKKDKKK as you count “one and two and three and four and”. Play one letter per word. For D, hit the hi-hat with your right hand and play the kick with your right foot together. For K, play just the hi-hat with your right hand. The kick lands on one and three.",
             "ipucu": "Foot only on one and three.",
             "bak": "Is your right foot copying the extra hi-hat hits too?",
             "kurtarma": "If your foot speeds up, drop the extra hi-hats. Bring them back once your foot is steady."
+          },
+          "hedef": {
+            "desen": "DKKKDKKK",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sekizliklere trampeti ekle",
+          "anlatim": "Sol pedalı basılı tut. DKTKDKTK desenini “bir ve iki ve üç ve dört ve” diye sayarak çal. Her harfte sağ elle kapalı hi-hat’e vur. D için aynı anda sağ ayakla bas davulu, T için sol elle trampeti ekle. K için yalnız zili çal.",
+          "bak": "İki ve dörtte trampetle zil aynı anda mı duyuluyor?",
+          "kontrol": "Bir ve üçte bas davul, iki ve dörtte trampet zile eşlik ediyor. Her “ve”de yalnız zil duyuluyor.",
+          "kurtarma": "Trampet gecikirse önce “bir ve iki ve” diyerek ilk dört harfi çal. Sonra ölçüyü tamamla.",
+          "ipucu": "Her “ve”de sağ el tek başına çalar.",
+          "en": {
+            "baslik": "Add the snare to the eighth notes",
+            "anlatim": "Hold the left pedal down. Play DKTKDKTK as you count “one and two and three and four and”. Strike the closed hi-hat with your right hand on every letter. At the same time, add the right-foot kick for D or the left-hand snare for T. For K, play the hi-hat alone.",
+            "ipucu": "Your right hand plays alone on each “and”.",
+            "bak": "Do the snare and hi-hat sound together on two and four?",
+            "kurtarma": "If the snare is late, play the first four letters while counting “one and two and”. Then complete the bar."
+          },
+          "hedef": {
+            "desen": "DKTKDKTK",
+            "bolum": 2,
+            "tempo": 50
           }
         },
         {

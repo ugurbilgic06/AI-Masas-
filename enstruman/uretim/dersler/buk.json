@@ -44,19 +44,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tek sesi dinle",
-          "anlatim": "Sağ elindeki bagetle deriye bir kez hafifçe vur. Sesin sönmesini dinle. Kulağın rahatsız olursa dur.",
+          "anlatim": "D--- deseninde D, sağ elindeki bagetle deriye tek hafif vuruş demek. İlk tıkta vur. Her çizgide bir tık bekleyip sesin sönmesini dinle. Kulağın rahatsız olursa dur.",
           "bak": "Baget deriye bir kez mi değiyor?",
           "kurtarma": "İkinci bir tık duyarsan daha hafif vur ve bageti deriden uzaklaştır.",
           "ipucu": "Bir kez vur, dinle.",
           "kontrol": "Tek bir vuruş duyuluyor, ardından ses sönüyor.",
           "en": {
             "baslik": "Listen to one sound",
-            "anlatim": "Tap the head gently once with the stick in your right hand. Listen as the sound fades. Stop if it hurts your ears.",
+            "anlatim": "In D---, D means one gentle tap on the head with the stick in your right hand. Tap on the first click. Wait one click per dash and listen as the sound fades. Stop if the sound bothers your ears.",
             "bak": "Does the stick touch the head just once?",
             "kurtarma": "If you hear another click, tap more softly and move the stick away from the head.",
             "ipucu": "Tap once and listen."
+          },
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 1
           }
         }
       ]
@@ -91,14 +96,14 @@
         {
           "tur": "vurmali",
           "baslik": "D işaretini çal",
-          "anlatim": "Burada D, sağ elindeki bagetle deriye tek vuruş demek. Her tıkta bir D çal. Dördüncü tıkta vurup bitir.",
+          "anlatim": "DDDD deseninde her D için sağ elindeki bagetle deriye bir kez vur. Her tıkta bir vuruş çal ve dördüncü tıkta bitir.",
           "bak": "Her tıkla birlikte bir vuruş geliyor mu?",
           "kurtarma": "Öne geçiyorsan bir tur sadece tıkları dinle, sonra yeniden çal.",
           "ipucu": "Her tıkta bir D.",
           "kontrol": "Tık ve davul sesi birlikte duyuluyor.",
           "en": {
             "baslik": "Play the D symbol",
-            "anlatim": "Here D means one stroke on the head with the stick in your right hand. Play one D per click. Finish with the stroke on click four.",
+            "anlatim": "For each D in DDDD, strike the head once with the stick in your right hand. Play one stroke per click and finish on the fourth click.",
             "bak": "Does each stroke land with a click?",
             "kurtarma": "If you get ahead, listen to the clicks for one round and try again.",
             "ipucu": "One D per click."
@@ -112,14 +117,14 @@
         {
           "tur": "vurmali",
           "baslik": "Başa durmadan dön",
-          "anlatim": "Dörde kadar iki kez say. Her sayıda vur. Ekrandaki boşluk sadece iki grubu ayırıyor.",
+          "anlatim": "DDDD DDDD deseninde D, bagetle deriye tek vuruş demek. Dörde kadar iki kez say. Her sayıda vur. Ekrandaki boşluk sadece iki grubu ayırıyor.",
           "bak": "İkinci grubun başında hız değişiyor mu?",
           "kurtarma": "Geçişte takılırsan önce üç, dört, bir, iki diye sayarak çal.",
           "ipucu": "Dörtten hemen sonra bir.",
           "kontrol": "İki grup arasında fazladan boşluk duyulmuyor.",
           "en": {
             "baslik": "Keep going across the break",
-            "anlatim": "Count to four twice. Strike on every count. The space on screen just separates the groups.",
+            "anlatim": "In DDDD DDDD, D means one stick stroke on the drumhead. Count to four twice. Strike on every count. The space on screen just separates the groups.",
             "bak": "Does the speed change as the second group starts?",
             "kurtarma": "If the transition trips you up, play while counting three, four, one, two first.",
             "ipucu": "One follows four in time."
@@ -146,14 +151,14 @@
         {
           "tur": "vurmali",
           "baslik": "Bir ve üç",
-          "anlatim": "Her kısa çizgi bir tık sürer. Bir ve üçte deriye vur. İki ve dörtte saymaya devam et ama vurma.",
+          "anlatim": "D-D- deseninde D, bagetle deriye tek vuruş demek. Her kısa çizgi bir tık sürer. Bir ve üçte deriye vur. İki ve dörtte saymaya devam et ama vurma.",
           "bak": "İki ve dörtte baget deriden uzakta mı?",
           "kurtarma": "Boşlukta da vuruyorsan önce vur, bekle, vur, bekle de.",
           "ipucu": "Çizgide yeni vuruş yok.",
           "kontrol": "Vuruşların arasında yalnız tık ve önceki sesin kuyruğu duyuluyor.",
           "en": {
             "baslik": "One and three",
-            "anlatim": "Each dash lasts one click. Strike the head on one and three. Keep counting on two and four without striking.",
+            "anlatim": "In D-D-, D means one stick stroke on the drumhead. Each dash lasts one click. Strike the head on one and three. Keep counting on two and four without striking.",
             "bak": "Is the stick clear of the head on two and four?",
             "kurtarma": "If you play through a rest, say hit, wait, hit, wait first.",
             "ipucu": "No new stroke on a dash."
@@ -167,14 +172,14 @@
         {
           "tur": "vurmali",
           "baslik": "İki vuruş, iki sus",
-          "anlatim": "Bir ve ikide vur. Üç ve dördü sesli sayarak bekle.",
+          "anlatim": "DD-- deseninde D, bagetle deriye tek vuruş demek. Bir ve ikide vur. Üç ve dördü sesli sayarak bekle.",
           "bak": "İkinci vuruştan sonra sayış sürüyor mu?",
           "kurtarma": "Erken bitiriyorsan dört sayıyı da sesli söyle.",
           "ipucu": "Üçü ve dördü de say.",
           "kontrol": "Son iki sayıda yeni davul sesi yok.",
           "en": {
             "baslik": "Two strokes, two rests",
-            "anlatim": "Strike on one and two. Wait while counting three and four aloud.",
+            "anlatim": "In DD--, D means one stick stroke on the drumhead. Strike on one and two. Wait while counting three and four aloud.",
             "bak": "Does the count continue after the second stroke?",
             "kurtarma": "If you finish early, say all four counts aloud.",
             "ipucu": "Count three and four too."
@@ -188,14 +193,14 @@
         {
           "tur": "vurmali",
           "baslik": "İki kalıbı bağla",
-          "anlatim": "İlk grupta bir ve üçte çal. İkinci grupta bir ve ikide çal. Son iki tık boyunca bekle.",
+          "anlatim": "D-D- DD-- deseninde D, bagetle deriye tek vuruş demek. İlk grupta bir ve üçte çal. İkinci grupta bir ve ikide çal. Son iki tık boyunca bekle.",
           "bak": "İkinci grupta vuruşlar yaklaşıyor mu?",
           "kurtarma": "İkinci grubu karıştırırsan önce yalnız D D sus sus diye oku.",
           "ipucu": "Önce aralıklı, sonra yan yana.",
           "kontrol": "Önce aralıklı, sonra peş peşe iki vuruş duyuluyor.",
           "en": {
             "baslik": "Join the patterns",
-            "anlatim": "Play on one and three in the first group. Play on one and two in the second. Wait through the last two clicks.",
+            "anlatim": "In D-D- DD--, D means one stick stroke on the drumhead. Play on one and three in the first group. Play on one and two in the second. Wait through the last two clicks.",
             "bak": "Do the strokes come closer together in the second group?",
             "kurtarma": "If the second group is tricky, say D D rest rest on its own first.",
             "ipucu": "Spaced first, then together."
@@ -220,51 +225,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Temas yerini değiştir",
-          "anlatim": "Sağ elindeki bageti deriye yatık tutup yanıyla hafifçe vur. Bekle. Şimdi aynı deriye yalnız bagetin ucuyla vur.",
+          "anlatim": "K-T- deseninde sağ elindeki bageti deriye yatık tutup birde yanıyla hafifçe vur (K). İkide bekle. Üçte aynı deriye yalnız bagetin ucuyla vur (T). Dörtte dinle.",
           "bak": "İkinci vuruşta yalnız uç mu değiyor?",
           "kurtarma": "Farkı duymuyorsan vurmadan önce yanı ve ucu sırayla deriye değdirip bak.",
           "ipucu": "Önce yan, sonra uç.",
           "kontrol": "Önce bagetin yanı, sonra ucu deriye değiyor.",
           "en": {
             "baslik": "Change the contact point",
-            "anlatim": "Hold the stick in your right hand nearly parallel to the head and tap lightly with its side. Wait. Now tap the same head with just the tip.",
+            "anlatim": "For K-T-, hold the stick in your right hand nearly parallel to the head and tap lightly with its side on one (K). Rest on two. On three, tap the same head with just the tip (T). Listen on four.",
             "bak": "Does only the tip touch on the second stroke?",
             "kurtarma": "If the sounds seem alike, touch the side and then the tip to the head and look before playing again.",
             "ipucu": "Side first, then tip."
+          },
+          "hedef": {
+            "desen": "K-T-",
+            "tempo": 60,
+            "bolum": 1
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tınıları karşılaştır",
-          "anlatim": "Yan ve uç vuruşunu art arda çal. İkisini de hafif tut. Durup hangi sesin daha keskin geldiğini kendine söyle.",
+          "anlatim": "KT-- deseninde birde bagetin yanıyla (K), ikide ucuyla (T) deriye hafifçe vur. Üç ve dörtte beklerken hangi sesin daha keskin geldiğini kendine söyle.",
           "bak": "İki ses de hafif mi?",
           "kurtarma": "Biri çok yüksekse yalnız onu hafifletip çifti tekrarla.",
           "ipucu": "İki hafif ses, iki tını.",
           "kontrol": "Vuruşlar benzer gürlükte, tınıları farklı duyuluyor.",
           "en": {
             "baslik": "Compare the tones",
-            "anlatim": "Play a side stroke followed by a tip stroke. Keep both soft. Pause and tell yourself which sounded sharper.",
+            "anlatim": "In KT--, tap the head lightly with the side of the stick on one (K) and the tip on two (T). As you rest on three and four, tell yourself which sound was sharper.",
             "bak": "Are both sounds soft?",
             "kurtarma": "If one is too loud, soften just that stroke and repeat the pair.",
             "ipucu": "Two soft sounds, two tones."
+          },
+          "hedef": {
+            "desen": "KT--",
+            "tempo": 60,
+            "bolum": 1
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Yan, uç, sus, sus",
-          "anlatim": "Dörde kadar say. Birde yanla, ikide uçla vur. Üç ve dörtte dinle. Aynı sırayı tekrarla.",
+          "anlatim": "KT-- KT-- desenini iki grup halinde çal. Her grupta birde bagetin yanıyla (K), ikide ucuyla (T) deriye vur. Üç ve dörtte dinle.",
           "bak": "Her tur aynı tınıyla mı başlıyor?",
           "kurtarma": "Sıra tersine dönerse suslarda bageti yan vuruşa hazırla.",
           "ipucu": "Her tura yanla başla.",
           "kontrol": "Her turda aynı iki tını aynı sırayla duyuluyor.",
           "en": {
             "baslik": "Side, tip, rest, rest",
-            "anlatim": "Count to four. Play the side on one and the tip on two. Listen on three and four. Repeat in the same order.",
+            "anlatim": "Play KT-- KT-- in two groups. In each group, strike the head with the side of the stick on one (K) and the tip on two (T). Listen on three and four.",
             "bak": "Does each round start with the same tone?",
             "kurtarma": "If the order flips, prepare the side stroke during the rests.",
             "ipucu": "Start each round with the side."
+          },
+          "hedef": {
+            "desen": "KT-- KT--",
+            "tempo": 60,
+            "bolum": 1
           }
         }
       ]
@@ -297,35 +317,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Tek bagetle iki ses",
-          "anlatim": "Sağ elindeki bagetle deriye çok hafif ve kısa vur. Hemen ardından biraz daha güçlü vur ve ikinci sesi çınlamaya bırak. Elin yorulursa ara ver.",
+          "anlatim": "DD-- deseninde her D, sağ elindeki bagetle deriye tek vuruş demek. Birinci tıkta kısa ve çok hafif vur. İki tıkın tam ortasında biraz daha güçlü vur. İkinci tık boyunca vurma, sesi çınlamaya bırak. Elin yorulursa ara ver.",
           "bak": "İkinci sesin çınlaması duyuluyor mu?",
           "kurtarma": "Sesler birleşirse arayı biraz aç. İki sesi duyunca arayı yeniden kısalt.",
           "ipucu": "İlkini hafif tut.",
           "kontrol": "İki ayrı vuruş duyuluyor, ikincisi daha güçlü ve uzun.",
           "en": {
             "baslik": "Two sounds with one stick",
-            "anlatim": "With the stick in your right hand, give the head a very soft, short tap. Immediately play a slightly stronger stroke and let it ring. Rest if your hand gets tired.",
+            "anlatim": "In DD--, each D is one stroke on the head with the stick in your right hand. Play a short, very soft tap on the first click. Strike a little harder halfway between clicks. Let the sound ring through the second beat without striking again. Rest if your hand gets tired.",
             "bak": "Can you hear the second sound ring out?",
             "kurtarma": "If the sounds merge, space them out a little. Bring them closer once you hear both.",
             "ipucu": "Keep the first stroke soft."
+          },
+          "hedef": {
+            "desen": "DD--",
+            "tempo": 80,
+            "bolum": 2
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Çiftler arasında bekle",
-          "anlatim": "Birde hızlı çifti çal. İkiyi sayarken bekle. Üçte aynı çifti çal, dörtte bekle.",
+          "anlatim": "DD-- DD-- deseninde her D için bagetle deriye bir kez vur. Her sayımı ikiye böl. Bir ve üçte kısa ve hafif vur, bu sayımların ikinci yarısında biraz daha güçlü vur. İki ve dörtte sesi çınlamaya bırak.",
           "bak": "İki ve dörtte yeni vuruş var mı?",
           "kurtarma": "Çift ikinci sayıya taşıyorsa daha yavaş say.",
           "ipucu": "Çifti tek sayıma sığdır.",
           "kontrol": "Her kısa çiftin ardından belirgin bir boşluk duyuluyor.",
           "en": {
             "baslik": "Pause between pairs",
-            "anlatim": "Play the quick pair on one. Wait as you count two. Play the same pair on three and wait on four.",
+            "anlatim": "In DD-- DD--, strike the head once with the stick for each D. Divide each beat in half. Play a short, soft tap on one and three, then strike a little harder on the second half of each of those beats. Let the sound ring on two and four.",
             "bak": "Is there a new stroke on two or four?",
             "kurtarma": "If the pair spills into count two, count more slowly.",
             "ipucu": "Fit the pair into one count."
+          },
+          "hedef": {
+            "desen": "DD-- DD--",
+            "tempo": 96,
+            "bolum": 2
           }
         }
       ]
@@ -344,14 +374,14 @@
         {
           "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Sağ elindeki bagetle birde vur. İkide bekle. Üç ve dörtte birer kez vur.",
+          "anlatim": "D-DD deseninde D, bagetle deriye tek vuruş demek. Birde vur, ikide bekle. Üç ve dörtte birer kez vur.",
           "bak": "Sus ikinci sayıya mı denk geliyor?",
           "kurtarma": "Sondaki iki vuruş hızlanırsa her birini ayrı bir tıkla çal.",
           "ipucu": "Bir, sus, üç, dört.",
           "kontrol": "Tek sesten sonra bir boşluk ve iki eşit vuruş duyuluyor.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "With the stick in your right hand, strike on one. Wait on two. Play one stroke each on three and four.",
+            "anlatim": "In D-DD, D means one stick stroke on the drumhead. Strike on one and rest on two. Play one stroke each on three and four.",
             "bak": "Does the rest fall on count two?",
             "kurtarma": "If the last two strokes rush, match each to a separate click.",
             "ipucu": "One, rest, three, four."
@@ -365,14 +395,14 @@
         {
           "tur": "vurmali",
           "baslik": "Cevabı ekle",
-          "anlatim": "Soruyu çal. Sonraki dört sayıda bir ve ikide vur, üçte bekle, dörtte vur.",
+          "anlatim": "D-DD DD-D deseninde D, bagetle deriye tek vuruş demek. Soruyu çal. Sonraki dört sayıda bir ve ikide vur, üçte bekle, dörtte vur.",
           "bak": "Cevapta sus üçüncü sayıda mı?",
           "kurtarma": "Suslar karışırsa önce cevabı tek başına vur, vur, sus, vur diye söyle.",
           "ipucu": "Soruda ikide, cevapta üçte bekle.",
           "kontrol": "İlk grupta ikinci, sonraki grupta üçüncü tıkta davul vuruşu yok.",
           "en": {
             "baslik": "Add the response",
-            "anlatim": "Play the call. Over the next four counts, strike on one and two, wait on three and strike on four.",
+            "anlatim": "In D-DD DD-D, D means one stick stroke on the drumhead. Play the call. Over the next four counts, strike on one and two, wait on three and strike on four.",
             "bak": "Is the rest on three in the response?",
             "kurtarma": "If the rests get mixed up, say the response alone first. Hit, hit, rest, hit.",
             "ipucu": "Rest on two in the call and three in the response."
@@ -384,19 +414,24 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Son sesi çiftle",
-          "anlatim": "Kendi hızında çal. İlk dört sayıda bir, üç ve dörtte vur. Sonraki dört sayıda bir ve ikide vur, üçte bekle. Cevapta dört derken hızlı çifti çal ve sesi dinle.",
+          "anlatim": "D---D-D- D-D---DD deseninde D, bagetle deriye tek vuruş demek. Her sayıma iki işaret düşer. Soruda bir, üç ve dörtte vur. Cevapta bir ve ikide vur, üçte bekle. Dörtte hafif vur, sayımın ikinci yarısında biraz daha güçlü vur ve sesi dinle.",
           "bak": "Hızlı çift yalnız cevabın sonunda mı geliyor?",
           "kurtarma": "Bitiş zor gelirse yalnız cevabı çalış. Vur, vur, sus, ta-taa diye say.",
           "ipucu": "Yalnız cevabın son vuruşunu çiftle.",
           "kontrol": "Soru tek vuruşla, cevap hafif başlayıp güçlenen bir çiftle bitiyor.",
           "en": {
             "baslik": "Double the final stroke",
-            "anlatim": "Play at your own pace. Strike on one, three and four in the first group. In the next group, strike on one and two, then wait on three. Play the quick pair on four in the response and listen as it fades.",
+            "anlatim": "In D---D-D- D-D---DD, D means one stick stroke on the drumhead. Each beat has two symbols. Strike on one, three and four in the call. In the response, strike on one and two, then rest on three. Tap softly on four, strike a little harder halfway through that beat and listen as the sound fades.",
             "bak": "Does the quick pair come only at the end of the response?",
             "kurtarma": "If the ending is tricky, practise just the response. Count hit, hit, rest, ta-taa.",
             "ipucu": "Double only the last stroke of the response."
+          },
+          "hedef": {
+            "desen": "D---D-D- D-D---DD",
+            "tempo": 80,
+            "bolum": 2
           }
         }
       ]

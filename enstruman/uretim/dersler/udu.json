@@ -58,6 +58,27 @@
             "kurtarma": "If you hear only a slap, cover the hole silently to find the spot. Strike that spot lightly.",
             "ipucu": "Cover and release right away."
           }
+        },
+        {
+          "baslik": "Bası sayarak çal",
+          "bak": "Üçte yeniden vurana kadar elin bekliyor mu?",
+          "kontrol": "Bir ve üçte bas duyuluyor. İki ve dörtte yeni vuruş yok.",
+          "kurtarma": "Erken vurursan önce “dum, sus, dum, sus” diye say.",
+          "ipucu": "Boş sayılarda sesi dinle.",
+          "en": {
+            "baslik": "Play bass to a count",
+            "bak": "Does your hand wait until three to strike again?",
+            "kurtarma": "If you come in early, count “dum, rest, dum, rest” first.",
+            "ipucu": "Listen to the sound during the rests.",
+            "anlatim": "D-D-. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. Keep the top open. Count evenly to four. Play bass on one and three, listen on two and four. Stop if your hand hurts."
+          },
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "anlatim": "D-D-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. Üst ağız açık kalsın. Dörde kadar eşit aralıklarla say. Bir ve üçte bas çal, iki ve dörtte dinle. Elin acırsa dur."
         }
       ]
     },
@@ -73,38 +94,43 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Gövdeye dokun",
-          "anlatim": "Sağ elinin parmak uçlarıyla gövdenin sağındaki bombeli kil yüzeye hafifçe vur. Parmaklarını kaldır ve tık sesini dinle.",
+          "anlatim": "T-T-. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Çizgide yeni vuruş yapma. Gövdenin sağındaki bombeli yüzeyi kullan. Bir ve üçte vur, iki ve dörtte kısa tık sesini dinle.",
           "bak": "Parmak uçları kil yüzeye mi geliyor?",
           "kurtarma": "Ses karışıksa parmak uçlarını kilin aynı noktasına birlikte indir.",
           "ipucu": "Sağ el, hafif tık.",
           "kontrol": "Kısa, belirgin bir tık duyuluyor.",
           "en": {
             "baslik": "Tap the body",
-            "anlatim": "Tap the curved clay on the right side of the body lightly with your right fingertips. Lift your fingers and listen for the tap.",
+            "anlatim": "T-T-. For T, tap the body lightly with your right fingertips and lift them. A dash means no new stroke. Use the curved surface on the right side of the body. Tap on one and three and listen to the short tap on two and four.",
             "bak": "Do the fingertips land on the clay?",
             "kurtarma": "If the sound is messy, land your fingertips together on the same spot on the clay.",
             "ipucu": "Right hand, light tap."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "tempo": 60,
+            "bolum": 1
           }
         },
         {
           "tur": "vurmali",
           "baslik": "Dört eşit tık",
-          "anlatim": "T, sağ parmak uçlarıyla gövdeye vur demek. Bir, iki, üç, dört diye yavaşça say. Her sayıda bir tık çal.",
+          "anlatim": "TTTT. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Birden dörde kadar yavaşça say. Her sayıda bir tık çal.",
           "bak": "Tıklar eşit aralıklarla mı geliyor?",
           "kurtarma": "Hızlanırsan önce yalnız say, sonra tıkları ekle.",
           "ipucu": "Her sayıya bir tık.",
           "kontrol": "Her sayıyla birlikte tek bir tık duyuluyor.",
           "en": {
             "baslik": "Four even taps",
-            "anlatim": "T means a tap on the body with your right fingertips. Count slowly from one to four. Play one tap per count.",
+            "anlatim": "TTTT. For T, tap the body lightly with your right fingertips and lift them. Count slowly from one to four. Play one tap per count.",
             "bak": "Are the taps evenly spaced?",
             "kurtarma": "If you speed up, count alone first, then add the taps.",
             "ipucu": "One tap per count."
           },
           "hedef": {
-            "desen": "T T T T",
+            "desen": "TTTT",
             "tempo": 60,
             "bolum": 1
           }
@@ -112,20 +138,20 @@
         {
           "tur": "vurmali",
           "baslik": "Bas ve tık",
-          "anlatim": "D, sol avuç tabanınla yan deliğe vurup hemen aç demek. Üst ağız açık kalsın. Bir ve üçte bas, iki ve dörtte sağ elle tık çal.",
+          "anlatim": "DTDT. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Üst ağız açık kalsın. Bir ve üçte bas, iki ve dörtte tık çal.",
           "bak": "Sol ve sağ el sırayla mı vuruyor?",
           "kurtarma": "Eller birlikte inerse önce tek bir bas çal. Ses sönünce bir tık ekle.",
           "ipucu": "Sol, sağ, sol, sağ.",
           "kontrol": "Dolgun basla ince tık sırayla duyuluyor.",
           "en": {
             "baslik": "Bass and tap",
-            "anlatim": "D means a left palm heel stroke on the side hole with an immediate release. Keep the top open. Play bass on one and three and a right-hand tap on two and four.",
+            "anlatim": "DTDT. For D, lightly strike the side hole with the heel of your left palm and release immediately. For T, tap the body lightly with your right fingertips and lift them. Keep the top open. Play bass on one and three and tap on two and four.",
             "bak": "Do the left and right hands alternate?",
             "kurtarma": "If both hands land together, play one bass stroke. Add a tap once it fades.",
             "ipucu": "Left, right, left, right."
           },
           "hedef": {
-            "desen": "D T D T",
+            "desen": "DTDT",
             "tempo": 60,
             "bolum": 1
           }
@@ -146,20 +172,20 @@
         {
           "tur": "vurmali",
           "baslik": "Bası dinle",
-          "anlatim": "Çizgi bir sayı boyunca yeni vuruş yok demek. Sol avucunla bir ve üçte yan deliğe vurup hemen aç. İki ve dörtte sesi dinle.",
+          "anlatim": "D-D-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. Bir ve üçte bas çal. İki ve dördü sesli sayarken ellerini dinlendir.",
           "bak": "İki ve dörtte eller bekliyor mu?",
           "kurtarma": "Boşluğu kısaltırsan “vur, bekle, vur, bekle” diye eşit aralıklarla söyle.",
           "ipucu": "Ses sürebilir, el bekler.",
           "kontrol": "Bas sesinin ardından yeni bir vuruş gelmeden bir sayı geçiyor.",
           "en": {
             "baslik": "Let the bass ring",
-            "anlatim": "A dash means one count without a new stroke. Strike and release the side hole with your left palm on one and three. Listen on two and four.",
+            "anlatim": "D-D-. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. Play bass on one and three. Rest your hands as you count two and four aloud.",
             "bak": "Are both hands still on two and four?",
             "kurtarma": "If you shorten the rest, say “play, wait, play, wait” evenly.",
             "ipucu": "Let it ring while your hand waits."
           },
           "hedef": {
-            "desen": "D - D -",
+            "desen": "D-D-",
             "tempo": 60,
             "bolum": 1
           }
@@ -167,20 +193,20 @@
         {
           "tur": "vurmali",
           "baslik": "Üçte cevap ver",
-          "anlatim": "Birde sol elle bas çal. İkiyi boş bırak. Üçte sağ parmaklarınla gövdeye vur. Dördü de sayıp bekle.",
+          "anlatim": "D-T-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Birde bas çal, ikide bekle. Üçte tıkla cevap ver, dördü de say.",
           "bak": "Sağ el üçü bekliyor mu?",
           "kurtarma": "Tık erken gelirse ikiyi sesli söyle.",
           "ipucu": "Birde bas, üçte tık.",
           "kontrol": "Basla tık arasında bir boş sayı duyuluyor.",
           "en": {
             "baslik": "Answer on three",
-            "anlatim": "Play a left-hand bass on one. Rest on two. Tap the body with your right fingertips on three. Count four and wait.",
+            "anlatim": "D-T-. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. For T, tap the body lightly with your right fingertips and lift them. Play bass on one and wait on two. Answer with a tap on three and count four as well.",
             "bak": "Does the right hand wait for three?",
             "kurtarma": "If the tap comes early, say two aloud.",
             "ipucu": "Bass on one, tap on three."
           },
           "hedef": {
-            "desen": "D - T -",
+            "desen": "D-T-",
             "tempo": 60,
             "bolum": 1
           }
@@ -188,20 +214,20 @@
         {
           "tur": "vurmali",
           "baslik": "Dördü doldur",
-          "anlatim": "Birde bas çal, ikide bekle. Üç ve dörtte sağ elinle birer tık çal. Aynı sırayı birkaç kez tekrarla.",
+          "anlatim": "D-TT. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Birde bas çal, ikide bekle. Üç ve dörtte birer tık çal. Aynı tempoda başa dön.",
           "bak": "Üç ve dört birbirine yaklaşıyor mu?",
           "kurtarma": "Tıklar sıkışırsa üç ve dördü önce tek başına sayarak çal.",
           "ipucu": "Bas, bekle, tık, tık.",
           "kontrol": "İki tık ayrı duyuluyor ve ardından bas aynı tempoda geliyor.",
           "en": {
             "baslik": "Fill beat four",
-            "anlatim": "Play bass on one and wait on two. Tap once with your right hand on each of beats three and four. Repeat a few times.",
+            "anlatim": "D-TT. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. For T, tap the body lightly with your right fingertips and lift them. Play bass on one and wait on two. Tap on three and four. Start again at the same tempo.",
             "bak": "Do beats three and four bunch up?",
             "kurtarma": "If the taps bunch up, count and play beats three and four on their own first.",
             "ipucu": "Bass, wait, tap, tap."
           },
           "hedef": {
-            "desen": "D - T T",
+            "desen": "D-TT",
             "tempo": 60,
             "bolum": 1
           }
@@ -220,51 +246,66 @@
       "dk": 3,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Avucunu beklet",
-          "anlatim": "Üst ağız açık kalsın. Birde sol avuç tabanınla yan deliğe hafifçe vur. İkiyi sayana kadar deliği kapalı tut, sonra elini kaldır.",
+          "anlatim": "K---. K için sol avuç tabanınla yan deliğe hafifçe vur, iki sayım boyunca kapalı tut, sonra aç. Çizgide yeni vuruş yapma. Üst ağız açık kalsın. Birde vur, iki boyunca elini yerinde tut. Üçte elini kaldır, dörtte dinle.",
           "bak": "Sol avuç ikide hâlâ yerinde mi?",
           "kurtarma": "Elin kendiliğinden kalkarsa vurmadan örtüp ikiye kadar say.",
           "ipucu": "Ört, ikiye kadar bekle.",
           "kontrol": "İkiyi sayarken yan delik kapalı kalıyor.",
           "en": {
             "baslik": "Keep your palm in place",
-            "anlatim": "Keep the top open. On one, strike the side hole lightly with the heel of your left palm. Keep it covered through the count of two, then lift your hand.",
+            "anlatim": "K---. For K, lightly strike the side hole with the heel of your left palm, keep it covered for two counts, then release. A dash means no new stroke. Keep the top open. Strike on one and hold through two. Lift your hand on three and listen on four.",
             "bak": "Is the left palm still in place on two?",
             "kurtarma": "If your hand springs back, cover the hole without striking and count to two.",
             "ipucu": "Cover and hold through two."
+          },
+          "hedef": {
+            "desen": "K---",
+            "tempo": 60,
+            "bolum": 1
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Hemen aç",
-          "anlatim": "Şimdi aynı yere aynı hafiflikle vur. Bu kez sol avucunu hemen kaldır. Sesin sonunu dinle.",
+          "anlatim": "D---. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. Üst ağız açık kalsın. Birde aynı yere aynı hafiflikle vur. İki, üç ve dördü sayarken sesin nasıl söndüğünü dinle.",
           "bak": "Sol el vuruşla birlikte geri geliyor mu?",
           "kurtarma": "Elin geç kalkarsa saymayı bırakıp tek bir hafif vuruş dene.",
           "ipucu": "Vurur vurmaz aç.",
           "kontrol": "Ses sürerken yan delik yeniden açık.",
           "en": {
             "baslik": "Release at once",
-            "anlatim": "Strike the same spot just as lightly. This time lift your left palm immediately. Listen to the end of the sound.",
+            "anlatim": "D---. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. Keep the top open. Strike the same spot just as lightly on one. Listen to the sound fade as you count two, three and four.",
             "bak": "Does the left hand bounce back on contact?",
             "kurtarma": "If your hand comes away late, stop counting and try one light stroke.",
             "ipucu": "Release as soon as you strike."
+          },
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 1
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "İki sesi karşılaştır",
-          "anlatim": "Üst ağız açıkken yan deliğe iki ayrı vuruş yap. İlkinde avucunu iki sayım tut. İkincisinde hemen kaldır. Hangisi kulağına daha çok “du” gibi geliyor?",
+          "anlatim": "K---D---. K için sol avuç tabanınla yan deliğe hafifçe vur, iki sayım boyunca kapalı tut, sonra aç. Çizgide yeni vuruş yapma. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Üst ağız açıkken iki kez dörde kadar say. İlk turda birde vurup üçte aç. İkinci turda birde vurup hemen aç. Hangisi daha çok “du” gibi geliyor?",
           "bak": "Yalnızca elin kalkış zamanı mı değişiyor?",
           "kurtarma": "Fark belirsizse sesler birbirine karışmasın diye arada biraz daha bekle.",
           "ipucu": "Aynı güç, farklı süre.",
           "kontrol": "İlk vuruşta el bekliyor, ikincide hemen kalkıyor.",
           "en": {
             "baslik": "Compare the sounds",
-            "anlatim": "With the top open, play two separate strokes on the side hole. Hold your palm in place for two counts on the first. Release immediately on the second. Which sounds more like “doo” to you?",
+            "anlatim": "K---D---. For K, lightly strike the side hole with the heel of your left palm, keep it covered for two counts, then release. A dash means no new stroke. For D, lightly strike the side hole with the heel of your left palm and release immediately. With the top open, count to four twice. In the first round, strike on one and release on three. In the second, strike on one and release immediately. Which sounds more like “doo”?",
             "bak": "Is only the release timing changing?",
             "kurtarma": "If the difference is unclear, wait longer between strokes so the sounds stay separate.",
             "ipucu": "Same force, different hold time."
+          },
+          "hedef": {
+            "desen": "K---D---",
+            "tempo": 60,
+            "bolum": 1
           }
         }
       ]
@@ -281,51 +322,66 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üst ağız açık",
-          "anlatim": "Sağ elini üst ağızdan uzak tut. Sol avuç tabanınla yan deliğe vurup hemen aç. Ses sönünce aynı vuruşu tekrarla.",
+          "anlatim": "D-D-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. Sağ elini üst ağızdan uzak tut. Bir ve üçte bas çal, iki ve dörtte dinle.",
           "bak": "Üst ağız tümüyle açık mı?",
           "kurtarma": "Ses değişiyorsa sol avucunun her seferinde aynı yere gelmesine dikkat et.",
           "ipucu": "Bu sesi aklında tut.",
           "kontrol": "İki vuruşta da benzer bir bas sesi duyuluyor.",
           "en": {
             "baslik": "Top open",
-            "anlatim": "Keep your right hand clear of the top opening. Strike and release the side hole with the heel of your left palm. Repeat once the sound fades.",
+            "anlatim": "D-D-. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. Keep your right hand clear of the top opening. Play bass on one and three and listen on two and four.",
             "bak": "Is the top fully open?",
             "kurtarma": "If the sound changes, land your left palm on the same spot each time.",
             "ipucu": "Remember this sound."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Üst ağzı ört",
-          "anlatim": "Sağ avucunu vurmadan üst ağzın üzerine koy ve ağzı kapalı tut. Sol elinle yan deliğe yine vurup hemen aç. Seste ne değişti?",
+          "anlatim": "D-D-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. Başlamadan sağ avucunla üst ağzı sessizce ört. Bir ve üçte bas çalarken üst ağız kapalı kalsın. Önceki tura göre ses nasıl değişti?",
           "bak": "Sol el kalkarken sağ avuç yerinde mi?",
           "kurtarma": "İki el birlikte kalkıyorsa önce sağ avucunu yerleştir, bir sayı bekle, sonra solla vur.",
           "ipucu": "Sağ el örter, sol el vurur.",
           "kontrol": "Yan delik açıldığında üst ağız hâlâ kapalı.",
           "en": {
             "baslik": "Cover the top",
-            "anlatim": "Rest your right palm over the top opening without striking and keep it covered. Strike and immediately release the side hole again with your left hand. What changed in the sound?",
+            "anlatim": "D-D-. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. Before you start, silently cover the top opening with your right palm. Keep it covered as you play bass on one and three. How did the sound change from the last round?",
             "bak": "Does the right palm stay in place as the left hand lifts?",
             "kurtarma": "If both hands lift together, place your right palm first, wait one count, then strike with the left.",
             "ipucu": "Right covers, left strikes."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
           }
         },
         {
-          "tur": "serbest",
+          "tur": "vurmali",
           "baslik": "Açık ve kapalı",
-          "anlatim": "Birde üst ağız açıkken sol elle bas çal. İkide sağ avucunla üst ağzı sessizce ört. Üçte solla aynı bas vuruşunu yap. Dörtte sağ elini kaldır. Tekrarla.",
+          "anlatim": "D-D-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. Çizgide yeni vuruş yapma. Birde üst ağız açıkken bas çal. İkide sağ avucunla üst ağzı sessizce ört. Üçte aynı bası çal. Dörtte sağ elini kaldır ve başa dön.",
           "bak": "Sağ el iki ve dörtte sessizce hareket ediyor mu?",
           "kurtarma": "Farkı duyamazsan sağ avucunun üst ağzı tam örttüğüne bak.",
           "ipucu": "Vur, ört, vur, aç.",
           "kontrol": "Bir ve üçteki basların tınıları farklı duyuluyor.",
           "en": {
             "baslik": "Open and covered",
-            "anlatim": "On one, play a left-hand bass with the top open. On two, silently cover the top with your right palm. On three, repeat the left-hand bass stroke. On four, lift your right hand. Repeat.",
+            "anlatim": "D-D-. For D, lightly strike the side hole with the heel of your left palm and release immediately. A dash means no new stroke. Play bass on one with the top open. On two, silently cover the top with your right palm. Play the same bass stroke on three. Lift your right hand on four and repeat.",
             "bak": "Does the right hand move quietly on two and four?",
             "kurtarma": "If you hear no difference, check that your right palm fully covers the top.",
             "ipucu": "Strike, cover, strike, uncover."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
           }
         }
       ]
@@ -344,20 +400,20 @@
         {
           "tur": "vurmali",
           "baslik": "Soruyu çal",
-          "anlatim": "Üst ağzı açık bırak. Birde sol elle bas, ikide sağ elle tık çal. Üçte bekle, dörtte sağ elle bir tık daha çal.",
+          "anlatim": "DT-T. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Çizgide yeni vuruş yapma. Üst ağzı açık bırak. Birde sol elle bas, ikide sağ elle tık çal. Üçte bekle, dörtte sağ elle bir tık daha çal.",
           "bak": "Üçte iki el de bekliyor mu?",
           "kurtarma": "Üçte de vuruyorsan önce ritmi “dum, tık, sus, tık” diye söyle.",
           "ipucu": "Dum, tık, sus, tık.",
           "kontrol": "İki tık arasında bir sayı boş kalıyor.",
           "en": {
             "baslik": "Play the call",
-            "anlatim": "Leave the top open. Play a left-hand bass on one and a right-hand tap on two. Wait on three and add another right-hand tap on four.",
+            "anlatim": "DT-T. For D, lightly strike the side hole with the heel of your left palm and release immediately. For T, tap the body lightly with your right fingertips and lift them. A dash means no new stroke. Leave the top open. Play a left-hand bass on one and a right-hand tap on two. Wait on three and add another right-hand tap on four.",
             "bak": "Do both hands wait on three?",
             "kurtarma": "If you strike on three, say “boom, tap, rest, tap” first.",
             "ipucu": "Boom, tap, rest, tap."
           },
           "hedef": {
-            "desen": "D T - T",
+            "desen": "DT-T",
             "tempo": 60,
             "bolum": 1
           }
@@ -365,20 +421,20 @@
         {
           "tur": "vurmali",
           "baslik": "Cevabı çal",
-          "anlatim": "Yine birde bas, ikide tık çal. Bu kez üçte sol elle bir bas daha çal ve dördü boş bırak.",
+          "anlatim": "DTD-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Çizgide yeni vuruş yapma. Yine birde bas, ikide tık çal. Bu kez üçte sol elle bir bas daha çal ve dördü boş bırak.",
           "bak": "Üçte sol el mi vuruyor?",
           "kurtarma": "Dörtte tık gelirse sağ elini ikiden sonra dinlendir.",
           "ipucu": "Dum, tık, dum, sus.",
           "kontrol": "Cevap bir bas sesiyle bitiyor, dörtte yeni vuruş yok.",
           "en": {
             "baslik": "Play the response",
-            "anlatim": "Again play bass on one and tap on two. This time add a left-hand bass on three and rest on four.",
+            "anlatim": "DTD-. For D, lightly strike the side hole with the heel of your left palm and release immediately. For T, tap the body lightly with your right fingertips and lift them. A dash means no new stroke. Again play bass on one and tap on two. This time add a left-hand bass on three and rest on four.",
             "bak": "Does the left hand strike on three?",
             "kurtarma": "If you hear a tap on four, rest your right hand after two.",
             "ipucu": "Boom, tap, boom, rest."
           },
           "hedef": {
-            "desen": "D T D -",
+            "desen": "DTD-",
             "tempo": 60,
             "bolum": 1
           }
@@ -386,20 +442,20 @@
         {
           "tur": "vurmali",
           "baslik": "Soru ve cevabı bağla",
-          "anlatim": "İki kez dörde kadar say. İlk dörtte soruyu, sonraki dörtte cevabı çal. Araya fazladan sayı koyma. Cevabın sonundaki boşluğu sayıp başa dön.",
+          "anlatim": "DT-TDTD-. D için sol avuç tabanınla yan deliğe hafifçe vurup hemen aç. T için sağ parmak uçlarınla gövdeye hafifçe vurup parmaklarını kaldır. Çizgide yeni vuruş yapma. İki kez dörde kadar say. İlk dörtte soruyu, sonraki dörtte cevabı çal. Araya fazladan sayı koyma. Cevabın sonundaki boşluğu sayıp başa dön.",
           "bak": "Sorunun son tıkından hemen sonraki sayıda bas geliyor mu?",
           "kurtarma": "Geçişte durursan sorunun dördüyle cevabın birini art arda çal. Sağ elle tık, sol elle bas.",
           "ipucu": "Soruda üçüncü, cevapta dördüncü sayı boş.",
           "kontrol": "Soru tıkla, cevap basla bitiyor. Başa dönerken tempo korunuyor.",
           "en": {
             "baslik": "Join the call and response",
-            "anlatim": "Count to four twice. Play the call over the first four counts and the response over the next four. Keep them together without an extra beat. Count the final rest before starting again.",
+            "anlatim": "DT-TDTD-. For D, lightly strike the side hole with the heel of your left palm and release immediately. For T, tap the body lightly with your right fingertips and lift them. A dash means no new stroke. Count to four twice. Play the call over the first four counts and the response over the next four. Keep them together without an extra beat. Count the final rest before starting again.",
             "bak": "Does the bass come on the beat right after the last tap of the call?",
             "kurtarma": "If you pause at the join, play beat four of the call straight into beat one of the response. Tap with the right, then play bass with the left.",
             "ipucu": "Rest on the third beat of the call and the fourth beat of the response."
           },
           "hedef": {
-            "desen": "D T - T D T D -",
+            "desen": "DT-TDTD-",
             "tempo": 60,
             "bolum": 1
           }

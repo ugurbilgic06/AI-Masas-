@@ -86,7 +86,7 @@
       "en": "First sound and tuning check",
       "alt": "Dudak titreşiminden açık Sol sesine",
       "alt_en": "From lip buzz to open G",
-      "dk": 6,
+      "dk": 7,
       "adimlar": [
         {
           "tur": "serbest",
@@ -121,19 +121,45 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açık Sol ile akordu dene",
-          "anlatim": "Önce konser Do4 sesini dinle. Açık demek hiçbir tuşa basmamak demek. Yazılı Sol4 için açık konumda dudaklarını titreştir. Sesi kısa tut ve akort cihazında Do4 (C4) ile karşılaştır.",
+          "anlatim": "Önce konser Do4 sesini dinle. Açık demek hiçbir tuşa basmamak demek. Yazılı Sol4 için açık konumda dudaklarını titreştir. Sesi bir vuruş tut ve akort cihazında Do4 (C4) ile karşılaştır.",
           "bak": "Ses örneğe yakın mı?",
           "kontrol": "Kornadan çıkan ses orta Do örneğine yakın duyuluyor.",
           "kurtarma": "Başka nota çıkarsa örneği yeniden dinle. Do4 biraz tizse sağ elinle kalağı azıcık kapat, pesse biraz aç. Büyük fark sürerse akort sürgüsünü öğretmeninle kontrol et.",
           "ipucu": "Açık Sol4, konser Do4.",
           "en": {
             "baslik": "Check tuning on open G",
-            "anlatim": "Listen to concert C4 first. Open means no levers pressed. Buzz into the horn in open position for written G4. Play briefly and compare with C4 on the tuner.",
+            "anlatim": "Listen to concert C4 first. Open means no levers pressed. Buzz into the horn in open position for written G4. Play for one beat and compare with C4 on the tuner.",
             "ipucu": "Open G4, concert C4.",
             "bak": "Is the sound close to the example?",
             "kurtarma": "If another note sounds, listen again. If C4 is slightly sharp, close the bell a little with your right hand. If flat, open it a little. If a large difference persists, check the tuning slide with your teacher."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "1",
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Açık Sol'u arayla çal",
+          "anlatim": "Tuşlara basmadan yazılı Sol4 çal, iki vuruş sus, sonra Sol4 çal. İki sesi de birer vuruş tut. Konser sesleri Do4 (C4), sus, Do4 (C4).",
+          "bak": "Aradan sonra aynı sesi duyuyor musun?",
+          "kontrol": "İki kısa Sol arasında iki vuruş sessizlik var.",
+          "kurtarma": "İkinci ses değişirse dinlen ve orta Do'yu yeniden dinle.",
+          "ipucu": "Arada rahatça nefes al.",
+          "tur": "nota",
+          "en": {
+            "baslik": "Play open G with a break",
+            "anlatim": "With all levers up, play written G4, rest for two beats, then play G4. Hold each note for one beat. Concert pitches are C4, rest, C4.",
+            "bak": "Do you hear the same pitch after the break?",
+            "kurtarma": "If the second pitch changes, rest and listen to middle C again.",
+            "ipucu": "Breathe comfortably during the break."
+          },
+          "hedef": {
+            "notalar": "C4 - C4",
+            "sureler": "1 2 1",
+            "tempo": 60
           }
         }
       ]
@@ -147,7 +173,7 @@
       "en": "Tongue the G",
       "alt": "Aynı sesi uzat ve yeniden başlat",
       "alt_en": "Sustain and restart the same pitch",
-      "dk": 4,
+      "dk": 5,
       "adimlar": [
         {
           "tur": "serbest",
@@ -206,6 +232,27 @@
             "sureler": "1 1",
             "tempo": 60
           }
+        },
+        {
+          "baslik": "İki kısa Sol, bir uzun Sol",
+          "anlatim": "Açık konumda yazılı Sol4, Sol4, sus, Sol4 çal. Her sesi tu ile başlat. İlk iki ses ve sus birer vuruş, son ses iki vuruş. Duyulan sıra Do4, Do4, sus, Do4.",
+          "bak": "Son Sol'u iki vuruş boyunca sürdürebiliyor musun?",
+          "kontrol": "İki ayrı kısa sesin ardından bir vuruş sessizlik ve uzun bir ses duyuluyor.",
+          "kurtarma": "Erken girersen kornayı indirip tu, tu, sus, tuu diye say.",
+          "ipucu": "Üçte sus, dörtte başla.",
+          "tur": "nota",
+          "en": {
+            "baslik": "Two short Gs and a long G",
+            "anlatim": "With all levers up, play written G4, G4, rest, G4. Start each note with tu. Give the first two notes and the rest one beat each, then hold the last note for two beats. You hear C4, C4, rest, C4.",
+            "bak": "Can you sustain the last G for two beats?",
+            "kurtarma": "If you come in early, lower the horn and count tu, tu, rest, tuu.",
+            "ipucu": "Rest on three, start on four."
+          },
+          "hedef": {
+            "notalar": "C4 C4 - C4",
+            "sureler": "1 1 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -218,7 +265,7 @@
       "en": "F with the first lever",
       "alt": "Sol sesinden bir tam ses aşağı",
       "alt_en": "A whole step down from G",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -277,6 +324,27 @@
             "sureler": "1 1 2",
             "tempo": 60
           }
+        },
+        {
+          "baslik": "Fa'yı yinele, Sol'a çık",
+          "anlatim": "Yazılı Fa4, Fa4, Sol4 çal. Birinci tuşu basılı tut. Her Fa'yı tu hecesiyle başlat ve bir vuruş çal. Tuşu bırakıp Sol'u iki vuruş tut. Si bemol3, Si bemol3, Do4 duyulur.",
+          "bak": "İkinci Fa boyunca tuş basılı mı?",
+          "kontrol": "İki eşit Fa'dan sonra daha uzun ve daha ince bir Sol duyuluyor.",
+          "kurtarma": "Sol erken gelirse önce üflemeden üçe kadar say ve tuşu üçte bırak.",
+          "ipucu": "Fa'ları dilinle ayır.",
+          "tur": "nota",
+          "en": {
+            "baslik": "Repeat F and rise to G",
+            "anlatim": "Play written F4, F4, G4. Keep lever one down and tongue each one-beat F separately with tu. Release the lever and hold G for two beats. You hear Bb3, Bb3, C4.",
+            "bak": "Does the lever stay down through the second F?",
+            "kurtarma": "If G comes early, count to three without blowing and release the lever on three.",
+            "ipucu": "Separate the Fs with your tongue."
+          },
+          "hedef": {
+            "notalar": "Bb3 Bb3 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
         }
       ]
     },
@@ -289,7 +357,7 @@
       "en": "Hear open E",
       "alt": "Tuşlar aynıyken Sol ve Mi'yi ayırt et",
       "alt_en": "Distinguish G and E with the same fingering",
-      "dk": 5,
+      "dk": 6,
       "adimlar": [
         {
           "tur": "serbest",
@@ -329,6 +397,27 @@
           }
         },
         {
+          "baslik": "Açık Sol'dan açık Mi'ye in",
+          "anlatim": "Hiçbir tuşa basmadan yazılı Sol4 çal, bir vuruş sus, sonra Mi4 çal. Sol bir vuruş, Mi iki vuruş sürsün. Duyulan sıra Do4, sus, La3.",
+          "bak": "Tuşları oynatmadan daha kalın sese inebildin mi?",
+          "kontrol": "Boşluktan sonra Sol'dan daha kalın bir Mi duyuluyor.",
+          "kurtarma": "Yine Sol çıkarsa piyanoda La3'ü dinle, mırıldan ve Mi'yi tek başına çal.",
+          "ipucu": "Susarken Mi'yi içinden duy.",
+          "tur": "nota",
+          "en": {
+            "baslik": "Drop from open G to open E",
+            "anlatim": "With all levers up, play written G4, rest for one beat, then play E4. Give G one beat and E two beats. You hear C4, rest, A3.",
+            "bak": "Did you reach the lower pitch without moving the levers?",
+            "kurtarma": "If G sounds again, listen to A3 on the piano, hum it and play E on its own.",
+            "ipucu": "Hear E in your head during the rest."
+          },
+          "hedef": {
+            "notalar": "C4 - A3",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
           "tur": "nota",
           "baslik": "Fa'dan Mi'ye geç",
           "anlatim": "Yazılı Fa4 için birinci tuşa basıp bir vuruş çal. Tuşu bırakırken daha kalın Mi4 sesini düşün ve iki vuruş çal. Konser Si bemol3 sesinden La3'e yarım ses in.",
@@ -360,7 +449,7 @@
       "en": "A little three-note call",
       "alt": "İki kısa cümleyi birleştir",
       "alt_en": "Join two short phrases",
-      "dk": 6,
+      "dk": 7,
       "adimlar": [
         {
           "tur": "nota",
@@ -405,16 +494,37 @@
           }
         },
         {
+          "baslik": "Çağrıdan yanıta geç",
+          "anlatim": "Çağrının sonuyla yanıtın başını çal. Yazılı Sol4, sus, Sol4, Sol4. Tuşlara basma. İlk Sol'u iki vuruş tut, bir vuruş nefes al, sonra birer vuruşluk iki Sol'u tu ile ayır. Do4, sus, Do4, Do4 duyulur.",
+          "bak": "Nefesten sonra iki kısa ses ayrı duyuluyor mu?",
+          "kontrol": "Uzun Sol ile iki kısa Sol arasında bir vuruşluk boşluk var.",
+          "kurtarma": "Yanıta geç kalırsan önce kornayı indirip ritmi tuu, sus, tu, tu diye söyle.",
+          "ipucu": "İlk Sol'u ikiye kadar sayarak tut.",
+          "tur": "nota",
+          "en": {
+            "baslik": "Link the call to the answer",
+            "anlatim": "Play the end of the call and the start of the answer. Play written G4, rest, G4, G4 with all levers up. Hold the first G for two beats, breathe for one beat, then tongue two one-beat Gs separately with tu. You hear C4, rest, C4, C4.",
+            "bak": "Are the two short notes distinct after the breath?",
+            "kurtarma": "If the answer comes late, lower the horn and speak the rhythm first with tuu, rest, tu, tu.",
+            "ipucu": "Count to two while holding the first G."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 C4",
+            "sureler": "2 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
           "tur": "nota",
           "baslik": "Çağrı ve yanıt",
-          "anlatim": "Yazılı Mi4, Fa4, Sol4 çal. Bir vuruş susup nefes al. Sol4, Sol4, Fa4, Mi4 ile yanıt ver. Her cümlenin son sesini iki vuruş tut, diğerlerini birer vuruş çal. Yalnız Fa'larda birinci tuşa bas.",
+          "anlatim": "Yazılı Mi4, Fa4, Sol4 çal. Bir vuruş susup nefes al. Sol4, Sol4, Fa4, Mi4 ile yanıt ver. Her cümlenin son sesini iki vuruş tut, diğerlerini birer vuruş çal. Yalnız Fa'larda birinci tuşa bas. Duyulan sıra La3, Si bemol3, Do4, sus, Do4, Do4, Si bemol3, La3.",
           "bak": "Uzun Sol ile yanıt arasında sessizlik var mı?",
           "kontrol": "Yükselen çağrıdan sonra kısa bir sessizlik ve alçalan yanıt duyuluyor.",
           "kurtarma": "Nefes yetmezse iki cümleyi ayrı çal ve arada dinlen.",
           "ipucu": "Yüksel, nefes al, geri dön.",
           "en": {
             "baslik": "Call and answer",
-            "anlatim": "Play written E4, F4, G4. Rest for one beat and breathe. Answer with G4, G4, F4, E4. Hold the last note of each phrase for two beats and play the others for one beat each. Press lever one only for the Fs.",
+            "anlatim": "Play written E4, F4, G4. Rest for one beat and breathe. Answer with G4, G4, F4, E4. Hold the last note of each phrase for two beats and play the others for one beat each. Press lever one only for the Fs. You hear A3, Bb3, C4, rest, C4, C4, Bb3, A3.",
             "ipucu": "Rise, breathe, return.",
             "bak": "Is there silence between the long G and the answer?",
             "kurtarma": "If you run short of breath, play the phrases separately and rest in between."

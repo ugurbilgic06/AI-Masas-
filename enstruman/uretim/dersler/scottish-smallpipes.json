@@ -7,21 +7,21 @@
       "sira": 1,
       "baslik": "Çalgıyı yerleştir",
       "en": "Set up the pipes",
-      "alt": "Körük, torba ve sessiz La tutuşu",
-      "alt_en": "Bellows, bag and silent low A fingering",
+      "alt": "Körük, torba ve sessiz La ile Si tutuşları",
+      "alt_en": "Bellows, bag and silent low A and B fingerings",
       "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
           "baslik": "İki kolun görevi",
-          "anlatim": "Yaygın bir modelle başlıyoruz. La tonundaki bu Scottish smallpipes modelinde körük sağda, ezgi borusunun arkasında tek delik var. Dik otur. Körüğü sağ kolunun altına bağla, torbayı sol kolunun altına al. Hava borusunu körüğe bağla.",
+          "anlatim": "Telefonla yapılan çalışmalar için üreticinin eşit tampere akortladığı La ezgi borusu gerekir. Standart doğal akortlu boruda bu çalışmaları kulaktan yap. La tonundaki bu Scottish smallpipes modelinde körük sağda, ezgi borusunun arkasında tek delik var. Dik otur. Körüğü sağ kolunun altına bağla, torbayı sol kolunun altına al. Hava borusunu körüğe bağla.",
           "bak": "Omuzlar rahat mı?",
           "kontrol": "Körük sağda, torba solda, omuzlar aşağıda.",
           "kurtarma": "Omzun kalkıyorsa çalgıyı yeniden yerleştir. Kolun yorulursa ara ver.",
           "ipucu": "Sağ kol hava verir, sol kol basıncı yönetir.",
           "en": {
             "baslik": "A job for each arm",
-            "anlatim": "We’ll use a common set of Scottish smallpipes in A with right-arm bellows and one back hole. Sit upright. Strap the bellows under your right arm, tuck the bag under your left and connect the air tube to the bellows.",
+            "anlatim": "Phone exercises require a chanter in A tuned to equal temperament by the maker. With a standard just-intoned chanter, practise by ear. We’ll use a set of Scottish smallpipes in A with right-arm bellows and one back hole. Sit upright. Strap the bellows under your right arm, tuck the bag under your left and connect the air tube to the bellows.",
             "ipucu": "The right arm supplies air, the left controls pressure.",
             "bak": "Are your shoulders relaxed?",
             "kurtarma": "If a shoulder rises, reposition the pipes. Rest if your arm gets tired."
@@ -74,6 +74,22 @@
             "bak": "Is the rim of the bottom hole clear?",
             "kurtarma": "If the second hole from the bottom shows, slide your right ring finger to its centre."
           }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Si’yi sessiz bul",
+          "anlatim": "Kalın La’yı sessiz bas. Sağ serçe havada kalsın. Sağ yüzük parmağını alttan ikinci delikten yaklaşık 1 cm kaldır. Bu Si. Sağ orta parmağın alttan üçüncü deliği örtmeye devam etsin.",
+          "bak": "En alttaki iki delik açık mı?",
+          "kontrol": "Yalnızca alttaki iki parmak deliği açık.",
+          "kurtarma": "Sağ orta parmağın kalkıyorsa önce onu yerleştirip yüzük parmağını yavaşça kaldır.",
+          "ipucu": "Serçe ve yüzük havada.",
+          "en": {
+            "baslik": "Find B silently",
+            "anlatim": "Finger low A silently. Keep the right little finger raised. Lift the right ring finger about 1 cm off the second hole from the bottom. This is B. Keep the right middle finger covering the third hole from the bottom.",
+            "ipucu": "Little and ring fingers up.",
+            "bak": "Are the bottom two holes open?",
+            "kurtarma": "If your right middle finger lifts, place it first and raise the ring finger slowly."
+          }
         }
       ]
     },
@@ -82,11 +98,11 @@
       "enstruman": "scottish-smallpipes",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "İlk La sesi",
-      "en": "Your first low A",
-      "alt": "Akordu kontrol et ve torbadaki havayla çal",
-      "alt_en": "Check tuning and play on stored air",
-      "dk": 5,
+      "baslik": "İlk sesler",
+      "en": "First sounds",
+      "alt": "Kalın La ile akordu kontrol et, ince Sol çal",
+      "alt_en": "Check tuning on low A and play high G",
+      "dk": 7,
       "adimlar": [
         {
           "tur": "durus",
@@ -135,6 +151,48 @@
             "bak": "Do you hear a single tone?",
             "kurtarma": "If you don’t get A, cover all but the bottom hole and retry. If it’s still off, leave the reed alone and ask a teacher for help."
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce Sol’ü bul",
+          "anlatim": "G4. Torbayı doldur. Kalın La tutuşundan sağ elini ve sol başparmağını oynatmadan sol işaret, orta ve yüzük parmaklarını yaklaşık 1 cm kaldır. Sol üst kolunla yavaşça bastırıp ince Sol’ü iki vuruş tut.",
+          "bak": "Arka delik kapalı mı?",
+          "kontrol": "İnce Sol iki vuruş boyunca sürüyor.",
+          "kurtarma": "Ses kararsızsa dur ve sol başparmağını arka deliğe ortala.",
+          "ipucu": "Önde üstteki üç delik açık.",
+          "en": {
+            "baslik": "Find high G",
+            "anlatim": "G4. Fill the bag. From low A, keep your right hand and left thumb in place. Raise your left index, middle and ring fingers about 1 cm. Apply pressure gently with your left upper arm and hold high G for two beats.",
+            "bak": "Is the back hole covered?",
+            "kurtarma": "If the tone wavers, stop and centre your left thumb over the back hole.",
+            "ipucu": "The top three front holes are open."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "2",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’ü tekrarla",
+          "anlatim": "G4 - G4. Torbayı yeniden doldur. İnce Sol’ü iki vuruş çal, baskıyı bırakıp iki vuruş sus. Tutuşu koruyarak ince Sol’ü iki vuruş daha çal.",
+          "bak": "İkinci ses ilkine benziyor mu?",
+          "kontrol": "İki eşit Sol arasında iki vuruş sessizlik var.",
+          "kurtarma": "Sesler birleşirse arada sol kolunla uyguladığın baskıyı tamamen bırak.",
+          "ipucu": "Susarken de say.",
+          "en": {
+            "baslik": "Repeat high G",
+            "anlatim": "G4 - G4. Refill the bag. Play high G for two beats, release pressure and rest for two beats. Keep the same fingering and play high G for two more beats.",
+            "bak": "Does the second tone match the first?",
+            "kurtarma": "If the notes run together, release all left arm pressure during the rest.",
+            "ipucu": "Keep counting through the rest."
+          },
+          "hedef": {
+            "notalar": "G4 - G4",
+            "sureler": "2 2 2",
+            "tempo": 72
+          }
         }
       ]
     },
@@ -145,56 +203,71 @@
       "sira": 3,
       "baslik": "Düz bir ses tut",
       "en": "Hold a steady tone",
-      "alt": "Körük dururken sol kolu eğit",
-      "alt_en": "Train the left arm with the bellows still",
+      "alt": "Körük dururken ince Sol’ü uzat",
+      "alt_en": "Sustain high G with the bellows still",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Sesin gidişini dinle",
-          "anlatim": "Torbayı yeniden doldur. Kalın La’yı basıp yalnız sol kolunla ses ver. Ses zayıflamaya başlayınca dur. Körüğü ancak ses bittikten sonra kullan.",
-          "bak": "Ses birden mi değişiyor, yavaşça mı azalıyor?",
-          "kontrol": "La dalgalanmadan hafifliyor.",
+          "tur": "nota",
+          "baslik": "Kısa ve uzun Sol",
+          "anlatim": "G4 - G4. Torbayı doldur ve körüğü durdur. İnce Sol’ü iki vuruş çal, iki vuruş sus, sonra ince Sol’ü üç vuruş çal. Yalnız sol kolunla basınç ver.",
+          "bak": "İkinci Sol uzarken ses dalgalanıyor mu?",
+          "kontrol": "İkinci Sol ilkinden bir vuruş uzun.",
           "kurtarma": "Ses sarsılıyorsa sol omzunu gevşet, dirseğini gövdene doğru daha yumuşak bastır.",
-          "ipucu": "Önce dinle, sonra doldur.",
+          "ipucu": "Ses zayıflarsa dur, sonra doldur.",
           "en": {
-            "baslik": "Listen to the tone",
-            "anlatim": "Refill the bag. Finger low A and sound it using only your left arm. Stop as the tone begins to fade. Use the bellows only after the sound ends.",
-            "ipucu": "Listen first, refill afterwards.",
-            "bak": "Does the sound jump or fade gradually?",
-            "kurtarma": "If the tone jerks, relax your left shoulder and press your elbow in more smoothly."
+            "baslik": "Short and long G",
+            "anlatim": "G4 - G4. Fill the bag and stop pumping. Play high G for two beats, rest for two, then play high G for three. Apply pressure with your left arm alone.",
+            "bak": "Does the longer G waver?",
+            "kurtarma": "If the tone jerks, relax your left shoulder and press your elbow in more smoothly.",
+            "ipucu": "If the tone fades, stop before refilling."
+          },
+          "hedef": {
+            "notalar": "G4 - G4",
+            "sureler": "2 2 3",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Dört vuruş La",
-          "anlatim": "Dolu torbayla kalın La’ya başla. İçinden eşit aralıklarla bir, iki, üç, dört say. Dört bitince sol kolunun baskısını bırak.",
+          "tur": "nota",
+          "baslik": "Dört vuruş Sol",
+          "anlatim": "G4. Dolu torbayla ince Sol çalmaya başla. İçinden eşit aralıklarla bir, iki, üç, dört say. Dört bitince sol kolunun baskısını bırak.",
           "bak": "Sayarken ses inceliyor mu?",
-          "kontrol": "La baştan sona aynı yükseklikte duyuluyor.",
+          "kontrol": "Sol baştan sona aynı yükseklikte duyuluyor.",
           "kurtarma": "Ses incelirse daha hafif bastır. Önce iki vuruş dene.",
           "ipucu": "Her sayıda yeniden sıkma.",
           "en": {
-            "baslik": "Four beats of low A",
-            "anlatim": "Start low A with a full bag. Count one, two, three, four evenly in your head. Release left arm pressure at the end of four.",
+            "baslik": "Four beats of high G",
+            "anlatim": "G4. Start high G with a full bag. Count one, two, three, four evenly in your head. Release left arm pressure at the end of four.",
             "ipucu": "Avoid squeezing on each beat.",
             "bak": "Does the pitch rise as you count?",
             "kurtarma": "If the pitch rises, ease the pressure. Try two beats first."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "4",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Altıya kadar uzat",
-          "anlatim": "Sessizlikte torbayı doldur. Kalın La’yı bu kez altı yavaş vuruş tut. Başlangıçtaki La ile altıncı vuruştaki La’yı karşılaştır.",
+          "anlatim": "G4. Sessizlikte torbayı doldur. İnce Sol’ü bu kez altı yavaş vuruş tut. Başlangıçtaki Sol ile altıncı vuruştaki Sol’ü karşılaştır.",
           "bak": "Sağ kol bekliyor mu?",
-          "kontrol": "Altıncı vuruşta La hâlâ kesintisiz duyuluyor.",
-          "kurtarma": "Hava erken biterse dur, yeniden doldur ve biraz daha hızlı say.",
+          "kontrol": "Altıncı vuruşta Sol hâlâ kesintisiz duyuluyor.",
+          "kurtarma": "Hava erken biterse dur, yeniden doldur ve dört vuruşluk çalışmaya dön.",
           "ipucu": "Sol kol torbayı izlesin.",
           "en": {
             "baslik": "Extend to six",
-            "anlatim": "Refill in silence. Hold low A for six slow beats this time. Compare the opening A with the A on beat six.",
+            "anlatim": "G4. Refill in silence. Hold high G for six slow beats this time. Compare the opening G with the G on beat six.",
             "ipucu": "Let the left arm follow the bag.",
             "bak": "Does the right arm stay still?",
-            "kurtarma": "If air runs short, stop, refill and count a little faster."
+            "kurtarma": "If air runs short, stop, refill and return to the four-beat exercise."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "6",
+            "tempo": 72
           }
         }
       ]
@@ -206,56 +279,71 @@
       "sira": 4,
       "baslik": "Körüğü devreye al",
       "en": "Bring in the bellows",
-      "alt": "La sürerken torbaya hava ekle",
-      "alt_en": "Add air while low A sounds",
+      "alt": "İnce Sol sürerken torbaya hava ekle",
+      "alt_en": "Add air while high G sounds",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Yedinci vuruşta aç",
-          "anlatim": "Dolu torbayla kalın La’yı altı vuruş tut. Yedide sağ kolunla körüğü tam açarken sol kolunla torbaya bastırmayı sürdür. Sonra sesi bırak.",
+          "anlatim": "G4. Dolu torbayla ince Sol’ü altı vuruş tut. Yedide sağ kolunla körüğü tam açarken sol kolunla torbaya bastırmayı sürdür. Sonra sesi bırak.",
           "bak": "Sağ kol açılırken sol kol da açılıyor mu?",
           "kontrol": "Yedide ses kesilmiyor.",
           "kurtarma": "Ses kesilirse yalnız sağ dirseğini dışarı götürerek hareketi sessiz dene.",
           "ipucu": "Sağ açılır, sol basar.",
           "en": {
             "baslik": "Open on seven",
-            "anlatim": "With a full bag, hold low A for six beats. On seven, open the bellows fully with your right arm while keeping left arm pressure on the bag. Then let the sound stop.",
+            "anlatim": "G4. With a full bag, hold high G for six beats. On seven, open the bellows fully with your right arm while keeping left arm pressure on the bag. Then let the sound stop.",
             "ipucu": "Right opens, left presses.",
             "bak": "Does your left arm move out with your right?",
             "kurtarma": "If the sound cuts out, practise silently moving only your right elbow out."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "7",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Üç sayıda kapat",
-          "anlatim": "Yeniden doldur. Kalın La’yı altı vuruş tut, yedide körüğü aç. Sekiz, dokuz ve on boyunca körüğü tamamen kapat. Genişleyen torbanın sol kolunu dışarı itmesine izin ver.",
+          "anlatim": "G4. Torbayı doldur. İnce Sol’ü on vuruş tut. Yedide körüğü aç, sekiz, dokuz ve on boyunca yavaşça kapat. Genişleyen torbanın sol kolunu dışarı itmesine izin ver.",
           "bak": "Sol kol torbayla temasını koruyor mu?",
-          "kontrol": "Körük kapanırken La sürüyor.",
+          "kontrol": "Körük kapanırken Sol sürüyor.",
           "kurtarma": "Ses birden yükselirse hava eklemeden önce bir vuruş daha bekle.",
           "ipucu": "Sol kolu torba itsin.",
           "en": {
             "baslik": "Close over three counts",
-            "anlatim": "Refill. Hold low A for six beats and open the bellows on seven. Close them fully over eight, nine and ten. Let the expanding bag push your left arm out.",
+            "anlatim": "G4. Fill the bag. Hold high G for ten beats. Open the bellows on seven and slowly close them from eight through the end of ten. Let the expanding bag push your left arm out.",
             "ipucu": "Let the bag move your left arm.",
             "bak": "Does the left arm stay in contact with the bag?",
             "kurtarma": "If the tone surges, wait one extra beat before adding air."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "10",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Hava ekledikten sonra dinle",
-          "anlatim": "Aynı on sayıyı La üzerinde tekrarla. Onuncu vuruşta körük kapanınca sağ kolunu gevşet, körük biraz açılsın. La’yı iki vuruş daha tut ve dur.",
+          "anlatim": "G4. İnce Sol çalarken aynı on vuruşu tekrarla. Onuncu vuruşta körük kapanınca sağ kolunu gevşet, körük biraz açılsın. Sol’ü iki vuruş daha tut ve dur.",
           "bak": "Son iki vuruşta sağ kol rahat mı?",
-          "kontrol": "Hava eklemeden önce ve sonra kesintisiz bir La duyuyorsun.",
+          "kontrol": "Hava eklemeden önce ve sonra kesintisiz bir Sol duyuyorsun.",
           "kurtarma": "Torba erken boşalıyorsa altıya kadar beklemeden körüğü aç.",
           "ipucu": "Sayıları torbandaki havaya göre ayarla.",
           "en": {
             "baslik": "Listen after refilling",
-            "anlatim": "Repeat the ten counts on low A. When the bellows close on ten, relax your right arm so they open slightly. Hold A for two more beats and stop.",
+            "anlatim": "G4. Repeat the ten counts on high G. When the bellows close on ten, relax your right arm so they open slightly. Hold G for two more beats and stop.",
             "ipucu": "Adjust the count to the air in your bag.",
             "bak": "Is the right arm relaxed for the last two beats?",
             "kurtarma": "If the bag empties early, open the bellows before six."
+          },
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "12",
+            "tempo": 72
           }
         }
       ]
@@ -265,58 +353,89 @@
       "enstruman": "scottish-smallpipes",
       "seviye": "Çırak",
       "sira": 5,
-      "baslik": "La’dan Si’ye",
-      "en": "From low A to B",
-      "alt": "Sağ yüzük parmağıyla ses değiştir",
-      "alt_en": "Change pitch with the right ring finger",
+      "baslik": "İnce Sol ve ince La",
+      "en": "High G and high A",
+      "alt": "Sol başparmakla yüzük parmağını birlikte hareket ettir",
+      "alt_en": "Move the left thumb and ring finger together",
       "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
-          "baslik": "Si’yi sessiz bul",
-          "anlatim": "Kalın La’yı sessiz bas. Sağ serçe havada kalsın. Sağ yüzük parmağını alttan ikinci delikten yaklaşık 1 cm kaldır. Bu Si. Sağ orta parmağın alttan üçüncü deliği örtmeye devam etsin.",
-          "bak": "En alttaki iki delik açık mı?",
-          "kontrol": "Yalnızca alttaki iki parmak deliği açık.",
-          "kurtarma": "Sağ orta parmağın kalkıyorsa önce onu yerleştirip yüzük parmağını yavaşça kaldır.",
-          "ipucu": "Serçe ve yüzük havada.",
+          "baslik": "İnce La’yı sessiz bas",
+          "anlatim": "İnce Sol tutuşundan sol başparmağını kaldırırken sol yüzük parmağının uç boğumuyla önde üstten üçüncü deliği ört. Sol işaret ve orta parmak havada, sağ el kalın La konumunda kalsın. İnce La budur.",
+          "bak": "Arka delik açık mı?",
+          "kontrol": "Sol elde yalnız yüzük parmağı delik kapatıyor.",
+          "kurtarma": "Boru kayarsa dur, sağ elinin yerini kontrol et.",
+          "ipucu": "Başparmak kalkar, yüzük iner.",
           "en": {
-            "baslik": "Find B silently",
-            "anlatim": "Finger low A silently. Keep the right little finger raised. Lift the right ring finger about 1 cm off the second hole from the bottom. This is B. Keep the right middle finger covering the third hole from the bottom.",
-            "ipucu": "Little and ring fingers up.",
-            "bak": "Are the bottom two holes open?",
-            "kurtarma": "If your right middle finger lifts, place it first and raise the ring finger slowly."
+            "baslik": "Finger high A silently",
+            "anlatim": "From high G, lift your left thumb as you cover the third front hole from the top with the end pad of your left ring finger. Keep your left index and middle fingers raised and your right hand in the low A position. This is high A.",
+            "bak": "Is the back hole open?",
+            "kurtarma": "If the chanter slips, stop and check your right hand position.",
+            "ipucu": "Thumb up, ring finger down."
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Yukarı çık",
-          "anlatim": "Torbayı doldur. Kalın La’yı iki vuruş tut. Üçüncü vuruşta sağ yüzük parmağını kaldır, Si’yi iki vuruş tut. Sol kolun aynı basıncı sürdürsün.",
-          "bak": "Parmak kalkınca ses yükseliyor mu?",
-          "kontrol": "La’dan daha ince bir Si’ye kesintisiz geçiyorsun.",
-          "kurtarma": "Ses değişmezse alttan ikinci deliğin tamamen açıldığını kontrol et.",
-          "ipucu": "İki vuruş La, iki vuruş Si.",
+          "tur": "nota",
+          "baslik": "İnce La’yı dinle",
+          "anlatim": "A4. Torbayı doldur. İnce La’yı dört vuruş tut. Dördün sonunda basıncı bırak.",
+          "bak": "Sol yüzük parmağın yerinde mi?",
+          "kontrol": "İnce La dört vuruş sürüyor.",
+          "kurtarma": "Ses bulanıksa dur ve arka deliğin tamamen açık olduğunu kontrol et.",
+          "ipucu": "Sağ serçe havada.",
           "en": {
-            "baslik": "Step up",
-            "anlatim": "Fill the bag. Hold low A for two beats. On beat three lift the right ring finger and hold B for two beats. Keep the pressure steady with your left arm.",
-            "ipucu": "Two beats on A, two on B.",
-            "bak": "Does the pitch rise as the finger lifts?",
-            "kurtarma": "If the pitch stays the same, check that the second hole from the bottom is fully open."
+            "baslik": "Listen to high A",
+            "anlatim": "A4. Fill the bag. Hold high A for four beats. Release pressure at the end of four.",
+            "bak": "Is your left ring finger in place?",
+            "kurtarma": "If the tone is unclear, stop and check that the back hole is fully open.",
+            "ipucu": "Keep your right little finger raised."
+          },
+          "hedef": {
+            "notalar": "A4",
+            "sureler": "4",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "La’ya dön",
-          "anlatim": "Torbayı yeniden doldur. İki vuruş Si çal. Üçüncü vuruşta sağ yüzük parmağınla alttan ikinci deliği ört. Kalın La’yı iki vuruş dinle.",
-          "bak": "Sağ serçe havada kaldı mı?",
-          "kontrol": "Si’den tanıdık kalın La’ya iniyorsun.",
-          "kurtarma": "La bulanıksa sağ yüzük parmağının orta boğumunu deliğe ortala.",
-          "ipucu": "Yalnız yüzük iner.",
+          "tur": "nota",
+          "baslik": "İki vuruşta bir değiştir",
+          "anlatim": "G4 A4. Torbayı doldur. İki vuruş ince Sol çal. Üçte sol başparmağını kaldırıp sol yüzük parmağını indir ve iki vuruş ince La çal.",
+          "bak": "İki parmak aynı anda mı hareket ediyor?",
+          "kontrol": "Sol’den La’ya ses kesilmeden çıkıyorsun.",
+          "kurtarma": "Araya başka ses girerse geçişi hava vermeden yavaşça dene.",
+          "ipucu": "Basınç sabit kalsın.",
           "en": {
-            "baslik": "Return to low A",
-            "anlatim": "Refill the bag. Play B for two beats. On three, cover the second hole from the bottom with your right ring finger. Listen to low A for two beats.",
-            "ipucu": "Only the ring finger comes down.",
-            "bak": "Did the right little finger stay up?",
-            "kurtarma": "If A sounds unclear, centre the middle pad of your right ring finger over the hole."
+            "baslik": "Change every two beats",
+            "anlatim": "G4 A4. Fill the bag. Play high G for two beats. On three, lift your left thumb and lower your left ring finger to play high A for two beats.",
+            "bak": "Do both fingers move together?",
+            "kurtarma": "If another note slips in, try the change slowly without air.",
+            "ipucu": "Keep the pressure steady."
+          },
+          "hedef": {
+            "notalar": "G4 A4",
+            "sureler": "2 2",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’e dön",
+          "anlatim": "A4 G4. Torbayı doldur. İki vuruş ince La çal. Üçte sol başparmağınla arka deliği kapatırken sol yüzük parmağını kaldır. İnce Sol’ü iki vuruş tut.",
+          "bak": "Sağ elin sabit mi?",
+          "kontrol": "İki eşit uzunlukta sesle La’dan Sol’e iniyorsun.",
+          "kurtarma": "Sol net değilse arka deliği tamamen ört.",
+          "ipucu": "Başparmak iner, yüzük kalkar.",
+          "en": {
+            "baslik": "Return to G",
+            "anlatim": "A4 G4. Fill the bag. Play high A for two beats. On three, cover the back hole with your left thumb as you raise your left ring finger. Hold high G for two beats.",
+            "bak": "Is your right hand steady?",
+            "kurtarma": "If G is unclear, cover the back hole completely.",
+            "ipucu": "Thumb down, ring finger up."
+          },
+          "hedef": {
+            "notalar": "A4 G4",
+            "sureler": "2 2",
+            "tempo": 72
           }
         }
       ]
@@ -333,51 +452,66 @@
       "dk": 5,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "İlk dört vuruş",
-          "anlatim": "Bu ezgide her La kalın La. Torbayı doldur. Birde La, ikide Si, üçte La çal. Üçüncü vuruşta başlayan La’yı dördün sonuna kadar uzat.",
+          "anlatim": "G4 A4 G4. Torbayı doldur. Birde ince Sol, ikide ince La, üçte ince Sol çal. Son sesi dördün sonuna kadar uzat.",
           "bak": "Dörtte parmaklar sabit mi?",
-          "kontrol": "İki kısa sesten sonra uzun bir La duyuyorsun.",
-          "kurtarma": "Dörtte sesi kesiyorsan üç ve dört boyunca sağ yüzük parmağını yerinde tutup sol kolunla basmayı sürdür.",
-          "ipucu": "La, Si, uzun La.",
+          "kontrol": "İki kısa sesten sonra uzun bir Sol duyuyorsun.",
+          "kurtarma": "Ses kesilirse üç ve dört boyunca sol başparmağını yerinde tut ve basıncı koru.",
+          "ipucu": "Sol, La, uzun Sol.",
           "en": {
             "baslik": "First four beats",
-            "anlatim": "Every A in this tune is low A. Fill the bag. Play A on one, B on two and A on three. Hold the A that starts on three through the end of four.",
-            "ipucu": "A, B, long A.",
+            "anlatim": "G4 A4 G4. Fill the bag. Play high G on one, high A on two and high G on three. Hold the last note through the end of four.",
+            "ipucu": "G, A, long G.",
             "bak": "Are the fingers still on four?",
-            "kurtarma": "If the sound breaks on four, keep the right ring finger down and maintain left arm pressure through three and four."
+            "kurtarma": "If the sound breaks, keep your left thumb in place and maintain pressure through three and four."
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4",
+            "sureler": "1 1 2",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Son dört vuruş",
-          "anlatim": "Torbayı doldur. Beşten saymaya başla. Beş ve altıda tek bir Si tut. Yedide sağ yüzük parmağını indir, La’yı sekizin sonuna kadar sürdür.",
+          "anlatim": "A4 G4. Torbayı doldur. Beş ve altıda ince La’yı tut. Yedide sol başparmağını indirip sol yüzük parmağını kaldır. İnce Sol’ü sekizin sonuna kadar sürdür.",
           "bak": "Geçiş tam yedide mi?",
-          "kontrol": "Si ve La eşit uzunlukta duyuluyor.",
-          "kurtarma": "Si kısa kalıyorsa altı bitene kadar yüzük parmağını havada tut.",
-          "ipucu": "Uzun Si, uzun La.",
+          "kontrol": "La ve Sol eşit uzunlukta duyuluyor.",
+          "kurtarma": "La kısa kalıyorsa altı bitene kadar sol başparmağını havada tut.",
+          "ipucu": "Uzun La, uzun Sol.",
           "en": {
             "baslik": "Last four beats",
-            "anlatim": "Fill the bag. Start counting at five. Hold one B through five and six. Lower your right ring finger on seven and sustain A through the end of eight.",
-            "ipucu": "Long B, long A.",
+            "anlatim": "A4 G4. Fill the bag. Hold high A through five and six. On seven, lower your left thumb and lift your left ring finger. Sustain high G through the end of eight.",
+            "ipucu": "Long A, long G.",
             "bak": "Does the change fall on seven?",
-            "kurtarma": "If B is short, keep the ring finger up until six ends."
+            "kurtarma": "If A is short, keep your left thumb raised until six ends."
+          },
+          "hedef": {
+            "notalar": "A4 G4",
+            "sureler": "2 2",
+            "tempo": 72
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Kıyıda’yı birleştir",
-          "anlatim": "Dolu torbayla başla. Birde La, ikide Si, üç ve dörtte La, beş ve altıda Si, yedi ve sekizde La çal. Dörtle beş arasında durma. Sekiz bitince baskıyı bırak.",
-          "bak": "Beşte sağ yüzük parmağı kalkıyor mu?",
+          "anlatim": "G4 A4 G4 A4 G4. Dolu torbayla başla. Birde Sol, ikide La, üç ve dörtte Sol, beş ve altıda La, yedi ve sekizde Sol çal. Dörtle beş arasında durma. Sekiz bitince baskıyı bırak.",
+          "bak": "Beşte sol başparmağın kalkıyor mu?",
           "kontrol": "İki kısa ve üç uzun ses kesintisiz duyuluyor.",
           "kurtarma": "Hava yetmezse dördüncü dersteki gibi ses sürerken körükle hava ekle.",
           "ipucu": "Kısa, kısa, uzun, uzun, uzun.",
           "en": {
             "baslik": "Play By the shore",
-            "anlatim": "Start with a full bag. Play A on one, B on two, A on three and four, B on five and six, A on seven and eight. Keep going between four and five. Release pressure after eight.",
+            "anlatim": "G4 A4 G4 A4 G4. Start with a full bag. Play G on one, A on two, G on three and four, A on five and six, G on seven and eight. Keep going between four and five. Release pressure after eight.",
             "ipucu": "Short, short, long, long, long.",
-            "bak": "Does the right ring finger lift on five?",
+            "bak": "Does your left thumb lift on five?",
             "kurtarma": "If you run short of air, add air while playing as in lesson four."
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4 A4 G4",
+            "sureler": "1 1 2 2 2",
+            "tempo": 72
           }
         }
       ]

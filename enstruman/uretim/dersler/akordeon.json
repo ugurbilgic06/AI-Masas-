@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "İlk sesin orta Do",
       "en": "Your first sound is middle C",
-      "alt": "Oturuş, körük ve sağ başparmak",
-      "alt_en": "Posture, bellows and right thumb",
+      "alt": "Oturuş, körük ve orta Do’da kısa ve uzun sesler",
+      "alt_en": "Posture, bellows and short and long notes on middle C",
       "dk": 6,
       "adimlar": [
         {
@@ -46,14 +46,14 @@
         {
           "tur": "nota",
           "baslik": "Orta Do’yu bul",
-          "anlatim": "Tek 8′ klarnet sesini seç. Çenene en yakın ikili siyah tuş grubunu bul. Grubun hemen çene tarafındaki beyaz tuşa sağ başparmağınla bas. Körüğü yavaşça açarken ikiye say, sonra tuşu bırak.",
+          "anlatim": "Tek 8′ klarnet sesini seç. Çenene en yakın ikili siyah tuş grubunu bul. Grubun hemen çene tarafındaki beyaz tuşa (Do4) sağ başparmağınla bas. Körüğü yavaşça açarken ikiye say, sonra tuşu bırak.",
           "ipucu": "Bu ayarda orta Do, Do4 olarak duyulur.",
           "bak": "Başparmağın ilk ikili siyah tuş grubunun hemen çene tarafındaki beyaz tuşta mı?",
           "kontrol": "Tek bir ses duyuluyor ve tuşu bırakınca kesiliyor.",
           "kurtarma": "Yalnız hava duyuyorsan hava düğmesini bırakıp tekrar dene.",
           "en": {
             "baslik": "Find middle C",
-            "anlatim": "Select the single 8′ clarinet register. Find the pair of black keys nearest your chin. Press the white key immediately on the chin side of the pair with your right thumb. Open the bellows slowly for two counts, then release the key.",
+            "anlatim": "Select the single 8′ clarinet register. Find the pair of black keys nearest your chin. Press the white key immediately on the chin side of the pair (C4) with your right thumb. Open the bellows slowly for two counts, then release the key.",
             "ipucu": "On this setting middle C sounds as C4.",
             "bak": "Is your thumb on the white key next to the first pair of black keys, on the side toward your chin?",
             "kurtarma": "If you hear only air, release the air button and try again.",
@@ -64,6 +64,27 @@
             "tempo": 60,
             "sureler": "2",
             "yer": "Sağ el, Do (başparmak)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa Do, bir uzun Do",
+          "anlatim": "Körüğü yavaşça kapatırken sağ başparmağınla Do, Do, Do çal. İlk iki sesi birer vuruş, son sesi iki vuruş tut.",
+          "ipucu": "Her sesten sonra tuşun geri gelmesine izin ver.",
+          "bak": "Son ses dördüncü vuruşta da sürüyor mu?",
+          "kurtarma": "Sesler birleşirse başparmağını tuşla birlikte kaldır.",
+          "kontrol": "Üç ayrı başlangıç duyuluyor. Son ses daha uzun sürüyor.",
+          "en": {
+            "baslik": "Two short Cs and a long C",
+            "anlatim": "Close the bellows slowly and play C, C, C with your right thumb. Hold the first two notes for one beat each and the last for two beats.",
+            "ipucu": "Let the key come back up after each note.",
+            "bak": "Does the last note continue through beat four?",
+            "kurtarma": "If the notes run together, let your thumb rise with the key."
+          },
+          "hedef": {
+            "notalar": "C4 C4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2"
           }
         }
       ]
@@ -139,6 +160,27 @@
             "tempo": 60,
             "sureler": "1 1",
             "yer": "Sağ el, Re (işaret), Do (başparmak)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sessizlikte yön değiştir",
+          "anlatim": "Körüğü açarken Do, Re çal. Bir vuruş sus ve körüğü durdur. Kapatırken Re, Do çal. Son Do iki vuruş, diğer sesler birer vuruş sürsün.",
+          "ipucu": "Susarken işaret parmağını tuşun üzerinde hazır tut.",
+          "bak": "İki Re arasında tam bir vuruş sessizlik var mı?",
+          "kurtarma": "Yön değişirken ses çıkarsa önce tuşu bırak, sonra körüğü durdur.",
+          "kontrol": "İkinci Re körük kapanırken başlıyor.",
+          "en": {
+            "baslik": "Change direction in the rest",
+            "anlatim": "Play C, D while opening the bellows. Rest for one beat and stop the bellows. Play D, C while closing. Hold the final C for two beats and all other notes for one beat each.",
+            "ipucu": "Keep your index finger poised over the key during the rest.",
+            "bak": "Is there a full beat of silence between the two Ds?",
+            "kurtarma": "If a note sounds during the change, release the key before stopping the bellows."
+          },
+          "hedef": {
+            "notalar": "C4 D4 - D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2"
           }
         }
       ]
@@ -222,6 +264,27 @@
             "sureler": "1 1 1 1 2",
             "yer": "Sağ el, Do (başparmak), Re (işaret), Mi (orta)"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’de oyalan",
+          "anlatim": "Körüğü kapatırken Do, Mi, Re, Do çal. Sırayla bir, iki, bir ve iki vuruş tut.",
+          "ipucu": "Başparmaktan doğrudan orta parmağa geç.",
+          "bak": "Mi’den sonra Re dördüncü vuruşta mı başlıyor?",
+          "kurtarma": "Mi erken bitiyorsa ikinci ve üçüncü vuruşları sesli say.",
+          "kontrol": "İlk iki ses arasında başka ses duyulmuyor. Mi ve son Do eşit uzunlukta.",
+          "en": {
+            "baslik": "Linger on E",
+            "anlatim": "Close the bellows and play C, E, D, C for one, two, one and two beats respectively.",
+            "ipucu": "Go straight from thumb to middle finger.",
+            "bak": "Does D start on beat four after E?",
+            "kurtarma": "If E ends early, count beats two and three aloud."
+          },
+          "hedef": {
+            "notalar": "C4 E4 D4 C4",
+            "tempo": 60,
+            "sureler": "1 2 1 2"
+          }
         }
       ]
     },
@@ -297,6 +360,27 @@
             "sureler": "1 1 1 1 1",
             "yer": "Sağ el, Sol (serçe), Fa (yüzük), Mi (orta), Re (işaret), Do (başparmak)"
           }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’da nefes al",
+          "anlatim": "Açarken Mi, Fa, Sol çal. Bir vuruş sus, sonra kapatırken Sol, Fa, Mi çal. Her üçlünün ilk iki sesine birer, son sesine iki vuruş ver.",
+          "ipucu": "Susarken serçe parmağını gevşet.",
+          "bak": "Dönüşteki Sol ilk Sol’dan kısa mı?",
+          "kurtarma": "Dönüş gecikirse susarken serçe parmağını tuşa yakın tut.",
+          "kontrol": "Uzun Sol’dan sonra sessizlik, ardından kısa Sol duyuluyor.",
+          "en": {
+            "baslik": "Take a breath on G",
+            "anlatim": "Play E, F, G as you open the bellows. Rest for one beat, then play G, F, E as you close. In each group, play the first two notes for one beat each and hold the final note for two beats.",
+            "ipucu": "Relax your little finger during the rest.",
+            "bak": "Is the returning G shorter than the first G?",
+            "kurtarma": "If the return is late, keep your little finger close to the key during the rest."
+          },
+          "hedef": {
+            "notalar": "E4 F4 G4 - G4 F4 E4",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1 1 2"
+          }
         }
       ]
     },
@@ -307,8 +391,8 @@
       "sira": 5,
       "baslik": "Sol elle eşlik",
       "en": "Left-hand accompaniment",
-      "alt": "Do bası ve Do majör akoru",
-      "alt_en": "C bass and the C major chord",
+      "alt": "Sağ elde eşlik ritmi, sol elde Do bası ve Do majör",
+      "alt_en": "Accompaniment rhythm on the right, C bass and C major on the left",
       "dk": 5,
       "adimlar": [
         {
@@ -344,6 +428,48 @@
           }
         },
         {
+          "tur": "nota",
+          "baslik": "Bas vuruşlarını say",
+          "anlatim": "Bas düğmelerini bırak. Körüğü açarken sağ başparmakla orta Do, sus, Do, sus çal. Her ses ve her sus bir vuruş sürsün.",
+          "ipucu": "Bir, iki, bir, iki say. Basın geleceği her birde çal.",
+          "bak": "Her ikide tuş yukarıda mı?",
+          "kurtarma": "Sus sırasında ses uzarsa ikiyi söylerken başparmağını kaldır.",
+          "kontrol": "İki kısa Do arasında bir vuruş boşluk duyuluyor.",
+          "en": {
+            "baslik": "Count the bass beats",
+            "anlatim": "Release the bass buttons. Open the bellows and play middle C, rest, C, rest with your right thumb. Give each note and rest one beat.",
+            "ipucu": "Count one, two, one, two. Play on each one where the bass will go.",
+            "bak": "Is the key up on each two?",
+            "kurtarma": "If the sound spills into the rest, lift your thumb as you say two."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boşlukları Mi ile doldur",
+          "anlatim": "Körüğü kapatırken yalnız sağ elle Do, Mi, Do, Mi çal. Her sese bir vuruş ver. Do basın, Mi akorun geleceği vuruşu gösterir.",
+          "ipucu": "Başparmak ve orta parmağı sırayla kullan.",
+          "bak": "Her ikide Mi duyuluyor mu?",
+          "kurtarma": "Mi’ye geçiş gecikirse orta parmağını tuşa yaklaştır.",
+          "kontrol": "Sesler eşit aralıklarla sırayla geliyor.",
+          "en": {
+            "baslik": "Fill the gaps with E",
+            "anlatim": "Close the bellows and play C, E, C, E with the right hand alone, one beat each. C marks the bass beat and E marks the chord beat.",
+            "ipucu": "Alternate thumb and middle finger.",
+            "bak": "Do you hear E on each two?",
+            "kurtarma": "If E comes late, move your middle finger closer to the key."
+          },
+          "hedef": {
+            "notalar": "C4 E4 C4 E4",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
           "tur": "serbest",
           "baslik": "Bir bas, bir akor",
           "anlatim": "Körüğü açarken bir, iki, bir, iki say. Her birde Do basını çal. Her ikide bası bırakıp Do majöre kısa bas.",
@@ -372,6 +498,27 @@
       "alt_en": "C major accompaniment for an original four-beat tune",
       "dk": 6,
       "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sol’a sıçra, Mi’ye in",
+          "anlatim": "Sol elin yalnız körüğü yönetsin. Açarken Do, Sol çal. Bir vuruş sus. Kapatırken Sol, Mi çal. Her ses bir vuruş sürsün.",
+          "ipucu": "Do ve Sol, ezgide basla birlikte çalacağın sesler.",
+          "bak": "İkinci Sol’dan Mi’ye doğrudan geçiyor musun?",
+          "kurtarma": "Fa da duyulursa yüzük parmağını gevşetip serçeden orta parmağa geç.",
+          "kontrol": "İki Sol arasında sessizlik var. Son iki ses arasında Fa duyulmuyor.",
+          "en": {
+            "baslik": "Leap to G, then drop to E",
+            "anlatim": "Use the left hand only for the bellows. Play C, G while opening. Rest for one beat. Play G, E while closing. Give each note one beat.",
+            "ipucu": "C and G are the melody notes you will play with the bass.",
+            "bak": "Do you move directly from the second G to E?",
+            "kurtarma": "If F sounds too, relax your ring finger and move from little finger to middle finger."
+          },
+          "hedef": {
+            "notalar": "C4 G4 - G4 E4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1"
+          }
+        },
         {
           "tur": "nota",
           "baslik": "Sağ eli hazırla",

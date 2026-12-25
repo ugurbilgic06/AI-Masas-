@@ -60,19 +60,26 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İlk tını",
-          "anlatim": "Sol elinle tellere basma. Buna açık çalmak diyoruz. Mızrabın ucuyla alt çiftin iki telini tek harekette yere doğru çal. Sesin sönmesini bekle.",
+          "anlatim": "Sol elinle tellere basma. Buna açık çalmak diyoruz. Birde mızrabın ucuyla alt çiftin iki telini tek harekette yere doğru çal. İki, üç, dört diye sayarken sesin azalmasını dinle. Bir tur daha çal. A aşağı vuruşu, her çizgi yeni vuruş yapmadan geçen bir sayıyı gösterir. (A - - -)",
           "bak": "Ses nasıl başlayıp azalıyor?",
-          "kontrol": "Tek bir başlangıç ve ardından uzayan bir tını duyuluyor.",
+          "kontrol": "Her turda yalnız birde tek bir ses başlangıcı duyuluyor.",
           "kurtarma": "İki ayrı vuruş duyarsan çifti ortada durmadan geç.",
           "ipucu": "Bir kez çal ve dinle.",
           "en": {
             "baslik": "Your first sound",
-            "anlatim": "Leave the strings unpressed with your left hand. This is called playing open. Play both strings of the bottom pair in one stroke toward the floor with the tip of the pick. Wait for the sound to fade.",
+            "anlatim": "Leave the strings unpressed with your left hand. This is called playing open. On one, play both strings of the bottom pair in one stroke toward the floor with the tip of the pick. Listen to the sound fade as you count two, three, four. Play another round. A means a downstroke and each dash means one beat without a new stroke. (A - - -)",
             "bak": "How does the sound start and fade?",
             "kurtarma": "If you hear two attacks, move through the pair without stopping between strings.",
-            "ipucu": "Play once and listen."
+            "ipucu": "Play once and listen.",
+            "kontrol": "Each round has a single attack on beat one."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4,
+            "tekrar": 2
           }
         }
       ]
@@ -107,14 +114,14 @@
         {
           "tur": "ritim",
           "baslik": "Bir ve üç",
-          "anlatim": "Alt çifti açık bırak. Bir ve üçte aşağı vur. İki ve dörtte ses uzarken mızrabı tellere değmeden geri getir.",
+          "anlatim": "Alt çifti açık bırak. Bir ve üçte aşağı vur. İki ve dörtte ses uzarken mızrabı tellere değmeden geri getir. (A - A -)",
           "bak": "Dönüşte yeni bir ses çıkıyor mu?",
           "kontrol": "Yalnız bir ve üçte yeni ses başlıyor.",
           "kurtarma": "Dönüşte ses çıkarsa önce ucu tellerden uzaklaştır.",
           "ipucu": "Çal, bekle, çal, bekle.",
           "en": {
             "baslik": "One and three",
-            "anlatim": "Leave the bottom pair open. Play down on one and three. On two and four, let it ring and bring the pick back without touching the strings.",
+            "anlatim": "Leave the bottom pair open. Play down on one and three. On two and four, let it ring and bring the pick back without touching the strings. (A - A -)",
             "bak": "Do you hear another sound on the return?",
             "kurtarma": "If the return makes a sound, move the tip away from the strings first.",
             "ipucu": "Play, wait, play, wait."
@@ -129,14 +136,14 @@
         {
           "tur": "ritim",
           "baslik": "Her sayıda çal",
-          "anlatim": "Şimdi açık alt çifte her sayıda bir aşağı vuruş yap. Dört sayıyı iki tur çal. Mızrabı sessizce geri getir.",
+          "anlatim": "Şimdi açık alt çifte her sayıda bir aşağı vuruş yap. Dört sayıyı iki tur çal. Mızrabı sessizce geri getir. (A A A A)",
           "bak": "Vuruş araları eşit mi?",
           "kontrol": "İki tur arasında fazladan bekleme duyulmuyor.",
           "kurtarma": "Hızlanırsan çalmayı bırakıp yeniden say.",
           "ipucu": "Her sayıya bir vuruş.",
           "en": {
             "baslik": "Play on every beat",
-            "anlatim": "Now play one downstroke on the open bottom pair per beat. Play two rounds of four. Bring the pick back silently.",
+            "anlatim": "Now play one downstroke on the open bottom pair per beat. Play two rounds of four. Bring the pick back silently. (A A A A)",
             "bak": "Are the strokes evenly spaced?",
             "kurtarma": "If you speed up, stop playing and count again.",
             "ipucu": "One stroke per beat."
@@ -164,14 +171,14 @@
         {
           "tur": "ritim",
           "baslik": "Tek vuruşu izle",
-          "anlatim": "Açık alt çifte birde aşağı vur. İki, üç, dört diye sayarken yeniden vurma. Bire dönünce tekrar çal.",
+          "anlatim": "Açık alt çifte birde aşağı vur. İki, üç, dört diye sayarken yeniden vurma. Bire dönünce tekrar çal. (A - - -)",
           "bak": "Yeni vuruş ne zaman geliyor?",
           "kontrol": "Her turun yalnız başında yeni ses duyuluyor.",
           "kurtarma": "Erken girersen dört sayısını yüksek sesle söyle.",
           "ipucu": "Boşlukta da say.",
           "en": {
             "baslik": "Follow one stroke",
-            "anlatim": "Play down on the open bottom pair on one. Count two, three, four without striking again. Play again on the next one.",
+            "anlatim": "Play down on the open bottom pair on one. Count two, three, four without striking again. Play again on the next one. (A - - -)",
             "bak": "When does the next stroke come?",
             "kurtarma": "If you come in early, say four out loud.",
             "ipucu": "Count through the gap."
@@ -186,14 +193,14 @@
         {
           "tur": "ritim",
           "baslik": "Yan yana iki vuruş",
-          "anlatim": "Açık alt çifte bir ve ikide aşağı vur. Üç ve dörtte yalnız say. Aynı kalıbı tekrarla.",
+          "anlatim": "Açık alt çifte bir ve ikide aşağı vur. Üç ve dörtte yalnız say. Aynı kalıbı tekrarla. (A A - -)",
           "bak": "İkiden sonra iki sayı bekliyor musun?",
           "kontrol": "İki yakın vuruştan sonra uzun bir aralık duyuluyor.",
           "kurtarma": "Üçte de çalıyorsan önce “çal, çal, bekle, bekle” diye söyle.",
           "ipucu": "Üç ve dört boş.",
           "en": {
             "baslik": "Two strokes together",
-            "anlatim": "Play down on the open bottom pair on one and two. Just count on three and four. Repeat the pattern.",
+            "anlatim": "Play down on the open bottom pair on one and two. Just count on three and four. Repeat the pattern. (A A - -)",
             "bak": "Do you wait two beats after two?",
             "kurtarma": "If you play on three too, say play, play, wait, wait first.",
             "ipucu": "Leave three and four empty."
@@ -208,14 +215,14 @@
         {
           "tur": "ritim",
           "baslik": "İkide bekle",
-          "anlatim": "Açık alt çiftte birde aşağı vur. İkiyi boş bırak. Üç ve dörtte aşağı vur. Ara vermeden bire dönüp aynı kalıbı bir kez daha çal.",
+          "anlatim": "Açık alt çiftte birde aşağı vur. İkiyi boş bırak. Üç ve dörtte aşağı vur. Ara vermeden bire dönüp aynı kalıbı bir kez daha çal. (A - A A)",
           "bak": "Uzun aralık nerede?",
           "kontrol": "Bir ile üç arasındaki süre üç ile dört arasından uzun duyuluyor.",
           "kurtarma": "İkiyi atlayıp hızlanırsan o sayıda “bekle” de.",
           "ipucu": "Çal, bekle, çal, çal.",
           "en": {
             "baslik": "Wait on two",
-            "anlatim": "Play down on the open bottom pair on one. Leave two empty. Play down on three and four. Go straight back to one and play the pattern once more.",
+            "anlatim": "Play down on the open bottom pair on one. Leave two empty. Play down on three and four. Go straight back to one and play the pattern once more. (A - A A)",
             "bak": "Where is the long gap?",
             "kurtarma": "If you rush past two, say wait on that beat.",
             "ipucu": "Play, wait, play, play."
@@ -241,32 +248,39 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yukarı vur",
-          "anlatim": "Sağ elindeki mızrabın ucunu açık alt çiftin yere bakan tarafına getir. İki teli tavana doğru tek hareketle çal. Komşu çifte gelmeden dur.",
+          "anlatim": "Sağ elindeki mızrabın ucunu açık alt çiftin yere bakan tarafına getir. Bir ve üçte iki teli tek hareketle tavana doğru çal. Komşu çifte gelmeden dur. İki ve dörtte tellere değmeden başlangıç noktasına dön. İki tur çal. Y yukarı vuruşu gösterir. (Y - Y -)",
           "bak": "Mızrap iki çiftin arasındaki boşlukta mı duruyor?",
-          "kontrol": "Mızrap yukarı giderken yalnız alt çift duyuluyor.",
+          "kontrol": "Bir ve üçte yalnız alt çift duyuluyor. Dönüşte yeni ses başlamıyor.",
           "kurtarma": "Komşu çift de çalarsa yukarı hareketi kısalt.",
           "ipucu": "Yalnız alt çifti geç.",
           "en": {
             "baslik": "Play an upstroke",
-            "anlatim": "Place the tip of the pick in your right hand on the floor side of the open bottom pair. Play both strings in one motion toward the ceiling. Stop before the next pair.",
+            "anlatim": "Place the tip of the pick in your right hand just below the open bottom pair. On one and three, play both strings in one motion toward the ceiling. Stop before the next pair. On two and four, return to the starting point without touching the strings. Play two rounds. Y means an upstroke. (Y - Y -)",
             "bak": "Does the pick stop in the gap between pairs?",
             "kurtarma": "If the next pair rings too, shorten the upstroke.",
-            "ipucu": "Cross only the bottom pair."
+            "ipucu": "Cross only the bottom pair.",
+            "kontrol": "Only the bottom pair sounds on one and three. The return adds no new sound."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "tempo": 60,
+            "olcu": 4,
+            "tekrar": 2
           }
         },
         {
           "tur": "ritim",
           "baslik": "Sesli dönüş",
-          "anlatim": "Açık alt çiftte birde aşağı, ikide yukarı vur. Üç ve dörtte bekle. Aynı hareketi tekrarla.",
+          "anlatim": "Açık alt çiftte birde aşağı, ikide yukarı vur. Üç ve dörtte bekle. Aynı hareketi tekrarla. (A Y - -)",
           "bak": "İkide de ses geliyor mu?",
           "kontrol": "Bir ve ikide aynı çiftin sesi duyuluyor.",
           "kurtarma": "Dönüş sessiz kalırsa birden sonra durup yukarı vuruşu tek başına dene.",
           "ipucu": "İkide yukarı.",
           "en": {
             "baslik": "Make the return audible",
-            "anlatim": "On the open bottom pair, play down on one and up on two. Wait on three and four. Repeat the motion.",
+            "anlatim": "On the open bottom pair, play down on one and up on two. Wait on three and four. Repeat the motion. (A Y - -)",
             "bak": "Do you hear a sound on two as well?",
             "kurtarma": "If the return is silent, pause after one and try the upstroke by itself.",
             "ipucu": "Up on two."
@@ -281,14 +295,14 @@
         {
           "tur": "ritim",
           "baslik": "Dönüşümlü çal",
-          "anlatim": "Açık alt çiftte bir ve üçte aşağı, iki ve dörtte yukarı vur. Dört sayıyı yeniden çal.",
+          "anlatim": "Açık alt çiftte bir ve üçte aşağı, iki ve dörtte yukarı vur. Dört sayıyı yeniden çal. (A Y A Y)",
           "bak": "Yukarı vuruşlar erkene geliyor mu?",
           "kontrol": "Yön değişirken sesler eşit aralıklarla başlıyor.",
           "kurtarma": "Acele edersen her sayıda yönü sesli söyle.",
           "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
           "en": {
             "baslik": "Alternate strokes",
-            "anlatim": "On the open bottom pair, play down on one and three and up on two and four. Play the four beats again.",
+            "anlatim": "On the open bottom pair, play down on one and three and up on two and four. Play the four beats again. (A Y A Y)",
             "bak": "Are the upstrokes coming early?",
             "kurtarma": "If you rush, say the direction aloud on each beat.",
             "ipucu": "Down, up, down, up."
@@ -330,25 +344,32 @@
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "İki sesi karşılaştır",
-          "anlatim": "İki çifti de açık bırak. Alt çifte aşağı vur. Ses sönünce komşu çifte aşağı vur. Hangisi daha kalın geliyor, dinle.",
+          "anlatim": "İki çifti de açık bırak. İlk turda birde alt çifte aşağı vur. İkinci turda birde komşu çifte aşağı vur. Her turda iki, üç, dört diye sayarken yeniden vurmadan dinle. Hangi ses daha kalın? (A - - -)",
           "bak": "İki ayrı ses yüksekliği duyuyor musun?",
-          "kontrol": "İki vuruşta farklı sesler duyuluyor.",
+          "kontrol": "Her turun başında farklı bir tel çifti duyuluyor.",
           "kurtarma": "İki çift birlikte duyulursa komşuya vurduğunda aradaki boşlukta dur.",
           "ipucu": "Önce alt çift, sonra komşu.",
           "en": {
             "baslik": "Compare the two sounds",
-            "anlatim": "Leave both pairs open. Play down on the bottom pair. When the sound fades, play down on the next pair. Listen for the lower sound.",
+            "anlatim": "Leave both pairs open. In the first round, play down on the bottom pair on one. In the second round, play down on the next pair on one. In each round, listen as you count two, three, four without striking again. Which sound is lower? (A - - -)",
             "bak": "Can you hear two different pitches?",
             "kurtarma": "If both pairs sound together, stop in the gap when playing the next pair.",
-            "ipucu": "Bottom pair first, then the next pair."
+            "ipucu": "Bottom pair first, then the next pair.",
+            "kontrol": "A different pair sounds at the start of each round."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 60,
+            "olcu": 4,
+            "tekrar": 2
           }
         },
         {
-          "tur": "serbest",
+          "tur": "ritim",
           "baslik": "Yer değiştir",
-          "anlatim": "Birde alt çifte aşağı vur. İkide komşuya hazırlan. Üçte komşuya aşağı vur. Dörtte alt çifte dön ama çalma. İki tur dene, teller açık kalsın.",
+          "anlatim": "Birde alt çifte aşağı vur. İkide komşuya hazırlan. Üçte komşuya aşağı vur. Dörtte alt çifte dön ama çalma. İki tur dene, teller açık kalsın. (A - A -)",
           "bak": "Hazırlanırken mızrap tellere değiyor mu?",
           "kontrol": "Bir ve üçte farklı sesler başlıyor. İki ve dörtte yeni vuruş duyulmuyor. Önceki ses uzayabilir.",
           "kurtarma": "Geçiş yetişmiyorsa daha yavaş say.",
@@ -356,10 +377,39 @@
           "en": {
             "baslik": "Switch pairs",
             "kontrol": "Different notes start on beats one and three. There is no new stroke on beats two and four. The previous note may still be ringing.",
-            "anlatim": "Play down on the bottom pair on one. Get ready over the next pair on two. Play down on that pair on three. Return to the bottom pair on four without playing. Try two rounds with open strings.",
+            "anlatim": "Play down on the bottom pair on one. Get ready over the next pair on two. Play down on that pair on three. Return to the bottom pair on four without playing. Try two rounds with open strings. (A - A -)",
             "bak": "Does the pick touch the strings as you prepare?",
             "kurtarma": "If the switch takes too long, count more slowly.",
             "ipucu": "Play, prepare, play, return."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 4,
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kısa vuruş ve bir uzun ses",
+          "anlatim": "Açık alt çifte bir ve ikide aşağı vur. Üçte açık komşu çifte aşağı vur. Dörtte sesi uzatırken mızrabı alt çifte getir. Aynı cümleyi yeniden çal. (A A A -)",
+          "bak": "Komşu çiftin sesi dörtte de sürüyor mu?",
+          "kontrol": "Alt çiftteki iki vuruşu komşu çiftte tek bir vuruş izliyor. Dörtte yeni ses başlamıyor.",
+          "kurtarma": "Üçe geç kalırsan ikideki vuruştan hemen sonra mızrabı tellerden kaldırıp komşu çifte götür.",
+          "ipucu": "Alt, alt, komşu, bekle.",
+          "hedef": {
+            "vurus": "A A A -",
+            "tempo": 60,
+            "olcu": 4,
+            "tekrar": 2
+          },
+          "en": {
+            "baslik": "Two short strokes and a long sound",
+            "anlatim": "Play down on the open bottom pair on one and two. Play down on the next open pair on three. On four, let it ring as you bring the pick back to the bottom pair. Play the phrase again. (A A A -)",
+            "bak": "Can you still hear the second pair ringing on four?",
+            "kontrol": "Two strokes on the bottom pair are followed by one on the next pair. No new sound starts on four.",
+            "kurtarma": "If you arrive late on three, lift the pick away from the strings right after the stroke on two and move it to the next pair.",
+            "ipucu": "Bottom, bottom, next pair, wait."
           }
         }
       ]
@@ -378,14 +428,14 @@
         {
           "tur": "ritim",
           "baslik": "Soruyu çal",
-          "anlatim": "Yere en yakın açık çiftte birde aşağı, ikide yukarı, üçte aşağı vur. Dörtte yeniden vurma. Bu bizim sorumuz.",
+          "anlatim": "Yere en yakın açık çiftte birde aşağı, ikide yukarı, üçte aşağı vur. Dörtte yeniden vurma. Bu bizim sorumuz. (A Y A -)",
           "bak": "Üçten sonra ses uzuyor mu?",
           "kontrol": "Üç vuruşun ardından dördüncü sayıda yeni ses başlamıyor.",
           "kurtarma": "Dörtte de vurursan üçten sonra mızrabı tellerden uzaklaştır.",
           "ipucu": "Aşağı, yukarı, aşağı, bekle.",
           "en": {
             "baslik": "Play the question",
-            "anlatim": "On the open pair nearest the floor, play down on one, up on two and down on three. Make no new stroke on four. This is our question.",
+            "anlatim": "On the open pair nearest the floor, play down on one, up on two and down on three. Make no new stroke on four. This is our question. (A Y A -)",
             "bak": "Does the sound ring after three?",
             "kurtarma": "If you play on four too, move the pick away after three.",
             "ipucu": "Down, up, down, wait."
@@ -400,14 +450,14 @@
         {
           "tur": "ritim",
           "baslik": "Cevabı çal",
-          "anlatim": "Alttan ikinci açık çiftte bir ve üçte aşağı vur. İki ve dörtte bekle. Bu kez iki sesin de uzamasına izin ver.",
+          "anlatim": "Alttan ikinci açık çiftte bir ve üçte aşağı vur. İki ve dörtte bekle. Bu kez iki sesin de uzamasına izin ver. (A - A -)",
           "bak": "Alt çift de duyuluyor mu?",
           "kontrol": "Bir ve üçte yalnız komşu çift duyuluyor.",
           "kurtarma": "Alt çifte taşıyorsan mızrabı iki çift arasındaki boşlukta durdur.",
           "ipucu": "Çal, bekle, çal, bekle.",
           "en": {
             "baslik": "Play the answer",
-            "anlatim": "On the second open pair from the bottom, play down on one and three. Wait on two and four. Let both sounds ring this time.",
+            "anlatim": "On the second open pair from the bottom, play down on one and three. Wait on two and four. Let both sounds ring this time. (A - A -)",
             "bak": "Can you hear the bottom pair too?",
             "kurtarma": "If you overshoot onto the bottom pair, stop the pick in the gap between pairs.",
             "ipucu": "Play, wait, play, wait."

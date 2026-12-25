@@ -7,8 +7,8 @@
       "sira": 1,
       "baslik": "İlk sesin Sa",
       "en": "Your first Sa",
-      "alt": "Flütü tanı ve kısa bir Sa üfle",
-      "alt_en": "Get to know the flute and sound a short Sa",
+      "alt": "Flütü tanı ve kısa Sa’yı tekrarla",
+      "alt_en": "Get to know the flute and echo a short Sa",
       "dk": 6,
       "adimlar": [
         {
@@ -58,6 +58,25 @@
             "kurtarma": "If you hear only air, try again rolling the flute slightly toward you and then away.",
             "ipucu": "Blow across the hole."
           }
+        },
+        {
+          "tur": "serbest",
+          "hedef": {
+            "sure_sn": 16
+          },
+          "baslik": "Kısa Sa’ya karşılık ver",
+          "anlatim": "Bir vuruş Sa çal, bir vuruş sus. Duyduğun Sa’yı aynı uzunlukta yeniden çal. Flütü indirip dinlen. Süreye dinlenme de dahil. Başın dönerse çalışmayı bırak.",
+          "bak": "İkinci Sa ilkine benziyor mu?",
+          "kurtarma": "İkinci ses dağılırsa daha uzun dinlen ve ilk üfleme açına dön.",
+          "ipucu": "Sa, sus, Sa.",
+          "kontrol": "İki kısa Sa arasında sessizlik duyuyorsun.",
+          "en": {
+            "baslik": "Echo a short Sa",
+            "anlatim": "Play Sa for one beat and rest for one beat. Echo the Sa you heard for the same length. Lower the flute and rest. Rest time counts too. Stop practicing if you feel dizzy.",
+            "bak": "Does the second Sa sound like the first?",
+            "kurtarma": "If the second tone breaks up, rest longer and return to your original blowing angle.",
+            "ipucu": "Sa, rest, Sa."
+          }
         }
       ]
     },
@@ -68,21 +87,21 @@
       "sira": 2,
       "baslik": "Sa sesini uzat",
       "en": "Sustain Sa",
-      "alt": "Aynı sesi iki vuruş boyunca koru",
-      "alt_en": "Keep one tone steady for two beats",
+      "alt": "Kısa Sa’lardan iki vuruşluk Sa’ya geç",
+      "alt_en": "Move from short Sa notes to a two-beat Sa",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Delikleri yeniden ört",
-          "anlatim": "Sol işaret, orta ve yüzük parmaklarını 1, 2 ve 3. deliklere yerleştir. Sağdaki üç deliği açık bırak. Üflemeden önce parmaklarının kenarlarına bak.",
+          "tur": "serbest",
+          "baslik": "Delikleri ört ve Sa’yı dinle",
+          "anlatim": "Sol işaret, orta ve yüzük parmaklarını 1, 2 ve 3. deliklere yerleştir. Sağdaki üç deliği açık bırak. Üflemeden önce parmaklarının kenarlarına bak. Bir vuruş Sa çal. Durup parmaklarını gevşet, delikleri yeniden ört ve bir vuruş daha Sa çal. İki sesi karşılaştır.",
           "bak": "Deliklerin bir kenarı açıkta mı?",
           "kontrol": "Sol parmaklarının altından delik kenarı görünmüyor.",
           "kurtarma": "Açık kalan deliğin üzerine parmağının etli kısmını kaydır.",
           "ipucu": "Hafifçe ve tam ört.",
           "en": {
-            "baslik": "Seal the holes again",
-            "anlatim": "Place your left index, middle and ring fingers on holes 1, 2 and 3. Leave the three holes on the right open. Check the edges of your fingers before blowing.",
+            "baslik": "Seal the holes and listen to Sa",
+            "anlatim": "Place your left index, middle and ring fingers on holes 1, 2 and 3. Leave the three holes on the right open. Check the edges of your fingers before blowing. Play Sa for one beat. Stop, relax your fingers, seal the holes again and play Sa for another beat. Compare the two sounds.",
             "bak": "Is any edge of a covered hole exposed?",
             "kurtarma": "Slide the pad of your finger over the gap.",
             "ipucu": "Use a light, complete seal."
@@ -119,6 +138,25 @@
             "kurtarma": "If the pitch jumps up, blow more gently. If you run short of breath, go back to one beat.",
             "ipucu": "Two beats, one tone."
           }
+        },
+        {
+          "tur": "serbest",
+          "hedef": {
+            "sure_sn": 24
+          },
+          "baslik": "İki kısa Sa, bir uzun Sa",
+          "anlatim": "Birde ve ikide ayrı ayrı Sa çal. Üçte yeni bir Sa başlat ve dördün sonuna kadar sürdür. Dinlenip aynı ritmi tekrarla.",
+          "bak": "Son Sa kaç vuruş sürüyor?",
+          "kurtarma": "İlk iki ses birleşirse aralarında hava akışını kısaca kes.",
+          "ipucu": "Bir, bir, iki.",
+          "kontrol": "Son Sa ilk iki kısa sesin toplamı kadar sürüyor.",
+          "en": {
+            "baslik": "Two short Sa notes and one long Sa",
+            "anlatim": "Play separate Sa notes on one and two. Start a new Sa on three and hold it through the end of four. Rest and repeat the rhythm.",
+            "bak": "How many beats does the last Sa last?",
+            "kurtarma": "If the first two notes merge, briefly stop the airflow between them.",
+            "ipucu": "One, one, two."
+          }
         }
       ]
     },
@@ -129,21 +167,21 @@
       "sira": 3,
       "baslik": "Sa’dan Re’ye",
       "en": "From Sa to Re",
-      "alt": "Sol yüzük parmağıyla sesi değiştir",
-      "alt_en": "Change pitch with your left ring finger",
+      "alt": "Sa’dan Re’ye çık ve dönüşte Sa’yı uzat",
+      "alt_en": "Rise from Sa to Re and hold Sa on the return",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Üçüncü deliği aç",
-          "anlatim": "Sa tutuşunda yalnız sol yüzük parmağını kaldır. Bu Re tutuşu. Sol işaret ve orta parmakların yerinde kalsın. Sağdaki üç delik açık.",
+          "tur": "serbest",
+          "baslik": "Üçüncü deliği aç ve Re çal",
+          "anlatim": "Sa tutuşunda yalnız sol yüzük parmağını kaldır. Bu Re tutuşu. Sol işaret ve orta parmakların yerinde kalsın. Sağdaki üç delik açık. Bir vuruş Re çal, bir vuruş sus. Tutuşunu değiştirmeden aynı Re’yi tekrarla.",
           "bak": "Hangi parmak kalktı?",
           "kontrol": "Yalnız 1 ve 2. delikler kapalı.",
           "kurtarma": "Orta parmağın da kalkıyorsa üflemeden yüzük parmağını yavaşça kaldırıp indir.",
           "ipucu": "Re için sol yüzük kalkar.",
           "en": {
-            "baslik": "Open hole three",
-            "anlatim": "From Sa, lift only your left ring finger. This is Re. Keep your left index and middle fingers in place. Leave all three holes on the right open.",
+            "baslik": "Open hole three and play Re",
+            "anlatim": "From Sa, lift only your left ring finger. This is Re. Keep your left index and middle fingers in place. Leave all three holes on the right open. Play Re for one beat and rest for one beat. Repeat the same Re without changing your fingering.",
             "bak": "Which finger lifted?",
             "kurtarma": "If your middle finger lifts too, slowly raise and lower your ring finger without blowing.",
             "ipucu": "Lift the left ring finger for Re."
@@ -180,6 +218,25 @@
             "kurtarma": "If the return sounds unclear, seal hole 3 completely and try Sa alone.",
             "ipucu": "Lift, lower, listen."
           }
+        },
+        {
+          "tur": "serbest",
+          "hedef": {
+            "sure_sn": 24
+          },
+          "baslik": "Dönüşte Sa’yı uzat",
+          "anlatim": "Sa, Re, Sa çal. İlk iki sese birer vuruş ver, son Sa’yı iki vuruş tut. Dinlen. Son Sa’nın sesini hatırla ve aynı sesle yeniden başla.",
+          "bak": "Son Sa’dan sonraki ilk Sa aynı perdede mi?",
+          "kurtarma": "Sa’ya dönerken hava kaçarsa sol yüzük parmağının etli kısmıyla üçüncü deliği tam ört.",
+          "ipucu": "Son iki vuruşta yüzük parmağın sabit.",
+          "kontrol": "Ezgi yükselip uzun bir Sa’ya dönüyor.",
+          "en": {
+            "baslik": "Hold Sa on the way back",
+            "anlatim": "Play Sa, Re, Sa. Give the first two notes one beat each and hold the final Sa for two beats. Rest. Recall the sound of the last Sa and start again on that pitch.",
+            "bak": "Does the next Sa match the last Sa in pitch?",
+            "kurtarma": "If air leaks on the return to Sa, seal hole three with the pad of your left ring finger.",
+            "ipucu": "Keep your ring finger still for the last two beats."
+          }
         }
       ]
     },
@@ -190,21 +247,21 @@
       "sira": 4,
       "baslik": "Re’den Ga’ya",
       "en": "From Re to Ga",
-      "alt": "Sol orta parmağınla bir basamak daha çık",
-      "alt_en": "Go one step higher with your left middle finger",
+      "alt": "Re’den Ga’ya çık, Re üzerinden Sa’ya dön",
+      "alt_en": "Rise from Re to Ga and return to Sa via Re",
       "dk": 4,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Ga tutuşunu kur",
-          "anlatim": "Re için yalnız 1 ve 2. delikleri kapat. Şimdi sol orta parmağını kaldır. Ga için sadece sol işaret parmağın 1. deliği örtsün.",
+          "tur": "serbest",
+          "baslik": "Ga’yı tek başına çal",
+          "anlatim": "Re için yalnız 1 ve 2. delikleri kapat. Şimdi sol orta parmağını kaldır. Ga için sadece sol işaret parmağın 1. deliği örtsün. Yumuşakça bir vuruş Ga çal. Bir vuruş sus ve aynı Ga’yı iki vuruş uzat.",
           "bak": "Sol işaret parmağın sabit mi?",
           "kontrol": "Üfleme deliğine en yakın parmak deliği kapalı, diğer beşi açık.",
           "kurtarma": "Flüt dönerse başparmaklarınla dengeyi yeniden kur.",
           "ipucu": "Ga’da tek delik kapalı.",
           "en": {
-            "baslik": "Set up Ga",
-            "anlatim": "Cover only holes 1 and 2 for Re. Now lift your left middle finger. For Ga, only your left index finger covers hole 1.",
+            "baslik": "Play Ga on its own",
+            "anlatim": "Cover only holes 1 and 2 for Re. Now lift your left middle finger. For Ga, only your left index finger covers hole 1. Gently play Ga for one beat. Rest for one beat, then play the same Ga for two beats.",
             "bak": "Is your left index finger steady?",
             "kurtarma": "If the flute rolls, rebalance it with your thumbs.",
             "ipucu": "One hole closed for Ga."
@@ -241,6 +298,25 @@
             "kurtarma": "If you go straight from Ga to Sa, linger on Re before lowering your ring finger.",
             "ipucu": "Middle finger first, then ring finger."
           }
+        },
+        {
+          "tur": "serbest",
+          "hedef": {
+            "sure_sn": 24
+          },
+          "baslik": "Ga’dan geri dön",
+          "anlatim": "Re, Ga, Re, Sa çal. Her sese bir vuruş ver. Dinlen, sonra aynı ezgiyi gözlerini metinden ayırarak tekrarla.",
+          "bak": "Ga’dan sonra Re’yi duyuyor musun?",
+          "kurtarma": "Ga’dan doğrudan Sa’ya iniyorsan önce Ga, Re çal. Yalnız sol orta parmağını indir.",
+          "ipucu": "Yüzük parmağını son vuruşa sakla.",
+          "kontrol": "Ga’dan sonra Re ve Sa eşit aralıklarla geliyor.",
+          "en": {
+            "baslik": "Turn back from Ga",
+            "anlatim": "Play Re, Ga, Re, Sa for one beat each. Rest, then repeat the tune without looking at the text.",
+            "bak": "Can you hear Re after Ga?",
+            "kurtarma": "If you skip straight from Ga to Sa, practice Ga, Re first. Lower only your left middle finger.",
+            "ipucu": "Save your ring finger for the last beat."
+          }
         }
       ]
     },
@@ -251,21 +327,21 @@
       "sira": 5,
       "baslik": "Dört vuruşta bir sus",
       "en": "A rest in four beats",
-      "alt": "Üç vuruş çal, bir vuruş sus",
-      "alt_en": "Play for three beats and rest for one",
+      "alt": "Üç vuruş çal, bir vuruş sus ve yön değiştir",
+      "alt_en": "Play for three beats, rest for one and change direction",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Önce sesinle say",
-          "anlatim": "Flütü indir. Eşit aralıklarla Sa, Re, Ga de. Dördüncü vuruşu içinden say. Aynı sırayı tekrarla.",
+          "baslik": "Önce söyle, sonra çal",
+          "anlatim": "Flütü indir. Eşit aralıklarla Sa, Re, Ga de. Dördüncü vuruşu içinden say. Aynı sırayı tekrarla. Şimdi flütle aynı ritimde Sa, Re, Ga çal ve dörtte sus.",
           "bak": "Sessizlik bir vuruş sürüyor mu?",
           "kontrol": "Ga ile yeni Sa arasında bir boş vuruş duyuluyor.",
           "kurtarma": "Arayı kaçırırsan önce dört sayıyı sesli söyle. Sonra yalnız dördü içinden say.",
           "ipucu": "Dördüncü vuruş sessiz.",
           "en": {
-            "baslik": "Speak the pattern first",
-            "anlatim": "Lower the flute. Say Sa, Re, Ga in even beats. Count beat four silently. Repeat the pattern.",
+            "baslik": "Say it, then play it",
+            "anlatim": "Lower the flute. Say Sa, Re, Ga in even beats. Count beat four silently. Repeat the pattern. Now play Sa, Re, Ga on the flute in the same rhythm and rest on four.",
             "bak": "Does the silence last one beat?",
             "kurtarma": "If you lose the gap, say all four numbers aloud first. Then count just four silently.",
             "ipucu": "Beat four is silent."
@@ -302,6 +378,25 @@
             "kurtarma": "If the tone breaks on three, first hold Ga alone for two beats.",
             "ipucu": "One beat of Re, two of Ga."
           }
+        },
+        {
+          "tur": "serbest",
+          "hedef": {
+            "sure_sn": 24
+          },
+          "baslik": "Sus boyunca yön değiştir",
+          "anlatim": "Birer vuruş Sa, Re, Ga çal ve dörtte sus. Ga tutuşunu koru. Sonraki birde başlayarak birer vuruş Ga, Re, Sa çal ve dörtte yine sus.",
+          "bak": "İki Ga arasında tam bir vuruş boşluk var mı?",
+          "kurtarma": "Ga’lar birleşirse dörtte üflemeyi kesip içinden dört de. Yeniden bir derken Ga çal.",
+          "ipucu": "Parmaklar beklesin, nefes dursun.",
+          "kontrol": "Çıkış ve iniş arasında bir vuruş sessizlik duyuyorsun.",
+          "en": {
+            "baslik": "Change direction during the rest",
+            "anlatim": "Play Sa, Re, Ga for one beat each and rest on four. Keep the Ga fingering. On the next downbeat play Ga, Re, Sa for one beat each and rest again on four.",
+            "bak": "Is there a full beat of silence between the two Ga notes?",
+            "kurtarma": "If the two Ga notes merge, stop blowing on four and count four silently. Play Ga as you count one again.",
+            "ipucu": "Keep your fingers still and pause the airflow."
+          }
         }
       ]
     },
@@ -312,8 +407,8 @@
       "sira": 6,
       "baslik": "Küçük yankı",
       "en": "Little Echo",
-      "alt": "İki kısa cümleyi birleştir ve Sa’da bitir",
-      "alt_en": "Bring two short phrases to a close on Sa",
+      "alt": "Soru ve yanıtı birleştirip ezberden çal",
+      "alt_en": "Join the question and answer and play them from memory",
       "dk": 5,
       "adimlar": [
         {
@@ -362,6 +457,25 @@
             "bak": "Did you start on Re after the rest?",
             "kurtarma": "If you rush the gap, count more slowly. During the rest, close hole 2 with your left middle finger to prepare Re.",
             "ipucu": "Long Ga, one beat of rest, then Re."
+          }
+        },
+        {
+          "tur": "serbest",
+          "hedef": {
+            "sure_sn": 36
+          },
+          "baslik": "Yankıyı ezberden çal",
+          "anlatim": "Sa, Re, Ga çal ve Ga’yı iki vuruş tut. Bir vuruş sus. Re, Ga, Re, Sa ile yanıt ver. Uzun Ga dışında her ses bir vuruş. Dinlen, sonra iki cümleyi de ezberden tekrarla.",
+          "bak": "İkinci çalışında da yanıt aynı anda mı giriyor?",
+          "kurtarma": "Yanıtı unutursan Re, Ga, Re, Sa diye söyle ve hemen ardından flütle tekrarla.",
+          "ipucu": "Susu içinden say, Re’yi hazırla.",
+          "kontrol": "Her tekrarda yanıt bir vuruşluk sustan sonra başlıyor ve Sa’da bitiyor.",
+          "en": {
+            "baslik": "Play the echo from memory",
+            "anlatim": "Play Sa, Re, Ga and hold Ga for two beats. Rest for one beat. Answer with Re, Ga, Re, Sa. Each note except the long Ga lasts one beat. Rest, then repeat both phrases from memory.",
+            "bak": "Does the answer come in at the same point the second time?",
+            "kurtarma": "If you forget the answer, say Re, Ga, Re, Sa and immediately echo it on the flute.",
+            "ipucu": "Count the rest silently and prepare Re."
           }
         }
       ]

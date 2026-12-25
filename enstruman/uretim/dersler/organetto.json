@@ -14,14 +14,14 @@
         {
           "tur": "durus",
           "baslik": "Çalgını tanı",
-          "anlatim": "Yaygın bir başlangıç modeliyle çalışacağız. Bu, solunda iki bas düğmesi olan İtalyan organettosu. Sağda dokuz büyük ve üç küçük düğme ara. Çalmadan önce etiketten ya da üretici kartından akordun Do majör olduğunu doğrula.",
+          "anlatim": "Yaygın bir başlangıç modeliyle çalışacağız. Bu, solunda iki bas düğmesi olan İtalyan organettosu. Sağda dokuz büyük ve üç küçük düğme ara. Çalmadan önce etiketten ya da üretici kartından akordun Do majör olduğunu doğrula. Nota hedefleri eşit tampere akortlu modeller içindir. Oktavı da gösteren bir akort cihazı kullan. Duyduğun sesin oktavı farklıysa o hedefi atla ve ritmi kendi sesinle kulaktan tekrarla.",
           "bak": "Kartta Do veya C yazıyor mu?",
           "kontrol": "Solda iki düğme ve kartta Do veya C görülüyor.",
           "kurtarma": "Başka bir ton yazıyorsa bu dersin nota adlarını kullanma. Önce kendi modelinin düğme şemasını bul.",
           "ipucu": "İki bas, Do majör.",
           "en": {
             "baslik": "Identify your instrument",
-            "anlatim": "We’ll use a common starter model, an Italian organetto with two bass buttons on the left. Look for nine large and three small buttons on the right. Before playing, check the label or maker’s card for C major tuning.",
+            "anlatim": "We’ll use a common starter model, an Italian organetto with two bass buttons on the left. Look for nine large and three small buttons on the right. Before playing, check the label or maker’s card for C major tuning. Pitch targets are for equal-tempered instruments. Use a tuner that shows the octave. If the sounding octave differs, skip that target and copy the rhythm by ear using your own instrument.",
             "bak": "Does the card say Do or C?",
             "kurtarma": "If the key differs, skip the note names in this course. Find the button chart for your model first.",
             "ipucu": "Two bass buttons, C major."
@@ -62,17 +62,59 @@
         {
           "tur": "serbest",
           "baslik": "Ortadaki düğmede Do",
-          "anlatim": "Sağdaki uzun sırada çenenden dizine doğru beş büyük düğme say. Ortadaki bu düğmeye sağ orta parmağınla bas. Sol elini sağa doğru hafifçe it. Akort cihazında Do sesini gösteren C harfini ara. Dur ve parmağını kaldır.",
+          "anlatim": "Sağdaki uzun sırada çenenden dizine doğru beş büyük düğme say. Ortadaki bu düğmeye sağ orta parmağınla bas. Sol elini sağa doğru hafifçe it. Akort cihazında Do sesini gösteren C harfini ara. Dur ve parmağını kaldır. Sonraki çalışmalar için kapanışta C5 gördüğünü doğrula.",
           "bak": "Bastığın düğmenin iki yanında dörder büyük düğme var mı?",
           "kontrol": "Kapanışta tek bir sürekli ses duyuluyor ve cihaz C gösteriyor.",
           "kurtarma": "Başka harf çıkarsa sırayı ve kapanış yönünü kontrol et. Yine farklıysa devam etmeden çalgıyı bir ustaya kontrol ettir.",
           "ipucu": "Beşinci büyük düğme kapanırken Do verir.",
           "en": {
             "baslik": "C on the middle button",
-            "anlatim": "Count five large buttons down the long right-hand row from chin to knee. Press this middle button with your right middle finger. Push your left hand gently to the right. Look for C on a tuner. Stop and lift your finger.",
+            "anlatim": "Count five large buttons down the long right-hand row from chin to knee. Press this middle button with your right middle finger. Push your left hand gently to the right. Look for C on a tuner. Stop and lift your finger. Check that the tuner shows C5 on the push for the exercises that follow.",
             "bak": "Are there four large buttons on either side of yours?",
             "kurtarma": "If another letter appears, check the row and closing direction. If it still differs, have a technician check the instrument before continuing.",
             "ipucu": "Large button five gives C on the push."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do sesini tut",
+          "anlatim": "Hava düğmesiyle biraz aç, dur ve düğmeyi bırak. Beşinci büyük düğmeye sağ orta parmağınla basıp kapatırken C5 çal. İki vuruş boyunca sesi sabit tut.",
+          "bak": "İkinci vuruşta ses güçleniyor mu?",
+          "kurtarma": "Ses kabarırsa sol elinin itişini hafiflet.",
+          "ipucu": "Tek nefeste iki vuruş.",
+          "kontrol": "Do iki vuruş boyunca sabit duyuluyor.",
+          "en": {
+            "baslik": "Hold C",
+            "anlatim": "Open a little with the air button, stop and release it. Press large button five with your right middle finger and play C5 on the push. Keep the tone steady for two beats.",
+            "bak": "Does the sound swell on beat two?",
+            "kurtarma": "If the sound swells, ease the push of your left hand.",
+            "ipucu": "Two beats in one breath."
+          },
+          "hedef": {
+            "notalar": "C5",
+            "sureler": "2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sus ve yeniden başla",
+          "anlatim": "Hava düğmesiyle açıp düğmeyi bırak. Kapatırken beşinci büyük düğmede C5 - C5 çal. Birde Do çal, ikide parmağını kaldırıp körüğü durdur. Üç ve dört boyunca Do çal.",
+          "bak": "İkide sessizlik var mı?",
+          "kurtarma": "Erken girersen sus sırasında yüksek sesle iki de.",
+          "ipucu": "Çal, sus, uzat.",
+          "kontrol": "Susun ardından uzun Do duyuluyor.",
+          "en": {
+            "baslik": "Rest and start again",
+            "anlatim": "Open with the air button and release it. Play C5 - C5 on large button five on the push. Play C on one, lift your finger and stop the bellows on two. Hold C through three and four.",
+            "bak": "Is beat two silent?",
+            "kurtarma": "If you come in early, say two aloud during the rest.",
+            "ipucu": "Play, rest, hold."
+          },
+          "hedef": {
+            "notalar": "C5 - C5",
+            "sureler": "1 1 2",
+            "tempo": 60
           }
         }
       ]
@@ -89,51 +131,87 @@
       "dk": 4,
       "adimlar": [
         {
-          "tur": "serbest",
+          "tur": "nota",
           "baslik": "Açarken Si",
-          "anlatim": "Sağ orta parmağını uzun sıranın ortasındaki beşinci düğmeye koy. Hava düğmesini serbest bırak. Büyük düğmeye basıp sol elini sola çek. İkiye kadar sayıp dur.",
+          "anlatim": "Hava düğmesini bırak. Sağ orta parmağınla beşinci büyük düğmeye basıp sola çek. Akort cihazında B4 gördüğünü doğrula. Durup aynı yönde B4 çal ve iki vuruş tut.",
           "bak": "Körüğün kıvrımları açılıyor mu?",
-          "kontrol": "İki sayım boyunca Si kesilmeden duyuluyor.",
           "kurtarma": "Yalnız hava duyarsan sol başparmağını hava düğmesinden çek.",
           "ipucu": "Açarken Si.",
+          "kontrol": "Si iki vuruş boyunca kesilmeden duyuluyor.",
           "en": {
-            "baslik": "Pull for B",
-            "anlatim": "Place your right middle finger on button five in the middle of the long row. Leave the air button free. Press the large button and draw your left hand left. Count to two and stop.",
-            "bak": "Are the folds opening?",
+            "baslik": "B on the pull",
+            "anlatim": "Release the air button. Press large button five with your right middle finger and pull to the left. Verify B4 on the tuner. Stop, then play B4 in the same direction for two beats.",
+            "bak": "Are the bellows folds opening?",
             "kurtarma": "If you hear only air, lift your left thumb off the air button.",
             "ipucu": "Pull for B."
+          },
+          "hedef": {
+            "notalar": "B4",
+            "sureler": "2",
+            "tempo": 60
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Yön değiştir",
-          "anlatim": "Aynı düğmeyi basılı tut. Sol elini sağa iterek iki sayım Do çal. Si ile Do arasındaki küçük yükselişi dinle.",
-          "bak": "Sağ orta parmağın yerinde mi?",
-          "kontrol": "Kapanıştaki ses açılıştakinden biraz daha ince.",
-          "kurtarma": "Ses aynı kalıyorsa körüğün gerçekten daraldığını izle. Önce durup sonra it.",
-          "ipucu": "Parmak sabit, yön değişir.",
-          "en": {
-            "baslik": "Reverse direction",
-            "anlatim": "Keep that button pressed. Push your left hand right to play C for two counts. Listen for the small rise from B to C.",
-            "bak": "Is your right middle finger still in place?",
-            "kurtarma": "If the pitch stays the same, watch for the folds closing. Stop before pushing.",
-            "ipucu": "Same finger, new direction."
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Dört sayım",
-          "anlatim": "Beşinci düğmeyi basılı tut. Bir ve ikide aç, üç ve dörtte kapat. Dördün sonunda durup bırak. Bir kez daha dene.",
+          "tur": "nota",
+          "baslik": "Dört sayımda yön değiştir",
+          "anlatim": "Beşinci büyük düğmeyi basılı tutarak B4 C5 çal. Bir ve ikide aç, üç ve dörtte kapat. Si sesinin Do sesine yükselişini dinle.",
           "bak": "Yön tam üçte değişiyor mu?",
+          "kurtarma": "Ses değişmiyorsa önce dur, sonra yavaşça it.",
+          "ipucu": "Parmak sabit, yön değişir.",
           "kontrol": "Si ve Do eşit uzunlukta duyuluyor.",
-          "kurtarma": "Do erken bitiyorsa daha az it ve daha yavaş say.",
-          "ipucu": "İki sayım aç, iki sayım kapat.",
           "en": {
-            "baslik": "Four counts",
-            "anlatim": "Hold button five. Pull on one and two, push on three and four. Stop and release at the end of four. Try again.",
-            "bak": "Do you reverse on three?",
-            "kurtarma": "If C ends early, use a smaller push and count more slowly.",
-            "ipucu": "Two counts out, two in."
+            "baslik": "Reverse direction in four beats",
+            "anlatim": "Hold large button five down and play B4 C5. Pull on one and two, push on three and four. Listen for B rising to C.",
+            "bak": "Do you reverse on beat three?",
+            "kurtarma": "If the pitch stays the same, stop first and then push gently.",
+            "ipucu": "Keep the finger still and reverse the bellows."
+          },
+          "hedef": {
+            "notalar": "B4 C5",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Her vuruşta yön değiştir",
+          "anlatim": "Beşinci büyük düğmeyi bırakmadan B4 C5 B4 C5 çal. Her sese bir vuruş ver. Aç, kapat, aç, kapat.",
+          "bak": "Sağ bileğin rahat mı?",
+          "kurtarma": "Yön değişimi sertse körük hareketini küçült.",
+          "ipucu": "Kısa ve yumuşak hareketler.",
+          "kontrol": "Si ve Do düzenli aralıklarla sırayla duyuluyor.",
+          "en": {
+            "baslik": "Reverse on every beat",
+            "anlatim": "Keep large button five down and play B4 C5 B4 C5. Give each note one beat. Pull, push, pull, push.",
+            "bak": "Is your right wrist relaxed?",
+            "kurtarma": "If the reversal feels abrupt, shorten the bellows travel.",
+            "ipucu": "Use short, gentle movements."
+          },
+          "hedef": {
+            "notalar": "B4 C5 B4 C5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa Si, bir uzun Do",
+          "anlatim": "Beşinci büyük düğmede B4 B4 C5 çal. Açarken birer vuruşluk iki Si için düğmeyi bırakıp yeniden bas. Kapatırken Do sesini iki vuruş tut.",
+          "bak": "İkinci Si sırasında hâlâ açıyor musun?",
+          "kurtarma": "Si sesleri birleşirse orta parmağını arada hafifçe kaldır.",
+          "ipucu": "İki dokunuş, tek dönüş.",
+          "kontrol": "İki ayrı Si sesini uzun bir Do izliyor.",
+          "en": {
+            "baslik": "Two short Bs and a long C",
+            "anlatim": "Play B4 B4 C5 on large button five. On the pull, release and press again for two one-beat Bs. On the push, hold C for two beats.",
+            "bak": "Are you still pulling on the second B?",
+            "kurtarma": "If the Bs blend, lift your middle finger slightly between them.",
+            "ipucu": "Two touches, one reversal."
+          },
+          "hedef": {
+            "notalar": "B4 B4 C5",
+            "sureler": "1 1 2",
+            "tempo": 66
           }
         }
       ]
@@ -168,33 +246,80 @@
         {
           "tur": "serbest",
           "baslik": "Re sesini ayır",
-          "anlatim": "Hava düğmesiyle körüğü biraz aç, dur ve hava düğmesini bırak. Yalnız sağ işaret parmağınla küçük Re düğmesine bas. Körüğü yavaşça kapatırken bir sayım çal ve akort cihazında Re (D) görünüp görünmediğine bak. Dur. Re görünmüyorsa modelinin düğme şemasından kapanışta Re veren düğmeyi bul.",
+          "anlatim": "Hava düğmesiyle körüğü biraz aç, dur ve hava düğmesini bırak. Yalnız sağ işaret parmağınla küçük Re düğmesine bas. Körüğü yavaşça kapatırken bir sayım çal ve akort cihazında Re (D) görünüp görünmediğine bak. Dur. Re görünmüyorsa modelinin düğme şemasından kapanışta Re veren düğmeyi bul. Nota çalışmalarına geçmeden önce cihazda D5 gördüğünü doğrula.",
           "bak": "Orta parmak büyük düğmeye basıyor mu?",
           "kontrol": "Tek bir Re duyuluyor.",
           "kurtarma": "İki ses gelirse orta parmağını hafifçe kaldır.",
           "ipucu": "Küçük düğme, kapanışta Re.",
           "en": {
             "baslik": "Isolate D",
-            "anlatim": "Open the bellows a little with the air button, stop and release it. Press the small D button with just your right index finger. Play for one count on a slow push and check whether the tuner shows D. Stop. If it doesn’t show D, use your model’s button chart to find the button that plays D on the push.",
+            "anlatim": "Open the bellows a little with the air button, stop and release it. Press the small D button with just your right index finger. Play for one count on a slow push and check whether the tuner shows D. Stop. If it doesn’t show D, use your model’s button chart to find the button that plays D on the push. Verify D5 on the tuner before starting the pitch exercises.",
             "bak": "Is your middle finger pressing the large button?",
             "kurtarma": "If you hear two notes, lift your middle finger slightly.",
             "ipucu": "Small button, D on the push."
           }
         },
         {
-          "tur": "serbest",
+          "tur": "nota",
+          "baslik": "Re ile ara ver",
+          "anlatim": "Hava düğmesiyle açıp düğmeyi bırak. Kapatırken küçük Re düğmesinde D5 D5 - D5 çal. Bir ve ikide ayrı ayrı bas, üçte bırakıp körüğü durdur, dörtte yeniden çal.",
+          "bak": "Üçte işaret parmağın kalkıyor mu?",
+          "kurtarma": "Sus kaybolursa üçte sol elini de durdur.",
+          "ipucu": "Üçte sus.",
+          "kontrol": "İki Re sesinden sonra bir vuruş sus ve son bir Re duyuluyor.",
+          "en": {
+            "baslik": "Pause between Ds",
+            "anlatim": "Open with the air button and release it. Play D5 D5 - D5 on the small D button on the push. Press separately on one and two, release and stop the bellows on three, then play again on four.",
+            "bak": "Does your index finger lift on three?",
+            "kurtarma": "If the rest disappears, stop your left hand on three too.",
+            "ipucu": "Rest on three."
+          },
+          "hedef": {
+            "notalar": "D5 D5 - D5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
           "baslik": "Do, Re, Do",
-          "anlatim": "Hava düğmesiyle yeniden açıp düğmeyi bırak. Tek kapanışta sırayla büyük beşe, küçük Re’ye, büyük beşe bas. Her sese bir vuruş ver. Yeni düğmeye geçerken öncekini bırak.",
+          "anlatim": "Hava düğmesiyle açıp bırak. Tek kapanışta C5 D5 C5 çal. Beşinci büyük düğmeden küçük Re düğmesine geç ve geri dön. Her sese bir vuruş ver.",
           "bak": "Körük hep daralıyor mu?",
-          "kontrol": "Ses bir basamak yükselip başladığı yere dönüyor.",
-          "kurtarma": "Sesler üst üste binerse körük dururken orta, işaret, orta sırasını prova et.",
+          "kurtarma": "Sesler örtüşürse yeni düğmeye basmadan öncekini bırak.",
           "ipucu": "Orta, işaret, orta.",
+          "kontrol": "Ses bir basamak yükselip başladığı yere dönüyor.",
           "en": {
             "baslik": "C, D, C",
-            "anlatim": "Refill with the air button and release it. In one push play large five, small D, large five. Give each note one beat. Release each button as you move to the next.",
-            "bak": "Do the folds keep closing?",
-            "kurtarma": "If notes overlap, rehearse middle, index, middle with the bellows still.",
+            "anlatim": "Open with the air button and release it. Play C5 D5 C5 in one push. Move from large button five to the small D button and back. Give each note one beat.",
+            "bak": "Do the bellows keep closing?",
+            "kurtarma": "If notes overlap, release each button before pressing the next.",
             "ipucu": "Middle, index, middle."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5",
+            "sureler": "1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re sesini uzat",
+          "anlatim": "Hava düğmesiyle açıp bırak. Kapatırken C5 D5 D5 C5 çal. İlk Do ve Re birer vuruş sürsün. Küçük düğmeye yeniden basıp Re sesini iki vuruş tut. Büyük beşte iki vuruşluk Do ile bitir.",
+          "bak": "İkinci Re ayrı başlıyor mu?",
+          "kurtarma": "Hava yetmezse daha hafif it.",
+          "ipucu": "Bir, bir, iki, iki.",
+          "kontrol": "İki kısa sesi iki uzun ses izliyor.",
+          "en": {
+            "baslik": "Linger on D",
+            "anlatim": "Open with the air button and release it. Play C5 D5 D5 C5 on the push. Give the first C and D one beat each. Press the small button again and hold D for two beats. Finish with two beats of C on large button five.",
+            "bak": "Does the second D have a distinct start?",
+            "kurtarma": "If you run out of air, push more gently.",
+            "ipucu": "One, one, two, two."
+          },
+          "hedef": {
+            "notalar": "C5 D5 D5 C5",
+            "sureler": "1 1 2 2",
+            "tempo": 66
           }
         }
       ]
@@ -206,8 +331,8 @@
       "sira": 4,
       "baslik": "Sol elde bas ve akor",
       "en": "Bass and chord in the left hand",
-      "alt": "Alt ve üst düğmenin seslerini ayır",
-      "alt_en": "Hear the difference between the lower and upper buttons",
+      "alt": "Ritmi sağda çal, solda bas ve akoru ayırt et",
+      "alt_en": "Play the rhythm on the right and distinguish bass from chord on the left",
       "dk": 4,
       "adimlar": [
         {
@@ -227,35 +352,82 @@
           }
         },
         {
-          "tur": "serbest",
-          "baslik": "Kalın Do",
-          "anlatim": "Ses düğmelerini bırak. Hava düğmesine basarak körüğü aç ve durunca düğmeyi bırak. Sol serçe parmağınla yalnız alt düğmeye bas. Kapatırken bir vuruş Do çal ve dur.",
-          "bak": "Üst düğme serbest mi?",
-          "kontrol": "Kalın bir bas sesi duyuluyor.",
-          "kurtarma": "Dolgun bir akor duyarsan işaret parmağını kaldırıp yalnız alt düğmeyi dene.",
-          "ipucu": "Sol serçe parmakla bas sesi.",
+          "tur": "nota",
+          "baslik": "Basın yerini duy",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle C5 - C5 - çal. Büyük beşte bir ve üçte Do çal. İki ve dörtte düğmeyi bırakıp körüğü durdur.",
+          "bak": "İki sus eşit mi?",
+          "kurtarma": "Suslarda acele edersen dörde kadar sesli say.",
+          "ipucu": "Bir ve üçte çal.",
+          "kontrol": "Do yalnız tek sayılarda duyuluyor.",
           "en": {
-            "baslik": "Low C",
-            "anlatim": "Release the playing buttons. Open with the air button and release it when you stop. Press only the lower button with your left little finger. Play C for one beat on the push and stop.",
-            "bak": "Is the upper button free?",
-            "kurtarma": "If you hear a full chord, lift your index finger and try the lower button alone.",
-            "ipucu": "Left little finger for the bass."
+            "baslik": "Hear where the bass goes",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play C5 - C5 - with your right hand on the push. On large button five, play C on one and three. Release the button and stop the bellows on two and four.",
+            "bak": "Are both rests equal?",
+            "kurtarma": "If you rush the rests, count aloud to four.",
+            "ipucu": "Play on one and three."
+          },
+          "hedef": {
+            "notalar": "C5 - C5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Akorun yerini duy",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle - D5 - D5 çal. Bir ve üçte körüğü sabit tut. İki ve dörtte küçük düğmede birer vuruş Re çal.",
+          "bak": "İlk vuruş sessiz mi?",
+          "kurtarma": "Erken girersen önce bir de, sonra küçük düğmeye bas.",
+          "ipucu": "İki ve dörtte çal.",
+          "kontrol": "Re yalnız çift sayılarda duyuluyor.",
+          "en": {
+            "baslik": "Hear where the chord goes",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play - D5 - D5 with your right hand on the push. Keep the bellows still on one and three. Play D for one beat on the small button on two and four.",
+            "bak": "Is the first beat silent?",
+            "kurtarma": "If you start early, say one before pressing the small button.",
+            "ipucu": "Play on two and four."
+          },
+          "hedef": {
+            "notalar": "- D5 - D5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki ritmi birleştir",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle C5 D5 C5 D5 çal. Bir ve üçte büyük beşe, iki ve dörtte küçük Re düğmesine bas. Her ses bir vuruş sürsün.",
+          "bak": "Her vuruşta parmak değişiyor mu?",
+          "kurtarma": "Geçişte duruyorsan iki parmağını düğmelere yakın tut.",
+          "ipucu": "Do basın, Re akorun yerinde.",
+          "kontrol": "Do ve Re aralarında sus olmadan sırayla duyuluyor.",
+          "en": {
+            "baslik": "Combine the two rhythms",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play C5 D5 C5 D5 with your right hand on the push. Press large button five on one and three and the small D button on two and four. Give each note one beat.",
+            "bak": "Do you switch fingers on every beat?",
+            "kurtarma": "If you pause between notes, keep both fingers close to the buttons.",
+            "ipucu": "C marks the bass beat and D marks the chord beat."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5 D5",
+            "sureler": "1 1 1 1",
+            "tempo": 64
           }
         },
         {
           "tur": "serbest",
-          "baslik": "Do majör akoru",
-          "anlatim": "Alt düğmeyi bırak. Sol işaret parmağınla yalnız üst düğmeye bas. Yine kapatırken bir vuruş çal. Birlikte duyulan seslere akor diyoruz.",
-          "bak": "Körük kapanırken üst düğme tek başına mı basılı?",
-          "kontrol": "Üst düğmede birden çok ses birlikte duyuluyor.",
-          "kurtarma": "Hava bittiyse ses düğmelerini bırak. Hava düğmesiyle açıp onu bırak ve tekrar kapatarak çal.",
-          "ipucu": "Sol işaret parmağıyla akor.",
+          "baslik": "Bası ve akoru sırayla çal",
+          "anlatim": "Hava düğmesiyle açıp bırak. Kapatırken sol serçe parmağınla alt düğmede bir vuruş kalın Do çal. Bırak ve sol işaret parmağınla üst düğmede bir vuruş Do majör akoru çal. Akorda birkaç ses birlikte duyulur.",
+          "bak": "İlk sesten sonra serçe parmağın kalkıyor mu?",
+          "kontrol": "Önce kalın Do, sonra Do majör akoru duyuluyor.",
+          "kurtarma": "Dolgun bir akor duyarsan işaret parmağını kaldırıp yalnız alt düğmeyi dene.",
+          "ipucu": "Alt düğme, sonra üst düğme.",
           "en": {
-            "baslik": "C major chord",
-            "anlatim": "Release the lower button. Press only the upper one with your left index finger. Play for one beat, still pushing. The notes sounding together form a chord.",
-            "bak": "Is only the upper button down on the push?",
-            "kurtarma": "If you run out of air, release the playing buttons. Refill with the air button, release it and play on the push again.",
-            "ipucu": "Left index finger for the chord."
+            "baslik": "Play bass and chord in turn",
+            "anlatim": "Open with the air button and release it. On the push, play low C for one beat on the lower button with your left little finger. Release it and play a C major chord for one beat on the upper button with your left index finger. In a chord you hear several notes together.",
+            "bak": "Does your little finger lift after the first sound?",
+            "kurtarma": "If you hear a full chord, lift your index finger and try the lower button alone.",
+            "ipucu": "Lower button, then upper button."
           }
         }
       ]
@@ -267,39 +439,86 @@
       "sira": 5,
       "baslik": "Üç vuruşlu eşlik",
       "en": "A three-beat accompaniment",
-      "alt": "Bir bas sesini iki kısa akorla izle",
-      "alt_en": "Follow one bass note with two short chords",
+      "alt": "Üç vuruşu sağda çalış, solda bas ve iki akor çal",
+      "alt_en": "Practice three beats on the right, then play bass and two chords on the left",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Sessiz say",
-          "anlatim": "Körüğü oynatmadan bir, iki, üç diye say. Birde sol serçe parmağınla alt düğmeye dokun. İki ve üçte sol işaret parmağınla üst düğmeye ayrı ayrı dokun.",
-          "bak": "İşaret parmağın iki ile üç arasında kalkıyor mu?",
-          "kontrol": "Üst düğmeye iki ayrı dokunuş görülüyor.",
-          "kurtarma": "Üst düğmede zorlanırsan önce yalnız ikinci ve üçüncü vuruşu çalış.",
-          "ipucu": "Alt, üst, üst.",
+          "tur": "nota",
+          "baslik": "Valsin ilk vuruşu",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle C5 - çal. Birde büyük beşte Do çal. İki ve üçte düğmeyi bırakıp körüğü durdur.",
+          "bak": "Susta saymayı sürdürüyor musun?",
+          "kurtarma": "Do uzarsa ikide orta parmağını kaldır.",
+          "ipucu": "Bir çal, iki sus.",
+          "kontrol": "Bir vuruşluk Do sonrasında iki vuruş sessizlik var.",
           "en": {
-            "baslik": "Count in silence",
-            "anlatim": "Count one, two, three with the bellows still. Tap the lower button with your left little finger on one. Tap the upper button separately on two and three with your left index finger.",
+            "baslik": "The first beat of the waltz",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play C5 - with your right hand on the push. Play C on large button five on one. Release the button and keep the bellows still on two and three.",
+            "bak": "Do you keep counting during the rest?",
+            "kurtarma": "If C lasts too long, lift your middle finger on two.",
+            "ipucu": "Play one beat, rest for two."
+          },
+          "hedef": {
+            "notalar": "C5 -",
+            "sureler": "1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa cevap",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle C5 D5 D5 çal. Birde büyük beşte Do, iki ve üçte küçük düğmede ayrı ayrı Re çal. Her sese bir vuruş ayır.",
+          "bak": "İşaret parmağın iki ile üç arasında kalkıyor mu?",
+          "kurtarma": "Re sesleri birleşirse ilkini biraz kısalt.",
+          "ipucu": "Bas, akor, akor diye say.",
+          "kontrol": "Do sesine iki ayrı Re cevap veriyor.",
+          "en": {
+            "baslik": "Two short replies",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play C5 D5 D5 with your right hand on the push. Play C on large button five on one and separate Ds on the small button on two and three. Allow one beat per note.",
             "bak": "Does your index finger lift between two and three?",
-            "kurtarma": "If you get stuck on the upper button, practise just two and three first.",
-            "ipucu": "Lower, upper, upper."
+            "kurtarma": "If the Ds merge, shorten the first one slightly.",
+            "ipucu": "Count bass, chord, chord."
+          },
+          "hedef": {
+            "notalar": "C5 D5 D5",
+            "sureler": "1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Açarken üç vuruş",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Beşinci büyük düğmede açarken B4 B4 B4 çal. Her vuruşta sağ orta parmağınla yeniden bas. İlk Si sesini biraz vurgula.",
+          "bak": "Üç ses boyunca yön aynı mı?",
+          "kurtarma": "Körük çok açıksa ses düğmelerini bırakıp hava düğmesiyle biraz kapat ve düğmeyi bırak.",
+          "ipucu": "Bir güçlü, iki hafif.",
+          "kontrol": "İlk vuruş belirgin, üç Si eşit aralıklı.",
+          "en": {
+            "baslik": "Three beats on the pull",
+            "anlatim": "Leave the left bass and chord buttons alone. Play B4 B4 B4 on large button five on the pull. Press again with your right middle finger on every beat. Accent the first B slightly.",
+            "bak": "Is the direction the same for all three notes?",
+            "kurtarma": "If the bellows are too wide, release the sound buttons, close a little with the air button and release it.",
+            "ipucu": "One strong, two light."
+          },
+          "hedef": {
+            "notalar": "B4 B4 B4",
+            "sureler": "1 1 1",
+            "tempo": 66
           }
         },
         {
           "tur": "serbest",
           "baslik": "Kapatırken Do eşliği",
-          "anlatim": "Hava düğmesiyle açıp düğmeyi bırak. Yavaşça kapatırken birde alt düğmeyle bası çal. İki ve üçte üst düğmeyle kısa birer akor çal. Her dokunuştan sonra düğmeyi bırak.",
+          "anlatim": "Körüğü oynatmadan bir, iki, üç diye say. Birde sol serçe parmağınla alt düğmeye dokun. İki ve üçte sol işaret parmağınla üst düğmeye ayrı ayrı dokun. Hava düğmesiyle açıp düğmeyi bırak. Yavaşça kapatırken birde alt düğmeyle bası çal. İki ve üçte üst düğmeyle kısa birer akor çal. Her dokunuştan sonra düğmeyi bırak.",
           "bak": "Sol elin sağa doğru ilerliyor mu?",
           "kontrol": "Kalın Do sesinden sonra iki ayrı akor duyuluyor.",
-          "kurtarma": "Akorlar birleşirse ikideki akoru kısalt.",
+          "kurtarma": "Üst düğmede zorlanırsan önce yalnız ikinci ve üçüncü vuruşu çalış. Akorlar birleşirse ikideki akoru kısalt.",
           "ipucu": "Bas, akor, akor.",
           "en": {
             "baslik": "C accompaniment on the push",
-            "anlatim": "Refill with the air button and release it. Push slowly and play the lower bass button on one. Play a short chord on the upper button on two and again on three. Release after each tap.",
+            "anlatim": "Count one, two, three with the bellows still. Tap the lower button with your left little finger on one. Tap the upper button separately on two and three with your left index finger. Refill with the air button and release it. Push slowly and play the lower bass button on one. Play a short chord on the upper button on two and again on three. Release after each tap.",
             "bak": "Is your left hand moving to the right?",
-            "kurtarma": "If the chords merge, shorten the chord on two.",
+            "kurtarma": "If you get stuck on the upper button, practise just two and three first. If the chords merge, shorten the chord on two.",
             "ipucu": "Bass, chord, chord."
           }
         },
@@ -333,32 +552,79 @@
       "dk": 6,
       "adimlar": [
         {
-          "tur": "serbest",
-          "baslik": "Sağ elin ezgisi",
-          "anlatim": "Hava düğmesiyle açıp düğmeyi bırak. Kapatırken Do, Re, Do çal. Sağ orta parmak beşinci büyük düğmede, işaret parmağı çeneye en yakın küçük düğmede. Her ses bir vuruş sürsün.",
-          "bak": "Sağ el büyükten küçüğe ve tekrar büyüğe geçiyor mu?",
+          "tur": "nota",
+          "baslik": "Valsin ilk ölçüsü",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle C5 D5 C5 çal. Sağ orta parmağınla büyük beşte başla, işaret parmağınla küçük Re düğmesine geç ve büyük beşe dön. Her ses bir vuruş sürsün.",
+          "bak": "Elin büyükten küçüğe ve geri geçiyor mu?",
+          "kurtarma": "Re gecikirse işaret parmağını küçük düğmenin üzerinde hazır tut.",
+          "ipucu": "Orta, işaret, orta.",
           "kontrol": "Üç eşit vuruşta Do, Re, Do duyuluyor.",
-          "kurtarma": "Re gecikirse işaret parmağını küçük düğmenin hemen üzerinde hazır tut.",
-          "ipucu": "Do, Re, Do.",
           "en": {
-            "baslik": "Right-hand tune",
-            "anlatim": "Refill with the air button and release it. Play C, D, C on the push. Use your right middle finger on large button five and index finger on the small button nearest your chin. Play one beat per note.",
-            "bak": "Does the right hand go from large to small and back?",
-            "kurtarma": "If D comes late, keep your index finger just above the small button.",
-            "ipucu": "C, D, C."
+            "baslik": "The opening bar",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play C5 D5 C5 with your right hand on the push. Start with your right middle finger on large button five, move to the small D button with your index finger and return to large button five. Give each note one beat.",
+            "bak": "Does your hand move from large to small and back?",
+            "kurtarma": "If D is late, keep your index finger ready above the small button.",
+            "ipucu": "Middle, index, middle."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5",
+            "sureler": "1 1 1",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Valsin cevabı",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle D5 C5 çal. Küçük düğmede bir vuruş Re çal. Büyük beşte Do sesini iki ve üç boyunca tut.",
+          "bak": "Üçte orta parmağın hâlâ basılı mı?",
+          "kurtarma": "Do erken kesilirse üçü sayana kadar hafifçe itmeye devam et.",
+          "ipucu": "Re kısa, Do uzun.",
+          "kontrol": "Kısa Re uzun Do ile çözülüyor.",
+          "en": {
+            "baslik": "The answering bar",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play D5 C5 with your right hand on the push. Play D for one beat on the small button. Hold C on large button five through two and three.",
+            "bak": "Is your middle finger still down on three?",
+            "kurtarma": "If C ends early, keep pushing gently through the count of three.",
+            "ipucu": "Short D, long C."
+          },
+          "hedef": {
+            "notalar": "D5 C5",
+            "sureler": "1 2",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki ölçüyü bağla",
+          "anlatim": "Sol bas ve akor düğmelerine basma. Hava düğmesiyle açıp bırak. Kapatırken sağ elle C5 D5 C5 D5 C5 çal. Büyük beş ile küçük Re arasında geçiş yap. İlk üç ses birer vuruş. İkinci ölçüde Re bir, Do iki vuruş sürsün.",
+          "bak": "İkinci ölçüde bir sayarken Re geliyor mu?",
+          "kurtarma": "Hava azalırsa iki ölçüyü ayrı çalışıp daha hafif iterek birleştir.",
+          "ipucu": "İki kez üçe kadar say.",
+          "kontrol": "İki üçlü grup uzun bir Do ile bitiyor.",
+          "en": {
+            "baslik": "Join the two bars",
+            "anlatim": "Leave the left bass and chord buttons alone. Open with the air button and release it. Play C5 D5 C5 D5 C5 with your right hand on the push. Alternate between large button five and the small D button. Give the first three notes one beat each. In the second bar give D one beat and C two.",
+            "bak": "Does D land on one in the second bar?",
+            "kurtarma": "If air runs low, practice each bar separately and join them with a gentler push.",
+            "ipucu": "Count to three twice."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5 D5 C5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 66
           }
         },
         {
           "tur": "serbest",
           "baslik": "İlk vuruşta buluş",
-          "anlatim": "Körüğü hava düğmesiyle açıp düğmeyi bırak. Kapatırken sağda yine Do, Re, Do çal. Yalnız birde sol serçe parmağınla alt bas düğmesine sağdaki Do ile birlikte basıp bırak.",
+          "anlatim": "Körüğü hava düğmesiyle açıp düğmeyi bırak. Kapatırken sağda yalnız ilk ölçüyü, Do, Re, Do çal. Yalnız birde sol serçe parmağınla alt bas düğmesine sağdaki Do ile birlikte basıp bırak.",
           "bak": "İki el aynı anda başlıyor mu?",
           "kontrol": "Bas yalnız ilk Do ile duyuluyor.",
           "kurtarma": "Bas geç kalırsa körük dururken iki düğmeye birlikte basıp bırakmayı dene.",
           "ipucu": "Birlikte başla, sağ elle sürdür.",
           "en": {
             "baslik": "Meet on beat one",
-            "anlatim": "Refill with the air button and release it. Play C, D, C again on the push. On beat one only, press and release the lower bass button with your left little finger as you play the first C.",
+            "anlatim": "Open with the air button and release it. On the push, play just the first bar, C, D, C, on the right. On beat one only, press and release the lower bass button with your left little finger together with the first C.",
             "bak": "Do both hands start together?",
             "kurtarma": "If the bass is late, practise pressing and releasing both buttons together with the bellows still.",
             "ipucu": "Start together, continue with the right."
@@ -367,17 +633,17 @@
         {
           "tur": "serbest",
           "baslik": "Valsi çal",
-          "anlatim": "Hava düğmesiyle açıp düğmeyi bırak. Tek kapanışta çal. Birde sağda Do, solda alt bas. İkide sağda Re, solda üst akor. Üçte sağda Do, solda yine üst akor. Soldaki akorları kısa tut. Dur ve iki eli gevşet.",
-          "bak": "Üçüncü vuruşta sağ orta parmakla sol işaret parmağı birlikte mi basıyor?",
-          "kontrol": "Do, Re, Do ezgisinin altında bir bas ve iki ayrı akor duyuluyor.",
+          "anlatim": "Hava düğmesiyle açıp bırak. Kapatırken sağda Do, Re, Do çal. İkinci ölçüde bir vuruş Re, iki vuruş Do çal. Her iki ölçüde de solda birde alt bası, iki ve üçte üst akoru çal. Akorları kısa tut. Dur ve iki eli gevşet.",
+          "bak": "Son Do sürerken sol işaret parmağın iki ayrı akor çalıyor mu?",
+          "kontrol": "Her ölçüde ezginin altında bir bas ve iki ayrı akor duyuluyor.",
           "kurtarma": "Eller karışırsa yalnız ikinci vuruşu sessizce dene. İki işaret parmağın birlikte bassın. Sonra baştan yavaşça çal.",
-          "ipucu": "İkide iki işaret parmağı birlikte.",
+          "ipucu": "Son Do sürerken sol el ritmi sürdürür.",
           "en": {
             "baslik": "Play the waltz",
-            "anlatim": "Refill with the air button and release it. Play on one push. On one play C on the right and lower bass on the left. On two play D and the upper chord. On three play C and the upper chord again. Keep the left chords short. Stop and relax both hands.",
-            "bak": "On beat three, do the right middle and left index fingers press together?",
+            "anlatim": "Open with the air button and release it. On the push play C, D, C on the right. In the second bar play D for one beat and C for two. In both bars play the lower bass on one and the upper chord on two and three with your left hand. Keep the chords short. Stop and relax both hands.",
+            "bak": "Does your left index finger play two distinct chords while you hold the final C?",
             "kurtarma": "If the hands get mixed up, try beat two silently. Both index fingers press together. Then play slowly from the start.",
-            "ipucu": "Both index fingers together on two."
+            "ipucu": "Keep the left hand rhythm going through the final C."
           }
         }
       ]

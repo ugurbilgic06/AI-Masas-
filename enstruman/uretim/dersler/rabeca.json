@@ -5,11 +5,11 @@
       "enstruman": "rabeca",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "Göğüste tutuş ve akort",
-      "en": "Chest support and tuning",
-      "alt": "Dört teli tanı ve yayı tut.",
-      "alt_en": "Identify the four strings and hold the bow.",
-      "dk": 4,
+      "baslik": "Göğüste tutuş ve ilk La",
+      "en": "Chest support and your first A",
+      "alt": "Akordu dinle, yayı tut ve boş La telini çal.",
+      "alt_en": "Listen to the tuning, hold the bow and play open A.",
+      "dk": 6,
       "adimlar": [
         {
           "tur": "durus",
@@ -58,31 +58,18 @@
             "kurtarma": "If your hand tightens, support the bow with your left hand again and relax your right hand.",
             "ipucu": "Avoid touching the bow hair. Before playing, have your teacher check the bow hair tension and the amount of rosin on the hair. When you finish playing, ask them to show you how to loosen the hair."
           }
-        }
-      ]
-    },
-    {
-      "id": "rabeca-2",
-      "enstruman": "rabeca",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "La telinde ilk ses",
-      "en": "Your first sound on A",
-      "alt": "Yayın ortasından başla, tek teli duy.",
-      "alt_en": "Start at the middle of the bow and hear one string.",
-      "dk": 4,
-      "adimlar": [
+        },
         {
           "tur": "durus",
           "baslik": "La telini bul",
-          "anlatim": "Rabecayı göğsüne yasla. En ince dış tel Mi. Mi'nin hemen yanındaki iç tel La. Sol elin sapı tutsun, parmakların tellere değmesin.",
+          "anlatim": "Yayı güvenle bırakıp rabecayı yeniden göğsüne yasla. En ince dış tel Mi. Mi'nin hemen yanındaki iç tel La. Sol elin sapı tutsun, parmakların tellere değmesin. Yayı sağ eline al.",
           "bak": "Mi ile La yan yana mı?",
           "kontrol": "La, en ince tel olan Mi'nin hemen yanında.",
           "kurtarma": "Karıştırırsan en kalın telden say. Sol, Re, La.",
           "ipucu": "La, ince taraftan ikinci tel.",
           "en": {
             "baslik": "Find the A string",
-            "anlatim": "Rest the rabeca against your chest. The thinnest outer string is E. The inner string right next to E is A. Hold the neck with your left hand and keep your fingers clear of the strings.",
+            "anlatim": "Set the bow down safely and rest the rabeca against your chest again. The thinnest outer string is E. The inner string next to E is A. Hold the neck with your left hand, keeping your fingers off the strings. Take the bow in your right hand.",
             "bak": "Are E and A next to each other?",
             "kurtarma": "If unsure, count from the thickest string. G, D, A.",
             "ipucu": "A is second from the thin side."
@@ -107,17 +94,90 @@
         {
           "tur": "serbest",
           "baslik": "La sesini çıkar",
-          "anlatim": "Yayın ortasından başla. Sağ elinle yayı kısa bir mesafe çek. Tele değen yer yayın ucuna doğru ilerlesin. Dur ve dinle.",
+          "anlatim": "Öğretmeninin boş La telinde çıkardığı kısa sesi dinle. Sen de boş La'da yayın ortasından başla. Sağ elinle yayı kısa bir mesafe çek. Tele değen yer yayın ucuna doğru ilerlesin. Dur ve dinle.",
           "bak": "Tek ses mi duyuyorsun?",
           "kontrol": "La tek başına duyuluyor.",
           "kurtarma": "İki tel duyarsan dur. Yayın açısını yalnız La'ya değecek kadar değiştir. Ses çıkmazsa yayı bastırma. Öğretmenine yayda yeterince reçine olup olmadığını sor.",
           "ipucu": "Yayı bastırmadan çek.",
           "en": {
             "baslik": "Sound the A string",
-            "anlatim": "Start at the middle of the bow. Pull a short stroke with your right hand. Let the contact point move toward the tip of the bow. Stop and listen.",
+            "anlatim": "Listen to your teacher play a short open A. Start at the middle of your bow on open A. Pull a short stroke with your right hand. Let the contact point move toward the tip of the bow. Stop and listen.",
             "bak": "Do you hear just one sound?",
             "kurtarma": "If two strings sound, stop. Adjust the bow angle just enough to touch only A. If you hear no sound, don’t press down. Ask your teacher to check whether the bow has enough rosin.",
             "ipucu": "Pull without pressing down."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabeca-2",
+      "enstruman": "rabeca",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "La telinde yankı",
+      "en": "Echoes on the A string",
+      "alt": "Kısa ve uzun La seslerini dinleyip tekrarla.",
+      "alt_en": "Listen to short and long A sounds and echo them.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "kontrol": "İkinci vuruşta yay duruyor.",
+          "en": {
+            "baslik": "Short A",
+            "anlatim": "Rest the rabeca against your chest. Place the middle of the bow on open A between the bridge and the fingerboard. Listen to your teacher play a short A. Pull a short stroke on one and stop on two.",
+            "bak": "Can you hear A by itself?",
+            "kurtarma": "If you hear a neighboring string, stop and adjust the bow angle until it touches only A.",
+            "ipucu": "Keep the bow parallel to the bridge."
+          },
+          "baslik": "Kısa La",
+          "anlatim": "Rabecayı göğsüne yasla. Yayın ortasını köprüyle tuşenin arasına, boş La teline koy. Öğretmeninin kısa La sesini dinle. Birde kısa bir yay çek, ikide dur.",
+          "bak": "La tek başına mı duyuluyor?",
+          "kurtarma": "Komşu tel duyulursa durup yayın açısını yalnız La'ya değecek kadar değiştir.",
+          "ipucu": "Yayı köprüye paralel tut.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "La tek çekişte iki vuruş sürüyor.",
+          "en": {
+            "baslik": "Long A",
+            "anlatim": "Set the middle of the bow back on open A. Listen to your teacher hold A for two beats. Pull slowly through one and two, stop on three and reset at the middle on four.",
+            "bak": "Does the sound continue through beat two?",
+            "kurtarma": "If the sound cuts off early, pull more slowly.",
+            "ipucu": "Keep the same sound going on two."
+          },
+          "baslik": "Uzun La",
+          "anlatim": "Yayı yeniden ortasından boş La'ya yerleştir. Öğretmeninin iki vuruşluk La sesini dinle. Bir ve iki boyunca yavaşça çek, üçte dur. Dörtte yayı yeniden ortasından yerleştir.",
+          "bak": "İkide ses sürüyor mu?",
+          "kurtarma": "Ses erken kesilirse yayı daha yavaş çek.",
+          "ipucu": "İkide yeni ses başlatma.",
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "Kısa sese kısa, uzun sese uzun La ile yanıt veriliyor.",
+          "en": {
+            "baslik": "Listen and match the length",
+            "anlatim": "Have your teacher play open A for one or two beats. Listen, then play open A for the same length. Place the middle of the bow on the string before each reply. Have your teacher change the length for the next turn.",
+            "bak": "Did you both play for the same number of beats?",
+            "kurtarma": "If the lengths are hard to tell apart, count aloud as your teacher plays.",
+            "ipucu": "Keep counting at the same speed while listening."
+          },
+          "baslik": "Dinle ve süreyi eşleştir",
+          "anlatim": "Öğretmenin boş La telinde bir ya da iki vuruşluk bir ses çalsın. Sesi dinle, sonra aynı süreyle boş La çal. Her yanıttan önce yayı ortasından tele koy. Bu kez öğretmenin süreyi değiştirerek tekrar çalsın.",
+          "bak": "İkiniz de aynı sayıda vuruş çaldınız mı?",
+          "kurtarma": "Süreler karışırsa öğretmenin çalarken vuruşları sesli say.",
+          "ipucu": "Dinlerken de aynı hızda say.",
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]
@@ -131,7 +191,7 @@
       "en": "Out and back",
       "alt": "La telinde iki yönde eşit ses çıkar.",
       "alt_en": "Match the sound in both directions on A.",
-      "dk": 3,
+      "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
@@ -147,6 +207,9 @@
             "bak": "Does the bow stop on two?",
             "kurtarma": "If stopping is hard, shorten the stroke.",
             "ipucu": "One beat of sound, one of rest."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
@@ -163,6 +226,9 @@
             "bak": "Do you still hear A on the return?",
             "kurtarma": "If you lost your place, pull a short stroke from the middle and come back.",
             "ipucu": "Stay on the same string."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
@@ -179,6 +245,28 @@
             "bak": "Are both directions equally loud?",
             "kurtarma": "If the return sounds harsh, ease off and move at the same speed both ways.",
             "ipucu": "Pull, push."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "İkide ve dörtte yay hareketsiz kalıyor.",
+          "en": {
+            "baslik": "Two sounds, two rests",
+            "anlatim": "Count four steady beats on open A. Pull on one, stop on two, push back to the middle on three and stop on four. Repeat the same A, rest, A, rest pattern without breaking the count.",
+            "bak": "Are the two rests equal?",
+            "kurtarma": "If you come in early on three, count two aloud.",
+            "ipucu": "Keep the bow on the string during the rests."
+          },
+          "baslik": "İki ses, iki sus",
+          "anlatim": "Boş La telinde dört eşit vuruş say. Birde çek, ikide dur, üçte ortaya it, dörtte dur. Ardından aynı La, sus, La, sus kalıbını saymayı kesmeden tekrarla.",
+          "bak": "İki sessizlik eşit mi?",
+          "kurtarma": "Üçte erken girersen ikiyi sesli say.",
+          "ipucu": "Beklerken yayı telde tut.",
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]
@@ -190,8 +278,8 @@
       "sira": 4,
       "baslik": "Re ile La arasında",
       "en": "Between D and A",
-      "alt": "İki iç teli ayırt et.",
-      "alt_en": "Tell the two inner strings apart.",
+      "alt": "Re ve La çiftlerini dinleyip aynı sırayla çal.",
+      "alt_en": "Listen to pairs of D and A notes and play them back in order.",
       "dk": 4,
       "adimlar": [
         {
@@ -208,6 +296,9 @@
             "bak": "Does D sound lower than A?",
             "kurtarma": "If it sounds high, check the string next to G again.",
             "ipucu": "D is second from the thick side."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
@@ -224,6 +315,9 @@
             "bak": "Is the bow still during the change?",
             "kurtarma": "If both strings sound together, pause at the change and touch only A.",
             "ipucu": "D D, A A."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
@@ -240,6 +334,28 @@
             "bak": "Does the pitch drop on the way back?",
             "kurtarma": "If you reached G, find the two inner strings again.",
             "ipucu": "A A, D D."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "İki ses çifti duyulan sırayla çalınıyor.",
+          "en": {
+            "baslik": "Which string comes first?",
+            "anlatim": "Have your teacher play D D A A or A A D D on open strings. Identify the first string by ear. Echo the sequence. For each pair, pull and push back to the middle. Stop the bow before changing strings.",
+            "bak": "Is the first pair lower or higher?",
+            "kurtarma": "If you are unsure where to start, play open D and A separately and compare them.",
+            "ipucu": "D is lower and A is higher."
+          },
+          "baslik": "Hangi tel önce?",
+          "anlatim": "Öğretmenin boş tellerde Re Re La La ya da La La Re Re çalsın. İlk teli dinleyerek bul. Duyduğun sırayı tekrarla. Her çiftte çek ve ortaya it, sonra yayı durdurup tel değiştir.",
+          "bak": "İlk çift kalın mı, ince mi?",
+          "kurtarma": "Başlangıcı karıştırırsan boş Re ve La'yı ayrı ayrı çalıp karşılaştır.",
+          "ipucu": "Re daha kalın, La daha ince.",
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]
@@ -257,50 +373,59 @@
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "Sayarak hazırlan",
-          "anlatim": "Yayı beklet. Eşit aralıklarla bir, iki, üç, dört de. Sonra bir ve ikide tek nefeste laa de, üçte sus, dörtte kısa bir la de.",
-          "bak": "Üçte sessizlik var mı?",
-          "kontrol": "Uzun heceyle kısa hece arasında boşluk duyuluyor.",
+          "baslik": "Söyle ve yayla tekrarla",
+          "anlatim": "Dört eşit vuruş say. Bir ve ikide tek nefeste laa de, üçte sus, dörtte kısa bir la de. Şimdi boş La telinde aynı kalıbı çal. İki vuruş çek, bir vuruş dur, bir vuruşta ortaya it.",
+          "bak": "Hem söylerken hem çalarken üçte susuyor musun?",
+          "kontrol": "Söylerken ve çalarken üçüncü vuruş sessiz kalıyor.",
           "kurtarma": "Önce sadece say. Üçü içinden söyle.",
           "ipucu": "Uzun, sus, kısa.",
           "en": {
-            "baslik": "Count first",
-            "anlatim": "Keep the bow still. Count one, two, three, four evenly. Then say one long la over one and two, rest on three and say a short la on four.",
-            "bak": "Is beat three silent?",
+            "baslik": "Sing it and echo it with the bow",
+            "anlatim": "Count four steady beats. Sing lah through one and two in one breath, rest on three and sing a short lah on four. Echo the pattern on open A. Pull for two beats, stop for one and push back to the middle in one beat.",
+            "bak": "Do you rest on three both when singing and when playing?",
             "kurtarma": "Try counting alone first. Say three silently.",
             "ipucu": "Long, rest, short."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
           "tur": "serbest",
-          "baslik": "La'yı uzat",
-          "anlatim": "Boş La'da ortadan başla. Bir ve iki boyunca tek yönde yavaşça çek. Üçte dur. Dörtte tek vuruşta ortaya geri it.",
+          "baslik": "İki tur La",
+          "anlatim": "Boş La'da ortadan başla. Bir ve iki boyunca tek yönde yavaşça çek. Üçte dur. Dörtte tek vuruşta ortaya geri it. Hemen sonraki birde aynı kalıbı yeniden çal.",
           "bak": "İkide yay yön değiştiriyor mu?",
           "kontrol": "Ses iki vuruş boyunca kesilmiyor.",
           "kurtarma": "Yay erken biterse daha yavaş çek.",
           "ipucu": "Yönü dörtte değiştir.",
           "en": {
-            "baslik": "Hold A",
-            "anlatim": "Start at the middle on open A. Pull slowly in one direction through beats one and two. Stop on three. Push back to the middle in one beat on four.",
+            "baslik": "Two rounds on A",
+            "anlatim": "Start at the middle on open A. Pull slowly in one direction through one and two. Stop on three. Push back to the middle in one beat on four. Repeat the pattern on the very next downbeat.",
             "bak": "Does the bow change direction on two?",
             "kurtarma": "If you run out of bow, pull more slowly.",
             "ipucu": "Change direction on four."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         },
         {
           "tur": "serbest",
           "baslik": "Re ile yanıtla",
-          "anlatim": "Aynı kalıbı boş Re'de çal. Ortadan iki vuruş çek, bir vuruş bekle, bir vuruşta geri it. Tekrarla.",
+          "anlatim": "Boş La'da iki vuruş çek, bir vuruş bekle, bir vuruşta ortaya it. Durup boş Re'ye geç. Aynı ritimle yanıtla. İki vuruş çek, bir vuruş bekle, bir vuruşta ortaya it.",
           "bak": "Beklerken yay sabit mi?",
           "kontrol": "Her tekrarda üçüncü vuruş sessiz.",
           "kurtarma": "Boşluk kaybolursa üçü sesli sayarken yayı durdur.",
           "ipucu": "Saymayı sürdür.",
           "en": {
             "baslik": "Answer on D",
-            "anlatim": "Play the same pattern on open D. Pull from the middle for two beats, wait one beat and push back in one beat. Repeat.",
+            "anlatim": "On open A, pull for two beats, rest for one and push back to the middle in one beat. Stop and switch to open D. Answer in the same rhythm. Pull for two beats, rest for one and push back to the middle in one beat.",
             "bak": "Is the bow still during the rest?",
             "kurtarma": "If the rest disappears, stop the bow as you count three aloud.",
             "ipucu": "Keep counting."
+          },
+          "hedef": {
+            "sure_sn": 30
           }
         }
       ]
@@ -330,6 +455,9 @@
             "bak": "Does A come on beat three?",
             "kurtarma": "If the change comes late, slow the count.",
             "ipucu": "Start the question on D and rise to A."
+          },
+          "hedef": {
+            "sure_sn": 40
           }
         },
         {
@@ -346,6 +474,28 @@
             "bak": "Is the string change silent on three?",
             "kurtarma": "If both strings sound, stop the bow on three and find D alone.",
             "ipucu": "Hold A, rest, D."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "Soru ile cevap arasında fazladan vuruş yok.",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Count four beats while your teacher plays D D A A. On the next one, pull on open A for two beats, stop and switch to D on three, then return to the middle with a short D on four. Swap roles. Play D D A A, one beat per note, and listen to the answer.",
+            "bak": "Does the answer start right after the question?",
+            "kurtarma": "If the entry is late, count slowly to four together as you play.",
+            "ipucu": "Keep counting while you listen."
+          },
+          "baslik": "Sırayla çalın",
+          "anlatim": "Öğretmenin Re Re La La çalarken dört vuruş say. Sonraki birde boş La'yı iki vuruş çek, üçte durup Re'ye geç, dörtte kısa Re ile ortaya dön. Rolleri değiştirin. Bu kez sen her sese bir vuruş vererek Re Re La La çal ve cevabı dinle.",
+          "bak": "Cevap sorunun hemen ardından mı başlıyor?",
+          "kurtarma": "Giriş gecikirse birlikte yavaşça dörde kadar sayarak çalın.",
+          "ipucu": "Dinlerken de saymayı sürdür.",
+          "hedef": {
+            "sure_sn": 40
           }
         },
         {
@@ -362,6 +512,9 @@
             "bak": "Does the long A start separately after the short As?",
             "kurtarma": "If the As blend together, practise pull, push, long pull on A alone. Then start again.",
             "ipucu": "Count to four twice."
+          },
+          "hedef": {
+            "sure_sn": 40
           }
         }
       ]
