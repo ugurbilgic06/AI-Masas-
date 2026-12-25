@@ -1,0 +1,51 @@
+name: Sofrato · uygulama derlemesi (dal)
+# Yalnız claude/project-thread-mihzwy dalında çalışır, main'de çalışmaz.
+# İmzasız yayın paketi (.aab) ve telefona kurulabilir deneme APK'sı üretir, sofrato-derleme dalına koyar. Yayın paketi
+# CI dışında yükleme anahtarıyla imzalanır (CI'da imza gizlisi yok). iPhone derlemesinin denetimi: sofrato-ios.yml.
+on:
+  push:
+    branches: [claude/project-thread-mihzwy]
+    paths: ['.github/workflows/sofrato-uygulama.yml', 'sofrato/store-kit/**', 'sofrato/uygulama/**', 'sofrato/magaza/app-gizlilik.json', 'sofrato/web/tarifler.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  # Yayın paketinin sürüm kodu: iPhone yapı numarasıyla aynı gider, mağazaya her yeni yüklemede ikisi birden bir artar.
+  YAYIN_KODU: '7'
+concurrency:
+  group: sofrato-uygulama
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: sofrato/store-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Arayüz denetimi (tipler, tasarım kuralları, testler)
+        working-directory: sofrato/uygulama
+        run: npm ci && npm run kontrol
+      - run: npm ci
+      - run: npm run web && npx cap sync android
+      - name: Deneme APK'sı ve imzasız yayın paketi
+        working-directory: sofrato/store-kit/android
+        run: |
+          chmod +x gradlew
+          VERSION_CODE='${{ github.run_number }}' ./gradlew --no-daemon assembleDebug
+          VERSION_CODE="$YAYIN_KODU" ./gradlew --no-daemon bundleRelease
+      - name: Çıktıları sofrato-derleme dalına koy
+        run: |
+          O="$RUNNER_TEMP/out"; mkdir -p "$O"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$O/sofrato-1.0.0-$YAYIN_KODU-imzasiz.aab"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$O/sofrato-deneme.apk"
+          printf 'kaynak %s\nsurum 1.0.0\nversionCode (deneme APK) %s\nversionCode (yayın paketi) %s\n' "${{ github.sha }}" "${{ github.run_number }}" "$YAYIN_KODU" > "$O/BILGI.txt"
+          cd "$O" && git init -q && git checkout -q -b sofrato-derleme
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Sofrato Android 1.0.0 (${{ github.run_number }}) — ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sofrato-derleme

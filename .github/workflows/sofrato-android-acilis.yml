@@ -1,0 +1,132 @@
+name: Sofrato · mağaza paketi açılış denemesi (dal)
+# Yalnız elle başlatılır (dal: claude/project-thread-mihzwy). Play'e giden yayın paketini (.aab, sofrato-derleme dalı) Android
+# öykünücüsünde açar: yayın yapısı küçültüldüğü (R8) için hata ayıklama APK'sından farklıdır ve yalnız burada denenir.
+# Paket yeniden derlenmez; geçici bir anahtarla imzalanıp kurulur. Sonuç ve ekranlar sofrato-derleme dalında acilis/
+# (bir sonraki uygulama derlemesi o dalı baştan yazar, sonuçlar o zaman silinir).
+# Deneme olduğu için kalan denetim işi kırmızı yapmaz (hata postası gitmesin diye): sonuç işin özetindedir, oradan okunur.
+on:
+  workflow_dispatch:
+    inputs:
+      api:
+        description: Denenecek Android API düzeyleri (JSON dizisi)
+        default: '[35, 36, 37]'
+      yalniz:
+        description: "dokunus: yalnız rastgele dokunuşlar (çökme arama); izin: kamera izni, canlı pişirme, uygulamadan çıkış; ekran: ekranın açık tutulması, bağlanırken çıkış; klavye: klavyenin kendi 'bitti' ve 'ara' tuşları; boş: bütün deneme"
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: sofrato-android-acilis
+  cancel-in-progress: true
+jobs:
+  ac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ${{ fromJSON(inputs.api || '[36]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Mağaza paketinden kurulabilir APK'lar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          P="$RUNNER_TEMP/paket"; mkdir -p "$P"
+          git fetch -q --depth=1 origin sofrato-derleme
+          A=$(git ls-tree --name-only FETCH_HEAD | grep -m1 -- '-imzasiz.aab$')
+          git show "FETCH_HEAD:$A" > "$P/yayin.aab"
+          echo "SURUM_KODU=$(echo "$A" | sed -E 's/.*-([0-9]+)-imzasiz\.aab$/\1/')" >> "$GITHUB_ENV"
+          git show FETCH_HEAD:BILGI.txt | head -4 | tee "$P/bilgi.txt"; sha256sum "$P/yayin.aab"
+          cd "$P"
+          gh release download --repo google/bundletool --pattern 'bundletool-all-*.jar' -O bundletool.jar
+          keytool -genkeypair -keystore gecici.jks -storepass gecici1 -keypass gecici1 -alias gecici -dname CN=Deneme -keyalg RSA -keysize 2048 -validity 10
+          java -jar bundletool.jar build-apks --mode=universal --bundle=yayin.aab --output=set.apks --ks=gecici.jks --ks-pass=pass:gecici1 --ks-key-alias=gecici --key-pass=pass:gecici1
+          unzip -q set.apks universal.apk && mv universal.apk magaza.apk
+          # Denetim kopyası: kod aynı, yalnız Capacitor ayarında WebView denetimi açık.
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir ic && (cd ic && unzip -q ../magaza.apk assets/capacitor.config.json)
+          node -e 'const f="ic/assets/capacitor.config.json",fs=require("fs"),c=JSON.parse(fs.readFileSync(f));c.android={...c.android,webContentsDebuggingEnabled:true};fs.writeFileSync(f,JSON.stringify(c))'
+          cp magaza.apk ham.apk && (cd ic && zip -q ../ham.apk assets/capacitor.config.json) && zip -q -d ham.apk 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF' || true
+          "$BT/zipalign" -f -p 4 ham.apk denetim.apk
+          "$BT/apksigner" sign --ks gecici.jks --ks-pass pass:gecici1 --ks-key-alias gecici denetim.apk
+          for a in magaza denetim; do unzip -p $a.apk 'classes*.dex' | sha256sum; done
+          ls -la *.apk
+      - name: Sistem görüntüsünü seç
+        id: sec
+        run: |
+          SM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          "$SM" --list 2>/dev/null > "$RUNNER_TEMP/sdk.txt" || true
+          for h in google_apis google_apis_ps16k google_apis_playstore google_apis_playstore_ps16k; do
+            S=$(grep -oE "system-images;android-${{ matrix.api }}(\.[0-9]+)?;$h;x86_64" "$RUNNER_TEMP/sdk.txt" | sort -uV | tail -1)
+            [ -n "$S" ] && break
+          done
+          [ -n "$S" ] || { echo "API ${{ matrix.api }} için x86_64 görüntüsü yok"; exit 1; }
+          PL=$(grep -oE "platforms;android-${{ matrix.api }}(\.[0-9]+)?" "$RUNNER_TEMP/sdk.txt" | sort -uV | tail -1)
+          echo "seçilen: $S, $PL"
+          echo "goruntu=$(echo "$S" | cut -d';' -f2 | sed 's/^android-//')" >> "$GITHUB_OUTPUT"
+          echo "hedef=$(echo "$S" | cut -d';' -f3)" >> "$GITHUB_OUTPUT"
+          echo "platform=${PL#platforms;android-}" >> "$GITHUB_OUTPUT"
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Öykünücüde aç
+        continue-on-error: true
+        env:
+          YALNIZ: ${{ inputs.yalniz }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ steps.sec.outputs.platform }}
+          system-image-api-level: ${{ steps.sec.outputs.goruntu }}
+          target: ${{ steps.sec.outputs.hedef }}
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          disable-animations: false
+          script: node sofrato/deneme/android-acilis.mjs "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/paket/denetim.apk" "$RUNNER_TEMP/cikti"
+      - name: Sonucu özete yaz
+        if: always()
+        run: |
+          S="$RUNNER_TEMP/cikti/sonuc.txt"; SON=$(tail -n 1 "$S" 2>/dev/null || true)
+          if [ "$SON" = "bütün denetimler geçti" ]; then
+            echo "### API ${{ matrix.api }}: geçti ($(grep -c '^GEÇTİ' "$S") denetim)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### API ${{ matrix.api }}: GEÇMEDİ, ${SON:-deneme sonuna varmadı}" >> "$GITHUB_STEP_SUMMARY"
+            grep '^KALDI' "$S" 2>/dev/null | cut -c1-200 | sed 's/^KALDI */- /' >> "$GITHUB_STEP_SUMMARY" || true
+            echo "::warning title=API ${{ matrix.api }} geçmedi::${SON:-deneme sonuna varmadı}"
+          fi
+      - name: Ekranları küçült
+        if: always()
+        run: |
+          pip install -q --disable-pip-version-check pillow
+          mkdir -p "$RUNNER_TEMP/cikti"; cp "$RUNNER_TEMP/paket/bilgi.txt" "$RUNNER_TEMP/cikti/" || true
+          cd "$RUNNER_TEMP/cikti" && python3 -c "import glob,os; from PIL import Image; [(Image.open(f).convert('RGB').resize((480, round(480*Image.open(f).height/Image.open(f).width))).save(f[:-3]+'jpg', quality=82), os.remove(f)) for f in glob.glob('*.png')]"; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-${{ matrix.api }}
+          path: ${{ runner.temp }}/cikti
+  yaz:
+    needs: ac
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: sofrato-derleme }
+      - uses: actions/download-artifact@v4
+        with: { path: '${{ runner.temp }}/acilis' }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for deneme in 1 2 3; do
+            git fetch -q origin sofrato-derleme && git reset -q --hard FETCH_HEAD
+            mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done
+            git add -A acilis && git commit -qm "Açılış denemesi (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:sofrato-derleme && break
+            sleep 5
+          done
+          tail -n 3 acilis/*/sonuc.txt

@@ -1,0 +1,193 @@
+// Arayüz metinleri: Svelte biçimlerindeki Türkçe yazıları t("...") çağrısına çevirir (--yaz) ve bütün t("...")
+// anahtarlarını src/diller/kaynak.json'a toplar (çeviri işinin kaynağı). Çalıştırma: node araclar/metinler.mjs [--yaz]
+import { parse } from "svelte/compiler";
+import ts from "typescript";
+import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const KOK = fileURLToPath(new URL("..", import.meta.url));
+const SRC = join(KOK, "src");
+const yaz = process.argv.includes("--yaz");
+const harf = /[A-Za-zÇĞİÖŞÜçğıöşü]/;
+const OZNITELIK = new Set(["aria-label", "placeholder", "alt", "title", "aria-valuetext", "aria-roledescription"]);
+const BILESEN_OZNITELIK = new Set(["baslik", "aciklama", "metin", "etiket", "yazi", "ipucu"]);
+// Çevrilmeyen yazılar: platform adları ve adres kalıbı her dilde aynı kalır.
+const CEVRILMEZ = new Set(["TikTok", "YouTube", "Instagram", "https://"]);
+
+function dosyalar(d, uzanti) {
+  const sonuc = [];
+  for (const ad of readdirSync(d)) {
+    const y = join(d, ad);
+    if (statSync(y).isDirectory()) {
+      if (ad !== "diller") sonuc.push(...dosyalar(y, uzanti));
+    } else if (uzanti.some((u) => ad.endsWith(u)) && !ad.endsWith(".d.ts")) sonuc.push(y);
+  }
+  return sonuc;
+}
+const sade = (s) => s.replace(/\s+/g, " ").trim();
+const ifade = (kod, n) => kod.slice(n.expression.start, n.expression.end);
+
+function svelteCevir(yol) {
+  const kod = readFileSync(yol, "utf8");
+  const ast = parse(kod, { modern: true });
+  const degisim = [];
+  const kenar = [];
+  const ziyaret = (nodes, svgIci) => {
+    let dizi = [];
+    const bitir = () => {
+      const d = dizi;
+      dizi = [];
+      if (!d.some((n) => n.type === "Text" && harf.test(n.data))) return;
+      if (d.some((n) => n.type === "ExpressionTag" && /\bt\(/.test(ifade(kod, n)))) return;
+      const args = [];
+      let anahtar = "";
+      for (const n of d) {
+        if (n.type === "Text") anahtar += n.data;
+        else {
+          anahtar += `{${args.length}}`;
+          args.push(ifade(kod, n));
+        }
+      }
+      const bas = d[0].type === "Text" ? d[0].data.match(/^\s*/)[0] : "";
+      const son = d.at(-1).type === "Text" ? d.at(-1).data.match(/\s*$/)[0] : "";
+      const k = sade(anahtar);
+      if (CEVRILMEZ.has(k)) return;
+      const arg = args.length ? ", " + args.join(", ") : "";
+      degisim.push({ bas: d[0].start, son: d.at(-1).end, yeni: `${bas ? " " : ""}{t(${JSON.stringify(k)}${arg})}${son ? " " : ""}` });
+    };
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (n.type === "Text" || n.type === "ExpressionTag") {
+        if (!svgIci) dizi.push(n);
+        continue;
+      }
+      // Satır içi öğe metni böler: çeviride bağlam kaybolabilir, rapora yazılır.
+      if (dizi.some((x) => x.type === "Text" && harf.test(x.data)) && ["strong", "em", "b", "i", "small", "span", "a", "br", "mark"].includes(n.name)) kenar.push(`${relative(KOK, yol)}: <${n.name}> metni bölüyor: "${sade(dizi.map((x) => (x.type === "Text" ? x.data : "{…}")).join("")).slice(0, 60)}"`);
+      bitir();
+      gez(n, svgIci || n.name === "svg");
+    }
+    bitir();
+  };
+  const gez = (n, svgIci) => {
+    if (!n || typeof n !== "object") return;
+    // Marka yazısı (Sofrat<span>o</span>) çevrilmez.
+    if (n.attributes?.some((a) => a.type === "Attribute" && a.name === "class" && Array.isArray(a.value) && a.value.some((v) => v.type === "Text" && /\bmarka\b/.test(v.data)))) return;
+    if (n.attributes) {
+      for (const a of n.attributes) {
+        if (a.type !== "Attribute" || !Array.isArray(a.value)) continue;
+        const izinli = OZNITELIK.has(a.name) || (n.type === "Component" && BILESEN_OZNITELIK.has(a.name));
+        if (!izinli || !a.value.some((v) => v.type === "Text" && harf.test(v.data))) continue;
+        const args = [];
+        let anahtar = "";
+        for (const v of a.value) {
+          if (v.type === "Text") anahtar += v.data;
+          else {
+            anahtar += `{${args.length}}`;
+            args.push(ifade(kod, v));
+          }
+        }
+        if (CEVRILMEZ.has(sade(anahtar))) continue;
+        degisim.push({ bas: a.start, son: a.end, yeni: `${a.name}={t(${JSON.stringify(sade(anahtar))}${args.length ? ", " + args.join(", ") : ""})}` });
+      }
+    }
+    for (const k of ["fragment", "consequent", "alternate", "body", "fallback", "pending", "then", "catch"]) if (n[k]?.nodes) ziyaret(n[k].nodes, svgIci);
+  };
+  ziyaret(ast.fragment.nodes, false);
+  if (!degisim.length) return { degisti: false, kenar };
+  let yeni = kod;
+  for (const d of degisim.sort((a, b) => b.bas - a.bas)) yeni = yeni.slice(0, d.bas) + d.yeni + yeni.slice(d.son);
+  yeni = iceAktar(yeni, yol);
+  if (yaz) writeFileSync(yol, yeni);
+  return { degisti: true, sayi: degisim.length, kenar };
+}
+
+// t'yi içe aktarır (yoksa). Svelte'de örnek <script>'e, .ts'de dosyanın başına.
+function iceAktar(kod, yol) {
+  if (/import \{[^}]*\bt\b[^}]*\} from "[^"]*dil\/dil"/.test(kod)) return kod;
+  let r = relative(dirname(yol), join(SRC, "dil", "dil")).replaceAll("\\", "/");
+  if (!r.startsWith(".")) r = "./" + r;
+  const satir = `import { t } from "${r}";`;
+  if (yol.endsWith(".ts")) return satir + "\n" + kod;
+  const m = kod.match(/<script(?![^>]*context=)(?![^>]*module)[^>]*>\n?/);
+  if (m) return kod.slice(0, m.index + m[0].length) + "  " + satir + "\n" + kod.slice(m.index + m[0].length);
+  return `<script lang="ts">\n  ${satir}\n</script>\n\n` + kod;
+}
+
+// Bütün t("...") anahtarlarını (ilk argüman düz yazı) ve yer tutucu ipuçlarını toplar.
+function anahtarlar() {
+  const harita = new Map();
+  const ekle = (k, not, yer) => {
+    const x = harita.get(k) ?? { k, yer: new Set(), not: new Set() };
+    x.yer.add(yer);
+    if (not) x.not.add(not);
+    harita.set(k, x);
+  };
+  const tara = (kod, yer, bas = 0) => {
+    const kaynak = ts.createSourceFile("x.ts", kod, ts.ScriptTarget.ES2022, true);
+    const gez = (n) => {
+      if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && ["t", "tb", "m", "tn"].includes(n.expression.text) && n.arguments.length && ts.isStringLiteralLike(n.arguments[0])) {
+        const ipucu = n.arguments.slice(1).map((a, i) => `{${i}} = ${a.getText(kaynak).replace(/\s+/g, " ").slice(0, 40)}`).join("; ");
+        ekle(n.arguments[0].text, ipucu, yer);
+      }
+      ts.forEachChild(n, gez);
+    };
+    gez(kaynak);
+  };
+  for (const f of dosyalar(SRC, [".ts", ".svelte"])) {
+    if (f.includes(`${"/"}dil${"/"}`)) continue;
+    const kod = readFileSync(f, "utf8");
+    const yer = relative(SRC, f);
+    if (f.endsWith(".ts")) tara(kod, yer);
+    else {
+      // Svelte ağacı betikleri ve biçimdeki her ifadeyi ESTree olarak taşır: t("...") ve m("...") çağrılarını doğrudan bulur.
+      const gez = (n) => {
+        if (!n || typeof n !== "object") return;
+        if (Array.isArray(n)) return n.forEach(gez);
+        const a0 = n.arguments?.[0];
+        if (n.type === "CallExpression" && n.callee?.type === "Identifier" && ["t", "tb", "m", "tn"].includes(n.callee.name) && a0?.type === "Literal" && typeof a0.value === "string") {
+          const ipucu = n.arguments.slice(1).map((a, i) => `{${i}} = ${kod.slice(a.start, a.end).replace(/\s+/g, " ").slice(0, 40)}`).join("; ");
+          ekle(a0.value, ipucu, yer);
+        }
+        for (const k of Object.keys(n)) if (k !== "metadata" && k !== "parent") gez(n[k]);
+      };
+      gez(parse(kod, { modern: true }));
+    }
+  }
+  // Sunucunun kullanıcıya gönderdiği iletiler (neden: "..."): uygulama ekranda t(neden) ile çevirir.
+  const sunucu = ts.createSourceFile("worker.js", readFileSync(join(KOK, "..", "sunucu", "worker.js"), "utf8"), ts.ScriptTarget.ES2022, true);
+  const sGez = (n) => {
+    if (ts.isPropertyAssignment(n) && ts.isIdentifier(n.name) && n.name.text === "neden") {
+      const topla = (x) => {
+        if (ts.isStringLiteral(x) && /^[A-ZÇĞİÖŞÜ]/.test(x.text) && !/OpenRouter|Yönetim|websocket/i.test(x.text)) ekle(x.text, "sunucu iletisi", "sunucu/worker.js");
+        ts.forEachChild(x, topla);
+      };
+      topla(n.initializer);
+    }
+    ts.forEachChild(n, sGez);
+  };
+  sGez(sunucu);
+  return [...harita.values()]
+    .sort((a, b) => (a.k < b.k ? -1 : 1))
+    .map((x) => {
+      const not = [...x.not].join(" | ");
+      const yer = [...x.yer].slice(0, 3).join(", ");
+      return { k: x.k, n: [not, `ekran: ${yer}`].filter(Boolean).join(" · ") };
+    });
+}
+
+let toplam = 0;
+const kenarlar = [];
+for (const f of dosyalar(SRC, [".svelte"])) {
+  const s = svelteCevir(f);
+  if (s.degisti) {
+    toplam += s.sayi;
+    console.log(String(s.sayi).padStart(4), relative(KOK, f));
+  }
+  kenarlar.push(...s.kenar);
+}
+if (kenarlar.length) console.log("\nSatır içi öğeyle bölünen metinler:\n" + kenarlar.join("\n"));
+console.log(`\n${toplam} değişiklik${yaz ? " yazıldı" : " (deneme; yazmak için --yaz)"}`);
+const metinler = anahtarlar();
+writeFileSync(join(SRC, "diller", "kaynak.json"), JSON.stringify({ aciklama: "Arayüzün Türkçe kaynak metinleri (araclar/metinler.mjs üretir; elle düzenleme).", metinler }, null, 1) + "\n");
+console.log(metinler.length, "anahtar src/diller/kaynak.json'a yazıldı");
