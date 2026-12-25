@@ -20,8 +20,7 @@ export const sohbet = $state({
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
 export function sorBaslat() {
   if (ders.etkin || sohbet.etkin) return;
-  if (!aktarimOnayli("canli")) return aktarimIste("canli", sorBaslat);
-  if (!aktarimOnayli("yazi")) return aktarimIste("yazi", sorBaslat);
+  if (!aktarimOnayli("canli") || !aktarimOnayli("yazi")) return aktarimIste(["canli", "yazi"], sorBaslat);
   sohbet.son = null;
   sohbet.yaziyor = null;
   sohbet.oneriler = [];

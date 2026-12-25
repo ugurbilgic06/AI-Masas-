@@ -20,7 +20,7 @@ import { sofraTarifi } from "./sofra.svelte";
 import { cihazOlcusu } from "./cihazYereli";
 import { KISI_EN_AZ, KISI_EN_COK, olcuKur, olcuSistemi, sicaklikCevir, varsayilanOlcu } from "../icerik/olcu";
 import { bosSecim, type Secim } from "../icerik/kesfet";
-import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
+import { profilGonder, profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
 import { malzemeSozluguKur, type DilSozlugu } from "../icerik/malzemeler";
 import { hafizaMetni, notuEkle } from "../icerik/hafiza";
 import yedek from "../../../web/tarifler.json";
@@ -438,28 +438,34 @@ export function onayVer(aktarimda = true) {
 
 /** canli: şefle pişirirken görüntü ve ses; yazi: şefe yazılanlar, dolap, mutfak profili ve şefin notları. */
 export type AktarimTuru = "canli" | "yazi";
-export const aktarim = $state({ tur: "canli" as AktarimTuru });
+export const aktarim = $state({ turler: ["canli"] as AktarimTuru[] });
 let aktarimSonrasi: (() => void) | null = null;
 export const aktarimOnayli = (tur: AktarimTuru): boolean =>
   !!kayit.onay && kayit.onay.surum >= ONAY_SURUM && (tur === "canli" ? kayit.onay.aktarim !== false : !!kayit.onay.yazi);
 
-/** Yapay zekâya veri gönderen her işten önce: onay varsa iş hemen yapılır, yoksa panel sorar ve kabulde sürdürür. */
-export function aktarimIste(tur: AktarimTuru, is: () => void) {
-  if (aktarimOnayli(tur)) return is();
-  aktarim.tur = tur;
+/** Yapay zekâya veri gönderen her işten önce: onay varsa iş hemen yapılır, yoksa panel eksik olanları sorar ve
+ * kabulde sürdürür. */
+export function aktarimIste(tur: AktarimTuru | AktarimTuru[], is: () => void) {
+  const eksik = [tur].flat().filter((x) => !aktarimOnayli(x));
+  if (!eksik.length) return is();
+  aktarim.turler = eksik;
   aktarimSonrasi = is;
   panelAc("aktarim");
 }
 export function aktarimKabul() {
   if (!kayit.onay) return;
-  if (aktarim.tur === "canli") delete kayit.onay.aktarim;
-  else kayit.onay.yazi = Date.now();
+  if (aktarim.turler.includes("canli")) delete kayit.onay.aktarim;
+  if (aktarim.turler.includes("yazi")) kayit.onay.yazi = Date.now();
   kaydet();
   ui.panel = null;
   const is = aktarimSonrasi;
   aktarimSonrasi = null;
   is?.();
 }
+
+/** Pişirirken gidenler: görüntü ve ses; mutfak profili ya da şefin notları doluysa onlar da şefe gider. */
+export const pisirmeOnaylari = (): AktarimTuru[] =>
+  profilGonder(profil()) || (hafizaAcik() && hafizaMetni(kayit.hafiza, defter())) ? ["canli", "yazi"] : ["canli"];
 
 /** Verilmiş yapay zekâ onayı var mı (canlı şef, yazı ya da tarif okuma). */
 export const onayVar = () => aktarimOnayli("canli") || aktarimOnayli("yazi") || !!kayit.gor_onay;
@@ -571,7 +577,8 @@ export function desenKaldir(p: Tarif) {
  */
 export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean } = {}) {
   if (ders.etkin) return;
-  if (!aktarimOnayli("canli")) return aktarimIste("canli", () => dersBaslat(p, secenek));
+  const gereken = pisirmeOnaylari();
+  if (!gereken.every(aktarimOnayli)) return aktarimIste(gereken, () => dersBaslat(p, secenek));
   ders.tarif = p;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };

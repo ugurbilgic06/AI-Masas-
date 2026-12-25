@@ -103,7 +103,7 @@ async function kayanlar([en, [ust, sag, , sol]]) {
 
 const gun = (k) => new Date(Date.now() + k * 864e5).toLocaleDateString("sv-SE");
 const KAYIT = {
-  onay: { t: Date.now(), surum: 2 },
+  onay: { t: Date.now(), surum: 2, yazi: 1 },
   profil: { diyet: "", kacin: [] },
   ilerleme: { menemen: { adim: 2, tamam: [0, 1], son: Date.now() - 36e5 } },
   son_tarif: "menemen",

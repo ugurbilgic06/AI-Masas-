@@ -57,7 +57,7 @@ async function sayfaAc({ dil = "tr", koyu = false } = {}) {
             ilerleme: { menemen: { adim: 2, tamam: [0, 1], son: t - 3600e3 } },
             son_tarif: "menemen",
             ayar: dil === "tr" ? {} : { dil },
-            onay: { t, surum: 2 },
+            onay: { t, surum: 2, yazi: 1 },
             profil: { diyet: "", kacin: [] },
           }),
         );

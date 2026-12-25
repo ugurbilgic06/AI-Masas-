@@ -7,7 +7,7 @@ vi.hoisted(() => {
   g.window ??= globalThis;
   g.scrollTo ??= () => {};
 });
-import { aktarim, aktarimIste, aktarimKabul, aktarimOnayli, geri, kayit, onayGeriAl, onayVar, onayVer, ui, verileriSil } from "../src/cekirdek/uygulama.svelte";
+import { aktarim, aktarimIste, aktarimKabul, aktarimOnayli, geri, kayit, onayGeriAl, onayVar, onayVer, pisirmeOnaylari, ui, verileriSil } from "../src/cekirdek/uygulama.svelte";
 
 describe("yapay zekâ onayı", () => {
   beforeEach(() => {
@@ -26,7 +26,7 @@ describe("yapay zekâ onayı", () => {
     const is = vi.fn();
     aktarimIste("canli", is);
     expect(is).not.toHaveBeenCalled();
-    expect([ui.panel, aktarim.tur]).toEqual(["aktarim", "canli"]);
+    expect([ui.panel, aktarim.turler]).toEqual(["aktarim", ["canli"]]);
     aktarimKabul();
     expect(is).toHaveBeenCalledTimes(1);
     expect(ui.panel).toBeNull();
@@ -34,6 +34,33 @@ describe("yapay zekâ onayı", () => {
     aktarimIste("canli", is);
     expect(is).toHaveBeenCalledTimes(2);
     expect(ui.panel).toBeNull();
+  });
+  it("iki onay da eksikse tek panel ikisini birden sorar, biri varsa yalnız öbürü sorulur", () => {
+    onayVer(false);
+    const is = vi.fn();
+    aktarimIste(["canli", "yazi"], is);
+    expect(aktarim.turler).toEqual(["canli", "yazi"]);
+    aktarimKabul();
+    expect(is).toHaveBeenCalledTimes(1);
+    expect([aktarimOnayli("canli"), aktarimOnayli("yazi")]).toEqual([true, true]);
+    onayVer(true);
+    aktarimIste(["canli", "yazi"], is);
+    expect(aktarim.turler).toEqual(["yazi"]);
+  });
+  it("pişirirken profil ya da şefin notları gidecekse yazı onayı da istenir", () => {
+    onayVer(true);
+    delete kayit.profil;
+    delete kayit.hafiza;
+    expect(pisirmeOnaylari()).toEqual(["canli"]);
+    Object.assign(kayit, { profil: { diyet: "vegan" } });
+    expect(pisirmeOnaylari()).toEqual(["canli", "yazi"]);
+    delete kayit.profil;
+    Object.assign(kayit, { hafiza: [{ t: Date.now(), metin: "Acıyı az sever." }] });
+    expect(pisirmeOnaylari()).toEqual(["canli", "yazi"]);
+    kayit.ayar.hafiza = false;
+    expect(pisirmeOnaylari()).toEqual(["canli"]);
+    delete kayit.ayar.hafiza;
+    delete kayit.hafiza;
   });
   it("panel kapatılırsa onay verilmez, iş yapılmaz", () => {
     onayVer(true);

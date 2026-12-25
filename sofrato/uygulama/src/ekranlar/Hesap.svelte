@@ -305,7 +305,7 @@
         </div>
       </div>
     </div>
-    <p class="profil-not">{t("Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.")}</p>
+    <p class="profil-not">{t("Profilin yalnız bu telefonda saklanır. Şefi kullandığında yanıt için yapay zekâya gönderilir. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.")}</p>
   </section>
 
   <section class="bolum hafiza" data-bolum="hafiza">

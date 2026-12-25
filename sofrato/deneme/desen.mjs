@@ -49,7 +49,7 @@ const ctx = await tarayici.newContext({ ...devices["iPhone 13"], viewport: { wid
 const cihaz = "desen-deneme-" + Date.now().toString(36) + "-abcdef";
 await ctx.addInitScript(
   ([t, c]) => {
-    if (!localStorage.getItem("sofrato")) localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2 } }));
+    if (!localStorage.getItem("sofrato")) localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2, yazi: 1 } }));
   },
   [Date.now(), cihaz],
 );

@@ -102,7 +102,7 @@ async function uygulama(tarayici, ad, kesik = false, cagir = true, yer = {}) {
     istemciUcu.onClose((kod, neden) => { if (!b.olu) sunucuUcu.close({ code: kod === 1005 ? 1000 : kod, reason: neden }); });
     sunucuUcu.onClose((kod, neden) => { if (!b.olu) istemciUcu.close({ code: kod === 1005 ? 1000 : kod, reason: neden }); });
   });
-  const kayit = { cihaz: yeniCihaz(ad), ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme: { menemen: { adim: 2, tamam: [0, 1], son: Date.now() - 36e5, ...yer } }, son_tarif: "menemen" };
+  const kayit = { cihaz: yeniCihaz(ad), ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2, yazi: 1 }, profil: { diyet: "", kacin: [] }, ilerleme: { menemen: { adim: 2, tamam: [0, 1], son: Date.now() - 36e5, ...yer } }, son_tarif: "menemen" };
   await ctx.addInitScript((k) => localStorage.getItem("sofrato") || localStorage.setItem("sofrato", k), JSON.stringify(kayit));
   // Uyutulan uygulama: sayaçlar işlemeden saat ilerler (__ileri), çıkış istenen anda haber verilir (__gizli).
   await ctx.addInitScript(() => {

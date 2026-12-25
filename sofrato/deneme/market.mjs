@@ -61,7 +61,7 @@ async function sayfaAc({ yerel = "tr-TR", dil = "tr", koyu = false, plan = { [bu
           JSON.stringify({
             cihaz: c,
             ayar: dil === "tr" ? {} : { dil },
-            onay: { t, surum: 2 },
+            onay: { t, surum: 2, yazi: 1 },
             profil: { diyet: "", kacin: [] },
             plan,
             ...(dolap ? { dolap } : {}),

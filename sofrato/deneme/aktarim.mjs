@@ -66,6 +66,30 @@ for (const [locale, genislik] of [["tr-TR", 390], ["de-DE", 320]]) {
   await page.evaluate(() => window.__sofrato.geri());
   await bekle(500);
 
+  // Mutfak profili doluysa şefle pişirirken yazı onayı da istenir (profil ve notlar şefe gider).
+  await page.evaluate(() => { const s = window.__sofrato; s.kayit.profil = { diyet: "vegan" }; window.__ws = 0; s.git("tarif", s.tarifBul("menemen")); });
+  await bekle(400);
+  await pisir.click();
+  await bekle(400);
+  if (!(await page.locator("dialog .dugmeler").count())) await page.locator(".alt-alan .dugme, .hazirlik .dugme").last().click();
+  await page.locator("dialog .dugmeler").waitFor({ timeout: 5000 });
+  await bekle(400);
+  await page.screenshot({ path: `${CIKTI}/${locale}-3-profil.png` });
+  dogrula((await page.evaluate(() => window.__ws)) === 0 && (await page.locator("dialog .riza").count()) === 0 && /Gemini/.test(await page.locator("dialog").innerText()), "profil gitmeden önce yalnız yazı onayı soruldu");
+  await page.locator("dialog .dugmeler .dugme.ince").click();
+  await bekle(400);
+  // İki onay da eksikse (Şefe sor) tek panel ikisini birden anlatır.
+  await page.evaluate(() => { const s = window.__sofrato; s.kayit.onay.aktarim = false; s.sorBaslat(); });
+  await page.locator("dialog .riza").waitFor({ timeout: 5000 });
+  await bekle(400);
+  await page.screenshot({ path: `${CIKTI}/${locale}-3-ikisi.png` });
+  dogrula((await page.locator("dialog p").count()) === 4 && !(await page.evaluate(() => !!window.__sofrato.sohbet.etkin)), "iki onay tek panelde soruldu, kabulden önce sohbet açılmadı");
+  const dugme = page.locator("dialog .dugmeler .dugme.ince");
+  await dugme.scrollIntoViewIfNeeded();
+  await dugme.click();
+  await page.evaluate(() => { delete window.__sofrato.kayit.onay.aktarim; delete window.__sofrato.kayit.profil; });
+  await bekle(300);
+
   // Dolap: şef önerisi yazı onayını ayrıca sorar.
   await page.evaluate(() => { window.__sofrato.kayit.dolap = { malzemeler: ["yumurta", "domates", "biber"], temel: true }; window.__sofrato.git("dolap", null); });
   await bekle(500);

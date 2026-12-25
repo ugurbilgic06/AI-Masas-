@@ -35,7 +35,7 @@ async function sayfaAc(ekSecenek = {}) {
   const simdi = Date.now();
   await ctx.addInitScript(
     ([t, c]) => {
-      if (!localStorage.getItem("sofrato")) localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2 } }));
+      if (!localStorage.getItem("sofrato")) localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2, yazi: 1 } }));
     },
     [simdi, "hareket-deneme-" + simdi.toString(36) + "-abcdef"],
   );

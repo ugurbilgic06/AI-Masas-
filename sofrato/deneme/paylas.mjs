@@ -89,7 +89,7 @@ async function sayfaAc(eklenti) {
         JSON.stringify({
           cihaz: c,
           ayar: {},
-          onay: { t: Date.now(), surum: 2 },
+          onay: { t: Date.now(), surum: 2, yazi: 1 },
           profil: { diyet: "", kacin: [] },
           ilerleme: {
             menemen: { adim: 4, tamam: [0, 1, 2, 3, 4], son: Date.now() - 2 * gun },

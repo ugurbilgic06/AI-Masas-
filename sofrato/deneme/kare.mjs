@@ -52,7 +52,7 @@ async function olc(kamera, esik) {
   await ctx.addInitScript((c) => {
     if (localStorage.getItem("sofrato")) return;
     const ilerleme = { "mercimek-corbasi": { adim: 3, tamam: [0, 1, 2], son: Date.now() - 86400e3 } };
-    localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ayar: {}, onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme, son_tarif: "mercimek-corbasi" }));
+    localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ayar: {}, onay: { t: Date.now(), surum: 2, yazi: 1 }, profil: { diyet: "", kacin: [] }, ilerleme, son_tarif: "mercimek-corbasi" }));
   }, `kare-deneme-${Date.now().toString(36)}-abcdef`);
   await page.goto(ADRES);
   await page.locator(".serit .kart").first().waitFor();

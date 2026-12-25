@@ -479,7 +479,7 @@ try {
   };
   /** Ekran klavyesinin kendi "bitti" ve "ara" tuşları. Kaydı baştan yazar: tam denemede en sona kalır. */
   const klavyeDene = async () => {
-    await s.deger(`localStorage.setItem("sofrato", JSON.stringify({ cihaz: "c".repeat(24), onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme: {}, ayar: { dil: "en" } }))`);
+    await s.deger(`localStorage.setItem("sofrato", JSON.stringify({ cihaz: "c".repeat(24), onay: { t: Date.now(), surum: 2, yazi: 1 }, profil: { diyet: "", kacin: [] }, ilerleme: {}, ayar: { dil: "en" } }))`);
     await s.gonder("Page.reload");
     await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 20);
     await uyu(1500);

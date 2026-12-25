@@ -48,7 +48,7 @@ async function sayfaAc({ dil = "tr", koyu = false, ek = {} } = {}) {
   await ctx.addInitScript(
     ([t, c, dil, ek]) => {
       if (!localStorage.getItem("sofrato"))
-        localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ayar: dil === "tr" ? {} : { dil }, onay: { t, surum: 2 }, profil: { diyet: "", kacin: [] }, ...ek }));
+        localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ayar: dil === "tr" ? {} : { dil }, onay: { t, surum: 2, yazi: 1 }, profil: { diyet: "", kacin: [] }, ...ek }));
     },
     [simdi, `okul-deneme-${simdi.toString(36)}-${dil}${koyu ? "k" : ""}-abcdef`, dil, ek],
   );

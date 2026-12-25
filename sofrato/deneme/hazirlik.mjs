@@ -42,7 +42,7 @@ await ctx.addInitScript(
           // Mercimek çorbası yarım: devam edince hazırlık ekranı açılmaz.
           ilerleme: { "mercimek-corbasi": { adim: 2, tamam: [0, 1], son: t - 3600e3 } },
           ayar: {},
-          onay: { t, surum: 2 },
+          onay: { t, surum: 2, yazi: 1 },
         }),
       );
     document.addEventListener("DOMContentLoaded", () => {

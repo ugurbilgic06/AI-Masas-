@@ -91,7 +91,7 @@ async function yeniSayfa(cihaz, { son = false } = {}) {
     ({ cihaz, dil, tarif, son }) => {
       if (localStorage.getItem("sofrato")) return;
       const dun = Date.now() - 3600e3;
-      localStorage.setItem("sofrato", JSON.stringify({ cihaz, ilerleme: son ? { [tarif]: { adim: 2, tamam: [0, 1], son: dun } } : {}, ayar: { kamera: "user", kulaklik: false, dil }, onay: { t: Date.now(), surum: 2 }, ...(son ? { son_tarif: tarif } : {}) }));
+      localStorage.setItem("sofrato", JSON.stringify({ cihaz, ilerleme: son ? { [tarif]: { adim: 2, tamam: [0, 1], son: dun } } : {}, ayar: { kamera: "user", kulaklik: false, dil }, onay: { t: Date.now(), surum: 2, yazi: 1 }, ...(son ? { son_tarif: tarif } : {}) }));
     },
     { cihaz, dil: DIL, tarif: TARIF, son },
   );

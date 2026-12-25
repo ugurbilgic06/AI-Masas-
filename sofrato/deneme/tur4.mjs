@@ -42,7 +42,7 @@ async function tur(gorunum) {
             ilerleme: { "mercimek-corbasi": { adim: 2, tamam: [0, 1], son: t - 2 * 3600e3 } },
             son_tarif: "mercimek-corbasi",
             ayar: { gorunum: g, sef: "selim" },
-            onay: { t, surum: 2 },
+            onay: { t, surum: 2, yazi: 1 },
           }),
         );
       document.addEventListener("DOMContentLoaded", () => {

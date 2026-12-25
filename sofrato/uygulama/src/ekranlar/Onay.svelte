@@ -510,7 +510,7 @@
 
           <div class="profil-notu">
             <span aria-hidden="true"><Simge ad="kilit" boyut={18} /></span>
-            <p>{t("Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.")}</p>
+            <p>{t("Profilin yalnız bu telefonda saklanır. Şefi kullandığında yanıt için yapay zekâya gönderilir. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.")}</p>
           </div>
         </section>
       {/if}

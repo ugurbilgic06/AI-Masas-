@@ -54,7 +54,7 @@ async function sayfaAc({ dil = "tr", koyu = false, sofra = null } = {}) {
           JSON.stringify({
             cihaz: c,
             ayar: dil === "tr" ? {} : { dil },
-            onay: { t, surum: 2 },
+            onay: { t, surum: 2, yazi: 1 },
             profil: { diyet: "", kacin: [] },
             ...(sofra ? { sofra } : {}),
           }),
