@@ -52,6 +52,7 @@ const VARSAYILAN = {
   davet_max: 5, // bir cihazın en çok kaç daveti ödüllenir
   davet_esik_sn: 120, // davetli bu kadar canlı ders yapınca ikisine süre eklenir
   davet_gun: 14, // davet kodu, cihaz ilk derse başladıktan sonra en çok bu kadar gün içinde girilebilir
+  adim_say: 0, // 1: uygulamadaki adımlar kimliksiz sayılır (adimSay); 0 iken uygulama göndermez, sunucu yazmaz
   desen_acik: 0, // 1.1 "Kendi desenin": desen fotoğrafından adımlar ve ders; 0 kapalı (Mirac'ın onayıyla açılır)
   desen_deneme: 1, // sınırsız planda olmayan cihazın okutabileceği desen sayısı (toplam, başarılı okumalar)
   desen_plan: "bassef", // günlük tavanla okuyabilen planlar: "bassef", "abone" (Şef ve Baş Şef) ya da "hepsi"
@@ -320,6 +321,58 @@ async function ayrimOku(env, ilk) {
 const ACILIS_PLATFORM = ["ios", "android", "web"];
 const ACILIS_AG_GUNLUK = 300;
 
+// ---------- kimliksiz adım sayacı ----------
+// Yalnız adim_say ayarı açıkken. Uygulama her adımı kurulum başına bir kez {p: platform, a: adım} diye gönderir; istekte kimlik
+// yoktur. Gün × platform × adım toplamı ve onun dis/biz/robot ayrımı tutulur (400 gün). "tavan" telefondan değil, günlük
+// ücretsiz sınır yüzünden geri çevrilen bağlantılardan sayılır (her biri). Tablolar yoksa (goc-adim.sql) sayım atlanır.
+const ADIMLAR = {
+  basla: "İlk ekranda Başlayalım",
+  riza: "Kabul ediyorum",
+  secim: "Tarif açıldı",
+  izin: "Kamera ya da mikrofon izni verildi",
+  izin_yok: "İzin verilmedi",
+  baglanamadi: "Şefe bağlanılamadı",
+  tavan: "Günlük sınır (her istek)",
+  sure_bitti: "Süre bitti",
+  teklif: "Planlar ve fiyatlar göründü",
+  urun_yok: "Mağaza ürün vermedi",
+  satin_al: "Satın al düğmesi",
+  vazgec: "Satın almadan vazgeçildi",
+  alim_hata: "Satın alma hatası",
+};
+const ADIM_AG_GUNLUK = 3000;
+
+async function adimYaz(env, platform, adim, sinif) {
+  try {
+    const g = gun();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO panel_adim (gun, platform, adim, sayi) VALUES (?, ?, ?, 1) ON CONFLICT(gun, platform, adim) DO UPDATE SET sayi = sayi + 1").bind(g, platform, adim),
+      ...(sinif ? [env.DB.prepare("INSERT INTO panel_adim_ayrim (gun, platform, adim, sinif, sayi) VALUES (?, ?, ?, ?, 1) ON CONFLICT(gun, platform, adim, sinif) DO UPDATE SET sayi = sayi + 1").bind(g, platform, adim, sinif)] : []),
+    ]);
+    return true;
+  } catch (e) {
+    console.log("adim", String(e));
+    return false;
+  }
+}
+async function adimSay(req, env, platform, adim, ag) {
+  if (adim === "tavan" || !Object.hasOwn(ADIMLAR, adim)) return json({ ok: false, hata: "adim" }, 400);
+  if (!+(await merkez(env).ayarlar()).adim_say) return json({ ok: false, hata: "kapali" }, 403);
+  const n = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind("adim:" + ag, gun()).first();
+  if ((n?.n || 0) > ADIM_AG_GUNLUK) return json({ ok: true });
+  // Yazılamadıysa uygulama adımı sonraki açılışta yeniden dener.
+  const yazildi = await adimYaz(env, platform, adim, await ayrimSinifi(req, env));
+  return json({ ok: yazildi }, yazildi ? 200 : 503);
+}
+// Sınıf ayrımı satırları; tablo yoksa null.
+async function adimOku(env, ilk) {
+  try {
+    return (await env.DB.prepare("SELECT gun, platform, adim, sinif, sayi FROM panel_adim_ayrim WHERE gun >= ? ORDER BY gun").bind(ilk).all()).results || [];
+  } catch {
+    return null;
+  }
+}
+
 async function acilisSay(req, env, url) {
   const g = await req.json().catch(() => ({}));
   const p = ACILIS_PLATFORM.includes(g?.p) ? g.p : null;
@@ -328,8 +381,10 @@ async function acilisSay(req, env, url) {
   const gn = gun();
   // Yerel denemede ?_ip= başka bir ağı taklit eder (tavan, aynı makineden denenebilsin); yayında yok sayılır.
   const yerelAg = yerelMi(url) && url.searchParams.get("_ip");
+  const agOzeti = yerelAg ? "yerel-" + yerelAg.slice(0, 40) : await ipKimligi(req, env);
+  if (g.a != null) return await adimSay(req, env, p, String(g.a), agOzeti);
   const ag = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n")
-    .bind("acilis:" + (yerelAg ? "yerel-" + yerelAg.slice(0, 40) : await ipKimligi(req, env)), gn).first();
+    .bind("acilis:" + agOzeti, gn).first();
   // Tavanı aşan istek sayılmaz ama uygulama yeniden denemesin diye yine ok döner.
   if ((ag?.n || 0) > ACILIS_AG_GUNLUK) return json({ ok: true });
   await env.DB.prepare("INSERT INTO acilis (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni")
@@ -411,7 +466,15 @@ async function panelOzeti(env) {
   }
   // butce: şefin OpenRouter anahtarı; sınır dolunca şef herkese kapanır. Ölçüm yoksa null.
   const ayrim = await ayrimOku(env, gun(pencere));
-  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, ayrim_bas: AYRIM_BAS, butce: await merkez(env).butce(), gunler: gunler.map((x) => ({ ...x, ayrim: ayrim(x.gun) })), adlar: PANEL_ADLAR };
+  // adimlar: adım → sınıf → platform → sayı (yalnız sayılanlar); ilk sayımdan önceki gün ve sayaç kapalıyken null.
+  const adimSatir = (await adimOku(env, gun(pencere))) || [];
+  const adimlar = (g) => {
+    if (!adimSatir.length || g < adimSatir[0].gun) return null;
+    const o = {};
+    for (const r of adimSatir) if (r.gun === g) ((o[r.adim] ??= {})[r.sinif] ??= {})[r.platform] = r.sayi;
+    return o;
+  };
+  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, ayrim_bas: AYRIM_BAS, butce: await merkez(env).butce(), gunler: gunler.map((x) => ({ ...x, ayrim: ayrim(x.gun), adimlar: adimlar(x.gun) })), adlar: PANEL_ADLAR };
 }
 
 // ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
@@ -939,6 +1002,8 @@ const ana = {
           env.DB.prepare("DELETE FROM odeme WHERE zaman < ?").bind(simdi - 3653 * 86400e3),
         ])
       );
+      // Adım tabloları göçten önce yoktur; öbür temizliği düşürmesin diye ayrı.
+      for (const t of ["panel_adim", "panel_adim_ayrim"]) ctx.waitUntil(env.DB.prepare(`DELETE FROM ${t} WHERE gun < ?`).bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
     }
     // Google onaylayınca uygulama kendiliğinden yayına girer (playYayini).
     if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 6) ctx.waitUntil(playYayini(env).catch((e) => console.log("play", String(e))));
@@ -1273,6 +1338,7 @@ async function durum(req, env, url, ctx) {
     const ag = await env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(await ipKimligi(req, env), gun()).first();
     d.ag_dolu = (ag?.sn || 0) >= ayar.ip_gunluk_sn;
   }
+  if (+ayar.adim_say) d.adim_say = 1;
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   const sepet = (await merkez(env).instacart().catch(() => null)) ? ["instacart"] : [];
   return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik }, sepet });
@@ -2910,7 +2976,7 @@ export class Merkez extends DurableObject {
   async oturumBasla(cihaz, ip, oturum, platform) {
     const r = await this.oturumAc(cihaz, ip, oturum, platform);
     if (r.ok || !["gunluk_tavan", "ip_tavan"].includes(r.kod)) return r;
-    return { ok: true, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
+    return { ok: true, adim_say: +(await this.ayarlar()).adim_say, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
   }
   async oturumAc(cihaz, ip, oturum, platform) {
     const a = await this.hakAyarlari(platform);
@@ -2961,6 +3027,7 @@ export class Oturum extends DurableObject {
     }
     this.baslat(sunucu, {
       cihaz,
+      ayrim: () => ayrimSinifi(req, this.env), // adım sayacı: bağlantıyı kim açtı (dis/biz/robot)
       ip: q.get("_ip") || "",
       id: q.get("_id") || "",
       tarif: (q.get("tarif") || "serbest").slice(0, 40),
@@ -3085,6 +3152,7 @@ export class Oturum extends DurableObject {
     if (izin.tavan) {
       gonder({ type: "sofrato.durdu", ...izin.tavan });
       try { sunucu.close(4001, izin.tavan.kod); } catch {}
+      if (izin.adim_say && ACILIS_PLATFORM.includes(o.platform)) await adimYaz(env, o.platform, "tavan", await o.ayrim());
       return;
     }
     const ayar = izin.ayar;
@@ -4976,6 +5044,10 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
   const paket = await env.DB.prepare(
     "SELECT COUNT(*) AS adet, COALESCE(SUM(CASE WHEN zaman >= ? THEN 1 END), 0) AS donem, COALESCE(SUM(sn - harcanan), 0) AS bekleyen_sn FROM paket WHERE COALESCE(ortam, 'PRODUCTION') = 'PRODUCTION' AND (bitis IS NULL OR bitis > ?)"
   ).bind(basMs, Date.now()).first().catch(() => null);
+  // Kimliksiz adımlar, son 7 gün: adım → { dis, biz, robot }; tablo yoksa null.
+  const adimSatir = await adimOku(env, gunler.at(-7));
+  const adimlar = adimSatir && Object.fromEntries(Object.keys(ADIMLAR).map((a) => [a, { dis: 0, biz: 0, robot: 0 }]));
+  for (const r of adimSatir || []) if (adimlar[r.adim] && r.sinif in adimlar[r.adim]) adimlar[r.adim][r.sinif] += r.sayi;
   const bul = (liste, g) => liste.find((r) => r.g === g) || {};
   const satirlar = gunler.map((g) => {
     const b = bul(baslayan, g), d = bul(ders, g), o = bul(odeme, g), h = bul(harcama, g);
@@ -4997,7 +5069,7 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     };
   });
   const aktifAbone = { şef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "sef").n || 0, bassef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "bassef").n || 0 };
-  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn }, aktif_abone: aktifAbone, paket, davet: davetler, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn, adim_say: ayar.adim_say }, aktif_abone: aktifAbone, paket, davet: davetler, adimlar, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
 function ozetle(satirlar, ayar) {
@@ -5062,6 +5134,7 @@ function monitorHtml(mon, kod) {
     .join("");
   const secenek = Object.entries(KANAL_AD).map(([k, ad]) => `<option value="${k}">${kacis(ad)}</option>`).join("");
   const tik = (mon.tiklama || []).map((r) => `<tr><td>${kacis(r.kod)}</td><td>${r.ios}</td><td>${r.android}</td><td>${r.masaustu}</td><td>${r.toplam}</td></tr>`).join("");
+  const adimSatir = Object.entries(mon.adimlar || {}).map(([a, s]) => `<tr><td>${kacis(ADIMLAR[a])}</td><td>${s.dis}</td><td>${s.biz}</td><td>${s.robot}</td></tr>`).join("");
   return `<h2 id="monitor">Gelir monitörü</h2>
 <p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
 <p>Şu an aktif abone: Şef ${mon.aktif_abone?.şef || 0}, Baş Şef ${mon.aktif_abone?.bassef || 0}. Ek dakika paketi: dönemde ${mon.paket?.donem || 0} satış, kullanılmayı bekleyen ${Math.round((mon.paket?.bekleyen_sn || 0) / 60)} dk.</p>
@@ -5072,6 +5145,10 @@ function monitorHtml(mon, kod) {
 <h3>Tanıtım bağlantıları (son 14 gün)</h3>
 <p>Her içerik üreticisine, QR'a ya da reklama ayrı kod: <b>sofrato.vardan.systems/i/<i>kod</i></b> (küçük harf, rakam, tire). Telefon mağazaya kampanya koduyla gider (App Store'da ct, Play'de utm_source); kurulumlar mağaza panellerinde aynı kodla görünür. Önizleme botları sayılmaz.</p>
 ${tik ? `<table><tr><th>Kod</th><th>iPhone</th><th>Android</th><th>Bilgisayar</th><th>Toplam</th></tr>${tik}</table>` : "<p>Henüz tıklama yok.</p>"}
+<h3 id="adimlar">Adımlar (son 7 gün)</h3>
+<p>Sayaç ${+mon.ayar?.adim_say ? "açık" : "kapalı"}. Her adım kurulum başına bir kez, kimliksiz sayılır; günlük sınır sunucuda her istekte sayılır.</p>
+${mon.adimlar ? `<table><tr><th>Adım</th><th>Dış</th><th>Biz</th><th>Robot</th></tr>${adimSatir}</table>` : "<p>Sayım tablosu yok (goc-adim.sql çalışmamış).</p>"}
+<form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}"><label>Adım sayacı (0 kapalı, 1 açık; önce gizlilik metni)<input name="adim_say" value="${kacis(mon.ayar?.adim_say)}"></label><button>Kaydet</button></form>
 <h3>Harcama ya da kurulum gir</h3>
 <form method="post" action="/yonetim/harcama?kod=${encodeURIComponent(kod)}">
 <label>Gün<input name="gun" value="${gun()}"></label><label>Kanal<select name="kanal">${secenek}</select></label><label>Tutar (TL)<input name="tl" value="0"></label><label>Kurulum (panelin saydığı)<input name="kurulum"></label>

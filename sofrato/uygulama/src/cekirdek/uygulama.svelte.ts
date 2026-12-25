@@ -4,7 +4,7 @@
 import { MediaQuery } from "svelte/reactivity";
 import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type HafizaNotu, type Ilerleme, type Kayit } from "./depo";
 import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, gorOkut, ilkDurum, katalogGetir, sunucudaSil, type Davet, type DesenSonucu, type Durum } from "./api";
-import { acilisBildir } from "./acilis";
+import { acilisBildir, adimAyari, adimBildir, bitisBildir } from "./acilis";
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
@@ -179,6 +179,7 @@ export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif, donus?: Ekran 
   ui.tarif = tarif;
   ui.ekran = ekran;
   if (sekmeMi(ekran)) ui.sekme = ekran;
+  if (ekran === "tarif") adimBildir("secim");
   window.scrollTo(0, 0);
 }
 
@@ -421,7 +422,9 @@ export async function baslat() {
 
 export async function durumYenile(yokla = false) {
   const d = await durumGetir(kayit.cihaz, yokla);
-  if (d) Object.assign(durum, d);
+  if (!d) return;
+  Object.assign(durum, d);
+  adimAyari(!!d.adim_say);
 }
 
 /** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. */
@@ -444,6 +447,7 @@ export const ilkAcilisBitti = () => rizaVar() && !kayit.onay?.tanisma;
 export function rizaVer() {
   kayit.onay = { t: Date.now(), surum: ONAY_SURUM, tanisma: true };
   kaydet();
+  adimBildir("riza");
 }
 /** Rıza adımına geri dönüldü: yeniden kabul edilene dek kayıtlı sayılmaz. */
 export function rizaGeriAl() {
@@ -557,6 +561,7 @@ export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean
   ders.tarif = p;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };
+    bitisBildir("kota");
     return git("son", p);
   }
   if (adimsizMi(p) && !secenek.devam) kayit.ilerleme[p.id] = { adim: 0, tamam: [] }; // yeni serbest pişirme ve acil şef baştan
@@ -610,6 +615,7 @@ function dersBitti(s: Sonuc) {
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (d && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(d.kalan));
   ders.etkin = null;
+  bitisBildir(s.kod, d?.basladi);
   // Serbest pişirme duraklatılınca (uygulamadan çıkma) deftere yazılmaz: dönüşte aynı yemek sürer.
   ders.defter =
     p?.sofra && s.tarifBitti

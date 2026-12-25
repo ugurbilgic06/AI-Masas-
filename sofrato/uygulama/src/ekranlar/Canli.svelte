@@ -5,8 +5,9 @@
   import { t } from "../dil/dil";
   import type { Ders } from "../ders/motor.svelte";
   import MalzemeListesi from "../tasarim/bilesenler/MalzemeListesi.svelte";
-  import { kayit, panelAc, tarifBul } from "../cekirdek/uygulama.svelte";
+  import { ders, kayit, panelAc, tarifBul } from "../cekirdek/uygulama.svelte";
   import { saat } from "../cekirdek/yardimci";
+  import { adimBildir } from "../cekirdek/acilis";
   import { sefBul } from "../icerik/sefler";
   import { acilEtiketi } from "../icerik/acil";
   import { sigdir } from "../tasarim/sigdir";
@@ -96,7 +97,8 @@
   });
 
   onMount(() => {
-    d.hazirla(video);
+    // İzin beklenirken pişirme bitmiş olabilir (ekran kapandıysa d boştur).
+    void d.hazirla(video).then(() => ders.sonuc?.kod !== "izin" && adimBildir("izin"));
   });
 </script>
 

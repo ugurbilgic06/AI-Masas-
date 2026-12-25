@@ -7,6 +7,7 @@
   import { durum, durumYenile, ekBekle, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
   import { disAc } from "../../cekirdek/platform";
+  import { adimBildir } from "../../cekirdek/acilis";
 
   let {
     baslik,
@@ -71,6 +72,7 @@
     mesaj = "";
     const onceki = durum.paket_sn ?? 0;
     const s = await magaza.satinAl(secilen);
+    if (s !== "tamam") adimBildir(s === "hata" ? "alim_hata" : "vazgec");
     if (s === "tamam" && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ekBekle(onceki, (m) => (mesaj = m))) mesaj = "";
@@ -79,6 +81,15 @@
       await planBekle((m) => (mesaj = m));
     } else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
     mesgul = false;
+  }
+
+  // Kimliksiz adım sayacı (cekirdek/acilis.ts).
+  $effect(() => {
+    if (!yukleniyor) adimBildir(paketler.length ? "teklif" : "urun_yok");
+  });
+  function satinAlDokun() {
+    adimBildir("satin_al");
+    void al();
   }
 
   async function geriYukle() {
@@ -133,7 +144,7 @@
       {/each}
     </div>
 
-    <button class="dugme satin-al" disabled={!secilen || mesgul} onclick={al} aria-busy={mesgul}>
+    <button class="dugme satin-al" disabled={!secilen || mesgul} onclick={satinAlDokun} aria-busy={mesgul}>
       {secilen ? satir(secilen).al : ek ? t("Paket seç") : t("Plan seç")}
     </button>
   {/if}

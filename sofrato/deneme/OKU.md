@@ -33,6 +33,8 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node sofrato/deneme/desen.mjs
     node sofrato/deneme/paket.mjs
     node sofrato/deneme/tavan.mjs
+    node sofrato/deneme/panel.mjs
+    NODE_PATH=$(npm root -g) node sofrato/deneme/adim.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/satin-alma.mjs [--dil=en]
     NODE_PATH=$(npm root -g) node sofrato/deneme/yas.mjs
 
@@ -48,6 +50,7 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `desen.mjs`: "Gördüğünü pişir > Tarif sayfası": en çok 3 fotoğraf, ilk okumadan önce açık rıza, tarif olmayan fotoğrafta hakkın düşmemesi, okuma (modele giden görsellerin boyutu, şema), ana sayfadaki "Tariflerim" bölümü (sayfa baştan yüklenince de), okunan tarifle canlı şef (talimatta "elindeki tarife güven" notu), hakkın bitmesi, günlük tavanlı plan, iki dokunuşla silme (sunucuda tarif boşalır, canlı şef açılmaz), sunucu doğrulaması, günlük deneme sınırları, kayıttaki maliyet, ayar kapalıyken kartın gizlenmesi. Yerel ayarları başta okur, sonunda geri koyar.
 - `paket.mjs`: ek dakika paketi: satın alma bir kez yazılır, ücretsiz ya da plan süresi bitince ders paketten düşer, abonede paket bekler, geri yüklemede kalan süre yeni cihaza geçer.
 - `tavan.mjs`: süre tavanları: ağın ücretsiz süresi ya da ücretsiz denemelerin günlük bütçesi dolunca yalnız ücretsiz deneme durur, abone ve ek dakikası olan girer; ücretli süre ücretsiz sayaçlara yazılmaz; ücretli sürenin kendi güvenlik tavanı vardır. Şefin OpenRouter bütçesi azalınca (`butce_pay_usd`) ücretsiz canlı şef, tarif okuma ve dolap istekleri durur, ödeyenlerinki sürer; satış kapalıyken ve mağaza incelemesinde durmaz. Ret yanıtındaki `odemeli` alanı (parasını ödeyen şu an girebilir mi) ve `/api/durum`daki `ag_dolu` da denenir.
+- `adim.mjs`: kimliksiz adım sayacı (`adim_say`): kapalıyken uygulama ne gönderir ne işaretler, sunucu yazmaz; açıkken ilk ekrandan satın almaya her adım kurulum başına bir kez gider, istekte yalnız platform ve adım vardır, dış/biz/robot ayrımı ve yönetim tablosu doğrudur; tablolar yokken uygulama aynı çalışır. Ayarı, sahte ekip ağını ve tabloları sonda geri koyar.
 - `satin-alma.mjs`: satın alma ekranları, sahte mağaza eklentisiyle: planlar ve ek dakika paketleri, vazgeçme, mağaza hatası, süre bitince ek dakika alıp kaldığı adımdan sürdürme, abonelik ekranından geri dönüş, abonenin yalnız ek dakika görmesi, paketler yüklenemezse yeniden deneme; ücretsiz denemenin günlük ya da ağ sınırı doluyken ana sayfadaki uyarı, pişirme sonunda ve Şefe sor'da süre alıp kaldığı yere dönme. Denemede satış açılır, sonda kapanır.
 - `ios-satinalma/`: iPhone'da satın almanın uçtan uca denemesi (macOS gerekir; iş akışı `sofrato-ios-satinalma.yml`): uygulamanın kendisi benzeticide açılır, Xcode'un sahte mağazasından ek dakika ve abonelik alır, yeni telefonda geri yükler; plan ve dakikaları depodaki sunucu kodu verir. Yalnız RevenueCat'in sunucusu taklittir, para geçmez.
 - `yas.mjs`: mağazanın yaş sinyali, sahte eklentiyle: 18 yaş altında ve yaş paylaşılmadığında canlı şef ve Şefe sor açılmaz, sunucuya bağlanılmaz; 18 ve üstünde, eklenti yokken ve mağaza zorunlu demezken şef olağan başlar.

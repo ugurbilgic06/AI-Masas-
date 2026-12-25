@@ -33,6 +33,8 @@ export type Durum = {
   dolap?: { acik: boolean };
   /** Bütün listeyi tek sayfada açabilen marketler (sunucuda anahtarı kayıtlı olanlar, ör. "instacart"). */
   sepet?: string[];
+  /** Kimliksiz adım sayacı açık mı; kapalıyken sunucu alanı hiç göndermez. */
+  adim_say?: number;
 };
 
 /** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen

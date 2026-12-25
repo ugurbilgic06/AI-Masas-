@@ -93,6 +93,7 @@ export const YAS_ANAHTARI = "sofrato-yas";
 const TARIF_ONBELLEK = "sofrato-tarifler";
 const KARE = "sofrato-kare:";
 const ACILIS = "sofrato-acilis";
+const ADIM = "sofrato-adim";
 
 /** Kimliksiz açılış sayacının telefondaki izi: son bildirilen Türkiye günü ve ilk açılışın henüz bildirilmediği.
  *  Cihaz kimliği içermez; "Verilerimi sil" dokunmaz (yalnız aynı gün iki kez sayılmasın diye). */
@@ -166,6 +167,21 @@ export function acilisYaz(a: AcilisKaydi) {
   } catch {
     // Depo yoksa sayaç bu açılışı yeniden dener; kimlik olmadığından fazladan sayım yalnız o günü etkiler.
   }
+}
+
+/** Adım sayacının işaretleri (ayrı durur: "Verilerimi sil" silmez). 0: gönderilecek, 1: gönderildi. */
+export function adimlariOku(): Record<string, 0 | 1> {
+  try {
+    return (JSON.parse(localStorage.getItem(ADIM) || "{}") as Record<string, 0 | 1> | null) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export function adimlariYaz(a: Record<string, 0 | 1>) {
+  try {
+    localStorage.setItem(ADIM, JSON.stringify(a));
+  } catch {}
 }
 
 const onbellekAnahtari = (dil: string) => (dil === "tr" ? TARIF_ONBELLEK : `${TARIF_ONBELLEK}:${dil}`);

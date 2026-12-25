@@ -4,6 +4,7 @@ import { Sohbet, type SohbetSonu } from "../ders/sohbet.svelte";
 import { malzemeler, sohbetTarifi } from "./dolap.svelte";
 import { aboneMi, defter, ders, durum, durumYenile, git, hafizaAcik, hafizayaEkle, kayit, profil, sureAlinabilir, tarifBul } from "./uygulama.svelte";
 import { titres } from "./platform";
+import { adimBildir, bitisBildir } from "./acilis";
 import { hafizaMetni } from "../icerik/hafiza";
 import { t } from "../dil/dil";
 
@@ -34,6 +35,7 @@ export function sorBaslat() {
   sohbet.oneriler = [];
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     sohbet.son = { kod: "kota", neden: sureBittiMetni() };
+    bitisBildir("kota");
     return git("sor", null);
   }
   const s: Sohbet = new Sohbet({
@@ -50,7 +52,7 @@ export function sorBaslat() {
   s.sesiAc();
   sohbet.etkin = s;
   git("sor", null);
-  void s.baslat();
+  void s.baslat().then(() => s.hal !== "bitti" && adimBildir("izin"));
 }
 
 async function sohbetBitti(s: Sohbet, sonu: SohbetSonu, sureSn: number) {
@@ -81,6 +83,7 @@ async function sohbetBitti(s: Sohbet, sonu: SohbetSonu, sureSn: number) {
     return;
   }
   sohbet.son = { kod: sonu.kod, neden: sonu.neden, odemeli: sonu.odemeli };
+  bitisBildir(sonu.kod, sureSn > 0);
 }
 
 /** Önerilen bir tarife dokunuldu: sohbet sürüyorsa kapanır, tarif açılır. */

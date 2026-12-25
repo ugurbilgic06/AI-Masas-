@@ -19,6 +19,7 @@
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
+  import { adimBildir } from "../cekirdek/acilis";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import DilSecici from "../tasarim/bilesenler/DilSecici.svelte";
@@ -103,6 +104,11 @@
     void tick().then(() => {
       baslik?.focus({ preventScroll: true });
     });
+  }
+
+  function basla() {
+    adimBildir("basla");
+    git(2);
   }
 
   function kabulEt() {
@@ -536,7 +542,7 @@
 
     <div class="alt-alan">
       {#if adim === 1}
-        <button type="button" class="dugme" onclick={() => git(2)}>
+        <button type="button" class="dugme" onclick={basla}>
           {t("Başlayalım")}<Simge ad="ileri" boyut={24} />
         </button>
         <small
