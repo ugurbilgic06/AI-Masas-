@@ -474,7 +474,8 @@
    ],
    "guvenlik": [
     "Rửa sạch tay và thớt bằng xà phòng sau khi sơ chế cá sống.",
-    "Không xác định độ chín chỉ bằng mắt thường; hãy dùng nĩa kiểm tra hoặc dùng nhiệt kế."
+    "Không xác định độ chín chỉ bằng mắt thường; hãy dùng nĩa kiểm tra hoặc dùng nhiệt kế.",
+    "Giữ cá trong tủ lạnh cho đến khi nấu; histamin sinh ra khi cá để ở nơi ấm không mất đi khi nấu chín."
    ]
   },
   {
@@ -506,6 +507,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Không cho trẻ dưới 1 tuổi ăn mật ong, kể cả trong món đã nấu chín."
    ],
    "malzemeler": [
     {
@@ -873,7 +877,8 @@
     }
    ],
    "guvenlik": [
-    "Không rời mắt khỏi nồi khi sữa đang sôi; sữa rất dễ trào ra ngoài."
+    "Không rời mắt khỏi nồi khi sữa đang sôi; sữa rất dễ trào ra ngoài.",
+    "Không để ở nhiệt độ phòng quá 2 giờ; khi nguội hãy cho vào tủ lạnh."
    ]
   },
   {
@@ -1536,7 +1541,8 @@
     }
    ],
    "guvenlik": [
-    "Khi rót kem và muhallebi nóng, hãy rót hướng ra xa người bạn; nếu bắn lên sẽ gây bỏng."
+    "Khi rót kem và muhallebi nóng, hãy rót hướng ra xa người bạn; nếu bắn lên sẽ gây bỏng.",
+    "Không để ở nhiệt độ phòng quá 2 giờ; khi nguội hãy cho vào tủ lạnh."
    ]
   },
   {
@@ -1699,7 +1705,8 @@
    ],
    "guvenlik": [
     "Thịt gà phải chín hoàn toàn: phần dày nhất đạt 74 °C, thịt cắt ra không còn màu hồng.",
-    "Không dùng thớt và dao vừa cắt gà sống để thái rau củ khi chưa rửa sạch."
+    "Không dùng thớt và dao vừa cắt gà sống để thái rau củ khi chưa rửa sạch.",
+    "Không cho trẻ dưới 1 tuổi ăn mật ong, kể cả trong món đã nấu chín."
    ]
   },
   {
@@ -2189,6 +2196,9 @@
    "alerjen": [],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Không để ở nhiệt độ phòng quá 2 giờ; khi nguội hãy cho vào tủ lạnh."
    ],
    "malzemeler": [
     {
@@ -3002,7 +3012,8 @@
     }
    ],
    "guvenlik": [
-    "Lò nướng ở 220 °C: luôn dùng găng tay cách nhiệt khi lấy khuôn ra."
+    "Lò nướng ở 220 °C: luôn dùng găng tay cách nhiệt khi lấy khuôn ra.",
+    "Không để ở nhiệt độ phòng quá 2 giờ; khi nguội hãy cho vào tủ lạnh."
    ]
   },
   {
@@ -4131,14 +4142,15 @@
     },
     {
      "baslik": "Bày ra đĩa cùng giá và đậu phộng",
-     "anlatim": "Thêm giá đỗ và hành lá cắt khúc vào, đảo đều trong 30 giây. Cho ra đĩa, rắc đậu phộng giã nhỏ và dọn kèm lát chanh.",
+     "anlatim": "Thêm giá đỗ và hành lá cắt khúc vào, đảo đều trong 2 phút. Cho ra đĩa, rắc đậu phộng giã nhỏ và dọn kèm lát chanh.",
      "kontrol": "Hướng đĩa ăn về phía camera.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Nếu bị dị ứng đậu phộng, hãy bỏ hẳn đậu phộng và rửa thật sạch chảo.",
-    "Thịt gà phải chín hoàn toàn; không còn màu hồng ở bên trong các miếng thịt."
+    "Thịt gà phải chín hoàn toàn; không còn màu hồng ở bên trong các miếng thịt (74 °C).",
+    "Nấu giá đỗ thật chín; phụ nữ mang thai, trẻ nhỏ, người lớn tuổi và người có hệ miễn dịch yếu không nên ăn giá sống hoặc tái."
    ]
   },
   {
@@ -4468,9 +4480,9 @@
     },
     {
      "baslik": "Lật mặt và hoàn thiện",
-     "anlatim": "Lật cá lại và áp chảo phần thịt trong 30-60 giây. Phần dày nhất cần đạt khoảng 60-63 °C; thịt cá chuyển màu đục và tách thớ dễ dàng bằng nĩa.",
+     "anlatim": "Lật cá lại và áp chảo phần thịt trong 30-60 giây. Phần dày nhất cần đạt khoảng 63 °C; thịt cá chuyển màu đục và tách thớ dễ dàng bằng nĩa.",
      "kontrol": "Thịt cá đã đục màu hoàn toàn và dễ tách bằng nĩa chưa?",
-     "hedef": "60-63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4589,7 +4601,7 @@
     },
     {
      "baslik": "Nấu mặt thịt",
-     "anlatim": "Lật mặt thịt và áp chảo trong 2-3 phút. Cắm nhiệt kế từ bên hông vào phần dày nhất: 54-57 °C cho mức thịt hồng mềm (medium-rare), từ 65 °C trở lên là chín kỹ.",
+     "anlatim": "Lật mặt thịt và áp chảo trong 2-3 phút. Cắm nhiệt kế từ bên hông vào phần dày nhất: 54-57 °C cho mức thịt hồng mềm (medium-rare), từ 74 °C trở lên là chín kỹ.",
      "kontrol": "Nhiệt kế đang hiển thị bao nhiêu độ?",
      "hedef": "đạt °C mong muốn",
      "bak": true,
@@ -4625,7 +4637,8 @@
    ],
    "guvenlik": [
     "Mức nhiệt an toàn khuyến nghị cho thịt gia cầm là 74 °C; ức vịt ở nhà hàng thường được phục vụ ở mức lòng đào hơi hồng. Phụ nữ mang thai và người có hệ miễn dịch yếu nên ăn chín kỹ hoàn toàn.",
-    "Không đổ dầu mỡ nóng vào bồn rửa; đợi mỡ nguội rồi cho vào hộp kín bỏ đi."
+    "Không đổ dầu mỡ nóng vào bồn rửa; đợi mỡ nguội rồi cho vào hộp kín bỏ đi.",
+    "Không cho trẻ dưới 1 tuổi ăn mật ong, kể cả trong món đã nấu chín."
    ]
   },
   {
@@ -6322,6 +6335,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Không để ở nhiệt độ phòng quá 2 giờ; khi nguội hãy cho vào tủ lạnh."
+   ],
    "malzemeler": [
     {
      "ad": "gạo baldo",
@@ -6470,6 +6486,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Không để ở nhiệt độ phòng quá 2 giờ; khi nguội hãy cho vào tủ lạnh."
    ],
    "malzemeler": [
     {
@@ -6717,7 +6736,7 @@
     },
     {
      "baslik": "Đóng hũ",
-     "anlatim": "Múc mứt còn nóng vào các hũ thủy tinh ấm, chừa lại khoảng 1 cm cách miệng hũ. Lau sạch miệng hũ bằng khăn sạch, vặn chặt nắp rồi úp ngược hũ xuống để nguội.",
+     "anlatim": "Múc mứt còn nóng vào các hũ thủy tinh ấm, chừa lại khoảng 1 cm cách miệng hũ. Lau sạch miệng hũ bằng khăn sạch, vặn chặt nắp. Ngâm các hũ đã đậy nắp trong nước sôi ngập nắp 10 phút, sau đó vớt ra và để nguội ở tư thế đứng.",
      "kontrol": "Miệng hũ đã lau sạch và nắp đã được vặn chặt chưa?",
      "bak": true,
      "foto": true
@@ -6830,7 +6849,7 @@
     },
     {
      "baslik": "Đóng hũ",
-     "anlatim": "Rót mứt còn nóng vào các hũ ấm, chừa lại khoảng 1 cm cách miệng hũ. Lau sạch miệng hũ, vặn chặt nắp, úp ngược hũ xuống và để nguội hoàn toàn.",
+     "anlatim": "Rót mứt còn nóng vào các hũ ấm, chừa lại khoảng 1 cm cách miệng hũ. Lau sạch miệng hũ, vặn chặt nắp. Ngâm các hũ đã đậy nắp trong nước sôi ngập nắp 10 phút, sau đó vớt ra và để nguội ở tư thế đứng.",
      "kontrol": "Miệng hũ đã sạch và nắp đã được đóng chặt chưa?",
      "bak": true,
      "foto": true
@@ -6992,6 +7011,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Không để ở nhiệt độ phòng quá 2 giờ; khi nguội hãy cho vào tủ lạnh."
    ],
    "malzemeler": [
     {

@@ -474,7 +474,8 @@
    ],
    "guvenlik": [
     "Renta't les mans i la taula de tallar amb sabó després de manipular peix cru.",
-    "No jutgis la cocció només per l'aspecte visual; fes la prova de la forquilla o fes servir un termòmetre."
+    "No jutgis la cocció només per l'aspecte visual; fes la prova de la forquilla o fes servir un termòmetre.",
+    "Guarda el peix a la nevera fins al moment de cuinar-lo; la histamina que s'hi forma amb la calor ambiental no desapareix amb la cocció."
    ]
   },
   {
@@ -506,6 +507,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "No donis mel a nadons de menys d'1 any, ni tan sols en menjar cuinat."
    ],
    "malzemeler": [
     {
@@ -873,7 +877,8 @@
     }
    ],
    "guvenlik": [
-    "No et descuidis de l'olla mentre la llet bulli; podria vessar."
+    "No et descuidis de l'olla mentre la llet bulli; podria vessar.",
+    "No ho deixis més de 2 hores a temperatura ambient; quan es refredi, guarda-ho a la nevera."
    ]
   },
   {
@@ -1536,7 +1541,8 @@
     }
    ],
    "guvenlik": [
-    "Aboca la nata calenta i el púding en direcció contrària a tu; si esquitxa, crema."
+    "Aboca la nata calenta i el púding en direcció contrària a tu; si esquitxa, crema.",
+    "No ho deixis més de 2 hores a temperatura ambient; quan es refredi, guarda-ho a la nevera."
    ]
   },
   {
@@ -1699,7 +1705,8 @@
    ],
    "guvenlik": [
     "El pollastre ha d'estar ben cuit: 74 °C al centre de la part més gruixuda i sense cap to rosat.",
-    "No tallis verdures a la taula ni amb el ganivet que hagin tocat pollastre cru sense rentar-los abans."
+    "No tallis verdures a la taula ni amb el ganivet que hagin tocat pollastre cru sense rentar-los abans.",
+    "No donis mel a nadons de menys d'1 any, ni tan sols en menjar cuinat."
    ]
   },
   {
@@ -2189,6 +2196,9 @@
    "alerjen": [],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "No ho deixis més de 2 hores a temperatura ambient; quan es refredi, guarda-ho a la nevera."
    ],
    "malzemeler": [
     {
@@ -3002,7 +3012,8 @@
     }
    ],
    "guvenlik": [
-    "Forn a 220 °C: fes servir manyoples en treure el motlle."
+    "Forn a 220 °C: fes servir manyoples en treure el motlle.",
+    "No ho deixis més de 2 hores a temperatura ambient; quan es refredi, guarda-ho a la nevera."
    ]
   },
   {
@@ -4088,7 +4099,7 @@
    "adimlar": [
     {
      "baslik": "Posa en remull els fideus",
-     "anlatim": "Posa els fideus en remull amb aigua calenta de l'aixeta durant 10-15 minuts, fins que siguin flexibles però encara al dente, i escorre'ls. S'acabaran de coure a la paella.",
+     "anlatim": "Posa els fideus en remull amb aigua calenta durant 10-15 minuts, fins que siguin flexibles però encara al dente, i escorre'ls. S'acabaran de coure a la paella.",
      "kontrol": "Els fideus es dobleguen però continuen al dente?",
      "hedef": "10-15 min",
      "bekle_dk": 10,
@@ -4131,14 +4142,15 @@
     },
     {
      "baslik": "Serveix amb els brots i els cacauets",
-     "anlatim": "Afegeix-hi els brots de soja i la ceba tendra picada, i remena-ho 30 segons. Posa-ho al plat i serveix-ho amb els cacauets picats i un grill de llimona.",
+     "anlatim": "Afegeix-hi els brots de soja i la ceba tendra picada, i remena-ho 2 minuts. Posa-ho al plat i serveix-ho amb els cacauets picats i un grill de llimona.",
      "kontrol": "Ensenya el plat a la càmera.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Si hi ha al·lèrgia als cacauets, omet-los del tot i renta molt bé la paella.",
-    "El pollastre ha de quedar ben cuit; no hi ha de quedar cap part rosa."
+    "El pollastre ha de quedar ben cuit; no hi ha de quedar cap part rosa (74 °C).",
+    "Cuina bé els brots; les embarassades, els infants petits, la gent gran i les persones immunodeprimides no n'han de menjar de crus o poc cuits."
    ]
   },
   {
@@ -4468,9 +4480,9 @@
     },
     {
      "baslik": "Gira i acaba",
-     "anlatim": "Gira'ls i cou la part de la carn durant 30-60 segons. A la part més gruixuda hauria d'arribar a 60-63 °C; la carn es tornarà opaca i se separarà fàcilment amb una forquilla.",
+     "anlatim": "Gira'ls i cou la part de la carn durant 30-60 segons. A la part més gruixuda hauria d'arribar a 63 °C; la carn es tornarà opaca i se separarà fàcilment amb una forquilla.",
      "kontrol": "La carn és opaca? Se separa fàcilment amb una forquilla?",
-     "hedef": "60-63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4589,7 +4601,7 @@
     },
     {
      "baslik": "Cou la part de la carn",
-     "anlatim": "Gira'ls i cou la part de la carn durant 2-3 minuts. Clava el termòmetre de costat a la part més gruixuda: 54-57 °C al punt rosat, 65 °C o més ben cuit.",
+     "anlatim": "Gira'ls i cou la part de la carn durant 2-3 minuts. Clava el termòmetre de costat a la part més gruixuda: 54-57 °C al punt rosat, 74 °C o més ben cuit.",
      "kontrol": "Què marca el termòmetre?",
      "hedef": "°C desitjats",
      "bak": true,
@@ -4625,7 +4637,8 @@
    ],
    "guvenlik": [
     "La recomanació segura per a la carn d'au és de 74 °C; als restaurants, el magret d'ànec se serveix al punt rosat. Les persones embarassades o amb el sistema immunitari afeblit l'han de menjar ben cuit.",
-    "No llencis el greix calent a l'aigüera; un cop fred, llença'l en un recipient tancat."
+    "No llencis el greix calent a l'aigüera; un cop fred, llença'l en un recipient tancat.",
+    "No donis mel a nadons de menys d'1 any, ni tan sols en menjar cuinat."
    ]
   },
   {
@@ -6322,6 +6335,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "No ho deixis més de 2 hores a temperatura ambient; quan es refredi, guarda-ho a la nevera."
+   ],
    "malzemeler": [
     {
      "ad": "arròs baldo",
@@ -6470,6 +6486,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "No ho deixis més de 2 hores a temperatura ambient; quan es refredi, guarda-ho a la nevera."
    ],
    "malzemeler": [
     {
@@ -6717,7 +6736,7 @@
     },
     {
      "baslik": "Posa en pots",
-     "anlatim": "Omple els pots calents amb la melmelada calenta fins a 1 cm de la vora. Neteja les vores amb un drap net, tanca les tapes ben fort, gira els pots cap per avall i deixa'ls refredar.",
+     "anlatim": "Omple els pots calents amb la melmelada calenta fins a 1 cm de la vora. Neteja les vores amb un drap net, tanca les tapes ben fort. Posa els pots tancats 10 minuts en aigua bullent que cobreixi les tapes; després treu-los i deixa'ls refredar drets.",
      "kontrol": "Les vores dels pots estan netes i les tapes ben tancades?",
      "bak": true,
      "foto": true
@@ -6830,7 +6849,7 @@
     },
     {
      "baslik": "Envasa",
-     "anlatim": "Omple els pots calents amb la melmelada calenta fins a deixar 1 cm de la vora. Neteja les vores, tanca bé les tapes, posa els pots cap per avall i deixa'ls refredar.",
+     "anlatim": "Omple els pots calents amb la melmelada calenta fins a deixar 1 cm de la vora. Neteja les vores, tanca bé les tapes. Posa els pots tancats 10 minuts en aigua bullent que cobreixi les tapes; després treu-los i deixa'ls refredar drets.",
      "kontrol": "Les vores dels pots han quedat netes i les tapes ben tancades?",
      "bak": true,
      "foto": true
@@ -6992,6 +7011,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "No ho deixis més de 2 hores a temperatura ambient; quan es refredi, guarda-ho a la nevera."
    ],
    "malzemeler": [
     {

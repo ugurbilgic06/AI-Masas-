@@ -474,7 +474,8 @@
    ],
    "guvenlik": [
     "Pese kädet ja leikkuulauta huolellisesti saippualla raa'an kalan käsittelyn jälkeen.",
-    "Kypsyyttä ei arvioida vain ulkonäön perusteella; kokeile haarukalla tai käytä paistomittaria."
+    "Kypsyyttä ei arvioida vain ulkonäön perusteella; kokeile haarukalla tai käytä paistomittaria.",
+    "Pidä kala jääkaapissa kypsentämiseen asti; lämpimässä syntyvä histamiini ei häviä kypsentämällä."
    ]
   },
   {
@@ -506,6 +507,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Alle 1-vuotiaalle ei anneta hunajaa, ei edes kypsennetyssä ruoassa."
    ],
    "malzemeler": [
     {
@@ -873,7 +877,8 @@
     }
    ],
    "guvenlik": [
-    "Älä poistu kattilan äärestä maidon kiehuessa; se voi kiehua herkästi yli."
+    "Älä poistu kattilan äärestä maidon kiehuessa; se voi kiehua herkästi yli.",
+    "Älä säilytä huoneenlämmössä yli 2 tuntia; siirrä jäähtyneenä jääkaappiin."
    ]
   },
   {
@@ -1536,7 +1541,8 @@
     }
    ],
    "guvenlik": [
-    "Kaada kuuma kerma ja vanukas aina poispäin itsestäsi; roiskeet voivat polttaa."
+    "Kaada kuuma kerma ja vanukas aina poispäin itsestäsi; roiskeet voivat polttaa.",
+    "Älä säilytä huoneenlämmössä yli 2 tuntia; siirrä jäähtyneenä jääkaappiin."
    ]
   },
   {
@@ -1699,7 +1705,8 @@
    ],
    "guvenlik": [
     "Kanan on kypsyttävä läpikotaisin: sisälämpötilan on oltava paksuimmasta kohdasta 74 °C, eikä liha saa olla leikkauspinnasta vaaleanpunaista.",
-    "Älä pilko vihanneksia raa'an kanan leikkaamiseen käytetyllä leikkuulaudalla tai veitsellä ennen kuin olet pessyt ne huolellisesti."
+    "Älä pilko vihanneksia raa'an kanan leikkaamiseen käytetyllä leikkuulaudalla tai veitsellä ennen kuin olet pessyt ne huolellisesti.",
+    "Alle 1-vuotiaalle ei anneta hunajaa, ei edes kypsennetyssä ruoassa."
    ]
   },
   {
@@ -2189,6 +2196,9 @@
    "alerjen": [],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Älä säilytä huoneenlämmössä yli 2 tuntia; siirrä jäähtyneenä jääkaappiin."
    ],
    "malzemeler": [
     {
@@ -3002,7 +3012,8 @@
     }
    ],
    "guvenlik": [
-    "Uuni on 220 °C: käytä uunikintaita, kun otat vuoan pois."
+    "Uuni on 220 °C: käytä uunikintaita, kun otat vuoan pois.",
+    "Älä säilytä huoneenlämmössä yli 2 tuntia; siirrä jäähtyneenä jääkaappiin."
    ]
   },
   {
@@ -4088,7 +4099,7 @@
    "adimlar": [
     {
      "baslik": "Liota nuudelit",
-     "anlatim": "Liota nuudeleita kuumassa hanavedessä 10–15 minuuttia, kunnes ne ovat taipuisia mutta yhä napakoita, ja valuta. Ne kypsyvät loppuun pannulla.",
+     "anlatim": "Liota nuudeleita kuumassa vedessä 10–15 minuuttia, kunnes ne ovat taipuisia mutta yhä napakoita, ja valuta. Ne kypsyvät loppuun pannulla.",
      "kontrol": "Ovatko nuudelit taipuisia mutta napakoita?",
      "hedef": "10–15 min",
      "bekle_dk": 10,
@@ -4131,14 +4142,15 @@
     },
     {
      "baslik": "Tarjoile iduilla ja pähkinöillä",
-     "anlatim": "Lisää idut ja pilkottu kevätsipuli, kääntele pannulla 30 sekuntia. Nosta lautaselle ja tarjoile rouhittujen pähkinöiden sekä limettilohkon kera.",
+     "anlatim": "Lisää idut ja pilkottu kevätsipuli, kääntele pannulla 2 minuuttia. Nosta lautaselle ja tarjoile rouhittujen pähkinöiden sekä limettilohkon kera.",
      "kontrol": "Näytä annos kameralle.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Jos jollakulla on maapähkinäallergia, jätä pähkinät kokonaan pois ja pese pannu huolellisesti.",
-    "Kanan on kypsyttävä täysin; suikaleisiin ei saa jäädä vaaleanpunaista."
+    "Kanan on kypsyttävä täysin; suikaleisiin ei saa jäädä vaaleanpunaista (74 °C).",
+    "Kypsennä idut kunnolla; raskaana olevien, pienten lasten, iäkkäiden ja heikentyneen vastustuskyvyn omaavien ei pidä syödä raakoja tai puolikypsiä ituja."
    ]
   },
   {
@@ -4468,9 +4480,9 @@
     },
     {
      "baslik": "Käännä ja viimeistele",
-     "anlatim": "Käännä ja paista lihapuolta vain 30–60 sekuntia. Paksuimman kohdan sisälämmön tulisi olla 60–63 °C; liha on muuttunut läpikuultamattomaksi ja lohkeaa haarukalla helposti.",
+     "anlatim": "Käännä ja paista lihapuolta vain 30–60 sekuntia. Paksuimman kohdan sisälämmön tulisi olla 63 °C; liha on muuttunut läpikuultamattomaksi ja lohkeaa haarukalla helposti.",
      "kontrol": "Onko liha läpikuultamatonta? Lohkeaako se helposti haarukalla?",
-     "hedef": "60–63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4589,7 +4601,7 @@
     },
     {
      "baslik": "Kypsennä lihapuoli",
-     "anlatim": "Käännä ja paista lihapuolta 2–3 minuuttia. Työnnä paistolämpömittari sivusta paksuimpaan kohtaan: 54–57 °C on mehevän punertava (rosé), 65 °C tai enemmän täysin kypsä.",
+     "anlatim": "Käännä ja paista lihapuolta 2–3 minuuttia. Työnnä paistolämpömittari sivusta paksuimpaan kohtaan: 54–57 °C on mehevän punertava (rosé), 74 °C tai enemmän täysin kypsä.",
      "kontrol": "Mitä lämpömittari näyttää?",
      "hedef": "haluttu lämpötila",
      "bak": true,
@@ -4625,7 +4637,8 @@
    ],
    "guvenlik": [
     "Siipikarjan turvallinen suosituslämpötila on 74 °C; ravintoloissa ankanrinta tarjoillaan usein sisältä punertavana. Raskaana olevien ja heikkokuntoisten tulisi syödä se kypsänä.",
-    "Älä kaada kuumaa rasvaa viemäriin; hävitä se jäähtyneenä suljetussa astiassa sekajätteeseen."
+    "Älä kaada kuumaa rasvaa viemäriin; hävitä se jäähtyneenä suljetussa astiassa sekajätteeseen.",
+    "Alle 1-vuotiaalle ei anneta hunajaa, ei edes kypsennetyssä ruoassa."
    ]
   },
   {
@@ -6322,6 +6335,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Älä säilytä huoneenlämmössä yli 2 tuntia; siirrä jäähtyneenä jääkaappiin."
+   ],
    "malzemeler": [
     {
      "ad": "baldo-riisi",
@@ -6470,6 +6486,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Älä säilytä huoneenlämmössä yli 2 tuntia; siirrä jäähtyneenä jääkaappiin."
    ],
    "malzemeler": [
     {
@@ -6717,7 +6736,7 @@
     },
     {
      "baslik": "Purkita",
-     "anlatim": "Annostele kuuma hillo kuumiin purkkeihin jättäen noin 1 cm ilmatilaa reunaan. Pyyhi purkkien suut puhtaalla liinalla, sulje kannet tiukasti, käännä purkit ylösalaisin ja anna jäähtyä.",
+     "anlatim": "Annostele kuuma hillo kuumiin purkkeihin jättäen noin 1 cm ilmatilaa reunaan. Pyyhi purkkien suut puhtaalla liinalla, sulje kannet tiukasti. Pidä suljettuja purkkeja 10 minuuttia kiehuvassa vedessä, joka peittää kannet, nosta sitten ylös ja anna jäähtyä pystyssä.",
      "kontrol": "Ovatko purkkien reunat puhtaat ja kannet kiristetty tiukasti?",
      "bak": true,
      "foto": true
@@ -6830,7 +6849,7 @@
     },
     {
      "baslik": "Purkita",
-     "anlatim": "Annostele kuuma hillo kuumiin purkkeihin niin, että yläreunaan jää noin 1 cm tilaa. Pyyhi reunat puhtaiksi, sulje kannet tiukasti, käännä purkit ylösalaisin ja anna jäähtyä.",
+     "anlatim": "Annostele kuuma hillo kuumiin purkkeihin niin, että yläreunaan jää noin 1 cm tilaa. Pyyhi reunat puhtaiksi, sulje kannet tiukasti. Pidä suljettuja purkkeja 10 minuuttia kiehuvassa vedessä, joka peittää kannet, nosta sitten ylös ja anna jäähtyä pystyssä.",
      "kontrol": "Ovatko purkkien reunat puhtaat ja kannet tiukasti kiinni?",
      "bak": true,
      "foto": true
@@ -6992,6 +7011,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Älä säilytä huoneenlämmössä yli 2 tuntia; siirrä jäähtyneenä jääkaappiin."
    ],
    "malzemeler": [
     {

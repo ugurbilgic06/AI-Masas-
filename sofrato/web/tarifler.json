@@ -450,7 +450,8 @@
    ],
    "guvenlik": [
     "Çiğ balıktan sonra ellerini ve tahtayı sabunla yıka.",
-    "Pişme kararı görüntüyle verilmez; çatal testi ya da termometre kullanılır."
+    "Pişme kararı görüntüyle verilmez; çatal testi ya da termometre kullanılır.",
+    "Balığı pişirene kadar buzdolabında tut; sıcakta bekleyen palamutta oluşan histamin pişirmekle yok olmaz."
    ]
   },
   {
@@ -482,6 +483,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "1 yaşından küçük bebeklere bal verilmez, pişmiş yemekte bile."
    ],
    "malzemeler": [
     {
@@ -826,7 +830,8 @@
     }
    ],
    "guvenlik": [
-    "Süt kaynarken tencerenin başından ayrılma; taşabilir."
+    "Süt kaynarken tencerenin başından ayrılma; taşabilir.",
+    "Oda sıcaklığında 2 saatten uzun bekletme; soğuyunca buzdolabına kaldır."
    ]
   },
   {
@@ -1452,7 +1457,8 @@
     }
    ],
    "guvenlik": [
-    "Sıcak kremayı ve muhallebiyi dökerken kendinden uzağa dök; sıçrarsa yakar."
+    "Sıcak kremayı ve muhallebiyi dökerken kendinden uzağa dök; sıçrarsa yakar.",
+    "Oda sıcaklığında 2 saatten uzun bekletme; soğuyunca buzdolabına kaldır."
    ]
   },
   {
@@ -1603,7 +1609,8 @@
    ],
    "guvenlik": [
     "Tavuk tam pişmeli: en kalın yerinde 74 °C, kesitte pembe kalmamalı.",
-    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama."
+    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama.",
+    "1 yaşından küçük bebeklere bal verilmez, pişmiş yemekte bile."
    ]
   },
   {
@@ -2069,6 +2076,9 @@
    "alerjen": [],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Oda sıcaklığında 2 saatten uzun bekletme; soğuyunca buzdolabına kaldır."
    ],
    "malzemeler": [
     {
@@ -2833,7 +2843,8 @@
     }
    ],
    "guvenlik": [
-    "Fırın 220 °C: kalıbı alırken fırın eldiveni kullan."
+    "Fırın 220 °C: kalıbı alırken fırın eldiveni kullan.",
+    "Oda sıcaklığında 2 saatten uzun bekletme; soğuyunca buzdolabına kaldır."
    ]
   },
   {
@@ -3762,7 +3773,8 @@
     "yer fıstığı",
     "soya",
     "yumurta",
-    "balık"
+    "balık",
+    "gluten"
    ],
    "diyet": [],
    "malzemeler": [
@@ -3838,7 +3850,7 @@
    "adimlar": [
     {
      "baslik": "Erişteyi ıslat",
-     "anlatim": "Erişteyi sıcak musluk suyunda 10-15 dakika, bükülebilir ama hâlâ diri olana kadar ıslat ve süz. Tavada pişmeye devam edecek.",
+     "anlatim": "Erişteyi sıcak suda 10-15 dakika, bükülebilir ama hâlâ diri olana kadar ıslat ve süz. Tavada pişmeye devam edecek.",
      "kontrol": "Erişte bükülüyor ama diri mi?",
      "hedef": "10-15 dk",
      "bekle_dk": 10,
@@ -3881,14 +3893,15 @@
     },
     {
      "baslik": "Filiz ve fıstıkla servis et",
-     "anlatim": "Fasulye filizi ve doğranmış taze soğanı ekle, 30 saniye çevir. Tabağa al, ezilmiş fıstık ve limon dilimiyle servis et.",
+     "anlatim": "Fasulye filizi ve doğranmış taze soğanı ekle, 2 dakika çevir. Tabağa al, ezilmiş fıstık ve limon dilimiyle servis et.",
      "kontrol": "Tabağı kameraya göster.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Yer fıstığı alerjisi varsa fıstığı tamamen çıkar ve tavayı iyice yıka.",
-    "Tavuk tam pişmeli; şeritlerde pembe kalmamalı."
+    "Tavuk tam pişmeli; şeritlerde pembe kalmamalı (74 °C).",
+    "Fasulye filizini iyice pişir; hamileler, küçük çocuklar, yaşlılar ve bağışıklığı zayıf olanlar çiğ ya da az pişmiş filiz yememeli."
    ]
   },
   {
@@ -4193,9 +4206,9 @@
     },
     {
      "baslik": "Çevir ve bitir",
-     "anlatim": "Çevir, et tarafını 30-60 saniye pişir. En kalın yerinde 60-63 °C olmalı; et opaklaşıp çatalla kolayca ayrılır.",
+     "anlatim": "Çevir, et tarafını 30-60 saniye pişir. En kalın yerinde 63 °C olmalı; et opaklaşıp çatalla kolayca ayrılır.",
      "kontrol": "Et opaklaştı mı, çatalla kolay ayrılıyor mu?",
-     "hedef": "60-63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4306,7 +4319,7 @@
     },
     {
      "baslik": "Et tarafını pişir",
-     "anlatim": "Çevir, et tarafını 2-3 dakika pişir. Termometreyi en kalın yere yandan sok: 54-57 °C pembe, 65 °C ve üstü tam pişmiş.",
+     "anlatim": "Çevir, et tarafını 2-3 dakika pişir. Termometreyi en kalın yere yandan sok: 54-57 °C pembe, 74 °C ve üstü tam pişmiş.",
      "kontrol": "Termometre kaç gösteriyor?",
      "hedef": "istenen °C",
      "bak": true,
@@ -4342,7 +4355,8 @@
    ],
    "guvenlik": [
     "Kanatlı eti için güvenli öneri 74 °C'dir; ördek göğsü restoranlarda pembe servis edilir. Hamileler ve bağışıklığı zayıf olanlar tam pişmiş yemeli.",
-    "Sıcak yağı lavaboya dökme; soğuyunca kapalı bir kapta at."
+    "Sıcak yağı lavaboya dökme; soğuyunca kapalı bir kapta at.",
+    "1 yaşından küçük bebeklere bal verilmez, pişmiş yemekte bile."
    ]
   },
   {
@@ -5918,6 +5932,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Oda sıcaklığında 2 saatten uzun bekletme; soğuyunca buzdolabına kaldır."
+   ],
    "malzemeler": [
     {
      "ad": "baldo pirinç",
@@ -6055,6 +6072,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Oda sıcaklığında 2 saatten uzun bekletme; soğuyunca buzdolabına kaldır."
    ],
    "malzemeler": [
     {
@@ -6285,7 +6305,7 @@
     },
     {
      "baslik": "Kavanozla",
-     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını temiz bezle sil, kapakları sıkıca kapat, ters çevirip soğumaya bırak.",
+     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını temiz bezle sil, kapakları sıkıca kapat. Kapalı kavanozları, su kapakların üstünü örtecek şekilde kaynar suda 10 dakika tut, sonra çıkarıp dik olarak soğut.",
      "kontrol": "Kavanoz ağızları temiz mi, kapaklar sıkı mı?",
      "bak": true,
      "foto": true
@@ -6394,7 +6414,7 @@
     },
     {
      "baslik": "Kavanozla",
-     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını sil, kapakları sıkıca kapat, ters çevirip soğumaya bırak.",
+     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını sil, kapakları sıkıca kapat. Kapalı kavanozları, su kapakların üstünü örtecek şekilde kaynar suda 10 dakika tut, sonra çıkarıp dik olarak soğut.",
      "kontrol": "Kavanoz ağızları temiz mi, kapaklar sıkı mı?",
      "bak": true,
      "foto": true
@@ -6548,6 +6568,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Oda sıcaklığında 2 saatten uzun bekletme; soğuyunca buzdolabına kaldır."
    ],
    "malzemeler": [
     {
@@ -7262,7 +7285,9 @@
     "Kâğıt havlu",
     "Maşa ya da çatal"
    ],
-   "alerjen": [],
+   "alerjen": [
+    "süt"
+   ],
    "diyet": [],
    "malzemeler": [
     {

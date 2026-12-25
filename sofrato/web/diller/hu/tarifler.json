@@ -474,7 +474,8 @@
    ],
    "guvenlik": [
     "A nyers hal kezelése után alaposan moss kezet és vágódeszkát szappannal.",
-    "A hal átsültségét ne ránézésre ítéld meg; használj villatesztet vagy maghőmérőt."
+    "A hal átsültségét ne ránézésre ítéld meg; használj villatesztet vagy maghőmérőt.",
+    "Tartsd a halat a hűtőben a sütésig; a melegben álló halban képződő hisztamin sütéstől sem bomlik le."
    ]
   },
   {
@@ -506,6 +507,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "1 évesnél fiatalabb babának ne adj mézet, főtt ételben sem."
    ],
    "malzemeler": [
     {
@@ -873,7 +877,8 @@
     }
    ],
    "guvenlik": [
-    "Amíg a tej forr, ne hagyd magára a lábast; könnyen kifuthat."
+    "Amíg a tej forr, ne hagyd magára a lábast; könnyen kifuthat.",
+    "Ne hagyd szobahőmérsékleten 2 óránál tovább; ha kihűlt, tedd a hűtőbe."
    ]
   },
   {
@@ -1536,7 +1541,8 @@
     }
    ],
    "guvenlik": [
-    "A forró tejszínt és a vaníliakrémet magadtól elfelé öntsd; ha kifröccsen, égési sérülést okozhat."
+    "A forró tejszínt és a vaníliakrémet magadtól elfelé öntsd; ha kifröccsen, égési sérülést okozhat.",
+    "Ne hagyd szobahőmérsékleten 2 óránál tovább; ha kihűlt, tedd a hűtőbe."
    ]
   },
   {
@@ -1699,7 +1705,8 @@
    ],
    "guvenlik": [
     "A csirkének teljesen át kell sülnie: a legvastagabb pontján érje el a 74 °C-ot, belül ne maradjon rózsaszín.",
-    "A nyers csirkével érintkezett vágódeszkán és késsel ne vágj zöldséget alapos mosogatás nélkül."
+    "A nyers csirkével érintkezett vágódeszkán és késsel ne vágj zöldséget alapos mosogatás nélkül.",
+    "1 évesnél fiatalabb babának ne adj mézet, főtt ételben sem."
    ]
   },
   {
@@ -2189,6 +2196,9 @@
    "alerjen": [],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Ne hagyd szobahőmérsékleten 2 óránál tovább; ha kihűlt, tedd a hűtőbe."
    ],
    "malzemeler": [
     {
@@ -3002,7 +3012,8 @@
     }
    ],
    "guvenlik": [
-    "A sütő 220 °C-os: a forma kivételéhez használj sütőkesztyűt."
+    "A sütő 220 °C-os: a forma kivételéhez használj sütőkesztyűt.",
+    "Ne hagyd szobahőmérsékleten 2 óránál tovább; ha kihűlt, tedd a hűtőbe."
    ]
   },
   {
@@ -4088,7 +4099,7 @@
    "adimlar": [
     {
      "baslik": "Áztasd be a tésztát",
-     "anlatim": "Áztasd a tésztát forró csapvízben 10-15 percig, amíg hajlítható, de még kissé rugalmas nem lesz, majd szűrd le. A serpenyőben még tovább fog puhulni.",
+     "anlatim": "Áztasd a tésztát forró vízben 10-15 percig, amíg hajlítható, de még kissé rugalmas nem lesz, majd szűrd le. A serpenyőben még tovább fog puhulni.",
      "kontrol": "Hajlítható a tészta, de még rugalmas maradt?",
      "hedef": "10-15 perc",
      "bekle_dk": 10,
@@ -4131,14 +4142,15 @@
     },
     {
      "baslik": "Tálald csírával és mogyoróval",
-     "anlatim": "Add hozzá a babcsírát és a felaprított újhagymát, majd forgasd át 30 másodpercig. Szedd tányérra, és tálald durvára tört mogyoróval és citromgerezddel.",
+     "anlatim": "Add hozzá a babcsírát és a felaprított újhagymát, majd forgasd át 2 percig. Szedd tányérra, és tálald durvára tört mogyoróval és citromgerezddel.",
      "kontrol": "Mutasd a tányért a kamerának.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Földimogyoró-allergia esetén teljesen hagyd el a mogyorót, és alaposan mosd el a serpenyőt.",
-    "A csirkének teljesen át kell sülnie; a csíkok belseje ne maradjon rózsaszín."
+    "A csirkének teljesen át kell sülnie; a csíkok belseje ne maradjon rózsaszín (74 °C).",
+    "A csírát alaposan süsd át; várandósok, kisgyerekek, idősek és legyengült immunrendszerűek ne egyenek nyers vagy félig sült csírát."
    ]
   },
   {
@@ -4468,9 +4480,9 @@
     },
     {
      "baslik": "Fordítsd meg és fejezd be",
-     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 30-60 másodpercig. A legvastagabb ponton 60-63 °C-osnak kell lennie; a hús opálossá válik, és villával könnyen szétválasztható.",
+     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 30-60 másodpercig. A legvastagabb ponton 63 °C-osnak kell lennie; a hús opálossá válik, és villával könnyen szétválasztható.",
      "kontrol": "Opálos lett a hús? Könnyen szétválik villával?",
-     "hedef": "60-63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4589,7 +4601,7 @@
     },
     {
      "baslik": "Süsd meg a húsos oldalát",
-     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 2-3 percig. Szúrd a maghőmérőt oldalról a legvastagabb részébe: 54-57 °C a rózsaszín (medium), 65 °C felett teljesen átsült.",
+     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 2-3 percig. Szúrd a maghőmérőt oldalról a legvastagabb részébe: 54-57 °C a rózsaszín (medium), 74 °C felett teljesen átsült.",
      "kontrol": "Mit mutat a maghőmérő?",
      "hedef": "kívánt °C",
      "bak": true,
@@ -4625,7 +4637,8 @@
    ],
    "guvenlik": [
     "Szárnyasoknál a biztonságos belső hőmérséklet 74 °C; az éttermekben a kacsamell rózsaszínre (medium) készül. Várandósok és gyenge immunrendszerűek teljesen átsütve fogyasszák.",
-    "A forró zsiradékot soha ne öntsd a lefolyóba; várd meg, míg kihűl, majd zárt edényben dobd ki."
+    "A forró zsiradékot soha ne öntsd a lefolyóba; várd meg, míg kihűl, majd zárt edényben dobd ki.",
+    "1 évesnél fiatalabb babának ne adj mézet, főtt ételben sem."
    ]
   },
   {
@@ -6322,6 +6335,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Ne hagyd szobahőmérsékleten 2 óránál tovább; ha kihűlt, tedd a hűtőbe."
+   ],
    "malzemeler": [
     {
      "ad": "Baldo rizs",
@@ -6470,6 +6486,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Ne hagyd szobahőmérsékleten 2 óránál tovább; ha kihűlt, tedd a hűtőbe."
    ],
    "malzemeler": [
     {
@@ -6717,7 +6736,7 @@
     },
     {
      "baslik": "Töltsd üvegekbe",
-     "anlatim": "Töltsd a forró lekvárt a forró üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld le a peremeket egy tiszta kendővel, zárd le szorosan a fedőket, fordítsd fejre az üvegeket, és így hagyd őket kihűlni.",
+     "anlatim": "Töltsd a forró lekvárt a forró üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld le a peremeket egy tiszta kendővel, zárd le szorosan a fedőket. Tedd a lezárt üvegeket 10 percre forrásban lévő vízbe úgy, hogy a víz ellepje a fedőket, majd vedd ki, és állítva hagyd kihűlni.",
      "kontrol": "Tiszta az üvegek pereme, szorosak a fedők?",
      "bak": true,
      "foto": true
@@ -6830,7 +6849,7 @@
     },
     {
      "baslik": "Töltsd üvegekbe",
-     "anlatim": "Töltsd a forró lekvárt a meleg üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld tisztára a peremeket, zárd le szorosan a fedőkkel, fordítsd fejre az üvegeket, és így hagyd őket kihűlni.",
+     "anlatim": "Töltsd a forró lekvárt a meleg üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld tisztára a peremeket, zárd le szorosan a fedőkkel. Tedd a lezárt üvegeket 10 percre forrásban lévő vízbe úgy, hogy a víz ellepje a fedőket, majd vedd ki, és állítva hagyd kihűlni.",
      "kontrol": "Tiszta az üvegek pereme, és jól zárnak a fedők?",
      "bak": true,
      "foto": true
@@ -6992,6 +7011,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Ne hagyd szobahőmérsékleten 2 óránál tovább; ha kihűlt, tedd a hűtőbe."
    ],
    "malzemeler": [
     {
