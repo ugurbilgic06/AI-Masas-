@@ -95,6 +95,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Lite stekt eller kokt egg kan være risikabelt; gravide, små barn, eldre og personer med svekket immunforsvar bør spise gjennomvarmede egg."
+   ],
    "malzemeler": [
     {
      "ad": "egg",
@@ -878,7 +881,7 @@
    ],
    "guvenlik": [
     "Ikke gå fra kjelen mens melken koker; den kan koke over.",
-    "Ikke la det stå i romtemperatur i mer enn 2 timer; sett det i kjøleskapet når det er avkjølt."
+    "Sett det i kjøleskapet innen 2 timer (1 time i svært varmt vær); er det fortsatt lunkent, fordel det i små beholdere."
    ]
   },
   {
@@ -1003,7 +1006,7 @@
     }
    ],
    "guvenlik": [
-    "Egget i sausen blir ikke gjennomstekt. Gravide og personer med svekket immunforsvar bør spise egg som er helt gjennomvarme."
+    "Egget i sausen blir ikke gjennomstekt. Lite stekt eller kokt egg kan være risikabelt; gravide, små barn, eldre og personer med svekket immunforsvar bør spise gjennomvarmede egg."
    ]
   },
   {
@@ -1542,7 +1545,7 @@
    ],
    "guvenlik": [
     "Hell alltid varm fløte og pudding bort fra deg; sprut kan gi brannskader.",
-    "Ikke la det stå i romtemperatur i mer enn 2 timer; sett det i kjøleskapet når det er avkjølt."
+    "Sett det i kjøleskapet innen 2 timer (1 time i svært varmt vær); er det fortsatt lunkent, fordel det i små beholdere."
    ]
   },
   {
@@ -2198,7 +2201,7 @@
     "vegan"
    ],
    "guvenlik": [
-    "Ikke la det stå i romtemperatur i mer enn 2 timer; sett det i kjøleskapet når det er avkjølt."
+    "Sett det i kjøleskapet innen 2 timer (1 time i svært varmt vær); er det fortsatt lunkent, fordel det i små beholdere."
    ],
    "malzemeler": [
     {
@@ -2590,7 +2593,8 @@
     }
    ],
    "guvenlik": [
-    "Eggeplomme som er rennende, er ikke fullstendig varmebehandlet. For gravide, spedbarn og personer med nedsatt immunforsvar bør egget kokes i 4–5 minutter til plommen har stivnet."
+    "Eggeplomme som er rennende, er ikke fullstendig varmebehandlet. For gravide, spedbarn og personer med nedsatt immunforsvar bør egget kokes i 4–5 minutter til plommen har stivnet.",
+    "Lite stekt eller kokt egg kan være risikabelt; gravide, små barn, eldre og personer med svekket immunforsvar bør spise gjennomvarmede egg."
    ]
   },
   {
@@ -3013,7 +3017,7 @@
    ],
    "guvenlik": [
     "Ovnen er 220 °C: bruk grillvotter når du tar ut formen.",
-    "Ikke la det stå i romtemperatur i mer enn 2 timer; sett det i kjøleskapet når det er avkjølt."
+    "Sett det i kjøleskapet innen 2 timer (1 time i svært varmt vær); er det fortsatt lunkent, fordel det i små beholdere."
    ]
   },
   {
@@ -4010,7 +4014,8 @@
     "yer fıstığı",
     "soya",
     "yumurta",
-    "balık"
+    "balık",
+    "gluten"
    ],
    "diyet": [],
    "malzemeler": [
@@ -4630,7 +4635,7 @@
     {
      "baslik": "Skjær opp og anrett",
      "anlatim": "Skjær andebrystet på skrå i skiver på 1 cm tykkelse. Fordel sausen på tallerkenen og legg skivene oppå i vifteform.",
-     "kontrol": "Er snittflaten jevnt rosa? Vis tallerkenen til kameraet.",
+     "kontrol": "Er snittflaten stekt slik du ville ha den? Vis tallerkenen til kameraet.",
      "bak": true,
      "foto": true
     }
@@ -4785,7 +4790,8 @@
    ],
    "guvenlik": [
     "Formene er svært varme; bruk grytekluter eller ovnshansker når du hvelver dem.",
-    "Kjernen inneholder rått egg; stek 2–3 minutter ekstra for gravide og personer med nedsatt immunforsvar."
+    "Kjernen inneholder rått egg; stek 2–3 minutter ekstra for gravide og personer med nedsatt immunforsvar.",
+    "Lite stekt eller kokt egg kan være risikabelt; gravide, små barn, eldre og personer med svekket immunforsvar bør spise gjennomvarmede egg."
    ]
   },
   {
@@ -6336,7 +6342,7 @@
     "vejetaryen"
    ],
    "guvenlik": [
-    "Ikke la det stå i romtemperatur i mer enn 2 timer; sett det i kjøleskapet når det er avkjølt."
+    "Sett det i kjøleskapet innen 2 timer (1 time i svært varmt vær); er det fortsatt lunkent, fordel det i små beholdere."
    ],
    "malzemeler": [
     {
@@ -6488,7 +6494,7 @@
     "vegan"
    ],
    "guvenlik": [
-    "Ikke la det stå i romtemperatur i mer enn 2 timer; sett det i kjøleskapet når det er avkjølt."
+    "Sett det i kjøleskapet innen 2 timer (1 time i svært varmt vær); er det fortsatt lunkent, fordel det i små beholdere."
    ],
    "malzemeler": [
     {
@@ -6645,7 +6651,8 @@
     "Rivjern eller skarp kniv",
     "Sileklede eller tynt tøystykke",
     "Glasskrukker",
-    "Kald asjett"
+    "Kald asjett",
+    "Dyp gryte og glasstang"
    ],
    "alerjen": [],
    "diyet": [
@@ -6736,7 +6743,7 @@
     },
     {
      "baslik": "Fyll på glass",
-     "anlatim": "Fyll det varme syltetøyet på varme glass til 1 cm fra kanten. Tørk av kanten med en ren klut, skru lokkene godt igjen. Sett de lukkede glassene i kokende vann som dekker lokkene, i 10 minutter, ta dem så opp og la dem avkjøles stående.",
+     "anlatim": "Fyll det varme syltetøyet på varme glass til 1 cm fra kanten. Tørk av kanten med en ren klut, skru lokkene godt igjen. Sett de lukkede glassene i kokende vann som dekker lokkene, i 10 minutter, ta dem så opp og la dem avkjøles stående. Over 300 meters høyde skal de stå i 15 minutter, over 1800 meter i 20 minutter.",
      "kontrol": "Er kanten på glassene ren, og sitter lokkene godt?",
      "bak": true,
      "foto": true
@@ -6764,7 +6771,8 @@
     "Skarp kniv",
     "Musselin / sileklede",
     "Glasskrukker",
-    "Kald tallerken"
+    "Kald tallerken",
+    "Dyp gryte og glasstang"
    ],
    "alerjen": [],
    "diyet": [
@@ -6849,7 +6857,7 @@
     },
     {
      "baslik": "Fyll på glass",
-     "anlatim": "Fyll det varme syltetøyet på varme glass opptil 1 cm under kanten. Tørk av kantene, skru lokkene godt igjen. Sett de lukkede glassene i kokende vann som dekker lokkene, i 10 minutter, ta dem så opp og la dem avkjøles stående.",
+     "anlatim": "Fyll det varme syltetøyet på varme glass opptil 1 cm under kanten. Tørk av kantene, skru lokkene godt igjen. Sett de lukkede glassene i kokende vann som dekker lokkene, i 10 minutter, ta dem så opp og la dem avkjøles stående. Over 300 meters høyde skal de stå i 15 minutter, over 1800 meter i 20 minutter.",
      "kontrol": "Er kanten på glassene ren, og sitter lokkene godt?",
      "bak": true,
      "foto": true
@@ -7013,7 +7021,7 @@
     "vejetaryen"
    ],
    "guvenlik": [
-    "Ikke la det stå i romtemperatur i mer enn 2 timer; sett det i kjøleskapet når det er avkjølt."
+    "Sett det i kjøleskapet innen 2 timer (1 time i svært varmt vær); er det fortsatt lunkent, fordel det i små beholdere."
    ],
    "malzemeler": [
     {
@@ -7215,7 +7223,7 @@
     }
    ],
    "guvenlik": [
-    "En omelett med kremet kjerne inneholder egg som ikke er helt gjennomstekt; til gravide og personer med nedsatt immunforsvar bør den gjennomstekes helt."
+    "Lite stekt eller kokt egg kan være risikabelt; gravide, små barn, eldre og personer med svekket immunforsvar bør spise gjennomvarmede egg."
    ]
   },
   {
@@ -7318,7 +7326,7 @@
     }
    ],
    "guvenlik": [
-    "Egg med rennende plomme er ikke gjennomkokt; gravide, små barn og personer med nedsatt immunforsvar bør spise hardkokte egg."
+    "Lite stekt eller kokt egg kan være risikabelt; gravide, små barn, eldre og personer med svekket immunforsvar bør spise gjennomvarmede egg."
    ]
   },
   {
@@ -7753,7 +7761,9 @@
     "Tørkepapir",
     "Klype eller gaffel"
    ],
-   "alerjen": [],
+   "alerjen": [
+    "süt"
+   ],
    "diyet": [],
    "malzemeler": [
     {
