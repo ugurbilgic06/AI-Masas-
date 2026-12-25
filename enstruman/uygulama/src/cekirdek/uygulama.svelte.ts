@@ -338,11 +338,28 @@ class Uygulama {
     return !!this.kayit.yas && (this.kayit.onay_surum ?? 0) >= ONAY_SURUMU;
   }
 
-  onayVer() {
+  /**
+   * Bu ders için onay yeterli mi. Puanlı derste alıştırmayı yalnız telefon dinler; puansız derste öğrencinin çaldığı da
+   * hocaya gider. Puanlı metni kabul eden puansız derste ayrıca sorulur, puansız metni kabul eden ikisini de kabul etmiştir.
+   */
+  onayYeter(puansiz: boolean): boolean {
+    return this.onayli && (!puansiz || !!this.kayit.onay_puansiz);
+  }
+
+  onayVer(puansiz = false) {
     this.kayit.yas = Date.now();
     this.kayit.onay_surum = ONAY_SURUMU;
+    if (puansiz) this.kayit.onay_puansiz = true;
     this.kaydet();
     void this.hocaAdimi("onay");
+  }
+
+  /** Onayı geri alır: bir sonraki canlı derste yeniden sorulur, o zamana kadar ses ve görüntü gitmez. */
+  onayGeriAl() {
+    delete this.kayit.yas;
+    delete this.kayit.onay_surum;
+    delete this.kayit.onay_puansiz;
+    this.kaydet();
   }
 
   // ---------- görünüm ----------

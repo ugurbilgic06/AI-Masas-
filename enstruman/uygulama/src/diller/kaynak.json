@@ -398,10 +398,6 @@
    "n": "ekran: ekranlar/Calis.svelte"
   },
   {
-   "k": "Bu altı enstrümanla hemen derse başla.",
-   "n": "ekran: ekranlar/Karsilama.svelte"
-  },
-  {
    "k": "Bu alıştırmayı geç",
    "n": "ekran: ekranlar/Ders.svelte"
   },
@@ -514,8 +510,16 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
-   "k": "Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını App Store ya da Google Play'de paylaşınca yeniden dene.",
-   "n": "ekran: ekranlar/Ders.svelte"
+   "k": "Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını {0} üzerinden paylaşınca yeniden dene.",
+   "n": "{0} = PLATFORM === \"ios\" ? \"App Store\" : \"Goog · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Canlı hoca onayın geri alındı.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Canlı hoca onayını geri al",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Canlı hoca seçtiğin dilde konuşur. Yeni diller geliyor.",
@@ -535,6 +539,10 @@
   },
   {
    "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
@@ -611,7 +619,7 @@
   },
   {
    "k": "Ders bilgisi alınamadı. Biraz sonra tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: ekranlar/DersIndir.svelte, sunucu/worker.js"
   },
   {
    "k": "Ders bitti!",
@@ -659,11 +667,11 @@
   },
   {
    "k": "Dersler",
-   "n": "ekran: ekranlar/Enstruman.svelte"
+   "n": "ekran: ekranlar/DersIndir.svelte, ekranlar/Enstruman.svelte"
   },
   {
    "k": "Dersleri hazır",
-   "n": "ekran: icerik/test.ts"
+   "n": "ekran: ekranlar/Calis.svelte, icerik/ek.ts, icerik/kesif.ts"
   },
   {
    "k": "Dersleri yakında",
@@ -1562,6 +1570,10 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Sesin ve görüntün artık gönderilmez. Canlı hocayı yeniden açarsan onayın yine sorulur.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Sesle anlatır, duruşuna ve ellerine bakar, nerede takıldığını söyler.",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
@@ -1703,10 +1715,14 @@
   },
   {
    "k": "Tekrar dene",
-   "n": "ekran: ekranlar/Ders.svelte, tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: ekranlar/Ders.svelte, ekranlar/DersIndir.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Tekrar çal",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {

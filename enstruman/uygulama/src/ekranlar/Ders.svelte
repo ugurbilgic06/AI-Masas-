@@ -8,7 +8,7 @@
   import { dil, t, turkceMi } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { yasDenetle } from "../cekirdek/yas";
-  import { yasalAdres } from "../cekirdek/ortam";
+  import { PLATFORM, yasalAdres } from "../cekirdek/ortam";
   import { ayarlarAcilir, ayarlariAc, calisirkenAcik, disAc } from "../cekirdek/platform";
   import { adimMetni, adimYeri, dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
@@ -159,7 +159,7 @@
     const ekraniBirak = calisirkenAcik();
     // Açılan alıştırma kalınan yer olur (Çalış'taki "Devam et" ve hocanın kaldığı yerden devamı buna bakar).
     if (!tanis && no !== il.adim) ui.adimYaz(dersId, no);
-    if ((canliIste || tanis) && (!donus || ui.onayli)) void hocaHazirla(!donus);
+    if ((canliIste || tanis) && (!donus || ui.onayYeter(puansiz))) void hocaHazirla(!donus);
     return () => {
       ekranda = false;
       document.removeEventListener("visibilitychange", gorunurluk);
@@ -445,7 +445,7 @@
   /** Hocayı çağırır (önce gerekirse onay ve yaş). Başka ekrandan geri dönünce çağırmaz, yalnız şeridi açar. */
   async function hocaHazirla(cagir = true) {
     if (!e || hoca || yasBekliyor) return;
-    if (!ui.onayli) {
+    if (!ui.onayYeter(puansiz)) {
       onayPaneli = true;
       return;
     }
@@ -460,7 +460,7 @@
       return;
     }
     if (yasK === "dogrulama") {
-      hocaNeden = t("Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını App Store ya da Google Play'de paylaşınca yeniden dene.");
+      hocaNeden = t("Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını {0} üzerinden paylaşınca yeniden dene.", PLATFORM === "ios" ? "App Store" : "Google Play");
       return;
     }
     if (!e || hoca) return;
@@ -588,7 +588,7 @@
 
   function yasOnayla() {
     sesMotoru();
-    ui.onayVer();
+    ui.onayVer(puansiz);
     onayPaneli = false;
     void hocaHazirla();
   }

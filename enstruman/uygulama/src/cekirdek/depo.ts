@@ -63,6 +63,8 @@ export type Kayit = {
   /** Canlı hoca ve kamera için 18 yaş ve gizlilik onayı (zaman) ve onay metninin sürümü. */
   yas?: number;
   onay_surum?: number;
+  /** Puansız derslerin onay metni (öğrencinin çaldığı da hocaya gider) kabul edildi mi. */
+  onay_puansiz?: boolean;
   son_ders?: string;
   /** Kimliksiz günlük açılış sayacının en son gittiği Türkiye günü ve bu kurulumun ilk açılışı henüz sayılmadı mı. */
   sayac_gun?: string;

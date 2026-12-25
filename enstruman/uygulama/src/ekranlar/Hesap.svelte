@@ -63,6 +63,11 @@
     ui.kaydet();
   }
 
+  function onayGeriAl() {
+    ui.onayGeriAl();
+    ui.bildir(t("Canlı hoca onayın geri alındı."));
+  }
+
   async function hepsiniSil() {
     siliniyor = true;
     const cihaz = ui.kayit.cihaz;
@@ -200,6 +205,12 @@
           <Simge ad="bayrak" />
           <span class="dolgu">{t("Hocayı bildir")}<small>{t("Hocanın uygunsuz, yanlış ya da tehlikeli bir sözünü bildir.")}</small></span>
         </button>
+        {#if ui.onayli}
+          <button type="button" class="satir" onclick={onayGeriAl}>
+            <Simge ad="kilit" />
+            <span class="dolgu">{t("Canlı hoca onayını geri al")}<small>{t("Sesin ve görüntün artık gönderilmez. Canlı hocayı yeniden açarsan onayın yine sorulur.")}</small></span>
+          </button>
+        {/if}
         <button type="button" class="satir tehlike" onclick={() => (silPaneli = true)}>
           <Simge ad="sil" />
           <span class="dolgu">{t("Verilerimi sil")}</span>
