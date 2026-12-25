@@ -1,17 +1,18 @@
-// Paylaşım kartı: 1080×1920 (Instagram ve TikTok hikâyesi, WhatsApp durumu) gece göğü zemininde okumanın özü.
-// Renkler temel.css'teki --gok-* değişkenlerinden okunur, yazılar Fraunces ve Figtree. Telefonda çizilir, sunucuya gitmez.
+// Paylaşım kartı: 1080×1920 (Instagram ve TikTok hikâyesi, WhatsApp durumu) masa örtüsünün üstünde bir
+// kâğıt: üstte baskı fotoğraf, tarot kartları, altıgram ya da harita çizimi, altta okumanın özü. Kart uygulamanın görünümünden
+// bağımsız olarak gündüz masasıdır (renkler temel.css'in açık görünümüyle aynı). Telefonda çizilir, sunucuya gitmez.
 
-import { dil, t, yerel } from "../dil/dil";
+import { t } from "../dil/dil";
 import { boySec, kirp, satirla, tekSatir } from "./satir";
 
 export type KartIcerigi = {
-  /** Üst etiket (büyük harfle yazılır): okuma türü ve tarih. */
+  /** Kâğıdın ilk satırı: okuma türü ve tarih. */
   ust: string;
   /** Büyük başlık (kartlar, altıgram, burç, kişiler...). */
   baslik: string;
-  /** Başlığın yerine büyük ve italik yazılan söz (rehberin kapanış sözü, portrenin imza cümlesi). */
+  /** Başlığın yerine büyük yazılan söz (rehberin kapanış sözü, portrenin imza cümlesi). */
   soz?: string;
-  /** Başlığın altında italik satır (kartların adları, uyum özeti...). */
+  /** Başlığın altında ikinci satır (kartların adları, uyum özeti...). */
   alt?: string;
   /** Gövde metni (rehberin özeti, günün yorumu). */
   metin?: string;
@@ -19,16 +20,34 @@ export type KartIcerigi = {
   etiketler?: string[];
   /** Okumanın fotoğrafı (fincan, kartlar; data: adresi). */
   foto?: string | null;
-  /** I Ching: altı çizgi (6, 7, 8, 9), alttan üste; başlığın üstüne çizilir. */
+  /** I Ching: altı çizgi (6, 7, 8, 9), alttan üste; ayrı bir kâğıda çizilir. */
   cizgiler?: number[];
-  /** Tarot: kartların resimleri; fotoğraf yoksa başlığın üstüne yan yana çizilir, ters kart baş aşağı. */
+  /** Tarot: kartların resimleri; fotoğraf yoksa kâğıdın üstüne yan yana dizilir, ters kart baş aşağı. */
   kartlar?: { resim: string; ters: boolean }[];
+  /** Kâğıdın arkasından harita çizimi çıkar (günlük yorum, doğum haritası, uyum). */
+  harita?: boolean;
 };
 
 const G = 1080;
 const Y = 1920;
-const KENAR = 90;
-const GENIS = G - KENAR * 2;
+/** Kâğıdın örtüye, yazının kâğıda uzaklığı. */
+const DIS = 60;
+const IC = 64;
+const GENIS = G - (DIS + IC) * 2;
+/** Kâğıdın durabileceği en üst ve en alt yer (üstünde marka, altında davet ve adres). */
+const UST_SINIR = 262;
+const ALT_SINIR = 1652;
+
+const ORTU = "#cfdad6";
+const IPLIK = "rgba(127, 159, 160, 0.26)";
+const SERIT = "#7f9fae";
+const KAGIT = "#fbfaf5";
+const KETEN = "#e2e8e3";
+const MUREKKEP = "#1d2a2b";
+const IKINCIL = "#435452";
+const VURGU = "#a3262a";
+const MAVI = "#2d5e86";
+const GOLGE = "rgba(29, 42, 43, 0.28)";
 
 type Cizer = CanvasRenderingContext2D;
 
@@ -42,6 +61,18 @@ function yuvarlak(x: Cizer, sx: number, sy: number, w: number, h: number, r: num
   x.closePath();
 }
 
+/** Örtüye düşen gölgeyle dolu şekil. */
+function golgeli(x: Cizer, renk: string, ciz: () => void) {
+  x.save();
+  x.shadowColor = GOLGE;
+  x.shadowBlur = 26;
+  x.shadowOffsetY = 12;
+  x.fillStyle = renk;
+  ciz();
+  x.fill();
+  x.restore();
+}
+
 function resimYukle(src: string): Promise<HTMLImageElement | null> {
   return new Promise((ok) => {
     const r = new Image();
@@ -51,28 +82,59 @@ function resimYukle(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
+/** Örtü: iplik dokusu ve altta dokuma şerit. */
+function ortuCiz(x: Cizer) {
+  x.fillStyle = ORTU;
+  x.fillRect(0, 0, G, Y);
+  x.fillStyle = IPLIK;
+  for (let i = 0; i < G; i += 8) x.fillRect(i, 0, 3, Y);
+  for (let i = 0; i < Y; i += 8) x.fillRect(0, i, G, 3);
+  x.fillStyle = SERIT;
+  for (const [dy, h] of [[0, 8], [22, 34], [70, 8]]) x.fillRect(0, 1548 + dy, G, h);
+}
+
+/** Gökyüzüne dayanan kartta kâğıdın arkasından çıkan harita çizimi (masadaki nesneyle aynı; ortası 0,0). */
+function harita(x: Cizer, r: number) {
+  golgeli(x, KAGIT, () => {
+    x.beginPath();
+    x.arc(0, 0, r, 0, Math.PI * 2);
+  });
+  x.strokeStyle = MAVI;
+  x.lineWidth = r * 0.032;
+  for (const o of [0.89, 0.67]) {
+    x.beginPath();
+    x.arc(0, 0, r * o, 0, Math.PI * 2);
+    x.stroke();
+  }
+  const yer = (derece: number, o: number) => [Math.cos((derece * Math.PI) / 180) * r * o, Math.sin((derece * Math.PI) / 180) * r * o] as const;
+  x.beginPath();
+  for (let i = 0; i < 12; i++) {
+    x.moveTo(...yer(i * 30, 0.67));
+    x.lineTo(...yer(i * 30, 0.89));
+  }
+  x.stroke();
+  const gezegen = [205, 262, 318, 20, 78, 140].map((a) => yer(a, 0.58));
+  x.strokeStyle = VURGU;
+  x.lineWidth = r * 0.02;
+  x.beginPath();
+  gezegen.forEach((a, i) => gezegen.slice(i + 2).forEach((b) => (x.moveTo(...a), x.lineTo(...b))));
+  x.stroke();
+  x.fillStyle = MUREKKEP;
+  for (const [gx, gy] of gezegen) {
+    x.beginPath();
+    x.arc(gx, gy, r * 0.07, 0, Math.PI * 2);
+    x.fill();
+  }
+}
+
 /** Hikâye kartını çizer; JPEG döndürür (uygulamalara hızlı gider). */
 export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
-  const stil = getComputedStyle(document.documentElement);
-  const renk = (ad: string, yedek: string) => stil.getPropertyValue(ad).trim() || yedek;
-  const baslikF = renk("--baslik", "Georgia, serif");
-  const govdeF = renk("--govde", "sans-serif");
-  const altin = renk("--gok-altin", "#ebcc94");
-  const yazi = renk("--gok-yazi", "#fbf4e5");
-  const ikincil = renk("--gok-ikincil", "#cbd0e0");
-  const soluk = renk("--gok-soluk", "#b1b9d0");
+  const aile = getComputedStyle(document.documentElement).getPropertyValue("--govde").trim() || "sans-serif";
   const tumu = [k.ust, k.baslik, k.soz ?? "", k.alt ?? "", k.metin ?? "", ...(k.etiketler ?? []), "Mantia mantia.vardan.systems"].join(" ");
-  try {
-    await Promise.all([
-      document.fonts.load(`460 72px ${baslikF}`, "Mantia"),
-      document.fonts.load(`600 100px ${baslikF}`, tumu),
-      document.fonts.load(`italic 400 48px ${baslikF}`, tumu),
-      document.fonts.load(`400 42px ${govdeF}`, tumu),
-      document.fonts.load(`700 30px ${govdeF}`, tumu),
-    ]);
-  } catch {}
+  await Promise.all([760, 660, 560, 480].map((kalinlik) => document.fonts.load(`${kalinlik} 42px ${aile}`, tumu))).catch(() => {});
   const foto = k.foto ? await resimYukle(k.foto) : null;
   const kartlar = foto ? [] : (await Promise.all((k.kartlar ?? []).map(async (c) => ({ ters: c.ters, resim: await resimYukle(c.resim) })))).filter((c) => c.resim);
+  const cizgiler = !foto && k.cizgiler?.length === 6 ? k.cizgiler : null;
 
   const c = document.createElement("canvas");
   c.width = G;
@@ -80,282 +142,240 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   const x = c.getContext("2d");
   if (!x) return null;
   const rtl = document.documentElement.dir === "rtl";
+  const yon = rtl ? "rtl" : "ltr";
+  /** Satır başı: sağdan sola yazılarda sağ kenar. */
+  const BAS = rtl ? G - DIS - IC : DIS + IC;
+  /** Dar başlık; "semi-condensed" tanınmazsa (eski WebView) olağan genişlik. */
+  const yazi = (kalinlik: number, boy: number, dar = false) => {
+    x.font = `${kalinlik} ${boy}px ${aile}`;
+    if (dar) x.font = `semi-condensed ${kalinlik} ${boy}px ${aile}`;
+  };
   x.textBaseline = "alphabetic";
+  x.direction = yon;
+  x.textAlign = "start";
 
-  // Zemin: temel.css'teki --gok-sahne ile aynı gece (alttan mor bir hale), sabit tohumlu yıldız tozu, ince altın çerçeve.
-  const zemin = x.createLinearGradient(0, 0, G * 0.35, Y);
-  zemin.addColorStop(0, "#0c1223");
-  zemin.addColorStop(0.73, "#1b2339");
-  zemin.addColorStop(1, "#27263b");
-  x.fillStyle = zemin;
-  x.fillRect(0, 0, G, Y);
-  const hale = x.createRadialGradient(G / 2, Y * 1.1, 0, G / 2, Y * 1.1, Y * 0.72);
-  hale.addColorStop(0, "rgba(81, 65, 90, 0.95)");
-  hale.addColorStop(1, "rgba(81, 65, 90, 0)");
-  x.fillStyle = hale;
-  x.fillRect(0, 0, G, Y);
-  const ustHale = x.createRadialGradient(G * 0.12, -40, 0, G * 0.12, -40, G * 0.95);
-  ustHale.addColorStop(0, "rgba(60, 56, 81, 0.75)");
-  ustHale.addColorStop(1, "rgba(60, 56, 81, 0)");
-  x.fillStyle = ustHale;
-  x.fillRect(0, 0, G, Y);
-  let tohum = 20261221;
-  const rastgele = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
-  x.fillStyle = "#f6ebd1";
-  for (let i = 0; i < 190; i++) {
-    const px = rastgele() * G;
-    const py = rastgele() * Y;
-    const r = 0.7 + rastgele() * 1.9;
-    x.globalAlpha = 0.14 + rastgele() * 0.5;
-    x.beginPath();
-    x.arc(px, py, r, 0, Math.PI * 2);
-    x.fill();
+  // Ölçü: önce bütün blokların satırları, sonra dikey yerleşim.
+  // Söz başlıktan uzundur: daha küçük ve en çok beş satır (üç satır alt yazı ve iki sıra etiketle de sınırı aşmaz).
+  const baslikYazi = k.soz?.trim() || k.baslik;
+  const [boylar, enCok] = k.soz?.trim() ? ([[88, 78, 68, 60, 54], 5] as const) : ([[104, 90, 76], 3] as const);
+  const baslikYaz = (boy: number) => yazi(660, boy, true);
+  let baslikBoyu = boySec(x, baslikYazi, boylar, enCok, GENIS, baslikYaz);
+  baslikYaz(baslikBoyu);
+  // Üç uzun kart adı yine sığmıyorsa kesmek yerine biraz daha küçülür.
+  if (satirla(x, baslikYazi, GENIS).length > enCok) baslikYaz((baslikBoyu = boySec(x, baslikYazi, [64, 54, 48], enCok, GENIS, baslikYaz)));
+  const baslikSatir = kirp(x, satirla(x, baslikYazi, GENIS), enCok, GENIS);
+  yazi(560, 44);
+  const altSatir = k.alt ? kirp(x, satirla(x, k.alt, GENIS), 3, GENIS) : [];
+
+  yazi(620, 32);
+  const etiketler = (k.etiketler ?? []).filter(Boolean).slice(0, 8);
+  const etiketSirasi: { metin: string; w: number }[][] = [];
+  for (const e of etiketler) {
+    const metin = tekSatir(x, e, 520);
+    const w = x.measureText(metin).width + 44;
+    const son = etiketSirasi.at(-1);
+    if (son && son.reduce((a, b) => a + b.w + 14, 0) + w <= GENIS) son.push({ metin, w });
+    else if (etiketSirasi.length < 2) etiketSirasi.push([{ metin, w }]);
   }
-  x.globalAlpha = 1;
-  x.strokeStyle = "rgba(235, 204, 148, 0.3)";
-  x.lineWidth = 2;
-  yuvarlak(x, 44, 44, G - 88, Y - 88, 46);
-  x.stroke();
+
+  const baslikAraligi = Math.round(baslikBoyu * 1.08);
+  const ALT_ARALIK = 58;
+  const METIN_ARALIK = 60;
+  const ETIKET_ARALIK = 76;
+  yazi(480, 42);
+  const tumMetin = k.metin ? satirla(x, k.metin, GENIS) : [];
+  // Kâğıtta metin dışında kalan: kenarlar, ilk satır, başlık, ikinci satır ve etiketler.
+  const sabit =
+    IC * 2 +
+    66 +
+    baslikSatir.length * baslikAraligi +
+    (altSatir.length ? 14 + altSatir.length * ALT_ARALIK : 0) +
+    (tumMetin.length ? 34 : 0) +
+    (etiketSirasi.length ? 34 + etiketSirasi.length * ETIKET_ARALIK - 16 : 0);
+  // Metin uzunsa üstteki nesne biraz küçülür; yine sığmazsa metin üç noktayla kesilir.
+  const tamBoy = foto ? 700 : cizgiler ? 430 : kartlar.length ? (kartlar.length === 1 ? 640 : 500) : k.harita ? 250 : 0;
+  let nesneBoyu = 0;
+  let metinYeri = 0;
+  for (const oran of [1, 0.86, 0.74, 0.62, 0.5]) {
+    nesneBoyu = Math.round(tamBoy * oran);
+    const yer = ALT_SINIR - UST_SINIR - nesneBoyu - sabit;
+    metinYeri = Math.max(0, yer);
+    // Metinsiz kartta da uzun söz ve kart adları sınırı aşmasın.
+    if (yer >= 0 && Math.floor(metinYeri / METIN_ARALIK) >= tumMetin.length) break;
+  }
+  yazi(480, 42);
+  // İki satır bile sığmıyorsa metin hiç yazılmaz: kâğıt alttaki yapay zekâ bildirimine taşmasın.
+  const sigan = Math.floor(metinYeri / METIN_ARALIK);
+  const metinSatir = sigan >= Math.min(2, tumMetin.length) ? kirp(x, tumMetin, sigan, GENIS) : [];
+  const kagitBoyu = sabit + metinSatir.length * METIN_ARALIK - (tumMetin.length && !metinSatir.length ? 34 : 0);
+  const ustBosluk = Math.max(0, Math.round((ALT_SINIR - UST_SINIR - nesneBoyu - kagitBoyu) / 2));
+  const nesneY = UST_SINIR + ustBosluk;
+  const kagitY = nesneY + nesneBoyu;
+
+  ortuCiz(x);
 
   // Marka: "Mantia", i'nin noktası hilal (Marka.svelte ile aynı).
   x.direction = "ltr";
   x.textAlign = "left";
-  x.fillStyle = altin;
-  x.font = `460 76px ${baslikF}`;
+  yazi(760, 88, true);
   const parcalar = ["Mant", "ı", "a"];
   const genislikler = parcalar.map((p) => x.measureText(p).width);
   let mx = G / 2 - genislikler.reduce((a, b) => a + b, 0) / 2;
   const markaY = 196;
   parcalar.forEach((p, i) => {
+    x.fillStyle = MUREKKEP;
     x.fillText(p, mx, markaY);
     if (i === 1) {
       const hilal = new Path2D("M19.8 14.6A8.3 8.3 0 1 1 9.4 4.2a6.6 6.6 0 0 0 10.4 10.4Z");
-      const boy = 76 * 0.31;
+      const boy = 88 * 0.4;
       x.save();
-      x.translate(mx + genislikler[1] / 2, markaY - 76 * 0.78);
+      x.translate(mx + genislikler[1] / 2, markaY - 88 * 0.73);
       x.rotate((-22 * Math.PI) / 180);
       x.scale(boy / 24, boy / 24);
       x.translate(-12, -12);
+      x.fillStyle = VURGU;
       x.fill(hilal);
       x.restore();
     }
     mx += genislikler[i];
   });
 
-  // Ölçü: önce bütün blokların satırları, sonra dikey yerleşim (kısa içerik ortada durur).
-  x.direction = rtl ? "rtl" : "ltr";
-  x.textAlign = "center";
-  const ORTA = G / 2;
-  const ustYazi = dil() === "ka" ? k.ust : k.ust.toLocaleUpperCase(yerel());
-  // Söz başlıktan uzundur: daha küçük, italik ve en çok altı satır.
-  const baslikYazi = k.soz?.trim() || k.baslik;
-  const [boylar, enCok, bicim, sikilik] = k.soz?.trim() ? ([[84, 74, 64, 56], 6, "italic 450", 1.28] as const) : ([[100, 86, 72], 3, "600", 1.12] as const);
-  const baslikYaz = (boy: number) => (x.font = `${bicim} ${boy}px ${baslikF}`);
-  let baslikBoyu = boySec(x, baslikYazi, boylar, enCok, GENIS, baslikYaz);
-  baslikYaz(baslikBoyu);
-  // Üç uzun kart adı yine sığmıyorsa kesmek yerine biraz daha küçülür.
-  if (satirla(x, baslikYazi, GENIS).length > enCok) baslikYaz((baslikBoyu = boySec(x, baslikYazi, [60, 52], enCok, GENIS, baslikYaz)));
-  const baslikSatir = kirp(x, satirla(x, baslikYazi, GENIS), enCok, GENIS);
-  x.font = `italic 400 48px ${baslikF}`;
-  const altSatir = k.alt ? kirp(x, satirla(x, k.alt, GENIS - 40), 3, GENIS - 40) : [];
-
-  x.font = `700 30px ${govdeF}`;
-  const etiketler = (k.etiketler ?? []).filter(Boolean).slice(0, 8);
-  const etiketSirasi: { metin: string; w: number }[][] = [];
-  for (const e of etiketler) {
-    const metin = tekSatir(x, e, 520);
-    const w = x.measureText(metin).width + 56;
-    const son = etiketSirasi.at(-1);
-    if (son && son.reduce((a, b) => a + b.w + 16, 0) + w <= GENIS) son.push({ metin, w });
-    else if (etiketSirasi.length < 2) etiketSirasi.push([{ metin, w }]);
-  }
-
-  const ALT_SINIR = 1640 - (etiketSirasi.length ? etiketSirasi.length * 78 + 30 : 0);
-  const UST_SINIR = 300;
-  const baslikSatirAraligi = Math.round(baslikBoyu * sikilik);
-  x.font = `400 42px ${govdeF}`;
-  const METIN_ARALIK = 64;
-  const tumMetin = k.metin ? satirla(x, k.metin, GENIS) : [];
-  // Metin uzunsa fotoğraf ve altıgram biraz küçülür; yine sığmazsa metin üç noktayla kesilir.
-  let fotoBoyu = 0;
-  let cizgiBoyu = 0;
-  let kartBoyu = 0;
-  let sabit = 0;
-  let metinYeri = 0;
-  for (const oran of [1, 0.86, 0.74, 0.64]) {
-    fotoBoyu = foto ? Math.round(600 * oran) : 0;
-    cizgiBoyu = !foto && k.cizgiler?.length === 6 ? Math.round(300 * oran) : 0;
-    kartBoyu = kartlar.length ? Math.round((kartlar.length === 1 ? 580 : 460) * oran) : 0;
-    sabit =
-      (fotoBoyu ? fotoBoyu + 70 : 0) +
-      (cizgiBoyu ? cizgiBoyu + 50 : 0) +
-      (kartBoyu ? kartBoyu + 60 : 0) +
-      baslikSatir.length * baslikSatirAraligi +
-      (altSatir.length ? 26 + altSatir.length * 64 : 0) +
-      (k.metin ? 90 : 0);
-    const yer = ALT_SINIR - UST_SINIR - 120 - sabit;
-    metinYeri = Math.max(0, yer);
-    // Metinsiz kartta da uzun söz ve kart adları etiketlerin üstüne taşmasın.
-    if (yer < 0) continue;
-    if ((!fotoBoyu && !cizgiBoyu && !kartBoyu) || Math.floor(metinYeri / METIN_ARALIK) >= tumMetin.length) break;
-  }
-  const metinSatir = tumMetin.length ? kirp(x, tumMetin, Math.max(2, Math.floor(metinYeri / METIN_ARALIK)), GENIS) : [];
-  const toplam = 120 + sabit + metinSatir.length * METIN_ARALIK;
-  let y = Math.max(UST_SINIR, Math.round(UST_SINIR + (ALT_SINIR - UST_SINIR - toplam) / 2));
-
-  // Üst etiket (aralıklı büyük harf).
-  x.fillStyle = altin;
-  x.font = `700 30px ${govdeF}`;
-  if ("letterSpacing" in x) (x as Cizer & { letterSpacing: string }).letterSpacing = "6px";
-  x.fillText(tekSatir(x, ustYazi, GENIS), ORTA, y + 30);
-  if ("letterSpacing" in x) (x as Cizer & { letterSpacing: string }).letterSpacing = "0px";
-  y += 120;
-
+  // Kâğıdın üstündeki nesne; fotoğraf ve harita kâğıdın altına biraz girer.
+  x.save();
   if (foto) {
-    const w = 720;
-    const sx = ORTA - w / 2;
-    x.save();
-    yuvarlak(x, sx, y, w, fotoBoyu, 40);
+    const PAY = 26;
+    const w = Math.round(nesneBoyu * 0.92);
+    const h = nesneBoyu + 40;
+    x.translate(G / 2, nesneY + h / 2);
+    x.rotate(-0.028);
+    golgeli(x, KAGIT, () => {
+      x.beginPath();
+      x.rect(-w / 2, -h / 2, w, h);
+    });
+    const [iw, ih] = [w - PAY * 2, h - PAY * 2];
+    x.beginPath();
+    x.rect(-iw / 2, -ih / 2, iw, ih);
     x.clip();
-    const oran = Math.max(w / foto.width, fotoBoyu / foto.height);
-    const fw = foto.width * oran;
-    const fh = foto.height * oran;
-    x.drawImage(foto, ORTA - fw / 2, y + fotoBoyu / 2 - fh / 2, fw, fh);
-    x.restore();
-    x.strokeStyle = "rgba(235, 204, 148, 0.55)";
-    x.lineWidth = 3;
-    yuvarlak(x, sx, y, w, fotoBoyu, 40);
-    x.stroke();
-    y += fotoBoyu + 70;
-  } else if (cizgiBoyu && k.cizgiler) {
-    // Altıgram: alttan üste altı çizgi; değişen çizgiler (6, 9) altın.
-    const w = 360;
-    const h = Math.round(cizgiBoyu * 0.1);
-    const ara = (cizgiBoyu - h * 6) / 5;
-    k.cizgiler.forEach((c, i) => {
-      const cy = y + cizgiBoyu - h - i * (h + ara);
-      x.fillStyle = c === 6 || c === 9 ? altin : yazi;
-      const yang = c === 7 || c === 9;
-      if (yang) {
-        yuvarlak(x, ORTA - w / 2, cy, w, h, 6);
-        x.fill();
-      } else {
-        yuvarlak(x, ORTA - w / 2, cy, w * 0.42, h, 6);
-        x.fill();
-        yuvarlak(x, ORTA + w * 0.08, cy, w * 0.42, h, 6);
-        x.fill();
+    const oran = Math.max(iw / foto.width, ih / foto.height);
+    x.drawImage(foto, (-foto.width * oran) / 2, (-foto.height * oran) / 2, foto.width * oran, foto.height * oran);
+  } else if (cizgiler) {
+    // Altıgram: alttan üste altı çizgi; değişen çizgiler (6, 9) kırmızı.
+    const kare = nesneBoyu - 44;
+    x.translate(G / 2, nesneY + kare / 2);
+    x.rotate(0.02);
+    golgeli(x, KAGIT, () => {
+      x.beginPath();
+      x.rect((-kare * 1.12) / 2, -kare / 2, kare * 1.12, kare);
+    });
+    const w = kare * 0.8;
+    const h = kare * 0.075;
+    const ara = (kare * 0.76 - h * 6) / 5;
+    cizgiler.forEach((c, i) => {
+      const cy = kare * 0.38 - h - i * (h + ara);
+      x.fillStyle = c === 6 || c === 9 ? VURGU : MAVI;
+      if (c === 7 || c === 9) x.fillRect(-w / 2, cy, w, h);
+      else {
+        x.fillRect(-w / 2, cy, w * 0.43, h);
+        x.fillRect(w * 0.07, cy, w * 0.43, h);
       }
     });
-    y += cizgiBoyu + 50;
-  } else if (kartBoyu) {
-    // Tarot kartları: uygulamadaki gibi yuvarlak köşeli, ince altın kenarlı (TarotKarti.svelte).
-    const ARA = 36;
-    const w = Math.min(kartBoyu * 0.61, (GENIS - ARA * (kartlar.length - 1)) / kartlar.length);
+  } else if (kartlar.length) {
+    // Tarot kartları: ortadaki düz, yandakiler hafif eğik durur.
+    const ARA = 26;
+    const kartBoyu = nesneBoyu - 50;
+    const w = Math.min(kartBoyu * 0.61, (G - DIS * 2 - 30 - ARA * (kartlar.length - 1)) / kartlar.length);
     const h = w / 0.61;
     kartlar.forEach((c, i) => {
-      const sira = rtl ? kartlar.length - 1 - i : i;
+      const yer = (rtl ? kartlar.length - 1 - i : i) - (kartlar.length - 1) / 2;
       x.save();
-      x.translate(ORTA + (sira - (kartlar.length - 1) / 2) * (w + ARA), y + kartBoyu / 2);
-      if (c.ters) x.rotate(Math.PI);
-      yuvarlak(x, -w / 2, -h / 2, w, h, 24);
-      x.save();
+      x.translate(G / 2 + yer * (w + ARA), nesneY + kartBoyu / 2 + Math.abs(yer) * 8);
+      x.rotate(yer * 0.03 + (c.ters ? Math.PI : 0));
+      golgeli(x, MUREKKEP, () => yuvarlak(x, -w / 2, -h / 2, w, h, 16));
+      yuvarlak(x, -w / 2, -h / 2, w, h, 16);
       x.clip();
       x.drawImage(c.resim!, -w / 2, -h / 2, w, h);
       x.restore();
-      x.strokeStyle = altin;
-      x.lineWidth = 3;
-      x.stroke();
-      x.restore();
     });
-    y += kartBoyu + 60;
+  } else if (k.harita) {
+    const r = nesneBoyu;
+    x.translate(rtl ? DIS + r * 0.95 : G - DIS - r * 0.95, nesneY + r);
+    x.rotate(-0.2);
+    harita(x, r);
   }
+  x.restore();
 
-  // Başlık.
-  x.fillStyle = yazi;
+  golgeli(x, KAGIT, () => yuvarlak(x, DIS, kagitY, G - DIS * 2, kagitBoyu, 8));
+
+  x.direction = yon;
+  x.textAlign = "start";
+  let y = kagitY + IC;
+  x.fillStyle = IKINCIL;
+  yazi(560, 34);
+  x.fillText(tekSatir(x, k.ust, GENIS), BAS, y + 30);
+  y += 66;
+
+  x.fillStyle = MUREKKEP;
   baslikYaz(baslikBoyu);
   for (const s of baslikSatir) {
-    y += baslikSatirAraligi;
-    x.fillText(s, ORTA, y - Math.round(baslikBoyu * 0.22));
+    y += baslikAraligi;
+    x.fillText(s, BAS, y - Math.round(baslikBoyu * 0.2));
   }
 
   if (altSatir.length) {
-    y += 26;
-    x.fillStyle = ikincil;
-    x.font = `italic 400 48px ${baslikF}`;
+    y += 14;
+    x.fillStyle = IKINCIL;
+    yazi(560, 44);
     for (const s of altSatir) {
-      y += 64;
-      x.fillText(s, ORTA, y - 14);
+      y += ALT_ARALIK;
+      x.fillText(s, BAS, y - 14);
     }
   }
 
   if (metinSatir.length) {
-    // Ayraç: ince çizgiler arasında küçük bir elmas.
-    y += 44;
-    x.strokeStyle = "rgba(235, 204, 148, 0.5)";
-    x.lineWidth = 2;
-    x.beginPath();
-    x.moveTo(ORTA - 120, y);
-    x.lineTo(ORTA - 22, y);
-    x.moveTo(ORTA + 22, y);
-    x.lineTo(ORTA + 120, y);
-    x.stroke();
-    x.fillStyle = altin;
-    x.beginPath();
-    x.moveTo(ORTA, y - 10);
-    x.lineTo(ORTA + 10, y);
-    x.lineTo(ORTA, y + 10);
-    x.lineTo(ORTA - 10, y);
-    x.closePath();
-    x.fill();
-    y += 46;
-    x.fillStyle = yazi;
-    x.globalAlpha = 0.93;
-    x.font = `400 42px ${govdeF}`;
+    y += 34;
+    x.fillStyle = MUREKKEP;
+    yazi(480, 42);
     for (const s of metinSatir) {
       y += METIN_ARALIK;
-      x.fillText(s, ORTA, y - 18);
+      x.fillText(s, BAS, y - 17);
     }
-    x.globalAlpha = 1;
   }
 
-  // Etiketler (alt kısımda, ortalı).
   if (etiketSirasi.length) {
-    x.font = `700 30px ${govdeF}`;
-    let ey = ALT_SINIR + 30;
+    y += 34;
+    yazi(620, 32);
+    x.textAlign = "center";
     for (const sira of etiketSirasi) {
-      const toplamW = sira.reduce((a, b) => a + b.w, 0) + (sira.length - 1) * 16;
-      let ex = ORTA - toplamW / 2;
+      let ex = 0;
       for (const e of sira) {
-        x.fillStyle = "rgba(53, 47, 46, 0.85)";
-        yuvarlak(x, ex, ey, e.w, 60, 30);
+        const sol = rtl ? BAS - ex - e.w : BAS + ex;
+        x.fillStyle = KETEN;
+        yuvarlak(x, sol, y, e.w, 60, 8);
         x.fill();
-        x.strokeStyle = "rgba(235, 204, 148, 0.6)";
-        x.lineWidth = 2;
-        x.stroke();
-        x.fillStyle = altin;
-        x.fillText(e.metin, ex + e.w / 2, ey + 41);
-        ex += e.w + 16;
+        x.fillStyle = MUREKKEP;
+        x.fillText(e.metin, sol + e.w / 2, y + 41);
+        ex += e.w + 14;
       }
-      ey += 78;
+      y += ETIKET_ARALIK;
     }
   }
 
   // Alt yazı: davet, adres, eğlence notu.
-  x.direction = "ltr";
-  x.fillStyle = ikincil;
-  x.direction = rtl ? "rtl" : "ltr";
+  x.textAlign = "center";
+  x.fillStyle = MUREKKEP;
   // Yapay zekâ bildirimi kesilmez: uzun dillerde (Makedonca) yazı küçülür.
   const davet = t("Read live with your AI guide");
-  x.font = `500 ${boySec(x, davet, [34, 30, 26], 1, GENIS, (boy) => (x.font = `500 ${boy}px ${govdeF}`))}px ${govdeF}`;
-  x.fillText(tekSatir(x, davet, GENIS), ORTA, 1726);
+  yazi(560, boySec(x, davet, [36, 32, 28], 1, G - DIS * 2, (boy) => yazi(560, boy)));
+  x.fillText(tekSatir(x, davet, G - DIS * 2), G / 2, 1732);
   x.direction = "ltr";
-  x.fillStyle = altin;
-  x.font = `700 38px ${govdeF}`;
-  x.fillText("mantia.vardan.systems", ORTA, 1782);
-  x.fillStyle = soluk;
-  x.font = `400 26px ${govdeF}`;
-  x.direction = rtl ? "rtl" : "ltr";
-  x.fillText(tekSatir(x, t("For entertainment and self-reflection."), GENIS), ORTA, 1834);
+  x.fillStyle = VURGU;
+  yazi(700, 40);
+  x.fillText("mantia.vardan.systems", G / 2, 1787);
+  x.direction = yon;
+  x.fillStyle = IKINCIL;
+  const not = t("For entertainment and self-reflection.");
+  yazi(500, boySec(x, not, [30, 26], 1, G - DIS * 2, (boy) => yazi(500, boy)));
+  x.fillText(tekSatir(x, not, G - DIS * 2), G / 2, 1837);
 
   return await new Promise<Blob | null>((ok) => c.toBlob((b) => ok(b), "image/jpeg", 0.9));
 }

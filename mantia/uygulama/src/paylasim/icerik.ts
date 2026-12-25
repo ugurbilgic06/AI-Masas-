@@ -63,6 +63,7 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
         foto,
         cizgiler: ag ? o.cizgiler : undefined,
         kartlar: resimler,
+        harita: o.tur === "harita",
       },
       o.tur,
       `${soz ? t("{0}: {1}", o.turAd, soz) : o.turAd}\n${t("Read live with my AI guide on Mantia.")}`,
@@ -96,6 +97,7 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
       foto: ag || o.tur === "el" ? null : o.foto,
       cizgiler: ag ? o.cizgiler : undefined,
       kartlar: resimler,
+      harita: o.tur === "harita",
     },
     o.tur,
     `${ilk}\n${t("Read live with my AI guide on Mantia.")}`,
@@ -113,6 +115,7 @@ export function gunlukPaylasimi(o: { isaretAd: string; baslik?: string; metin: s
       alt: o.kisisel ? o.isaretAd : undefined,
       metin: o.metin,
       etiketler: [o.evre, o.ay],
+      harita: true,
     },
     "today",
     // Yorum gelmemişse başlık zaten "Taurus today": iki kez yazılmaz.
@@ -124,7 +127,7 @@ export function gunlukPaylasimi(o: { isaretAd: string; baslik?: string; metin: s
 export function uyumPaylasimi(o: { ben: string; o: string; ton: string; metin: string; etiketler: string[] }): Promise<Paylasim> {
   const baslik = `${o.ben} & ${o.o}`;
   return hazirla(
-    { ust: t("Compatibility"), baslik, alt: o.ton, metin: o.metin, etiketler: o.etiketler },
+    { ust: t("Compatibility"), baslik, alt: o.ton, metin: o.metin, etiketler: o.etiketler, harita: true },
     "compatibility",
     `${t("{0}: {1}", baslik, o.ton)}\n${t("Our compatibility on Mantia.")}`,
   );
@@ -140,6 +143,7 @@ export function haritaPaylasimi(o: { gunes: string; ay: string; yukselen: string
       alt: t("Life Path {0}", o.yasamYolu),
       metin: o.yasamAnlami,
       etiketler: [o.cin],
+      harita: true,
     },
     "chart",
     `${uclu.join(" · ")}\n${t("My birth chart on Mantia.")}`,
@@ -155,6 +159,7 @@ export function portrePaylasimi(o: { baslik: string; imza: string; gunes: string
       soz: o.imza,
       alt: o.baslik,
       etiketler: [t("{0} Sun", o.gunes), t("{0} Moon", o.ay), ...(o.yukselen ? [t("{0} Rising", o.yukselen)] : [])],
+      harita: true,
     },
     "portrait",
     `${o.imza}\n${t("My birth chart on Mantia.")}`,
