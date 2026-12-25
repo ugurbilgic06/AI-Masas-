@@ -35,13 +35,11 @@
 </script>
 
 <section class="paylasim" aria-label={baslik ?? t("Share")}>
-  <h2 class="etiket-baslik">{baslik ?? t("Share")}</h2>
+  <h2 class="h3">{baslik ?? t("Share")}</h2>
   <div class="hedefler" {@attach sigdir("small")}>
     {#each HEDEFLER as h (h.id)}
       <button class="hedef" onclick={() => paylas(h.id)} disabled={!!mesgul} aria-busy={mesgul === h.id}>
-        <span class={["daire", h.id, { mesgul: mesgul === h.id }]}>
-          {#if h.id === "diger"}<Simge ad="paylas" boyut={21} />{:else}<MarkaSimge ad={h.id} boyut={23} />{/if}
-        </span>
+        {#if h.id === "diger"}<Simge ad="paylas" boyut={20} />{:else}<MarkaSimge ad={h.id} boyut={19} />{/if}
         <small>{h.id === "diger" ? t("More") : h.ad}</small>
       </button>
     {/each}
@@ -50,100 +48,60 @@
 
 <style>
 .paylasim {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
 }
 
-.etiket-baslik {
-  display: block;
-  margin-bottom: 0.875rem;
-  color: var(--ikincil);
-  font-size: 0.8125rem;
-  font-weight: 720;
-  letter-spacing: 0.105em;
-  text-transform: uppercase;
-}
-
+/* Sakin satır: markalar biçimleri ve adlarıyla tanınır, renkleri mürekkeptir. */
 .hedefler {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 0.75rem;
+  margin-top: 0.375rem;
 }
 
 .hedef {
-  display: grid;
-  justify-items: center;
-  gap: 0.4375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 0.25rem 0;
-  color: var(--ikincil);
-}
-
-.hedef:disabled {
-  opacity: 0.7;
-}
-
-.daire {
-  display: grid;
-  place-items: center;
-  width: min(3.125rem, 100%);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  color: var(--marka-glif);
-  transition: transform var(--hizli) var(--egri);
-}
-
-.hedef:not(:disabled):active .daire {
-  transform: scale(0.93);
-}
-
-.daire.mesgul {
-  animation: nefes 0.9s var(--egri) infinite alternate;
-}
-
-.whatsapp {
-  background: var(--whatsapp);
-}
-
-.instagram {
-  background: var(--instagram);
-}
-
-.tiktok,
-.x {
-  border: 1px solid var(--marka-siyah-sinir);
-  background: var(--marka-siyah);
-}
-
-.facebook {
-  background: var(--facebook);
-}
-
-.diger {
-  border: 1px solid var(--cizgi);
-  background: var(--keten);
+  min-height: 48px;
   color: var(--murekkep);
 }
 
-small {
-  width: 100%;
-  overflow: hidden;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: center;
+.hedef:nth-child(n + 4) {
+  border-top: 1px solid var(--cizgi);
 }
 
-/* Dar telefonda "WhatsApp" kesilmesin. */
+.hedef:disabled {
+  color: var(--ikincil);
+}
+
+.hedef[aria-busy="true"] {
+  animation: nefes 0.9s var(--egri) infinite alternate;
+}
+
+.hedef > :global(svg) {
+  flex: none;
+}
+
+small {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 620;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 @media (max-width: 384px) {
   .hedefler {
-    gap: 0.125rem;
+    column-gap: 0.5rem;
   }
 
-  small {
-    padding-inline: 0.0625rem;
-    letter-spacing: -0.005em;
+  .hedef {
+    gap: 0.375rem;
   }
 }
 
