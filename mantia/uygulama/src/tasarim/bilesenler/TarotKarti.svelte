@@ -268,12 +268,13 @@
   transform: rotate(180deg);
 }
 
+/* Üç kart 900 ms içinde açılmış olur. */
 .acilis .govde {
-  animation: don 760ms var(--egri) calc(260ms + var(--sira) * 320ms) backwards;
+  animation: don 520ms var(--egri) calc(80ms + var(--sira) * 140ms) backwards;
 }
 
 .acilis figcaption {
-  animation: adlan 320ms ease-out calc(760ms + var(--sira) * 320ms) backwards;
+  animation: adlan 240ms ease-out calc(360ms + var(--sira) * 140ms) backwards;
 }
 
 @keyframes don {
@@ -282,7 +283,7 @@
   }
 
   45% {
-    transform: translateY(-7%) translateZ(3rem) rotateY(100deg);
+    transform: translateY(-2%) translateZ(1rem) rotateY(100deg);
   }
 
   to {

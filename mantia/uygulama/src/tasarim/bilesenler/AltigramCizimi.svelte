@@ -45,10 +45,11 @@ g {
   opacity: 0.3;
 }
 
+/* Altı çizgi 500 ms içinde kurulur. */
 .kur {
   transform-box: fill-box;
   transform-origin: 50% 50%;
-  animation: konur 380ms var(--egri) calc(120ms + var(--sira) * 170ms) backwards;
+  animation: konur 220ms var(--egri) calc((var(--sira) - 1) * 55ms) backwards;
 }
 
 @keyframes konur {

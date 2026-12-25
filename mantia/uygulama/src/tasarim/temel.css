@@ -1438,3 +1438,28 @@ textarea.satirli:focus-visible {
 :root[data-gorunum="koyu"] {
   --kabartma: drop-shadow(0 1px 0 rgb(12 4 6 / 55%));
 }
+
+/* Yerinde açılan her şeyin tek işareti: satırın sonunda belirgin ok, açılınca döner. Altı çizili yazı başka yere gider. */
+.acilir-ok {
+  flex: none;
+  color: var(--murekkep);
+  transition: transform 260ms var(--egri);
+}
+
+[aria-expanded="true"] > .acilir-ok {
+  transform: rotate(180deg);
+}
+
+/* Bulunduğu yerde iş yapan yazı düğmesi (vazgeç, sil, geri al). */
+.bag.islem {
+  text-decoration: none;
+}
+
+:root {
+  --esya-isik: none;
+}
+
+/* Şarap rengi menüde bordo defter kaybolmasın: eşya aydınlanır, kenarına ışık vurur. */
+:root[data-gorunum="koyu"] {
+  --esya-isik: brightness(1.22) drop-shadow(0 0 1px rgb(255 226 200 / 75%));
+}

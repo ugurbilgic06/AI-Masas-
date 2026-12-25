@@ -13,7 +13,7 @@
 <div class={["acilir", { acik }]}>
   <button type="button" class="acilir-dugme" aria-expanded={acik} aria-controls={no} onclick={() => (acik = !acik)}>
     <span class="dolgu">{#if typeof baslik === "string"}{baslik}{:else}{@render baslik()}{/if}</span>
-    <span class="ok"><Simge ad="asagi" boyut={18} /></span>
+    <span class="acilir-ok"><Simge ad="asagi" boyut={20} kalinlik={2.4} /></span>
   </button>
   {#if acik}
     <div id={no} class="ic" transition:slide={{ duration: hareketAz() ? 0 : 260, easing: cubicOut }}>{@render children()}</div>
@@ -35,16 +35,6 @@
 
 .acilir-dugme:not(:disabled):active {
   transform: none;
-}
-
-.ok {
-  flex: none;
-  color: var(--ikincil);
-  transition: transform 260ms var(--egri);
-}
-
-.acik .ok {
-  transform: rotate(180deg);
 }
 
 .ic {

@@ -29,7 +29,7 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
     SUNUCU=ws://127.0.0.1:8787 node mantia/deneme/gurultu.mjs [senaryolar]   # arkada televizyon, uğultu ya da sessizlik varken rehber (ölçüm, ~2,5 dk)
     node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı]   # ekran görüntüleri (Playwright)
     node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis,yas]   # canlı okuma uç durumları, iPhone'da satın alma, mağazanın yaş sinyali (41 kontrol, ~5 dk)
-    node mantia/deneme/ozellik.mjs [bölüm,…]   # her özellik gerçek kullanıcı gibi dokunarak (332 kontrol, ~6 dk; her bölüm bir dakikadan kısa)
+    node mantia/deneme/ozellik.mjs [bölüm,…]   # her özellik gerçek kullanıcı gibi dokunarak (~6 dk; her bölüm bir dakikadan kısa)
     node mantia/deneme/pencere.mjs [pencere adı]   # katlanan iPhone Duo, iPad pencereleri, tablet, küçük telefon: 13 boyda 30'ar ekran (~2 dk)
 
 - `sunucu.mjs`: sağlık, durum ve bölge kapıları (Türkiye, Pennsylvania, Baltimore, New York), davet kapalı, günlük burç (tek model çağrısı, gökyüzü sunucudaki aylık `web/gok/` dosyalarından), kişisel yorum ve uyum (yalnız Plus/Pro; önbellek), canlı kahve, tarot ve I Ching okumaları (araçlar, altyazı, yakın çekim, bekleyen zamanlayıcı, özet, süre düşümü), kota, azalan yapay zekâ bütçesinde yalnız ücretsiz denemelerin durması (sahte modelde `/butce?kalan=3`), ülkenin kriz hattı, bildirim, veri silme, yönetim ve gelir monitörü, site sayfaları.

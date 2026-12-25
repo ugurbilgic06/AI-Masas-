@@ -93,6 +93,11 @@
   rotate: -3deg;
 }
 
+/* Listede satır kendi kutusuna kırpılır: uzun gölge dikdörtgen kesilirdi. */
+.kayit-nesnesi:not(.buyuk) :is(.cizim, .baski) {
+  box-shadow: var(--kagit-dugme);
+}
+
 .cizim {
   width: 78%;
   padding: 13%;

@@ -83,7 +83,7 @@
             <tr class="ozellik">
               <th scope="rowgroup" colspan="3">
                 {#if s.not}
-                  <button class="ipuclu" aria-expanded={acilan === s.ad} onclick={() => (acilan = acilan === s.ad ? "" : s.ad)}><span>{s.ad}</span></button>
+                  <button class="ipuclu" aria-expanded={acilan === s.ad} onclick={() => (acilan = acilan === s.ad ? "" : s.ad)}><span>{s.ad}</span><span class="acilir-ok"><Simge ad="asagi" boyut={20} kalinlik={2.4} /></span></button>
                   {#if acilan === s.ad}<small>{s.not}</small>{/if}
                 {:else}
                   {s.ad}
@@ -205,14 +205,12 @@
 }
 
 .karsilastir .ipuclu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   width: 100%;
   margin-block: -0.5rem;
-}
-
-.ipuclu span {
-  text-decoration: underline dotted var(--ikincil);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.28em;
 }
 
 .var {

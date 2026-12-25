@@ -52,8 +52,6 @@
     return () => document.removeEventListener("visibilitychange", don);
   });
 
-  const okumaSayisi = $derived(tum.filter((k) => k.tur !== "not").length);
-
   let arama = $state(onceki.arama);
   /** Seçili örüntünün anahtarı: liste onun kayıtlarına süzülür. */
   let secili = $state(onceki.secili);
@@ -143,7 +141,7 @@
   <div class="icerik">
     <header class="bas">
       <div>
-        <p class="ust-yazi">{!okumaSayisi ? t("Private to this phone") : okumaSayisi === 1 ? t("1 reading") : t("{0} readings", okumaSayisi)}</p>
+        <p class="ust-yazi">{!tum.length ? t("Private to this phone") : tum.length === 1 ? t("1 entry") : t("{0} entries", tum.length)}</p>
         <h1 class="h1" {@attach sigdir()}>{t("Journal")}</h1>
       </div>
       {#if tum.length}
@@ -160,7 +158,7 @@
         <!-- svelte-ignore a11y_autofocus -->
         <textarea id="df-not" class="satirli" rows="4" maxlength="2000" bind:value={not} autofocus placeholder={t("A dream, a feeling, a sign you noticed…")}></textarea>
         <div class="yazi-alt">
-          <button class="bag" onclick={() => ((yaziyor = false), (not = ""))}>{t("Cancel")}</button>
+          <button class="bag islem" onclick={() => ((yaziyor = false), (not = ""))}>{t("Cancel")}</button>
           <button class="dugme orta" disabled={!not.trim()} onclick={kaydetNot}>{t("Save")}</button>
         </div>
       </section>
@@ -272,7 +270,7 @@
         <h2 class="h2">{t("Your journal is empty")}</h2>
         <p>{t("Every reading lands here with its photo, cards and summary, so you can look back and see what came true for you.")}</p>
         <button class="dugme" onclick={() => hazirlikAc("kahve")}>{t("Start a reading")}</button>
-        <button class="bag" onclick={() => (yaziyor = true)}>{t("Or write a note")}</button>
+        <button class="bag islem" onclick={() => (yaziyor = true)}>{t("Or write a note")}</button>
       </section>
     {/if}
     {#if OZELLIKLER.yedek}<Yedek />{/if}

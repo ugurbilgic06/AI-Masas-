@@ -55,6 +55,9 @@ if (listede("harita")) {
 // Yazılı harita portresi (Harita sekmesi): sahte model gerçek modelin bu profile yazdığı portreyi verir (/ayar?gercek=1).
 if (listede("portre")) {
   await fetch("http://127.0.0.1:8790/ayar?gercek=1").catch(() => {});
+  // Her çekim yeni cihazdır: aynı gün çok çekim yapılınca ağın günlük portre sınırı (15) dolmasın.
+  const portreSiniri = (n) => fetch(`${process.env.EKRAN_SUNUCU || "http://127.0.0.1:8787"}/yonetim/ayar?kod=${encodeURIComponent(process.env.EKRAN_KOD || "yerel-test-kodu-1234")}`, { method: "POST", body: new URLSearchParams({ portre_ag_gunluk: n }), redirect: "manual" });
+  await portreSiniri("100000");
   try {
     await git("harita");
     await s.locator('[role="tab"]').first().click(); // önceki çekim başka sekmede bırakmış olabilir
@@ -65,6 +68,7 @@ if (listede("portre")) {
     await s.waitForTimeout(500);
     await cek("portre", false);
   } finally {
+    await portreSiniri("15"); // sunucu/worker.js AYAR_VARSAYILAN ile aynı
     await fetch("http://127.0.0.1:8790/ayar?gercek=0").catch(() => {});
   }
 }

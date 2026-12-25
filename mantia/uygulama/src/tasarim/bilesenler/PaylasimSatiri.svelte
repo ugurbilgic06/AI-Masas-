@@ -1,10 +1,12 @@
 <script lang="ts">
-  // Paylaşım düğmeleri (Mirac 21 Ara): çıktı veren her ekranın altında WhatsApp, Instagram, TikTok, Facebook, X ve
-  // telefonun paylaşım menüsü. hazirla() kartı ilk dokunuşta bir kez çizer; sonraki dokunuşlar aynı görseli kullanır.
+  // Paylaşım (Mirac 21 Ara): çıktı veren her ekranın altında tek kâğıt düğme; dokununca WhatsApp, Instagram, TikTok,
+  // Facebook, X ve telefonun paylaşım menüsü aynı kâğıtta açılır. hazirla() kartı ilk dokunuşta bir kez çizer; sonraki dokunuşlar aynı görseli kullanır.
   import { t } from "../../dil/dil";
   import { bildir } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM } from "../../cekirdek/ortam";
   import { HEDEFLER, hedefePaylas, type Hedef, type Paylasim } from "../../paylasim/paylas";
+  import { hareketAz } from "../hareket";
+  import Acilir from "./Acilir.svelte";
   import MarkaSimge from "./MarkaSimge.svelte";
   import Simge from "./Simge.svelte";
 
@@ -12,6 +14,12 @@
 
   let hazir: Paylasim | null = null;
   let mesgul = $state<Hedef | null>(null);
+
+  /** Ekranın dibinde açılan sıra alt menünün altında kalmasın. */
+  function gorunsun(el: HTMLElement) {
+    const z = setTimeout(() => el.scrollIntoView({ block: "nearest", behavior: hareketAz() ? "auto" : "smooth" }), hareketAz() ? 0 : 280);
+    return () => clearTimeout(z);
+  }
 
   async function paylas(h: Hedef) {
     if (mesgul) return;
@@ -33,27 +41,30 @@
   }
 </script>
 
-<section class="paylasim" aria-label={baslik ?? t("Share")}>
-  <h2 class="ad">{baslik ?? t("Share")}</h2>
-  <div class="hedefler">
-    {#each HEDEFLER as h (h.id)}
-      <button class="hedef" aria-label={h.id === "diger" ? t("More") : h.ad} onclick={() => paylas(h.id)} disabled={!!mesgul} aria-busy={mesgul === h.id}>
-        {#if h.id === "diger"}<Simge ad="disari" boyut={22} />{:else}<MarkaSimge ad={h.id} boyut={21} />{/if}
-      </button>
-    {/each}
-  </div>
+<section class="paylasim yuzey" aria-label={baslik ?? t("Share")}>
+  <Acilir baslik={baslik ?? t("Share")}>
+    <div class="hedefler" {@attach gorunsun}>
+      {#each HEDEFLER as h (h.id)}
+        <button class="hedef" aria-label={h.id === "diger" ? t("More") : h.ad} onclick={() => paylas(h.id)} disabled={!!mesgul} aria-busy={mesgul === h.id}>
+          {#if h.id === "diger"}<Simge ad="disari" boyut={22} />{:else}<MarkaSimge ad={h.id} boyut={21} />{/if}
+        </button>
+      {/each}
+    </div>
+  </Acilir>
 </section>
 
 <style>
 .paylasim {
   margin-top: 1.75rem;
+  padding-inline: 1.125rem;
+  transition:
+    transform var(--hizli) var(--egri),
+    box-shadow var(--hizli) var(--egri);
 }
 
-.ad {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+.paylasim:has(:global(.acilir-dugme:active)) {
+  transform: translateY(2px);
+  box-shadow: var(--basili-golge);
 }
 
 /* Tek sırada altı kâğıt pul: marka biçimiyle tanınır, adı okuyucuya söylenir. */
@@ -62,7 +73,7 @@
   justify-content: space-between;
   gap: 0.25rem;
   max-width: 24rem;
-  margin-top: 0.75rem;
+  padding-block: 0.25rem;
 }
 
 .hedef {

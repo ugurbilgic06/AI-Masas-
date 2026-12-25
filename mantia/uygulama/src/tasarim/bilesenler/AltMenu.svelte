@@ -5,7 +5,6 @@
   import { SEKMELER, basaKaydir, git, kayit, ui, type Sekme } from "../../cekirdek/uygulama.svelte";
   import { rehberBul } from "../../okuma/rehberler";
   import { ayDurumu } from "../../gok/gunluk";
-  import { sigdir } from "../sigdir";
   import AyEvresi from "./AyEvresi.svelte";
   import Nesne from "./Nesne.svelte";
   import RehberYuzu from "./RehberYuzu.svelte";
@@ -30,7 +29,7 @@
 </script>
 
 <nav class="alt-menu" aria-label={t("Main menu")}>
-  <div class="menu-icerik" {@attach sigdir(".sekme-adi")}>
+  <div class="menu-icerik">
     {#each SEKMELER as sekme (sekme)}
       <button
         type="button"
@@ -62,7 +61,8 @@
 
 .menu-icerik {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Uzun ad yazısını küçültmez, sütununu genişletir. */
+  grid-template-columns: repeat(5, minmax(min-content, 1fr));
   width: 100%;
   max-width: 37.5rem;
   height: 100%;
@@ -77,8 +77,8 @@
   align-content: center;
   place-items: center;
   min-width: 44px;
-  padding: 0.25rem 0.1875rem;
-  color: var(--ikincil);
+  padding: 0.25rem 0.125rem;
+  color: var(--murekkep);
 }
 
 .sekme:focus-visible {
@@ -89,12 +89,8 @@
   display: grid;
   place-items: center;
   width: 2.625rem;
-  opacity: 0.78;
-  filter: saturate(0.55);
-  transition:
-    transform 320ms var(--egri),
-    opacity 200ms var(--egri),
-    filter 200ms var(--egri);
+  filter: var(--esya-isik);
+  transition: transform 320ms var(--egri);
 }
 
 .oku.esya {
@@ -102,26 +98,17 @@
 }
 
 .etkin .esya {
-  opacity: 1;
-  filter: none;
-  transform: translateY(-3px) scale(1.14);
+  transform: translateY(-4px) scale(1.2);
 }
 
 .sekme-adi {
   position: relative;
-  max-width: 100%;
   padding-block: 0.125rem 0.375rem;
-  overflow: hidden;
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.125rem;
   text-align: center;
-  text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.etkin {
-  color: var(--murekkep);
 }
 
 .etkin .sekme-adi {
@@ -137,6 +124,26 @@
   margin-inline: auto;
   background: var(--vurgu);
   content: "";
+}
+
+/* Dar telefon: beş uzun ad (Litvanca, Japonca) yazı küçülmeden yan yana sığar. */
+@media (max-width: 340px) {
+  .menu-icerik {
+    padding-inline: 0.125rem;
+  }
+
+  .sekme {
+    padding-inline: 1px;
+  }
+
+  .sekme-adi {
+    font-stretch: 86%;
+    letter-spacing: -0.045em;
+  }
+
+  :global(:root:not(:lang(ja), :lang(lt))) .sekme-adi {
+    letter-spacing: -0.01em;
+  }
 }
 
 .sekme:not(:disabled):active {

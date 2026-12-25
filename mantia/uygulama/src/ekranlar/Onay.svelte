@@ -104,7 +104,7 @@
       <button class="dugme" disabled={!(yas && anladim)} onclick={onayVer}>{t("Agree and continue")}</button>
       {#if !(yas && anladim)}
         <!-- Kutular uzun yazının altında: ilk görünümde yoklar, dokununca oraya iner. -->
-        <button class="bag" onclick={() => riza?.scrollIntoView({ block: "end", behavior: "smooth" })}>{t("Tick both boxes to continue.")}</button>
+        <button class="bag islem yol" onclick={() => riza?.scrollIntoView({ block: "end", behavior: "smooth" })}>{t("Tick both boxes to continue.")}</button>
       {/if}
     </div>
   </div>
@@ -277,6 +277,11 @@
   display: grid;
   gap: 0.625rem;
   text-align: center;
+}
+
+.yol {
+  color: var(--ikincil);
+  font-weight: 560;
 }
 
 @media (max-height: 580px) {

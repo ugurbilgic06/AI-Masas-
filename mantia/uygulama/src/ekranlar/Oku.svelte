@@ -111,12 +111,12 @@
     {/if}
 
     <h2 class="gizli-baslik">{t("Live readings")}</h2>
-    <ul class="masa" {@attach sigdir("b", "small")}>
+    <ul class="masa" {@attach sigdir("b")}>
       {#each masa as tur (tur.id)}
         <li class={tur.id}>
           <button onclick={(e) => ac(e, tur)}>
             <span class="cizim"><Nesne tur={tur.id} sayi={k?.sayilar.yasamYolu ?? "?"} canli /></span>
-            <span class="ad"><b>{tur.ad()}</b><small>{t("{0} min", tur.dk)}</small></span>
+            <b class="ad">{tur.ad()}</b>
           </button>
         </li>
       {/each}
@@ -297,21 +297,38 @@ li button:active .cizim {
 .ad {
   display: block;
   padding-top: 0.25rem;
-  line-height: 1.2;
-}
-
-.ad b {
-  display: block;
   font-size: 1.0625rem;
   font-weight: 720;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
-.ad small {
-  display: block;
-  color: var(--ikincil);
-  font-size: 0.8125rem;
-  font-weight: 560;
+/* "（コイン占い）" sütuna tek satırda sığsın. */
+:global(:root:lang(ja)) .ad {
+  font-size: 0.9375rem;
+}
+
+/* Sıradaki nesneler aynı çizgide durur: adı iki satıra inen nesneyi yukarı itmez. */
+@supports (grid-template-rows: subgrid) {
+  li,
+  li button {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  li button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cizim {
+    align-self: end;
+  }
+
+  .ad {
+    align-self: start;
+  }
 }
 
 /* Masadaki kâğıt fiş: köşesi kıvrık, hafif eğik; gölgesi kırpılmasın diye dış kutudadır. */
