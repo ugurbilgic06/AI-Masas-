@@ -185,7 +185,7 @@
     <section class="bolum">
       <h2 class="h2 bas">{t("Yardım ve gizlilik")}</h2>
       <div class="grup">
-        <p class="satir bilgi">{t("Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.")}</p>
+        <p class="satir bilgi">{t("Telefonun ölçtüğü alıştırmalarda çaldığın telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; telefonun puan vermediği derslerde mikrofon açıkken çaldığın da gider. Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.")}</p>
         <button type="button" class="satir" onclick={() => disAc(yasalAdres("gizlilik", turkceMi()))}>
           <Simge ad="kalkan" />
           <span class="dolgu">{t("Gizlilik politikası")}</span>

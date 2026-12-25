@@ -135,7 +135,7 @@
           <Simge ad="sag" boyut={18} />
         </button>
       {/each}
-      <p class="dipnot">{t("Ölçüler ve kalıp telefonunda kalır.")}</p>
+      <p class="dipnot">{t("Ölçüler ve kalıp telefonunda durur. \"Hocayla dik\" dersen ölçülerin, dersi hazırlamak için sunucumuza da gider.")}</p>
     </section>
   {:else if tanim && kalip}
     <section class="bas">

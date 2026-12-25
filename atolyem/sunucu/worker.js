@@ -1921,6 +1921,8 @@ async function desenIstek(req, env, ctx, url) {
       headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Atolyem" },
       body: JSON.stringify({
         model: ayar.desen_model,
+        // Gizlilik metnindeki "Google 55 güne kadar" sözü AI Studio içindir; Google modeli Vertex'e gitmesin.
+        ...(String(ayar.desen_model).startsWith("google/") ? { provider: { only: ["google-ai-studio"] } } : {}),
         messages: [
           { role: "system", content: fotoBag ? fotoTalimat(fotoBag, dil) : en ? desenTalimatEn(dil) : DESEN_TALIMAT },
           {

@@ -40,6 +40,8 @@
 
   /** Yazılan ya da yapıştırılan bağlantının platformu (ipucu için). */
   const bulunan = $derived(baglantiBul(baglanti));
+  /** Gönderisi okunmayan bağlantıda açıklama kutusu baştan açık durur. */
+  const yaziGerek = $derived(!!bulunan && (bulunan.platform === "instagram" || bulunan.platform === "tiktok" || (bulunan.platform === "youtube" && !bulunan.url.includes("/shorts/"))));
   const hazir = $derived(kip === "baglanti" ? !!bulunan || metin.replace(/\s/g, "").length >= 20 : secili.length > 0);
   /** Bağlantı yapıştırılana kadar altta düğme yoktur: boş şerit çizilmez. */
   const dugmeli = $derived(!!hata || hakBitti || hazir || kip !== "baglanti");
@@ -266,7 +268,7 @@
           <p class="ipucu-yazi">{t("Kutuya uzun basıp Yapıştır'a dokun.")}</p>
         {/if}
 
-        {#if metinAcik}
+        {#if metinAcik || yaziGerek}
           <label class="alan-etiket ust-bosluk" for="gor-metin">{t("Gönderinin açıklaması ya da tarif yazısı")}</label>
           <textarea id="gor-metin" class="girdi yazi-kutusu" rows="5" bind:value={metin} placeholder={t("Açıklamayı ya da tarifi buraya yapıştır")}></textarea>
         {:else}

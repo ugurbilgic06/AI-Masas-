@@ -367,7 +367,7 @@
       {:else if mod === "piksel" || (tarifAcik && !hakBitti)}
         {#if mod === "tarif" && !onayli}
           <OnayKutusu bind:checked={riza}>
-            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
+            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetlerine (OpenRouter ve Google Gemini, ABD) aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
             <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
           </OnayKutusu>
         {/if}
