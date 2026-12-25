@@ -2980,7 +2980,7 @@ export class Merkez extends DurableObject {
   async oturumBasla(cihaz, ip, oturum, platform) {
     const r = await this.oturumAc(cihaz, ip, oturum, platform);
     if (r.ok || !["gunluk_tavan", "ip_tavan"].includes(r.kod)) return r;
-    return { ok: true, adim_say: r.ucretsiz ? +(await this.ayarlar()).adim_say : 0, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
+    return { ok: true, adim_say: r.odemeli ? 0 : +(await this.ayarlar()).adim_say, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
   }
   async oturumAc(cihaz, ip, oturum, platform) {
     const a = await this.hakAyarlari(platform);
@@ -2995,12 +2995,11 @@ export class Merkez extends DurableObject {
     }
     const d = await this.cihazDurumu(cihaz, platform);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı şef süren doldu." : "Bu ayki canlı şef süren doldu." };
-    const ucretsiz = d.plan === "ucretsiz" && !(d.paket_sn > 0);
-    if (d.servis_neden === "yogun") return { ok: false, kod: "gunluk_tavan", ucretsiz, neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
+    if (d.servis_neden === "yogun") return { ok: false, kod: "gunluk_tavan", odemeli: d.plan !== "ucretsiz" || d.paket_sn > 0, neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da pişirir.
-    if (ucretsiz) {
+    if (d.plan === "ucretsiz" && !(d.paket_sn > 0)) {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
-      if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", ucretsiz, neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
+      if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
     }
     this.aktif.set(cihaz, oturum);
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
