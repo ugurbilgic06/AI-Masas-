@@ -1,0 +1,379 @@
+{
+ "dersler": [
+  {
+   "id": "lijerica-1",
+   "enstruman": "lijerica",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dizde duran üç tel",
+   "en": "Three strings on your knee",
+   "alt": "Tutuş, uzun yay ve ayak vuruşu",
+   "alt_en": "Hold, long bow and foot beat",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol dizine yasla",
+     "anlatim": "Lijerica (liyeritsa), Dubrovnik çevresinin armut biçimli, üç telli yaylı çalgısıdır. Otur, çalgıyı dik tut ve sol dizine yasla. Sol elin sapta, yay öbür elinde olsun.",
+     "bak": "Çalgı dik duruyor mu?",
+     "kontrol": "Çalgı sol dizinde kaymadan duruyor.",
+     "kurtarma": "Kayıyorsa sandalyede daha dik otur ve yeniden yasla.",
+     "ipucu": "Otur, dik tut, sol diz.",
+     "en": {
+      "baslik": "Rest it on your left knee",
+      "anlatim": "The lijerica (LYEH-reet-sa) is the pear-shaped, three-string bowed instrument of the Dubrovnik area. Sit down, hold it upright and rest it on your left knee. Keep your left hand at the neck and the bow in the other hand.",
+      "bak": "Is the instrument upright?",
+      "kurtarma": "If it slides, sit up straighter and rest it again.",
+      "ipucu": "Sit, upright, left knee."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir tel, uzun yay",
+     "anlatim": "At kılı gerilmiş küçük yayı kenardaki en ince telin üstüne koy. Bu telin adı kantin. A yayın bir yönü, Y dönüşüdür. Birde A çek, dört sayı sürdür. Sonra Y ile dört sayı dön.",
+     "bak": "Yalnız bir tel mi ses veriyor?",
+     "kontrol": "İki yönde de aynı telin sesi geliyor.",
+     "kurtarma": "Komşu tel de çalıyorsa yayın eğimini azıcık değiştir.",
+     "ipucu": "Tek tel, uzun yay.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One string, long bow",
+      "anlatim": "Set the small horsehair bow on the highest string, at the edge. This string is called kantin. A is one bow direction, Y is the way back. Draw A on one and sustain for four counts. Return with Y for four counts.",
+      "bak": "Is only one string sounding?",
+      "kurtarma": "If the next string sounds too, tilt the bow slightly.",
+      "ipucu": "One string, long bow."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sağ ayağını kat",
+     "anlatim": "Lijerica çalan kişi vuruşu sağ ayağıyla yere vurarak tutar. Her sayıda sağ ayağını hafifçe vur. Yay birde A, üçte Y yönünde gitsin. Yani ayak dört, yay iki kez hareket eder.",
+     "bak": "Ayak yaya uyup yavaşlıyor mu?",
+     "kontrol": "Ölçüde dört ayak vuruşu, iki yay var.",
+     "kurtarma": "Zorsa önce yalnız ayağını vur, yayı sonra ekle.",
+     "ipucu": "Ayak dört, yay iki.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Add your right foot",
+      "anlatim": "A lijerica player keeps the beat by tapping the right foot on the floor. Tap lightly on every count. Let the bow go A on one and Y on three. So the foot moves four times, the bow twice.",
+      "bak": "Does the foot slow down to match the bow?",
+      "kurtarma": "If it is hard, tap the foot alone first, then add the bow.",
+      "ipucu": "Foot four, bow two."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lijerica-2",
+   "enstruman": "lijerica",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kantin, sekondo, baş",
+   "en": "Kantin, sekondo, bas",
+   "alt": "Üç telin sesini ayırt et",
+   "alt_en": "Tell the three strings apart",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "En ince ve en kalın",
+     "anlatim": "D ortadaki sekondo telidir ve en kalın sesi verir. T kenardaki kantin telidir, en incesi. Birde D çal, dört sayı dinle; sonra T çal, dört sayı dinle. Aralarındaki uzaklık beşlidir.",
+     "bak": "Kalın sesin ortadan geldiğini duydun mu?",
+     "kontrol": "İlk ses kalın, ikinci ses belirgin biçimde ince.",
+     "kurtarma": "İki tel birden çalıyorsa yayı bir tele yatır.",
+     "ipucu": "En kalın ortada.",
+     "hedef": {
+      "desen": "D---T---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Highest and lowest",
+      "anlatim": "D is the middle string, sekondo, which gives the lowest sound. T is the edge string, kantin, the highest. Play D on one and listen for four counts; then play T and listen for four. They are a fifth apart.",
+      "bak": "Did you hear that the low sound comes from the middle?",
+      "kurtarma": "If two strings sound, lean the bow toward one.",
+      "ipucu": "The lowest is in the middle."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçüncü teli ekle",
+     "anlatim": "K, öbür kenardaki baş telidir. Adı “bas” gibi dursa da en kalın o değildir; kantinden yalnız bir tam ses kalındır. Sırayla D, T, K çal, her sesten sonra bir sayı sus. Son iki sayıda dinle.",
+     "bak": "T ile K birbirine yakın mı?",
+     "kontrol": "T ve K komşu sesler gibi, D ise çok daha kalın.",
+     "kurtarma": "K’yi bulamıyorsan yayı öbür kenara iyice yatır.",
+     "ipucu": "Baş, kantinin hemen altı.",
+     "hedef": {
+      "desen": "D-T-K---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Add the third string",
+      "anlatim": "K is the string at the other edge, called baš (\"bahsh\"). Despite the name it is not the lowest; it is only a whole tone below the kantin. Play D, T, K in order with one rest after each. Listen on the last two counts.",
+      "bak": "Are T and K close together?",
+      "kurtarma": "If you cannot find K, lean the bow well to the other edge.",
+      "ipucu": "Baš sits just below kantin."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tel değiştir, vuruşu kaçırma",
+     "anlatim": "Şimdi susmadan geç: T, K, T, D. En ince, biraz kalın, yine ince, en kalın. Kalıbı iki kez çal, sağ ayağın her sayıda yere değsin. Bu bir alıştırmadır.",
+     "bak": "Yay telden tele geçerken ses kopuyor mu?",
+     "kontrol": "Dört ses de ayak vuruşuna denk geliyor.",
+     "kurtarma": "Kaçırıyorsan yavaşla, yayı kaldırmadan yatır.",
+     "ipucu": "İnce, yakın, ince, kalın.",
+     "hedef": {
+      "desen": "TKTDTKTD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Change strings, keep the beat",
+      "anlatim": "Now move without rests: T, K, T, D. Highest, slightly lower, highest again, lowest. Play it twice with your right foot touching the floor on every count. This is an exercise.",
+      "bak": "Does the sound break as the bow changes strings?",
+      "kurtarma": "If you miss, slow down and tilt the bow without lifting it.",
+      "ipucu": "High, near, high, low."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lijerica-3",
+   "enstruman": "lijerica",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Tırnakla ezgi",
+   "en": "A tune with your nails",
+   "alt": "Teli yandan durdur, sesi incelt",
+   "alt_en": "Stop the string from the side and raise the note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Boş tel ve tırnak",
+     "anlatim": "Teller saptan uzaktadır, basılınca sapa değmez. Kantine sol elinin tırnağını yandan değdir. Burada D boş kantin, T tırnak değen ince sestir. Birde D, beşte T çal. Teli zorla itme.",
+     "bak": "Ses tırnağın değince inceliyor mu?",
+     "kontrol": "İkinci ses birinciden ince ve net.",
+     "kurtarma": "Ses boğuksa tırnağını biraz yukarı ya da aşağı kaydır.",
+     "ipucu": "Yandan değ, bastırma.",
+     "hedef": {
+      "desen": "D---T---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open string and nail",
+      "anlatim": "The strings stand far from the neck, so you cannot press them down to it. Touch the kantin from the side with a left-hand fingernail. Here D is the open kantin and T the higher note with the nail. Play D on one, T on five. Do not push hard.",
+      "bak": "Does the note rise when the nail touches?",
+      "kurtarma": "If it sounds dull, move the nail slightly up or down.",
+      "ipucu": "Touch from the side, do not press."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkişer ikişer",
+     "anlatim": "Aynı iki sesle iki D, iki T çal, sonra yine iki D, iki T. Ezgi hemen hep bu ince telde yürür; öbür teller eşlik eder. Tırnağı üçüncü ve yedinci sayıda değdir.",
+     "bak": "Tırnak tam vaktinde mi değiyor?",
+     "kontrol": "İki boş, iki tırnaklı ses sırayla geliyor.",
+     "kurtarma": "Geç kalıyorsan tırnağını tele yakın beklet.",
+     "ipucu": "İki boş, iki tırnak.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two by two",
+      "anlatim": "With the same two notes play two D and two T, then two D and two T again. The tune nearly always stays on this high string; the others accompany. Bring the nail in on counts three and seven.",
+      "bak": "Does the nail arrive on time?",
+      "kurtarma": "If you are late, keep the nail waiting close to the string.",
+      "ipucu": "Two open, two with nail."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tırnağı hızlandır",
+     "anlatim": "Lijerica hafif ve çeviktir, hızlı ezgilere yatkındır. Bu kez sesler birer birer değişsin: D, T, D, T. Son T’den sonra dört sayı dinle ve elini gevşet. Elin ağrırsa bırak, dinlen.",
+     "bak": "Dört ses eşit uzunlukta mı?",
+     "kontrol": "Dört ses düzgün aralıklı, ardından sessizlik var.",
+     "kurtarma": "Eşit değilse ayağını vurarak yavaşla.",
+     "ipucu": "Bir boş, bir tırnak.",
+     "hedef": {
+      "desen": "DTDT----",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Speed up the nail",
+      "anlatim": "The lijerica is nimble and suits quick tunes. This time change note by note: D, T, D, T. After the last T, listen for four counts and relax your hand. If your hand hurts, stop and rest.",
+      "bak": "Are the four notes equal in length?",
+      "kurtarma": "If not, slow down and tap your foot.",
+      "ipucu": "One open, one nail."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lijerica-4",
+   "enstruman": "lijerica",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yay susar, ayak sürer",
+   "en": "Bow rests, foot goes on",
+   "alt": "Sus içinde vuruşu tut",
+   "alt_en": "Hold the beat through a rest",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Dördüncü sayı boş",
+     "anlatim": "Birde A, ikide Y, üçte A çal, dördüncü sayıda sus. İkinci ölçü Y ile başlar: Y, A, Y, sus. Sağ ayağın susta da yere vurmayı sürdürsün.",
+     "bak": "Susta ayağın da duruyor mu?",
+     "kontrol": "Dördüncü sayıda yalnız ayak sesi var.",
+     "kurtarma": "Ayak duruyorsa susta sayıyı sesli söyle.",
+     "ipucu": "Yay durur, ayak durmaz.",
+     "hedef": {
+      "vurus": "A Y A - Y A Y -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "An empty fourth count",
+      "anlatim": "Play A on one, Y on two, A on three and rest on four. The second bar starts with Y: Y, A, Y, rest. Keep your right foot tapping through the rests.",
+      "bak": "Does your foot stop in the rest too?",
+      "kurtarma": "If the foot stops, say the count aloud in the rest.",
+      "ipucu": "The bow stops, the foot does not."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir ve dört",
+     "anlatim": "Şimdi boşluk ortada: birde A, dörtte Y çal, iki ve üçte sus. Dörtteki Y hemen ardından gelen yeni A’ya bağlanır, ikisi peş peşe duyulur. Ayağın dört sayıyı da vursun.",
+     "bak": "Yayı ikide erken mi oynatıyorsun?",
+     "kontrol": "Ortada iki ayak vuruşu yalnız duyuluyor.",
+     "kurtarma": "Karışıyorsa “bir, sus, sus, dört” diye say.",
+     "ipucu": "Bir çal, iki bekle, bir çal.",
+     "hedef": {
+      "vurus": "A - - Y A - - Y",
+      "tempo": 70,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One and four",
+      "anlatim": "Now the gap is in the middle: play A on one and Y on four, rest on two and three. The Y on four runs straight into the next A, so you hear them back to back. Tap your foot on all four counts.",
+      "bak": "Do you move the bow too early on two?",
+      "kurtarma": "If it gets muddled, count \"one, rest, rest, four\".",
+      "ipucu": "Play one, wait two, play one."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dansçıları şaşırtan sus",
+     "anlatim": "Eski bir anlatıda ünlü bir Dubrovnikli çalgıcı dansçılara şaka yapar: çalgı susar, ama vuruş sürer. Sen de dört sayı çal, dört sayı yalnız ayağınla say. Yay A, Y, A, Y yönünde.",
+     "bak": "Sustan sonra tam bire mi girdin?",
+     "kontrol": "Dört sayılık boşlukta vuruş hızı değişmiyor.",
+     "kurtarma": "Erken giriyorsan sustaki sayıları fısılda.",
+     "ipucu": "Dört çal, dört ayak.",
+     "hedef": {
+      "vurus": "A Y A Y - - - -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The rest that fools the dancers",
+      "anlatim": "In an old account, a famous Dubrovnik player jokes with the dancers: the instrument falls silent but the beat goes on. Play four counts, then keep four counts with your foot alone. The bow goes A, Y, A, Y.",
+      "bak": "Did you come back in exactly on one?",
+      "kurtarma": "If you enter early, whisper the counts in the rest.",
+      "ipucu": "Four bowed, four foot only."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lijerica-5",
+   "enstruman": "lijerica",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Küçük dans eşliği",
+   "en": "A small dance backing",
+   "alt": "Kalın eşlik sesi ile ince ezgi teli",
+   "alt_en": "Low backing string and high tune string",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Eşlik ve ezgi sırayla",
+     "anlatim": "D yine ortadaki kalın sekondo, T ince kantin. Kalın tel ezginin altında kalan eşlik sesidir. Birde D, üçte T çal, aralarda sus. Kalıbı iki ölçü sürdür.",
+     "bak": "Kalın ses hep birde mi?",
+     "kontrol": "Her ölçü kalın sesle başlıyor.",
+     "kurtarma": "Teller karışıyorsa ikinci dersin ilk adımına dön.",
+     "ipucu": "Birde kalın, üçte ince.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Backing and tune in turn",
+      "anlatim": "D is again the low middle string, sekondo, and T the high kantin. The low string is the backing note beneath the tune. Play D on one and T on three, with rests between. Keep it up for two bars.",
+      "bak": "Is the low note always on one?",
+      "kurtarma": "If the strings get mixed up, go back to step one of lesson two.",
+      "ipucu": "Low on one, high on three."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın bir, ince üç",
+     "anlatim": "Her ölçüde bir D, ardından üç T çal: D, T, T, T. İlk ölçüde kantin boş kalsın. İkinci ölçüde tırnağını yandan değdir ki ince sesler biraz daha incelsin.",
+     "bak": "İkinci ölçüde ezgi yükseliyor mu?",
+     "kontrol": "Kalın ses aynı kalıyor, ince sesler ikinci ölçüde inceliyor.",
+     "kurtarma": "Yetişemiyorsan iki ölçüyü de boş telle çal.",
+     "ipucu": "Bir kalın, üç ince.",
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One low, three high",
+      "anlatim": "In each bar play one D followed by three T: D, T, T, T. Leave the kantin open in bar one. In bar two touch it from the side with your nail so the high notes rise a little.",
+      "bak": "Does the tune rise in bar two?",
+      "kurtarma": "If you cannot keep up, play both bars with the open string.",
+      "ipucu": "One low, three high."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dansa eşlik",
+     "anlatim": "Lijerica en çok linđo (linco) adlı dansa eşlik eder. Bu parça o dansın kalıbı değil, küçük bir alıştırmadır: D T T D, sonra D T D ve sus. Ayağın hiç durmasın, iki kez çal.",
+     "bak": "Son sayıda yay susuyor, ayak sürüyor mu?",
+     "kontrol": "İki tekrar da aynı hızda bitiyor.",
+     "kurtarma": "Takılırsan ilk dört sesi ayrı çalış.",
+     "ipucu": "Yay oynar, ayak tutar.",
+     "hedef": {
+      "desen": "DTTDDTD-DTTDDTD-",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Play for a dance",
+      "anlatim": "The lijerica mostly accompanies a dance called linđo (\"LEEN-jo\"). This piece is not the pattern of that dance, just a small exercise: D T T D, then D T D and a rest. Keep the foot going and play it twice.",
+      "bak": "On the last count, does the bow rest while the foot goes on?",
+      "kurtarma": "If you stumble, practice the first four notes alone.",
+      "ipucu": "The bow plays, the foot holds."
+     }
+    }
+   ]
+  }
+ ]
+}

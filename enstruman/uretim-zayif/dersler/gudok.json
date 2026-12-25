@@ -1,0 +1,335 @@
+{
+ "dersler": [
+  {
+   "id": "gudok-1",
+   "enstruman": "gudok",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dikine duran keman",
+   "en": "A fiddle that stands up",
+   "alt": "Gudoku yerleştir, üç teli birden çal",
+   "alt_en": "Place the gudok and play all three strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dizine koy",
+     "anlatim": "Gudok, eski Rus eğlence ustaları skomorohların üç telli yaylı çalgısıdır. Otur, armut biçimli gövdeyi sol dizine dik koy ya da dizlerinin arasına al. Yayı sağ elinle tut. Ayakta çalan onu göğsüne yaslar.",
+     "bak": "Çalgı yan yatmadan duruyor mu?",
+     "kontrol": "Gudok dik ve sol elin sapta rahat.",
+     "kurtarma": "Dizinden kayıyorsa iki dizinin arasına al.",
+     "ipucu": "Keman gibi yatmaz, ayakta durur.",
+     "en": {
+      "baslik": "Stand it on your knee",
+      "anlatim": "The gudok is the three-string bowed instrument of the skomorokhs, the old Russian entertainers. Sit and stand the pear-shaped body on your left knee, or hold it between your knees. Take the bow in your right hand. Standing players lean it on the chest.",
+      "bak": "Does it stand without tipping over?",
+      "kurtarma": "If it slides off your knee, hold it between both knees.",
+      "ipucu": "It doesn't lie like a violin, it stands."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç teli süpür",
+     "anlatim": "Yay kısa ve kavislidir, bütün tellerin üstünden aynı anda geçer. A bir yön, Y ters yöndür. Sol elin tellere değmeden sekiz çekiş yap. İlk ses kaba olabilir, bu çalgıda doğaldır.",
+     "bak": "Üç tel de konuşuyor mu?",
+     "kontrol": "Vızıltılı, dolgun bir ses sekiz kez geliyor.",
+     "kurtarma": "Bir tel eksikse yayın eğimini azar azar değiştir.",
+     "ipucu": "Üçünü birden süpür.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Sweep the three strings",
+      "anlatim": "The bow is short and arched and passes over all the strings at once. A is one direction, Y is the other. Make eight strokes with your left hand off the strings. The first sound may be rough, that's natural here.",
+      "bak": "Are all three strings speaking?",
+      "kurtarma": "If one is missing, change the tilt of the bow bit by bit.",
+      "ipucu": "Sweep all three."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa yayla say",
+     "anlatim": "Kısa yay çabuk biter, bu yüzden onu iyi bölüştür. Üç çekiş yap, dördüncü vuruşta sus. İkinci ölçüde ters yönden başla.",
+     "bak": "Yayın ucuna erken mi geliyorsun?",
+     "kontrol": "Üç eşit ses, ardından temiz bir sus var.",
+     "kurtarma": "Yay yetmiyorsa daha yavaş çek.",
+     "ipucu": "Üç çal, bir dur.",
+     "hedef": {
+      "vurus": "A Y A - Y A Y -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Count with a short bow",
+      "anlatim": "A short bow runs out quickly, so share it out well. Make three strokes and rest on beat four. Start the second bar from the other direction.",
+      "bak": "Do you reach the end of the bow too soon?",
+      "kurtarma": "If the bow runs out, draw it more slowly.",
+      "ipucu": "Three strokes, one stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gudok-2",
+   "enstruman": "gudok",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Hiç susmayan teller",
+   "en": "The strings that never stop",
+   "alt": "Bordunu duy ve dansa çevir",
+   "alt_en": "Hear the drone and turn it into a dance",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bordun ne demek",
+     "anlatim": "Gudokta ezgi birinci telde gezer, öteki ikisi hep aynı sesi verir. Bu değişmeyen sese bordun denir. D güçlü, T hafif çekiştir. D T T T kalıbını iki kez çal ve alttaki uğultuyu dinle.",
+     "bak": "Uğultu çekişler arasında kopuyor mu?",
+     "kontrol": "Kalıbın altında değişmeyen bir ses var.",
+     "kurtarma": "Kopuyorsa yayın yön değiştirmesini yumuşat.",
+     "ipucu": "Ezgi gezer, bordun bekler.",
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "What a drone is",
+      "anlatim": "On the gudok the tune moves on the first string and the other two always give the same sound. That unchanging sound is called a drone. D is a strong stroke, T a light one. Play D T T T twice and listen to the hum below.",
+      "bak": "Does the hum break between strokes?",
+      "kurtarma": "If it breaks, soften the bow's change of direction.",
+      "ipucu": "The tune wanders, the drone waits."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Oyun havası",
+     "anlatim": "Skomorohlar gudoku dans ve şarkıya eşlik için çalardı. İkili bir kalıp kur: D T D T, sonra D D T sus. Bu eski bir ezgi değil, bizim alıştırmamızdır. Ayağınla tempo tut.",
+     "bak": "Ayağın kalıba kendiliğinden katılıyor mu?",
+     "kontrol": "İkinci ölçünün sonundaki sus herkesçe duyulur.",
+     "kurtarma": "Karışıyorsa iki ölçüyü ayrı ayrı çal.",
+     "ipucu": "Ayağın onaylıyorsa doğru yoldasın.",
+     "hedef": {
+      "desen": "DTDTDDT-",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A tune for dancing",
+      "anlatim": "The skomorokhs used the gudok to accompany dances and songs. Build a pattern in two: D T D T, then D D T rest. It isn't an old tune, it's our own exercise. Keep the beat with your foot.",
+      "bak": "Does your foot join in by itself?",
+      "kurtarma": "If it gets tangled, play the two bars separately.",
+      "ipucu": "If your foot agrees, you're on track."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sesi yavaşlat",
+     "anlatim": "Şimdi tersini yap. Bir çekiş, bir sus, çok ağır tempoda dört kez. Aynı üç tel bu kez dans değil, uzun bir şarkının altlığı gibi duyulsun.",
+     "bak": "Çekiş, vuruşun sonuna kadar uzuyor mu?",
+     "kontrol": "Ses yayın sonunda titremeden bitiyor.",
+     "kurtarma": "Titriyorsa yayı daha gevşek tut.",
+     "ipucu": "Uzun şarkı, uzun nefes.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 52,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Slow it down",
+      "anlatim": "Now do the opposite. One stroke, one rest, four times at a very slow tempo. This time the same three strings should sound not like a dance but like the bed of a long song.",
+      "bak": "Does the stroke last to the end of the beat?",
+      "kurtarma": "If it shakes at the end, hold the bow more loosely.",
+      "ipucu": "Long song, long breath."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gudok-3",
+   "enstruman": "gudok",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Bastırmayan parmak",
+   "en": "The finger that doesn't press",
+   "alt": "Birinci telde ses değiştir",
+   "alt_en": "Change the note on the first string",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Etle ya da tırnakla",
+     "anlatim": "Gudokta parmak teli sapa bastırmaz. Tele parmak ucunun yumuşak yeriyle ya da tırnağın düz yüzüyle dokunur. Önce işaret parmağını birinci tele bu iki biçimde yalnızca değdir, çalma.",
+     "bak": "Tel havada mı kalıyor?",
+     "kontrol": "İki dokunuşu da teli sapa indirmeden yapıyorsun.",
+     "kurtarma": "Tırnağın takılıyorsa etli kısmı kullan.",
+     "ipucu": "Dokun, ezme.",
+     "en": {
+      "baslik": "Flesh or nail",
+      "anlatim": "On the gudok the finger doesn't press the string to the neck. It touches with the soft pad or with the flat of the nail. First just touch the first string with your index finger in both ways, without playing.",
+      "bak": "Is the string still in the air?",
+      "kurtarma": "If the nail catches, use the pad.",
+      "ipucu": "Touch, don't squash."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş ve işaret",
+     "anlatim": "D boş teller, T işaret parmağının birinci tele dokunduğu haldir. Yay üç telin üstünden akarken D D T T çal ve yinele. Bordun hiç değişmemeli.",
+     "bak": "Değişen yalnız üstteki ses mi?",
+     "kontrol": "Bordunun üstünde iki ayrı ses duyuyorsun.",
+     "kurtarma": "Bordun da susuyorsa parmağın öbür tele değiyor.",
+     "ipucu": "Biri değişir, ikisi kalır.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open and index",
+      "anlatim": "D is the open strings, T is with your index finger touching the first string. With the bow flowing over all three, play D D T T and repeat. The drone should never change.",
+      "bak": "Is it only the upper sound that changes?",
+      "kurtarma": "If the drone stops too, your finger is touching another string.",
+      "ipucu": "One changes, two stay."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Orta parmak katılır",
+     "anlatim": "Geleneksel çalışta üç parmak kullanılır: işaret, orta, yüzük. Şimdi ortayı ekle. D boş, T işaret, K orta parmaktır. Çıkış ve iniş: D T K T, iki kez. Kulağın yolu bulsun.",
+     "bak": "Üç ses basamak basamak mı çıkıyor?",
+     "kontrol": "Ses yükselip geri iniyor.",
+     "kurtarma": "İki parmak çok yakınsa ortayı biraz ileri kaydır.",
+     "ipucu": "Boş, bir, iki, bir.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 58,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The middle finger joins",
+      "anlatim": "Traditional playing uses three fingers: index, middle and ring. Now add the middle one. D is open, T is index, K is middle. Go up and back: D T K T, twice. Let your ear find the way.",
+      "bak": "Do the three sounds rise step by step?",
+      "kurtarma": "If the two fingers are too close, slide the middle one on a little.",
+      "ipucu": "Open, one, two, one."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aşağı in, dinlen",
+     "anlatim": "Bu kez üstten başla: K T D, sonra bir vuruş sus. İki kez çal. Boş tele dönmek eve dönmek gibidir; bordunla en rahat orada birleşir.",
+     "bak": "Boş telde rahatlama duyuyor musun?",
+     "kontrol": "Her cümle boş telde duruyor.",
+     "kurtarma": "Orta parmak yerini kaçırıyorsa önce K ve D'yi sırayla çal.",
+     "ipucu": "Eve dön, dinlen.",
+     "hedef": {
+      "desen": "KTD-KTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Come down and rest",
+      "anlatim": "This time start at the top: K T D, then rest for a beat. Play it twice. Going back to the open string is like going home, where it settles with the drone.",
+      "bak": "Do you hear it relax on the open string?",
+      "kurtarma": "If the middle finger misses its place, play K and D in turn first.",
+      "ipucu": "Go home and rest."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gudok-4",
+   "enstruman": "gudok",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Küçük skomoroh oyunu",
+   "en": "A small skomorokh number",
+   "alt": "Soru, cevap ve geçişli bir oyun",
+   "alt_en": "A number with a question, an answer and a link",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru cümlesi",
+     "anlatim": "D boş, T işaret, K orta parmak. Soru: D D T K. Cümle yukarıda, havada kalarak biter. İki kez çal. Bu cümle bu ders için yazıldı.",
+     "bak": "Cümle bitmemiş gibi mi duyuluyor?",
+     "kontrol": "Son ses yukarıda ve açık kalıyor.",
+     "kurtarma": "Parmaklar yetişmiyorsa yarı hızda çal.",
+     "ipucu": "Soru yukarı bakar.",
+     "hedef": {
+      "desen": "DDTKDDTK",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The question",
+      "anlatim": "D is open, T index, K middle. The question is D D T K. It ends up high, hanging in the air. Play it twice. This phrase was written for this lesson.",
+      "bak": "Does it sound unfinished?",
+      "kurtarma": "If your fingers can't keep up, play at half speed.",
+      "ipucu": "A question looks up."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cevap cümlesi",
+     "anlatim": "Cevap yukarıdan iner: K T D D. Önce onu iki kez çal, sonra aklından soruyu söyleyip yeniden cevapla. İki son vuruşu eşit tut.",
+     "bak": "Son iki D birbirine eşit mi?",
+     "kontrol": "Cevap boş telde sağlam duruyor.",
+     "kurtarma": "İniş kopuk geliyorsa yayı daha uzun çek.",
+     "ipucu": "Cevap eve iner.",
+     "hedef": {
+      "desen": "KTDDKTDD",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The answer comes down: K T D D. First play it twice, then say the question in your head and answer again. Keep the last two beats equal.",
+      "bak": "Are the last two Ds equal?",
+      "kurtarma": "If the way down sounds choppy, use longer strokes.",
+      "ipucu": "An answer comes home."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Oyunu birleştir",
+     "anlatim": "Soru, cevap, bir ölçü yalnız bordun, sonra yine cevap. D D T K, K T D D, D D D D, K T D D. Ortadaki boş ölçü dansçıya yer açar.",
+     "bak": "Boş ölçüde tempo düşüyor mu?",
+     "kontrol": "Dört ölçü durmadan bağlanıyor.",
+     "kurtarma": "Düşüyorsa boş ölçüde yüksek sesle say.",
+     "ipucu": "Sor, cevapla, dans et, cevapla.",
+     "hedef": {
+      "desen": "DDTKKTDDDDDDKTDD",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Join the number",
+      "anlatim": "Question, answer, one bar of drone only, then the answer again. D D T K, K T D D, D D D D, K T D D. The open bar in the middle leaves room for a dancer.",
+      "bak": "Does the tempo sag in the open bar?",
+      "kurtarma": "If it sags, count out loud in the open bar.",
+      "ipucu": "Ask, answer, dance, answer."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Yeniden yapılmış ses",
+     "anlatim": "Gudok zamanla ortadan kalktı, bugünkü çalgılar yeniden yapılmış örneklerdir. Bir kayıt bul ve iki şeyi ara: hiç değişmeyen bordun ile üstünde gezen ezgi. Sonra kendi oyununla kıyasla.",
+     "bak": "Bordunu kaydın sonuna dek izleyebiliyor musun?",
+     "kontrol": "Kayıtta ezgi telini bordundan ayırıyorsun.",
+     "kurtarma": "Zorsa önce yalnız değişmeyen sesi mırıldan.",
+     "ipucu": "Altta duran, üstte oynayan.",
+     "en": {
+      "baslik": "A rebuilt sound",
+      "anlatim": "In time the gudok disappeared, and today's instruments are reconstructions. Find a recording and listen for two things: the drone that never changes and the tune moving over it. Then compare it with your own number.",
+      "bak": "Can you follow the drone to the end?",
+      "kurtarma": "If it's hard, hum just the unchanging note first.",
+      "ipucu": "One stays below, one plays above."
+     }
+    }
+   ]
+  }
+ ]
+}

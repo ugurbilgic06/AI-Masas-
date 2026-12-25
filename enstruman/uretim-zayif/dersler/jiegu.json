@@ -1,0 +1,374 @@
+{
+  "dersler": [
+    {
+      "id": "jiegu-1",
+      "enstruman": "jiegu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Yatan davul, iki çubuk",
+      "en": "A lying drum, two sticks",
+      "alt": "Davulun yeri ve ilk vuruşlar",
+      "alt_en": "Where the drum sits and the first strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulu yan yatır",
+          "anlatim": "Jiegu, Tang sarayında çalınan eski bir davuldur. Gövdesi silindir gibidir, iki ucunda da deri vardır. Alçak bir sehpaya yan yatar. Karşısına geç, her eline bir çubuk al: sağ el sağdaki, sol el soldaki deriye bakar.",
+          "bak": "İki deri de yanlara mı bakıyor?",
+          "kontrol": "Davul yatık, her elde bir çubuk var.",
+          "kurtarma": "Davul yuvarlanıyorsa sehpasının ortasına oturt.",
+          "ipucu": "Eski adlarından biri iki çubuklu davuldur.",
+          "en": {
+            "baslik": "Lay the drum on its side",
+            "anlatim": "The jiegu is an old drum from the Tang court. Its body is like a cylinder with a skin at each end. It lies sideways on a low stand. Face it with one stick in each hand: right hand to the right skin, left hand to the left.",
+            "bak": "Do both skins face sideways?",
+            "kurtarma": "If the drum rolls, seat it in the middle of its stand.",
+            "ipucu": "One of its old names means two-stick drum."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el başlasın",
+          "anlatim": "D, sağ çubukla sağdaki deriye vuruş demek. Birde ve üçte vur, ikide ve dörtte bekle. Bu bir alıştırmadır; eski davulcuların kalıbı değil.",
+          "bak": "Sol el sakin bekliyor mu?",
+          "kontrol": "Dört sayıda iki temiz vuruş duyuluyor.",
+          "kurtarma": "Çubuk deriye yapışıyorsa vurur vurmaz kaldır.",
+          "ipucu": "Vur ve bırak.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Let the right hand begin",
+            "anlatim": "D means the right stick on the right skin. Strike on one and three, wait on two and four. This is an exercise, not a pattern from the old drummers.",
+            "bak": "Is the left hand waiting calmly?",
+            "kurtarma": "If the stick clings to the skin, lift it right after the stroke.",
+            "ipucu": "Strike and release."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol el cevap versin",
+          "anlatim": "T, sol çubukla soldaki deriye vuruş demek. Bir sağ, iki sol, üç sağ, dört sol. İki derinin boyu aynıdır, o yüzden iki elin gücünü eşitlemeye çalış.",
+          "bak": "Eller gerçekten sırayla mı geliyor?",
+          "kontrol": "Sağ ve sol vuruş aynı güçte duyuluyor.",
+          "kurtarma": "Sol el zayıfsa bir tur yalnız onu çalıştır.",
+          "ipucu": "Sağ sorar, sol cevaplar.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Let the left hand answer",
+            "anlatim": "T means the left stick on the left skin. One right, two left, three right, four left. The two skins are the same size, so try to match the strength of your hands.",
+            "bak": "Do the hands really take turns?",
+            "kurtarma": "If the left is weak, give it one round alone.",
+            "ipucu": "Right asks, left answers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "jiegu-2",
+      "enstruman": "jiegu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Yağmur taneleri",
+      "en": "Raindrops",
+      "alt": "Eller hızlanır, araya sessizlik girer",
+      "alt_en": "Hands get quicker, silence comes between",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sayıya iki tane",
+          "anlatim": "Her sayıya bir sağ, bir sol vuruş koy: bir ve, iki ve, üç ve, dört ve. Vuruşlar yağmur tanesi gibi küçük ve ayrı olsun.",
+          "bak": "Taneler birbirinden ayrı duyuluyor mu?",
+          "kontrol": "Sekiz küçük vuruş eşit aralıkla geliyor.",
+          "kurtarma": "Birbirine giriyorsa yavaşla.",
+          "ipucu": "Küçük vuruş, açık ses.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Two drops per count",
+            "anlatim": "Put one right and one left stroke into every count: one and, two and, three and, four and. Let the strokes be small and separate like raindrops.",
+            "bak": "Can you hear each drop apart?",
+            "kurtarma": "If they blur, slow down.",
+            "ipucu": "Small stroke, clear sound."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sayıya dört tane",
+          "anlatim": "Bir sayıya dört vuruş sığdır: sağ, sol, sağ, sol. Birde ve üçte böyle çal, ikide ve dörtte bekle. Bileğin acırsa dur ve dinlen.",
+          "bak": "Bekleme sayıları tamamen sessiz mi?",
+          "kontrol": "İki hızlı küme arasında boşluk duyuluyor.",
+          "kurtarma": "Kümeyi önce sayısız ve ağır çal.",
+          "ipucu": "Dört tane, sonra dur.",
+          "hedef": {
+            "desen": "DTDT----DTDT----",
+            "tempo": 45,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Four drops per count",
+            "anlatim": "Fit four strokes into one count: right, left, right, left. Do this on one and three, wait on two and four. If your wrist hurts, stop and rest.",
+            "bak": "Are the waiting counts fully silent?",
+            "kurtarma": "Play the group slowly without counting first.",
+            "ipucu": "Four drops, then stop."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yağmur sıklaşıyor",
+          "anlatim": "Birde bir vuruş, ikide iki vuruş, üçte dört vuruş, dörtte yalnız bir vuruş. Eller hep sırayla gitsin. Dörtteki vuruşu sağ el çalar.",
+          "bak": "Sayının hızı aynı kalıyor mu?",
+          "kontrol": "Vuruşlar sıklaşıyor, sonra tek vuruşla bitiyor.",
+          "kurtarma": "Ayağınla sayıyı tut.",
+          "ipucu": "Bir, iki, dört, bir.",
+          "hedef": {
+            "desen": "D---D-T-DTDTD---",
+            "tempo": 45,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "The rain thickens",
+            "anlatim": "One stroke on count one, two on count two, four on count three and a single one on count four. Keep the hands alternating within each count. The right hand plays count four.",
+            "bak": "Does the count itself stay steady?",
+            "kurtarma": "Keep the count with your foot.",
+            "ipucu": "One, two, four, one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "jiegu-3",
+      "enstruman": "jiegu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Baş dağ gibi, eller yağmur gibi",
+      "en": "Head like a mountain, hands like rain",
+      "alt": "Gövde kıpırdamadan çalmak",
+      "alt_en": "Playing without moving the body",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Başını oynatma",
+          "anlatim": "Eski bir kitap bu davulun hünerini şöyle anlatır: baş yeşil dağ tepesi gibi, el beyaz yağmur taneleri gibi. Bir ve düzeniyle sağ sol çal, başını hiç oynatma.",
+          "bak": "Başın sayıyla birlikte sallanıyor mu?",
+          "kontrol": "Eller hareketli, baş durgun.",
+          "kurtarma": "Karşıda bir nokta seç ve ona bak.",
+          "ipucu": "Dağ kıpırdamaz, yağmur yağar.",
+          "hedef": {
+            "desen": "DTDTDTDTDTDTDTDT",
+            "tempo": 55,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Keep your head still",
+            "anlatim": "An old book describes the skill of this drum: the head like a green mountain peak, the hands like white raindrops. Play right left, one and two and, without moving your head at all.",
+            "bak": "Is your head nodding with the count?",
+            "kurtarma": "Pick a point in front of you and look at it.",
+            "ipucu": "The mountain stays, the rain falls."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vurguyu elde tut",
+          "anlatim": "Aynı kitaptaki bir hikâyede davulcunun başlığına çiçek konur ve çiçek düşmez. Sen de düzgün dur. Her ölçünün birinde sağ el tek vursun, ikide, üçte ve dörtte eller sırayla ikişer vursun.",
+          "bak": "Birdeki vuruş sakin mi?",
+          "kontrol": "Bir tek vuruş, ardından altı küçük vuruş geliyor.",
+          "kurtarma": "Önce birleri çal, araları sonra doldur.",
+          "ipucu": "Tek, sonra altı küçük.",
+          "hedef": {
+            "desen": "D-DTDTDTD-DTDTDT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Keep the accent in your hands",
+            "anlatim": "In a story from the same book a flower is placed on the drummer's cap and does not fall. Stand steady too. On one the right hand strikes once; on two, three and four the hands play two alternating strokes per count.",
+            "bak": "Is the stroke on one calm?",
+            "kurtarma": "Play the ones first, fill the gaps later.",
+            "ipucu": "One single, then six small."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendini dinle",
+          "anlatim": "Bir dakika kadar, istediğin hızda sağ sol çal. Kaynaklar bu davulun sesini parlak ve keskin diye anlatır. Kulağın yorulursa bırak.",
+          "bak": "Omuzların gevşek mi?",
+          "kontrol": "Vuruşlar durmadan ve eşit akıyor.",
+          "kurtarma": "Omzun kalkıyorsa çubukları alçalt.",
+          "ipucu": "Yavaş ve eşit, hızlı ve dağınıktan iyidir.",
+          "en": {
+            "baslik": "Listen to yourself",
+            "anlatim": "For about a minute, play right left at any speed you like. The sources describe the sound of this drum as bright and piercing. If your ears get tired, stop.",
+            "bak": "Are your shoulders loose?",
+            "kurtarma": "If a shoulder creeps up, lower the sticks.",
+            "ipucu": "Slow and even beats fast and messy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "jiegu-4",
+      "enstruman": "jiegu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Çubuk ve avuç",
+      "en": "Stick and palm",
+      "alt": "Öteki çalış biçimi",
+      "alt_en": "The other way to play",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol çubuğu bırak",
+          "anlatim": "Bu davul bir elde çubuk, öteki elde avuçla da çalınmış. D sağ çubuk, T sol avuç demek. Birde ve üçte çubukla, ikide ve dörtte avucunla hafifçe vur.",
+          "bak": "Avuç deriye yumuşak mı değiyor?",
+          "kontrol": "Çubuğun ve avucun sesi birbirinden ayrılıyor.",
+          "kurtarma": "Avucun acıyorsa daha hafif vur.",
+          "ipucu": "Biri tahta, biri ten.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Put the left stick down",
+            "anlatim": "This drum was also played with a stick in one hand and the palm of the other. D is the right stick, T the left palm. Use the stick on one and three and tap gently with your palm on two and four.",
+            "bak": "Does the palm land softly?",
+            "kurtarma": "If your palm hurts, tap more gently.",
+            "ipucu": "One is wood, one is skin."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki çubuk, bir avuç",
+          "anlatim": "Birde çubukla iki kez vur: bir ve. İkide avucunla bir kez vur. Üçte ve dörtte aynısını yap.",
+          "bak": "Çubuk vuruşları eşit mi?",
+          "kontrol": "Kısa kısa çubuk, ardından uzun avuç duyuluyor.",
+          "kurtarma": "Çubuk ikilisini ayrı çalış.",
+          "ipucu": "Kısa kısa, uzun.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Two sticks, one palm",
+            "anlatim": "Strike twice with the stick on one: one and. Tap once with the palm on two. Do the same on three and four.",
+            "bak": "Are the stick strokes even?",
+            "kurtarma": "Practise the stick pair alone.",
+            "ipucu": "Short short, long."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Avuç kapatsın",
+          "anlatim": "Çubukla birde, ikide ve üçte vur, dörtte avuçla kapat. İkinci ölçüde birde çubuk, ikide avuç, sonra iki sayı bekle.",
+          "bak": "Son iki sayıda ellerin havada mı?",
+          "kontrol": "Beşinci vuruştan sonra bir avuç ve sessizlik geliyor.",
+          "kurtarma": "Ölçüleri ayrı çalış.",
+          "ipucu": "Avuç cümlenin noktasıdır.",
+          "hedef": {
+            "desen": "DDDTDT--",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Close with the palm",
+            "anlatim": "Strike with the stick on one, two and three and close with the palm on four. In the second bar play stick on one, palm on two, then wait two counts.",
+            "bak": "Are your hands off the drum for the last two counts?",
+            "kurtarma": "Practise the bars separately.",
+            "ipucu": "The palm is the full stop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "jiegu-5",
+      "enstruman": "jiegu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Saraydan küçük bir geçit",
+      "en": "A small court procession",
+      "alt": "Yavaş açılış, hızlı bitiş",
+      "alt_en": "Slow start, quick finish",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Açılış",
+          "anlatim": "Yeniden iki çubuk al. D sağ, T sol. Birde sağ, üçte sol vur, ikide ve dörtte bekle. İki ölçü çal. Parça bu ders için yazıldı.",
+          "bak": "Beklemeleri tam sayıyor musun?",
+          "kontrol": "Dört seyrek vuruş duyuluyor.",
+          "kurtarma": "Acele ediyorsan sayıları fısılda.",
+          "ipucu": "Boşluk da müziktir.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The opening",
+            "anlatim": "Take both sticks again. D is right, T is left. Right on one, left on three, wait on two and four. Play two bars. The piece was written for this lesson.",
+            "bak": "Do you count the waits in full?",
+            "kurtarma": "If you rush, whisper the numbers.",
+            "ipucu": "Silence is music too."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Coşku",
+          "anlatim": "Her sayıya sağ ve sol birer vuruş koyarak üç sayı çal, dörtte yalnız sağ elle bir kez vur. Kaynaklar bu davulun hızlı ezgilere çok yakıştığını söyler.",
+          "bak": "Dörtte tek vuruşta mı duruyorsun?",
+          "kontrol": "Altı kısa, bir uzun vuruş geliyor.",
+          "kurtarma": "Tempoyu düşür, vuruşları küçült.",
+          "ipucu": "Altı küçük, bir tek.",
+          "hedef": {
+            "desen": "DTDTDTD-DTDTDTD-",
+            "tempo": 55,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The rush",
+            "anlatim": "For three counts play one right and one left stroke per count, then a single right stroke on four. The sources say this drum suits fast music especially well.",
+            "bak": "Do you stop at one stroke on four?",
+            "kurtarma": "Lower the tempo and shrink the strokes.",
+            "ipucu": "Six small, one single."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Geçidin tamamı",
+          "anlatim": "Önce açılış: sekiz sayı boyunca birde, üçte, beşte ve yedide tek vuruş, sağ ve sol sırayla. Sonra coşkuyu iki kez çal. Bitince çubukları bırak, bileklerini dinlendir.",
+          "bak": "Açılıştan coşkuya geçerken sayı hızlanmıyor mu?",
+          "kontrol": "Seyrek vuruşlar sıklaşıyor, sonda tek vuruş kalıyor.",
+          "kurtarma": "İki bölümü ayrı çal, sonra ekle.",
+          "ipucu": "Sayı aynı, vuruş çok.",
+          "hedef": {
+            "desen": "D---T---D---T---DTDTDTD-DTDTDTD-",
+            "tempo": 55,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The whole procession",
+            "anlatim": "First the opening: over eight counts strike on one, three, five and seven, right and left in turn. Then play the rush twice. When you finish, put the sticks down and rest your wrists.",
+            "bak": "Does the count stay steady as you go into the rush?",
+            "kurtarma": "Play the two parts apart, then join them.",
+            "ipucu": "Same count, more strokes."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "lyre-1",
+   "enstruman": "lyre",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Askı ve mızrap",
+   "en": "Sling and plectrum",
+   "alt": "Eğik tutuş, ilk tarama",
+   "alt_en": "A slanted hold and a first sweep",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Lir öne yatar",
+     "anlatim": "Bu dersler eski Yunan'ın yedi telli küçük liri içindir. Otur, liri bedeninin sol yanına al, üst ucunu biraz öne, senden uzağa yatır. Sol bileğini askıdan geçir; elin iki kolun arasından tellere arkadan ulaşsın.",
+     "bak": "Askı çalgıyı bileğinle birlikte taşıyor mu?",
+     "kontrol": "Sol parmakların serbest, lir devrilmiyor.",
+     "kurtarma": "Lir kayıyorsa askıyı kısalt.",
+     "ipucu": "Sol bilek askıda, parmaklar boşta.",
+     "en": {
+      "baslik": "The lyre leans forward",
+      "anlatim": "These lessons are for the small seven-string lyre of ancient Greece. Sit, hold it against your left side and tilt its top a little away from you. Pass your left wrist through the sling so the hand reaches the strings from behind, between the arms.",
+      "bak": "Does the sling carry the lyre along with your wrist?",
+      "kurtarma": "If the lyre slides, shorten the sling.",
+      "ipucu": "Left wrist in the sling, fingers free."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dışa doğru tara",
+     "anlatim": "Mızrabı sağ eline al. X, yedi telin hepsinden tek hareketle dışa doğru geçmek. Birde tara, ikide, üçte, dörtte sesi dinle. İki kez yap.",
+     "bak": "Hareketin son telin ötesinde mi bitiyor?",
+     "kontrol": "Yedi tel tek bir geniş ses gibi açılıyor.",
+     "kurtarma": "Tellere takılıyorsan mızrabın yalnız ucunu değdir.",
+     "ipucu": "Tara, bırak, dinle.",
+     "en": {
+      "baslik": "Sweep outward",
+      "anlatim": "Take the plectrum in your right hand. X means crossing all seven strings outward in one motion. Sweep on one, listen on two, three and four. Do it twice.",
+      "bak": "Does the motion end beyond the last string?",
+      "kurtarma": "If you catch on the strings, touch them with the tip only.",
+      "ipucu": "Sweep, let go, listen."
+     },
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçte bir",
+     "anlatim": "Aynı taramayı üçerli say: birde tara, ikide ve üçte bekle. Üç kez üst üste. Ellerin sakin kalsın, ses kendi sönsün.",
+     "bak": "Üç tarama eşit güçte mi?",
+     "kontrol": "Üç geniş ses, aralarında ikişer sayı boşluk.",
+     "kurtarma": "Erken vuruyorsan boş sayıları fısılda.",
+     "ipucu": "Bir tara, iki üç bekle.",
+     "en": {
+      "baslik": "Every third count",
+      "anlatim": "Count the same sweep in threes: sweep on one, wait on two and three. Three times in a row. Keep your hands calm and let the sound fade.",
+      "bak": "Are the three sweeps equally strong?",
+      "kurtarma": "If you come in early, whisper the empty counts.",
+      "ipucu": "Sweep on one, wait two, three."
+     },
+     "hedef": {
+      "vurus": "X - - X - - X - -",
+      "tempo": 80,
+      "olcu": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "lyre-2",
+   "enstruman": "lyre",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Parmaklar telleri bilir",
+   "en": "Fingers know their strings",
+   "alt": "Sol elle tek tek çekmek",
+   "alt_en": "Plucking single strings with the left hand",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Yedi teli sırala",
+     "anlatim": "Lirde basılacak sap yoktur, her tel tek ses verir. Sana en yakın tel en kalın sestir, en uzaktaki en ince. Sol parmağınla yakından uzağa birer kez çek ve sırayı dinle.",
+     "bak": "Ses her telde biraz inceliyor mu?",
+     "kontrol": "Yedi ses basamak basamak yükseliyor.",
+     "kurtarma": "Sıra bozuksa çalgı akortsuzdur; akordu bilen birine yaptır.",
+     "ipucu": "Yakın kalın, uzak ince.",
+     "en": {
+      "baslik": "Line up the seven strings",
+      "anlatim": "The lyre has no neck to press on, so each string gives one note. The string nearest you is the lowest, the farthest is the highest. Pluck each once with the left hand, near to far, and hear the order.",
+      "bak": "Does each string sound a little higher?",
+      "kurtarma": "If the order is broken, the lyre is out of tune; ask someone who can tune it.",
+      "ipucu": "Near is low, far is high."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç durak",
+     "anlatim": "D başparmakla en yakın tel, T orta parmakla tam ortadaki tel, K serçe parmakla en uzak tel. D, T, K, T çal.",
+     "bak": "Orta teli bakmadan bulabiliyor musun?",
+     "kontrol": "Kalın, orta, ince, orta sesleri ayrı ayrı duyuluyor.",
+     "kurtarma": "Serçe parmağın zayıfsa yalnız T ile K arasında gidip gel.",
+     "ipucu": "Başparmak yakın, serçe uzak.",
+     "en": {
+      "baslik": "Three stops",
+      "anlatim": "D is the thumb on the nearest string, T the middle finger on the very middle string, K the little finger on the farthest. Play D, T, K, T.",
+      "bak": "Can you find the middle string without looking?",
+      "kurtarma": "If the little finger is weak, go back and forth between T and K only.",
+      "ipucu": "Thumb near, little finger far."
+     },
+     "hedef": {
+      "desen": "DTKT",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzaktan yakına",
+     "anlatim": "Yönü çevir: K, T, D, sus. Sonra ortada bekle: T, T, D, sus. Dördüncü ve sekizinci sayılarda çalma.",
+     "bak": "Sus geldiğinde parmakların havada mı kalıyor?",
+     "kontrol": "İki kısa cümle, ikisi de en kalın telde bitiyor.",
+     "kurtarma": "İki cümleyi önce ayrı çal.",
+     "ipucu": "Her cümle eve, yakın tele döner.",
+     "en": {
+      "baslik": "From far to near",
+      "anlatim": "Turn it round: K, T, D, rest. Then stay in the middle: T, T, D, rest. Do not play on counts four and eight.",
+      "bak": "Do your fingers hover when the rest comes?",
+      "kurtarma": "Play the two phrases separately first.",
+      "ipucu": "Each phrase comes home to the near string."
+     },
+     "hedef": {
+      "desen": "KTD-TTD-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lyre-3",
+   "enstruman": "lyre",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Parlak ve boğuk",
+   "en": "Bright and dull",
+   "alt": "Sol el telleri kapatır",
+   "alt_en": "The left hand damps the strings",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kapalı tarama",
+     "anlatim": "Sol parmaklarını tellere hafifçe değdir ve tara: ses kesilmez ama ölü ve boğuk olur. T bu boğuk tarama, D parmaklar uzakta parlak tarama. D, D, T, T çal.",
+     "bak": "T'de çınlama kayboluyor mu?",
+     "kontrol": "İki parlak, iki boğuk ses.",
+     "kurtarma": "T hâlâ çınlıyorsa daha çok parmağını tellere yasla.",
+     "ipucu": "Değ, basma.",
+     "en": {
+      "baslik": "A covered sweep",
+      "anlatim": "Rest your left fingers lightly on the strings and sweep: the sound does not vanish, but it turns dull and dead. T is this dull sweep, D the bright one with fingers away. Play D, D, T, T.",
+      "bak": "Does the ringing disappear on T?",
+      "kurtarma": "If T still rings, lay more fingers on the strings.",
+      "ipucu": "Touch, do not press."
+     },
+     "hedef": {
+      "desen": "DDTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aç kapa",
+     "anlatim": "Aynı iki sesi sırayla çal: D T D T D T D D. Sağ el hiç durmadan aynı taramayı yapar, değişikliği sol el yapar.",
+     "bak": "Sağ elin hep aynı mı hareket ediyor?",
+     "kontrol": "Parlak ve boğuk sesler ritim gibi yer değiştiriyor.",
+     "kurtarma": "İki el karışırsa önce yalnız sol elini aç kapa.",
+     "ipucu": "Sağ el sabit, sol el kapı.",
+     "en": {
+      "baslik": "Open and shut",
+      "anlatim": "Alternate the two sounds: D T D T D T D D. The right hand keeps making the same sweep; the left hand makes the change.",
+      "bak": "Is the right hand always moving the same way?",
+      "kurtarma": "If the hands get confused, open and close the left alone first.",
+      "ipucu": "Right hand steady, left hand a door."
+     },
+     "hedef": {
+      "desen": "DTDTDTDD",
+      "tempo": 63,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tek tel kalsın",
+     "anlatim": "Şimdi orta parmağını kaldır, öbür parmakların değmeye devam etsin. Tarayınca ortadaki tel öne çıkar. Dört sayıda dört kez tara: X X X X.",
+     "bak": "Boğuk gürültünün içinden tek bir ses parlıyor mu?",
+     "kontrol": "Orta tel çınlıyor, öbürleri donuk.",
+     "kurtarma": "Birden çok tel çınlıyorsa parmaklarını biraz yatır.",
+     "ipucu": "Kaldırdığın parmak ezgiyi seçer.",
+     "en": {
+      "baslik": "Leave one string",
+      "anlatim": "Now lift the middle finger while the others keep touching. When you sweep, the middle string stands out. Sweep four times over four counts: X X X X.",
+      "bak": "Does one note shine through the dull noise?",
+      "kurtarma": "If several strings ring, flatten your fingers a little.",
+      "ipucu": "The finger you lift chooses the tune."
+     },
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "lyre-4",
+   "enstruman": "lyre",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Söz susunca",
+   "en": "When the voice pauses",
+   "alt": "Ezgiyi parmak, arayı mızrap çalar",
+   "alt_en": "Fingers for the tune, plectrum for the gaps",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Parmak ve mızrap",
+     "anlatim": "Lirci iki yolu sırayla kullanırdı. D mızrapla tarama, T sol elin orta parmağıyla ortadaki teli çekmek. T, T, T, D çal.",
+     "bak": "T yumuşak, D parlak mı?",
+     "kontrol": "Üç yumuşak ses ve bir geniş tarama.",
+     "kurtarma": "D çok sertse mızrabı daha gevşek tut.",
+     "ipucu": "Üç fısıltı, bir parıltı.",
+     "en": {
+      "baslik": "Finger and plectrum",
+      "anlatim": "The lyre player used two ways in turn. D is a plectrum sweep, T is plucking the middle string with the left middle finger. Play T, T, T, D.",
+      "bak": "Is T soft and D bright?",
+      "kurtarma": "If D is too harsh, hold the plectrum more loosely.",
+      "ipucu": "Three whispers, one flash."
+     },
+     "hedef": {
+      "desen": "TTTD",
+      "tempo": 63,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Şarkıya yer aç",
+     "anlatim": "Lir çoğunlukla şarkı söyleyene eşlik ederdi. T sesini mırıldanarak üç sayı çal, ses susunca D ile tara: T T T D, sonra T - T D. İkinci cümlede ikinci sayı boş.",
+     "bak": "Tarama mırıltının bittiği yere mi düşüyor?",
+     "kontrol": "Ses ve tarama birbirinin üstüne binmiyor.",
+     "kurtarma": "Mırıldanmak zorsa önce yalnız çal.",
+     "ipucu": "Önce söz, sonra tel.",
+     "en": {
+      "baslik": "Leave room for the song",
+      "anlatim": "The lyre mostly backed a singer. Hum the T note while playing it for three counts, then sweep D when the voice stops: T T T D, then T - T D. In the second phrase count two is empty.",
+      "bak": "Does the sweep fall where the humming ends?",
+      "kurtarma": "If humming is hard, just play first.",
+      "ipucu": "Words first, then strings."
+     },
+     "hedef": {
+      "desen": "TTTDT-TD",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kurbağalar'daki tıngırtı",
+     "anlatim": "Aristofanes'in bir oyununda lir taklidi ağızla yapılır: flat-to-trat-to-flat-to-trat. Her heceye bir tarama koy, sekizinci sayı sus. Hecelerin gerçek uzunluğunu bilmiyoruz, eşit sayıyoruz.",
+     "bak": "Yedi hece ve yedi tarama tutuyor mu?",
+     "kontrol": "Yedi vuruşluk bir şaka gibi tıngırdıyor.",
+     "kurtarma": "Önce yalnız ağızla söyle, sonra tara.",
+     "ipucu": "Yedi tara, bir sus.",
+     "en": {
+      "baslik": "The strum in the Frogs",
+      "anlatim": "In a play by Aristophanes the lyre is imitated by mouth: phlat-to-thrat-to-phlat-to-thrat. Give each syllable one sweep and rest on count eight. We do not know the true lengths, so we count them evenly.",
+      "bak": "Do seven syllables match seven sweeps?",
+      "kurtarma": "Say it aloud first, then sweep.",
+      "ipucu": "Seven sweeps, one rest."
+     },
+     "hedef": {
+      "vurus": "X X X X X X X -",
+      "tempo": 84,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "lyre-5",
+   "enstruman": "lyre",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Telin ortasındaki ses",
+   "en": "The note in the middle",
+   "alt": "Hafif dokunuşla ince ses",
+   "alt_en": "A high note from a light touch",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yarıda dokun",
+     "anlatim": "Eski kaynaklar 'bölme' denen bir hüneri anlatır. Bir teli çal: D. Sonra telin tam ortasına parmağını hafifçe değdir, teli çal ve parmağını hemen çek: T, aynı sesin incesi. D, D, T, T.",
+     "bak": "T, D'nin ince ikizi gibi mi?",
+     "kontrol": "İki kalın, iki ince ve cam gibi ses.",
+     "kurtarma": "T boğuk çıkıyorsa parmağını daha çabuk kaldır.",
+     "ipucu": "Değ, çal, çek.",
+     "en": {
+      "baslik": "Touch halfway",
+      "anlatim": "Ancient sources describe a trick called 'division'. Play one string: D. Then touch its exact middle lightly, play it and lift at once: T, the same note but high. D, D, T, T.",
+      "bak": "Is T like the high twin of D?",
+      "kurtarma": "If T is dull, lift the finger sooner.",
+      "ipucu": "Touch, play, lift."
+     },
+     "hedef": {
+      "desen": "DDTT",
+      "tempo": 52,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yankı",
+     "anlatim": "İki sesi sırayla çal ve sonuna sus koy: D T D T D D T sus. İnce ses kalın sesin yankısı gibi olsun.",
+     "bak": "Son ince ses susun içinde sürüyor mu?",
+     "kontrol": "Kalın ses soruyor, ince ses yankılanıyor.",
+     "kurtarma": "Ortayı kaçırıyorsan telin yarısını gözünle yeniden bul.",
+     "ipucu": "Kalın sorar, ince yankılar.",
+     "en": {
+      "baslik": "Echo",
+      "anlatim": "Alternate the two notes and end with a rest: D T D T D D T rest. Let the high note be an echo of the low one.",
+      "bak": "Does the last high note live on into the rest?",
+      "kurtarma": "If you miss the middle, find the halfway point by eye again.",
+      "ipucu": "Low asks, high echoes."
+     },
+     "hedef": {
+      "desen": "DTDTDDT-",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Geniş nefes",
+     "anlatim": "Hünerden sonra sade bir tarama iyi gelir. Birde ve üçte tara, ikide ve dörtte bekle; iki ölçü çal.",
+     "bak": "Bekleme sayılarında teller çınlıyor mu?",
+     "kontrol": "Dört geniş tarama, dört sakin boşluk.",
+     "kurtarma": "Acele ediyorsan ayağını yere vur.",
+     "ipucu": "Tara, bekle.",
+     "en": {
+      "baslik": "A wide breath",
+      "anlatim": "After a trick, plain sweeps feel good. Sweep on one and three, wait on two and four; play two bars.",
+      "bak": "Do the strings ring through the waiting counts?",
+      "kurtarma": "If you rush, tap your foot.",
+      "ipucu": "Sweep, wait."
+     },
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 72,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "lyre-6",
+   "enstruman": "lyre",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir lir gösterisi",
+   "en": "A small lyre performance",
+   "alt": "Giriş, söz ve kapanış",
+   "alt_en": "Opening, song and close",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Giriş",
+     "anlatim": "Mızrap en çok girişlerde ve aralarda duyulurdu. Üç taramayla başla, dördüncü sayıda sus; sonra bir uzun tarama daha.",
+     "bak": "Son tarama dört sayı boyunca sönüyor mu?",
+     "kontrol": "Üç vuruş, bir sus, bir uzun ses.",
+     "kurtarma": "Son sesi elinle kapatma.",
+     "ipucu": "Üç kısa, bir uzun.",
+     "en": {
+      "baslik": "Opening",
+      "anlatim": "The plectrum was heard mostly in openings and links. Start with three sweeps, rest on count four, then one more long sweep.",
+      "bak": "Does the last sweep fade across four counts?",
+      "kurtarma": "Do not stop the last sound with your hand.",
+      "ipucu": "Three short, one long."
+     },
+     "hedef": {
+      "vurus": "X X X - X - - -",
+      "tempo": 72,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Söz",
+     "anlatim": "Parmakla küçük bir ezgi: D yakın tel, T ortadaki, K uzaktaki. D T T K, T T D sus. Sözsüz mırıldanarak birlikte git; ders için yazıldı.",
+     "bak": "K, ezginin en yüksek yeri mi?",
+     "kontrol": "Ezgi yakın telden çıkıp yakın tele dönüyor.",
+     "kurtarma": "K'da aksıyorsan serçe parmağını önceden tele yaklaştır.",
+     "ipucu": "Çık, tepe, in, sus.",
+     "en": {
+      "baslik": "Song",
+      "anlatim": "A small tune with the fingers: D near string, T middle, K far. D T T K, T T D rest. Hum along without words; it was written for this lesson.",
+      "bak": "Is K the highest point of the tune?",
+      "kurtarma": "If you stumble on K, bring the little finger close early.",
+      "ipucu": "Up, top, down, rest."
+     },
+     "hedef": {
+      "desen": "DTTKTTD-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kapanış",
+     "anlatim": "Burada D parlak tarama, T sol elin kapadığı boğuk tarama. T T D sus, T T D sus. Son parlak sesi sönene kadar dinle.",
+     "bak": "Boğuk ve parlak ses açıkça ayrı mı?",
+     "kontrol": "İki kez hazırlık, iki kez parıltı.",
+     "kurtarma": "Harflerin anlamı değişti: önce iki sesi tek tek dene.",
+     "ipucu": "Boğuk, boğuk, parlak.",
+     "en": {
+      "baslik": "Close",
+      "anlatim": "Here D is a bright sweep and T a dull sweep damped by the left hand. T T D rest, T T D rest. Listen until the last bright sound is gone.",
+      "bak": "Are dull and bright clearly different?",
+      "kurtarma": "The letters changed meaning: try the two sounds singly first.",
+      "ipucu": "Dull, dull, bright."
+     },
+     "hedef": {
+      "desen": "TTD-TTD-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

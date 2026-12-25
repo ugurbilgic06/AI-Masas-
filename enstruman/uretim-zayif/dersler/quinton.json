@@ -1,0 +1,501 @@
+{
+  "dersler": [
+    {
+      "id": "quinton-1",
+      "enstruman": "quinton",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dizlerin üstünde bir keman",
+      "en": "A violin on the knees",
+      "alt": "Tutuş ve en kalın iki tel",
+      "alt_en": "Hold and the two lowest strings",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dik yerleştir",
+          "anlatim": "Quinton 18. yüzyıl Fransası’nda çalınan beş telli bir çalgıdır. Gövdesi kemana benzer ama omuza konmaz. Otur, çalgıyı dizlerinin üstüne dik koy. Sapı yukarı baksın.",
+          "bak": "Sap yukarıda, gövde dizlerinde mi?",
+          "kontrol": "Çalgı dik duruyor, omzuna değmiyor.",
+          "kurtarma": "Kayıyorsa dizlerini birbirine biraz yaklaştır.",
+          "ipucu": "Keman gövdesi, viol tutuşu.",
+          "en": {
+            "baslik": "Set it upright",
+            "anlatim": "The quinton is a five-string instrument played in 18th-century France. Its body looks like a violin, but it does not go on the shoulder. Sit down and rest it upright on your knees with the neck pointing up.",
+            "bak": "Is the neck up and the body on your knees?",
+            "kurtarma": "If it slips, bring your knees a little closer together.",
+            "ipucu": "Violin body, viol hold."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yayı ters tut",
+          "anlatim": "Kemancı yayı üstten tutar. Burada sağ elini çevir, avucun yukarı baksın ve yayı alttan tut. Tele değmeden havada birkaç kez sağa ve sola götür. Elin kasılırsa bırak ve dinlen.",
+          "bak": "Avucun yukarı bakıyor mu?",
+          "kontrol": "Yay avucun yukarıdayken düşmeden gidip geliyor.",
+          "kurtarma": "Yay ağır geliyorsa elini sopanın ortasına doğru biraz kaydır.",
+          "ipucu": "Avuç yukarı.",
+          "en": {
+            "baslik": "Turn the bow hand over",
+            "anlatim": "A violinist holds the bow from above. Here you turn your right hand over so the palm faces up, and hold the bow from below. Move it left and right in the air a few times. If your hand tenses, let go and rest.",
+            "bak": "Is your palm facing up?",
+            "kurtarma": "If the bow feels heavy, slide your hand slightly toward the middle of the stick.",
+            "ipucu": "Palm up."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En kalın tel: Sol",
+          "anlatim": "Teller kalından inceye Sol, Re, La, Re, Sol sıralanır. En kalın telin Sol sesini (G3) sol elinle basmadan çal. Her yay iki vuruş sürsün. Toplam iki ses.",
+          "bak": "Yalnız kalın tel mi çınlıyor?",
+          "kontrol": "İki uzun, pes Sol duyuyorsun.",
+          "kurtarma": "Yandaki tel de ses veriyorsa yayın açısını değiştir.",
+          "ipucu": "Boş tel, uzun yay.",
+          "en": {
+            "baslik": "Lowest string: G",
+            "anlatim": "From low to high the strings are G, D, A, D, G. Play the lowest string, G (G3), without pressing anything with your left hand. Each bow lasts two beats. Two notes in all.",
+            "bak": "Is only the lowest string sounding?",
+            "kurtarma": "If the next string sounds too, change the angle of the bow.",
+            "ipucu": "Open string, long bow.",
+            "yer": "string 5, string 5"
+          },
+          "hedef": {
+            "notalar": "G3 G3",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "5. tel, 5. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanındaki Re",
+          "anlatim": "Bir ince tele geç: Re (D4). Kemandaki gibi bu iki telin arası beşlidir. Sol, Re, Sol, Re çal. Her ses iki vuruş.",
+          "bak": "Tel değişirken yalnız yayın açısı mı değişiyor?",
+          "kontrol": "Pes ve tiz iki ses temiz biçimde ayrılıyor.",
+          "kurtarma": "İki tel birden çınlıyorsa geçmeden önce yayı durdur.",
+          "ipucu": "Sol, Re, Sol, Re.",
+          "en": {
+            "baslik": "The D beside it",
+            "anlatim": "Move one string higher: D (D4). As on the violin, these two strings are a fifth apart. Play G, D, G, D. Each note lasts two beats.",
+            "bak": "Is only the bow angle changing between strings?",
+            "kurtarma": "If both strings ring, stop the bow before you cross.",
+            "ipucu": "G, D, G, D.",
+            "yer": "strings 5 4 5 4"
+          },
+          "hedef": {
+            "notalar": "G3 D4 G3 D4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "5 4 5 4. tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinton-2",
+      "enstruman": "quinton",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İterek başla",
+      "en": "Start with a push",
+      "alt": "Kemanın tersi yay yönü",
+      "alt_en": "Bowing the opposite way to a violin",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Y ve A",
+          "anlatim": "Bu çalgıda yay yönleri kemanın tersidir. Y yayı itmek, A çekmek demektir. En kalın telde it, çek, it, çek. Güçlü saydığın birinci ve üçüncü vuruş itişe gelsin.",
+          "bak": "Birinci vuruşta yayı itiyor musun?",
+          "kontrol": "Dört ses var, birinci ve üçüncü itişle geliyor.",
+          "kurtarma": "Yön karışıyorsa önce telsiz, havada say.",
+          "ipucu": "İt, çek, it, çek.",
+          "en": {
+            "baslik": "Y and A",
+            "anlatim": "On this instrument the bow directions are the reverse of the violin. Y means push, A means pull. On the lowest string go push, pull, push, pull. Let the strong beats, one and three, fall on the push.",
+            "bak": "Are you pushing on beat one?",
+            "kurtarma": "If you mix them up, count in the air first.",
+            "ipucu": "Push, pull, push, pull."
+          },
+          "hedef": {
+            "vurus": "Y A Y A",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçlü sayış",
+          "anlatim": "Şimdi üçe kadar say: it, çek, çek. İki çekiş arasında yayı kaldırıp başa al. Kalıp iki kez gelir. Güçlü vuruş hep itiş olsun.",
+          "bak": "İki çekiş arasında yayı kaldırabiliyor musun?",
+          "kontrol": "Bir güçlü, iki hafif vuruş iki kez duyuluyor.",
+          "kurtarma": "Yetişemiyorsan daha kısa yaylar kullan.",
+          "ipucu": "İt, çek, çek.",
+          "en": {
+            "baslik": "Counting in three",
+            "anlatim": "Now count to three: push, pull, pull. Lift the bow and reset it between the two pulls. The pattern comes twice. Keep the strong beat on the push.",
+            "bak": "Can you lift the bow between the two pulls?",
+            "kurtarma": "If you cannot keep up, use shorter bows.",
+            "ipucu": "Push, pull, pull."
+          },
+          "hedef": {
+            "vurus": "Y A A Y A A",
+            "tempo": 60,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yönle iki tel",
+          "anlatim": "Birinci vuruş kalın Sol, itişle. İkinci vuruş Re, çekişle. Bunu dört kez yap. Sekiz ses var, her biri bir vuruş.",
+          "bak": "Sol hep itişe mi denk geliyor?",
+          "kontrol": "Pes ve tiz ses sekiz vuruş boyunca sırayla geliyor.",
+          "kurtarma": "Yön kayarsa dur ve itişle yeniden başla.",
+          "ipucu": "Sol iterek, Re çekerek.",
+          "en": {
+            "baslik": "Two strings with direction",
+            "anlatim": "Beat one is low G on a push. Beat two is D on a pull. Do this four times. There are eight notes, one beat each.",
+            "bak": "Does G always land on a push?",
+            "kurtarma": "If the directions slip, stop and restart with a push.",
+            "ipucu": "G on the push, D on the pull.",
+            "yer": "strings 5 4 5 4 5 4 5 4"
+          },
+          "hedef": {
+            "notalar": "G3 D4 G3 D4 G3 D4 G3 D4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60,
+            "yer": "5 4 5 4 5 4 5 4. tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinton-3",
+      "enstruman": "quinton",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ortadaki La",
+      "en": "The A in the middle",
+      "alt": "Üçüncü tel ve tel atlama",
+      "alt_en": "The third string and skipping a string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La’yı bul",
+          "anlatim": "Ortadaki tel La’dır (A4). Re ile La arası da beşlidir. Re, La, La, Re çal. Her ses bir vuruş.",
+          "bak": "Ortadaki teli tek başına çalabiliyor musun?",
+          "kontrol": "İki La ortada, iki Re kenarda duyuluyor.",
+          "kurtarma": "Orta tel iki komşusu arasında dardır, yayı daha dikkatli eğ.",
+          "ipucu": "Re, La, La, Re.",
+          "en": {
+            "baslik": "Find A",
+            "anlatim": "The middle string is A (A4). D and A are also a fifth apart. Play D, A, A, D. Each note lasts one beat.",
+            "bak": "Can you play the middle string alone?",
+            "kurtarma": "The middle string has neighbours on both sides, so tilt the bow carefully.",
+            "ipucu": "D, A, A, D.",
+            "yer": "strings 4 3 3 4"
+          },
+          "hedef": {
+            "notalar": "D4 A4 A4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "4 3 3 4. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç tel yukarı",
+          "anlatim": "Kalından ortaya çık: Sol, Re, La. İlk iki ses bir vuruş, La iki vuruş sürsün. Kemanın da en kalın üç teli böyledir.",
+          "bak": "Her adım aynı büyüklükte mi geliyor?",
+          "kontrol": "Üç ses eşit adımlarla inceliyor.",
+          "kurtarma": "Atlarken tel kaçıyorsa sesleri tek tek durarak çal.",
+          "ipucu": "Sol, Re, La uzun.",
+          "en": {
+            "baslik": "Up three strings",
+            "anlatim": "Climb from the lowest to the middle: G, D, A. The first two notes last one beat, A lasts two. The three lowest violin strings are the same.",
+            "bak": "Does each step sound the same size?",
+            "kurtarma": "If you miss a string, stop between notes.",
+            "ipucu": "G, D, long A.",
+            "yer": "strings 5 4 3"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "5 4 3. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tel atla",
+          "anlatim": "Şimdi Re’yi atla: Sol, La, Sol, La. Yay aradaki telin üstünden geçerken kısa bir an havaya kalksın. Her ses iki vuruş.",
+          "bak": "Aradaki Re susuyor mu?",
+          "kontrol": "Yalnız iki ayrı ses duyuluyor.",
+          "kurtarma": "Re araya giriyorsa yayı biraz daha kaldır.",
+          "ipucu": "Aradaki teli atla.",
+          "en": {
+            "baslik": "Skip a string",
+            "anlatim": "Now skip D: G, A, G, A. Let the bow leave the string for a moment as it passes over the one in between. Each note lasts two beats.",
+            "bak": "Does the D in between stay silent?",
+            "kurtarma": "If D sneaks in, lift the bow a little more.",
+            "ipucu": "Skip the string between.",
+            "yer": "strings 5 3 5 3"
+          },
+          "hedef": {
+            "notalar": "G3 A4 G3 A4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "5 3 5 3. tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinton-4",
+      "enstruman": "quinton",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dörtlüye geçiş",
+      "en": "Into the fourths",
+      "alt": "İnce Re ve ince Sol",
+      "alt_en": "High D and high G",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İnce Re",
+          "anlatim": "La’dan sonra düzen değişir. İnce Re (D5), La’nın yalnız dört basamak üstündedir. La, Re, La, Re çal. Her ses bir vuruş. Teller incedir, akort ederken yavaş ger ve yüzünü uzak tut.",
+          "bak": "Bu aralık Sol ile Re arasından dar mı?",
+          "kontrol": "La ile Re birbirine yakın iki ses gibi geliyor.",
+          "kurtarma": "Emin değilsen önce Sol ve Re’yi, sonra La ve Re’yi çal.",
+          "ipucu": "La, ince Re.",
+          "en": {
+            "baslik": "High D",
+            "anlatim": "The pattern changes after A. High D (D5) is only a fourth above A. Play A, D, A, D. Each note lasts one beat. The strings are thin, so tune up slowly and keep your face away.",
+            "bak": "Is this gap narrower than G to D?",
+            "kurtarma": "If unsure, play G and D first, then A and D.",
+            "ipucu": "A, high D.",
+            "yer": "strings 3 2 3 2"
+          },
+          "hedef": {
+            "notalar": "A4 D5 A4 D5",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "3 2 3 2. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce Sol",
+          "anlatim": "En ince tel Sol’dür (G5). Kemanda bu tel yoktur, viol ailesinden gelir. İnce Re, Sol, Sol, Re çal. Her ses bir vuruş, yayı hafif tut.",
+          "bak": "En ince tel çığlık atmadan çınlıyor mu?",
+          "kontrol": "İki ince Sol ortada duyuluyor.",
+          "kurtarma": "Ses cırlıyorsa yaya daha az ağırlık ver.",
+          "ipucu": "Hafif yay.",
+          "en": {
+            "baslik": "High G",
+            "anlatim": "The highest string is G (G5). A violin does not have it: it comes from the viol family. Play high D, G, G, D. One beat each, with a light bow.",
+            "bak": "Does the thinnest string ring without squealing?",
+            "kurtarma": "If it squeals, put less weight on the bow.",
+            "ipucu": "Light bow.",
+            "yer": "strings 2 1 1 2"
+          },
+          "hedef": {
+            "notalar": "D5 G5 G5 D5",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "2 1 1 2. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aynı adlı teller",
+          "anlatim": "İki Sol ve iki Re telin var. Kalın Sol, ince Sol, kalın Re, ince Re çal. Her biri iki vuruş. Atlarken yayı havadan geçir.",
+          "bak": "Aynı adlı sesler birbirinin ince kardeşi gibi mi?",
+          "kontrol": "Sesler ikişer ikişer eşleşiyor.",
+          "kurtarma": "Uzak tele yetişemiyorsan arada bir vuruş dur.",
+          "ipucu": "Kalın ve ince eşler.",
+          "en": {
+            "baslik": "Strings with the same name",
+            "anlatim": "You have two Gs and two Ds. Play low G, high G, low D, high D. Two beats each. Carry the bow through the air on the leaps.",
+            "bak": "Do the matching notes sound like higher twins?",
+            "kurtarma": "If you cannot reach the far string, rest a beat in between.",
+            "ipucu": "Low and high twins.",
+            "yer": "strings 5 1 4 2"
+          },
+          "hedef": {
+            "notalar": "G3 G5 D4 D5",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "5 1 4 2. tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinton-5",
+      "enstruman": "quinton",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Beş telin hepsi",
+      "en": "All five strings",
+      "alt": "Çıkış, iniş ve hızlanma",
+      "alt_en": "Up, down and a little faster",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Merdiven yukarı",
+          "anlatim": "Beş teli sırayla çal: Sol, Re, La, Re, Sol. İlk dördü bir vuruş, son Sol dört vuruş. Yayı iterek başlat.",
+          "bak": "Hiçbir tel atlanmadı mı?",
+          "kontrol": "Beş ses kalından inceye çıkıyor.",
+          "kurtarma": "Karışırsa ilk üç ve son üç teli ayrı çalış.",
+          "ipucu": "Beş basamak.",
+          "en": {
+            "baslik": "Climb the ladder",
+            "anlatim": "Play the five strings in order: G, D, A, D, G. The first four last one beat, the final G four beats. Begin with a push.",
+            "bak": "Did you hit every string?",
+            "kurtarma": "If you get lost, practise the first three and last three separately.",
+            "ipucu": "Five steps.",
+            "yer": "strings 5 4 3 2 1"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4 D5 G5",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60,
+            "yer": "5 4 3 2 1. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Merdiven aşağı",
+          "anlatim": "Şimdi inceden kalına dön: Sol, Re, La, Re, Sol. Adlar aynıdır, çünkü akort ortadaki La’nın iki yanında aynı adları taşır. Son ses dört vuruş.",
+          "bak": "Kalın tele gelince yayı biraz daha dolgun kullanıyor musun?",
+          "kontrol": "Beş ses inceden kalına iniyor.",
+          "kurtarma": "Kalın tel geç konuşuyorsa yayı daha yavaş çek.",
+          "ipucu": "Aynı adlar, ters yol.",
+          "en": {
+            "baslik": "Climb down",
+            "anlatim": "Now return from high to low: G, D, A, D, G. The names are the same, because the tuning has matching names on both sides of the middle A. The last note is four beats.",
+            "bak": "Do you give the low string a fuller bow?",
+            "kurtarma": "If the low string is slow to speak, move the bow more slowly.",
+            "ipucu": "Same names, opposite way.",
+            "yer": "strings 1 2 3 4 5"
+          },
+          "hedef": {
+            "notalar": "G5 D5 A4 D4 G3",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60,
+            "yer": "1 2 3 4 5. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yarım vuruşlar",
+          "anlatim": "Her teli iki kısa yayla çal: Sol Sol, Re Re, La La, sonra uzun bir ince Re. Kısa sesler yarım vuruştur. Bir vuruşa iki ses sığar.",
+          "bak": "Kısa sesler eşit mi?",
+          "kontrol": "Altı kısa ses ve bir uzun ses duyuyorsun.",
+          "kurtarma": "Aceleye geliyorsa tek telde it çek çalış.",
+          "ipucu": "Her telde iki kısa yay.",
+          "en": {
+            "baslik": "Half beats",
+            "anlatim": "Play each string with two short bows: G G, D D, A A, then one long high D. The short notes are half a beat, so two fit in one beat.",
+            "bak": "Are the short notes even?",
+            "kurtarma": "If you rush, practise push pull on one string.",
+            "ipucu": "Two short bows per string.",
+            "yer": "strings 5 5 4 4 3 3 2"
+          },
+          "hedef": {
+            "notalar": "G3 G3 D4 D4 A4 A4 D5",
+            "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1",
+            "tempo": 60,
+            "yer": "5 5 4 4 3 3 2. tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinton-6",
+      "enstruman": "quinton",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Salon için küçük parça",
+      "en": "A little salon piece",
+      "alt": "Soru, cevap ve bütünü",
+      "alt_en": "Question, answer and the whole",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Quinton Paris salonlarında sevilirdi. Bu kısa parça bu ders için yazıldı ve üçlü sayılır. Soru: Sol, Re, La, sonra üç vuruşluk ince Re.",
+          "bak": "Üçe kadar sayabiliyor musun?",
+          "kontrol": "Ezgi yukarı çıkıp uzun bir seste bekliyor.",
+          "kurtarma": "Son ses kısa kalıyorsa yayı yavaşlat.",
+          "ipucu": "Üç adım, uzun ses.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "The quinton was a favourite in Paris salons. This short piece was written for this lesson and counts in three. The question: G, D, A, then high D for three beats.",
+            "bak": "Can you keep counting to three?",
+            "kurtarma": "If the last note is short, slow the bow.",
+            "ipucu": "Three steps, long note.",
+            "yer": "strings 5 4 3 2"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4 D5",
+            "sureler": "1 1 1 3",
+            "tempo": 72,
+            "yer": "5 4 3 2. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap",
+          "anlatim": "Cevap yukarıdan başlar: ince Sol, ince Re, La, sonra üç vuruşluk kalın Sol. La’dan kalın Sol’e giderken bir tel atlarsın.",
+          "bak": "Son atlayışta Re susuyor mu?",
+          "kontrol": "Ezgi iniyor ve en kalın telde bitiyor.",
+          "kurtarma": "Atlayış zorsa La’dan sonra kısa bir soluk al.",
+          "ipucu": "Yukarıdan eve in.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "The answer starts at the top: high G, high D, A, then low G for three beats. Going from A to low G you skip one string.",
+            "bak": "Is D silent on that last skip?",
+            "kurtarma": "If the skip is hard, take a short breath after A.",
+            "ipucu": "Come home from the top.",
+            "yer": "strings 1 2 3 5"
+          },
+          "hedef": {
+            "notalar": "G5 D5 A4 G3",
+            "sureler": "1 1 1 3",
+            "tempo": 72,
+            "yer": "1 2 3 5. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkisi birden",
+          "anlatim": "Soruyu ve cevabı arka arkaya çal. Sekiz ses var. Dördüncü ses bitince vuruşu durdurmadan ince Sol’e geç.",
+          "bak": "Sayış iki yarı arasında sürüyor mu?",
+          "kontrol": "Parça kalın Sol’de başlayıp aynı telde bitiyor.",
+          "kurtarma": "Takılırsan her yarıyı iki kez tek başına çal.",
+          "ipucu": "Soru, sonra cevap.",
+          "en": {
+            "baslik": "Both together",
+            "anlatim": "Play the question and the answer in a row. There are eight notes. When the fourth note ends, move to high G without stopping the beat.",
+            "bak": "Does the count continue between the halves?",
+            "kurtarma": "If you stumble, play each half twice on its own.",
+            "ipucu": "Question, then answer.",
+            "yer": "strings 5 4 3 2 1 2 3 5"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4 D5 G5 D5 A4 G3",
+            "sureler": "1 1 1 3 1 1 1 3",
+            "tempo": 72,
+            "yer": "5 4 3 2 1 2 3 5. tel"
+          }
+        }
+      ]
+    }
+  ]
+}

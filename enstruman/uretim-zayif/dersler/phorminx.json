@@ -1,0 +1,390 @@
+{
+  "dersler": [
+    {
+      "id": "phorminx-1",
+      "enstruman": "phorminx",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Homeros'un liri",
+      "en": "Homer's lyre",
+      "alt": "Tutuş ve dört telden ilk ikisi",
+      "alt_en": "Hold and the first two of four strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol elinle tut, uyluğuna eğ",
+          "anlatim": "Forminks, eski Yunan destan ozanlarının hilal gövdeli liridir. Bugün ancak kopyası çalınır. Otur, çalgıyı sol elinle tut ve uyluğuna doğru hafifçe eğ. Sağ elin tellerin önünde boş kalsın.",
+          "bak": "Sağ elin tellere rahat uzanıyor mu?",
+          "kontrol": "Çalgı sol elinde, hafifçe eğik ve sabit.",
+          "kurtarma": "Sallanıyorsa gövdeyi uyluğuna yaklaştır.",
+          "ipucu": "Sol el tutar, sağ el çalar.",
+          "en": {
+            "baslik": "Hold it in the left hand",
+            "anlatim": "The phorminx is the crescent-bodied lyre of ancient Greek epic singers. Today only replicas are played. Sit, hold it in your left hand and tilt it slightly toward your thigh. Keep your right hand free in front of the strings.",
+            "bak": "Can your right hand reach the strings easily?",
+            "kurtarma": "If it sways, bring the body closer to your thigh.",
+            "ipucu": "Left hand holds, right hand plays."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En kalın tel: Mi",
+          "anlatim": "Çoğu forminkste dört tel vardır. Gerçek akordu bilinmiyor. Bir araştırmacının önerisini kullanacağız: Mi, Fa, La, Re. En kalın teli, Mi'yi plektronla, yani mızrapla dört kez çal. Yüzünü gergin tellerden uzak tut.",
+          "bak": "Mızrap yalnız bir tele mi değiyor?",
+          "kontrol": "Dört kalın ses eşit aralıkla geliyor.",
+          "kurtarma": "Yandaki tel de çalıyorsa hareketini küçült.",
+          "ipucu": "Mızrabın Yunanca adı plektron.",
+          "hedef": {
+            "notalar": "E3 E3 E3 E3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The lowest string: E",
+            "anlatim": "Most phorminxes had four strings. Their real tuning is unknown. We use one scholar's suggestion: E, F, A, D. Strike the lowest string, E, four times with the plectrum, or pick. Keep your face away from the tight strings.",
+            "bak": "Does the pick touch only one string?",
+            "kurtarma": "If the next string sounds too, make a smaller movement.",
+            "ipucu": "Plektron is the Greek word for the pick."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yakın komşu: Fa",
+          "anlatim": "Fa, Mi'ye çok yakın bir sestir. Mi, Fa, Mi, Fa çal, sonra iki vuruş Mi'de kal. Aradaki küçücük adımı kulağınla yakala.",
+          "bak": "İki sesi ayırt edebiliyor musun?",
+          "kontrol": "Ses bir gidip bir geliyor, sonunda Mi'de duruyor.",
+          "kurtarma": "Aynı duyuluyorsa akordu yeniden denetle.",
+          "ipucu": "Mi ile Fa omuz omuza.",
+          "hedef": {
+            "notalar": "E3 F3 E3 F3 E3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A close neighbour: F",
+            "anlatim": "F lies very close to E. Play E, F, E, F, then stay on E for two beats. Catch that tiny step with your ear.",
+            "bak": "Can you tell the two notes apart?",
+            "kurtarma": "If they sound the same, check the tuning again.",
+            "ipucu": "E and F stand shoulder to shoulder."
+          }
+        }
+      ]
+    },
+    {
+      "id": "phorminx-2",
+      "enstruman": "phorminx",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört telin tamamı",
+      "en": "All four strings",
+      "alt": "La ve Re, geniş adımlar",
+      "alt_en": "A and D, wide steps",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Geniş adım: La",
+          "anlatim": "Fa'dan sonraki tel La'dır. Arada boşluk vardır, bu yüzden ses belirgin biçimde sıçrar. Fa, La, Fa, La çal ve iki vuruş Fa'da kal.",
+          "bak": "La'ya geçerken sesin sıçradığını duyuyor musun?",
+          "kontrol": "Fa ile La arası, Mi ile Fa arasından daha geniş.",
+          "kurtarma": "Duymuyorsan önce Mi Fa, sonra Fa La çalıp karşılaştır.",
+          "ipucu": "Dar adım, geniş adım.",
+          "hedef": {
+            "notalar": "F3 A3 F3 A3 F3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A wide step: A",
+            "anlatim": "The string after F is A. There is a gap, so the sound clearly leaps. Play F, A, F, A and stay on F for two beats.",
+            "bak": "Do you hear the leap to A?",
+            "kurtarma": "If not, play E F, then F A, and compare.",
+            "ipucu": "Narrow step, wide step."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En ince tel: Re",
+          "anlatim": "Dördüncü ve en ince ses Re'dir. La, Re, La, Re çal, sonra Re'yi iki vuruş çınlat. Teli çektikten sonra mızrabı hemen uzaklaştır.",
+          "bak": "Re tek başına ve temiz mi çıkıyor?",
+          "kontrol": "En parlak ses en sonda uzuyor.",
+          "kurtarma": "Tel boğuk çalıyorsa mızrap telde fazla kalıyordur.",
+          "ipucu": "Dokun ve uzaklaş.",
+          "hedef": {
+            "notalar": "A3 D4 A3 D4 D4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The highest string: D",
+            "anlatim": "The fourth and highest note is D. Play A, D, A, D, then let D ring for two beats. Move the pick away as soon as you have struck.",
+            "bak": "Does D sound alone and clean?",
+            "kurtarma": "If it is dull, the pick is staying on the string too long.",
+            "ipucu": "Touch and move away."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört tel yukarı ve aşağı",
+          "anlatim": "Dört telin hepsini sırayla çal: Mi, Fa, La, Re. Sonra Re'yi yinelemeden geri in: La, Fa, Mi. Son Mi iki vuruş sürer. Bütün ezgin bu dört sesten ibaret.",
+          "bak": "İnişte Re'yi ikinci kez çalmadın, değil mi?",
+          "kontrol": "Yedi ses çıkıp başladığı yere dönüyor.",
+          "kurtarma": "Önce yalnız çıkışı, sonra yalnız inişi çal.",
+          "ipucu": "Dört yukarı, üç aşağı.",
+          "hedef": {
+            "notalar": "E3 F3 A3 D4 A3 F3 E3",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Four strings up and down",
+            "anlatim": "Play all four strings in order: E, F, A, D. Then come back without repeating D: A, F, E. The last E lasts two beats. These four notes are all your melody has.",
+            "bak": "You did not play D twice, did you?",
+            "kurtarma": "Play only the way up first, then only the way down.",
+            "ipucu": "Four up, three down."
+          }
+        }
+      ]
+    },
+    {
+      "id": "phorminx-3",
+      "enstruman": "phorminx",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Mızrabı bırak, parmağı dene",
+      "en": "Put down the pick",
+      "alt": "Ayakta tutuş, parmakla çalma ve sus",
+      "alt_en": "Standing, playing with fingers, and rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ayakta ozan",
+          "anlatim": "Vazo resimlerinde çalan kişi çoğu kez ayaktadır. Çalgıyı kolunu uzatarak önünde tutar. Eski bir ansiklopedi, omuzdan geçen bir askıdan da söz eder. Askın varsa tak, yoksa kısa süre dene, yorulunca otur.",
+          "bak": "Çalgı önünde, sağ elin boşta mı?",
+          "kontrol": "Ayakta rahatça telleri görebiliyorsun.",
+          "kurtarma": "Kolun yorulursa hemen otur ve dinlen.",
+          "ipucu": "Ayakta kısa, otururken uzun.",
+          "en": {
+            "baslik": "The standing singer",
+            "anlatim": "On vase paintings the player usually stands, holding the instrument out in front. An old encyclopedia also mentions a strap over the shoulder. Use one if you have it. If not, try briefly and sit when you tire.",
+            "bak": "Is it in front of you, with your right hand free?",
+            "kurtarma": "If your arm tires, sit down and rest at once.",
+            "ipucu": "Stand briefly, sit for longer."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Parmakla iki vur, iki sus",
+          "anlatim": "Forminks parmakla da çalınırdı. En kalın teli kullan: X teli parmağınla çekmek, tire beklemektir. Birde ve üçte çek, ikide ve dörtte sesi dinle. Bunu iki ölçü yap.",
+          "bak": "Beklerken tele değmiyor musun?",
+          "kontrol": "Dört çekiş arasında dört sessiz vuruş var.",
+          "kurtarma": "Beklerken sayıyı fısılda.",
+          "ipucu": "Çek, dinle.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Pluck and wait",
+            "anlatim": "The phorminx was played with the fingers too. Use the lowest string: X means pluck it with a finger, a dash means wait. Pluck on one and three, listen on two and four. Do this for two bars.",
+            "bak": "Do you leave the string alone while waiting?",
+            "kurtarma": "Whisper the count while you wait.",
+            "ipucu": "Pluck, listen."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun, kısa, kısa",
+          "anlatim": "Parmağınla çalmayı sürdür. Re bir vuruş, La ve La yarımşar. Sonra Fa bir vuruş, Mi ve Mi yarımşar. En sonda Fa iki vuruş. Kısa sesleri aynı telde yinele.",
+          "bak": "Kısa sesler eşit mi?",
+          "kontrol": "Her uzun sesin ardından iki kısa ses geliyor.",
+          "kurtarma": "Önce dizinde uzun, kısa, kısa diye vur.",
+          "ipucu": "Uzun, kısa kısa.",
+          "hedef": {
+            "notalar": "D4 A3 A3 F3 E3 E3 F3",
+            "sureler": "1 0.5 0.5 1 0.5 0.5 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Long, short, short",
+            "anlatim": "Keep using your finger. D for one beat, A and A half each. Then F for one beat, E and E half each. Finish with F for two beats. Repeat the short notes on the same string.",
+            "bak": "Are the short notes equal?",
+            "kurtarma": "First tap long, short, short on your knee.",
+            "ipucu": "Long, short short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "phorminx-4",
+      "enstruman": "phorminx",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Halkanın ortasında",
+      "en": "In the middle of the circle",
+      "alt": "Halka dansı için dönen kalıp",
+      "alt_en": "A repeating pattern for a round dance",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Dönen dört ses",
+          "anlatim": "Eski resimlerde forminksçi çoğu kez el ele tutuşan dansçıların ortasındadır. Onların ezgisi bilinmiyor, bu bir alıştırma. Mi, La, Fa, La kalıbını iki kez, hiç durmadan çal.",
+          "bak": "İkinci tur birincinin hemen ardından mı geldi?",
+          "kontrol": "Kalıbın başı ve sonu birbirine bağlanıyor.",
+          "kurtarma": "Tur sonunda duruyorsan daha yavaş çal.",
+          "ipucu": "Mi, La, Fa, La, yeniden.",
+          "hedef": {
+            "notalar": "E3 A3 F3 A3 E3 A3 F3 A3",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 80
+          },
+          "en": {
+            "baslik": "Four notes that turn",
+            "anlatim": "Old pictures often place the phorminx player amid dancers holding hands. Their tunes are unknown, so this is an exercise. Play the pattern E, A, F, A twice without stopping.",
+            "bak": "Did the second round follow at once?",
+            "kurtarma": "If you stop between rounds, play more slowly.",
+            "ipucu": "E, A, F, A, again."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Adımın ağırlığı",
+          "anlatim": "En kalın teli kullan ve üçe kadar say. X çekiş, tire bekleyiştir. Birde çek, ikide bekle, üçte çek. Bunu iki kez yap. Birdeki sesi biraz daha güçlü çal ki dansçı adımını bilsin.",
+          "bak": "İlk vuruş ötekinden güçlü mü?",
+          "kontrol": "Üçlü sayının başı kolayca duyuluyor.",
+          "kurtarma": "Hepsi aynıysa üçteki sesi fısıltı gibi çal.",
+          "ipucu": "Güçlü, bekle, hafif.",
+          "hedef": {
+            "vurus": "X - X X - X",
+            "tempo": 72,
+            "olcu": 3
+          },
+          "en": {
+            "baslik": "The weight of the step",
+            "anlatim": "Use the lowest string and count to three. X is a pluck, a dash is a wait. Pluck on one, wait on two, pluck on three. Do it twice. Make one a little stronger so a dancer knows the step.",
+            "bak": "Is the first beat stronger?",
+            "kurtarma": "If all sound alike, play three like a whisper.",
+            "ipucu": "Strong, wait, light."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Halka genişler",
+          "anlatim": "Üçe kadar sayarak çal. İlk ölçü: Mi iki vuruş, La bir vuruş. İkinci ölçü: Fa iki, La bir. Üçüncü ölçü: Re iki, La bir. Son ölçü: Mi üç vuruş.",
+          "bak": "Her ölçünün ikinci sesi kısa mı?",
+          "kontrol": "Dört ölçü sonunda Mi'ye döndün.",
+          "kurtarma": "İlk iki ölçüyü ezberleyince ötekileri ekle.",
+          "ipucu": "Uzun kısa, uzun kısa.",
+          "hedef": {
+            "notalar": "E3 A3 F3 A3 D4 A3 E3",
+            "sureler": "2 1 2 1 2 1 3",
+            "tempo": 72
+          },
+          "en": {
+            "baslik": "The circle widens",
+            "anlatim": "Count in three. First bar: E for two beats, A for one. Second bar: F for two, A for one. Third bar: D for two, A for one. Last bar: E for three beats.",
+            "bak": "Is the second note of each bar short?",
+            "kurtarma": "Learn the first two bars before adding the rest.",
+            "ipucu": "Long short, long short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "phorminx-5",
+      "enstruman": "phorminx",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Destan anlat",
+      "en": "Tell an epic",
+      "alt": "Söze eşlik ve küçük bir parça",
+      "alt_en": "Accompanying words, and a small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Ozanın girişi",
+          "anlatim": "Homeros'un ozanları şarkılarına forminksle eşlik ederdi. Söze başlamadan dinleyeni çağır: Re, La, Re, La, Fa ve iki vuruş Mi. Sesler yukarıdan aşağı insin.",
+          "bak": "Mi'yi iki vuruş çınlattın mı?",
+          "kontrol": "Giriş, söz bekleyen bir sessizlikle bitiyor.",
+          "kurtarma": "İniş aksıyorsa La, Fa, Mi'yi ayrı çalış.",
+          "ipucu": "Çağır, sonra sus.",
+          "hedef": {
+            "notalar": "D4 A3 D4 A3 F3 E3",
+            "sureler": "1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The singer's opening",
+            "anlatim": "Homer's singers accompanied their songs on the phorminx. Call your listeners before the words: D, A, D, A, F and E for two beats. Let the notes fall from high to low.",
+            "bak": "Did you let E ring for two beats?",
+            "kurtarma": "If the descent stumbles, practise A, F, E alone.",
+            "ipucu": "Call, then be silent."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Söz ve tel sırayla",
+          "anlatim": "Kısa bir cümle söyle, örneğin: Bir gemi denize açıldı. Cümle bitince tek bir tel çal ve sönmesini bekle. Üç cümle daha uydur, her birinin ardından başka bir tel çal.",
+          "bak": "Söz ile tel birbirini bekliyor mu?",
+          "kontrol": "Her cümlenin ardından bir tel cevap veriyor.",
+          "kurtarma": "Söz bulamazsan gününü anlat.",
+          "ipucu": "Söz, tel, sessizlik.",
+          "en": {
+            "baslik": "Words and strings in turn",
+            "anlatim": "Say a short sentence, such as: a ship set out to sea. When it ends, play one string and wait for it to fade. Make up three more sentences, each followed by a different string.",
+            "bak": "Do words and strings wait for each other?",
+            "kurtarma": "If you have no words, tell about your day.",
+            "ipucu": "Words, string, silence."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soru ve cevap",
+          "anlatim": "İlk dört ses soru sorar: Mi, Fa, La, La. Son La iki vuruş uzar. Sonraki dört ses cevap verir: Re, La, Fa, Mi. Son Mi de iki vuruş. Arada nefes payı bırakma.",
+          "bak": "Soru La'da, cevap Mi'de mi bitti?",
+          "kontrol": "İlk yarı yükseliyor, ikinci yarı iniyor.",
+          "kurtarma": "İki yarıyı ayrı ayrı çalış, sonra birleştir.",
+          "ipucu": "Yukarı sor, aşağı cevapla.",
+          "hedef": {
+            "notalar": "E3 F3 A3 A3 D4 A3 F3 E3",
+            "sureler": "1 1 1 2 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "The first four notes ask: E, F, A, A. The last A lasts two beats. The next four answer: D, A, F, E. The last E also lasts two. Leave no gap between them.",
+            "bak": "Did the question end on A and the answer on E?",
+            "kurtarma": "Practise each half alone, then join them.",
+            "ipucu": "Ask upward, answer downward."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük destan ezgisi",
+          "anlatim": "Son parça, bu ders için yazıldı. Önce Re, La, La, Re. Sonra Fa, La, Mi; Mi iki vuruş. Ardından Fa, Fa, La, Re. En sonda La, Fa, Mi; Mi üç vuruş. İstersen altına bir öykü mırıldan.",
+          "bak": "Mi'de iki kez dinlendin mi?",
+          "kontrol": "Ezgi ikinci kez Mi'ye gelince bitmiş duyuluyor.",
+          "kurtarma": "Parçayı ortadaki uzun Mi'den ikiye böl.",
+          "ipucu": "İki yol, ikisi de Mi'ye çıkar.",
+          "hedef": {
+            "notalar": "D4 A3 A3 D4 F3 A3 E3 F3 F3 A3 D4 A3 F3 E3",
+            "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 3",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "A small epic tune",
+            "anlatim": "This last piece was written for the lesson. First D, A, A, D. Then F, A, E, with two beats for E. Next F, F, A, D. Finally A, F, E, with three beats for E. Hum a story under it if you like.",
+            "bak": "Did you rest on E twice?",
+            "kurtarma": "Split the piece in two at the long E in the middle.",
+            "ipucu": "Two roads, both lead to E."
+          }
+        }
+      ]
+    }
+  ]
+}

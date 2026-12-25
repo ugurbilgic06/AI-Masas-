@@ -1,0 +1,455 @@
+{
+  "dersler": [
+    {
+      "id": "bianzhong-1",
+      "enstruman": "bianzhong",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çanın ortasına vur",
+      "en": "Strike the centre of the bell",
+      "alt": "Üç çanın ana sesi",
+      "alt_en": "The main tone of three bells",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çanların önünde değil, arkasında dur",
+          "anlatim": "Bianzhong, ahşap çerçeveye asılı tunç çanlardan oluşur; çanların içinde tokmak yoktur, dışarıdan vurulur. Bu derste yan yana üç çan kullanıyoruz. Çanların arkasına geç, tokmağı eline al. Müzedeki eski çana vurma, dersi yeni yapım çanla çal.",
+          "bak": "Üç çana da kolunla uzanabiliyor musun?",
+          "kontrol": "Üç çan önünde, tokmak elinde.",
+          "kurtarma": "Uzaktaki çana eğiliyorsan ortadaki çanın karşısına geç.",
+          "ipucu": "Eski çan müzede kalır, biz yenisini çalarız.",
+          "en": {
+            "baslik": "Stand behind the bells",
+            "anlatim": "The bianzhong is a set of bronze bells hung in a wooden frame. They have no clapper; you strike them from outside. This lesson uses three neighbouring bells. Stand behind them and hold the mallet. Never strike a museum bell; use a modern copy.",
+            "bak": "Can you reach all three bells?",
+            "kurtarma": "If you lean to reach one, move opposite the middle bell.",
+            "ipucu": "Old bells stay in the museum."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortaya vur, reyi duy",
+          "anlatim": "İlk çanın geniş yüzünün tam ortasına vur. Bu yer çanın ana sesini, burada kalın re sesini verir. Dört kez vur, her vuruşta iki vuruş say.",
+          "bak": "Tokmak yüzün ortasına mı değiyor?",
+          "kontrol": "Dört vuruşta da aynı ses duyuluyor.",
+          "kurtarma": "Araya başka bir ses karışıyorsa vuruşunu ortaya yaklaştır.",
+          "ipucu": "Orta yer ana sestir.",
+          "hedef": {
+            "notalar": "D5 D5 D5 D5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Hit the centre and hear D",
+            "anlatim": "Strike the first bell in the middle of its broad face. This spot gives the bell's main tone, here a D. Strike four times and count two beats for each stroke.",
+            "bak": "Is the mallet landing in the middle?",
+            "kurtarma": "If another tone mixes in, aim closer to the middle.",
+            "ipucu": "The centre is the main tone."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç çan, üç ana ses",
+          "anlatim": "Şimdi sırayla birinci, ikinci ve üçüncü çanın ortasına vur: re, mi, la. Her sese iki vuruş ver. Sonra la sesini iki vuruş daha çal.",
+          "bak": "Çan değişince de ortaya mı vuruyorsun?",
+          "kontrol": "Re, mi ve la giderek inceliyor; la iki kez geliyor.",
+          "kurtarma": "Sıra karışırsa önce çanları vurmadan göster.",
+          "ipucu": "Birinci çan re, ikinci mi, üçüncü la.",
+          "hedef": {
+            "notalar": "D5 E5 A5 A5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Three bells, three main tones",
+            "anlatim": "Now strike the centre of the first, second and third bell in turn: D, E, A. Give each two beats. Then play A once more for two beats.",
+            "bak": "Do you still hit the centre when you change bells?",
+            "kurtarma": "If you lose the order, point to the bells first without striking.",
+            "ipucu": "First bell D, second E, third A."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianzhong-2",
+      "enstruman": "bianzhong",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Aynı çanda ikinci ses",
+      "en": "A second tone in the same bell",
+      "alt": "Orta ile kenar arasındaki vuruş yeri",
+      "alt_en": "The spot between centre and edge",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir çanda re ve fa",
+          "anlatim": "Bu çanların kesiti göz biçimindedir, o yüzden bir çan iki ses verir. Birinci çanın önce ortasına vur: re. Sonra orta ile yan kenarın arasına vur: fa. Bunu iki kez yap.",
+          "bak": "İkinci vuruş gerçekten yana kaydı mı?",
+          "kontrol": "Aynı çandan önce kalın, sonra ince ses geliyor.",
+          "kurtarma": "İki ses aynıysa ikinci vuruşu yan kenara biraz daha yaklaştır.",
+          "ipucu": "Orta kalın, yan ince.",
+          "hedef": {
+            "notalar": "D5 F5 D5 F5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "D and F from one bell",
+            "anlatim": "These bells have an eye-shaped cross-section, so one bell gives two tones. Strike the centre of the first bell: D. Then strike between the centre and the side edge: F. Do this twice.",
+            "bak": "Did the second stroke really move to the side?",
+            "kurtarma": "If both sound the same, aim a little nearer the side edge.",
+            "ipucu": "Centre is low, side is high."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci ve üçüncü çanın yan sesi",
+          "anlatim": "Aynı işi ikinci çanda yap: ortası mi, yanı sol. Ardından üçüncü çanda: ortası la, yanı do. Her sese iki vuruş ver.",
+          "bak": "Her çanda önce ortaya mı vuruyorsun?",
+          "kontrol": "Mi, sol, la, do sırayla inceliyor.",
+          "kurtarma": "Zorlanırsan yalnız ikinci çanda kal, sonra üçüncüyü ekle.",
+          "ipucu": "Her çan bir orta, bir yan ses.",
+          "hedef": {
+            "notalar": "E5 G5 A5 C6",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Side tones of bells two and three",
+            "anlatim": "Do the same on the second bell: centre E, side G. Then on the third bell: centre A, side C. Give every tone two beats.",
+            "bak": "Do you hit the centre first each time?",
+            "kurtarma": "If it is hard, stay on the second bell, then add the third.",
+            "ipucu": "Each bell has a centre and a side tone."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yalnız yan sesler",
+          "anlatim": "Şimdi ortaya hiç vurma. Üç çanın yan yerine sırayla vur: fa, sol, do. Sonra geri dön: sol, fa. Son fa iki vuruş uzasın.",
+          "bak": "Tokmak her çanda yana mı geliyor?",
+          "kontrol": "Ses önce inceliyor, sonra kalınlaşıyor.",
+          "kurtarma": "Ana ses duyulursa vuruş ortaya kaymıştır, yana al.",
+          "ipucu": "Üç yan ses: fa, sol, do.",
+          "hedef": {
+            "notalar": "F5 G5 C6 G5 F5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Side tones only",
+            "anlatim": "Now leave the centre alone. Strike the side spot of the three bells in turn: F, G, C. Then come back: G, F. Let the last F last two beats.",
+            "bak": "Does the mallet reach the side spot on every bell?",
+            "kurtarma": "If you hear the main tone, your stroke has slipped to the centre.",
+            "ipucu": "Three side tones: F, G, C."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianzhong-3",
+      "enstruman": "bianzhong",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üç çanda altı ses",
+      "en": "Six tones on three bells",
+      "alt": "Re, mi, fa, sol, la, do dizisi",
+      "alt_en": "The scale D, E, F, G, A, C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İlk dört ses",
+          "anlatim": "Re ve mi için birinci ve ikinci çanın ortasına vur. Fa ve sol için aynı iki çana dön, bu kez yanlarına vur. Her ses bir vuruş, son sol iki vuruş.",
+          "bak": "Elin birinci çana geri dönüyor mu?",
+          "kontrol": "Dört ses basamak basamak inceliyor.",
+          "kurtarma": "Yolu önce sessizce göster: orta, orta, yan, yan.",
+          "ipucu": "Orta, orta, yan, yan.",
+          "hedef": {
+            "notalar": "D5 E5 F5 G5",
+            "sureler": "1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The first four tones",
+            "anlatim": "For D and E strike the centres of bells one and two. For F and G return to the same two bells and strike their sides. One beat each, two beats for the last G.",
+            "bak": "Does your hand go back to the first bell?",
+            "kurtarma": "Trace the path silently first: centre, centre, side, side.",
+            "ipucu": "Centre, centre, side, side."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Altı sesin tamamı",
+          "anlatim": "Şimdi üçüncü çanı ekle: ortası la, yanı do. Altı sesi baştan sona çal. Markiz Yi'nin mezarından çıkan çanlarda bu altı ses, yan yana üç çanda bulunur.",
+          "bak": "Son iki ses aynı çandan mı çıkıyor?",
+          "kontrol": "Altı ses ara vermeden inceliyor.",
+          "kurtarma": "Tıkanırsan diziyi üçer sese böl.",
+          "ipucu": "Son iki ses üçüncü çanda.",
+          "hedef": {
+            "notalar": "D5 E5 F5 G5 A5 C6",
+            "sureler": "1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "All six tones",
+            "anlatim": "Now add the third bell: centre A, side C. Play the six tones from start to end. On the bells found in the tomb of Marquis Yi, these six tones lie on three neighbouring bells.",
+            "bak": "Do the last two tones come from one bell?",
+            "kurtarma": "If you get stuck, split the scale into groups of three.",
+            "ipucu": "The last two are on the third bell."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yukarıdan aşağı in",
+          "anlatim": "Aynı yolu tersinden yürü. Do sesinden başla, la, sol, fa, mi ile re sesine in. Son re iki vuruş uzasın.",
+          "bak": "İlk vuruşun üçüncü çanın yanında mı?",
+          "kontrol": "Altı ses giderek kalınlaşıyor.",
+          "kurtarma": "Önce do ile layı ayrı çalış, sonra devam et.",
+          "ipucu": "İnişte de her ses kendi yerinde.",
+          "hedef": {
+            "notalar": "C6 A5 G5 F5 E5 D5",
+            "sureler": "1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "Walk the same path in reverse. Start on C, then go down through A, G, F and E to D. Let the last D last two beats.",
+            "bak": "Is your first stroke on the side of the third bell?",
+            "kurtarma": "Practise C and A alone, then go on.",
+            "ipucu": "Every tone keeps its own spot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianzhong-4",
+      "enstruman": "bianzhong",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Hızlanan vuruşlar",
+      "en": "Quicker strokes",
+      "alt": "Bir vuruşu ikiye bölmek",
+      "alt_en": "Splitting one beat in two",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yarım vuruşluk ikililer",
+          "anlatim": "Birinci çanda ortaya ve yana arka arkaya vur: re, fa. İkisi birlikte bir vuruş sürer. Bunu üç kez yap, sonra re sesini bir vuruş çal.",
+          "bak": "İkililer eşit mi?",
+          "kontrol": "Üç hızlı ikili, ardından bir uzun ses duyuluyor.",
+          "kurtarma": "Ağırlaş ve bir ve, iki ve diye say.",
+          "ipucu": "Bir ve, iki ve.",
+          "hedef": {
+            "notalar": "D5 F5 D5 F5 D5 F5 D5",
+            "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1",
+            "tempo": 50
+          },
+          "en": {
+            "baslik": "Half-beat pairs",
+            "anlatim": "On the first bell strike centre and side one after the other: D, F. Together they fill one beat. Do this three times, then play D for one beat.",
+            "bak": "Are the pairs even?",
+            "kurtarma": "Slow down and count one and, two and.",
+            "ipucu": "One and, two and."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkilileri çandan çana taşı",
+          "anlatim": "Her çanda bir ikili çal: re fa, mi sol, la do. Sonra do sesini bir vuruş uzat. Kol, çan değişirken de sayıyı bozmasın.",
+          "bak": "Üç çana da sırayla geçtin mi?",
+          "kontrol": "Üç ikili arasında boşluk kalmıyor.",
+          "kurtarma": "Çan değişiminde takılırsan ikililer arasında bir vuruş dinlen.",
+          "ipucu": "Her çana bir ikili.",
+          "hedef": {
+            "notalar": "D5 F5 E5 G5 A5 C6 C6",
+            "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1",
+            "tempo": 50
+          },
+          "en": {
+            "baslik": "Carry the pairs across",
+            "anlatim": "Play one pair on each bell: D F, E G, A C. Then hold C for one beat. Keep the count steady while your arm moves.",
+            "bak": "Did you visit all three bells?",
+            "kurtarma": "If the change trips you up, rest one beat between pairs.",
+            "ipucu": "One pair per bell."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ve kısa karışık",
+          "anlatim": "Re bir vuruş, mi ve fa yarımşar vuruş, sol iki vuruş. Sonra la bir, sol ve fa yarımşar, re iki vuruş. İki cümle birbirine cevap verir.",
+          "bak": "Kısa sesler acele etmiyor mu?",
+          "kontrol": "Her cümlenin sonunda uzun bir ses duyuluyor.",
+          "kurtarma": "Önce yalnız ilk cümleyi çal.",
+          "ipucu": "Uzun, kısa kısa, daha uzun.",
+          "hedef": {
+            "notalar": "D5 E5 F5 G5 A5 G5 F5 D5",
+            "sureler": "1 0.5 0.5 2 1 0.5 0.5 2",
+            "tempo": 50
+          },
+          "en": {
+            "baslik": "Mix long and short",
+            "anlatim": "D is one beat, E and F half a beat each, G two beats. Then A is one, G and F half each, D two. The two phrases answer each other.",
+            "bak": "Are the short tones unhurried?",
+            "kurtarma": "Play only the first phrase at first.",
+            "ipucu": "Long, short short, longer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianzhong-5",
+      "enstruman": "bianzhong",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kalın çanla noktala",
+      "en": "Punctuate with a low bell",
+      "alt": "Bir oktav aşağıdaki re",
+      "alt_en": "The D one octave lower",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kalın re ile ince re",
+          "anlatim": "Dizinin bir oktav aşağısındaki re çanını bul ve ortasına vur. Dört vuruş say. Sonra bildiğin ince re çanına vur, yine dört vuruş say. Kulağını büyük çana çok yaklaştırma.",
+          "bak": "İki re arasındaki farkı duyuyor musun?",
+          "kontrol": "Önce kalın, sonra ince re duyuluyor.",
+          "kurtarma": "Çanı bulamazsan daha büyük çanları sırayla hafifçe dene.",
+          "ipucu": "Büyük çan daha kalın.",
+          "hedef": {
+            "notalar": "D4 D5",
+            "sureler": "4 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Low D and high D",
+            "anlatim": "Find the D bell one octave below your scale and strike its centre. Count four beats. Then strike the high D you know and count four again. Keep your ear away from the big bell.",
+            "bak": "Can you hear the difference between the two Ds?",
+            "kurtarma": "If you cannot find it, gently try the larger bells in turn.",
+            "ipucu": "The bigger bell is lower."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın çan cümleyi açsın",
+          "anlatim": "Kalın re iki vuruş. Üstüne re, mi, fa, sol sesleri birer vuruş. Sonra yine kalın re iki vuruş. Araştırmacılar kalın çanların belki böyle, cümleyi noktalamak için çalındığını düşünüyor.",
+          "bak": "Kalın çana zamanında dönüyor musun?",
+          "kontrol": "Cümle kalın sesle açılıp kalın sesle bitiyor.",
+          "kurtarma": "Kol yetişmiyorsa kalın çanı bir arkadaşın çalsın.",
+          "ipucu": "Eski takımı birkaç kişinin birlikte çaldığı düşünülüyor.",
+          "hedef": {
+            "notalar": "D4 D5 E5 F5 G5 D4",
+            "sureler": "2 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Let the low bell open",
+            "anlatim": "Low D for two beats. Then D, E, F, G for one beat each. Then low D again for two. Researchers think the low bells may have been used like this, to punctuate the phrase.",
+            "bak": "Do you get back to the low bell in time?",
+            "kurtarma": "If your arm is too slow, let a friend play the low bell.",
+            "ipucu": "The old set was probably played by several people."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnişi de noktala",
+          "anlatim": "Kalın re iki vuruş. Do, la, sol, mi sesleri birer vuruş. En sonda kalın re dört vuruş sürsün.",
+          "bak": "Son sesi dört vuruş sayıyor musun?",
+          "kontrol": "İniş, uzun ve kalın bir sesle kapanıyor.",
+          "kurtarma": "İnişi önce kalın çan olmadan çal.",
+          "ipucu": "Son ses en uzun ses.",
+          "hedef": {
+            "notalar": "D4 C6 A5 G5 E5 D4",
+            "sureler": "2 1 1 1 1 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Punctuate the way down",
+            "anlatim": "Low D for two beats. Then C, A, G, E for one beat each. End with low D for four beats.",
+            "bak": "Do you count four on the last tone?",
+            "kurtarma": "Play the descent without the low bell first.",
+            "ipucu": "The last tone is the longest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianzhong-6",
+      "enstruman": "bianzhong",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İlk küçük parçan",
+      "en": "Your first little piece",
+      "alt": "Soru, cevap ve kapanış",
+      "alt_en": "Question, answer and close",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru cümlesi",
+          "anlatim": "Re, fa, sol birer vuruş, la iki vuruş, sonra sol bir vuruş. Cümle havada kalır, soru sorar gibi. Bu ezgi bu ders için yazıldı.",
+          "bak": "La sesini uzatıyor musun?",
+          "kontrol": "Cümle re ile başlıyor, sol ile duruyor.",
+          "kurtarma": "Sesleri önce sayısız, yavaşça sırala.",
+          "ipucu": "La uzun, ötekiler kısa.",
+          "hedef": {
+            "notalar": "D5 F5 G5 A5 G5",
+            "sureler": "1 1 1 2 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The question",
+            "anlatim": "D, F, G for one beat each, A for two, then G for one. The phrase hangs in the air like a question. This tune was written for this lesson.",
+            "bak": "Do you hold the A?",
+            "kurtarma": "Line up the tones slowly without counting first.",
+            "ipucu": "A is long, the rest are short."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap cümlesi",
+          "anlatim": "Do, la, sol birer vuruş, fa ve mi yarımşar vuruş, re iki vuruş. Bu cümle eve döner ve soruyu kapatır.",
+          "bak": "Fa ile mi bir vuruşa sığıyor mu?",
+          "kontrol": "Cümle do ile başlıyor, uzun re ile bitiyor.",
+          "kurtarma": "Fa ve miyi ayrı çalış: bir ve.",
+          "ipucu": "Fa ile mi kısa, re uzun.",
+          "hedef": {
+            "notalar": "C6 A5 G5 F5 E5 D5",
+            "sureler": "1 1 1 0.5 0.5 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "C, A, G for one beat each, F and E half a beat each, D for two. This phrase comes home and settles the question.",
+            "bak": "Do F and E fit into one beat?",
+            "kurtarma": "Practise F and E alone: one and.",
+            "ipucu": "F and E are short, D is long."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Hepsini birleştir",
+          "anlatim": "Kalın re ile başla, iki vuruş. Soruyu çal, cevabı çal. En sonda kalın re dört vuruş sürsün. Yorulursan tokmağı bırak, kolunu dinlendir.",
+          "bak": "Soru ile cevap arasında duraklıyor musun?",
+          "kontrol": "Parça baştan sona duruyor gibi olmadan akıyor.",
+          "kurtarma": "Takıldığın cümleyi tek başına üç kez çal.",
+          "ipucu": "Kalın çan kapıyı açar, kalın çan kapatır.",
+          "hedef": {
+            "notalar": "D4 D5 F5 G5 A5 G5 C6 A5 G5 F5 E5 D5 D4",
+            "sureler": "2 1 1 1 2 1 1 1 1 0.5 0.5 2 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Put it all together",
+            "anlatim": "Start with low D for two beats. Play the question, then the answer. End with low D for four beats. If you get tired, put the mallet down and rest your arm.",
+            "bak": "Do you pause between question and answer?",
+            "kurtarma": "Play the phrase that trips you three times on its own.",
+            "ipucu": "The low bell opens and closes the door."
+          }
+        }
+      ]
+    }
+  ]
+}

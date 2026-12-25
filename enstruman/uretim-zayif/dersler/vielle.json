@@ -1,0 +1,474 @@
+{
+  "dersler": [
+    {
+      "id": "vielle-1",
+      "enstruman": "vielle",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Ozanların kemanı",
+      "en": "The minstrels’ fiddle",
+      "alt": "Omuzda tutuş ve eşlik telleri",
+      "alt_en": "At the shoulder, with drones",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Omzuna yasla",
+          "anlatim": "Vielle Orta Çağ Avrupası’nın en yaygın yaylı çalgısıydı. Boyu bugünkü viyola kadardır. Resimlerde çoğu kez omuzda, bazen de bacak arasında görülür. Sen omzuna yasla, sapı sol elinle tut.",
+          "bak": "Çalgı omzunda dengede mi?",
+          "kontrol": "Çalgı omzunda duruyor, yay sağ elinde.",
+          "kurtarma": "Ağır gelirse otur ve ara ver.",
+          "ipucu": "Omuzda, sapı solda.",
+          "en": {
+            "baslik": "Rest it at your shoulder",
+            "anlatim": "The vielle was the most common bowed instrument of medieval Europe. It is about the size of a modern viola. Pictures show it mostly at the shoulder, sometimes between the legs. Rest it at your shoulder and hold the neck with your left hand.",
+            "bak": "Is it balanced at your shoulder?",
+            "kurtarma": "If it feels heavy, sit down and take a break.",
+            "ipucu": "At the shoulder, neck in the left hand."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Birkaç tel birden",
+          "anlatim": "Oval gövdeli eski viellelerde yay çoğu zaman birkaç tele birden değerdi. Kalın iki teli birlikte sür. A çekmek, Y itmek demektir. Birde çek, ikide it, üçte çek, dörtte it.",
+          "bak": "İki tel de titreşiyor mu?",
+          "kontrol": "Dört dolgun ve geniş ses duyuyorsun.",
+          "kurtarma": "Yalnız biri çalıyorsa yayın eğimini azıcık değiştir.",
+          "ipucu": "İki tel, tek yay.",
+          "en": {
+            "baslik": "Several strings at once",
+            "anlatim": "On old oval vielles the bow often touched several strings at once. Bow the two low strings together. A means pull, Y means push. Pull on one, push on two, pull on three, push on four.",
+            "bak": "Are both strings vibrating?",
+            "kurtarma": "If only one sounds, change the tilt of the bow a little.",
+            "ipucu": "Two strings, one bow."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın Sol",
+          "anlatim": "Beş telin ikisi Sol’dür: biri çok kalın (G2), biri onun incesi (G3). Teli yavaş ger, yüzünü uzak tut. Önce kalın Sol’ü, sonra ince Sol’ü çal. Her biri iki vuruş, iki kez.",
+          "bak": "İkisi aynı adın kalını ve incesi gibi mi?",
+          "kontrol": "Pes ve tiz Sol sırayla geliyor.",
+          "kurtarma": "İkisi birlikte çalıyorsa bu da güzeldir, ama şimdi ayırmayı dene.",
+          "ipucu": "Kalın Sol, ince Sol.",
+          "en": {
+            "baslik": "The Gs",
+            "anlatim": "Two of the five strings are G: one very low (G2) and one an octave higher (G3). Tighten strings slowly with your face away. Play low G, then the higher G. Two beats each, two times.",
+            "bak": "Do they sound like low and high twins?",
+            "kurtarma": "If both sound together that is lovely too, but try to separate them now.",
+            "ipucu": "Low G, higher G.",
+            "yer": "strings 2 and 3 open"
+          },
+          "hedef": {
+            "notalar": "G2 G3 G2 G3",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "2. ve 3. tel boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vielle-2",
+      "enstruman": "vielle",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İkiz Re telleri",
+      "en": "The twin D strings",
+      "alt": "Sol’den Re’ye",
+      "alt_en": "From G to D",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İki tel, bir Re",
+          "anlatim": "En incedeki iki tel aynı Re’ye (D4) akortlanır. 13. yüzyılda yazılmış bir akort düzenidir. İkisini birlikte sür: iki uzun Re, her biri iki vuruş.",
+          "bak": "İki tel tek ses gibi mi?",
+          "kontrol": "Dalgalanmayan iki uzun Re duyuyorsun.",
+          "kurtarma": "Ses dalgalanıyorsa iki tel tam eşit değildir, bir öğretmenden akort yardımı al.",
+          "ipucu": "İkizleri birlikte sür.",
+          "en": {
+            "baslik": "Two strings, one D",
+            "anlatim": "The two highest strings are both tuned to the same D (D4). This tuning was written down in the 13th century. Bow them together: two long Ds, two beats each.",
+            "bak": "Do the two strings sound like one?",
+            "kurtarma": "If the sound wobbles they are not quite equal, so ask a teacher to help tune.",
+            "ipucu": "Bow the twins together.",
+            "yer": "strings 4 and 5 together"
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "4. ve 5. tel birlikte"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol ve Re",
+          "anlatim": "İnce Sol’den ikiz Re’lere geç. Sol, Re, Re, Sol çal. Her ses bir vuruş. Aradaki sıçrama beş basamaktır.",
+          "bak": "Geçişte yayın eğimi değişiyor mu?",
+          "kontrol": "Pes, tiz, tiz, pes duyuluyor.",
+          "kurtarma": "Geçiş gürültülüyse yayı bir an durdur.",
+          "ipucu": "Sol, Re, Re, Sol.",
+          "en": {
+            "baslik": "G and D",
+            "anlatim": "Move from the higher G to the twin Ds. Play G, D, D, G. One beat each. The leap between them is five steps.",
+            "bak": "Does the bow tilt as you cross?",
+            "kurtarma": "If the change is noisy, stop the bow for a moment.",
+            "ipucu": "G, D, D, G.",
+            "yer": "strings 3, 4-5, 4-5, 3"
+          },
+          "hedef": {
+            "notalar": "G3 D4 D4 G3",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "3, 4-5, 4-5, 3. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç kat merdiven",
+          "anlatim": "Kalın Sol, ince Sol, Re, ince Sol çal. İlk üç ses bir vuruş, son Sol üç vuruş. Yay üç ayrı eğimden geçer.",
+          "bak": "Her katta tek bir ses mi öne çıkıyor?",
+          "kontrol": "Ezgi iki kat çıkıp bir kat iniyor.",
+          "kurtarma": "Katlar karışıyorsa her seste dur ve dinle.",
+          "ipucu": "Kat kat çık.",
+          "en": {
+            "baslik": "A three-floor ladder",
+            "anlatim": "Play low G, higher G, D, higher G. The first three notes last one beat, the final G three beats. The bow passes through three different tilts.",
+            "bak": "Does one note stand out on each floor?",
+            "kurtarma": "If the floors blur, stop and listen on each note.",
+            "ipucu": "Climb floor by floor.",
+            "yer": "strings 2, 3, 4-5, 3"
+          },
+          "hedef": {
+            "notalar": "G2 G3 D4 G3",
+            "sureler": "1 1 1 3",
+            "tempo": 60,
+            "yer": "2, 3, 4-5, 3. tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vielle-3",
+      "enstruman": "vielle",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Başparmakla çekilen tel",
+      "en": "The string for the thumb",
+      "alt": "Sapın dışındaki eşlik teli",
+      "alt_en": "The drone beside the neck",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yan teli çek",
+          "anlatim": "Birinci tel sapın dışından geçer ve Re verir. Bu tele yay değmezdi, sol başparmakla çekilirdi. Yayı bırak. Birde ve üçte başparmağınla çek, ikide ve dörtte dinle. X burada bir çekiş demektir.",
+          "bak": "Başparmağın yalnız dıştaki tele mi değiyor?",
+          "kontrol": "İki yumuşak, çınlayan ses duyuyorsun.",
+          "kurtarma": "Ses cızırdıyorsa teli daha hafif çek.",
+          "ipucu": "Yay değil, başparmak.",
+          "en": {
+            "baslik": "Pluck the side string",
+            "anlatim": "The first string runs beside the neck and gives D. It was not bowed but plucked with the left thumb. Put the bow down. Pluck with your thumb on one and three, listen on two and four. X means one pluck here.",
+            "bak": "Does your thumb touch only the outer string?",
+            "kurtarma": "If it buzzes, pluck more gently.",
+            "ipucu": "Thumb, not bow."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın Re’nin yeri",
+          "anlatim": "Yan tel kalın Re’dir (D3). Onu çek, sonra yayla ikiz Re’leri çal. Kalın Re, ince Re, kalın Re, ince Re. Her ses iki vuruş. Bir ses çekilir, bir ses sürülür.",
+          "bak": "Çekilen ve sürülen ses birbirine uyuyor mu?",
+          "kontrol": "Çınlayan ve uzayan sesler sırayla geliyor.",
+          "kurtarma": "Elin yetişmiyorsa sesler arasında dur.",
+          "ipucu": "Çek, sür, çek, sür.",
+          "en": {
+            "baslik": "Where low D lives",
+            "anlatim": "The side string is low D (D3). Pluck it, then bow the twin Ds. Low D, high D, low D, high D. Two beats each. One note is plucked, the next is bowed.",
+            "bak": "Do the plucked and bowed notes match?",
+            "kurtarma": "If your hand cannot keep up, pause between notes.",
+            "ipucu": "Pluck, bow, pluck, bow.",
+            "yer": "side string plucked, strings 4-5 bowed"
+          },
+          "hedef": {
+            "notalar": "D3 D4 D3 D4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "yan tel çekilir, 4-5. tel sürülür"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yayın altına vuruş",
+          "anlatim": "İnce Sol’ü kesmeden sür. Yay yürürken yalnız birinci vuruşta başparmağınla yan teli çek. Yay için birde çek, ikide sürdür, üçte it, dörtte sürdür. İki elin iki ayrı iş yapar.",
+          "bak": "Yay, başparmak çekerken de yürüyor mu?",
+          "kontrol": "Uzun bir ses ve onun başında bir çınlama var.",
+          "kurtarma": "Yay duruyorsa önce iki işi ayrı ayrı yap.",
+          "ipucu": "Yay uzun, çekiş kısa.",
+          "en": {
+            "baslik": "A pluck under the bow",
+            "anlatim": "Bow the higher G without a break. While the bow moves, pluck the side string with your thumb on beat one only. For the bow: pull on one, carry on through two, push on three, carry on through four. Two hands, two jobs.",
+            "bak": "Does the bow keep moving as the thumb plucks?",
+            "kurtarma": "If the bow stops, practise the two jobs separately.",
+            "ipucu": "Long bow, short pluck."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "vielle-4",
+      "enstruman": "vielle",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Parmakla ince Sol",
+      "en": "High G with a finger",
+      "alt": "İki teli birden bas",
+      "alt_en": "Pressing two strings at once",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kulağınla ara",
+          "anlatim": "İkiz Re’lerin ikisine birden aynı parmakla bas ve gövdeye doğru yavaşça ilerle. Arada bir boş ince Sol’ü çalıp karşılaştır. Parmaklı ses onun ince eşi olunca dur ve yeri aklında tut.",
+          "bak": "Parmaklı ses boş Sol ile kaynaşıyor mu?",
+          "kontrol": "Yeni ses, boş Sol’ün incesi gibi duyuluyor.",
+          "kurtarma": "Ses çatallanıyorsa parmağın iki tele eşit basmıyordur.",
+          "ipucu": "İki tel, bir parmak.",
+          "en": {
+            "baslik": "Search with your ear",
+            "anlatim": "Press both D strings with the same finger and move slowly toward the body. Now and then play the open higher G and compare. Stop when the fingered note is its high twin, and remember the place.",
+            "bak": "Does the fingered note blend with the open G?",
+            "kurtarma": "If it splits in two, your finger is not pressing both strings equally.",
+            "ipucu": "Two strings, one finger."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş ve basılı",
+          "anlatim": "İkiz tellerde kal. Boş Re, basılı ince Sol (G4), boş Re, basılı ince Sol. Her ses iki vuruş. Parmağın hep aynı yere insin.",
+          "bak": "İnce Sol iki kez de aynı mı?",
+          "kontrol": "İki ses açık seçik değişiyor.",
+          "kurtarma": "Yer kayıyorsa boş Sol ile yeniden karşılaştır.",
+          "ipucu": "Boş, bas, boş, bas.",
+          "en": {
+            "baslik": "Open and pressed",
+            "anlatim": "Stay on the twin strings. Open D, pressed high G (G4), open D, pressed high G. Two beats each. Bring your finger down in the same place.",
+            "bak": "Is high G the same both times?",
+            "kurtarma": "If it drifts, compare with the open G again.",
+            "ipucu": "Open, press, open, press.",
+            "yer": "strings 4-5: open, pressed, open, pressed"
+          },
+          "hedef": {
+            "notalar": "D4 G4 D4 G4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "4-5. tel: boş, basılı, boş, basılı"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’den Sol’e",
+          "anlatim": "Kalın Sol’den başlayıp çık: kalın Sol, ince Sol, Re, en ince Sol. İlk üçü bir vuruş, sonuncu dört vuruş. Üç Sol’ü duyarak ayırt et.",
+          "bak": "Üç ayrı Sol duyabildin mi?",
+          "kontrol": "Dört ses kalından inceye çıkıyor.",
+          "kurtarma": "Son ses gelmezse parmağını Re’de hazırla.",
+          "ipucu": "Üç Sol, bir Re.",
+          "en": {
+            "baslik": "From G to G",
+            "anlatim": "Climb from low G: low G, middle G, D, top G. The first three last one beat, the last one four. Tell the three Gs apart by ear.",
+            "bak": "Could you hear three different Gs?",
+            "kurtarma": "If the last note fails, prepare your finger during D.",
+            "ipucu": "Three Gs, one D.",
+            "yer": "2 open, 3 open, 4-5 open, 4-5 pressed"
+          },
+          "hedef": {
+            "notalar": "G2 G3 D4 G4",
+            "sureler": "1 1 1 4",
+            "tempo": 60,
+            "yer": "2 boş, 3 boş, 4-5 boş, 4-5 basılı"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vielle-5",
+      "enstruman": "vielle",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Şarkıya eşlik",
+      "en": "Accompanying a song",
+      "alt": "Uzun eşlik, kısa cevap",
+      "alt_en": "Long drone, short reply",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Eşlik halısı",
+          "anlatim": "Ozanlar bu çalgıyı şarkılarla birlikte kullanırdı. Kalın iki teli uzun yaylarla sür: birde çek ve dört vuruş sürdür, beşte it ve dört vuruş sürdür. Üstüne içinden geldiği gibi mırıldan.",
+          "bak": "Mırıldanırken yay yavaş kalıyor mu?",
+          "kontrol": "Sesinin altında kesilmeyen bir eşlik var.",
+          "kurtarma": "Yay bitiyorsa daha yavaş sür.",
+          "ipucu": "Yay yürür, ses gezer.",
+          "en": {
+            "baslik": "A carpet of drone",
+            "anlatim": "Troubadours used this instrument along with songs. Bow the two low strings with long strokes: pull on one and hold for four beats, push on five and hold for four beats. Hum freely on top.",
+            "bak": "Does the bow stay slow while you hum?",
+            "kurtarma": "If the bow runs out, move it more slowly.",
+            "ipucu": "The bow walks, the voice wanders."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ara cümle",
+          "anlatim": "Şarkıcı soluk alırken çalgı kısa bir cümle söyler. Re, ince Sol, Re birer vuruş, sonra üç vuruşluk orta Sol. Bu cümle bu ders için yazıldı.",
+          "bak": "Cümle bir soluk kadar kısa mı?",
+          "kontrol": "Dört ses var ve sonuncusu dinleniyor.",
+          "kurtarma": "Aceleye geliyorsa önce ezgiyi mırıldan.",
+          "ipucu": "Kısa söyle, eve dön.",
+          "en": {
+            "baslik": "A phrase in between",
+            "anlatim": "While the singer breathes, the instrument says something short. D, top G, D for one beat each, then middle G for three beats. This phrase was written for this lesson.",
+            "bak": "Is the phrase as short as a breath?",
+            "kurtarma": "If you rush, hum it first.",
+            "ipucu": "Say it briefly, come home.",
+            "yer": "4-5 open, 4-5 pressed, 4-5 open, 3 open"
+          },
+          "hedef": {
+            "notalar": "D4 G4 D4 G3",
+            "sureler": "1 1 1 3",
+            "tempo": 72,
+            "yer": "4-5 boş, 4-5 basılı, 4-5 boş, 3 boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çabuk süs",
+          "anlatim": "Aynı cümleyi süsle: Re Re yarım vuruş, ince Sol bir vuruş, Re Re yarım vuruş, sonra iki vuruşluk orta Sol. Yay kısa sesler için küçük dönüşler yapar.",
+          "bak": "Kısa Re’ler eşit mi?",
+          "kontrol": "İki kez çabuk ikili duyuluyor.",
+          "kurtarma": "Kısa sesler yapışıyorsa yayı ortasından kullan.",
+          "ipucu": "Çabuk ikili, uzun tek.",
+          "en": {
+            "baslik": "A quick ornament",
+            "anlatim": "Decorate the same phrase: D D in half beats, top G for one beat, D D in half beats, then middle G for two beats. The bow makes small turns for the short notes.",
+            "bak": "Are the short Ds even?",
+            "kurtarma": "If they stick together, use the middle of the bow.",
+            "ipucu": "Quick pair, long single.",
+            "yer": "4-5 open, top G pressed, 3 open"
+          },
+          "hedef": {
+            "notalar": "D4 D4 G4 D4 D4 G3",
+            "sureler": "0.5 0.5 1 0.5 0.5 2",
+            "tempo": 72,
+            "yer": "4-5 boş, ince Sol basılı, 3 boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vielle-6",
+      "enstruman": "vielle",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Ozanın havası",
+      "en": "The minstrel’s air",
+      "alt": "Üç cümlelik küçük parça",
+      "alt_en": "A small piece in three phrases",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Açılış",
+          "anlatim": "Bu hava bu ders için yazıldı ve üçlü sayılır. Kalın Sol iki vuruş, orta Sol bir vuruş, Re üç vuruş. Kalın Sol’de yay ikinci tele kadar yatsın.",
+          "bak": "Üçe kadar iki kez sayabildin mi?",
+          "kontrol": "Pes bir sesten açılıp Re’de bekliyor.",
+          "kurtarma": "Sayı kaçarsa bir deyişte ayağını vur.",
+          "ipucu": "Uzun, kısa, çok uzun.",
+          "en": {
+            "baslik": "Opening",
+            "anlatim": "This air was written for this lesson and counts in three. Low G for two beats, middle G for one, D for three. Tilt the bow right down to the second string for low G.",
+            "bak": "Could you count to three twice?",
+            "kurtarma": "If you lose count, tap your foot on one.",
+            "ipucu": "Long, short, longer.",
+            "yer": "strings 2, 3, 4-5 open"
+          },
+          "hedef": {
+            "notalar": "G2 G3 D4",
+            "sureler": "2 1 3",
+            "tempo": 84,
+            "yer": "2, 3, 4-5. tel boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Orta cümle",
+          "anlatim": "İnce Sol iki vuruş, Re bir vuruş, ince Sol iki vuruş, Re bir vuruş, sonra orta Sol üç vuruş. Uzun kısa salınımı ayak sallar gibi olsun.",
+          "bak": "Uzunlar üçlünün başına mı geliyor?",
+          "kontrol": "İki kez uzun kısa, sonra bir duruş duyuluyor.",
+          "kurtarma": "İnce Sol kayarsa orta Sol ile karşılaştır.",
+          "ipucu": "Uzun kısa, uzun kısa, dur.",
+          "en": {
+            "baslik": "Middle phrase",
+            "anlatim": "Top G for two beats, D for one, top G for two, D for one, then middle G for three. Let the long short swing like a foot.",
+            "bak": "Do the long notes start each three?",
+            "kurtarma": "If top G drifts, compare it with middle G.",
+            "ipucu": "Long short, long short, stay.",
+            "yer": "top G pressed, the rest open"
+          },
+          "hedef": {
+            "notalar": "G4 D4 G4 D4 G3",
+            "sureler": "2 1 2 1 3",
+            "tempo": 84,
+            "yer": "ince Sol basılı, ötekiler boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kapanış ve bütün",
+          "anlatim": "Açılışı, orta cümleyi ve sonra kapanışı çal. Kapanış: Re iki vuruş, orta Sol bir, kalın Sol üç vuruş. Toplam on bir ses var. Cümleler arasında kısa bir soluk al.",
+          "bak": "Hava başladığı kalın Sol’de mi bitiyor?",
+          "kontrol": "Üç cümle bir bütün gibi duyuluyor.",
+          "kurtarma": "Uzun gelirse her gün bir cümle ekle.",
+          "ipucu": "Açıl, sallan, kapan.",
+          "en": {
+            "baslik": "Closing and the whole",
+            "anlatim": "Play the opening, the middle phrase, then the closing. The closing: D for two beats, middle G for one, low G for three. There are eleven notes in all. Take a tiny breath between phrases.",
+            "bak": "Does the air end on the low G where it began?",
+            "kurtarma": "If it feels long, add one phrase a day.",
+            "ipucu": "Open, swing, close.",
+            "yer": "top G pressed, the rest open"
+          },
+          "hedef": {
+            "notalar": "G2 G3 D4 G4 D4 G4 D4 G3 D4 G3 G2",
+            "sureler": "2 1 3 2 1 2 1 3 2 1 3",
+            "tempo": 84,
+            "yer": "ince Sol basılı, ötekiler boş"
+          }
+        }
+      ]
+    }
+  ]
+}

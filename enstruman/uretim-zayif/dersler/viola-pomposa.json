@@ -1,0 +1,396 @@
+{
+  "dersler": [
+    {
+      "id": "viola-pomposa-1",
+      "enstruman": "viola-pomposa",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Beş telli viyola",
+      "en": "A viola with five strings",
+      "alt": "Kolda tutuş ve en ince tel",
+      "alt_en": "Hold on the arm and the thinnest string",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Viyola gibi tut",
+          "anlatim": "Viola pomposa viyoladan biraz büyüktür ve bir teli fazladır. Viyolayla aynı konumda, kolda tutulur. Sapı sol elinle tut, yayı sağ eline al. Eskiden göğse kayışla bağlayanlar da olmuş.",
+          "bak": "Çalgı kolunda rahat duruyor mu?",
+          "kontrol": "Çalgı sallanmadan kolunda duruyor.",
+          "kurtarma": "Kolun ya da boynun yorulursa indir ve dinlen.",
+          "ipucu": "Viyola gibi, biraz daha iri.",
+          "en": {
+            "baslik": "Hold it like a viola",
+            "anlatim": "The viola pomposa is a little bigger than a viola and has one string more. It is held on the arm in the same position as a viola. Left hand on the neck, bow in the right. In the past some tied it to the chest with a strap.",
+            "bak": "Does it rest comfortably on your arm?",
+            "kurtarma": "If your arm or neck tires, put it down and rest.",
+            "ipucu": "Like a viola, slightly larger."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Eklenen tel: Mi",
+          "anlatim": "Viyolada olmayan tel en ince olan Mi’dir (E5), kemanda da vardır. Akort ederken teli yavaş ger, yüzünü uzak tut. Boş Mi’yi iki uzun yayla çal, her biri iki vuruş.",
+          "bak": "Yalnız en ince tel mi ses veriyor?",
+          "kontrol": "İki uzun, parlak ses duyuyorsun.",
+          "kurtarma": "Komşu tel karışırsa yayı biraz daha dışa eğ.",
+          "ipucu": "En ince tel, uzun yay.",
+          "en": {
+            "baslik": "The extra string: E",
+            "anlatim": "The string a viola lacks is the thinnest, E (E5), which the violin has too. When tuning, tighten slowly with your face away. Play open E with two long bows, two beats each.",
+            "bak": "Is only the thinnest string sounding?",
+            "kurtarma": "If its neighbour joins in, tilt the bow further out.",
+            "ipucu": "Thinnest string, long bow.",
+            "yer": "string 1, string 1"
+          },
+          "hedef": {
+            "notalar": "E5 E5",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "1. tel, 1. tel"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çek ve it",
+          "anlatim": "Boş Mi’de dört vuruş say. Birde çek, ikide it, üçte çek, dörtte it. A çekmek, Y itmek demektir. Her yay aynı uzunlukta olsun.",
+          "bak": "Çekiş ile itiş aynı güçte mi?",
+          "kontrol": "Dört eşit ses duyuyorsun.",
+          "kurtarma": "İtiş zayıfsa yayı daha yavaş sür.",
+          "ipucu": "A, Y, A, Y.",
+          "en": {
+            "baslik": "Pull and push",
+            "anlatim": "Count four beats on open E. Pull on one, push on two, pull on three, push on four. A means pull, Y means push. Keep every bow the same length.",
+            "bak": "Are pull and push equally strong?",
+            "kurtarma": "If the push is weak, move the bow more slowly.",
+            "ipucu": "A, Y, A, Y."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-pomposa-2",
+      "enstruman": "viola-pomposa",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kemandan gelen üç tel",
+      "en": "Three strings shared with the violin",
+      "alt": "Mi, La ve Re",
+      "alt_en": "E, A and D",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi ve La",
+          "anlatim": "Birinci telin yanındaki tel La’dır (A4). Mi, La, Mi, La çal. Her ses bir vuruş. Tel değişirken yayın eğimi değişir, bileğin yumuşak kalsın.",
+          "bak": "Geçişte araya başka ses giriyor mu?",
+          "kontrol": "İnce ve kalın ses sırayla geliyor.",
+          "kurtarma": "İki tel birden çalıyorsa eğimi biraz artır.",
+          "ipucu": "1, 2, 1, 2.",
+          "en": {
+            "baslik": "E and A",
+            "anlatim": "Next to the first string is A (A4). Play E, A, E, A. One beat each. The bow tilts as you change string, so keep your wrist soft.",
+            "bak": "Does any other sound slip in as you cross?",
+            "kurtarma": "If both strings sound, tilt a little more.",
+            "ipucu": "1, 2, 1, 2.",
+            "yer": "strings 1 2 1 2"
+          },
+          "hedef": {
+            "notalar": "E5 A4 E5 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "1 2 1 2. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortadaki Re",
+          "anlatim": "Üçüncü tel Re’dir (D4) ve beş telin tam ortasıdır. La, Re, Re, La çal. Her ses bir vuruş. Orta teldeyken iki yanda da komşu olduğunu unutma.",
+          "bak": "Re tek başına mı duyuluyor?",
+          "kontrol": "La ile Re temiz ayrılıyor.",
+          "kurtarma": "Yan tellere değiyorsan yayı hafiflet.",
+          "ipucu": "2, 3, 3, 2.",
+          "en": {
+            "baslik": "D in the middle",
+            "anlatim": "The third string is D (D4), right in the middle of the five. Play A, D, D, A. One beat each. On the middle string you have a neighbour on both sides.",
+            "bak": "Is D sounding alone?",
+            "kurtarma": "If you touch the strings beside it, lighten the bow.",
+            "ipucu": "2, 3, 3, 2.",
+            "yer": "strings 2 3 3 2"
+          },
+          "hedef": {
+            "notalar": "A4 D4 D4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "2 3 3 2. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç basamak in",
+          "anlatim": "Mi, La, Re sırasıyla in. İlk ikisi bir vuruş, Re iki vuruş. Teller beşli aralıkla dizilidir, bu yüzden basamaklar geniştir.",
+          "bak": "Son ses en uzun mu?",
+          "kontrol": "Üç geniş basamakla aşağı iniyorsun.",
+          "kurtarma": "Basamak atlanırsa yavaşla.",
+          "ipucu": "1, 2, 3 ve dur.",
+          "en": {
+            "baslik": "Down three steps",
+            "anlatim": "Go down E, A, D. The first two last one beat, D two beats. The strings are a fifth apart, so the steps are wide.",
+            "bak": "Is the last note the longest?",
+            "kurtarma": "If you skip a step, slow down.",
+            "ipucu": "1, 2, 3 and stay.",
+            "yer": "strings 1 2 3"
+          },
+          "hedef": {
+            "notalar": "E5 A4 D4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "1 2 3. tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-pomposa-3",
+      "enstruman": "viola-pomposa",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Viyolanın derinliği",
+      "en": "The depth of the viola",
+      "alt": "Sol ve Do",
+      "alt_en": "G and C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Dördüncü tel",
+          "anlatim": "Re’nin altındaki tel Sol’dür (G3). Re, Sol, Re, Sol çal. Her ses iki vuruş. Kalın tele geçerken yayı biraz daha yavaş sür.",
+          "bak": "Sol net konuşuyor mu?",
+          "kontrol": "Re’nin altında dolgun bir ses var.",
+          "kurtarma": "Ses çatlıyorsa yayı hafiflet.",
+          "ipucu": "3, 4, 3, 4.",
+          "en": {
+            "baslik": "The fourth string",
+            "anlatim": "Below D is G (G3). Play D, G, D, G. Two beats each. Slow the bow a little as you move to the thicker string.",
+            "bak": "Does G speak clearly?",
+            "kurtarma": "If it cracks, lighten the bow.",
+            "ipucu": "3, 4, 3, 4.",
+            "yer": "strings 3 4 3 4"
+          },
+          "hedef": {
+            "notalar": "D4 G3 D4 G3",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "3 4 3 4. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En kalın tel: Do",
+          "anlatim": "Beşinci tel Do’dur (C3). Sol, Do, Sol çal. İlk ikisi iki vuruş, son Sol dört vuruş. Bu telin sesi kemanda yoktur, viyoladan gelir.",
+          "bak": "Do titreşimi kolunda hissediliyor mu?",
+          "kontrol": "Sol’den aşağı inen koyu bir ses duyuyorsun.",
+          "kurtarma": "Tel geç konuşuyorsa yayı bir an bekletip sonra sür.",
+          "ipucu": "4, 5, 4.",
+          "en": {
+            "baslik": "The thickest string: C",
+            "anlatim": "The fifth string is C (C3). Play G, C, G. The first two last two beats, the last G four beats. The violin has no such string: this one comes from the viola.",
+            "bak": "Can you feel C vibrate in your arm?",
+            "kurtarma": "If the string is slow to speak, rest the bow a moment, then move.",
+            "ipucu": "4, 5, 4.",
+            "yer": "strings 4 5 4"
+          },
+          "hedef": {
+            "notalar": "G3 C3 G3",
+            "sureler": "2 2 4",
+            "tempo": 60,
+            "yer": "4 5 4. tel"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Do’ya çarpmadan",
+          "anlatim": "Beş telde yay, istemeden Do’ya ya da başka tele değebilir. Sol telinde çek, dur, it, dur diye çalış. Her - işaretinde yayı telden kaldır ve hiçbir tele değmeden bekle.",
+          "bak": "Kaldırınca bütün teller sessiz mi?",
+          "kontrol": "Yalnız Sol duyuluyor, aralar temiz.",
+          "kurtarma": "Do karışıyorsa yayı biraz Re tarafına eğ.",
+          "ipucu": "Çal, kaldır, çal, kaldır.",
+          "en": {
+            "baslik": "Without bumping C",
+            "anlatim": "With five strings the bow can brush C or another string by mistake. On the G string practise pull, rest, push, rest. At each - lift the bow and wait without touching any string.",
+            "bak": "Are all strings quiet when you lift?",
+            "kurtarma": "If C joins in, tilt the bow slightly toward D.",
+            "ipucu": "Play, lift, play, lift."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-pomposa-4",
+      "enstruman": "viola-pomposa",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Büyük kardeş, küçük kardeş",
+      "en": "Big brother, little brother",
+      "alt": "Bir sekizli arayla iki Mi",
+      "alt_en": "Two E notes an octave apart",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kalın Mi’yi ara",
+          "anlatim": "Üçüncü tele (Re) bas ve parmağını sapın ucundan gövdeye doğru yavaşça kaydır. Ses, boş birinci teldeki Mi’nin kalın kardeşi gibi olunca dur. Boş Mi’yi çalıp karşılaştır.",
+          "bak": "İki ses aynı adın kalını ve incesi gibi mi?",
+          "kontrol": "Basılı ses, boş Mi ile kavga etmeden birleşiyor.",
+          "kurtarma": "Kaybolduysan önce boş Re’yi, sonra boş Mi’yi dinle.",
+          "ipucu": "Re’nin hemen üstündeki ses.",
+          "en": {
+            "baslik": "Look for the low E",
+            "anlatim": "Press the third string (D) and slide your finger slowly from the end of the neck toward the body. Stop when it sounds like the lower brother of the open first string, E. Play open E to compare.",
+            "bak": "Do they sound like one note, low and high?",
+            "kurtarma": "If you get lost, hear open D first, then open E.",
+            "ipucu": "The note just above D."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki Mi",
+          "anlatim": "Basılı kalın Mi (E4) ve boş ince Mi (E5). Sırayla çal: kalın, ince, kalın, ince. Her biri iki vuruş. Aradaki La telinin üstünden yayı kaldırarak geç.",
+          "bak": "İkisi aynı ad gibi mi duyuluyor?",
+          "kontrol": "Aynı sesin iki boyunu duyuyorsun.",
+          "kurtarma": "Kalın Mi pesse parmağını azıcık gövdeye kaydır.",
+          "ipucu": "Basılı, boş, basılı, boş.",
+          "en": {
+            "baslik": "Two Es",
+            "anlatim": "Pressed low E (E4) and open high E (E5). Alternate low, high, low, high. Two beats each. Lift the bow over the A string in between.",
+            "bak": "Do they sound like the same name?",
+            "kurtarma": "If the low E is flat, slide slightly toward the body.",
+            "ipucu": "Pressed, open, pressed, open.",
+            "yer": "3 pressed, 1 open, 3 pressed, 1 open"
+          },
+          "hedef": {
+            "notalar": "E4 E5 E4 E5",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "3 basılı, 1 boş, 3 basılı, 1 boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir adım yukarı, geri",
+          "anlatim": "Yalnız üçüncü telde kal: boş Re, basılı Mi, boş Re. İlk ikisi bir vuruş, son Re iki vuruş. Parmağını kaldırırken elin sapta yerini korusun.",
+          "bak": "Mi her seferinde aynı mı?",
+          "kontrol": "Küçük bir adım çıkıp geri dönüyorsun.",
+          "kurtarma": "Mi değişiyorsa boş ince Mi ile yeniden denetle.",
+          "ipucu": "Boş, bas, boş.",
+          "en": {
+            "baslik": "One step up and back",
+            "anlatim": "Stay on the third string: open D, pressed E, open D. The first two last one beat, the last D two beats. Keep your hand in place on the neck as the finger lifts.",
+            "bak": "Is E the same every time?",
+            "kurtarma": "If E keeps moving, check it against the high open E.",
+            "ipucu": "Open, press, open.",
+            "yer": "string 3: open, pressed, open"
+          },
+          "hedef": {
+            "notalar": "D4 E4 D4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "3. tel: boş, basılı, boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-pomposa-5",
+      "enstruman": "viola-pomposa",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Beş telde yolculuk",
+      "en": "A journey over five strings",
+      "alt": "İniş, dönüş ve küçük bir parça",
+      "alt_en": "Down, back and a small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona",
+          "anlatim": "En inceden en kalına in: Mi, La, Re, Sol, Do. İlk dördü bir vuruş, Do dört vuruş. Kemanın en tiz telinden viyolanın en pes teline varırsın.",
+          "bak": "Beş ses de ayrı ayrı duyuldu mu?",
+          "kontrol": "Ses parlaktan koyuya doğru değişiyor.",
+          "kurtarma": "Kalın tellerde ses kayboluyorsa yavaşla.",
+          "ipucu": "1, 2, 3, 4, 5.",
+          "en": {
+            "baslik": "End to end",
+            "anlatim": "Go from thinnest to thickest: E, A, D, G, C. The first four last one beat, C four beats. You travel from the violin’s highest string to the viola’s lowest.",
+            "bak": "Did all five notes sound separately?",
+            "kurtarma": "If the low strings vanish, slow down.",
+            "ipucu": "1, 2, 3, 4, 5.",
+            "yer": "strings 1 2 3 4 5"
+          },
+          "hedef": {
+            "notalar": "E5 A4 D4 G3 C3",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60,
+            "yer": "1 2 3 4 5. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Birinci dize",
+          "anlatim": "Bu parça bu ders için yazıldı. Do iki vuruş, Sol bir, Re bir, Sol iki, Re iki vuruş. Kalından başlayıp ortada bekler.",
+          "bak": "Uzun ve kısa sesler ayrılıyor mu?",
+          "kontrol": "Dize Re’de soru sorar gibi duruyor.",
+          "kurtarma": "Sayı kaçarsa yüksek sesle dörde kadar say.",
+          "ipucu": "5, 4, 3, 4, 3.",
+          "en": {
+            "baslik": "First line",
+            "anlatim": "This piece was written for this lesson. C for two beats, G one, D one, G two, D two. It starts low and waits in the middle.",
+            "bak": "Can you tell long from short?",
+            "kurtarma": "If you lose count, count to four aloud.",
+            "ipucu": "5, 4, 3, 4, 3.",
+            "yer": "strings 5 4 3 4 3"
+          },
+          "hedef": {
+            "notalar": "C3 G3 D4 G3 D4",
+            "sureler": "2 1 1 2 2",
+            "tempo": 66,
+            "yer": "5 4 3 4 3. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıt ve son",
+          "anlatim": "Mi iki vuruş, La bir, Re bir, sonra Sol iki, Do iki vuruş. İlk dizeye yukarıdan yanıt verir. Bitince iki dizeyi arka arkaya çalmayı da dene.",
+          "bak": "Parça başladığı telde mi bitti?",
+          "kontrol": "Ezgi en kalın telde dinleniyor.",
+          "kurtarma": "Zorlanırsan yalnız ilk üç sesi çalış.",
+          "ipucu": "1, 2, 3, 4, 5.",
+          "en": {
+            "baslik": "Answer and ending",
+            "anlatim": "E for two beats, A one, D one, then G two, C two. It answers the first line from above. When it is ready, try both lines one after the other.",
+            "bak": "Did the piece end on the string where it began?",
+            "kurtarma": "If it is hard, practise only the first three notes.",
+            "ipucu": "1, 2, 3, 4, 5.",
+            "yer": "strings 1 2 3 4 5"
+          },
+          "hedef": {
+            "notalar": "E5 A4 D4 G3 C3",
+            "sureler": "2 1 1 2 2",
+            "tempo": 66,
+            "yer": "1 2 3 4 5. tel"
+          }
+        }
+      ]
+    }
+  ]
+}

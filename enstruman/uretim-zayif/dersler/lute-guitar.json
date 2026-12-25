@@ -1,0 +1,483 @@
+{
+ "dersler": [
+  {
+   "id": "lute-guitar-1",
+   "enstruman": "lute-guitar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Lavta gövdeli gitar",
+   "en": "A guitar with a lute's body",
+   "alt": "Oturuş ve üç ince boş tel",
+   "alt_en": "Sitting, and the three thin open strings",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Gitar gibi otur",
+     "anlatim": "Gövdesi lavta gibi yuvarlak, teli ve sapı gitar gibi olan bu çalgı gitar gibi çalınır. Sandalyenin önüne otur, sol ayağını alçak bir basamağa koy. Çalgıyı sol bacağına yasla, sapı sola ve yukarı kaldır.",
+     "bak": "Burgular göz hizana yakın mı?",
+     "kontrol": "Çalgı kaymadan duruyor, omuzların rahat.",
+     "kurtarma": "Yuvarlak sırt kayarsa sol ayağını biraz daha yükselt.",
+     "ipucu": "Sol ayak yukarıda, sap yukarıda.",
+     "en": {
+      "baslik": "Sit as for a guitar",
+      "anlatim": "This instrument has a round lute body with the strings and neck of a guitar, and it is played like a guitar. Sit toward the front of the chair with your left foot on a low step. Rest it on your left leg and raise the neck to your left.",
+      "bak": "Are the tuning pegs near eye level?",
+      "kurtarma": "If the round back slides, raise your left foot a little more.",
+      "ipucu": "Left foot up, neck up."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç ince tel",
+     "anlatim": "1. tel en incesidir. Sağ elinin parmaklarıyla sırayla 1, 2 ve 3. boş teli çek: Mi, Si, Sol. Her ses iki sayı sürsün.",
+     "bak": "Sesler gittikçe kalınlaşıyor mu?",
+     "kontrol": "Üç ayrı ses temiz çınlıyor.",
+     "kurtarma": "Ses boğuksa sol elinin tellere değmediğine bak.",
+     "ipucu": "İnceden kalına: Mi, Si, Sol.",
+     "en": {
+      "baslik": "Three thin strings",
+      "anlatim": "String 1 is the thinnest. With the fingers of your right hand pluck open strings 1, 2 and 3 in turn: E, B, G. Let each last two counts.",
+      "bak": "Does each note get lower?",
+      "kurtarma": "If the sound is dull, check your left hand is off the strings.",
+      "ipucu": "High to low: E, B, G.",
+      "yer": "Open strings 1, 2, 3"
+     },
+     "hedef": {
+      "notalar": "E4 B3 G3",
+      "sureler": "2 2 2",
+      "tempo": 60,
+      "yer": "Boş teller 1, 2, 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki parmak sırayla",
+     "anlatim": "Aynı teli işaret ve orta parmağınla sırayla çek; hiçbir parmak arka arkaya iki kez çalmasın. 1. telde dört Mi çal.",
+     "bak": "İşaret, orta, işaret, orta diye gidiyor musun?",
+     "kontrol": "Dört Mi birbirine benziyor.",
+     "kurtarma": "Karışırsa önce havada, telsiz dene.",
+     "ipucu": "Yürür gibi: bir işaret, bir orta.",
+     "en": {
+      "baslik": "Two fingers in turn",
+      "anlatim": "Pluck the same string with index and middle finger in turn; no finger plays twice in a row. Play four Es on string 1.",
+      "bak": "Are you going index, middle, index, middle?",
+      "kurtarma": "If you get mixed up, try it in the air first.",
+      "ipucu": "Like walking: index, middle.",
+      "yer": "Open string 1, four times"
+     },
+     "hedef": {
+      "notalar": "E4 E4 E4 E4",
+      "sureler": "1 1 1 1",
+      "tempo": 66,
+      "yer": "Boş 1. tel, dört kez"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lute-guitar-2",
+   "enstruman": "lute-guitar",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Başparmak bas çalar",
+   "en": "The thumb plays bass",
+   "alt": "Üç kalın tel ve bas eşlik",
+   "alt_en": "The three thick strings and a bass line",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Üç kalın tel",
+     "anlatim": "Kalın teller başparmağın işidir. 6, 5 ve 4. boş telleri başparmağınla çek: Mi, La, Re. En kalından başla.",
+     "bak": "Her ses bir öncekinden ince mi?",
+     "kontrol": "Üç kalın ses sırayla çınlıyor.",
+     "kurtarma": "Yandaki tel de çalıyorsa başparmağını daha kısa hareket ettir.",
+     "ipucu": "Kalından: Mi, La, Re.",
+     "en": {
+      "baslik": "Three thick strings",
+      "anlatim": "The thick strings belong to the thumb. Pluck open strings 6, 5 and 4 with it: E, A, D. Start from the thickest.",
+      "bak": "Is each note higher than the last?",
+      "kurtarma": "If the next string sounds too, make the thumb stroke shorter.",
+      "ipucu": "From the bottom: E, A, D.",
+      "yer": "Open strings 6, 5, 4"
+     },
+     "hedef": {
+      "notalar": "E2 A2 D3",
+      "sureler": "2 2 2",
+      "tempo": 60,
+      "yer": "Boş teller 6, 5, 4"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bas ve ince ses",
+     "anlatim": "Başparmak 6. teli, sonra işaret parmağı 1. teli çalsın. İkisi de Mi, ama biri kalın biri ince. Sonra 5. telde La ve 1. telde yine Mi.",
+     "bak": "Kalın ses birde ve üçte mi?",
+     "kontrol": "Kalın, ince, kalın, ince diye dört ses var.",
+     "kurtarma": "Elin zıplıyorsa bileğini yerinde tut, yalnız parmaklar oynasın.",
+     "ipucu": "Bas, ince, bas, ince.",
+     "en": {
+      "baslik": "Bass and treble",
+      "anlatim": "Let the thumb play string 6, then the index finger string 1. Both are E, one low, one high. Then A on string 5 and E on string 1 again.",
+      "bak": "Is the low note on one and three?",
+      "kurtarma": "If the hand bounces, keep the wrist still and move only the fingers.",
+      "ipucu": "Bass, treble, bass, treble.",
+      "yer": "Open strings 6, 1, 5, 1"
+     },
+     "hedef": {
+      "notalar": "E2 E4 A2 E4",
+      "sureler": "1 1 1 1",
+      "tempo": 63,
+      "yer": "Boş teller 6, 1, 5, 1"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört tele dört parmak",
+     "anlatim": "Kırık akor için her parmağa bir tel ver: başparmak 6, işaret 3, orta 2, yüzük 1. tel. Sırayla çal ve son sesi uzat: Mi, Sol, Si, Mi.",
+     "bak": "Parmaklar tellerin üstünde önceden bekliyor mu?",
+     "kontrol": "Kalından inceye açılan dört ses birbirine karışıyor.",
+     "kurtarma": "Yüzük parmağın zayıfsa yalnız son iki sesi tekrarla.",
+     "ipucu": "Baş, işaret, orta, yüzük.",
+     "en": {
+      "baslik": "Four fingers, four strings",
+      "anlatim": "For a broken chord give each finger a string: thumb 6, index 3, middle 2, ring 1. Play them in turn and hold the last: E, G, B, E.",
+      "bak": "Are the fingers waiting above their strings?",
+      "kurtarma": "If the ring finger is weak, repeat only the last two notes.",
+      "ipucu": "Thumb, index, middle, ring.",
+      "yer": "Open strings 6, 3, 2, 1"
+     },
+     "hedef": {
+      "notalar": "E2 G3 B3 E4",
+      "sureler": "1 1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller 6, 3, 2, 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lute-guitar-3",
+   "enstruman": "lute-guitar",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Birinci telde ezgi",
+   "en": "A tune on string one",
+   "alt": "Sol elin ilk iki sesi",
+   "alt_en": "First two notes for the left hand",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Fa'ya bas",
+     "anlatim": "Sol elinin başparmağı sapın arkasında dursun. İşaret parmağının ucuyla 1. tele, birinci perdenin hemen gerisinden bas: Fa. Boş Mi, Fa, Fa, Mi çal.",
+     "bak": "Fa cızırdamadan çıkıyor mu?",
+     "kontrol": "Ses yarım basamak inceliyor ve geri dönüyor.",
+     "kurtarma": "Cızırtı varsa parmağını perde teline yaklaştır.",
+     "ipucu": "Dik parmak, perdenin hemen gerisi.",
+     "en": {
+      "baslik": "Press F",
+      "anlatim": "Keep the left thumb behind the neck. With the tip of the index finger press string 1 just behind the first fret: F. Play open E, F, F, E.",
+      "bak": "Does F sound without a buzz?",
+      "kurtarma": "If it buzzes, move the finger closer to the fret.",
+      "ipucu": "Finger upright, just behind the fret.",
+      "yer": "String 1: open, 1, 1, open"
+     },
+     "hedef": {
+      "notalar": "E4 F4 F4 E4",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "1. tel: boş, 1, 1, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol'e uzan",
+     "anlatim": "Yüzük parmağınla 1. telin üçüncü perdesine bas: Sol. Mi, Fa, Sol diye çık, Sol iki sayı sürsün.",
+     "bak": "Üç ses de aynı telden mi çıkıyor?",
+     "kontrol": "Ezgi yükselip Sol'de duruyor.",
+     "kurtarma": "Yüzük parmağın yetişmiyorsa elini sapta biraz öne al.",
+     "ipucu": "İşaret bir, yüzük üç.",
+     "en": {
+      "baslik": "Reach for G",
+      "anlatim": "Press the third fret of string 1 with the ring finger: G. Climb E, F, G and hold G for two counts.",
+      "bak": "Do all three notes come from the same string?",
+      "kurtarma": "If the ring finger falls short, bring the hand slightly forward.",
+      "ipucu": "Index one, ring three.",
+      "yer": "String 1: open, 1, 3"
+     },
+     "hedef": {
+      "notalar": "E4 F4 G4",
+      "sureler": "1 1 2",
+      "tempo": 60,
+      "yer": "1. tel: boş, 1, 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tepe ve dönüş",
+     "anlatim": "Beş sesi birleştir: Mi, Fa, Sol, Fa, Mi. Sağ elde işaret ve orta parmak sırayla çalsın. Son Mi iki sayı.",
+     "bak": "Sağ el parmakların hâlâ sırayla mı?",
+     "kontrol": "Bir tepeye çıkıp inen küçük bir ezgi duyuluyor.",
+     "kurtarma": "İki eli birden toparlayamıyorsan tempoyu yavaşlat.",
+     "ipucu": "Çık, in, dinlen.",
+     "en": {
+      "baslik": "Up and over",
+      "anlatim": "Join five notes: E, F, G, F, E. In the right hand alternate index and middle. The last E takes two counts.",
+      "bak": "Are your right-hand fingers still alternating?",
+      "kurtarma": "If both hands together are too much, slow down.",
+      "ipucu": "Up, down, rest.",
+      "yer": "String 1: open, 1, 3, 1, open"
+     },
+     "hedef": {
+      "notalar": "E4 F4 G4 F4 E4",
+      "sureler": "1 1 1 1 2",
+      "tempo": 66,
+      "yer": "1. tel: boş, 1, 3, 1, boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lute-guitar-4",
+   "enstruman": "lute-guitar",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "İkinci tele geçiş",
+   "en": "Crossing to string two",
+   "alt": "Do ve Re ile beş sesli yol",
+   "alt_en": "A five-note path with C and D",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Si, Do, Re",
+     "anlatim": "2. telde aynı parmaklar işe yarar: boş tel Si, birinci perdede işaret parmağı Do, üçüncü perdede yüzük parmağı Re. Sırayla çal.",
+     "bak": "Do ile Si arasındaki küçük adımı duyuyor musun?",
+     "kontrol": "Üç ses ikinci telden temiz çıkıyor.",
+     "kurtarma": "1. tele değiyorsan parmağını daha dik bas.",
+     "ipucu": "Aynı kalıp, bir tel kalın.",
+     "en": {
+      "baslik": "B, C, D",
+      "anlatim": "The same fingers work on string 2: open is B, index on the first fret is C, ring on the third fret is D. Play them in order.",
+      "bak": "Can you hear how small the step from B to C is?",
+      "kurtarma": "If you touch string 1, press more upright.",
+      "ipucu": "Same pattern, one string thicker.",
+      "yer": "String 2: open, 1, 3"
+     },
+     "hedef": {
+      "notalar": "B3 C4 D4",
+      "sureler": "1 1 2",
+      "tempo": 60,
+      "yer": "2. tel: boş, 1, 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'dan Sol'e",
+     "anlatim": "Beş sesi bir yol gibi çal: 2. telde Do ve Re, 1. telde Mi, Fa, Sol. Tel değişimi Re ile Mi arasındadır.",
+     "bak": "Re'den Mi'ye geçerken boşluk oluyor mu?",
+     "kontrol": "Beş ses eşit aralıkla yükseliyor.",
+     "kurtarma": "Takılırsan yalnız Re ve Mi'yi dört kez değiştir.",
+     "ipucu": "Re'den sonra ince tele geç.",
+     "en": {
+      "baslik": "From C to G",
+      "anlatim": "Play five notes like a path: C and D on string 2, E, F, G on string 1. The string change falls between D and E.",
+      "bak": "Is there a gap going from D to E?",
+      "kurtarma": "If you stumble, switch between D and E four times.",
+      "ipucu": "After D, move to the thin string.",
+      "yer": "String 2: 1, 3; string 1: open, 1, 3"
+     },
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4",
+      "sureler": "1 1 1 1 2",
+      "tempo": 63,
+      "yer": "2. tel 1, 3; 1. tel boş, 1, 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım vuruşlar",
+     "anlatim": "İnerken hızlan: Sol, Fa, Mi, Re ikişer ikişer bir sayıya girsin, sonra Do iki sayı sürsün.",
+     "bak": "İlk iki sayıda ikişer ses mi var?",
+     "kontrol": "Dört hızlı ses, ardından uzun bir Do.",
+     "kurtarma": "Önce hepsini birer sayı çal, sonra ikiye katla.",
+     "ipucu": "Bir ve, iki ve, üüç.",
+     "en": {
+      "baslik": "Half beats",
+      "anlatim": "Speed up on the way down: G, F, E, D fit two to a count, then C lasts two counts.",
+      "bak": "Are there two notes in each of the first two counts?",
+      "kurtarma": "Play them all as single counts first, then double.",
+      "ipucu": "One and, two and, three.",
+      "yer": "String 1: 3, 1, open; string 2: 3, 1"
+     },
+     "hedef": {
+      "notalar": "G4 F4 E4 D4 C4",
+      "sureler": "0.5 0.5 0.5 0.5 2",
+      "tempo": 56,
+      "yer": "1. tel 3, 1, boş; 2. tel 3, 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lute-guitar-5",
+   "enstruman": "lute-guitar",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yolda eşlik",
+   "en": "Backing on the trail",
+   "alt": "Şarkıya bas ve vuruş",
+   "alt_en": "Bass and strum for a song",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bas ve üç tel",
+     "anlatim": "Bu çalgı Almanya'da yürüyüş yapan gençlerin şarkılarına eşlik ederdi. D başparmakla 6. tel, T üç parmakla 1, 2 ve 3. teli birlikte çekmek. Üçe kadar say: D T T, iki ölçü.",
+     "bak": "T'de üç tel aynı anda mı çıkıyor?",
+     "kontrol": "Kalın, ince, ince diye dönen bir üçlü duyuluyor.",
+     "kurtarma": "Üç tel dağılıyorsa parmaklarını birbirine yaklaştır.",
+     "ipucu": "Bir bas, iki üç akor.",
+     "en": {
+      "baslik": "Bass and three strings",
+      "anlatim": "In Germany this instrument backed the songs of young hikers. D is the thumb on string 6; T is three fingers plucking strings 1, 2 and 3 together. Count to three: D T T, two bars.",
+      "bak": "Do the three strings of T sound at once?",
+      "kurtarma": "If they scatter, bring the fingers closer together.",
+      "ipucu": "One bass, two and three chord."
+     },
+     "hedef": {
+      "desen": "DTTDTT",
+      "tempo": 84,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dörtlü yürüyüş",
+     "anlatim": "Yürüyüş temposuna geç. D T D T: birde ve üçte bas, ikide ve dörtte üç tel birlikte. Ayağını da yere vur.",
+     "bak": "Bas ayağınla aynı anda mı?",
+     "kontrol": "Sağ sol yürür gibi bir akış var.",
+     "kurtarma": "Hızlanıyorsan önce yalnız basları çal.",
+     "ipucu": "Bas adım, akor adım.",
+     "en": {
+      "baslik": "A march in four",
+      "anlatim": "Change to a walking pace. D T D T: bass on one and three, three strings together on two and four. Tap your foot too.",
+      "bak": "Does the bass land with your foot?",
+      "kurtarma": "If you speed up, play the basses alone first.",
+      "ipucu": "Bass step, chord step."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 92,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tellere sürt",
+     "anlatim": "Teller yalnız çekilmez, vurularak da çalınır. Parmak sırtınla bütün boş tellerden aşağı geç (A), sonra yukarı dön (Y). A A Y A çal.",
+     "bak": "Yukarı geçiş aşağıdan hafif mi?",
+     "kontrol": "Dört vuruşun üçü aşağı, biri yukarı.",
+     "kurtarma": "Tırnağın takılırsa eli tellere daha az daldır.",
+     "ipucu": "Aşağı, aşağı, yukarı, aşağı.",
+     "en": {
+      "baslik": "Brush the strings",
+      "anlatim": "The strings are not only plucked; they are strummed too. Brush down across all the open strings with the back of a finger (A), then back up (Y). Play A A Y A.",
+      "bak": "Is the up brush lighter than the down?",
+      "kurtarma": "If the nail catches, dip the hand less.",
+      "ipucu": "Down, down, up, down."
+     },
+     "hedef": {
+      "vurus": "A A Y A",
+      "tempo": 76,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "lute-guitar-6",
+   "enstruman": "lute-guitar",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir yürüyüş ezgisi",
+   "en": "A small walking tune",
+   "alt": "Soru, yanıt ve bas",
+   "alt_en": "Question, answer and bass",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Bu ezgi ders için yazıldı. Do, Re, Mi, Mi, sonra Fa, Mi, Re iki sayı. Ezgi Re'de yarım kalmış gibi duracak.",
+     "bak": "Re'de devam etmek istiyor musun?",
+     "kontrol": "Yedi ses, sonuncusu uzun.",
+     "kurtarma": "İlk dört sesi ayrı, son üçü ayrı çalış.",
+     "ipucu": "Soru Re'de asılı kalır.",
+     "en": {
+      "baslik": "Question",
+      "anlatim": "This tune was written for the lesson. C, D, E, E, then F, E, and D for two counts. It should stop on D as if unfinished.",
+      "bak": "Do you want to go on from D?",
+      "kurtarma": "Practise the first four and the last three notes apart.",
+      "ipucu": "The question hangs on D.",
+      "yer": "String 2: 1, 3; string 1: open, open, 1, open; string 2: 3"
+     },
+     "hedef": {
+      "notalar": "C4 D4 E4 E4 F4 E4 D4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 72,
+      "yer": "2. tel 1, 3; 1. tel boş, boş, 1, boş; 2. tel 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yanıt",
+     "anlatim": "Yanıt yukarıdan başlar: Sol, Fa, Mi, Re, Do, Do, sonra Do iki sayı. Ezgi evine dönsün.",
+     "bak": "Son Do'da rahatlıyor musun?",
+     "kontrol": "İnen ezgi aynı seste üç kez durup bitiyor.",
+     "kurtarma": "Re'den Do'ya geçerken yüzük parmağını kaldır, işaret parmağın hazır olsun.",
+     "ipucu": "Yanıt Do'da biter.",
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "The answer starts from the top: G, F, E, D, C, C, then C for two counts. Let the tune come home.",
+      "bak": "Does the last C feel like rest?",
+      "kurtarma": "Going from D to C, lift the ring finger and have the index ready.",
+      "ipucu": "The answer ends on C.",
+      "yer": "String 1: 3, 1, open; string 2: 3, 1, 1, 1"
+     },
+     "hedef": {
+      "notalar": "G4 F4 E4 D4 C4 C4 C4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 72,
+      "yer": "1. tel 3, 1, boş; 2. tel 3, 1, 1, 1"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kapanış bası",
+     "anlatim": "Kapanışta bas ve ezgi birleşir. Sol elinin yüzük parmağıyla 5. telin üçüncü perdesine bas: kalın Do. Kalın Do, boş 3. tel Sol, 2. tel birinci perde Do, boş 1. tel Mi çal; Mi uzasın.",
+     "bak": "Kalın Do temiz çıkıyor mu?",
+     "kontrol": "Kalından inceye açılan bir Do akoru duyuluyor.",
+     "kurtarma": "İki parmağı birden basmak zorsa önce yalnız 5. ve 3. teli çal.",
+     "ipucu": "Bas, Sol, Do, Mi.",
+     "en": {
+      "baslik": "Closing bass",
+      "anlatim": "The ending joins bass and tune. Press the third fret of string 5 with the ring finger: low C. Play low C, open string 3 G, string 2 first fret C, open string 1 E; let E ring.",
+      "bak": "Is the low C clear?",
+      "kurtarma": "If two fingers at once are hard, play only strings 5 and 3 first.",
+      "ipucu": "Bass, G, C, E.",
+      "yer": "String 5: 3; string 3: open; string 2: 1; string 1: open"
+     },
+     "hedef": {
+      "notalar": "C3 G3 C4 E4",
+      "sureler": "1 1 1 3",
+      "tempo": 66,
+      "yer": "5. tel 3, 3. tel boş, 2. tel 1, 1. tel boş"
+     }
+    }
+   ]
+  }
+ ]
+}

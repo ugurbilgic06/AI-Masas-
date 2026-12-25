@@ -1,0 +1,222 @@
+{
+ "dersler": [
+  {
+   "id": "zhu-percussion-instrument-1",
+   "enstruman": "zhu-percussion-instrument",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Müziği açan kutu",
+   "en": "The box that opens the music",
+   "alt": "Çalgıyı tanı ve ilk üç vuruş",
+   "alt_en": "Meet it and make the first three strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kutu ve tokmak",
+     "anlatim": "Zhu, yukarısı geniş, aşağısı dar tahta bir kutudur. İçine uzun bir tahta tokmak girer. Tokmağı tut ve ucunu kutunun içine sok. Tören çalgısıdır; tapınaktakine ya da müzedekine izinsiz dokunma.",
+     "bak": "Kutunun dar ucu altta mı?",
+     "kontrol": "Tokmağın ucu kutunun içinde, dibe bakıyor.",
+     "kurtarma": "Çalgı yoksa yumruğunu dizine vurarak çalış.",
+     "ipucu": "Dıştan değil, içeriden çalınır.",
+     "en": {
+      "baslik": "Box and hammer",
+      "anlatim": "The zhu is a wooden box, wide at the top and narrow at the bottom. A long wooden hammer goes inside it. Hold the hammer and lower its end into the box. It is a ritual instrument; never touch one in a temple or museum without permission.",
+      "bak": "Is the narrow end at the bottom?",
+      "kurtarma": "If you have no instrument, practise by tapping your fist on your knee.",
+      "ipucu": "It is played from inside, not outside."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dibe vur",
+     "anlatim": "Tokmağı kaldır ve kutunun dibine indir. Kuru, tahta bir ses çıkar. D bu vuruştur, çizgi sustur. Birde ve üçte vur, ikide ve dörtte tokmağı yeniden kaldır.",
+     "bak": "Tokmak yan duvara değmeden mi iniyor?",
+     "kontrol": "Tek ve kısa bir tahta sesi duyuyorsun.",
+     "kurtarma": "İki ses birden çıkıyorsa daha dik indir.",
+     "ipucu": "Kaldır, bekle, indir.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 54,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Strike the bottom",
+      "anlatim": "Raise the hammer and bring it down on the bottom of the box. It makes a dry wooden sound. D is this stroke and a dash is a rest. Strike on one and three, and lift again on two and four.",
+      "bak": "Does the hammer come down without touching the side?",
+      "kurtarma": "If you hear two sounds, lower it straighter.",
+      "ipucu": "Lift, wait, drop."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç vuruş",
+     "anlatim": "Bugün Konfüçyüs törenlerinde zhu çoğu kez içeriden üç kez vurularak çalınır. Üç sayıda üç D çal, dördüncü sayıda sus. Kalıbı iki kez yap.",
+     "bak": "Üçüncü vuruştan sonra durdun mu?",
+     "kontrol": "Üç eşit vuruş, sonra bir sayı sessizlik var.",
+     "kurtarma": "Dördüncü geliyorsa yüksek sesle üçe kadar say.",
+     "ipucu": "Üç vuruş bir çağrıdır.",
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three strokes",
+      "anlatim": "In Confucian ceremonies today the zhu is commonly struck three times from inside. Play three Ds on three counts and rest on the fourth. Do the pattern twice.",
+      "bak": "Did you stop after the third stroke?",
+      "kurtarma": "If a fourth slips in, count aloud to three.",
+      "ipucu": "Three strokes are a call."
+     }
+    }
+   ]
+  },
+  {
+   "id": "zhu-percussion-instrument-2",
+   "enstruman": "zhu-percussion-instrument",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Üç kere üç",
+   "en": "Three times three",
+   "alt": "Dokuz vuruşlu açılış",
+   "alt_en": "The nine-stroke opening",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Dokuz vuruş",
+     "anlatim": "Aynı kökten gelen Kore kutusunda dibe üç kez vurulur ve bu üç kez yinelenir. Toplam dokuz ses eder. Her üçlüden sonra bir sayı sus. Üçlüleri parmaklarınla say.",
+     "bak": "Kaçıncı üçlüde olduğunu biliyor musun?",
+     "kontrol": "Üç küme duyuyorsun, her kümede üç vuruş var.",
+     "kurtarma": "Karışırsa her üçlüden sonra derin bir soluk al.",
+     "ipucu": "Üç kere üç, dokuz.",
+     "hedef": {
+      "desen": "DDD-DDD-DDD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Nine strokes",
+      "anlatim": "On the Korean box of the same origin the bottom is struck three times, and this is done three times. That makes nine sounds. Rest one count after each group. Count the groups on your fingers.",
+      "bak": "Do you know which group you are in?",
+      "kurtarma": "If you lose track, take a deep breath after each group.",
+      "ipucu": "Three times three is nine."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Eski biçim: dip, sol, sağ",
+     "anlatim": "Eski bir Kore müzik kitabında başka bir biçim anlatılır: tokmak önce dibe, sonra sola ve sağa birer kez vurur. D dip, T yan duvar olsun. Birde D, ikide ve üçte T çal, dörtte sus. Bunu üç kez yap.",
+     "bak": "İki T ayrı duvarlara mı gidiyor?",
+     "kontrol": "Dip ile yan duvarın sesini ayırıyorsun.",
+     "kurtarma": "Yalnız sağa vuruyorsan \"dip, sol, sağ\" diye söyle.",
+     "ipucu": "Bu da dokuz ses eder.",
+     "hedef": {
+      "desen": "DTT-DTT-DTT-",
+      "tempo": 54,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The old way: bottom, left, right",
+      "anlatim": "An old Korean music book describes another way: the hammer strikes the bottom once, then the left and the right once each. Let D be the bottom and T a side wall. Play D on one, T on two and three, rest on four. Do this three times.",
+      "bak": "Do the two Ts go to different walls?",
+      "kurtarma": "If you only hit the right, say \"bottom, left, right\".",
+      "ipucu": "This also makes nine sounds."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve iki kısa",
+     "anlatim": "Kore ansiklopedisi sesi \"ttak, ttakttak\" diye yazar: bir ayrı, iki bitişik. Bunu alıştırma yapalım. Her sayı iki yarım. Birinci sayıda bir D, ikinci sayıda iki D çal. Üçüncü ve dördüncü sayıda aynısını yinele.",
+     "bak": "İlk vuruştan sonra yarım boşluk var mı?",
+     "kontrol": "\"Tak, tak-tak\" diye duyuluyor.",
+     "kurtarma": "İki kısa vuruş dağılıyorsa tokmağı az kaldır.",
+     "ipucu": "Az kaldırırsan daha çabuk iner.",
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "A Korean encyclopedia writes the sound as \"ttak, ttakttak\": one apart, two together. Let us practise that. Each count has two halves. Play one D in count one and two Ds in count two. Do the same in counts three and four.",
+      "bak": "Is there half a count of space after the first stroke?",
+      "kurtarma": "If the short strokes fall apart, lift the hammer less.",
+      "ipucu": "A small lift comes down sooner."
+     }
+    }
+   ]
+  },
+  {
+   "id": "zhu-percussion-instrument-3",
+   "enstruman": "zhu-percussion-instrument",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Başlat ve bitir",
+   "en": "Begin and end",
+   "alt": "Zhu müziği açar, yu kapatır",
+   "alt_en": "The zhu opens, the yu closes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Açılış işareti",
+     "anlatim": "Zhu müziğin başladığını haber verir. Üç D çal ve bir sayı sus. Sonra arkadaşın el çırparak girsin; sen dört sayı boyunca suskun kal ve dinle. Çalgının işi burada biter.",
+     "bak": "Üç vuruş aynı hızda mı?",
+     "kontrol": "Arkadaşın tam beşinci sayıda giriyor.",
+     "kurtarma": "Geç giriyorsa üç vuruşu daha düzgün aralıkla çal.",
+     "ipucu": "Senin hızın müziğin hızı olur.",
+     "hedef": {
+      "desen": "DDD-----",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The opening signal",
+      "anlatim": "The zhu announces that the music begins. Play three Ds and rest one count. Then a friend comes in clapping while you stay silent for four counts and listen. The instrument's work ends here.",
+      "bak": "Are the three strokes at one speed?",
+      "kurtarma": "If your friend enters late, space the three strokes more evenly.",
+      "ipucu": "Your speed becomes the speed of the music."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Müziğin yerine geç",
+     "anlatim": "Şimdi iki işi de sen yap. Önce üç vuruş, bir sus, sonra dört el çırpma. X hem tokmak hem çırpma için tek vuruştur. Geçişte hız değişmesin.",
+     "bak": "Çırpmaya geçerken durakladın mı?",
+     "kontrol": "Üç vuruş, bir sus ve dört çırpma tek bir çizgi gibi akıyor.",
+     "kurtarma": "Elin tokmaktan geç kurtuluyorsa dizine vur.",
+     "ipucu": "Açılış ile müzik aynı nehirdir.",
+     "hedef": {
+      "vurus": "X X X - X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Take the music's place",
+      "anlatim": "Now do both jobs yourself. First three strokes and a rest, then four claps. X is one hit, whether hammer or clap. Keep the speed the same as you change over.",
+      "bak": "Did you pause before clapping?",
+      "kurtarma": "If your hand is slow to leave the hammer, tap your knee instead.",
+      "ipucu": "Opening and music are one river."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kaplan ile kutu",
+     "anlatim": "Zhu'nun eşi yu, yani kaplan biçimli dişli çalgıdır. Kutu müziği başlatır, kaplan bitirir. Kore'de kutu doğuya, kaplan batıya konur. Bir oda düşün ve ikisinin yerini elinle göster. Sonra üç vuruşu yavaşça çal.",
+     "bak": "Doğu ve batı ne yanda?",
+     "kontrol": "Hangi çalgının başlattığını, hangisinin bitirdiğini söyleyebiliyorsun.",
+     "kurtarma": "Karıştırırsan güneşi düşün: doğuda başlar.",
+     "ipucu": "Başlangıcın da bitişin de bir sesi var.",
+     "en": {
+      "baslik": "The tiger and the box",
+      "anlatim": "The zhu's partner is the yu, a toothed instrument shaped like a tiger. The box starts the music, the tiger ends it. In Korea the box is placed in the east and the tiger in the west. Picture a room and point to both places. Then play the three strokes slowly.",
+      "bak": "Which way are east and west?",
+      "kurtarma": "If you mix them up, think of the sun: it starts in the east.",
+      "ipucu": "Beginnings and endings each have a sound."
+     }
+    }
+   ]
+  }
+ ]
+}

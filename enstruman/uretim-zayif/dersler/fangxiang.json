@@ -1,0 +1,303 @@
+{
+  "dersler": [
+    {
+      "id": "fangxiang-1",
+      "enstruman": "fangxiang",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Eğik levhanın ortası",
+      "en": "The middle of the leaning plate",
+      "alt": "Alt sıranın en solundaki levha",
+      "alt_en": "The leftmost plate of the lower row",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki sıra demir levha",
+          "anlatim": "Fangxiang, on altı madeni levhadan yapılmış eski bir çalgıdır. Levhalar iki sırada sekizer tanedir; keçe sarılı çubuklara eğik yaslanır. Önüne geç, her eline küçük bir tokmak al.",
+          "bak": "Her sırada sekiz levha sayabiliyor musun?",
+          "kontrol": "İki elde birer tokmak var, levhalar yaslı duruyor.",
+          "kurtarma": "Bir levha kaymışsa çubuklara yeniden yasla.",
+          "ipucu": "İki sıra, sekizer levha.",
+          "en": {
+            "baslik": "Two rows of metal plates",
+            "anlatim": "The fangxiang is an old instrument made of sixteen metal plates. They stand in two rows of eight and lean on felt-wrapped rods. Face it and take a small mallet in each hand.",
+            "bak": "Can you count eight plates in each row?",
+            "kurtarma": "If a plate has slipped, lean it back on the rods.",
+            "ipucu": "Two rows, eight plates each."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Levhanın ortasına vur",
+          "anlatim": "D, alt sıranın en solundaki levha demek. Sol tokmakla tam ortasına vur. Birde ve üçte vur, ikide ve dörtte bekle.",
+          "bak": "Tokmak levhanın ortasına mı geliyor?",
+          "kontrol": "İki temiz madeni ses, arada bekleme var.",
+          "kurtarma": "Ses tıkırtı gibiyse ortaya daha yakın vur.",
+          "ipucu": "Orta nokta, küçük vuruş.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Strike the middle of the plate",
+            "anlatim": "D means the leftmost plate of the lower row. Strike it right in the middle with the left mallet. Play on one and three, wait on two and four.",
+            "bak": "Does the mallet land in the middle?",
+            "kurtarma": "If it only clicks, aim closer to the middle.",
+            "ipucu": "Middle spot, small stroke."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dolu ölçü, boş ölçü",
+          "anlatim": "Aynı levhada birinci ölçünün dört sayısında da vur. İkinci ölçüde yalnız birde vur, ikide, üçte ve dörtte bekle.",
+          "bak": "Boş sayıları da sayıyor musun?",
+          "kontrol": "Dört vuruş, bir vuruş, sonra uzun bir sessizlik.",
+          "kurtarma": "Boş sayıları fısıldayarak söyle.",
+          "ipucu": "Dört, sonra bir.",
+          "hedef": {
+            "desen": "DDDDD---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Full bar, empty bar",
+            "anlatim": "On the same plate, strike all four counts in the first bar. In the second bar strike only on one and wait on two, three and four.",
+            "bak": "Do you count the empty beats too?",
+            "kurtarma": "Whisper the empty counts.",
+            "ipucu": "Four, then one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fangxiang-2",
+      "enstruman": "fangxiang",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Aynı adlı iki ses",
+      "en": "Two notes with one name",
+      "alt": "Alt sıradan üst sıraya",
+      "alt_en": "From the lower to the upper row",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el yukarı",
+          "anlatim": "T, üst sıranın sağdan ikinci levhası demek. Eski bir düzende bu levha D ile aynı adı taşır ama daha ince ses verir. Sağ tokmakla birde ve üçte vur, ikide ve dörtte bekle.",
+          "bak": "Sağdan ikinci levhada mısın?",
+          "kontrol": "İki ince ses, aralarında bekleme var.",
+          "kurtarma": "Levhayı bulmak için sağ uçtan say: bir, iki.",
+          "ipucu": "Üst sıra sağdan sayılır.",
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Right hand goes up",
+            "anlatim": "T means the second plate from the right in the upper row. In one old layout it has the same name as D but sounds higher. Strike it with the right mallet on one and three, wait on two and four.",
+            "bak": "Are you on the second plate from the right?",
+            "kurtarma": "Count from the right end to find it: one, two.",
+            "ipucu": "The upper row is counted from the right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın ve ince eş",
+          "anlatim": "Birde sol el D, ikide sağ el T levhasına vurur. Üçte ve dörtte yine aynı. İki levha bir oktav aralıklıdır: aynı ses, biri yukarıda.",
+          "bak": "İki ses birbirine benziyor mu?",
+          "kontrol": "Kalın ve ince ses her sayıda yer değiştiriyor.",
+          "kurtarma": "Bir el gecikiyorsa daha yavaş say.",
+          "ipucu": "Aynı ad, iki yükseklik.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Low and high twins",
+            "anlatim": "The left hand strikes D on one, the right hand T on two. The same again on three and four. The plates are an octave apart: one note, one of them higher.",
+            "bak": "Do the two sounds resemble each other?",
+            "kurtarma": "If one hand is late, count more slowly.",
+            "ipucu": "One name, two heights."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte yukarı",
+          "anlatim": "Birde ve ikide sol el D, üçte sağ el T levhasına vurur, dörtte iki el de bekler. Bunu iki kez yap.",
+          "bak": "Dörtte iki tokmak da havada mı?",
+          "kontrol": "İki kalın, bir ince ses, sonra sessizlik.",
+          "kurtarma": "Sağ eli ikide hazırla.",
+          "ipucu": "Sol, sol, sağ, bekle.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Up on three",
+            "anlatim": "The left hand strikes D on one and two, the right hand T on three, and both hands wait on four. Do it twice.",
+            "bak": "Are both mallets in the air on four?",
+            "kurtarma": "Get the right hand ready on two.",
+            "ipucu": "Left, left, right, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fangxiang-3",
+      "enstruman": "fangxiang",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki tokmak hızlanır",
+      "en": "Two mallets speed up",
+      "alt": "Bir sayıya iki vuruş",
+      "alt_en": "Two strokes per count",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve, iki ve",
+          "anlatim": "Her sayıya iki vuruş sığdır: sol el D, sağ el T. Bir derken sol, ve derken sağ vurur. Tokmakları levhaya yakın tut.",
+          "bak": "Sağ el tam ve derken mi vuruyor?",
+          "kontrol": "Sekiz eşit vuruş dört sayıya sığıyor.",
+          "kurtarma": "Karışıyorsa iki sayı çal, iki sayı bekle.",
+          "ipucu": "Bir sol, ve sağ.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "One and, two and",
+            "anlatim": "Fit two strokes into every count: left on D, right on T. The left strikes on the number, the right on and. Keep the mallets close to the plates.",
+            "bak": "Does the right hand land exactly on and?",
+            "kurtarma": "If they tangle, play two counts and rest two.",
+            "ipucu": "Number left, and right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "Birde sol el D levhasına bir kez vurur. İkide sol D, sağ T: iki ve. Üçte ve dörtte aynısını yap.",
+          "bak": "Birin ikinci yarısı boş mu?",
+          "kontrol": "Bir uzun, iki kısa ses art arda geliyor.",
+          "kurtarma": "Önce el çırparak uzun, kısa kısa de.",
+          "ipucu": "Uzun, kısa kısa.",
+          "hedef": {
+            "desen": "D-DTD-DT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "The left hand strikes D once on one. On two, left on D and right on T: two and. Do the same on three and four.",
+            "bak": "Is the second half of count one empty?",
+            "kurtarma": "Clap it first, saying long, short short.",
+            "ipucu": "Long, short short."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İnce sesle bitir",
+          "anlatim": "Birde sol D, sağ T: bir ve. İkide aynısı: iki ve. Üçte yalnız sağ el T levhasına vurur, dörtte bekle.",
+          "bak": "Üçte tek vuruş mu var?",
+          "kontrol": "Dört kısa vuruşun ardından tek ince ses geliyor.",
+          "kurtarma": "Üçü ayrı çalış, sonra başını ekle.",
+          "ipucu": "İki çift, bir tek.",
+          "hedef": {
+            "desen": "DTDTT---",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "End on the high note",
+            "anlatim": "On one, left on D and right on T: one and. The same on two: two and. On three only the right hand strikes T, then wait on four.",
+            "bak": "Is there just one stroke on three?",
+            "kurtarma": "Practise count three alone, then add the start.",
+            "ipucu": "Two pairs, one single."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fangxiang-4",
+      "enstruman": "fangxiang",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üç levhayla küçük parça",
+      "en": "A small piece on three plates",
+      "alt": "Araya giren K levhası",
+      "alt_en": "Plate K steps in between",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Yeni levha: K",
+          "anlatim": "K, alt sıranın soldan altıncı levhası demek. Sesi D ile T arasındadır. Birde sol el D, ikide sağ el K levhasına vurur, üçte ve dörtte bekle.",
+          "bak": "Soldan altıncı levhada mısın?",
+          "kontrol": "Önce kalın, sonra biraz daha ince bir ses geliyor.",
+          "kurtarma": "Levhayı sayarak bul, vurmadan önce göster.",
+          "ipucu": "Alt sırada altı say.",
+          "hedef": {
+            "desen": "DK--DK--",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A new plate: K",
+            "anlatim": "K means the sixth plate from the left in the lower row. Its sound lies between D and T. The left hand strikes D on one, the right hand K on two; wait on three and four.",
+            "bak": "Are you on the sixth plate from the left?",
+            "kurtarma": "Count to find it and point before you strike.",
+            "ipucu": "Count six in the lower row."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çık ve in",
+          "anlatim": "Birde D, ikide K, üçte T, dörtte bekle. Sonra T, K, D ve yine bekle. Birinci ölçü yukarı çıkar, ikinci ölçü geri iner. Bu bir alıştırmadır.",
+          "bak": "İkinci ölçü tepeden mi başlıyor?",
+          "kontrol": "Ses üç adım inceliyor, sonra üç adım kalınlaşıyor.",
+          "kurtarma": "İki ölçüyü ayrı çalış.",
+          "ipucu": "Çık, bekle, in, bekle.",
+          "hedef": {
+            "desen": "DKT-TKD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "D on one, K on two, T on three, wait on four. Then T, K, D and wait again. The first bar climbs, the second comes back down. This is an exercise.",
+            "bak": "Does the second bar start at the top?",
+            "kurtarma": "Practise the two bars separately.",
+            "ipucu": "Up, wait, down, wait."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört ölçülük parça",
+          "anlatim": "Önce çık ve in kalıbını çal. Ardından D, K, D, K, sonra T, bekle, D, bekle. Hepsi dört ölçü. Saraylarda çalınmış bir ezgi değil, bu ders için yazıldı.",
+          "bak": "Üçüncü ölçüde durmadan devam ediyor musun?",
+          "kontrol": "Parça D ile açılıyor ve D ile kapanıyor.",
+          "kurtarma": "Son iki ölçüyü ayrı çalış, sonra başa ekle.",
+          "ipucu": "Çık, in, salın, bitir.",
+          "hedef": {
+            "desen": "DKT-TKD-DKDKT-D-",
+            "tempo": 62,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A four-bar piece",
+            "anlatim": "First play the up and down pattern. Then D, K, D, K, and after that T, wait, D, wait. That makes four bars. It is not a palace melody; it was written for this lesson.",
+            "bak": "Do you keep going in the third bar?",
+            "kurtarma": "Practise the last two bars alone, then add the start.",
+            "ipucu": "Up, down, sway, finish."
+          }
+        }
+      ]
+    }
+  ]
+}

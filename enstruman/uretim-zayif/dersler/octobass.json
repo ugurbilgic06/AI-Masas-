@@ -1,0 +1,237 @@
+{
+ "dersler": [
+  {
+   "id": "octobass-1",
+   "enstruman": "octobass",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dev çalgının başında",
+   "en": "At the giant's side",
+   "alt": "Yerini al ve en ince teli çal",
+   "alt_en": "Take your place and play the highest string",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Basamağa çık",
+     "anlatim": "Oktobas, üç buçuk metreye yakın dev bir kontrabastır. Çalan kişi çalgının önündeki basamakta ayakta durur. Yalnız görevli yanındayken ve çalgı sabitse çık. Bir elinde yay, sol elin kollara yakın olsun.",
+     "bak": "Basamak ve çalgı kımıldamadan duruyor mu?",
+     "kontrol": "İki ayağın sağlam basıyor, kollara uzanmadan erişiyorsun.",
+     "kurtarma": "Bir şey sallanıyorsa hemen in ve görevliye söyle.",
+     "ipucu": "Önce sağlam bas.",
+     "en": {
+      "baslik": "Step onto the platform",
+      "anlatim": "The octobass is a giant double bass, nearly three and a half meters tall. The player stands on a platform at the instrument. Step up only with staff beside you and the instrument secured. Hold the bow in one hand; keep the left near the levers.",
+      "bak": "Are the platform and instrument perfectly still?",
+      "kurtarma": "If anything wobbles, step down at once and tell the staff.",
+      "ipucu": "Firm footing first."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En ince teli dinle",
+     "anlatim": "Üç telin en incesi bile çok kalın ses verir: Do C2, çellonun en kalın teliyle aynıdır. Yayı bu telin üstünde yavaşça çek. Ses dört sayı sürsün, sonra ters yöne dönüp dört sayı daha çal.",
+     "bak": "Tek tel mi titreşiyor?",
+     "kontrol": "Uzun, kalın ve kesintisiz bir ses duyuyorsun.",
+     "kurtarma": "Ses titreyip kesiliyorsa yayı daha yavaş ve eşit çek.",
+     "ipucu": "Yavaş yay, uzun ses.",
+     "hedef": {
+      "notalar": "C2 C2",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Boş en ince tel"
+     },
+     "en": {
+      "baslik": "Listen to the highest string",
+      "anlatim": "Even the highest of the three strings is very low: C2, the same as the lowest cello string. Draw the bow slowly across it. Hold the sound for four counts, then turn and play four more.",
+      "bak": "Is only one string vibrating?",
+      "kurtarma": "If the sound shakes and breaks, draw more slowly and evenly.",
+      "ipucu": "Slow bow, long sound.",
+      "yer": "Open highest string"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa sesler, aynı sakinlik",
+     "anlatim": "Aynı Do’yu bu kez ikişer sayı çal: dört ses, her biri iki sayı. Her seste yayın yönünü değiştir. Berlioz bu çalgının hızlı ses dizileri çalamadığını yazar, bu yüzden acele etme.",
+     "bak": "Yön değişince ses kopuyor mu?",
+     "kontrol": "Dört ses eşit uzunlukta.",
+     "kurtarma": "Kopuyorsa yayı telden kaldırmadan dön.",
+     "ipucu": "Her ses iki sayı.",
+     "hedef": {
+      "notalar": "C2 C2 C2 C2",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş en ince tel"
+     },
+     "en": {
+      "baslik": "Shorter notes, same calm",
+      "anlatim": "Play the same C in two-count notes: four notes of two counts each. Change bow direction on every note. Berlioz wrote that this instrument cannot play rapid series of notes, so do not hurry.",
+      "bak": "Does the sound break when you turn?",
+      "kurtarma": "If it breaks, turn without lifting the bow.",
+      "ipucu": "Two counts per note.",
+      "yer": "Open highest string"
+     }
+    }
+   ]
+  },
+  {
+   "id": "octobass-2",
+   "enstruman": "octobass",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Do, Sol, Do",
+   "en": "C, G, C",
+   "alt": "Üç boş telin sesleri",
+   "alt_en": "The three open strings",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "En kalına in",
+     "anlatim": "Berlioz’un anlattığı akort kalından inceye Do C1, Sol G1, Do C2’dir. Önce ince Do’yu dört sayı çal, sonra Sol’ü, sonra kalın Do’yu. Yayı her telde yeniden yerleştir.",
+     "bak": "Her tel bir öncekinden kalın mı?",
+     "kontrol": "Üç ses basamak basamak kalınlaşıyor.",
+     "kurtarma": "İki tel birden çalıyorsa yayın eğimini değiştir.",
+     "ipucu": "İnce Do, Sol, kalın Do.",
+     "hedef": {
+      "notalar": "C2 G1 C1",
+      "sureler": "4 4 4",
+      "tempo": 60,
+      "yer": "Boş teller, inceden kalına"
+     },
+     "en": {
+      "baslik": "Down to the lowest",
+      "anlatim": "The tuning Berlioz describes is, from low to high, C1, G1, C2. Play the high C for four counts, then G, then the low C. Set the bow afresh on each string.",
+      "bak": "Is each string lower than the last?",
+      "kurtarma": "If two strings sound, change the tilt of the bow.",
+      "ipucu": "High C, G, low C.",
+      "yer": "Open strings, high to low"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aşağıdan yukarı",
+     "anlatim": "Şimdi ters yön: kalın Do C1, Sol G1, ince Do C2. İlk iki ses ikişer sayı, son ses dört sayı. İki Do aynı adı taşır ama aralarında bir oktav vardır.",
+     "bak": "Son sesi dört sayı tuttun mu?",
+     "kontrol": "İlk ve son ses birbirinin kalını ve incesi gibi geliyor.",
+     "kurtarma": "Sayıyı kaçırıyorsan önce yaysız, sesli say.",
+     "ipucu": "Kalın Do, Sol, ince Do.",
+     "hedef": {
+      "notalar": "C1 G1 C2",
+      "sureler": "2 2 4",
+      "tempo": 60,
+      "yer": "Boş teller, kalından inceye"
+     },
+     "en": {
+      "baslik": "From the bottom up",
+      "anlatim": "Now the other way: low C1, G1, high C2. The first two notes last two counts each, the last one four. Both C notes share a name but lie an octave apart.",
+      "bak": "Did you hold the last note for four counts?",
+      "kurtarma": "If you lose count, count aloud first without the bow.",
+      "ipucu": "Low C, G, high C.",
+      "yer": "Open strings, low to high"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küçük bir bas yürüyüşü",
+     "anlatim": "Üç telle kısa bir alıştırma: C2, G1, C2, G1 ikişer sayı, sonra C1 dört sayı. Tel değişirken acele etme. Sondaki kalın sesi kulağın kadar gövdende de duymaya çalış.",
+     "bak": "Tel değişimlerinde vuruş kayıyor mu?",
+     "kontrol": "Parça en kalın seste dinginleşiyor.",
+     "kurtarma": "Kayıyorsa ilk iki sesi yalnız çalış.",
+     "ipucu": "İki tel arasında git gel, sonra en alta in.",
+     "hedef": {
+      "notalar": "C2 G1 C2 G1 C1",
+      "sureler": "2 2 2 2 4",
+      "tempo": 60,
+      "yer": "Boş teller"
+     },
+     "en": {
+      "baslik": "A small bass walk",
+      "anlatim": "A short exercise on three strings: C2, G1, C2, G1 for two counts each, then C1 for four. Take your time changing strings. Try to feel the last low note in your body as well as hear it.",
+      "bak": "Does the beat slip when you change strings?",
+      "kurtarma": "If it slips, practice just the first two notes.",
+      "ipucu": "Go back and forth, then drop to the bottom.",
+      "yer": "Open strings"
+     }
+    }
+   ]
+  },
+  {
+   "id": "octobass-3",
+   "enstruman": "octobass",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Metal parmaklar",
+   "en": "Metal fingers",
+   "alt": "Kol ve pedalla sesi değiştir",
+   "alt_en": "Change the note with levers and pedals",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Boş tel, sonra kol",
+     "anlatim": "Sap çok yüksek olduğu için tele parmakla basılmaz. Kollar, teldeki metal parmakları indirir. D boş tel, T sol elinle çektiğin bir kolla incelen sestir. Birde D, beşte T çal.",
+     "bak": "Kol inince ses inceliyor mu?",
+     "kontrol": "İkinci ses birinciden ince.",
+     "kurtarma": "Ses cızırdıyorsa kolu sonuna kadar indir, zorlama.",
+     "ipucu": "El kolda, tel yukarıda.",
+     "hedef": {
+      "desen": "D---T---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open string, then lever",
+      "anlatim": "The neck is too tall for pressing strings with fingers. Levers bring down metal fingers on the strings. D is the open string; T is the higher note when your left hand pulls a lever. Play D on one and T on five.",
+      "bak": "Does the note rise when the lever comes down?",
+      "kurtarma": "If it buzzes, bring the lever fully down without forcing it.",
+      "ipucu": "Hand on the lever, string up high."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aynı işi ayakla yap",
+     "anlatim": "Yedi kolun yedi pedalı vardır; çalan kişi elini ya da ayağını kullanabilir. Bu kez T için pedala bas. D iki sayı, T iki sayı sürsün: D, T, D, T. Dengen bozulursa önce basamağa sağlam bas.",
+     "bak": "Pedala basınca bedenin sallanıyor mu?",
+     "kontrol": "Ses ayağınla birlikte değişiyor.",
+     "kurtarma": "Geç kalıyorsan pedala vuruştan az önce hazırlan.",
+     "ipucu": "Ayak da parmak olur.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Do the same with your foot",
+      "anlatim": "The seven levers have seven pedals; the player can use hand or foot. This time press a pedal for T. Let D last two counts and T two counts: D, T, D, T. If you lose balance, first find firm footing on the platform.",
+      "bak": "Does your body sway when you press?",
+      "kurtarma": "If you are late, get ready just before the beat.",
+      "ipucu": "The foot becomes a finger."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "El, ayak, boş tel",
+     "anlatim": "Son alıştırma: D iki sayı, T iki sayı, sonra D ve dört sayı boyunca aynı sesi sürdür. İlk çalışta kolu elinle, ikinci çalışta ayağınla kullan. Yay hep yavaş kalsın.",
+     "bak": "İki çalış birbirine benziyor mu?",
+     "kontrol": "El ile ayak aynı sesi veriyor.",
+     "kurtarma": "Fark varsa aynı kolun pedalına bastığından emin ol.",
+     "ipucu": "Önce el, sonra ayak.",
+     "hedef": {
+      "desen": "D-T-D---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Hand, foot, open string",
+      "anlatim": "Final exercise: D for two counts, T for two counts, then D held for four. Use your hand on the lever the first time and your foot the second. Keep the bow slow throughout.",
+      "bak": "Do the two versions sound alike?",
+      "kurtarma": "If they differ, check that you are using the pedal of the same lever.",
+      "ipucu": "Hand first, then foot."
+     }
+    }
+   ]
+  }
+ ]
+}

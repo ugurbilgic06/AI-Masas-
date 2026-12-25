@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "utogardon-1",
+   "enstruman": "utogardon",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yayı olmayan viyolonsel",
+   "en": "A cello without a bow",
+   "alt": "Tutuş, sopa ve boğuk vuruş",
+   "alt_en": "Holding it, the stick and the dull stroke",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Çalgıyı kucakla",
+     "anlatim": "Ütőgardon viyolonsele benzer, ama yayla değil sopayla çalınır. Çalgıyı önünde eğik tut, sol kolunla sar. Sağ eline kısa sopayı al, başparmağın sopanın ucuna yakın dursun.",
+     "bak": "Sol kolun çalgıyı sarıyor mu?",
+     "kontrol": "Çalgı kolunun içinde sabit, sağ elin sopayla serbest.",
+     "kurtarma": "Çalgı dönüyorsa sol kolunu biraz daha sar.",
+     "ipucu": "Sol kol sarar, sağ el vurur.",
+     "en": {
+      "baslik": "Embrace the instrument",
+      "anlatim": "The ütőgardon looks like a cello but is played with a stick, not a bow. Hold it slanted in front of you with your left arm around it. Take the short stick in your right hand with the thumb near its end.",
+      "bak": "Is your left arm around the instrument?",
+      "kurtarma": "If it turns, wrap your left arm a little more.",
+      "ipucu": "Left arm holds, right hand strikes."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boğuk vuruş",
+     "anlatim": "D, sopanın tellere vuruşudur. Teller düz bir köprüde yan yana durduğu için sopa onlara birlikte değer. Dört eşit sayıda bir kez vur ve sopayı kaldır.",
+     "bak": "Sesi küçük bir davula benziyor mu?",
+     "kontrol": "Sekiz boğuk, eşit vuruş duyuluyor.",
+     "kurtarma": "Tel çınlamak yerine takırdıyorsa daha hafif vur.",
+     "ipucu": "Vur ve kaldır.",
+     "en": {
+      "baslik": "The dull stroke",
+      "anlatim": "D is the stick striking the strings. The strings lie side by side on a flat bridge, so the stick meets them together. Strike once on each of four even beats and lift the stick.",
+      "bak": "Does it sound like a small drum?",
+      "kurtarma": "If it clatters, strike more lightly.",
+      "ipucu": "Strike and lift."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Vuruş ve boşluk",
+     "anlatim": "Aynı vuruşu yalnız birde ve üçte yap. İkide ve dörtte sopa havada beklesin. Bu boşluklara ileride sol elin sesi girecek.",
+     "bak": "Boşlukta sopa havada mı?",
+     "kontrol": "Vuruşların arası eşit.",
+     "kurtarma": "Boşlukları kısaltıyorsan iki ve dördü yüksek sesle say.",
+     "ipucu": "Vur, bekle.",
+     "en": {
+      "baslik": "Stroke and space",
+      "anlatim": "Make the same stroke only on one and three. Let the stick wait in the air on two and four. Later the left hand will fill these spaces.",
+      "bak": "Is the stick in the air during the space?",
+      "kurtarma": "If you shorten the spaces, count two and four aloud.",
+      "ipucu": "Strike, wait."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "utogardon-2",
+   "enstruman": "utogardon",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sol elin şaklaması",
+   "en": "The snap of the left hand",
+   "alt": "Kenardaki teli kaldır ve bırak",
+   "alt_en": "Lift the edge string and let go",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Teli şaklat",
+     "anlatim": "T, sol elin sesidir. Başparmak ve işaret parmağınla kenardaki ince teli tut, biraz kaldır, bırak: tel sapa çarpıp şaklar. İki sayıda bir yap. Parmağın acırsa dur ve dinlen.",
+     "bak": "Şak diye keskin bir ses geldi mi?",
+     "kontrol": "Dört keskin ses, araları eşit.",
+     "kurtarma": "Yalnız çınlıyorsa teli biraz daha kaldırıp bırak.",
+     "ipucu": "Tut, kaldır, bırak.",
+     "en": {
+      "baslik": "Snap the string",
+      "anlatim": "T is the sound of the left hand. Take the thin edge string between thumb and index finger, lift it a little and let go: it snaps against the fingerboard. Do it every two beats. Stop and rest if your finger hurts.",
+      "bak": "Did you hear a sharp snap?",
+      "kurtarma": "If it only rings, lift the string a little more before letting go.",
+      "ipucu": "Grip, lift, release."
+     },
+     "hedef": {
+      "desen": "T-T-T-T-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Şaklama ikide ve dörtte",
+     "anlatim": "Bir ve üçü boş bırak, ikide ve dörtte teli şaklat. Birde ve üçte sağ elini yalnız havada oynat. İki ölçü çal.",
+     "bak": "Birde sessiz kaldın mı?",
+     "kontrol": "Şaklama hep zayıf sayılarda geliyor.",
+     "kurtarma": "Birde çalıyorsan önce \"sus, şak\" diye söyle.",
+     "ipucu": "Sus, şak, sus, şak.",
+     "en": {
+      "baslik": "Snap on two and four",
+      "anlatim": "Leave one and three empty and snap the string on two and four. On one and three only move your right hand in the air. Play two bars.",
+      "bak": "Did you stay silent on one?",
+      "kurtarma": "If you play on one, first say \"rest, snap\" aloud.",
+      "ipucu": "Rest, snap, rest, snap."
+     },
+     "hedef": {
+      "desen": "-T-T-T-T",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki el sırayla",
+     "anlatim": "Şimdi birleştir: birde ve üçte sopa D, ikide ve dörtte şaklama T. Boğuk ve keskin ses sırayla gelsin. İki ölçü çal.",
+     "bak": "İki ses birbirinden ayrılıyor mu?",
+     "kontrol": "Boğuk, keskin, boğuk, keskin diye akıyor.",
+     "kurtarma": "Eller aynı anda vuruyorsa çok yavaş başla.",
+     "ipucu": "Sopa, şak, sopa, şak.",
+     "en": {
+      "baslik": "Two hands in turn",
+      "anlatim": "Now join them: stick D on one and three, snap T on two and four. Let the dull and sharp sounds alternate. Play two bars.",
+      "bak": "Can you tell the two sounds apart?",
+      "kurtarma": "If the hands land together, start very slowly.",
+      "ipucu": "Stick, snap, stick, snap."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "utogardon-3",
+   "enstruman": "utogardon",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Esztam: gelenek kalıbı",
+   "en": "Esztam: the traditional pattern",
+   "alt": "Kalın ses bir der, keskin ses cevap verir",
+   "alt_en": "The low sound says one, the sharp one answers",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıda iki ses",
+     "anlatim": "Macarlar bu sıralı eşliğe esztam der. Her sayıyı \"bir ve\" diye böl. D sayının üstünde, T \"ve\"de olsun. Dört sayı, iki ölçü.",
+     "bak": "T tam ortada mı?",
+     "kontrol": "Her sayıda bir boğuk, bir keskin ses var.",
+     "kurtarma": "Kopuyorsa tempoyu 50 yap.",
+     "ipucu": "D sayıda, T \"ve\"de.",
+     "en": {
+      "baslik": "Two sounds in a beat",
+      "anlatim": "Hungarians call this alternating accompaniment esztam. Split each beat into \"one and\". D falls on the beat, T on the \"and\". Four beats, two bars.",
+      "bak": "Is T exactly halfway?",
+      "kurtarma": "If it breaks up, set the tempo to 50.",
+      "ipucu": "D on the beat, T on the \"and\"."
+     },
+     "hedef": {
+      "desen": "DTDTDTDTDTDTDTDT",
+      "tempo": 63,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Son vuruşta nefes",
+     "anlatim": "Aynı kalıbı üç sayı sürdür, dördüncü sayıda yalnız D vur ve \"ve\"yi boş bırak. İki ölçü çal.",
+     "bak": "Son \"ve\"de sol elin durdu mu?",
+     "kontrol": "Her ölçü sonunda küçük bir boşluk var.",
+     "kurtarma": "Boşluğu dolduruyorsan dördüncü sayıyı \"DÖRT, sus\" diye say.",
+     "ipucu": "Üç dolu sayı, bir nefes.",
+     "en": {
+      "baslik": "Breathe at the end",
+      "anlatim": "Keep the same pattern for three beats. On beat four play only D and leave the \"and\" empty. Play two bars.",
+      "bak": "Did your left hand stop on the last \"and\"?",
+      "kurtarma": "If you fill the space, count beat four as \"FOUR, rest\".",
+      "ipucu": "Three full beats, one breath."
+     },
+     "hedef": {
+      "desen": "DTDTDTD-DTDTDTD-",
+      "tempo": 66,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızlan ama eşit kal",
+     "anlatim": "İlk adımdaki kalıbı biraz daha hızlı çal: D sayıda, T \"ve\"de. Hareketleri küçült. Bir ölçü çalmak yeter, kolun yorulursa dinlen.",
+     "bak": "Hızlanınca T kısaldı mı?",
+     "kontrol": "Kalıp hızlı, ama iki ses hâlâ eşit aralıklı.",
+     "kurtarma": "T geç kalıyorsa ilk hıza dön.",
+     "ipucu": "Hız artar, hareket küçülür.",
+     "en": {
+      "baslik": "Faster but even",
+      "anlatim": "Play the pattern from the first step a little faster: D on the beat, T on the \"and\". Make the movements smaller. One bar is enough; rest if your arm tires.",
+      "bak": "Did T get squeezed when you sped up?",
+      "kurtarma": "If T comes late, go back to the first speed.",
+      "ipucu": "More speed, less motion."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 88,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "utogardon-4",
+   "enstruman": "utogardon",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Farklı danslar için farklı sıralar",
+   "en": "Different orders for different dances",
+   "alt": "Vuruş ve şaklamayı yeni sıralara diz",
+   "alt_en": "Put strokes and snaps in new orders",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki sopa, bir şak",
+     "anlatim": "Her dansın kendi vuruş sırası vardır. Bu sıra bizim alıştırmamız: D birde ve ikide, T üçte, dörtte sus. İki ölçü çal.",
+     "bak": "İki D eşit güçte mi?",
+     "kontrol": "İki boğuk ses, bir keskin ses, bir boşluk.",
+     "kurtarma": "T erken geliyorsa \"bir, iki, şak, sus\" de.",
+     "ipucu": "Sopa, sopa, şak, sus.",
+     "en": {
+      "baslik": "Two sticks, one snap",
+      "anlatim": "Each dance has its own order of strokes. This one is our own exercise: D on one and two, T on three, rest on four. Play two bars.",
+      "bak": "Are the two D strokes equally strong?",
+      "kurtarma": "If T comes early, say \"one, two, snap, rest\".",
+      "ipucu": "Stick, stick, snap, rest."
+     },
+     "hedef": {
+      "desen": "DDT-DDT-",
+      "tempo": 76,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve kısa",
+     "anlatim": "Birinci sayıda D vur ve tam sayı bekle. İkinci sayıda D ve T yarımşar gelsin. Üç ve dört aynısının tekrarıdır. İki ölçü.",
+     "bak": "İlk D daha uzun mu duyuluyor?",
+     "kontrol": "Uzun, kısa kısa kalıbı dönüyor.",
+     "kurtarma": "Kısalar sıkışıyorsa kalıbı ağzınla söyle.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "Long and short",
+      "anlatim": "Strike D on beat one and wait the whole beat. On beat two D and T come in half beats. Three and four repeat the same. Two bars.",
+      "bak": "Does the first D sound longer?",
+      "kurtarma": "If the short ones are cramped, speak the pattern first.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "D-DTD-DTD-DTD-DT",
+      "tempo": 69,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Şakla iki kez",
+     "anlatim": "Bu kez keskin ses çoğalsın: D birde, T ikide ve üçte, D dörtte. Sonraki ölçüye yine D ile gir. İki ölçü çal.",
+     "bak": "Ölçü geçişinde iki D yan yana mı?",
+     "kontrol": "Ortada iki keskin ses, kenarlarda boğuk sesler var.",
+     "kurtarma": "Sol el yetişmiyorsa iki T sesini ayrı çalış.",
+     "ipucu": "Sopa, şak, şak, sopa.",
+     "en": {
+      "baslik": "Snap twice",
+      "anlatim": "This time there are more sharp sounds: D on one, T on two and three, D on four. Enter the next bar with D again. Play two bars.",
+      "bak": "Do two D strokes meet at the bar line?",
+      "kurtarma": "If the left hand cannot keep up, practise the two T sounds alone.",
+      "ipucu": "Stick, snap, snap, stick."
+     },
+     "hedef": {
+      "desen": "DTTDDTTD",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "utogardon-5",
+   "enstruman": "utogardon",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üçlü his",
+   "en": "The triplet feel",
+   "alt": "Cevabı biraz geciktir",
+   "alt_en": "Let the answer come a little late",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üçe böl",
+     "anlatim": "Her sayıyı üç eşit parçaya böl: \"bir-ki-üç\". D her sayının ilk parçasında, sonraki iki parça boş. Dört sayı çal ve parçaları içinden say.",
+     "bak": "Boş parçaları sayıyor musun?",
+     "kontrol": "Dört D sakin ve eşit geliyor.",
+     "kurtarma": "Kayıyorsan ayağınla sayıyı vur.",
+     "ipucu": "Bir-ki-üç, bir-ki-üç.",
+     "en": {
+      "baslik": "Divide by three",
+      "anlatim": "Split each beat into three equal parts: \"one-and-a\". D falls on the first part of each beat, the next two are empty. Play four beats and count the parts silently.",
+      "bak": "Are you counting the empty parts?",
+      "kurtarma": "If you drift, tap the beat with your foot.",
+      "ipucu": "One-and-a, one-and-a."
+     },
+     "hedef": {
+      "desen": "D--D--D--D--",
+      "tempo": 66,
+      "bolum": 3
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Geç gelen cevap",
+     "anlatim": "Moldova yöresinin sırba dansında cevap biraz geç gelir, çünkü sayı üçe bölünür. Bunu dene: D ilk parçada, T üçüncü parçada. İki ölçü çal.",
+     "bak": "T sonraki D sesine yakın mı?",
+     "kontrol": "Kalıp sekerek yürüyor.",
+     "kurtarma": "Eşit iki ses çıkıyorsa T için üçüncü parçayı bekle.",
+     "ipucu": "D, boş, T.",
+     "en": {
+      "baslik": "A late answer",
+      "anlatim": "In the sirba dance of the Moldavian region the answer comes a little late, because the beat is split in three. Try it: D on the first part, T on the third. Play two bars.",
+      "bak": "Is T close to the next D?",
+      "kurtarma": "If you get two even sounds, wait for the third part before T.",
+      "ipucu": "D, empty, T."
+     },
+     "hedef": {
+      "desen": "D-TD-TD-TD-TD-TD-TD-TD-T",
+      "tempo": 66,
+      "bolum": 3
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Düz ve seken",
+     "anlatim": "Önce iki sayı yalnız D çal, sonra iki sayı D ve geç T çal. Sayının hızı değişmesin, yalnız içi dolsun. İki ölçü.",
+     "bak": "Sayı hızı aynı kaldı mı?",
+     "kontrol": "Sakin başlayan ölçü ortasında sekmeye başlıyor.",
+     "kurtarma": "Hızlanıyorsan ayağınla sayıyı tut.",
+     "ipucu": "İki düz, iki seken.",
+     "en": {
+      "baslik": "Plain and skipping",
+      "anlatim": "First play two beats of D only, then two beats of D with the late T. The speed of the beat stays, only the inside fills up. Two bars.",
+      "bak": "Did the beat keep its speed?",
+      "kurtarma": "If you rush, keep the beat with your foot.",
+      "ipucu": "Two plain, two skipping."
+     },
+     "hedef": {
+      "desen": "D--D--D-TD-TD--D--D-TD-T",
+      "tempo": 66,
+      "bolum": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "utogardon-6",
+   "enstruman": "utogardon",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Kemana eşlik et",
+   "en": "Accompany the fiddle",
+   "alt": "Bir dans eşliğini baştan sona taşı",
+   "alt_en": "Carry a dance accompaniment from start to end",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Kemanı dinle",
+     "anlatim": "Bu çalgı geleneksel olarak bir kemana eşlik eder ve ezgi çalmaz. Csík ya da Gyimes yöresinden keman ve gardonlu bir kayıt aç. Boğuk ve keskin sesi ayırt et, ayağınla sayıyı bul.",
+     "bak": "Boğuk sesi mi keskin sesi mi önce duydun?",
+     "kontrol": "Kayıtta iki ayrı vuruş sesi seçebiliyorsun.",
+     "kurtarma": "Seçemiyorsan önce yalnız kısa, keskin sese odaklan.",
+     "ipucu": "Ezgi kemanda, adım gardonda.",
+     "en": {
+      "baslik": "Listen to the fiddle",
+      "anlatim": "This instrument traditionally accompanies a fiddle and plays no tune. Find a recording of fiddle and gardon from the Csík or Gyimes area. Tell the dull sound from the sharp one and find the beat with your foot.",
+      "bak": "Which did you notice first, the dull or the sharp sound?",
+      "kurtarma": "If you cannot tell them apart, focus on the short sharp one first.",
+      "ipucu": "The tune is in the fiddle, the step in the gardon."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Giriş ve yürüyüş",
+     "anlatim": "İlk ölçüde yalnız D: dört sayı. Sonraki iki ölçüde D ve T sırayla. Son ölçüde D, T, D ve bir sus. Durmadan çal.",
+     "bak": "Üç bölüm arasında durdun mu?",
+     "kontrol": "Eşlik yalın başlıyor, doluyor ve boşlukla bitiyor.",
+     "kurtarma": "Geçişte takılırsan yalnız ilk iki ölçüyü çalış.",
+     "ipucu": "Yalın, dolu, dolu, kapanış.",
+     "en": {
+      "baslik": "Entry and walk",
+      "anlatim": "First bar only D: four beats. In the next two bars D and T alternate. In the last bar D, T, D and a rest. Play without stopping.",
+      "bak": "Did you pause between the sections?",
+      "kurtarma": "If the change trips you, practise only the first two bars.",
+      "ipucu": "Plain, full, full, close."
+     },
+     "hedef": {
+      "desen": "DDDDDTDTDTDTDTD-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük dans eşliği",
+     "anlatim": "Bu ders için yazılan kalıp yarım sayılarla ilerler. İlk ölçü esztam: her sayıda D T. İkinci ölçü: D, sonra D T, sonra yine D, sonra D T. İkisini bir kez daha çal.",
+     "bak": "İkinci ölçüdeki uzun D sesleri belli mi?",
+     "kontrol": "İki ölçü birbirinden ayrılıyor, sayı hiç sarsılmıyor.",
+     "kurtarma": "İkinci ölçü dağılırsa 4. dersteki uzun ve kısa adımına dön.",
+     "ipucu": "Dolu ölçü, uzun ve kısa ölçü.",
+     "en": {
+      "baslik": "A small dance pattern",
+      "anlatim": "This pattern was written for this lesson and moves in half beats. First bar is esztam: D T on every beat. Second bar: D, then D T, then D again, then D T. Play both once more.",
+      "bak": "Are the long D strokes clear in the second bar?",
+      "kurtarma": "If the second bar falls apart, return to the long and short step in lesson 4.",
+      "ipucu": "A full bar, then a long and short bar."
+     },
+     "hedef": {
+      "desen": "DTDTDTDTD-DTD-DTDTDTDTDTD-DTD-DT",
+      "tempo": 72,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

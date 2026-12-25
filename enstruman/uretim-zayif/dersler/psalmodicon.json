@@ -1,0 +1,513 @@
+{
+  "dersler": [
+    {
+      "id": "psalmodicon-1",
+      "enstruman": "psalmodicon",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kutu, tel ve yay",
+      "en": "Box, string and bow",
+      "alt": "Çalgıyı yatır, boş teli seslendir",
+      "alt_en": "Lay it flat and sound the open string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çalgıyı yatır",
+          "anlatim": "Psalmodicon, İskandinavya’da ilahi öğretmek için kullanılan uzun bir kutudur. Üstünde çoğu kez tek tel vardır. Kutuyu önündeki masaya ya da kucağına yatay koy.",
+          "bak": "Kutu yatay ve sallanmadan duruyor mu?",
+          "kontrol": "Elini çekince kutu kıpırdamıyor.",
+          "kurtarma": "Kucağında kayıyorsa masaya al.",
+          "ipucu": "Masa da olur, kucak da.",
+          "en": {
+            "baslik": "Lay the instrument down",
+            "anlatim": "The psalmodicon is a long box used in Scandinavia to teach hymns. It often has a single string on top. Lay the box flat on a table in front of you or on your lap.",
+            "bak": "Is the box flat and steady?",
+            "kurtarma": "If it slides on your lap, move it to a table.",
+            "ipucu": "A table or your lap both work."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Teli parmakla çek",
+          "anlatim": "Bu çalgı bazen parmakla da çalınır. Teli hafifçe çek. Birde ve üçte çek, ikide ve dörtte sesin sönmesini dinle.",
+          "bak": "Her çekişte tek bir ses mi çıkıyor?",
+          "kontrol": "İki ayrı ses duyuyorsun, aralarında tel çınlıyor.",
+          "kurtarma": "Ses cızırdıyorsa teli daha hafif çek.",
+          "ipucu": "Birde ve üçte çek.",
+          "en": {
+            "baslik": "Pluck the string",
+            "anlatim": "This instrument is sometimes plucked. Pluck the string gently. Pluck on one and three, and listen to the sound fade on two and four.",
+            "bak": "Does each pluck give one clear sound?",
+            "kurtarma": "If it buzzes, pluck more gently.",
+            "ipucu": "Pluck on one and three."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk yay sesi",
+          "anlatim": "Şimdi keman yayını tele koy. Yayı düz bir çizgide kendine doğru çek. A işareti çekmek demektir. Birde ve üçte çek, ikide ve dörtte yayı kaldırıp hazırlan.",
+          "bak": "Yay telin üstünde düz mü gidiyor?",
+          "kontrol": "İki ayrı uzun ses duyuyorsun.",
+          "kurtarma": "Ses tıslıyorsa yayı biraz daha yavaş çek.",
+          "ipucu": "A: çek.",
+          "en": {
+            "baslik": "First bowed sound",
+            "anlatim": "Now set a violin bow on the string. Draw the bow toward you in a straight line. A means pull. Pull on one and three, lift the bow and get ready on two and four.",
+            "bak": "Does the bow travel straight across the string?",
+            "kurtarma": "If it hisses, draw the bow a little more slowly.",
+            "ipucu": "A: pull."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çek ve it",
+          "anlatim": "Bu kez yayı kaldırma. Birde çek, ikide it, üçte çek, dörtte it. Y işareti itmek demektir. Dört vuruş boyunca yay telde kalsın.",
+          "bak": "Yön değişirken yay telde kalıyor mu?",
+          "kontrol": "Dört ses arka arkaya geliyor.",
+          "kurtarma": "Dönüşte ses kopuyorsa daha kısa yay kullan.",
+          "ipucu": "Çek, it, çek, it.",
+          "en": {
+            "baslik": "Pull and push",
+            "anlatim": "This time do not lift the bow. Pull on one, push on two, pull on three, push on four. Y means push. Keep the bow on the string for all four beats.",
+            "bak": "Does the bow stay on the string as it turns?",
+            "kurtarma": "If the sound breaks at the turn, use shorter bows.",
+            "ipucu": "Pull, push, pull, push."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "psalmodicon-2",
+      "enstruman": "psalmodicon",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Bir rakamı",
+      "en": "Number one",
+      "alt": "Sol elle ilk ses",
+      "alt_en": "The first left-hand note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Rakamlara bak",
+          "anlatim": "Perdelerin yanında rakamlar yazar. Nota bilmeyenler bile bu rakamlarla çalabilsin diye düşünülmüştür. 1 rakamını bul. Sol elinin parmağını teli o perdenin hemen arkasına bastıracak biçimde koy.",
+          "bak": "Parmağın perdeye yakın mı?",
+          "kontrol": "Parmağın 1 rakamının yanında, tel perdeye değiyor.",
+          "kurtarma": "Çalgında rakam yoksa beşinci perdeye küçük bir işaret yapıştır.",
+          "ipucu": "Perdenin üstüne değil, hemen arkasına bas.",
+          "en": {
+            "baslik": "Look at the numbers",
+            "anlatim": "Numbers are written beside the frets. They were meant to let people play without reading notes. Find number 1. Use a left-hand finger to press the string just behind that fret.",
+            "bak": "Is your finger close to the fret?",
+            "kurtarma": "If your instrument has no numbers, put a small sticker at the fifth fret.",
+            "ipucu": "Press just behind the fret, not on top of it."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir: Do",
+          "anlatim": "Bu derslerde boş teli orta Do’nun altındaki Sol’e (G3) akortluyoruz. Teli gererken yavaş ol, yüzünü telden uzak tut. 1 rakamına bas. Yayı iki vuruş boyunca çek, sonra iki vuruş boyunca it.",
+          "bak": "Ses boş telden daha ince mi?",
+          "kontrol": "İki uzun Do duyuyorsun.",
+          "kurtarma": "Ses boğuksa parmağını perdeye biraz yaklaştır.",
+          "ipucu": "İki vuruş çek, iki vuruş it.",
+          "en": {
+            "baslik": "One is C",
+            "anlatim": "In these lessons the open string is tuned to G below middle C (G3). Tighten the string slowly and keep your face away from it. Press at number 1. Pull the bow for two beats, then push for two beats.",
+            "bak": "Is the note higher than the open string?",
+            "kurtarma": "If it sounds dull, move your finger a little closer to the fret.",
+            "ipucu": "Pull for two, push for two.",
+            "yer": "1 1"
+          },
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş tel ve bir",
+          "anlatim": "Parmağını kaldır, boş teli çal: Sol. Sonra 1 rakamına bas: Do. Her ses iki vuruş. Boş, bir, boş, bir sırasıyla çal.",
+          "bak": "Parmağın kalkınca ses hemen pesleşiyor mu?",
+          "kontrol": "Pes ve tiz iki ses sırayla geliyor.",
+          "kurtarma": "Sesler karışıyorsa önce parmağını koy, sonra yayı çek.",
+          "ipucu": "Boş, bir, boş, bir.",
+          "en": {
+            "baslik": "Open string and one",
+            "anlatim": "Lift your finger and play the open string: G. Then press at number 1: C. Each note lasts two beats. Play open, one, open, one.",
+            "bak": "Does the pitch drop as soon as you lift?",
+            "kurtarma": "If the notes blur, place your finger first, then bow.",
+            "ipucu": "Open, one, open, one.",
+            "yer": "open 1 open 1"
+          },
+          "hedef": {
+            "notalar": "G3 C4 G3 C4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "boş 1 boş 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psalmodicon-3",
+      "enstruman": "psalmodicon",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Bir, iki, üç",
+      "en": "One, two, three",
+      "alt": "Üç sesle yürü",
+      "alt_en": "Walk on three notes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir ve iki",
+          "anlatim": "1 ile 2 arasında basmadığın bir perde daha vardır, çünkü perdeler yarım ses aralıklıdır. Parmağını 1’den 2’ye taşı. Bir, bir, iki, iki çal. Her ses bir vuruş.",
+          "bak": "Arada bir perde atladın mı?",
+          "kontrol": "İki eş ses, sonra daha ince iki eş ses duyuyorsun.",
+          "kurtarma": "Yanlış perdeye gidiyorsan yalnız parmağını kaydırarak yeri ezberle.",
+          "ipucu": "1 1 2 2",
+          "en": {
+            "baslik": "One and two",
+            "anlatim": "There is an unused fret between 1 and 2, because the frets are a semitone apart. Move your finger from 1 to 2. Play one, one, two, two. Each note lasts one beat.",
+            "bak": "Did you skip a fret in between?",
+            "kurtarma": "If you land on the wrong fret, practise the move without the bow.",
+            "ipucu": "1 1 2 2",
+            "yer": "1 1 2 2"
+          },
+          "hedef": {
+            "notalar": "C4 C4 D4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "1 1 2 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üçe çık",
+          "anlatim": "3 rakamı Mi sesidir. 2 ile 3 arasında da atlanan bir perde var. Bir, iki, üç çal ve üçü iki vuruş tut.",
+          "bak": "Üç, ikiden daha ince mi?",
+          "kontrol": "Ses üç basamak çıkıyor ve sonuncusu uzuyor.",
+          "kurtarma": "Üçü kaçırıyorsan önce yalnız 2 ve 3 arasında gidip gel.",
+          "ipucu": "1 2 3, üç uzun.",
+          "en": {
+            "baslik": "Up to three",
+            "anlatim": "Number 3 is the note E. There is also a skipped fret between 2 and 3. Play one, two, three and hold three for two beats.",
+            "bak": "Is three higher than two?",
+            "kurtarma": "If you miss three, first go back and forth between 2 and 3 only.",
+            "ipucu": "1 2 3, three is long.",
+            "yer": "1 2 3"
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "1 2 3"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çık ve in",
+          "anlatim": "Şimdi çık ve aynı yoldan in: bir, iki, üç, iki, bir. İlk dört ses bir vuruş, son bir dört vuruş. Son seste yayı çok yavaş yürüt.",
+          "bak": "Son ses bitene kadar yayın yetiyor mu?",
+          "kontrol": "Ezgi başladığı seste bitiyor.",
+          "kurtarma": "Yay yetmiyorsa son sesi iki yayda çal.",
+          "ipucu": "1 2 3 2 1",
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "Now go up and come back the same way: one, two, three, two, one. The first four notes last one beat, the final one lasts four beats. Move the bow very slowly on it.",
+            "bak": "Does your bow last to the end of the final note?",
+            "kurtarma": "If you run out of bow, use two bows for the last note.",
+            "ipucu": "1 2 3 2 1",
+            "yer": "1 2 3 2 1"
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60,
+            "yer": "1 2 3 2 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psalmodicon-4",
+      "enstruman": "psalmodicon",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yan yana iki rakam",
+      "en": "Two neighbours",
+      "alt": "Üç ile dört arasındaki yarım ses",
+      "alt_en": "The half step from three to four",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Üç ve dört komşu",
+          "anlatim": "3 ile 4 arasında atlanan perde yoktur, yan yanadırlar. 4 rakamı Fa sesidir. Üç, dört, üç, dört çal. Parmağın bu kez az yol alır.",
+          "bak": "İki ses birbirine öncekilerden daha yakın mı?",
+          "kontrol": "Küçük bir ses adımı duyuyorsun.",
+          "kurtarma": "Ses çok atlıyorsa bir perde fazla gitmişsindir.",
+          "ipucu": "Üç ile dört komşu.",
+          "en": {
+            "baslik": "Three and four touch",
+            "anlatim": "There is no skipped fret between 3 and 4. They are neighbours. Number 4 is F. Play three, four, three, four. Your finger moves only a little this time.",
+            "bak": "Are these two notes closer than the earlier pairs?",
+            "kurtarma": "If the jump sounds big, you went one fret too far.",
+            "ipucu": "Three and four are neighbours.",
+            "yer": "3 4 3 4"
+          },
+          "hedef": {
+            "notalar": "E4 F4 E4 F4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "3 4 3 4"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beşe ulaş",
+          "anlatim": "5 rakamı Sol sesidir. 4 ile 5 arasında yine bir perde atla. Birden beşe kadar çık. İlk dört ses bir vuruş, beş dört vuruş sürsün.",
+          "bak": "Beş, boş telle aynı ada sahip ama daha ince mi?",
+          "kontrol": "Beş ses basamak basamak inceliyor.",
+          "kurtarma": "Dörtte takılırsan 3 4 5 bölümünü ayrı çalış.",
+          "ipucu": "1 2 3 4 5",
+          "en": {
+            "baslik": "Reach five",
+            "anlatim": "Number 5 is G. Skip a fret again between 4 and 5. Climb from one to five. The first four notes last one beat each, five lasts four beats.",
+            "bak": "Five shares its name with the open string. Is it higher?",
+            "kurtarma": "If you get stuck at four, practise 3 4 5 on its own.",
+            "ipucu": "1 2 3 4 5",
+            "yer": "1 2 3 4 5"
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60,
+            "yer": "1 2 3 4 5"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beşten geri dön",
+          "anlatim": "Beşten bire in: beş, dört, üç, iki, bir. Dört ile üç arasındaki küçük adıma kulak ver. Son ses dört vuruş.",
+          "bak": "Küçük adımı inerken de duyuyor musun?",
+          "kontrol": "Ses beş basamak kalınlaşıp Do’da duruyor.",
+          "kurtarma": "İnişte acele ediyorsan önce rakamları sesli say.",
+          "ipucu": "5 4 3 2 1",
+          "en": {
+            "baslik": "Back from five",
+            "anlatim": "Come down from five to one: five, four, three, two, one. Listen for the small step between four and three. The last note is four beats.",
+            "bak": "Do you hear the small step on the way down too?",
+            "kurtarma": "If you rush, first say the numbers aloud.",
+            "ipucu": "5 4 3 2 1",
+            "yer": "5 4 3 2 1"
+          },
+          "hedef": {
+            "notalar": "G4 F4 E4 D4 C4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60,
+            "yer": "5 4 3 2 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psalmodicon-5",
+      "enstruman": "psalmodicon",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yavaş ezgi",
+      "en": "A slow melody",
+      "alt": "Uzun sesler ve soluk yerleri",
+      "alt_en": "Long notes and breathing places",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Bir çekişe iki vuruş",
+          "anlatim": "Bu çalgının yavaş ve ezgili sesi ilahilere yakışırdı. Boş telde birde çek ve ikide sürdür. Üçte it ve dörtte sürdür. Buradaki - işareti sesin uzadığını gösterir.",
+          "bak": "Yay her iki vuruşta da yürüyor mu?",
+          "kontrol": "Dört vuruşta iki uzun ses var, arada boşluk yok.",
+          "kurtarma": "Yay erken bitiyorsa daha yavaş çek.",
+          "ipucu": "Çek iki, it iki.",
+          "en": {
+            "baslik": "Two beats per bow",
+            "anlatim": "The slow, singing sound of this instrument suited hymns. On the open string, pull on one and keep going through two. Push on three and keep going through four. Here - means the sound continues.",
+            "bak": "Does the bow keep moving on every beat?",
+            "kurtarma": "If the bow runs out early, draw it more slowly.",
+            "ipucu": "Pull two, push two."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "Bir uzun, iki kısa: üç iki vuruş, iki ve bir birer vuruş. Sonra bir kez daha aynı süreyle: iki, üç, dört. Kendi yazdığımız bir alıştırmadır.",
+          "bak": "Uzun ses kısaların iki katı mı?",
+          "kontrol": "Uzun, kısa, kısa kalıbını iki kez duyuyorsun.",
+          "kurtarma": "Süreler karışıyorsa önce ritmi boş telde çal.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "One long, two short: three for two beats, then two and one for one beat each. Then the same lengths again: two, three, four. This is an exercise written for this lesson.",
+            "bak": "Is the long note twice the short one?",
+            "kurtarma": "If the lengths blur, play the rhythm on the open string first.",
+            "ipucu": "Long, short, short.",
+            "yer": "3 2 1 2 3 4"
+          },
+          "hedef": {
+            "notalar": "E4 D4 C4 D4 E4 F4",
+            "sureler": "2 1 1 2 1 1",
+            "tempo": 60,
+            "yer": "3 2 1 2 3 4"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soru ve cevap",
+          "anlatim": "İlk dört ses soru, son dört ses cevap olsun. Soru üç, dört, beş, beş diye yukarıda kalır. Cevap dört, üç, iki, bir diye eve döner. Beşinci sesten önce kısa bir soluk al.",
+          "bak": "Soru havada kalıyor, cevap bitiyor gibi mi?",
+          "kontrol": "İkinci yarı Do’da kapanıyor.",
+          "kurtarma": "Soluk yüzünden vuruş kayıyorsa solukta ayağınla say.",
+          "ipucu": "Soru yukarıda, cevap evde.",
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "Let the first four notes ask and the last four answer. The question stays up: three, four, five, five. The answer comes home: four, three, two, one. Take a tiny breath before the fifth note.",
+            "bak": "Does the question hang and the answer settle?",
+            "kurtarma": "If the breath shifts the beat, tap your foot through it.",
+            "ipucu": "Question up high, answer at home.",
+            "yer": "3 4 5 5 4 3 2 1"
+          },
+          "hedef": {
+            "notalar": "E4 F4 G4 G4 F4 E4 D4 C4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60,
+            "yer": "3 4 5 5 4 3 2 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psalmodicon-6",
+      "enstruman": "psalmodicon",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Rakamdan oku, söyle",
+      "en": "Read numbers and sing",
+      "alt": "Kısa bir parça ve kendi sesin",
+      "alt_en": "A short piece and your own voice",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce söyle",
+          "anlatim": "Bu çalgı insanlara birlikte şarkı söylemeyi öğretmek için kullanıldı. 1 rakamını çal, aynı sesi mırıldan. Sonra 3 rakamını çal ve onu mırıldan. Sesin rahat değilse daha alçak söyle.",
+          "bak": "Sesin telin sesiyle birleşiyor mu?",
+          "kontrol": "Mırıltınla telin sesi tek ses gibi duyuluyor.",
+          "kurtarma": "Uymuyorsa sesi yavaşça yukarı aşağı kaydırıp ara.",
+          "ipucu": "Önce dinle, sonra mırıldan.",
+          "en": {
+            "baslik": "Sing it first",
+            "anlatim": "This instrument was used to teach people to sing together. Play number 1 and hum the same note. Then play number 3 and hum that. If it is uncomfortable, hum it lower.",
+            "bak": "Does your voice merge with the string?",
+            "kurtarma": "If not, slide your voice slowly up and down to find it.",
+            "ipucu": "Listen first, then hum."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Birinci satır",
+          "anlatim": "Rakamlara bakarak çal: bir, üç, beş, üç, dört, iki, bir. İlk altı ses bir vuruş, son bir iki vuruş. Birden üçe atlarken parmağını havada değil, telin hemen üstünde taşı.",
+          "bak": "Gözün rakamlarda kalabiliyor mu?",
+          "kontrol": "Ezgi yukarı atlayıp basamakla iniyor.",
+          "kurtarma": "Atlamalar kaçıyorsa yalnız 1 3 5 3 bölümünü tekrarla.",
+          "ipucu": "1 3 5 3 4 2 1",
+          "en": {
+            "baslik": "First line",
+            "anlatim": "Play from the numbers: one, three, five, three, four, two, one. The first six notes last one beat, the final one two beats. On the leap from one to three keep your finger close above the string.",
+            "bak": "Can you keep your eyes on the numbers?",
+            "kurtarma": "If you miss the leaps, repeat only 1 3 5 3.",
+            "ipucu": "1 3 5 3 4 2 1",
+            "yer": "1 3 5 3 4 2 1"
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 E4 F4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60,
+            "yer": "1 3 5 3 4 2 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci satır",
+          "anlatim": "Bu satır boş telden başlar: boş, bir, iki, üç, iki, iki, bir. İlk altı ses bir vuruş, son bir iki vuruş. Boş telde parmağını tamamen kaldır.",
+          "bak": "İlk ses en pes ses mi?",
+          "kontrol": "Ezgi pes Sol’den kalkıp Do’da bitiyor.",
+          "kurtarma": "İlk ses boğuksa parmağın hâlâ tele değiyordur.",
+          "ipucu": "boş 1 2 3 2 2 1",
+          "en": {
+            "baslik": "Second line",
+            "anlatim": "This line starts on the open string: open, one, two, three, two, two, one. The first six notes last one beat, the final one two beats. Lift your finger fully for the open string.",
+            "bak": "Is the first note the lowest?",
+            "kurtarma": "If the first note is dull, your finger is still touching the string.",
+            "ipucu": "open 1 2 3 2 2 1",
+            "yer": "open 1 2 3 2 2 1"
+          },
+          "hedef": {
+            "notalar": "G3 C4 D4 E4 D4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60,
+            "yer": "boş 1 2 3 2 2 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün parça",
+          "anlatim": "İki satırı durmadan birleştir. Toplam on dört ses var. Yedinci ses ilk satırın sonudur, onu iki vuruş tut ve hemen boş telle devam et. Bu parça bu ders için yazıldı.",
+          "bak": "İki satır arasında vuruş sürüyor mu?",
+          "kontrol": "Parçayı baştan sona durmadan bitiriyorsun.",
+          "kurtarma": "Takılırsan durduğun rakamdan değil, satır başından al.",
+          "ipucu": "İki satır, tek nefeste.",
+          "en": {
+            "baslik": "The whole piece",
+            "anlatim": "Join the two lines without stopping. There are fourteen notes in all. The seventh note ends the first line: hold it for two beats and go straight on with the open string. This piece was written for this lesson.",
+            "bak": "Does the beat carry on between the lines?",
+            "kurtarma": "If you stumble, restart from the beginning of the line.",
+            "ipucu": "Two lines, one flow.",
+            "yer": "1 3 5 3 4 2 1 open 1 2 3 2 2 1"
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 E4 F4 D4 C4 G3 C4 D4 E4 D4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2",
+            "tempo": 60,
+            "yer": "1 3 5 3 4 2 1 boş 1 2 3 2 2 1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+ "dersler": [
+  {
+   "id": "langeleik-1",
+   "enstruman": "langeleik",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Masada bir uğultu",
+   "en": "A hum on the table",
+   "alt": "Yerleştirme ve aşağı mızrap vuruşu",
+   "alt_en": "Placing it, and the downward plectrum stroke",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Önüne enlemesine koy",
+     "anlatim": "Langeleik kucakta değil masada durur. Masaya otur, çalgıyı önüne enlemesine yatır. Uzun mızrabı sağ eline al; sol elinin üç orta parmağı ezgi telinin üstünde beklesin.",
+     "bak": "Çalgı masada sallanmadan duruyor mu?",
+     "kontrol": "İki elin de tellere omzunu kaldırmadan ulaşıyor.",
+     "kurtarma": "Uzaksa çalgıyı kendine doğru çek.",
+     "ipucu": "Sağ el mızrap, sol el ezgi teli.",
+     "en": {
+      "baslik": "Lay it across in front of you",
+      "anlatim": "The langeleik rests on a table, not in the lap. Sit at a table and lay it crosswise in front of you. Take the long plectrum in your right hand; let the three middle fingers of the left wait above the melody string.",
+      "bak": "Does it sit on the table without rocking?",
+      "kurtarma": "If it is too far, pull it closer.",
+      "ipucu": "Right hand plectrum, left hand melody string."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bütün tellerden geç",
+     "anlatim": "Mızrabı aşağı doğru sür, bütün teller ses versin. Tek ezgi teli var; ötekiler hep aynı sesi veren dem telleridir. Dört sayının her birinde bir kez aşağı: A A A A.",
+     "bak": "Her vuruşta birçok tel birlikte çınlıyor mu?",
+     "kontrol": "Dört eşit, dolgun vuruş duyuluyor.",
+     "kurtarma": "Mızrap takılırsa ucunu tellere daha az daldır.",
+     "ipucu": "A, aşağı demek.",
+     "en": {
+      "baslik": "Sweep all the strings",
+      "anlatim": "Move the plectrum downward so every string sounds. There is one melody string; the others are drones that always give the same note. One down stroke on each of four counts: A A A A.",
+      "bak": "Do many strings ring together on each stroke?",
+      "kurtarma": "If the plectrum catches, dip its tip less deeply.",
+      "ipucu": "A means down."
+     },
+     "hedef": {
+      "vurus": "A A A A",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uğultuyu dinle",
+     "anlatim": "Birde ve üçte aşağı vur, ikide ve dörtte bekle. Beklerken dem tellerinin arkada çınlamaya devam ettiğini dinle.",
+     "bak": "Boş sayılarda ses sürüyor mu?",
+     "kontrol": "İki vuruş ve aralarında sönen bir uğultu var.",
+     "kurtarma": "Ses hemen kesiliyorsa elinin tellere değmediğine bak.",
+     "ipucu": "Boş sayı sessiz değildir.",
+     "en": {
+      "baslik": "Hear the hum",
+      "anlatim": "Stroke down on one and three, wait on two and four. While you wait, listen to the drones still ringing behind.",
+      "bak": "Does the sound last through the empty counts?",
+      "kurtarma": "If it stops at once, check that no hand is touching the strings.",
+      "ipucu": "An empty count is not silent."
+     },
+     "hedef": {
+      "vurus": "A - A -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "langeleik-2",
+   "enstruman": "langeleik",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sallanan mızrap",
+   "en": "The swinging plectrum",
+   "alt": "Aşağı ve yukarı, güçlü ve hafif",
+   "alt_en": "Down and up, strong and light",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Yukarı dönüş",
+     "anlatim": "Mızrap bir yay çizer gibi iner ve çıkar. A aşağı, Y yukarı. Dört sayıda aşağı, yukarı, aşağı, yukarı çal.",
+     "bak": "Elin her iki yönde de aynı hızda mı?",
+     "kontrol": "Dört vuruş eşit aralıklarla geliyor.",
+     "kurtarma": "Yukarı vuruş gecikirse hareketi küçült.",
+     "ipucu": "İn, çık, in, çık.",
+     "en": {
+      "baslik": "The way back up",
+      "anlatim": "The plectrum falls and rises as if drawing an arc. A is down, Y is up. Over four counts play down, up, down, up.",
+      "bak": "Is your hand equally quick both ways?",
+      "kurtarma": "If the up stroke is late, make the movement smaller.",
+      "ipucu": "Down, up, down, up."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İkili salınım",
+     "anlatim": "Danslarda temel vuruş aşağı harekete düşer. Bir ve iki diye say: birde aşağı ve biraz daha bastırarak, ikide yukarı ve hafif. Bunu dört kez yap.",
+     "bak": "Bir, ikiden daha güçlü mü?",
+     "kontrol": "Güçlü ve hafif sesler sırayla geliyor.",
+     "kurtarma": "İkisi eşit çıkıyorsa yukarı vuruşu fısıltı gibi yap.",
+     "ipucu": "Bir güçlü, iki hafif.",
+     "en": {
+      "baslik": "A swing in two",
+      "anlatim": "In dances the main beat falls on the down stroke. Count one, two: down on one with a little more pressure, up on two and light. Do it four times.",
+      "bak": "Is one stronger than two?",
+      "kurtarma": "If they come out equal, make the up stroke a whisper.",
+      "ipucu": "One strong, two light."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 80,
+      "olcu": 2
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa dönüş",
+     "anlatim": "Yukarı çıkarken her tele değmen gerekmez: yalnız ezgi teline ve yanındaki birkaç dem teline dokun. Aşağı, aşağı, aşağı, yukarı çal.",
+     "bak": "Yukarı vuruş öbürlerinden ince ve kısa mı?",
+     "kontrol": "Üç dolgun vuruş ve bir hafif dönüş duyuluyor.",
+     "kurtarma": "Çok tele değiyorsan mızrabı daha erken kaldır.",
+     "ipucu": "Yukarıda az tel yeter.",
+     "en": {
+      "baslik": "A short return",
+      "anlatim": "On the way up you need not touch every string: brush only the melody string and a few drones beside it. Play down, down, down, up.",
+      "bak": "Is the up stroke thinner and shorter than the rest?",
+      "kurtarma": "If you hit too many strings, lift the plectrum sooner.",
+      "ipucu": "A few strings are enough going up."
+     },
+     "hedef": {
+      "vurus": "A A A Y",
+      "tempo": 66,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "langeleik-3",
+   "enstruman": "langeleik",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Ezgi telinde üç ses",
+   "en": "Three notes on the melody string",
+   "alt": "Perdelere basarak yükselmek",
+   "alt_en": "Climbing with the frets",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Boş tel ve ilk perde",
+     "anlatim": "D boş ezgi teli, T aynı tele ilk perdede işaret parmağıyla basmak. Her sayıda mızrabı aşağı vur: iki kez boş, iki kez basılı.",
+     "bak": "Basınca ses bir basamak inceliyor mu?",
+     "kontrol": "İki kalın, iki ince ses; uğultu ise hiç değişmiyor.",
+     "kurtarma": "Basılı ses cızırdıyorsa tele biraz daha sıkı bas.",
+     "ipucu": "D boş, T basılı.",
+     "en": {
+      "baslik": "Open string and first fret",
+      "anlatim": "D is the open melody string; T is the same string pressed at the first fret with the index finger. Stroke down on every count: twice open, twice pressed.",
+      "bak": "Does pressing raise the note by a step?",
+      "kurtarma": "If the pressed note buzzes, press a little more firmly.",
+      "ipucu": "D open, T pressed."
+     },
+     "hedef": {
+      "desen": "DDTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçüncü ses",
+     "anlatim": "K, ikinci perdeye orta parmakla basmak demek. Boş, birinci perde, ikinci perde, birinci perde çal: D T K T. Mızrap hep aşağı.",
+     "bak": "Ses iki basamak çıkıp bir basamak iniyor mu?",
+     "kontrol": "Uğultunun üstünde küçük bir tepe duyuluyor.",
+     "kurtarma": "Parmaklar karışırsa mızrapsız yalnız bas ve kaldır.",
+     "ipucu": "İşaret bir, orta iki.",
+     "en": {
+      "baslik": "A third note",
+      "anlatim": "K means pressing the second fret with the middle finger. Play open, first fret, second fret, first fret: D T K T. The plectrum always goes down.",
+      "bak": "Does the note climb two steps and come back one?",
+      "kurtarma": "If the fingers get mixed up, just press and lift without the plectrum.",
+      "ipucu": "Index one, middle two."
+     },
+     "hedef": {
+      "desen": "DTKT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bekleyen ezgi",
+     "anlatim": "Şimdi ezgiye nefes ver: D, T, K, sus, K, T, D, sus. Susta mızrabı vurma, yalnız uğultuyu dinle.",
+     "bak": "Dördüncü ve sekizinci sayılarda elin duruyor mu?",
+     "kontrol": "Üç ses çıkıyor, bekliyor, üç ses iniyor.",
+     "kurtarma": "Susları kaçırıyorsan onları yüksek sesle say.",
+     "ipucu": "Çık, bekle, in, bekle.",
+     "en": {
+      "baslik": "A tune that waits",
+      "anlatim": "Now let the tune breathe: D, T, K, rest, K, T, D, rest. Do not stroke on the rests, only listen to the hum.",
+      "bak": "Does your hand stop on counts four and eight?",
+      "kurtarma": "If you miss the rests, count them aloud.",
+      "ipucu": "Up, wait, down, wait."
+     },
+     "hedef": {
+      "desen": "DTK-KTD-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "langeleik-4",
+   "enstruman": "langeleik",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol el de çalar",
+   "en": "The left hand plays too",
+   "alt": "Mızrap vuruşlarının arasına parmakla ses koymak",
+   "alt_en": "Adding notes between strokes with a finger",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Parmakla vur",
+     "anlatim": "Langeleikte ara sesleri sol el çıkarır. D mızrapla boş tel. T ise mızrapsız: işaret parmağını ilk perdeye çabucak indir, tel kendisi ses versin. Sırayla D, T, D, T.",
+     "bak": "T sesini mızrap değmeden duyabiliyor musun?",
+     "kontrol": "Her mızrap vuruşunun ardından ince bir ses geliyor.",
+     "kurtarma": "T duyulmuyorsa parmağını daha hızlı indir.",
+     "ipucu": "Bastırma, vur.",
+     "en": {
+      "baslik": "Strike with a finger",
+      "anlatim": "On the langeleik the left hand makes the in-between notes. D is the open string with the plectrum. T has no plectrum: drop the index finger quickly onto the first fret so the string sounds by itself. Alternate D, T, D, T.",
+      "bak": "Can you hear T without the plectrum?",
+      "kurtarma": "If T is silent, bring the finger down faster.",
+      "ipucu": "Strike rather than press."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Vuruşun arasına sığdır",
+     "anlatim": "Aynı iki sesi bir sayıya sığdır. Bir derken mızrapla D, ve derken parmakla T. Dört sayı boyunca sürdür.",
+     "bak": "Sayıların tam üstüne hep mızrap mı düşüyor?",
+     "kontrol": "Her sayıda iki eşit ses var.",
+     "kurtarma": "Aceleye geliyorsa yavaşla, bir ve, iki ve diye say.",
+     "ipucu": "Bir mızrap, ve parmak.",
+     "en": {
+      "baslik": "Fit it inside the beat",
+      "anlatim": "Fit the same two notes into one count. On one play D with the plectrum, on and play T with the finger. Keep going for four counts.",
+      "bak": "Does the plectrum always land right on the count?",
+      "kurtarma": "If it feels rushed, slow down and say one and, two and.",
+      "ipucu": "One is plectrum, and is finger."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Telden çekerek in",
+     "anlatim": "Parmak kalkarken de ses çıkarabilir. T bu kez perdeye basılıyken mızrap vuruşu. D ise parmağını teli hafifçe yana iterek kaldırmak: boş tel çınlar. Her sayıda T sonra D, dört sayı.",
+     "bak": "Parmağın kalkınca boş telin sesi geliyor mu?",
+     "kontrol": "Önce ince, sonra kalın ses; mızrap yalnız ince seste.",
+     "kurtarma": "Ses çıkmıyorsa parmağını dümdüz değil, biraz yana doğru kaldır.",
+     "ipucu": "Yana it, bırak.",
+     "en": {
+      "baslik": "Come down by plucking off",
+      "anlatim": "A finger can also sound the string as it leaves. This time T is a plectrum stroke with the fret held. D is lifting the finger while pushing the string slightly sideways, so the open string rings. T then D in each count, four counts.",
+      "bak": "Do you hear the open string as the finger leaves?",
+      "kurtarma": "If nothing sounds, lift slightly sideways instead of straight up.",
+      "ipucu": "Push aside, let go."
+     },
+     "hedef": {
+      "desen": "TDTDTDTD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "langeleik-5",
+   "enstruman": "langeleik",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üçlü danslar",
+   "en": "Dances in three",
+   "alt": "Valsten springara",
+   "alt_en": "From waltz to springar",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Vals sayısı",
+     "anlatim": "Vals de bu çalgının sevilen danslarındandır. Üçe kadar say: birde aşağı güçlü, ikide ve üçte yukarı hafif. A Y Y. İki ölçü çal.",
+     "bak": "Her birde güçlü bir vuruş var mı?",
+     "kontrol": "Güçlü, hafif, hafif diye dönen bir akış duyuluyor.",
+     "kurtarma": "İki yukarı vuruş arasında mızrabı tellere değdirmeden indir.",
+     "ipucu": "Bir ağır, iki üç hafif.",
+     "en": {
+      "baslik": "Counting a waltz",
+      "anlatim": "The waltz is one of the well-loved dances on this instrument. Count to three: strong down on one, light up on two and three. A Y Y. Play two bars.",
+      "bak": "Is there a strong stroke on every one?",
+      "kurtarma": "Between the two up strokes, bring the plectrum down without touching the strings.",
+      "ipucu": "One heavy, two and three light."
+     },
+     "hedef": {
+      "vurus": "A Y Y A Y Y",
+      "tempo": 90,
+      "olcu": 3
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlü ezgi",
+     "anlatim": "Üçlü sayının üstüne ezgi koy: D, T, K, sonra K, T, D. Her sayıda mızrap aşağı. D boş, T birinci perde, K ikinci perde.",
+     "bak": "İkinci ölçü K ile mi başlıyor?",
+     "kontrol": "Üç ses çıkıyor, üç ses iniyor.",
+     "kurtarma": "Ölçüleri önce ayrı ayrı çal.",
+     "ipucu": "Üç çık, üç in.",
+     "en": {
+      "baslik": "A tune in three",
+      "anlatim": "Put a tune over the three-count: D, T, K, then K, T, D. Plectrum down on each count. D open, T first fret, K second fret.",
+      "bak": "Does the second bar start on K?",
+      "kurtarma": "Play the two bars separately first.",
+      "ipucu": "Three up, three down."
+     },
+     "hedef": {
+      "desen": "DTKKTD",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Springarı dinle",
+     "anlatim": "Springar da üç vuruşludur, ama Valdres, Hallingdal ve Telemark'ta vuruşlar eşit uzunlukta değildir. Bir langeleik springarı kaydı aç, ayağınla üçe kadar say.",
+     "bak": "Hangi vuruş öbürlerinden uzun ya da kısa geliyor?",
+     "kontrol": "Üç vuruşu yakaladın ve eşit olmadıklarını sezdin.",
+     "kurtarma": "Kaybolursan güçlü mızrap vuruşunu bekle, oradan bir de.",
+     "ipucu": "Eşitlemeye çalışma, dansı izle.",
+     "en": {
+      "baslik": "Listen to a springar",
+      "anlatim": "The springar also has three beats, but in Valdres, Hallingdal and Telemark they are not equally long. Play a recording of a langeleik springar and count to three with your foot.",
+      "bak": "Which beat feels longer or shorter than the others?",
+      "kurtarma": "If you get lost, wait for the strong stroke and call it one.",
+      "ipucu": "Do not even it out; follow the dance."
+     }
+    }
+   ]
+  },
+  {
+   "id": "langeleik-6",
+   "enstruman": "langeleik",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir langeleik ezgisi",
+   "en": "A small langeleik tune",
+   "alt": "Uğultu, ezgi ve ara sesler bir arada",
+   "alt_en": "Drone, tune and in-between notes together",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Birinci cümle",
+     "anlatim": "Alıştırma ezgimizin ilk yarısı: D, D, T, K, sonra T, T, D, sus. Her harf bir sayı, mızrap hep aşağı.",
+     "bak": "Son sayı boş mu?",
+     "kontrol": "Ezgi K'da tepeye çıkıp boş telde dinleniyor.",
+     "kurtarma": "K'yı kaçırırsan orta parmağını önceden telin üstüne getir.",
+     "ipucu": "Boş telden çık, boş tele dön.",
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "The first half of our practice tune: D, D, T, K, then T, T, D, rest. One count per letter, plectrum always down.",
+      "bak": "Is the last count empty?",
+      "kurtarma": "If you miss K, bring the middle finger above the string early.",
+      "ipucu": "Leave the open string, return to it."
+     },
+     "hedef": {
+      "desen": "DDTKTTD-",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkinci cümle",
+     "anlatim": "İkinci yarıda yarım vuruş var. İlk iki sayıda D mızrapla, T parmak vurmasıyla: DT DT. Üçüncü sayıda K'yı mızrapla çal ve uzat, dördüncüde D ile bitir.",
+     "bak": "İlk iki sayıda ikişer ses mi var?",
+     "kontrol": "Hareketli başlayıp uzun sesle bitiyor.",
+     "kurtarma": "Yarım vuruşları yalnız başına dört kez dön.",
+     "ipucu": "Kısa kısa, uzun, uzun.",
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "The second half has half beats. On the first two counts D is the plectrum and T the finger strike: DT DT. On count three play K with the plectrum and let it ring, then end with D on four.",
+      "bak": "Are there two notes in each of the first two counts?",
+      "kurtarma": "Loop the half beats alone four times.",
+      "ipucu": "Short short, long, long."
+     },
+     "hedef": {
+      "desen": "DTDTK-D-",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dem köprüsü",
+     "anlatim": "Cümlelerin arasına yalnız uğultulu bir köprü koy. Ezgi telini boş bırak: aşağı, yukarı, aşağı, sus.",
+     "bak": "Köprüde sol elin tamamen boşta mı?",
+     "kontrol": "Ezgisiz, dolgun üç vuruş ve bir bekleme var.",
+     "kurtarma": "Sesler dağınıksa tempoyu düşür.",
+     "ipucu": "Ezgi susar, uğultu kalır.",
+     "en": {
+      "baslik": "Drone bridge",
+      "anlatim": "Place a bridge of pure hum between the phrases. Leave the melody string open: down, up, down, rest.",
+      "bak": "Is your left hand completely free in the bridge?",
+      "kurtarma": "If it sounds ragged, slow down.",
+      "ipucu": "The tune stops, the hum stays."
+     },
+     "hedef": {
+      "vurus": "A Y A -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Baştan sona",
+     "anlatim": "Birinci cümle, ardından yanıt: D D T K, T T D sus; K K T T, D D D sus. Her harf bir mızrap vuruşu. Bitince uğultu sönene kadar bekle.",
+     "bak": "İki yarı da boş telde mi bitiyor?",
+     "kontrol": "On dört ses ve iki sus, tek bir küçük parça gibi.",
+     "kurtarma": "Yarıları ayrı çalış, sonra araya nefes koyup birleştir.",
+     "ipucu": "Sona ulaşınca ellerini çekme, sesi dinle.",
+     "en": {
+      "baslik": "From start to end",
+      "anlatim": "The first phrase, then an answer: D D T K, T T D rest; K K T T, D D D rest. Each letter is one plectrum stroke. At the end wait until the hum fades.",
+      "bak": "Do both halves end on the open string?",
+      "kurtarma": "Practise the halves apart, then join them with a breath.",
+      "ipucu": "At the end leave your hands still and listen."
+     },
+     "hedef": {
+      "desen": "DDTKTTD-KKTTDDD-",
+      "tempo": 76,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,490 @@
+{
+  "dersler": [
+    {
+      "id": "talharpa-1",
+      "enstruman": "talharpa",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Arkadan çalınan lir",
+      "en": "The lyre played from behind",
+      "alt": "Oturuş, el ve ilk uğultu",
+      "alt_en": "Seat, hand and first drone",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Uyluklarına yerleştir",
+          "anlatim": "Talharpa, Estonya’nın Vormsi adasında yaşayan İsveçlilerin yaylı liridir. Sandalyeye dik otur, bacakların koşut olsun. Çalgıyı uyluklarına koy, göğsüne koşut dursun ve üstü biraz sola yatsın.",
+          "bak": "Çalgı uyluklarında ve hafifçe sola mı yatık?",
+          "kontrol": "Çalgı uyluklarında, tepesi solda duruyor.",
+          "kurtarma": "Kayıyorsa bacaklarını yeniden koşut hâle getir.",
+          "ipucu": "Dik otur, sola yatır.",
+          "en": {
+            "baslik": "Rest it on your thighs",
+            "anlatim": "The talharpa is the bowed lyre of the Swedes of Vormsi island in Estonia. Sit upright on a chair with your legs parallel. Rest the instrument on your thighs, in line with your chest, with its top leaning a little to the left.",
+            "bak": "Is it on your thighs, leaning slightly left?",
+            "kurtarma": "If it slides, set your legs parallel again.",
+            "ipucu": "Sit up, lean it left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "El arkadan girer",
+          "anlatim": "Çalgının üst bölümünde büyük bir açıklık vardır. Sol başparmağınla işaret parmağın üst kolu tutsun. Başparmak dışarıda kalsın, öteki parmaklar açıklığa arkadan girip tellerin yanına gelsin.",
+          "bak": "Başparmağın dışarıda mı?",
+          "kontrol": "Parmakların tellere arkadan yaklaşıyor.",
+          "kurtarma": "Elin sıkışıyorsa bileğini gevşet ve yeniden gir.",
+          "ipucu": "Başparmak dışarıda, parmaklar içeride.",
+          "en": {
+            "baslik": "The hand comes from behind",
+            "anlatim": "The top part has a large opening. Hold the upper arm of the frame with your left thumb and index finger. Keep the thumb outside while the other fingers enter the opening from behind and reach the side of the strings.",
+            "bak": "Is your thumb outside?",
+            "kurtarma": "If your hand feels stuck, loosen the wrist and enter again.",
+            "ipucu": "Thumb out, fingers in."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hepsi birden",
+          "anlatim": "Yayı kalem tutar gibi sağ eline al. Teller düze yakın bir köprüden geçtiği için birlikte uğuldar. A çekmek, Y itmek demektir. Birde çek, ikide it, üçte çek, dörtte it. Sol parmakların tellere değmesin.",
+          "bak": "Birden çok tel aynı anda çınlıyor mu?",
+          "kontrol": "Dört dolgun, uğultulu ses duyuyorsun.",
+          "kurtarma": "Ses cılızsa yayı tellerin üstünde başka bir yerde dene.",
+          "ipucu": "Çek, it, çek, it.",
+          "en": {
+            "baslik": "All together",
+            "anlatim": "Hold the bow in your right hand like a pen. The strings cross a fairly flat bridge, so they hum together. A means pull, Y means push. Pull on one, push on two, pull on three, push on four. Keep the left fingers off the strings.",
+            "bak": "Do several strings ring at once?",
+            "kurtarma": "If the sound is thin, try another place for the bow along the strings.",
+            "ipucu": "Pull, push, pull, push."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kılları parmakla ger",
+          "anlatim": "Yay kılları gevşektir. Orta ve yüzük parmağını sopa ile kılların arasına sok ve çalarken kılları hafifçe ger. Birde çek, ikide sus, üçte it, dörtte sus. Parmağın acırsa bırak ve dinlen.",
+          "bak": "Kılları gerince ses netleşiyor mu?",
+          "kontrol": "Arası boşluklu iki net ses var.",
+          "kurtarma": "Ses hışırdıyorsa kılları biraz daha ger.",
+          "ipucu": "Gerginliği parmağın ayarlar.",
+          "en": {
+            "baslik": "Tighten the hair with your fingers",
+            "anlatim": "The bow hair is loose. Put your middle and ring fingers between the stick and the hair and tighten it gently as you play. Pull on one, rest on two, push on three, rest on four. If your fingers hurt, stop and rest.",
+            "bak": "Does the sound clear up as you tighten?",
+            "kurtarma": "If it hisses, tighten the hair a bit more.",
+            "ipucu": "Your fingers set the tension."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "talharpa-2",
+      "enstruman": "talharpa",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Uğultu ve üst teller",
+      "en": "The drone and the top strings",
+      "alt": "Re, La ve Mi",
+      "alt_en": "D, A and E",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Uğultu: Re",
+          "anlatim": "Bugün Estonya’da alttaki iki tel aynı Re’ye (D4) akortlanır. Onlar uğultudur. Teli yavaş ger, yüzünü uzak tut. Yayı alttaki tellere doğru eğip iki uzun Re çal.",
+          "bak": "İki alt tel tek ses gibi mi?",
+          "kontrol": "İki uzun ve sabit uğultu duyuyorsun.",
+          "kurtarma": "Dalgalanma varsa iki Re birbirine tam eşit değildir.",
+          "ipucu": "İki tel, bir uğultu.",
+          "en": {
+            "baslik": "The drone: D",
+            "anlatim": "In Estonia today the two lower strings are tuned to the same D (D4). They are the drone. Tighten strings slowly with your face away. Tilt the bow toward the lower strings and play two long Ds.",
+            "bak": "Do the two lower strings sound like one?",
+            "kurtarma": "If the sound wobbles, the two Ds are not quite equal.",
+            "ipucu": "Two strings, one drone.",
+            "yer": "two lower strings"
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "alttaki iki tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci tel: La",
+          "anlatim": "Üstten ikinci tel La’dır (A4). Yayı biraz üste eğ. La, La, sonra iki vuruşluk La çal. Alttan Re de duyulursa sorun yok, bu çalgı uğultuyu sever.",
+          "bak": "La öne çıkıyor mu?",
+          "kontrol": "İki kısa, bir uzun La duyuyorsun.",
+          "kurtarma": "Yalnız Re duyuyorsan yayı üst tellere daha çok eğ.",
+          "ipucu": "Üstten ikinci.",
+          "en": {
+            "baslik": "Second string: A",
+            "anlatim": "The second string from the top is A (A4). Tilt the bow up a little. Play A, A, then an A for two beats. If D hums underneath, that is fine: this instrument loves its drone.",
+            "bak": "Does A stand out?",
+            "kurtarma": "If you hear only D, tilt further toward the top strings.",
+            "ipucu": "Second from the top.",
+            "yer": "string 2 open"
+          },
+          "hedef": {
+            "notalar": "A4 A4 A4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "2. tel boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Birinci tel: Mi",
+          "anlatim": "En ince tel Mi’dir (E5). La, Mi, La, Mi çal. Her ses bir vuruş. Bu iki tel ezgi telidir, alttakiler eşlik eder.",
+          "bak": "Mi, La’dan daha ince mi?",
+          "kontrol": "İki ezgi teli sırayla öne çıkıyor.",
+          "kurtarma": "Geçiş belirsizse yayın eğimini abartarak dene.",
+          "ipucu": "İkinci, birinci, ikinci, birinci.",
+          "en": {
+            "baslik": "First string: E",
+            "anlatim": "The thinnest string is E (E5). Play A, E, A, E. One beat each. These two are the melody strings, and the lower ones accompany.",
+            "bak": "Is E higher than A?",
+            "kurtarma": "If the change is unclear, exaggerate the tilt of the bow.",
+            "ipucu": "Second, first, second, first.",
+            "yer": "strings 2 and 1 open"
+          },
+          "hedef": {
+            "notalar": "A4 E5 A4 E5",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "2. ve 1. tel boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "talharpa-3",
+      "enstruman": "talharpa",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Parmağı yandan değdir",
+      "en": "Touch from the side",
+      "alt": "Uğultuya uyan ince Re",
+      "alt_en": "The high D that fits the drone",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yerini kulakla bul",
+          "anlatim": "İkinci tele parmağının arkasıyla ya da tırnağınla yandan değ. Bastıracak bir sap yoktur. Uğultu sürerken parmağını yavaşça gezdir. Ses uğultudaki Re’nin ince eşi olunca dur.",
+          "bak": "Parmaklı ses uğultuyla kaynaşıyor mu?",
+          "kontrol": "İnce ses ile uğultu tek renk gibi duyuluyor.",
+          "kurtarma": "Sürtünen bir ses varsa parmağını azıcık oynat.",
+          "ipucu": "Uğultu sana yol gösterir.",
+          "en": {
+            "baslik": "Find the spot by ear",
+            "anlatim": "Touch the second string from the side with the back of a finger or a nail. There is no neck to press against. While the drone hums, move your finger slowly. Stop when the note is the high twin of the D in the drone.",
+            "bak": "Does the fingered note melt into the drone?",
+            "kurtarma": "If they clash, shift your finger a tiny bit.",
+            "ipucu": "The drone shows the way."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş ve değmeli",
+          "anlatim": "İkinci telde kal. Boş La, sonra parmağınla ince Re (D5), yine La, yine ince Re. Her ses iki vuruş. Parmağın her seferinde aynı yere dönsün.",
+          "bak": "İnce Re her iki seferde de aynı mı?",
+          "kontrol": "İki ses değişirken uğultu hiç kesilmiyor.",
+          "kurtarma": "Yer kayıyorsa başparmağını üst koldan ayırma.",
+          "ipucu": "Boş, değ, boş, değ.",
+          "en": {
+            "baslik": "Open and touched",
+            "anlatim": "Stay on the second string. Open A, then high D (D5) with your finger, A again, high D again. Two beats each. Bring your finger back to the same place.",
+            "bak": "Is high D the same both times?",
+            "kurtarma": "If the spot shifts, keep your thumb on the frame.",
+            "ipucu": "Open, touch, open, touch.",
+            "yer": "string 2: open, finger, open, finger"
+          },
+          "hedef": {
+            "notalar": "A4 D5 A4 D5",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "2. tel: boş, parmak, boş, parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç ezgi sesi",
+          "anlatim": "Artık üç ezgi sesin var: La, ince Re, Mi. La ve Mi boş teldir, Re parmakla çalınır. La, Re, Mi, Re çal. Her ses bir vuruş.",
+          "bak": "Mi’ye geçerken parmağın kalkıyor mu?",
+          "kontrol": "Ezgi iki adım çıkıp bir adım dönüyor.",
+          "kurtarma": "Mi boğuksa parmağın birinci tele değiyordur.",
+          "ipucu": "Boş, parmak, boş, parmak.",
+          "en": {
+            "baslik": "Three melody notes",
+            "anlatim": "You now have three melody notes: A, high D, E. A and E are open strings, D uses a finger. Play A, D, E, D. One beat each.",
+            "bak": "Does your finger clear the string for E?",
+            "kurtarma": "If E is dull, your finger is touching the first string.",
+            "ipucu": "Open, finger, open, finger.",
+            "yer": "2 open, 2 finger, 1 open, 2 finger"
+          },
+          "hedef": {
+            "notalar": "A4 D5 E5 D5",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "2 boş, 2 parmak, 1 boş, 2 parmak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "talharpa-4",
+      "enstruman": "talharpa",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Her sese yeni yay",
+      "en": "A new bow for every note",
+      "alt": "Dans için kısa yaylar",
+      "alt_en": "Short bows for dancing",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Zıplayan yay",
+          "anlatim": "Talharpa’nın sesi yumuşak ve kısıktır, yine de en çok dansta çalınırdı. Bu yüzden her ses yeni bir yayla başlar. Sekiz vuruş boyunca kısa ve diri çek, it. Her vuruşta tek yay.",
+          "bak": "Her yay ayrı ayrı duyuluyor mu?",
+          "kontrol": "Sekiz kısa, diri ses var.",
+          "kurtarma": "Sesler yapışıyorsa yayı daha kısa tut.",
+          "ipucu": "Kısa ve diri.",
+          "en": {
+            "baslik": "A springy bow",
+            "anlatim": "The talharpa is soft and quiet, yet it was played mostly for dancing. So every note starts with a new bow. Play short, lively pulls and pushes for eight beats, one bow on each beat.",
+            "bak": "Can you hear each bow separately?",
+            "kurtarma": "If the notes stick together, use less bow.",
+            "ipucu": "Short and lively."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 108,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çift çift",
+          "anlatim": "Her sesi iki kısa yayla çal: La La, Re Re, Mi Mi, sonra bir vuruşluk Re. Kısa sesler yarım vuruştur.",
+          "bak": "Her çiftin iki sesi de eşit mi?",
+          "kontrol": "Üç çift ve bir uzun ses duyuyorsun.",
+          "kurtarma": "Parmağın geç kalıyorsa hızı düşür.",
+          "ipucu": "İki, iki, iki, bir.",
+          "en": {
+            "baslik": "Two by two",
+            "anlatim": "Play each note with two short bows: A A, D D, E E, then one D for a whole beat. The short notes are half a beat.",
+            "bak": "Are both notes in each pair even?",
+            "kurtarma": "If your finger is late, slow down.",
+            "ipucu": "Two, two, two, one.",
+            "yer": "2 open, 2 finger, 1 open, 2 finger"
+          },
+          "hedef": {
+            "notalar": "A4 A4 D5 D5 E5 E5 D5",
+            "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1",
+            "tempo": 72,
+            "yer": "2 boş, 2 parmak, 1 boş, 2 parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yarım, yarım, bir",
+          "anlatim": "Yeni kalıp: iki kısa, bir uzun. La La Re, sonra Mi Mi Re. Kısalar yarım, uzunlar bir vuruş. Uzun sese yine tek yay kullan.",
+          "bak": "Uzun ses kısaların iki katı mı?",
+          "kontrol": "Kısa kısa uzun kalıbı iki kez geliyor.",
+          "kurtarma": "Kalıp düzleşiyorsa önce yalnız uğultuda çal.",
+          "ipucu": "Kısa kısa uzun.",
+          "en": {
+            "baslik": "Half, half, one",
+            "anlatim": "A new pattern: two short, one long. A A D, then E E D. Short notes are half a beat, long ones a whole beat. Still use one bow for each long note.",
+            "bak": "Is the long note twice the short one?",
+            "kurtarma": "If it flattens out, play it on the drone alone first.",
+            "ipucu": "Short short long.",
+            "yer": "2 open, 2 finger, 1 open, 2 finger"
+          },
+          "hedef": {
+            "notalar": "A4 A4 D5 E5 E5 D5",
+            "sureler": "0.5 0.5 1 0.5 0.5 1",
+            "tempo": 72,
+            "yer": "2 boş, 2 parmak, 1 boş, 2 parmak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "talharpa-5",
+      "enstruman": "talharpa",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üçlü sayış",
+      "en": "Counting in three",
+      "alt": "Estonya valsinin nabzı",
+      "alt_en": "The pulse of an Estonian waltz",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Nabzı kur",
+          "anlatim": "1936’da arşive kaydedilen bir yaylı lir ezgisi Estonya valsidir. Vals üçe sayılır. Uğultuda çek, it, çek, sonra it, çek, it. Her üçlünün ilk vuruşuna biraz ağırlık ver.",
+          "bak": "Bir deyince ses doluyor mu?",
+          "kontrol": "İki üçlü duyuluyor, başları daha dolgun.",
+          "kurtarma": "Yay yönü değiştiği için vurgu kaçıyorsa bir vuruşunu sesli say.",
+          "ipucu": "Bir iki üç.",
+          "en": {
+            "baslik": "Set the pulse",
+            "anlatim": "One bowed lyre tune recorded for the archive in 1936 is an Estonian waltz. A waltz counts in three. On the drone play pull, push, pull, then push, pull, push. Lean a little on the first beat of each three.",
+            "bak": "Does the sound fill out on one?",
+            "kurtarma": "If the accent slips as the bow changes direction, say one aloud.",
+            "ipucu": "One two three."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y",
+            "tempo": 100,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "İki vuruşluk Re, bir vuruşluk Mi, iki vuruşluk Re, bir vuruşluk La. Bu bir alıştırmadır, arşivdeki ezgi değildir.",
+          "bak": "Uzun sesler üçlünün başında mı?",
+          "kontrol": "Uzun kısa, uzun kısa diye sallanıyor.",
+          "kurtarma": "Uzun ses kısalıyorsa yayı yavaşlat.",
+          "ipucu": "Uzun, kısa.",
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "D for two beats, E for one, D for two, A for one. This is an exercise, not the archive tune.",
+            "bak": "Are the long notes at the start of each three?",
+            "kurtarma": "If the long note shrinks, slow the bow.",
+            "ipucu": "Long, short.",
+            "yer": "2 finger, 1 open, 2 finger, 2 open"
+          },
+          "hedef": {
+            "notalar": "D5 E5 D5 A4",
+            "sureler": "2 1 2 1",
+            "tempo": 100,
+            "yer": "2 parmak, 1 boş, 2 parmak, 2 boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç adım, bir bekleyiş",
+          "anlatim": "La, Re, Mi birer vuruş, sonra üç vuruşluk Re. Son seste uğultuyu dinle, Re onun içinde erisin.",
+          "bak": "Son Re uğultuyla birleşiyor mu?",
+          "kontrol": "Üç adım ve uzun bir duruş duyuyorsun.",
+          "kurtarma": "Re sürtünüyorsa parmağını küçük küçük düzelt.",
+          "ipucu": "Üç adım, sonra dur.",
+          "en": {
+            "baslik": "Three steps and a wait",
+            "anlatim": "A, D, E for one beat each, then D for three beats. On the last note listen to the drone and let D melt into it.",
+            "bak": "Does the last D join the drone?",
+            "kurtarma": "If D clashes, correct your finger in tiny moves.",
+            "ipucu": "Three steps, then stay.",
+            "yer": "2 open, 2 finger, 1 open, 2 finger"
+          },
+          "hedef": {
+            "notalar": "A4 D5 E5 D5",
+            "sureler": "1 1 1 3",
+            "tempo": 100,
+            "yer": "2 boş, 2 parmak, 1 boş, 2 parmak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "talharpa-6",
+      "enstruman": "talharpa",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük ada valsi",
+      "en": "A little island waltz",
+      "alt": "Üç sesle bir parça",
+      "alt_en": "A piece on three notes",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Bu parça bu ders için yazıldı. Re, Mi, Re birer vuruş; sonra La üç vuruş. Ardından La, Re, Mi birer vuruş ve üç vuruşluk Re.",
+          "bak": "Cümle Re’de rahatlıyor mu?",
+          "kontrol": "Önce La’da bekliyor, sonra Re’de bitiyor.",
+          "kurtarma": "Uzun La’da uğultu kesilirse yayı yavaşlat.",
+          "ipucu": "Git, bekle, dön.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "This piece was written for this lesson. D, E, D for one beat each, then A for three. Then A, D, E for one beat each and D for three.",
+            "bak": "Does the phrase relax on D?",
+            "kurtarma": "If the drone stops during the long A, slow the bow.",
+            "ipucu": "Go, wait, return.",
+            "yer": "A and E open, D fingered"
+          },
+          "hedef": {
+            "notalar": "D5 E5 D5 A4 A4 D5 E5 D5",
+            "sureler": "1 1 1 3 1 1 1 3",
+            "tempo": 100,
+            "yer": "La ve Mi boş, Re parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümle",
+          "anlatim": "Mi, Mi, Re birer vuruş; La üç vuruş. Sonra iki vuruşluk Re, bir vuruşluk Mi ve üç vuruşluk Re.",
+          "bak": "İki Mi ayrı yaylarla mı geliyor?",
+          "kontrol": "Cümle yukarıdan başlayıp Re’de duruyor.",
+          "kurtarma": "İki Mi birleşiyorsa ikincisinde yay yönünü değiştir.",
+          "ipucu": "Yukarıdan başla.",
+          "en": {
+            "baslik": "Second phrase",
+            "anlatim": "E, E, D for one beat each, then A for three. Then D for two beats, E for one and D for three.",
+            "bak": "Do the two Es get separate bows?",
+            "kurtarma": "If they merge, change bow direction on the second.",
+            "ipucu": "Start from the top.",
+            "yer": "A and E open, D fingered"
+          },
+          "hedef": {
+            "notalar": "E5 E5 D5 A4 D5 E5 D5",
+            "sureler": "1 1 1 3 2 1 3",
+            "tempo": 100,
+            "yer": "La ve Mi boş, Re parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona",
+          "anlatim": "İki cümleyi arka arkaya çal. On beş ses var. Sekizinci ses birinci cümlenin sonudur. Arada durma, uğultu sürsün.",
+          "bak": "Uğultu iki cümleyi birbirine bağlıyor mu?",
+          "kontrol": "Parça kesilmeden başlayıp Re’de bitiyor.",
+          "kurtarma": "Takıldığında uğultuyu sürdür, cümle başından yeniden gir.",
+          "ipucu": "Uğultu hiç susmasın.",
+          "en": {
+            "baslik": "From start to end",
+            "anlatim": "Play both phrases in a row. There are fifteen notes. The eighth ends the first phrase. Do not stop in between, keep the drone going.",
+            "bak": "Does the drone tie the phrases together?",
+            "kurtarma": "If you stumble, keep the drone and re-enter at the start of the phrase.",
+            "ipucu": "Never let the drone stop.",
+            "yer": "A and E open, D fingered"
+          },
+          "hedef": {
+            "notalar": "D5 E5 D5 A4 A4 D5 E5 D5 E5 E5 D5 A4 D5 E5 D5",
+            "sureler": "1 1 1 3 1 1 1 3 1 1 1 3 2 1 3",
+            "tempo": 100,
+            "yer": "La ve Mi boş, Re parmak"
+          }
+        }
+      ]
+    }
+  ]
+}

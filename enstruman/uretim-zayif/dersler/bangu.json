@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "bangu-1",
+      "enstruman": "bangu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Davulun kalbi",
+      "en": "The heart of the drum",
+      "alt": "Tek çubukla ilk vuruş: da",
+      "alt_en": "First stroke with one stick: da",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davul önünde, düz dursun",
+          "anlatim": "Bangu, tek yüzü derili küçük bir ahşap davuldur. Ayaklı sehpaya yatay asılır, sen arkasında oturursun. Bir eline ince bambu çubuğu al. Derinin ortasındaki küçük yuvarlağı bul: asıl ses oradan çıkar.",
+          "bak": "Deri yukarı mı bakıyor?",
+          "kontrol": "Davul önünde yatay, çubuk ortayı gösteriyor.",
+          "kurtarma": "Sehpa sallanıyorsa ayaklarını aç, sonra otur.",
+          "ipucu": "Ortadaki yere davul kalbi denir.",
+          "en": {
+            "baslik": "The drum lies flat before you",
+            "anlatim": "The bangu is a small wooden drum with one skin. It hangs level in a stand with legs, and you sit behind it. Take a thin bamboo stick in one hand. Find the small circle in the centre of the skin: the real sound comes from there.",
+            "bak": "Is the skin facing up?",
+            "kurtarma": "If the stand wobbles, spread its legs before sitting.",
+            "ipucu": "The centre is called the drum heart."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Da: tek vuruş",
+          "anlatim": "D, ortaya tek bir vuruş demek. Çinli davulcular bu vuruşu da hecesiyle söyler. Birde ve üçte da de ve vur, ikide ve dörtte bekle.",
+          "bak": "Çubuk hep ortaya mı iniyor?",
+          "kontrol": "Kısa ve kuru iki ses, arada bekleme var.",
+          "kurtarma": "Ses boğuksa çubuğu deriye bastırma, hemen kaldır.",
+          "ipucu": "Önce söyle, sonra vur.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Da: a single stroke",
+            "anlatim": "D means one stroke in the centre. Chinese drummers speak this stroke with the syllable da. Say da and strike on one and three, wait on two and four.",
+            "bak": "Does the stick always land in the centre?",
+            "kurtarma": "If the sound is dull, do not press; lift the stick at once.",
+            "ipucu": "Say it, then play it."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört da",
+          "anlatim": "Şimdi her sayıda bir da vur. İki ölçü sürer. Bangu operada bütün topluluğu yönetir, bu yüzden sayın dümdüz olsun.",
+          "bak": "Aralıklar eşit mi?",
+          "kontrol": "Sekiz kuru vuruş aynı aralıkla geliyor.",
+          "kurtarma": "Hızlanıyorsan ayağınla sayıyı tut.",
+          "ipucu": "Yönetmen gibi say.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four times da",
+            "anlatim": "Now play one da on every count for two bars. The bangu leads the whole opera ensemble, so keep the count perfectly steady.",
+            "bak": "Are the gaps even?",
+            "kurtarma": "If you speed up, keep the count with your foot.",
+            "ipucu": "Count like a conductor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bangu-2",
+      "enstruman": "bangu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Güçlü ve hafif",
+      "en": "Strong and light",
+      "alt": "İki heceyle iki güç: da ve duo",
+      "alt_en": "Two syllables, two strengths: da and duo",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Duo: hafif vuruş",
+          "anlatim": "T, aynı yere hafif bir vuruş demek. Hecesi duo. Dört sayıda da duo de ve çubuğu alçaktan indir.",
+          "bak": "Çubuk deriye yakın mı duruyor?",
+          "kontrol": "Dört vuruş da fısıltı gibi, ama duyuluyor.",
+          "kurtarma": "Ses kayboluyorsa çubuğu biraz daha yukarıdan bırak.",
+          "ipucu": "Alçaktan inen çubuk hafif vurur.",
+          "hedef": {
+            "desen": "TTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Duo: a light stroke",
+            "anlatim": "T means a light stroke on the same spot. Its syllable is duo. Say duo on all four counts and let the stick fall from low down.",
+            "bak": "Does the stick stay close to the skin?",
+            "kurtarma": "If the sound disappears, start slightly higher.",
+            "ipucu": "A low stick plays softly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir güçlü, bir hafif",
+          "anlatim": "Birde güçlü da, ikide hafif duo, üçte da, dörtte duo. Heceleri söylerken sesini de yükselt ve alçalt.",
+          "bak": "Güç farkı kulağa geliyor mu?",
+          "kontrol": "Vuruşlar bir güçlü, bir hafif sıralanıyor.",
+          "kurtarma": "Fark yoksa hafif vuruşu iyice küçült.",
+          "ipucu": "Da büyük, duo küçük.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One strong, one light",
+            "anlatim": "Strong da on one, light duo on two, da on three, duo on four. Let your voice rise and fall with the syllables.",
+            "bak": "Can you hear the difference in strength?",
+            "kurtarma": "If not, make the light stroke much smaller.",
+            "ipucu": "Da is big, duo is small."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Long dong",
+          "anlatim": "Opera davulcularının heceleri arasında long dong da var: önce ağır, hemen ardından hafif vuruş. Birde ikisini sığdır, ikide bekle. Üçte ve dörtte aynısını yap.",
+          "bak": "İkinci vuruş gerçekten daha hafif mi?",
+          "kontrol": "Ağır ve hafif ses tek sayının içinde kalıyor.",
+          "kurtarma": "Yetişmiyorsa daha yavaş say.",
+          "ipucu": "Ağır, hafif, bekle.",
+          "hedef": {
+            "desen": "DT--DT--",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Long dong",
+            "anlatim": "Opera drummers also use the syllables long dong: a heavy stroke followed at once by a light one. Fit both into count one, wait on two. Do the same on three and four.",
+            "bak": "Is the second stroke really lighter?",
+            "kurtarma": "If you cannot fit them in, count more slowly.",
+            "ipucu": "Heavy, light, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bangu-3",
+      "enstruman": "bangu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki çubuk, iki el",
+      "en": "Two sticks, two hands",
+      "alt": "Solla başla, sağla sürdür",
+      "alt_en": "Left begins, right follows",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol, sağ",
+          "anlatim": "İkinci çubuğu da al. Burada D sol el, T sağ el demek. İkisi de ortadaki yuvarlağa vurur. Sırayla git: sol, sağ, sol, sağ.",
+          "bak": "İki çubuk aynı yere mi iniyor?",
+          "kontrol": "İki elin sesi birbirine benziyor.",
+          "kurtarma": "Bir el güçlüyse onu alçaktan başlat.",
+          "ipucu": "İki el, tek davulcu.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Left, right",
+            "anlatim": "Take the second stick. Here D is the left hand and T is the right. Both strike the small circle in the centre. Take turns: left, right, left, right.",
+            "bak": "Do both sticks land in the same place?",
+            "kurtarma": "If one hand is louder, start it from lower down.",
+            "ipucu": "Two hands, one drummer."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Hızlı sol sağ",
+          "anlatim": "Şimdi her sayıya bir sol bir sağ sığdır: bir ve, iki ve, üç ve, dört ve. Bileklerin gevşek kalsın, acırsa dur ve dinlen.",
+          "bak": "Eller sırayı bozuyor mu?",
+          "kontrol": "Sekiz eşit vuruş dört sayıya sığıyor.",
+          "kurtarma": "Karışıyorsa iki sayı çal, iki sayı bekle.",
+          "ipucu": "Bir sol, ve sağ.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Quick left right",
+            "anlatim": "Now fit one left and one right into every count: one and, two and, three and, four and. Keep your wrists loose; stop and rest if they hurt.",
+            "bak": "Do your hands keep the order?",
+            "kurtarma": "If they tangle, play two counts and rest two.",
+            "ipucu": "One is left, and is right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Akan vuruşlar",
+          "anlatim": "Bir sayıya dört vuruş koy: sol, sağ, sol, sağ. Birde ve üçte böyle çal, ikide ve dörtte bekle. Opera davulcuları böyle hızlı sol sağ vuruşlara du der.",
+          "bak": "Bekleme yerleri sessiz mi?",
+          "kontrol": "İki hızlı küme, arada boşluklar duyuluyor.",
+          "kurtarma": "Önce bir kümeyi çok yavaş çal.",
+          "ipucu": "Dört hızlı, sonra sessizlik.",
+          "hedef": {
+            "desen": "DTDT----DTDT----",
+            "tempo": 45,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Flowing strokes",
+            "anlatim": "Put four strokes into one count: left, right, left, right. Do this on one and three, wait on two and four. Opera drummers call quick left-right strokes like these du.",
+            "bak": "Are the waiting counts silent?",
+            "kurtarma": "Play one group very slowly first.",
+            "ipucu": "Four quick, then silence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bangu-4",
+      "enstruman": "bangu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki çubuk aynı anda",
+      "en": "Both sticks at once",
+      "alt": "Çift vuruş: ba",
+      "alt_en": "The double stroke: ba",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Ba: birlikte vur",
+          "anlatim": "Burada D, iki çubuğun aynı anda ortaya inmesi demek. Hecesi ba. Birde ba vur, ikide, üçte ve dörtte bekle. Bunu iki kez yap.",
+          "bak": "İki çubuk aynı anda mı iniyor?",
+          "kontrol": "İki vuruş tek ses gibi duyuluyor.",
+          "kurtarma": "Çift ses çıkıyorsa çubukları aynı yükseklikten bırak.",
+          "ipucu": "İki çubuk, bir ses.",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Ba: strike together",
+            "anlatim": "Here D means both sticks land in the centre at the same moment. The syllable is ba. Play ba on one, wait on two, three and four. Do it twice.",
+            "bak": "Do both sticks land together?",
+            "kurtarma": "If you hear two sounds, drop the sticks from the same height.",
+            "ipucu": "Two sticks, one sound."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ba ve tek vuruşlar",
+          "anlatim": "D yine iki çubuk birlikte. T, yalnız sağ el demek. Birde ba, ikide, üçte ve dörtte sağ elle tek vuruş.",
+          "bak": "Tek vuruşlarda sol el bekliyor mu?",
+          "kontrol": "Dolgun bir sesin ardından üç ince vuruş geliyor.",
+          "kurtarma": "Sol el kaçıyorsa onu birden sonra dizine koy.",
+          "ipucu": "Bir dolgun, üç tek.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Ba and single strokes",
+            "anlatim": "D is still both sticks together. T means the right hand alone. Play ba on one and single right strokes on two, three and four.",
+            "bak": "Does the left hand wait during the singles?",
+            "kurtarma": "If it sneaks in, rest it on your knee after one.",
+            "ipucu": "One full, three single."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ba ile kapat",
+          "anlatim": "Sağ elle birde, ikide ve üçte vur, dörtte ba ile kapat. İkinci ölçüde yalnız birde ba vur ve bekle.",
+          "bak": "Son bandan sonra sessiz kalıyor musun?",
+          "kontrol": "Üç tek vuruş, iki ba ve bir bekleyiş duyuluyor.",
+          "kurtarma": "İki bayı ayrı çalış: dört, bir.",
+          "ipucu": "Son vuruş nokta gibi.",
+          "hedef": {
+            "desen": "TTTDD---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Close with ba",
+            "anlatim": "Play right-hand strokes on one, two and three, then close with ba on four. In the second bar play ba only on one and wait.",
+            "bak": "Do you stay silent after the last ba?",
+            "kurtarma": "Practise the two bas alone: four, one.",
+            "ipucu": "The last stroke is a full stop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bangu-5",
+      "enstruman": "bangu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Ortadan kenara",
+      "en": "From centre to edge",
+      "alt": "Vuruş yeri değişince ses değişir",
+      "alt_en": "Move the stroke, change the sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sesin yolunu dinle",
+          "anlatim": "Tek çubukla ortadan başla ve her vuruşta biraz daha kenara git. Vuruş yeri değiştikçe davulun sesi de değişir. Metal çembere değmeden dur.",
+          "bak": "Hangi yerde ses en çok değişiyor?",
+          "kontrol": "Orta ile kenarın sesi birbirinden ayrılıyor.",
+          "kurtarma": "Fark az ise iki uca art arda vur.",
+          "ipucu": "Kulağın yeri tanısın.",
+          "en": {
+            "baslik": "Listen along the way",
+            "anlatim": "With one stick, start in the centre and move a little nearer the edge with every stroke. As the spot changes, so does the sound. Stop before you touch the metal band.",
+            "bak": "Where does the sound change the most?",
+            "kurtarma": "If the change is small, compare the two ends directly.",
+            "ipucu": "Let your ear learn the place."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Orta ve kenar",
+          "anlatim": "D orta, T kenara yakın yer demek. İki sayı ortada, iki sayı kenarda çal: bir, iki orta, üç, dört kenar.",
+          "bak": "Çubuk üçte yer değiştiriyor mu?",
+          "kontrol": "İki vuruş bir renkte, iki vuruş başka renkte.",
+          "kurtarma": "Kenarı kaçırıyorsan gözünle önce yeri seç.",
+          "ipucu": "İki orta, iki kenar.",
+          "hedef": {
+            "desen": "DDTTDDTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Centre and edge",
+            "anlatim": "D is the centre, T a spot near the edge. Play two counts in the centre and two near the edge: one, two centre, three, four edge.",
+            "bak": "Does the stick move on three?",
+            "kurtarma": "If you miss the edge, pick the spot with your eyes first.",
+            "ipucu": "Two centre, two edge."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kenarda kısa ikili",
+          "anlatim": "Birde ortaya bir kez vur. İkide kenara iki kez vur: iki ve. Üçte ortaya bir kez vur, dörtte bekle.",
+          "bak": "Kenardaki iki vuruş eşit mi?",
+          "kontrol": "Orta, kısa kısa kenar, orta, sessizlik.",
+          "kurtarma": "İkiliyi ayrı çalış.",
+          "ipucu": "Kenar kısa, orta uzun.",
+          "hedef": {
+            "desen": "D-TTD---",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "A short pair on the edge",
+            "anlatim": "Strike the centre once on one. Strike the edge twice on two: two and. Strike the centre once on three and wait on four.",
+            "bak": "Are the two edge strokes even?",
+            "kurtarma": "Practise the pair alone.",
+            "ipucu": "Edge short, centre long."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bangu-6",
+      "enstruman": "bangu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Davul ve tahta birlikte",
+      "en": "Drum and clapper together",
+      "alt": "Sol elde klaket, sağ elde çubuk",
+      "alt_en": "Clapper in the left hand, stick in the right",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Birinci sayı tahtanın",
+          "anlatim": "Pekin operasında aynı kişi sağ eliyle davula, sol eliyle tahta klakete vurur. T klaket, D davul demek. Birde klaket, ikide, üçte ve dörtte davul. Klaketin yoksa sol elinle dizine vur.",
+          "bak": "Sol el yalnız birde mi çalıyor?",
+          "kontrol": "Bir tahta sesi, ardından üç davul sesi geliyor.",
+          "kurtarma": "Önce yalnız sol eli say.",
+          "ipucu": "Tahta sayıyı açar.",
+          "hedef": {
+            "desen": "TDDDTDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Count one belongs to the wood",
+            "anlatim": "In Peking opera one player strikes the drum with the right hand and sounds a wooden clapper with the left. T is the clapper, D the drum. Clapper on one, drum on two, three and four. With no clapper, tap your knee.",
+            "bak": "Does the left hand play only on one?",
+            "kurtarma": "Count the left hand alone first.",
+            "ipucu": "The wood opens the bar."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Davul konuşsun",
+          "anlatim": "Birde klaket. İkide davula iki kez vur: iki ve. Üçte davula bir kez vur, dörtte bekle. Kalıp bu ders için yazıldı.",
+          "bak": "Klaket ile davul çakışmıyor mu?",
+          "kontrol": "Tahta, iki kısa davul, bir uzun davul, sessizlik.",
+          "kurtarma": "Davul bölümünü ayrı çalış.",
+          "ipucu": "Tahta, kısa kısa, uzun.",
+          "hedef": {
+            "desen": "T-DDD---",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Let the drum speak",
+            "anlatim": "Clapper on one. Strike the drum twice on two: two and. Strike it once on three and wait on four. This pattern was written for the lesson.",
+            "bak": "Do clapper and drum stay apart?",
+            "kurtarma": "Practise the drum part alone.",
+            "ipucu": "Wood, short short, long."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük bir açılış",
+          "anlatim": "İki ölçü birleşiyor. İlkinde birde klaket, ikide, üçte ve dörtte davul. İkincisinde birde klaket, üçte davul; ikide ve dörtte bekle. Hepsini iki kez çal.",
+          "bak": "İkinci ölçüde boşlukları koruyor musun?",
+          "kontrol": "Dolu bir ölçünün ardından seyrek bir ölçü geliyor.",
+          "kurtarma": "Ölçüleri ayrı ayrı say, sonra birleştir.",
+          "ipucu": "Dolu, seyrek, dolu, seyrek.",
+          "hedef": {
+            "desen": "TDDDT-D-TDDDT-D-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A small opening",
+            "anlatim": "Two bars join up. In the first, clapper on one and drum on two, three and four. In the second, clapper on one and drum on three; wait on two and four. Play it all twice.",
+            "bak": "Do you keep the gaps in the second bar?",
+            "kurtarma": "Count the bars separately, then join them.",
+            "ipucu": "Full, sparse, full, sparse."
+          }
+        }
+      ]
+    }
+  ]
+}

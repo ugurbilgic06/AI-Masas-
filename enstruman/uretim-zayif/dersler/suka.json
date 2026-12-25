@@ -1,0 +1,369 @@
+{
+  "dersler": [
+    {
+      "id": "suka-1",
+      "enstruman": "suka",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dizde dik duran çalgı",
+      "en": "The fiddle that stands on the knee",
+      "alt": "Tutuş ve yatay yay",
+      "alt_en": "Hold and a level bow",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dizine koy",
+          "anlatim": "Suka, Polonya’nın Biłgoraj yöresinden yaylı bir çalgıdır. Eski örneği kayboldu, bugünküler çizimlere bakılarak yeniden yapıldı. Otur, çalgıyı dizine dik koy ve omzuna doğru yasla. Teller karşıya baksın.",
+          "bak": "Çalgı yatay değil, dik mi?",
+          "kontrol": "Çalgı dizinde dik duruyor.",
+          "kurtarma": "Devriliyorsa omzuna biraz daha yasla.",
+          "ipucu": "Keman gibi değil, dik.",
+          "en": {
+            "baslik": "Set it on your knee",
+            "anlatim": "The suka is a bowed instrument from the Biłgoraj area of Poland. The old one was lost, and today’s are rebuilt from drawings. Sit, stand it upright on your knee and lean it toward your shoulder, strings facing away.",
+            "bak": "Is it upright, not level?",
+            "kurtarma": "If it tips, lean it a little more on your shoulder.",
+            "ipucu": "Not like a violin: upright."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yatay çek",
+          "anlatim": "Yayı omuzlarınla aynı çizgide, yere koşut sür. A çekmek, Y itmek demektir. En kalın telde birde çek, ikide it, üçte çek, dörtte it.",
+          "bak": "Yay yere koşut gidiyor mu?",
+          "kontrol": "Dört eşit ses duyuyorsun.",
+          "kurtarma": "Yay aşağı kayıyorsa daha kısa hareket yap.",
+          "ipucu": "Omuz çizgisinde git gel.",
+          "en": {
+            "baslik": "Bow level",
+            "anlatim": "Move the bow in line with your shoulders, level with the floor. A means pull, Y means push. On the lowest string pull on one, push on two, pull on three, push on four.",
+            "bak": "Is the bow level with the floor?",
+            "kurtarma": "If it slides down, make shorter strokes.",
+            "ipucu": "Back and forth along the shoulder line."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun ses",
+          "anlatim": "Aynı telde birde çek, ikide sürdür, üçte it, dörtte sürdür. Buradaki - işareti yayın durmadığını, sesin uzadığını gösterir. İki uzun ses çıkar.",
+          "bak": "Yay ikinci vuruşta da yürüyor mu?",
+          "kontrol": "Araya sessizlik girmeden iki uzun ses var.",
+          "kurtarma": "Yay yetmiyorsa daha yavaş sür.",
+          "ipucu": "İki vuruşa bir yay.",
+          "en": {
+            "baslik": "A long note",
+            "anlatim": "On the same string pull on one, carry on through two, push on three, carry on through four. Here - means the bow keeps moving and the note goes on. You get two long notes.",
+            "bak": "Is the bow still moving on beat two?",
+            "kurtarma": "If you run out of bow, go more slowly.",
+            "ipucu": "One bow for two beats."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "suka-2",
+      "enstruman": "suka",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Beşli aralıklı teller",
+      "en": "Strings a fifth apart",
+      "alt": "Kalın telden komşusuna",
+      "alt_en": "From the low string to its neighbour",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "İki tel",
+          "anlatim": "Sukanın telleri beşli aralıklarla akortlanır, yani komşu tel beş basamak yukarıdadır. Birde kalın tel, ikide komşusu, üçte yine kalın, dörtte yine komşusu. Yay hep çek, it sırasıyla gider.",
+          "bak": "Aynı sıçrayışı iki kez duyuyor musun?",
+          "kontrol": "Pes, tiz, pes, tiz diye giden dört ses var.",
+          "kurtarma": "İki tel birden çalıyorsa yayın eğimini değiştir.",
+          "ipucu": "Kalın, komşu, kalın, komşu.",
+          "en": {
+            "baslik": "Two strings",
+            "anlatim": "The strings of the suka are tuned in fifths, so the next string is five steps higher. Low string on one, its neighbour on two, low on three, neighbour on four. The bow keeps going pull, push.",
+            "bak": "Do you hear the same leap twice?",
+            "kurtarma": "If both strings sound, change the tilt of the bow.",
+            "ipucu": "Low, neighbour, low, neighbour."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç tele çık",
+          "anlatim": "Kalın telden başla ve her vuruşta bir ince tele geç: birinci, ikinci, üçüncü tel. Dördüncü vuruşta sus ve kalın tele dön. Kalıbı iki kez çal.",
+          "bak": "Her adım aynı büyüklükte mi?",
+          "kontrol": "Üç ses yükseliyor, sonra sessizlik geliyor.",
+          "kurtarma": "Tel atlıyorsan önce yaysız, elinle yolu göster.",
+          "ipucu": "Üç adım, bir sus.",
+          "en": {
+            "baslik": "Climb three strings",
+            "anlatim": "Start on the low string and move one string higher on each beat: first, second, third. Rest on beat four and return to the low string. Play the pattern twice.",
+            "bak": "Is every step the same size?",
+            "kurtarma": "If you skip a string, trace the path first without sound.",
+            "ipucu": "Three steps, one rest."
+          },
+          "hedef": {
+            "vurus": "A Y A - A Y A -",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İn ve bekle",
+          "anlatim": "Şimdi üçüncü telden aşağı in: üçüncü, ikinci, birinci tel. Dördüncü vuruşta sus. İkinci sefer aynı inişi daha hafif çal.",
+          "bak": "İkinci iniş gerçekten daha hafif mi?",
+          "kontrol": "Biri dolgun, biri hafif iki iniş duyuyorsun.",
+          "kurtarma": "Hafif çalarken ses kırılıyorsa yayı biraz hızlandır.",
+          "ipucu": "Dolgun, sonra hafif.",
+          "en": {
+            "baslik": "Come down and wait",
+            "anlatim": "Now walk down from the third string: third, second, first. Rest on beat four. The second time play the same descent more softly.",
+            "bak": "Is the second descent really softer?",
+            "kurtarma": "If the soft tone breaks, move the bow a little faster.",
+            "ipucu": "Full, then soft."
+          },
+          "hedef": {
+            "vurus": "A Y A - A Y A -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "suka-3",
+      "enstruman": "suka",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Tırnakla değmek",
+      "en": "Touching with the nail",
+      "alt": "Telin yanından yeni ses",
+      "alt_en": "A new note from the side of the string",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Tırnağın yeri",
+          "anlatim": "Bu çalgıda tel sapa bastırılmaz. Sol elinin tırnağını telin yanına getir ve yalnızca yandan değdir. Usta anlatımına göre alışılması zor bir yoldur. Tırnağın ya da parmağın acırsa bırak ve dinlen.",
+          "bak": "Tırnak telin üstünde değil, yanında mı?",
+          "kontrol": "Tırnağın telin yanına değiyor, tel sapa inmiyor.",
+          "kurtarma": "Tel sapa iniyorsa daha az kuvvet kullan.",
+          "ipucu": "Yandan, hafifçe.",
+          "en": {
+            "baslik": "Where the nail goes",
+            "anlatim": "On this instrument the string is not pressed to the neck. Bring a left-hand fingernail beside the string and just touch it from the side. A master says it takes getting used to. If your nail or finger hurts, stop and rest.",
+            "bak": "Is the nail beside the string, not on top?",
+            "kurtarma": "If the string goes down to the neck, use less force.",
+            "ipucu": "From the side, lightly."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boş ve tırnaklı",
+          "anlatim": "Tek telde kal. Birde boş çal, ikide tırnağını değdirip çal, üçte boş, dörtte yine tırnaklı. Tırnaklı ses telin boş sesinden daha incedir.",
+          "bak": "İki ses birbirinden açıkça ayrı mı?",
+          "kontrol": "Boş, ince, boş, ince diye dört ses var.",
+          "kurtarma": "Tırnaklı ses hışırdıyorsa tırnağını tele biraz daha yaklaştır.",
+          "ipucu": "Boş, değ, boş, değ.",
+          "en": {
+            "baslik": "Open and touched",
+            "anlatim": "Stay on one string. Play it open on one, touch with the nail and play on two, open on three, touched on four. The touched note is higher than the open one.",
+            "bak": "Are the two notes clearly different?",
+            "kurtarma": "If the touched note hisses, bring the nail a little closer to the string.",
+            "ipucu": "Open, touch, open, touch."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 48,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tırnağı gezdir",
+          "anlatim": "Tırnağını telin yanında tut ve yayı durdurmadan çalgının gövdesine doğru yavaşça kaydır, sonra geri dön. Birde çek ve üç vuruş sürdür, beşte it ve üç vuruş sürdür.",
+          "bak": "Ses kesilmeden inceliyor mu?",
+          "kontrol": "Ses ilk yayda yükseliyor, ikincide alçalıyor.",
+          "kurtarma": "Ses kopuyorsa daha kısa bir yol kaydır.",
+          "ipucu": "Git ve dön.",
+          "en": {
+            "baslik": "Let the nail travel",
+            "anlatim": "Keep the nail beside the string and slide it slowly toward the body while the bow moves, then come back. Pull on one and carry on for three beats, push on five and carry on for three beats.",
+            "bak": "Does the pitch rise without breaking?",
+            "kurtarma": "If the sound breaks, slide a shorter distance.",
+            "ipucu": "Out and back."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 54,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "suka-4",
+      "enstruman": "suka",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üçlü dans",
+      "en": "A dance in three",
+      "alt": "Oberek sayışı",
+      "alt_en": "Counting an oberek",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Üçe kadar say",
+          "anlatim": "Bu yörede sukayla oberek çalınır. Oberek üçlü sayılan, canlı bir Polonya dansıdır. Kalın telde çek, it, çek; sonra it, çek, it. Her üçlünün ilk vuruşunu biraz dolgun çal.",
+          "bak": "Üçlünün başı öne çıkıyor mu?",
+          "kontrol": "Altı ses iki üçlüye ayrılıyor.",
+          "kurtarma": "Vurgu kayboluyorsa bir deyişte ayağını yere vur.",
+          "ipucu": "Bir iki üç, bir iki üç.",
+          "en": {
+            "baslik": "Count to three",
+            "anlatim": "Oberek tunes are played on the suka in this area. The oberek is a lively Polish dance in three. On the low string play pull, push, pull, then push, pull, push. Make the first beat of each three a little fuller.",
+            "bak": "Does the start of each three stand out?",
+            "kurtarma": "If the accent fades, tap your foot when you say one.",
+            "ipucu": "One two three, one two three."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y",
+            "tempo": 108,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalın bir, ince iki üç",
+          "anlatim": "Birinci vuruş kalın tel, ikinci ve üçüncü vuruş komşu tel. Kalıbı iki kez çal. Bu kalıp bir alıştırmadır, yörenin bir ezgisi değildir.",
+          "bak": "Kalın tel yalnız birinci vuruşta mı?",
+          "kontrol": "Pes, tiz, tiz sırası iki kez geliyor.",
+          "kurtarma": "Tel değişimi geç kalıyorsa hızı düşür.",
+          "ipucu": "Kalın, komşu, komşu.",
+          "en": {
+            "baslik": "Low one, high two three",
+            "anlatim": "Low string on beat one, the neighbouring string on beats two and three. Play the pattern twice. It is an exercise, not a tune from the area.",
+            "bak": "Is the low string only on beat one?",
+            "kurtarma": "If the string change is late, slow down.",
+            "ipucu": "Low, neighbour, neighbour."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y",
+            "tempo": 96,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tırnakla dans",
+          "anlatim": "Tek telde kal. Birde boş, ikide tırnaklı, üçte boş çal. İkinci üçlüde de aynı sırayı izle. Tırnak yalnız ikinci vuruşta değsin.",
+          "bak": "Tırnağın zamanında kalkıyor mu?",
+          "kontrol": "İnce ses her üçlünün ortasında duyuluyor.",
+          "kurtarma": "Yetişemiyorsan önce yaysız, yalnız tırnağını oynat.",
+          "ipucu": "Boş, değ, boş.",
+          "en": {
+            "baslik": "Dance with the nail",
+            "anlatim": "Stay on one string. Play open on one, touched on two, open on three. Follow the same order in the second group of three. The nail touches only on beat two.",
+            "bak": "Does your nail lift in time?",
+            "kurtarma": "If you cannot keep up, first move only the nail, without the bow.",
+            "ipucu": "Open, touch, open."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y",
+            "tempo": 84,
+            "olcu": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "suka-5",
+      "enstruman": "suka",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kulaktan küçük ezgi",
+      "en": "A small tune by ear",
+      "alt": "Dinle, yinele, birleştir",
+      "alt_en": "Listen, repeat, join",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Mırıldan ve ara",
+          "anlatim": "Suka okulunda ezgiler nota ile değil, kulaktan öğrenilir. Boş telin sesini çal ve mırıldan. Sonra biraz daha ince bir ses mırıldan ve tırnağınla o sesi telde ara.",
+          "bak": "Mırıldandığın ses ile tel buluşuyor mu?",
+          "kontrol": "En az bir sesi mırıltından tele taşıdın.",
+          "kurtarma": "Bulamazsan tırnağını yavaşça kaydırarak ara.",
+          "ipucu": "Önce sesin, sonra telin.",
+          "en": {
+            "baslik": "Hum and search",
+            "anlatim": "At the suka school tunes are learned by ear, not from notes. Play the open string and hum it. Then hum a slightly higher note and look for it on the string with your nail.",
+            "bak": "Does the string meet your hum?",
+            "kurtarma": "If you cannot find it, slide the nail slowly.",
+            "ipucu": "Voice first, string second."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Birinci cümle",
+          "anlatim": "Bu cümle bu ders için yazıldı. İlk üçlü: kalın tel boş, tırnaklı, boş. İkinci üçlü: birinci vuruşta komşu teli çal, ikinci vuruşta sürdür, üçüncü vuruşta sus.",
+          "bak": "Son ses iki vuruş sürüyor mu?",
+          "kontrol": "Üç kısa ses, bir uzun ses ve bir sus var.",
+          "kurtarma": "Sus kayboluyorsa üçte yayı telden kaldır.",
+          "ipucu": "Boş, değ, boş, komşu uzun.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "This phrase was written for this lesson. First three: low string open, touched, open. Second three: play the neighbouring string on beat one, carry on through beat two, stop for beat three.",
+            "bak": "Does the last note last two beats?",
+            "kurtarma": "If the rest disappears, lift the bow on three.",
+            "ipucu": "Open, touch, open, long neighbour."
+          },
+          "hedef": {
+            "vurus": "A Y A Y - -",
+            "tempo": 84,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Birinci cümleyi çal. Sonra cevabı ekle: komşu tel, kalın tel tırnaklı, kalın tel boş; ardından kalın boş teli çal ve iki vuruş sürdür, son vuruşta sus. Toplam on iki vuruş.",
+          "bak": "İkinci yarı kalın telde dinleniyor mu?",
+          "kontrol": "Ezgi yukarıda sorup kalın telde bitiyor.",
+          "kurtarma": "Uzun gelirse iki yarıyı ayrı ayrı çal.",
+          "ipucu": "Sor, cevapla, dinlen.",
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "Play the first phrase. Then add the answer: neighbouring string, low string touched, low string open, then the low open string held for two beats and a rest on the last. Twelve beats in all.",
+            "bak": "Does the second half settle on the low string?",
+            "kurtarma": "If it feels long, play the halves separately.",
+            "ipucu": "Ask, answer, rest."
+          },
+          "hedef": {
+            "vurus": "A Y A Y - - A Y A Y - -",
+            "tempo": 84,
+            "olcu": 3
+          }
+        }
+      ]
+    }
+  ]
+}

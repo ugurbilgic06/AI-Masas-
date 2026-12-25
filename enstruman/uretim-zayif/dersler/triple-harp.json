@@ -1,0 +1,487 @@
+{
+ "dersler": [
+  {
+   "id": "triple-harp-1",
+   "enstruman": "triple-harp",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Üç sıra tel, iki el",
+   "en": "Three rows of strings, two hands",
+   "alt": "Sol omuz, kalın sesler ve ince sesler",
+   "alt_en": "Left shoulder, low notes and high notes",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol omza yasla",
+     "anlatim": "Bu dersler Galler üç sıralı arpı içindir. Arpı sol omzuna yasla. Sağ elin kalın telleri, sol elin ince telleri çalar. Büyük bir çalgıdır, ilk denemede yanında onu tutacak biri olsun.",
+     "bak": "Sağ el kalın, sol el ince tarafta mı?",
+     "kontrol": "Arp omzunda durdu, iki elin de tellere yetişiyor.",
+     "kurtarma": "Ağırlık seni itiyorsa zorlama, arpı dik konuma getirip yardım iste.",
+     "ipucu": "Sol omuz, sağ el kalın, sol el ince.",
+     "en": {
+      "baslik": "Rest it on the left shoulder",
+      "anlatim": "These lessons are for the Welsh triple harp. Lean the harp on your left shoulder. Your right hand plays the low strings and your left hand the high ones. It is a large instrument, so have someone hold it the first time.",
+      "bak": "Is the right hand on the low side and the left on the high side?",
+      "kurtarma": "If the weight pushes you, do not force it. Stand the harp upright and ask for help.",
+      "ipucu": "Left shoulder, right hand low, left hand high."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sağ el: kalın üç ses",
+     "anlatim": "Dış iki sıra Do majör dizisine akortlu olsun. Akort cihazıyla sağ sırada C3 telini bul. Oradan inceye üç komşu tel çek: C3, D3, E3. Son ses iki sayı sürsün, iki kez çal.",
+     "bak": "Cihaz ilk tel için C3 gösteriyor mu?",
+     "kontrol": "Üç kalın ses basamak basamak inceliyor.",
+     "kurtarma": "Tel atlarsan parmağını önce tele koy, sonra çek.",
+     "ipucu": "Do, Re, Mi; sağ el.",
+     "en": {
+      "baslik": "Right hand: three low notes",
+      "anlatim": "Have the two outer rows tuned to C major. With a tuner find the C3 string in the right-hand row. From there pluck three neighbours going up: C3, D3, E3. The last note lasts two beats; play it twice.",
+      "bak": "Does the tuner show C3 for the first string?",
+      "kurtarma": "If you skip a string, put the finger on it first, then pluck.",
+      "ipucu": "C, D, E; right hand.",
+      "yer": "Right hand, right outer row"
+     },
+     "hedef": {
+      "notalar": "C3 D3 E3 C3 D3 E3",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Sağ el, sağ dış sıra"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol el: ince üç ses",
+     "anlatim": "Şimdi sol elinle sol dış sırada C5 telini bul. Aynı üç adımı ince seste çal: C5, D5, E5. Son ses iki sayı sürsün, iki kez çal.",
+     "bak": "Yalnız sol elin mi çalışıyor?",
+     "kontrol": "Aynı küçük merdiven ince seste duyuluyor.",
+     "kurtarma": "C5 bulunmuyorsa cihazla yeniden ara.",
+     "ipucu": "Aynı adımlar, öbür el.",
+     "en": {
+      "baslik": "Left hand: three high notes",
+      "anlatim": "Now use your left hand to find the C5 string in the left outer row. Play the same three steps up high: C5, D5, E5. The last note lasts two beats; play it twice.",
+      "bak": "Is only your left hand playing?",
+      "kurtarma": "If you cannot find C5, look for it again with the tuner.",
+      "ipucu": "Same steps, other hand.",
+      "yer": "Left hand, left outer row"
+     },
+     "hedef": {
+      "notalar": "C5 D5 E5 C5 D5 E5",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Sol el, sol dış sıra"
+     }
+    }
+   ]
+  },
+  {
+   "id": "triple-harp-2",
+   "enstruman": "triple-harp",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Aynı ses iki sırada",
+   "en": "The same note in two rows",
+   "alt": "Bir sesi iki elle art arda çal",
+   "alt_en": "Play one note with both hands in turn",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İkiz Do",
+     "anlatim": "Dış iki sıra birbirinin aynısıdır. Sağ elinle sağ sıradaki C5 telini, ardından sol elinle sol sıradaki C5 telini çek. Sağ, sol, sağ, sol diye dört ses çal, sonra bir kez daha.",
+     "bak": "İki ses aynı yükseklikte mi?",
+     "kontrol": "Aynı Do iki yandan art arda geliyor.",
+     "kurtarma": "Sesler farklıysa iki C5 telinin akordunu karşılaştır.",
+     "ipucu": "Sağ, sol, aynı ses.",
+     "en": {
+      "baslik": "Twin C",
+      "anlatim": "The two outer rows match each other. Pluck C5 in the right row with your right hand, then C5 in the left row with your left hand. Play right, left, right, left, then once more.",
+      "bak": "Are the two notes at the same pitch?",
+      "kurtarma": "If they differ, compare the tuning of the two C5 strings.",
+      "ipucu": "Right, left, same note.",
+      "yer": "Right hand, left hand, in turn"
+     },
+     "hedef": {
+      "notalar": "C5 C5 C5 C5 C5 C5 C5 C5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 66,
+      "yer": "Sağ el, sol el, sırayla"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkiz merdiven",
+     "anlatim": "Her sesi iki kez çal, önce sağ sonra sol elle: C5 C5, D5 D5, E5 E5, D5 D5. İki el aynı tele değil, karşı sıradaki eşine gitsin.",
+     "bak": "Eller birbirine çarpmadan geçiyor mu?",
+     "kontrol": "Her basamak iki eşit ses olarak duyuluyor.",
+     "kurtarma": "Karışırsa önce yalnız C5 ve D5 çiftlerini çal.",
+     "ipucu": "Sağ sol, sağ sol.",
+     "en": {
+      "baslik": "Twin ladder",
+      "anlatim": "Play every note twice, right hand then left: C5 C5, D5 D5, E5 E5, D5 D5. Each hand goes to its own row, not to the same string.",
+      "bak": "Do the hands pass without bumping?",
+      "kurtarma": "If it gets tangled, first play only the C5 and D5 pairs.",
+      "ipucu": "Right left, right left.",
+      "yer": "Each note: right hand, left hand"
+     },
+     "hedef": {
+      "notalar": "C5 C5 D5 D5 E5 E5 D5 D5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 66,
+      "yer": "Her ses: sağ el, sol el"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Galler çiftlemesi",
+     "anlatim": "Bu çalgının en tanınan tekniği budur: bir ezginin her sesi iki sırada hızla çiftlenir. Do Re Fa Mi ezgisi böyle olur: C5 C5, D5 D5, F5 F5, E5 E5. Her ses yarım sayı, iki kez çal.",
+     "bak": "Çiftler eşit mi?",
+     "kontrol": "Dört sesli ezgi kıpırdayan bir akışa dönüşüyor.",
+     "kurtarma": "Hızlı geliyorsa tempoyu 50 yap.",
+     "ipucu": "Bir sayıda sağ ve sol.",
+     "en": {
+      "baslik": "Welsh doubling",
+      "anlatim": "This is the best-known technique of the instrument: every note of a tune is quickly doubled on the two rows. The tune C D F E becomes C5 C5, D5 D5, F5 F5, E5 E5. Each note is half a beat; play it twice.",
+      "bak": "Are the pairs even?",
+      "kurtarma": "If it feels fast, set the tempo to 50.",
+      "ipucu": "Right and left in one beat.",
+      "yer": "Each note: right hand, left hand"
+     },
+     "hedef": {
+      "notalar": "C5 C5 D5 D5 F5 F5 E5 E5 C5 C5 D5 D5 F5 F5 E5 E5",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
+      "tempo": 60,
+      "yer": "Her ses: sağ el, sol el"
+     }
+    }
+   ]
+  },
+  {
+   "id": "triple-harp-3",
+   "enstruman": "triple-harp",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kalın ve ince birlikte yürür",
+   "en": "Low and high walk together",
+   "alt": "Sağ el temel atar, sol el ezgi çalar",
+   "alt_en": "The right hand lays a base, the left plays the tune",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Bir kalın, üç ince",
+     "anlatim": "Sağ elinle C3 çek, sonra sol elinle E5, D5, C5 çal. Her ses bir sayı. İki kez tekrarla, kalın telin altta çınlamasına izin ver.",
+     "bak": "Kalın ses hep birde mi?",
+     "kontrol": "Her ölçü kalın bir sesle açılıyor.",
+     "kurtarma": "Sol el geç kalıyorsa E5 teline önceden yerleş.",
+     "ipucu": "Birde sağ el.",
+     "en": {
+      "baslik": "One low, three high",
+      "anlatim": "Pluck C3 with your right hand, then play E5, D5, C5 with your left. Each note is one beat. Repeat it, letting the low string ring underneath.",
+      "bak": "Is the low note always on one?",
+      "kurtarma": "If the left hand is late, set it on E5 in advance.",
+      "ipucu": "Right hand on one.",
+      "yer": "Right hand C3; left hand E5, D5, C5"
+     },
+     "hedef": {
+      "notalar": "C3 E5 D5 C5 C3 E5 D5 C5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 72,
+      "yer": "Sağ el C3; sol el E5, D5, C5"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Temel değişsin",
+     "anlatim": "İlk ölçüde kalın ses C3, ikinci ölçüde G3. Üstünde sol el iki ölçüde de E5, D5 çalar, D5 iki sayı sürer. Sırayla: C3, E5, D5; G3, E5, D5.",
+     "bak": "İkinci ölçüde temel inceldi mi?",
+     "kontrol": "Aynı ezgi iki ayrı kalın sesin üstünde duyuluyor.",
+     "kurtarma": "G3 telini arıyorsan C3 telinden inceye beş tel say, C3 dahil.",
+     "ipucu": "Önce Do, sonra Sol.",
+     "en": {
+      "baslik": "Let the base change",
+      "anlatim": "The low note is C3 in the first bar and G3 in the second. Above it the left hand plays E5, D5 in both bars, with D5 lasting two beats. In order: C3, E5, D5; G3, E5, D5.",
+      "bak": "Did the base go higher in the second bar?",
+      "kurtarma": "To find G3, count five strings up from C3, including C3.",
+      "ipucu": "First C, then G.",
+      "yer": "Right hand C3 and G3; left hand E5, D5"
+     },
+     "hedef": {
+      "notalar": "C3 E5 D5 G3 E5 D5",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 72,
+      "yer": "Sağ el C3 ve G3; sol el E5, D5"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç zamanlı yürüyüş",
+     "anlatim": "Üçe kadar say. Birde sağ el, iki ve üçte sol el: C3 E5 G5, sonra G3 D5 G5. İki ölçüyü bir kez daha çal.",
+     "bak": "İki ve üç hafif mi?",
+     "kontrol": "Bir kalın, iki ince ses dönüp duruyor.",
+     "kurtarma": "Dörde kayıyorsan \"bir iki üç\" diye yüksek sesle say.",
+     "ipucu": "Kalın, ince, ince.",
+     "en": {
+      "baslik": "Walking in three",
+      "anlatim": "Count to three. Right hand on one, left hand on two and three: C3 E5 G5, then G3 D5 G5. Play the two bars once more.",
+      "bak": "Are two and three light?",
+      "kurtarma": "If you drift to four, count \"one two three\" aloud.",
+      "ipucu": "Low, high, high.",
+      "yer": "Right hand on one; left hand on two and three"
+     },
+     "hedef": {
+      "notalar": "C3 E5 G5 G3 D5 G5 C3 E5 G5 G3 D5 G5",
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1",
+      "tempo": 90,
+      "yer": "Birde sağ el; iki ve üçte sol el"
+     }
+    }
+   ]
+  },
+  {
+   "id": "triple-harp-4",
+   "enstruman": "triple-harp",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Ortadaki gizli sıra",
+   "en": "The hidden middle row",
+   "alt": "Diyez ve bemoller iki telin arasından bulunur",
+   "alt_en": "Sharps and flats are found between two strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Fa diyeze uzan",
+     "anlatim": "Orta sırada diyez ve bemol sesler vardır. Sol elinle F5 çek. Sonra bir parmağını F5 ile G5 tellerinin arasından geçir ve orta sıradaki F#5 telini çek. İki kez yap.",
+     "bak": "Parmağın dış tellere değmeden geçti mi?",
+     "kontrol": "İkinci ses birinciden azıcık ince.",
+     "kurtarma": "Dış tel tıngırdarsa parmağını aradan daha yavaş geçir.",
+     "ipucu": "Aradan geç, ortadakini çek.",
+     "en": {
+      "baslik": "Reach for F sharp",
+      "anlatim": "The middle row holds the sharps and flats. Pluck F5 with your left hand. Then slip a finger between the F5 and G5 strings and pluck the F#5 string in the middle row. Do it twice.",
+      "bak": "Did the finger pass without touching the outer strings?",
+      "kurtarma": "If an outer string rattles, pass the finger through more slowly.",
+      "ipucu": "Slip through, pluck the middle one.",
+      "yer": "Left hand: outer row, middle row"
+     },
+     "hedef": {
+      "notalar": "F5 F#5 F5 F#5",
+      "sureler": "2 2 2 2",
+      "tempo": 56,
+      "yer": "Sol el: dış sıra, orta sıra"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol sesine çözül",
+     "anlatim": "F#5 sesi G5 sesine doğru çeker. Dış sıradan G5, ortadan F#5, yeniden G5 çal. Son ses iki sayı sürsün. İki kez tekrarla.",
+     "bak": "Son ses rahatlama veriyor mu?",
+     "kontrol": "Orta ses gergin, son ses dinlenmiş duyuluyor.",
+     "kurtarma": "Orta teli kaçırırsan yalnız F#5 üstünde birkaç kez dur.",
+     "ipucu": "Sol, aradaki, Sol.",
+     "en": {
+      "baslik": "Resolve to G",
+      "anlatim": "F#5 pulls toward G5. Play G5 from the outer row, F#5 from the middle, then G5 again. The last note lasts two beats. Repeat it.",
+      "bak": "Does the last note feel like a release?",
+      "kurtarma": "If you miss the middle string, stay on F#5 alone a few times.",
+      "ipucu": "G, the one between, G.",
+      "yer": "Outer, middle, outer row"
+     },
+     "hedef": {
+      "notalar": "G5 F#5 G5 G5 F#5 G5",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Dış, orta, dış sıra"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Si bemol",
+     "anlatim": "Aynı hareketi A5 ile B5 arasında yap: ortada Bb5 vardır. G5, A5, Bb5, A5 çal, sonra dört sayılık G5 ile bitir.",
+     "bak": "Bb5, A5 sesinden az mı ince?",
+     "kontrol": "Ezgi bir adım yükselip Sol sesine dönüyor.",
+     "kurtarma": "B5 çalıyorsan dış sıradasın, aradan geç.",
+     "ipucu": "La ile Si arasına gir.",
+     "en": {
+      "baslik": "B flat",
+      "anlatim": "Make the same move between A5 and B5: Bb5 is in the middle. Play G5, A5, Bb5, A5, then end with a four-beat G5.",
+      "bak": "Is Bb5 only slightly higher than A5?",
+      "kurtarma": "If you hear B5, you are on the outer row; slip between the strings.",
+      "ipucu": "Go in between A and B.",
+      "yer": "Bb5 in the middle row, the others outside"
+     },
+     "hedef": {
+      "notalar": "G5 A5 Bb5 A5 G5",
+      "sureler": "1 1 1 1 4",
+      "tempo": 66,
+      "yer": "Bb5 orta sırada, öbürleri dışta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "triple-harp-5",
+   "enstruman": "triple-harp",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Hız ve nefes",
+   "en": "Speed and breath",
+   "alt": "Çiftlemeyi uzun seslerle dengele",
+   "alt_en": "Balance doubled notes with long ones",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Elleri tellerin dışında kur",
+     "anlatim": "Önce tel çalmadan ellerini dizlerine vur: sağ, sol, sağ, sus. X bir vuruştur. İki ölçü boyunca eşit tut. Bu, çiftlemenin el sırasını hazırlar.",
+     "bak": "Suskuda iki el de duruyor mu?",
+     "kontrol": "Üç eşit vuruş ve bir boşluk duyuluyor.",
+     "kurtarma": "Karışırsa \"sağ sol sağ sus\" diye söyle.",
+     "ipucu": "Sağ, sol, sağ, sus.",
+     "en": {
+      "baslik": "Set the hands away from the strings",
+      "anlatim": "Without playing, tap your knees: right, left, right, rest. X is one tap. Keep it even for two bars. This prepares the hand order for doubling.",
+      "bak": "Are both hands still in the rest?",
+      "kurtarma": "If you get mixed up, say \"right left right rest\".",
+      "ipucu": "Right, left, right, rest."
+     },
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 80,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çift, çift, uzun",
+     "anlatim": "C5 ve D5 seslerini yarım sayılarla çiftle, sonra tek bir E5 çalıp iki sayı beklet. Sırası: C5 C5 D5 D5 E5. Kalıbı iki kez çal.",
+     "bak": "E5 iki sayı çınladı mı?",
+     "kontrol": "Kıpırtılı iki çiftin ardından ses duruluyor.",
+     "kurtarma": "E5 erken bitiyorsa \"üç, dört\" diye say.",
+     "ipucu": "Sağ sol, sağ sol, dur.",
+     "en": {
+      "baslik": "Pair, pair, long",
+      "anlatim": "Double C5 and D5 in half beats, then play a single E5 and hold it for two beats. The order is C5 C5 D5 D5 E5. Play the pattern twice.",
+      "bak": "Did E5 ring for two beats?",
+      "kurtarma": "If E5 ends early, count \"three, four\".",
+      "ipucu": "Right left, right left, stay.",
+      "yer": "Pairs right, left; E5 with one hand"
+     },
+     "hedef": {
+      "notalar": "C5 C5 D5 D5 E5 C5 C5 D5 D5 E5",
+      "sureler": "0.5 0.5 0.5 0.5 2 0.5 0.5 0.5 0.5 2",
+      "tempo": 63,
+      "yer": "Çiftlerde sağ, sol; E5 tek elle"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İnerken çiftle",
+     "anlatim": "Şimdi aşağı doğru: G5 G5, F5 F5, E5 E5, D5 D5 yarım sayılarla. Ardından tek C5 dört sayı çınlasın.",
+     "bak": "Eller her çiftte aynı sırada mı?",
+     "kontrol": "Ses akarak iniyor ve uzun Do sesinde duruyor.",
+     "kurtarma": "Yolda dağılırsan iki çift çalıp dur, sonra öbür ikisini ekle.",
+     "ipucu": "Dört çift, bir uzun.",
+     "en": {
+      "baslik": "Double on the way down",
+      "anlatim": "Now go down: G5 G5, F5 F5, E5 E5, D5 D5 in half beats. Then let a single C5 ring for four beats.",
+      "bak": "Do the hands keep the same order in every pair?",
+      "kurtarma": "If it falls apart, play two pairs and stop, then add the other two.",
+      "ipucu": "Four pairs, one long note.",
+      "yer": "Pairs right, left; C5 with one hand"
+     },
+     "hedef": {
+      "notalar": "G5 G5 F5 F5 E5 E5 D5 D5 C5",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 4",
+      "tempo": 63,
+      "yer": "Çiftlerde sağ, sol; C5 tek elle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "triple-harp-6",
+   "enstruman": "triple-harp",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir üç sıra parçası",
+   "en": "A small piece for three rows",
+   "alt": "Dış sıralar, çiftleme ve orta sıra bir arada",
+   "alt_en": "Outer rows, doubling and the middle row together",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Birinci cümle",
+     "anlatim": "Bu parça bu ders için yazıldı. Sağ el C3 ile başlar, sol el E5, F5, G5 çalar. Sonra G3 üstünde sol el F5, E5, D5 iner. Her ses bir sayı.",
+     "bak": "Kalın sesler ölçü başında mı?",
+     "kontrol": "Ezgi yukarı çıkıp aşağı dönüyor.",
+     "kurtarma": "İki ölçüyü önce ayrı ayrı çalış.",
+     "ipucu": "Çık, sonra in.",
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "This piece was written for this lesson. The right hand starts with C3 and the left plays E5, F5, G5. Then, over G3, the left comes down F5, E5, D5. Every note is one beat.",
+      "bak": "Are the low notes at the start of each bar?",
+      "kurtarma": "Practise the two bars separately first.",
+      "ipucu": "Up, then down.",
+      "yer": "Right hand C3, G3; left hand the rest"
+     },
+     "hedef": {
+      "notalar": "C3 E5 F5 G5 G3 F5 E5 D5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 76,
+      "yer": "Sağ el C3, G3; sol el öbürleri"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci cümle",
+     "anlatim": "Orta sırayı kat: G5, F#5, G5 birer sayı, sonra bir sayılık E5. Ardından C5 ve D5 çiftleri yarım sayılarla, sonunda iki sayılık E5.",
+     "bak": "F#5 aradan temiz çıktı mı?",
+     "kontrol": "Gergin ses çözülüyor, ardından çiftler akıyor.",
+     "kurtarma": "F#5 takılıyorsa 4. dersteki ikinci adıma dön.",
+     "ipucu": "Aradan geç, sonra çiftle.",
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "Bring in the middle row: G5, F#5, G5 one beat each, then a one-beat E5. After that the C5 and D5 pairs in half beats and a two-beat E5 to finish.",
+      "bak": "Did F#5 come out cleanly from between the strings?",
+      "kurtarma": "If F#5 sticks, go back to the second step of lesson 4.",
+      "ipucu": "Slip through, then double.",
+      "yer": "F#5 in the middle row; pairs right, left"
+     },
+     "hedef": {
+      "notalar": "G5 F#5 G5 E5 C5 C5 D5 D5 E5",
+      "sureler": "1 1 1 1 0.5 0.5 0.5 0.5 2",
+      "tempo": 76,
+      "yer": "F#5 orta sırada; çiftlerde sağ, sol"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bitiriş",
+     "anlatim": "Birinci cümleyi yeniden çal: C3, E5, F5, G5, sonra G3, F5, E5, D5. En sonda C5 dört sayı çınlasın. Bitince ellerini tellerden çek ve sesin sönmesini dinle.",
+     "bak": "Son Do kendi kendine mi söndü?",
+     "kontrol": "Parça başladığı Do sesine dönüp duruluyor.",
+     "kurtarma": "Son sese acele geldiysen D5 sonrasında bir nefes al.",
+     "ipucu": "Eve, Do sesine dön.",
+     "en": {
+      "baslik": "Ending",
+      "anlatim": "Play the first phrase again: C3, E5, F5, G5, then G3, F5, E5, D5. At the end let C5 ring for four beats. Then lift your hands off the strings and listen to it fade.",
+      "bak": "Did the last C fade by itself?",
+      "kurtarma": "If you rushed the last note, take a breath after D5.",
+      "ipucu": "Come home to C.",
+      "yer": "Right hand C3, G3; left hand the rest"
+     },
+     "hedef": {
+      "notalar": "C3 E5 F5 G5 G3 F5 E5 D5 C5",
+      "sureler": "1 1 1 1 1 1 1 1 4",
+      "tempo": 76,
+      "yer": "Sağ el C3, G3; sol el öbürleri"
+     }
+    }
+   ]
+  }
+ ]
+}

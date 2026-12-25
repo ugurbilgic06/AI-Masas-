@@ -14,14 +14,14 @@
     {
      "tur": "durus",
      "baslik": "Tulumu yerine koy",
-     "anlatim": "Baghèt, Bergamo vadilerinin küçük tulumudur. Torbasına baga denir: baga sol ön kolunun altında dursun, büyük dem borusu sol omzuna yaslansın. İki elin de ezgi borusu diana üzerinde, sol el üstte.",
+     "anlatim": "Baghèt, Bergamo vadilerinin tulumudur. Torbasına baga denir: baga sol ön kolunun altında dursun, büyük dem borusu sol omzuna yaslansın. İki elin de ezgi borusu diana üzerinde, sol el üstte.",
      "bak": "Büyük dem borusu omzunda duruyor mu?",
      "kontrol": "Baga kolunun altında, iki elin dianada.",
      "kurtarma": "Boru kayıyorsa bagayı biraz yukarı al.",
      "ipucu": "Baga kolda, boru omuzda, eller dianada.",
      "en": {
       "baslik": "Settle the bagpipe",
-      "anlatim": "The baghèt is the small bagpipe of the Bergamo valleys. Its bag is called the baga: keep it under your left forearm, with the large drone against your left shoulder. Both hands go on the diana, the melody pipe, left hand on top.",
+      "anlatim": "The baghèt is the bagpipe of the Bergamo valleys. Its bag is called the baga: keep it under your left forearm, with the large drone against your left shoulder. Both hands go on the diana, the melody pipe, left hand on top.",
       "bak": "Is the large drone resting on your shoulder?",
       "kurtarma": "If the drone slips, move the bag up a little.",
       "ipucu": "Bag under the arm, drone on the shoulder, hands on the diana."
@@ -33,7 +33,7 @@
      "anlatim": "Önce üfleme ile kolu değiştirmeyi öğren. Birde bagaya üfle ve dörde kadar doldur. Beşte üflemeyi bırak, ön kolunla bas. X yer değiştirme anıdır; ses arada kesilmez. Başın dönerse bırak ve dinlen.",
      "bak": "Beşte ses devam ediyor mu?",
      "kontrol": "Üflemeden kola geçerken ses kopmuyor.",
-     "kurtarma": "Ses düşüyorsa kolunu üflemeyi bırakmadan hemen önce bastır.",
+     "kurtarma": "Ses düşüyorsa üflemeyi bırakır bırakmaz bas. İkisini aynı anda yapma; üflediğin hava bagaya girmez.",
      "ipucu": "Ağız doldurur, kol taşır.",
      "hedef": {
       "vurus": "X - - - X - - -",
@@ -44,7 +44,7 @@
       "baslik": "Blow, then press",
       "anlatim": "First learn to swap breath and arm. Blow into the bag on one and fill it until four. Stop blowing on five and press with your forearm. X marks the swap; the sound never stops in between. If you feel dizzy, stop and rest.",
       "bak": "Does the sound carry on at five?",
-      "kurtarma": "If the sound drops, press just before you stop blowing.",
+      "kurtarma": "If the sound drops, press the moment you stop blowing. Do not do both at once, or your breath cannot enter the bag.",
       "ipucu": "The mouth fills, the arm carries."
      }
     },
@@ -275,7 +275,7 @@
      "tur": "ritim",
      "baslik": "İniş ve konma",
      "anlatim": "İnce Sol'den başla, her sayıda bir parmak kapat ve sekizde kalın Sol'e var. Dokuzda Re'ye sıçra: sağ elin üç parmağı ile sol yüzük birlikte kalksın. On üçte Sol'e dön ve bitir.",
-     "bak": "Sıçrarken üç parmak aynı anda mı kalkıyor?",
+     "bak": "Sıçrarken dört parmak aynı anda mı kalkıyor?",
      "kontrol": "İniş eşit, sıçrayış temiz tek ses.",
      "kurtarma": "Sıçrayışta ara ses duyarsan parmakları yavaşça birlikte kaldırıp indir.",
      "ipucu": "İn, sıçra, eve dön.",
@@ -329,11 +329,11 @@
     {
      "tur": "ritim",
      "baslik": "Aynı sesi iki kez söylemek",
-     "anlatim": "Tulumda dil vuruşu yoktur, ses hep akar. Aynı sesi yinelemek için kısa bir çarpma kullan: La çalarken sağ yüzük parmağını bir an kapatıp aç. Bir, üç, beş, yedi ve dokuzda çarpma yap; son La uzasın.",
+     "anlatim": "Tulumda dil vuruşu yoktur, ses hep akar. Aynı sesi yinelemek için kısa bir çarpma kullan: La çalarken sağ orta parmağını bir an kaldırıp indir. Bir, üç, beş, yedi ve dokuzda çarpma yap; son La uzasın.",
      "bak": "Çarpma küçük bir tık gibi mi?",
      "kontrol": "Uzayan ses beş yerde yeniden başlıyor gibi duyuluyor.",
-     "kurtarma": "Çarpma ayrı bir nota gibi uzunsa daha hızlı dokunup kalk.",
-     "ipucu": "Dokun ve kaç.",
+     "kurtarma": "Çarpma ayrı bir nota gibi uzunsa daha çabuk kaldırıp indir.",
+     "ipucu": "Kaldır ve indir.",
      "hedef": {
       "vurus": "X - X - X - X - X - - -",
       "tempo": 60,
@@ -341,10 +341,10 @@
      },
      "en": {
       "baslik": "Saying a note twice",
-      "anlatim": "A bagpipe has no tonguing; the sound always flows. To repeat a note use a quick crushed note: while playing La, close and open the right ring finger for an instant. Do it on one, three, five, seven and nine; let the last La ring.",
+      "anlatim": "A bagpipe has no tonguing; the sound always flows. To repeat a note use a quick crushed note: while playing La, lift the right middle finger and drop it again at once. Do it on one, three, five, seven and nine; let the last La ring.",
       "bak": "Is the ornament as short as a click?",
-      "kurtarma": "If it lasts like a separate note, touch and leave faster.",
-      "ipucu": "Touch and go."
+      "kurtarma": "If it lasts like a separate note, lift and drop faster.",
+      "ipucu": "Lift and drop."
      }
     },
     {

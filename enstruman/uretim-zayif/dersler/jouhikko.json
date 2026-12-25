@@ -1,0 +1,561 @@
+{
+ "dersler": [
+  {
+   "id": "jouhikko-1",
+   "enstruman": "jouhikko",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dizlerin arasında bir lir",
+   "en": "A lyre between your thighs",
+   "alt": "Rahat otur, yayı kalem gibi tut, bordunu duyur",
+   "alt_en": "Sit at ease, hold the bow like a pencil, sound the drone",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dengeli otur",
+     "anlatim": "Jouhikko, Finlandiya ve Karelya'nın yayla çalınan liridir. Otur, gövdeyi uyluklarına yasla ve çalgıyı bacaklarının arasında dengele. Tek bir doğru oturuş yoktur, rahat ve gevşek olman yeter.",
+     "bak": "Çalgı sen sıkmadan duruyor mu?",
+     "kontrol": "Gövde uyluklarına yaslanıyor ve omuzların gevşek.",
+     "kurtarma": "Çalgı kayıyorsa durup yeniden dengele.",
+     "ipucu": "Rahatlık doğru duruştan önemli.",
+     "en": {
+      "baslik": "Sit in balance",
+      "anlatim": "The jouhikko is a bowed lyre from Finland and Karelia. Sit down, rest its body against your thighs and balance it between your legs. There is no single right posture. Being relaxed is enough.",
+      "bak": "Does it stay there without squeezing?",
+      "kurtarma": "If it slips, stop and balance it again.",
+      "ipucu": "Comfort matters more than a perfect pose."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Yayı kalem gibi tut",
+     "anlatim": "Yayı sağ eline, kalem tutar gibi al. Orta parmağınla yüzük parmağını çubukla kılların arasına sok. Bu iki parmak kılları gerer. Elin yorulursa bırak ve dinlen.",
+     "bak": "Parmakların kılları biraz gerebiliyor mu?",
+     "kontrol": "Kıllar iki parmağının itişiyle geriliyor.",
+     "kurtarma": "Kıllar gevşek kalıyorsa iki parmağınla biraz daha it.",
+     "ipucu": "İki parmak kılları gerer.",
+     "en": {
+      "baslik": "Hold the bow like a pencil",
+      "anlatim": "Take the bow in your right hand the way you hold a pencil. Slip your middle and ring fingers between the stick and the hair. These two fingers tighten the hair. If your hand tires, let go and rest.",
+      "bak": "Can your fingers tighten the hair a little?",
+      "kurtarma": "If the hair stays slack, push a little more with those two fingers.",
+      "ipucu": "Two fingers tighten the hair."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bordunu uzat",
+     "anlatim": "Ortadaki tel Re'dir ve bordun görevi görür, yani altta hep aynı kalan sestir. Yayla dört uzun Re çek, her biri iki vuruş sürsün. Yön değiştirirken yayı telden kaldırma.",
+     "bak": "Yön değişirken ses kopuyor mu?",
+     "kontrol": "Dört Re arasında boşluk duymuyorsun.",
+     "kurtarma": "Ses koparsa çekişi kısalt ve yayı telde tut.",
+     "ipucu": "Yay telden ayrılırsa bordun kesilir.",
+     "hedef": {
+      "notalar": "D4 D4 D4 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Stretch out the drone",
+      "anlatim": "The middle string is D. It is the drone, the sound underneath that never changes. Bow four long Ds of two beats each. Don't lift the bow from the string when you change direction.",
+      "bak": "Does the sound break as you turn?",
+      "kurtarma": "If it breaks, use a shorter stroke and keep the bow on the string.",
+      "ipucu": "Lift the bow and the drone stops."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa çekişler",
+     "anlatim": "A yayın bir yöne, Y ters yöne gidişidir. Sekiz kısa çekiş yap, her biri bir vuruş sürsün. Hızlı çekişte yalnız kolunla bileğin oynar. Yay hep telde kalsın.",
+     "bak": "Bileğin gevşek mi?",
+     "kontrol": "Sekiz çekişi eşit aralıkla duyuyorsun.",
+     "kurtarma": "Ses eşit değilse yavaşla ve yüksek sesle say.",
+     "ipucu": "Küçük hareket, sürekli ses.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Short strokes",
+      "anlatim": "A is the bow going one way, Y is it going the other. Make eight short strokes, one beat each. In quick bowing only your arm and wrist move. Keep the bow on the string throughout.",
+      "bak": "Is your wrist loose?",
+      "kurtarma": "If the strokes are uneven, slow down and count aloud.",
+      "ipucu": "Small movement, constant sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jouhikko-2",
+   "enstruman": "jouhikko",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Boş tellerde iki ses",
+   "en": "Two notes without fingers",
+   "alt": "Sol ve La tellerini tanı",
+   "alt_en": "Get to know the G and A strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Dizinin ilk sesi: Sol",
+     "anlatim": "Birinci tel Sol'dur. Bu tel yalnız yayla çalınır, parmak basılmaz. Ezgilerin temel sesi budur. İki vuruşluk dört Sol çek ve sesi sonuna kadar dinle.",
+     "bak": "Sol, Re'den daha ince geliyor mu?",
+     "kontrol": "Her Sol iki vuruş boyunca sürüyor.",
+     "kurtarma": "Başka bir tel öne çıkıyorsa yayın yerini biraz değiştir.",
+     "ipucu": "Sol için parmak gerekmez.",
+     "hedef": {
+      "notalar": "G4 G4 G4 G4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "First note of the scale: G",
+      "anlatim": "The first string is G. It is played with the bow only, never with a finger. It is the home note of the tunes. Bow four Gs of two beats and listen to the end of each.",
+      "bak": "Does G sound higher than D?",
+      "kurtarma": "If another string dominates, shift the bow a little.",
+      "ipucu": "G needs no finger."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci ses: La",
+     "anlatim": "Üçüncü tel boşken La verir. Bu, dizinin ikinci sesidir ve parmak basacağın tek tel budur. Şimdilik parmak koymadan iki vuruşluk dört La çek.",
+     "bak": "Tele elin değiyor mu?",
+     "kontrol": "La temiz ve parmaksız duyuluyor.",
+     "kurtarma": "Ses boğuksa sol elini telden uzaklaştır.",
+     "ipucu": "La da boş tel.",
+     "hedef": {
+      "notalar": "A4 A4 A4 A4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Second note: A",
+      "anlatim": "The third string gives A when it is open. It is the second note of the scale and the only string you will finger. For now, bow four As of two beats with no fingers.",
+      "bak": "Is your hand touching the string?",
+      "kurtarma": "If it sounds muffled, move your left hand away.",
+      "ipucu": "A is an open string too."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bir Sol, bir La",
+     "anlatim": "İki Sol, iki La çal, sonra aynısını yinele. Her ses bir vuruş sürer. Sol birinci telde, La üçüncü teldedir. Geçişte yayı kaldırmadan öteki tele yönelt.",
+     "bak": "Geçiş anında sayman aksıyor mu?",
+     "kontrol": "İki pes, iki ince ses sırayla geliyor.",
+     "kurtarma": "Geçiş gecikirse her sesi iki vuruşa uzat.",
+     "ipucu": "İki ve iki.",
+     "hedef": {
+      "notalar": "G4 G4 A4 A4 G4 G4 A4 A4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "G, then A",
+      "anlatim": "Play two Gs and two As, then repeat. Each note is one beat. G is on the first string, A on the third. Guide the bow across without lifting it.",
+      "bak": "Does your counting stumble at the change?",
+      "kurtarma": "If the change is late, make each note two beats long.",
+      "ipucu": "Two and two."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Sesin rengini ara",
+     "anlatim": "Aynı teli önce köprüye yakın, sonra köprüden uzak bir yerde çal. Köprüye yaklaştıkça ses parlaklaşır. Yayın tele bıraktığı ağırlık da sesi değiştirir.",
+     "bak": "Hangi yerdeki ses kulağına daha hoş geliyor?",
+     "kontrol": "İki yerin sesini birbirinden ayırabiliyorsun.",
+     "kurtarma": "Fark duymuyorsan iki noktanın arasını aç.",
+     "ipucu": "Köprüye yakın, daha parlak.",
+     "en": {
+      "baslik": "Look for the colour",
+      "anlatim": "Play the same string near the bridge, then farther from it. The closer you are to the bridge, the brighter the sound. The weight of the bow on the string changes it too.",
+      "bak": "Which spot do you like more?",
+      "kurtarma": "If you hear no difference, move the two spots farther apart.",
+      "ipucu": "Near the bridge is brighter."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jouhikko-3",
+   "enstruman": "jouhikko",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Parmağın sırtı",
+   "en": "The back of the finger",
+   "alt": "Si ve Do'yu tele dokunarak bul",
+   "alt_en": "Find B and C by touching the string",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Elini delikten geçir",
+     "anlatim": "Sol elini çalgının üst bölümündeki el deliğine sok. Jouhikkoda parmağın altında basılacak bir tahta yoktur. Teli parmağının sırtıyla, yandan dokunarak kısaltırsın.",
+     "bak": "Telin yanında hangi eklemin duruyor?",
+     "kontrol": "Parmağının sırtı tele rahatça değiyor.",
+     "kurtarma": "Bileğin sıkışırsa elini çıkar, yeniden gevşek sok.",
+     "ipucu": "İç yüz değil, sırt.",
+     "en": {
+      "baslik": "Hand through the hole",
+      "anlatim": "Put your left hand into the hand hole in the upper part of the instrument. The jouhikko has no board under the string to press on. You shorten the string by touching it from the side with the back of a finger.",
+      "bak": "Which joint is next to the string?",
+      "kurtarma": "If your wrist feels cramped, take the hand out and slip it in loosely again.",
+      "ipucu": "The back, not the pad."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İşaret parmağı: Si",
+     "anlatim": "İki vuruş boş La çal. Sonra işaret parmağının sırtını tele değdir ve iki vuruş Si çal. Aynısını yinele. Parmağın sert olan sırtı teli daha iyi tınlatır.",
+     "bak": "Si, La'dan bir basamak ince mi?",
+     "kontrol": "La ile Si'yi iki ayrı ses olarak duyuyorsun.",
+     "kurtarma": "Ses hışırdıyorsa parmağın sırtını tele biraz daha yaklaştır.",
+     "ipucu": "Boş tel, sonra işaret.",
+     "hedef": {
+      "notalar": "A4 B4 A4 B4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Index finger: B",
+      "anlatim": "Play open A for two beats. Then touch the string with the back of your index finger and play B for two beats. Repeat. The harder back of the finger makes the string ring better.",
+      "bak": "Is B one step above A?",
+      "kurtarma": "If it hisses, bring the back of the finger closer to the string.",
+      "ipucu": "Open string, then index."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Orta parmak: Do",
+     "anlatim": "Do'yu orta parmağının sırtıyla çal. La, Si, Do, Si diye çık ve in, sonra yinele. Her ses bir vuruş. Parmaklarını küçük hareketlerle oynat, bu çalmayı kolaylaştırır.",
+     "bak": "Kaldırdığın parmak telden çok uzaklaşıyor mu?",
+     "kontrol": "Üç sesi sırayla yükselirken duyuyorsun.",
+     "kurtarma": "Do bulanıksa önce yalnız Si ile Do arasında gidip gel.",
+     "ipucu": "Küçük hareket, kolay geçiş.",
+     "hedef": {
+      "notalar": "A4 B4 C5 B4 A4 B4 C5 B4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Middle finger: C",
+      "anlatim": "Play C with the back of your middle finger. Go up and down: A, B, C, B, then repeat. One beat each. Keep the finger movements small, it makes playing easier.",
+      "bak": "Does a lifted finger fly far from the string?",
+      "kurtarma": "If C is unclear, go back and forth between B and C first.",
+      "ipucu": "Small moves, easy changes."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört sesli yol",
+     "anlatim": "Şimdi birinci telin Sol'unu da kat. Sol, La, Si, Do diye çık, Do'da iki vuruş kal, sonra Si, La ile inip Sol'de iki vuruş dinlen. Bu bir alıştırmadır.",
+     "bak": "Yay tel değiştirirken de sürüyor mu?",
+     "kontrol": "Ezgi Sol'de başlayıp Sol'de bitiyor.",
+     "kurtarma": "Takılırsan çıkışı ve inişi ayrı ayrı çalış.",
+     "ipucu": "Evden çık, eve dön.",
+     "hedef": {
+      "notalar": "G4 A4 B4 C5 B4 A4 G4",
+      "sureler": "1 1 1 2 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A four-note path",
+      "anlatim": "Now add the G of the first string. Climb G, A, B, C and stay on C for two beats, then come down B, A and rest on G for two beats. This is an exercise.",
+      "bak": "Does the bow keep going as you change strings?",
+      "kurtarma": "If you get stuck, practise the way up and the way down separately.",
+      "ipucu": "Leave home, come home."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jouhikko-4",
+   "enstruman": "jouhikko",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Altı sesin tamamı",
+   "en": "All six notes",
+   "alt": "Yüzük ve serçe parmakla diziyi tamamla",
+   "alt_en": "Complete the scale with ring and little finger",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Yüzük parmağı: Re",
+     "anlatim": "İnce Re'yi yüzük parmağının sırtıyla çal. Do ile Re arasında iki kez gidip gel, her ses iki vuruş sürsün. Bu Re, ortadaki bordun telinin bir oktav incesidir.",
+     "bak": "İnce Re ile bordun birbirine benziyor mu?",
+     "kontrol": "İnce Re kalın Re'yle uyumlu tınlıyor.",
+     "kurtarma": "Uyum yoksa parmağını tel boyunca azıcık kaydır.",
+     "ipucu": "İki Re, bir oktav.",
+     "hedef": {
+      "notalar": "C5 D5 C5 D5",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Ring finger: D",
+      "anlatim": "Play the high D with the back of your ring finger. Go back and forth twice between C and D, two beats each. This D is one octave above the middle drone string.",
+      "bak": "Do the high D and the drone sound alike?",
+      "kurtarma": "If they don't agree, slide the finger very slightly along the string.",
+      "ipucu": "Two Ds, an octave apart."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Serçe parmak: Mi",
+     "anlatim": "Mi en ince sestir ve serçe parmakla çalınır. Re, Mi, Re, Do diye çal, sonra yinele. Her ses bir vuruş. Elin gerilirse çalmayı bırak ve parmaklarını dinlendir.",
+     "bak": "Mi çalarken öteki parmaklar gevşek mi?",
+     "kontrol": "Mi'yi dizinin tepesi olarak duyuyorsun.",
+     "kurtarma": "Serçe parmak yetişmiyorsa elini delikte biraz ileri al.",
+     "ipucu": "En küçük parmak, en ince ses.",
+     "hedef": {
+      "notalar": "D5 E5 D5 C5 D5 E5 D5 C5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Little finger: E",
+      "anlatim": "E is the highest note and belongs to the little finger. Play D, E, D, C, then repeat. One beat each. If your hand gets tense, stop and rest your fingers.",
+      "bak": "Are the other fingers loose while you play E?",
+      "kurtarma": "If the little finger can't reach, move your hand slightly forward in the hole.",
+      "ipucu": "Smallest finger, highest note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Merdiveni çık",
+     "anlatim": "Geleneksel ezgiler altı sesin içinde kalır. Sol, La, Si, Do, Re, Mi diye çık. İlk beş ses birer vuruş, Mi üç vuruş sürsün.",
+     "bak": "Hangi basamakta hızlanıyorsun?",
+     "kontrol": "Altı sesi sırayla, hiçbirini atlamadan duyuyorsun.",
+     "kurtarma": "Hızlanıyorsan ayağınla vuruşu tut.",
+     "ipucu": "Altı ses yeter.",
+     "hedef": {
+      "notalar": "G4 A4 B4 C5 D5 E5",
+      "sureler": "1 1 1 1 1 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Climb the ladder",
+      "anlatim": "Traditional tunes stay within six notes. Climb G, A, B, C, D, E. The first five last one beat each, E lasts three.",
+      "bak": "On which step do you speed up?",
+      "kurtarma": "If you rush, keep the beat with your foot.",
+      "ipucu": "Six notes are enough."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Merdivenden in",
+     "anlatim": "Şimdi Mi'den başla: Mi, Re, Do, Si, La, sonra üç vuruşluk Sol. İnerken parmaklarını birer birer kaldır. La boş üçüncü tel, Sol boş birinci teldir.",
+     "bak": "Parmakları sırayla mı kaldırıyorsun?",
+     "kontrol": "İniş Sol'de sakin biçimde bitiyor.",
+     "kurtarma": "Son iki ses karışıyorsa yalnız La ile Sol'ü yinele.",
+     "ipucu": "Serçeden işarete doğru kaldır.",
+     "hedef": {
+      "notalar": "E5 D5 C5 B4 A4 G4",
+      "sureler": "1 1 1 1 1 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Come back down",
+      "anlatim": "Now start on E: E, D, C, B, A, then a three-beat G. Lift the fingers one at a time on the way down. A is the open third string, G the open first string.",
+      "bak": "Are you lifting the fingers in order?",
+      "kurtarma": "If the last two notes get mixed up, repeat just A and G.",
+      "ipucu": "Lift from little finger to index."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jouhikko-5",
+   "enstruman": "jouhikko",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yayla dans ettir",
+   "en": "Make them dance",
+   "alt": "Yayın yönü ve vurgusuyla ritim kur",
+   "alt_en": "Build rhythm with bow direction and accents",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Her seste yön değiştir",
+     "anlatim": "Jouhikko dans çalgısıydı ve ritmi yay kurardı. Önce en düz yolu dene: her vuruşta yön değiştir. Boş La telinde sekiz çekiş yap. A bir yön, Y öteki yöndür.",
+     "bak": "İki yön de aynı güçte mi?",
+     "kontrol": "Sekiz ses eşit ve kesintisiz geliyor.",
+     "kurtarma": "Bir yön zayıfsa o yönü tek başına yinele.",
+     "ipucu": "Her vuruş yeni bir yön.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 84,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Change on every note",
+      "anlatim": "The jouhikko was a dance instrument, and the bow made the rhythm. Start with the plainest way: change direction on every beat. Make eight strokes on the open A string. A is one direction, Y the other.",
+      "bak": "Are both directions equally strong?",
+      "kurtarma": "If one direction is weak, repeat that one on its own.",
+      "ipucu": "Every beat a new direction."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ayak birde, yay ikide",
+     "anlatim": "Dörtlü say. Birinci ve üçüncü vuruşta ayağını yere vur. İkinci ve dördüncü vuruşta yayı biraz hızlandırıp vurgu yap. Ayakla yayın atışması dansı canlandırır.",
+     "bak": "Vurguyu yayla mı, omuzla mı yapıyorsun?",
+     "kontrol": "Ayak sesiyle yay vurgusu sırayla geliyor.",
+     "kurtarma": "Karışırsa önce yalnız ayağını vur ve say.",
+     "ipucu": "Ayak, yay, ayak, yay.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Foot on one, bow on two",
+      "anlatim": "Count in four. Stamp your foot on beats one and three. On beats two and four, speed the bow up slightly for an accent. The give and take of foot and bow drives the dance.",
+      "bak": "Is the accent coming from the bow or your shoulder?",
+      "kurtarma": "If it gets confusing, first just stamp and count.",
+      "ipucu": "Foot, bow, foot, bow."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Zayıf vuruşta dön",
+     "anlatim": "Jouhikkonun en tipik yayında yön zayıf vuruşta değişir. Birinci vuruş A, iki ve üç Y, dört ve beş A, altı ve yedi Y, sekiz A. Aynı yöndeki iki vuruşu durmadan tek yayla geçir.",
+     "bak": "Yön hep çift sayılarda mı değişiyor?",
+     "kontrol": "Dönüşleri iki, dört, altı ve sekizde yapıyorsun.",
+     "kurtarma": "Şaşırırsan çalgısız, elini havada gezdirerek say.",
+     "ipucu": "Tekte kal, çiftte dön.",
+     "hedef": {
+      "vurus": "A Y Y A A Y Y A",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Turn on the weak beat",
+      "anlatim": "In the most typical jouhikko bowing the direction changes on a weak beat. Beat one is A, two and three Y, four and five A, six and seven Y, eight A. Pass through two beats of the same direction in one stroke.",
+      "bak": "Does the change always fall on even numbers?",
+      "kurtarma": "If you get lost, count and move your hand in the air without the instrument.",
+      "ipucu": "Stay on odd, turn on even."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım vuruşlar",
+     "anlatim": "Bir vuruşa iki La sığdır, ardından bir vuruşluk Si çal. Bunu dört kez yap. Kısa sesleri küçük bilek hareketiyle, bordunu susturmadan çal. Bu bir alıştırmadır.",
+     "bak": "İki kısa ses gerçekten eşit mi?",
+     "kontrol": "Kısa, kısa, uzun kalıbını dört kez duyuyorsun.",
+     "kurtarma": "Kısalar sıkışıyorsa önce iki ses yerine bir La çal.",
+     "ipucu": "Kısa kısa uzun.",
+     "hedef": {
+      "notalar": "A4 A4 B4 A4 A4 B4 A4 A4 B4 A4 A4 B4",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 0.5 0.5 1 0.5 0.5 1",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Half beats",
+      "anlatim": "Fit two As into one beat, then play a one-beat B. Do this four times. Play the short notes with small wrist movements and don't silence the drone. This is an exercise.",
+      "bak": "Are the two short notes really equal?",
+      "kurtarma": "If the short ones feel cramped, first play one A instead of two.",
+      "ipucu": "Short short long."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jouhikko-6",
+   "enstruman": "jouhikko",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Çalarken değiştir",
+   "en": "Change it as you go",
+   "alt": "Küçük bir motifi eski çalgıcılar gibi değiştir",
+   "alt_en": "Vary a small motif as the old players did",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İki ölçülük motif",
+     "anlatim": "Eski çalgıcılar çoğu kez iki ölçülük bir fikri değiştirerek çalardı. Bizim alıştırma motifimiz şu: La, Si, Do, Si, sonra La, Si ve iki vuruşluk Sol. Ezberleyene kadar yinele.",
+     "bak": "Motifi bakmadan çalabiliyor musun?",
+     "kontrol": "Motif sekiz vuruşta Sol'de bitiyor.",
+     "kurtarma": "Uzun geliyorsa iki yarıyı ayrı ayrı öğren.",
+     "ipucu": "Önce ezber, sonra oyun.",
+     "hedef": {
+      "notalar": "A4 B4 C5 B4 A4 B4 G4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A two-bar motif",
+      "anlatim": "The old players often took a two-bar idea and kept changing it. Here is our practice motif: A, B, C, B, then A, B and a two-beat G. Repeat until you know it by heart.",
+      "bak": "Can you play it without looking?",
+      "kurtarma": "If it feels long, learn the two halves separately.",
+      "ipucu": "First memory, then play."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bir sesi değiştir",
+     "anlatim": "Aynı motifte yalnız üçüncü sesi değiştir: Do yerine ince Re çal. La, Si, Re, Si, La, Si ve iki vuruşluk Sol. Motif hâlâ tanınır ama artık yenidir.",
+     "bak": "Kulağın eski motifi hatırlıyor mu?",
+     "kontrol": "Üçüncü vuruşta daha ince bir ses duyuyorsun.",
+     "kurtarma": "Re gelmiyorsa Si ile Re arasını yavaşça çalış.",
+     "ipucu": "Tek ses değişir, motif kalır.",
+     "hedef": {
+      "notalar": "A4 B4 D5 B4 A4 B4 G4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Change one note",
+      "anlatim": "In the same motif, change only the third note: play high D instead of C. A, B, D, B, A, B and a two-beat G. You still recognise it, yet it is new.",
+      "bak": "Does your ear remember the old motif?",
+      "kurtarma": "If D won't come, work slowly between B and D.",
+      "ipucu": "One note changes, the motif stays."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa seslerle süsle",
+     "anlatim": "Şimdi baştaki La'yı ikiye böl: iki kısa La, ardından Si, Do, Si, sonra La, Si ve iki vuruşluk Sol. Uzunluk değişmedi, yalnız içi hareketlendi.",
+     "bak": "Toplam hâlâ sekiz vuruş mu?",
+     "kontrol": "İki kısa La'dan sonra tanıdık motif geliyor.",
+     "kurtarma": "Kısa sesler gecikirse tempoyu düşür.",
+     "ipucu": "Bir vuruş, iki küçük adım.",
+     "hedef": {
+      "notalar": "A4 A4 B4 C5 B4 A4 B4 G4",
+      "sureler": "0.5 0.5 1 1 1 1 1 2",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Fill it with short notes",
+      "anlatim": "Now split the opening A in two: two short As, then B, C, B, then A, B and a two-beat G. The length is the same, only the inside is busier.",
+      "bak": "Is the total still eight beats?",
+      "kurtarma": "If the short notes drag, lower the tempo.",
+      "ipucu": "One beat, two small steps."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi dansın",
+     "anlatim": "Üç biçimi istediğin sırayla art arda çal. Sonra kendi değişikliğini uydur: bir sesi değiştir ya da böl. Yayı telden kaldırma ve her turu Sol'de bitir.",
+     "bak": "Hangi değişiklik motifi en çok yeniledi?",
+     "kontrol": "Motif en az üç farklı biçimde duyuluyor.",
+     "kurtarma": "Tıkanırsan ilk motife dön ve oradan yeniden başla.",
+     "ipucu": "İstediğin kadar sürdür.",
+     "en": {
+      "baslik": "Your own dance",
+      "anlatim": "Play the three versions one after another in any order. Then make up your own change: swap a note or split one. Keep the bow on the string and end each round on G.",
+      "bak": "Which change refreshed the motif most?",
+      "kurtarma": "If you get stuck, return to the first motif and start again.",
+      "ipucu": "Go on as long as you like."
+     }
+    }
+   ]
+  }
+ ]
+}

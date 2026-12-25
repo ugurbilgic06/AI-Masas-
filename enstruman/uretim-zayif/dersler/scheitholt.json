@@ -1,0 +1,545 @@
+{
+  "dersler": [
+    {
+      "id": "scheitholt-1",
+      "enstruman": "scheitholt",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Yatır ve tara",
+      "en": "Lay it flat and strum",
+      "alt": "Duruş ve boş tellerin uğultusu",
+      "alt_en": "Position and the hum of the open strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Önüne yatay koy",
+          "anlatim": "Scheitholt uzun, dar bir kutu zitherdir. Onu masaya ya da dizlerinin üstüne yatay koy. Teller yukarı baksın. Sallanıyorsa masayı seç.",
+          "bak": "Çalgı düz yatıyor mu?",
+          "kontrol": "Çalgı kaymadan, yatay duruyor.",
+          "kurtarma": "Dizinde kayıyorsa masaya al.",
+          "ipucu": "Yatay ve sabit.",
+          "en": {
+            "baslik": "Lay it in front of you",
+            "anlatim": "The scheitholt is a long, narrow box zither. Lay it flat on a table or across your knees, strings facing up. If it wobbles, choose the table.",
+            "bak": "Is it lying flat?",
+            "kurtarma": "If it slips on your knees, move it to a table.",
+            "ipucu": "Flat and steady."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Başparmakla tara",
+          "anlatim": "X, sağ başparmağın bütün tellerin üstünden bir kez geçmesidir. Bunu tellerin alt ucundaki eşiğin yanında yap. Dört vuruşun her birinde bir kez tara. Tel parmağını acıtırsa bırak ve dinlen.",
+          "bak": "Başparmağın her seferinde bütün tellere değiyor mu?",
+          "kontrol": "Dört eşit uğultu duyuyorsun.",
+          "kurtarma": "Teller takılıyorsa daha hafif bastır.",
+          "ipucu": "Hafif el, bütün teller.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Strum with the thumb",
+            "anlatim": "X means the right thumb passes once over all the strings. Do it close to the bridge at the lower end of the strings. Strum once on each of four beats. If the wire hurts your thumb, stop and rest.",
+            "bak": "Does your thumb touch every string each time?",
+            "kurtarma": "If the strings catch, press more lightly.",
+            "ipucu": "Light hand, all strings."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uğultuyu bırak, dinle",
+          "anlatim": "Şimdi yalnız birde ve üçte tara. İkide ve dörtte elini kaldır, tellerin çınlamasını dinle. Kuzey Almanya'da bu çalgıya Hummel, yani bombus arısı da denirdi.",
+          "bak": "Sus vuruşlarında elin tellerden uzak mı?",
+          "kontrol": "İki taramanın arasında ses kendi kendine sönüyor.",
+          "kurtarma": "Erken vuruyorsan ikiyi ve dördü yüksek sesle say.",
+          "ipucu": "Tara, dinle, tara, dinle.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Let the hum ring",
+            "anlatim": "Now strum only on one and three. On two and four lift your hand and listen to the strings ring. In northern Germany this instrument was also called Hummel, the bumblebee.",
+            "bak": "Is your hand clear of the strings on the rests?",
+            "kurtarma": "If you come in early, count two and four aloud.",
+            "ipucu": "Strum, listen, strum, listen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "scheitholt-2",
+      "enstruman": "scheitholt",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Çubukla üç ses",
+      "en": "Three notes with a stick",
+      "alt": "Sol, La ve Si",
+      "alt_en": "G, A and B",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Çubuğu gezdir",
+          "anlatim": "Sol eline küçük, düz ve pürüzsüz bir tahta çubuk al. Onu yalnız birinci telin üstüne hafifçe bastır ve perdeden perdeye kaydır. Sağ başparmağın ara sıra bütün telleri tarasın. Öteki tellere basma.",
+          "bak": "Çubuk yalnız birinci tele mi değiyor?",
+          "kontrol": "Kaydırdıkça ezgi teli değişiyor, ötekiler aynı kalıyor.",
+          "kurtarma": "Çubuk öteki tele değiyorsa ucunu geri çek.",
+          "ipucu": "Bir tel ezgi söyler, ötekiler vızıldar.",
+          "en": {
+            "baslik": "Slide the stick",
+            "anlatim": "Take a small smooth wooden stick in your left hand. Press it lightly on the first string only and slide it from fret to fret. Let your right thumb strum all the strings now and then. Leave the others alone.",
+            "bak": "Does the stick touch only the first string?",
+            "kurtarma": "If the stick touches the next string, pull its tip back.",
+            "ipucu": "One string sings, the others hum."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş tel ve birinci perde",
+          "anlatim": "Boş birinci tele Sol diyelim. Çubuğu birinci perdeye koyunca La çıkar. Sol, La, Sol, La çal, sonra iki vuruş Sol'de kal. Her seste bütün telleri tara.",
+          "bak": "La için çubuk birinci perdede mi?",
+          "kontrol": "İki komşu ses sırayla geliyor, sonunda Sol uzuyor.",
+          "kurtarma": "Ses cızırdıyorsa çubuğu biraz daha bastır.",
+          "ipucu": "Boş Sol, birinci perde La.",
+          "hedef": {
+            "notalar": "G4 A4 G4 A4 G4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Open string and first fret",
+            "anlatim": "Let us call the open first string G. With the stick at the first fret it gives A. Play G, A, G, A, then stay on G for two beats. Strum all the strings for every note.",
+            "bak": "Is the stick at the first fret for A?",
+            "kurtarma": "If the note buzzes, press the stick a little more.",
+            "ipucu": "Open is G, first fret is A."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci perde: Si",
+          "anlatim": "İkinci perde Si verir. Sol, La, Si diye çık, La'ya dön ve iki vuruş Sol'de dur. Çubuğu kaldırmadan kaydır. Boş Sol için kaldır.",
+          "bak": "Çubuk Si'den La'ya kayarak mı geliyor?",
+          "kontrol": "Üç basamak çıkıp geri iniyorsun.",
+          "kurtarma": "Perdeyi kaçırıyorsan önce taramadan yalnız kaydırmayı çalış.",
+          "ipucu": "Boş, bir, iki, bir, boş.",
+          "hedef": {
+            "notalar": "G4 A4 B4 A4 G4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Second fret: B",
+            "anlatim": "The second fret gives B. Climb G, A, B, go back to A and rest on G for two beats. Slide without lifting the stick. Lift it only for the open G.",
+            "bak": "Does the stick slide from B back to A?",
+            "kurtarma": "If you miss the fret, practise sliding without strumming.",
+            "ipucu": "Open, one, two, one, open."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç sesle dolaş",
+          "anlatim": "Sırayı karıştır: Si, La, Si, Sol, La, Sol. Son Sol üç vuruş uzasın. Alttaki uğultu hep aynı kalırken ezginin yürüdüğünü dinle.",
+          "bak": "Son sesi üç vuruş tuttun mu?",
+          "kontrol": "Uğultu sabit, üstteki ses hareketli.",
+          "kurtarma": "Karışırsa ilk üç sesi ayrı, son üç sesi ayrı çal.",
+          "ipucu": "Uğultu durur, ezgi yürür.",
+          "hedef": {
+            "notalar": "B4 A4 B4 G4 A4 G4",
+            "sureler": "1 1 1 1 1 3",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Wander on three notes",
+            "anlatim": "Mix the order: B, A, B, G, A, G. Let the last G last three beats. Hear how the hum stays put while the tune walks above it.",
+            "bak": "Did you hold the last note for three beats?",
+            "kurtarma": "If it gets muddled, play the first three notes, then the last three.",
+            "ipucu": "The hum stays, the tune walks."
+          }
+        }
+      ]
+    },
+    {
+      "id": "scheitholt-3",
+      "enstruman": "scheitholt",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yukarı doğru: Do, Re, Mi",
+      "en": "Further up: C, D, E",
+      "alt": "Üçüncü, dördüncü ve beşinci perde",
+      "alt_en": "Third, fourth and fifth frets",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yarım adımı duy",
+          "anlatim": "Üçüncü perde Do'dur. İkinciyle üçüncü perde arasındaki aralık daha dardır, bu yüzden Si ile Do birbirine çok yakın duyulur. Si, Do, Si, Do çal ve Do'da iki vuruş kal.",
+          "bak": "İki perdenin daha sık durduğunu görüyor musun?",
+          "kontrol": "Si ile Do arasında küçücük bir adım duyuyorsun.",
+          "kurtarma": "Farkı duymuyorsan önce La ile Si'yi, sonra Si ile Do'yu çal.",
+          "ipucu": "Dar aralık, küçük adım.",
+          "hedef": {
+            "notalar": "B4 C5 B4 C5 C5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Hear the half step",
+            "anlatim": "The third fret is C. The gap between the second and third frets is narrower, so B and C sound very close. Play B, C, B, C and stay on C for two beats.",
+            "bak": "Can you see that these two frets sit closer?",
+            "kurtarma": "If you miss the difference, play A and B first, then B and C.",
+            "ipucu": "Narrow gap, small step."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört ve beşinci perde",
+          "anlatim": "Dördüncü perde Re, beşinci perde Mi verir. Do, Re, Mi diye çık, Re'ye in ve iki vuruş Do'da kal. Gözünle bir sonraki perdeye önceden bak.",
+          "bak": "Çubuk üç, dört, beş diye mi ilerliyor?",
+          "kontrol": "Üç ses basamak basamak inceliyor.",
+          "kurtarma": "Fazla kayıyorsan daha yavaş say.",
+          "ipucu": "Üç Do, dört Re, beş Mi.",
+          "hedef": {
+            "notalar": "C5 D5 E5 D5 C5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Frets four and five",
+            "anlatim": "The fourth fret gives D and the fifth gives E. Climb C, D, E, step down to D and stay on C for two beats. Look ahead to the next fret.",
+            "bak": "Does the stick move three, four, five?",
+            "kurtarma": "If you slide too far, count more slowly.",
+            "ipucu": "Three is C, four is D, five is E."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş telden Mi'ye",
+          "anlatim": "Bütün öğrendiklerini diz: Sol, La, Si, Do, Re, Mi. İlk beş ses birer vuruş, Mi üç vuruş. Boş telden sonra çubuğu birinci perdeye koy ve kaldırmadan kaydır.",
+          "bak": "Hiç perde atladın mı?",
+          "kontrol": "Altı ses sırayla inceliyor.",
+          "kurtarma": "Üç ses çal, dur, sonra üç ses daha çal.",
+          "ipucu": "Boş telden beşinci perdeye.",
+          "hedef": {
+            "notalar": "G4 A4 B4 C5 D5 E5",
+            "sureler": "1 1 1 1 1 3",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "From open string to E",
+            "anlatim": "Line up everything you know: G, A, B, C, D, E. The first five last one beat, E lasts three. After the open string set the stick at fret one and slide without lifting.",
+            "bak": "Did you skip a fret?",
+            "kurtarma": "Play three notes, stop, then play three more.",
+            "ipucu": "From open string to fret five."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üçerli sayı",
+          "anlatim": "Şimdi üçe kadar say. Mi iki vuruş, Re bir vuruş. Sonra Do iki, Re bir. En sonda Do üç vuruş. Uzun sesi yeniden tarama, çınlasın.",
+          "bak": "Uzun, kısa, uzun, kısa, çok uzun oldu mu?",
+          "kontrol": "Sayı üçte dönüyor ve Do'da bitiyor.",
+          "kurtarma": "Önce çalmadan bir, iki, üç diye say ve yalnız ellerini oynat.",
+          "ipucu": "Bir iki uzun, üç kısa.",
+          "hedef": {
+            "notalar": "E5 D5 C5 D5 C5",
+            "sureler": "2 1 2 1 3",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Count in three",
+            "anlatim": "Now count to three. E lasts two beats, D one. Then C lasts two, D one. At the end C lasts three. Do not strum again during a long note, let it ring.",
+            "bak": "Was it long, short, long, short, very long?",
+            "kurtarma": "First count one, two, three and only move your hands.",
+            "ipucu": "Long on one two, short on three."
+          }
+        }
+      ]
+    },
+    {
+      "id": "scheitholt-4",
+      "enstruman": "scheitholt",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yedinci perde: sekizli",
+      "en": "The seventh fret: the octave",
+      "alt": "Fa ve ince Sol ile tam dizi",
+      "alt_en": "The full scale with F and high G",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Aynı ses, daha ince",
+          "anlatim": "Yedinci perde boş telin sekizlisidir: yine Sol, ama ince. Boş Sol'ü iki vuruş, yedinci perdeyi iki vuruş çal, sonra ikisini bir kez daha yap. İkisi birbirine karışıp tek ses gibi gelmeli.",
+          "bak": "Çubuk tam yedinci perdede mi?",
+          "kontrol": "İnce Sol, uğultunun içine yumuşakça oturuyor.",
+          "kurtarma": "Ses uğultuyla çatışıyorsa yedi perdeyi baştan say.",
+          "ipucu": "Yedi perde, bir sekizli.",
+          "hedef": {
+            "notalar": "G4 G5 G4 G5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Same note, higher",
+            "anlatim": "The seventh fret is the octave of the open string: G again, but high. Play the open G for two beats, the seventh fret for two, then do both once more. They should melt together like one note.",
+            "bak": "Is the stick exactly at the seventh fret?",
+            "kurtarma": "If the note clashes with the hum, count the seven frets again.",
+            "ipucu": "Seven frets, one octave."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Altıncı perde: Fa",
+          "anlatim": "Altıncı perde Fa verir. Mi, Fa, Sol diye çık, Fa'ya in ve Mi'de iki vuruş dur. Mi ile Fa arası da dardır, küçük bir adım duyarsın.",
+          "bak": "Beş, altı, yedi, altı, beş mi yaptın?",
+          "kontrol": "Mi ile Fa birbirine yakın duyuluyor.",
+          "kurtarma": "Uzaksa önce yalnız beş ve altıyı çal.",
+          "ipucu": "Beş ile altı yakın komşu.",
+          "hedef": {
+            "notalar": "E5 F5 G5 F5 E5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Sixth fret: F",
+            "anlatim": "The sixth fret gives F. Climb E, F, G, step down to F and rest on E for two beats. The gap from E to F is narrow too, so you hear a small step.",
+            "bak": "Did you go five, six, seven, six, five?",
+            "kurtarma": "If it is hard, play only five and six first.",
+            "ipucu": "Five and six are close neighbours."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sekiz sesin hepsi",
+          "anlatim": "Boş telden yedinci perdeye çık: Sol, La, Si, Do, Re, Mi, Fa, Sol. Her ses bir vuruş, son Sol iki vuruş. Çubuk perdeden perdeye kaysın.",
+          "bak": "Sekiz ses saydın mı?",
+          "kontrol": "Kalın Sol'den ince Sol'e vardın.",
+          "kurtarma": "Dördüncü seste dur, nefes al, sonra devam et.",
+          "ipucu": "Boş tel ve yedi perde.",
+          "hedef": {
+            "notalar": "G4 A4 B4 C5 D5 E5 F5 G5",
+            "sureler": "1 1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "All eight notes",
+            "anlatim": "Go from the open string to the seventh fret: G, A, B, C, D, E, F, G. One beat each, two for the last G. Let the stick slide from fret to fret.",
+            "bak": "Did you count eight notes?",
+            "kurtarma": "Pause on the fourth note, then go on.",
+            "ipucu": "Open string plus seven frets."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yukarıdan eve dön",
+          "anlatim": "İnişte sıra tersine döner: Sol, Fa, Mi, Re, Do, Si, La, Sol. Yine son ses iki vuruş. Boş Sol'e gelince çubuğu telden kaldır.",
+          "bak": "Son seste çubuk havada mı?",
+          "kontrol": "Ezgi uğultunun sesine geri dönüyor.",
+          "kurtarma": "İnişte hızlanıyorsan sayıyı yüksek sesle söyle.",
+          "ipucu": "Yedi, altı, beş... boş.",
+          "hedef": {
+            "notalar": "G5 F5 E5 D5 C5 B4 A4 G4",
+            "sureler": "1 1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Come home from the top",
+            "anlatim": "On the way down the order turns round: G, F, E, D, C, B, A, G. Again two beats for the last note. Lift the stick off the string for the open G.",
+            "bak": "Is the stick in the air on the last note?",
+            "kurtarma": "If you rush going down, say the count aloud.",
+            "ipucu": "Seven, six, five... open."
+          }
+        }
+      ]
+    },
+    {
+      "id": "scheitholt-5",
+      "enstruman": "scheitholt",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Tüyle, daha kıvrak",
+      "en": "Livelier, with a quill",
+      "alt": "Plektrum ve bir vuruşta iki tarama",
+      "alt_en": "A plectrum and two strums in one beat",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Plektrumu tut",
+          "anlatim": "Scheitholt çoğu kez kuş tüyünün sapıyla, plektrum gibi taranırdı. Sende yoksa ince bir pena da olur. Onu sağ başparmağınla işaret parmağının arasına al, ucunu eşiğe yakın tut.",
+          "bak": "Plektrumun ucu eşiğe yakın mı?",
+          "kontrol": "Plektrum elinde dönmeden duruyor.",
+          "kurtarma": "Kayıyorsa ucunu daha kısa bırak.",
+          "ipucu": "Uç kısa, bilek gevşek.",
+          "en": {
+            "baslik": "Hold the plectrum",
+            "anlatim": "The scheitholt was often strummed with a feather quill, used like a plectrum. If you have none, a thin pick will do. Hold it between your right thumb and first finger, with the tip near the bridge.",
+            "bak": "Is the tip near the bridge?",
+            "kurtarma": "If it slips, let less of the tip show.",
+            "ipucu": "Short tip, loose wrist."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek ve çift",
+          "anlatim": "Boş tellerde çalış. Burada iki simge bir vuruş eder. Bir uzun, iki kısa, bir uzun, iki kısa tara: uuun, ta-ta, uuun, ta-ta. Tire olan yerde ses çınlar.",
+          "bak": "Kısalar uzunun yarısı kadar mı sürüyor?",
+          "kontrol": "Uzun ve kısa taramalar düzenli dönüyor.",
+          "kurtarma": "Önce kalıbı ağzınla söyle, sonra çal.",
+          "ipucu": "Uuun, ta-ta.",
+          "hedef": {
+            "vurus": "X - X X X - X X",
+            "tempo": 100,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Singles and doubles",
+            "anlatim": "Work on the open strings. Here two symbols make one beat. Strum one long, two short, one long, two short: loong, ta-ta, loong, ta-ta. The sound rings on where you see a dash.",
+            "bak": "Do the short ones last half as long?",
+            "kurtarma": "Say the pattern first, then play it.",
+            "ipucu": "Loong, ta-ta."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sesi ikiye böl",
+          "anlatim": "Aynı kalıbı ezgiye koy. Sol bir vuruş, La iki yarım vuruş, Si bir vuruş, La iki yarım vuruş, sonunda Sol iki vuruş. Çubuk iki kısa seste yerinden oynamaz.",
+          "bak": "İki La'da çubuk aynı yerde mi?",
+          "kontrol": "Ezgi zıplıyor ama vuruş hızlanmıyor.",
+          "kurtarma": "Kısalar aceleye geliyorsa taramayı küçült.",
+          "ipucu": "Çubuk durur, sağ el iki kez tarar.",
+          "hedef": {
+            "notalar": "G4 A4 A4 B4 A4 A4 G4",
+            "sureler": "1 0.5 0.5 1 0.5 0.5 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Split the note",
+            "anlatim": "Put the same pattern into a tune. G for one beat, A twice as half beats, B for one beat, A twice as half beats, then G for two beats. The stick stays still for the two short notes.",
+            "bak": "Does the stick stay put for both A notes?",
+            "kurtarma": "If the short ones rush, make the strum smaller.",
+            "ipucu": "Stick stays, right hand strums twice."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dans adımı",
+          "anlatim": "Scheitholt dansa da çalınırdı. Bu alıştırmada Do bir vuruş, iki kısa Re, Mi bir vuruş, iki kısa Re, Do bir vuruş, iki kısa Si ve iki vuruş Do var. Ayağınla vuruşu tut.",
+          "bak": "Ayağın her vuruşta yere değiyor mu?",
+          "kontrol": "Kısa sesler ayağının iki vuruşu arasına sığıyor.",
+          "kurtarma": "Ayağın şaşarsa önce yalnız uzun sesleri çal.",
+          "ipucu": "Ayak vuruşu tutar, el süsler.",
+          "hedef": {
+            "notalar": "C5 D5 D5 E5 D5 D5 C5 B4 B4 C5",
+            "sureler": "1 0.5 0.5 1 0.5 0.5 1 0.5 0.5 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A dance step",
+            "anlatim": "The scheitholt was played for dancing too. This exercise has C for one beat, two short D, E for one beat, two short D, C for one beat, two short B, and C for two beats. Keep the beat with your foot.",
+            "bak": "Does your foot tap on every beat?",
+            "kurtarma": "If your foot gets lost, play only the long notes first.",
+            "ipucu": "The foot keeps time, the hand decorates."
+          }
+        }
+      ]
+    },
+    {
+      "id": "scheitholt-6",
+      "enstruman": "scheitholt",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Söyle ve çal",
+      "en": "Sing and play",
+      "alt": "Soru, cevap ve küçük bir şarkı",
+      "alt_en": "Question, answer and a small song",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru cümlesi",
+          "anlatim": "Scheitholt en çok şarkıya eşlik ederdi. İlk cümle bir soru gibi yukarıda kalsın: Sol, Sol, Do, Do, Re, Re, sonra iki vuruş Mi. Boş telden üçüncü perdeye atlarken çubuğu doğrudan üçe koy.",
+          "bak": "Do için çubuğu tam üçüncü perdeye mi koydun?",
+          "kontrol": "Cümle bitmemiş gibi, havada kalıyor.",
+          "kurtarma": "Atlayış zorsa yalnız Sol ve Do'yu tekrarla.",
+          "ipucu": "Boş, üç, dört, beş.",
+          "hedef": {
+            "notalar": "G4 G4 C5 C5 D5 D5 E5",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The question",
+            "anlatim": "The scheitholt mostly accompanied songs. Let the first phrase hang up high like a question: G, G, C, C, D, D, then E for two beats. For the leap from the open string put the stick straight down at fret three.",
+            "bak": "Did you land right at fret three for C?",
+            "kurtarma": "If the leap is hard, repeat only G and C.",
+            "ipucu": "Open, three, four, five."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap cümlesi",
+          "anlatim": "Cevap aşağı iner ve Do'da durur: Mi, Re, Do, Si, La, Si ve iki vuruş Do. İkinci perdeden birinciye inip geri çıkarken çubuğu kaldırma.",
+          "bak": "Sonda üçüncü perdeye döndün mü?",
+          "kontrol": "Bu kez cümle bitmiş gibi duyuluyor.",
+          "kurtarma": "İniş karışırsa perdeleri say: beş, dört, üç, iki, bir, iki, üç.",
+          "ipucu": "İn, dön, Do'da dur.",
+          "hedef": {
+            "notalar": "E5 D5 C5 B4 A4 B4 C5",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "The answer comes down and settles on C: E, D, C, B, A, B and C for two beats. Do not lift the stick as you go from fret two to one and back.",
+            "bak": "Did you return to fret three at the end?",
+            "kurtarma": "If you get lost, count frets: five, four, three, two, one, two, three.",
+            "ipucu": "Down, turn, stop on C."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük şarkı",
+          "anlatim": "Soruyu ve cevabı arka arkaya çal. İlk yedi ses soru, son yedi ses cevap. Bu, ders için yazılmış bir alıştırmadır. Arada durma, uğultu ikisini birbirine bağlasın.",
+          "bak": "İki cümle arasında vuruş kaybetmedin mi?",
+          "kontrol": "On dört ses tek bir ezgi gibi akıyor.",
+          "kurtarma": "Önce cümlelerin arasında dört vuruş dinlen, sonra bu arayı kaldır.",
+          "ipucu": "Sor ve cevapla.",
+          "hedef": {
+            "notalar": "G4 G4 C5 C5 D5 D5 E5 E5 D5 C5 B4 A4 B4 C5",
+            "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2",
+            "tempo": 72
+          },
+          "en": {
+            "baslik": "A small song",
+            "anlatim": "Play question and answer one after the other. The first seven notes ask, the last seven answer. It is an exercise written for this lesson. Do not stop between them, let the hum join them.",
+            "bak": "Did you keep the beat between the phrases?",
+            "kurtarma": "Rest four beats between the phrases first, then remove the gap.",
+            "ipucu": "Ask and answer."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi sözünü ekle",
+          "anlatim": "Aynı ezgiyi çalarken üstüne kendi sözünü söyle ya da mırıldan. Çalgının sesini bastırma. Söz zor gelirse yalnız la la de. Uğultunun sesini hep duymaya çalış.",
+          "bak": "Söylerken elin düzenli taramayı sürdürüyor mu?",
+          "kontrol": "Sesin ve ezgi teli birlikte yürüyor.",
+          "kurtarma": "Biri aksarsa önce yalnız boş telleri tarayıp söyle.",
+          "ipucu": "Önce el, sonra ses.",
+          "en": {
+            "baslik": "Add your own words",
+            "anlatim": "Play the same tune and sing or hum your own words over it. Do not drown out the instrument. If words are hard, just sing la la. Try to hear the hum all the time.",
+            "bak": "Does your hand keep strumming steadily while you sing?",
+            "kurtarma": "If one falters, sing over open strings only first.",
+            "ipucu": "Hand first, then voice."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "yunluo-1",
+      "enstruman": "yunluo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çerçeveyi tut, ilk gonga vur",
+      "en": "Hold the frame, strike the first gong",
+      "alt": "Alt sıranın orta gongu",
+      "alt_en": "The middle gong of the bottom row",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol el sapta, sağ el tokmakta",
+          "anlatim": "Yunluo, ahşap çerçeveye iplerle asılı küçük gonglardır. On gonglu olanda üç sıra ve en tepede tek bir gong vardır. Alttaki uzun sapı sol elinle dik tut, küçük tokmağı sağ eline al. Kolun yorulursa çerçeveyi bırak ve dinlen.",
+          "bak": "Tepedeki tek gong yukarıda mı?",
+          "kontrol": "Çerçeve dik, tokmak öbür elde.",
+          "kurtarma": "Çerçeve sallanıyorsa sapı biraz daha yukarıdan kavra.",
+          "ipucu": "Sol el tutar, sağ el vurur.",
+          "en": {
+            "baslik": "Left hand on the handle, right hand on the mallet",
+            "anlatim": "The yunluo is a group of small gongs tied into a wooden frame. The ten-gong type has three rows and one single gong on top. Hold the long handle upright in your left hand and the small mallet in your right. If your arm tires, put it down and rest.",
+            "bak": "Is the single gong at the top?",
+            "kurtarma": "If the frame sways, grip the handle a little higher.",
+            "ipucu": "Left holds, right strikes."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Alt ortadaki gong",
+          "anlatim": "D, en alt sıranın ortasındaki gong demek. Çizgi, vurmadan beklediğin yer. Dörde kadar say: birde ve üçte vur, ikide ve dörtte bekle.",
+          "bak": "Hep aynı gonga mı vuruyorsun?",
+          "kontrol": "Dört sayıda iki vuruş duyuluyor.",
+          "kurtarma": "Komşu gonga değiyorsan vuruşunu küçült.",
+          "ipucu": "Bir ve üç vuruş, iki ve dört bekleme.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The gong at bottom centre",
+            "anlatim": "D means the middle gong of the bottom row. A dash is a place where you wait. Count to four: strike on one and three, wait on two and four.",
+            "bak": "Do you hit the same gong every time?",
+            "kurtarma": "If you touch a neighbour, make the stroke smaller.",
+            "ipucu": "Strike on one and three, wait on two and four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her sayıda bir vuruş",
+          "anlatim": "Aynı gonga şimdi dört sayıda da vur. İki ölçü sürer. Vuruşların gücü birbirine benzesin.",
+          "bak": "Vuruşlar eşit aralıklı mı?",
+          "kontrol": "Sekiz vuruş aynı güçte geliyor.",
+          "kurtarma": "Hızlanıyorsan sayıları yüksek sesle söyle.",
+          "ipucu": "Hafif ve eşit vur.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One stroke on every count",
+            "anlatim": "Now strike the same gong on all four counts. Do this for two bars. Keep the strokes alike in strength.",
+            "bak": "Are the strokes evenly spaced?",
+            "kurtarma": "If you speed up, say the numbers out loud.",
+            "ipucu": "Light and even."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yunluo-2",
+      "enstruman": "yunluo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Alttan tepeye",
+      "en": "From bottom to top",
+      "alt": "Kalın ve ince iki gong",
+      "alt_en": "A low gong and a high gong",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "En ince gongu bul",
+          "anlatim": "T, çerçevenin tepesindeki tek gong demek. On gonglu takımda en ince sesi o verir. Birde ve üçte ona vur, ikide ve dörtte bekle.",
+          "bak": "Tokmak tepedeki gonga ulaşıyor mu?",
+          "kontrol": "İnce ses iki kez, arada bekleme ile geliyor.",
+          "kurtarma": "Uzanamıyorsan çerçeveyi biraz aşağı indir.",
+          "ipucu": "Tepedeki gong en incedir.",
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Find the highest gong",
+            "anlatim": "T means the single gong at the top of the frame. It gives the highest tone of the ten. Strike it on one and three, wait on two and four.",
+            "bak": "Does the mallet reach the top gong?",
+            "kurtarma": "If you cannot reach it, lower the frame a little.",
+            "ipucu": "The top gong is the highest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir aşağı, bir yukarı",
+          "anlatim": "Birde alttaki orta gonga, ikide tepedeki gonga vur. Üçte yine alt, dörtte yine tepe. Göz önce gitsin, tokmak ardından.",
+          "bak": "Sıra alt, tepe, alt, tepe mi?",
+          "kontrol": "Kalın ve ince ses birer birer değişiyor.",
+          "kurtarma": "Kaçırıyorsan her vuruştan sonra bir sayı bekle.",
+          "ipucu": "Önce bak, sonra vur.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One low, one high",
+            "anlatim": "Strike the bottom middle gong on one and the top gong on two. Bottom again on three, top again on four. Let your eyes go first and the mallet follow.",
+            "bak": "Is the order bottom, top, bottom, top?",
+            "kurtarma": "If you miss, wait one count after each stroke.",
+            "ipucu": "Look first, then strike."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç alt, bir tepe",
+          "anlatim": "Birde, ikide ve üçte alttaki gonga vur, dörtte tepeye çık. Bunu iki kez yap. Dördüncü sayı cümlenin sonu gibi duyulsun.",
+          "bak": "Tepeye yalnız dörtte mi çıkıyorsun?",
+          "kontrol": "Üç kalın sesin ardından bir ince ses geliyor.",
+          "kurtarma": "Dördü kaçırıyorsan üçte gözünü tepeye kaldır.",
+          "ipucu": "Üç alt, bir tepe.",
+          "hedef": {
+            "desen": "DDDTDDDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Three low, one high",
+            "anlatim": "Strike the bottom gong on one, two and three, then go up to the top on four. Do it twice. Let count four sound like the end of a phrase.",
+            "bak": "Do you go up only on four?",
+            "kurtarma": "If you miss four, look up on three.",
+            "ipucu": "Three low, one high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yunluo-3",
+      "enstruman": "yunluo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ortadaki sütun",
+      "en": "The middle column",
+      "alt": "Üçüncü ses: K",
+      "alt_en": "A third tone: K",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir üst sıranın ortası",
+          "anlatim": "K, alt sıranın hemen üstündeki sıranın orta gongu demek. Birde alttaki gonga, ikide K gonguna vur, üçte ve dörtte bekle.",
+          "bak": "İki gong da aynı dikey çizgide mi?",
+          "kontrol": "Önce kalın, sonra biraz daha ince ses duyuluyor.",
+          "kurtarma": "Şaşırıyorsan tokmağı vurmadan yukarı aşağı gezdir.",
+          "ipucu": "Aynı sütunda bir basamak yukarı.",
+          "hedef": {
+            "desen": "DK--DK--",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The middle of the next row",
+            "anlatim": "K means the middle gong of the row just above the bottom one. Strike the bottom gong on one and K on two, then wait on three and four.",
+            "bak": "Are both gongs on the same vertical line?",
+            "kurtarma": "If you get lost, move the mallet up and down without striking.",
+            "ipucu": "One step up in the same column."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç basamak",
+          "anlatim": "Alt, K ve tepe gonga sırayla vur, dörtte bekle. Ses her vuruşta incelsin. Bunu iki kez çal.",
+          "bak": "Dörtte tokmak havada mı?",
+          "kontrol": "Üç ses basamak basamak inceliyor, sonra bekleme var.",
+          "kurtarma": "Tepeye geç kalıyorsan daha yavaş say.",
+          "ipucu": "Alt, orta, tepe, bekle.",
+          "hedef": {
+            "desen": "DKT-DKT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Three steps",
+            "anlatim": "Strike the bottom gong, K and the top gong in turn, then wait on four. The tone rises with every stroke. Play it twice.",
+            "bak": "Is the mallet in the air on four?",
+            "kurtarma": "If you reach the top late, count more slowly.",
+            "ipucu": "Bottom, middle, top, wait."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çık ve in",
+          "anlatim": "Sekiz sayılık bir yol: alt, K, tepe, K, alt, K, alt, bekle. Ses önce incelir, sonra kalınlaşır.",
+          "bak": "Yolun ortasında K sesine geri dönüyor musun?",
+          "kontrol": "Yedi vuruş ve sonda bir bekleme duyuluyor.",
+          "kurtarma": "İlk dört sayıyı ayrı, son dördü ayrı çalış.",
+          "ipucu": "Tepe yalnız bir kez gelir.",
+          "hedef": {
+            "desen": "DKTKDKD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "An eight-count path: bottom, K, top, K, bottom, K, bottom, wait. The tone rises first, then falls.",
+            "bak": "Do you pass through K on the way back?",
+            "kurtarma": "Practise the first four counts and the last four separately.",
+            "ipucu": "The top comes only once."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yunluo-4",
+      "enstruman": "yunluo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bir sayıya iki vuruş",
+      "en": "Two strokes in one count",
+      "alt": "Vuruşu ikiye bölmek",
+      "alt_en": "Splitting the count in two",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve, iki ve",
+          "anlatim": "Alttaki gonga her sayıda iki kez vur: bir ve, iki ve, üç ve, dört ve. Tokmağı küçük hareketlerle oynat.",
+          "bak": "İki vuruş arasındaki boşluk eşit mi?",
+          "kontrol": "Sekiz eşit vuruş dört sayıya sığıyor.",
+          "kurtarma": "Sıkışıyorsan tempoyu düşür.",
+          "ipucu": "Hız arttıkça hareket küçülür.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "One and, two and",
+            "anlatim": "Strike the bottom gong twice on every count: one and, two and, three and, four and. Move the mallet in small motions.",
+            "bak": "Is the gap between strokes even?",
+            "kurtarma": "If it feels tight, slow down.",
+            "ipucu": "The faster it gets, the smaller the motion."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun, kısa kısa",
+          "anlatim": "Birde alttaki gonga bir kez vur. İkide K gonguna iki kez vur: iki ve. Üçte ve dörtte aynısını yap.",
+          "bak": "Birde ikinci bir vuruş kaçıyor mu?",
+          "kontrol": "Bir uzun, iki kısa ses sırayla geliyor.",
+          "kurtarma": "Önce el çırparak uzun, kısa kısa de.",
+          "ipucu": "Uzun alt, kısa kısa K.",
+          "hedef": {
+            "desen": "D-KKD-KK",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Long, short short",
+            "anlatim": "Strike the bottom gong once on one. Strike K twice on two: two and. Do the same on three and four.",
+            "bak": "Does an extra stroke slip into count one?",
+            "kurtarma": "Clap it first, saying long, short short.",
+            "ipucu": "Long at the bottom, short short on K."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa vuruşlarla tırman",
+          "anlatim": "Birde alttaki gonga iki kez, ikide K gonguna iki kez, üçte tepeye bir kez vur. Dörtte bekle.",
+          "bak": "Üçte tek vuruşta mı duruyorsun?",
+          "kontrol": "İki çift kısa ses, ardından tek ince ses duyuluyor.",
+          "kurtarma": "Üçü ayrı çalış, sonra başa ekle.",
+          "ipucu": "Çift, çift, tek, bekle.",
+          "hedef": {
+            "desen": "DDKKT---",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Climb with short strokes",
+            "anlatim": "Strike the bottom gong twice on one, K twice on two and the top gong once on three. Wait on four.",
+            "bak": "Do you stop at one stroke on three?",
+            "kurtarma": "Practise count three alone, then add the start.",
+            "ipucu": "Pair, pair, single, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yunluo-5",
+      "enstruman": "yunluo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki tokmakla çal",
+      "en": "Play with two mallets",
+      "alt": "Çerçeve sehpada, iki el serbest",
+      "alt_en": "Frame on a stand, both hands free",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çerçeveyi yere bağla",
+          "anlatim": "Yunluo iki türlü çalınır: yürürken elde tutulur, otururken çerçeve sabit durur ve iki el vurur. Çerçeveyi ayağına ya da sehpaya sağlam oturt. Her eline bir tokmak al.",
+          "bak": "Çerçeve itince devrilmiyor mu?",
+          "kontrol": "Çerçeve sabit, iki elde birer tokmak var.",
+          "kurtarma": "Sallanıyorsa ikinci tokmağı bırak, tek elle devam et.",
+          "ipucu": "Önce sağlamlık, sonra vuruş.",
+          "en": {
+            "baslik": "Fix the frame",
+            "anlatim": "The yunluo is played in two ways: held in the hand while walking, or fixed in place while the player uses both hands. Set the frame firmly on its base or stand. Take one mallet in each hand.",
+            "bak": "Does the frame stay up when you nudge it?",
+            "kurtarma": "If it wobbles, drop the second mallet and use one hand.",
+            "ipucu": "Firm first, then strike."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol altta, sağ tepede",
+          "anlatim": "Sol elinle alttaki orta gonga, sağ elinle tepedeki gonga vur. Sırayla git: sol, sağ, sol, sağ. Her sayıda bir vuruş.",
+          "bak": "Her el kendi gongunda mı kalıyor?",
+          "kontrol": "Kalın sesi sol, ince sesi sağ el çıkarıyor.",
+          "kurtarma": "Karışıyorsa önce yalnız sol eli çal.",
+          "ipucu": "Her elin bir evi var.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 70,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Left low, right high",
+            "anlatim": "Use your left hand on the bottom middle gong and your right on the top gong. Take turns: left, right, left, right. One stroke per count.",
+            "bak": "Does each hand stay on its own gong?",
+            "kurtarma": "If they get mixed up, play the left hand alone first.",
+            "ipucu": "Each hand has a home."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el iki kez",
+          "anlatim": "Birde sol el alttaki gonga vurur. İkide sağ el tepeye iki kez vurur: iki ve. Üçte ve dörtte aynısını yap.",
+          "bak": "Sol el beklerken gevşek mi?",
+          "kontrol": "Bir kalın, iki kısa ince ses art arda geliyor.",
+          "kurtarma": "İki kısa vuruşu ayrı çalış.",
+          "ipucu": "Sol, sağ sağ.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Right hand twice",
+            "anlatim": "The left hand strikes the bottom gong on one. The right hand strikes the top twice on two: two and. Repeat on three and four.",
+            "bak": "Is the left hand loose while it waits?",
+            "kurtarma": "Practise the two short strokes alone.",
+            "ipucu": "Left, right right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yunluo-6",
+      "enstruman": "yunluo",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Üç gongla küçük parça",
+      "en": "A small piece on three gongs",
+      "alt": "Soru, cevap, birleştirme",
+      "alt_en": "Question, answer, join",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soru",
+          "anlatim": "Alt, K, tepe, bekle. Sonra alt, K, K, bekle. Bu iki ölçü soruyu kurar. Kalıp bu ders için yazıldı, geleneksel değil.",
+          "bak": "Her ölçünün dördünde bekliyor musun?",
+          "kontrol": "İki kısa cümle, ikisi de beklemeyle bitiyor.",
+          "kurtarma": "Ölçüleri ayrı ayrı çalış.",
+          "ipucu": "Birinci tepeye çıkar, ikinci ortada kalır.",
+          "hedef": {
+            "desen": "DKT-DKK-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The question",
+            "anlatim": "Bottom, K, top, wait. Then bottom, K, K, wait. These two bars ask the question. The pattern was written for this lesson and is not traditional.",
+            "bak": "Do you wait on four in each bar?",
+            "kurtarma": "Practise the bars one at a time.",
+            "ipucu": "The first reaches the top, the second stays in the middle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevap",
+          "anlatim": "Tepe, K, tepe, K, sonra alt, alt, alt, bekle. Bu cümle tepeden başlar ve altta kapanır.",
+          "bak": "Son üç vuruş aynı gongda mı?",
+          "kontrol": "İnce ses başta, üç kalın ses sonda duyuluyor.",
+          "kurtarma": "İlk dört sayıyı yavaşça tekrarla.",
+          "ipucu": "Tepeden başla, altta bitir.",
+          "hedef": {
+            "desen": "TKTKDDD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "Top, K, top, K, then bottom, bottom, bottom, wait. This phrase starts at the top and closes at the bottom.",
+            "bak": "Are the last three strokes on one gong?",
+            "kurtarma": "Repeat the first four counts slowly.",
+            "ipucu": "Start high, finish low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap birlikte",
+          "anlatim": "Soruyu ve cevabı ara vermeden çal, sonra hepsini bir kez daha tekrarla. Toplam otuz iki sayı sürer. Kolun yorulursa tokmağı bırak, dinlen.",
+          "bak": "Soru bitince cevaba zamanında giriyor musun?",
+          "kontrol": "Parça iki kez baştan sona duyuluyor.",
+          "kurtarma": "Tek tur çal, ikinciyi sonra ekle.",
+          "ipucu": "Dört ölçü, iki tur.",
+          "hedef": {
+            "desen": "DKT-DKK-TKTKDDD-DKT-DKK-TKTKDDD-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Question and answer together",
+            "anlatim": "Play question and answer without a break, then repeat it all once. That makes thirty-two counts. If your arm tires, put the mallet down and rest.",
+            "bak": "Do you enter the answer on time?",
+            "kurtarma": "Play one round, add the second later.",
+            "ipucu": "Four bars, two rounds."
+          }
+        }
+      ]
+    }
+  ]
+}

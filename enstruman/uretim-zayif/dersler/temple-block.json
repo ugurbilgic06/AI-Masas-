@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "temple-block-1",
+   "enstruman": "temple-block",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Ağızlar sana baksın",
+   "en": "Mouths towards you",
+   "alt": "Duruş, vuruş yeri ve en büyük blok",
+   "alt_en": "Stance, striking spot and the largest block",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Takımın önünde dur",
+     "anlatim": "Tapınak blokları, büyükten küçüğe dizilen içi boş tahta bloklardır ve bir sehpaya takılır. Takımın önünde ayakta dur. Blokların yarık ağızları sana baksın. Her eline bir kauçuk başlı tokmak al.",
+     "bak": "Yarıkların hepsi sana dönük mü?",
+     "kontrol": "İki elinde birer tokmak var, yarıklar sana bakıyor.",
+     "kurtarma": "Yarıklar öbür yana bakıyorsa takımı çevir.",
+     "ipucu": "Çok sert tokmak kullanma; tahta bloklar kırılgan olabilir.",
+     "en": {
+      "baslik": "Stand in front of the set",
+      "anlatim": "Temple blocks are hollow wooden blocks graded from large to small and mounted on a stand. Stand in front of the set. The slit mouths should face you. Take one rubber-headed mallet in each hand.",
+      "bak": "Do all the slits face you?",
+      "kurtarma": "If the slits face away, turn the set round.",
+      "ipucu": "Avoid very hard mallets; wooden blocks can be fragile."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "En büyük blok",
+     "anlatim": "En büyük blok en kalın sesi verir. Üstüne, tam ortaya değil, ortadan yarığa doğru biraz kaymış yere vur. D bu kalın sestir, çizgi sustur. Birde ve üçte vur, ikide ve dörtte sus.",
+     "bak": "Tokmak yarığa yakın tarafa mı iniyor?",
+     "kontrol": "İki ölçüde dört kalın ses duyuyorsun.",
+     "kurtarma": "Ses cılızsa vuruş yerini biraz değiştirip dinle.",
+     "ipucu": "Tok ve oyuk bir ses ara.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The largest block",
+      "anlatim": "The largest block gives the lowest sound. Strike the top, not dead centre but a little towards the slit. D is this low sound and a dash is a rest. Strike on one and three, rest on two and four.",
+      "bak": "Does the mallet land on the side nearer the slit?",
+      "kurtarma": "If the sound is thin, move the striking spot a little and listen.",
+      "ipucu": "Look for a dark, hollow sound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki el sırayla",
+     "anlatim": "Aynı blokta her sayıya bir vuruş yap. Bir sağ el, bir sol el vursun. İki ölçü boyunca sekiz vuruş olacak. İki elin sesi birbirine benzesin.",
+     "bak": "Eller sırayla mı gidiyor?",
+     "kontrol": "Gözünü kapatınca hangi elin vurduğunu ayırt edemiyorsun.",
+     "kurtarma": "Bir el daha gür çıkıyorsa o eli daha alçaktan indir.",
+     "ipucu": "Önce eşitlik, sonra hız.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Hands in turn",
+      "anlatim": "On the same block, strike once on every count. Right hand, then left hand. That makes eight strokes over two bars. Let both hands sound alike.",
+      "bak": "Do the hands take turns?",
+      "kurtarma": "If one hand is louder, let it fall from a lower height.",
+      "ipucu": "Evenness first, speed later."
+     }
+    }
+   ]
+  },
+  {
+   "id": "temple-block-2",
+   "enstruman": "temple-block",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kalın ve ince",
+   "en": "Low and high",
+   "alt": "En büyük ve en küçük blok",
+   "alt_en": "The largest and the smallest block",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "En küçük blok",
+     "anlatim": "Şimdi en küçük bloğa vur. En ince ses buradan gelir. Bu sesin harfi T olsun. Birde ve üçte T çal, ikide ve dörtte sus.",
+     "bak": "Bloğun üstüne mi vuruyorsun?",
+     "kontrol": "Ses, büyük bloktan belirgin biçimde ince.",
+     "kurtarma": "Yanlış bloğa gidiyorsan önce tokmakla gösterip sonra vur.",
+     "ipucu": "Blok küçüldükçe ses incelir.",
+     "hedef": {
+      "desen": "T-T-T-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The smallest block",
+      "anlatim": "Now strike the smallest block. It gives the highest sound. Call this sound T. Play T on one and three and rest on two and four.",
+      "bak": "Are you striking the top of the block?",
+      "kurtarma": "If you go to the wrong block, point first, then strike.",
+      "ipucu": "The smaller the block, the higher the sound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uçtan uca",
+     "anlatim": "Bir elini büyük bloğun, öbür elini küçük bloğun üstünde beklet. Birde kalın D, ikide ince T, üçte D, dörtte T çal. İki ölçü sürdür.",
+     "bak": "Her el kendi bloğunda mı kalıyor?",
+     "kontrol": "Kalın ve ince sesler şaşmadan sıralanıyor.",
+     "kurtarma": "Karışırsa yalnız bir D ve bir T çalıp dur.",
+     "ipucu": "El yerini korusun, yalnız tokmak insin.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "End to end",
+      "anlatim": "Keep one hand over the large block and the other over the small one. Play low D on one, high T on two, D on three, T on four. Continue for two bars.",
+      "bak": "Does each hand stay at its own block?",
+      "kurtarma": "If you get lost, play one D and one T, then stop.",
+      "ipucu": "Hands keep their place; only the mallets fall."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkişer ikişer",
+     "anlatim": "Bu kez her sesi iki kez çal: iki kalın, iki ince. Aynı bloktaki iki vuruşu sağ ve sol elle paylaştır. Kollar birlikte öbür bloğa geçsin.",
+     "bak": "İki el de öbür bloğa geçti mi?",
+     "kontrol": "Bir ölçüde önce iki D, sonra iki T duyuyorsun.",
+     "kurtarma": "Geçişte gecikiyorsan tempoyu düşür.",
+     "ipucu": "Elinden önce gözün gitsin.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two by two",
+      "anlatim": "This time play each sound twice: two low, two high. Share the two strokes on a block between right and left. Then move both arms to the other block.",
+      "bak": "Did both hands move across?",
+      "kurtarma": "If you arrive late, slow the tempo down.",
+      "ipucu": "Let your eyes go before your hands."
+     }
+    }
+   ]
+  },
+  {
+   "id": "temple-block-3",
+   "enstruman": "temple-block",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Sayının içine iki ses",
+   "en": "Two sounds in one count",
+   "alt": "İkiye bölme ve nal sesi",
+   "alt_en": "Splitting the beat and a hoof sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Eşit ikilikler",
+     "anlatim": "Her sayıya eşit aralıklı iki vuruş koy. \"Bir ve iki ve\" diye say. Büyük blokta sağ el sayıya, sol el \"ve\"ye düşsün. Toplam sekiz vuruş var.",
+     "bak": "Sol el tam \"ve\"ye mi düşüyor?",
+     "kontrol": "Vuruşlar arasındaki boşluklar eşit.",
+     "kurtarma": "Topallıyorsa önce sesli say, sonra vur.",
+     "ipucu": "Sayı ayağında, \"ve\" elinde olsun.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Even pairs",
+      "anlatim": "Place two evenly spaced strokes in each count. Count \"one and two and\". On the large block the right hand plays the number and the left hand the \"and\". There are eight strokes in all.",
+      "bak": "Does the left hand land exactly on \"and\"?",
+      "kurtarma": "If it limps, count aloud first, then strike.",
+      "ipucu": "Number in your foot, \"and\" in your hand."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Nal sesi",
+     "anlatim": "Bu bloklar orkestrada dörtnala giden bir atı anlatmak için de kullanılır. Alıştırmamızda büyük blok sayıya, küçük blok \"ve\"ye düşsün. Dört sayı boyunca D ve T sırayla gelsin.",
+     "bak": "Büyük blok hep sayıda mı?",
+     "kontrol": "Kulağına düzenli bir nal sesi geliyor.",
+     "kurtarma": "Hızlanıyorsan ayağınla sayıyı vur.",
+     "ipucu": "At kaçmasın: tempo aynı kalsın.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Hoof sound",
+      "anlatim": "In the orchestra these blocks are also used to suggest a galloping horse. In our exercise the large block falls on the number and the small block on the \"and\". D and T alternate for four counts.",
+      "bak": "Is the large block always on the number?",
+      "kurtarma": "If you speed up, tap the count with your foot.",
+      "ipucu": "Do not let the horse bolt: keep the tempo."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir uzun, iki kısa",
+     "anlatim": "Birinci sayıda bir D çal ve \"ve\"yi boş bırak. İkinci sayıda iki T çal. Üçüncü sayı birinci gibi, dördüncü sayı ikinci gibi olsun.",
+     "bak": "D'den sonra boşluk kalıyor mu?",
+     "kontrol": "\"Uzun, kısa kısa\" kalıbını iki kez duyuyorsun.",
+     "kurtarma": "İki T sıkışıyorsa onları iki elle böl.",
+     "ipucu": "Boşluğu da içinden say.",
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "On count one play one D and leave the \"and\" empty. On count two play two Ts. Count three is like one, count four is like two.",
+      "bak": "Is there space after the D?",
+      "kurtarma": "If the two Ts are cramped, split them between hands.",
+      "ipucu": "Count the gap silently too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "temple-block-4",
+   "enstruman": "temple-block",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Ortadaki ses",
+   "en": "The middle sound",
+   "alt": "Üç blokla merdiven",
+   "alt_en": "A staircase on three blocks",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Orta blok",
+     "anlatim": "Bir takımda çoğu kez beş blok vardır. Tam ortadakinin sesi, kalınla incenin arasındadır. Bu sesin harfi K olsun. Birde ve üçte K çal, öbür sayılarda sus.",
+     "bak": "Ortadaki blok hangisi, sayarak buldun mu?",
+     "kontrol": "K, D'den ince ve T'den kalın duyuluyor.",
+     "kurtarma": "Emin değilsen D, K, T sırasıyla birer kez vur.",
+     "ipucu": "Blokları içinden numarala.",
+     "hedef": {
+      "desen": "K-K-K-K-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The middle block",
+      "anlatim": "A set often has five blocks. The one in the middle sounds between low and high. Call this sound K. Play K on one and three and rest on the other counts.",
+      "bak": "Did you count to find the middle block?",
+      "kurtarma": "If unsure, strike D, K and T once each in order.",
+      "ipucu": "Number the blocks in your head."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yukarı çık",
+     "anlatim": "Büyük bloktan küçüğe doğru yürü: birde D, ikide K, üçte T, dörtte sus. İki ölçü çal. Her vuruş bir sonraki küçük basamağa çıkar.",
+     "bak": "Dördüncü sayı boş mu?",
+     "kontrol": "Üç ses gitgide inceliyor.",
+     "kurtarma": "Atlıyorsan elleri sağ, sol, sağ diye sırala.",
+     "ipucu": "Merdiven çıkar gibi düşün.",
+     "hedef": {
+      "desen": "DKT-DKT-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Climb up",
+      "anlatim": "Walk from the large block to the small one: D on one, K on two, T on three, rest on four. Play two bars. Each stroke climbs a step.",
+      "bak": "Is the fourth count empty?",
+      "kurtarma": "If you skip, order your hands right, left, right.",
+      "ipucu": "Think of climbing stairs."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çık ve in",
+     "anlatim": "Şimdi dört sayıyı da doldur. Birinci ölçüde D, K, T, K çal. İkinci ölçüde aynısını yinele, ama son sayıda sus. Böylece son duyulan ses T olur.",
+     "bak": "Son sayıda ellerin durdu mu?",
+     "kontrol": "Ses inceliyor, geri dönüyor ve T ile bitiyor.",
+     "kurtarma": "İniş zorsa yalnız T ve K arasını çalış.",
+     "ipucu": "Bitişi baştan bil.",
+     "hedef": {
+      "desen": "DKTKDKT-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Up and back",
+      "anlatim": "Now fill all four counts. In bar one play D, K, T, K. In bar two repeat it but rest on the last count. The last sound you hear is T.",
+      "bak": "Did your hands stop on the last count?",
+      "kurtarma": "If the way down is hard, practise only T to K.",
+      "ipucu": "Know the ending before you start."
+     }
+    }
+   ]
+  },
+  {
+   "id": "temple-block-5",
+   "enstruman": "temple-block",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Saat ve yuvarlama",
+   "en": "Clock and roll",
+   "alt": "Şaşırtmalı vuruş ve hızlı el değişimi",
+   "alt_en": "An off-beat stroke and fast alternation",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Tik tak",
+     "anlatim": "Bestecilerin bu bloklarla saat sesi yaptığı da olur. Küçük blokla tik, orta blokla tak de: T, K, T, K. İki ölçü boyunca hiç hızlanma.",
+     "bak": "İki ses arası hep aynı mı?",
+     "kontrol": "Düzenli bir saat duyuyorsun.",
+     "kurtarma": "Kayarsan bir gerçek saatin tıkırtısını dinleyip yeniden başla.",
+     "ipucu": "Saat acele etmez.",
+     "hedef": {
+      "desen": "TKTKTKTK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Tick tock",
+      "anlatim": "Composers sometimes make a clock with these blocks. Tick on the small block, tock on the middle one: T, K, T, K. Do not speed up for two bars.",
+      "bak": "Is the gap between sounds always the same?",
+      "kurtarma": "If you drift, listen to a real ticking clock and start again.",
+      "ipucu": "A clock never hurries."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Saat şaşırıyor",
+     "anlatim": "Bu alıştırmada saat bir kez teklesin. Her sayı iki yarımdır. İlk üç sayıda T, K, T sayının başında gelsin. Dördüncü sayıda baş boş kalsın, K \"ve\"ye düşsün.",
+     "bak": "Dördüncü sayının başında sustun mu?",
+     "kontrol": "Son vuruş beklediğinden yarım sayı geç geliyor.",
+     "kurtarma": "Önce \"bir, iki, üç, boş-ve\" diye konuş.",
+     "ipucu": "Boşluğu duymak vurmaktan zordur.",
+     "hedef": {
+      "desen": "T-K-T--K",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The clock stumbles",
+      "anlatim": "In this exercise the clock slips once. Each count has two halves. On the first three counts T, K, T come at the start. On count four the start is empty and K falls on the \"and\".",
+      "bak": "Were you silent at the start of count four?",
+      "kurtarma": "First say \"one, two, three, rest-and\".",
+      "ipucu": "Hearing the gap is harder than striking."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yuvarlamaya giriş",
+     "anlatim": "Yuvarlama, iki elin hızla sırayla vurmasıdır ve bu çalgıda güzel duyulur. Büyük blokta her sayıya dört eşit vuruş koy: sağ, sol, sağ, sol. İki sayı sürdür, iki sayı sus.",
+     "bak": "Tokmaklar hafif mi sekiyor?",
+     "kontrol": "Sekiz vuruş tek bir titreşim gibi akıyor.",
+     "kurtarma": "Kolun kasılıyorsa bırak, dinlen, daha yavaş başla.",
+     "ipucu": "Hız gevşek elden gelir.",
+     "hedef": {
+      "desen": "DDDDDDDD--------",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Towards a roll",
+      "anlatim": "A roll is two hands alternating fast, and it works well on this instrument. On the large block place four even strokes in each count: right, left, right, left. Keep going for two counts, rest for two.",
+      "bak": "Do the mallets bounce lightly?",
+      "kurtarma": "If your arm tightens, stop, rest and start slower.",
+      "ipucu": "Speed comes from a loose hand."
+     }
+    }
+   ]
+  },
+  {
+   "id": "temple-block-6",
+   "enstruman": "temple-block",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir at gezisi",
+   "en": "A short horse ride",
+   "alt": "Soru, cevap ve bitiş",
+   "alt_en": "Question, answer and ending",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru",
+     "anlatim": "Alıştırma parçamızın ilk ölçüsü. Her sayı iki yarım. Birinci sayı D ve T, ikinci sayı D ve T, üçüncü sayı iki K, dördüncü sayı tek T ve boşluk. Son ses incede asılı kalsın.",
+     "bak": "Dördüncü sayının \"ve\"si boş mu?",
+     "kontrol": "Cümle yarım kalmış gibi duyuluyor.",
+     "kurtarma": "İki K gecikiyorsa üçüncü sayıyı ayrı çalış.",
+     "ipucu": "İnce bitiş soru gibidir.",
+     "hedef": {
+      "desen": "DTDTKKT-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Question",
+      "anlatim": "This is bar one of our practice piece. Each count has two halves. Count one is D and T, count two is D and T, count three is two Ks, count four is one T and a gap. Leave the last sound hanging up high.",
+      "bak": "Is the \"and\" of count four empty?",
+      "kurtarma": "If the two Ks come late, practise count three alone.",
+      "ipucu": "A high ending sounds like a question."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cevap",
+     "anlatim": "İkinci ölçü aynı başlar: D ve T, sonra yine D ve T. Üçüncü sayıda K ve T çal. Dördüncü sayıda tek bir D ile kapat ve sus. Kalın ses cümleyi bitirir.",
+     "bak": "Son vuruş büyük blokta mı?",
+     "kontrol": "Bitişte kalın, tok bir ses duyuyorsun.",
+     "kurtarma": "K'den T'ye geçiş zorsa iki ayrı el kullan.",
+     "ipucu": "Kalın bitiş nokta gibidir.",
+     "hedef": {
+      "desen": "DTDTKTD-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "Bar two starts the same: D and T, then D and T again. On count three play K and T. On count four close with a single D and stop. The low sound ends the phrase.",
+      "bak": "Is the last stroke on the large block?",
+      "kurtarma": "If K to T is hard, use two different hands.",
+      "ipucu": "A low ending is like a full stop."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Baştan sona",
+     "anlatim": "Şimdi soruyu ve cevabı arka arkaya çal. Sekiz sayı var, durmadan geç. Birinci kez hafif, ikinci kez biraz daha gür çal. Arada tempoyu değiştirme.",
+     "bak": "Sorudan cevaba beklemeden mi geçtin?",
+     "kontrol": "İki cümle tek bir küçük parça gibi akıyor.",
+     "kurtarma": "Takılırsan iki cümle arasında bir ölçü sus, sonra boşluğu kaldır.",
+     "ipucu": "Gürlük değişir, tempo değişmez.",
+     "hedef": {
+      "desen": "DTDTKKT-DTDTKTD-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "From start to end",
+      "anlatim": "Now play question and answer one after the other. There are eight counts; go through without stopping. Play it softly the first time and a little louder the second. Do not change the tempo.",
+      "bak": "Did you go into the answer without waiting?",
+      "kurtarma": "If you stumble, rest one bar between the phrases, then remove the gap.",
+      "ipucu": "Loudness changes, tempo does not."
+     }
+    }
+   ]
+  }
+ ]
+}

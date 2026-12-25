@@ -1,0 +1,309 @@
+{
+ "dersler": [
+  {
+   "id": "fila-1",
+   "enstruman": "fila",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Masadaki kutu",
+   "en": "The box on the table",
+   "alt": "Fiðlayı yatır, iki teli birlikte duyur",
+   "alt_en": "Lay the fiðla down and sound both strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Masaya yatır",
+     "anlatim": "Fiðla (fidla diye okunur), İzlanda'nın iki telli yaylı kutusudur. Onu masaya yatay koy ve başında ayakta dur. Alçak masada oturabilirsin. Masa yoksa dizlerine bir tahta koyup üstüne yerleştirilirmiş.",
+     "bak": "Kutu yayı çekince oynuyor mu?",
+     "kontrol": "Çalgı yatay ve elini çekince de sabit.",
+     "kurtarma": "Kayıyorsa altına ince bir bez ser.",
+     "ipucu": "Omuzda değil, masada.",
+     "en": {
+      "baslik": "Lay it on the table",
+      "anlatim": "The fiðla (say fithla) is Iceland's bowed box with two strings. Lay it flat on a table and stand over it. At a low table you can sit. With no table, players put a board across their knees and set it on that.",
+      "bak": "Does the box move when you bow?",
+      "kurtarma": "If it slides, put a thin cloth underneath.",
+      "ipucu": "Not on the shoulder, on the table."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki tel, bir ses",
+     "anlatim": "Bir kaynağa göre iki tel aynı sese akort edilirdi. A yayın bir yönü, Y ters yönüdür. Yayı iki telin üstüne koy ve sekiz çekiş yap. Teller aynı sesteyse kulağın onları tek tel sanır.",
+     "bak": "İki tel birbirine karışıyor mu?",
+     "kontrol": "Sekiz çekişte tek ve geniş bir ses duyuyorsun.",
+     "kurtarma": "Ses dalgalanıyorsa teller aynı seste değildir.",
+     "ipucu": "İki tel, bir ağız.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two strings, one sound",
+      "anlatim": "According to one source the two strings were tuned to the same note. A is the bow going one way, Y the other. Set the bow on both strings and make eight strokes. If they match, your ear takes them for one.",
+      "bak": "Do the two strings blend?",
+      "kurtarma": "If the sound wavers, the strings don't match.",
+      "ipucu": "Two strings, one mouth."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Teli zorlama",
+     "anlatim": "Eski çalgıcılar telleri kopma sınırına kadar gererdi, sen bunu deneme. Kopan ince tel yüzüne sıçrayabilir. Akort ederken başını tellerden uzak tut, burguyu çok az çevir ve iki teli eşitleyince dur.",
+     "bak": "Çevirirken yüzün telin üstünde mi?",
+     "kontrol": "İki tel eşit ve hiçbiri aşırı gergin değil.",
+     "kurtarma": "Emin değilsen teli gevşet, bilen birine göster.",
+     "ipucu": "Eşit olsun, gergin olmasın.",
+     "en": {
+      "baslik": "Don't force the string",
+      "anlatim": "Old players tightened the strings almost to breaking point. Don't try that. A thin string that snaps can hit your face. When tuning, keep your head away, turn the peg a tiny bit and stop when the two match.",
+      "bak": "Is your face over the string as you turn?",
+      "kurtarma": "If you aren't sure, loosen it and ask someone who knows.",
+      "ipucu": "Matched, not tight."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fila-2",
+   "enstruman": "fila",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kutunun ritmi",
+   "en": "The rhythm of the box",
+   "alt": "Yay yönü, vurgu ve sus",
+   "alt_en": "Bow direction, accents and rests",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Yön değiştir, bekle",
+     "anlatim": "Bir çekiş yap, bir vuruş sus, sonra ters yönde çek. Pirinç teller yay kalkınca biraz daha çınlar. Susu bu çınlamayı dinlemek için kullan.",
+     "bak": "Susta kutu hâlâ ses veriyor mu?",
+     "kontrol": "Her çekişin ardında kısa bir çınlama var.",
+     "kurtarma": "Çınlama yoksa yayı telden daha çabuk kaldır.",
+     "ipucu": "Çek, kaldır, dinle.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Change direction and wait",
+      "anlatim": "Make a stroke, rest for a beat, then bow the other way. Brass strings ring on a little when the bow lifts. Use the rest to listen to that ringing.",
+      "bak": "Is the box still sounding in the rest?",
+      "kurtarma": "If there's no ring, lift the bow off sooner.",
+      "ipucu": "Draw, lift, listen."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yürüyen dörtlük",
+     "anlatim": "D güçlü, T hafif çekiştir. D T T T kalıbını iki kez çal. Gücü yayın uzunluğu versin. Masa titreşimi büyütebilir, hafif çekişleri daha da küçült.",
+     "bak": "Birinci vuruş öne çıkıyor mu?",
+     "kontrol": "Her dört vuruşta bir ağırlık hissediyorsun.",
+     "kurtarma": "Hepsi eşitse T'lerde yayın küçük bir parçasını kullan.",
+     "ipucu": "Bir uzun, üç kısa yay.",
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Walking in four",
+      "anlatim": "D is a strong stroke, T a light one. Play D T T T twice. Let the length of the bow give the strength. The table can make it louder, so make the light strokes smaller still.",
+      "bak": "Does beat one stand out?",
+      "kurtarma": "If they're all equal, use a small bit of bow on the Ts.",
+      "ipucu": "One long bow, three short."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlüye geç",
+     "anlatim": "Üçe kadar say: D T T, sonra D T sus. İki kez yinele. İkinci ölçünün sonundaki sessizlik cümlenin noktasıdır. Bu, bu ders için yazılmış bir alıştırmadır.",
+     "bak": "Noktada gerçekten duruyor musun?",
+     "kontrol": "İki ölçü bir soru cevap gibi duyuluyor.",
+     "kurtarma": "Duramıyorsan susta yayı havaya kaldır.",
+     "ipucu": "Üç, üç, nokta.",
+     "hedef": {
+      "desen": "DTTDT-DTTDT-",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Move to three",
+      "anlatim": "Count to three: D T T, then D T rest. Do it twice. The silence at the end of the second bar is the full stop of the phrase. This is an exercise written for this lesson.",
+      "bak": "Do you really stop at the full stop?",
+      "kurtarma": "If you can't, lift the bow into the air in the rest.",
+      "ipucu": "Three, three, full stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fila-3",
+   "enstruman": "fila",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Telin altındaki el",
+   "en": "The hand under the string",
+   "alt": "Avuç yukarı bakarken ses değiştir",
+   "alt_en": "Change the note with the palm facing up",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Elini aradan geçir",
+     "anlatim": "Fiðlada parmak telin üstünden basmaz. Sol elini, avucun yukarı bakacak biçimde, kutu ile sana yakın tel arasına sok. Elin sırtı kutuya, tırnakların tele bakar. Zorlamadan yerleş.",
+     "bak": "Bileğin kutunun kenarına sıkışıyor mu?",
+     "kontrol": "Elin telin altında rahatça duruyor.",
+     "kurtarma": "Aralık dar geliyorsa zorlama, elini daha geniş bir yere al.",
+     "ipucu": "El alttan gelir.",
+     "en": {
+      "baslik": "Slide your hand in between",
+      "anlatim": "On the fiðla you don't press from above. With your palm facing up, slide your left hand between the box and the string nearest you. The back of the hand faces the box and your nails face the string. Settle in without force.",
+      "bak": "Is your wrist squeezed against the edge?",
+      "kurtarma": "If the gap feels narrow, don't force it, move to a wider spot.",
+      "ipucu": "The hand comes from below."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Başparmak eklemi",
+     "anlatim": "D boş tellerdir. T'de başparmağının eklemini alttan yakın tele daya ve yayı çek. D D T T kalıbını iki kez çal. Uzak tel hiç değişmez, sesin zemini odur.",
+     "bak": "Yalnız yakın tel mi değişiyor?",
+     "kontrol": "T'lerde ses inceliyor, zemin kalıyor.",
+     "kurtarma": "Ses cızırdıyorsa eklemi tele daha sağlam yasla.",
+     "ipucu": "Alttan it, üstten değil.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 58,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The thumb knuckle",
+      "anlatim": "D is the open strings. On T, push the knuckle of your thumb up against the near string and bow. Play D D T T twice. The far string never changes, it is the ground under the sound.",
+      "bak": "Is only the near string changing?",
+      "kurtarma": "If it buzzes, set the knuckle more firmly.",
+      "ipucu": "Push from below, not from above."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tırnak tele değer",
+     "anlatim": "Öteki dört parmak tele sırayla tırnaklarıyla dokunur. D boş, T başparmak eklemi, K işaret parmağının tırnağı. D T K T kalıbını iki kez, ağır tempoda çal.",
+     "bak": "Tırnak mı değiyor, parmağın eti mi?",
+     "kontrol": "Üç ayrı renk seçiliyor.",
+     "kurtarma": "K çıkmıyorsa önce D ile K'yi sırayla çal.",
+     "ipucu": "Boş, eklem, tırnak, eklem.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 52,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The nail touches the string",
+      "anlatim": "The other four fingers take turns touching the string with their nails. D is open, T is the thumb knuckle, K is the nail of the index finger. Play D T K T twice at a slow tempo.",
+      "bak": "Is it the nail or the flesh that touches?",
+      "kurtarma": "If K doesn't speak, play D and K in turn first.",
+      "ipucu": "Open, knuckle, nail, knuckle."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş tele dön",
+     "anlatim": "Ters yönden başla: K T D sus. İki kez çal, her seferinde boş telde dinlen. Elin ağrır ya da tırnağın acırsa hemen dur, elini salla ve bir gün ara ver.",
+     "bak": "El her sesten sonra gevşiyor mu?",
+     "kontrol": "Cümle boş telde sakince bitiyor.",
+     "kurtarma": "Kalıp dağılıyorsa yalnız T ve D ile çal.",
+     "ipucu": "Tırnak, eklem, boş, sus.",
+     "hedef": {
+      "desen": "KTD-KTD-",
+      "tempo": 56,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Back to the open string",
+      "anlatim": "Start from the other end: K T D rest. Play it twice and rest on the open string each time. If your hand aches or a nail hurts, stop at once, shake it out and take a day off.",
+      "bak": "Does the hand loosen after each note?",
+      "kurtarma": "If the pattern falls apart, use only T and D.",
+      "ipucu": "Nail, knuckle, open, rest."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fila-4",
+   "enstruman": "fila",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Bir İzlanda akşamı",
+   "en": "An Icelandic evening",
+   "alt": "Kısa bir cümle çal, eski çalgıyı düşün",
+   "alt_en": "Play a short phrase and think about the old one",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun cümle",
+     "anlatim": "Öğrendiğin üç sesi bağla: D D T T, K K T sus, D T K T, D D D sus. Ağır ve düz çal. Bu ezgi eski değildir, senin alıştırman için kuruldu.",
+     "bak": "İki susu da çalıyor musun?",
+     "kontrol": "Dört ölçü tek nefes gibi bağlanıyor.",
+     "kurtarma": "Uzun gelirse önce ilk iki ölçüyü çalış.",
+     "ipucu": "Çık, in, dön, dur.",
+     "hedef": {
+      "desen": "DDTTKKT-DTKTDDD-",
+      "tempo": 56,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A long phrase",
+      "anlatim": "Link the three sounds you know: D D T T, K K T rest, D T K T, D D D rest. Play it slow and plain. This tune isn't old, it was made for your practice.",
+      "bak": "Do you play both rests?",
+      "kurtarma": "If it feels long, work on the first two bars.",
+      "ipucu": "Up, down, back, stop."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Boş tellerle kapanış",
+     "anlatim": "Elini telin altından çek ve yalnız boş telleri çal: iki çekiş, iki vuruş sus, iki kez. Her seferinde biraz daha hafif çal ki ses odadan uzaklaşıyor gibi olsun.",
+     "bak": "İkinci sefer daha hafif mi?",
+     "kontrol": "Ses giderek küçülüp susuyor.",
+     "kurtarma": "Hafiflerken ses kesiliyorsa yayı biraz daha yavaş çek.",
+     "ipucu": "Uzaklaş ve sus.",
+     "hedef": {
+      "vurus": "A Y - - A Y - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Close on open strings",
+      "anlatim": "Take your hand out from under the string and play only the open strings: two strokes, two beats of rest, twice. Play a little softer each time, as if the sound were leaving the room.",
+      "bak": "Is the second time softer?",
+      "kurtarma": "If the sound breaks as you go softer, slow the bow a little.",
+      "ipucu": "Move away and fall silent."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Üç çalgı kaldı",
+     "anlatim": "Fiðla 19. yüzyılda çalınmaz oldu; araştırmacılara göre geriye yalnız üç eski örnek kaldı ve eski bir ses kaydı yok. Bugün duyduğun her fiðla bir denemedir. Bir canlandırma kaydı bul, sesini kendi kutunla kıyasla.",
+     "bak": "Çalan kişi çalgıyı yatay mı tutuyor?",
+     "kontrol": "Kaydın hangi yanının tahmin olduğunu söyleyebiliyorsun.",
+     "kurtarma": "Kayıt bulamazsan bugünkü sesini bir cümleyle yaz.",
+     "ipucu": "Kesin olanla tahmini ayır.",
+     "en": {
+      "baslik": "Three left",
+      "anlatim": "The fiðla fell out of use in the 19th century. Researchers say only three old ones remain, and there are no old recordings. Every fiðla you hear today is an experiment. Find a revival recording and compare it with your own box.",
+      "bak": "Does the player hold it flat?",
+      "kurtarma": "If you can't find one, write a sentence about your own sound today.",
+      "ipucu": "Tell what is known from what is guessed."
+     }
+    }
+   ]
+  }
+ ]
+}

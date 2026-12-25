@@ -1,0 +1,478 @@
+{
+  "dersler": [
+    {
+      "id": "rebec-1",
+      "enstruman": "rebec",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Oyma gövdeli küçük yaylı",
+      "en": "A small carved fiddle",
+      "alt": "Tutuş, yay ve kalın Sol",
+      "alt_en": "Hold, bow and low G",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yatay tut",
+          "anlatim": "Rebek Orta Çağ’dan kalma, armut biçimli, yaylı bir çalgıdır. Gövdesi tek parça ağaçtan oyulur. Sol elinle yatay tut, gövdenin ucunu çenene ya da göğsüne yasla. Yayı sağ eline al.",
+          "bak": "Çalgı yatay ve sana dayalı mı?",
+          "kontrol": "Çalgı sol elinde yatay, yay sağ elinde.",
+          "kurtarma": "Düşecek gibiyse çenenden göğsüne indir.",
+          "ipucu": "Çene ya da göğüs, ikisi de eski yol.",
+          "en": {
+            "baslik": "Hold it level",
+            "anlatim": "The rebec is a pear-shaped bowed instrument from the Middle Ages, its body carved from one piece of wood. Hold it level in your left hand, with the end of the body against your chin or chest. Take the bow in your right hand.",
+            "bak": "Is it level and resting against you?",
+            "kurtarma": "If it feels unsafe, lower it from chin to chest.",
+            "ipucu": "Chin or chest, both are old ways."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yayı enine sür",
+          "anlatim": "En kalın telde çalış. Yayı tellere enine sür. A yayı çekmek, Y itmek demektir. Birde çek, ikide it, üçte çek, dörtte it. Her vuruşta bir ses olsun.",
+          "bak": "Yay teller boyunca kaymadan enine mi gidiyor?",
+          "kontrol": "Dört eşit ses duyuyorsun.",
+          "kurtarma": "Yay kayıyorsa daha kısa hareket yap.",
+          "ipucu": "Çek, it, çek, it.",
+          "en": {
+            "baslik": "Bow across",
+            "anlatim": "Work on the lowest string. Draw the bow across the strings. A means pull, Y means push. Pull on one, push on two, pull on three, push on four. One sound on each beat.",
+            "bak": "Does the bow go across without sliding along?",
+            "kurtarma": "If it slides, make smaller strokes.",
+            "ipucu": "Pull, push, pull, push."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın Sol",
+          "anlatim": "Bu derslerde teller Sol, Re, La’dır. En kalın tel Sol’e (G3) akortlu olsun. Teli yavaş ger, yüzünü uzak tut. Sol elinle basmadan iki uzun Sol çal. Her biri iki vuruş.",
+          "bak": "Yalnız en kalın tel mi titreşiyor?",
+          "kontrol": "İki uzun, pes ses duyuyorsun.",
+          "kurtarma": "Komşu tel karışıyorsa yayın eğimini değiştir.",
+          "ipucu": "Boş tel, iki vuruş.",
+          "en": {
+            "baslik": "Low G",
+            "anlatim": "In these lessons the strings are G, D, A. Tune the lowest string to G (G3). Tighten it slowly with your face away. Without pressing with the left hand, play two long Gs, two beats each.",
+            "bak": "Is only the lowest string vibrating?",
+            "kurtarma": "If its neighbour joins in, change the tilt of the bow.",
+            "ipucu": "Open string, two beats.",
+            "yer": "lowest string"
+          },
+          "hedef": {
+            "notalar": "G3 G3",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "en kalın tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebec-2",
+      "enstruman": "rebec",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Beşli adımlar",
+      "en": "Steps of a fifth",
+      "alt": "Üç boş tel",
+      "alt_en": "The three open strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sol ve Re",
+          "anlatim": "Ortadaki tel Re’dir (D4). Sol’den Re’ye beş basamaklık bir sıçrama vardır. Sol, Re, Sol, Re çal. Her ses bir vuruş.",
+          "bak": "Aradaki sıçrama hep aynı mı?",
+          "kontrol": "Pes ve tiz ses sırayla geliyor.",
+          "kurtarma": "Tel değişimi gürültülüyse geçerken yayı bir an durdur.",
+          "ipucu": "Kalın, orta, kalın, orta.",
+          "en": {
+            "baslik": "G and D",
+            "anlatim": "The middle string is D (D4). From G to D is a leap of five steps. Play G, D, G, D. Each note lasts one beat.",
+            "bak": "Does the leap sound the same every time?",
+            "kurtarma": "If the change is noisy, stop the bow for a moment as you cross.",
+            "ipucu": "Low, middle, low, middle.",
+            "yer": "low middle low middle string"
+          },
+          "hedef": {
+            "notalar": "G3 D4 G3 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "kalın orta kalın orta tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re ve La",
+          "anlatim": "İnce tel La’dır (A4). Re ile La arası da aynı beşlidir. Re, La, La, Re çal. İlk üç ses bir vuruş, son Re üç vuruş.",
+          "bak": "Bu sıçrama öncekine benziyor mu?",
+          "kontrol": "İki La ortada, uzun Re sonda.",
+          "kurtarma": "İnce tel cırlarsa yayı hafiflet.",
+          "ipucu": "Orta, ince, ince, orta.",
+          "en": {
+            "baslik": "D and A",
+            "anlatim": "The thinnest string is A (A4). D to A is the same fifth. Play D, A, A, D. The first three notes last one beat, the final D three beats.",
+            "bak": "Does this leap resemble the last one?",
+            "kurtarma": "If the thin string squeals, lighten the bow.",
+            "ipucu": "Middle, thin, thin, middle.",
+            "yer": "middle thin thin middle string"
+          },
+          "hedef": {
+            "notalar": "D4 A4 A4 D4",
+            "sureler": "1 1 1 3",
+            "tempo": 60,
+            "yer": "orta ince ince orta tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç telde gezinti",
+          "anlatim": "Sol, Re, La, Re, Sol çal. Bu bir çıkış ve bir iniş. İlk dört ses bir vuruş, son Sol iki vuruş sürer.",
+          "bak": "Her telde tek ses mi duyuluyor?",
+          "kontrol": "Ezgi çıkıp başladığı yere dönüyor.",
+          "kurtarma": "Karışıyorsa çıkışı ve inişi ayrı çal.",
+          "ipucu": "Çık, in, dinlen.",
+          "en": {
+            "baslik": "A walk on three strings",
+            "anlatim": "Play G, D, A, D, G. It is one climb and one descent. The first four notes last one beat, the final G lasts two.",
+            "bak": "Do you hear one string at a time?",
+            "kurtarma": "If they blur, play the climb and the descent separately.",
+            "ipucu": "Up, down, rest.",
+            "yer": "low middle thin middle low string"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4 D4 G3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60,
+            "yer": "kalın orta ince orta kalın tel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebec-3",
+      "enstruman": "rebec",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Perdesiz sapta ses bul",
+      "en": "Finding notes without frets",
+      "alt": "Aynı sesi iki telde ara",
+      "alt_en": "The same note on two strings",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kaydırarak ara",
+          "anlatim": "Rebekte perde yoktur, doğru yeri kulağın bulur. Önce boş La’yı çal ve aklında tut. Sonra orta tele bas, Re’den başlayıp parmağını gövdeye doğru yavaşça kaydır. Ses La olunca dur.",
+          "bak": "Ses yükselirken La’ya yaklaştığını duyuyor musun?",
+          "kontrol": "Parmaklı orta tel ile boş ince tel aynı sesi veriyor.",
+          "kurtarma": "Kaybolursan boş La’yı yeniden çal ve karşılaştır.",
+          "ipucu": "Önce dinle, sonra ara.",
+          "en": {
+            "baslik": "Slide to find it",
+            "anlatim": "The rebec has no frets, so your ear finds the place. First play the open A and remember it. Then press the middle string and slide your finger slowly toward the body. Stop when it sounds like A.",
+            "bak": "Do you hear it climbing toward A?",
+            "kurtarma": "If you get lost, play the open A again and compare.",
+            "ipucu": "Listen first, then search."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki La yan yana",
+          "anlatim": "Bulduğun yeri kullan. Birde boş ince teli, ikide orta teldeki La’yı çal. Sonra yinele. Dört ses var ve dördü de La.",
+          "bak": "İki tel birbirinin aynısı gibi mi?",
+          "kontrol": "Dört ses boyunca yükseklik değişmiyor.",
+          "kurtarma": "Biri daha pesse parmağını azıcık gövdeye kaydır.",
+          "ipucu": "İki tel, tek ses.",
+          "en": {
+            "baslik": "Two As side by side",
+            "anlatim": "Use the place you found. Play the open thin string on one and the A on the middle string on two. Repeat. There are four notes and all of them are A.",
+            "bak": "Do the two strings match?",
+            "kurtarma": "If the fingered one is lower, slide slightly toward the body.",
+            "ipucu": "Two strings, one note.",
+            "yer": "thin open, middle pressed, thin open, middle pressed"
+          },
+          "hedef": {
+            "notalar": "A4 A4 A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "ince boş, orta basılı, ince boş, orta basılı"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bas ve bırak",
+          "anlatim": "Orta telde kal. Boş Re’yi çal, parmağını La yerine koy ve çal, sonra kaldırıp yine Re çal. Sırayla Re, La, Re, La. Her ses iki vuruş.",
+          "bak": "Parmağın her seferinde aynı yere mi iniyor?",
+          "kontrol": "İki farklı ses temiz biçimde sıralanıyor.",
+          "kurtarma": "La her defasında değişiyorsa önce bakarak, sonra bakmadan bas.",
+          "ipucu": "Koy, çal, kaldır.",
+          "en": {
+            "baslik": "Press and release",
+            "anlatim": "Stay on the middle string. Play open D, place your finger at the A spot and play, then lift it for D again. The order is D, A, D, A. Two beats each.",
+            "bak": "Does your finger land in the same place?",
+            "kurtarma": "If A keeps changing, look first, then try without looking.",
+            "ipucu": "Place, play, lift.",
+            "yer": "middle string: open, pressed, open, pressed"
+          },
+          "hedef": {
+            "notalar": "D4 A4 D4 A4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "orta tel: boş, basılı, boş, basılı"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebec-4",
+      "enstruman": "rebec",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İnce kardeşini bul",
+      "en": "Find the higher twin",
+      "alt": "Kalın Sol ve orta Re’nin üst eşleri",
+      "alt_en": "Upper partners of G and D",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İkinci Sol",
+          "anlatim": "Boş kalın Sol’ü çal ve dinle. Sonra orta telde, La yerinin biraz gerisinde daha ince bir Sol (G4) ara. Kalın Sol, ince Sol, kalın Sol, ince Sol çal. Her biri iki vuruş.",
+          "bak": "İkisi aynı adın kalını ve incesi gibi mi?",
+          "kontrol": "İki ses kaynaşıyor, biri tiz biri pes.",
+          "kurtarma": "Ses fazla tizse parmağını geriye, burgulara doğru kaydır.",
+          "ipucu": "La’dan biraz geride.",
+          "en": {
+            "baslik": "A second G",
+            "anlatim": "Play the open low G and listen. Then look for a higher G (G4) on the middle string, a little behind the A spot. Play low G, high G, low G, high G. Two beats each.",
+            "bak": "Do they sound like low and high twins?",
+            "kurtarma": "If it is too high, slide back toward the pegs.",
+            "ipucu": "A little behind A.",
+            "yer": "low open, middle pressed, low open, middle pressed"
+          },
+          "hedef": {
+            "notalar": "G3 G4 G3 G4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "kalın boş, orta basılı, kalın boş, orta basılı"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci Re",
+          "anlatim": "Aynı aramayı ince telde yap. Boş orta Re’yi çal, sonra ince telde ince Re’yi (D5) bul. Re, ince Re, ince Re, Re çal. Her ses bir vuruş.",
+          "bak": "İnce Re, orta Re ile kaynaşıyor mu?",
+          "kontrol": "Ortadaki iki ses kenardakilerin ince eşi.",
+          "kurtarma": "Bulamazsan La’dan başlayıp parmağını yavaşça gövdeye kaydır.",
+          "ipucu": "Orta Re’nin ince eşi.",
+          "en": {
+            "baslik": "A second D",
+            "anlatim": "Do the same search on the thin string. Play the open middle D, then find high D (D5) on the thin string. Play D, high D, high D, D. One beat each.",
+            "bak": "Does high D blend with the middle D?",
+            "kurtarma": "If you cannot find it, start from A and slide slowly toward the body.",
+            "ipucu": "The higher twin of middle D.",
+            "yer": "middle open, thin pressed, thin pressed, middle open"
+          },
+          "hedef": {
+            "notalar": "D4 D5 D5 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "orta boş, ince basılı, ince basılı, orta boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beş durak",
+          "anlatim": "Şimdi bildiğin beş sesi çık: kalın Sol, orta Re, ince Sol, La, ince Re. İlk dördü bir vuruş, sonuncusu dört vuruş. La boş ince teldir.",
+          "bak": "Her durak öncekinden ince mi?",
+          "kontrol": "Beş ses düzgünce yükseliyor.",
+          "kurtarma": "İnce Sol kayarsa kalın Sol ile yeniden karşılaştır.",
+          "ipucu": "Boş, boş, basılı, boş, basılı.",
+          "en": {
+            "baslik": "Five stops",
+            "anlatim": "Now climb the five notes you know: low G, middle D, high G, A, high D. The first four last one beat, the last one four beats. A is the open thin string.",
+            "bak": "Is each stop higher than the last?",
+            "kurtarma": "If high G drifts, compare it with low G again.",
+            "ipucu": "Open, open, pressed, open, pressed.",
+            "yer": "open, open, pressed, open, pressed"
+          },
+          "hedef": {
+            "notalar": "G3 D4 G4 A4 D5",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60,
+            "yer": "boş, boş, basılı, boş, basılı"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebec-5",
+      "enstruman": "rebec",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dans adımı",
+      "en": "A dance step",
+      "alt": "Çabuk ve canlı sesler",
+      "alt_en": "Quick, lively notes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Uzun kısa",
+          "anlatim": "Rebek danslarda çok çalınırdı. Orta telde üçlü say: birde çek, ikide sürdür, üçte it. Buradaki - sesin uzadığını gösterir. Kalıp iki kez gelir. Bir alıştırmadır.",
+          "bak": "Uzun ses iki vuruşu dolduruyor mu?",
+          "kontrol": "Uzun, kısa, uzun, kısa diye sallanan bir yürüyüş duyuyorsun.",
+          "kurtarma": "Kalıp düzleşiyorsa önce ağzınla uzun, kısa de.",
+          "ipucu": "Uzun, kısa.",
+          "en": {
+            "baslik": "Long short",
+            "anlatim": "The rebec was often used for dancing. On the middle string count in three: pull on one, keep going on two, push on three. Here - means the note carries on. The pattern comes twice. It is an exercise.",
+            "bak": "Does the long note fill two beats?",
+            "kurtarma": "If it flattens out, first say long, short aloud.",
+            "ipucu": "Long, short."
+          },
+          "hedef": {
+            "vurus": "A - Y A - Y",
+            "tempo": 96,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çabuk ikililer",
+          "anlatim": "Çabuk ve canlı sesler dansa yakışır. Kalın Sol’ü iki, Re’yi iki, La’yı iki kısa yayla çal, sonra bir vuruşluk Re. Kısa sesler yarım vuruştur.",
+          "bak": "Kısa sesler eşit aralıklı mı?",
+          "kontrol": "Altı çabuk ses ve sonunda daha uzun bir ses var.",
+          "kurtarma": "Yetişemiyorsan yayın ortasında çok küçük hareketler yap.",
+          "ipucu": "İkişer ikişer.",
+          "en": {
+            "baslik": "Quick pairs",
+            "anlatim": "Quick, lively notes suit a dance. Play low G twice, D twice and A twice with short bows, then one D for a whole beat. The short notes are half a beat.",
+            "bak": "Are the short notes evenly spaced?",
+            "kurtarma": "If you cannot keep up, use tiny strokes in the middle of the bow.",
+            "ipucu": "Two by two.",
+            "yer": "open strings"
+          },
+          "hedef": {
+            "notalar": "G3 G3 D4 D4 A4 A4 D4",
+            "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1",
+            "tempo": 60,
+            "yer": "boş teller"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dönüş",
+          "anlatim": "Üçlü sayışta dön: uzun Sol ve kısa Re, uzun La ve kısa Re, sonra üç vuruşluk Sol. Uzunlar iki, kısalar bir vuruş. Teller hep boş.",
+          "bak": "Ayağın her üçlünün başında yere basıyor mu?",
+          "kontrol": "Ezgi kalın Sol’de başlayıp orada bitiyor.",
+          "kurtarma": "Hız artıyorsa ayağınla yalnız birinci vuruşu vur.",
+          "ipucu": "Uzun kısa, uzun kısa, son.",
+          "en": {
+            "baslik": "The turn",
+            "anlatim": "Turn in three: long G and short D, long A and short D, then G for three beats. Long notes are two beats, short ones one. All strings are open.",
+            "bak": "Does your foot land at the start of each three?",
+            "kurtarma": "If you speed up, tap only beat one with your foot.",
+            "ipucu": "Long short, long short, end.",
+            "yer": "open strings"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4 D4 G3",
+            "sureler": "2 1 2 1 3",
+            "tempo": 96,
+            "yer": "boş teller"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebec-6",
+      "enstruman": "rebec",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir dans",
+      "en": "A short dance",
+      "alt": "Bulduğun bütün seslerle",
+      "alt_en": "With every note you found",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci bölüm",
+          "anlatim": "Bu dans bu ders için yazıldı ve dörtlü sayılır. Orta Re, ince Sol, La, ince Sol, sonra iki vuruş Re ve iki vuruş La. İlk dört ses birer vuruş.",
+          "bak": "İnce Sol iki kez de aynı yükseklikte mi?",
+          "kontrol": "Bölüm La’da açık kalıyor.",
+          "kurtarma": "İnce Sol kayarsa dur, kalın Sol ile karşılaştır.",
+          "ipucu": "Re, Sol, La, Sol, uzun Re, uzun La.",
+          "en": {
+            "baslik": "First part",
+            "anlatim": "This dance was written for this lesson and counts in four. Middle D, high G, A, high G, then D for two beats and A for two beats. The first four notes last one beat.",
+            "bak": "Is high G the same both times?",
+            "kurtarma": "If high G drifts, stop and compare it with low G.",
+            "ipucu": "D, G, A, G, long D, long A.",
+            "yer": "open, pressed, open, pressed, open, open"
+          },
+          "hedef": {
+            "notalar": "D4 G4 A4 G4 D4 A4",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 80,
+            "yer": "boş, basılı, boş, basılı, boş, boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci bölüm",
+          "anlatim": "İnce Re ile başla: ince Re, La, ince Sol, orta Re, sonra dört vuruşluk kalın Sol. İlk dört ses birer vuruş ve hep aşağı iner.",
+          "bak": "İniş basamak basamak duyuluyor mu?",
+          "kontrol": "Bölüm kalın Sol’de dinlenerek bitiyor.",
+          "kurtarma": "İnce Re’yi bulamazsan önce orta Re ile karşılaştır.",
+          "ipucu": "Yukarıdan aşağı.",
+          "en": {
+            "baslik": "Second part",
+            "anlatim": "Begin with high D: high D, A, high G, middle D, then low G for four beats. The first four notes last one beat and always go down.",
+            "bak": "Do you hear each step down?",
+            "kurtarma": "If you miss high D, compare it with middle D first.",
+            "ipucu": "From top to bottom.",
+            "yer": "pressed, open, pressed, open, open"
+          },
+          "hedef": {
+            "notalar": "D5 A4 G4 D4 G3",
+            "sureler": "1 1 1 1 4",
+            "tempo": 80,
+            "yer": "basılı, boş, basılı, boş, boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dansın tamamı",
+          "anlatim": "İki bölümü birleştir. On bir ses var. Birinci bölümün son La’sından sonra durmadan ince Re’ye geç. Rahatlayınca iki kez çal.",
+          "bak": "Bölümler arasında vuruş sürüyor mu?",
+          "kontrol": "Dans soru gibi açılıp kalın Sol’de kapanıyor.",
+          "kurtarma": "Zor gelirse vuruşu yavaşlat, sesleri atlama.",
+          "ipucu": "Önce doğru, sonra hızlı.",
+          "en": {
+            "baslik": "The whole dance",
+            "anlatim": "Join the two parts. There are eleven notes. After the last A of part one, go straight to high D. When it feels easy, play it twice.",
+            "bak": "Does the beat carry on between the parts?",
+            "kurtarma": "If it is hard, slow the beat, but do not skip notes.",
+            "ipucu": "Right first, fast later.",
+            "yer": "high G and high D pressed, the rest open"
+          },
+          "hedef": {
+            "notalar": "D4 G4 A4 G4 D4 A4 D5 A4 G4 D4 G3",
+            "sureler": "1 1 1 1 2 2 1 1 1 1 4",
+            "tempo": 80,
+            "yer": "ince Sol ve ince Re basılı, ötekiler boş"
+          }
+        }
+      ]
+    }
+  ]
+}

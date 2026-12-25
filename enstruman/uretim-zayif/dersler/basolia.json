@@ -1,0 +1,464 @@
+{
+ "dersler": [
+  {
+   "id": "basolia-1",
+   "enstruman": "basolia",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Üç kalın ses",
+   "en": "Three low notes",
+   "alt": "Tutuş ve parmakla çekilen boş teller",
+   "alt_en": "Holding it and plucking the open strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Çalgıyı yerleştir",
+     "anlatim": "Basolia viyolonsele benzeyen bir köy çalgısıdır. Yere otur ve gövdeyi dizlerinin arasına al. Ayakta çalacaksan çalgıyı boynuna ya da omzuna astığın bir kayışla taşı. Boynun ağrırsa hemen çıkar ve oturarak çal.",
+     "bak": "Gövde dizlerinin arasında mı?",
+     "kontrol": "Çalgı kaymıyor, iki elin de serbest.",
+     "kurtarma": "Çalgı dönüyorsa dizlerini biraz yaklaştır.",
+     "ipucu": "Yerde dizler, ayakta kayış.",
+     "en": {
+      "baslik": "Settle the instrument",
+      "anlatim": "The basolia is a village instrument that resembles a cello. Sit on the floor and take the body between your knees. If you stand, carry it on a strap over your neck or shoulder. If your neck hurts, take it off at once and play seated.",
+      "bak": "Is the body between your knees?",
+      "kurtarma": "If it turns, bring your knees a little closer.",
+      "ipucu": "Knees on the floor, a strap when standing."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En kalın tel: Sol",
+     "anlatim": "Üç telli basolia çoğu kez kalından inceye G2, D3, A3 diye akort edilir, yani Sol, Re, La. En kalın teli parmağınla çek: G2. Her ses iki sayı sürsün, dört kez çal.",
+     "bak": "Tel iki sayı boyunca çınlıyor mu?",
+     "kontrol": "Dört kalın ses eşit aralıkla geliyor.",
+     "kurtarma": "Ses kısa kesiliyorsa parmağını çektikten sonra telden uzak tut.",
+     "ipucu": "Çek ve çınlamaya bırak.",
+     "en": {
+      "baslik": "The lowest string: G",
+      "anlatim": "A three-string basolia is often tuned G2, D3, A3 from low to high: G, D, A. Pluck the lowest string with a finger: G2. Let each note last two beats and play it four times.",
+      "bak": "Does the string ring for two beats?",
+      "kurtarma": "If the sound is cut short, keep your finger away from the string after plucking.",
+      "ipucu": "Pluck and let it ring.",
+      "yer": "Lowest string, open, plucked"
+     },
+     "hedef": {
+      "notalar": "G2 G2 G2 G2",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "En kalın tel, boş, parmakla"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç teli gez",
+     "anlatim": "Şimdi sırayla G2, D3, A3 çek, sonra D3 üzerinden dön ve G2 ile bitir. İlk dört ses birer sayı, son G2 iki sayı.",
+     "bak": "Hangi telde olduğunu biliyor musun?",
+     "kontrol": "Ses üç basamak çıkıp geri iniyor.",
+     "kurtarma": "Karışıyorsa tel adlarını çalmadan önce söyle.",
+     "ipucu": "Sol, Re, La, Re, Sol.",
+     "en": {
+      "baslik": "Visit all three",
+      "anlatim": "Now pluck G2, D3, A3 in order, return through D3 and end on G2. The first four notes last one beat each, the final G2 two beats.",
+      "bak": "Do you know which string you are on?",
+      "kurtarma": "If you mix them up, say the string names before playing.",
+      "ipucu": "G, D, A, D, G.",
+      "yer": "Three strings, open, plucked"
+     },
+     "hedef": {
+      "notalar": "G2 D3 A3 D3 G2",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "Üç tel, boş, parmakla"
+     }
+    }
+   ]
+  },
+  {
+   "id": "basolia-2",
+   "enstruman": "basolia",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kısa yay, uzun uğultu",
+   "en": "A short bow, a long drone",
+   "alt": "Yayla boş tellerde bordun",
+   "alt_en": "Bowed drone on open strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Yayı çek ve it",
+     "anlatim": "Usta yapımı basolia yayları kısadır, 30 ile 40 cm arası. A yayı bir yöne çekmek, Y geri itmektir. Yayı boş tellere koy ve her sayıda yön değiştir. Sekiz sayı.",
+     "bak": "Yön değişince ses kesiliyor mu?",
+     "kontrol": "Çekiş ve itiş eşit uzunlukta duyuluyor.",
+     "kurtarma": "Yayın yetmiyorsa daha yavaş sür, kısa yay çabuk biter.",
+     "ipucu": "Çek, it, hiç durma.",
+     "en": {
+      "baslik": "Draw and push the bow",
+      "anlatim": "Bows made by village makers are short, between 30 and 40 cm. A means draw the bow one way, Y means push it back. Set it on the open strings and change direction on every beat. Eight beats.",
+      "bak": "Does the sound stop when you turn?",
+      "kurtarma": "If you run out of bow, move it more slowly; a short bow ends soon.",
+      "ipucu": "Draw, push, never stop."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Teller birlikte",
+     "anlatim": "Bazı basolialarda teller köprüde aynı düzlemde durur, bu yüzden yay birkaç teli birden çalar. Yayı iki komşu boş tele birden değdir. Her ölçüde üç sayı çal, dördüncüde yayı durdur.",
+     "bak": "İki ses birden geliyor mu?",
+     "kontrol": "Kalın bir uğultu ve kısa bir boşluk var.",
+     "kurtarma": "Tek ses çıkıyorsa yayın açısını biraz değiştir.",
+     "ipucu": "İki tel, bir uğultu.",
+     "en": {
+      "baslik": "Strings together",
+      "anlatim": "On some basolias the strings lie level on the bridge, so the bow plays several at once. Let the bow touch two neighbouring open strings. Play three beats in each bar and stop the bow on the fourth.",
+      "bak": "Do you hear two notes at once?",
+      "kurtarma": "If only one sounds, change the angle of the bow a little.",
+      "ipucu": "Two strings, one drone."
+     },
+     "hedef": {
+      "vurus": "A Y A - Y A Y -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uğultuyu nabza çevir",
+     "anlatim": "Boş tellerle sürekli eşliğe bordun denir, eski bir çalış yoludur. Bu alıştırmada her ölçünün ilk iki sayısında yayı sür, sonra bir sus, bir de kısa vuruş gelsin. İki ölçü çal.",
+     "bak": "Üçüncü sayıda sessiz kaldın mı?",
+     "kontrol": "Uğultu artık bir dans adımı gibi.",
+     "kurtarma": "Sus kayboluyorsa \"çek, it, sus, çek\" diye söyle.",
+     "ipucu": "İki dolu, bir sus, bir dolu.",
+     "en": {
+      "baslik": "Turn the drone into a pulse",
+      "anlatim": "A constant accompaniment on open strings is called a drone, an old way of playing. In this exercise bow the first two beats of each bar, then rest once and play one short stroke. Play two bars.",
+      "bak": "Were you silent on the third beat?",
+      "kurtarma": "If the rest disappears, say \"draw, push, rest, draw\".",
+      "ipucu": "Two full, one rest, one full."
+     },
+     "hedef": {
+      "vurus": "A Y - A Y A - Y",
+      "tempo": 72,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "basolia-3",
+   "enstruman": "basolia",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Ezginin altına iki ses",
+   "en": "Two notes under a tune",
+   "alt": "Sol ve Re ile bas yürüyüşü",
+   "alt_en": "A bass line with G and D",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Sol ve Re sırayla",
+     "anlatim": "Basolianın işi ezgi değil, eşliktir. Birinci ve üçüncü sayıda G2, ikinci ve dördüncüde D3 çek. İki ölçü çal, her ses bir sayı.",
+     "bak": "Ölçü hep G2 ile mi başlıyor?",
+     "kontrol": "Kalın ve ince ses sırayla yürüyor.",
+     "kurtarma": "Şaşırırsan önce yalnız G2 seslerini çal.",
+     "ipucu": "Sol, Re, Sol, Re.",
+     "en": {
+      "baslik": "G and D in turn",
+      "anlatim": "The job of the basolia is accompaniment, not the tune. Pluck G2 on beats one and three, D3 on two and four. Play two bars, one beat per note.",
+      "bak": "Does each bar start with G2?",
+      "kurtarma": "If you get lost, play only the G2 notes first.",
+      "ipucu": "G, D, G, D.",
+      "yer": "Low and middle string, open"
+     },
+     "hedef": {
+      "notalar": "G2 D3 G2 D3 G2 D3 G2 D3",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 76,
+      "yer": "Kalın ve orta tel, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç sayılık adım",
+     "anlatim": "Bu kez üçer sayı say. G2 bir sayı, D3 iki kez birer sayı. İkinci ölçü D3 ile başlasın, ardından iki kez A3 gelsin. Bütünü iki kez çal.",
+     "bak": "İlk sayı diğerlerinden belirgin mi?",
+     "kontrol": "Dönen bir dans gibi üçer üçer gidiyor.",
+     "kurtarma": "Dörde kayıyorsan \"bir, iki, üç\" diye yüksek sesle say.",
+     "ipucu": "Kalın bir, ince iki, ince üç.",
+     "en": {
+      "baslik": "A step of three",
+      "anlatim": "This time count in threes. G2 for one beat, then D3 twice, one beat each. The second bar starts on D3 and is followed by A3 twice. Play the whole thing twice.",
+      "bak": "Is beat one clearer than the others?",
+      "kurtarma": "If you slip into four, count \"one, two, three\" aloud.",
+      "ipucu": "Low one, high two, high three.",
+      "yer": "Open strings; bars of three"
+     },
+     "hedef": {
+      "notalar": "G2 D3 D3 D3 A3 A3 G2 D3 D3 D3 A3 A3",
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1",
+      "tempo": 84,
+      "yer": "Boş teller; üçer sayılık ölçü"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun ve kısa bas",
+     "anlatim": "G2 bir buçuk sayı, D3 yarım sayı, sonra iki sayılık G2. Ardından D3 bir buçuk, A3 yarım, yine iki sayılık D3. \"Bir ve iki, ve\" diye say.",
+     "bak": "Kısa ses uzun sese yakın mı geliyor?",
+     "kontrol": "Uzun, kısa, uzun adımı iki kez duyuluyor.",
+     "kurtarma": "Eşitleniyorsa önce ritmi dizine vur.",
+     "ipucu": "Uzun, kısa, uzun.",
+     "en": {
+      "baslik": "Long and short bass",
+      "anlatim": "G2 for one and a half beats, D3 for half a beat, then a two-beat G2. After that D3 one and a half, A3 a half, and a two-beat D3. Count \"one and two, and\".",
+      "bak": "Does the short note sit close to the next long one?",
+      "kurtarma": "If they even out, tap the rhythm on your knee first.",
+      "ipucu": "Long, short, long.",
+      "yer": "Open strings"
+     },
+     "hedef": {
+      "notalar": "G2 D3 G2 D3 A3 D3",
+      "sureler": "1.5 0.5 2 1.5 0.5 2",
+      "tempo": 69,
+      "yer": "Boş teller"
+     }
+    }
+   ]
+  },
+  {
+   "id": "basolia-4",
+   "enstruman": "basolia",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yayın tahtasıyla vur",
+   "en": "Strike with the wood of the bow",
+   "alt": "Uğultu ve tahta sesi",
+   "alt_en": "Drone and wooden tap",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Tahta sesi",
+     "anlatim": "Yayı çevir ve tahta çubuğuyla boş tellere hafifçe vur. Bu, basoliada yaygın bir çalış yoludur. T bu tahta sesidir. İkide bir vur, vuruştan sonra yayı kaldır.",
+     "bak": "Hem tıkırtı hem tel sesi var mı?",
+     "kontrol": "Dört kısa, kuru ses duyuluyor.",
+     "kurtarma": "Tel ezilip susuyorsa vurduktan sonra yayı hemen kaldır.",
+     "ipucu": "Vur ve kaldır.",
+     "en": {
+      "baslik": "The wooden sound",
+      "anlatim": "Turn the bow and tap the open strings lightly with its wooden stick. This is a common way of playing the basolia. T is this wooden sound. Tap every other beat and lift the bow after each tap.",
+      "bak": "Do you hear both a click and the string?",
+      "kurtarma": "If the string is choked, lift the bow right after the tap.",
+      "ipucu": "Tap and lift."
+     },
+     "hedef": {
+      "desen": "T-T-T-T-",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kıl ve tahta",
+     "anlatim": "D kılla kısa bir çekiştir, T tahtayla vuruştur. Birde D, üçte T çal, aradaki sayılarda yayı çevir. İki ölçü.",
+     "bak": "Yayı çevirmeye vaktin kaldı mı?",
+     "kontrol": "Yumuşak uğultu ile kuru vuruş birbirine cevap veriyor.",
+     "kurtarma": "Yetişmiyorsa tempoyu 50 yap.",
+     "ipucu": "Çek, çevir, vur, çevir.",
+     "en": {
+      "baslik": "Hair and wood",
+      "anlatim": "D is a short stroke with the hair, T a tap with the wood. Play D on one and T on three, and turn the bow in between. Two bars.",
+      "bak": "Did you have time to turn the bow?",
+      "kurtarma": "If not, set the tempo to 50.",
+      "ipucu": "Draw, turn, tap, turn."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 63,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tahtayla dans kalıbı",
+     "anlatim": "Bu alıştırma yalnız tahta sesiyle. Her sayıyı ikiye böl: bir uzun, iki kısa vuruş. Yani T, boş, T, T. İki ölçüde dört kez çal.",
+     "bak": "İki kısa vuruş eşit mi?",
+     "kontrol": "Uzun, kısa kısa adımı hep aynı hızda dönüyor.",
+     "kurtarma": "Kısalar sıkışıyorsa kalıbı önce dizine vur.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "A dance pattern on wood",
+      "anlatim": "This exercise uses only the wooden sound. Split each beat in two: one long tap, two short ones. That is T, empty, T, T. Play it four times in two bars.",
+      "bak": "Are the two short taps even?",
+      "kurtarma": "If they are cramped, tap the pattern on your knee first.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "T-TTT-TTT-TTT-TT",
+      "tempo": 66,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "basolia-5",
+   "enstruman": "basolia",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Bütün telleri birden bas",
+   "en": "Press all strings at once",
+   "alt": "Bare ile yükselen uğultu",
+   "alt_en": "A drone that rises with a barre",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Boş ve basılı",
+     "anlatim": "Bazı basolia ustaları bare kullanır: başparmak ve öteki parmaklar bütün telleri sap boyunca bastırır. D boş teller, T basılı teller olsun. İkisini de parmakla çek, her ses iki sayı sürsün. Elin yorulursa bırak.",
+     "bak": "Basınca ses inceliyor mu?",
+     "kontrol": "Boş ses kalın, basılı ses daha ince.",
+     "kurtarma": "Cızırtı varsa telleri sapa daha düz bastır.",
+     "ipucu": "Boş, basılı, boş, basılı.",
+     "en": {
+      "baslik": "Open and pressed",
+      "anlatim": "Some basolia players use a barre: the thumb and the other fingers press all the strings against the neck. Let D be open strings and T pressed strings. Pluck both, two beats per sound. Let go if your hand gets tired.",
+      "bak": "Does the sound rise when you press?",
+      "kurtarma": "If it buzzes, press the strings more evenly onto the neck.",
+      "ipucu": "Open, pressed, open, pressed."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 58,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ölçüde bir değişim",
+     "anlatim": "Bir ölçü boş, bir ölçü basılı çal. Her ölçüde üç vuruş ve bir sus var; susta elini hazırla. Kalıp: üç D, sus, üç T, sus. İki kez çal.",
+     "bak": "El tam susta mı yer değiştiriyor?",
+     "kontrol": "İki farklı yükseklik, hiç kopmadan sırayla geliyor.",
+     "kurtarma": "Geç kalıyorsan elini üçüncü vuruştan hemen sonra oynat.",
+     "ipucu": "Susta hazırla.",
+     "en": {
+      "baslik": "Change once a bar",
+      "anlatim": "Play one bar open, one bar pressed. Each bar has three strokes and a rest; use the rest to prepare your hand. The pattern is three D, rest, three T, rest. Play it twice.",
+      "bak": "Does the hand move exactly in the rest?",
+      "kurtarma": "If you are late, move right after the third stroke.",
+      "ipucu": "Prepare in the rest."
+     },
+     "hedef": {
+      "desen": "DDD-TTT-DDD-TTT-",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çabuk değişim",
+     "anlatim": "Şimdi değişim ölçünün içinde. Birde ve ikide D, üçte ve dörtte T çal. Susa yer yok, el ikinciyle üçüncü sayı arasında iner. İki ölçü.",
+     "bak": "Üçüncü sayı zamanında mı?",
+     "kontrol": "İki kalın, iki ince ses akıp gidiyor.",
+     "kurtarma": "Takılıyorsa ilk ses için ikinci sayıyı kısa çal.",
+     "ipucu": "İki boş, iki basılı.",
+     "en": {
+      "baslik": "A quick change",
+      "anlatim": "Now the change comes inside the bar. Play D on one and two, T on three and four. There is no rest; the hand lands between beats two and three. Two bars.",
+      "bak": "Is beat three on time?",
+      "kurtarma": "If you stumble, shorten the second stroke to gain time.",
+      "ipucu": "Two open, two pressed."
+     },
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 69,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "basolia-6",
+   "enstruman": "basolia",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Kemana bas ol",
+   "en": "Be the bass for a fiddle",
+   "alt": "Küçük bir eşliği baştan sona çal",
+   "alt_en": "Play a small accompaniment from start to end",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Üçlüyü dinle",
+     "anlatim": "Basolia Ukrayna'da \"troista muzyka\" denen küçük köy topluluklarında bas görevini görür. Böyle bir kayıt aç. Önce kemanı değil, en alttaki uğultuyu izle ve sayıyı dizine vur.",
+     "bak": "Bas hep aynı seslerde mi kalıyor?",
+     "kontrol": "Kayıtta alttaki sesi ezgiden ayırabiliyorsun.",
+     "kurtarma": "Duyamıyorsan kulaklık tak, sesi kısık tut.",
+     "ipucu": "Ezgi üstte, basolia altta.",
+     "en": {
+      "baslik": "Listen to the trio",
+      "anlatim": "In Ukraine the basolia is the bass of small village groups called \"troista muzyka\". Find such a recording. Follow not the fiddle but the drone at the bottom, and tap the beat on your knee.",
+      "bak": "Does the bass stay on the same notes?",
+      "kurtarma": "If you cannot hear it, use headphones at a low volume.",
+      "ipucu": "Tune on top, basolia below."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın telden gir",
+     "anlatim": "Polonya'nın Podhale yöresinde ezgiyi en kalın telin sesi başlatır. Sen de öyle gir: iki sayılık G2, iki sayılık G2, sonra G2, D3, G2, D3 birer sayı.",
+     "bak": "Giriş sakin ve net mi?",
+     "kontrol": "İki uzun sesin ardından yürüyüş başlıyor.",
+     "kurtarma": "Hız değişiyorsa uzun seslerde de sayıyı içinden say.",
+     "ipucu": "Uzun, uzun, sonra yürü.",
+     "en": {
+      "baslik": "Enter on the low string",
+      "anlatim": "In the Podhale region of Poland the lowest string starts the tune. Enter the same way: a two-beat G2, another two-beat G2, then G2, D3, G2, D3 one beat each.",
+      "bak": "Is the entry calm and clear?",
+      "kurtarma": "If the speed changes, count silently through the long notes too.",
+      "ipucu": "Long, long, then walk.",
+      "yer": "Low and middle string, open"
+     },
+     "hedef": {
+      "notalar": "G2 G2 G2 D3 G2 D3",
+      "sureler": "2 2 1 1 1 1",
+      "tempo": 76,
+      "yer": "Kalın ve orta tel, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küçük bas partisi",
+     "anlatim": "Bu parti bu ders için yazıldı. Birinci ölçü G2, D3, G2, D3. İkinci ölçü D3, A3, D3, A3. Üçüncü ölçü birincinin aynısı. Son ölçü D3 ve G2, ikişer sayı.",
+     "bak": "İkinci ölçüde bir tel yukarı geçtin mi?",
+     "kontrol": "Bas yürüyor, yükseliyor ve kalın Sol sesinde duruyor.",
+     "kurtarma": "İkinci ölçüye geçiş zorsa D3, D3 geçişini ayrı çalış.",
+     "ipucu": "Sol evi, Re evi, yine Sol.",
+     "en": {
+      "baslik": "A small bass part",
+      "anlatim": "This part was written for this lesson. Bar one: G2, D3, G2, D3. Bar two: D3, A3, D3, A3. Bar three repeats bar one. The last bar is D3 and G2, two beats each.",
+      "bak": "Did you move one string up in bar two?",
+      "kurtarma": "If the change to bar two is hard, practise the join D3, D3 alone.",
+      "ipucu": "G home, D home, G again.",
+      "yer": "Three strings, open"
+     },
+     "hedef": {
+      "notalar": "G2 D3 G2 D3 D3 A3 D3 A3 G2 D3 G2 D3 D3 G2",
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2",
+      "tempo": 84,
+      "yer": "Üç tel, boş"
+     }
+    }
+   ]
+  }
+ ]
+}

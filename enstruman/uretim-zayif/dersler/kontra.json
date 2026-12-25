@@ -1,0 +1,471 @@
+{
+ "dersler": [
+  {
+   "id": "kontra-1",
+   "enstruman": "kontra",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Üç tel, tek yay",
+   "en": "Three strings, one bow",
+   "alt": "Kontrayı yan çevir, üç teli birlikte çal",
+   "alt_en": "Turn the kontra on its side and sound all three strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Çalgıyı yan çevir",
+     "anlatim": "Kontra, Erdel halk müziğinin üç telli, düz köprülü viyolasıdır. Alt ucunu göğsüne daya, gövdeyi sol ön koluna yatır. Telleri neredeyse dik duracak biçimde çevir. Sapı başparmağınla işaret parmağın arasında tut.",
+     "bak": "Çalgı göğsüne ve ön koluna rahatça dayanıyor mu?",
+     "kontrol": "Çalgı iki yerden destekli ve sallanmıyor.",
+     "kurtarma": "Rahat değilse dayadığın yeri biraz değiştir. Köy kontracıları da farklı yerlere dayar.",
+     "ipucu": "Göğüs, ön kol, dik teller.",
+     "en": {
+      "baslik": "Turn it on its side",
+      "anlatim": "The kontra is the three-string, flat-bridged viola of Transylvanian folk music. Rest its lower end on your chest and lay the body on your left forearm. Turn it so the strings stand almost upright. Hold the neck between thumb and index finger.",
+      "bak": "Does it rest easily on your chest and forearm?",
+      "kurtarma": "If it feels awkward, shift the support point a little. Village players also rest it in different places.",
+      "ipucu": "Chest, forearm, upright strings."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Üç sesi tanı",
+     "anlatim": "Akort cihazını aç, telleri tek tek hafifçe çek. Tuş tahtasına önden bakınca soldan sağa Sol G3, Re D4 ve La A3 duymalısın. La, ortadaki Re’den daha kalındır. Teli zorlama; uymuyorsa akort için yardım al.",
+     "bak": "Cihazda harf de oktav numarası da uyuyor mu?",
+     "kontrol": "En ince ses kenardan değil, ortadaki telden geliyor.",
+     "kurtarma": "Bir ses tutmuyorsa o teli yalnız çalıp yeniden bak.",
+     "ipucu": "G3, D4, A3. En ince olan ortada.",
+     "en": {
+      "baslik": "Meet the three pitches",
+      "anlatim": "Turn on a tuner and gently pluck each string. Facing the fingerboard, from left to right you should hear G3, D4 and A3. The A is lower than the D in the middle. Never force a string; if it is off, get help with tuning.",
+      "bak": "Do both letter and octave number match?",
+      "kurtarma": "If one note is off, play that string alone and check again.",
+      "ipucu": "G3, D4, A3. The highest is in the middle."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yayı yukarıdan aşağıya",
+     "anlatim": "Kolunu gövdenden ayırma. Yayı üç telin üstüne birden koy ve dik biçimde hareket ettir. A yayın aşağı, Y yukarı gidişidir. Birde A çek, dört sayı sürdür. Sonra Y ile dört sayı dön.",
+     "bak": "Yay tellerle dik açı yapıyor mu?",
+     "kontrol": "Üç tel aynı anda ve benzer güçte duyuluyor.",
+     "kurtarma": "Bir tel susuyorsa yayı düz köprüye koşut tut.",
+     "ipucu": "Yay dik iner, dik çıkar.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Bow from top to bottom",
+      "anlatim": "Keep your arm by your side. Set the bow on all three strings and move it vertically. A is the bow going down, Y going up. Draw A on one and sustain for four counts. Return with Y for four counts.",
+      "bak": "Does the bow cross the strings at a right angle?",
+      "kurtarma": "If one string is silent, line the bow up with the flat bridge.",
+      "ipucu": "Straight down, straight up."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki sayıda bir dön",
+     "anlatim": "Şimdi yön iki sayıda bir değişiyor: birde A, üçte Y. Parmaklarını tellere basma. Köyde öğrenenler de önce tek bir akorda kalıp yalnız yayla uğraşırdı.",
+     "bak": "Dönüşte ses kopuyor mu?",
+     "kontrol": "Her ölçüde bir aşağı, bir yukarı yay duyuyorsun.",
+     "kurtarma": "Ses kopuyorsa yayı telden kaldırmadan yön değiştir.",
+     "ipucu": "Aşağı iki sayı, yukarı iki sayı.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Turn every two counts",
+      "anlatim": "Now the direction changes every two counts: A on one, Y on three. Do not press any strings. Village learners also stayed on one chord first and worked only on the bow.",
+      "bak": "Does the sound break at the turn?",
+      "kurtarma": "If it breaks, change direction without lifting the bow.",
+      "ipucu": "Down for two, up for two."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kontra-2",
+   "enstruman": "kontra",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Yayın sesi nerede?",
+   "en": "Where the bow finds its sound",
+   "alt": "Köprüye yakın, köprüden uzak ve vurgulu başlangıç",
+   "alt_en": "Near the bridge, away from it, and an accented start",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Her sayıda bir yay",
+     "anlatim": "Dans çalan kontracı ilk yayı hep aşağı doğru çeker. Sen de A ile başla ve her sayıda yön değiştir: A, Y, A, Y. Kalıbı iki ölçü boyunca sürdür.",
+     "bak": "İlk yay aşağı mı gidiyor?",
+     "kontrol": "Dört sayıda dört ayrı yay duyuluyor.",
+     "kurtarma": "Yetişemiyorsan yayın daha kısa bir parçasını kullan.",
+     "ipucu": "İlk yay hep aşağı.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One bow per count",
+      "anlatim": "A dance kontra player always begins with a stroke that moves downward. Start with A and change direction on every count: A, Y, A, Y. Play two bars.",
+      "bak": "Does the first stroke go down?",
+      "kurtarma": "If you cannot keep up, use a shorter part of the bow.",
+      "ipucu": "The first stroke always goes down."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Parlak ses, yumuşak ses",
+     "anlatim": "Yay köprüye yakınken ses parlak ve güçlüdür; uzaklaşınca yumuşar ve kısılır. İlk dört sayıyı köprüye yakın, sonraki dört sayıyı biraz uzakta çal. A birde, Y üçte başlar.",
+     "bak": "İki ölçünün rengi farklı mı?",
+     "kontrol": "İlk ölçü parlak, ikinci ölçü yumuşak geliyor.",
+     "kurtarma": "Fark yoksa yayı ikinci ölçüde köprüden biraz daha uzağa al.",
+     "ipucu": "Yakın parlak, uzak yumuşak.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Bright sound, soft sound",
+      "anlatim": "Near the bridge the sound is bright and strong; farther away it gets softer and quieter. Play the first four counts near the bridge and the next four a little away. A starts on one, Y on three.",
+      "bak": "Do the two bars have different colors?",
+      "kurtarma": "If you hear no difference, move farther from the bridge in bar two.",
+      "ipucu": "Near is bright, far is soft."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Hızlı başla, yavaş sürdür",
+     "anlatim": "Köy kontracısı vurguyu yaya basarak değil, yayı birden hızlandırarak verir. Birde yayı çabucak kaydır, iki ve üçte sakince sürdür. Önce A, sonraki üç sayıda Y ile.",
+     "bak": "Her yayın başı daha belirgin mi?",
+     "kontrol": "Her üç sayının ilkinde kısa bir vurgu duyuluyor.",
+     "kurtarma": "Ses gıcırdıyorsa bastırmayı bırak, yalnız hızı değiştir.",
+     "ipucu": "Vurgu hızdan gelir, baskıdan değil.",
+     "hedef": {
+      "vurus": "A - - Y - -",
+      "tempo": 60,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Quick start, slow finish",
+      "anlatim": "A village kontra player makes an accent by suddenly speeding up the bow, not by pressing harder. Move the bow quickly on one, then calmly through two and three. First with A, then with Y for the next three.",
+      "bak": "Does each stroke begin more clearly?",
+      "kurtarma": "If it scratches, stop pressing and change only the speed.",
+      "ipucu": "The accent comes from speed, not pressure."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kontra-3",
+   "enstruman": "kontra",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Lassú dűvő",
+   "en": "Lassú dűvő",
+   "alt": "Bir yayda iki vurgu: ağır dansların eşliği",
+   "alt_en": "Two accents in one bow: backing for slow dances",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Bir yayda iki vurgu",
+     "anlatim": "Lassú dűvő, “laşşu düvö” diye okunur ve dört vuruşlu ağır eşliktir. A A, tek bir aşağı yayda iki vurgudur: biri yayın başında, biri ortasında. Y Y de aynısını yukarı yapar.",
+     "bak": "Yay iki vurgu arasında duruyor mu, sürüyor mu?",
+     "kontrol": "Dört sayıda dört vurgu var, ama yön yalnız bir kez değişiyor.",
+     "kurtarma": "İkinci vurguya yay kalmıyorsa birincide daha az yay harca.",
+     "ipucu": "Yayı ikiye böl.",
+     "hedef": {
+      "vurus": "A A Y Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two accents in one bow",
+      "anlatim": "Lassú dűvő, roughly \"LAH-shoo DOO-vur\", is a slow backing in four. A A means two accents inside one downward stroke: one at the start of the bow, one in the middle. Y Y does the same going up.",
+      "bak": "Does the bow stop between accents, or keep moving?",
+      "kurtarma": "If you run out of bow, use less on the first accent.",
+      "ipucu": "Split the bow in two."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İkinci ve dördüncü sayı ağırlaşsın",
+     "anlatim": "Erdel danslarında ikinci ve dördüncü vuruş çoğu kez birinciden güçlü çalınır. Aynı yayla say: bir, İKİ, üç, DÖRT. Büyük harfli sayılarda yayı biraz daha hızlı kaydır.",
+     "bak": "Ağırlık ikide ve dörtte mi?",
+     "kontrol": "İkinci ve dördüncü sayı öbürlerinden belirgin.",
+     "kurtarma": "Ağırlık yine bire kayıyorsa önce sayıları sesli söyle.",
+     "ipucu": "Bir, İKİ, üç, DÖRT.",
+     "hedef": {
+      "vurus": "A A Y Y A A Y Y",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Lean on two and four",
+      "anlatim": "In Transylvanian dances, beats two and four are often played stronger than one. Use the same bowing and count: one, TWO, three, FOUR. Move the bow a little faster on the capital counts.",
+      "bak": "Is the weight on two and four?",
+      "kurtarma": "If the weight slips back to one, say the counts aloud first.",
+      "ipucu": "One, TWO, three, FOUR."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört ölçü durmadan",
+     "anlatim": "Dansçılar eşliğe yaslanır, o yüzden yay hiç kesilmez. Dört ölçü boyunca A A Y Y yayını sürdür. Ölçü sonunda durma, hemen yeniden aşağı başla. Kolun yorulursa bırak ve dinlen.",
+     "bak": "Dördüncü ölçü birincisiyle aynı hızda mı?",
+     "kontrol": "On altı sayı boyunca ses kesilmiyor.",
+     "kurtarma": "Hızlanıyorsan ayağınla hafifçe vuruş tut.",
+     "ipucu": "Aşağı iki, yukarı iki, hiç durma.",
+     "hedef": {
+      "vurus": "A A Y Y A A Y Y A A Y Y A A Y Y",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four bars without stopping",
+      "anlatim": "Dancers lean on the backing, so the bow never breaks off. Keep the A A Y Y bowing going for four bars. Do not stop at the end of a bar; go straight down again. If your arm tires, stop and rest.",
+      "bak": "Is bar four at the same speed as bar one?",
+      "kurtarma": "If you speed up, tap the beat lightly with your foot.",
+      "ipucu": "Two down, two up, never stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kontra-4",
+   "enstruman": "kontra",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Duran yay",
+   "en": "The bow that stops",
+   "alt": "Vurgudan sonra sessizlik",
+   "alt_en": "Silence after the accent",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İki vurgu, iki sus",
+     "anlatim": "Bazı danslarda yay ikinci vurgudan sonra durur. Birde ve ikide A A çal, üçte ve dörtte sus. Sonra aynı şeyi Y Y ile yap. Durmak için yayı tele bastırma; elini durdurman yeter.",
+     "bak": "Yay sessizce mi duruyor?",
+     "kontrol": "Üçüncü ve dördüncü sayı bütünüyle sessiz.",
+     "kurtarma": "Dururken gıcırtı çıkıyorsa parmaklarını gevşet.",
+     "ipucu": "Elin durur, baskı artmaz.",
+     "hedef": {
+      "vurus": "A A - - Y Y - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two accents, two rests",
+      "anlatim": "In some dances the bow stops after the second accent. Play A A on one and two, rest on three and four. Then do the same with Y Y. Do not press the bow into the strings to stop; just stop your hand.",
+      "bak": "Does the bow stop quietly?",
+      "kurtarma": "If it creaks as you stop, loosen your fingers.",
+      "ipucu": "The hand stops, the pressure stays."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sus kısalıyor",
+     "anlatim": "Şimdi sus tek sayı: A A sus, Y Y sus. Üçe kadar say: bir, iki, sus. Susun işi önemlidir. Arkasından gelen vurguyu öne çıkarır ve hızı tutar.",
+     "bak": "Susu acele edip kısaltıyor musun?",
+     "kontrol": "Her üç sayının üçüncüsü sessiz.",
+     "kurtarma": "Hızlanıyorsan susta “sus” diye fısılda.",
+     "ipucu": "Sus da ritmin parçası.",
+     "hedef": {
+      "vurus": "A A - Y Y -",
+      "tempo": 66,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "A shorter rest",
+      "anlatim": "Now the rest is one count: A A rest, Y Y rest. Count to three: one, two, rest. The rest matters. It makes the next accent stand out and holds the tempo.",
+      "bak": "Are you rushing the rest?",
+      "kurtarma": "If you speed up, whisper \"rest\" on the third count.",
+      "ipucu": "The rest is part of the rhythm."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kesintisiz, sonra kesintili",
+     "anlatim": "İki yolu birleştir. İlk ölçüde A A Y Y ile hiç durma. İkinci ölçüde A A çal, üç ve dörtte sus. Bu bir alıştırmadır, belli bir dansın kalıbı değildir.",
+     "bak": "İki ölçünün farkı duyuluyor mu?",
+     "kontrol": "İlk ölçü dolu, ikinci ölçünün sonu boş.",
+     "kurtarma": "Karışıyorsa iki ölçüyü ayrı ayrı çal, sonra birleştir.",
+     "ipucu": "Dolu ölçü, boşluklu ölçü.",
+     "hedef": {
+      "vurus": "A A Y Y A A - -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Flowing, then broken",
+      "anlatim": "Join the two ways. In bar one play A A Y Y without stopping. In bar two play A A and rest on three and four. This is an exercise, not the pattern of a particular dance.",
+      "bak": "Can you hear the difference between the bars?",
+      "kurtarma": "If it gets muddled, play the bars apart, then join them.",
+      "ipucu": "A full bar, then a bar with space."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kontra-5",
+   "enstruman": "kontra",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Esztam: arada çal",
+   "en": "Esztam: play in between",
+   "alt": "Bas vuruşu verir, kontra araya girer",
+   "alt_en": "The bass gives the beat, the kontra fills the gap",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Ayak bas, el kontra",
+     "anlatim": "Esztam, “estam” diye okunur. Kontrabas ana vuruşu, kontra iki vuruşun arasını çalar. Yayı bırak. “Bir ve iki ve” diye say, sayılarda ayağını vur, her “ve”de el çırp: ikinci ve dördüncü simge.",
+     "bak": "El ile ayak hiç üst üste geliyor mu?",
+     "kontrol": "Ayak ve el sırayla duyuluyor.",
+     "kurtarma": "Karışıyorsa önce yalnız ayağını vur, eli sonra ekle.",
+     "ipucu": "Ayak, el, ayak, el.",
+     "hedef": {
+      "vurus": "- X - X - X - X",
+      "tempo": 100,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Foot is bass, hands are kontra",
+      "anlatim": "In esztam (\"ESS-tahm\") the double bass plays the main beat and the kontra plays between beats. Put the bow down. Count \"one and two and\", tap your foot on the numbers and clap on each \"and\": the second and fourth symbols.",
+      "bak": "Do hand and foot ever land together?",
+      "kurtarma": "If it gets muddled, tap the foot alone, then add the hands.",
+      "ipucu": "Foot, hand, foot, hand."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa esztam",
+     "anlatim": "Yayı al, ayağın saymayı sürdürsün. İlk “ve”de kısa bir A, ikinci “ve”de kısa bir Y çal. Yay her sesten sonra dursun. Esztam da aşağı yayla başlar.",
+     "bak": "Sayıların kendisinde yay susuyor mu?",
+     "kontrol": "Sesler ayak vuruşlarının tam arasına düşüyor.",
+     "kurtarma": "Ayakla birlikte çalıyorsan yavaşla ve “ve”leri sesli söyle.",
+     "ipucu": "Sayıda sus, “ve”de çal.",
+     "hedef": {
+      "vurus": "- A - Y - A - Y",
+      "tempo": 92,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Short esztam",
+      "anlatim": "Take the bow and keep the foot counting. Play a short A on the first \"and\", a short Y on the second. Let the bow stop after each sound. Esztam also begins with a down stroke.",
+      "bak": "Is the bow silent on the numbers themselves?",
+      "kurtarma": "If you play with the foot, slow down and say the \"ands\" aloud.",
+      "ipucu": "Rest on the number, play on the \"and\"."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uzun esztam",
+     "anlatim": "Erdel’de uzun esztam da yaygındır. Aynı yerlerde başla, ama sesi kısa kesme: A’yı Y’ye, Y’yi yeni A’ya kadar uzat. Çizgiler burada yeni bir ses değil, süren sestir.",
+     "bak": "Ses vuruşların üstünde de sürüyor mu?",
+     "kontrol": "Başlangıçlar arada, ses ise kesintisiz.",
+     "kurtarma": "Yay bitiyorsa daha yavaş kaydır.",
+     "ipucu": "Arada başla, sonuna kadar sürdür.",
+     "hedef": {
+      "vurus": "- A - Y - A - Y",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Long esztam",
+      "anlatim": "Long esztam is also common in Transylvania. Start in the same places but do not cut the sound: stretch A until Y, and Y until the next A. Here the dashes mean the sound carries on, not a new note.",
+      "bak": "Does the sound carry over the beats?",
+      "kurtarma": "If you run out of bow, move it more slowly.",
+      "ipucu": "Start in between, sustain to the next."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kontra-6",
+   "enstruman": "kontra",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Dans eşliği",
+   "en": "Backing a dance",
+   "alt": "Öğrendiğin yayları bir parçada birleştir",
+   "alt_en": "Join your bowings in one short piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Ağırdan hafife geç",
+     "anlatim": "Önce dört sayı kesintisiz dűvő: A A Y Y. Ardından dört sayı esztam: sus A sus Y. Hız değişmez, yalnız yayın işi değişir. Boş telleri çal, sol elin rahat kalsın.",
+     "bak": "Geçişte vuruş kayıyor mu?",
+     "kontrol": "İlk yarı dolu, ikinci yarı aralı duyuluyor.",
+     "kurtarma": "Kayıyorsa ayağını her sayıda vur.",
+     "ipucu": "Dolu dört, aralı dört.",
+     "hedef": {
+      "vurus": "A A Y Y - A - Y",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "From heavy to light",
+      "anlatim": "First four counts of flowing dűvő: A A Y Y. Then four counts of esztam: rest A rest Y. The speed stays the same, only the bow's job changes. Play open strings and keep the left hand relaxed.",
+      "bak": "Does the beat slip at the change?",
+      "kurtarma": "If it slips, tap your foot on every count.",
+      "ipucu": "Four full, four in between."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ezgiye yer aç",
+     "anlatim": "Kontra ezgiyi çalmaz, altını doldurur. Bir arkadaşın bildiği dört vuruşlu bir türküyü söylesin, sen iki ölçü çal: A A Y Y, sonra A A sus sus. Arkadaşını duyacak kadar hafif çal.",
+     "bak": "Şarkıyı duyabiliyor musun?",
+     "kontrol": "Arkadaşın söylerken vuruşu kaybetmiyor.",
+     "kurtarma": "O bocalıyorsa ona değil, ayağının vuruşuna uy ve yavaşla.",
+     "ipucu": "Eşlik dinleyerek çalınır.",
+     "hedef": {
+      "vurus": "A A Y Y A A - -",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Make room for the tune",
+      "anlatim": "The kontra does not play the tune; it fills in underneath. Ask a friend to sing a song in four that they know while you play two bars: A A Y Y, then A A rest rest. Play softly enough to hear them.",
+      "bak": "Can you hear the song?",
+      "kurtarma": "If they stumble, slow down and follow your steady foot.",
+      "ipucu": "Backing means listening."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Küçük bir dans",
+     "anlatim": "Dört ölçülük bir alıştırma: iki ölçü dűvő, birer A A Y Y. Sonra iki ölçü esztam, sus A sus Y. Bitince yayı telden kaldır ve sesi dinle. Kolun ağrırsa dur, dinlen.",
+     "bak": "Dört ölçüyü durmadan bitirdin mi?",
+     "kontrol": "Eşlik baştan sona aynı hızda gidiyor.",
+     "kurtarma": "Takıldığın ölçüyü ayrı çal, sonra baştan al.",
+     "ipucu": "İki ölçü dűvő, iki ölçü esztam.",
+     "hedef": {
+      "vurus": "A A Y Y A A Y Y - A - Y - A - Y",
+      "tempo": 84,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A small dance",
+      "anlatim": "A four-bar exercise: two bars of dűvő, A A Y Y each. Then two bars of esztam, rest A rest Y. At the end lift the bow and listen. If your arm hurts, stop and rest.",
+      "bak": "Did you finish four bars without stopping?",
+      "kurtarma": "Play the bar that trips you alone, then start over.",
+      "ipucu": "Two bars dűvő, two bars esztam."
+     }
+    }
+   ]
+  }
+ ]
+}

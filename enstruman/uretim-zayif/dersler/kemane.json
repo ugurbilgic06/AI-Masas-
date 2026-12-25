@@ -1,0 +1,566 @@
+{
+ "dersler": [
+  {
+   "id": "kemane-1",
+   "enstruman": "kemane",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Sol dizinde, dimdik",
+   "en": "Upright on your left leg",
+   "alt": "Oturarak tut, yayı çek, ince Sol'ü duyur",
+   "alt_en": "Hold it seated, draw the bow, sound the high G",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Bacağına yasla",
+     "anlatim": "Kemane, Kuzey Makedonya'nın doğusunda yaşayan, armut gövdeli yaylı bir çalgıdır. Otur, alt ucunu sol bacağına, dizinin üst yanına daya. Çalgıyı gövdene paralel ve dik tut. Sol elin sapı tutsun.",
+     "bak": "Sap yukarı mı bakıyor?",
+     "kontrol": "Çalgı sol bacağında dik duruyor.",
+     "kurtarma": "Yana yatıyorsa alt ucu bacağında yeniden yerleştir.",
+     "ipucu": "Dizin biraz üstü, sap yukarı.",
+     "en": {
+      "baslik": "Rest it on your leg",
+      "anlatim": "The kemane is a pear-shaped bowed instrument that lives on in eastern North Macedonia. Sit and rest its lower tip on your left leg, just above the knee. Hold it upright, parallel to your body. Your left hand holds the neck.",
+      "bak": "Is the neck pointing up?",
+      "kurtarma": "If it leans sideways, set the tip on your leg again.",
+      "ipucu": "Just above the knee, neck up."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Yayı kendine göre tut",
+     "anlatim": "Yayı sağ eline al. Kemanecilerde tek bir yay tutuşu kuralı yoktur, herkes elini yormayan biçimi bulur. Uzun süre çalabileceğin gevşek bir tutuş ara. Elin rahatsız olursa dur ve dinlen.",
+     "bak": "Parmakların sıkıyor mu?",
+     "kontrol": "Yayı sıkmadan havada gezdirebiliyorsun.",
+     "kurtarma": "Elin kasılırsa yayı bırak, silkele, yeniden al.",
+     "ipucu": "En iyi tutuş yormayandır.",
+     "en": {
+      "baslik": "Hold the bow your way",
+      "anlatim": "Take the bow in your right hand. Kemane players have no single rule for the bow grip, each finds one that doesn't tire the hand. Look for a loose grip you could keep for a long time. Stop and rest if it feels uncomfortable.",
+      "bak": "Are your fingers squeezing?",
+      "kurtarma": "If your hand tenses, put the bow down, shake it out and start again.",
+      "ipucu": "The best grip is the one that doesn't tire you."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Birinci tel: ince Sol",
+     "anlatim": "Üç telli kemanede birinci tel ince Sol'dur. Tele parmak değdirmeden yayı yavaşça çek. İki vuruşluk dört Sol çal ve her birini sonuna kadar dinle.",
+     "bak": "Yay telin üstünde kayıp gidiyor mu?",
+     "kontrol": "Dört uzun Sol duyuyorsun.",
+     "kurtarma": "Ses pürüzlüyse yayı biraz daha hafif bastır.",
+     "ipucu": "Boş tel, uzun yay.",
+     "hedef": {
+      "notalar": "G4 G4 G4 G4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "First string: high G",
+      "anlatim": "On a three-string kemane the first string is the high G. Draw the bow slowly without touching the string with a finger. Play four Gs of two beats and listen to the end of each.",
+      "bak": "Does the bow skid along the string?",
+      "kurtarma": "If the sound is rough, press a little less.",
+      "ipucu": "Open string, long bow."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Git ve dön",
+     "anlatim": "A yayın bir yöne, Y ters yöne gidişidir. İnce Sol telinde sekiz çekiş yap, her biri bir vuruş. Dönüşte sesi koparmamaya çalış, çünkü kemanede bağlı çalış ağır basar.",
+     "bak": "Dönüşte boşluk var mı?",
+     "kontrol": "Sekiz çekiş tek bir akış gibi duyuluyor.",
+     "kurtarma": "Boşluk kalıyorsa yayın daha kısa bir bölümünü kullan.",
+     "ipucu": "Dönüş yumuşak olsun.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "There and back",
+      "anlatim": "A is the bow going one way, Y is it going the other. Make eight strokes on the high G string, one beat each. Try not to break the sound at the turn, because smooth connected playing is the kemane's main style.",
+      "bak": "Is there a gap at the turn?",
+      "kurtarma": "If there is, use a shorter part of the bow.",
+      "ipucu": "Make the turn soft."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemane-2",
+   "enstruman": "kemane",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Üç telin akordu",
+   "en": "How the three strings are tuned",
+   "alt": "Sol, bir oktav pes Sol ve Re",
+   "alt_en": "G, the G an octave lower, and D",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İkinci tel: pes Sol",
+     "anlatim": "İkinci tel de Sol'dur ama birinciden bir oktav pestir. Önce iki vuruşluk ince Sol, sonra iki vuruşluk pes Sol çal ve yinele. İkisi aynı sesin büyüğü ve küçüğü gibidir.",
+     "bak": "İki Sol birbirine kaynıyor mu?",
+     "kontrol": "Biri ince, biri pes iki Sol duyuyorsun.",
+     "kurtarma": "Uyumsuz geliyorsa çalmadan önce akordu denetle.",
+     "ipucu": "Aynı ad, farklı yükseklik.",
+     "hedef": {
+      "notalar": "G4 G3 G4 G3",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Second string: low G",
+      "anlatim": "The second string is also G, but one octave below the first. Play a two-beat high G, then a two-beat low G, and repeat. They are like the big and small version of one note.",
+      "bak": "Do the two Gs blend?",
+      "kurtarma": "If they clash, check the tuning before you play.",
+      "ipucu": "Same name, different height."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üçüncü tel: Re",
+     "anlatim": "Üçüncü tel Re'dir ve ince Sol'den bir dörtlü pestir. İki vuruşluk dört Re çal. Tel değiştirirken yayı kaldırmak yerine eğimini azıcık değiştir.",
+     "bak": "Re, iki Sol'ün arasında mı duruyor?",
+     "kontrol": "Re, ince Sol'den pes, kalın Sol'den ince geliyor.",
+     "kurtarma": "İki tel birden sesleniyorsa eğimi biraz daha değiştir.",
+     "ipucu": "Re ortadaki yükseklik.",
+     "hedef": {
+      "notalar": "D4 D4 D4 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Third string: D",
+      "anlatim": "The third string is D, a fourth below the high G. Play four Ds of two beats. To change strings, tilt the bow slightly instead of lifting it.",
+      "bak": "Does D sit between the two Gs?",
+      "kurtarma": "If two strings sound at once, tilt a little more.",
+      "ipucu": "D is the middle height."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Pesten inceye",
+     "anlatim": "Üç teli yükseklik sırasıyla çal: pes Sol, Re, ince Sol. İlk ikisi birer vuruş, sonuncusu iki vuruş sürsün. Sonra aynı yolu yinele.",
+     "bak": "Teller yan yana mı, sıra atlıyor mu?",
+     "kontrol": "Sesler her turda yükseliyor.",
+     "kurtarma": "Şaşırırsan önce telleri adlarını söyleyerek göster.",
+     "ipucu": "İkinci, üçüncü, birinci tel.",
+     "hedef": {
+      "notalar": "G3 D4 G4 G3 D4 G4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "From low to high",
+      "anlatim": "Play the three strings in order of pitch: low G, D, high G. The first two last one beat, the last one two beats. Then repeat the same path.",
+      "bak": "Are you going to the neighbour string or skipping one?",
+      "kurtarma": "If you get lost, first point at the strings and say their names.",
+      "ipucu": "Second, third, first string."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Akordu kulakla sına",
+     "anlatim": "Kemaneciler önce birinci teli akort eder, ötekileri ona göre ayarlar. Birinci ve ikinci teli art arda çal, sonra birinci ve üçüncüyü. Burguyu ancak azar azar çevir, fazla gerilen tel kopabilir.",
+     "bak": "Pes Sol, ince Sol'ün aynısı gibi mi duyuluyor?",
+     "kontrol": "Hangi telin kaydığını söyleyebiliyorsun.",
+     "kurtarma": "Kararsızsan elektronik akort aygıtına bak.",
+     "ipucu": "Önce birinci tel.",
+     "en": {
+      "baslik": "Test the tuning by ear",
+      "anlatim": "Kemane players tune the first string first and set the others from it. Play the first and second strings one after the other, then the first and third. Turn a peg only a tiny bit at a time, an overtightened string can snap.",
+      "bak": "Does the low G sound like the same note as the high one?",
+      "kurtarma": "If you aren't sure, check with an electronic tuner.",
+      "ipucu": "First string first."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemane-3",
+   "enstruman": "kemane",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Uzun yay, kısa yay",
+   "en": "Long bows, short bows",
+   "alt": "Süreleri ve susları ayır",
+   "alt_en": "Tell note lengths and rests apart",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Dört vuruşluk nefes",
+     "anlatim": "Tek yayla dört vuruş süren bir ince Sol çal, sonra ters yayla bir tane daha. Yayı baştan sona eşit hızda götür ki uç kısmına gelmeden sayı bitsin.",
+     "bak": "Üçüncü vuruşta yay bitiyor mu?",
+     "kontrol": "Her Sol dört sayı boyunca sürüyor.",
+     "kurtarma": "Yay yetmiyorsa daha yavaş başla.",
+     "ipucu": "Hızını sayıya böl.",
+     "hedef": {
+      "notalar": "G4 G4",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A four-beat breath",
+      "anlatim": "Play one high G that lasts four beats in a single bow, then another with the bow coming back. Move at an even speed so that you don't run out of bow before the count ends.",
+      "bak": "Do you run out on beat three?",
+      "kurtarma": "If the bow isn't long enough, start more slowly.",
+      "ipucu": "Share the bow among the beats."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun, kısa, kısa",
+     "anlatim": "İki vuruşluk ince Sol'den sonra bir vuruşluk iki Re çal. Kalıbı iki kez yinele. Uzun seste yay yavaş, kısa seslerde daha az yay kullan.",
+     "bak": "Kısa seslerde hızlanıyor musun?",
+     "kontrol": "Uzun, kısa, kısa sırası açıkça duyuluyor.",
+     "kurtarma": "Kaçıyorsan sayıyı sesli söyle.",
+     "ipucu": "Uzuna çok yay, kısaya az.",
+     "hedef": {
+      "notalar": "G4 D4 D4 G4 D4 D4",
+      "sureler": "2 1 1 2 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Long, short, short",
+      "anlatim": "After a two-beat high G, play two one-beat Ds. Do the pattern twice. Move the bow slowly on the long note and use less of it on the short ones.",
+      "bak": "Do you rush the short notes?",
+      "kurtarma": "If you do, count out loud.",
+      "ipucu": "Much bow for long, little for short."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Susta yayı durdur",
+     "anlatim": "Üç çekiş yap, dördüncü vuruşta sus. İkinci ölçü ters yönden başlar: önce A Y A, sonra Y A Y. Yayı susta telin üstünde kıpırdatmadan beklet.",
+     "bak": "Susta tel çınlamayı sürdürüyor mu?",
+     "kontrol": "Her üç sesten sonra bir vuruşluk sessizlik var.",
+     "kurtarma": "Yay sallanıyorsa susta daha hafif bastır.",
+     "ipucu": "Üç ses, bir bekleyiş.",
+     "hedef": {
+      "vurus": "A Y A - Y A Y -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Stop the bow on the rest",
+      "anlatim": "Make three strokes and rest on beat four. The second bar begins the other way: first A Y A, then Y A Y. Keep the bow still on the string during the rest.",
+      "bak": "Does the string go on ringing in the rest?",
+      "kurtarma": "If the bow wobbles, let it lie more lightly.",
+      "ipucu": "Three sounds, one wait."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkiye bölünen vuruş",
+     "anlatim": "Bir vuruşa iki kısa Re sığdır, ardından bir vuruşluk ince Sol çal. Dört kez yinele. Bu bir alıştırmadır. Kısa seslerde yayı pek az oynat.",
+     "bak": "İki kısa ses eşit mi?",
+     "kontrol": "Kalıp dört kez aynı hızda geliyor.",
+     "kurtarma": "Tel değişimi geciktiriyorsa önce hepsini Re'de çal.",
+     "ipucu": "İki küçük, bir büyük.",
+     "hedef": {
+      "notalar": "D4 D4 G4 D4 D4 G4 D4 D4 G4 D4 D4 G4",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 0.5 0.5 1 0.5 0.5 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Splitting the beat",
+      "anlatim": "Fit two short Ds into one beat, then play a one-beat high G. Do it four times. This is an exercise. Barely move the bow on the short notes.",
+      "bak": "Are the two short notes equal?",
+      "kurtarma": "If the string change slows you down, play it all on D first.",
+      "ipucu": "Two small, one big."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemane-4",
+   "enstruman": "kemane",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Bordun ve tırnak",
+   "en": "Drone and fingernail",
+   "alt": "Alttaki sesi tut, üst teli tırnakla değiştir",
+   "alt_en": "Keep the low sound, change the top string with a nail",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İki tel birlikte",
+     "anlatim": "Kemanenin rengi bordundan gelir: bir tel ezgiyi, öteki hep aynı pes sesi çalar. Yayı birinci ve ikinci tele birlikte değdir. Sekiz çekişte iki Sol'ü birden duyur.",
+     "bak": "Tellerden biri ötekini bastırıyor mu?",
+     "kontrol": "İnce ve pes Sol birlikte sürüyor.",
+     "kurtarma": "Biri kayboluyorsa yayın eğimini ona doğru çevir.",
+     "ipucu": "Bir yay, iki tel.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two strings together",
+      "anlatim": "The colour of the kemane comes from its drone: one string plays the tune, the other holds the same low sound. Let the bow touch the first and second strings together. Sound both Gs for eight strokes.",
+      "bak": "Is one string drowning the other?",
+      "kurtarma": "If one disappears, tilt the bow towards it.",
+      "ipucu": "One bow, two strings."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Tırnağı tele değdir",
+     "anlatim": "Birinci telde sesler çoğunlukla tırnakla bulunur. Dört parmağının tırnakları bu tele yandan dokunur, bastırmaz. İşaret parmağının tırnağını tele değdir, yayı çek, sonra parmağını kaldır.",
+     "bak": "Dokununca ses inceliyor mu?",
+     "kontrol": "Tırnak değince ses boş telden daha ince oluyor.",
+     "kurtarma": "Cızırtı varsa tırnağını tele biraz daha yakın tut.",
+     "ipucu": "Dokun, bastırma.",
+     "en": {
+      "baslik": "Nail on the string",
+      "anlatim": "On the first string the notes are mostly found with the nails. The nails of your four fingers touch this string and don't press it down. Lay the nail of your index finger on the string, draw the bow, then lift the finger.",
+      "bak": "Does the sound go up when you touch?",
+      "kurtarma": "If it buzzes, keep the nail closer to the string.",
+      "ipucu": "Touch, don't press."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş ve tırnaklı",
+     "anlatim": "Desende D boş birinci tel, T işaret parmağının tırnağıyla dokunulan aynı teldir. Bir D, bir T diye sekiz vuruş çal. Yay hep ikinci telin bordununu da çalsın.",
+     "bak": "Bordun T'lerde de sürüyor mu?",
+     "kontrol": "Üstteki ses değişirken alttaki hep aynı kalıyor.",
+     "kurtarma": "Bordun kesiliyorsa önce parmaksız iki teli çal.",
+     "ipucu": "Üst oynar, alt durur.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open and stopped",
+      "anlatim": "In the pattern D is the open first string and T is the same string touched with your index fingernail. Play eight beats: D, T, D, T. Let the bow keep the second string droning too.",
+      "bak": "Does the drone go on during T?",
+      "kurtarma": "If the drone stops, play the two strings without fingers first.",
+      "ipucu": "The top moves, the bottom stays."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki boş, iki tırnaklı",
+     "anlatim": "Şimdi parmağın iki vuruş telde kalsın: iki D, iki T, sonra yine iki D, iki T. Parmağın tele değdiği an ile yayın döndüğü anı birleştir.",
+     "bak": "Parmak yaydan önce mi iniyor?",
+     "kontrol": "Ses ikişer vuruşta bir değişiyor.",
+     "kurtarma": "Uyuşmuyorsa daha yavaş say.",
+     "ipucu": "Parmak ve yay aynı anda.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two open, two stopped",
+      "anlatim": "Now keep the finger on the string for two beats: two D, two T, then again two D, two T. Join the moment the finger lands with the moment the bow turns.",
+      "bak": "Does the finger land before the bow?",
+      "kurtarma": "If they don't match, count more slowly.",
+      "ipucu": "Finger and bow together."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemane-5",
+   "enstruman": "kemane",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Fısıltıdan orta sese",
+   "en": "From whisper to medium",
+   "alt": "Yayla ses gücünü ve vurguyu yönet",
+   "alt_en": "Shape loudness and accents with the bow",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Hafiften güçlüye",
+     "anlatim": "Kemanede sesin gücünü yay belirler. Dört vuruşluk iki ince Sol çal. Birincisini fısıltı kadar hafif, ikincisini orta güçte çal. Çok gür çalmak çalgıcıyı yorar, zorlama.",
+     "bak": "Yayın hangi hareketi sesi büyütüyor?",
+     "kontrol": "İkinci Sol birinciden belirgin biçimde güçlü.",
+     "kurtarma": "Fark azsa birinciyi daha da hafiflet.",
+     "ipucu": "Güç yaydan gelir.",
+     "hedef": {
+      "notalar": "G4 G4",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "From soft to strong",
+      "anlatim": "On the kemane the bow decides how strong the sound is. Play two high Gs of four beats. Make the first as light as a whisper and the second medium loud. Playing very loudly tires the player, so don't force it.",
+      "bak": "Which bow movement makes it grow?",
+      "kurtarma": "If the difference is small, make the first one even softer.",
+      "ipucu": "Strength comes from the bow."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Baştakini belirt",
+     "anlatim": "Dörtlü say ve yalnız birinci vuruşta yayı biraz daha hızlı çek. Öteki üç vuruş sakin kalsın. İki ölçü boyunca her birinci vuruş A yönüne gelir.",
+     "bak": "Vurgu omzunu kaldırıyor mu?",
+     "kontrol": "Her dört vuruşun başı kulağa çarpıyor.",
+     "kurtarma": "Vurgu duyulmuyorsa öteki üçünü hafiflet.",
+     "ipucu": "Bir güçlü, üç sakin.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Mark the first",
+      "anlatim": "Count in four and draw the bow slightly faster on beat one only. Leave the other three calm. In both bars, beat one falls on A.",
+      "bak": "Does the accent lift your shoulder?",
+      "kurtarma": "If you can't hear the accent, soften the other three.",
+      "ipucu": "One strong, three calm."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü sayım",
+     "anlatim": "Bu kez üçe kadar say. Yay her vuruşta döndüğü için birinci ölçü A, ikinci ölçü Y ile başlar. Vurguyu iki yönde de birinci vuruşa koy.",
+     "bak": "Y ile başlayan ölçü daha mı zayıf?",
+     "kontrol": "Dört ölçünün başı da eşit belirgin.",
+     "kurtarma": "Y zayıfsa yalnız Y ile başlayan ölçüyü yinele.",
+     "ipucu": "Yön değişir, vurgu yerinde kalır.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y A Y A Y",
+      "tempo": 80,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Counting in three",
+      "anlatim": "This time count to three. Because the bow turns on every beat, the first bar begins with A and the second with Y. Put the accent on beat one in both directions.",
+      "bak": "Is the bar that starts with Y weaker?",
+      "kurtarma": "If Y is weak, repeat just a bar that starts with it.",
+      "ipucu": "Direction changes, the accent stays."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Motifi kısa bitir",
+     "anlatim": "Kemaneciler bir motifin sonunu belirtmek için seyrek olarak kısa, yumuşak bir kesik ses kullanır. İnce Sol, Re, ince Sol, Re çal, sonra kısa bir pes Sol ile bitir ve üç buçuk vuruş dinle.",
+     "bak": "Son ses yumuşak mı, sert mi kesiliyor?",
+     "kontrol": "Son Sol belirgin biçimde kısa.",
+     "kurtarma": "Sert geliyorsa yayı telden çekmek yerine durdur.",
+     "ipucu": "Kısa ama yumuşak.",
+     "hedef": {
+      "notalar": "G4 D4 G4 D4 G3",
+      "sureler": "1 1 1 1 0.5",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Clip the ending",
+      "anlatim": "To mark the end of a motif, kemane players occasionally use a short, soft detached note. Play high G, D, high G, D, then finish with a short low G and listen for three and a half beats.",
+      "bak": "Is the last note cut softly or harshly?",
+      "kurtarma": "If it is harsh, stop the bow instead of pulling it off the string.",
+      "ipucu": "Short yet soft."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemane-6",
+   "enstruman": "kemane",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Türküye ve oyuna eşlik",
+   "en": "For song and dance",
+   "alt": "Soru cevap, küçük parça ve hızlanan son",
+   "alt_en": "Question and answer, a small piece and a faster ending",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Sor ve cevapla",
+     "anlatim": "Soru yukarıda: ince Sol, ince Sol, iki vuruşluk Re. Cevap aşağıda: Re, Re, iki vuruşluk pes Sol. Soruyu biraz güçlü, cevabı daha hafif çal. Bu bir alıştırmadır.",
+     "bak": "Cevap soruyu tamamlıyor gibi mi?",
+     "kontrol": "İki yarım birbirinden ayrı duyuluyor.",
+     "kurtarma": "Karışıyorsa arada bir an bekle.",
+     "ipucu": "Yukarıda sor, aşağıda cevapla.",
+     "hedef": {
+      "notalar": "G4 G4 D4 D4 D4 G3",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Ask and answer",
+      "anlatim": "The question is high: high G, high G, a two-beat D. The answer is low: D, D, a two-beat low G. Play the question a little stronger and the answer softer. This is an exercise.",
+      "bak": "Does the answer seem to finish the question?",
+      "kurtarma": "If they run together, wait a moment between them.",
+      "ipucu": "Ask up high, answer down low."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Şarkıya yer aç",
+     "anlatim": "Kemaneciler çoğu kez hem çalar hem söyler. Sekiz vuruş boyunca iki Sol'ü birlikte hafifçe çal ve üstüne sesini uzatarak mırıldan. Yay sesini bastırmasın.",
+     "bak": "Kendi sesini duyabiliyor musun?",
+     "kontrol": "Mırıldanırken yay düzenini koruyorsun.",
+     "kurtarma": "Zorsa önce yalnız çal, sonra yalnız mırıldan.",
+     "ipucu": "Çalgı altta, ses üstte.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 58,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Leave room for the voice",
+      "anlatim": "Kemane players often play and sing at once. For eight beats play the two Gs together lightly and hum a long note over them. Don't let the bow cover your voice.",
+      "bak": "Can you hear yourself?",
+      "kurtarma": "If it's hard, first only play, then only hum.",
+      "ipucu": "Instrument below, voice above."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küçük bir ezgi",
+     "anlatim": "Üç boş telle küçük bir parça: ince Sol, Re, ince Sol, Re, sonra pes Sol, Re ve iki vuruşluk ince Sol. Geleneksel değil, bu ders için yazıldı.",
+     "bak": "Hangi tel değişimi en zor?",
+     "kontrol": "Parça ince Sol'de başlayıp ince Sol'de bitiyor.",
+     "kurtarma": "Zor geçişi tek başına dört kez çalış.",
+     "ipucu": "Sekiz vuruş, üç tel.",
+     "hedef": {
+      "notalar": "G4 D4 G4 D4 G3 D4 G4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 72
+     },
+     "en": {
+      "baslik": "A small tune",
+      "anlatim": "A little piece on the three open strings: high G, D, high G, D, then low G, D and a two-beat high G. It isn't traditional, it was written for this lesson.",
+      "bak": "Which string change is hardest?",
+      "kurtarma": "Practise the hard change four times on its own.",
+      "ipucu": "Eight beats, three strings."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sona doğru hızlan",
+     "anlatim": "Halka oyunu ezgileri yinelenir ve sona doğru çoğunlukla biraz hızlanır. Bu sekiz vuruşluk kalıbı üç kez çal, her turda azıcık hızlan. Son turda durup dinle.",
+     "bak": "Hızlanırken çekişler eşit mi?",
+     "kontrol": "Üçüncü tur birinciden biraz hızlı ama düzenli.",
+     "kurtarma": "Dağılırsan ilk hıza dön.",
+     "ipucu": "Azar azar hızlan.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Speed up at the end",
+      "anlatim": "Dance tunes for the oro, the circle dance, are repeated and usually get slightly faster towards the end. Play this eight-beat pattern three times, a tiny bit faster each round. Then stop and listen.",
+      "bak": "Are the strokes even as you speed up?",
+      "kurtarma": "If it falls apart, return to the first speed.",
+      "ipucu": "Faster little by little."
+     }
+    }
+   ]
+  }
+ ]
+}

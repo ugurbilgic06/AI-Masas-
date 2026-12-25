@@ -1,0 +1,374 @@
+{
+ "dersler": [
+  {
+   "id": "wooden-fish-1",
+   "enstruman": "wooden-fish",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Balık elinde",
+   "en": "The fish in your hand",
+   "alt": "Tutuş ve ilk düzenli vuruşlar",
+   "alt_en": "Hold and first steady strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol el taşır, sağ el vurur",
+     "anlatim": "Muyu, içi oyuk ve yarıklı tahta bir çalgıdır; adı tahta balık demektir. Küçük muyuyu sol elinle destekle. Sağ eline küçük tokmağı al. Budist törenlerde kullanıldığı için ona özenle davran.",
+     "bak": "Tokmak sağ elinde mi?",
+     "kontrol": "Muyu sol elinde rahat duruyor, sağ elin boşta sallanabiliyor.",
+     "kurtarma": "Çalgı kayıyorsa sap kısmından tut.",
+     "ipucu": "Biri taşır, öbürü konuşur.",
+     "en": {
+      "baslik": "Left carries, right strikes",
+      "anlatim": "The muyu is a hollow wooden instrument with a slit; its name means wooden fish. Support a small muyu with your left hand. Take the small mallet in your right. It is used in Buddhist ceremonies, so treat it with care.",
+      "bak": "Is the mallet in your right hand?",
+      "kurtarma": "If it slips, hold it by the handle.",
+      "ipucu": "One carries, the other speaks."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İlk ses",
+     "anlatim": "Tokmakla muyunun dış yüzüne, içi boş olan yere vur. İçerideki boşluk sesi büyütür. D bir vuruş, çizgi sustur. Birde ve üçte vur, ikide ve dörtte sus.",
+     "bak": "İçi boş olan bölgeye mi vuruyorsun?",
+     "kontrol": "Kuru bir tık yerine yuvarlak, oyuk bir ses duyuyorsun.",
+     "kurtarma": "Ses boğuksa tutan elinin yarığı kapatmadığına bak.",
+     "ipucu": "Yarık, sesin çıkış kapısıdır.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "First sound",
+      "anlatim": "Strike the outside of the muyu with the mallet, over the hollow part. The space inside makes the sound bigger. D is one stroke, a dash is a rest. Strike on one and three, rest on two and four.",
+      "bak": "Are you striking over the hollow part?",
+      "kurtarma": "If the sound is choked, check that your holding hand does not cover the slit.",
+      "ipucu": "The slit is the door for the sound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört eşit adım",
+     "anlatim": "Bu çalgı ilahi ve metin okumaya düzenli vuruşlarla eşlik eder. Şimdi her sayıya bir D koy. İki ölçü boyunca sekiz eşit vuruş yap. Gürlük de hız da değişmesin.",
+     "bak": "Vuruşların arası eşit mi?",
+     "kontrol": "Sekiz vuruş yürüyen bir insanın adımları gibi düzenli.",
+     "kurtarma": "Hızlanıyorsan ayağınla sayıyı bul.",
+     "ipucu": "Süs yok, düzen var.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Four even steps",
+      "anlatim": "This instrument accompanies chanting with regular beats. Now put one D on every count. Make eight even strokes over two bars. Keep both loudness and speed the same.",
+      "bak": "Are the strokes evenly spaced?",
+      "kurtarma": "If you speed up, find the count with your foot.",
+      "ipucu": "No decoration, only order."
+     }
+    }
+   ]
+  },
+  {
+   "id": "wooden-fish-2",
+   "enstruman": "wooden-fish",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sesinle birlikte",
+   "en": "Together with your voice",
+   "alt": "Sayarak ve heceleyerek çalma",
+   "alt_en": "Playing while counting and speaking",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Say ve vur",
+     "anlatim": "Yüksek sesle birden dörde kadar say. Her sayıyı söylerken muyuya bir kez vur. Ses ve tokmak aynı anda çıksın. İki ölçü çal.",
+     "bak": "Ağzın ve elin birlikte mi?",
+     "kontrol": "Sayı sözcüğü ile tahta sesi üst üste geliyor.",
+     "kurtarma": "Kayıyorsa önce yalnız say, sonra tokmağı ekle.",
+     "ipucu": "Tokmak sesini bekler, önüne geçmez.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Count and strike",
+      "anlatim": "Count aloud from one to four. Strike the muyu once as you say each number. Voice and mallet should sound together. Play two bars.",
+      "bak": "Do mouth and hand move together?",
+      "kurtarma": "If they drift, count alone first, then add the mallet.",
+      "ipucu": "The mallet waits for your voice and never runs ahead."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun sözcük, kısa sözcük",
+     "anlatim": "Alıştırmamızda \"dağ\" uzun, \"nehir\" iki kısa hece olsun. Her sayı iki yarımdır. Dağ derken sayının başında bir D, ne-hir derken iki D çal. Kalıbı iki kez söyle: dağ, nehir, dağ, nehir.",
+     "bak": "\"Dağ\"dan sonra yarım boşluk var mı?",
+     "kontrol": "Tokmak her heceye bir kez düşüyor.",
+     "kurtarma": "Heceleri önce el çırparak dene.",
+     "ipucu": "Bir hece, bir vuruş.",
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Long word, short word",
+      "anlatim": "In our exercise the word \"sun\" is long and \"riv-er\" has two short syllables. Each count has two halves. Play one D at the start of the count for sun, and two Ds for riv-er. Say it twice: sun, river, sun, river.",
+      "bak": "Is there half a count of space after \"sun\"?",
+      "kurtarma": "Clap the syllables first.",
+      "ipucu": "One syllable, one stroke."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cümle sonunda sus",
+     "anlatim": "Okuyan insan nefes alır, tokmak da bekler. Üç sayı D çal, dördüncü sayıda sus ve soluk al. Bunu dört kez yinele. Boş sayının süresi öbürleriyle aynı olsun.",
+     "bak": "Boş sayıyı kısaltmadın mı?",
+     "kontrol": "Her üç vuruştan sonra tam bir sayılık sessizlik var.",
+     "kurtarma": "Dördüncü sayıyı içinden söyle.",
+     "ipucu": "Sessizlik de okunur.",
+     "hedef": {
+      "desen": "DDD-DDD-DDD-DDD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Rest at the end of the phrase",
+      "anlatim": "A reader takes a breath, and the mallet waits too. Play D for three counts, then rest and breathe on the fourth. Do this four times. The empty count lasts as long as the others.",
+      "bak": "Did you keep the empty count full length?",
+      "kurtarma": "Say the fourth count silently.",
+      "ipucu": "Silence is read as well."
+     }
+    }
+   ]
+  },
+  {
+   "id": "wooden-fish-3",
+   "enstruman": "wooden-fish",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Sözün arasına vurmak",
+   "en": "Striking between the words",
+   "alt": "Japon geleneğinden arka vuruş",
+   "alt_en": "The off-beat of a Japanese tradition",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Önce ayak, sonra el",
+     "anlatim": "Japonya'da Jodo adlı Budist okulda tokmak, okunan sözü örtmesin diye sözün arasına düşer. Buna arka vuruş denir. Hazırlık: tek sayılarda ayağını yere vur ve sus, çift sayılarda muyuya vur. X muyu sesidir.",
+     "bak": "Ayak ve tokmak sırayla mı?",
+     "kontrol": "Ayak, muyu, ayak, muyu diye duyuyorsun.",
+     "kurtarma": "İkisi birlikte iniyorsa yavaşla.",
+     "ipucu": "Ayak söz, tokmak yankıdır.",
+     "hedef": {
+      "vurus": "- X - X - X - X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Foot first, then hand",
+      "anlatim": "In the Japanese Buddhist school called Jodo the mallet falls between the words so that it does not cover them. This is an off-beat. To prepare, tap your foot on odd counts and stay silent, and strike the muyu on even counts. X is the muyu.",
+      "bak": "Do foot and mallet take turns?",
+      "kurtarma": "If both land together, slow down.",
+      "ipucu": "The foot is the word, the mallet its echo."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayının içinde arka vuruş",
+     "anlatim": "Şimdi aynısını sayının içinde yap. Sayıyı söyle, tokmağı \"ve\"ye düşür. Sayı başında muyu susar. Dört sayıda dört vuruş duyulur, hepsi yarım sayı geç gelir.",
+     "bak": "Sayı başında tokmak havada mı?",
+     "kontrol": "Sesin ve tokmağın hiç üst üste gelmiyor.",
+     "kurtarma": "\"Ve\" sözcüğünü tokmakla değiştir.",
+     "ipucu": "Aşağı in değil, yukarı kalk diye düşün.",
+     "hedef": {
+      "desen": "-D-D-D-D",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Off-beat inside the count",
+      "anlatim": "Now do the same inside the count. Say the number and let the mallet fall on the \"and\". The muyu is silent at the start of each count. You hear four strokes in four counts, each half a count late.",
+      "bak": "Is the mallet in the air on the number?",
+      "kurtarma": "Replace the word \"and\" with the mallet.",
+      "ipucu": "Think up, not down."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Düz ve arka vuruş",
+     "anlatim": "İki sayı düz, iki sayı arka vuruş çal. Birinci ve ikinci sayıda D başta gelir. Üçüncü ve dördüncü sayıda D \"ve\"ye kayar. Sayman hiç değişmesin.",
+     "bak": "Üçüncü sayının başı boş mu?",
+     "kontrol": "Ayağın aynı kalırken muyunun yeri değişiyor.",
+     "kurtarma": "Geçişte durup üçüncü sayıyı ayrı çalış.",
+     "ipucu": "Değişen sayı değil, tokmağın yeri.",
+     "hedef": {
+      "desen": "D-D--D-D",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "On the beat and off the beat",
+      "anlatim": "Play two counts on the beat and two off the beat. On counts one and two D comes first. On counts three and four D moves to the \"and\". Your counting never changes.",
+      "bak": "Is the start of count three empty?",
+      "kurtarma": "Stop at the change and practise count three alone.",
+      "ipucu": "The count stays; only the mallet moves."
+     }
+    }
+   ]
+  },
+  {
+   "id": "wooden-fish-4",
+   "enstruman": "wooden-fish",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Büyük balık, küçük balık",
+   "en": "Large fish, small fish",
+   "alt": "İki boyla kalın ve ince ses",
+   "alt_en": "Low and high with two sizes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yastığa koy",
+     "anlatim": "Büyük muyu elde taşınmaz, bir minderin üstüne konur. Minder, gövdenin serbestçe titreşmesini sağlar. Biri büyük, biri küçük iki muyuyu minderlerin üstüne yan yana diz.",
+     "bak": "Gövde sert masaya değiyor mu?",
+     "kontrol": "İki muyu da yumuşak zeminde duruyor.",
+     "kurtarma": "Minder yoksa katlanmış kalın bir bez kullan.",
+     "ipucu": "Yumuşak zemin, açık ses.",
+     "en": {
+      "baslik": "Set it on a cushion",
+      "anlatim": "A large muyu is not carried; it rests on a cushion. The cushion lets the body vibrate freely. Set two muyu, one large and one small, side by side on cushions.",
+      "bak": "Is the body touching a hard table?",
+      "kurtarma": "If you have no cushion, use a thick folded cloth.",
+      "ipucu": "Soft base, open sound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın ve ince",
+     "anlatim": "Muyu büyüdükçe sesi kalınlaşır. D büyük, T küçük muyu olsun. Birde D, ikide T, üçte D, dörtte T çal. İki ölçü sürdür.",
+     "bak": "Hangisinin kalın olduğunu duydun mu?",
+     "kontrol": "İki ayrı ses düzenle yer değiştiriyor.",
+     "kurtarma": "Fark azsa daha değişik boyda bir muyu seç.",
+     "ipucu": "Önce dinle, sonra vur.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Low and high",
+      "anlatim": "The larger the muyu, the lower its sound. Let D be the large one and T the small one. Play D on one, T on two, D on three, T on four. Keep going for two bars.",
+      "bak": "Did you hear which one is lower?",
+      "kurtarma": "If the difference is slight, choose a muyu of a more different size.",
+      "ipucu": "Listen first, then strike."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir kalın, üç ince",
+     "anlatim": "Çin müzik topluluklarında farklı boylarda beş muyu bir sehpaya dizilir. Biz iki boyla başlayalım. Birde D, ikide, üçte ve dörtte T çal. Kalıbı iki kez yinele.",
+     "bak": "Kalın ses yalnız birde mi?",
+     "kontrol": "Her ölçünün başını kalın sesten tanıyorsun.",
+     "kurtarma": "T'lerde hızlanıyorsan yüksek sesle say.",
+     "ipucu": "Kalın ses ölçünün kapısıdır.",
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One low, three high",
+      "anlatim": "Chinese ensembles mount five muyu of different sizes on a stand. We start with two. Play D on one and T on two, three and four. Repeat the pattern twice.",
+      "bak": "Is the low sound only on one?",
+      "kurtarma": "If you rush the Ts, count aloud.",
+      "ipucu": "The low sound is the door of the bar."
+     }
+    }
+   ]
+  },
+  {
+   "id": "wooden-fish-5",
+   "enstruman": "wooden-fish",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Topluluğa yol göster",
+   "en": "Lead the group",
+   "alt": "Uyum ve küçük bir parça",
+   "alt_en": "Staying together and a small piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Herkes seni duyar",
+     "anlatim": "Tapınakta muyu, birlikte okuyan topluluğu bir arada tutar. Bir arkadaşın senin vuruşlarına göre saysın. Sekiz düz D çal. Arkadaşın geride kalırsa sen onu bekle.",
+     "bak": "Arkadaşını dinliyor musun?",
+     "kontrol": "İkiniz sekizde birlikte bitiriyorsunuz.",
+     "kurtarma": "Tek başınaysan kendi sesinle say.",
+     "ipucu": "Önder olan önce dinler.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 54,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Everyone hears you",
+      "anlatim": "In the temple the muyu keeps a group of chanters together. Ask a friend to count along with your strokes. Play eight plain Ds. If your friend falls behind, wait for them.",
+      "bak": "Are you listening to your friend?",
+      "kurtarma": "If you are alone, count with your own voice.",
+      "ipucu": "A leader listens first."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çağrı ve yanıt",
+     "anlatim": "Alıştırma parçamız iki muyu için. Her sayı iki yarım. Birinci ölçüde D, sonra iki T, sonra D, sonra boş sayı gelsin. İkinci ölçüde D, iki T ve iki D çal, son sayıda sus.",
+     "bak": "İlk ölçünün dördüncü sayısı boş mu?",
+     "kontrol": "İkinci ölçü birincinin yanıtı gibi duyuluyor.",
+     "kurtarma": "Ölçüleri ayrı ayrı çalış.",
+     "ipucu": "Boş sayı, karşındakine söz vermektir.",
+     "hedef": {
+      "desen": "D-TTD---D-TTDD--",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Call and response",
+      "anlatim": "Our practice piece is for two muyu. Each count has two halves. Bar one is a D, then two Ts, then a D, then an empty count. In bar two play a D, two Ts and two Ds, and rest on the last count.",
+      "bak": "Is the fourth count of bar one empty?",
+      "kurtarma": "Practise the bars separately.",
+      "ipucu": "An empty count gives the other person a turn."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yavaşça kapat",
+     "anlatim": "Parçayı dört ölçülük bir çizgiyle bitir. İki ölçü her sayıya D, sonra bir ölçü yalnız birde ve üçte D, son ölçüde yalnız birde D çal. Sonra sesin bitişini dinle.",
+     "bak": "Vuruşlar seyrelirken sayman sürüyor mu?",
+     "kontrol": "Ses giderek seyreliyor, hız ise aynı kalıyor.",
+     "kurtarma": "Kaybolursan ölçüleri parmağınla say.",
+     "ipucu": "Az vuruş da müziktir.",
+     "hedef": {
+      "desen": "DDDDDDDDD-D-D---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Close gently",
+      "anlatim": "End with a four-bar line. For two bars play D on every count, then one bar with D only on one and three, and in the last bar D only on one. Then listen to the sound end.",
+      "bak": "Are you still counting as the strokes thin out?",
+      "kurtarma": "If you get lost, count bars on your fingers.",
+      "ipucu": "Few strokes are music too."
+     }
+    }
+   ]
+  }
+ ]
+}

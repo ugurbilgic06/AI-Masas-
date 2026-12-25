@@ -1,0 +1,298 @@
+{
+  "dersler": [
+    {
+      "id": "bianqing-1",
+      "enstruman": "bianqing",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Taşı tanı, ucuna vur",
+      "en": "Know the stone, strike its end",
+      "alt": "Kısa kol, uzun kol",
+      "alt_en": "Short arm, long arm",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Asılı taşların önünde",
+          "anlatim": "Bianqing, ahşap çerçeveye asılı dirsek biçiminde taş levhalardır. Çoğu takımda on altı taş vardır. Her taşın bir kısa, bir uzun kolu olur. Çerçevenin önüne geç ve tokmağı sağ eline al.",
+          "bak": "Taşın uzun kolunu gösterebiliyor musun?",
+          "kontrol": "Taşlar serbest asılı, tokmak sağ elde.",
+          "kurtarma": "Hangi kolun uzun olduğunu göremiyorsan yandan bak.",
+          "ipucu": "Dirsek gibi: bir kol kısa, bir kol uzun.",
+          "en": {
+            "baslik": "In front of the hanging stones",
+            "anlatim": "The bianqing is a set of stone slabs shaped like a bent elbow and hung in a wooden frame. Most sets have sixteen stones. Each has a short arm and a long arm. Stand in front of the frame with the mallet in your right hand.",
+            "bak": "Can you point to the long arm?",
+            "kurtarma": "If you cannot tell which arm is longer, look from the side.",
+            "ipucu": "Like an elbow: one arm short, one long."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun kolun ucu",
+          "anlatim": "D, alt sıradaki en kalın sesli taş demek; o, takımın en ince taşıdır. Uzun kolunun ucuna hafifçe vur. Birde vur, ikide, üçte ve dörtte bekle. Taş kırılabilir, asla sert vurma. Müzedeki taşlara dokunma.",
+          "bak": "Tokmak uzun kolun ucuna mı geliyor?",
+          "kontrol": "Bir vuruş, ardından üç sayılık bekleme var.",
+          "kurtarma": "Ses çıkmıyorsa vurunca tokmağı hemen çek.",
+          "ipucu": "Taşa dokun ve çekil.",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The end of the long arm",
+            "anlatim": "D means the lowest-sounding stone, in the bottom row; it is the thinnest slab of the set. Tap the end of its long arm gently. Strike on one, wait on two, three and four. Stone can break, so never hit hard. Do not touch museum stones.",
+            "bak": "Does the mallet meet the end of the long arm?",
+            "kurtarma": "If there is no tone, pull the mallet away at once.",
+            "ipucu": "Touch the stone and move away."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki sayıda bir",
+          "anlatim": "Aynı taşın aynı yerine şimdi birde ve üçte vur, ikide ve dörtte bekle. Taş sallanıyorsa vuruşunu daha da küçült.",
+          "bak": "Hep aynı noktaya mı vuruyorsun?",
+          "kontrol": "Dört sayıda iki benzer ses duyuluyor.",
+          "kurtarma": "Taş çok sallanırsa durmasını bekle, yeniden başla.",
+          "ipucu": "Küçük hareket, aynı nokta.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Every other count",
+            "anlatim": "Strike the same spot on the same stone on one and three, and wait on two and four. If the stone swings, make the stroke smaller still.",
+            "bak": "Do you hit the same spot each time?",
+            "kurtarma": "If it swings a lot, wait for it to settle and start again.",
+            "ipucu": "Small motion, same spot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianqing-2",
+      "enstruman": "bianqing",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İnce taş kalın ses verir",
+      "en": "Thin stone, low sound",
+      "alt": "En kalın ses ile en ince ses",
+      "alt_en": "The lowest and the highest sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın taşı bul",
+          "anlatim": "T, takımın en kalın taşı demek; üst sırada asılıdır. Burada şaşırtıcı bir şey var: taş kalınlaştıkça sesi incelir. Birde ve üçte T taşına vur, ikide ve dörtte bekle.",
+          "bak": "T taşının sesi D taşından ince mi?",
+          "kontrol": "Kalın taştan ince bir ses geliyor.",
+          "kurtarma": "Taşı bulamıyorsan kenarlarını yandan karşılaştır.",
+          "ipucu": "Kalın taş, ince ses.",
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Find the thick stone",
+            "anlatim": "T means the thickest stone of the set, hung in the upper row. Here is a surprise: the thicker the stone, the higher its sound. Strike T on one and three, wait on two and four.",
+            "bak": "Is T higher than D?",
+            "kurtarma": "If you cannot find it, compare the edges from the side.",
+            "ipucu": "Thick stone, high sound."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Alt sıra, üst sıra",
+          "anlatim": "Birde alttaki D taşına, üçte üstteki T taşına vur. İkide ve dörtte tokmağı yavaşça öbür sıraya taşı.",
+          "bak": "Tokmak yolda başka taşa değiyor mu?",
+          "kontrol": "Kalın ve ince ses arada boşlukla değişiyor.",
+          "kurtarma": "Değiyorsa tokmağı taşların önünden, biraz uzaktan geçir.",
+          "ipucu": "Boş sayı, yol sayısıdır.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Lower row, upper row",
+            "anlatim": "Strike D below on one and T above on three. Use counts two and four to carry the mallet slowly to the other row.",
+            "bak": "Does the mallet brush another stone on the way?",
+            "kurtarma": "If so, move it a little further in front of the stones.",
+            "ipucu": "The empty count is for travelling."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki alt, bir üst",
+          "anlatim": "Birde ve ikide D taşına, üçte T taşına vur, dörtte bekle. Taşların sesi soğuktan ve nemden az etkilendiği için Kore'de öteki çalgılar taşlara göre akort edilirdi.",
+          "bak": "Üçte üst sıraya geçiyor musun?",
+          "kontrol": "İki kalın, bir ince ses, sonra sessizlik.",
+          "kurtarma": "Üçe geç kalıyorsan tempoyu düşür.",
+          "ipucu": "Aşağı, aşağı, yukarı, bekle.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two below, one above",
+            "anlatim": "Strike D on one and two, T on three, and wait on four. Because cold and damp hardly change the stones, Korean musicians tuned other instruments to them.",
+            "bak": "Do you reach the upper row on three?",
+            "kurtarma": "If you are late, lower the tempo.",
+            "ipucu": "Low, low, high, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianqing-3",
+      "enstruman": "bianqing",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki sıraya iki el",
+      "en": "Two hands for two rows",
+      "alt": "Eski çalış biçimi",
+      "alt_en": "The older way of playing",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sağ el alta, sol el üste",
+          "anlatim": "Kore'de bu taşlar bugün tek elle çalınır. Eskiden bazı tören ezgilerinde sağ el alt sırayı, sol el üst sırayı çalarmış. Bunu denemek için her eline bir tokmak al.",
+          "bak": "Her el kendi sırasının önünde mi?",
+          "kontrol": "Sağ el altta, sol el üstte bekliyor.",
+          "kurtarma": "Kolların çarpışıyorsa yarım adım geri çekil.",
+          "ipucu": "Her sıranın bir eli var.",
+          "en": {
+            "baslik": "Right hand low, left hand high",
+            "anlatim": "In Korea these stones are now played with one hand. In some older ritual music the right hand played the lower row and the left hand the upper row. Take a mallet in each hand to try it.",
+            "bak": "Is each hand in front of its own row?",
+            "kurtarma": "If your arms collide, step back half a pace.",
+            "ipucu": "Each row has its own hand."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Eller sırayla",
+          "anlatim": "Sağ el birde D taşına, sol el ikide T taşına vurur. Üçte yine sağ, dörtte yine sol. Tokmak artık yol gitmez, yalnız kalkar ve iner.",
+          "bak": "Boştaki el kıpırdamadan bekliyor mu?",
+          "kontrol": "Kalın ve ince ses her sayıda değişiyor.",
+          "kurtarma": "Sol el sert vuruyorsa onu daha yakından başlat.",
+          "ipucu": "Sağ alt, sol üst.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Hands take turns",
+            "anlatim": "The right hand strikes D on one, the left hand strikes T on two. Right again on three, left again on four. The mallets no longer travel; they only lift and fall.",
+            "bak": "Does the free hand wait quietly?",
+            "kurtarma": "If the left hand is too hard, start it closer.",
+            "ipucu": "Right low, left high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol el kısa kısa",
+          "anlatim": "Birde sağ el D taşına bir kez vurur. İkide sol el T taşına iki kez vurur: iki ve. Üçte ve dörtte aynısını yap. İki kısa vuruş da hafif kalsın.",
+          "bak": "İki kısa vuruş eşit mi?",
+          "kontrol": "Bir kalın, iki kısa ince ses sırayla geliyor.",
+          "kurtarma": "Sol elin ikilisini ayrı çalış.",
+          "ipucu": "Uzun, kısa kısa.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 48,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Left hand, short short",
+            "anlatim": "The right hand strikes D once on one. The left hand strikes T twice on two: two and. Do the same on three and four. Keep the two short strokes light.",
+            "bak": "Are the two short strokes even?",
+            "kurtarma": "Practise the left-hand pair alone.",
+            "ipucu": "Long, short short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bianqing-4",
+      "enstruman": "bianqing",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Taşlarla ağır bir parça",
+      "en": "A slow piece on the stones",
+      "alt": "Dört ölçülük alıştırma",
+      "alt_en": "A four-bar exercise",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk yarı",
+          "anlatim": "Bu ders için yazılmış bir alıştırma: D, bekle, D, T. Sonra D, bekle, T, bekle. Bir tören ezgisi değildir. İstersen tek, istersen iki elle çal.",
+          "bak": "İkinci sayıda bekliyor musun?",
+          "kontrol": "İlk ölçüde üç, ikincide iki vuruş var.",
+          "kurtarma": "Ölçüleri ayrı ayrı say.",
+          "ipucu": "Üç vuruş, sonra iki.",
+          "hedef": {
+            "desen": "D-DTD-T-",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "First half",
+            "anlatim": "An exercise written for this lesson: D, wait, D, T. Then D, wait, T, wait. It is not a ritual melody. Use one hand or two, as you like.",
+            "bak": "Do you wait on count two?",
+            "kurtarma": "Count the bars separately.",
+            "ipucu": "Three strokes, then two."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci yarı",
+          "anlatim": "Şimdi T, bekle, T, D. Sonra T, bekle, D, bekle. İlk yarının aynadaki hali gibidir: kalının yerini ince alır, incenin yerini kalın.",
+          "bak": "Son vuruş alttaki taşta mı?",
+          "kontrol": "Bu yarı ince sesle başlıyor, kalın sesle bitiyor.",
+          "kurtarma": "Karışıyorsa önce taşların adını söyle.",
+          "ipucu": "Aynı ritim, ters taşlar.",
+          "hedef": {
+            "desen": "T-TDT-D-",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Second half",
+            "anlatim": "Now T, wait, T, D. Then T, wait, D, wait. It mirrors the first half: high takes the place of low, and low the place of high.",
+            "bak": "Is the last stroke on the lower stone?",
+            "kurtarma": "If you mix them up, say the letters first.",
+            "ipucu": "Same rhythm, stones swapped."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Baştan sona",
+          "anlatim": "İki yarıyı ara vermeden çal: dört ölçü, on altı sayı. Vuruşlar baştan sona aynı hafiflikte kalsın. Bitince tokmağı bırak.",
+          "bak": "Yarıların arasında duraklıyor musun?",
+          "kontrol": "Parça kalın sesle açılıyor, kalın sesle kapanıyor.",
+          "kurtarma": "Duraklıyorsan yedinci sayıdan dokuzuncu sayıya kadar olan yeri tekrarla.",
+          "ipucu": "Hafif başla, hafif bitir.",
+          "hedef": {
+            "desen": "D-DTD-T-T-TDT-D-",
+            "tempo": 54,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "From start to end",
+            "anlatim": "Play both halves without a break: four bars, sixteen counts. Keep the strokes equally light all the way. Put the mallet down when you finish.",
+            "bak": "Do you stop between the halves?",
+            "kurtarma": "If you pause, repeat the spot from count seven to count nine.",
+            "ipucu": "Start lightly, end lightly."
+          }
+        }
+      ]
+    }
+  ]
+}

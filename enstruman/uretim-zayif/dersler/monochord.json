@@ -1,0 +1,435 @@
+{
+ "dersler": [
+  {
+   "id": "monochord-1",
+   "enstruman": "monochord",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tek tel, yürüyen köprü",
+   "en": "One string, a walking bridge",
+   "alt": "Bir el çalar, bir el köprüyü sürer",
+   "alt_en": "One hand plays, the other moves the bridge",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "İki elin işi",
+     "anlatim": "Monokord, uzun bir ses kutusu üstüne gerilmiş tek teldir. Telin altında kayan küçük bir köprü durur. Mızrabı sağ eline al, sol elini köprüye koy. Teli kendin fazla germe, kopan tel can yakar.",
+     "bak": "Kutu yerinde sağlam duruyor mu?",
+     "kontrol": "Sağ elin telde, sol elin köprüde rahat.",
+     "kurtarma": "Kutu oynuyorsa çalmadan önce onu sabitle.",
+     "ipucu": "Sağ çalar, sol ölçer.",
+     "en": {
+      "baslik": "A job for each hand",
+      "anlatim": "A monochord is a single string stretched over a long sound box. A small bridge slides under it. Take the plectrum in your right hand and rest your left on the bridge. Do not overtighten the string; one that snaps can hurt.",
+      "bak": "Is the box steady?",
+      "kurtarma": "If the box moves, fix it in place before you play.",
+      "ipucu": "Right plays, left measures."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Teli dinle",
+     "anlatim": "Köprüyü yerinden oynatmadan teli çek. X bir çekiş, çizgi bekleyiş. Birde çek, ikide, üçte, dörtte dinle. İki kez yap.",
+     "bak": "İki çekiş aynı güçte mi?",
+     "kontrol": "Her ses üç sayı boyunca yavaşça sönüyor.",
+     "kurtarma": "Ses hemen kesiliyorsa elin tele değiyor olabilir.",
+     "ipucu": "Çek ve bekle.",
+     "en": {
+      "baslik": "Listen to the string",
+      "anlatim": "Leave the bridge where it is and pluck. X is a pluck, a dash is a wait. Pluck on one, listen on two, three and four. Do it twice.",
+      "bak": "Are the two plucks equally strong?",
+      "kurtarma": "If the sound stops at once, your hand may be touching the string.",
+      "ipucu": "Pluck and wait."
+     },
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kayan ses",
+     "anlatim": "Teli çek ve ses sürerken köprüyü yavaşça çaldığın yana doğru kaydır. Tel kısaldıkça ses incelir. Köprünün gıcırdaması olağan, tel gergin olduğu için sürtünür.",
+     "bak": "Ses kesilmeden inceliyor mu?",
+     "kontrol": "Ses basamaksız, yokuş gibi yükseliyor.",
+     "kurtarma": "Ses sönüyorsa teli yeniden çek ve daha kısa kaydır.",
+     "ipucu": "Kısa tel, ince ses.",
+     "en": {
+      "baslik": "A sliding sound",
+      "anlatim": "Pluck, and while the sound lasts slide the bridge slowly toward the side you plucked. As the string gets shorter the sound gets higher. A squeak is normal: the bridge rubs on a taut string.",
+      "bak": "Does it rise without breaking off?",
+      "kurtarma": "If the sound dies, pluck again and slide a shorter way.",
+      "ipucu": "Short string, high sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monochord-2",
+   "enstruman": "monochord",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Telin yarısı",
+   "en": "Half the string",
+   "alt": "Aynı sesin incesi: oktav",
+   "alt_en": "The same note, higher: the octave",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "On iki parça",
+     "anlatim": "Bundan sonra yan yana iki tel kullan; ikisi de aynı sese ayarlı olsun. Birinin altında köprü var, öbürü boş. Köprülü telin boyunu on iki eşit parçaya böl ve kutuya işaretle.",
+     "bak": "Köprü kaldırılınca iki tel aynı sesi mi veriyor?",
+     "kontrol": "On iki eşit aralık, iki eş ses.",
+     "kurtarma": "İki tel ayrı ses veriyorsa akordu bilen birine düzelttir.",
+     "ipucu": "Biri ölçer, biri bekler.",
+     "en": {
+      "baslik": "Twelve parts",
+      "anlatim": "From now on use two strings side by side, both tuned to the same note. One has the bridge under it, the other stays open. Divide the length of the bridged string into twelve equal parts and mark them on the box.",
+      "bak": "With the bridge away, do both strings match?",
+      "kurtarma": "If they differ, ask someone who can tune to correct them.",
+      "ipucu": "One measures, one waits."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Altıda oktav",
+     "anlatim": "Köprüyü altıncı işarete, yani tam ortaya getir. D boş tel, T köprülü telin yarısı. D, D, T, T çal. Yarım tel, boş telden bir oktav ince ses verir.",
+     "bak": "T, D'nin ince ikizi gibi mi?",
+     "kontrol": "İki kalın, iki ince; ama aynı ses gibi.",
+     "kurtarma": "Tam benzemiyorsa köprüyü kıl payı oynat.",
+     "ipucu": "Yarı tel, bir oktav.",
+     "en": {
+      "baslik": "The octave at six",
+      "anlatim": "Move the bridge to the sixth mark, the exact middle. D is the open string, T is half of the bridged string. Play D, D, T, T. Half a string sounds one octave above the open one.",
+      "bak": "Is T like the high twin of D?",
+      "kurtarma": "If they do not quite agree, nudge the bridge a hair.",
+      "ipucu": "Half a string, one octave."
+     },
+     "hedef": {
+      "desen": "DDTT",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve yankı",
+     "anlatim": "Şimdi sırayla: D, T, D, T, sonra D, D, T, sus. Son sayıda çalma, ince sesin sönüşünü dinle.",
+     "bak": "Sekizinci sayı boş kalıyor mu?",
+     "kontrol": "Kalın ses soruyor, ince ses yanıtlıyor.",
+     "kurtarma": "Tellere şaşırıyorsan D ile T'yi önce ağır ağır değiştir.",
+     "ipucu": "Kalın sorar, ince yanıtlar.",
+     "en": {
+      "baslik": "Question and echo",
+      "anlatim": "Now in turn: D, T, D, T, then D, D, T, rest. Do not play on the last count; listen to the high note fade.",
+      "bak": "Does count eight stay empty?",
+      "kurtarma": "If you mix up the strings, first swap D and T very slowly.",
+      "ipucu": "Low asks, high answers."
+     },
+     "hedef": {
+      "desen": "DTDTDDT-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "monochord-3",
+   "enstruman": "monochord",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üçte iki",
+   "en": "Two thirds",
+   "alt": "Beşli aralığın yeri",
+   "alt_en": "Where the fifth lives",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sekizde beşli",
+     "anlatim": "Köprüyü sekizinci işarete getir ve sekiz parçalık uzun yanı çal: bu, telin üçte ikisidir. D boş tel, T köprülü tel. D, T, D, T çal. Aradaki uzaklığa beşli denir.",
+     "bak": "Uzun yanı mı çalıyorsun?",
+     "kontrol": "T, D'den ince ama oktav kadar değil.",
+     "kurtarma": "Ses çok inceyse kısa yanı çalmışsındır, öbür yana geç.",
+     "ipucu": "On ikide sekiz: beşli.",
+     "en": {
+      "baslik": "The fifth at eight",
+      "anlatim": "Move the bridge to the eighth mark and pluck the long side, eight parts: two thirds of the string. D is the open string, T the bridged one. Play D, T, D, T. The distance is called a fifth.",
+      "bak": "Are you plucking the long side?",
+      "kurtarma": "If it sounds very high you plucked the short side; change over.",
+      "ipucu": "Eight of twelve: a fifth."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkisi birden",
+     "anlatim": "K, iki teli tek harekette birlikte çekmek olsun. D, T, K, sus çal, sonra bir kez daha. K sesinde iki tel birbirine kaynaşır.",
+     "bak": "K'da iki teli de duyuyor musun?",
+     "kontrol": "Ayrı ayrı iki ses, sonra tek dolgun ses.",
+     "kurtarma": "K dağınık çıkıyorsa mızrabı iki telden daha çabuk geçir.",
+     "ipucu": "Bir, öbürü, birlikte.",
+     "en": {
+      "baslik": "Both together",
+      "anlatim": "Let K mean plucking both strings in one motion. Play D, T, K, rest, then the same again. On K the two strings blend.",
+      "bak": "Do you hear both strings on K?",
+      "kurtarma": "If K sounds scattered, cross the two strings faster.",
+      "ipucu": "One, other, together."
+     },
+     "hedef": {
+      "desen": "DTK-DTK-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçerli salınış",
+     "anlatim": "İki teli birlikte çekerek üçerli say: X birinci sayıda, ikide ve üçte bekle. Üç kez çal ve kaynaşmayı dinle.",
+     "bak": "Beklerken iki tel de çınlıyor mu?",
+     "kontrol": "Üç dolgun ses, geniş aralıklarla.",
+     "kurtarma": "Erken giriyorsan boş sayıları fısılda.",
+     "ipucu": "Çek, iki, üç.",
+     "en": {
+      "baslik": "A swing in threes",
+      "anlatim": "Count in threes and pluck both strings together: X on one, wait on two and three. Play it three times and listen to the blend.",
+      "bak": "Do both strings ring while you wait?",
+      "kurtarma": "If you come in early, whisper the empty counts.",
+      "ipucu": "Pluck, two, three."
+     },
+     "hedef": {
+      "vurus": "X - - X - - X - -",
+      "tempo": 80,
+      "olcu": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "monochord-4",
+   "enstruman": "monochord",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Dörtte üç",
+   "en": "Three quarters",
+   "alt": "Dörtlü aralık ve sessiz taşıma",
+   "alt_en": "The fourth, and a silent move",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Dokuzda dörtlü",
+     "anlatim": "Köprü şimdi dokuzuncu işarette. Dokuz parçalık uzun yan, telin dörtte üçüdür ve boş telden bir dörtlü ince ses verir. D boş tel, T köprülü tel: D, D, T, D.",
+     "bak": "T, beşlidekinden biraz daha kalın mı?",
+     "kontrol": "T boş tele beşliden daha yakın.",
+     "kurtarma": "Farkı duymuyorsan köprüyü bir sekize, bir dokuza koy.",
+     "ipucu": "On ikide dokuz: dörtlü.",
+     "en": {
+      "baslik": "The fourth at nine",
+      "anlatim": "The bridge is now at the ninth mark. The long side of nine parts is three quarters of the string and sounds a fourth above the open string. D open, T bridged: D, D, T, D.",
+      "bak": "Is T a little lower than the fifth was?",
+      "kurtarma": "If you hear no difference, try the bridge at eight, then at nine.",
+      "ipucu": "Nine of twelve: a fourth."
+     },
+     "hedef": {
+      "desen": "DDTD",
+      "tempo": 58,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Susta taşı",
+     "anlatim": "Yalnız köprülü teli çal: T, T, sus, sus, T, T, sus, sus. İlk iki T dokuzuncu işarette, son iki T sekizincide. Köprüyü üçüncü ve dördüncü sayıda taşı.",
+     "bak": "Taşırken tel susuyor mu?",
+     "kontrol": "İki ayrı basamak, arada kayma sesi yok.",
+     "kurtarma": "Kayma duyuluyorsa önce teli parmağınla sustur, sonra taşı.",
+     "ipucu": "Çal, sustur, taşı.",
+     "en": {
+      "baslik": "Move in the rest",
+      "anlatim": "Play only the bridged string: T, T, rest, rest, T, T, rest, rest. The first two T's are at the ninth mark, the last two at the eighth. Move the bridge on counts three and four.",
+      "bak": "Is the string silent while you move?",
+      "kurtarma": "If you hear a slide, first stop the string with a finger, then move.",
+      "ipucu": "Play, stop, move."
+     },
+     "hedef": {
+      "desen": "TT--TT--",
+      "tempo": 52,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Bile bile kaydır",
+     "anlatim": "Bu çalgıda sesten sese temiz atlamak zordur; eski bir yazar da bunu kusur sayar. Bu kez kaymayı iste: dokuzdan sekize, sonra sekizden dokuza ses sürerken kaydır.",
+     "bak": "Kayma başladığı yerde mi bitiyor?",
+     "kontrol": "Ses küçük bir tepe çizip geri iniyor.",
+     "kurtarma": "Ses yetmiyorsa her yön için teli yeniden çek.",
+     "ipucu": "Kusuru oyuna çevir.",
+     "en": {
+      "baslik": "Slide on purpose",
+      "anlatim": "Clean jumps from note to note are hard here, and an ancient writer already counted that as a fault. This time ask for the slide: slide from nine to eight, then back to nine, while the string sounds.",
+      "bak": "Does the slide end where it began?",
+      "kurtarma": "If the sound is too short, pluck again for each direction.",
+      "ipucu": "Turn the flaw into play."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monochord-5",
+   "enstruman": "monochord",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Beşte dört",
+   "en": "Four fifths",
+   "alt": "Büyük üçlü ve kulakla arama",
+   "alt_en": "The major third, and searching by ear",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yeni cetvel",
+     "anlatim": "Telin boyunu bu kez beş eşit parçaya böl, başka renkle işaretle. Köprüyü dördüncü işarete koy: uzun yan telin beşte dördü olur. Bu yer boş telle büyük üçlü verir.",
+     "bak": "Yeni işaretler eskilerle karışıyor mu?",
+     "kontrol": "Köprü dörtte, uzun yanda dört eşit parça var.",
+     "kurtarma": "Karışıyorsa eski işaretlerin üstünü kâğıtla ört.",
+     "ipucu": "Beşte dört: büyük üçlü.",
+     "en": {
+      "baslik": "A new ruler",
+      "anlatim": "This time divide the string into five equal parts and mark them in another colour. Put the bridge at the fourth mark: the long side is four fifths of the string. With the open string this gives a major third.",
+      "bak": "Do the new marks get mixed up with the old?",
+      "kurtarma": "If they do, cover the old marks with paper.",
+      "ipucu": "Four of five: a major third."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlüyü tanı",
+     "anlatim": "D boş tel, T köprülü telin uzun yanı, K ikisi birden. D, T, K, K çal. Oktav ve beşliyle karşılaştır: bu aralık daha dardır.",
+     "bak": "K'da iki ayrı ses seçebiliyor musun?",
+     "kontrol": "İki yakın ses ve iki dolgun birleşme.",
+     "kurtarma": "K bulanıksa D ile T'yi önce ayrı ayrı mırıldan.",
+     "ipucu": "Dar ama tatlı.",
+     "en": {
+      "baslik": "Know the third",
+      "anlatim": "D is the open string, T the long side of the bridged string, K both together. Play D, T, K, K. Compare it with the octave and the fifth: this interval is narrower.",
+      "bak": "Can you pick out two notes in K?",
+      "kurtarma": "If K is blurry, hum D and T one at a time first.",
+      "ipucu": "Narrow but sweet."
+     },
+     "hedef": {
+      "desen": "DTKK",
+      "tempo": 58,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Gözünü kapa, bul",
+     "anlatim": "Köprüyü işaretin biraz dışına kaydır. İki teli birlikte çek ve her bekleyişte köprüyü kıl payı oynat: X iki sayıda bir. Dört çekişte en durgun birleşmeyi ara, sonra cetvele bak.",
+     "bak": "İşarete yaklaştıkça ses duruluyor mu?",
+     "kontrol": "Dalgalanan ses giderek durgunlaşıyor.",
+     "kurtarma": "Bulamıyorsan köprüyü işarete geri koy ve sesi ezberle.",
+     "ipucu": "Önce kulak, sonra cetvel.",
+     "en": {
+      "baslik": "Eyes shut, find it",
+      "anlatim": "Slide the bridge slightly off the mark. Pluck both strings together, and in each wait nudge the bridge a hair: X on every other count. Search for the calmest blend in four plucks, then look at the ruler.",
+      "bak": "Does it grow calmer near the mark?",
+      "kurtarma": "If you cannot find it, put the bridge back on the mark and memorise the sound.",
+      "ipucu": "Ear first, ruler second."
+     },
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 54,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "monochord-6",
+   "enstruman": "monochord",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir ölçü gösterisi",
+   "en": "A small show of measures",
+   "alt": "Oktav, beşli, dörtlü sırayla",
+   "alt_en": "Octave, fifth and fourth in turn",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üç durak",
+     "anlatim": "D boş tel, T köprülü telin uzun yanı. Şunu üç kez çal: D, D, T, sus. İlkinde köprü altıda, sonra sekizde, sonra dokuzda. Bir çalışla öbürü arasında köprüyü acele etmeden taşı.",
+     "bak": "Köprü her seferinde tam işarette mi?",
+     "kontrol": "T her turda biraz daha kalınlaşıyor.",
+     "kurtarma": "Yer şaşıyorsa üç işareti ayrı renge boya.",
+     "ipucu": "Altı, sekiz, dokuz.",
+     "en": {
+      "baslik": "Three stops",
+      "anlatim": "D is the open string, T the long side of the bridged string. Play this three times: D, D, T, rest. The bridge is at six, then eight, then nine. Take your time moving it between turns.",
+      "bak": "Is the bridge exactly on the mark each time?",
+      "kurtarma": "If you miss the places, paint the three marks in different colours.",
+      "ipucu": "Six, eight, nine."
+     },
+     "hedef": {
+      "desen": "DDT-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yoldaşla çal",
+     "anlatim": "Eski bir yazar monokordun yalnız değil, üflemeli bir çalgıyla çalınmasını öğütler; böylece kusurları örtülür. Biri uzun bir ses mırıldansın, sen boş teli çek: X - X X, iki kez.",
+     "bak": "Tel, mırıltının içinde seçiliyor mu?",
+     "kontrol": "Uzun sesin üstünde kısa, belirgin çekişler.",
+     "kurtarma": "Yalnızsan kendin mırıldan.",
+     "ipucu": "Uzun ses örter, tel yürür.",
+     "en": {
+      "baslik": "Play with a partner",
+      "anlatim": "An ancient writer advises playing the monochord not alone but with a wind instrument, which hides its faults. Let someone hum a long note while you pluck the open string: X - X X, twice.",
+      "bak": "Can you make out the string within the hum?",
+      "kurtarma": "If you are alone, hum yourself.",
+      "ipucu": "The long note covers, the string walks."
+     },
+     "hedef": {
+      "vurus": "X - X X X - X X",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kapanış",
+     "anlatim": "Köprü sekizde, beşli yerinde. D boş tel, T köprülü tel, K ikisi birden: D, T, D, T, K, sus, K, sus. Bu küçük alıştırma ders için yazıldı.",
+     "bak": "İki K de aynı dolgunlukta mı?",
+     "kontrol": "Dört ayrı adım ve iki geniş birleşme.",
+     "kurtarma": "Hızlı geliyorsa önce yalnız ilk dört sesi çal.",
+     "ipucu": "Dört adım, iki kapı.",
+     "en": {
+      "baslik": "Close",
+      "anlatim": "The bridge is at eight, the place of the fifth. D open, T bridged, K both: D, T, D, T, K, rest, K, rest. This small exercise was written for the lesson.",
+      "bak": "Are the two K's equally full?",
+      "kurtarma": "If it feels fast, play only the first four sounds at first.",
+      "ipucu": "Four steps, two doors."
+     },
+     "hedef": {
+      "desen": "DTDTK-K-",
+      "tempo": 63,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

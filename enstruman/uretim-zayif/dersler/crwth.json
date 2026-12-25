@@ -1,0 +1,432 @@
+{
+ "dersler": [
+  {
+   "id": "crwth-1",
+   "enstruman": "crwth",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Göğse dayanan lir",
+   "en": "A lyre against the chest",
+   "alt": "Crwth'u yerleştir ve dört teli birden duyur",
+   "alt_en": "Place the crwth and sound four strings at once",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Çenede değil, göğüste",
+     "anlatim": "Crwth (krut diye okunur), Galler'in altı telli yaylı liridir. Keman gibi çenenin altına konmaz. Alt ucunu göğsüne daya. Eski resimlerde çalgıyı boyundan geçen bir askı taşır.",
+     "bak": "Alt uç göğsünde rahat mı?",
+     "kontrol": "Çalgı göğsüne yaslı ve askıyla dengede.",
+     "kurtarma": "Batıyorsa araya ince bir bez koy.",
+     "ipucu": "Çene değil, göğüs.",
+     "en": {
+      "baslik": "Chest, not chin",
+      "anlatim": "The crwth (say krooth) is the six-string bowed lyre of Wales. It doesn't go under the chin like a violin. Rest its lower end against your chest. In old pictures a strap around the neck carries it.",
+      "bak": "Is the lower end comfortable on your chest?",
+      "kurtarma": "If it digs in, put a thin cloth in between.",
+      "ipucu": "Chest, not chin."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört tel birden",
+     "anlatim": "Crwth'un köprüsü düzdür. Bu yüzden yay, tuş tahtası üstündeki dört teli birlikte çalar. A yayın bir yönü, Y ters yönüdür. Sekiz çekiş yap ve sesin kalabalığını dinle.",
+     "bak": "Dört telin hepsi titreşiyor mu?",
+     "kontrol": "Tek tel yerine dolgun bir ses kümesi duyuyorsun.",
+     "kurtarma": "Bir yan susuyorsa yayı tellere daha düz yatır.",
+     "ipucu": "Tek tel arama, hepsini çal.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four strings at once",
+      "anlatim": "The bridge of the crwth is flat, so the bow plays the four strings above the fingerboard together. A is the bow going one way, Y is it going the other. Make eight strokes and listen to the crowd of sound.",
+      "bak": "Are all four strings vibrating?",
+      "kurtarma": "If one side is silent, lay the bow flatter on the strings.",
+      "ipucu": "Don't look for one string, play them all."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uzun ses, uzun sus",
+     "anlatim": "Bir çekiş yap, üç vuruş boyunca tınıyı dinle. Sonra ters yönden aynısını yap. Yayı çekişten sonra tellerden kaldır ki teller çınlayabilsin.",
+     "bak": "Hangi tel en son susuyor?",
+     "kontrol": "Çekişten sonra çınlamayı duyuyorsun.",
+     "kurtarma": "Çınlama hemen bitiyorsa yayı daha çabuk kaldır.",
+     "ipucu": "Çal ve bırak.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Long sound, long rest",
+      "anlatim": "Make one stroke and listen to the ring for three beats. Then do the same from the other direction. Lift the bow off after the stroke so that the strings can ring.",
+      "bak": "Which string falls silent last?",
+      "kurtarma": "If the ringing stops at once, lift the bow sooner.",
+      "ipucu": "Play and let go."
+     }
+    }
+   ]
+  },
+  {
+   "id": "crwth-2",
+   "enstruman": "crwth",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Başparmağın iki teli",
+   "en": "The thumb's two strings",
+   "alt": "Yandaki bordun tellerini çek",
+   "alt_en": "Pluck the drone strings at the side",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yandaki çifti bul",
+     "anlatim": "Altı telin ikisi tuş tahtasının üstünden geçmez, sola doğru yanda durur. Bunlar bordun telleridir, yani hep aynı sesi verirler. Sol elinin başparmağını bu iki telin yanına getir.",
+     "bak": "Başparmağın öbür tellere değmeden ulaşıyor mu?",
+     "kontrol": "İki bordun telini bakmadan bulabiliyorsun.",
+     "kurtarma": "Uzaksa elini sap boyunca biraz kaydır.",
+     "ipucu": "Dört tel yay için, iki tel başparmak için.",
+     "en": {
+      "baslik": "Find the pair at the side",
+      "anlatim": "Two of the six strings don't run over the fingerboard, they lie off to the left. These are the drones, strings that always give the same note. Bring your left thumb next to the two of them.",
+      "bak": "Can the thumb get there without touching the others?",
+      "kurtarma": "If it's far, slide your hand a little along the neck.",
+      "ipucu": "Four strings for the bow, two for the thumb."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın Sol'ü çek",
+     "anlatim": "Bordunların ikisi de Sol'dur ama biri ötekinden bir oktav pestir. Önce pes olanı başparmağınla çek, iki vuruş çınlasın. Dört kez yinele.",
+     "bak": "Tel boğuk mu, çınlak mı?",
+     "kontrol": "Dört derin Sol duyuyorsun.",
+     "kurtarma": "Boğuksa başparmağını çektikten sonra telden uzak tut.",
+     "ipucu": "Çek ve bırak.",
+     "hedef": {
+      "notalar": "G3 G3 G3 G3",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Pluck the low G",
+      "anlatim": "Both drones are G, but one is an octave below the other. First pluck the lower one with your thumb and let it ring for two beats. Do it four times.",
+      "bak": "Is the string dull or ringing?",
+      "kurtarma": "If it is dull, keep the thumb clear after plucking.",
+      "ipucu": "Pluck and let go."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın ve ince Sol",
+     "anlatim": "Şimdi başparmağınla pes ve ince Sol'ü sırayla çek. Her biri bir vuruş sürsün, sekiz ses çal. Tempo ağır, elin gevşek olsun.",
+     "bak": "İki tel arasında elin mi, yalnız başparmağın mı gidiyor?",
+     "kontrol": "Kalın ve ince ses düzenli sırayla geliyor.",
+     "kurtarma": "Karışıyorsa her Sol'ü iki kez çek.",
+     "ipucu": "Pes, ince, pes, ince.",
+     "hedef": {
+      "notalar": "G3 G4 G3 G4 G3 G4 G3 G4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Low and high G",
+      "anlatim": "Now pluck the low and the high G in turn with your thumb. One beat each, eight notes. Keep the tempo slow and the hand loose.",
+      "bak": "Does your whole hand move, or only the thumb?",
+      "kurtarma": "If they get mixed up, pluck each G twice.",
+      "ipucu": "Low, high, low, high."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun ve kısa çekiş",
+     "anlatim": "İki vuruşluk pes Sol'den sonra bir vuruşluk iki ince Sol çek. Kalıbı iki kez yinele. Uzun seste başparmağın beklesin, teli erken susturma.",
+     "bak": "Uzun Sol iki sayı boyunca sürüyor mu?",
+     "kontrol": "Bir uzun, iki kısa kalıbı duyuluyor.",
+     "kurtarma": "Kısalar koşuyorsa sayarak çek.",
+     "ipucu": "Uzun kalın, kısa ince.",
+     "hedef": {
+      "notalar": "G3 G4 G4 G3 G4 G4",
+      "sureler": "2 1 1 2 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Long and short plucks",
+      "anlatim": "After a two-beat low G, pluck two one-beat high Gs. Do the pattern twice. Let the thumb wait on the long note and don't stop the string early.",
+      "bak": "Does the long G last two counts?",
+      "kurtarma": "If the short ones run, count as you pluck.",
+      "ipucu": "Long is low, short is high."
+     }
+    }
+   ]
+  },
+  {
+   "id": "crwth-3",
+   "enstruman": "crwth",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Yay ile başparmak",
+   "en": "Bow and thumb",
+   "alt": "İki eli sırayla ve birlikte çalıştır",
+   "alt_en": "Work the two hands in turn",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Çek, sonra çal",
+     "anlatim": "Desende D başparmağın çektiği bordun, T yayın dört teli birden çalmasıdır. Birde ve üçte çek, ikide ve dörtte yayı kullan. İki ölçü sürdür.",
+     "bak": "Yay, çekilen teli bastırıyor mu?",
+     "kontrol": "Tek kalın ses ile dolgun ses sırayla geliyor.",
+     "kurtarma": "Bordun kayboluyorsa yayı daha hafif çek.",
+     "ipucu": "Başparmak, yay, başparmak, yay.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Pluck, then bow",
+      "anlatim": "In the pattern D is the thumb plucking a drone and T is the bow sounding the four strings together. Pluck on one and three, bow on two and four. Go on for two bars.",
+      "bak": "Does the bow cover the plucked string?",
+      "kurtarma": "If the drone gets lost, bow more lightly.",
+      "ipucu": "Thumb, bow, thumb, bow."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir çek, üç çal",
+     "anlatim": "Şimdi başparmak yalnız birinci vuruşta çalışsın, yay sonraki üç vuruşu doldursun. Desen: D T T T. Kalıbı iki kez çal. Bordun, ölçünün başını haber verir.",
+     "bak": "Birinci vuruş kendini belli ediyor mu?",
+     "kontrol": "Her dört vuruşta bir kalın bir ses duyuyorsun.",
+     "kurtarma": "Yay gecikiyorsa üç T'yi önce tek başına çal.",
+     "ipucu": "Kalın ses ölçünün kapısı.",
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One pluck, three bows",
+      "anlatim": "Now let the thumb work on beat one only and the bow fill the next three. The pattern is D T T T. Play it twice. The drone announces the start of the bar.",
+      "bak": "Does beat one stand out?",
+      "kurtarma": "If the bow is late, play the three Ts alone first.",
+      "ipucu": "The low note opens the bar."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlü ölçü",
+     "anlatim": "Üçe kadar say: birde başparmak, ikide ve üçte yay. Desen D T T, dört kez. Yay her ölçüde iki çekiş yapar: biri gider, biri döner.",
+     "bak": "Üçten bire geçerken bekliyor musun?",
+     "kontrol": "Dört ölçü boyunca sayı bozulmuyor.",
+     "kurtarma": "Bozuluyorsa önce dizine vurarak üçlü say.",
+     "ipucu": "Bir çek, iki çal.",
+     "hedef": {
+      "desen": "DTTDTTDTTDTT",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Bars of three",
+      "anlatim": "Count to three: thumb on one, bow on two and three. The pattern is D T T, four times. The bow makes two strokes in each bar, one there and one back.",
+      "bak": "Do you wait between three and one?",
+      "kurtarma": "If it breaks down, first tap threes on your knee.",
+      "ipucu": "One pluck, two bows."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Suslu kalıp",
+     "anlatim": "Birde çek, ikide çal, üçte sus, dörtte yine çal. Desen D T, sus, T. İki kez yinele. Susta yayı tellerden uzak tut ki tel çınlasın. Bu bir alıştırmadır.",
+     "bak": "Üçüncü vuruş boş mu?",
+     "kontrol": "Susta yalnız çınlama kalıyor.",
+     "kurtarma": "Susu atlıyorsan üç sayısını yüksek sesle söyle.",
+     "ipucu": "Üçte bekle.",
+     "hedef": {
+      "desen": "DT-TDT-T",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A pattern with a rest",
+      "anlatim": "Pluck on one, bow on two, rest on three, bow again on four. The pattern is D T, rest, T. Do it twice. Hold the bow off the strings in the rest so they can ring. This is an exercise.",
+      "bak": "Is beat three empty?",
+      "kurtarma": "If you skip the rest, say the number three out loud.",
+      "ipucu": "Wait on three."
+     }
+    }
+   ]
+  },
+  {
+   "id": "crwth-4",
+   "enstruman": "crwth",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Oktav çiftleri",
+   "en": "Octave pairs",
+   "alt": "Altı telin akordunu kulakla tanı",
+   "alt_en": "Learn the tuning of the six strings by ear",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do çifti",
+     "anlatim": "Teller oktav çiftleri halinde akort edilir: iki Sol, iki Do, iki Re. Yayı bırak. İki Do telini parmağınla hafifçe çekerek sırayla dinle, her biri iki vuruş çınlasın.",
+     "bak": "İki Do aynı sesin büyüğü küçüğü gibi mi?",
+     "kontrol": "Pes ve ince Do'yu ayırt ediyorsun.",
+     "kurtarma": "Başka tel titriyorsa parmağını tellerden uzağa doğru çek.",
+     "ipucu": "Aynı ad, iki yükseklik.",
+     "hedef": {
+      "notalar": "C4 C5 C4 C5",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The C pair",
+      "anlatim": "The strings are tuned in octave pairs: two Gs, two Cs, two Ds. Put the bow down. Pluck the two C strings gently with a finger, one after the other, and let each ring for two beats.",
+      "bak": "Do the two Cs sound like the big and small of one note?",
+      "kurtarma": "If another string rings, pluck away from the strings.",
+      "ipucu": "Same name, two heights."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Re çifti",
+     "anlatim": "Re'ler de bir oktav aralıklıdır ve Do'lardan bir basamak incedir. Pes Re, ince Re, pes Re, ince Re diye çek. Her ses iki vuruş sürsün.",
+     "bak": "Re'ler Do'lardan ince mi?",
+     "kontrol": "İki Re de temiz çınlıyor.",
+     "kurtarma": "Emin değilsen önce pes Do'yu, sonra pes Re'yi çek.",
+     "ipucu": "Do'nun bir üstü.",
+     "hedef": {
+      "notalar": "D4 D5 D4 D5",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The D pair",
+      "anlatim": "The Ds are an octave apart too, one step above the Cs. Pluck low D, high D, low D, high D. Let each last two beats.",
+      "bak": "Are the Ds higher than the Cs?",
+      "kurtarma": "If you aren't sure, pluck low C and then low D.",
+      "ipucu": "One step above C."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç çifti sırala",
+     "anlatim": "Pes seslerle başla: Sol, Do, Re, sonra ince eşleri: Sol, Do, Re. İlk üçü birer vuruş, sonraki ikisi birer, son Re üç vuruş sürsün. Tüm sesleri çekerek çal.",
+     "bak": "Hangi çift ortada kalıyor?",
+     "kontrol": "Altı sesin üçü pes, üçü ince.",
+     "kurtarma": "Şaşırırsan çiftlerin adını söyleyerek ilerle.",
+     "ipucu": "Sol, Do, Re, iki kez.",
+     "hedef": {
+      "notalar": "G3 C4 D4 G4 C5 D5",
+      "sureler": "1 1 1 1 1 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Line up the three pairs",
+      "anlatim": "Start with the low ones: G, C, D, then their higher partners: G, C, D. The first five notes last one beat each, the final D three beats. Pluck them all.",
+      "bak": "Which pair is in the middle?",
+      "kurtarma": "If you get lost, say the names of the pairs as you go.",
+      "ipucu": "G, C, D, twice."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Şimdi hepsi birden",
+     "anlatim": "Yayı geri al ve dört teli birlikte çal. Artık bu kümenin içinde iki Do ile iki Re'nin bulunduğunu biliyorsun. Yan yana duran Do ve Re sese kendine özgü pürüzlü rengini katar.",
+     "bak": "Kümenin içinde Do'yu seçebiliyor musun?",
+     "kontrol": "Sekiz çekişte iki ayrı ses adını kulağınla arıyorsun.",
+     "kurtarma": "Seçemiyorsan önce Do'yu çek, hemen ardından yayı kullan.",
+     "ipucu": "Dört tel, iki ad.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 58,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Now all together",
+      "anlatim": "Pick up the bow again and play the four strings together. Now you know there are two Cs and two Ds inside that cluster. C and D side by side give the sound a rough colour of its own.",
+      "bak": "Can you pick out the C in the cluster?",
+      "kurtarma": "If you can't, pluck C first and bow right after.",
+      "ipucu": "Four strings, two names."
+     }
+    }
+   ]
+  },
+  {
+   "id": "crwth-5",
+   "enstruman": "crwth",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Parmak ve bordun",
+   "en": "Fingers over the drone",
+   "alt": "Tuş tahtasında ilk ses değişimi",
+   "alt_en": "The first change of note on the fingerboard",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Bir teli bas",
+     "anlatim": "Crwth'un öteki yaylı lirlerden farkı, parmak basılan perdesiz bir tahtasının olmasıdır. İşaret parmağınla ince Re teline bas, dört teli yayla çal, sonra parmağını kaldır. Yalnız bir ses değişecek.",
+     "bak": "Hangi ses yer değiştirdi, duydun mu?",
+     "kontrol": "Parmak inince kümedeki bir ses inceliyor.",
+     "kurtarma": "Fark duymuyorsan daha sıkı değil, parmak ucunla daha dik bas.",
+     "ipucu": "Biri oynar, üçü durur.",
+     "en": {
+      "baslik": "Press one string",
+      "anlatim": "Unlike other bowed lyres, the crwth has a fretless board for the fingers to press on. Press the high D string with your index finger, bow all four strings, then lift the finger. Only one note will change.",
+      "bak": "Did you hear which note moved?",
+      "kurtarma": "If you hear no difference, press more upright with the fingertip, not harder.",
+      "ipucu": "One moves, three stay."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş ve basılı",
+     "anlatim": "Desende D boş tellerin sesi, T işaret parmağı ince Re'de basılıyken çıkan sestir. Yayla iki D, iki T çal ve yinele. Yay hiç durmasın.",
+     "bak": "Parmak vuruşa tam yetişiyor mu?",
+     "kontrol": "Ses kümesi iki vuruşta bir renk değiştiriyor.",
+     "kurtarma": "Geç kalıyorsan parmağını tele yakın beklet.",
+     "ipucu": "İki boş, iki basılı.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open and pressed",
+      "anlatim": "In the pattern D is the sound of the open strings and T is the sound with the index finger pressing the high D string. Bow two D and two T, then repeat. Never stop the bow.",
+      "bak": "Does the finger land right on the beat?",
+      "kurtarma": "If you are late, let the finger wait close to the string.",
+      "ipucu": "Two open, two pressed."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç katman",
+     "anlatim": "Şimdi üç ses var: K başparmağın çektiği bordun, D boş teller, T işaret parmağı basılı teller. Kalıp K D T D. İki kez çal. Zor gelirse K yerine sus.",
+     "bak": "Üç rengi de ayırabiliyor musun?",
+     "kontrol": "Dört vuruşta bir bordun geri geliyor.",
+     "kurtarma": "Dağılırsa önce D T D bölümünü tek başına çal.",
+     "ipucu": "Bordun, boş, basılı, boş.",
+     "hedef": {
+      "desen": "KDTDKDTD",
+      "tempo": 56,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three layers",
+      "anlatim": "Now there are three sounds: K is the plucked drone, D the open strings, T the strings with the index finger pressed. The pattern is K D T D. Play it twice. If it's hard, rest instead of K.",
+      "bak": "Can you tell the three colours apart?",
+      "kurtarma": "If it falls apart, play just D T D first.",
+      "ipucu": "Drone, open, pressed, open."
+     }
+    }
+   ]
+  }
+ ]
+}

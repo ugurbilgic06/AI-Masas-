@@ -1,0 +1,503 @@
+{
+ "dersler": [
+  {
+   "id": "arpeggione-1",
+   "enstruman": "arpeggione",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dizler arasında bir gitar",
+   "en": "A guitar between the knees",
+   "alt": "Tutuş, yay ve ilk uzun ses",
+   "alt_en": "Hold, bow and the first long note",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dizlerinle tut",
+     "anlatim": "Otur. Çalgının yere dayanan bir ayağı yoktur, bu yüzden gövdeyi viyolonsel gibi dik tutup dizlerinin arasına al. Sap yukarı baksın. Sıkma, yalnız kaymasını önle.",
+     "bak": "Ellerini çekince çalgı duruyor mu?",
+     "kontrol": "Çalgı dizlerinin arasında dik ve sabit.",
+     "kurtarma": "Aşağı kayıyorsa dizlerini biraz yaklaştır.",
+     "ipucu": "Ayak yok, dizler taşır.",
+     "en": {
+      "baslik": "Hold it with your knees",
+      "anlatim": "Sit down. The instrument has no spike to rest on the floor, so hold the body upright like a cello between your knees. The neck points up. Do not squeeze, just stop it from slipping.",
+      "bak": "Does it stay when you take your hands away?",
+      "kurtarma": "If it slides down, bring your knees a little closer.",
+      "ipucu": "No spike, the knees carry it."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Yayı üstten tut",
+     "anlatim": "Yayı sağ elinle, viyolonseldeki gibi üstten tut. Elin yayın dibinden biraz ileride dursun. Yayı tellerin üstüne koymadan havada iki kez ağırca götürüp getir.",
+     "bak": "Elin yayın üstünde mi?",
+     "kontrol": "Yay havada düz bir yolda gidip geliyor.",
+     "kurtarma": "Bileğin kasılırsa yayı bırak, elini salla, yeniden tut.",
+     "ipucu": "Üstten tut, dipten biraz ileride.",
+     "en": {
+      "baslik": "Hold the bow from above",
+      "anlatim": "Hold the bow in your right hand from above, as on a cello. Let your hand sit slightly ahead of the heel. Without touching the strings, move the bow slowly out and back twice in the air.",
+      "bak": "Is your hand on top of the bow?",
+      "kurtarma": "If your wrist stiffens, put the bow down, shake your hand and take it again.",
+      "ipucu": "From above, a little ahead of the heel."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Boş La teli",
+     "anlatim": "Altı tel gitar gibi akortludur: kalından inceye E2, A2, D3, G3, B3, E4. Kalından ikinci teli bul: A2. Yayı dibinden ucuna doğru çek, sonra geri getir. Her ses dört sayı.",
+     "bak": "Ses dört sayı boyunca sürüyor mu?",
+     "kontrol": "İki uzun La sesi, araları kısa.",
+     "kurtarma": "Yay komşu tele değerse açısını azıcık değiştir.",
+     "ipucu": "Bir gidiş, bir geliş.",
+     "en": {
+      "baslik": "Open A string",
+      "anlatim": "The six strings are tuned like a guitar, thick to thin: E2, A2, D3, G3, B3, E4. Find the second string from the thickest, A2. Draw the bow from heel to tip, then bring it back. Each note lasts four beats.",
+      "bak": "Does the note last for four beats?",
+      "kurtarma": "If the bow touches the next string, change its angle slightly.",
+      "ipucu": "One out, one back.",
+      "yer": "String 5, open"
+     },
+     "hedef": {
+      "notalar": "A2 A2",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "5. tel, boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çek, bekle, it, bekle",
+     "anlatim": "Aynı teldeyiz. A yayı dibinden ucuna çekmek, Y ucundan dibine itmektir. Birde A, üçte Y yap; ikide ve dörtte yayı durdur ama telden kaldırma.",
+     "bak": "Yay beklerken telde mi?",
+     "kontrol": "Kısa sesler eşit aralıkla geliyor.",
+     "kurtarma": "Beklerken gıcırdıyorsa yayı hafiflet.",
+     "ipucu": "Çek, bekle, it, bekle.",
+     "en": {
+      "baslik": "Pull, wait, push, wait",
+      "anlatim": "Stay on the same string. A means drawing the bow from heel to tip, Y pushing it from tip to heel. Play A on one and Y on three; stop the bow on two and four without lifting it.",
+      "bak": "Does the bow stay on the string while waiting?",
+      "kurtarma": "If it creaks during the wait, lighten the bow.",
+      "ipucu": "Pull, wait, push, wait."
+     },
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "arpeggione-2",
+   "enstruman": "arpeggione",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Telden tele geçiş",
+   "en": "Crossing the strings",
+   "alt": "Altı boş teli yayla gez",
+   "alt_en": "Travel the six open strings with the bow",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Üç ince tel",
+     "anlatim": "Yayı G3 telinde başlat, sonra B3 ve E4 tellerine geç. İlk iki ses birer sayı, E4 iki sayı. Her seste yön değiştir. İki kez çal.",
+     "bak": "Komşu tel susuyor mu?",
+     "kontrol": "Üç ses tek tek ve temiz inceliyor.",
+     "kurtarma": "İki tel birden çıkarsa geçişten önce yayı durdur.",
+     "ipucu": "G3, B3, E4.",
+     "en": {
+      "baslik": "Three thin strings",
+      "anlatim": "Start the bow on the G3 string, then cross to B3 and E4. The first two notes last one beat, E4 lasts two. Change direction on every note. Play it twice.",
+      "bak": "Is the neighbouring string silent?",
+      "kurtarma": "If two strings sound at once, stop the bow before crossing.",
+      "ipucu": "G3, B3, E4.",
+      "yer": "Strings 3, 2, 1; open"
+     },
+     "hedef": {
+      "notalar": "G3 B3 E4 G3 B3 E4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Teller 3, 2, 1; boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç kalın tel",
+     "anlatim": "Şimdi kalın yana dön: D3, A2, E2. Son ses iki sayı sürsün. Sağ kolun her telde biraz yer değiştirir. İki kez çal.",
+     "bak": "E2 en kalın ses mi?",
+     "kontrol": "Üç ses sırayla kalınlaşıyor.",
+     "kurtarma": "E2 kısık çıkıyorsa yayı daha yavaş çek.",
+     "ipucu": "D3, A2, E2.",
+     "en": {
+      "baslik": "Three thick strings",
+      "anlatim": "Now go toward the thick side: D3, A2, E2. The last note lasts two beats. Your right arm moves a little for each string. Play it twice.",
+      "bak": "Is E2 the lowest note?",
+      "kurtarma": "If E2 sounds weak, draw the bow more slowly.",
+      "ipucu": "D3, A2, E2.",
+      "yer": "Strings 4, 5, 6; open"
+     },
+     "hedef": {
+      "notalar": "D3 A2 E2 D3 A2 E2",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Teller 4, 5, 6; boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Baştan sona",
+     "anlatim": "Kalından inceye altı teli gez: E2, A2, D3, G3, B3, ardından üç sayılık E4. Yay her seste yön değiştirsin.",
+     "bak": "Altı tel de sırayla çıktı mı?",
+     "kontrol": "Yol en kalın telden en ince tele uzanıyor.",
+     "kurtarma": "Takıldığın iki tel arasında dört kez gidip gel.",
+     "ipucu": "Altı tel, altı yay.",
+     "en": {
+      "baslik": "From end to end",
+      "anlatim": "Travel the six strings from thick to thin: E2, A2, D3, G3, B3, then a three-beat E4. Let the bow change direction on every note.",
+      "bak": "Did all six strings sound in order?",
+      "kurtarma": "Go back and forth four times between the two strings that trip you.",
+      "ipucu": "Six strings, six bows.",
+      "yer": "Strings 6, 5, 4, 3, 2, 1; open"
+     },
+     "hedef": {
+      "notalar": "E2 A2 D3 G3 B3 E4",
+      "sureler": "1 1 1 1 1 3",
+      "tempo": 63,
+      "yer": "Teller 6, 5, 4, 3, 2, 1; boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arpeggione-3",
+   "enstruman": "arpeggione",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Perdelere ilk basış",
+   "en": "First notes on the frets",
+   "alt": "İşaret ve yüzük parmağı",
+   "alt_en": "Index and ring finger",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Fa: birinci perde",
+     "anlatim": "Sapta gitardaki gibi metal perdeler vardır, her perde yarım ses inceltir. En ince teli boş çal: E4. Sonra işaret parmağınla birinci perdede bas: F4. Her ses iki sayı, iki kez.",
+     "bak": "F4 azıcık mı ince?",
+     "kontrol": "Mi ve Fa sesleri sırayla, temiz çıkıyor.",
+     "kurtarma": "F4 cızırdıyorsa parmağını daha net bas.",
+     "ipucu": "Boş Mi, işaret parmağı Fa.",
+     "en": {
+      "baslik": "F: the first fret",
+      "anlatim": "The neck has metal frets like a guitar, and each fret raises the note a semitone. Play the thinnest string open: E4. Then press the first fret with your index finger: F4. Two beats each, twice.",
+      "bak": "Is F4 only slightly higher?",
+      "kurtarma": "If F4 buzzes, press more clearly.",
+      "ipucu": "Open E, index finger F.",
+      "yer": "String 1: open, fret 1"
+     },
+     "hedef": {
+      "notalar": "E4 F4 E4 F4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "1. tel: boş, 1. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol: üçüncü perde",
+     "anlatim": "Yüzük parmağını üçüncü perdeye koy: G4. Sıra E4, F4, G4 olsun, G4 iki sayı sürsün. İki kez çal.",
+     "bak": "İkinci perdeyi atladın mı?",
+     "kontrol": "Üç ses basamak basamak inceliyor.",
+     "kurtarma": "Yüzük parmağı yetişmezse elini perdelere biraz yaklaştır.",
+     "ipucu": "Boş, bir, üç.",
+     "en": {
+      "baslik": "G: the third fret",
+      "anlatim": "Place your ring finger on the third fret: G4. The order is E4, F4, G4, with G4 lasting two beats. Play it twice.",
+      "bak": "Did you skip the second fret?",
+      "kurtarma": "If the ring finger cannot reach, bring your hand closer to the frets.",
+      "ipucu": "Open, one, three.",
+      "yer": "String 1: 0, 1, 3"
+     },
+     "hedef": {
+      "notalar": "E4 F4 G4 E4 F4 G4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 63,
+      "yer": "1. tel: 0, 1, 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı el, ikinci tel",
+     "anlatim": "İkinci tele geç: boş B3, işaret parmağıyla C4, yüzük parmağıyla D4. D4 iki sayı sürsün. Sonra aynı yoldan geri dön: D4, C4, iki sayılık B3.",
+     "bak": "Parmaklar aynı perdelerde mi?",
+     "kontrol": "Üç ses çıkıyor, üç ses iniyor.",
+     "kurtarma": "E4 karışıyorsa yayın açısını ikinci tele göre ayarla.",
+     "ipucu": "Boş, bir, üç; sonra geri.",
+     "en": {
+      "baslik": "Same hand, second string",
+      "anlatim": "Move to the second string: open B3, C4 with the index finger, D4 with the ring finger. D4 lasts two beats. Then return the same way: D4, C4 and a two-beat B3.",
+      "bak": "Are the fingers on the same frets?",
+      "kurtarma": "If E4 joins in, set the bow angle for the second string.",
+      "ipucu": "Open, one, three; then back.",
+      "yer": "String 2: 0, 1, 3, 3, 1, 0"
+     },
+     "hedef": {
+      "notalar": "B3 C4 D4 D4 C4 B3",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 63,
+      "yer": "2. tel: 0, 1, 3, 3, 1, 0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arpeggione-4",
+   "enstruman": "arpeggione",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Bir yayda birkaç ses",
+   "en": "Several notes in one bow",
+   "alt": "Bağlı çalış ve ilk dizi",
+   "alt_en": "Slurs and a first scale",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Altı sesli yol",
+     "anlatim": "İki teli birleştir: B3, C4, D4, E4, F4 birer sayı, sonra üç sayılık G4. D4 ile E4 arasında tel değişir. Her seste yönü değiştir.",
+     "bak": "Tel değişirken boşluk oldu mu?",
+     "kontrol": "Altı ses tek bir merdiven gibi çıkıyor.",
+     "kurtarma": "D4, E4 geçişini dört kez ayrı çal.",
+     "ipucu": "0 1 3, sonra yine 0 1 3.",
+     "en": {
+      "baslik": "A six-note path",
+      "anlatim": "Join the two strings: B3, C4, D4, E4, F4 one beat each, then a three-beat G4. The string changes between D4 and E4. Change bow direction on each note.",
+      "bak": "Was there a gap at the string change?",
+      "kurtarma": "Play the move D4, E4 four times by itself.",
+      "ipucu": "0 1 3, then 0 1 3 again.",
+      "yer": "String 2: 0, 1, 3; string 1: 0, 1, 3"
+     },
+     "hedef": {
+      "notalar": "B3 C4 D4 E4 F4 G4",
+      "sureler": "1 1 1 1 1 3",
+      "tempo": 69,
+      "yer": "2. tel 0, 1, 3; 1. tel 0, 1, 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki ses, tek yay",
+     "anlatim": "Şimdi iki sesi bir yay yönünde bağla: E4 ile F4 çekerken, G4 ile F4 iterken. Yay hiç durmaz, yalnız parmak değişir. Sekiz ses, hepsi bir sayı.",
+     "bak": "İkinci seste yay durdu mu?",
+     "kontrol": "Sesler ikişer ikişer bağlı duyuluyor.",
+     "kurtarma": "Bağ kopuyorsa yayı yarı hızda çek.",
+     "ipucu": "Yay akar, parmak değişir.",
+     "en": {
+      "baslik": "Two notes, one bow",
+      "anlatim": "Now join two notes in one bow direction: E4 and F4 while drawing, G4 and F4 while pushing. The bow never stops, only the finger changes. Eight notes, one beat each.",
+      "bak": "Did the bow stop on the second note?",
+      "kurtarma": "If the slur breaks, draw the bow at half speed.",
+      "ipucu": "The bow flows, the finger changes.",
+      "yer": "String 1: 0, 1, 3, 1; slurred in pairs"
+     },
+     "hedef": {
+      "notalar": "E4 F4 G4 F4 E4 F4 G4 F4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 69,
+      "yer": "1. tel: 0, 1, 3, 1; ikişer bağlı"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun ve kısa",
+     "anlatim": "D4 bir buçuk sayı, E4 yarım sayı sürsün, ardından iki sayılık C4. Sonra B3 bir buçuk, C4 yarım, D4 iki sayı. \"Bir ve iki, ve\" diye say.",
+     "bak": "Kısa ses geç mi geliyor?",
+     "kontrol": "Uzun, kısa, uzun adımı iki kez duyuluyor.",
+     "kurtarma": "Eşit çalıyorsan uzun seste \"ve iki\" demeyi unutma.",
+     "ipucu": "Uzun, kısa, uzun.",
+     "en": {
+      "baslik": "Long and short",
+      "anlatim": "D4 lasts one and a half beats and E4 half a beat, then a two-beat C4. After that B3 one and a half, C4 a half, D4 two beats. Count \"one and two, and\".",
+      "bak": "Does the short note come late enough?",
+      "kurtarma": "If they come out equal, say \"and two\" during the long note.",
+      "ipucu": "Long, short, long.",
+      "yer": "String 2 fret 3; string 1 open; string 2 frets 1, 0, 1, 3"
+     },
+     "hedef": {
+      "notalar": "D4 E4 C4 B3 C4 D4",
+      "sureler": "1.5 0.5 2 1.5 0.5 2",
+      "tempo": 66,
+      "yer": "2. tel 3; 1. tel 0; 2. tel 1, 0, 1, 3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arpeggione-5",
+   "enstruman": "arpeggione",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Adının anlamı: arpej",
+   "en": "The meaning of its name: arpeggio",
+   "alt": "Akorları tel tel yayla",
+   "alt_en": "Bow chords one string at a time",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Mi minör, hep boş",
+     "anlatim": "Bu çalgı arpeje, yani akoru tek tek çalmaya çok uygundur. G3, B3, E4, B3 boş tellerini çal. Bu üç ses Mi minör akorudur. İki kez, her ses bir sayı.",
+     "bak": "Yay üç telin üstünde yumuşak mı dönüyor?",
+     "kontrol": "Akor bir dalga gibi çıkıp iniyor.",
+     "kurtarma": "Dalga kesiliyorsa yayın her telde aynı uzunlukta gitsin.",
+     "ipucu": "G3, B3, E4, B3.",
+     "en": {
+      "baslik": "E minor, all open",
+      "anlatim": "This instrument is well suited to arpeggios, chords played note by note. Play the open strings G3, B3, E4, B3. These three notes make an E minor chord. Twice, one beat each.",
+      "bak": "Does the bow roll gently over the three strings?",
+      "kurtarma": "If the wave breaks, use the same length of bow on each string.",
+      "ipucu": "G3, B3, E4, B3.",
+      "yer": "Strings 3, 2, 1, 2; open"
+     },
+     "hedef": {
+      "notalar": "G3 B3 E4 B3 G3 B3 E4 B3",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 72,
+      "yer": "Teller 3, 2, 1, 2; boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tek parmakla Do majör",
+     "anlatim": "İşaret parmağını ikinci telin birinci perdesine koy ve orada bırak: C4. Şimdi G3, C4, E4, C4 çal. Bu Do majör akorudur. İki kez.",
+     "bak": "Parmağın bütün süre basılı mı?",
+     "kontrol": "Dalga aynı, renk daha aydınlık.",
+     "kurtarma": "E4 kısılıyorsa parmağın birinci tele değiyordur, dikleştir.",
+     "ipucu": "Bir parmak, yeni akor.",
+     "en": {
+      "baslik": "C major with one finger",
+      "anlatim": "Put your index finger on the first fret of the second string and leave it there: C4. Now play G3, C4, E4, C4. This is a C major chord. Twice.",
+      "bak": "Does the finger stay down all the time?",
+      "kurtarma": "If E4 is muted, your finger is touching the first string; stand it up.",
+      "ipucu": "One finger, a new chord.",
+      "yer": "String 3 open, string 2 fret 1, string 1 open"
+     },
+     "hedef": {
+      "notalar": "G3 C4 E4 C4 G3 C4 E4 C4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 72,
+      "yer": "3. tel boş, 2. tel 1. perde, 1. tel boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki akoru bağla",
+     "anlatim": "Yarım sayılarla çal: bir ölçü Mi minör, bir ölçü Do majör. Her ölçüde dörtlü dalga iki kez gelir. Parmağı ölçü başında indir.",
+     "bak": "Parmak tam ölçü başında mı indi?",
+     "kontrol": "Dalga durmadan renk değiştiriyor.",
+     "kurtarma": "Yetişmiyorsa tempoyu 50 yap.",
+     "ipucu": "Boş ölçü, parmaklı ölçü.",
+     "en": {
+      "baslik": "Join the two chords",
+      "anlatim": "Play in half beats: one bar of E minor, one bar of C major. The four-note wave comes twice in each bar. Put the finger down at the start of the bar.",
+      "bak": "Did the finger land right on the bar line?",
+      "kurtarma": "If you cannot keep up, set the tempo to 50.",
+      "ipucu": "Open bar, fingered bar.",
+      "yer": "Strings 3, 2, 1, 2; string 2 at fret 1 in the second bar"
+     },
+     "hedef": {
+      "notalar": "G3 B3 E4 B3 G3 B3 E4 B3 G3 C4 E4 C4 G3 C4 E4 C4",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
+      "tempo": 60,
+      "yer": "Teller 3, 2, 1, 2; ikinci ölçüde 2. tel 1. perde"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arpeggione-6",
+   "enstruman": "arpeggione",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir arpeggione parçası",
+   "en": "A small arpeggione piece",
+   "alt": "Yay, parmakla çekiş ve arpej bir arada",
+   "alt_en": "Bow, plucking and arpeggio together",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Parmakla çek",
+     "anlatim": "Bu çalgı yaysız da çalınır, buna pizzicato denir. Yayı kenara koy. Sağ başparmağınla E2, B3, E4 ve yine B3 tellerini çek. Birer sayı, iki kez.",
+     "bak": "Tel çekildikten sonra çınlıyor mu?",
+     "kontrol": "Bir kalın, üç ince ses gitar gibi duyuluyor.",
+     "kurtarma": "Ses kısa kesiliyorsa başparmağını telden hemen uzaklaştır.",
+     "ipucu": "Yay yok, başparmak var.",
+     "en": {
+      "baslik": "Pluck with the thumb",
+      "anlatim": "The instrument is also played without the bow, which is called pizzicato. Put the bow aside. With your right thumb pluck E2, B3, E4 and B3 again. One beat each, twice.",
+      "bak": "Does the string ring after you pluck it?",
+      "kurtarma": "If the sound is cut short, move the thumb away from the string at once.",
+      "ipucu": "No bow, just the thumb.",
+      "yer": "Strings 6, 2, 1, 2; open, pizzicato"
+     },
+     "hedef": {
+      "notalar": "E2 B3 E4 B3 E2 B3 E4 B3",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 72,
+      "yer": "Teller 6, 2, 1, 2; boş, pizzicato"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yayla ezgi",
+     "anlatim": "Bu ezgi bu ders için yazıldı. E4, F4, G4, E4 birer sayı; D4 ve C4 birer sayı, B3 iki sayı. Uzun B3 için yayı yavaş çek.",
+     "bak": "B3 iki sayı sürdü mü?",
+     "kontrol": "Ezgi yukarı çıkıp aşağıda dinleniyor.",
+     "kurtarma": "Tel değişimi zorsa E4, D4 geçişini ayrı çal.",
+     "ipucu": "Çık, dön, in, dinlen.",
+     "en": {
+      "baslik": "A tune with the bow",
+      "anlatim": "This tune was written for this lesson. E4, F4, G4, E4 one beat each; D4 and C4 one beat each, B3 two. Draw the bow slowly for the long B3.",
+      "bak": "Did B3 last two beats?",
+      "kurtarma": "If the string change is hard, practise the move E4, D4 alone.",
+      "ipucu": "Up, back, down, rest.",
+      "yer": "String 1: 0, 1, 3, 0; string 2: 3, 1, 0"
+     },
+     "hedef": {
+      "notalar": "E4 F4 G4 E4 D4 C4 B3",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 72,
+      "yer": "1. tel 0, 1, 3, 0; 2. tel 3, 1, 0"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ezgi ve kapanış",
+     "anlatim": "Aynı ezgiyi yayla çal, ardından arpejle kapat: G3, B3, E4, B3 birer sayı ve dört sayılık E4. Son sesi yavaş yavaş hafiflet.",
+     "bak": "Son ses kendi içinde söndü mü?",
+     "kontrol": "Ezgi bitiyor, dalga geliyor ve uzun Mi sesi kalıyor.",
+     "kurtarma": "Birleşme yerinde dur, B3 ile G3 geçişini üç kez yap.",
+     "ipucu": "Ezgi, dalga, uzun Mi.",
+     "en": {
+      "baslik": "Tune and ending",
+      "anlatim": "Play the same tune with the bow, then close with an arpeggio: G3, B3, E4, B3 one beat each and a four-beat E4. Let the last note grow gradually softer.",
+      "bak": "Did the last note fade away?",
+      "kurtarma": "Stop at the join and repeat the move from B3 to G3 three times.",
+      "ipucu": "Tune, wave, long E.",
+      "yer": "Strings 1, 1, 1, 1, 2, 2, 2, 3, 2, 1, 2, 1"
+     },
+     "hedef": {
+      "notalar": "E4 F4 G4 E4 D4 C4 B3 G3 B3 E4 B3 E4",
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 4",
+      "tempo": 72,
+      "yer": "Teller 1, 1, 1, 1, 2, 2, 2, 3, 2, 1, 2, 1"
+     }
+    }
+   ]
+  }
+ ]
+}
