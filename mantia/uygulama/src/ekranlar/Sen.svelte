@@ -6,7 +6,7 @@
   import { cubicOut } from "svelte/easing";
   import { t, dil, DILLER, dilSecenekleri } from "../dil/dil";
   import {
-    aboneMi, abonelikYonet, ayarYaz, benimHaritam, bildirimKapaliYazisi, bildirimMumkun, durum, git, gorunumSec, gunlukBildirimAc, gunlukBildirimKapat,
+    aboneMi, abonelikYonet, ayarYaz, benimHaritam, bildirimKapaliYazisi, bildirimMumkun, durum, git, gokBildirimiDegistir, gokBildirimiKur, gorunumSec, gunlukBildirimAc, gunlukBildirimKapat,
     gunlukBildirimKur, incelemeGirisi, isaretAdi, kaydet, kaydirmaYeri, kayit, kisiler, panelAc, planAdi, satisMumkun, ucretliKapali, verileriSil,
   } from "../cekirdek/uygulama.svelte";
   import { OZELLIKLER } from "../cekirdek/ozellikler";
@@ -46,8 +46,10 @@
 
   // Hatırlatma açık ama izin sonradan telefonun ayarından kapatılmış olabilir.
   let izinYok = $state(false);
+  let gokIzniYok = $state(false);
   const izneBak = async () => {
     if (kayit.bildirim?.acik) izinYok = !(await gunlukBildirimKur()) && !!kayit.bildirim?.acik;
+    if (kayit.gokBildirimi) gokIzniYok = !(await gokBildirimiKur()) && !!kayit.gokBildirimi;
   };
   onMount(() => {
     void izneBak();
@@ -62,12 +64,17 @@
     if (kayit.bildirim?.acik) await gunlukBildirimKapat();
     else await gunlukBildirimAc(kayit.bildirim?.dk ?? 8 * 60);
   }
+  async function gokDegistir() {
+    gokIzniYok = false;
+    await gokBildirimiDegistir(!kayit.gokBildirimi);
+  }
   async function saatDegistir(e: Event) {
     const [s, d] = (e.currentTarget as HTMLInputElement).value.split(":").map(Number);
     if (Number.isNaN(s) || Number.isNaN(d)) return;
     kayit.bildirim = { acik: kayit.bildirim?.acik ?? false, dk: s * 60 + d };
     kaydet();
     await gunlukBildirimKur();
+    if (kayit.gokBildirimi) await gokBildirimiKur();
   }
 
   async function sil() {
@@ -205,6 +212,10 @@
               <span class="ayar-adi">{t("Reminder time")}</span>
               <input type="time" class="saat" value={saatYazisi} onchange={saatDegistir} />
             </label>
+          {/if}
+          {#if OZELLIKLER.gokBildirimleri}
+            {#snippet gokBildirimi()}{@render anahtar(t("Sky alerts"), !!kayit.gokBildirimi, gokDegistir)}{/snippet}
+            {@render ayar("gok", t("Sky alerts"), t("On new moons, full moons and your solar return."), gokBildirimi, false, gokIzniYok ? bildirimKapaliYazisi() : "")}
           {/if}
         {/if}
         {#snippet hafiza()}{@render anahtar(t("Guide remembers your readings"), kayit.ayar.hafiza !== false, () => ayarYaz("hafiza", kayit.ayar.hafiza === false))}{/snippet}
