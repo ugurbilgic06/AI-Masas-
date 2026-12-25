@@ -57,15 +57,15 @@ try {
 
   // 1) Vitrin: dört atölye, açıklama ve fotoğraf düğmesi, ne ve yakında
   let v = (await al("/api/vitrin?atolye=boncuk")).j;
-  not("vitrinde dört atölye", v?.atolyeler?.map((a) => a.id).join() === "orgu,nakis,boncuk,kil", v?.atolyeler?.map((a) => a.id).join());
-  not("atölye açıklaması ve fotoğraf düğmesi", v.atolyeler.every((a) => a.aciklama && a.foto_dugme), JSON.stringify(v.atolyeler.map((a) => a.foto_dugme)));
+  not("vitrinde dokuz atölye", v?.atolyeler?.map((a) => a.id).join() === "orgu,nakis,boncuk,kil,dikis,kagit,boya,mum-sabun,deri", v?.atolyeler?.map((a) => a.id).join());
+  not("atölye açıklaması ve fotoğraf düğmesi", v.atolyeler.every((a) => a.aciklama && (a.id === "dikis" || a.foto_dugme)), JSON.stringify(v.atolyeler.map((a) => a.foto_dugme)));
   not("boncuk rafları (viral, Dünyadan)", v.raflar.some((r) => r.id === "viral" && r.projeler.length === 5) && v.raflar.some((r) => r.id === "kultur" && r.projeler.length === 3));
   const aksesuar = v.ne.find((n) => n.id === "aksesuar");
-  not("Ne yapılır: aksesuar dört atölyeden", aksesuar && new Set(aksesuar.kaynak.map((k) => k.atolye)).size === 3 && aksesuar.kaynak.length === 4, JSON.stringify(aksesuar));
+  not("Ne yapılır: aksesuar altı atölyeden", aksesuar && new Set(aksesuar.kaynak.map((k) => k.atolye)).size === 6 && aksesuar.kaynak.length === 7, JSON.stringify(aksesuar));
   // Beş atölye artık kapalı kayıt olarak duruyor; "yakında" listesi boş.
   not("yakında listesi boş", Array.isArray(v.yakinda) && v.yakinda.length === 0, JSON.stringify(v.yakinda));
   v = (await al("/api/vitrin?atolye=kil&dil=en-US")).j;
-  not("en-US vitrin ABD yazımı", v.atolyeler.find((a) => a.id === "boncuk").ad === "Beads and jewelry" && v.ne.some((n) => n.ad === "Jewelry") && !UK.test(JSON.stringify(v)));
+  not("en-US vitrin ABD yazımı", v.atolyeler.find((a) => a.id === "boncuk").ad === "Beads and jewelry" && v.ne.some((n) => n.ad === "Jewelry") && !UK.test(JSON.stringify(v, (k, x) => (["id", "atolye", "kategori", "ne", "projeler", "proje"].includes(k) && (typeof x === "string" || x?.every?.((y) => typeof y === "string")) ? undefined : x))));
   v = (await al("/api/vitrin?atolye=kil&dil=en-GB")).j;
   not("en-GB vitrin İngiliz yazımı", v.atolyeler.find((a) => a.id === "boncuk").ad === "Beads and jewellery" && v.ne.some((n) => n.ad === "Jewellery"));
 

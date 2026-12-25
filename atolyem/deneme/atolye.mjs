@@ -47,11 +47,13 @@ function ders(sorgu, sureMs = 2500) {
 
 // 2.0 atölyeleri (nakış, boncuk, kil) web/atolyeler.json'da açık; bu deneme 1.2 davranışını ölçer, onları kapalı tutar
 // (2.0 denemesi: atolye2.mjs).
-const KAPALI_20 = "nakis=kapali,boncuk=kapali,kil=kapali";
+const KAPALI_20 = "nakis=kapali,boncuk=kapali,kil=kapali,kagit=kapali,boya=kapali,mum-sabun=kapali,deri=kapali";
+// 25 Aralık 2026: beş atölye daha açık; kapalı hâli denemek için dikiş de ayarla kapatılır.
+const HEPSI_KAPALI = "dikis=kapali," + KAPALI_20;
 const raflar = (v) => v.raflar.map((r) => (r.tur === "liste" || r.tur === "tek" ? `${r.tur}:${r.id}` : r.tur)).join(",");
 
 try {
-  await ayar({ atolye_durum: KAPALI_20, atolye_deneme: "-", ucretsiz_sn: "600", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
+  await ayar({ atolye_durum: HEPSI_KAPALI, atolye_deneme: "-", ucretsiz_sn: "600", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
 
   // 1) Varsayılan: yalnız örgü; boş raf düşer (viral ve yeni, projesi yoksa), kategoriler projesi olanlardır
   await ayar({ katalog_acik: "1" });
@@ -156,7 +158,7 @@ try {
   await ayar({ atolye_durum: "dikis=acik," + KAPALI_20 });
   v = (await al("/api/vitrin")).j;
   not("açık atölye herkese görünür", v && v.atolyeler.map((a) => `${a.id}:${a.durum}`).join() === "orgu:acik,dikis:acik");
-  await ayar({ atolye_durum: KAPALI_20, atolye_deneme: "-" });
+  await ayar({ atolye_durum: HEPSI_KAPALI, atolye_deneme: "-" });
   v = (await al(`/api/vitrin?deneme=${DENEME}`)).j;
   not("ayar temizlenince dikiş kapalı", v && v.atolyeler.length === 1);
 } catch (e) {

@@ -859,7 +859,7 @@ const US_YAZIM = [
   [/\b([Bb])aking paper\b/g, (m, b) => (b === "B" ? "P" : "p") + "archment paper"],
   [/\b([Mm])um(s?)\b/g, "$1om$2"],
   [/\b([Ff])avour/g, "$1avor"],
-  [/\b([Oo])rganis(e|ed|es|ing)\b/g, "$1rganiz$2"],
+  [/\b([Oo])rganis(e|ed|es|er|ers|ing)\b/g, "$1rganiz$2"],
   [/\b([Tt])owards\b/g, "$1oward"],
   [/\b([Pp])ractis(e|ed|es|ing)\b/g, "$1ractic$2"],
   [/\b([Mm])ould(s|ed|ing)?\b/g, "$1old$2"],
