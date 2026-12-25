@@ -5,357 +5,79 @@
       "enstruman": "pungi",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "Kabaktan çıkan ses",
-      "en": "A voice out of a gourd",
-      "alt": "Ağız, eller ve ilk uzun ses",
-      "alt_en": "Mouth, hands and the first long tone",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "baslik": "Kabağı ağzına götür",
-          "anlatim": "Pungi, içi boş bir su kabağı ve altına takılı iki borudan oluşur. Kabağın üst ucunu dudaklarının arasına al, borular aşağıda kalsın. Parmak uçlarını ezgi borusunun deliklerine koy.",
-          "bak": "Dudakların kabağın ucunu sarıyor mu?",
-          "kontrol": "Kabak ağzında, borular altta, parmaklar deliklerde.",
-          "kurtarma": "Yandan hava kaçıyorsa dudaklarını biraz daha kapat.",
-          "ipucu": "Üstte kabak, altta iki boru.",
-          "en": {
-            "baslik": "Bring the gourd to your mouth",
-            "anlatim": "The pungi is a hollow gourd with two pipes fixed into its lower end. Take the upper end of the gourd between your lips with the pipes below. Put your fingertips on the holes of the melody pipe.",
-            "bak": "Do your lips close around the end of the gourd?",
-            "kurtarma": "If air leaks at the side, close your lips a little more.",
-            "ipucu": "Gourd on top, two pipes below."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Kabağı doldur",
-          "anlatim": "Kamışlar kabağın içindedir, dudağın onlara değmez. Birde üfle, sesi dörde kadar tut; beşte yeniden başla. X başlangıç, çizgiler uzayan sestir. Başın dönerse hemen bırak ve dinlen.",
-          "bak": "İki boru birlikte ötüyor mu?",
-          "kontrol": "Birden dörde kadar kesintisiz bir ses var.",
-          "kurtarma": "Ses gelmiyorsa biraz daha güçlü ama kısa üfle.",
-          "ipucu": "Önce kabak dolar, sonra kamış öter.",
-          "hedef": {
-            "vurus": "X - - - X - - -",
-            "tempo": 66,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "Fill the gourd",
-            "anlatim": "The reeds are inside the gourd, so your lips never touch them. Blow on one and hold to four; start again on five. X is the start, the dashes are the tone going on. If you feel dizzy, stop at once and rest.",
-            "bak": "Do both pipes sound together?",
-            "kurtarma": "If nothing sounds, blow a little harder but briefly.",
-            "ipucu": "The gourd fills first, then the reeds sing."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Altı vuruşluk yol",
-          "anlatim": "Sesi birde başlat, altıya kadar tut, yedi ve sekizde dinlen. Sesin gücü hep aynı kalsın. Son iki çizgi sessizliktir, öbürleri uzayan sestir. Pungi yüksek sesli olabilir; kapalı yerde kısa çal.",
-          "bak": "Ses sonunda zayıflıyor mu?",
-          "kontrol": "Altı vuruş boyunca aynı güçte bir ses var.",
-          "kurtarma": "Zorlanıyorsan dört vuruşta bırak.",
-          "ipucu": "Altı üfle, iki dinlen.",
-          "hedef": {
-            "vurus": "X - - - - - - -",
-            "tempo": 72,
-            "olcu": 8
-          },
-          "en": {
-            "baslik": "A six-beat road",
-            "anlatim": "Start on one, hold through six, rest on seven and eight. Keep the strength the same. The last two dashes are silence, the others are the tone going on. A pungi can be loud, so keep it short indoors.",
-            "bak": "Does the tone fade at the end?",
-            "kurtarma": "If it is hard, let go after four beats.",
-            "ipucu": "Blow six, rest two."
-          }
-        }
-      ]
-    },
-    {
-      "id": "pungi-2",
-      "enstruman": "pungi",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "Bekleyen boru, gezen boru",
-      "en": "The waiting pipe and the moving pipe",
-      "alt": "Dem sesini ezgiden ayır",
-      "alt_en": "Tell the drone from the melody",
+      "baslik": "Kabaktan çıkan iki ses",
+      "en": "Two voices out of a gourd",
+      "alt": "Pungiyi tanı, bekleyen ve gezen sesi ayır",
+      "alt_en": "Meet the pungi and tell its waiting voice from its moving one",
       "dk": 4,
       "adimlar": [
         {
           "tur": "serbest",
-          "baslik": "İki sesi ara",
-          "anlatim": "Borulardan biri hep aynı sesi verir; buna dem denir. Öbürü ezgiyi çalar. Bir pungi kaydı aç. Pungiye bin, been ya da murli de denir. Önce bekleyen sesi, sonra gezen sesi izle.",
+          "baslik": "Bir kabak, iki boru",
+          "anlatim": "Pungi, içi boş bir su kabağı ile alt ucuna balmumuyla tutturulmuş iki borudan oluşur. Hindistan ve Pakistan'da çalınır; bin, been ya da murli de denir. Bir resmini bul, önce kabağı, sonra boruları göster.",
+          "bak": "İki boru yan yana mı duruyor?",
+          "kontrol": "Kabağı ve iki boruyu resimde gösterebiliyorsun.",
+          "kurtarma": "Bulamazsan resmi \"been\" adıyla ara.",
+          "ipucu": "Üstte kabak, altta iki boru.",
+          "en": {
+            "baslik": "One gourd, two pipes",
+            "anlatim": "The pungi is a hollow gourd with two pipes fixed into its lower end with wax. It is played in India and Pakistan and is also called bin, been or murli. Find a picture and point to the gourd, then the pipes.",
+            "bak": "Do the two pipes sit side by side?",
+            "kurtarma": "If you cannot find one, search for the name \"been\".",
+            "ipucu": "Gourd on top, two pipes below."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Saklı kamışlar",
+          "anlatim": "Çalan kişi kabağın üst ucunu dudaklarının arasına alıp üfler. Sesi veren kamışlar kabağın içindedir, dudak onlara değmez. Parmak uçları ezgi borusunun deliklerinde gezer. Havanın yolunu parmağınla resimde çiz.",
+          "bak": "Yol ağızdan kabağa, oradan borulara mı gidiyor?",
+          "kontrol": "Kamışların nerede saklı olduğunu söyleyebiliyorsun.",
+          "kurtarma": "Karışırsa yalnız üç sözcük söyle: ağız, kabak, boru.",
+          "ipucu": "Dudak kabakta, kamış içeride.",
+          "en": {
+            "baslik": "Hidden reeds",
+            "anlatim": "The player takes the upper end of the gourd between the lips and blows. The reeds that make the sound are inside the gourd, so the lips never touch them. The fingertips move over the holes of the melody pipe. Trace the path of the air on the picture.",
+            "bak": "Does the path go from mouth to gourd to pipes?",
+            "kurtarma": "If it gets muddled, say just three words: mouth, gourd, pipe.",
+            "ipucu": "Lips on the gourd, reeds inside."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bekleyen ses, gezen ses",
+          "anlatim": "Bir pungi kaydı aç. Borulardan biri hep aynı sesi verir; buna dem denir. Öbür boru ezgiyi çalar. Önce hiç değişmeyen sesi bul, sonra gezen sesi izle.",
           "bak": "Ezgi değişirken bir ses yerinde kalıyor mu?",
           "kontrol": "Bekleyen sesi mırıldanabiliyorsun.",
-          "kurtarma": "Bulamazsan kaydın son anını dinle.",
+          "kurtarma": "Bulamazsan kaydı baştan aç, yalnız en durağan sesi ara.",
           "ipucu": "Biri durur, biri gezer.",
           "en": {
-            "baslik": "Look for two sounds",
-            "anlatim": "One of the pipes always gives the same tone, called the drone. The other plays the melody. Play a pungi recording; the instrument is also called bin, been or murli. Follow the waiting tone first, then the moving one.",
+            "baslik": "A waiting voice and a moving one",
+            "anlatim": "Play a pungi recording. One pipe always gives the same tone, called the drone. The other pipe plays the melody. First find the tone that never changes, then follow the moving one.",
             "bak": "Does one tone stay while the melody changes?",
-            "kurtarma": "If you cannot find it, listen to the very end of the recording.",
+            "kurtarma": "If you cannot find it, start again and listen only for the stillest tone.",
             "ipucu": "One stays, one wanders."
           }
         },
         {
           "tur": "ritim",
-          "baslik": "Bir parmak kaldır",
-          "anlatim": "Sesi birde başlat ve hiç kesme. Birde delikler kapalı, beşte ezgi borusunun en alttaki parmağını kaldır. X parmak değişimi, çizgi süren sestir. Yalnız bir borunun sesi değişir.",
-          "bak": "Dem sesi yerinde kalıyor mu?",
-          "kontrol": "Aynı nefeste iki ayrı ezgi sesi var.",
-          "kurtarma": "Nefesin yetmezse beşte yeniden başla.",
-          "ipucu": "Parmak değişir, dem bekler.",
-          "hedef": {
-            "vurus": "X - - - X - - -",
-            "tempo": 72,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "Lift one finger",
-            "anlatim": "Start on one and do not stop the air. Holes covered on one; on five lift the lowest finger on the melody pipe. X is a finger change, the dash is the tone going on. Only one of the pipes changes.",
-            "bak": "Does the drone stay put?",
-            "kurtarma": "If your breath runs out, start again on five.",
-            "ipucu": "The finger changes, the drone waits."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Aç ve kapat",
-          "anlatim": "Tek nefeste dört parmak hareketi yap: birde kapalı, üçte açık, beşte kapalı, yedide açık. Yine yalnız en alttaki parmak oynasın. Çizgilerde ses sürer. Yorulursan dinlen.",
-          "bak": "Hava akarken parmak rahat mı?",
-          "kontrol": "Ses iki vuruşta bir değişiyor.",
-          "kurtarma": "Hareket gecikiyorsa parmağı deliğe yakın tut.",
-          "ipucu": "Kapat, aç, kapat, aç.",
-          "hedef": {
-            "vurus": "X - X - X - X -",
-            "tempo": 72,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "Open and close",
-            "anlatim": "Make four finger moves in one breath: closed on one, open on three, closed on five, open on seven. Again only the lowest finger moves. The tone goes on through the dashes. Rest when you are tired.",
-            "bak": "Is the finger relaxed while the air flows?",
-            "kurtarma": "If the move is late, keep the finger close to the hole.",
-            "ipucu": "Close, open, close, open."
-          }
-        }
-      ]
-    },
-    {
-      "id": "pungi-3",
-      "enstruman": "pungi",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "Duraksız nefes",
-      "en": "Breath without pauses",
-      "alt": "Yanak ve burunla köprü kur",
-      "alt_en": "Build a bridge with cheeks and nose",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "serbest",
-          "baslik": "Yanak deposu",
-          "anlatim": "Pungi hiç durmadan çalınır. Çalan kişi yanağında hava saklar, onu iterken burnundan hızlıca nefes alır. Çalgısız dene: yanağını şişir, havayı dudağından ince ince bırak, o sırada burnundan nefes çek. Başın dönerse bırak ve dinlen.",
-          "bak": "Burnundan alırken dudağından hava çıkıyor mu?",
-          "kontrol": "İki hareket kısa bir an birlikte oluyor.",
-          "kurtarma": "Karışıyorsa önce yalnız yanağını boşalt.",
-          "ipucu": "Yanak verir, burun alır.",
-          "en": {
-            "baslik": "The cheek store",
-            "anlatim": "The pungi is played without any pause. The player keeps air in the cheeks and pushes it out while taking a quick breath through the nose. Try it without the instrument: puff your cheeks, let the air out in a thin stream and sniff in at the same time. If you feel dizzy, stop and rest.",
-            "bak": "Does air leave your lips while you sniff in?",
-            "kurtarma": "If it gets muddled, just empty your cheeks first.",
-            "ipucu": "Cheeks give, nose takes."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Kabak köprü olur",
-          "anlatim": "Sesi birde başlat. Beşte yanaktaki havayı iterek burnundan kısa bir nefes al ve sesi sürdür. İkinci X bu nefes anını gösterir, çizgiler süren sestir. Kopsa da olur, bir ölçü dinlenip yeniden dene.",
-          "bak": "Beşte ses sürüyor mu?",
-          "kontrol": "Nefes anında ses incelse de kalıyor.",
-          "kurtarma": "Kopuyorsa daha az havayla başla.",
-          "ipucu": "Beşte köprü.",
-          "hedef": {
-            "vurus": "X - - - X - - -",
-            "tempo": 66,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "The gourd is a bridge",
-            "anlatim": "Start on one. On five push the air from your cheeks, sniff a short breath through your nose and keep the tone going. The second X marks that breath, the dashes are the tone going on. It may break; rest a bar and try again.",
-            "bak": "Does the tone go on at five?",
-            "kurtarma": "If it breaks, start with less air.",
-            "ipucu": "A bridge on five."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Parmak yardım etsin",
-          "anlatim": "Nefes anını parmakla ört. Birde kapalı başla, beşte burnundan nefes alırken en alt parmağı kaldır, dokuzda parmağı kapat, on ikiye kadar tut. X değişim, çizgi süren sestir. Zorlanırsan dinlen.",
-          "bak": "Nefes ve parmak aynı anda mı?",
-          "kontrol": "Üç uzun parça tek bir ses gibi bağlanıyor.",
-          "kurtarma": "Önce yalnız ilk sekiz vuruşu çalış.",
-          "ipucu": "Nefesi parmağın arkasına sakla.",
-          "hedef": {
-            "vurus": "X - - - X - - - X - - -",
-            "tempo": 66,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "Let a finger help",
-            "anlatim": "Hide the breath behind a finger move. Start closed on one, lift the lowest finger on five as you sniff, close it on nine and hold to twelve. X is a change, the dash is the tone going on. Rest if it gets hard.",
-            "bak": "Do breath and finger move together?",
-            "kurtarma": "Practise only the first eight beats at first.",
-            "ipucu": "Hide the breath behind the finger."
-          }
-        }
-      ]
-    },
-    {
-      "id": "pungi-4",
-      "enstruman": "pungi",
-      "seviye": "Çırak",
-      "sira": 4,
-      "baslik": "Parmakların ritmi",
-      "en": "Rhythm in the fingers",
-      "alt": "Dil yok, sus yok, yalnız parmak",
-      "alt_en": "No tongue, no rests, only fingers",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "ritim",
-          "baslik": "Her vuruşta bir hareket",
-          "anlatim": "Ses hiç kesilmediği için ritmi parmaklar kurar. Birde kapalı, ikide en alt parmak açık, üçte kapalı, dörtte açık; sekize kadar sürdür. X her seferinde bir parmak değişimidir.",
-          "bak": "Hareketler eşit aralıklı mı?",
-          "kontrol": "Nefes tek parça, ses her vuruşta değişiyor.",
-          "kurtarma": "Hızlanıyorsan ayağınla vuruş tut.",
-          "ipucu": "Hava düz, parmak vurur.",
+          "baslik": "Duraksız ses",
+          "anlatim": "Pungi ustası burnundan nefes alırken yanağındaki havayı iter, böylece ses hiç kesilmez. Sen üflemeden dinle: kayıt çalarken eşit eşit sekiz kez el çırp ve sesin bir yerde durup durmadığına bak. X bir çırpmadır.",
+          "bak": "Sekiz çırpma boyunca ses hiç sustu mu?",
+          "kontrol": "Çırpmalar ayrı ayrı, pungi sesi ise kesintisiz.",
+          "kurtarma": "Sayıyı kaçırırsan dörde kadar say, iki kez yap.",
+          "ipucu": "El durur, ses durmaz.",
           "hedef": {
             "vurus": "X X X X X X X X",
             "tempo": 66,
             "olcu": 4
           },
           "en": {
-            "baslik": "One move per beat",
-            "anlatim": "Since the tone never stops, the fingers make the rhythm. Closed on one, lowest finger open on two, closed on three, open on four; go on through eight. Each X is a finger change.",
-            "bak": "Are the moves evenly spaced?",
-            "kurtarma": "If you speed up, tap the beat with your foot.",
-            "ipucu": "The air is flat, the finger taps."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Kısa, kısa, uzun",
-          "anlatim": "Tek nefeste: birde kapalı, ikide en alt parmak açık, üçte kapalı ve dörde kadar tut. Aynısını bir kez daha yap. X parmak değişimi, çizgi süren sestir.",
-          "bak": "Üçüncü ses iki vuruş mu sürüyor?",
-          "kontrol": "Kısa, kısa, uzun kalıbı duyuluyor.",
-          "kurtarma": "Kalıbı önce parmağınla masada vur.",
-          "ipucu": "Kısa, kısa, uzuuun.",
-          "hedef": {
-            "vurus": "X X X - X X X -",
-            "tempo": 72,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "Short, short, long",
-            "anlatim": "In one breath: closed on one, lowest finger open on two, closed on three and hold through four. Do it once more. X is a finger change, the dash is the tone going on.",
-            "bak": "Does the third tone last two beats?",
-            "kurtarma": "Tap the pattern on a table with your finger first.",
-            "ipucu": "Short, short, looong."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "İki parmaklı basamak",
-          "anlatim": "Birde kapalı, ikide en alt parmak açık, üçte alttaki iki parmak açık ve dörde kadar tut. Sonra beşte iki, altıda bir parmak açık, yedide kapalı ve sekize kadar tut. X değişim, çizgi süren sestir.",
-          "bak": "Ezgi gidip aynı yoldan dönüyor mu?",
-          "kontrol": "Dem üstünde üç ayrı ezgi sesi var.",
-          "kurtarma": "Karışırsa yalnız ilk dört vuruşu yinele.",
-          "ipucu": "Sıfır, bir, iki; iki, bir, sıfır.",
-          "hedef": {
-            "vurus": "X X X - X X X -",
-            "tempo": 60,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "A two-finger staircase",
-            "anlatim": "Closed on one, lowest finger open on two, the lowest two open on three and held through four. Then two open on five, one on six, closed on seven and held through eight. X is a change, the dash is the tone going on.",
-            "bak": "Does the melody return by the same road?",
-            "kurtarma": "If it mixes up, repeat only the first four beats.",
-            "ipucu": "None, one, two; two, one, none."
-          }
-        }
-      ]
-    },
-    {
-      "id": "pungi-5",
-      "enstruman": "pungi",
-      "seviye": "Çırak",
-      "sira": 5,
-      "baslik": "Önce serbest, sonra vuruş",
-      "en": "Free first, then the beat",
-      "alt": "Küçük bir parça kur",
-      "alt_en": "Build a small piece",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "serbest",
-          "baslik": "Ölçüsüz giriş",
-          "anlatim": "Rajasthanlı bir usta murlide şarkıya serbest, doğaçlama bir girişle başlar; davul sonra girer. Sen de vuruş saymadan başla: uzun kapalı bir ses, sonra parmaklarını istediğin yavaşlıkta oynat. Nefesin bitince dinlen.",
-          "bak": "Saymadan çalabildin mi?",
-          "kontrol": "Giriş acele etmeden ilerliyor.",
-          "kurtarma": "Ne çalacağını bilemezsen iki parmakla gez.",
-          "ipucu": "Yolu ararken acele yok.",
-          "en": {
-            "baslik": "An opening without measure",
-            "anlatim": "One master from Rajasthan starts a song on the murli with a free, improvised opening; the drum joins later. Begin without counting: one long closed tone, then move your fingers as slowly as you like. Rest when your breath ends.",
-            "bak": "Could you play without counting?",
-            "kurtarma": "If you do not know what to play, wander with two fingers.",
-            "ipucu": "No hurry while you look for the road."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Davul girdi",
-          "anlatim": "Şimdi vuruş başlıyor. Bir kapalı, iki en alt parmak açık, üç kapalı, dörtte tut. Sonra dört vuruşta dört hareket: kapalı, açık, kapalı, açık. X parmak değişimi, çizgi süren sestir. Kalıp bizim alıştırmamızdır.",
-          "bak": "İkinci ölçü birinciden daha hareketli mi?",
-          "kontrol": "Serbest girişten sonra düzenli bir vuruş duyuluyor.",
-          "kurtarma": "Yanında biri el çırparsa daha kolay olur.",
-          "ipucu": "Tut, sonra yürü.",
-          "hedef": {
-            "vurus": "X X X - X X X X",
-            "tempo": 76,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "The drum comes in",
-            "anlatim": "Now the beat begins. Closed on one, lowest finger open on two, closed on three, hold through four. Then four moves in four beats: closed, open, closed, open. X is a finger change, the dash is the tone going on. The pattern is our own exercise.",
-            "bak": "Is the second bar busier than the first?",
-            "kurtarma": "It is easier if someone claps along.",
-            "ipucu": "Hold, then walk."
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Parçayı bitir",
-          "anlatim": "Üç ölçü çal: kısa, kısa, uzun kalıbı; dört hareketli ölçü; sonunda kapalı deliklerle birden dörde uzayan ses. Her ölçü kapalı başlar, sonra en alt parmak açılıp kapanır. Gerekirse ölçü başında nefes al ve dinlen.",
-          "bak": "Son ses dört vuruş sürüyor mu?",
-          "kontrol": "Parça dem ile ezginin birleştiği uzun bir sesle bitiyor.",
-          "kurtarma": "Uzunsa son iki ölçüyle başla.",
-          "ipucu": "Kısa kısa uzun, yürü, dur.",
-          "hedef": {
-            "vurus": "X X X - X X X X X - - -",
-            "tempo": 76,
-            "olcu": 4
-          },
-          "en": {
-            "baslik": "Finish the piece",
-            "anlatim": "Play three bars: the short, short, long pattern; the bar with four moves; and a last tone with holes covered from beat one through four. Each bar starts closed, then the lowest finger opens and closes. Breathe at a bar line and rest if you need to.",
-            "bak": "Does the last tone last four beats?",
-            "kurtarma": "If it is long, begin with the last two bars.",
-            "ipucu": "Short short long, walk, stop."
+            "baslik": "A sound without pauses",
+            "anlatim": "A pungi master pushes out air from the cheeks while breathing in through the nose, so the sound never stops. Just listen, without blowing: clap eight even claps while the recording plays and notice whether the tone ever breaks. X is one clap.",
+            "bak": "Did the tone stop at any point during the eight claps?",
+            "kurtarma": "If you lose count, count to four and do it twice.",
+            "ipucu": "Hands stop, the tone does not."
           }
         }
       ]

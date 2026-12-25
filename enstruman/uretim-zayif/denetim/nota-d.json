@@ -1,0 +1,193 @@
+{
+ "parti": "nota-d",
+ "kapsam": "Yalnız tel sırası, akort, el, parmak, perde, nota ve oktav, ses aralığı, tutuş ve metin ile hedef uyumu. Sayım: her ders adımı bir iddia, ses aralığının iki ucu birer iddia, her nota kaynağı satırı bir iddia; tamurda dambur notu ve torbanda tablo ayrıca birer iddia. Köken ve tarih sayılmadı.",
+ "calgilar": [
+  {
+   "id": "changi",
+   "iddia": 22,
+   "dogru": 22,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": []
+  },
+  {
+   "id": "english-guitar",
+   "iddia": 25,
+   "dogru": 25,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": []
+  },
+  {
+   "id": "epinette-des-vosges",
+   "iddia": 26,
+   "dogru": 25,
+   "yanlis": 1,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "6. ders 4. adım: sıra 'birinci, orta, birinci cümle' yazıyordu; kaynaktaki notada birinci cümle baştan iki kez çalınır (A A B A). Düzeltildi."
+   ]
+  },
+  {
+   "id": "gittern",
+   "iddia": 20,
+   "dogru": 19,
+   "yanlis": 1,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "2. ders 4. adım: 'bir sıra atla' deniyordu, oysa Sol'den Re'ye geçiş komşu sıradır. Metin düzeltildi."
+   ]
+  },
+  {
+   "id": "harp-guitar",
+   "iddia": 23,
+   "dogru": 21,
+   "yanlis": 2,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Ses aralığı altı G1 yazılıydı; derslerdeki altı baslı düzende en pes tel F1'dir. Düzeltildi.",
+    "3. ders 2. adım: kalıp olduğu gibi bir çalıcıya bağlanmıştı; kaynakta üst üç tel (1-2-3) çekilir, derste 4-3-2. Ritmin kaynaktan, tellerin bizim seçimimiz olduğu yazıldı."
+   ]
+  },
+  {
+   "id": "kobza",
+   "iddia": 25,
+   "dogru": 25,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": []
+  },
+  {
+   "id": "laud",
+   "iddia": 23,
+   "dogru": 23,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. Tutuş zayıf: bandurria ve genel sağ uyluk anlatımına dayanıyor, dosyada açıkça yazılı."
+   ]
+  },
+  {
+   "id": "lute-guitar",
+   "iddia": 22,
+   "dogru": 21,
+   "yanlis": 0,
+   "desteksiz": 1,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "5. ders 3. adım: 'parmak sırtınla' kaynakta yok; yalnız parmakla ya da penayla vurulduğu yazılı. Çıkarıldı.",
+    "Karar sınırda: 'gitar gibi çalınır' bilgisi yalnız Vikipedi'de, oturuş gitar rehberinde. Bir müze kaydı altı tel ve gitar akordunu doğruluyor, tutuşu yazmıyor."
+   ]
+  },
+  {
+   "id": "phorminx",
+   "iddia": 19,
+   "dogru": 19,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. Akort bir öneridir, eski kaynakta kesin ses yok; dosyada açıkça yazılı."
+   ]
+  },
+  {
+   "id": "psaltery",
+   "iddia": 22,
+   "dogru": 20,
+   "yanlis": 0,
+   "desteksiz": 2,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "C4 ve C6 sınırlarının oktavı kaynakta yazmıyor (yalnız Do'dan Do'ya iki sekizli). Kaynak veren sayfa bulunamadı; 1. derse öğrenciye açıklama kondu, notalar yazım yüksekliği olarak kaldı."
+   ]
+  },
+  {
+   "id": "scheitholt",
+   "iddia": 26,
+   "dogru": 25,
+   "yanlis": 1,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Ses aralığı üstü D6 yazılıydı; müze tablosundaki 14 perde boş G4'ten iki sekizli, yani G6 eder. Düzeltildi."
+   ]
+  },
+  {
+   "id": "stossel-lute",
+   "iddia": 23,
+   "dogru": 23,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": []
+  },
+  {
+   "id": "tamur",
+   "iddia": 20,
+   "dogru": 18,
+   "yanlis": 1,
+   "desteksiz": 1,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "5. ders 1. adım kurtarma: son ses 4. ve 5. sayıda iken 'üç, dört' yazıyordu, İngilizcesi de farklıydı. Düzeltildi.",
+    "Kaynak notu damburu Vikipedi'nin tamurla aynı saydığını söylüyordu; sayfada bu yok. Çıkarıldı. Tutuş zayıf: yazılı tarif akraba çalgıdan, tamurun kendisi için yalnız atlas fotoğrafı var."
+   ]
+  },
+  {
+   "id": "torban",
+   "iddia": 21,
+   "dogru": 19,
+   "yanlis": 1,
+   "desteksiz": 0,
+   "denetlenemedi": 1,
+   "karar_dogru": true,
+   "bulgular": [
+    "2. ders 3. adım: hedefte ikinci G4 iki sayı, metin söylemiyordu. Eklendi.",
+    "1876 tablosu açılamadı (HTTP 429); Almanca Vikipedi resimdeki tutuşu yatık diye anlatıyor, kaynak dosyası 'eğik' diyordu. Resim artık tutuş kanıtı sayılmadı."
+   ]
+  },
+  {
+   "id": "triple-harp",
+   "iddia": 22,
+   "dogru": 22,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": []
+  },
+  {
+   "id": "arpeggione",
+   "iddia": 23,
+   "dogru": 23,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": []
+  }
+ ],
+ "iddia": 362,
+ "hatali": 11,
+ "hata_orani": 0.0305
+}

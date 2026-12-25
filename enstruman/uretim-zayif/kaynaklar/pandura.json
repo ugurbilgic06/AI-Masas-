@@ -24,40 +24,30 @@
       "neyi": "Klasik çağ dergisi yazısı: üç tel, sol elin gitardaki gibi tellere basması, akordun bilinmediği.",
       "alinti": "we do not even know how they were tuned",
       "dil": "en"
+    },
+    {
+      "url": "https://monoskop.org/images/a/a9/West_ML_Ancient_Greek_Music.pdf",
+      "neyi": "Antik Yunan müziği üzerine akademik kitap. Yatay tutuş, sapın sola uzanması, sol parmakların teli sapa basıp kısaltması, bir betimde perde, mızrap ya da parmakla çekme; çalanın çoğu kez kadın ya da müz olması.",
+      "alinti": "The lute is held horizontally with the neck to the player's left",
+      "dil": "en"
     }
   ],
   "nota_kaynagi": [],
-  "ezgiler": [
-    {
-      "ders": "pandura-3",
-      "ezgi": "Üçerli dolaşma",
-      "durum": "özgün",
-      "kaynak": "Bu ders için yazıldı."
-    },
-    {
-      "ders": "pandura-5",
-      "ezgi": "Küçük pandura parçası",
-      "durum": "özgün",
-      "kaynak": "Bu ders için yazıldı."
-    }
-  ],
+  "ezgiler": [],
   "emin_olunmayan": [
-    "Çalınan nesne günümüzde yapılan bir kopyadır; antik çalma biçimi kabartmalardan çıkarılıyor.",
-    "D3 ile G5 yalnız bir yapımcının kopyasının ses alanıdır, antik çalgının ölçüsü değildir; bu yüzden ses_araligi boş bırakıldı.",
-    "Tellerin hangi sese akortlandığı bilinmiyor; derslerde nota adı yok.",
+    "Tellerin hangi sese akortlandığı bilinmiyor; açılan hiçbir kaynakta akort, aralık, ölçü ya da vuruş kalıbı yok.",
+    "D3 ile G5 yalnız bugünkü bir yapımcının kopyasının ses alanıdır, antik çalgının ölçüsü değildir; bu yüzden ses_araligi boş ve karar buna dayandırılmadı.",
     "Çalgının bedene nereden dayandığı kaynaklarda yazmıyor; yalnız yatay tutuş ve sapın yönü yazıyor.",
-    "Aşağı ve yukarı vuruş sırası bizim alıştırmamızdır, antik kaynakta geçmez."
+    "Oynatılabilen perdeler müzede olasılık olarak geçiyor."
   ],
   "karar": {
-    "sonuc": "YETERLİ",
+    "sonuc": "YETERSİZ",
     "tutus_ses": [
       "https://kotsanas.com/en/the-pandoura-trichord/",
-      "https://luthieros.com/product/pandura/"
+      "https://monoskop.org/images/a/a9/West_ML_Ancient_Greek_Music.pdf"
     ],
-    "olcu": [
-      "https://luthieros.com/product/pandura/"
-    ],
-    "gerekce": "Yatay tutuş, sapın sola uzanması, sol elin perdeye basması ve sağ elin parmak ya da mızrapla çalması hem müzede hem çalgı yapımcısında yazıyor. Yapımcı üç tel ve D3 ile G5 arası ses alanı veriyor. Açık tellerin akordu bilinmediği için dersler notasız."
+    "olcu": [],
+    "gerekce": "Yatay tutuş, sol elin basması ve parmak ya da mızrapla çekiş bağımsız kaynaklarda yazılı. Ama akort bilinmiyor, ritim kaynağı yok; tek ölçü bugünkü bir yapımcının kendi kopyasına verdiği ses alanı ve bu antik çalgıyı göstermiyor. Sınırda olduğu için tanışma dersi yazıldı."
   },
   "acilamayan": []
 }

@@ -39,49 +39,20 @@
     }
   ],
   "nota_kaynagi": [],
-  "ezgiler": [
-    {
-      "ders": "string-ensemble-keyboard-1",
-      "ezgi": "Kısa ve kuyruklu sesler",
-      "durum": "özgün",
-      "kaynak": "Bu ders için yazıldı."
-    },
-    {
-      "ders": "string-ensemble-keyboard-2",
-      "ezgi": "Akor alıştırmaları",
-      "durum": "özgün",
-      "kaynak": "Bu ders için yazıldı."
-    },
-    {
-      "ders": "string-ensemble-keyboard-3",
-      "ezgi": "Bas ve akor kalıpları",
-      "durum": "özgün",
-      "kaynak": "Bu ders için yazıldı."
-    },
-    {
-      "ders": "string-ensemble-keyboard-4",
-      "ezgi": "Küçük sahne",
-      "durum": "özgün",
-      "kaynak": "Bu ders için yazıldı."
-    }
-  ],
+  "ezgiler": [],
   "emin_olunmayan": [
-    "Kaynaklar klavyenin çalınışını (bölgeler, sürgüler) anlatır, oturuşu anlatmaz; derste oturuş ve parmak numarası verilmedi.",
-    "Klavyenin en kalın ve en ince tuşunun nota adı açılan kaynaklarda yok; bu yüzden nota adımı yazılmadı.",
-    "Dersler Solina modeline göredir; başka yaylı klavyelerde bölgeler ve düğme adları değişir.",
-    "Birer beyaz tuş atlayarak akor kurma genel klavye bilgisidir; bu çalgıya özgü bir kaynağı yoktur."
+    "Açılan kaynaklar klavyenin bölgelerini, düğmelerini ve sürgülerini anlatır; oturuşu, el ve parmak konumunu anlatan iki kaynak bulunamadı.",
+    "Bilgiler Solina modeline göredir; başka yaylı klavyelerde bölgeler ve düğmeler değişir.",
+    "Yeni yapım bir kopyanın rehberi trompet ve kornonun crescendo sürgüsünden etkilenmediğini yazıyor; özgün çalgıda böyle olup olmadığı açık değil."
   ],
   "karar": {
-    "sonuc": "YETERLİ",
-    "tutus_ses": [
-      "https://vintagesynth.com/arp/solina-string-ensemble",
-      "https://www.soundonsound.com/node/4911309"
-    ],
+    "sonuc": "YETERSİZ",
+    "tutus_ses": [],
     "olcu": [
       "https://vintagesynth.com/arp/solina-string-ensemble",
       "https://www.soundonsound.com/node/4911309"
     ],
-    "gerekce": "Tuşların hangi bölgesinin hangi sesi verdiği, sürgülerle ses kurma ve elektronik ses üretimi iki bağımsız kaynakta; 49 tuş ve en kalın 20 tuşluk bölge yazılı."
+    "gerekce": "Ses üretimi, 49 tuş ve en kalın 20 tuşluk bölge iki bağımsız kaynakta; ama oturuş, el ve parmak konumu hiçbirinde yazmıyor. Sınırda olduğu için tanışma dersi yazıldı."
   },
   "acilamayan": [
     "https://www.soundonsound.com/reviews/eminent-310-string-synthesizer",
