@@ -10,10 +10,11 @@
 
 <script lang="ts">
   // Defter: okumaların ve kişinin notlarının listesi, aya göre gruplu. Hepsi yalnız telefonda durur.
+  // Her okuma masadaki bir fiştir, türü yanındaki nesneden tanınır; kişinin notu nesnesiz kâğıttır.
   // Kayda dokununca ayrıntı (Kayit) açılır; üstten hızlı not eklenir. Defter büyüyünce arama ve örüntüler görünür.
   import { t } from "../dil/dil";
   import { tarih } from "../dil/tarih";
-  import { defter, geriBakilacaklar, geriBakKaldir, git, hazirlikAc, kaydirmaYeri, notEkle, ui } from "../cekirdek/uygulama.svelte";
+  import { benimHaritam, defter, geriBakilacaklar, geriBakKaldir, git, hazirlikAc, kaydirmaYeri, notEkle, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl, type DefterKaydi } from "../cekirdek/depo";
   import { onMount } from "svelte";
   import { sonZaman, tarihYaz } from "../cekirdek/yardimci";
@@ -22,7 +23,7 @@
   import { turBul } from "../okuma/turler";
   import { kartAdi, takimAdi } from "../okuma/tarot";
   import { altigram, type Cizgi } from "../okuma/iching";
-  import type { SimgeAdi } from "../tasarim/simgeler";
+  import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
@@ -91,7 +92,8 @@
   });
 
   const baslik = (k: DefterKaydi) => (k.tur === "not" ? t("Note") : k.tur === "gunluk" ? t("Daily reading") : turBul(k.tur).ad());
-  const simge = (k: DefterKaydi): SimgeAdi => (k.tur === "not" ? "kalem" : k.tur === "gunluk" ? "bugun" : turBul(k.tur).simge);
+  // Numeroloji kâğıdında ana ekrandaki gibi kişinin yaşam yolu sayısı yazar.
+  const sayi = benimHaritam()?.sayilar.yasamYolu;
   function ayrinti(k: DefterKaydi): string {
     if (k.kartlar?.length) return k.kartlar.map((c) => kartAdi(c.kart) + (c.ters ? ` (${t("reversed")})` : "")).join(" · ");
     if (k.cizgiler?.length === 6) return t(altigram(k.cizgiler as Cizgi[]).ad);
@@ -131,7 +133,7 @@
     </header>
 
     {#if yaziyor}
-      <section class="yazi yuzey">
+      <section class="yazi">
         <label class="alan-etiket" for="df-not">{t("What's on your mind?")}</label>
         <!-- svelte-ignore a11y_autofocus -->
         <textarea id="df-not" class="alan" rows="4" maxlength="2000" bind:value={not} autofocus placeholder={t("A dream, a feeling, a sign you noticed…")}></textarea>
@@ -145,7 +147,7 @@
     {#if bakilacak.length}
       <section class="bolum bakma">
         <div class="bolum-baslik"><h2>{t("Time to look back")}</h2></div>
-        <ul class="satirlar yuzey">
+        <ul>
           {#each bakilacak.slice(0, 3) as k (k.id)}
             <li>
               <button class="dolgu" onclick={() => ac(k)}>
@@ -175,7 +177,7 @@
       </div>
 
       {#if oruntu && (desen || !arama.trim())}
-        <section class="oruntu yuzey">
+        <section class="oruntu">
           <div class="oruntu-bas"><h2 class="h3">{t("Patterns")}</h2><small>{t("{0} readings", oruntu.okuma)}</small></div>
           {#if oruntu.kartlar.length || oruntu.takim || oruntu.ters}
             <div class="ciplar" role="group" aria-label={t("Cards")}>
@@ -203,20 +205,23 @@
               {const foto = $derived(k.foto ? kareAl(k.id) : null)}
               {const ek = $derived(ayrinti(k))}
               <li>
-                <button class="kayit yuzey" onclick={() => ac(k)}>
-                  {#if foto}
-                    <img src={foto} alt="" class="kucuk-foto" loading="lazy" />
-                  {:else}
-                    <span class="glif buyuk" aria-hidden="true"><Simge ad={simge(k)} boyut={20} /></span>
+                <button class={["kayit", { not: k.tur === "not" }]} onclick={() => ac(k)}>
+                  {#if k.tur !== "not"}
+                    <span class="cizim" aria-hidden="true">{#if k.tur === "gunluk"}<Simge ad="bugun" boyut={30} />{:else}<Nesne tur={k.tur} {sayi} />{/if}</span>
                   {/if}
-                  <span class="dolgu">
+                  <span class="fis">
                     <span class="ust">
                       <b>{baslik(k)}</b>
                       <small class="zaman">{sonZaman(k.zaman)}</small>
                     </span>
-                    {#if k.niyet}<span class="niyet">“{k.niyet}”</span>{/if}
-                    {#if k.ozet}<span class="ozet">{k.ozet}</span>{/if}
-                    {#if ek}<span class="ek">{ek}</span>{/if}
+                    <span class="govde">
+                      <span class="dolgu">
+                        {#if k.niyet}<span class="niyet"><bdi>{k.niyet}</bdi></span>{/if}
+                        {#if k.ozet}<span class="ozet">{k.ozet}</span>{/if}
+                        {#if ek}<span class="ek">{ek}</span>{/if}
+                      </span>
+                      {#if foto}<img src={foto} alt="" class="kucuk-foto" loading="lazy" decoding="async" />{/if}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -229,7 +234,7 @@
       {#if liste.length > adet}<div {@attach uzat(adet)}></div>{/if}
     {:else if !yaziyor}
       <section class="bos">
-        <Simge ad="defter" boyut={36} kalinlik={1.4} />
+        <span class="bos-cizim"><Nesne tur="kahve" /></span>
         <h2 class="h3">{t("Your journal is empty")}</h2>
         <p>{t("Every reading lands here with its photo, cards and summary, so you can look back and see what came true for you.")}</p>
         <button class="dugme" onclick={() => hazirlikAc("kahve")}>{t("Start a reading")}</button>
@@ -254,45 +259,64 @@
 .bas .dugme {
   flex: none;
   gap: 0.375rem;
-  border-color: var(--vurgu-sinir);
-  border-radius: 99px;
-  background: var(--vurgu-zemin);
+  border: 2px solid var(--murekkep);
+  color: var(--murekkep);
 }
 
 .yazi {
   margin-top: 1.25rem;
-  padding: 0.25rem 1rem 0.875rem;
+  padding: 0.25rem 1.125rem 0.875rem;
+  background: var(--beyaz);
+  box-shadow: var(--kart-golge);
 }
 
 .yazi-alt {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-top: 0.75rem;
 }
 
-.yazi-alt .dugme:not(:disabled) {
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu-zemin);
+.yazi-alt .bag {
+  color: var(--murekkep);
 }
 
+.yazi-alt .dugme:not(:disabled) {
+  border-color: var(--eylem);
+  background: var(--eylem);
+  color: var(--eylem-yazi);
+}
+
+/* Geri bakma zamanı: ekrandaki tek dikkat isteyen kâğıt. */
 .bakma {
   margin-top: 1.5rem;
+  padding: 0.875rem 0.25rem 0.375rem 1.125rem;
+  border-inline-start: 5px solid var(--vurgu);
+  background: var(--beyaz);
 }
 
-.bakma ul {
-  border-color: var(--vurgu-sinir);
-  background: var(--sicak-kart);
+:global([dir="rtl"]) .bakma {
+  padding: 0.875rem 1.125rem 0.375rem 0.25rem;
+}
+
+.bakma .bolum-baslik {
+  margin-bottom: 0.125rem;
+}
+
+.bakma .bolum-baslik h2 {
+  font-size: 1.25rem;
 }
 
 .bakma li {
+  display: flex;
   align-items: center;
-  padding: 0.75rem 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
 }
 
-.bakma .dolgu {
-  text-align: start;
+.bakma li + li {
+  border-top: 1px solid var(--cizgi);
 }
 
 .arama {
@@ -323,8 +347,13 @@
   top: 50%;
   inset-inline-end: 0.3125rem;
   margin-top: -22px;
-  background: var(--saydam);
   color: var(--ikincil);
+}
+
+.suzgec {
+  display: grid;
+  width: 100%;
+  margin-top: 1.375rem;
 }
 
 .arama + .suzgec {
@@ -334,8 +363,7 @@
 .oruntu {
   display: grid;
   gap: 0.875rem;
-  margin-top: 1rem;
-  padding: 1rem;
+  margin-top: 1.5rem;
 }
 
 .oruntu-bas {
@@ -348,7 +376,7 @@
 
 .oruntu-bas small {
   color: var(--ikincil);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .ciplar {
@@ -360,70 +388,92 @@
 
 .cip-ad {
   flex-basis: 100%;
+  margin-bottom: -0.25rem;
   color: var(--ikincil);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .cip b {
-  color: var(--vurgu-yazi);
   font-variant-numeric: tabular-nums;
 }
 
-.suzgec {
-  display: grid;
-  width: 100%;
-  margin-top: 1.375rem;
-}
-
 .ay-grubu {
-  margin-top: 1.875rem;
+  margin-top: 2rem;
 }
 
 .ay-adi {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 0.875rem;
-  color: var(--ikincil);
-  font-size: 0.8125rem;
-  font-weight: 710;
-  letter-spacing: 0.105em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 660;
+  font-stretch: 92%;
+  line-height: 1.2;
+  letter-spacing: -0.014em;
 }
 
-.ay-adi::after {
-  flex: 1;
-  height: 1px;
-  background: var(--cizgi);
-  content: "";
-}
-
-.kayitlar {
-  display: grid;
-  gap: 0.75rem;
+/* Görünmeyen fişler çizilmez: uzun defter kaydırılırken takılmasın. Pay, gölge kesilmesin diye. */
+.kayitlar li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 8rem;
+  margin-inline: -0.375rem;
+  padding: 0.25rem 0.375rem 0.75rem;
 }
 
 .kayit {
   display: flex;
   align-items: flex-start;
-  gap: 0.875rem;
+  gap: 0.75rem;
   width: 100%;
-  padding: 1.0625rem 1rem;
   color: var(--murekkep);
   text-align: start;
 }
 
-.kucuk-foto,
-.glif.buyuk {
-  flex: 0 0 3.125rem;
-  width: 3.125rem;
-  height: 3.5rem;
-  border-radius: 1.625rem 1.625rem 0.875rem 0.875rem;
+.cizim {
+  flex: 0 0 3.5rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  min-height: 3.5rem;
+}
+
+.cizim > :global(.nesne) {
+  filter: none;
+}
+
+.fis {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.75rem 1rem 0.9375rem;
+  background: var(--beyaz);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+}
+
+:global([dir="rtl"]) .fis {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+}
+
+/* Kişinin kendi notu: kâğıt değil, örtünün üstüne düşülmüş yazı. */
+.kayit.not .fis {
+  padding: 0.25rem 0 0.375rem 0.875rem;
+  border-inline-start: 3px solid var(--sinir);
+  background: none;
+  clip-path: none;
+}
+
+:global([dir="rtl"]) .kayit.not .fis {
+  padding: 0.25rem 0.875rem 0.375rem 0;
+}
+
+.govde {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 .kucuk-foto {
-  border: 1px solid var(--cizgi);
+  flex: none;
+  width: 3.25rem;
+  height: 3.75rem;
+  margin-top: 0.4375rem;
   object-fit: cover;
 }
 
@@ -432,22 +482,19 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.25rem 0.625rem;
+  gap: 0 0.625rem;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
 .ust b {
-  font-family: var(--baslik);
-  font-size: 1.25rem;
-  font-weight: 530;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-weight: 680;
 }
 
 .ust .zaman {
   margin: 0;
-  color: var(--ikincil);
   font-size: 0.875rem;
-  font-weight: 490;
   font-variant-numeric: tabular-nums;
 }
 
@@ -455,62 +502,66 @@
 .ozet,
 .ek {
   display: -webkit-box;
-  margin-top: 0.4375rem;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.niyet {
-  color: var(--vurgu-yazi);
-  font-family: var(--baslik);
-  font-style: italic;
-  font-weight: 430;
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
 
+.niyet {
+  margin-top: 0.1875rem;
+  font-size: 1.1875rem;
+  font-weight: 660;
+  font-stretch: 93%;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+}
+
 .ozet {
-  color: var(--murekkep);
+  margin-top: 0.3125rem;
+  font-size: 1rem;
+  line-height: 1.42;
+}
+
+.not .ozet {
+  font-size: 1.0625rem;
   -webkit-line-clamp: 3;
   line-clamp: 3;
 }
 
 .ek {
+  margin-top: 0.3125rem;
   color: var(--ikincil);
   font-size: 0.9375rem;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  line-height: 1.4;
 }
 
 .bos {
   display: grid;
   justify-items: center;
-  gap: 0.875rem;
-  margin-top: 2rem;
-  padding: 2.625rem 1.25rem 1.375rem;
-  border: 1px solid var(--cizgi);
-  border-radius: 1.625rem;
-  background: var(--bos-isik), var(--beyaz);
-  box-shadow: var(--kart-golge);
+  gap: 0.75rem;
+  margin-top: 1.5rem;
   text-align: center;
 }
 
-.bos :global(svg) {
-  margin-bottom: 0.375rem;
-  color: var(--vurgu-yazi);
+.bos-cizim {
+  width: min(13rem, 60%);
+  margin-bottom: 0.5rem;
 }
 
 .bos p {
   max-width: 34ch;
   color: var(--ikincil);
-  line-height: 1.55;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .bos .dugme {
   max-width: 22rem;
   margin-top: 0.625rem;
+}
+
+.bos .bag {
+  color: var(--murekkep);
 }
 </style>
