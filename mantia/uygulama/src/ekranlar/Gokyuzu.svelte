@@ -1,3 +1,12 @@
+<script module lang="ts">
+  import { gokyuzuHesapla, yildizRengi, yildizYaricapi, type Gokyuzu, type TakimyildizVerisi, type YildizVerisi } from "../gok/gokyuzu";
+
+  // Aynı kişinin göğü bir kez hesaplanır: ekrana dönünce ve kişiler arasında gezerken beklenmez.
+  type Veri = { yildiz: YildizVerisi; takimyildiz: TakimyildizVerisi };
+  let hazirVeri: Veri | null = null;
+  const gokler = new Map<string, Gokyuzu>();
+</script>
+
 <script lang="ts">
   // Yıldız haritası: doğum gecesi doğum yerinden görünen gökyüzü (yukarı bakan birinin gördüğü gibi: kuzey üstte,
   // doğu solda). Kişi kendisi ya da eklediği biri için açabilir; paylaşım görseli tuvalde çizilir (1080x1350).
@@ -6,10 +15,10 @@
   import { t } from "../dil/dil";
   import { saatDakika, tarih } from "../dil/tarih";
   import { geri, git, kayit, kisiler } from "../cekirdek/uygulama.svelte";
+  import { bekle } from "../cekirdek/yardimci";
   import type { Dogum } from "../cekirdek/depo";
-  import { gokyuzuHesapla, yildizRengi, yildizYaricapi, type Gokyuzu, type TakimyildizVerisi, type YildizVerisi } from "../gok/gokyuzu";
   import { yereldenUtc } from "../gok/zaman";
-  import { etiketAdaylari, etiketleriYerlestir, type EtiketOlcusu } from "../gok/etiketler";
+  import { etiketAdaylari, etiketKutusu, etiketleriYerlestir, type EtiketOlcusu } from "../gok/etiketler";
   import { cisimAdi } from "../icerik/anlamlar";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Acilir from "../tasarim/bilesenler/Acilir.svelte";
@@ -28,17 +37,33 @@
   let secili = $state("ben");
   const kim = $derived(secenekler.find((s) => s.id === secili) ?? secenekler[0]);
 
-  let veri = $state<{ yildiz: YildizVerisi; takimyildiz: TakimyildizVerisi } | null>(null);
+  let veri = $state.raw<Veri | null>(hazirVeri);
+  /** Kurulan kat sayısı: önce parlak yıldızlar, çizgiler ve adlar, sonraki karelerde sönük yıldızlar. */
+  let kurulan = $state(1);
   let cizgiler = $state(true);
   let adlar = $state(true);
 
   onMount(async () => {
-    const [y, tk] = await Promise.all([import("../gok/veri/yildizlar.json"), import("../gok/veri/takimyildizlar.json")]);
-    veri = { yildiz: y.default as unknown as YildizVerisi, takimyildiz: tk.default as unknown as TakimyildizVerisi };
+    if (!veri) {
+      const [y, tk] = await Promise.all([import("../gok/veri/yildizlar.json"), import("../gok/veri/takimyildizlar.json")]);
+      await bekle(16);
+      veri = hazirVeri = { yildiz: y.default as unknown as YildizVerisi, takimyildiz: tk.default as unknown as TakimyildizVerisi };
+    }
+    while (kurulan < 4) {
+      await bekle(24);
+      kurulan++;
+    }
   });
 
   const an = $derived(kim ? yereldenUtc(kim.dogum.tarih, kim.dogum.saat ?? "22:00", kim.dogum.yer.tz) : null);
-  const gok = $derived<Gokyuzu | null>(veri && kim && an ? gokyuzuHesapla(an, kim.dogum.yer.enlem, kim.dogum.yer.boylam, veri) : null);
+  const gok = $derived.by<Gokyuzu | null>(() => {
+    if (!veri || !kim || !an) return null;
+    const { enlem, boylam } = kim.dogum.yer;
+    const anahtar = [an.getTime(), enlem, boylam].join();
+    const g = gokler.get(anahtar) ?? gokyuzuHesapla(an, enlem, boylam, veri);
+    gokler.set(anahtar, g);
+    return g;
+  });
   const gunduz = $derived(!!gok?.cisimler.some((c) => c.cisim === "sun"));
 
   const tarihYazisi = $derived.by(() => {
@@ -57,20 +82,75 @@
     return `${Math.abs(enlem).toFixed(2)}° ${enlem >= 0 ? "N" : "S"}, ${Math.abs(boylam).toFixed(2)}° ${boylam >= 0 ? "E" : "W"}`;
   });
 
-  // Adlar çakışmadan yerleşir (gezegen > parlak yıldız > takımyıldız); ölçüler aşağıdaki .takim-ad, .yildiz-ad, .gezegen-ad
-  // yazı boylarıyla aynı (birim çemberde), genişlik yazı tipinin harf başına ortalaması (takımyıldızda harf aralığı dahil).
+  // Adlar çakışmadan yerleşir (gezegen > parlak yıldız > takımyıldız). Yazı boyu ekranda sabittir (gezegen 15, ötekiler 13 px;
+  // rem ile büyür), birim çemberdeki karşılığı kürenin enine göre bulunur ve yazıya da buradan verilir. Genişlik yazı tipinin
+  // harf başına ortalaması (takımyıldızda harf aralığı dahil).
   const AY_R = 0.055;
-  const SVG_OLCU: EtiketOlcusu = { gezegen: { boy: 0.07, genislik: 0.6 }, yildiz: { boy: 0.06, genislik: 0.56 }, takim: { boy: 0.056, genislik: 0.74 } };
-  const etiketler = $derived(gok ? etiketleriYerlestir(etiketAdaylari(gok, { cisimAdi, ayR: AY_R, gezegenR: 0.014, yildizlar: true }), SVG_OLCU) : []);
+  let en = $state(Math.min(544, window.innerWidth));
+  const kok = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const birim = (px: number) => (px * (kok / 16) * 2.28) / en;
+  const SVG_OLCU = $derived({ gezegen: { boy: birim(15), genislik: 0.6 }, yildiz: { boy: birim(13), genislik: 0.56 }, takim: { boy: birim(13), genislik: 0.76 } } satisfies EtiketOlcusu);
+  /** Gökte en çok yer kaplayan takımyıldızlar önce; yalnız ilk altısı adını taşır, ötekilerin adı dokununca yazar. */
+  const genislik = (tk: Gokyuzu["takimyildizlar"][number]) => {
+    const n = tk.cizgiler.flat();
+    return n.length ? Math.hypot(Math.max(...n.map((p) => p.x)) - Math.min(...n.map((p) => p.x)), Math.max(...n.map((p) => p.y)) - Math.min(...n.map((p) => p.y))) : 0;
+  };
+  const adlandir = (g: Gokyuzu, olcu: EtiketOlcusu, s: { ayR: number; gezegenR: number; yildizlar: boolean }) => {
+    const sirali = { ...g, takimyildizlar: [...g.takimyildizlar].sort((a, b) => genislik(b) - genislik(a)) };
+    let kalan = 6;
+    return etiketleriYerlestir(etiketAdaylari(sirali, { cisimAdi, ...s }), olcu).filter((e) => e.tur !== "takim" || kalan-- > 0);
+  };
+  const etiketler = $derived(gok ? adlandir(gok, SVG_OLCU, { ayR: AY_R, gezegenR: 0.014, yildizlar: true }) : []);
+
+  // Göğe dokununca en yakın gezegen ya da yıldızın, yoksa takımyıldızın adı büyük yazar; boşluğa dokununca kalkar.
+  let bulunan = $state<{ ad: string; x: number; y: number; takim?: string } | null>(null);
+  function bul(x: number, y: number) {
+    if (!gok) return;
+    const uzak = (n: { x: number; y: number }) => Math.hypot(n.x - x, n.y - y);
+    const enYakin = <T,>(l: T[], u: (e: T) => number, sinir: number) =>
+      l.reduce<{ e: T; d: number } | null>((o, e) => (u(e) < Math.min(sinir, o?.d ?? Infinity) ? { e, d: u(e) } : o), null)?.e;
+    // Yazılı ada dokunmak da kendi noktasına dokunmaktır.
+    const yazi = etiketler.find((e) => {
+      const k = etiketKutusu(e, SVG_OLCU[e.tur].boy, SVG_OLCU[e.tur].genislik);
+      return adlar && x > k.x0 && x < k.x1 && y > k.y0 - 0.03 && y < k.y1 + 0.03;
+    });
+    const cisim = yazi ? null : enYakin(gok.cisimler.filter((c) => c.cisim !== "sun"), uzak, birim(26));
+    const yildiz = yazi || cisim ? null : enYakin(gok.yildizlar.filter((s) => s.ad), uzak, birim(18));
+    const tk = yazi?.tur === "takim"
+      ? gok.takimyildizlar.find((c) => c.ad.toUpperCase() === yazi.metin)
+      : yazi || cisim || yildiz ? null : enYakin(gok.takimyildizlar, (c) => Math.min(...c.cizgiler.flat().map(uzak), c.etiket ? uzak(c.etiket) : 9), birim(34));
+    const n = tk ? (tk.etiket ?? tk.cizgiler[0][0]) : (yazi ?? cisim ?? yildiz);
+    const ad = tk?.ad ?? yazi?.metin ?? (cisim ? cisimAdi(cisim.cisim) : yildiz?.ad);
+    bulunan = n && ad && ad !== bulunan?.ad ? { ad, x: n.x, y: n.y, takim: tk?.id } : null;
+  }
   const ETIKET_SINIFI = { takim: "takim-ad", yildiz: "yildiz-ad", gezegen: "gezegen-ad" } as const;
   /** Doğu ve batı çemberin yanındadır: bir harften uzunsa (İbranice, Tayca) çember boyunca yazılır. */
   const yan = (ad: string, yon: 1 | -1) => `translate(${1.07 * yon} 0)${ad.length > 1 ? ` rotate(${90 * yon})` : ""}`;
   const yol = (n: { x: number; y: number }[]) => n.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(4)} ${p.y.toFixed(4)}`).join("");
 
   // Derinlik: gök üç kattır (sönük yıldızlar geride, parlaklar önde). Parmak gezince katlar farklı kayar, çerçeve yerinde durur.
-  const katlar = $derived(gok ? [gok.yildizlar.filter((s) => s.kadir >= 3.6), gok.yildizlar.filter((s) => s.kadir < 3.6 && s.kadir >= 2), gok.yildizlar.filter((s) => s.kadir < 2)] : []);
+  const katlar = $derived(gok ? [[], gok.yildizlar.filter((s) => s.kadir < 3.6 && s.kadir >= 2), gok.yildizlar.filter((s) => s.kadir < 2)] : []);
+  /** Sönük yıldızların hepsi aynı boydadır: renk renk tek çizgide nokta olarak çizilir, yüzlerce öğe kurulmaz. */
+  const sonukler = $derived.by(() => {
+    const m = new Map<string, string>();
+    for (const s of gok?.yildizlar ?? []) {
+      if (s.kadir < 3.6) continue;
+      const renk = yildizRengi(Math.round(s.bv * 5) / 5);
+      m.set(renk, `${m.get(renk) ?? ""}M${s.x.toFixed(4)} ${s.y.toFixed(4)}h0`);
+    }
+    return [...m];
+  });
   const ay = $derived(gok?.cisimler.find((c) => c.cisim === "moon"));
   const yuzde = (v: number) => `${(((v + 1.14) / 2.28) * 100).toFixed(2)}%`;
+  function dokunulur(el: HTMLElement) {
+    const dokun = (e: MouseEvent) => {
+      const r = el.getBoundingClientRect();
+      const [x, y] = [((e.clientX - r.x) / r.width) * 2.28 - 1.14, ((e.clientY - r.y) / r.height) * 2.28 - 1.14];
+      if (Math.hypot(x, y) < 1) bul(x, y);
+    };
+    el.addEventListener("click", dokun);
+    return () => el.removeEventListener("click", dokun);
+  }
   function kaydirt(el: HTMLElement) {
     if (hareketAz()) return;
     const yaz = (x: number, y: number) => {
@@ -91,7 +171,7 @@
     };
   }
 
-  const ayBoyu = Math.round((Math.min(544, window.innerWidth) / 2.28) * 2 * AY_R);
+  const ayBoyu = $derived(Math.round((en / 2.28) * 2 * AY_R));
 
   // ---------- paylaşım görseli ----------
   async function posterCiz(g: Gokyuzu): Promise<Blob | null> {
@@ -166,10 +246,9 @@
     }
     if (adlar) {
       // Paylaşım görselinde yıldız adları yok; gezegen ve takımyıldız adları ekrandaki gibi çakışmadan yerleşir.
-      const olcu: EtiketOlcusu = { gezegen: { boy: 19 / R, genislik: 0.62 }, takim: { boy: 17 / R, genislik: 0.7 } };
-      const adaylar = etiketAdaylari(g, { cisimAdi, ayR: 24 / R, gezegenR: 6 / R, yildizlar: false });
-      for (const e of etiketleriYerlestir(adaylar, olcu)) {
-        x.font = e.tur === "takim" ? `500 17px ${govdeFont}` : `600 19px ${govdeFont}`;
+      const olcu: EtiketOlcusu = { gezegen: { boy: 28 / R, genislik: 0.62 }, takim: { boy: 24 / R, genislik: 0.74 } };
+      for (const e of adlandir(g, olcu, { ayR: 24 / R, gezegenR: 6 / R, yildizlar: false })) {
+        x.font = e.tur === "takim" ? `500 24px ${govdeFont}` : `600 28px ${govdeFont}`;
         x.fillStyle = e.tur === "takim" ? saydamlik(ikincil, 0.62) : altin;
         x.textAlign = e.hiza === "middle" ? "center" : e.hiza === "start" ? "left" : "right";
         x.fillText(e.metin, ...p({ x: e.tx, y: e.ty }));
@@ -234,14 +313,14 @@
       {#if secenekler.length > 1}
         <div class="kisiler" role="radiogroup" aria-label={t("Whose sky?")}>
           {#each secenekler as s (s.id)}
-            <button role="radio" aria-checked={secili === s.id} class={["cip", { sec: secili === s.id }]} onclick={() => (secili = s.id)}>{s.ad}</button>
+            <button role="radio" aria-checked={secili === s.id} class={["cip", { sec: secili === s.id }]} onclick={() => ((secili = s.id), (bulunan = null))}>{s.ad}</button>
           {/each}
         </div>
       {/if}
 
       <figure class="harita">
         {#key secili}
-          <div class="kure" aria-busy={!gok} {@attach kaydirt}>
+          <div class="kure" aria-busy={!gok} bind:clientWidth={en} {@attach kaydirt} {@attach dokunulur}>
             <div class="cerceve" aria-hidden="true"></div>
             <svg viewBox="-1.14 -1.14 2.28 2.28" role="img" aria-label={t("The sky over {0} on {1}", kim.dogum.yer.ad, tarihYazisi)}>
               <defs>
@@ -262,14 +341,17 @@
                   <g class="gok-ici">
                     {#each katlar as kat, i (i)}
                       <g class={["kat", `k${i}`]}>
+                        {#if i === 0 && kurulan > 2}
+                          {#each sonukler as [renk, d] (renk)}<path {d} class="sonuk" stroke={renk} />{/each}
+                        {/if}
                         {#if i === 2 && cizgiler}
                           <g class="cizgiler">
                             {#each gok.takimyildizlar as tk (tk.id)}
-                              {#each tk.cizgiler as parca, j (j)}<path d={yol(parca)} class="takim" />{/each}
+                              <path d={tk.cizgiler.map(yol).join("")} class={["takim", { sec: bulunan?.takim === tk.id }]} />
                             {/each}
                           </g>
                         {/if}
-                        {#each kat as s, j (j)}
+                        {#each i === 1 && kurulan < 2 ? [] : kat as s, j (j)}
                           {#if i === 2}<circle cx={s.x.toFixed(4)} cy={s.y.toFixed(4)} r={(yildizYaricapi(s.kadir) * 4.5).toFixed(4)} fill="url(#yildiz-hale)" />{/if}
                           <circle cx={s.x.toFixed(4)} cy={s.y.toFixed(4)} r={yildizYaricapi(s.kadir).toFixed(4)} fill={yildizRengi(s.bv)} />
                         {/each}
@@ -283,7 +365,7 @@
                           {#if adlar}
                             <g class="adlar">
                               {#each etiketler as e (e.tur + ":" + e.metin)}
-                                <text x={e.tx.toFixed(4)} y={e.ty.toFixed(4)} class={ETIKET_SINIFI[e.tur]} text-anchor={e.hiza}>{e.metin}</text>
+                                <text x={e.tx.toFixed(4)} y={e.ty.toFixed(4)} class={ETIKET_SINIFI[e.tur]} style:font-size={`${SVG_OLCU[e.tur].boy.toFixed(5)}px`} text-anchor={e.hiza}>{e.metin}</text>
                               {/each}
                             </g>
                           {/if}
@@ -300,8 +382,11 @@
               <text class="yon" transform={yan(t("W"), 1)} text-anchor="middle" dominant-baseline="central">{t("W")}</text>
             </svg>
             {#if gok?.ay && ay}
-              <span class="gok-ayi" style:left={yuzde(ay.x)} style:top={yuzde(ay.y)} aria-hidden="true"><AyEvresi aci={gok.ay.aci} aydinlik={gok.ay.aydinlik} boyut={ayBoyu} /></span>
+              <div class="ay-kati"><span class="gok-ayi" style:left={yuzde(ay.x)} style:top={yuzde(ay.y)} aria-hidden="true"><AyEvresi aci={gok.ay.aci} aydinlik={gok.ay.aydinlik} boyut={ayBoyu} /></span></div>
             {/if}
+            <p class="bulunan" aria-live="polite" style:left={yuzde(Math.max(-0.5, Math.min(0.5, bulunan?.x ?? 0)))} style:top={yuzde((bulunan?.y ?? 0) + ((bulunan?.y ?? 0) < -0.6 ? 0.2 : -0.2))}>
+              {#if bulunan}{#key bulunan.ad}<b>{bulunan.ad}</b>{/key}{/if}
+            </p>
           </div>
         {/key}
         <figcaption>
@@ -448,30 +533,50 @@ svg {
   stop-opacity: 0;
 }
 
-/* Gök yavaşça yerine döner; çizgiler ve adlar yıldızların arkasından belirir. */
-.gok-ici {
-  animation: don 1400ms var(--egri);
+/* Gök kısaca yerine döner; yıldızlar, çizgiler, adlar ve Ay ilk kareden görünür. */
+.gok-ici,
+.ay-kati {
+  animation: don 600ms var(--egri);
 }
 
-.cizgiler,
-.adlar {
-  animation: ac 700ms ease-out 500ms backwards;
-}
-
-.gok-ayi {
-  animation: ac 700ms ease-out 700ms backwards;
+.ay-kati {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 @keyframes don {
   from {
-    opacity: 0;
-    transform: rotate(-16deg) scale(1.1);
+    transform: rotate(-9deg) scale(1.05);
   }
 }
 
-@keyframes ac {
+/* Dokunulan gezegenin, yıldızın ya da takımyıldızın adı. */
+.bulunan {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.bulunan b {
+  display: block;
+  padding: 0.375rem 0.875rem;
+  border-radius: 99px;
+  background: var(--gok-secili);
+  box-shadow: var(--gok-dugme);
+  color: var(--gok-derin);
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-stretch: 92%;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: bul 200ms var(--egri);
+}
+
+@keyframes bul {
   from {
     opacity: 0;
+    transform: scale(0.9);
   }
 }
 
@@ -506,6 +611,18 @@ svg {
   opacity: 0.68;
 }
 
+.takim.sec {
+  stroke: var(--gok-altin);
+  stroke-width: 0.009;
+  opacity: 1;
+}
+
+.sonuk {
+  fill: none;
+  stroke-width: 0.005;
+  stroke-linecap: round;
+}
+
 .gezegen {
   fill: var(--gok-altin);
 }
@@ -522,20 +639,17 @@ svg {
 
 .takim-ad {
   fill: var(--gok-soluk);
-  font-size: 0.0035rem;
   font-weight: 550;
   letter-spacing: 0.055em;
 }
 
 .yildiz-ad {
   fill: var(--gok-ikincil);
-  font-size: 0.00375rem;
   font-weight: 480;
 }
 
 .gezegen-ad {
   fill: var(--gok-altin);
-  font-size: 0.004375rem;
   font-weight: 720;
 }
 

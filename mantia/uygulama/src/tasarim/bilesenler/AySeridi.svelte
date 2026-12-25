@@ -1,6 +1,7 @@
 <script lang="ts">
   // Önündeki ay: her gün o günün Ay'ı. Gök olayı olan gün kâğıdın üstünde durur; dokunulan günün Ay'ı ve olayları altta yazar.
-  import { untrack } from "svelte";
+  import { onMount, untrack } from "svelte";
+  import { bekle } from "../../cekirdek/yardimci";
   import { t } from "../../dil/dil";
   import { kisaGun, tarih } from "../../dil/tarih";
   import { ayDurumu, type GokOlayi } from "../../gok/gunluk";
@@ -25,6 +26,20 @@
   const gun = $derived(gunler.find((g) => g.bas === secili) ?? gunler[0]);
   const isaret = (o: GokOlayi) => (o.ne === "durus" || o.ne === "giris" ? CISIM_SEMBOL[o.x.cisim] : "");
 
+  /** Ay'ların yüzü çizilir (her biri ayrı tuval): önce şeritte görünenler, kalanı sonraki karelerde. */
+  let cizilen = $state(4);
+  onMount(() => {
+    let acik = true;
+    void (async () => {
+      while (acik && cizilen < 31) {
+        await bekle(24);
+        cizilen += 4;
+      }
+    })();
+    return () => (acik = false);
+  });
+  const ilk = untrack(() => gunler.findIndex((g) => g.bas === secili));
+
   /** Seçili gün şeridin ortasında açılır (sağdan sola dillerde de). */
   const ortala = (el: HTMLElement) => {
     const e = el.querySelector<HTMLElement>(".sec");
@@ -33,7 +48,7 @@
 </script>
 
 <div class="serit" role="group" aria-label={t("Coming up")} {@attach (el) => untrack(() => ortala(el))}>
-  {#each gunler as g (g.bas)}
+  {#each gunler as g, i (g.bas)}
     <button
       class={{ sec: g.bas === gun.bas, olayli: g.olaylar.length }}
       aria-pressed={g.bas === gun.bas}
@@ -41,7 +56,7 @@
       onclick={() => (secili = g.bas)}
     >
       <small>{kisaGun(g.d)}</small>
-      <span class="ay"><AyEvresi aci={g.ay.aci} aydinlik={g.ay.aydinlik} boyut={34} />{#if g.olaylar.some(isaret)}<i class="isaret">{g.olaylar.map(isaret).join("")}</i>{/if}</span>
+      <span class="ay">{#if Math.abs(i - ilk) < cizilen}<AyEvresi aci={g.ay.aci} aydinlik={g.ay.aydinlik} boyut={34} />{:else}<span class="ay-bos"></span>{/if}{#if g.olaylar.some(isaret)}<i class="isaret">{g.olaylar.map(isaret).join("")}</i>{/if}</span>
       <b>{g.d.getDate()}</b>
     </button>
   {/each}
@@ -106,6 +121,12 @@ button b {
 
 .ay {
   position: relative;
+}
+
+.ay-bos {
+  display: block;
+  width: 34px;
+  height: 34px;
 }
 
 /* Burç değiştiren ya da dönen gezegenin işareti Ay'ın kenarına iliştirilir. */

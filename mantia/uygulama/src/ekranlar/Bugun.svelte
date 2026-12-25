@@ -1,17 +1,35 @@
+<script module lang="ts">
+  import type { GokOlayi, SaturnDonusu, Transit } from "../gok/gunluk";
+  import type { Cisim, Isaret } from "../gok/temel";
+
+  type Hesap = {
+    giris: { an: Date; isaret: Isaret };
+    bosta: { bas: Date; bit: Date; simdi: boolean };
+    geri: Cisim[];
+    olaylar: GokOlayi[];
+    transit: Transit[];
+    saturn: SaturnDonusu | null;
+    donus: Date | null;
+  };
+  /** Saat ve harita başına bir kez hesaplanır: sekmeye dönünce beklenmez. */
+  let sonHesap: { saat: string; harita: unknown; hesap: Hesap } | null = null;
+</script>
+
 <script lang="ts">
   // Bugün: o günün sahnesi. Büyük Ay ve gün, altında günün kâğıdı (kişiye özel ya da burca göre yorum: iki satırı görünür,
-  // dokununca tamamı), sonra önündeki ay, transitler, kişisel sayılar, tutulmalar, melek sayısı. Ayrıntılar dokununca açılır.
+  // dokununca tamamı), günün kartı, önündeki ay; transitler, kişisel sayılar, tutulmalar ve melek sayısı tek kâğıtta kapalı
+  // satırlardır. Paylaşım sayfanın sonundadır.
   // Hesaplar telefonda; yorum metni sunucudan (o gün telefonda saklanır).
   import { untrack } from "svelte";
   import { t } from "../dil/dil";
   import { ondalik, yuzde } from "../dil/sayi";
   import { saatDakika, tarih } from "../dil/tarih";
   import { aboneMi, benimHaritam, bildir, bugunTarih, git, gunlukBildirimAc, gunlukYorum, hatirlatmaDaveti, hatirlatmaDavetiVar, isaretAdi, isaretHatirla, kaydirmaYeri, kayit, kisiselYorum, kisiselYorumHazir, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
-  import { gunFarki, tarihYaz } from "../cekirdek/yardimci";
-  import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, olayListesi, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type GokOlayi, type Transit } from "../gok/gunluk";
+  import { bekle, gunFarki, tarihYaz } from "../cekirdek/yardimci";
+  import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, olayListesi, saturnDonusu, sonrakiEvreler, transitler, tutulmalar } from "../gok/gunluk";
   import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { kisiselDongu, melekSayisi } from "../gok/sayi";
-  import { ISARETLER, ISARET_SEMBOL, type Isaret } from "../gok/temel";
+  import { ISARETLER, ISARET_SEMBOL } from "../gok/temel";
   import { tarihCoz } from "../gok/zaman";
   import { ayBurcuAnlami, cisimAdi, evreAdi, evreAnlami, geriAnlami, kisiselGunAnlami, melekAnlami, transitCumlesi } from "../icerik/anlamlar";
   import { tutulmaAdi } from "../icerik/gok-olaylari";
@@ -49,15 +67,9 @@
   const tamTarih = (d: Date) => tarih(d, { day: "numeric", month: "long", year: "numeric" });
 
   // Ağır hesaplar ilk çizimden sonra.
-  let hesap = $state<{
-    giris: { an: Date; isaret: Isaret };
-    bosta: { bas: Date; bit: Date; simdi: boolean };
-    geri: ReturnType<typeof geriGidenler>;
-    olaylar: GokOlayi[];
-    transit: Transit[];
-    saturn: ReturnType<typeof saturnDonusu>;
-    donus: Date | null;
-  } | null>(null);
+  let hesap = $state.raw<Hesap | null>(sonHesap?.saat === untrack(() => saatDilimi) && sonHesap.harita === (k?.harita ?? null) ? sonHesap.hesap : null);
+  /** Ekranın altında kurulan bölüm sayısı. */
+  let kurulan = $state(0);
   const tutulmaListesi = $derived(hesap?.olaylar.flatMap((o) => (o.ne === "tutulma" ? [o.x] : [])) ?? []);
   const geriler = $derived(hesap?.geri.filter((c) => c !== "pluto" || hesap!.geri.length < 3) ?? []);
 
@@ -125,24 +137,49 @@
 
   $effect(() => {
     const an = simdi;
-    const z = window.setTimeout(() => {
-      hesap = {
-        giris: ayGirisi(an),
-        bosta: bostaAy(an),
-        geri: geriGidenler(an),
-        olaylar: olayListesi({
-          durus: duruslar(an, 60),
-          gir: girisler(an, 30, ["sun", "mercury", "venus", "mars", "jupiter", "saturn"]),
-          evre: sonrakiEvreler(an, 5),
-          tutulma: tutulmalar(an, 365).slice(0, 4),
-        }),
-        transit: k ? transitler(k.harita, an) : [],
-        saturn: k ? saturnDonusu(k.harita, an) : null,
-        // Gün başından aranır: dönüş anı geçse de o gün boyunca kutlanır.
-        donus: k ? gunesDonusu(k.harita, new Date(an.getFullYear(), an.getMonth(), an.getDate())) : null,
-      };
-    }, 30);
-    return () => clearTimeout(z);
+    const saat = saatDilimi;
+    let gecerli = true;
+    /** Araya bir kare girer: uzun hesap dokunuşu bekletmez. */
+    const ara = async <T,>(f: () => T): Promise<T | undefined> => {
+      await bekle(16);
+      return gecerli ? f() : undefined;
+    };
+    void (async () => {
+      if (!untrack(() => kurulan)) await ara(() => ++kurulan);
+      if (sonHesap?.saat !== saat || sonHesap.harita !== (k?.harita ?? null)) {
+        const giris = await ara(() => ({ giris: ayGirisi(an), geri: geriGidenler(an), gir: girisler(an, 30, ["sun", "mercury", "venus", "mars", "jupiter", "saturn"]) }));
+        const bosta = await ara(() => bostaAy(an));
+        const durus: ReturnType<typeof duruslar> = [];
+        for (const c of ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"] as const) durus.push(...((await ara(() => duruslar(an, 60, [c]))) ?? []));
+        const evre = await ara(() => sonrakiEvreler(an, 5));
+        const tutulma = await ara(() => tutulmalar(an, 365).slice(0, 4));
+        const kisisel = await ara(() => ({
+          transit: k ? transitler(k.harita, an) : [],
+          // Gün başından aranır: dönüş anı geçse de o gün boyunca kutlanır.
+          donus: k ? gunesDonusu(k.harita, new Date(an.getFullYear(), an.getMonth(), an.getDate())) : null,
+        }));
+        const saturn = await ara(() => (k ? saturnDonusu(k.harita, an) : null));
+        if (!gecerli || !giris || !bosta || !evre || !tutulma || !kisisel) return;
+        sonHesap = {
+          saat,
+          harita: k?.harita ?? null,
+          hesap: { giris: giris.giris, geri: giris.geri, bosta, olaylar: olayListesi({ durus, gir: giris.gir, evre, tutulma }), ...kisisel, saturn: saturn ?? null },
+        };
+      }
+      hesap = sonHesap.hesap;
+      while (untrack(() => kurulan) < 3) if ((await ara(() => ++kurulan)) === undefined) return;
+    })();
+    return () => (gecerli = false);
+  });
+
+  /** Kapalı transit satırının özeti: doğum günü yaklaştıysa o, yoksa en dar açı. */
+  const transitOzeti = $derived.by(() => {
+    if (!hesap) return "";
+    const kaldi = hesap.donus ? gunFarki(hesap.donus, simdi) : 9;
+    if (kaldi <= 0) return t("Happy solar return!");
+    if (kaldi === 1) return t("Solar return tomorrow");
+    const x = hesap.transit[0];
+    return x ? transitCumlesi(x.transit, x.natal, x.tur).baslik : t("No close transits today. A quiet sky for you.");
   });
 
   // Sabah hatırlatmasına davet: yorum okunduktan sonra, bir kez.
@@ -182,6 +219,10 @@
     <TransitCizimi {x} {buyuk} />
     <b>{transitCumlesi(x.transit, x.natal, x.tur).baslik}</b>
   </span>
+{/snippet}
+
+{#snippet satir(ad: string, ozet: string)}
+  <span class="ozet-satir"><b>{ad}</b><small>{ozet}</small></span>
 {/snippet}
 
 <div class="ekran sekmeli" {@attach kaydirmaYeri("bugun")}>
@@ -248,11 +289,7 @@
       {/if}
     </section>
 
-    {#if yorum && !yorumYukleniyor}
-      {#key `${isaret}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share today's reading")} />{/key}
-    {/if}
-
-    {#if OZELLIKLER.gununKarti}<GununKarti {gun} />{/if}
+    {#if OZELLIKLER.gununKarti}{#if kurulan}<GununKarti {gun} />{:else}<div class="kart-yatagi"></div>{/if}{/if}
     {#if OZELLIKLER.yeniAyNiyeti}<YeniAyNiyeti an={simdi} />{/if}
 
     {#if davet || (!yorum?.kisisel && (!k || satisMumkun()))}
@@ -277,8 +314,9 @@
       </div>
     {/if}
 
-    {#if hesap}
-      <section class="bolum" {@attach belir}>
+    <!-- Ekranın altı ilk kareden sonra, bölüm bölüm kurulur; yeri baştan ayrılmıştır. -->
+    <section class={["bolum", { "serit-yatagi": !hesap || kurulan < 2 }]}>
+      {#if hesap && kurulan > 1}
         <div class="bolum-baslik"><h2>{t("The sky this month")}</h2></div>
         {#key gun}<AySeridi an={simdi} olaylar={hesap.olaylar} />{/key}
         {#if geriler.length}
@@ -290,82 +328,80 @@
           </div>
           {#each geriler.filter((c) => c === geriSecili) as c (c)}<p class="acilan-metin">{geriAnlami(c)}</p>{/each}
         {/if}
-      </section>
-    {:else}
-      <div class="iskelet bolum" aria-hidden="true"><i></i><i></i><i></i></div>
-    {/if}
-
-    {#if k && hesap}
-      <section class="bolum" {@attach belir}>
-        <div class="bolum-baslik"><h2>{t("Transits to your chart")}</h2></div>
-        {#if hesap.transit.length || hesap.saturn || hesap.donus}
-          <div class="transitler yuzey">
-            {#each hesap.transit.slice(0, tumTransitler ? 24 : 3) as x, i (`${x.transit}${x.natal}${x.tur}`)}
-              <Acilir>
-                {#snippet baslik()}{@render transitBasligi(x, i === 0)}{/snippet}
-                <p>{transitCumlesi(x.transit, x.natal, x.tur).tema}</p>
-                <p class="ikincil-yazi">{ondalik(x.orb)}°, {x.yaklasiyor ? t("building") : t("easing")}</p>
-              </Acilir>
-            {:else}
-              <p class="kucuk-not sakin">{t("No close transits today. A quiet sky for you.")}</p>
-            {/each}
-            {#if hesap.transit.length > 3}
-              <button class="bag hepsi" onclick={() => (tumTransitler = !tumTransitler)}>{tumTransitler ? t("Show fewer") : t("Show all {0}", hesap.transit.length)}</button>
-            {/if}
-            {#if hesap.saturn}
-              <Acilir baslik={hesap.saturn.durum === "active" ? t("Your Saturn return is here") : hesap.saturn.durum === "approaching" ? t("Your Saturn return is approaching") : t("You've just come through your Saturn return")}>
-                <p>{t("Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.")}</p>
-                <p class="ikincil-yazi">{t("Exact: {0}", hesap.saturn.gecisler.map(tamTarih).join(" · "))}</p>
-              </Acilir>
-            {/if}
-            {#if hesap.donus}
-              {const kaldi = $derived(gunFarki(hesap.donus, simdi))}
-              <Acilir baslik={kaldi <= 0 ? t("Happy solar return!") : kaldi === 1 ? t("Solar return tomorrow") : t("Solar return in {0} days", kaldi)}>
-                <p>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</p>
-              </Acilir>
-            {/if}
-          </div>
-        {:else}
-          <p class="kucuk-not">{t("No close transits today. A quiet sky for you.")}</p>
-        {/if}
-      </section>
-    {/if}
-
-    {#if dongu}
-      <section class="bolum" {@attach belir}>
-        <div class="bolum-baslik"><h2>{t("Your numbers today")}</h2></div>
-        <dl class="taslar">
-          <div class="gun-tasi"><dt>{t("Today")}</dt><dd><span class="yalniz-okuyucu">{dongu.gun}</span><Nesne tur="sayi" sayi={dongu.gun} /></dd></div>
-          <div><dt>{t("Month")}</dt><dd><span class="yalniz-okuyucu">{dongu.ay}</span><Nesne tur="sayi" sayi={dongu.ay} /></dd></div>
-          <div><dt>{t("Year")}</dt><dd><span class="yalniz-okuyucu">{dongu.yil}</span><Nesne tur="sayi" sayi={dongu.yil} /></dd></div>
-        </dl>
-        <p class="gun-sozu">{kisiselGunAnlami(dongu.gun)}</p>
-      </section>
-    {/if}
-
-    {#if tutulmaListesi.length}
-      {const x = $derived(tutulmaListesi[tutulmaNo] ?? tutulmaListesi[0])}
-      <section class="bolum" {@attach belir}>
-        <div class="bolum-baslik"><h2>{t("Eclipses ahead")}</h2></div>
-        <div class="tutulmalar">
-          {#each tutulmaListesi as y, i (y.an.getTime())}
-            <button class={{ sec: y === x }} aria-pressed={y === x} aria-label={`${tutulmaAdi(y)}, ${tamTarih(y.an)}`} onclick={() => (tutulmaNo = i)}><TutulmaCizimi x={y} /></button>
-          {/each}
-        </div>
-        <p class="tutulma-ad" aria-live="polite"><b>{tutulmaAdi(x)}</b> <span>{tamTarih(x.an)}</span></p>
-      </section>
-    {/if}
-
-    <section class="bolum" {@attach belir}>
-      <div class="bolum-baslik"><h2>{t("Seeing a number?")}</h2></div>
-      <input class="alan melek-alan" type="text" inputmode="numeric" maxlength="8" placeholder={t("Like 11:11 or 444")} bind:value={melekGirdi} aria-label={t("Angel number")} />
-      {#if melek && melekOkuma}
-        <div class="melek" aria-live="polite">
-          <p>{t("Often read as a sign of {0}.", melekOkuma.anlam)}</p>
-          <small>{melekOkuma.desen}</small>
-        </div>
       {/if}
     </section>
+
+    <section class={["bolum", "ayrintilar", "yuzey", { "satir-yatagi": !hesap || kurulan < 3 }]}>
+      {#if hesap && kurulan > 2}
+        {#if k}
+          <Acilir>
+            {#snippet baslik()}{@render satir(t("Transits to your chart"), transitOzeti)}{/snippet}
+            <div class="transitler">
+              {#each hesap.transit.slice(0, tumTransitler ? 24 : 3) as x, i (`${x.transit}${x.natal}${x.tur}`)}
+                <Acilir>
+                  {#snippet baslik()}{@render transitBasligi(x, i === 0)}{/snippet}
+                  <p>{transitCumlesi(x.transit, x.natal, x.tur).tema}</p>
+                  <p class="ikincil-yazi">{ondalik(x.orb)}°, {x.yaklasiyor ? t("building") : t("easing")}</p>
+                </Acilir>
+              {:else}
+                <p class="kucuk-not sakin">{t("No close transits today. A quiet sky for you.")}</p>
+              {/each}
+              {#if hesap.transit.length > 3}
+                <button class="bag hepsi" onclick={() => (tumTransitler = !tumTransitler)}>{tumTransitler ? t("Show fewer") : t("Show all {0}", hesap.transit.length)}</button>
+              {/if}
+              {#if hesap.saturn}
+                <Acilir baslik={hesap.saturn.durum === "active" ? t("Your Saturn return is here") : hesap.saturn.durum === "approaching" ? t("Your Saturn return is approaching") : t("You've just come through your Saturn return")}>
+                  <p>{t("Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.")}</p>
+                  <p class="ikincil-yazi">{t("Exact: {0}", hesap.saturn.gecisler.map(tamTarih).join(" · "))}</p>
+                </Acilir>
+              {/if}
+              {#if hesap.donus}
+                {const kaldi = $derived(gunFarki(hesap.donus, simdi))}
+                <Acilir baslik={kaldi <= 0 ? t("Happy solar return!") : kaldi === 1 ? t("Solar return tomorrow") : t("Solar return in {0} days", kaldi)}>
+                  <p>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</p>
+                </Acilir>
+              {/if}
+            </div>
+          </Acilir>
+        {/if}
+        {#if dongu}
+          <Acilir>
+            {#snippet baslik()}{@render satir(t("Your numbers today"), `${dongu.gun} · ${dongu.ay} · ${dongu.yil}`)}{/snippet}
+            <dl class="taslar">
+              <div class="gun-tasi"><dt>{t("Today")}</dt><dd><span class="yalniz-okuyucu">{dongu.gun}</span><Nesne tur="sayi" sayi={dongu.gun} /></dd></div>
+              <div><dt>{t("Month")}</dt><dd><span class="yalniz-okuyucu">{dongu.ay}</span><Nesne tur="sayi" sayi={dongu.ay} /></dd></div>
+              <div><dt>{t("Year")}</dt><dd><span class="yalniz-okuyucu">{dongu.yil}</span><Nesne tur="sayi" sayi={dongu.yil} /></dd></div>
+            </dl>
+            <p class="gun-sozu">{kisiselGunAnlami(dongu.gun)}</p>
+          </Acilir>
+        {/if}
+        {#if tutulmaListesi.length}
+          {const x = $derived(tutulmaListesi[tutulmaNo] ?? tutulmaListesi[0])}
+          <Acilir>
+            {#snippet baslik()}{@render satir(t("Eclipses ahead"), tamTarih(tutulmaListesi[0].an))}{/snippet}
+            <div class="tutulmalar">
+              {#each tutulmaListesi as y, i (y.an.getTime())}
+                <button class={{ sec: y === x }} aria-pressed={y === x} aria-label={`${tutulmaAdi(y)}, ${tamTarih(y.an)}`} onclick={() => (tutulmaNo = i)}><TutulmaCizimi x={y} /></button>
+              {/each}
+            </div>
+            <p class="tutulma-ad" aria-live="polite"><b>{tutulmaAdi(x)}</b> <span>{tamTarih(x.an)}</span></p>
+          </Acilir>
+        {/if}
+        <Acilir baslik={t("Seeing a number?")}>
+          <input class="alan melek-alan" type="text" inputmode="numeric" maxlength="8" placeholder={t("Like 11:11 or 444")} bind:value={melekGirdi} aria-label={t("Angel number")} />
+          {#if melek && melekOkuma}
+            <div class="melek" aria-live="polite">
+              <p>{t("Often read as a sign of {0}.", melekOkuma.anlam)}</p>
+              <small>{melekOkuma.desen}</small>
+            </div>
+          {/if}
+        </Acilir>
+      {/if}
+    </section>
+
+    {#if yorum && !yorumYukleniyor && kurulan > 2}
+      {#key `${isaret}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share today's reading")} />{/key}
+    {/if}
 
     <p class="eglence-notu">{t("For entertainment and self-reflection, not prediction or advice.")}</p>
   </div>
@@ -640,6 +676,53 @@ h1 {
   text-wrap: pretty;
 }
 
+/* Kurulmamış bölüm kendi yerini tutar: sayfa boyu ve kaydırma yeri oynamaz. */
+.kart-yatagi {
+  height: 15.5625rem;
+  margin-top: 2.25rem;
+}
+
+.serit-yatagi {
+  min-height: 18.875rem;
+}
+
+.satir-yatagi {
+  min-height: 16.25rem;
+}
+
+/* Tek kâğıt: her satırda ad ve bir satır özet, ayrıntısı dokununca. */
+.ayrintilar {
+  padding: 0.25rem 1.125rem;
+}
+
+.ayrintilar > :global(.acilir + .acilir) {
+  border-top: 1px solid var(--cizgi);
+}
+
+/* Açık satırın içindeki kapalı satırların işareti kapalı durur. */
+.ayrintilar :global(.acilir .acilir:not(.acik) .ok) {
+  transform: none;
+}
+
+.ozet-satir {
+  display: block;
+}
+
+.ozet-satir b,
+.ozet-satir small {
+  display: block;
+}
+
+.ozet-satir small {
+  margin-top: 0.125rem;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
 .geriler {
   display: flex;
   flex-wrap: wrap;
@@ -658,10 +741,6 @@ h1 {
 .acilan-metin {
   margin-top: 0.75rem;
   animation: gel 260ms var(--egri);
-}
-
-.transitler {
-  padding: 0.25rem 1.125rem;
 }
 
 .transitler :global(.acilir + .acilir),
@@ -829,6 +908,12 @@ h1 {
   display: block;
   margin-top: 0.25rem;
   color: var(--ikincil);
+}
+
+@media (max-width: 350px) {
+  .kart-yatagi {
+    height: 12.6875rem;
+  }
 }
 
 @media (max-width: 370px) {

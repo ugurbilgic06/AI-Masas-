@@ -351,6 +351,8 @@ const BOLUM = {
 
   // ---------- Bugün ----------
   async bugun() {
+    /** Bugün'ün tek kâğıdındaki kapalı satır. */
+    const satir = (x, ad) => x.bul(".ayrintilar > .acilir > button", { hasText: ad });
     const x = await telefon({ an: "2026-11-12T09:00:00Z" });
     await x.sekme("Today");
     await x.bul(".yorum p").first().waitFor();
@@ -360,6 +362,8 @@ const BOLUM = {
     await x.dokun(x.dugme("Show less"));
     await x.dokun(".buyuk-ay", 400);
     kontrol("Ay'ın ayrıntısı: yüzde ve sonraki burç", /\d+\s?%/.test(await x.ic(".ay-alt")) && /Enters \w+/.test(await x.ic(".ay-alt")), await x.ic(".ay-alt"));
+    kontrol("ayrıntılar kapalı gelir", (await x.say(".ayrintilar > .acilir")) === 4 && (await x.say(".ayrintilar .ic")) === 0);
+    for (const ad of ["Your numbers today", "Eclipses ahead", "Seeing a number?"]) await x.dokun(satir(x, ad), 400);
     kontrol("numaralar: 12 Kasım 2026 kişisel yıl 3, ay 5, gün 8", (await x.bul(".taslar dd .yalniz-okuyucu").allInnerTexts()).join() === "8,5,3", (await x.bul(".taslar dd .yalniz-okuyucu").allInnerTexts()).join());
     await x.bul(".serit button").first().waitFor();
     kontrol("önündeki 31 gün yarından başlar", (await x.say(".serit button")) === 31 && /November 13/.test(await x.bul(".serit button").first().getAttribute("aria-label")));
@@ -400,7 +404,9 @@ const BOLUM = {
     // Güneş dönüşü: Ava'nın Güneş'i 21 Ağustos 2027'de doğum yerine döner.
     const z = await telefon({ an: "2027-08-20T06:00:00Z" });
     await z.sekme("Today");
-    await z.bul(".transitler").waitFor();
+    await satir(z, "Transits to your chart").waitFor();
+    kontrol("kapalı satırda dönüşün özeti", /Solar return tomorrow/.test(await satir(z, "Transits to your chart").innerText()));
+    await z.dokun(satir(z, "Transits to your chart"), 400);
     const yarin = await z.ic(".transitler");
     kontrol("Güneş dönüşüne bir gün kala", /Solar return tomorrow/.test(yarin), yarin.slice(-120));
     await z.s.evaluate(() => [...document.querySelectorAll(".transitler .acilir")].at(-1).querySelector("button").click());
@@ -600,8 +606,13 @@ const BOLUM = {
     await x.sekme("You");
     await x.dokun(x.dugme("Your star map"));
     await x.bul("svg .takim").first().waitFor({ timeout: 15000 });
-    kontrol("yıldızlar, adlar ve çizgiler çizildi", (await x.say(".kat circle")) > 300 && (await x.say(".adlar text")) > 5);
+    kontrol("yıldızlar, adlar ve çizgiler çizildi", (await x.say(".kat circle")) + (await x.bul(".sonuk").evaluateAll((l) => l.reduce((n, p) => n + p.getAttribute("d").split("M").length - 1, 0))) > 300 && (await x.say(".adlar text")) > 5);
     kontrol("başlık, yer ve tarih", /The night you were born/.test(await x.ic("figcaption")) && /London.*August 21, 1994/.test(await x.ic("figcaption")));
+    kontrol("takımyıldız adı en çok altı, gökteki yazı en az 13 px", (await x.say(".takim-ad")) <= 6 && (await x.bul(".adlar text").evaluateAll((l) => Math.min(...l.map((e) => parseFloat(getComputedStyle(e).fontSize) * e.ownerSVGElement.getScreenCTM().a)))) >= 12.9);
+    await x.s.waitForTimeout(700);
+    const mars = await x.bul(".gezegen-ad", { hasText: "Mars" }).boundingBox();
+    await x.s.touchscreen.tap(mars.x + mars.width / 2, mars.y + mars.height / 2);
+    kontrol("dokunulan gezegenin adı büyük yazar", (await x.ic(".bulunan")) === "Mars");
     await x.dokun(x.dugme("Constellation lines"));
     await x.dokun(x.dugme("Names"));
     kontrol("çizgiler ve adlar kapanır", (await x.say("svg .takim")) === 0 && (await x.say(".adlar text")) === 0);
@@ -1049,6 +1060,7 @@ const BOLUM = {
     await x.geri();
     await x.sekme("Today");
     await x.dugme("Try again").waitFor({ timeout: 8000 });
+    await x.dokun(x.bul(".ayrintilar > .acilir > button", { hasText: "Your numbers today" }), 400);
     kontrol("Bugün: Ay, kart ve sayılar çevrimdışı çalışır, yorum hatası yazar", (await x.say(".gunun-karti")) === 1 && (await x.say(".taslar dd")) === 3 && /Couldn't connect/.test(await x.ic(".yorum")));
     await x.dokun(".gunun-karti .kart-yeri");
     kontrol("günün kartı çevrimdışı açılır", (await x.say(".gunun-karti .soz")) === 1);

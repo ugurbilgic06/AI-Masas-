@@ -32,6 +32,15 @@ describe("yıldız haritası adları", () => {
     }
   });
 
+  it("gezegen adı kalabalıkta, kenarda ve büyük yazıda da düşmez", () => {
+    const buyuk: EtiketOlcusu = { gezegen: { boy: 0.107, genislik: 0.6 }, yildiz: { boy: 0.093, genislik: 0.56 } };
+    for (const [x, y] of [[0, 0], [0.93, 0.1], [-0.6, 0.72], [0, -0.96]]) {
+      const adlar = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
+      const sonuc = etiketleriYerlestir(adlar.map((metin, i) => ({ tur: "gezegen", metin, x: x * (1 - i * 0.03), y: y * (1 - i * 0.03) + i * 0.01, r: 0.014 })), buyuk);
+      expect(sonuc.map((e) => e.metin)).toEqual(adlar);
+    }
+  });
+
   it("çakışmada parlak yıldızın adı takımyıldız adından önce gelir, takımyıldız adı yer değiştirir ya da düşer", () => {
     const sonuc = etiketleriYerlestir(
       [
