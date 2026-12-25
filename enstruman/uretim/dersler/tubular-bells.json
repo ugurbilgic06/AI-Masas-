@@ -1,0 +1,431 @@
+{
+  "dersler": [
+    {
+      "id": "tubular-bells-1",
+      "enstruman": "tubular-bells",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çerçeve, pedal ve ilk ses",
+      "en": "Frame, pedal and first sound",
+      "alt": "Takımı tanı, akordu kontrol et ve orta Do’yu dinle.",
+      "alt_en": "Meet the set, check the tuning and listen to middle C.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Takımı sabitle",
+          "anlatim": "Standart, 18 borulu kromatik orkestra çanlarıyla çalışacağız. En kalın ses Do4, en ince ses Fa5. Tekerlek frenlerini kilitle. Alçak sırayı önüne alıp ayakta dur.",
+          "bak": "Alçak sıra sana yakın mı?",
+          "kontrol": "Çerçeve sabit, yüksek sıra arkada.",
+          "kurtarma": "Fren tutmuyorsa çalışmayı durdur. Ağır çerçeveyi tek başına taşıma.",
+          "ipucu": "Ön sıra alçakta.",
+          "en": {
+            "baslik": "Secure the set",
+            "anlatim": "We’ll use standard chromatic orchestral chimes with 18 tubes, from low C4 to high F5. Lock the casters. Stand facing the lower row.",
+            "ipucu": "The front row is lower.",
+            "bak": "Is the lower row closer to you?",
+            "kurtarma": "If a brake slips, stop. Don’t move the heavy frame alone."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Pedalı sessizce dene",
+          "anlatim": "Pedala basıp bırakırken borulara değen keçe şeritleri izle. Keçe ayrılınca ses uzar, değince kesilir. Derslerde basınca açılan pedalı kullanacağız.",
+          "bak": "Pedala basınca keçe ayrılıyor mu?",
+          "kontrol": "Keçenin borulara değdiği ve ayrıldığı konumlar görülüyor.",
+          "kurtarma": "Ters çalışıyorsa derslerde bas ve bırak komutlarını ters uygula. Keçe hiç hareket etmiyorsa öğretmeninden yardım iste.",
+          "ipucu": "Keçe değince ses kesilir.",
+          "en": {
+            "baslik": "Test the pedal in silence",
+            "anlatim": "Press and release the pedal. Watch the felt strips that touch the tubes. The sound lasts when the felt moves away and stops when it touches. We’ll use a pedal that opens the dampers when pressed.",
+            "ipucu": "Felt contact stops the sound.",
+            "bak": "Does the felt move away when you press down?",
+            "kurtarma": "If yours works in reverse, swap the press and release instructions throughout. If the felt never moves, ask your teacher for help."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Orta Do’yu bul",
+          "anlatim": "Ön sırada en soldaki uzun boru orta Do, yani C4. Çan için yapılmış çekicin sapını boruya paralel tut. Vurmadan, üst kapağın sana bakan yan yüzünü hedefle.",
+          "bak": "Çekicin başı kapak hizasında mı?",
+          "kontrol": "Sap dik, çekicin başı kapağın yanına dönük.",
+          "kurtarma": "Boru gövdesini hedeflediysen çekici kapak hizasına yükselt.",
+          "ipucu": "Sap dik, hedef kapağın yanı.",
+          "en": {
+            "baslik": "Locate middle C",
+            "anlatim": "The long tube at the far left of the front row is middle C, or C4. Hold the chime hammer with its handle parallel to the tube. Aim at the side of the top cap facing you without striking.",
+            "ipucu": "Handle upright, aim at the side of the cap.",
+            "bak": "Is the hammer head level with the cap?",
+            "kurtarma": "If you’re aiming at the tube body, raise the hammer to the cap."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kulakla kontrol et",
+          "anlatim": "Önce akortlu bir piyanoda orta Do’yu dinle. Pedala bas. Do4 kapağının yanına tam karşıdan hafifçe vur ve çekicin geri sekmesine izin ver. Sesin başlangıcını piyanoyla karşılaştır. Pedalı bırak.",
+          "bak": "İlk anda piyanodaki Do’yu duyuyor musun?",
+          "kontrol": "Vuruşta orta Do duyuluyor, ardından daha kalın bir tını kalabiliyor.",
+          "kurtarma": "Belirgin fark varsa borunun yerini kontrol et. Fark sürerse boruyu değiştirmeden öğretmenine danış. Ses kulağını rahatsız ederse dur.",
+          "ipucu": "İlk sesi dinle, hafif vur.",
+          "en": {
+            "baslik": "Check tuning by ear",
+            "anlatim": "First listen to middle C on a tuned piano. Press the chime pedal. Tap the side of the C4 cap straight on and let the hammer rebound. Compare the start of the sound with the piano. Release the pedal.",
+            "ipucu": "Listen to the onset and play softly.",
+            "bak": "Do you hear the piano’s C at the start?",
+            "kurtarma": "If the pitch seems off, check the tube’s position. If it still sounds off, leave the tube as it is and ask your teacher. Stop if the sound hurts your ears."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tubular-bells-2",
+      "enstruman": "tubular-bells",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tek vuruş, temiz ses",
+      "en": "One stroke, clear tone",
+      "alt": "Çekicin geri sekmesini duy ve aynı sesi tekrarla.",
+      "alt_en": "Listen for a clean rebound and repeat the same note.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Vuruş yolunu göster",
+          "anlatim": "Ön sıranın en solundaki Do4 kapağına bak. Sapı dik tutarak çekici kapağın yanına doğru düz götür. Değmeden geri çek.",
+          "bak": "Çekiç yana kayıyor mu?",
+          "kontrol": "Çekicin başı aynı yoldan geri geliyor.",
+          "kurtarma": "Yol çaprazsa kapağın tam karşısından yeniden başla.",
+          "ipucu": "Düz git, düz dön.",
+          "en": {
+            "baslik": "Trace the stroke",
+            "anlatim": "Look at the C4 cap at the far left of the front row. Keep the handle upright and move the hammer straight toward the side of the cap. Draw it back before contact.",
+            "ipucu": "Straight in, straight back.",
+            "bak": "Does the hammer drift sideways?",
+            "kurtarma": "If the path is diagonal, start again directly in front of the cap."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek teması dinle",
+          "anlatim": "Pedala bas. Do4’e hafifçe vur ve çekici hemen geri al. Çınlamayı dinle, sonra pedalı bırak.",
+          "bak": "Birbirine çok yakın iki tık duyuluyor mu?",
+          "kontrol": "Tek bir tıkla başlayan çınlama duyuluyor.",
+          "kurtarma": "Çift tık gelirse çekici geri sektikten sonra kapaktan uzak tut.",
+          "ipucu": "Bir temas yeter.",
+          "en": {
+            "baslik": "Listen for one contact",
+            "anlatim": "Press the pedal. Tap C4 lightly and bring the hammer straight back. Listen to the ring, then release the pedal.",
+            "ipucu": "One touch is enough.",
+            "bak": "Do you hear two clicks close together?",
+            "kurtarma": "If you hear a double click, keep the hammer clear of the cap after it rebounds."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki eş ses",
+          "anlatim": "Pedala bas. İki yavaş tık boyunca her tıkta Do4’e bir kez vur. İki sesin başlangıcı aynı güçte olsun. Sonraki tıkta pedalı bırak.",
+          "bak": "İkinci Do daha mı gür?",
+          "kontrol": "İki Do benzer güçte başlıyor.",
+          "kurtarma": "İkinci Do baskınsa iki vuruşu da kapağa aynı uzaklıktan başlat.",
+          "ipucu": "Aynı yer, aynı güç.",
+          "en": {
+            "baslik": "Two matching tones",
+            "anlatim": "Press the pedal. Play C4 on each of two slow clicks. Match the strength of the two attacks. Release the pedal on the next click.",
+            "ipucu": "Same spot, same strength.",
+            "bak": "Is the second C louder?",
+            "kurtarma": "If the second C stands out, start both strokes at the same distance from the cap."
+          },
+          "hedef": {
+            "notalar": "C4 C4",
+            "tempo": 50,
+            "sureler": "1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tubular-bells-3",
+      "enstruman": "tubular-bells",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Çınlamanın süresi",
+      "en": "How long the bell rings",
+      "alt": "Pedalla kısa ve uzun Do sesleri çıkar.",
+      "alt_en": "Use the pedal to make short and long C sounds.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bir sayılık Do",
+          "anlatim": "Pedala bas. Bir derken Do4’e vur, iki derken pedalı bırak. Üç ve dörtte sessizliği dinle.",
+          "bak": "İkide çınlama azalıyor mu?",
+          "kontrol": "Üç ve dörtte yeni ses duyulmuyor, çınlama sönmüş.",
+          "kurtarma": "Ses sürüyorsa pedalı tamamen bırakıp keçenin boruya değdiğine bak.",
+          "ipucu": "Birde vur, ikide kes.",
+          "en": {
+            "baslik": "A one-count C",
+            "anlatim": "Press the pedal. Strike C4 on one and release the pedal on two. Listen for silence on three and four.",
+            "ipucu": "Strike on one, cut off on two.",
+            "bak": "Does the ring fade on two?",
+            "kurtarma": "If the tone continues, fully release the pedal and check that the felt touches the tube."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç sayılık Do",
+          "anlatim": "Pedala basıp birde Do4’e vur. İki ve üçte çekici uzak tut. Dörtte pedalı bırak.",
+          "bak": "Üçte hâlâ Do’yu duyuyor musun?",
+          "kontrol": "Tek vuruşun sesi dörde kadar uzuyor.",
+          "kurtarma": "Ses erken kesilirse üçü sayarken ayağının kalkmadığına bak.",
+          "ipucu": "Dörde kadar bekle.",
+          "en": {
+            "baslik": "A three-count C",
+            "anlatim": "Press the pedal and strike C4 on one. Keep the hammer clear on two and three. Release the pedal on four.",
+            "ipucu": "Wait until four.",
+            "bak": "Can you still hear C on three?",
+            "kurtarma": "If the sound stops early, check that your foot stays down as you count three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa ve uzun",
+          "anlatim": "D, Do4’e vuruş demek. Çizgide yeniden vurma. İki kez dörde say. Her turda saymaya başlamadan pedala bas. Birde vur. İlk turda ikide, sonraki turda dörtte pedalı bırak.",
+          "bak": "Hangi Do daha uzun sürüyor?",
+          "kontrol": "İkinci Do daha uzun çınlıyor.",
+          "kurtarma": "Süreler eşitse önce çalmadan pedalı ikide, sonra dörtte bırakmayı dene.",
+          "ipucu": "İkide kes, sonraki turda dörtte kes.",
+          "en": {
+            "baslik": "Short and long",
+            "anlatim": "D means strike C4. A dash means no new stroke. Count to four twice. Press the pedal before you start each count. Strike on one. Release on two the first time and on four the next time.",
+            "ipucu": "Cut off on two, then on four next time.",
+            "bak": "Which C lasts longer?",
+            "kurtarma": "If the lengths match, practise releasing on two and then on four without playing."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 50,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tubular-bells-4",
+      "enstruman": "tubular-bells",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Do’dan Re’ye",
+      "en": "From C to D",
+      "alt": "Ön sırada komşu iki boruyu ayırt et.",
+      "alt_en": "Tell two neighbouring front-row tubes apart.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Re’yi göster",
+          "anlatim": "Ön sırada soldan ilk boru Do4. Hemen sağında, aynı sırada Re4 var. Çekici değdirmeden sırayla Do ve Re kapaklarını göster.",
+          "bak": "İki kapak aynı yükseklikte mi?",
+          "kontrol": "Çekiç ön sırada bir boru sağa gidiyor.",
+          "kurtarma": "Aradaki yüksek kapağa yöneldiysen ön sıraya dön. Soldan ikinci kapağı bul.",
+          "ipucu": "Re önde, Do’nun sağında.",
+          "en": {
+            "baslik": "Point to D",
+            "anlatim": "C4 is the leftmost front tube. D4 is immediately to its right in the same row. Point the hammer at the C and D caps in turn without touching them.",
+            "ipucu": "D is in front, to the right of C.",
+            "bak": "Are both caps at the same height?",
+            "kurtarma": "If you aimed at the raised cap in between, return to the front row. Find the second cap from the left."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir adım yukarı",
+          "anlatim": "Pedala bas. İlk tıkta Do4, ikinci tıkta Re4 çal. Bir sonraki tıkta pedalı bırak. Her vuruşun başladığı sesi dinle.",
+          "bak": "Ses Re’de inceliyor mu?",
+          "kontrol": "Re’nin başlangıcı Do’dan daha ince duyuluyor.",
+          "kurtarma": "Sesler karışırsa Do’dan sonra pedalı bırak. Re’ye vurmadan yeniden bas.",
+          "ipucu": "Başlangıçları karşılaştır.",
+          "en": {
+            "baslik": "One step up",
+            "anlatim": "Press the pedal. Play C4 on the first click and D4 on the second. Release on the following click. Listen to the pitch at the start of each stroke.",
+            "ipucu": "Compare the attacks.",
+            "bak": "Does the pitch rise on D?",
+            "kurtarma": "If the sounds blur, release the pedal after C. Press it again before striking D."
+          },
+          "hedef": {
+            "notalar": "C4 D4",
+            "tempo": 50,
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re’den geri dön",
+          "anlatim": "Ön sırada soldan ikinci borudan başla. Pedala bas. Her tıkta bir ses çal. Re, Do, Re, Do. Son Do’dan sonraki tıkta pedalı bırak.",
+          "bak": "Her Do’da en sola dönüyor musun?",
+          "kontrol": "İki kez inceden kalına giden sesler duyuluyor.",
+          "kurtarma": "Yerini kaybedersen soldaki Do’yu bulup bir sağındaki Re’den tekrar başla.",
+          "ipucu": "Re’den sola, Do’ya.",
+          "en": {
+            "baslik": "Come back from D",
+            "anlatim": "Start on the second front tube from the left. Press the pedal. Play one note per click. D, C, D, C. Release on the click after the final C.",
+            "ipucu": "Move left from D to C.",
+            "bak": "Do you return to the far left for each C?",
+            "kurtarma": "If you lose your place, find C on the left and restart on D just to its right."
+          },
+          "hedef": {
+            "notalar": "D4 C4 D4 C4",
+            "tempo": 50,
+            "sureler": "1 1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tubular-bells-5",
+      "enstruman": "tubular-bells",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç boruyla yön değiştir",
+      "en": "Change direction on three tubes",
+      "alt": "Mi’yi ekle ve Re üzerinden Do’ya dön.",
+      "alt_en": "Add E and return to C through D.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Mi’yi bul",
+          "anlatim": "Ön sırada soldan sağa Do4, Re4, Mi4 diye say. Çekici soldan üçüncü kapağın karşısında durdur.",
+          "bak": "Mi’nin hemen solunda Re var mı?",
+          "kontrol": "Çekiç ön sırada soldan üçüncü kapağı gösteriyor.",
+          "kurtarma": "Yüksek sırayı saydıysan alçak sıranın en solundan yeniden say.",
+          "ipucu": "Mi önde soldan üçüncü.",
+          "en": {
+            "baslik": "Find E",
+            "anlatim": "Count C4, D4, E4 from left to right in the front row. Stop the hammer in front of the third cap from the left.",
+            "ipucu": "E is third from the left in front.",
+            "bak": "Is D immediately to the left of E?",
+            "kurtarma": "If you counted the raised row, count again from the far left of the lower row."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç basamak çık",
+          "anlatim": "Pedala bas. Üç tıkta Do4, Re4, Mi4 çal. Dördüncü tıkta pedalı bırak. Her vuruştan sonra bir sonraki kapağa bak.",
+          "bak": "Ses her adımda inceliyor mu?",
+          "kontrol": "Üç ses art arda yükseliyor.",
+          "kurtarma": "Re atlanıyorsa Do’dan sonra çekici yalnız bir kapak sağa götür.",
+          "ipucu": "Her tıkta bir komşu.",
+          "en": {
+            "baslik": "Climb three steps",
+            "anlatim": "Press the pedal. Play C4, D4, E4 over three clicks. Release on the fourth click. Look at the next cap after each stroke.",
+            "ipucu": "One neighbour per click.",
+            "bak": "Does each step sound higher?",
+            "kurtarma": "If you skip D, move the hammer just one cap to the right after C."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "tempo": 50,
+            "sureler": "1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç basamak in",
+          "anlatim": "Şimdi Mi4’ten başla. Pedala basıp her tıkta bir ses çal. Mi, Re, Do. Dördüncü tıkta pedalı bırak.",
+          "bak": "Çekiç her seferinde bir sola mı gidiyor?",
+          "kontrol": "Sesler kalınlaşıyor ve en soldaki Do’da bitiyor.",
+          "kurtarma": "Do’ya erken varırsan Mi ile Do arasındaki Re’yi sessizce gösterip yeniden dene.",
+          "ipucu": "Ortadaki Re’yi duy.",
+          "en": {
+            "baslik": "Walk back down",
+            "anlatim": "Now start on E4. Press the pedal and play one note per click. E, D, C. Release on the fourth click.",
+            "ipucu": "Listen for D in the middle.",
+            "bak": "Does the hammer move one place left each time?",
+            "kurtarma": "If you reach C too soon, point silently to D between E and C and try again."
+          },
+          "hedef": {
+            "notalar": "E4 D4 C4",
+            "tempo": 50,
+            "sureler": "1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tubular-bells-6",
+      "enstruman": "tubular-bells",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Çan avlusunda",
+      "en": "In the bell courtyard",
+      "alt": "İki kısa cümleyi birleştir ve son Do’yu uzat.",
+      "alt_en": "Join two short phrases and hold the final C.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Çağrı",
+          "anlatim": "Pedala bas. Birde Do4, ikide Re4, üçte Mi4 çal. Dörtte pedalı bırakıp bir sayı sus.",
+          "bak": "Dörtte ses kesiliyor mu?",
+          "kontrol": "Yükselen üç sesin ardından boşluk duyuluyor.",
+          "kurtarma": "Boşluk kayboluyorsa dört derken çekici uzak tut ve pedalı bırak.",
+          "ipucu": "Dörtte sus.",
+          "en": {
+            "baslik": "The call",
+            "anlatim": "Press the pedal. Play C4 on one, D4 on two and E4 on three. Release on four and rest for one beat.",
+            "ipucu": "Rest on four.",
+            "bak": "Does the sound stop on four?",
+            "kurtarma": "If you miss the gap, keep the hammer clear and release the pedal as you say four."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 -",
+            "tempo": 50,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıt",
+          "anlatim": "Pedala bas. Birde Re4, ikide Do4 çal. Üç ve dört boyunca Do’yu dinle. Sonraki birde pedalı bırak.",
+          "bak": "Do’dan sonra yeniden vuruyor musun?",
+          "kontrol": "Re’den sonra tek bir uzun Do duyuluyor.",
+          "kurtarma": "Do kısa kalıyorsa dört bitene kadar pedalı basılı tut.",
+          "ipucu": "İkide Do, sonra dinle.",
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "Press the pedal. Play D4 on one and C4 on two. Listen to C through three and four. Release on the next one.",
+            "ipucu": "C on two, then listen.",
+            "bak": "Do you strike again after C?",
+            "kurtarma": "If C is too short, keep the pedal down through the end of four."
+          },
+          "hedef": {
+            "notalar": "D4 C4",
+            "tempo": 50,
+            "sureler": "1 3"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çan avlusunda",
+          "anlatim": "Dörde iki kez say. Pedala basıp Do, Re, Mi çal. Dörtte pedalı bırak ve sus. Yeniden basıp birde Re, ikide Do çal. Üç ve dörtte Do çınlasın. Sonraki birde pedalı bırak.",
+          "bak": "Boşluktan sonra Re ile mi giriyorsun?",
+          "kontrol": "Çağrı ile yanıt arasında sessizlik var, ezgi uzun bir Do ile bitiyor.",
+          "kurtarma": "Yanıta geç kalırsan sessiz kaldığın dörtte gözünü ön sırada soldan ikinci kapağa çevir.",
+          "ipucu": "Mi, sus, Re, uzun Do.",
+          "en": {
+            "baslik": "In the bell courtyard",
+            "anlatim": "Count to four twice. Press the pedal and play C, D, E. Release on four and rest. Press again and play D on one, C on two. Let C ring through three and four. Release on the next one.",
+            "ipucu": "E, rest, D, long C.",
+            "bak": "Do you come in on D after the rest?",
+            "kurtarma": "If the answer comes in late, use the silent fourth beat to look at the second front cap from the left."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 - D4 C4",
+            "tempo": 50,
+            "sureler": "1 1 1 1 1 3"
+          }
+        }
+      ]
+    }
+  ]
+}

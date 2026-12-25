@@ -1,0 +1,406 @@
+{
+  "dersler": [
+    {
+      "id": "drum-machine-1",
+      "enstruman": "drum-machine",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk döngün",
+      "en": "Your first loop",
+      "alt": "16 kutuda iki bas davul vuruşu",
+      "alt_en": "Two kick hits in 16 steps",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Ses düzeyini hazırla",
+          "anlatim": "16 adımlı, ekranda kutularla çalışan bir davul makinesi kullanacağız. Sesi kıs, özellikle kulaklıkla düşük düzeyde kal. Boş bir ölçü aç. Hazır davul sesleriyle çalışacağız, akort gerekmiyor.",
+          "bak": "Kick satırında soldan sağa 16 boş kutu var mı?",
+          "kontrol": "Ekranda Kick satırı ve 16 boş kutu görünüyor.",
+          "kurtarma": "Dolu kutular varsa yeni, boş bir desen aç.",
+          "ipucu": "Her satır ayrı bir ses.",
+          "en": {
+            "baslik": "Set the volume",
+            "anlatim": "We’ll use a 16-step drum machine with an on-screen grid. Turn the volume down and keep it low, especially on headphones. Open one empty bar. We’ll use preset drum sounds that need no tuning.",
+            "bak": "Are there 16 empty boxes from left to right in the Kick row?",
+            "kurtarma": "If any boxes are filled, open a new blank pattern.",
+            "ipucu": "Each row is a different sound."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek bir düm",
+          "anlatim": "Tempo değerini dakikada 80 vuruşa, yani 80 BPM’e ayarla. Bas davulun adı Kick. Bu satırda en soldaki kutuya dokun ve çalmayı başlat. Desende D bir düm, çizgi boş bir adım.",
+          "bak": "Her turda tek bir tok ses geliyor mu?",
+          "kontrol": "Her turda bir tok ses ve ardından bir boşluk duyuluyor.",
+          "kurtarma": "Fazladan ses duyarsan durdur. İlk kutu dışındaki dolu kutulara tekrar dokun.",
+          "ipucu": "En soldaki kutu 1.",
+          "en": {
+            "baslik": "One thump",
+            "anlatim": "Set the tempo to 80 beats per minute, or 80 BPM. The bass drum is called Kick. Tap the leftmost box in that row and start playback. In the pattern, D is a thump and a dash is an empty step.",
+            "bak": "Do you hear one low thump per loop?",
+            "kurtarma": "If you hear extra sounds, stop. Tap any filled boxes other than the first one again.",
+            "ipucu": "The far left box is step 1."
+          },
+          "hedef": {
+            "desen": "D--- ---- ---- ----",
+            "bolum": 4,
+            "tempo": 80
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tam ortaya bir düm daha",
+          "anlatim": "Durdur. Kick satırında 1 açık kalsın. Soldan sayıp 9’u da aç. Yeniden başlat ve iki tur dinle.",
+          "bak": "9’dan tekrar 1’e kadar geçen süre, 1’den 9’a kadar olanla aynı mı?",
+          "kontrol": "İki düm eşit aralıklarla tekrarlanıyor.",
+          "kurtarma": "Aralıklar aksıyorsa eklediğin kutuyu kapat. Sağ yarının ilk kutusunu aç.",
+          "ipucu": "Sekiz kutu geçince ikinci düm gelir.",
+          "en": {
+            "baslik": "Another thump halfway through",
+            "anlatim": "Stop. Keep Kick 1 on. Count from the left and turn on 9 as well. Start again and listen for two loops.",
+            "bak": "Does 9 back to 1 take as long as 1 to 9?",
+            "kurtarma": "If the gaps are uneven, turn off the box you added. Turn on the first box of the right half.",
+            "ipucu": "The second thump comes eight steps later."
+          },
+          "hedef": {
+            "desen": "D--- ---- D--- ----",
+            "bolum": 4,
+            "tempo": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "drum-machine-2",
+      "enstruman": "drum-machine",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört vuruşu say",
+      "en": "Count four beats",
+      "alt": "Kutularla ana vuruşları eşleştir",
+      "alt_en": "Match grid steps to the pulse",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dörtlü grupları bul",
+          "anlatim": "80 BPM’de boş bir ölçüyle başla. Kick satırını soldan sağa dörder kutuluk gruplara ayır. Her grubun ilk kutusunu aç. Şimdilik çalmayı başlatma.",
+          "bak": "1, 5, 9 ve 13 açık mı?",
+          "kontrol": "Kick satırında her grubun başı dolu.",
+          "kurtarma": "İki dolu kutu arasına üç boş kutu bırak.",
+          "ipucu": "Her grup bir vuruş sürer.",
+          "en": {
+            "baslik": "Find groups of four",
+            "anlatim": "Start with an empty bar at 80 BPM. Read the Kick row from left to right in groups of four boxes. Turn on the first box of each group. Wait before starting playback.",
+            "bak": "Are 1, 5, 9 and 13 on?",
+            "kurtarma": "Leave three empty boxes between filled ones.",
+            "ipucu": "Each group lasts one beat."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dümlerle say",
+          "anlatim": "Çalmayı başlat. 1. kutudaki dümle birlikte “bir” de. Sonraki dümlerde iki, üç, dört diye say. Döngü başa sarınca yeniden “bir” de.",
+          "bak": "“Dört” derken 13. kutu mu çalıyor?",
+          "kontrol": "Her sayı bir dümle birlikte duyuluyor.",
+          "kurtarma": "Sayın erken bitiyorsa her yeni sayı için bir sonraki dümü bekle.",
+          "ipucu": "Bir düm, bir sayı.",
+          "en": {
+            "baslik": "Count with the kicks",
+            "anlatim": "Start playback. Say one with the kick on step 1. Count two, three, four with the next kicks. Say one again as the loop restarts.",
+            "bak": "Is step 13 playing when you say four?",
+            "kurtarma": "If you finish early, wait for the next kick before saying each number.",
+            "ipucu": "One number per kick."
+          },
+          "hedef": {
+            "desen": "D--- D--- D--- D---",
+            "bolum": 4,
+            "tempo": 80
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dördü içinden duy",
+          "anlatim": "Durdur ve yalnız Kick 13’ü kapat. Yeniden çal. Bir, iki, üç, dört diye aynı hızda saymayı sürdür.",
+          "bak": "“Dört” dediğinde bas davul susuyor mu?",
+          "kontrol": "“Dört” tek başına duyuluyor. Sonraki “bir” dümle çakışıyor.",
+          "kurtarma": "Bir sonraki düm erken geliyorsa “üç” ile sonraki “bir”in tam ortasında “dört” de.",
+          "ipucu": "Boşluk da bir vuruş sürer.",
+          "en": {
+            "baslik": "Feel the silent fourth beat",
+            "anlatim": "Stop and turn off only Kick 13. Play again. Keep counting one, two, three, four at the same speed.",
+            "bak": "Is the kick silent on four?",
+            "kurtarma": "If the next kick seems early, place four halfway between three and the next one.",
+            "ipucu": "The rest lasts a beat too."
+          },
+          "hedef": {
+            "desen": "D--- D--- D--- ----",
+            "bolum": 4,
+            "tempo": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "drum-machine-3",
+      "enstruman": "drum-machine",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki ve dörtte alkış",
+      "en": "Claps on two and four",
+      "alt": "Bas davulla alkışı üst üste getir",
+      "alt_en": "Layer claps over the kick",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Alkışı tek başına dinle",
+          "anlatim": "Boş bir ölçüde tempoyu 80 BPM’e ayarla. Alkış sesi için Clap satırında 5 ve 13’ü aç. Çal ve bir tur dinle.",
+          "bak": "İki kısa alkış duyuyor musun?",
+          "kontrol": "Bir turda iki ayrı alkış duyuluyor.",
+          "kurtarma": "Metal bir tıs gelirse zil kutularını kapat ve Clap yazısını bul.",
+          "ipucu": "Clap el çırpma sesidir.",
+          "en": {
+            "baslik": "Listen to the clap alone",
+            "anlatim": "Set an empty bar to 80 BPM. Turn on 5 and 13 in the Clap row for a handclap sound. Play and listen for one loop.",
+            "bak": "Do you hear two short claps?",
+            "kurtarma": "If you hear a metallic hiss, turn off the hat boxes and find the Clap label.",
+            "ipucu": "Clap sounds like hands clapping."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sırayla çaldır",
+          "anlatim": "Durdur. Alkışlar kalsın. Kick satırında 1 ve 9’u aç. Çalarken düm, şak, düm, şak diye eşlik et.",
+          "bak": "Dümle şak sırayla mı geliyor?",
+          "kontrol": "Tok sesle alkış sırayla duyuluyor.",
+          "kurtarma": "Sesler çakışırsa Kick 1 ve 9’u, Clap 5 ve 13’ü kontrol et.",
+          "ipucu": "Dümle başla.",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Stop. Keep the claps. Turn on 1 and 9 in the Kick row. Say boom, clap, boom, clap as it plays.",
+            "bak": "Do the kick and clap alternate?",
+            "kurtarma": "If the sounds overlap, check Kick 1 and 9 and Clap 5 and 13.",
+            "ipucu": "Start with the kick."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı anda iki ses",
+          "anlatim": "Durdur. Kick satırına 5 ve 13’ü de ekle. Tekrar çal ve dümlerle say. İki ve dörtte alkışı dinle.",
+          "bak": "Alkışın altında düm de var mı?",
+          "kontrol": "Bas davul düzenli sürüyor, iki ve dörtte alkış da duyuluyor.",
+          "kurtarma": "Alkış kaybolduysa 5 ve 13’te hem Clap hem Kick kutularını aç.",
+          "ipucu": "Aynı sütundaki sesler birlikte çalar.",
+          "en": {
+            "baslik": "Two sounds at once",
+            "anlatim": "Stop. Add 5 and 13 to the Kick row too. Play again and count with the kicks. Listen for the clap on two and four.",
+            "bak": "Can you hear a kick under the clap?",
+            "kurtarma": "If the clap disappears, turn on both Clap and Kick at 5 and 13.",
+            "ipucu": "Sounds in one column play together."
+          }
+        }
+      ]
+    },
+    {
+      "id": "drum-machine-4",
+      "enstruman": "drum-machine",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dümlerin arasına zil koy",
+      "en": "Put hats between kicks",
+      "alt": "Kapalı hi-hat ile ara vuruşları duy",
+      "alt_en": "Hear the offbeats with a closed hi-hat",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Düzenli başla",
+          "anlatim": "80 BPM’de boş bir ölçü aç. Kick satırında 1, 5, 9 ve 13’ü açıp çal. Dümlerle birlikte dörde kadar say.",
+          "bak": "Dört düm eşit aralıklı mı?",
+          "kontrol": "Yalnızca eşit aralıklı dümler duyuluyor.",
+          "kurtarma": "Arada başka bir ses duyarsan diğer satırlardaki dolu kutuları kapat.",
+          "ipucu": "Önce yalnız bas davulu dinle.",
+          "en": {
+            "baslik": "Start steady",
+            "anlatim": "Open an empty bar at 80 BPM. Turn on Kick 1, 5, 9 and 13 and start playback. Count to four with the kicks.",
+            "bak": "Are the four kicks evenly spaced?",
+            "kurtarma": "If you hear another sound in between, turn off any filled boxes in the other rows.",
+            "ipucu": "Listen to the kick alone first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk aralığı doldur",
+          "anlatim": "Durdur. Kapalı zil için Closed Hat satırını bul. Bu satırda yalnız 3’ü aç. Çal ve ilk iki düm arasındaki kısa tısı dinle.",
+          "bak": "Tıs iki dümün tam ortasında mı?",
+          "kontrol": "İlk iki dümün ortasında kısa bir zil sesi duyuluyor.",
+          "kurtarma": "Tıs ilk düme yakınsa 2’den 3’e, ikinciye yakınsa 4’ten 3’e taşı.",
+          "ipucu": "1, 3, 5 diye izle.",
+          "en": {
+            "baslik": "Fill the first gap",
+            "anlatim": "Stop. Find the Closed Hat row for the closed hi-hat. Turn on only 3 in this row. Play and listen for the short tick between the first two kicks.",
+            "bak": "Is the tick halfway between the kicks?",
+            "kurtarma": "If it’s closer to the first kick, move it from 2 to 3. If closer to the second, move it from 4 to 3.",
+            "ipucu": "Follow steps 1, 3, 5."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Her aralıkta bir tıs",
+          "anlatim": "Durdur. Closed Hat 3 kalsın, 7, 11 ve 15’i de aç. Çalarken “bir ve iki ve üç ve dört ve” diye say. Her tısta “ve” de.",
+          "bak": "Dörtten sonra da bir tıs geliyor mu?",
+          "kontrol": "Son dümle yeni turun ilk dümü arasında da zil duyuluyor.",
+          "kurtarma": "Döngünün sonunda boşluk kalırsa sağdan ikinci kutuyu, yani 15’i aç.",
+          "ipucu": "Sayılar dümle, “ve” sözü zille.",
+          "en": {
+            "baslik": "A tick in every gap",
+            "anlatim": "Stop. Keep Closed Hat 3 and add 7, 11 and 15. Count one and two and three and four and as it plays. Say “and” with each tick.",
+            "bak": "Is there a tick after four too?",
+            "kurtarma": "If the end feels empty, turn on the second box from the right, step 15.",
+            "ipucu": "Numbers go with kicks, “and” goes with hats."
+          }
+        }
+      ]
+    },
+    {
+      "id": "drum-machine-5",
+      "enstruman": "drum-machine",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Zilin sesini kes",
+      "en": "Cut the hat short",
+      "alt": "Açık ve kapalı hi-hat seslerini karşılaştır",
+      "alt_en": "Compare open and closed hi-hats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Uzayan sesi bul",
+          "anlatim": "80 BPM’de boş bir ölçü aç. Açık zil için Open Hat satırında yalnız 1’i aç. Çal ve tısın nasıl söndüğünü dinle.",
+          "bak": "Ses başladıktan sonra bir süre uzuyor mu?",
+          "kontrol": "İlk kutuda bir zil sesi başlıyor ve giderek sönüyor.",
+          "kurtarma": "Çok kısa bir tık gelirse Closed Hat satırının boş olduğuna bak.",
+          "ipucu": "Açık zilde iki zil birbirinden ayrı durur.",
+          "en": {
+            "baslik": "Find the ringing sound",
+            "anlatim": "Open an empty bar at 80 BPM. Turn on only Open Hat 1 for an open hi-hat. Play and listen to the hiss fade.",
+            "bak": "Does the sound ring for a while after it starts?",
+            "kurtarma": "If you hear a very short tick, check that the Closed Hat row is empty.",
+            "ipucu": "Open means the cymbals are apart."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Hemen kapat",
+          "anlatim": "Durdur. Open Hat 1 kalsın. Closed Hat satırında 2’yi aç ve tekrar çal. Kapalı zilin açık zil sesini nasıl kestiğini dinle.",
+          "bak": "Uzayan tıs 2. kutuda kesiliyor mu?",
+          "kontrol": "Uzun tısın yerini kısa bir tık alıyor.",
+          "kurtarma": "İki zil üst üste sürüyorsa Ableton Learning Music’teki Open Hat ve Closed Hat çiftini dene.",
+          "ipucu": "İki ayrı satır, art arda iki kutu.",
+          "en": {
+            "baslik": "Close it right away",
+            "anlatim": "Stop. Leave Open Hat 1 on. Turn on Closed Hat 2 and play again. Listen to the closed hat cut off the open one.",
+            "bak": "Does the hiss cut off at step 2?",
+            "kurtarma": "If both hats keep ringing together, try the Open Hat and Closed Hat pair in Ableton Learning Music.",
+            "ipucu": "Two different rows, two consecutive steps."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir kutu daha bekle",
+          "anlatim": "Durdur. Closed Hat 2’yi kapatıp 3’ü aç. Açık zil yine 1’de kalsın. Çal ve önceki turla karşılaştır.",
+          "bak": "Kısa tık öncekinden daha geç mi geliyor?",
+          "kontrol": "Açık zille kapalı zil arasındaki süre uzuyor.",
+          "kurtarma": "Farkı duyamazsan 3’ü kapatıp 2’yi yeniden aç ve dinle.",
+          "ipucu": "Yalnız kapalı zilin yerini değiştir.",
+          "en": {
+            "baslik": "Wait one more step",
+            "anlatim": "Stop. Turn off Closed Hat 2 and turn on 3. Keep the open hat on 1. Play and compare with the previous loop.",
+            "bak": "Does the short tick arrive later now?",
+            "kurtarma": "If the difference is hard to hear, turn off 3, switch 2 back on and listen.",
+            "ipucu": "Move only the closed hat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "drum-machine-6",
+      "enstruman": "drum-machine",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Son vuruşa bir cevap",
+      "en": "An answer on the last beat",
+      "alt": "Üç sesi birleştir ve bitişi değiştir",
+      "alt_en": "Combine three sounds and vary the ending",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Düm ve şak",
+          "anlatim": "80 BPM’de boş bir ölçü aç. Kick 1 ve 9’u, Clap 5 ve 13’ü aç. Çal ve iki tur boyunca bir, iki, üç, dört diye say.",
+          "bak": "İki ve dörtte yalnız alkış mı duyuyorsun?",
+          "kontrol": "Bir ve üçte düm, iki ve dörtte alkış duyuluyor.",
+          "kurtarma": "Alkışla birlikte düm gelirse Kick 5 ve 13’ü kapat.",
+          "ipucu": "Bir ve üçte düm var.",
+          "en": {
+            "baslik": "Kick and clap",
+            "anlatim": "Open an empty bar at 80 BPM. Turn on Kick 1 and 9 and Clap 5 and 13. Play and count one, two, three, four for two loops.",
+            "bak": "Do you hear just the clap on two and four?",
+            "kurtarma": "If a kick sounds with the clap, turn off Kick 5 and 13.",
+            "ipucu": "The kick lands on one and three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk yarıya zil ekle",
+          "anlatim": "Durdur. Closed Hat satırında 3 ve 7’yi aç. Yeniden çal. “Bir ve iki ve üç, dört” diye say. “Ve” derken zilleri dinle.",
+          "bak": "Üçten sonra ziller susuyor mu?",
+          "kontrol": "İlk iki ana vuruşun ardından zil geliyor, son ikisinin ardından gelmiyor.",
+          "kurtarma": "İkinci yarıda tıs varsa Closed Hat satırında 9’dan 16’ya kadar olan kutuları boşalt.",
+          "ipucu": "Ölçünün ikinci yarısı daha sade.",
+          "en": {
+            "baslik": "Add hats to the first half",
+            "anlatim": "Stop. Turn on Closed Hat 3 and 7. Play again. Count one and two and three, four. Listen for hats only when you say “and”.",
+            "bak": "Are the hats silent from beat three onward?",
+            "kurtarma": "If you hear a tick in the second half, clear steps 9 through 16 in the Closed Hat row.",
+            "ipucu": "The second half is simpler."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Alkışa cevap ver",
+          "anlatim": "Durdur ve Kick 15’i aç. Diğer kutuları olduğu gibi bırak. Çal. Dörtteki alkıştan sonra gelen dümü ve yeni turun ilk dümünü dinle.",
+          "bak": "Başa dönerken birbirine yakın iki düm var mı?",
+          "kontrol": "Dörtteki alkıştan sonra iki yakın düm duyuluyor.",
+          "kurtarma": "Dümler birbirine çok yakınsa eklediğin kutunun 16 yerine 15’te olduğuna bak.",
+          "ipucu": "13’te şak, 15’te düm, 1’de düm.",
+          "en": {
+            "baslik": "Answer the clap",
+            "anlatim": "Stop and turn on Kick 15. Leave the other boxes as they are. Play. Listen for the kick after the clap on four and the first kick of the new loop.",
+            "bak": "Do you hear two close kicks across the loop boundary?",
+            "kurtarma": "If the kicks sound too close, check that the added kick is on 15 instead of 16.",
+            "ipucu": "Clap on 13, kick on 15, kick on 1."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bitişini seç",
+          "anlatim": "Durdur. Kick 15’i kapatıp aynı kutuyu Closed Hat satırında aç. İki tur dinle. Dümle bitişi sevdiysen durdurup 15’te zili kapat ve bas davulu geri aç. Seçtiğin haliyle çal.",
+          "bak": "Dörtteki alkışa hangi ses cevap veriyor?",
+          "kontrol": "Son alkışın ardından tek bir tıs ya da düm geliyor.",
+          "kurtarma": "İki ses birden gelirse 15. sütunda yalnız seçtiğin sesi açık bırak.",
+          "ipucu": "Bir kutuyu değiştir, farkı dinle.",
+          "en": {
+            "baslik": "Choose your ending",
+            "anlatim": "Stop. Turn off Kick 15 and turn on 15 in the Closed Hat row. Listen for two loops. If you preferred the kick ending, stop, turn off the hat on 15 and bring the kick back there. Play your choice.",
+            "bak": "Which sound answers the clap on four?",
+            "kurtarma": "If both sounds occur together, leave only your chosen sound on in column 15.",
+            "ipucu": "Change one step and listen for the difference."
+          }
+        }
+      ]
+    }
+  ]
+}

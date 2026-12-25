@@ -1,0 +1,386 @@
+{
+  "dersler": [
+    {
+      "id": "garmon-1",
+      "enstruman": "garmon",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Garmonla tanış",
+      "en": "Meet the garmon",
+      "alt": "Do tonundaki hromkayı tanı ve ilk sesi kontrol et",
+      "alt_en": "Identify a khromka in C and check your first sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Modelini tanı",
+          "anlatim": "Yaygın iki sıralı 25×25 Rus hromkasıyla çalışacağız. Sağda iki sırada toplam 25, solda üç sırada toplam 25 düğme ara. Çalgının belgesinde tonun Do (C) olduğunu doğrula.",
+          "bak": "Sağda iki sıra var mı?",
+          "kontrol": "Sağda iki, solda üç sıra görünüyor.",
+          "kurtarma": "Ton belirsizse çalmadan önce öğretmenine doğrulat.",
+          "ipucu": "25×25 ve Do.",
+          "en": {
+            "baslik": "Identify your model",
+            "anlatim": "We’ll use the common two-row Russian 25×25 khromka. Look for 25 buttons in two rows on the right and 25 in three rows on the left. Check the instrument paperwork for the key of C.",
+            "ipucu": "25×25 in C.",
+            "bak": "Are there two rows on the right?",
+            "kurtarma": "If the key is unclear, have your teacher confirm it before playing."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çalgıyı destekle",
+          "anlatim": "Sandalyenin ön yarısına otur. İki omuz askısını tak. Körüğü sol uyluğuna, sağ klavyenin alt köşesini sağ uyluğuna daya. Sol elini el kayışının altına geçir. Ağırlık canını acıtırsa dur.",
+          "bak": "Körük sol uyluğa oturuyor mu?",
+          "kontrol": "Omuzlar rahat, sağ klavye sabit.",
+          "kurtarma": "Çalgı askılarda asılı kalıyorsa uyluğuna oturana kadar askıları uzat.",
+          "ipucu": "Ağırlığı bacakların taşısın.",
+          "en": {
+            "baslik": "Support the instrument",
+            "anlatim": "Sit on the front half of a chair. Put on both shoulder straps. Rest the bellows on your left thigh and the lower corner of the right keyboard on your right thigh. Slip your left hand under the hand strap. Stop if the weight hurts.",
+            "ipucu": "Let your legs carry the weight.",
+            "bak": "Do the bellows rest on your left thigh?",
+            "kurtarma": "If the instrument hangs from the straps, lengthen them until it rests on your thigh."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Orta Do’yu bul",
+          "anlatim": "Körüğü kıpırdatma. Sağ başparmağını klavyenin arkasına koy. Körükten uzak sırada en üst düğmeyi bir say. Sağ yüzük parmağının ucunu yukarıdan üçüncü düğmenin ortasına koy. Bu orta Do.",
+          "bak": "Parmağının üstünde aynı sırada iki düğme var mı?",
+          "kontrol": "Yüzük parmağı uzak sırada, üstünde iki düğme görünüyor.",
+          "kurtarma": "Sıra karışırsa körüğü bul ve sağdaki iki sıradan ona uzak olanı seç.",
+          "ipucu": "Uzak sırada üçüncü düğme.",
+          "en": {
+            "baslik": "Locate middle C",
+            "anlatim": "Keep the bellows still. Place your right thumb behind the keyboard. In the row farther from the bellows, count the top button as one. Rest your right ring fingertip on the centre of the third button down. This is middle C.",
+            "ipucu": "Third button in the far row.",
+            "bak": "Are there two buttons above your finger in the same row?",
+            "kurtarma": "If you lose the row, find the bellows and choose the farther of the two right-hand rows."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Körüğü açmadan önce varsa üst ve alt körük kayışlarını çöz. Önce bir akort uygulamasından veya akortlu bir piyanodan orta Do’yu (C4) dinle. Do düğmesine basarken sol elinle körüğü biraz aç. Düğmeyi basılı tutarak yavaşça geri kapat, sona dayamadan dur ve bırak. İki yöndeki sesi örnek sesle karşılaştır. Çalışma bitince bir nota düğmesini basılı tutarak körüğü yavaşça kapat ve kayışları yeniden bağla.",
+          "bak": "İki yönde de örnekteki Do’yu duyuyor musun?",
+          "kontrol": "Açarken ve kapatırken duyulan ana ses orta Do ile örtüşüyor.",
+          "kurtarma": "Uzak sırada üçüncü düğmeyi yeniden say. Ses hâlâ belirgin biçimde farklıysa çalışmayı durdurup bir ustaya danış.",
+          "ipucu": "Ses rengini değil, perdeyi dinle.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Before opening the bellows, undo any bellows straps at the top and bottom. First listen to middle C (C4) from a tuner app or a tuned piano. Press C as you open the bellows a little with your left hand. Hold the button and gently close the bellows, stopping short of the limit, then release. Compare both directions with the reference. When you finish practising, hold down a note button as you gently close the bellows, then refasten the straps.",
+            "ipucu": "Listen for pitch, ignoring tone colour.",
+            "bak": "Do you hear the reference C in both directions?",
+            "kurtarma": "Count down to the third button in the far row again. If the pitch still differs clearly, stop and consult a repairer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "garmon-2",
+      "enstruman": "garmon",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Körüğü yönet",
+      "en": "Control the bellows",
+      "alt": "Tek düğmede eşit ses ve temiz bitiş",
+      "alt_en": "Steady sound and a clean ending on one button",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki sayıda aç",
+          "anlatim": "Hiçbir düğmeye basmadan körüğü itme ya da çekme. Sol tarafta hava düğmesi varsa nota çalmadan körüğü yavaşça kapatmak için bu düğmeyi basılı tut. Sağ yüzük parmağınla uzak sırada yukarıdan üçüncü düğmeye, Do’ya bas. Bir, iki diye sayarken sol elinle körüğü yavaşça aç. İki bitince dur ve düğmeyi bırak.",
+          "bak": "Ses aniden güçleniyor mu?",
+          "kontrol": "Do iki sayı boyunca düz duyuluyor.",
+          "kurtarma": "Ses sıçrarsa sol kolunu daha yavaş aç.",
+          "ipucu": "Sağ taraf sabit kalsın.",
+          "en": {
+            "baslik": "Open for two beats",
+            "anlatim": "Never push or pull the bellows without pressing a button. If your instrument has an air button on the left, hold it down to close the bellows slowly without sounding a note. Press C, third from the top in the far row, with your right ring finger. Slowly open the bellows with your left hand as you count one, two. Stop and release at the end of two.",
+            "ipucu": "Keep the right side still.",
+            "bak": "Does the sound suddenly swell?",
+            "kurtarma": "If the sound surges, extend your left arm more slowly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki sayıda dön",
+          "anlatim": "Aynı Do’ya yeniden basarken körüğü iki sayıda kapat. Körük tamamen kapanmadan hareketi durdur ve parmağını kaldır.",
+          "bak": "Kapanışta Do inceliyor ya da kalınlaşıyor mu?",
+          "kontrol": "Dönüşte aynı Do duyuluyor.",
+          "kurtarma": "Körük erken kapanıyorsa daha az it. Zorlama.",
+          "ipucu": "Dönüş de yumuşak.",
+          "en": {
+            "baslik": "Return in two beats",
+            "anlatim": "Press the same C again as you close the bellows over two beats. Stop short of fully closing and lift your finger.",
+            "ipucu": "Keep the return gentle too.",
+            "bak": "Does C go up or down in pitch as you close?",
+            "kurtarma": "If the bellows close too soon, push less. Never force them."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek basışta yön değiştir",
+          "anlatim": "Do’yu basılı tut. İki sayı aç, iki sayı kapat. Dördüncü sayının sonunda düğmeyi bırakıp körüğü durdur. Her iki uçta da pay bırak.",
+          "bak": "Dönüşte parmağın düğmede mi?",
+          "kontrol": "Yüzük parmağı yön değişirken yerinde kalıyor.",
+          "kurtarma": "Dönüş sertse daha küçük bir hareketle tekrarla.",
+          "ipucu": "Parmak kalır, sol kol döner.",
+          "en": {
+            "baslik": "Reverse on one press",
+            "anlatim": "Hold C down. Open for two beats and close for two. At the end of beat four, release the button and stop the bellows. Leave room at both ends.",
+            "ipucu": "Finger stays, left arm reverses.",
+            "bak": "Does your finger stay on the button at the turn?",
+            "kurtarma": "If the turn feels abrupt, repeat with a smaller motion."
+          }
+        }
+      ]
+    },
+    {
+      "id": "garmon-3",
+      "enstruman": "garmon",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Do’dan Re’ye",
+      "en": "From C to D",
+      "alt": "İki sırayı iki parmakla değiştir",
+      "alt_en": "Switch rows with two fingers",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Re’yi bul",
+          "anlatim": "Sağ yüzük parmağını uzak sırada üstten üçüncü düğmeye, Do’ya koy. Sağ işaret parmağını körüğe yakın sırada üstten ikinci düğmeye, Re’ye yerleştir. Körük sabit kalsın.",
+          "bak": "İşaret parmağının üstünde yakın sırada tek düğme mi var?",
+          "kontrol": "İşaret parmağı yakın sırada, yüzük parmağı uzak sırada.",
+          "kurtarma": "İki sırayı ayrı ayrı en üstten say.",
+          "ipucu": "Do uzakta, Re yakında.",
+          "en": {
+            "baslik": "Locate D",
+            "anlatim": "Place your right ring finger on C, third from the top in the far row. Put your right index finger on D, second from the top in the row near the bellows. Keep the bellows still.",
+            "ipucu": "C far, D near.",
+            "bak": "Is there just one button above your index finger in the near row?",
+            "kurtarma": "Count each row separately from the top."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşte Re",
+          "anlatim": "İki sayı açarken Do çal. Yön değiştirirken yüzük parmağını kaldırıp işaret parmağınla Re’ye bas. İki sayı kapat ve durup bırak.",
+          "bak": "Dönüşte ses biraz yükseliyor mu?",
+          "kontrol": "Do’dan sonra daha ince bir Re duyuluyor.",
+          "kurtarma": "İki ses üst üste gelirse Re’ye basmadan önce Do’yu bırak.",
+          "ipucu": "Dönüşte parmak değiştir.",
+          "en": {
+            "baslik": "D on the return",
+            "anlatim": "Play C while opening for two beats. At the turn, lift your ring finger and press D with your index finger. Close for two beats, then stop and release.",
+            "ipucu": "Switch fingers at the turn.",
+            "bak": "Does the pitch rise a little on the return?",
+            "kurtarma": "If the sounds overlap, release C before pressing D."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı yönde iki ses",
+          "anlatim": "Açarken birde Do, ikide Re çal. Kapatırken birde Re’ye yeniden bas, ikide Do’ya dön. Her sesi bir sayı tut ve bitince bırak.",
+          "bak": "Ortadaki iki Re ayrı duyuluyor mu?",
+          "kontrol": "Ses yükseliyor, Re tekrarlanıyor ve Do’ya dönüyor.",
+          "kurtarma": "Re uzayıp gidiyorsa dönüşte işaret parmağını kaldırıp yeniden bas.",
+          "ipucu": "Do Re, Re Do.",
+          "en": {
+            "baslik": "Two notes in one direction",
+            "anlatim": "Opening, play C on one and D on two. Closing, press D again on one and return to C on two. Hold each note for one beat and release at the end.",
+            "ipucu": "C D, D C.",
+            "bak": "Can you hear the two middle Ds separately?",
+            "kurtarma": "If D runs on, lift and press your index finger again at the turn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "garmon-4",
+      "enstruman": "garmon",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üç sesli merdiven",
+      "en": "Three steps up",
+      "alt": "Mi’yi bul ve Do’ya dön",
+      "alt_en": "Find E and return to C",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Do’nun altındaki Mi",
+          "anlatim": "Körüğü sabit tut. Sağ yüzük parmağını uzak sırada üstten üçüncü düğmeden hemen altındaki dördüncü düğmeye taşı. Bu Mi. Sağ işaret parmağın yakın sırada üstten ikinci düğme olan Re’de kalsın.",
+          "bak": "Mi ile Do aynı sırada mı?",
+          "kontrol": "Yüzük parmağı uzak sırada bir düğme aşağı kayıyor.",
+          "kurtarma": "Mi’yi bulamazsan uzak sırada üstten dört düğme say.",
+          "ipucu": "Do ve Mi aynı parmakla.",
+          "en": {
+            "baslik": "E below the C button",
+            "anlatim": "Keep the bellows still. Move your right ring finger from the third button down in the far row to the fourth, directly below it. This is E. Keep your right index finger on D, second from the top in the near row.",
+            "ipucu": "Use the same finger for C and E.",
+            "bak": "Are E and C in the same row?",
+            "kurtarma": "If you lose E, count four buttons down the far row."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki düğmeyi karşılaştır",
+          "anlatim": "Yüzük parmağınla Do’ya dön. Açarken iki sayı Do çal. Do’yu bırakıp aynı parmağı bir düğme aşağı taşı. Kapatırken iki sayı Mi çal ve bırak.",
+          "bak": "Parmak aşağı giderken ses yükseliyor mu?",
+          "kontrol": "Mi, Do’dan daha ince duyuluyor.",
+          "kurtarma": "Ses aynıysa yüzük parmağının üçüncü düğmeden dördüncüye geçtiğine bak.",
+          "ipucu": "Aşağıdaki düğme daha ince ses verir.",
+          "en": {
+            "baslik": "Compare the two buttons",
+            "anlatim": "Return your ring finger to C. Play C for two beats opening. Release C and move the same finger down one button. Play E for two beats closing and release.",
+            "ipucu": "The lower button sounds higher.",
+            "bak": "Does the pitch rise as the finger moves down?",
+            "kurtarma": "If the pitch stays the same, check that your ring finger moved from button three to four."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Re üzerinden geç",
+          "anlatim": "Açarken Do, Re, Mi çal. Kapatırken Mi’ye yeniden bas, Re ve Do ile bitir. Her sese bir sayı ver. Re çalarken yüzük parmağını sıradaki düğmeye hazırla.",
+          "bak": "Re’den sonra bir bekleme oluyor mu?",
+          "kontrol": "Sesler eşit aralıklarla yükselip geri iniyor.",
+          "kurtarma": "Re’yi iki sayı tutarak parmağını hazırla, sonra tek sayıya dön.",
+          "ipucu": "Yüzük, işaret, yüzük.",
+          "en": {
+            "baslik": "Pass through D",
+            "anlatim": "Play C, D, E opening. Press E again as you close, then finish with D and C. Give each note one beat. While D sounds, prepare your ring finger for its next button.",
+            "ipucu": "Ring, index, ring.",
+            "bak": "Is there a pause after D?",
+            "kurtarma": "Hold D for two beats to prepare your finger, then go back to one beat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "garmon-5",
+      "enstruman": "garmon",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kısa ve uzun sesler",
+      "en": "Short and long notes",
+      "alt": "Dört vuruşu üç sese böl",
+      "alt_en": "Fit three notes into four beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Önce söyle",
+          "anlatim": "Körüğü oynatmadan dört eşit vuruş say. Şimdi aynı hızda birde Do, ikide Re, üçte Mi de. Mi hecesini dördün sonuna kadar uzat.",
+          "bak": "Dörtte yeni bir hece başlıyor mu?",
+          "kontrol": "Mi hecesi üç ve dört boyunca sürüyor.",
+          "kurtarma": "Önce yalnız üç, dört say. Sonra aynı süre boyunca Mi de.",
+          "ipucu": "Kısa, kısa, uzun.",
+          "en": {
+            "baslik": "Say it first",
+            "anlatim": "Count four even beats with the bellows still. At the same speed, say C on one, D on two and E on three. Stretch the E sound through the end of four.",
+            "ipucu": "Short, short, long.",
+            "bak": "Does a new syllable start on four?",
+            "kurtarma": "Count just three, four first. Then say E for that length of time."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Açarken Mi’yi uzat",
+          "anlatim": "Sağda uzak sırada üstten üçüncü düğme Do, dördüncü Mi. Yakın sırada üstten ikinci düğme Re. Açarken Do ve Re’yi birer vuruş çal. Mi’yi iki vuruş tutup dur ve bırak.",
+          "bak": "Mi’de ikinci bir başlangıç duyuluyor mu?",
+          "kontrol": "Mi tek basışta iki vuruş sürüyor.",
+          "kurtarma": "Dörtte ses kesiliyorsa üçten itibaren sol kolunu eşit hızla aç.",
+          "ipucu": "Üçte bas, dört boyunca tut.",
+          "en": {
+            "baslik": "Sustain E while opening",
+            "anlatim": "On the right, C is third and E fourth from the top in the far row. D is second from the top in the near row. Open for one beat each of C and D. Hold E for two beats, then stop and release.",
+            "ipucu": "Press on three, hold through four.",
+            "bak": "Do you hear a second attack on E?",
+            "kurtarma": "If the sound breaks on four, extend your left arm evenly from beat three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kapatırken Do’yu uzat",
+          "anlatim": "Kapatırken birde Mi, ikide Re, üçte Do çal. Do’yu dört bitene kadar tut. Körüğü durdurup düğmeyi bırak.",
+          "bak": "Do iki kısa sesin toplamı kadar sürüyor mu?",
+          "kontrol": "Mi ve Re kısa, Do uzun duyuluyor.",
+          "kurtarma": "Do erken biterse açış ve kapanışı tekrarla. Kapatırken daha yavaş it.",
+          "ipucu": "Mi, Re, uzun Do.",
+          "en": {
+            "baslik": "Sustain C while closing",
+            "anlatim": "Closing, play E on one, D on two and C on three. Hold C through the end of four. Stop the bellows and release.",
+            "ipucu": "E, D, long C.",
+            "bak": "Does C last as long as both short notes together?",
+            "kurtarma": "If C ends early, repeat both directions. Push more slowly as you close."
+          }
+        }
+      ]
+    },
+    {
+      "id": "garmon-6",
+      "enstruman": "garmon",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük Yankı",
+      "en": "Little Echo",
+      "alt": "İki cümleyi tek ezgide birleştir",
+      "alt_en": "Join two phrases in one tune",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İlk cümleyi açarak çal",
+          "anlatim": "Sağ yüzük parmağın uzak sırada üstten üçüncü düğme Do ile dördüncü düğme Mi arasında gezecek. İşaret parmağın yakın sırada üstten ikinci düğme Re’de. Açarken Do, Mi, Re çal. Süreler bir, bir, iki vuruş. Dur ve bırak.",
+          "bak": "Ses önce sıçrayıp sonra biraz iniyor mu?",
+          "kontrol": "Uzun Re, Do ile Mi arasında duyuluyor.",
+          "kurtarma": "Mi yerine Re gelirse önce sadece yüzük parmağınla Do ve Mi’yi sırayla bul.",
+          "ipucu": "Do, Mi, uzun Re.",
+          "en": {
+            "baslik": "Open for the first phrase",
+            "anlatim": "Your right ring finger moves between C and E, buttons three and four from the top in the far row. Your index finger is on D, second from the top in the near row. Open for C, E, D. Hold for one, one and two beats. Stop and release.",
+            "ipucu": "C, E, long D.",
+            "bak": "Does the pitch jump up and then step down?",
+            "kurtarma": "If you get D instead of E, first locate C and E in turn with just your ring finger."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkinci cümleyi kapatarak çal",
+          "anlatim": "Kapatırken Mi ve Re’yi birer vuruş çal. Do’yu iki vuruş tut. Dördün sonunda dur ve bırak.",
+          "bak": "Bitişte en kalın sesi duyuyor musun?",
+          "kontrol": "Ezgi basamak basamak inip uzun Do’da bitiyor.",
+          "kurtarma": "Do yerine Mi gelirse Re sırasında yüzük parmağını uzak sırada bir düğme yukarı taşı.",
+          "ipucu": "Mi’den Do’ya in.",
+          "en": {
+            "baslik": "Close for the second phrase",
+            "anlatim": "As you close, play E and D for one beat each. Hold C for two beats. Stop and release at the end of four.",
+            "ipucu": "Descend from E to C.",
+            "bak": "Do you hear the lowest note at the end?",
+            "kurtarma": "If you get E instead of C, move your ring finger up one button in the far row during D."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Küçük Yankı’yı birleştir",
+          "anlatim": "Açarken Do, Mi, uzun Re çal. Re biter bitmez kapatmaya geç ve Mi, Re, uzun Do çal. Her cümlede bir, bir, iki vuruş say. Bitince düğmeyi bırak ve ellerini dinlendir.",
+          "bak": "Yön değişince vuruşlar aynı hızda mı?",
+          "kontrol": "İki cümle eşit sürüyor. Uzun Re’den sonra Mi geliyor.",
+          "kurtarma": "Dönüşte gecikirsen uzun Re sırasında yüzük parmağını Mi’nin üzerinde hazır tut. Daha yavaş tekrarla.",
+          "ipucu": "Açarken Re’ye, kapatırken Do’ya var.",
+          "en": {
+            "baslik": "Play Little Echo in full",
+            "anlatim": "Open for C, E, long D. As soon as D ends, start closing and play E, D, long C. Count one, one, two beats in each phrase. Release the button at the end and rest your hands.",
+            "ipucu": "Land on D opening and C closing.",
+            "bak": "Do the beats stay steady across the turn?",
+            "kurtarma": "If the turn is late, have your ring finger ready over E during the long D. Repeat more slowly."
+          }
+        }
+      ]
+    }
+  ]
+}

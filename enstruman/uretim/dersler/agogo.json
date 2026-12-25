@@ -1,0 +1,418 @@
+{
+  "dersler": [
+    {
+      "id": "agogo-1",
+      "enstruman": "agogo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki çanı tanı",
+      "en": "Meet the two bells",
+      "alt": "Tutuş, vuruş yeri ve ses kontrolü",
+      "alt_en": "Grip, striking area and sound check",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kısa çan üstte",
+          "anlatim": "İki metal çanlı samba agogôsuyla başlıyoruz. Bir elinle çanları birleştiren sapı, ötekiyle tahta bageti tut. Kısa çan üstte, uzun çan altta olsun.",
+          "bak": "İki çan da görünüyor mu?",
+          "kontrol": "Kısa çan üstte, baget ayrı elde.",
+          "kurtarma": "Çanlar yan yanaysa sapı çevirip kısa çanı üste getir.",
+          "ipucu": "Üstte kısa, altta uzun.",
+          "en": {
+            "baslik": "Short bell on top",
+            "anlatim": "Start with a two-bell metal samba agogô. Hold the connecting handle in one hand and the wooden stick in the other. Keep the short bell above the long one.",
+            "ipucu": "Short on top, long below.",
+            "bak": "Are both bells visible?",
+            "kurtarma": "If the bells are side by side, turn the handle to bring the short one on top."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Vuracağın yeri bul",
+          "anlatim": "Büyük çanı sapından açık ağzına kadar gözünle üç eşit parçaya böl. Ağza en yakın üçte birlik bölümü bagetle göster. Küçük çanda da aynı bölümü bul.",
+          "bak": "Baget çanın dış yüzünü mü gösteriyor?",
+          "kontrol": "Baget iki çanda da ağza yakın bölgeyi gösteriyor.",
+          "kurtarma": "Baget sapa yakınsa açık uca doğru kaydır.",
+          "ipucu": "Ağza yakın dış yüz.",
+          "en": {
+            "baslik": "Find the striking area",
+            "anlatim": "Visually divide the large bell into thirds from the handle to the open mouth. Point the stick at the third nearest the mouth. Find the same area on the small bell.",
+            "ipucu": "The outer surface near the mouth.",
+            "bak": "Is the stick pointing at the outside of the bell?",
+            "kurtarma": "If the stick is near the handle, move it toward the open end."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kalın ve ince sesi dinle",
+          "anlatim": "Ritme geçmeden iki sesi kontrol et. Çanları kulağından uzak tut. Önce büyük, sonra küçük çana işaretlediğin yerden hafifçe vur. Her sesi ayrı dinle.",
+          "bak": "Küçük çanın sesi daha ince mi?",
+          "kontrol": "Önce kalın, ardından ince bir ses duyuluyor.",
+          "kurtarma": "Sesler karışırsa büyük çanın sesi sönünce küçük çana vur.",
+          "ipucu": "Daha sert vurmadan ses farkını dinle.",
+          "en": {
+            "baslik": "Listen for low and high",
+            "anlatim": "Check both sounds before playing a rhythm. Keep the bells away from your ears. Tap the large bell, then the small one, where you pointed. Listen to each separately.",
+            "ipucu": "Listen for the difference without hitting harder.",
+            "bak": "Does the small bell sound higher?",
+            "kurtarma": "If the sounds blend, let the large bell fade before tapping the small one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "agogo-2",
+      "enstruman": "agogo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört eşit vuruş",
+      "en": "Four steady beats",
+      "alt": "Aynı tempoda iki çanı sırayla çal",
+      "alt_en": "Take turns on the bells at one tempo",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Büyük çanla say",
+          "anlatim": "D büyük çanı gösterir. Yavaşça bir, iki, üç, dört say. Her sayıda büyük çana hafifçe vur.",
+          "bak": "Her vuruş bir sayıyla çakışıyor mu?",
+          "kontrol": "Kalın sesler eşit aralıklarla geliyor.",
+          "kurtarma": "Hızlanırsan önce çalmadan say, sonra bageti ekle.",
+          "ipucu": "Her sayıya bir vuruş.",
+          "en": {
+            "baslik": "Count on the large bell",
+            "anlatim": "D means the large bell. Slowly count one, two, three, four. Tap the large bell gently on each number.",
+            "ipucu": "One tap per count.",
+            "bak": "Does each tap land on a number?",
+            "kurtarma": "If you speed up, count first and then add the stick."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük çana geç",
+          "anlatim": "T küçük çanı gösterir. Aynı hızda dörde kadar sayarken her sayıda üstteki çana vur.",
+          "bak": "Baget üst çanda mı kalıyor?",
+          "kontrol": "İnce seslerin arasına kalın ses girmiyor.",
+          "kurtarma": "Alt çana da değiyorsan dur ve üst çanın vuruş yerini yeniden göster.",
+          "ipucu": "İnce ses, aynı hız.",
+          "en": {
+            "baslik": "Switch to the small bell",
+            "anlatim": "T means the small bell. Count to four at the same speed and tap the upper bell on each number.",
+            "ipucu": "Higher sound, same speed.",
+            "bak": "Does the stick stay on the upper bell?",
+            "kurtarma": "If you catch the lower bell, stop and point to the striking area on the upper bell again."
+          },
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkişer vur",
+          "anlatim": "Bir ve ikide büyük çana, üç ve dörtte küçük çana vur. Saymayı sürdürerek bir tur daha çal.",
+          "bak": "Üçe geçerken aralık uzuyor mu?",
+          "kontrol": "İki kalın sesi aynı hızda iki ince ses izliyor.",
+          "kurtarma": "Geç kalıyorsan dört sayıyı da yavaşlat.",
+          "ipucu": "Kalın, kalın, ince, ince.",
+          "en": {
+            "baslik": "Play in pairs",
+            "anlatim": "Tap the large bell on one and two, the small bell on three and four. Keep counting and play another round.",
+            "ipucu": "Low, low, high, high.",
+            "bak": "Does the gap widen before three?",
+            "kurtarma": "If you fall behind, slow down all four counts."
+          },
+          "hedef": {
+            "desen": "DDTT",
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "agogo-3",
+      "enstruman": "agogo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Boşlukları say",
+      "en": "Count through rests",
+      "alt": "Vurmadan geçen sayılarda tempoyu koru",
+      "alt_en": "Keep time through counts with no new strike",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki ve dörtte bekle",
+          "anlatim": "Çizgi, o sayıda vurmayacağın anlamına gelir. Dörde kadar sesli say. Bir ve üçte büyük çana vur, iki ve dörtte sesi kendi hâline bırak.",
+          "bak": "İki ve dörtte baget çana değiyor mu?",
+          "kontrol": "İki ve dörtte yeni bir vuruş duyulmuyor.",
+          "kurtarma": "Boşlukta da vuruyorsan önce bagetsiz “vur, bekle, vur, bekle” de.",
+          "ipucu": "Ses sürebilir.",
+          "en": {
+            "baslik": "Wait on two and four",
+            "anlatim": "A dash means no strike on that count. Count aloud to four. Tap the large bell on one and three and let it ring on two and four.",
+            "ipucu": "The sound can linger.",
+            "bak": "Does the stick touch the bell on two or four?",
+            "kurtarma": "If you play through the rests, put the stick down and say “tap, wait, tap, wait” first."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte ince ses",
+          "anlatim": "Birde büyük çana vur. İkiyi sayarken küçük çana yönel. Üçte küçük çana vur, dörtte bekle.",
+          "bak": "İnce ses üçte mi geliyor?",
+          "kontrol": "Kalın ve ince vuruşların arasında bir sayı boş kalıyor.",
+          "kurtarma": "Erken vurursan ikide küçük çanı yalnızca göster.",
+          "ipucu": "İkide hazırlan.",
+          "en": {
+            "baslik": "High on three",
+            "anlatim": "Tap the large bell on one. Move toward the small bell as you count two. Tap the small bell on three and wait on four.",
+            "ipucu": "Get ready on two.",
+            "bak": "Does the high sound land on three?",
+            "kurtarma": "If you come in early, just point at the small bell on two."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dördü doldur",
+          "anlatim": "Birde büyük çana vur, ikide bekle. Üç ve dörtte küçük çana birer kez vur. Baştan al.",
+          "bak": "İnce sesler art arda mı?",
+          "kontrol": "Yalnız ikide yeni vuruş yok.",
+          "kurtarma": "Dördü kaçırırsan önce sadece üç ve dörtte küçük çanı çal.",
+          "ipucu": "Bir, bekle, üç, dört.",
+          "en": {
+            "baslik": "Fill beat four",
+            "anlatim": "Play the large bell on one and wait on two. Tap the small bell once each on three and four. Start again.",
+            "ipucu": "One, wait, three, four.",
+            "bak": "Are the high sounds consecutive?",
+            "kurtarma": "If you miss four, practise just the small bell on three and four."
+          },
+          "hedef": {
+            "desen": "D-TT",
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "agogo-4",
+      "enstruman": "agogo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sayıların arasına gir",
+      "en": "Play between beats",
+      "alt": "Her vuruşu sayı ve “ve” diye ikiye böl",
+      "alt_en": "Split each beat into a number and an “and”",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sekiz eşit aralık",
+          "anlatim": "“Bir ve iki ve üç ve dört ve” diye eşit aralıklarla say. Yalnız sayılarda büyük çana vur. Her çizgi bir “ve” kadar sürsün.",
+          "bak": "Her iki sayı arasında bir “ve” var mı?",
+          "kontrol": "Büyük çan her sayıyla birlikte duyuluyor.",
+          "kurtarma": "“Ve”lere yer kalmıyorsa sayıları daha yavaş söyle.",
+          "ipucu": "Sayıda vur, “ve”de bekle.",
+          "en": {
+            "baslik": "Eight even counts",
+            "anlatim": "Count “one and two and three and four and” evenly. Tap the large bell only on the numbers. Each dash lasts one “and”.",
+            "ipucu": "Tap on the number, wait on “and”.",
+            "bak": "Is there an “and” between each pair of numbers?",
+            "kurtarma": "If there is no room for the “ands”, slow down the numbers."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aralarda çal",
+          "anlatim": "Aynı şekilde say. Birde bekle ve her “ve” dediğinde küçük çana vur. Dörtten sonraki “ve”yi de çal.",
+          "bak": "İlk ses birden sonra mı geliyor?",
+          "kontrol": "İnce sesler söylenen sayıların arasına düşüyor.",
+          "kurtarma": "Sayıya denk geliyorsan sadece “bir ve” de, “ve”de vur.",
+          "ipucu": "Önce sayıyı duy.",
+          "en": {
+            "baslik": "Play the offbeats",
+            "anlatim": "Count the same way. Wait on one and tap the small bell whenever you say “and”. Include the “and” after four.",
+            "ipucu": "Hear the number first.",
+            "bak": "Does the first sound come after one?",
+            "kurtarma": "If you land on the number, say just “one and” and tap on “and”."
+          },
+          "hedef": {
+            "desen": "-T-T-T-T",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Geciken cevap",
+          "anlatim": "Bir ve üçte büyük çana vur. Küçük çanla ikiden ve dörtten sonraki “ve”lerde cevap ver. Deseni iki kez çal.",
+          "bak": "Başa dönerken ince sesten hemen sonra kalın ses geliyor mu?",
+          "kontrol": "Tur başında ince sesten kalına geçerken fazladan boşluk yok.",
+          "kurtarma": "Karışırsa “bir ve iki ve” sayarken birde büyük, son “ve”de küçük çana vur.",
+          "ipucu": "İkiyi söyle, ardından vur.",
+          "en": {
+            "baslik": "A delayed answer",
+            "anlatim": "Hit the large bell on one and three. Answer on the small bell on the “and” after two and after four. Play the pattern twice.",
+            "ipucu": "Say two, then tap.",
+            "bak": "Does a low sound follow the high one immediately when you repeat?",
+            "kurtarma": "If you get lost, count “one and two and”, playing low on one and high on the last “and”."
+          },
+          "hedef": {
+            "desen": "D--TD--T",
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "agogo-5",
+      "enstruman": "agogo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Çanlardan kısa bir tık",
+      "en": "A short bell click",
+      "alt": "Esnek sapta tık sesini vuruşların arasına koy",
+      "alt_en": "Add a click between strokes with a flexible handle",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sapı tanı",
+          "anlatim": "Bageti bırak. Yalnız esnek saplı modelde, sapı tutan elinle hafifçe sıkıp çanları birbirine değdir ve bırak. Sap sertse zorlama. Bu durumda ders boyunca her tık yerine “tık” de.",
+          "bak": "Çanlar rahatça değip ayrılıyor mu?",
+          "kontrol": "Kısa bir tık ya da söylenen “tık” duyuluyor.",
+          "kurtarma": "Elin yorulursa ara ver ve sesinle devam et.",
+          "ipucu": "Tık için baget gerekmez.",
+          "en": {
+            "baslik": "Check the handle",
+            "anlatim": "Put the stick down. Only on a flexible model, gently squeeze with your holding hand until the bells touch, then release. If the handle is rigid, do not force it. In that case say “click” for each click in this lesson.",
+            "ipucu": "No stick needed for the click.",
+            "bak": "Do the bells touch and separate easily?",
+            "kurtarma": "If your hand tires, take a break and continue with your voice."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Vur ve tıkla",
+          "anlatim": "Bageti tekrar al. Birde büyük çana vur. İkide sapı hafifçe sıkıp bırak ya da “tık” de. Üç ve dörtte aynı ikiliyi tekrarla.",
+          "bak": "Tık sırasında baget çanlardan ayrı mı?",
+          "kontrol": "Uzayan kalın sesle kısa tık sırayla duyuluyor.",
+          "kurtarma": "İkisi aynı anda gelirse önce “vur, tık” diye yavaşça söyle.",
+          "ipucu": "Baget, tık, baget, tık.",
+          "en": {
+            "baslik": "Tap and click",
+            "anlatim": "Pick up the stick. Tap the large bell on one. On two, gently squeeze and release or say “click”. Repeat the pair on three and four.",
+            "ipucu": "Stick, click, stick, click.",
+            "bak": "Is the stick clear of the bells during the click?",
+            "kurtarma": "If they coincide, slowly say “tap, click” first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki çan arasına tık koy",
+          "anlatim": "Birde büyük çana vur, ikide tık yap, üçte küçük çana vur, dörtte bekle. Sabit sapta tık sesini sen çıkar.",
+          "bak": "Üçte çanlar ayrı mı?",
+          "kontrol": "Kalın ses, kısa tık ve ince ses sırayla geliyor.",
+          "kurtarma": "Çanlar bitişik kalıyorsa sıkmayı bırak ve tık sesini söyle.",
+          "ipucu": "Dörtte dinle.",
+          "en": {
+            "baslik": "Click between bells",
+            "anlatim": "Play low on one, click on two, play high on three and wait on four. Voice the click if the handle is rigid.",
+            "ipucu": "Listen on four.",
+            "bak": "Are the bells apart on three?",
+            "kurtarma": "If the bells stay together, stop squeezing and voice the click."
+          }
+        }
+      ]
+    },
+    {
+      "id": "agogo-6",
+      "enstruman": "agogo",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "İki kısa kalıbı birleştir ve bitir",
+      "alt_en": "Join two short patterns and finish",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "“Bir ve iki ve üç ve dört ve” say. Birde büyük, ikide küçük, üçte büyük çana vur. Dörtte bekle, hemen sonraki “ve”de küçük çana vur.",
+          "bak": "Dörtte bekliyor musun?",
+          "kontrol": "Soru dörtten sonra ince bir sesle bitiyor.",
+          "kurtarma": "Erken bitiriyorsan yalnız “üç ve dört ve” kısmını çalış. Üçte kalın, son “ve”de ince çal.",
+          "ipucu": "Son “ve”yi dinle.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Count “one and two and three and four and”. Play low on one, high on two, low on three. Wait on four and play high on the following “and”.",
+            "ipucu": "Listen for the last “and”.",
+            "bak": "Do you wait on four?",
+            "kurtarma": "If you finish early, practise just “three and four and”. Play low on three and high on the last “and”."
+          },
+          "hedef": {
+            "desen": "D-T-D--T",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Aynı şekilde say. Birde büyük çana vur. İkide ve ikiden sonraki “ve”de küçük çana vur. Üçte büyük çana vur ve sayım bitene kadar dinle.",
+          "bak": "İkideki iki ince vuruş birbirinden ayrılıyor mu?",
+          "kontrol": "İki ince sesi tek bir kalın ses izliyor.",
+          "kurtarma": "İnce sesler birleşirse yavaşla ve “iki ve” derken her sözcükte bir kez vur.",
+          "ipucu": "Üçten sonra saymaya devam et.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Keep the same count. Play low on one. Play high on two and the “and” after two. Play low on three and listen through the end of the count.",
+            "ipucu": "Keep counting after three.",
+            "bak": "Can you hear two distinct high taps starting on two?",
+            "kurtarma": "If the high sounds merge, slow down and tap once per word as you say “two and”."
+          },
+          "hedef": {
+            "desen": "D-TTD---",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki tur ve bitiş",
+          "anlatim": "Soruyu çal, son “ve”den hemen sonra bir diyerek cevaba gir. Soru ve cevabı bir kez daha çal. İkinci cevapta üç dediğinde büyük çana vur. “Ve dört ve” diye sayıp bitir.",
+          "bak": "Cevaba girerken sayım kesiliyor mu?",
+          "kontrol": "Sorunun ince bitişini kalın giriş izliyor. Parça kalın sesle bitiyor.",
+          "kurtarma": "Geçişte takılırsan “dört ve bir” say. “Ve”de küçük, birde büyük çana vur.",
+          "ipucu": "İnce bitir, kalın başla.",
+          "en": {
+            "baslik": "Two rounds and a finish",
+            "anlatim": "Play the call and start the response on one immediately after the last “and”. Repeat the call and response once more. Strike the large bell on beat three of the second response. Count “and four and” to finish.",
+            "ipucu": "End high, start low.",
+            "bak": "Does the count break as the response starts?",
+            "kurtarma": "If the transition trips you up, count “four and one”. Tap the small bell on “and” and the large bell on one."
+          },
+          "hedef": {
+            "desen": "D-T-D--TD-TTD---",
+            "bolum": 2
+          }
+        }
+      ]
+    }
+  ]
+}

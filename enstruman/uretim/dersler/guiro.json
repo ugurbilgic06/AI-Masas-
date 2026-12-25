@@ -1,0 +1,395 @@
+{
+  "dersler": [
+    {
+      "id": "guiro-1",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk güiro sesi",
+      "en": "Your first güiro sound",
+      "alt": "Gövdeyi tut ve çentikleri duy",
+      "alt_en": "Hold the body and hear the ridges",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövdeyi tanı",
+          "anlatim": "Bu derslerde su kabağından yapılan, arkası tek delikli güiroyu kullanıyoruz. Öndeki çentikleri ve arkadaki deliği bul. Güironun sabit perdesi yok, akort gerekmez.",
+          "bak": "Çentikler hangi yüzde?",
+          "kontrol": "Önde çentikler, arkada bir delik var.",
+          "kurtarma": "Deliği göremiyorsan çentikli yüzü kendinden uzağa çevir.",
+          "ipucu": "Önü çentikli, arkası delikli.",
+          "en": {
+            "baslik": "Meet the body",
+            "anlatim": "We’ll use a gourd güiro with one hole in the back. Find the ridges on the front and the hole on the back. The güiro has no fixed pitch and needs no tuning.",
+            "ipucu": "Ridges in front, hole in back.",
+            "bak": "Which side has the ridges?",
+            "kurtarma": "If you can’t see the hole, turn the ridges away from you."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki elin görevi",
+          "anlatim": "Sol başparmağını arkadaki deliğe yerleştir. Güiroyu sol elinde, ince çubuğu sağ elinde tut. Elin yorulursa ara ver.",
+          "bak": "Sağ elindeki çubuk çentiklere ulaşabiliyor mu?",
+          "kontrol": "Sol başparmak delikte, çentiklerin önü açık.",
+          "kurtarma": "Parmakların çentikleri kapatıyorsa sol başparmağını yeniden deliğe yerleştirip ön yüzü aç.",
+          "ipucu": "Gövde solda, çubuk sağda.",
+          "en": {
+            "baslik": "Give each hand a job",
+            "anlatim": "Put your left thumb in the back hole. Hold the güiro in your left hand and the thin stick in your right. Rest if your hand gets tired.",
+            "ipucu": "Body on the left, stick on the right.",
+            "bak": "Can the stick in your right hand reach the ridges?",
+            "kurtarma": "If your fingers cover the ridges, reset your left thumb in the hole and clear the front."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk kısa ses",
+          "anlatim": "Çubuğu çentikli bölümün üst ucuna değdir. Sağ elinle birkaç çentik boyunca aşağı sıyır ve dur.",
+          "bak": "Çubuk birkaç çentiği geçiyor mu?",
+          "kontrol": "Kısa bir sürtünme sesi duyuluyor.",
+          "kurtarma": "Tek tık duyarsan çubuğu yüzeyde biraz daha aşağı kaydır.",
+          "ipucu": "Üstten başla, kısa sıyır.",
+          "en": {
+            "baslik": "First short sound",
+            "anlatim": "Touch the stick to the top of the ridged area. Scrape down across a few ridges with your right hand and stop.",
+            "ipucu": "Start at the top and keep it short.",
+            "bak": "Does the stick cross a few ridges?",
+            "kurtarma": "If you hear a single click, slide the stick a little farther down the surface."
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-2",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Gidiş ve dönüş",
+      "en": "Down and back",
+      "alt": "Üst bölümde iki kısa ses",
+      "alt_en": "Two short sounds near the top",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yukarı dön",
+          "anlatim": "Üst uçtan birkaç çentik aşağı sıyır. Bekle. Aynı çentiklerden yukarı dön.",
+          "bak": "Çubuk başladığı yere dönüyor mu?",
+          "kontrol": "Arada sessizlik olan iki kısa ses duyuluyor.",
+          "kurtarma": "Dönüş sessizse yukarı çıkarken çubuğu çentiklere değdir.",
+          "ipucu": "Aşağı, bekle, yukarı.",
+          "en": {
+            "baslik": "Come back up",
+            "anlatim": "Scrape down a few ridges from the top. Wait. Scrape back up over the same ridges.",
+            "ipucu": "Down, wait, up.",
+            "bak": "Does the stick return to its starting point?",
+            "kurtarma": "If the return is silent, keep the stick touching the ridges on the way up."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Arayı kapat",
+          "anlatim": "Üst bölümde kısa aşağı sıyırmanın hemen ardından kısa yukarı sıyır. İkinci sesten sonra dur.",
+          "bak": "Yön değişirken bekliyor musun?",
+          "kontrol": "Peş peşe iki kısa ses duyuluyor.",
+          "kurtarma": "Tek uzun ses gibi gelirse yön değişimini daha yavaş dene.",
+          "ipucu": "Aşağı ve hemen yukarı.",
+          "en": {
+            "baslik": "Close the gap",
+            "anlatim": "Near the top, follow a short downward scrape immediately with a short upward scrape. Stop after the second sound.",
+            "ipucu": "Down and straight back up.",
+            "bak": "Do you pause as you change direction?",
+            "kurtarma": "If it sounds like one long scrape, try changing direction more slowly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört eşit sayım",
+          "anlatim": "Yavaşça bir, iki, üç, dört say. Üstte her sayıda bir kısa sıyırma yap. Yönler aşağı, yukarı, aşağı, yukarı.",
+          "bak": "Her ses bir sayıyla mı başlıyor?",
+          "kontrol": "Seslerin arası eşit, çubuk üst uçta bitiyor.",
+          "kurtarma": "Hızlanırsan önce çalmadan say, sonra aynı hızda çal.",
+          "ipucu": "Bir ve üç aşağı, iki ve dört yukarı.",
+          "en": {
+            "baslik": "Four even counts",
+            "anlatim": "Slowly count one, two, three, four. Make one short scrape near the top on each count. Go down, up, down, up.",
+            "ipucu": "Down on one and three, up on two and four.",
+            "bak": "Does each sound start on a count?",
+            "kurtarma": "If you speed up, count without playing first, then play at that pace."
+          },
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-3",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Uzun sıyırma",
+      "en": "The long scrape",
+      "alt": "Alt uçtan üste kadar kesintisiz ses",
+      "alt_en": "A continuous sound from bottom to top",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki ucu bul",
+          "anlatim": "Çentiklerin en alt ve en üst sırasını bul. Sağ elindeki çubuğu alt ucun birkaç çentik yukarısında hazır tut.",
+          "bak": "Çubuğun altında birkaç çentik kaldı mı?",
+          "kontrol": "Çubuk alt uca yakın, altında kısa bir yol var.",
+          "kurtarma": "Çubuk en alttaysa birkaç çentik yukarı taşı.",
+          "ipucu": "Altta kısa bir pay bırak.",
+          "en": {
+            "baslik": "Find both ends",
+            "anlatim": "Find the lowest and highest ridges. Get the stick in your right hand ready a few ridges above the bottom.",
+            "ipucu": "Leave a little room below.",
+            "bak": "Are there a few ridges below the stick?",
+            "kurtarma": "If the stick is at the very bottom, move it up a few ridges."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa iniş, uzun çıkış",
+          "anlatim": "Alt uca kadar kısa bir sıyırma yap. Hemen yön değiştirip çentiklerin tamamını yukarı doğru sıyır.",
+          "bak": "Yukarı çıkarken ses yarıda kesiliyor mu?",
+          "kontrol": "Kısa girişin ardından üst uca kadar süren bir ses geliyor.",
+          "kurtarma": "Ses kesilirse yavaşla ve çubuğun çentiklere değdiğini izle.",
+          "ipucu": "Kısaca in, sonuna kadar çık.",
+          "en": {
+            "baslik": "Short downstroke, long upstroke",
+            "anlatim": "Make a short scrape down to the bottom. Immediately reverse direction and scrape up the full length of the ridges.",
+            "ipucu": "Go down briefly, then all the way up.",
+            "bak": "Does the sound cut out halfway up?",
+            "kurtarma": "If the sound cuts out, slow down and watch the stick stay in contact with the ridges."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Süreyi uzat",
+          "anlatim": "Kısa inişle başla. Yukarı çıkarken ‘uzun’ de, ikinci heceyi üst uca kadar uzat. Çubuğu yüzeyden ayırıp başa dön ve tekrarla.",
+          "bak": "Başa dönerken ses geliyor mu?",
+          "kontrol": "İki uzun çıkış arasında sessiz bir dönüş var.",
+          "kurtarma": "Dönüşte ses duyarsan aşağı inmeden önce çubuğu çentiklerden ayır.",
+          "ipucu": "Çıkış sesli, dönüş sessiz.",
+          "en": {
+            "baslik": "Stretch the sound",
+            "anlatim": "Start with the short downstroke. Say “long” as you scrape up, stretching the vowel to the top. Lift the stick clear, return to the start and repeat.",
+            "ipucu": "Sound on the way up, silence on the reset.",
+            "bak": "Do you hear anything as you reset?",
+            "kurtarma": "If the reset makes a sound, lift the stick off the ridges before moving down."
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-4",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Susları say",
+      "en": "Count the rests",
+      "alt": "Çalmadan da tempoyu koru",
+      "alt_en": "Keep time through silence",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki ses, iki sus",
+          "anlatim": "Dörde kadar eşit say. Üstte birde kısa aşağı, ikide kısa yukarı sıyır. Üç ve dörtte çubuğu beklet, saymayı sürdür.",
+          "bak": "Üç ve dörtte çubuk duruyor mu?",
+          "kontrol": "Son iki sayıda yalnız sayma sesi duyuluyor.",
+          "kurtarma": "Erken başlıyorsan üç ve dördü sesli söyle.",
+          "ipucu": "Çal, çal, sus, sus.",
+          "en": {
+            "baslik": "Two sounds, two rests",
+            "anlatim": "Count evenly to four. Near the top, scrape briefly down on one and up on two. Hold the stick still on three and four and keep counting.",
+            "ipucu": "Play, play, rest, rest.",
+            "bak": "Is the stick still on three and four?",
+            "kurtarma": "If you start early, say three and four aloud."
+          },
+          "hedef": {
+            "desen": "TT--",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Seslerin arasına sus koy",
+          "anlatim": "Üstte birde kısa aşağı sıyır. İkide bekle. Üçte kısa yukarı dön. Dörtte bekle.",
+          "bak": "Yukarı dönüş üçe denk geliyor mu?",
+          "kontrol": "Bir ve üçte güiro duyuluyor, iki ve dörtte susuyor.",
+          "kurtarma": "İkide dönüyorsan iki derken çubuğu hareketsiz tut.",
+          "ipucu": "Bir aşağı, üç yukarı.",
+          "en": {
+            "baslik": "Put a rest between sounds",
+            "anlatim": "Near the top, make a short downward scrape on one. Wait on two. Scrape briefly back up on three. Wait on four.",
+            "ipucu": "Down on one, up on three.",
+            "bak": "Does the upstroke land on three?",
+            "kurtarma": "If you come back on two, keep the stick still as you say two."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Susun yerini değiştir",
+          "anlatim": "İki kez dörde kadar say. İlk turda bir ve ikide, sonraki turda bir ve üçte çal. Her turda üstte kısa aşağı ve kısa yukarı sıyır.",
+          "bak": "İkinci turda dönüşü bekletebildin mi?",
+          "kontrol": "Önce bitişik, sonra aralıklı iki ses duyuluyor.",
+          "kurtarma": "Karışırsa yalnız yukarı dönüşleri düşün. Önce ikide, sonra üçte.",
+          "ipucu": "İlk çift yakın, ikinci çift aralıklı.",
+          "en": {
+            "baslik": "Move the rest",
+            "anlatim": "Count to four twice. Play on one and two the first time, then on one and three. Each time, use a short downstroke and a short upstroke near the top.",
+            "ipucu": "First pair close, second pair spaced out.",
+            "bak": "Did you delay the return in the second round?",
+            "kurtarma": "If you get lost, focus on the upstrokes. First on two, then on three."
+          },
+          "hedef": {
+            "desen": "TT--T-T-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-5",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Uzun ve kısa sesleri bağla",
+      "en": "Connect long and short sounds",
+      "alt": "Bir uzun çıkıştan iki kısa sese geç",
+      "alt_en": "Follow a long upstroke with two short sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üstte buluşma",
+          "anlatim": "Altta kısa inişten hemen sonra en üste kadar sıyır. Bekle. Orada kısa aşağı ve kısa yukarı sıyır.",
+          "bak": "Kısa çift nerede başlıyor?",
+          "kontrol": "Uzun çıkışın bittiği yerde kısa çift başlıyor.",
+          "kurtarma": "Elin alta dönüyorsa çıkış sonunda çubuğu üst uçta beklet.",
+          "ipucu": "Üste var, orada kal.",
+          "en": {
+            "baslik": "Meet at the top",
+            "anlatim": "After a brief downstroke at the bottom, scrape all the way up. Pause. Right there, make a short downstroke and a short upstroke.",
+            "ipucu": "Reach the top and stay there.",
+            "bak": "Where does the short pair begin?",
+            "kurtarma": "If your hand goes back down, pause with the stick at the top after the long scrape."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çıkışı iki sayıya yay",
+          "anlatim": "Altta kısa inişi hazırlık olarak çal. Birde yukarı sıyırmaya başla, ikide sürdür. Üçe gelmeden üst uca varıp dur.",
+          "bak": "İki derken çubuk hâlâ yukarı gidiyor mu?",
+          "kontrol": "Birden üçün hemen öncesine kadar tek bir sıyırma duyuluyor.",
+          "kurtarma": "İkide tepeye vardıysan yukarı daha yavaş çık.",
+          "ipucu": "Bir ve iki boyunca yukarı.",
+          "en": {
+            "baslik": "Spread the upstroke over two counts",
+            "anlatim": "Play the brief downstroke at the bottom as a pickup. Start scraping up on one and keep going through two. Reach the top and stop just before three.",
+            "ipucu": "Up through one and two.",
+            "bak": "Is the stick still moving up as you say two?",
+            "kurtarma": "If you reach the top on two, move up more slowly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç ve dörtte cevap ver",
+          "anlatim": "Kısa hazırlık inişini yap. Bir ve ikide uzun çıkışı çal. Üçte üstten kısa aşağı, dörtte kısa yukarı sıyır.",
+          "bak": "Üçte yön değişiyor mu?",
+          "kontrol": "Uzun sesin ardından iki kısa ses ayrı ayrı duyuluyor.",
+          "kurtarma": "Üçe yetişemiyorsan önce daha yavaş sayarak dene.",
+          "ipucu": "Uzun çık, kısa in, kısa çık.",
+          "en": {
+            "baslik": "Answer on three and four",
+            "anlatim": "Make the short downward pickup. Play the long upstroke through one and two. Scrape briefly down from the top on three and back up on four.",
+            "ipucu": "Long up, short down, short up.",
+            "bak": "Do you reverse direction on three?",
+            "kurtarma": "If you miss three, try counting more slowly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-6",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Güiro ile soru ve cevap",
+      "en": "Call and response on güiro",
+      "alt": "Dörder sayılık iki cümleyi birleştir",
+      "alt_en": "Join two four-count phrases",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Altta kısa bir hazırlık inişi yap. Bir ve iki boyunca yukarı sıyır. Üçte üstten kısa aşağı, dörtte kısa yukarı çal. Üstte kal.",
+          "bak": "Dörtte çubuk nerede bitiyor?",
+          "kontrol": "Çubuk cevaba hazır, üst uçta duruyor.",
+          "kurtarma": "Çubuk aşağıda kaldıysa üçte aşağı, dörtte yukarı yönünü tek başına çalış.",
+          "ipucu": "Soruyu yukarıda bitir.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Start with a short downward pickup at the bottom. Scrape up through one and two. Play a short downstroke from the top on three and a short upstroke on four. Stay at the top.",
+            "ipucu": "End the call at the top.",
+            "bak": "Where does the stick finish on four?",
+            "kurtarma": "If the stick ends up low, practise just the downstroke on three and the upstroke on four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Üstte birde kısa aşağı sıyır, ikide sus. Üçte kısa yukarı sıyır, dörtte sus. Sorudaki sayma hızını koru.",
+          "bak": "Suslarda sayma hızın değişiyor mu?",
+          "kontrol": "Kısa seslerin arasında bir sayılık boşluk var.",
+          "kurtarma": "Sus kısalıyorsa dört sayıyı da aynı sesle söyle.",
+          "ipucu": "Bir ve üçte cevap ver.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Near the top, scrape briefly down on one and rest on two. Scrape briefly up on three and rest on four. Keep the same counting pace as in the call.",
+            "ipucu": "Answer on one and three.",
+            "bak": "Does your counting speed change during the rests?",
+            "kurtarma": "If the rest gets shorter, say all four counts at the same volume."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkisini ara vermeden çal",
+          "anlatim": "Kısa hazırlık inişinden sonra iki kez dörde kadar say. İlk turda bir ve ikide uzun çık, üçte kısa in, dörtte kısa çık. Hemen ikinci tura geç. Birde kısa in, ikide sus, üçte kısa çık, dörtte sus.",
+          "bak": "İlk turun dördüyle sonraki bir arasında fazladan bekledin mi?",
+          "kontrol": "Sorunun son iki sesiyle cevabın ilk sesi eşit aralıklarla duyuluyor.",
+          "kurtarma": "Geçişte duruyorsan sadece üç, dört, bir sayarak üstte kısa aşağı, yukarı, aşağı çal. Sonra baştan dene.",
+          "ipucu": "Dörtten bire geçerken üstte kal.",
+          "en": {
+            "baslik": "Join the phrases without a break",
+            "anlatim": "After the short downward pickup, count to four twice. First go up through one and two, briefly down on three and briefly up on four. Go straight into the next round. Short down on one, rest on two, short up on three, rest on four.",
+            "ipucu": "Stay near the top from four to one.",
+            "bak": "Was there an extra pause between the first four and the next one?",
+            "kurtarma": "If you pause at the join, count just three, four, one and play short strokes down, up, down near the top. Then try again from the start."
+          }
+        }
+      ]
+    }
+  ]
+}
