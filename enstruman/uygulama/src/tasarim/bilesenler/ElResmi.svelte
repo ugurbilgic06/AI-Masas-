@@ -39,13 +39,13 @@
   .parmak,
   .avuc {
     fill: #ffffff;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2.4;
   }
 
   .bilek {
-    fill: #9ce6ff;
-    stroke: #102e28;
+    fill: #97b7ab;
+    stroke: #301c13;
     stroke-width: 2.4;
   }
 
@@ -55,12 +55,12 @@
 
   .parmak.yan,
   .ek.yan {
-    fill: #bef544;
+    fill: url(#pearl);
   }
 
   text {
-    font: 800 11px/1 var(--govde, system-ui);
+    font: 700 14px/1 var(--govde, system-ui);
     text-anchor: middle;
-    fill: #102e28;
+    fill: #301c13;
   }
 </style>

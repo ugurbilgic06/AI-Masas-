@@ -10,6 +10,7 @@
   import { adCevir } from "../muzik/nota";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
 
   let { id }: { id: string } = $props();
 
@@ -52,13 +53,13 @@
   <header class="ust-cubuk">
     <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
     <span class="orta-baslik">{bolge}</span>
-    <span class="bosluk-44" aria-hidden="true"></span>
+    <AnaSayfaDugmesi />
   </header>
 
   {#if e}
     <div class="sayfa">
       <div class="kahraman alan aile-{e.aile}">
-        <EnstrumanResmi {e} kivilcim={e.katman === "tam"} olcek={0.7} />
+        <EnstrumanResmi {e} olcek={0.94} />
       </div>
 
       <div class="ad-satir">
@@ -160,9 +161,10 @@
   }
 
   .kahraman {
-    height: 150px;
+    height: clamp(164px, 26vh, 260px);
+    box-shadow: var(--golge-kart);
     margin-top: 4px;
-    border-radius: 26px;
+    border-radius: var(--r-kart);
   }
 
   .ad-satir {
@@ -268,8 +270,12 @@
   }
 
   .yol {
-    margin: 8px 0 0;
-    padding: 0;
+    margin: 12px 0 0;
+    padding: 0 12px;
+    border: 1px solid var(--cizgi);
+    border-radius: var(--r-kart);
+    background: var(--beyaz);
+    box-shadow: var(--golge-kart);
     list-style: none;
   }
 
@@ -278,7 +284,7 @@
     align-items: center;
     gap: 12px;
     width: 100%;
-    min-height: 52px;
+    min-height: 68px;
     padding: 8px 0;
     color: var(--murekkep);
     font-size: 15px;
@@ -294,18 +300,19 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 29px;
-    height: 29px;
-    border-radius: 10px;
-    background: var(--keten);
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    border: 1px solid var(--cizgi);
+    background: var(--ikincil-dugme);
     color: var(--ikincil);
     font-size: 13px;
     font-weight: 700;
   }
 
   .siradaki .numara {
-    background: var(--vurgu);
-    color: #102e28;
+    background: var(--bakir);
+    color: var(--vurgu-ustu);
   }
 
   .bitti .numara {

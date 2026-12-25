@@ -30,7 +30,6 @@
   import ElResmi from "../tasarim/bilesenler/ElResmi.svelte";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import { durusAynali } from "../tasarim/durus";
-  import { PATLAMA } from "../tasarim/resimler";
   import Klavye from "../tasarim/bilesenler/Klavye.svelte";
   import NotaDizisi from "../tasarim/bilesenler/NotaDizisi.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
@@ -39,6 +38,7 @@
   import VurusDeseni from "../tasarim/bilesenler/VurusDeseni.svelte";
   import VurusRehberi from "../tasarim/bilesenler/VurusRehberi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
   import SonucKarti from "../tasarim/bilesenler/SonucKarti.svelte";
 
   let { id, adim: ilkAdim, canli: canliIste = false, donus = false }: { id: string; adim?: number; canli?: boolean; donus?: boolean } = $props();
@@ -75,6 +75,8 @@
   const ucretsizDk = $derived(ui.durum.kalan_sn != null && !ui.aboneMi ? Math.floor(ui.durum.kalan_sn / 60) : 0);
   let takilirsan = $state(false);
   let video = $state<HTMLVideoElement>();
+  let akortPaneli = $state<ReturnType<typeof AkortPaneli>>();
+  let cubukBoyu = $state(0);
   let kaydirici = $state<HTMLElement>();
   /** Hoca "dinle" dediğinde akort ve bul alıştırmalarında ölçüm bitince raporu bekleyen. */
   let bekleyenRapor: ((r: string | null) => void) | null = null;
@@ -94,6 +96,7 @@
   const rehber = $derived(zamanli && adim?.tur !== "serbest" && !(puansiz && adim?.tur === "akor"));
   const vDesen = $derived(adim?.tur === "vurmali" && adim.hedef?.desen ? desenCoz(adim.hedef.desen, { bolum: adim.hedef.bolum, olcu: adim.hedef.olcu_yazi, ad: adimMetni(adim, "baslik") }) : null);
   const akorAdlari = $derived(h.akorlar ? [...new Set(h.akorlar.split(/\s+/).filter(Boolean))] : []);
+  const tekAkor = $derived(adim?.tur === "akor" && akorAdlari.length === 1 && !!sekiller[akorAdlari[0]] && !!h.vurus && h.vurus.trim().split(/\s+/).length <= 4);
   const etkinAkor = $derived.by(() => {
     const p = calisPlan;
     if (!p || alistirma.vurus < 0) return null;
@@ -271,22 +274,26 @@
     hoca?.yerelSes(1800);
   }
 
-  // Canlı derste şerit küçük ekranın yarısını kaplar: hoca duruşu anlatırken resmi şeridin altına gelsin.
+  // Duraklatma ve izin kartlarıyla açılan kamera, orta bölümün en üstünde.
+  $effect(() => {
+    if (hocaNeden || hoca?.hal === "bekliyor" || hoca?.hal === "hazirlik" || hoca?.kameraAcik || (bitti && !gecici)) {
+      kaydirici?.scrollTo({ top: 0 });
+    }
+  });
+
+  // Canlı derste duruş anlatılırken resmi görünür alana getir.
   $effect(() => {
     if (hoca?.hal !== "canli" || gecici || !adimlar[no]?.cizim) return;
     const z = setTimeout(resimGorunsun, 350);
     return () => clearTimeout(z);
   });
 
-  /** Alıştırmanın resmini (duruş, vuruş rehberi, sap, akor şekli, klavye) canlı hocanın yapışkan şeridiyle alttaki düğmelerin
-   *  arasına getirir (ikisi de üstünü örtmesin); zaten tam görünüyorsa kaydırmaz. */
+  // Başlık ve alt denetimler kaydırıcının dışında kalır.
   function resimGorunsun() {
     const el = kaydirici?.querySelector<HTMLElement | SVGElement>(".durus, .gorsel :is(.bul, .rehber, .sap, .akorlar, .klavye), .tanis-rehber :is(.rehber, .sap)");
     if (!el || !kaydirici) return;
     const kutu = kaydirici.getBoundingClientRect();
-    const cubuk = kutu.top + (parseFloat(getComputedStyle(kaydirici).getPropertyValue("--ust")) || 0);
-    const ust = Math.max(cubuk, kaydirici.querySelector<HTMLElement>(".sahne")?.getBoundingClientRect().bottom ?? cubuk);
-    const alt = Math.min(kutu.bottom, kaydirici.querySelector<HTMLElement>(".alt-alan")?.getBoundingClientRect().top ?? kutu.bottom);
+    const { top: ust, bottom: alt } = kutu;
     const r = el.getBoundingClientRect();
     if (r.top >= ust + 8 && r.bottom <= alt - 8) return;
     kaydirici.scrollBy({ top: r.top - ust - 12, behavior: "smooth" });
@@ -595,6 +602,27 @@
   </div>
 {/snippet}
 
+{#snippet ilerleme()}
+  {#if digerSonuc}
+    <button type="button" class="dugme" onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{no + 1 < adimlar.length ? t("Sonraki") : t("Dersi bitir")} <Simge ad="ileri" boyut={18} /></button>
+  {:else if gecici}
+    <button type="button" class="dugme ince" onclick={geciciKaldir}>{t("Kapat")}</button>
+  {:else}
+    <button type="button" class="dugme ince" onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{t("Bu alıştırmayı geç")}</button>
+  {/if}
+{/snippet}
+
+{#snippet tempoAyari()}
+  <section class="ayarlar">
+    <div class="tempo">
+      <button type="button" class="ikon-dugme" aria-label={t("Yavaşlat")} disabled={calisiyor} onclick={() => tempoDegistir(-5)}><Simge ad="eksi" /></button>
+      <span class="tempo-sayi"><b class="sayi">{alistirma.gecerliTempo}</b> <small>{t("vuruş/dk")}</small></span>
+      <button type="button" class="ikon-dugme" aria-label={t("Hızlandır")} disabled={calisiyor} onclick={() => tempoDegistir(5)}><Simge ad="arti" /></button>
+    </div>
+    <button type="button" class={["cip", { sec: alistirma.metronomAcik }]} aria-pressed={alistirma.metronomAcik} disabled={calisiyor} onclick={() => (alistirma.metronomAcik = !alistirma.metronomAcik)}><Simge ad="metronom" boyut={16} /> {t("Metronom")}</button>
+  </section>
+{/snippet}
+
 {#snippet resim()}
   {#if resimAkorlari.length}
     <div class="akorlar">
@@ -606,20 +634,22 @@
   {/if}
 {/snippet}
 
-<main class="ekran ders" bind:this={kaydirici}>
+<main class={["ekran ders", { "canli": !!hoca }]} style:--denetimler={hoca?.hal === "canli" ? cubukBoyu + "px" : "var(--alt)"}>
   <div class="ust-cubuk">
-    <button type="button" class="ikon-dugme cerceveli" aria-label={t("Dersten çık")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
+    <!-- Canlı derste başlık dar (süre ve kapatma düğmesi yanında): çıkış tek düğme olur ve ana sayfaya götürür. -->
+    <button type="button" class="ikon-dugme cerceveli" aria-label={t("Dersten çık")} onclick={() => (hoca ? ui.anaSayfa() : ui.geri())}><Simge ad={hoca ? "ev" : "geri"} /></button>
     <span class="orta-baslik">{ders && e ? `${enstrumanAdi(e)} · ${t("Ders {0}", ders.sira)}` : e ? t("{0} ile tanış", enstrumanAdi(e)) : ""}</span>
-    {#if !hoca && e}
-      <button type="button" class="ikon-dugme hoca-simge" aria-label={t("Canlı hocayla çal")} onclick={() => hocaHazirla()}><Simge ad="hoca" /></button>
+    {#if !hoca}
+      {#if e}<button type="button" class="ikon-dugme hoca-simge" aria-label={t("Canlı hocayla çal")} onclick={() => hocaHazirla()}><Simge ad="hoca" /></button>{/if}
+      <AnaSayfaDugmesi />
     {:else}
       <span class="bosluk"></span>
     {/if}
   </div>
 
-  <div class="sayfa">
+  <div class={["sayfa", { "calisma": !!adim && (gecici || (!tanis && !bitti)) }]} bind:this={kaydirici}>
     {#if hoca}
-      <CanliKatman {hoca} bind:video cagir={hocayiCagir} kapat={hocayiKapat} />
+      <CanliKatman {hoca} bind:cubukBoyu bind:video cagir={hocayiCagir} kapat={hocayiKapat} />
     {/if}
     {#if hocaNeden}
       <div class="kart bilgi-kart" role="status">
@@ -659,24 +689,12 @@
             <li>{t("Başlamak için ne gerekir?")}</li>
           </ul>
         </div>
-        {#if !hoca}<button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Canlı hocayla tanış")}</button>{/if}
       </section>
     {:else if bitti && ders && !gecici}
       <section class="bitti">
-        <div class="kutlama">
-          <svg class="patlama" viewBox="0 0 100 100" aria-hidden="true">{@html PATLAMA}</svg>
-          <span class="madalya" aria-hidden="true"><Simge ad="yildiz" boyut={40} /></span>
-        </div>
+        {#if e}<div class="kutlama"><EnstrumanResmi {e} /></div>{/if}
         <h1 class="gosteri">{t("Ders bitti!")}</h1>
         <p class="ozet">{t("{0}: {1}/{2} alıştırma tamam.", dersBasligi(ders), il.tamam.length, adimlar.length)}</p>
-        {#if e}
-          {const sonraki = $derived(ui.dersleri(e.id).find((d) => d.sira === ders.sira + 1))}
-          {#if sonraki}
-            <button type="button" class="dugme" onclick={() => ui.git({ ad: "ders", id: sonraki.id })}>{t("Sonraki ders: {0}", dersBasligi(sonraki))}</button>
-          {/if}
-        {/if}
-        <button type="button" class="dugme ikincil" onclick={() => ui.sekme("calis")}>{t("Çalış ekranına dön")}</button>
-        <button type="button" class="dugme ince" onclick={() => adimaGit(0)}>{t("Dersi baştan al")}</button>
       </section>
     {:else if adim && e}
       {#if gecici}
@@ -702,13 +720,10 @@
           <DurusResmi ad={adim.cizim} etiket={adimMetni(adim, "baslik")} {solak} />
           {#if solak && durusAynali(adim.cizim)}<p class="kucuk soluk-yazi solak-notu">{t("Solak düzen açık: resim sana göre çevrildi. Yazıdaki sağ ve solu ters oku.")}</p>{/if}
         {/if}
-        <p class="anlatim">{adimMetni(adim, "anlatim")}</p>
-        {#if puansiz}<p class="kucuk soluk-yazi">{t("Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.")}</p>{/if}
-        {#if adim.ipucu}<p class="ipucu"><Simge ad="bilgi" boyut={18} /> <span>{adimMetni(adim, "ipucu")}</span></p>{/if}
       </section>
       {/if}
 
-      <section class="gorsel">
+      <section class={["gorsel", { "durus-adimi": adim.tur === "durus" }]}>
         {#if alistirma.hal === "sayim"}
           <!-- Resmin köşesinde: öğrenci sayarken ilk notanın yerini görüp parmağını hazırlasın. -->
           <div class="sayim" aria-live="assertive">{#key alistirma.sayim}<span>{alistirma.sayim}</span>{/key}</div>
@@ -718,26 +733,38 @@
           {#if piyano}
             <Klavye notalar={[...new Set(calisPlan.notalar.map((n) => n.midi).filter((m) => m != null))]} etkin={calisPlan.notalar[notaSirasi]?.midi ?? null} ad={ui.adlandirma} />
           {:else if sapVar}
-            <SapResmi enst={e} ad={ui.adlandirma} yerler={sapYerleri} etkin={etkinYer ? [etkinYer] : null} vurusNo={notaSirasi} sonraki={sonrakiYer} {solak} cal={notaCal} kilitli={calisiyor || alistirma.hal === "degerlendiriliyor"} />
+            <SapResmi enst={e} ad={ui.adlandirma} yerler={sapYerleri} isaretler={alistirma.sonuc?.isaretler} etkin={etkinYer ? [etkinYer] : null} vurusNo={notaSirasi} sonraki={sonrakiYer} {solak} cal={notaCal} kilitli={calisiyor || alistirma.hal === "degerlendiriliyor"} />
           {/if}
           <NotaDizisi notalar={calisPlan.notalar} ad={ui.adlandirma} vurus={alistirma.konum} isaretler={alistirma.sonuc?.isaretler} />
           {#if h.eslik}<p class="kucuk soluk-yazi">{t("Sol el eşliği: {0}", notaListesi(h.eslik).map((m) => (m == null ? "·" : notaAdi(m, ui.adlandirma))).join(" "))}</p>{/if}
         {:else if adim.tur === "akor"}
-          <div class="akorlar">
-            {#each akorAdlari as ad (ad)}
-              {#if sekiller[ad]}
-                <AkorSekli {ad} sekil={sekiller[ad]} {solak} durum={akorDurumu[ad]} etkin={etkinAkor === ad} />
-              {:else if piyano && ui.katalog.piyano_akor[ad]}
-                <div class={["piyano-akor", akorDurumu[ad], { etkin: etkinAkor === ad }]}>
-                  <b>{ad}</b>
-                  <Klavye notalar={notaListesi(ui.katalog.piyano_akor[ad]).filter((m) => m != null)} ad={ui.adlandirma} aralik={[48, 71]} />
-                </div>
-              {:else}
-                <span class="akor-adi">{ad}</span>
-              {/if}
-            {/each}
-            {#if akorAdlari.length === 1 && sekiller[akorAdlari[0]]}{@render parmaklar(akorAdlari[0])}{/if}
-          </div>
+          {#if tekAkor && h.vurus}
+            {const ad = $derived(akorAdlari[0])}
+            <div class="akorlar tek-akor kart">
+              <AkorSekli {ad} sekil={sekiller[ad]} {solak} durum={akorDurumu[ad]} etkin={etkinAkor === ad} />
+              <div class="ritim">
+                <RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.konum} />
+                {@render tempoAyari()}
+              </div>
+            </div>
+            {@render parmaklar(ad)}
+          {:else}
+            <div class="akorlar">
+              {#each akorAdlari as ad (ad)}
+                {#if sekiller[ad]}
+                  <AkorSekli {ad} sekil={sekiller[ad]} {solak} durum={akorDurumu[ad]} etkin={etkinAkor === ad} />
+                {:else if piyano && ui.katalog.piyano_akor[ad]}
+                  <div class={["piyano-akor", akorDurumu[ad], { etkin: etkinAkor === ad }]}>
+                    <b>{ad}</b>
+                    <Klavye notalar={notaListesi(ui.katalog.piyano_akor[ad]).filter((m) => m != null)} ad={ui.adlandirma} aralik={[48, 71]} />
+                  </div>
+                {:else}
+                  <span class="akor-adi">{ad}</span>
+                {/if}
+              {/each}
+              {#if akorAdlari.length === 1 && sekiller[akorAdlari[0]]}{@render parmaklar(akorAdlari[0])}{/if}
+            </div>
+          {/if}
           {#if akorAdlari.length > 1 || etkinAkor}
             <p class="akor-sirasi" aria-label={t("Akor sırası")}>
               {#each h.akorlar?.split(/\s+/).filter(Boolean) ?? [] as ad, i (i)}
@@ -746,14 +773,14 @@
               <span class="soluk-yazi">· {akorAdlari.map((a) => akorOkunusu(a, ui.adlandirma, dil())).join(", ")}</span>
             </p>
           {/if}
-          {#if h.vurus}<RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.konum} />{/if}
+          {#if h.vurus && !tekAkor}<RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.konum} />{/if}
         {:else if adim.tur === "vurmali" && vDesen}
           <VurusDeseni desen={vDesen} konum={alistirma.konum} enstId={e.id} tempo={alistirma.gecerliTempo} {solak} cal={rehberDokun} kilitli={calisiyor || alistirma.hal === "degerlendiriliyor"} zorla={rehberGoster} />
         {:else if adim.tur === "ritim" && h.vurus}
           {@render resim()}
           <RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.konum} />
         {:else if !puansiz && adim.tur === "akort"}
-          <AkortPaneli enst={e} bitir={(r, b) => olcumBitti(r, b, b ? t("Akort tamam") : t("Akort ölçüldü"))} />
+          <AkortPaneli bind:this={akortPaneli} enst={e} bitir={(r, b) => olcumBitti(r, b, b ? t("Akort tamam") : t("Akort ölçüldü"))} />
         {:else if !puansiz && adim.tur === "bul" && h.notalar}
           {#key no}
             <BulPaneli enst={e} hedefler={h.notalar.split(/\s+/).filter(Boolean)} konum={h.konum} {solak} duyuldu={resimGorunsun} bitir={(r, b) => olcumBitti(r, b, b ? t("Buldun!") : t("Bir dahaki sefere"))} />
@@ -778,14 +805,7 @@
       </section>
 
       {#if rehber}
-        <section class="ayarlar">
-          <div class="tempo">
-            <button type="button" class="ikon-dugme" aria-label={t("Yavaşlat")} disabled={calisiyor} onclick={() => tempoDegistir(-5)}><Simge ad="eksi" /></button>
-            <span class="tempo-sayi"><b class="sayi">{alistirma.gecerliTempo}</b> <small>{t("vuruş/dk")}</small></span>
-            <button type="button" class="ikon-dugme" aria-label={t("Hızlandır")} disabled={calisiyor} onclick={() => tempoDegistir(5)}><Simge ad="arti" /></button>
-          </div>
-          <button type="button" class={["cip", { sec: alistirma.metronomAcik }]} aria-pressed={alistirma.metronomAcik} disabled={calisiyor} onclick={() => (alistirma.metronomAcik = !alistirma.metronomAcik)}><Simge ad="metronom" boyut={16} /> {t("Metronom")}</button>
-        </section>
+        {#if !tekAkor}{@render tempoAyari()}{/if}
         {#if !puansiz && alistirma.metronomAcik && !ui.kayit.ayar.kulaklik}
           <!-- Hoparlörden gelen tık mikrofona girip vuruş sanılıyordu (Uğur, 21 Ara); ölçülen çalışta tık yalnız kulaklıkta. -->
           <p class="tik-not">{t("Sen çalarken tık yalnız kulaklıkta duyulur; hoparlörden gelen tık vuruş sanılır. Başlangıç sayımı her zaman duyulur.")}</p>
@@ -802,6 +822,11 @@
         <SonucKarti {sonuc} />
       {/if}
 
+      {#if !gecici}
+        <p class="anlatim">{adimMetni(adim, "anlatim")}</p>
+        {#if puansiz}<p class="kucuk soluk-yazi">{t("Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.")}</p>{/if}
+        {#if adim.ipucu}<p class="ipucu"><Simge ad="bilgi" boyut={18} /> <span>{adimMetni(adim, "ipucu")}</span></p>{/if}
+      {/if}
       {#if adim.bak || adim.kurtarma}
         <section class="kendine">
           {#if adim.bak}<p><b>{t("Kendine bak:")}</b> {adimMetni(adim, "bak")}</p>{/if}
@@ -829,6 +854,11 @@
           {:else}
             <button type="button" class="dugme" onclick={hazirim}>{no + 1 < adimlar.length ? t("Hazırım") : t("Dersi bitir")} <Simge ad="ileri" boyut={18} /></button>
           {/if}
+        {:else if adim.tur === "akort"}
+          <div class="iki">
+            <button type="button" class={["dugme", { ikincil: !!digerSonuc }]} onclick={() => akortPaneli?.olcumuBitir()}>{t("Ölçümü bitir")}</button>
+            {@render ilerleme()}
+          </div>
         {:else if zamanli}
           {#if calisiyor}
             {#if adim.tur === "serbest"}
@@ -869,16 +899,31 @@
           {/if}
         {:else if adim.tur === "durus"}
           <button type="button" class="dugme" onclick={hazirim}>{t("Hazırım")} <Simge ad="ileri" boyut={18} /></button>
-        {:else if digerSonuc}
-          <button type="button" class="dugme" onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{no + 1 < adimlar.length ? t("Sonraki") : t("Dersi bitir")} <Simge ad="ileri" boyut={18} /></button>
-        {:else if gecici}
-          <button type="button" class="dugme ince" onclick={geciciKaldir}>{t("Kapat")}</button>
         {:else}
-          <button type="button" class="dugme ince" onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{t("Bu alıştırmayı geç")}</button>
+          {@render ilerleme()}
         {/if}
         {#if !hoca && !calisiyor}
           <button type="button" class="hocaya-sor" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={18} />{t("Canlı hocaya sor")}</button>
         {/if}
+      </div>
+    </div>
+  {:else if tanis && e && !gecici && !hoca}
+    <div class="alt-alan eylem">
+      <div class="eylem-ic">
+        <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Canlı hocayla tanış")}</button>
+      </div>
+    </div>
+  {:else if bitti && ders && !gecici && !tanis}
+    <div class="alt-alan eylem">
+      <div class="eylem-ic bitis-dugmeleri">
+        {#if e}
+          {const sonraki = $derived(ui.dersleri(e.id).find((d) => d.sira === ders.sira + 1))}
+          {#if sonraki}
+            <button type="button" class="dugme" onclick={() => ui.git({ ad: "ders", id: sonraki.id })}>{t("Sonraki ders: {0}", dersBasligi(sonraki))}</button>
+          {/if}
+        {/if}
+        <button type="button" class="dugme ikincil" onclick={() => ui.sekme("calis")}>{t("Çalış ekranına dön")}</button>
+        <button type="button" class="dugme ince" onclick={() => adimaGit(0)}>{t("Dersi baştan al")}</button>
       </div>
     </div>
   {/if}
@@ -908,28 +953,40 @@
 {/if}
 
 <style>
+  /* Dar ekranda ana sayfa düğmesiyle sığmayan başlık kesilmesin, iki satıra insin. */
+  .ust-cubuk .orta-baslik { white-space: normal; line-height: 1.2; text-wrap: balance; }
   .ders {
     display: flex;
     flex-direction: column;
-    /* Hoca şeridi uzayınca altındaki resim de insin; Android kaydırmayı sabitleyip resmi şeridin altında bırakıyordu. */
-    overflow-anchor: none;
-    /* Durum çubuğunun payı başlıkta: kaydırıcının iç boşluğu yapışkan şeridin üstüne bir kez daha ekleniyordu. */
-    padding-top: 0;
+    padding-bottom: var(--denetimler);
+    overflow: hidden;
   }
-
   .ders > .ust-cubuk {
-    min-height: calc(var(--ust) + 60px);
-    padding-top: calc(var(--ust) + 8px);
+    flex: none;
+    min-height: 58px;
+    padding-block: 5px;
+    background: var(--serit);
+    border-bottom: 1px solid var(--cizgi);
   }
-
+  .ders.canli .ust-cubuk { padding-right: 179px; gap: 5px; }
+  /* Canlı derste süre ve düğmeler yanında dar kalır: başlık en çok iki satır, sözcük ortadan bölünmez. */
+  .ders.canli .orta-baslik { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-align: start; white-space: normal; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; font-size: 13px; line-height: 1.15; }
   .ders > .sayfa {
-    flex: 1 0 auto;
-    padding-bottom: 24px;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-anchor: none;
+    padding-bottom: 18px;
   }
-
-  .bosluk {
-    width: 44px;
-  }
+  .sayfa > :global(*) { flex: none; min-width: 0; }
+  .calisma > :global(.sahne:not(.bekle):not(.kamerali)) { order: 2; }
+  .calisma > .adimlar, .calisma > .adim, .calisma > .gorsel { order: 1; }
+  .calisma > .ayarlar, .calisma > .tik-not, .calisma > .anlatim, .calisma > .ipucu,
+  .calisma > .kendine { order: 3; }
+  .calisma > :global(.sonuc), .calisma > .bilgi-kart:not([role="status"]) { order: 2; }
+  .bosluk { width: 0; }
 
   .bilgi-kart {
     margin-top: 12px;
@@ -952,53 +1009,31 @@
     margin: -6px 0 -4px;
   }
 
-  .adimlar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-  }
-
+  .adimlar { display: flex; gap: 3px; overflow-x: auto; margin-block: 4px; }
   .adim-nokta {
+    position: relative;
+    flex: 0 0 48px;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid var(--kontrol-cizgi);
-    border-radius: 12px;
-    background: var(--beyaz);
     color: var(--ikincil);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
   }
-
-  .adim-nokta.tamam {
-    border-color: var(--basari-zemin);
-    background: var(--basari-zemin);
-    color: var(--basari);
+  .adim-nokta::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    width: 90%;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--kenarlik);
   }
-
-  .adim-nokta.simdiki {
-    width: 52px;
-    border-color: var(--vurgu-ustu);
-    background: var(--vurgu);
-    color: var(--vurgu-ustu);
-  }
-
-  .adim {
-    margin-top: 18px;
-  }
-
-  .adim-ust {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .adim-baslik {
-    margin-top: 12px;
-  }
-
+  .adim-nokta.tamam { color: var(--basari); }
+  .adim-nokta.simdiki { color: var(--vurgu-yazi); background: var(--keten); border-radius: 12px; }
+  .adim-nokta.tamam::after, .adim-nokta.simdiki::after { background: currentColor; }
+  .adim-ust { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .adim-ust .tam { background: transparent; color: var(--vurgu-yazi); font-size: 14px; padding: 0; }
+  .adim-baslik { margin-top: 6px; font-size: 29px; line-height: 1.13; }
   .hoca-simge {
     background: var(--hoca-zemin);
     color: var(--murekkep);
@@ -1010,7 +1045,7 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    min-height: 44px;
+    min-height: 48px;
     margin-top: 6px;
     color: var(--vurgu-yazi);
     font-size: 14.5px;
@@ -1053,18 +1088,20 @@
     position: relative;
     display: grid;
     gap: 12px;
-    margin-top: 18px;
+    margin-top: 12px;
+    grid-template-columns: minmax(0, 1fr);
   }
+  .gorsel.durus-adimi { margin-top: 0; }
 
   .sayim {
     position: absolute;
     z-index: 5;
-    top: -8px;
+    top: -16px;
     right: -6px;
     display: grid;
     place-items: center;
-    width: 82px;
-    height: 82px;
+    width: 60px;
+    height: 60px;
     border: 3px solid var(--vurgu-ustu);
     border-radius: 50%;
     background: var(--vurgu);
@@ -1073,8 +1110,8 @@
 
   .sayim span {
     font-family: var(--baslik);
-    font-size: 54px;
-    font-weight: 800;
+    font-size: 38px;
+    font-weight: 600;
     line-height: 1;
     animation: sayim-vur 200ms ease-out;
   }
@@ -1108,6 +1145,31 @@
     text-align: center;
   }
 
+  .tek-akor {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    align-items: center;
+    padding: 9px;
+    gap: 8px;
+  }
+  .tek-akor :global(.sekil) { box-shadow: none; border-color: transparent; }
+  .tek-akor :global(.sekil.etkin) { border-color: var(--vurgu-yazi); }
+  .ritim .ayarlar { margin-top: 6px; gap: 2px; }
+  .ritim .tempo { gap: 0; padding: 0; width: 100%; border-radius: 15px; border-color: var(--cizgi); }
+  .ritim .tempo-sayi { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.1; }
+  .ritim .tempo-sayi small { display: block; }
+  .ritim .cip { width: 100%; justify-content: center; padding: 4px; white-space: normal; font-size: 13px; }
+  .gorsel > .parmaklar {
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    max-width: none;
+    text-align: start;
+  }
+  @media (max-width: 350px) {
+    .tek-akor { padding: 5px; gap: 4px; }
+    .ritim .tempo-sayi b { font-size: 15px; }
+  }
+
   .piyano-akor {
     display: grid;
     gap: 4px;
@@ -1121,7 +1183,7 @@
   .piyano-akor b {
     font-family: var(--baslik);
     font-size: 24px;
-    font-weight: 800;
+    font-weight: 600;
   }
 
   .piyano-akor.etkin {
@@ -1141,7 +1203,7 @@
   .akor-adi {
     font-family: var(--baslik);
     font-size: 40px;
-    font-weight: 800;
+    font-weight: 600;
   }
 
   .akor-sirasi {
@@ -1168,7 +1230,7 @@
   .sure {
     font-family: var(--baslik);
     font-size: 72px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1;
   }
 
@@ -1245,13 +1307,15 @@
     justify-self: start;
   }
 
-  :global(.sonuc) {
+  .sayfa > :global(.sonuc) {
     margin-top: 16px;
   }
 
   .tanis,
   .bitti {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     justify-items: start;
     gap: 12px;
     margin-top: 18px;
@@ -1302,8 +1366,9 @@
     list-style: disc;
   }
 
-  .tanis .hoca-dugme {
-    width: 100%;
+  .bitis-dugmeleri {
+    display: grid;
+    gap: 6px;
   }
 
   .bitti {
@@ -1312,32 +1377,10 @@
   }
 
   .kutlama {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: 170px;
-    border-radius: 27px;
-    background: var(--vurgu);
+    height: clamp(160px, 28vh, 300px);
+    border-radius: var(--r-kart);
     overflow: hidden;
-  }
-
-  .patlama {
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    color: var(--hoca);
-  }
-
-  .madalya {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 84px;
-    height: 84px;
-    border: 3px solid #102e28;
-    border-radius: 50%;
-    background: var(--sari);
-    color: #102e28;
+    box-shadow: var(--golge-kart);
   }
 
   .bitti .gosteri {
@@ -1350,8 +1393,16 @@
   }
 
   .eylem {
-    position: sticky;
-    bottom: 0;
+    padding-block: 10px 13px;
+    background: var(--serit);
+  }
+  .eylem .dugme { padding-inline: 10px; }
+  @media (max-height: 770px) {
+    .eylem { padding-block: 6px 9px; }
+    .eylem .dugme { min-height: 50px; font-size: 14px; }
+    .adim-baslik { font-size: 26px; }
+    .sayfa > .anlatim { font-size: 14px; margin-top: 6px; }
+
   }
 
   .eylem-ic {
@@ -1367,32 +1418,36 @@
 
   /* Dinle → birlikte çal → sen çal: üç adım tek sırada, numaralı. */
   .yol {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.25fr;
+    display: flex;
     gap: 8px;
   }
   .yol-adim {
+    flex: 1 1 auto;
     position: relative;
     flex-direction: column;
     gap: 2px;
-    min-height: 64px;
-    padding: 10px 6px 8px;
+    min-height: 56px;
+    padding: 10px 4px 8px;
     font-size: 14.5px;
     line-height: 1.15;
   }
+  /* Uzun adlar sözcük arasından iki satıra iner; kesilmez. */
   .yol-adim > span:last-child {
-    overflow: hidden;
     max-width: 100%;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .yol-adim:last-child {
+    flex-grow: 1.6;
   }
   .yol-no {
     position: absolute;
     top: 5px;
     left: 7px;
-    font-size: 11px;
-    font-weight: 800;
-    opacity: 0.78;
+    font-size: 12px;
+    font-weight: 600;
+
   }
   .yol-alt {
     display: flex;
@@ -1415,11 +1470,11 @@
     background: var(--hoca-zemin);
   }
   .hoca-rozet {
-    background: var(--hoca);
-    color: #102e28;
+    background: var(--yesim);
+    color: #fffbec;
   }
   .geri-bag {
-    min-height: 40px;
+    min-height: 48px;
     font-size: 14px;
   }
 
@@ -1431,17 +1486,23 @@
     line-height: 1.5;
   }
 
+  .onay > p:not(.onay-davet) {
+    padding: 14px;
+    border: 1px solid var(--cizgi);
+    border-radius: 17px;
+    background: var(--beyaz);
+  }
   .onay-davet {
     padding: 12px 14px;
     border-radius: 16px;
-    background: var(--hoca);
-    color: #102e28;
+    background: var(--yesim);
+    color: #fffbec;
   }
 
   .rozet.yas {
     flex: none;
-    background: var(--murekkep);
-    color: var(--kagit);
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
     font-size: 14px;
   }
 

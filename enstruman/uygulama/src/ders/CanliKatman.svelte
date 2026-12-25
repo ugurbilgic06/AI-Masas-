@@ -1,15 +1,13 @@
 <script lang="ts">
-  // Canlı hoca şeridi (yön A): dersin üstünde pembe hoca kartı, yazı her görünümde çam yeşili. Durum hapı, kalan
-  // dakika, mikrofonu kapat, duraklat (süre işlemez), bitir; altyazı ve kamera önizlemesi (çerçeve köşeleriyle, üstünde
-  // kamera çevirme); duruş ve yakın çekim. Şerit alçak kalır ki alıştırmanın resmi altında bütün görünsün: düğmeler tek
-  // sırada (sığmazsa yana kayar), uzun altyazı küçülür. Hoca derse girerken kendiliğinden çağrılır; "Hocayı çağır" yalnız
-  // başka ekrandan geri dönünce görünür. Kamera kapalıyken "Kamerayı aç": izin ancak o zaman istenir.
+  // Süre ve ders denetimleri sabit, hoca kartı ve gerçek kamera görüntüsü dersin kaydırılan alanında.
+  import Dalgalar from "../tasarim/bilesenler/Dalgalar.svelte";
+  import Isaret from "../tasarim/bilesenler/Isaret.svelte";
   import { t } from "../dil/dil";
   import type { CanliHoca } from "./canli.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import BildirPaneli from "./BildirPaneli.svelte";
 
-  let { hoca, cagir, kapat, video = $bindable() }: { hoca: CanliHoca; cagir: () => void; kapat: () => void; video?: HTMLVideoElement } = $props();
+  let { hoca, cagir, kapat, video = $bindable(), cubukBoyu = $bindable(0) }: { hoca: CanliHoca; cagir: () => void; kapat: () => void; video?: HTMLVideoElement; cubukBoyu?: number } = $props();
 
   const durum = $derived(
     hoca.hal === "hazirlik" && !hoca.cagriliyor
@@ -40,30 +38,35 @@
   let bildir = $state<{ ders: string; adim: number; sozler: string[] } | null>(null);
 </script>
 
-<section class="sahne" aria-label={t("Canlı hoca")}>
+<section class={["sahne", { kamerali: hoca.kameraAcik, bekle: hoca.hal === "bekliyor" || hoca.hal === "hazirlik" }]} aria-label={t("Canlı hoca")}>
   <div class="ust">
-    <span class={["durum-hap", hoca.cagriliyor && hoca.hal === "hazirlik" ? "baglaniyor" : hoca.hal, hoca.alt]}>
-      <span class="nokta" aria-hidden="true"></span>
-      <span class="durum" aria-live="polite">{durum}</span>
-    </span>
     {#if hoca.hal === "canli" || hoca.hal === "bekliyor"}<span class="kalan sayi"><Simge ad="saat" boyut={16} />{t("{0} dk", dakika)}</span>{/if}
-    <span class="bosluk"></span>
     {#if hoca.hal === "canli" || hoca.hal === "bekliyor"}<button type="button" class="ikon" aria-label={t("Hocayı bildir")} onclick={() => (bildir = hoca.bildirimBilgisi())}><Simge ad="bayrak" boyut={19} /></button>{/if}
     <button type="button" class="ikon bitir" aria-label={t("Canlı hocayı bitir")} onclick={kapat}><Simge ad="kapat" boyut={20} /></button>
   </div>
 
   <div class="govde">
-    <div class="soz">
+    <div class="soz canli-kart">
+      <Dalgalar />
+      <div class="hoca">
+        <Isaret boyut={44} />
+        <div class="dolgu">
+          {#if hoca.hal !== "hazirlik" && hoca.hal !== "bekliyor"}<span class="kim">{t("Yapay zekâ hocan")}</span>{/if}
+          <span class={["durum-hap", hoca.cagriliyor && hoca.hal === "hazirlik" ? "baglaniyor" : hoca.hal, hoca.alt]}>
+            <span class="nokta" aria-hidden="true"></span>
+            <span class="durum" aria-live="polite">{durum}</span>
+          </span>
+        </div>
+      </div>
       {#if hoca.hal === "hazirlik" && hoca.cagriliyor}
         <p class="izin">{t("Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.")}</p>
       {:else if hoca.hal === "hazirlik"}
         <p>{t("Telefonu, hoca ellerini ve enstrümanını görecek şekilde karşına koy. Kulaklık takarsan hoca seni daha iyi duyar.")}</p>
-        <button type="button" class="dugme koyu orta cagir" onclick={cagir}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
+        <button type="button" class="dugme pirinc orta cagir" onclick={cagir}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
       {:else if hoca.hal === "bekliyor"}
         <p>{hoca.mola === "arka_plan" ? t("Uygulamaya döndüğünde hoca kaldığınız yerden sürer.") : hoca.mola === "elle" ? t("Süren işlemiyor. Hazır olunca Devam'a bas.") : t("Bir süredir sessizdin; süren işlemiyor. Konuşunca ya da Devam'a basınca hoca döner.")}</p>
-        <button type="button" class="dugme koyu orta cagir" onclick={() => hoca.devamEt()}><Simge ad="cal" boyut={18} /> {t("Devam")}</button>
+        <button type="button" class="dugme pirinc orta cagir" onclick={() => hoca.devamEt()}><Simge ad="cal" boyut={18} /> {t("Devam")}</button>
       {:else}
-        <span class="kim"><Simge ad="dalga" boyut={16} />{t("Yapay zekâ hocan")}</span>
         {#if hoca.not}
           <p class="not">{hoca.not}</p>
         {:else if hoca.altyazi}
@@ -94,12 +97,12 @@
   </div>
 
   {#if hoca.hal === "canli"}
-    <div class="eylemler">
-      <button type="button" class="ikon" aria-label={hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")} aria-pressed={!hoca.mikrofonAcik} onclick={() => hoca.mikrofonDegistir()}><Simge ad={hoca.mikrofonAcik ? "mik" : "mik-kapali"} boyut={20} /></button>
-      <button type="button" class="ikon" aria-label={t("Duraklat")} onclick={() => hoca.duraklat()}><Simge ad="duraklat" boyut={20} kalinlik={2.6} /></button>
+    <div class="eylemler" bind:offsetHeight={cubukBoyu}>
+      <button type="button" class="ikon" aria-label={hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")} aria-pressed={!hoca.mikrofonAcik} onclick={() => hoca.mikrofonDegistir()}><Simge ad={hoca.mikrofonAcik ? "mik" : "mik-kapali"} boyut={20} /><span>{hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")}</span></button>
+      <button type="button" class="ikon" aria-label={t("Duraklat")} onclick={() => hoca.duraklat()}><Simge ad="duraklat" boyut={20} kalinlik={2.6} />{t("Duraklat")}</button>
       {#if !hoca.kameraAcik}<button type="button" class="kucuk-dugme kamera-ac" disabled={hoca.kameraAciliyor} onclick={() => hoca.kamerayiAc(video ?? null)}><Simge ad="kamera" boyut={18} />{t("Kamerayı aç")}</button>{/if}
       {#if hoca.alt === "konusuyor"}
-        <button type="button" class="kucuk-dugme" onclick={() => hoca.sesiKes()}>{t("Sözünü kes")}</button>
+        <button type="button" class="kucuk-dugme kes" onclick={() => hoca.sesiKes()}>{t("Sözünü kes")}</button>
       {:else if hoca.kameraAcik}
         <button type="button" class="kucuk-dugme" onclick={() => hoca.kontrolIste()}><Simge ad="el" boyut={17} />{t("Duruşuma bak")}</button>
       {/if}
@@ -113,357 +116,111 @@
 {/if}
 
 <style>
-  .sahne {
-    /* Dar düzen ekranın değil şeridin enine bakar: katlanan iPhone'da ekran geniş, uygulamaya kalan yer dardır. */
-    container-type: inline-size;
-    position: sticky;
-    z-index: 20;
-    top: var(--ust);
-    margin: 0 calc(-1 * var(--kenar));
-    padding: 10px var(--kenar) 14px;
-    border-radius: 0 0 26px 26px;
-    background: var(--hoca);
-    color: #102e28;
-    box-shadow: 0 10px 24px rgb(16 46 40 / 16%);
-  }
-
+  .sahne { margin-block: 10px; }
   .ust {
+    position: fixed;
+    top: var(--ust);
+    right: calc(var(--sag) + 6px);
+    height: 58px;
+    z-index: 12;
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
+    color: var(--vurgu-yazi);
   }
-
-  .durum-hap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: min-content;
-    min-height: 34px;
-    padding: 4px 12px;
-    border-radius: 18px;
-    background: rgb(16 46 40 / 96%);
-    color: #fff;
-  }
-
-  .nokta {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #a9b7b1;
-  }
-
-  .canli .nokta {
-    background: #bef544;
-  }
-
-  .canli.konusuyor .nokta {
-    background: #ffafd4;
-    animation: nabiz 1s ease-in-out infinite;
-  }
-
-  .canli.caliyor .nokta {
-    background: #ffda57;
-  }
-
-  .canli.gosteriyor .nokta,
-  .canli.birlikte .nokta {
-    background: #bef544;
-    animation: nabiz 0.6s ease-in-out infinite;
-  }
-
-  .baglaniyor .nokta {
-    animation: nabiz 0.8s ease-in-out infinite;
-  }
-
-  @keyframes nabiz {
-    50% {
-      opacity: 0.35;
-    }
-  }
-
-  /* Dar ekranda kesilmesin: sığmayan durum ikinci satıra iner. */
-  .durum {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.12;
-  }
-
-  .kalan {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 5px;
-    min-height: 34px;
-    padding: 0 10px;
-    border-radius: 99px;
-    background: #fffef9;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .bosluk {
-    flex: 1 1 0;
-    margin-inline: -4px;
-  }
-
-  @container (max-width: 372px) {
-    .durum-hap {
-      gap: 6px;
-      padding-inline: 10px;
-    }
-
-    .durum {
-      font-size: 13px;
-    }
-
-    .kalan :global(svg) {
-      display: none;
-    }
-  }
-
-  .ikon {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1.5px solid #102e28;
-    border-radius: 50%;
-    background: #fffef9;
-    color: #102e28;
-  }
-
-  .ikon[aria-pressed="true"] {
-    background: #102e28;
-    color: #fff;
-  }
-
-  .ikon.bitir {
-    border-color: #ac2048;
-    background: #ac2048;
-    color: #fff;
-  }
-
-  .ikon:active {
-    transform: scale(0.96);
-  }
-
-  .govde {
+  .kalan, .ikon, .cevir, .eylemler button, .hoca, .durum-hap, .hatir {
     display: flex;
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  .soz {
-    display: grid;
-    flex: 1 1 auto;
-    align-content: start;
-    gap: 8px;
-    min-width: 0;
-    font-size: 16px;
-    font-weight: 560;
-    line-height: 1.4;
-  }
-
-  .kim {
-    display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
-    font-weight: 700;
   }
-
-  .altyazi {
-    font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.28;
-    letter-spacing: -0.01em;
-  }
-
-  .altyazi.uzun {
-    font-size: 17px;
-    line-height: 1.3;
-  }
-
-  .not {
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: #fffef9;
-    font-family: var(--baslik);
-    font-size: 18px;
-    font-weight: 700;
-  }
-
-  .soluk {
-    color: rgb(16 46 40 / 78%);
-    font-size: 15px;
-  }
-
-  .uyari {
-    padding: 8px 10px;
-    border-radius: 12px;
-    background: #ffe9bd;
-    color: #773c00;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .hatir {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13.5px;
-    font-weight: 600;
-  }
-
-  /* İzin daha önce verildiyse yazı görünmeden hoca bağlanır. */
-  .izin {
-    animation: belir 0.2s 0.6s both;
-  }
-
-  @keyframes belir {
-    from {
-      opacity: 0;
-    }
-  }
-
-  .cagir {
-    justify-self: start;
-    background: #102e28;
-    color: #fff;
-  }
-
+  .kalan { max-width: 76px; overflow-wrap: anywhere; color: var(--murekkep); font-size: 13px; font-weight: 600; }
+  .ikon, .cevir, .eylemler button { justify-content: center; }
+  .bitir { background: var(--tehlike-zemin); color: var(--tehlike); border-radius: 50%; }
+  .govde { display: flex; flex-direction: column; gap: 10px; }
+  .soz { padding: 11px 14px; overflow-wrap: anywhere; }
+  .hoca { gap: 10px; }
+  .kim { font-size: 16px; font-weight: 600; }
+  .durum-hap { color: var(--sari); font-size: 13px; font-weight: 550; }
+  .nokta { width: 6px; height: 6px; border-radius: 50%; background: #ffce76; }
+  .konusuyor .nokta, .baglaniyor .nokta { animation: nabiz 1.4s ease-in-out infinite; }
+  @keyframes nabiz { 50% { box-shadow: 0 0 0 4px #ffce7644; } }
+  p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+  .soluk, .hatir, .uzun { color: #ffebc4; font-size: 14px; }
+  .uyari { border-top: 1px solid #f9d28b66; padding-top: 6px; color: #ffdf99; }
+  .cagir { margin-top: 10px; }
   .kamera {
+    order: -1;
     position: relative;
-    flex: none;
-    width: 84px;
-    height: 112px;
+    height: clamp(194px, 32vh, 360px);
     overflow: hidden;
+    border: 1px solid #d7b379;
     border-radius: 16px;
-    background: rgb(16 46 40 / 96%);
+    background: var(--kamera-zemin);
   }
-
-  .kamera.gizli {
-    display: none;
-  }
-
-  video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  video.ayna {
-    transform: scaleX(-1);
-  }
-
-  .cerceve {
+  .bekle .kamera { order: 1; }
+  .kamera.gizli { display: none; }
+  video { width: 100%; height: 100%; object-fit: cover; }
+  video.ayna { transform: scaleX(-1); }
+  .cerceve, .sayim, .flas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2.5;
-    stroke-linecap: round;
     pointer-events: none;
   }
-
-  .sayim {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: rgb(16 46 40 / 55%);
-    color: #fff;
-    font-family: var(--baslik);
-    font-size: 44px;
-    font-weight: 800;
-  }
-
-  .flas {
-    position: absolute;
-    inset: 0;
-    background: white;
-    opacity: 0.85;
-  }
-
-  /* Dokunma alanı 44 piksel, görünen daire küçük (önizlemeyi örtmesin). */
+  .cerceve { fill: none; stroke: #fff2da; stroke-width: 2; }
+  .cerceve path { vector-effect: non-scaling-stroke; }
+  .sayim { display: grid; place-items: center; background: #181720cc; color: white; font: 500 44px var(--baslik); }
+  .flas { background: #ffffffdd; }
   .cevir {
     position: absolute;
-    right: -2px;
-    bottom: -2px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-  }
-
-  .cevir span {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border: 1.5px solid #102e28;
+    right: 12%;
+    bottom: 10%;
+    color: white;
+    border: 1px solid #fff9;
     border-radius: 50%;
-    background: #fffef9;
-    color: #102e28;
+    background: var(--kamera-zemin);
   }
-
   .eylemler {
+    position: fixed;
+    z-index: 15;
+    bottom: 0;
+    left: var(--sol);
+    right: var(--sag);
+    max-width: 640px;
+    margin-inline: auto;
     display: flex;
-    gap: 6px;
-    margin: 12px calc(-1 * var(--kenar)) 0;
-    padding-inline: var(--kenar);
-    overflow-x: auto;
-    scrollbar-width: none;
+    border-top: 1px solid var(--cizgi);
+    padding: 5px 4px calc(8px + var(--alt));
+    background: var(--serit);
   }
-
-  .eylemler::-webkit-scrollbar {
-    display: none;
+  .eylemler button {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 56px;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--ikincil);
+    padding: 2px 4px;
   }
-
-  .kucuk-dugme {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 6px 14px;
-    border: 1.5px solid #102e28;
-    border-radius: 99px;
-    background: #fffef9;
-    color: #102e28;
-    font-size: 14px;
-    font-weight: 700;
+  .eylemler button + button::before {
+    position: absolute;
+    left: 0;
+    height: 28px;
+    border-left: 1px solid var(--cizgi);
+    content: "";
   }
-
-  .kucuk-dugme:active {
-    transform: scale(0.97);
-  }
-
-  .kamera-ac {
-    background: #bef544;
-  }
-
-  /* Telefonda iki yazılı düğme de (çoğu dilde) kaydırmadan görünsün. */
-  @container (max-width: 412px) {
-    .kucuk-dugme {
-      padding-inline: 11px;
-      font-size: 13.5px;
-    }
-
-    .kucuk-dugme:not(.kamera-ac) :global(svg) {
-      display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nokta {
-      animation: none !important;
-    }
+  .eylemler button[aria-pressed="true"], .eylemler .kes, .eylemler .kamera-ac { color: var(--vurgu-yazi); background: var(--keten); border-radius: 13px; }
+  @media (max-height: 770px) {
+    .soz { padding: 8px 10px; }
+    p { font-size: 15px; margin-top: 5px; line-height: 1.32; }
+    .eylemler { padding-block: 3px calc(5px + var(--alt)); }
   }
 </style>

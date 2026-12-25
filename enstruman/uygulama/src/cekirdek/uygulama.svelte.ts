@@ -152,6 +152,25 @@ class Uygulama {
     window.scrollTo?.(0, 0);
   }
 
+  /** Alt menüsüz ekranlardaki "Ana sayfa" düğmesi: Çalış sekmesi. Karşılama yarıda bırakıldıysa bitmiş sayılır. */
+  anaSayfa() {
+    if (!this.kayit.karsilandi) {
+      this.kayit.karsilandi = true;
+      this.kaydet();
+    }
+    this.sekme("calis");
+  }
+
+  /** Karşılamada kategoriden dersi olmayan bir enstrüman seçildi: sayfası açılır, geri tuşu Keşfet'e götürür. */
+  karsilaGor(enstId: string) {
+    this.enstrumanSec(enstId);
+    this.kayit.karsilandi = true;
+    this.kaydet();
+    this.gecmis = [{ ad: "kesfet" }];
+    this.ekran = { ad: "enstruman", id: enstId };
+    window.scrollTo?.(0, 0);
+  }
+
   geri(): boolean {
     const o = this.gecmis.pop();
     if (!o) {

@@ -1,4 +1,4 @@
-// Keşfet ve koleksiyonlarda renk alanları (Astra A yönü): her bölge, hedef ve hızlı seçimin bir aile rengi
+// Keşfet ve koleksiyonlarda renk alanları: her bölge, hedef ve hızlı seçimin bir aile rengi
 // ve köşede bir aile resmi (ya da çizgi simge) vardır. Renkler temel.css'teki --aile-* belirteçleridir.
 import type { SimgeAdi } from "./simgeler";
 

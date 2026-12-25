@@ -1,4 +1,4 @@
-import "@fontsource-variable/bricolage-grotesque/wght.css";
+import "@fontsource-variable/source-serif-4/wght.css";
 import "@fontsource-variable/inter/wght.css";
 import "./tasarim/temel.css";
 import { mount } from "svelte";

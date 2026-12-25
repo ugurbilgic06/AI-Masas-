@@ -10,10 +10,10 @@
   const ad = DILLER.find((d) => d.kod === dil())?.ad ?? "";
 </script>
 
-<button type="button" class={genis ? "satir" : ["dil-dugme", { afis }]} aria-label={t("Dil: {0}. Değiştir", ad)} onclick={() => (acik = true)}>
+<button type="button" class={genis ? "satir" : ["dil-dugme", { afis }]} aria-label={genis ? undefined : t("Dil: {0}. Değiştir", ad)} onclick={() => (acik = true)}>
   <Simge ad="dunya" boyut={genis ? 22 : 18} />
   {#if genis}
-    <span class="dolgu">{t("Dil")}<small>{ad}</small></span>
+    <span class="dolgu">{t("Dil")} <small>{ad}</small></span>
     <Simge ad="sag" boyut={18} />
   {:else}
     <span>{ad}</span>
@@ -43,9 +43,9 @@
     flex: none;
     align-items: center;
     gap: 7px;
-    min-height: 44px;
+    min-height: 48px;
     padding: 8px 13px 8px 12px;
-    border: 1.5px solid var(--kontrol-cizgi);
+    border: 1px solid var(--kenarlik);
     border-radius: 99px;
     background: var(--beyaz);
     color: var(--murekkep);
@@ -54,12 +54,7 @@
     letter-spacing: -0.01em;
   }
 
-  /* Karşılama afişinin limon zemininde: kâğıt zemin, çam çerçeve (her iki görünümde aynı). */
-  .dil-dugme.afis {
-    border-color: #102e28;
-    background: var(--kagit-sabit);
-    color: #102e28;
-  }
+  .dil-dugme.afis { box-shadow: var(--golge-kart); }
 
   .not {
     margin-top: 14px;

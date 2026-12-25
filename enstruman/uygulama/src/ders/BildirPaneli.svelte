@@ -79,7 +79,7 @@
     padding: 8px 16px;
     border: 0;
     border-bottom: 1px solid var(--cizgi);
-    background: var(--kagit);
+    background: var(--beyaz);
     color: var(--murekkep);
     font: inherit;
     font-size: 16px;
@@ -96,12 +96,12 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    border: 2px solid var(--cizgi);
+    border: 2px solid var(--kontrol-cizgi);
     transition: border 120ms ease;
   }
 
   .yuv.sec {
-    border: 7px solid var(--murekkep);
+    border: 7px solid var(--vurgu-yazi);
   }
 
   textarea {
@@ -110,7 +110,7 @@
     padding: 12px 14px;
     border: 1.5px solid var(--cizgi);
     border-radius: 14px;
-    background: var(--kagit);
+    background: var(--beyaz);
     color: var(--murekkep);
     font: inherit;
     font-size: 16px;

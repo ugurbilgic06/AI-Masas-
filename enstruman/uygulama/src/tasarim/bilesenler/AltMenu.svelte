@@ -32,12 +32,12 @@
     height: var(--menu);
     padding: 0 var(--sag) var(--alt) var(--sol);
     border-top: 1px solid var(--cizgi);
-    background: var(--beyaz);
+    background: var(--serit);
+    box-shadow: 0 -5px 17px #42291a0a;
   }
 
   .icerik {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex; /* uzun adlı sekme (Almanca "Einstellungen") bölünmeden yer alır */
     max-width: 560px;
     height: 100%;
     margin-inline: auto;
@@ -49,7 +49,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    position: relative;
+    gap: 5px;
+    flex: 1 1 auto;
     min-width: 0;
     color: var(--ikincil);
     font-size: 12px;
@@ -71,15 +73,21 @@
     overflow: hidden;
     text-align: center;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .sekme.etkin {
-    color: var(--murekkep);
+    color: var(--vurgu-yazi);
     font-weight: 750;
   }
 
-  .sekme.etkin .kap {
-    background: var(--vurgu);
-    color: var(--vurgu-ustu);
+  .sekme.etkin::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    width: 44px;
+    height: 3px;
+    border-radius: 0 0 6px 6px;
+    background: var(--vurgu-yazi);
   }
 </style>

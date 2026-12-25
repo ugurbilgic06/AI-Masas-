@@ -141,14 +141,15 @@
   .hedef {
     font-family: var(--baslik);
     font-size: 44px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1;
     letter-spacing: -0.04em;
   }
 
   .kutu {
     padding: 18px 15px;
-    border-radius: 27px;
+    border-radius: var(--r-kart);
+    box-shadow: var(--golge-kart);
   }
 
   .dugmeler {

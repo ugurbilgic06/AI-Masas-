@@ -14,7 +14,8 @@
 
   let { ad, etiket, solak = false }: Props = $props();
 
-  const W = 360;
+  const atolye = $derived(ad === "pena" || ad === "gitar-tutus");
+  const W = $derived(atolye ? 332 : 360);
   const resim = $derived(durusResmi(ad));
   const ayna = $derived(solak && durusAynali(ad));
   const yx = (x: number) => (ayna ? W - x : x);
@@ -27,8 +28,11 @@
 </script>
 
 {#if resim}
-  <svg class="durus" viewBox="0 0 {W} 232" role="img" aria-label={etiket}>
+  <svg class={["durus", { atolye }]} viewBox="0 0 {W} {atolye ? 160 : 232}" role="img" aria-label={etiket}>
     <g transform={ayna ? `translate(${W} 0) scale(-1 1)` : undefined}>{@html resim.svg}</g>
+    {#if ad === "pena"}
+      <text class="olcu" x={yx(237.5)} y="109">{t("2–3 mm")}</text>
+    {/if}
     {#each resim.sayilar ?? [] as r (r.yazi)}<text class="sayi" x={yx(r.x)} y={r.y + 5}>{r.yazi}</text>{/each}
     {#each resim.rozetler ?? [] as r, i (i)}
       <g class="rozet" transform="translate({yx(r.x)} {r.y})"><circle r="9.5" /><text y="4.4">{r.yazi}</text></g>
@@ -49,31 +53,42 @@
     background: #fbf4e6;
   }
 
+  .durus.atolye {
+    background: var(--beyaz);
+    border-color: var(--cizgi);
+    box-shadow: var(--golge-kart);
+  }
+  .olcu {
+    text-anchor: middle;
+    font-size: 16px;
+    fill: #fff3ce;
+    font-weight: 600;
+  }
   text {
     font-family: var(--govde, system-ui);
-    font-weight: 800;
-    fill: #102e28;
+    font-weight: 600;
+    fill: #301c13;
   }
 
   .sayi {
-    font-size: 14px;
+    font-size: 15px;
     text-anchor: middle;
-    fill: #4d655f;
+    fill: #6d5847;
   }
 
   .rozet circle {
-    fill: #bef544;
-    stroke: #102e28;
+    fill: #f4c26f;
+    stroke: #301c13;
     stroke-width: 2;
   }
 
   .rozet text {
-    font-size: 12px;
+    font-size: 15px;
     text-anchor: middle;
   }
 
   .el-adi {
-    font-size: 12.5px;
+    font-size: 15px;
     paint-order: stroke;
     stroke: #fbf4e6;
     stroke-width: 4;
@@ -81,11 +96,24 @@
   }
 
   .el-adi.sag {
-    fill: #0b5c86;
+    fill: #185548;
   }
 
   .el-adi.sol {
-    fill: #ac2048;
+    fill: #923519;
+  }
+
+  /* Koyu görünümde resim koyu kartta durur: açık renkli hale yerine koyu kenar, açık yazı. */
+  :global(:root[data-gorunum="koyu"]) .el-adi {
+    stroke: #24160f;
+  }
+
+  :global(:root[data-gorunum="koyu"]) .el-adi.sag {
+    fill: #a5e5c9;
+  }
+
+  :global(:root[data-gorunum="koyu"]) .el-adi.sol {
+    fill: #ffbd83;
   }
 
   @media (prefers-reduced-motion: no-preference) {

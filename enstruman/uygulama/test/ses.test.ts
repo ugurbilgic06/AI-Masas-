@@ -122,6 +122,67 @@ describe("ses oturumu", () => {
     expect(akislar[0].iz.readyState).toBe("ended");
   });
 
+  it("iPhone'da hoca konuşurken ara: iz bırakılır, oturum playback olur, bekçi açmaz; sonra geri açılır", async () => {
+    const { motor } = await kur();
+    await motor.mikrofonAc();
+    motor.mikrofonAra();
+    expect(oturum.type).toBe("playback");
+    expect(akislar[0].iz.readyState).toBe("ended");
+    await git(10000);
+    expect(gum).toHaveBeenCalledTimes(1);
+    motor.mikrofonDon();
+    await git(0);
+    expect(oturum.type).toBe("play-and-record");
+    expect(akislar[1].iz.readyState).toBe("live");
+  });
+
+  it("açılırken ara verilirse gelen akış kapatılır; kapatılan mikrofon geri açılmaz", async () => {
+    const { motor } = await kur();
+    await motor.mikrofonAc();
+    motor.mikrofonAra();
+    yanitsiz = true;
+    motor.mikrofonDon();
+    await git(0);
+    motor.mikrofonAra();
+    yanitsiz = false;
+    oturum.type = "play-and-record"; // istek açılışın başında verilmişti
+    bekleyen.splice(0).forEach((c) => c());
+    await git(0);
+    expect(akislar.every((x) => x.iz.readyState === "ended")).toBe(true);
+    expect(oturum.type).toBe("playback");
+    motor.mikrofonKapat();
+    const n = gum.mock.calls.length;
+    motor.mikrofonDon();
+    await git(10000);
+    expect(gum).toHaveBeenCalledTimes(n);
+  });
+
+  it("mikrofon istenip beklenirken ara verilmez; açılışın arasına ara girerse oturum yeniden kayda alınır", async () => {
+    const { motor } = await kur();
+    await motor.mikrofonAc();
+    motor.mikrofonAra();
+    yanitsiz = true;
+    const acik = motor.mikrofonAc();
+    motor.mikrofonAra();
+    expect(oturum.type).toBe("play-and-record");
+    yanitsiz = false;
+    bekleyen.splice(0).forEach((c) => c());
+    await acik;
+    expect(akislar.at(-1)!.iz.readyState).toBe("live");
+
+    motor.mikrofonAra();
+    yanitsiz = true;
+    motor.mikrofonDon();
+    await git(0);
+    motor.mikrofonAra();
+    motor.mikrofonDon();
+    expect(oturum.type).toBe("play-and-record");
+    yanitsiz = false;
+    bekleyen.splice(0).forEach((c) => c());
+    await git(0);
+    expect(akislar.at(-1)!.iz.readyState).toBe("live");
+  });
+
   it("izin yoksa hata verir, sonra yeniden denemez", async () => {
     const { motor } = await kur();
     izinVar = false;

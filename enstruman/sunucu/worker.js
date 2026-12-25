@@ -822,10 +822,13 @@ const GOZLER_KAPALI = `- Öğrencinin kamerası kapalı, sana hiç kare gelmiyor
 // Uygulama 1.0.0 (4) ve sonrası: ders kamera kapalı başlar, öğrenci "Kamerayı aç" düğmesiyle derste açar (düğmenin ekrandaki adı).
 const KAMERA_DUGMESI = { tr: "Kamerayı aç", en: "Turn on camera", es: "Activar cámara", pt: "Ativar câmera", de: "Kamera einschalten", fr: "Activer la caméra", it: "Attiva fotocamera", id: "Nyalakan kamera", ja: "カメラをオン", ko: "카메라 켜기" };
 const kameraDugmesi = (dil) => KAMERA_DUGMESI[dil] || KAMERA_DUGMESI.en;
+// Düğme ekranın üstünde değil, ders çubuğunda (altta, mikrofon ve duraklat düğmelerinin yanında). "Üstte" denince öğrenci
+// sağ üstte aradı ve bulamadı (24 Ara). Tarif, 1.0.0 (4) ve 1.1.0 yerleşimlerinin ikisinde de doğru.
+const KAMERA_YERI = "ekranın alt tarafındaki, mikrofon ve duraklatma düğmelerinin yanındaki";
 const KAMERA_ACILDI = "Öğrenci kamerasını açtı; artık birkaç saniyede bir kare görüyorsun.";
 const gozlerAcilabilir = (dil) => `- Ders öğrencinin kamerası kapalı başladı. "[Uygulama] Öğrenci kamerasını açtı" mesajı gelene kadar:
 ${GOZLER_KAPALI}
-- Elini görmen gerçekten işe yarayacaksa ekranın üstündeki "${kameraDugmesi(dil)}" düğmesine basmasını önerebilirsin; bütün derste en çok iki kez. İstemezse üsteleme, kamerasız sürdür. Kamera kapalıyken yakin_cekim_iste aracını çağırma.
+- Elini görmen gerçekten işe yarayacaksa ${KAMERA_YERI} "${kameraDugmesi(dil)}" düğmesine basmasını önerebilirsin; bütün derste en çok iki kez. Düğmenin yerini yalnız böyle tarif et; ekranın üstünde ya da sağ üstte deme. İstemezse üsteleme, kamerasız sürdür. Kamera kapalıyken yakin_cekim_iste aracını çağırma.
 - O mesaj geldikten sonra kamerası açıktır, yukarıdaki kapalı kamera kuralları biter ve şunlar geçerlidir:
 ${GOZLER}`;
 
@@ -1256,6 +1259,75 @@ async function durum(req, env, url, ctx) {
 // metnindeki ders kayıtlarından (180 gün, amaç: maliyetin izlenmesi); aktif ve yeni kimliksiz açılış sayacından (panel_sayac,
 // Mirac 21 Ara 20.13 UTC kararı, gizlilik metninde "Günlük açılış sayısı"). Sayaçtan önceki günlerde aktif/yeni null.
 // Hesap yok, kayit alanı yok. Ekip denemeleri ayrılamıyor: ekip_dahil true. Sunucu içi öz testler sayılmaz.
+// ---------- Vardan paneli: açılışı kim yaptı (dışarıdan / biz / robot) ----------
+// Sayılan her açılış üç sınıftan birine de yazılır: "biz" (panel_ekip tablosundaki ekip ağları), "robot" (mağaza incelemesi,
+// deneme çiftlikleri, CI ve kendi sunucularımız: Google, Apple, Microsoft, Hetzner ağları) ya da "dis". IP saklanmaz; yalnız
+// gün, platform ve sınıf başına toplam tutulur. Eski aktif/yeni toplamları değişmez.
+const AYRIM_BAS = "2026-12-24";
+const ROBOT_ASN = [15169, 396982, 19527, 714, 6185, 8075, 24940];
+function ipSayisi(s) {
+  const v6 = s.includes(":");
+  let p;
+  if (v6) {
+    const [bas, son] = s.split("::");
+    const b = bas ? bas.split(":") : [], e = son ? son.split(":") : [];
+    p = son === undefined ? b : [...b, ...Array(Math.max(0, 8 - b.length - e.length)).fill("0"), ...e];
+  } else p = s.split(".");
+  if (p.length !== (v6 ? 8 : 4)) return null;
+  let n = 0n;
+  for (const x of p) n = (n << (v6 ? 16n : 8n)) | BigInt(parseInt(x, v6 ? 16 : 10) || 0);
+  return { bit: v6 ? 128 : 32, n };
+}
+// ag: "1.2.3.4", "1.2.3.0/24" ya da "2a02:abcd:12:3400::/56".
+function ekipAginda(ip, ag) {
+  const [adres, uzunluk] = String(ag).split("/");
+  const x = ipSayisi(ip), y = ipSayisi(adres);
+  if (!x || !y || x.bit !== y.bit) return false;
+  const kay = BigInt(x.bit - (uzunluk === undefined ? x.bit : +uzunluk));
+  return x.n >> kay === y.n >> kay;
+}
+// Hata sayımı bozmaz: sınıf bulunamazsa ayrıma yazılmaz.
+async function ayrimSinifi(req, env) {
+  try {
+    const ip = req.headers.get("CF-Connecting-IP") || "";
+    const ekip = (await env.DB.prepare("SELECT ag FROM panel_ekip").all()).results || [];
+    if (ekip.some((r) => ekipAginda(ip, r.ag))) return "biz";
+    return ROBOT_ASN.includes(Number(req.cf?.asn)) ? "robot" : "dis";
+  } catch (e) {
+    console.log("ayrim", String(e));
+    return null;
+  }
+}
+async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
+  if (!sinif || (!aktif && !yeni)) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO panel_ayrim (gun, platform, sinif, aktif, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, sinif) DO UPDATE SET aktif = aktif + excluded.aktif, yeni = yeni + excluded.yeni"
+    ).bind(g, platform, sinif, aktif, yeni).run();
+  } catch (e) {
+    console.log("ayrim", String(e));
+  }
+}
+// Panel özeti: gün → { dis, biz, robot: { aktif: {ios, android}, yeni: {ios, android} } }; ölçümden önceki gün null.
+async function ayrimOku(env, ilk) {
+  let satirlar;
+  try {
+    satirlar = (await env.DB.prepare("SELECT gun, platform, sinif, aktif, yeni FROM panel_ayrim WHERE gun >= ?").bind(ilk).all()).results || [];
+  } catch {
+    return () => null;
+  }
+  return (g) => {
+    if (g < AYRIM_BAS) return null;
+    const o = Object.fromEntries(["dis", "biz", "robot"].map((s) => [s, { aktif: { ios: 0, android: 0 }, yeni: { ios: 0, android: 0 } }]));
+    for (const r of satirlar) {
+      if (r.gun !== g || !o[r.sinif]) continue;
+      o[r.sinif].aktif[r.platform] = r.aktif;
+      o[r.sinif].yeni[r.platform] = r.yeni;
+    }
+    return o;
+  };
+}
+
 const PANEL_BAS = "2026-12-21"; // ölçümün ilk günü (Türkiye günü)
 const SAYAC_BAS = "2026-12-22"; // açılış sayacının ilk tam günü (Türkiye günü); sayacı gönderen uygulama sürümü bundan sonra çıkar
 const SAYAC_PLATFORM = ["ios", "android"];
@@ -1279,6 +1351,7 @@ async function acilisSay(req, env, url) {
   await env.DB.prepare("INSERT INTO panel_sayac (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT (gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni")
     .bind(gun(), p, yeni)
     .run();
+  await ayrimYaz(env, gun(), p, await ayrimSinifi(req, env), 1, yeni);
   return json({ ok: true });
 }
 const PANEL_ENST = [["gitar", "Gitar"], ["bas-gitar", "Bas gitar"], ["piyano", "Piyano"], ["keman", "Keman"], ["ukulele", "Ukulele"], ["baglama", "Bağlama"], ["darbuka", "Darbuka"]];
@@ -1319,14 +1392,16 @@ async function panelOzet(req, env, url) {
     const sayi = (alan) => (olculdu ? Object.fromEntries(SAYAC_PLATFORM.map((p) => [p, (gs.find((r) => r.platform === p) || {})[alan] || 0])) : null);
     gunler.push({ gun: g, aktif: sayi("aktif"), yeni: sayi("yeni"), kullanim });
   }
+  const ayrim = await ayrimOku(env, ilk);
   return json({
     v: 2,
+    ayrim_bas: AYRIM_BAS,
     olcum_ts: simdi,
     olcum_bas: PANEL_BAS,
     ekip_dahil: true,
     // Canlı hocanın OpenRouter anahtarı: sınır dolunca hoca herkese kapanır. Ölçüm yoksa null.
     butce: await merkez(env).butce(),
-    gunler,
+    gunler: gunler.map((x) => ({ ...x, ayrim: ayrim(x.gun) })),
     adlar: { canli_ders: "Canlı ders (toplam)", ...Object.fromEntries(PANEL_ENST.map(([id, ad]) => [panelAnahtar(id), `Canlı ders: ${ad}`])), canli_diger: "Canlı ders: diğer enstrümanlar" },
   });
 }
@@ -1977,7 +2052,7 @@ export class Oturum extends DurableObject {
           ? `[Uygulama] Tanışma dersi başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle, ${enst.ad} hakkında tek ilginç cümle söyle ve enstrüman elinde mi, yoksa önce sohbet mi etmek istediğini sor.`
           : !adimVar
             ? "[Uygulama] Serbest çalışma başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle ve bugün ne çalışmak istediğini sor."
-            : `[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve yapay zekâ hoca olduğunu söyle. ${o.kamera ? "Telefonu, seni ve enstrümanını görecek şekilde yerleştirmesini iste." : o.kameraAc ? `Elini ve enstrümanını da görmeni isterse ekranın üstündeki "${kameraDugmesi(o.dil)}" düğmesine basabileceğini tek kısa cümleyle söyle; yanıtını bekleme.` : "Telefonu enstrümanının yakınına koymasını iste."} Sonra şu anki alıştırmayı kısaca anlat.`;
+            : `[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve yapay zekâ hoca olduğunu söyle. ${o.kamera ? "Telefonu, seni ve enstrümanını görecek şekilde yerleştirmesini iste." : o.kameraAc ? `Elini ve enstrümanını da görmeni isterse ${KAMERA_YERI} "${kameraDugmesi(o.dil)}" düğmesine basabileceğini tek kısa cümleyle söyle; yanıtını bekleme.` : "Telefonu enstrümanının yakınına koymasını iste."} Sonra şu anki alıştırmayı kısaca anlat.`;
         uygulamaMesaji(ilk);
       } else if (o.dondu != null)
         uygulamaMesaji(`[Uygulama] Öğrenci ${araYazisi(o.dondu)} ara verip geri döndü. Kendini tanıtmadan tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve sıradaki işi söyle.`);
@@ -2068,7 +2143,7 @@ export class Oturum extends DurableObject {
         gonder({ type: "hoca.arac", ad: "yaz", metin });
         cikti = { durum: "gösterildi" };
       } else if (x.name === "yakin_cekim_iste" && !o.kamera) {
-        cikti = { durum: "kamera_kapali", mesaj: `Öğrencinin kamerası kapalı, fotoğraf gelmeyecek. Elini görmek istiyorsan ekranın üstündeki "${kameraDugmesi(o.dil)}" düğmesine basmasını iste; istemezse sözle sürdür.` };
+        cikti = { durum: "kamera_kapali", mesaj: `Öğrencinin kamerası kapalı, fotoğraf gelmeyecek. Elini görmek istiyorsan ${KAMERA_YERI} "${kameraDugmesi(o.dil)}" düğmesine basmasını iste; istemezse sözle sürdür.` };
       } else if (x.name === "yakin_cekim_iste") {
         gecmisEkle("uyg", "Hoca yakından bakmak istedi.");
         gonder({ type: "hoca.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });

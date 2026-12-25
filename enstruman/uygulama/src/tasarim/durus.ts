@@ -1,20 +1,20 @@
 // Duruş ve tutuş resimleri: derslerin "Hazırlık" adımlarında nasıl oturulacağını, çalgının nereye konacağını ve ellerin
-// nasıl duracağını gösterir. Vuruş rehberiyle aynı dildedir: beyaz eller, sağ kol mavi, sol kol pembe, 360×232.
+// nasıl duracağını gösterir. Vuruş rehberiyle aynı dildedir: beyaz eller, sağ kol adaçayı, sol kol bakır.
 // Oturuşlar ve teller karşıdan, eller çalanın gözünden ya da en iyi göründükleri yandan çizilir. Resimde yazı yoktur;
 // el adlarını ve parmak numaralarını DurusResmi.svelte yazar (solakta resim aynalanır, yazılar düz kalır).
 
-const INK = "#102E28";
+const INK = "#301C13";
 const EL = "#FFFFFF";
-const SAG = "#9CE6FF";
-const SOL = "#FFAFD4";
-const LIMON = "#BEF544";
-const TURUNCU = "#FFB345";
-const MERCAN = "#FF987F";
-const SARI = "#FFDA57";
+const SAG = "#97B7AB";
+const SOL = "#E2A078";
+const PIRINC = "#F4C26F";
+const TURUNCU = "#CA783C";
+const MERCAN = "#A94E27";
+const SARI = "#F9D28B";
 const KREM = "#FFF4DA";
 const AHSAP = "#FFE1A3";
-const PANTOLON = "#4E7A6E";
-const YOL = "#2F7D32";
+const PANTOLON = "#684833";
+const YOL = "#185548";
 
 /** Sağ elini kullanana göre resmin köşesindeki el adları. */
 export type ElKosesi = "sag" | "sol" | null;
@@ -49,7 +49,7 @@ const grup = (tr: string, ic: string) => `<g transform="${tr}">${ic}</g>`;
 const kesik = (d: string) => yol(d, YOL, 2.8, ` stroke-dasharray=".1 6.5"`);
 const ok = (x: number, y: number, aci: number) => grup(`translate(${x} ${y}) rotate(${aci})`, yol("M-8 -6.5L0 0L-8 6.5", YOL, 3.4));
 /** Bakılacak yer. */
-const isik = (x: number, y: number, rx: number, ry = rx, aci = 0) => `<ellipse class="isik" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${aci} ${x} ${y})" fill="${LIMON}"/>`;
+const isik = (x: number, y: number, rx: number, ry = rx, aci = 0) => `<ellipse class="isik" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${aci} ${x} ${y})" fill="${PIRINC}"/>`;
 
 // ---------- çalgılar (kuyruk 0'da, sap +x yönünde) ----------
 
@@ -120,7 +120,7 @@ const basCiz = (x: number, y: number, sac: Sac, { egim = 0, bak = 0 } = {}) =>
   );
 
 const govdeCiz = (x: number, alt = 172) =>
-  sekil(`M${x - 8} 66h16v16q-8 6-16 0Z`, EL) + sekil(`M${x - 29} 87Q${x} 74 ${x + 29} 87Q${x + 35} 91 ${x + 33} 110L${x + 29} ${alt}H${x - 29}L${x - 33} 110Q${x - 35} 91 ${x - 29} 87Z`, LIMON);
+  sekil(`M${x - 8} 66h16v16q-8 6-16 0Z`, EL) + sekil(`M${x - 29} 87Q${x} 74 ${x + 29} 87Q${x + 35} 91 ${x + 33} 110L${x + 29} ${alt}H${x - 29}L${x - 33} 110Q${x - 35} 91 ${x - 29} 87Z`, PIRINC);
 
 /** Tabure, bacaklar, gövde ve baş; kollar çalgının önünde ya da arkasında ayrıca çizilir. */
 const oturan = (x: number, sac: Sac, bas_ = {}) => {
@@ -164,10 +164,11 @@ const sagKol = (omuz: string, dirsek: string, bilek: string, el: string, parmak:
 /** Dik oturuş: başın yanında yukarı ok. */
 const DIK = kesik("M114 78V30") + ok(114, 22, -90);
 
-const gitarTutus = () => {
-  const s = sahne({ cal: gitar(), x: 82, y: 160, aci: -14, olcek: 1.14, el: 125, h: 5, omuz: [186, 99], dirsek: [212, 153] });
-  return oturan(154, "kisa", { bak: 3, egim: 4 }) + s.svg + sagKol("122 99", "90 128", "124 142", "139 148", ["150 158", "153 152", "154 146"]) + DIK + kesik("M284 128A60 60 0 0 0 276 98") + ok(274, 93, -112);
-};
+// Ölçü yazısı aynalanmadığı için DurusResmi içinde eklenir.
+const gitarTutus = () =>
+  '<use href="#guitar" transform="translate(121 78) rotate(76) scale(.39)"/>' +
+  '<path d="M186 115H299M186 91l112-29" stroke="var(--vurgu-yazi)" stroke-dasharray="5 4" stroke-width="1.5"/>' +
+  '<path d="M272 114q0-18-8-42l-4 11m4-11 10 6" stroke="var(--vurgu-yazi)" stroke-width="2" fill="none"/>';
 
 const basTutus = () => {
   const s = sahne({ cal: bas(), x: 72, y: 166, aci: -15, olcek: 1, el: 158, h: 5, omuz: [186, 99], dirsek: [212, 152] });
@@ -221,7 +222,7 @@ const piyanoOturus = () =>
   uzuv("M96 168L170 170L166 212", 25, PANTOLON) +
   sekil("M152 227q0 -14 14 -14 18 2 24 14Z", INK, 2) +
   uzuv("M98 90L103 74", 13, EL) +
-  sekil("M76 106Q78 84 100 84 122 86 122 110L120 176H72Q68 140 76 106Z", LIMON) +
+  sekil("M76 106Q78 84 100 84 122 86 122 110L120 176H72Q68 140 76 106Z", PIRINC) +
   basYan(108, 48) +
   // Piyano
   yol("M206 176V226M334 176V226", INK, 5) +
@@ -238,7 +239,7 @@ const piyanoOturus = () =>
   daire(284, 66, 57, "#FFFFFF", 2.4) +
   `<clipPath id="d-buyut"><circle cx="284" cy="66" r="55.8"/></clipPath><g clip-path="url(#d-buyut)">` +
   kutu(222, 92, 130, 40, 0, "#FFFDF1") + yol("M246 93V130M270 93V130M294 93V130M318 93V130", INK, 1.6) +
-  `<circle cx="287" cy="78" r="15" fill="${LIMON}" stroke="${YOL}" stroke-width="2" stroke-dasharray="4 4"/>` +
+  `<circle cx="287" cy="78" r="15" fill="${PIRINC}" stroke="${YOL}" stroke-width="2" stroke-dasharray="4 4"/>` +
   uzuv("M216 60L240 60", 24, SAG) +
   [[-7, 3], [0, 0], [7, 1]].map(([dx, dy]) => uzuv(`M262 ${56 + dy}Q${286 + dx} ${34 + dy} ${304 + dx} ${52 + dy}Q${311 + dx} ${62 + dy} ${308 + dx} 84`, 10, EL, 2.2)).join("") +
   birlesik([["M248 60L268 55", 19], ["M268 55Q282 46 294 48", 12]], EL, 2.2) +
@@ -271,16 +272,14 @@ const piyanoParmaklar = () => {
  * Penayı ya da tezeneyi tutan sağ el, çalanın gözünden: teller altta tek çizgi, sap solda. Başparmak üstte, işaret parmağı
  * arkada kıvrık; ucun yalnız az bir yeri dışarıda.
  */
-const penaEli = (tezene: boolean) => {
-  const pena = tezene
-    ? sekil("M141 44Q149 38 157 45L156 160Q152 181 146 180 139 178 139 160Z", SARI)
-    : sekil("M118 132Q146 116 176 132 181 137 176 144L153 177Q148 182 143 177L116 142Q113 136 118 132Z", SARI);
+const tezeneEli = () => {
+  const pena = sekil("M141 44Q149 38 157 45L156 160Q152 181 146 180 139 178 139 160Z", SARI);
   return (
     // Gövdenin yüzü ve teller, kenardan
     kutu(-10, 198, 380, 60, 0, TURUNCU) +
     kutu(-10, 198, 104, 16, 0, AHSAP) +
     yol("M-6 187H366", INK, 5) +
-    yol("M-6 187H366", "#E9EFEA", 2) +
+    yol("M-6 187H366", "#EADBC3", 2) +
     uzuv("M304 92L376 74", 46, SAG) +
     // Öbür parmaklar arkada, gevşekçe kıvrık
     uzuv("M264 104Q222 92 214 130 212 154 232 164", 18, EL) +
@@ -307,8 +306,8 @@ const solEl = () => {
   const mini = (x: number, y: number, iyi: boolean) =>
     kutu(x, 52, 44, 118, 4, AHSAP) +
     yol(`M${x} 84H${x + 44}M${x} 138H${x + 44}`, INK, 4) +
-    yol(`M${x + 22} 52V170`, "#7C8B84", 2.6) +
-    daire(x + 22, y, 10, iyi ? LIMON : "#FFFFFF") +
+    yol(`M${x + 22} 52V170`, "#877160", 2.6) +
+    daire(x + 22, y, 10, iyi ? PIRINC : "#FFFFFF") +
     (iyi ? yol(`M${x + 13} 193l6 6 12 -13`, YOL, 4.4) : yol(`M${x + 15} 185l14 14m0 -14l-14 14`, "#C2412D", 4.4));
   return (
     uzuv("M178 214L186 250", 40, SOL) +
@@ -317,7 +316,7 @@ const solEl = () => {
     // Sap: düz yüz solda, teller solda
     sekil("M108 58C140 60 160 80 160 104 160 128 140 148 108 150Z", TURUNCU) +
     kutu(98, 56, 11, 96, 2, INK, 0) +
-    [68, 82, 96, 110, 124, 138].map((y, i) => daire(93, y, 4 - i * 0.4, "#7C8B84", 1.4)).join("") +
+    [68, 82, 96, 110, 124, 138].map((y, i) => daire(93, y, 4 - i * 0.4, "#877160", 1.4)).join("") +
     isik(134, 163, 15, 7) +
     // Basan parmağın ucu perdeye dik,
     // başparmak sapın arkasında, orta parmağın hizasında
@@ -336,7 +335,7 @@ const basIkiParmak = () => {
     kutu(300, 78, 80, 114, 0, SARI) +
     yol("M326 78V192M356 78V192", INK, 2.4) +
     kutu(176, 78, 34, 114, 7, INK, 0) +
-    tel.map((y, i) => yol(`M-6 ${y}H366`, INK, 6.4 - i) + yol(`M-6 ${y}H366`, "#DDE5E0", 3.4 - i * 0.7)).join("") +
+    tel.map((y, i) => yol(`M-6 ${y}H366`, INK, 6.4 - i) + yol(`M-6 ${y}H366`, "#DECEBA", 3.4 - i * 0.7)).join("") +
     uzuv("M-14 4L70 34", 44, SAG) +
     // Başparmak manyetiğin kenarında dinlenir
     isik(190, 82, 17, 12) +
@@ -385,9 +384,9 @@ const yayTutus = () =>
       // Kıllar, kurbağa, sopa
       kutu(-10, 160, 246, 7, 2, KREM, 2) +
       sekil("M222 142H292V166Q292 172 286 172H234Q222 170 222 158Z", INK, 2) +
-      daire(262, 157, 6, "#E9EFEA", 0) +
+      daire(262, 157, 6, "#EADBC3", 0) +
       kutu(-10, 130, 330, 11, 3, MERCAN) +
-      kutu(320, 128, 22, 15, 4, "#DDE5E0") +
+      kutu(320, 128, 22, 15, 4, "#DECEBA") +
       // Serçe parmak sopanın üstünde, yuvarlak
       isik(286, 124, 14, 8) +
       uzuv("M272 74Q310 78 300 102 294 112 287 120", 15, EL) +
@@ -431,8 +430,8 @@ const DURUSLAR: Record<string, () => Durus> = {
   "keman-tutus": () => ({ svg: kemanTutus(), ...IKI_EL, aynasiz: true }),
   "piyano-oturus": () => ({ svg: piyanoOturus(), solKose: null, sagKose: null, aynasiz: true }),
   "piyano-parmaklar": () => ({ ...piyanoParmaklar(), solKose: null, sagKose: null, aynasiz: true }),
-  pena: () => ({ svg: penaEli(false), ...SAG_EL }),
-  tezene: () => ({ svg: penaEli(true), ...SAG_EL }),
+  pena: () => ({ svg: '<use href="#pena-tutus"/>', ...SAG_EL }),
+  tezene: () => ({ svg: tezeneEli(), ...SAG_EL }),
   "yay-tutus": () => ({ svg: yayTutus(), ...SAG_EL, aynasiz: true }),
   "ukulele-vurus": () => ({ svg: ukuleleVurus(), ...SAG_EL }),
   "sol-el": () => ({ svg: solEl(), solKose: "sol", sagKose: null }),

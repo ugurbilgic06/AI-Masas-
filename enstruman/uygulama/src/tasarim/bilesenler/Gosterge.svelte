@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Akort ve "notayı bul" göstergesi (yön A, kare 11): dinleme durumu, büyük nota (oktav alt simge), sent hapı ve
-  // frekans, yatay ölçek (−50 … +50 sent) ortasında yeşil hedef alanı ve çam yeşili ibre, altında "Pes / Tiz" ve
+  // Akort ve "notayı bul" göstergesi: dinleme durumu, büyük nota (oktav alt simge), sent hapı ve
+  // frekans, yatay ölçek (−50 … +50 sent) ortasında pirinç hedef alanı ve bakır ibre, altında "Pes / Tiz" ve
   // ne yapılacağı. Ölçek ve nota sağdan sola yazılan dillerde de soldan sağa kalır.
   import { dil, t } from "../../dil/dil";
   import Simge from "./Simge.svelte";
@@ -85,8 +85,8 @@
   .nota {
     margin-top: 6px;
     font-family: var(--baslik);
-    font-size: 88px;
-    font-weight: 800;
+    font-size: 64px;
+    font-weight: 600;
     line-height: 0.95;
     letter-spacing: -0.055em;
   }
@@ -103,7 +103,7 @@
   }
 
   .nota.yok {
-    color: var(--cizgi);
+    color: var(--ikincil);
     font-weight: 300;
   }
 
@@ -152,7 +152,7 @@
   }
 
   .tamam .hedef {
-    fill: var(--vurgu);
+    fill: var(--basari-zemin);
   }
 
   .cizgi {
@@ -162,8 +162,8 @@
   }
 
   .orta {
-    stroke: var(--vurgu-yazi);
-    stroke-width: 4;
+    stroke: var(--ikincil);
+    stroke-width: 3;
     stroke-linecap: round;
   }
 
@@ -172,14 +172,14 @@
   }
 
   .ibre line {
-    stroke: var(--murekkep);
+    stroke: var(--vurgu-yazi);
     stroke-width: 5;
     stroke-linecap: round;
   }
 
   .ibre path,
   .ibre circle {
-    fill: var(--murekkep);
+    fill: var(--vurgu-yazi);
   }
 
   .bos .ibre {
@@ -189,7 +189,7 @@
   text {
     fill: var(--ikincil);
     font-family: var(--govde);
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 600;
     text-anchor: middle;
   }
@@ -209,7 +209,7 @@
     margin-top: 8px;
     font-family: var(--baslik);
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.02em;
   }

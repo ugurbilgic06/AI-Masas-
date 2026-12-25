@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Vurmalı desen: vuruşlar bölüm bölüm (düm iri çam, tek pembe, ka halka, şak limon, zil küçük elmas, sus nokta),
+  // Vurmalı desen: vuruşlar bölüm bölüm (düm iri koyu, tek bakır, ka halka, şak pirinç, zil küçük elmas, sus nokta),
   // vuruşlar arasında boşluk. Örnek, birlikte çalma ya da çalış sürerken imleç o anki bölümü büyütür.
   // Altında resimli vuruş rehberi: imleçteki vuruşun yeri yanar, el oraya gider (Uğur'un "görsel olsun" isteği).
   import { t } from "../../dil/dil";
@@ -139,7 +139,7 @@
   }
 
   .bolme.etkin {
-    background: var(--vurgu);
+    background: var(--pirinc-zemin);
     transform: scale(1.12);
     box-shadow: 0 0 0 2px var(--vurgu-ustu, var(--murekkep));
   }
@@ -149,7 +149,7 @@
     place-items: center;
     border-radius: 50%;
     font-style: normal;
-    font-weight: 800;
+    font-weight: 600;
     font-size: 12px;
     line-height: 1;
   }
@@ -165,7 +165,7 @@
     width: 22px;
     height: 22px;
     background: var(--hoca);
-    color: #102e28;
+    color: var(--vurgu-ustu);
   }
 
   .v-K {
@@ -180,7 +180,7 @@
     height: 22px;
     border-radius: 6px;
     background: var(--vurgu);
-    color: #102e28;
+    color: var(--vurgu-ustu);
     border: 2px solid var(--murekkep);
   }
 

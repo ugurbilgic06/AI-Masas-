@@ -10,6 +10,7 @@
   import AileSimgesi from "../tasarim/bilesenler/AileSimgesi.svelte";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
 
   let { ilk = false }: { ilk?: boolean } = $props();
 
@@ -59,7 +60,7 @@
     {#if !bitti}
       <button type="button" class="ikon-dugme" aria-label={t("Kapat")} onclick={() => ui.geri()}><Simge ad="kapat" /></button>
     {:else}
-      <span class="bosluk-44" aria-hidden="true"></span>
+      <AnaSayfaDugmesi />
     {/if}
   </header>
 
@@ -76,7 +77,7 @@
             {const aile = $derived(y.simge?.startsWith("aile-") ? y.simge.slice(5) : y.simge ? HEDEF_ALAN[y.simge]?.aile : undefined)}
             {const alan = $derived(y.simge?.startsWith("aile-") ? y.simge.slice(5) : y.simge ? HEDEF_ALAN[y.simge]?.alan : undefined)}
             {const cizgi = $derived(y.simge && !y.simge.startsWith("aile-") ? HEDEF_ALAN[y.simge]?.simge : undefined)}
-            <li>
+            <li role="presentation">
               <button type="button" class={["yanit", { sec: yanit[soru.id] === y.id }]} role="radio" aria-checked={yanit[soru.id] === y.id} onclick={() => sec(soru.id, y.id)}>
                 {#if alan}
                   <span class="damga alan aile-{alan}" aria-hidden="true">
@@ -97,7 +98,7 @@
       {const ilkO = $derived(sonuc[0])}
       <h1 class="h1 oneri-baslik">{t("İlk önerim: {0}", enstrumanAdi(ilkO.e))}</h1>
       <div class="oneri-resim alan aile-{ilkO.e.aile}">
-        <EnstrumanResmi e={ilkO.e} kivilcim olcek={0.74} />
+        <EnstrumanResmi e={ilkO.e} olcek={0.74} />
         <span class={["rozet", "rozet-sol", { tam: ilkO.e.katman === "tam" }]}>{katmanRozeti(ui.katalog, ilkO.e)}</span>
         <span class="rozet rozet-sag sayi">{t("%{0} uyum", uyumYuzdesi(ilkO.puan))}</span>
       </div>
@@ -207,7 +208,8 @@
     min-height: 68px;
     padding: 10px 14px;
     border: 1px solid var(--kontrol-cizgi);
-    border-radius: 20px;
+    border-radius: 16px;
+    box-shadow: var(--golge-kart);
     background: var(--beyaz);
     color: var(--murekkep);
     text-align: start;
@@ -257,8 +259,8 @@
   }
 
   .sec .radyo {
-    border-color: var(--vurgu-ustu);
-    background: var(--vurgu-ustu);
+    border-color: var(--vurgu);
+    background: var(--vurgu);
     color: #fff;
   }
 
@@ -282,7 +284,8 @@
   .oneri-resim {
     height: 170px;
     margin-top: 16px;
-    border-radius: 25px;
+    border-radius: var(--r-kart);
+    box-shadow: var(--golge-kart);
   }
 
   .rozet-sol,
@@ -290,6 +293,7 @@
     position: absolute;
     z-index: 2;
     inset-block-start: 14px;
+    max-width: calc(50% - 18px);
   }
 
   .rozet-sol {
@@ -299,7 +303,7 @@
   .rozet-sag {
     inset-inline-end: 14px;
     background: var(--kagit-sabit);
-    color: #102e28;
+    color: #301c13;
   }
 
   .govde {
@@ -334,7 +338,7 @@
 
   .nedenler.kucuk span {
     padding: 4px 7px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .once-tani {
@@ -379,7 +383,7 @@
     display: block;
     font-family: var(--baslik);
     font-size: 19px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.2;
   }
 

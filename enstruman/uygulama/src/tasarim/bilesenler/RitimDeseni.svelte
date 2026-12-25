@@ -51,7 +51,7 @@
     padding: 8px 2px 6px;
     border: 1px solid var(--cizgi);
     border-radius: 12px;
-    background: var(--beyaz);
+    background: var(--ikincil-dugme);
     color: var(--murekkep);
     transition: background-color 80ms linear;
   }
@@ -77,12 +77,12 @@
   }
 
   .kutu.etkin {
-    border-color: var(--vurgu-ustu);
-    background: var(--vurgu);
-    color: var(--vurgu-ustu);
+    border-color: #835125;
+    background: var(--altin);
+    color: #361808;
   }
 
   .kutu.etkin span {
-    color: var(--vurgu-ustu);
+    color: #361808;
   }
 </style>

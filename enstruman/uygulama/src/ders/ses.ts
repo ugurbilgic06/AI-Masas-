@@ -44,6 +44,12 @@ export class SesMotoru {
   private acilis: Promise<void> | null = null;
   /** Mikrofon açık kalmalı: iz kendiliğinden biterse yeniden açılır. */
   private istenen = false;
+  /** Hoparlörden hoca ya da örnek çalarken mikrofona ara verildi (mikrofonAra). */
+  private ara = false;
+  /** mikrofonAc() sözünü bekleyen çağrı sayısı: onlar sürerken ara verilmez (alıştırma mikrofonsuz başlamasın). */
+  private bekleyen = 0;
+  /** Mikrofona ara verilince (gösterge son okuduğunda kalmasın). */
+  onAra: (() => void) | null = null;
   private bekciZ = 0;
   private toparlaniyor = false;
   private durukTur = 0;
@@ -73,7 +79,7 @@ export class SesMotoru {
   }
 
   private kur() {
-    oturumTuru(this.istenen ? "play-and-record" : "playback");
+    oturumTuru(this.istenen && !this.ara ? "play-and-record" : "playback");
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     this.ctx = new AC({ latencyHint: "interactive" });
     this.cikis = this.ctx.createGain();
@@ -101,9 +107,21 @@ export class SesMotoru {
 
   /** Mikrofonu açar; açıksa bir şey yapmaz, izi bittiyse yeniden açar. İzin verilmezse hata fırlatır. */
   async mikrofonAc(): Promise<void> {
+    this.bekleyen++;
+    try {
+      await this.yenidenDinle();
+    } finally {
+      this.bekleyen--;
+    }
+  }
+
+  private yenidenDinle(): Promise<void> {
     this.uyandir();
     this.istenen = true;
-    if (this.akis?.getAudioTracks().some((iz) => iz.readyState === "live")) return;
+    this.ara = false;
+    if (this.akis?.getAudioTracks().some((iz) => iz.readyState === "live")) return Promise.resolve();
+    // Süren bir açılışın arasına ara girmiş olabilir: oturum yeniden kayda alınır.
+    oturumTuru("play-and-record");
     this.acilis ??= this.ac().finally(() => (this.acilis = null));
     return this.acilis;
   }
@@ -125,8 +143,11 @@ export class SesMotoru {
       if (!this.bekciZ) this.mikrofonKapat();
       throw e;
     }
-    // İzin beklenirken ekrandan çıkıldı.
-    if (!this.istenen) return durdur(akis);
+    // İzin beklenirken ekrandan çıkıldı ya da hoca konuşmaya başladı.
+    if (!this.istenen || this.ara) {
+      if (this.ara) oturumTuru("playback");
+      return durdur(akis);
+    }
     this.akis = akis;
     for (const iz of akis.getAudioTracks()) iz.addEventListener("ended", () => void this.toparla());
     this.kaynak = this.ctx.createMediaStreamSource(akis);
@@ -140,8 +161,27 @@ export class SesMotoru {
     if (!this.bekciZ) this.bekciZ = window.setInterval(() => void this.toparla(), BEKCI_MS);
   }
 
+  /**
+   * iPhone'da mikrofon açıkken hocanın sesi ve örnekler çok kısılabiliyor ya da hoparlör yerine ahizeden gelebiliyor
+   * (WebKit 236219, 326286). Kulaklık yoksa o sürede mikrofon hocaya zaten gitmez: bırakılır, ses medya sesi olarak
+   * hoparlörden çalar. mikrofonDon() ya da mikrofonAc() geri açar.
+   */
+  mikrofonAra() {
+    if (!this.istenen || this.ara || this.bekleyen) return;
+    this.ara = true;
+    this.birak();
+    oturumTuru("playback");
+    this.onAra?.();
+  }
+
+  /** Ses bitti: ara verilen mikrofon yeniden açılır (açılamazsa bekçi yeniden dener). */
+  mikrofonDon() {
+    if (this.ara && this.istenen) void this.yenidenDinle().catch(() => {});
+  }
+
   mikrofonKapat() {
     this.istenen = false;
+    this.ara = false;
     clearInterval(this.bekciZ);
     this.bekciZ = this.kesikT = 0;
     this.birak();
@@ -170,7 +210,7 @@ export class SesMotoru {
 
   /** Mikrofon isteniyor ama iz yok, bitmiş ya da sistem susturmuş. */
   private get sagir() {
-    return this.istenen && !this.akis?.getAudioTracks().some((iz) => iz.readyState === "live" && !iz.muted);
+    return this.istenen && !this.ara && !this.akis?.getAudioTracks().some((iz) => iz.readyState === "live" && !iz.muted);
   }
 
   /** Ses saati ya da mikrofon durduysa yeniden çalıştırır (çoğu kesintiden sistem kendisi döner; ona önce fırsat verilir). */
@@ -299,7 +339,8 @@ export class SesMotoru {
     const k = this.ctx.createBufferSource();
     k.buffer = tampon;
     k.connect(this.cikis);
-    const t = Math.max(this.sonraki, this.ctx.currentTime + 0.08);
+    // Mikrofona yeni ara verildiyse ses yolu hoparlöre geçerken ilk hece kesilmesin.
+    const t = Math.max(this.sonraki, this.ctx.currentTime + (this.ara ? 0.25 : 0.08));
     k.start(t);
     this.sonraki = t + tampon.duration;
     const ilk = this.calan.size === 0;

@@ -251,7 +251,7 @@
       {/each}
 
       {#if cizim.el}
-        <!-- Solakta resim aynalanır: sağdaki mavi kol sola geçer ve sol el olur (vurusTarifi ile aynı). -->
+        <!-- Solakta resim aynalanır: sağdaki yeşil kol sola geçer ve sol el olur (vurusTarifi ile aynı). -->
         <text class="el-adi sag" x={solak ? 10 : W - 10} y="20" text-anchor={solak ? "start" : "end"}>{solak ? t("Sol el") : t("Sağ el")}</text>
         <text class="el-adi sol" x={solak ? W - 10 : 10} y="20" text-anchor={solak ? "end" : "start"}>{solak ? t("Sağ el") : t("Sol el")}</text>
       {/if}
@@ -315,13 +315,13 @@
   /* Gövde ve parçalar: her görünümde aynı (resim gibi). */
   .govde {
     fill: #d9a441;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2.5;
   }
 
   .deri {
     fill: #f6ead1;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2;
   }
 
@@ -331,19 +331,19 @@
 
   .cember {
     fill: none;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 6;
   }
 
   .cerceve {
     fill: #c68b4e;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2.5;
   }
 
   .zil {
-    fill: #ffda57;
-    stroke: #102e28;
+    fill: #f9d28b;
+    stroke: #301c13;
     stroke-width: 2;
   }
 
@@ -356,18 +356,18 @@
 
   .tahta {
     fill: #e4b776;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2.5;
   }
 
   .tahta-d {
     fill: #b77a3c;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2.5;
   }
 
   .vida {
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 1.5;
     stroke-dasharray: 2 10;
   }
@@ -380,12 +380,12 @@
 
   .metal {
     fill: #e7c75c;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2;
   }
 
   .syahi {
-    fill: #102e28;
+    fill: #301c13;
   }
 
   .tokmak-sap,
@@ -401,14 +401,14 @@
 
   .tokmak {
     fill: #f6ead1;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2.5;
   }
 
-  /* Bölgeler: sessizken açık bir leke, vurulunca limon ve kalın çizgi. */
+  /* Bölgeler: sessizken açık bir leke, vurulunca pirinç ve kalın çizgi. */
   .bolge > * {
-    fill: rgb(16 46 40 / 8%);
-    stroke: rgb(16 46 40 / 45%);
+    fill: rgb(48 28 19 / 8%);
+    stroke: rgb(48 28 19 / 45%);
     stroke-width: 1.5;
     stroke-dasharray: 4 3;
     transition:
@@ -418,19 +418,19 @@
 
   .bolge.b-T > *,
   .bolge.b-K > * {
-    fill: rgb(255 175 212 / 35%);
+    fill: rgb(180 88 42 / 35%);
   }
 
   .bolge.yan > * {
-    fill: rgb(190 245 68 / 75%);
-    stroke: #102e28;
+    fill: rgb(244 194 111 / 75%);
+    stroke: #301c13;
     stroke-width: 3;
     stroke-dasharray: none;
   }
 
   .halka {
     fill: none;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 3;
     transform-box: fill-box;
     transform-origin: center;
@@ -449,90 +449,90 @@
     }
   }
 
-  /* El: beyaz eldiven gibi; vuran parmaklar limon. Yer değiştirmesi kısa bir kayma. */
+  /* El: beyaz eldiven gibi; vuran parmaklar pirinç. Yer değiştirmesi kısa bir kayma. */
   .el {
     transition: transform 110ms cubic-bezier(0.3, 0.7, 0.3, 1);
   }
 
   .el rect {
     fill: #ffffff;
-    stroke: #102e28;
+    stroke: #301c13;
     stroke-width: 2;
   }
 
   .el .kol {
-    fill: #9ce6ff;
+    fill: #97b7ab;
   }
 
   .el.sol .kol {
-    fill: #ffafd4;
+    fill: #e2a078;
   }
 
   .el.vurdu .yan {
-    fill: #bef544;
+    fill: #f4c26f;
   }
 
   .el .uc {
-    fill: #102e28;
+    fill: #301c13;
   }
 
-  /* Rozetler: desendeki renklerle aynı (düm koyu, tek pembe, ka halka, şak limon kare, zil elmas). */
+  /* Rozetler: desendeki renklerle aynı (düm koyu, tek bakır, ka halka, şak pirinç kare, zil elmas). */
   .rozet {
     transition: transform 80ms linear;
   }
 
   .rozet text {
-    font: 800 12px/1 var(--govde, system-ui);
+    font: 700 15px/1 var(--govde, system-ui);
     text-anchor: middle;
   }
 
   .rozet.v-D circle {
-    fill: #102e28;
+    fill: #301c13;
   }
 
   .rozet.v-D text {
-    fill: #fffef9;
+    fill: #fffdf7;
   }
 
   .rozet.v-T circle {
-    fill: #ffafd4;
-    stroke: #102e28;
+    fill: #e2a078;
+    stroke: #301c13;
     stroke-width: 1.5;
   }
 
   .rozet.v-K circle {
-    fill: #fffef9;
-    stroke: #102e28;
+    fill: #fffdf7;
+    stroke: #301c13;
     stroke-width: 2.5;
   }
 
   .rozet.v-S rect {
-    fill: #bef544;
-    stroke: #102e28;
+    fill: #f4c26f;
+    stroke: #301c13;
     stroke-width: 2;
   }
 
   .rozet.v-H rect {
-    fill: #49605a;
+    fill: #6d5847;
   }
 
   .rozet text {
-    fill: #102e28;
+    fill: #301c13;
   }
 
   .el-adi {
-    font: 800 12px/1 var(--govde, system-ui);
+    font: 700 15px/1 var(--govde, system-ui);
     paint-order: stroke;
     stroke: #fbf4e6;
     stroke-width: 4px;
   }
 
   .el-adi.sag {
-    fill: #0b5c86;
+    fill: #185548;
   }
 
   .el-adi.sol {
-    fill: #ac2048;
+    fill: #923519;
   }
 
   .dokunma > * {
@@ -589,7 +589,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 36px;
+    min-height: 48px;
     padding: 4px 12px 4px 6px;
     border-radius: 999px;
     border: 1px solid var(--cizgi);
@@ -616,31 +616,31 @@
     height: 24px;
     border-radius: 50%;
     font-style: normal;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 600;
   }
 
   .mini.v-D {
-    background: #102e28;
-    color: #fffef9;
+    background: #301c13;
+    color: #fffdf7;
   }
 
   .mini.v-T {
-    background: #ffafd4;
-    color: #102e28;
+    background: #e2a078;
+    color: #301c13;
   }
 
   .mini.v-K {
-    border: 2.5px solid #102e28;
-    background: #fffef9;
-    color: #102e28;
+    border: 2.5px solid #301c13;
+    background: #fffdf7;
+    color: #301c13;
   }
 
   .mini.v-S {
     border-radius: 6px;
-    background: #bef544;
-    color: #102e28;
-    border: 2px solid #102e28;
+    background: #f4c26f;
+    color: #301c13;
+    border: 2px solid #301c13;
   }
 
   .mini.v-H {
@@ -648,6 +648,6 @@
     height: 14px;
     border-radius: 2px;
     transform: rotate(45deg);
-    background: #49605a;
+    background: #6d5847;
   }
 </style>

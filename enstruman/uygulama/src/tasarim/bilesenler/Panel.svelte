@@ -35,14 +35,18 @@
     display: flex;
     flex-direction: column;
     max-width: 640px;
-    max-height: min(92%, calc(100% - var(--ust) - 20px));
+    border: 1px solid var(--cizgi);
+    max-height: min(88%, calc(100% - var(--ust) - 20px));
     margin-inline: auto;
     padding-bottom: calc(16px + var(--alt));
     border-radius: var(--r-sayfa) var(--r-sayfa) 0 0;
     background: var(--kagit);
+    color: var(--murekkep); /* koyu afişin içinden açılınca onun açık yazı rengini almasın */
     box-shadow: var(--golge-sayfa);
   }
 
+  .ust, .tutamak { flex: none; }
+  .ust .h3 { font: 500 24px/1.15 var(--baslik); }
   .tutamak {
     display: block;
     width: 40px;

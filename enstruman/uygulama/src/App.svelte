@@ -14,6 +14,7 @@
   import Koleksiyon from "./ekranlar/Koleksiyon.svelte";
   import Test from "./ekranlar/Test.svelte";
   import Abonelik from "./ekranlar/Abonelik.svelte";
+  import atolye from "./tasarim/atolye.svg?raw";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
 
   onMount(() => {
@@ -32,11 +33,14 @@
     const koyu = ui.koyu;
     document.documentElement.dataset.gorunum = koyu ? "koyu" : "acik";
     const kagit = getComputedStyle(document.documentElement).getPropertyValue("--kagit").trim();
-    durumCubugu(koyu, kagit || (koyu ? "#10211e" : "#fffef9"));
+    durumCubugu(koyu, kagit || (koyu ? "#24160f" : "#f9f4ea"));
   });
 
   const sekmeli = $derived(["calis", "kesfet", "araclar", "hesap"].includes(ui.ekran.ad));
 </script>
+
+<!-- Ortak ahşap, metal ve çalgı tanımları. -->
+{@html atolye}
 
 {#if ui.ekran.ad === "karsilama"}
   <Karsilama />
