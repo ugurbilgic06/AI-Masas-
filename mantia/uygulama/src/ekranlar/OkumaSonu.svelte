@@ -22,38 +22,47 @@
   const tur = ui.tur;
   const rehber = rehberBul(okuma.rehberId ?? kayit.ayar.rehber);
   const saatYazi = saatDakika(new Date());
-  const kota = s.kod === "kota";
   const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "bolge", "bolge_el", "el_onay", "yas"];
   const engel = ENGEL.includes(s.kod);
+  // Plan ya da dakika alınınca engel kalkar: ekran satıştan okumaya döner.
+  const dakikaVar = $derived((durum.kalan_sn ?? 0) >= 15);
+  const acildi = $derived((s.kod === "kota" && dakikaVar) || ((s.kod === "ip_tavan" || s.kod === "gunluk_tavan") && dakikaVar && (aboneMi() || !!durum.paket_sn)));
+  const kota = $derived(s.kod === "kota" && !acildi);
   // Ücretsiz süre bitti ya da bugünkü ücretsiz okumalar (bu ağda ya da herkeste) doldu: plan ve paketle hemen sürer.
-  const teklif = $derived((kota || s.kod === "ip_tavan" || s.kod === "gunluk_tavan") && !aboneMi() && satisMumkun());
-  const ek = $derived(kota && aboneMi() && satisMumkun());
+  const teklif = $derived(!acildi && (kota || s.kod === "ip_tavan" || s.kod === "gunluk_tavan") && !aboneMi() && satisMumkun());
+  const ek = $derived(kota && aboneMi() && !durum.inceleme && satisMumkun());
   const ag = s.cizgiler.length === 6 ? altigram(s.cizgiler) : null;
   const kayitVar = !!okuma.defterId && defter().some((k) => k.id === okuma.defterId);
   // Kaldığın yerden devam: bu okumanın kaydı 30 dk içindeyse (izin, bölge ya da günlük sınır engeli yoksa, dakika varsa).
   const DEVAMSIZ = ["izin", "yas", "bolge", "bolge_el", "el_onay", "anahtar_yok", "gunluk_tavan", "ip_tavan"];
   const devam = $derived.by(() => {
     const d = devamKaydi();
-    if (!d || d.kimlik !== okuma.kimlik || DEVAMSIZ.includes(s.kod) || ucretliKapali()) return false;
+    if (!d || d.kimlik !== okuma.kimlik || (DEVAMSIZ.includes(s.kod) && !acildi) || ucretliKapali()) return false;
     return durum.kalan_sn == null || durum.kalan_sn >= 15;
   });
-  const yeniden = s.kod === "izin" || s.kod === "baglanti" || s.kod === "arka_plan" || s.kod === "yogun";
+  const YENIDEN = ["izin", "baglanti", "arka_plan", "yogun", "el_onay"];
+  const yeniden = $derived(acildi || YENIDEN.includes(s.kod));
 
-  const baslik = (() => {
+  const baslik = $derived.by(() => {
+    if (kota && durum.inceleme) return t("The reading stopped.");
     if (kota) return aboneMi() ? t("This month's live minutes are used up.") : t("Your free minutes are used up.");
     if (s.kod === "izin") return t("Mantia needs camera and microphone access.");
+    // Hiç başlamadan biten okuma "kesildi" demez.
+    if (!acildi && !s.sureDk && (engel || s.kod === "baglanti")) return t("This reading couldn't start.");
     if (s.kod === "baglanti") return t("The connection dropped.");
     if (s.kod === "yogun") return t("All our guides are busy right now.");
     if (s.kod === "arka_plan") return t("The reading ended while you were away.");
-    if (engel) return t("The reading stopped.");
+    if (engel && !acildi) return t("The reading stopped.");
     if (s.ozet) return t("Your reading");
     if (s.sureDk === 1) return t("1 minute with {0}", rehber.ad);
     if (s.sureDk > 0) return t("{0} minutes with {1}", s.sureDk, rehber.ad);
     return t("Reading ended.");
-  })();
+  });
 
   const aciklama = $derived.by(() => {
+    if (acildi) return "";
     if (kota) {
+      if (durum.inceleme) return t("Today's review minutes are used up. They renew tomorrow.");
       if (aboneMi()) return t("Your plan's minutes are used up for this month.") + (durum.yenilenme ? " " + t("They renew on {0}.", tarihYaz(durum.yenilenme)) : "");
       return teklif ? "" : t("Live readings need a plan. Your charts, the daily sky and your journal stay free.");
     }
@@ -184,7 +193,7 @@
       {:else if yeniden && tur}
         <button class="dugme" onclick={() => hazirlikAc(tur.id)}>{t("Try again")}</button>
       {/if}
-      <button class={["dugme", { ikincil: devam || yeniden }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
+      <button class={["dugme", { ikincil: devam || yeniden || teklif || ek }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
       <button class="bag bildir" onclick={() => panelAc("bildir")}><Simge ad="bayrak" boyut={16} />{t("Report a problem with this reading")}</button>
     </div>
 
