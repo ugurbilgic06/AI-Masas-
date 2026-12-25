@@ -171,8 +171,8 @@
     line-height: 1.35;
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
   }
 
   .bitti .ders-adi,
