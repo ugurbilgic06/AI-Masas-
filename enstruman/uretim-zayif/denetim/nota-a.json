@@ -1,0 +1,131 @@
+{
+ "parti": "nota-a",
+ "kapsam": "Yalnız parmak, perde, ventil, sürgü, el, nota ve oktav, doğal sesler, akort, ses aralığı ve metin ile hedef uyumu. Köken ve tarih bu denetimde sayılmadı.",
+ "calgilar": [
+  {
+   "id": "buchel",
+   "iddia": 30,
+   "dogru": 29,
+   "yanlis": 1,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "buchel-3 adım 1 kontrol: Mi için 'Sol'den bir basamak pes' yazıyordu; doğal ses dizisinde e'-g' arası küçük üçlüdür. Düzeltildi."
+   ]
+  },
+  {
+   "id": "cimbasso",
+   "iddia": 43,
+   "dogru": 43,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. Ventil düşüşleri (1, yarım, bir buçuk), sağ başparmak 5. ventil ve sol el ayar kolları VSL sayfasında. Zayıf: hazır parmak tablosu yok, sesler hesap."
+   ]
+  },
+  {
+   "id": "helicon",
+   "iddia": 44,
+   "dogru": 42,
+   "yanlis": 1,
+   "desteksiz": 1,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "helicon-1 adım 1 bak (yalnız Türkçe): 'sağ kolun üstünde'; kaynak ve İngilizcesi sağ kolun altından geçer diyor. Düzeltildi.",
+    "helicon-1 adım 2: işaret, orta, yüzük = 1, 2, 3 gösterilen kaynakların hiçbirinde yoktu. Destekleyen kitap bölümü açıldı ve kaynağa eklendi."
+   ]
+  },
+  {
+   "id": "keyed-bugle",
+   "iddia": 45,
+   "dogru": 45,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. 1977 tablosu büyütülüp gözle okundu; 11 sesin tuşu ve altı tuşun parmağı aynı."
+   ]
+  },
+  {
+   "id": "keyed-trumpet",
+   "iddia": 35,
+   "dogru": 35,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. Tablo gözle okundu, küçük üçlü aktarım doğru. Zayıf: tablo Londra yapımı çalgı için; not eklendi. core.ac.uk açılmadı, aynı bilgi iki başka kaynakta var."
+   ]
+  },
+  {
+   "id": "ophicleide",
+   "iddia": 38,
+   "dogru": 38,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. Tablo ve koleksiyon kaydı aynı parmakları veriyor. Zayıf: delik numarası ile parmak adı ses üzerinden eşleştirildi."
+   ]
+  },
+  {
+   "id": "post-horn",
+   "iddia": 32,
+   "dogru": 32,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. Üç çağrının notası görüntüden ses ve süre olarak tek tek karşılaştırıldı. Düz borunun boyu için not eklendi."
+   ]
+  },
+  {
+   "id": "serpent",
+   "iddia": 28,
+   "dogru": 28,
+   "yanlis": 0,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "Hata yok. Chart 2b gözle okundu: C3, D3, E3, F3, G3 aynı. Zayıf: her serpentin parmağı değişir."
+   ]
+  },
+  {
+   "id": "slide-trumpet",
+   "iddia": 28,
+   "dogru": 27,
+   "yanlis": 1,
+   "desteksiz": 0,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "ses_araligi alt sınırı C4 yazıyordu; makalenin 5. örneği boşluklu olarak C2'ye iniyor. C2 yapıldı. Re4 ve Fa4 örnekte sürgülü ses olarak var."
+   ]
+  },
+  {
+   "id": "wagner-tuba",
+   "iddia": 31,
+   "dogru": 30,
+   "yanlis": 0,
+   "desteksiz": 1,
+   "denetlenemedi": 0,
+   "karar_dogru": true,
+   "bulgular": [
+    "wagner-tuba-1 adım 2: işaret, orta, yüzük = 1, 2, 3 gösterilen kaynaklarda yoktu. Korno bölümü açıldı ve eklendi.",
+    "Zayıf: Re4'ün boş çalınması tek çalan anlatımı; çizelge 1-2 ya da 3 verir, derste seçenek olarak yazılı."
+   ]
+  }
+ ],
+ "iddia": 354,
+ "hatali": 5,
+ "hata_orani": 0.0141
+}
