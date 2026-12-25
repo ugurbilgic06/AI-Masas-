@@ -452,6 +452,21 @@ const GENEL_HOCA_EN = {
   guvenlik: "Remind the user to take care with scissors, needles, knives, irons or ovens when it matters. If you see something dangerous, stop first.",
 };
 
+// Örgü dışındaki atölyelerin ek ders kuralları (25 Ara 2026, gerçek hocayla 10 ders denemesi: sıcak ve kesici alet uyarısı
+// atlanıyor, başka bir iş "tamam" diye onaylanıyordu). Örgü ve tığın talimatı bunları almaz.
+const EK_KURALLAR = `
+- Adımın anlatımında sıcak, alev, yanıcı madde, kesici ya da delici alet uyarısı varsa adımı anlatırken onu mutlaka söyle, en tehlikelisini ilk cümlede; kısa konuşma kuralı uyarıyı atlamana sebep olmasın.
+- Kameradaki iş bu projeye ait değilse ya da adımın istediği sonucu göremiyorsan "tamam", "güzel olmuş" ya da "tamamlandı" deme; ne gördüğünü söyle ve doğru işi göstermesini iste.
+- adimi_tamamla aracını yalnız o adımın sonucunu kamerada gördüğünde ya da kullanıcı yaptığını söylediğinde çağır; adımı anlatırken çağırma.`;
+const EK_KURALLAR_EN = `
+- If a step's instructions warn about heat, flame, flammable liquids, or cutting or piercing tools, always say that warning when you explain the step, the most dangerous one in your first sentence; the rule about speaking briefly never lets you skip a warning.
+- If the work on camera doesn't belong to this project, or you can't see the result the step asks for, don't say "okay", "looks good" or "done": say what you see and ask them to show the right piece.
+- Call the adimi_tamamla tool only when you have seen that step's result on camera or the user has said they did it; never while you are still explaining the step.`;
+// Son adımdaki değerlendirme: hoca önce gördüğü nesnenin adını söyler, sonra projeyle karşılaştırır (başka bir bitmiş
+// işi "bitti" diye onaylamasın).
+const bitisDenetimi = (proje) => ` Bu son adım, bitiş denetimini sıkı yap: önce kamerada gördüğün nesnenin ne olduğunu kendi gözünle adlandır, sonra projenin "${proje.baslik}" ile aynı tür nesne olup olmadığını karşılaştır. Aynı değilse ya da emin değilsen ne gördüğünü söyle, doğru işi göstermesini iste; övme, "tamamladın" deme, adimi_tamamla çağırma.`;
+const bitisDenetimiEn = (proje) => ` This is the last step, so check strictly: first name the object you actually see on camera, then compare it with the project, "${proje.baslik}": is it the same kind of object? If it isn't, or you're not sure, say what you see and ask them to show the right piece; don't praise it, don't say it's finished, and don't call adimi_tamamla.`;
+
 function talimat(proje, adim, devam, ozet, hoca = ORGU_HOCA, hafiza = null, gosterim = null) {
   const h = hoca || ORGU_HOCA;
   const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (hedef: ${a.hedef})` : ""}`).join("\n");
@@ -474,7 +489,7 @@ Ders düzeni:
 - Sayıları, tekrar kalıplarını ve hedefleri ekrana_yaz aracıyla ekrana da yaz (örnek: "${h.ornek}"). Kısa yaz.
 - Sayaç gerekiyorsa sayac_guncelle aracını kullan.
 - El işi dışındaki konulara girme; nazikçe derse dön. Tıbbi, hukuki ya da tehlikeli işlerde yardım etme.
-- ${h.guvenlik}
+- ${h.guvenlik}${h === ORGU_HOCA ? "" : EK_KURALLAR}
 
 ${yontemTr(gosterim)}
 
@@ -813,7 +828,7 @@ Lesson flow:
 - Also show counts, sizes and goals on screen with the ekrana_yaz tool (for example "${h.ornek}"). Keep it short.
 - Use the sayac_guncelle tool when a counter is needed.
 - Stay on crafts; gently bring other topics back to the lesson. Don't help with medical, legal or dangerous tasks.
-- ${h.guvenlik}
+- ${h.guvenlik}${EK_KURALLAR_EN}
 
 ${yontemEn(gosterim, dil)}
 
@@ -3232,6 +3247,8 @@ export class Oturum extends DurableObject {
       m.canliSinyal(o.cihaz, o.id);
     }, 30000));
 
+    const sonAdimEki = () => (hoca === ORGU_HOCA || o.adim !== proje.adimlar.length - 1 ? "" : en ? bitisDenetimiEn(proje) : bitisDenetimi(proje));
+
     // İstemciden gelenler: yalnız tanınan olaylar yukarı gider.
     sunucu.addEventListener("message", (e) => {
       s.sonIleti = Date.now();
@@ -3266,14 +3283,14 @@ export class Oturum extends DurableObject {
             s.yakin++;
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
             yanitIste(
-              en
+              (en
                 ? hoca === ORGU_HOCA ? EN_DERS.yakin(proje, o.adim) : EN_DERS.yakinGenel(proje, o.adim)
-                : `Bu, işimin yakından çekilmiş net fotoğrafı. ${adimMetni(proje, o.adim)} Buna göre kısaca değerlendir: doğru mu, hata var mı? ${hoca === ORGU_HOCA ? "Gerekiyorsa ilmekleri say" : "Gerekiyorsa say ve ölçüye bak"}, emin değilsen söyle.`,
+                : `Bu, işimin yakından çekilmiş net fotoğrafı. ${adimMetni(proje, o.adim)} Buna göre kısaca değerlendir: doğru mu, hata var mı? ${hoca === ORGU_HOCA ? "Gerekiyorsa ilmekleri say" : "Gerekiyorsa say ve ölçüye bak"}, emin değilsen söyle.`) + sonAdimEki(),
             );
           }
           break;
         case "kontrol":
-          yanitIste(en ? EN_DERS.kontrol(proje, o.adim) : `İşime bak ve şu anki adıma göre kısaca değerlendir. ${adimMetni(proje, o.adim)}`);
+          yanitIste((en ? EN_DERS.kontrol(proje, o.adim) : `İşime bak ve şu anki adıma göre kısaca değerlendir. ${adimMetni(proje, o.adim)}`) + sonAdimEki());
           break;
         case "adim": {
           const n = Math.max(0, Math.min(proje.adimlar.length - 1, parseInt(x.n, 10) || 0));
@@ -3321,10 +3338,16 @@ export class Oturum extends DurableObject {
     };
 
     // ---- hocanın sözü ve araçları ----
+    let bitisSoruldu = 0; // son adımda ilk "bitti" çağrısının zamanı
     /** Aracı çalıştırır: uygulamaya haberini yollar, hocaya dönecek sonucu verir. */
     const aracCalistir = (ad, arg) => {
       let cikti = en ? { status: "ok" } : { durum: "tamam" };
-      if (ad === "adimi_tamamla") {
+      if (ad === "adimi_tamamla" && hoca !== ORGU_HOCA && o.adim === proje.adimlar.length - 1 && !(bitisSoruldu && Date.now() - bitisSoruldu > 1500)) {
+        // İlk "bitti" çağrısı kabul edilmez: hoca gördüğü nesneyi adlandırıp projeyle karşılaştırır, sonra yeniden çağırır.
+        bitisSoruldu ||= Date.now();
+        s.olay.bitis_soru = (s.olay.bitis_soru || 0) + 1;
+        cikti = en ? { status: "confirm_first", message: "Not finished yet." + bitisDenetimiEn(proje) + " If it is the same, call adimi_tamamla again." } : { durum: "once_dogrula", mesaj: "Henüz bitmedi." + bitisDenetimi(proje) + " Aynıysa adimi_tamamla aracını yeniden çağır." };
+      } else if (ad === "adimi_tamamla") {
         const yeni = o.adim + 1;
         if (yeni >= proje.adimlar.length) {
           cikti = en ? { status: "project_finished", message: EN_DERS.bitti } : { durum: "proje_bitti", mesaj: "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
@@ -3335,6 +3358,8 @@ export class Oturum extends DurableObject {
           cikti = en ? { status: "ok", next_step: adimMetniEn(proje, yeni) + adimGosterimi(gosterim, yeni, o.dil) } : { durum: "tamam", sıradaki: adimMetni(proje, yeni) + adimGosterimi(gosterim, yeni, "tr") };
           gonder({ type: "atolyem.arac", ad: "adim", n: yeni });
         }
+      } else if (ad === "ekrana_yaz" && IC_METIN.test(String(arg.metin || ""))) {
+        s.olay.ic_metin = (s.olay.ic_metin || 0) + 1; // yarım not göstermektense hiç gösterme
       } else if (ad === "ekrana_yaz") {
         s.sonYazi = String(arg.metin || "").slice(0, 120);
         gonder({ type: "atolyem.arac", ad: "yaz", metin: s.sonYazi });
@@ -3700,10 +3725,13 @@ function komutBasi(t) {
   if (/^[\p{L}\d]/u.test(m[0])) i -= t.slice(0, i).match(/(?:(?:default_api|call|tool|functions?)[.:])?[\p{L}\d_]*$/iu)[0].length;
   return i - t.slice(0, i).match(/(?:(?<!\p{L})(?:print|json|call|tool|function))?[\s*`"'({[<]*$/iu)[0].length;
 }
+/** Modelin iç metni (denetim belirteci, düşünce etiketi) kullanıcıya gidecek yazıya karışmış mı? */
+const IC_METIN = /<ctrl\d+>|<\/?(?:thought|thinking)\b/i;
 /** Kullanıcının göreceği söz. Akış sürerken (son=false) komut adının başı olabilecek son kelime ve açık ayraç bekler. */
 function gorunenSoz(t, son = true) {
   const bas = komutBasi(t);
-  let x = (bas < 0 ? t : t.slice(0, bas)).replace(/[{<[]\s*(?:no speech|pause|silence|noise)\s*[}>\]]/gi, " ");
+  const ic = (bas < 0 ? t : t.slice(0, bas)).search(IC_METIN);
+  let x = (ic >= 0 ? t.slice(0, ic) : bas < 0 ? t : t.slice(0, bas)).replace(/[{<[]\s*(?:no speech|pause|silence|noise)\s*[}>\]]/gi, " ");
   if (bas < 0 && !son) {
     const acik = x.match(/(?:(?<!\p{L})(?:print|json|call|tool|function|g[oö]ster)\s*)?[*`"'({[<]+[^\s*`)}\]>]{0,24}$|(?<!\p{L})(?:tool|function)\s+\p{L}{0,5}$/iu);
     const kelime = x.match(/[\p{L}\d_]+$/u);

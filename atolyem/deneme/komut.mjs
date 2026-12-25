@@ -88,6 +88,9 @@ for (const t of [
   "Show me your work, then we'll do step 3 together: 1 sc, 2 inc.",
   "Not al: ilmek sayısı 15, sıra 4. Neden mi? Kare düzgün çıksın diye.",
 ]) not(JSON.stringify(t), temiz(t));
+// 25 Aralık 2026'da gerçek hocayla görülen: modelin iç metni yazıya karıştı. Kullanıcı onu görmez.
+const ICLI = "Hedef: 2. uçta 6<ctrl94>thought\n and called `ekrana_yaz`.";
+not("iç metin altyazıya gitmez", [1, 3, 16].every((boy) => akit(ICLI, boy).trim() === "Hedef: 2. uçta 6") && akit("Güzel. <thought>bakalım</thought>", 1).trim() === "Güzel.");
 not("ses işareti ekrana yazılmaz", akit("{pause} Merhaba, <noise> başlayalım.", 1).replace(/\s+/g, " ").trim() === "Merhaba, başlayalım.");
 {
   const metinler = new Set();
