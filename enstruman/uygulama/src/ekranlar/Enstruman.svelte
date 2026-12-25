@@ -137,13 +137,16 @@
               <Simge ad="hoca" boyut={20} />
               <span class="hoca-yazi">{dakikaAl ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<small class="sayi">{t("{0} dk kaldı", kalanDk)}</small>{/if}</span>
             </button>
-          {:else}
+          {/if}
+          {#if kalanDk === 0 && !dakikaAl}
             <p class="kucuk soluk-yazi hoca-not">{t("Canlı hoca süren bitti")}</p>
+          {:else if kalanDk && ui.bugunDolu}
+            <p class="kucuk soluk-yazi hoca-not">{ui.bugunDolu}</p>
           {/if}
         {:else if !e.ekDersSurumu}
           <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{dakikaAl ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
           <p class="kucuk soluk-yazi hoca-not">
-            {#if kalanDk}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı", kalanDk)}{:else}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.")}{/if}
+            {#if kalanDk && ui.bugunDolu}{ui.bugunDolu}{:else if kalanDk}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı", kalanDk)}{:else}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.")}{/if}
           </p>
         {/if}
       </div>

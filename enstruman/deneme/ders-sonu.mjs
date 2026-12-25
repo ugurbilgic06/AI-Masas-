@@ -1,7 +1,7 @@
-// Canlı dersin bittiği ve başlayamadığı anlar (yerel): kalan süre kartı, süre bitince dakika paketleri, bağlantı ve günlük sınır
+// Canlı dersin bittiği ve başlayamadığı anlar (yerel): kalan süre kartı, süre bitince dakika paketleri, bağlantı, yoğunluk ve günlük sınır
 // kartları, satış kapalıyken hocasız ders, ek adım sayacı. Taklit hoca ve taklit mağaza. Önce deneme/baslat.sh; aynı anda başka
 // deneme çalıştırma (sunucu ayarları değişir, sonunda geri alınır).
-// Kullanım: node enstruman/deneme/ders-sonu.mjs   (isteğe bağlı: ADRES, RESIM klasörü)
+// Kullanım: node enstruman/deneme/ders-sonu.mjs   (isteğe bağlı: ADRES, RESIM klasörü, YALNIZ bölüm adı)
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -73,7 +73,7 @@ async function ac({ ilk = false, magaza = "tamam", dil = "tr", genislik = 390, g
   return { s, ctx };
 }
 const canli = (s) => s.waitForFunction(() => /Hoca (dinliyor|konuşuyor|çalıyor|düşünüyor)/.test(document.body.innerText), null, { timeout: 15000 }).then(() => true, () => false);
-const dene = (ad, f) => f().catch((e) => sonuc(ad, false, String(e).slice(0, 200)));
+const dene = async (ad, f) => (!process.env.YALNIZ || ad.includes(process.env.YALNIZ)) && f().catch((e) => sonuc(ad, false, String(e).slice(0, 200)));
 
 async function kapatinca() {
   const { s, ctx } = await ac();
@@ -93,6 +93,36 @@ async function kapatinca() {
   await s.dugme("Hocayı çağır").click();
   sonuc("dönünce hoca yeniden çağrılır", await canli(s));
   sonuc("sayfa hatası yok", !s.hatalar.length, s.hatalar[0]);
+  await ctx.close();
+}
+/** Bir dakikadan az kala kapatılan ders. */
+async function azKalinca() {
+  const { s, ctx } = await ac();
+  await s.basla();
+  await s.derse();
+  await canli(s);
+  await s.waitForTimeout(4000);
+  await s.dugme("Canlı hocayı bitir").click();
+  await s.kart().waitFor();
+  await s.waitForTimeout(1000);
+  const yazi = await s.kart().innerText();
+  sonuc("bir dakikadan az kalınca kart süren bitti der, Dakika al görünür", /Canlı hoca süren bitti/.test(yazi) && /Dakika al/.test(yazi) && !/0 dk/.test(yazi), yazi);
+  await s.resim("1b-az-kalinca");
+  await ctx.close();
+}
+/** Hoca yoğun: model bağlantıyı geri çevirir. */
+async function yogun() {
+  const { s, ctx } = await ac();
+  await s.basla();
+  await fetch("http://127.0.0.1:8790/red?durum=429&kac=3");
+  await s.derse();
+  await s.dugme("Tekrar dene").waitFor({ timeout: 25000 });
+  await s.resim("3a-yogun");
+  await fetch("http://127.0.0.1:8790/red?kac=0");
+  await s.dugme("Tekrar dene").click();
+  sonuc("hoca yoğunken kartta Tekrar dene var, sonra bağlanır", await canli(s));
+  const giden = await s.evaluate(() => window.__istek.filter((x) => x.a).map((x) => x.a));
+  sonuc("başlayamayan ders bir kez baglanamadi sayılır", giden.filter((x) => x === "baglanamadi").length === 1, giden.join());
   await ctx.close();
 }
 async function internetsiz() {
@@ -147,7 +177,7 @@ async function satisKapali() {
   const { s, ctx } = await ac();
   await s.basla();
   const kart = s.locator(".hoca-kart");
-  sonuc("satış kapalıyken süre bitince Dakika al görünmez", /Derse devam et/.test(await kart.innerText()) && !/Dakika al/.test(await kart.innerText()), await kart.innerText());
+  sonuc("satış kapalıyken süre bitince Dakika al görünmez", /Derse başla/.test(await kart.innerText()) && !/Dakika al/.test(await kart.innerText()), await kart.innerText());
   await s.resim("2c-satis-kapali");
   await kart.click();
   await s.waitForTimeout(1200);
@@ -166,6 +196,16 @@ async function gunlukDolu(ad, beklenen, resim, satin = true, ek = {}) {
   sonuc(`${ad}: Dakika al ${satin ? "görünür" : "görünmez"}`, /Dakika al/.test(yazi) === satin && /Dakikası ya da aboneliği/.test(yazi) === satin, yazi);
   sonuc(`${ad}: yana taşma yok`, !(await s.tasma()));
   await s.resim(`${resim}-ders`);
+  if (satin) {
+    await s.dugme("Dakika al").click();
+    await s.dugme("Kapat").click();
+    await s.kart().waitFor();
+    const donus = await s.kart().innerText();
+    sonuc(`${ad}: almadan dönünce hoca hazır demez, neden ve Dakika al kalır`, donus.includes(beklenen) && /Dakika al/.test(donus) && !(await s.getByText("Canlı hoca hazır").count()), donus);
+  }
+  await s.evaluate(() => window.__enstruman.ui.git({ ad: "enstruman", id: "gitar" }));
+  sonuc(`${ad}: nedeni enstrüman ekranında da yazar`, await s.getByText(beklenen).isVisible());
+  await s.resim(`${resim}-enstruman`);
   await ctx.close();
 }
 async function sayac() {
@@ -186,6 +226,10 @@ async function sayac() {
 try {
   await ayar(OLAGAN);
   await Promise.all([dene("kapatınca", kapatinca), dene("internetsiz", internetsiz), dene("yanıtsız", yanitsiz)]);
+  await ayar({ adim_say: "1" });
+  await dene("yoğun", yogun);
+  await ayar({ adim_say: "0", ucretsiz_sn: "62" });
+  await dene("az kalınca", azKalinca);
   await ayar({ ucretsiz_sn: "10" });
   await dene("süre bitince", sureBitince);
   await ayar({ adim_say: "1" });

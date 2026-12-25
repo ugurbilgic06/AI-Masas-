@@ -108,7 +108,7 @@
       <button type="button" class="hoca-kart canli-kart" onclick={hocaAc}>
         <Dalgalar /><Isaret boyut={47} />
         <span class="dolgu">
-          <b>{dakikaAl ? t("Dakika al") : kalanDk === 0 ? t("Derse devam et") : t("Canlı hocayla çal")}</b>
+          <b>{dakikaAl ? t("Dakika al") : kalanDk !== 0 ? t("Canlı hocayla çal") : yapilan ? t("Derse devam et") : t("Derse başla")}</b>
           <small class="sayi">
             {#if kalanDk == null}{t("Canlı hoca")}{:else if kalanDk === 0}{t("Canlı hoca süren bitti")}{:else if ui.bugunDolu}{ui.bugunDolu}{:else if ui.aboneMi}{t("{0} dk kaldı", kalanDk)} · {planAdi(ui.durum.plan)}{:else}{t("{0} dk kaldı", kalanDk)} · {t("Ücretsiz")}{/if}
           </small>

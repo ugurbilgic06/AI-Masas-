@@ -77,7 +77,10 @@
   /** Mikrofon izni verilmediği için başlamadı. */
   const izinYok = $derived(kapanis === "izin");
   let onayPaneli = $state(false);
-  const ucretsizDk = $derived(ui.durum.kalan_sn != null && !ui.aboneMi ? Math.floor(ui.durum.kalan_sn / 60) : 0);
+  /** Biten canlı derste telefonun saydığı kalan süre: sunucu dersin son yarım dakikasını geç yazabilir. */
+  let hocaKalan = $state(Infinity);
+  const kalanDk = $derived(ui.durum.kalan_sn != null ? Math.floor(Math.min(ui.durum.kalan_sn, hocaKalan) / 60) : null);
+  const ucretsizDk = $derived(ui.aboneMi ? 0 : (kalanDk ?? 0));
   let takilirsan = $state(false);
   let video = $state<HTMLVideoElement>();
   let akortPaneli = $state<ReturnType<typeof AkortPaneli>>();
@@ -167,6 +170,8 @@
     if (donus && ui.durum.kalan_sn != null && ui.durum.kalan_sn < 15) {
       // Süre hâlâ bitmiş: çağrılamayacak hocanın şeridi yerine nedeni ve dakika seçeneği görünür.
       if (canliIste || tanis) [hocaNeden, kapanis] = [ui.aboneMi ? t("Bu ayki canlı hoca süren doldu.") : t("Ücretsiz canlı hoca süren doldu."), "kota"];
+    } else if (donus && ui.bugunDolu) {
+      if (canliIste || tanis) [hocaNeden, kapanis, satinAlinca] = [ui.bugunDolu, ui.durum.ag_dolu ? "ip_tavan" : "gunluk_tavan", ui.durum.satin_alinca];
     } else if ((canliIste || tanis) && (!donus || ui.onayli)) void hocaHazirla(!donus);
     return () => {
       ekranda = false;
@@ -568,14 +573,16 @@
           return true;
         },
         bitti: (neden, kod) => {
+          const basladi = !!hoca?.basladi;
           satinAlinca = hoca?.satinAlinca;
+          if (basladi) hocaKalan = hoca!.kalan;
           hoca = null;
           metronom.durdur();
           mikrofonSal();
           if (neden && kod !== "istemci_kapatti" && kod !== "istemci_bitirdi") hocaNeden = neden;
           kapanis = kod;
-          if (kod === "baglanti") void ui.hocaAdimi("baglanamadi");
-          if (kod === "kota") void ui.hocaAdimi("sure_bitti");
+          if (!basladi && (kod === "baglanti" || kod === "yogun")) void ui.hocaAdimi("baglanamadi");
+          if (kod === "kota" && !ui.aboneMi) void ui.hocaAdimi("sure_bitti");
           void ui.durumYenile();
         },
       },
@@ -612,6 +619,10 @@
     <ElResmi yanan={sekiller[ad].parmak.split("").map(Number)} ayna={solak} />
     <span class="kucuk soluk-yazi">{t("Parmaklar: 1 işaret, 2 orta, 3 yüzük, 4 serçe")}</span>
   </div>
+{/snippet}
+
+{#snippet dakikaDugmesi()}
+  <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: true })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Dakika al")}</button>
 {/snippet}
 
 {#snippet ilerleme()}
@@ -667,11 +678,11 @@
       <div class="kart bilgi-kart" role="status">
         <p>{hocaNeden}{#if bugunDolu && ui.satisMumkun}{" "}{t("Dakikası ya da aboneliği olanlar bugün de derse girebilir.")}{/if}</p>
         {#if sureBitti && ui.satisMumkun}
-          <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: true })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Dakika al")}</button>
+          {@render dakikaDugmesi()}
         {:else if izinYok}
           <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="mik" boyut={20} /> {t("Tekrar dene")}</button>
           {#if ayarlarAcilir}<button type="button" class="dugme ikincil" onclick={ayarlariAc}>{t("Ayarları aç")}</button>{/if}
-        {:else if kapanis === "baglanti" || kapanis === "anahtar_yok" || kapanis === "ders"}
+        {:else if kapanis && ["baglanti", "yogun", "anahtar_yok", "ders"].includes(kapanis)}
           <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="tekrar" boyut={20} /> {t("Tekrar dene")}</button>
         {:else if kapanis === "arka_plan" || kapanis === "mola"}
           <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
@@ -682,6 +693,11 @@
         <p class="kalan"><Simge ad="saat" boyut={18} /> <b class="sayi">{t("{0} dk kaldı", ucretsizDk)}</b>{#if !ui.durum.paket_sn}{" · "}{t("Ücretsiz")}{/if}</p>
         <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
         {#if ui.satisMumkun}<button type="button" class="dugme ikincil" onclick={() => ui.git({ ad: "abonelik" })}>{t("Planları gör")}</button>{/if}
+      </div>
+    {:else if !hoca && kapanis === "istemci_bitirdi" && kalanDk === 0}
+      <div class="kart bilgi-kart" role="status">
+        <p>{t("Canlı hoca süren bitti")}</p>
+        {#if ui.satisMumkun}{@render dakikaDugmesi()}{/if}
       </div>
     {/if}
 

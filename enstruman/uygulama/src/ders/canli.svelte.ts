@@ -176,7 +176,7 @@ export class CanliHoca {
   private hazir = false;
   private deneme = 0;
   /** Bu derste hoca en az bir kez hazır oldu. */
-  private basladi = false;
+  basladi = false;
   /** Hocanın çağrıldığı an. */
   private cagriT = 0;
   /** Ücretsiz dersler bugünlük dolu, dakikası olan girebiliyor (sunucu ret yanıtında söyler; eski sunucuda boş). */
