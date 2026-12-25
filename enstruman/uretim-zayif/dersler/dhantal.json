@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "dhantal-1",
+   "enstruman": "dhantal",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Çubuk ve at nalı",
+   "en": "Rod and horseshoe",
+   "alt": "Dik tutuş ve ilk çınlama",
+   "alt_en": "Upright hold and first ring",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Halkayı yere oturt",
+     "anlatim": "Dhantal, bir ucu halka gibi kıvrılmış uzun çelik çubuktur. Halkayı yere ya da masaya koy, çubuğu dik tut. Zayıf elinle alt bölümünden kavra, U biçimli vurucuyu öteki eline al.",
+     "bak": "Halka yere sağlam oturuyor mu?",
+     "kontrol": "Çubuk dik duruyor, sivri ucu yüzünden uzak.",
+     "kurtarma": "Çubuk sallanıyorsa halkayı düz bir yere taşı.",
+     "ipucu": "Sivri uca dikkat et.",
+     "en": {
+      "baslik": "Set the ring on the ground",
+      "anlatim": "The dhantal is a long steel rod with one end bent into a ring. Rest the ring on the floor or a table and hold the rod upright. Grip its lower part with your weaker hand and take the U-shaped striker in the other.",
+      "bak": "Does the ring sit firmly?",
+      "kurtarma": "If the rod wobbles, move the ring to a flat spot.",
+      "ipucu": "Watch out for the pointed end."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Elini aç ve çınlat",
+     "anlatim": "D açık, uzun ses demektir. Birde çubuğa elinin altından vur ve tam o anda tutan elini gevşet. Üç sayı boyunca çınlamayı dinle.",
+     "bak": "Vururken elin gerçekten gevşiyor mu?",
+     "kontrol": "Üçgen zile benzeyen ince bir ses uzuyor.",
+     "kurtarma": "Ses hemen kesiliyorsa parmaklarını daha çok aç.",
+     "ipucu": "Gevşek el, uzun ses.",
+     "en": {
+      "baslik": "Open your hand and let it ring",
+      "anlatim": "D means an open, long sound. On one, strike the rod below your hand and loosen the holding hand at that very moment. Listen to the ring for three counts.",
+      "bak": "Does your hand really loosen as you strike?",
+      "kurtarma": "If the sound stops at once, open your fingers more.",
+      "ipucu": "Loose hand, long sound."
+     },
+     "hedef": {
+      "desen": "D---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki uzun ses",
+     "anlatim": "Bir ve üçte açık vuruş yap. Vuruştan sonra çubuğu düşmeyecek kadar tut, ama sıkma. Kulağını çubuğa yaklaştırma, sesi keskindir.",
+     "bak": "Çubuk iki vuruşta da dik mi?",
+     "kontrol": "İki çınlama eşit aralıkla geliyor.",
+     "kurtarma": "Çubuk kayıyorsa vuruş aralarında yeniden kavra.",
+     "ipucu": "Dengede tut, sıkma.",
+     "en": {
+      "baslik": "Two long sounds",
+      "anlatim": "Make an open stroke on one and three. After each stroke hold the rod just enough that it does not fall, but do not squeeze. Keep your ear away from it; the sound is piercing.",
+      "bak": "Is the rod upright on both strokes?",
+      "kurtarma": "If the rod slips, take hold of it again between strokes.",
+      "ipucu": "Balance it, do not squeeze."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dhantal-2",
+   "enstruman": "dhantal",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Aç ve kapa",
+   "en": "Open and close",
+   "alt": "Uzun ve kısa sesi seçmek",
+   "alt_en": "Choosing long or short sounds",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sesi yumrukla kes",
+     "anlatim": "T kapalı, kısa ses demektir. Çubuğu tutan elini sıkıca kapat ve bir ile üçte vur. Çınlama hemen sönmeli.",
+     "bak": "Elin vurmadan önce mi kapanıyor?",
+     "kontrol": "Kısa ve kuru metal tıkları duyuluyor.",
+     "kurtarma": "Ses uzuyorsa çubuğu daha sıkı kavra.",
+     "ipucu": "Sıkı el, kısa ses.",
+     "en": {
+      "baslik": "Stop the sound with your fist",
+      "anlatim": "T means a closed, short sound. Close the hand on the rod firmly and strike on one and three. The ring should die at once.",
+      "bak": "Does your hand close before the stroke?",
+      "kurtarma": "If the sound lingers, grip the rod more tightly.",
+      "ipucu": "Tight hand, short sound."
+     },
+     "hedef": {
+      "desen": "T-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa, uzun, kısa",
+     "anlatim": "Bir ve üçte elini gevşet, iki ve dörtte kapat. Vuran elin hep aynı işi yapsın, farkı tutan elin yaratsın.",
+     "bak": "İkinci sayıda çınlama kesiliyor mu?",
+     "kontrol": "Açık ve kapalı sesler net biçimde ayrılıyor.",
+     "kurtarma": "Fark yoksa vurmadan yalnız elini açıp kapat.",
+     "ipucu": "Müziği tutan el yapar.",
+     "en": {
+      "baslik": "Long, short, long, short",
+      "anlatim": "Loosen your hand on one and three, close it on two and four. The striking hand always does the same job; the holding hand makes the difference.",
+      "bak": "Does the ring stop on count two?",
+      "kurtarma": "If there is no difference, open and close your hand without striking first.",
+      "ipucu": "The holding hand makes the music."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dörtte aç",
+     "anlatim": "Bir, iki, üçte kapalı vur, dörtte elini gevşetip çınlat. Aynısını yinele. Açık ses her dörtlünün sonunda parlasın.",
+     "bak": "Dörtten sonra elin yeniden kapanıyor mu?",
+     "kontrol": "Üç kısa sesin ardından bir uzun ses geliyor.",
+     "kurtarma": "Bir de açık çıkıyorsa dört'ten sonra hemen kapa.",
+     "ipucu": "Kapalı, kapalı, kapalı, aç.",
+     "en": {
+      "baslik": "Open on four",
+      "anlatim": "Strike closed on one, two and three, then loosen your hand and let four ring. Do the same again. The open sound should shine at the end of each four.",
+      "bak": "Does your hand close again after four?",
+      "kurtarma": "If one also rings, close right after four.",
+      "ipucu": "Closed, closed, closed, open."
+     },
+     "hedef": {
+      "desen": "TTTDTTTD",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dhantal-3",
+   "enstruman": "dhantal",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Nalın iki kolu",
+   "en": "Two arms of the shoe",
+   "alt": "Bilek dönüşü ve ikili sesler",
+   "alt_en": "Turning the wrist and paired sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üst kol, alt kol",
+     "anlatim": "U biçimli vurucunun iki kolu vardır. Y üst kolla, A alt kolla vurmaktır. Bileğini döndürerek bir ve üçte üst, iki ve dörtte alt kolla vur.",
+     "bak": "Kol değil bilek mi dönüyor?",
+     "kontrol": "Dört vuruş, iki koldan sırayla geliyor.",
+     "kurtarma": "Tek kol vuruyorsa bileğini biraz daha çevir.",
+     "ipucu": "Çubuk yerinde, bilek döner.",
+     "en": {
+      "baslik": "Upper arm, lower arm",
+      "anlatim": "The U-shaped striker has two arms. Y means striking with the upper arm, A with the lower one. Turn your wrist: upper on one and three, lower on two and four.",
+      "bak": "Is your wrist turning, not your whole arm?",
+      "kurtarma": "If only one arm strikes, turn your wrist a little further.",
+      "ipucu": "The rod stays, the wrist turns."
+     },
+     "hedef": {
+      "vurus": "Y A Y A",
+      "tempo": 56,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıya iki vuruş",
+     "anlatim": "Tutan elin kapalı kalsın. Her sayıyı ikiye böl: bir-ve, iki-ve, üç-ve, dört-ve. Sayıda bir kolla, ve'de öteki kolla vur.",
+     "bak": "Ve'deki ses sayıdakiyle eşit mi?",
+     "kontrol": "Sekiz kısa ses düzenli akıyor.",
+     "kurtarma": "Sesler eşit değilse yavaşla, dönüşü küçült.",
+     "ipucu": "Sayı, ve, sayı, ve.",
+     "en": {
+      "baslik": "Two strokes per count",
+      "anlatim": "Keep the holding hand closed. Split every count in two: one-and, two-and, three-and, four-and. Strike with one arm on the number and with the other on the and.",
+      "bak": "Is the and as loud as the number?",
+      "kurtarma": "If the sounds are uneven, slow down and make the turn smaller.",
+      "ipucu": "Number, and, number, and."
+     },
+     "hedef": {
+      "desen": "TTTTTTTT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve iki kısa",
+     "anlatim": "Birde aç ve çınlat, iki-ve'de kapalı iki kısa vuruş yap. Üç ve dörtte yinele. Bhajan söylenirken ching, chickaching diye anlatılan kalıp buna benzer.",
+     "bak": "İki kısa vuruş ikinci sayının içinde mi?",
+     "kontrol": "Bir uzun çınlama, iki kısa tık sırası yineleniyor.",
+     "kurtarma": "Kısalar gecikiyorsa ching, chicka diye söyle.",
+     "ipucu": "Ching, chicka, ching, chicka.",
+     "en": {
+      "baslik": "Long and two short",
+      "anlatim": "Open and let it ring on one, then make two short closed strokes on two-and. Repeat on three and four. It resembles the pattern described as ching, chickaching in bhajan singing.",
+      "bak": "Are the two short strokes inside count two?",
+      "kurtarma": "If the short ones are late, say ching, chicka.",
+      "ipucu": "Ching, chicka, ching, chicka."
+     },
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dhantal-4",
+   "enstruman": "dhantal",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Temel dhantal kalıbı",
+   "en": "The basic dhantal pattern",
+   "alt": "İki çok kısa, bir kısa ses",
+   "alt_en": "Two very short sounds and one short",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayının içi",
+     "anlatim": "Tek sayıyı dört küçük parçaya böl. İlk üç parçaya vur, dördüncüde bekle. Bu, iki çok kısa ve bir kısa sestir: çi-ka-çing.",
+     "bak": "Üçüncü sesten sonra boşluk kalıyor mu?",
+     "kontrol": "İki hızlı sesin ardından biraz daha uzun bir ses geliyor.",
+     "kurtarma": "Üç ses eşit yayılıyorsa çi-ka-çing diye söyle.",
+     "ipucu": "Çi-ka-çing.",
+     "en": {
+      "baslik": "Inside one count",
+      "anlatim": "Split a single count into four small parts. Strike the first three and wait on the fourth. That gives two very short sounds and one short one: chi-ka-ching.",
+      "bak": "Is there a gap after the third sound?",
+      "kurtarma": "If the three sounds spread out evenly, say chi-ka-ching.",
+      "ipucu": "Chi-ka-ching."
+     },
+     "hedef": {
+      "desen": "TTT-",
+      "tempo": 40,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sonunu çınlat",
+     "anlatim": "Şimdi kalıbın son sesinde elini gevşet. Çi-ka kapalı, çing açık olsun. İki sayı boyunca iki kez çal.",
+     "bak": "Yeni çi'den önce el kapanıyor mu?",
+     "kontrol": "Her sayının içinde iki kapalı, bir açık ses var.",
+     "kurtarma": "Hepsi çınlıyorsa daha yavaş çal, eli erken kapa.",
+     "ipucu": "Kapa, kapa, aç.",
+     "en": {
+      "baslik": "Let the last one ring",
+      "anlatim": "Now loosen your hand on the last sound of the pattern. Chi-ka is closed, ching is open. Play it twice over two counts.",
+      "bak": "Does your hand close before the new chi?",
+      "kurtarma": "If everything rings, play slower and close your hand earlier.",
+      "ipucu": "Close, close, open."
+     },
+     "hedef": {
+      "desen": "TTD-TTD-",
+      "tempo": 44,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört sayı kesintisiz",
+     "anlatim": "Kalıbı dört sayı boyunca hiç kesmeden yinele. Dhantal toplulukta sabit nabzı böyle taşır. Kolun gerilirse dur ve dinlen.",
+     "bak": "Üçüncü sayıda hâlâ aynı hızda mısın?",
+     "kontrol": "Dört eşit çi-ka-çing arka arkaya akıyor.",
+     "kurtarma": "Yorulursan iki sayı çal, iki sayı bekle.",
+     "ipucu": "Hızdan önce eşitlik.",
+     "en": {
+      "baslik": "Four counts without a break",
+      "anlatim": "Repeat the pattern for four counts without stopping. This is how the dhantal carries a steady pulse in the group. If your arm tightens, stop and rest.",
+      "bak": "Are you still at the same speed on count three?",
+      "kurtarma": "If you tire, play two counts and rest for two.",
+      "ipucu": "Evenness before speed."
+     },
+     "hedef": {
+      "desen": "TTD-TTD-TTD-TTD-",
+      "tempo": 50,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "dhantal-5",
+   "enstruman": "dhantal",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Kalıbı ters çevir",
+   "en": "Turn the pattern round",
+   "alt": "Önce kısa, sonra iki çok kısa",
+   "alt_en": "Short first, then two very short",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir-ve-ta",
+     "anlatim": "Fiji'de kalıbın öbür biçimi anlatılır: bir kısa, iki çok kısa ses. Dört parçanın birinci, üçüncü ve dördüncüsüne vur, ikincide bekle.",
+     "bak": "İlk sesten sonra bekliyor musun?",
+     "kontrol": "Bir sesin ardından iki hızlı ses geliyor.",
+     "kurtarma": "Kalıp eskisine dönerse bir-ve-ta diye say.",
+     "ipucu": "Bir, bekle, ve-ta.",
+     "en": {
+      "baslik": "One-and-ta",
+      "anlatim": "In Fiji the pattern is described the other way round: one short sound, then two very short ones. Of the four parts strike the first, third and fourth, and wait on the second.",
+      "bak": "Do you wait after the first sound?",
+      "kurtarma": "If it slips back to the old pattern, count one-and-ta.",
+      "ipucu": "One, wait, and-ta."
+     },
+     "hedef": {
+      "desen": "T-TT",
+      "tempo": 40,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayı başını aç",
+     "anlatim": "Her sayının ilk sesinde elini gevşet, ve-ta kapalı kalsın. Dört sayı boyunca sürdür. Çınlama sayının başını gösterir.",
+     "bak": "Çınlama her sayının başında mı?",
+     "kontrol": "Dört açık sesin her birini iki kısa ses izliyor.",
+     "kurtarma": "El geç açılıyorsa yalnız sayı başlarını çal.",
+     "ipucu": "Açık, kapalı kapalı.",
+     "en": {
+      "baslik": "Open the start of the count",
+      "anlatim": "Loosen your hand on the first sound of every count and keep and-ta closed. Continue for four counts. The ring shows where the count begins.",
+      "bak": "Is the ring at the start of every count?",
+      "kurtarma": "If your hand opens late, play only the starts of the counts.",
+      "ipucu": "Open, closed-closed."
+     },
+     "hedef": {
+      "desen": "D-TTD-TTD-TTD-TT",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki kalıbı değiştir",
+     "anlatim": "Bir ve ikide çi-ka-çing, üç ve dörtte ters biçimini çal. Üçüncü sayının başında açık ses gelir. Bu geçiş derse özgü bir alıştırmadır.",
+     "bak": "Üçüncü sayıda doğru sesle mi başlıyorsun?",
+     "kontrol": "İlk yarıda çınlama sonda, ikinci yarıda başta.",
+     "kurtarma": "Geçişte takılırsan iki yarıyı ayrı çalış.",
+     "ipucu": "Önce sonda çınla, sonra başta.",
+     "en": {
+      "baslik": "Swap the two patterns",
+      "anlatim": "Play chi-ka-ching on one and two, and the reversed form on three and four. An open sound starts count three. This change is an exercise made for the lesson.",
+      "bak": "Do you start count three with the right sound?",
+      "kurtarma": "If you stumble at the change, practise the halves separately.",
+      "ipucu": "Ring at the end first, then at the start."
+     },
+     "hedef": {
+      "desen": "TTD-TTD-D-TTD-TT",
+      "tempo": 46,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "dhantal-6",
+   "enstruman": "dhantal",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Topluluğun içinde",
+   "en": "Inside the group",
+   "alt": "Sus, vurgu ve küçük bir eşlik",
+   "alt_en": "Rest, accent and a small accompaniment",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Dholak ile harmonyum arasında",
+     "anlatim": "Bir chutney ya da bhajan kaydı aç. Dhantal çoğu kez dholak davulu ve harmonyumla çalınır. Aralarındaki ince metal sesi bul ve parmağınla izle.",
+     "bak": "Metal ses davuldan ayrılıyor mu?",
+     "kontrol": "İnce metal sesin düzenli yinelendiğini duyuyorsun.",
+     "kurtarma": "Bulamazsan harmonyumun sustuğu bir yer ara.",
+     "ipucu": "En parlak metal sesi ara.",
+     "en": {
+      "baslik": "Between dholak and harmonium",
+      "anlatim": "Play a chutney or bhajan recording. The dhantal is often heard with the dholak drum and the harmonium. Find the thin metal sound among them and follow it with your finger.",
+      "bak": "Can you separate the metal sound from the drum?",
+      "kurtarma": "If you cannot find it, look for a place where the harmonium rests.",
+      "ipucu": "Search for the brightest metal sound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıların arası",
+     "anlatim": "Dhantal vuruşları bazen sayının üstüne değil arasına düşer. Ayağınla sayıları vur, elinle yalnız ve'lerde açık ses çal.",
+     "bak": "Ayağın ile elin ayrı anlarda mı?",
+     "kontrol": "Her ayak vuruşunun tam ortasında bir çınlama var.",
+     "kurtarma": "El ayağa yapışıyorsa yalnız ve sözcüğünü söyle.",
+     "ipucu": "Ayak sayıda, çubuk ve'de.",
+     "en": {
+      "baslik": "Between the counts",
+      "anlatim": "Dhantal strokes sometimes fall between the beats instead of on them. Tap the counts with your foot and play an open sound only on the ands.",
+      "bak": "Do your foot and hand move at different moments?",
+      "kurtarma": "If your hand sticks to your foot, just say the word and.",
+      "ipucu": "Foot on the number, rod on the and."
+     },
+     "hedef": {
+      "desen": "--D---D---D---D-",
+      "tempo": 48,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa bir eşlik",
+     "anlatim": "Üç sayı boyunca çi-ka-çing çal. Dördüncü sayıda tek açık vuruş yap ve çınlamayı bırak. Yumuşak çalmak için çubuğu daha yukarıdan tut.",
+     "bak": "Son vuruşta el açık mı?",
+     "kontrol": "Üç kalıptan sonra tek, uzun bir çınlama kalıyor.",
+     "kurtarma": "Son ses kısa kalırsa parmaklarını erken gevşet.",
+     "ipucu": "Yukarıdan tutunca ses kısılır.",
+     "en": {
+      "baslik": "A short accompaniment",
+      "anlatim": "Play chi-ka-ching for three counts. On the fourth make a single open stroke and let it ring. To play softly, hold the rod higher up.",
+      "bak": "Is your hand open on the last stroke?",
+      "kurtarma": "If the last sound is short, loosen your fingers earlier.",
+      "ipucu": "Held higher, the rod sounds quieter."
+     },
+     "hedef": {
+      "desen": "TTD-TTD-TTD-D---",
+      "tempo": 48,
+      "bolum": 4
+     }
+    }
+   ]
+  }
+ ]
+}

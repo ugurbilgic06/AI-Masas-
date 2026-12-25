@@ -1,0 +1,461 @@
+{
+ "dersler": [
+  {
+   "id": "quijongo-1",
+   "enstruman": "quijongo",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yayı omzuna al",
+   "en": "Rest the bow on your shoulder",
+   "alt": "Tutuş ve alt bölümde ilk vuruşlar",
+   "alt_en": "Holding and first strokes on the lower part",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Omuzda uzun bir yay",
+     "anlatim": "Quijongo, telli uzun bir çalgı yayıdır; Kosta Rika'nın Guanacaste bölgesinde çalınır. Ayakta dur ya da otur, yayı sol omzuna yasla. Yay yaklaşık iki metredir: çevrende kimse ve kırılacak eşya olmasın.",
+     "bak": "Yay sol omzunda rahat duruyor mu?",
+     "kontrol": "Yay omzumda, çevremde boş yer var.",
+     "kurtarma": "Yay kayıyorsa otur ve omzuna yeniden yerleştir.",
+     "ipucu": "Sol omuz yayı taşır.",
+     "en": {
+      "baslik": "A long bow on your shoulder",
+      "anlatim": "The quijongo is a long musical bow with one string, played in the Guanacaste region of Costa Rica. Stand or sit and rest the bow on your left shoulder. It is about two metres long, so keep people and breakable things out of the way.",
+      "bak": "Does the bow rest comfortably on your left shoulder?",
+      "kurtarma": "If it slides, sit down and place it on your shoulder again.",
+      "ipucu": "The left shoulder carries the bow."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Avuç su kabağında",
+     "anlatim": "Yaya bağlı küçük kabağa jícara denir. Sol avucunla ağzını ört, parmaklarının dibi kenara gelsin. Sağ elinle ince vurma çubuğunu tut. Tel gergindir: yüzünü yaklaştırma, teli kendin germeye kalkma.",
+     "bak": "Sol avucun kabağın ağzını tam örtüyor mu?",
+     "kontrol": "Sol elim kabakta, sağ elimde çubuk var.",
+     "kurtarma": "Elin yetişmiyorsa yayı omzunda biraz yukarı ya da aşağı al.",
+     "ipucu": "Sol el kabakta, sağ el çubukta.",
+     "en": {
+      "baslik": "Palm on the gourd",
+      "anlatim": "The small gourd tied to the bow is called a jícara. Cover its mouth with your left palm, with the base of your fingers on the rim. Hold the thin striking stick in your right hand. The string is under tension, so keep your face away and do not try to tighten it yourself.",
+      "bak": "Does your left palm fully cover the mouth of the gourd?",
+      "kurtarma": "If you cannot reach, move the bow a little up or down on your shoulder.",
+      "ipucu": "Left hand on the gourd, right hand on the stick."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Alt bölüme vur",
+     "anlatim": "Kabağın bağlandığı yer teli ikiye ayırır. Çubukla telin alt bölümüne hafifçe vur. D alt bölümdeki kalın ses, çizgi sus demek. Birde ve üçte vur. Sol elin kabağı kapalı tutsun.",
+     "bak": "Çubuk tele değip hemen geri mi geliyor?",
+     "kontrol": "Vuruştan sonra tel çınlıyor.",
+     "kurtarma": "Ses boğuksa çubuğu telin üstünde bekletme.",
+     "ipucu": "Vur ve çek.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 63,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Strike the lower part",
+      "anlatim": "The place where the gourd is tied divides the string in two. Strike the lower part of the string lightly with the stick. D is the low sound of the lower part and a dash is a rest. Strike on one and three. Keep the gourd closed with your left hand.",
+      "bak": "Does the stick bounce straight back?",
+      "kurtarma": "If the sound is dull, do not leave the stick on the string.",
+      "ipucu": "Strike and come away."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört eşit vuruş",
+     "anlatim": "Aynı yere bu kez her vuruşta bir kez vur: bir, iki, üç, dört. Sol elin kıpırdamasın. İki ölçü çal, sonra bileğini gevşet.",
+     "bak": "Vuruşların arası eşit mi?",
+     "kontrol": "Sekiz eşit vuruş sayıyorum.",
+     "kurtarma": "Hızlanıyorsan yüksek sesle say.",
+     "ipucu": "Sol el durur, sağ el çalar.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Four even strokes",
+      "anlatim": "Now strike the same place once on every beat: one, two, three, four. Keep your left hand still. Play two bars, then relax your wrist.",
+      "bak": "Are the strokes evenly spaced?",
+      "kurtarma": "If you speed up, count out loud.",
+      "ipucu": "Left hand rests, right hand plays."
+     }
+    }
+   ]
+  },
+  {
+   "id": "quijongo-2",
+   "enstruman": "quijongo",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Telin üst bölümü",
+   "en": "The upper part of the string",
+   "alt": "İki bölüm, iki ses",
+   "alt_en": "Two parts, two sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üst bölümü bul",
+     "anlatim": "Şimdi çubuğu telin üst bölümüne götür. T bu üst sesi gösterir. Doğru kurulan quijongoda iki bölümün arası dörtlü aralıktır, üst bölüm daha incedir. Dört kez T çal, sonra bir ölçü sus.",
+     "bak": "Çubuk kabağın üst tarafında mı?",
+     "kontrol": "T sesi D'den daha ince.",
+     "kurtarma": "İki ses aynı geliyorsa kabağın iki yanına ayrı ayrı vurduğuna bak.",
+     "ipucu": "Üstte ince, altta kalın.",
+     "hedef": {
+      "desen": "TTTT----",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Find the upper part",
+      "anlatim": "Now take the stick to the upper part of the string. T stands for this upper sound. On a well set quijongo the two parts are a fourth apart and the upper part is higher. Play T four times, then rest for one bar.",
+      "bak": "Is the stick above the gourd?",
+      "kurtarma": "If both sound the same, check that you strike on the two different sides of the gourd.",
+      "ipucu": "High above, low below."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki alt, iki üst",
+     "anlatim": "Birde ve ikide D, üçte ve dörtte T çal. Çubuk her ölçüde bir kez yukarı çıkar, bir kez aşağı iner. Kabak hep kapalı kalsın.",
+     "bak": "Yer değiştirirken vuruş gecikiyor mu?",
+     "kontrol": "İki kalın, iki ince ses sırayla geliyor.",
+     "kurtarma": "Gecikiyorsan çubuğu yukarı daha küçük bir hareketle götür.",
+     "ipucu": "Alt alt, üst üst.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two low, two high",
+      "anlatim": "Play D on one and two, T on three and four. In each bar the stick goes up once and down once. Keep the gourd closed.",
+      "bak": "Does the stroke come late when you change place?",
+      "kurtarma": "If you are late, make the move upward smaller.",
+      "ipucu": "Low low, high high."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yarım vuruşlar",
+     "anlatim": "Her vuruşu ikiye böl. Birde iki D, ikide iki T, üçte iki D, dörtte bir T. \"Bir ve iki ve\" diye say. Bileğin gevşek kalsın.",
+     "bak": "İki vuruşluk çiftler eşit mi?",
+     "kontrol": "Çiftler duyuluyor, ölçü bir T ile kapanıyor.",
+     "kurtarma": "Bileğin yorulursa dur, tempoyu düşürüp yeniden başla.",
+     "ipucu": "Çift alt, çift üst.",
+     "hedef": {
+      "desen": "DDTTDDT-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Half beats",
+      "anlatim": "Split each beat in two. Two D on one, two T on two, two D on three, one T on four. Count \"one and two and\". Keep your wrist loose.",
+      "bak": "Are the pairs even?",
+      "kurtarma": "If your wrist gets tired, stop, then start again more slowly.",
+      "ipucu": "Pair below, pair above."
+     }
+    }
+   ]
+  },
+  {
+   "id": "quijongo-3",
+   "enstruman": "quijongo",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kabağı aç",
+   "en": "Open the gourd",
+   "alt": "Avucun üç durumu, üç ses",
+   "alt_en": "Three palm positions, three sounds",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Kapalı, yarım, açık",
+     "anlatim": "Üst bölüme vur ve dinle: önce avucun kabağı tam örtsün, sonra yarısını, sonra neredeyse hiç. Parmakların kenardan ayrılmasın, yalnız avucun uzaklaşsın. Avuç açıldıkça ses incelir.",
+     "bak": "Parmakların kabağın kenarında kalıyor mu?",
+     "kontrol": "Üç durumda üç ayrı ses duyuyorum.",
+     "kurtarma": "Fark duymuyorsan çok yavaş aç ve kulağını tele değil, kabağın sesine ver.",
+     "ipucu": "Hareket bilekten gelir.",
+     "en": {
+      "baslik": "Closed, half, open",
+      "anlatim": "Strike the upper part and listen: first cover the gourd fully with your palm, then half, then hardly at all. Keep your fingers on the rim; only the palm moves away. The more you open, the higher the sound.",
+      "bak": "Do your fingers stay on the rim?",
+      "kurtarma": "If you hear no difference, open very slowly and listen to the gourd rather than the string.",
+      "ipucu": "The movement comes from the wrist."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç basamak",
+     "anlatim": "Hep üst bölüme vur. Birde kabak kapalı, ikide yarım açık, üçte açık, dörtte sus ve kapat. X her vuruşta bir ses demek. Bu, Guanacaste kılavuzunun temel kapalı, yarım, açık çalışmasına dayanır.",
+     "bak": "Avucun vuruştan önce mi yer değiştiriyor?",
+     "kontrol": "Üç vuruşta ses basamak basamak inceliyor.",
+     "kurtarma": "El geç kalıyorsa her basamağı ikişer kez çal.",
+     "ipucu": "Kapalı, yarım, açık, sus.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three steps",
+      "anlatim": "Strike the upper part every time. Gourd closed on one, half open on two, open on three, rest and close on four. X means one sound per beat. This is based on the basic closed, half, open drill of the Guanacaste guide.",
+      "bak": "Does your palm move before the stroke?",
+      "kurtarma": "If your hand is late, play each step twice.",
+      "ipucu": "Closed, half, open, rest."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Aynısı alt bölümde",
+     "anlatim": "Şimdi üç basamağı telin alt bölümünde çal: bir kapalı, iki yarım, üç açık, dört sus. Bütün sesler biraz önceki basamaklardan daha kalındır.",
+     "bak": "Çubuk hep alt bölümde mi?",
+     "kontrol": "Üç basamak yine var, ama daha kalın.",
+     "kurtarma": "Üçüncü ses öncekiyle aynıysa avucunu biraz daha uzaklaştır.",
+     "ipucu": "Aynı el, daha kalın üç ses.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The same on the lower part",
+      "anlatim": "Now play the three steps on the lower part of the string: one closed, two half, three open, four rest. All the sounds are lower than the steps you just played.",
+      "bak": "Is the stick always on the lower part?",
+      "kurtarma": "If the third sound equals the second, move your palm a little further away.",
+      "ipucu": "Same hand, three lower sounds."
+     }
+    }
+   ]
+  },
+  {
+   "id": "quijongo-4",
+   "enstruman": "quijongo",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Bir vuruşta üç ses",
+   "en": "Three sounds in one beat",
+   "alt": "Üçleme ve vurgu",
+   "alt_en": "Triplets and accent",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üçleme",
+     "anlatim": "Her vuruşa üç eşit ses sığdır: \"bir-ve-de\" gibi üç hece say. Birde üç D, ikide üç D, üçte bir D, dörtte sus. Çalarken her üçlünün ilk vuruşu biraz daha güçlü olsun.",
+     "bak": "Üç ses vuruşa eşit yayılıyor mu?",
+     "kontrol": "Üçlülerin ilk sesi öne çıkıyor.",
+     "kurtarma": "Sıkışıyorsan tempoyu düşür ve küçük hareket yap.",
+     "ipucu": "GÜÇLÜ hafif hafif.",
+     "hedef": {
+      "desen": "DDDDDDD-----",
+      "tempo": 50,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Triplets",
+      "anlatim": "Fit three equal sounds into each beat, counting three syllables. Three D on one, three D on two, one D on three, rest on four. Make the first stroke of each group of three a little stronger.",
+      "bak": "Are the three sounds spread evenly over the beat?",
+      "kurtarma": "If it feels cramped, slow down and use smaller movements.",
+      "ipucu": "STRONG light light."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlüler yer değiştirir",
+     "anlatim": "Birde üç D, ikide üç T, üçte üç D, dörtte bir T çal. Çubuk her vuruşta öbür bölüme geçer. Kabak kapalı, sol elin sakin.",
+     "bak": "Yeni bölümün ilk vuruşu tam zamanında mı?",
+     "kontrol": "Kalın ve ince üçlüler sırayla geliyor.",
+     "kurtarma": "Geçiş bozuluyorsa üçlünün son vuruşunu hafiflet.",
+     "ipucu": "Üç alt, üç üst.",
+     "hedef": {
+      "desen": "DDDTTTDDDT--",
+      "tempo": 48,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Triplets change place",
+      "anlatim": "Three D on one, three T on two, three D on three, one T on four. The stick moves to the other part on every beat. Keep the gourd closed and the left hand calm.",
+      "bak": "Is the first stroke in the new place on time?",
+      "kurtarma": "If the change is messy, lighten the last stroke of each three.",
+      "ipucu": "Three below, three above."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkili ve üçlü",
+     "anlatim": "Bu alıştırmada iki ölçü var. Birinci ölçü düz vuruş: D, D, T, T. İkinci ölçü üçleme: üç D, üç D, sonra bir T ve sus. Tempoyu ikisinde de aynı tut.",
+     "bak": "İkinci ölçüde sayının hızı aynı mı?",
+     "kontrol": "Önce rahat, sonra sık vuruşlar aynı tempoda.",
+     "kurtarma": "Hız değişiyorsa ayağınla dörde kadar say.",
+     "ipucu": "Ayak aynı, çubuk sıklaşır.",
+     "hedef": {
+      "desen": "D--D--T--T--DDDDDDT-----",
+      "tempo": 50,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Plain and triplet",
+      "anlatim": "This exercise has two bars. Bar one is plain beats: D, D, T, T. Bar two uses triplets: three D, three D, then one T and a rest. Keep the same tempo in both.",
+      "bak": "Is your counting speed the same in bar two?",
+      "kurtarma": "If the speed changes, tap four with your foot.",
+      "ipucu": "Same foot, busier stick."
+     }
+    }
+   ]
+  },
+  {
+   "id": "quijongo-5",
+   "enstruman": "quijongo",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sol el de çalıyor",
+   "en": "The left hand joins in",
+   "alt": "Çubuk ve avuç birlikte",
+   "alt_en": "Stick and palm together",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Çık ve in",
+     "anlatim": "Üst bölüme vur. Birde kapalı, ikide yarım, üçte açık, dörtte yine yarım. İkinci ölçüde birde kapalıya dön ve sus. Avucun hep küçük hareket etsin.",
+     "bak": "Dördüncü vuruşta avucun yarıya mı iniyor?",
+     "kontrol": "Ses önce inceliyor, sonra kalınlaşıyor.",
+     "kurtarma": "Şaşırırsan çalmadan yalnız avucunu say: kapalı, yarım, açık, yarım.",
+     "ipucu": "Çık, çık, in, in.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 58,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Up and back",
+      "anlatim": "Strike the upper part. Closed on one, half on two, open on three, half again on four. In bar two return to closed on one and rest. Keep the palm movement small.",
+      "bak": "Does your palm return to half on beat four?",
+      "kurtarma": "If you get confused, move only your palm and say closed, half, open, half.",
+      "ipucu": "Up, up, down, down."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Susarken el değiştir",
+     "anlatim": "Hep alt bölüme vur. Birde kabak kapalıyken vur, ikide vurmadan avucunu aç. Üçte açık kabakla vur, dörtte vurmadan yine kapat. X yalnız vurduğun yerdir, el sus vuruşlarında hazırlanır.",
+     "bak": "Avucun sus vuruşunda mı yer değiştiriyor?",
+     "kontrol": "Birdeki ses kalın, üçteki daha ince.",
+     "kurtarma": "El geç kalıyorsa tempoyu düşür.",
+     "ipucu": "Vur, aç, vur, kapat.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Change hands during the rest",
+      "anlatim": "Always strike the lower part. On one strike with the gourd closed, on two open your palm without striking. On three strike with the gourd open, on four close it again without striking. X shows only where you strike; the hand gets ready during the rests.",
+      "bak": "Does your palm move on the rest?",
+      "kurtarma": "If your hand is late, slow the tempo down.",
+      "ipucu": "Strike, open, strike, close."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yer ve avuç birlikte",
+     "anlatim": "Birde D, ikide T, ikisinde de kabak kapalı. Üçte D, dörtte T, ikisinde de kabak açık. İki ölçü çal. Aynı kalıbın kapalı ve açık halini duyacaksın.",
+     "bak": "Üçten önce avucun açılıyor mu?",
+     "kontrol": "İkinci çift birinciden daha ince duyuluyor.",
+     "kurtarma": "Zorlanırsan önce yalnız çubuğu, sonra yalnız avucu çalış.",
+     "ipucu": "Kapalı çift, açık çift.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 56,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Place and palm together",
+      "anlatim": "D on one and T on two, both with the gourd closed. D on three and T on four, both with the gourd open. Play two bars. You will hear the same pattern closed and open.",
+      "bak": "Does your palm open before three?",
+      "kurtarma": "If it is hard, practise only the stick, then only the palm.",
+      "ipucu": "Closed pair, open pair."
+     }
+    }
+   ]
+  },
+  {
+   "id": "quijongo-6",
+   "enstruman": "quijongo",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir quijongo parçası",
+   "en": "A small quijongo piece",
+   "alt": "Soru, cevap ve bitiş",
+   "alt_en": "Question, answer and ending",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Eşlik edenleri dinle",
+     "anlatim": "Quijongo tek başına ya da juque, maraka, marimba ve gitar gibi çalgılarla çalınır; repertuvarında parrandera denen parçalar çoktur. Bir quijongo kaydı aç ve ıslığa benzeyen ezgiyi yakala.",
+     "bak": "Islık gibi ince ezgiyi duydun mu?",
+     "kontrol": "Tel vuruşu ile kabağın ezgisini ayırıyorum.",
+     "kurtarma": "Duyamıyorsan kulaklıkla ve daha sakin bir kayıtla dene.",
+     "ipucu": "Vuruş telde, ezgi kabakta.",
+     "en": {
+      "baslik": "Listen to the company",
+      "anlatim": "The quijongo is played alone or with instruments such as the juque, maracas, marimba and guitar, and many of its pieces are parranderas. Play a quijongo recording and catch the tune that sounds like a whistle.",
+      "bak": "Did you hear the whistle-like tune?",
+      "kurtarma": "If you cannot hear it, try headphones and a calmer recording.",
+      "ipucu": "Beat on the string, tune in the gourd."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Kabak kapalı. Soru: D, D, T, sus. Cevap: T, T, D, sus. Soru üst bölümde, cevap alt bölümde biter. Sonra cevabı avucun açıkken bir daha dene.",
+     "bak": "Cevap alt bölümde mi bitiyor?",
+     "kontrol": "İki cümlenin sonu farklı duyuluyor.",
+     "kurtarma": "Karışırsa soruyu söyle, cevabı çal.",
+     "ipucu": "Yukarı sor, aşağı cevapla.",
+     "hedef": {
+      "desen": "DDT-TTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "Gourd closed. Question: D, D, T, rest. Answer: T, T, D, rest. The question ends on the upper part and the answer on the lower. Then try the answer again with your palm open.",
+      "bak": "Does the answer end on the lower part?",
+      "kurtarma": "If you mix them up, sing the question and play the answer.",
+      "ipucu": "Ask up, answer down."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Parça",
+     "anlatim": "Dört ölçülük bu parça bu ders için yazıldı. Bir: D, D, T, sus. İki: T, T, D, sus. Üç: üçlemelerle üç D, üç T, bir D, sus. Dört: D, sus, D, sus. İlk iki ölçüde kabak kapalı, sonra yavaşça aç.",
+     "bak": "Üçüncü ölçüde tempo aynı mı?",
+     "kontrol": "Parça iki ayrı kalın D ile bitiyor.",
+     "kurtarma": "Üçüncü ölçüde takılırsan onu yalnız çalış.",
+     "ipucu": "Sor, cevapla, sıklaş, bitir.",
+     "hedef": {
+      "desen": "D--D--T-----T--T--D-----DDDTTTD-----D-----D-----",
+      "tempo": 54,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "The piece",
+      "anlatim": "This four-bar piece was written for this lesson. One: D, D, T, rest. Two: T, T, D, rest. Three: triplets, three D, three T, one D, rest. Four: D, rest, D, rest. Keep the gourd closed for two bars, then open it slowly.",
+      "bak": "Is the tempo the same in bar three?",
+      "kurtarma": "If you get stuck in bar three, practise it alone.",
+      "ipucu": "Ask, answer, fill, finish."
+     }
+    }
+   ]
+  }
+ ]
+}

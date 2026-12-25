@@ -1,0 +1,538 @@
+{
+  "dersler": [
+    {
+      "id": "mandolin-banjo-1",
+      "enstruman": "mandolin-banjo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çift tel, davul gövde",
+      "en": "Double strings, drum body",
+      "alt": "Tutuş, pena ve ilk ses",
+      "alt_en": "Hold, pick and first note",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövdeye yasla",
+          "anlatim": "Mandolin banjo, mandolin saplı ve banjo gövdeli bir çalgıdır. Gövdesine yaslayıp tut. Aşağı baktığında en kalın teli, yani Sol’ü ancak görebilmelisin. Sapı sol elinin başparmağı ile işaret parmağı arasında tut.",
+          "bak": "Sol avucun sapın arkasına değmiyor mu?",
+          "kontrol": "Çalgı gövdene yaslı, avuç ile sap arasında boşluk var.",
+          "kurtarma": "Avucun sapa yapışıyorsa bileğini biraz öne al.",
+          "ipucu": "Sap iki parmak arasında, avuç boşta.",
+          "en": {
+            "baslik": "Lean it on your body",
+            "anlatim": "The mandolin-banjo has the neck of a mandolin and the body of a banjo. Hold it against your body. When you look down, you should just be able to see the thickest string, G. Hold the neck between the thumb and index finger of your left hand.",
+            "ipucu": "Neck between two fingers, palm free.",
+            "bak": "Is your left palm clear of the back of the neck?",
+            "kurtarma": "If your palm sticks to the neck, bring your wrist a little forward."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Pena ve çift teller",
+          "anlatim": "Penayı sağ elinin başparmağı ile işaret parmağı arasında sağlamca tut. Sekiz tel dört çifttir: kalından inceye Sol, Re, La, Mi. Bir çiftin iki teli aynı sesi verir, ikisine birden vurulur. Teli fazla germe, kopabilir.",
+          "bak": "Aynı çiftteki iki tel tek ses gibi mi duyuluyor?",
+          "kontrol": "Dört çifti kalından inceye gösterebiliyorsun.",
+          "kurtarma": "Çift bozuksa önce akort cihazıyla iki teli eşitle.",
+          "ipucu": "Sol, Re, La, Mi.",
+          "en": {
+            "baslik": "Pick and paired strings",
+            "anlatim": "Hold the pick firmly between the thumb and index finger of your right hand. The eight strings are four pairs: G, D, A, E from low to high. The two strings of a pair give the same note and are struck together. Do not overtighten a string, it can break.",
+            "ipucu": "G, D, A, E.",
+            "bak": "Do the two strings of a pair sound like one note?",
+            "kurtarma": "If a pair is off, match the two strings with a tuner first."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk ses: Sol",
+          "anlatim": "En kalın çifte, yani Sol’e aşağı doğru vur. Sol elinle hiçbir yere basma. Birde vur, ikide dinle, sonra bir kez daha. Pena aşağı inip komşu Re çiftine yaslanarak dursun.",
+          "bak": "Pena Re’ye vurmadan duruyor mu?",
+          "kontrol": "İki ayrı Sol sesi duyuluyor.",
+          "kurtarma": "Re de çalıyorsa hareketi küçült.",
+          "ipucu": "Aşağı in, komşu telde dur.",
+          "en": {
+            "baslik": "First note: G",
+            "anlatim": "Strike down on the thickest pair, G. Do not press anything with your left hand. Strike on one, listen on two, then once more. Let the pick come down and stop resting on the neighbouring D pair.",
+            "ipucu": "Go down, stop on the next string.",
+            "bak": "Does the pick stop without sounding D?",
+            "kurtarma": "If D sounds too, make the motion smaller.",
+            "yer": "Open G pair, twice"
+          },
+          "hedef": {
+            "notalar": "G3 G3",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "Boş Sol çifti, iki kez"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci çift: Re",
+          "anlatim": "Bir çift inceye geç, bu Re. Boş Re’yi birde ve üçte çal. Sonra Sol ile karşılaştır: Re daha incedir. Bileğini gevşek ve hafif kıvrık tut.",
+          "bak": "Re, Sol’den daha ince mi?",
+          "kontrol": "İki ayrı Re sesi duyuluyor.",
+          "kurtarma": "Bileğin kasılıyorsa penayı bırak, elini salla, yeniden tut.",
+          "ipucu": "Gevşek bilek, aşağı vuruş.",
+          "en": {
+            "baslik": "Second pair: D",
+            "anlatim": "Move one pair thinner, this is D. Play open D on one and three. Then compare it with G: D is higher. Keep your wrist relaxed and slightly curved.",
+            "ipucu": "Relaxed wrist, down stroke.",
+            "bak": "Is D higher than G?",
+            "kurtarma": "If your wrist tightens, put the pick down, shake your hand and take it again.",
+            "yer": "Open D pair, twice"
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "Boş Re çifti, iki kez"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-banjo-2",
+      "enstruman": "mandolin-banjo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört açık çift",
+      "en": "Four open pairs",
+      "alt": "Çiftten çifte geç",
+      "alt_en": "Move from pair to pair",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kalından inceye",
+          "anlatim": "Dört boş çifti sırayla çal: Sol, Re, La, Mi. Her biri bir sayı ve hep aşağı vuruş. Dört ses arasında eşit basamaklar duyacaksın.",
+          "bak": "Her sayıda yalnız bir çift mi çalıyor?",
+          "kontrol": "Dört ses kalından inceye çıkıyor.",
+          "kurtarma": "Çift atlarsan önce penayı doğru telin üstüne koy, sonra vur.",
+          "ipucu": "Dört çift, dört sayı.",
+          "en": {
+            "baslik": "Low to high",
+            "anlatim": "Play the four open pairs in order: G, D, A, E. One beat each, always a down stroke. You will hear equal steps between the four notes.",
+            "ipucu": "Four pairs, four beats.",
+            "bak": "Does only one pair sound on each beat?",
+            "kurtarma": "If you skip a pair, place the pick on the right string first, then strike.",
+            "yer": "Open G, D, A, E"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4 E5",
+            "sureler": "1 1 1 1",
+            "tempo": 56,
+            "yer": "Boş Sol, Re, La, Mi"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnceden kalına",
+          "anlatim": "Şimdi geri dön: Mi, La, Re, Sol. Son Sol iki sayı sürsün, toplam beş sayı eder. Pena vurduktan sonra kalın tele doğru havadan geri gelir.",
+          "bak": "Geri dönerken ses her adımda kalınlaşıyor mu?",
+          "kontrol": "Mi’den Sol’e inen dört ses var, sonuncusu uzun.",
+          "kurtarma": "Pena takılırsa elini telden biraz daha yukarıda döndür.",
+          "ipucu": "Mi, La, Re, Sol.",
+          "en": {
+            "baslik": "High to low",
+            "anlatim": "Now come back: E, A, D, G. Let the last G last two beats, five beats in all. After each stroke the pick returns through the air toward the thicker string.",
+            "ipucu": "E, A, D, G.",
+            "bak": "Does the note get lower with each step?",
+            "kurtarma": "If the pick catches, lift your hand slightly higher on the way back.",
+            "yer": "Open E, A, D, G"
+          },
+          "hedef": {
+            "notalar": "E5 A4 D4 G3",
+            "sureler": "1 1 1 2",
+            "tempo": 56,
+            "yer": "Boş Mi, La, Re, Sol"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çift atla",
+          "anlatim": "Sol, La, Re, Mi çal. İki kez bir çift atlayacaksın: Sol’den La’ya ve Re’den Mi’ye. Atlarken gözün penada, kulağın seste olsun.",
+          "bak": "Aradaki çift sessiz kalıyor mu?",
+          "kontrol": "Dört ses temiz, araya başka tel karışmıyor.",
+          "kurtarma": "Karışırsa önce yalnız Sol ve La’yı çalış.",
+          "ipucu": "Büyük adımda acele etme.",
+          "en": {
+            "baslik": "Skip a pair",
+            "anlatim": "Play G, A, D, E. You will skip a pair twice: from G to A and from D to E. While skipping, keep your eyes on the pick and your ears on the note.",
+            "ipucu": "Do not rush the big step.",
+            "bak": "Does the pair in between stay silent?",
+            "kurtarma": "If it gets mixed up, practise only G and A first.",
+            "yer": "Open G, A, D, E"
+          },
+          "hedef": {
+            "notalar": "G3 A4 D4 E5",
+            "sureler": "1 1 1 1",
+            "tempo": 54,
+            "yer": "Boş Sol, La, Re, Mi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-banjo-3",
+      "enstruman": "mandolin-banjo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol telinde ilk parmaklar",
+      "en": "First fingers on the G string",
+      "alt": "Bir, iki, üç: La, Si, Do",
+      "alt_en": "One, two, three: A, B, C",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci parmak: La",
+          "anlatim": "İşaret parmağın 1 numaradır. Sol çiftinin 2. perdesine bas, bu La. Boş Sol ve La’yı ikişer sayı uzatarak sırala: Sol, La, Sol, La.",
+          "bak": "Çiftin iki teli birden basılı mı?",
+          "kontrol": "Boş Sol ile bir basamak ince La ayrılıyor.",
+          "kurtarma": "Ses cızırdarsa iki tele birden daha sağlam bas.",
+          "ipucu": "Boş, iki, boş, iki.",
+          "en": {
+            "baslik": "First finger: A",
+            "anlatim": "Your index finger is number 1. Press the G pair at fret 2, this is A. Alternate open G and A, two beats each: G, A, G, A.",
+            "ipucu": "Open, two, open, two.",
+            "bak": "Are both strings of the pair pressed?",
+            "kurtarma": "If it buzzes, press both strings more firmly.",
+            "yer": "G pair: frets 0, 2, 0, 2"
+          },
+          "hedef": {
+            "notalar": "G3 A3 G3 A3",
+            "sureler": "2 2 2 2",
+            "tempo": 66,
+            "yer": "Sol çifti: 0, 2, 0, 2. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci parmak: Si",
+          "anlatim": "Orta parmağın 4. perdeye basar, bu Si. Sol, La, Si, La çal. Si’ye basarken işaret parmağını kaldırman gerekmez.",
+          "bak": "Parmakların perdelere sırayla mı iniyor?",
+          "kontrol": "İki basamak çıkıp bir basamak iniyorsun.",
+          "kurtarma": "Yetişmezsen iki parmağı da telin üstünde yakın tut.",
+          "ipucu": "Boş, bir, iki, bir.",
+          "en": {
+            "baslik": "Second finger: B",
+            "anlatim": "Your middle finger presses fret 4, this is B. Play G, A, B, A. You do not need to lift your index finger when you press B.",
+            "ipucu": "Open, one, two, one.",
+            "bak": "Do your fingers come down on the frets in turn?",
+            "kurtarma": "If you are late, keep both fingers close above the string.",
+            "yer": "G pair: frets 0, 2, 4, 2"
+          },
+          "hedef": {
+            "notalar": "G3 A3 B3 A3",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "Sol çifti: 0, 2, 4, 2. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üçüncü parmak: Do",
+          "anlatim": "Yüzük parmağın 5. perdeye basar, bu Do. Orta parmağın hemen yanındadır. Sol, La, Si, Do çal ve Do’yu iki sayı tut.",
+          "bak": "Si ile Do birbirine çok yakın mı?",
+          "kontrol": "Dört ses çıkıyor, sonuncusu uzuyor.",
+          "kurtarma": "Do zayıfsa üç parmağı birlikte basılı tut.",
+          "ipucu": "Sıfır, iki, dört, beş.",
+          "en": {
+            "baslik": "Third finger: C",
+            "anlatim": "Your ring finger presses fret 5, this is C. It sits right beside the middle finger. Play G, A, B, C and hold C for two beats.",
+            "ipucu": "Zero, two, four, five.",
+            "bak": "Are B and C very close together?",
+            "kurtarma": "If C is weak, keep all three fingers down.",
+            "yer": "G pair: frets 0, 2, 4, 5"
+          },
+          "hedef": {
+            "notalar": "G3 A3 B3 C4",
+            "sureler": "1 1 1 2",
+            "tempo": 60,
+            "yer": "Sol çifti: 0, 2, 4, 5. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çık ve in",
+          "anlatim": "Do’dan geri dön: Do, Si, La, Sol. Parmakları teker teker kaldır, hepsini birden değil. Son Sol iki sayı sürsün.",
+          "bak": "Her parmak kalkınca yeni ses net mi?",
+          "kontrol": "Dört ses inerek boş Sol’de duruyor.",
+          "kurtarma": "Ses kesiliyorsa alttaki parmağı önceden basılı tut.",
+          "ipucu": "Üç, iki, bir, boş.",
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "Come back from C: C, B, A, G. Lift the fingers one at a time, not all together. Let the last G last two beats.",
+            "ipucu": "Three, two, one, open.",
+            "bak": "Is each new note clear when a finger lifts?",
+            "kurtarma": "If the sound stops, have the lower finger pressed in advance.",
+            "yer": "G pair: frets 5, 4, 2, 0"
+          },
+          "hedef": {
+            "notalar": "C4 B3 A3 G3",
+            "sureler": "1 1 1 2",
+            "tempo": 60,
+            "yer": "Sol çifti: 5, 4, 2, 0. perde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-banjo-4",
+      "enstruman": "mandolin-banjo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Aşağı, yukarı ve tremolo",
+      "en": "Down, up and tremolo",
+      "alt": "Pena iki yönde de çalar",
+      "alt_en": "The pick plays both ways",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı ve yukarı",
+          "anlatim": "A penanın aşağı, Y yukarı vuruşudur. Boş Re çiftinde her sayıda bir vuruş yap: aşağı, yukarı, aşağı, yukarı. Yukarı çıkarken tele daha hafif değ.",
+          "bak": "Pena iki yönde de tele değiyor mu?",
+          "kontrol": "Dört eşit Re sesi duyuluyor.",
+          "kurtarma": "Yukarı vuruş takılıyorsa penayı daha az içeri sok.",
+          "ipucu": "Bilek sallanır, kol dinlenir.",
+          "en": {
+            "baslik": "Down and up",
+            "anlatim": "In the target, A is a down stroke and Y is an up stroke. On the open D pair, make one stroke per beat: down, up, down, up. Touch the strings more lightly on the way up.",
+            "ipucu": "The wrist swings, the arm rests.",
+            "bak": "Does the pick touch the string both ways?",
+            "kurtarma": "If the up stroke catches, dig the pick in less."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hızlanan bilek",
+          "anlatim": "Aynı hareketi sekiz vuruşa çıkar ve daha çabuk say. Aşağı, yukarı diye söyleyerek çal. Bileğin yelpaze sallar gibi gevşek kalsın. Kolun ağrırsa dur ve dinlen.",
+          "bak": "Yukarı vuruşlar aşağılarla aynı aralıkta mı?",
+          "kontrol": "Sekiz vuruş eşit ve kesintisiz geliyor.",
+          "kurtarma": "Eşitlik bozulursa önceki hıza dön.",
+          "ipucu": "Yelpaze sallar gibi.",
+          "en": {
+            "baslik": "A quicker wrist",
+            "anlatim": "Take the same motion to eight strokes and count faster. Say down, up as you play. Keep your wrist loose, as if waving a fan. Stop and rest if your arm hurts.",
+            "ipucu": "As if waving a fan.",
+            "bak": "Are the up strokes spaced like the down strokes?",
+            "kurtarma": "If it gets uneven, go back to the previous speed."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 120,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tremoloya giriş",
+          "anlatim": "Tremolo, hızlı aşağı yukarı vuruşlarla sesi uzatmaktır. Boş La çiftinde on altı vuruş yap ve giderek tek uzun ses gibi duyulmasını dinle. Yavaş başlamak serbesttir.",
+          "bak": "Tek tek vuruşlar birbirine yaklaşıyor mu?",
+          "kontrol": "Ses kesilmeden uzuyor.",
+          "kurtarma": "Kasılırsan hemen dur, elini gevşet, yeniden başla.",
+          "ipucu": "Uzun nota, çok küçük vuruş.",
+          "en": {
+            "baslik": "Into the tremolo",
+            "anlatim": "Tremolo means making a note last with fast down and up strokes. Play sixteen strokes on the open A pair and listen for them to sound like one long note. It is fine to start slowly.",
+            "ipucu": "Long note, many tiny strokes.",
+            "bak": "Are the separate strokes drawing closer together?",
+            "kurtarma": "If you tense up, stop at once, loosen your hand and start again."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y A Y A Y",
+            "tempo": 180,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-banjo-5",
+      "enstruman": "mandolin-banjo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Re teline geç",
+      "en": "Cross to the D string",
+      "alt": "Aynı parmaklar, yeni sesler",
+      "alt_en": "Same fingers, new notes",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Aynı düzen, yeni tel",
+          "anlatim": "Re çiftinde de perdeler 2, 4 ve 5’tir: Mi, Fa diyez, Sol. Boş Re’den başla ve Sol’ü iki sayı tut. Parmak sırası yine bir, iki, üç.",
+          "bak": "Parmak düzeni Sol telindekiyle aynı mı?",
+          "kontrol": "Dört yeni ses adım adım inceliyor.",
+          "kurtarma": "Yanlış çiftteysen önce boş Re’yi çalıp kontrol et.",
+          "ipucu": "0, 2, 4, 5 yine geçerli.",
+          "en": {
+            "baslik": "Same layout, new string",
+            "anlatim": "On the D pair the frets are again 2, 4 and 5: E, F sharp, G. Start from open D and hold G for two beats. The fingers are one, two, three again.",
+            "ipucu": "0, 2, 4, 5 still works.",
+            "bak": "Is the finger layout the same as on the G string?",
+            "kurtarma": "If you are on the wrong pair, play open D first to check.",
+            "yer": "D pair: frets 0, 2, 4, 5"
+          },
+          "hedef": {
+            "notalar": "D4 E4 F#4 G4",
+            "sureler": "1 1 1 2",
+            "tempo": 60,
+            "yer": "Re çifti: 0, 2, 4, 5. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Köprü: Do’dan Re’ye",
+          "anlatim": "Si, Do, Re, Mi çal. Si ve Do kalın çiftte, Re ve Mi bir ince çiftte. Do’dan sonra pena bir çift ileri gider, sol el ise boş Re için kalkar.",
+          "bak": "Do ile Re arasında boşluk kalıyor mu?",
+          "kontrol": "Dört ses kesilmeden çıkıyor.",
+          "kurtarma": "Duraksarsan yalnız Do, Re geçişini dört kez yap.",
+          "ipucu": "Pena geçer, parmak kalkar.",
+          "en": {
+            "baslik": "The bridge: C to D",
+            "anlatim": "Play B, C, D, E. B and C are on the thick pair, D and E on the next thinner one. After C the pick moves on one pair and the left hand lifts for open D.",
+            "ipucu": "The pick crosses, the finger lifts.",
+            "bak": "Is there a gap between C and D?",
+            "kurtarma": "If you hesitate, play only the C to D change four times.",
+            "yer": "G pair: 4, 5; D pair: 0, 2"
+          },
+          "hedef": {
+            "notalar": "B3 C4 D4 E4",
+            "sureler": "1 1 1 1",
+            "tempo": 58,
+            "yer": "Sol çifti 4, 5; Re çifti 0, 2. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sekiz basamak",
+          "anlatim": "İki telde bütün diziyi çık: Sol, La, Si, Do, Re, Mi, Fa diyez, Sol. İlk ve son ses aynı adı taşır, ama son Sol incedir. Son Sol’ü iki sayı tut.",
+          "bak": "İlk ve son Sol birbirine benziyor mu?",
+          "kontrol": "Sekiz ses eksiksiz çıkıyor.",
+          "kurtarma": "İki yarıya böl: Sol telindeki dört, Re telindeki dört.",
+          "ipucu": "Dört ses, tel değiştir, dört ses.",
+          "en": {
+            "baslik": "Eight steps",
+            "anlatim": "Climb the whole scale on two strings: G, A, B, C, D, E, F sharp, G. The first and last notes share a name, but the last G is higher. Hold it for two beats.",
+            "ipucu": "Four notes, change string, four notes.",
+            "bak": "Do the first and last G sound alike?",
+            "kurtarma": "Split it in half: four on the G string, four on the D string.",
+            "yer": "G pair: 0, 2, 4, 5; D pair: 0, 2, 4, 5"
+          },
+          "hedef": {
+            "notalar": "G3 A3 B3 C4 D4 E4 F#4 G4",
+            "sureler": "1 1 1 1 1 1 1 2",
+            "tempo": 60,
+            "yer": "Sol çifti 0, 2, 4, 5; Re çifti 0, 2, 4, 5. perde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-banjo-6",
+      "enstruman": "mandolin-banjo",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Banjo tınılı ezgi",
+      "en": "A tune with a banjo voice",
+      "alt": "Yarım vuruş ve küçük parça",
+      "alt_en": "Half beats and a short piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yarım vuruşlu başlangıç",
+          "anlatim": "Re, Re, Mi, Re, Si çal. İki Re yarımşar sayıdır, ilki aşağı, ikincisi yukarı vuruş. Mi ve Re birer sayı, Si ise bir sayı sürer. Toplam dört sayı.",
+          "bak": "İki Re tek sayıya sığıyor mu?",
+          "kontrol": "İki kısa, üç normal uzunlukta ses duyuluyor.",
+          "kurtarma": "Önce “bir ve iki üç dört” diye söyle.",
+          "ipucu": "Aşağı yukarı, sonra üç aşağı.",
+          "en": {
+            "baslik": "A start with half beats",
+            "anlatim": "Play D, D, E, D, B. The two Ds are half beats, the first a down stroke, the second an up stroke. E and D last one beat each, and so does B. Four beats in all.",
+            "ipucu": "Down up, then three downs.",
+            "bak": "Do the two Ds fit in one beat?",
+            "kurtarma": "Say “one and two three four” first.",
+            "yer": "D pair: 0, 0, 2, 0; G pair: 4"
+          },
+          "hedef": {
+            "notalar": "D4 D4 E4 D4 B3",
+            "sureler": "0.5 0.5 1 1 1",
+            "tempo": 60,
+            "yer": "Re çifti 0, 0, 2, 0; Sol çifti 4. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap cümlesi",
+          "anlatim": "Do, Do, Si, La, Sol çal. İki Do yarımşar sayı, ötekiler birer sayı. Ritim öncekiyle aynı, ama ezgi bu kez aşağı inip boş Sol’de biter.",
+          "bak": "Ritim ilk cümleninkiyle aynı mı?",
+          "kontrol": "Ezgi en kalın telin boş sesinde duruyor.",
+          "kurtarma": "Parmakları inmeden önce üçünü birden basılı tut.",
+          "ipucu": "Aynı ritim, aşağı yol.",
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "Play C, C, B, A, G. The two Cs are half beats, the rest one beat each. The rhythm is the same as before, but this time the tune goes down and ends on open G.",
+            "ipucu": "Same rhythm, downward path.",
+            "bak": "Is the rhythm the same as in the first phrase?",
+            "kurtarma": "Have all three fingers down before you start descending.",
+            "yer": "G pair: frets 5, 5, 4, 2, 0"
+          },
+          "hedef": {
+            "notalar": "C4 C4 B3 A3 G3",
+            "sureler": "0.5 0.5 1 1 1",
+            "tempo": 60,
+            "yer": "Sol çifti 5, 5, 4, 2, 0. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün parça",
+          "anlatim": "İki cümleyi art arda çal, sonra ince Sol’den aşağı in: Sol, Fa diyez, Mi, Re ve en sonda dört sayı süren kalın Sol. On altı sayı eder. Bu parça bu ders için yazıldı.",
+          "bak": "Üçüncü bölüm ince Sol ile mi başlıyor?",
+          "kontrol": "Parça uzun ve kalın bir Sol ile kapanıyor.",
+          "kurtarma": "Üç bölümü ayrı ayrı çalış, sonra birleştir.",
+          "ipucu": "Soru, cevap, iniş, son.",
+          "en": {
+            "baslik": "The whole piece",
+            "anlatim": "Play the two phrases in a row, then come down from the high G: G, F sharp, E, D, and finally low G for four beats. That makes sixteen beats. This piece was written for this lesson.",
+            "ipucu": "Question, answer, descent, end.",
+            "bak": "Does the third part start on the high G?",
+            "kurtarma": "Practise the three parts separately, then join them.",
+            "yer": "Phrase one, phrase two; D pair: 5, 4, 2, 0; G pair: 0"
+          },
+          "hedef": {
+            "notalar": "D4 D4 E4 D4 B3 C4 C4 B3 A3 G3 G4 F#4 E4 D4 G3",
+            "sureler": "0.5 0.5 1 1 1 0.5 0.5 1 1 1 1 1 1 1 4",
+            "tempo": 60,
+            "yer": "Birinci cümle, ikinci cümle; Re çifti 5, 4, 2, 0; Sol çifti 0"
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Son sesi titret",
+          "anlatim": "Parçayı bir kez daha çal. En sondaki uzun Sol’ü tek vuruş yerine tremolo ile uzat. Hızlı değil, eşit olmasına bak. Sonra tek vuruşlu bitişle karşılaştır.",
+          "bak": "Hangi bitiş sesi daha çok uzatıyor?",
+          "kontrol": "İki bitişin farkını duyup birini seçiyorsun.",
+          "kurtarma": "Tremolo bozulursa daha yavaş ve küçük vur.",
+          "ipucu": "İki bitiş, senin seçimin.",
+          "en": {
+            "baslik": "Shake the last note",
+            "anlatim": "Play the piece once more. Instead of one stroke, sustain the long final G with a tremolo. Aim for even, not fast. Then compare it with the single-stroke ending.",
+            "ipucu": "Two endings, your choice.",
+            "bak": "Which ending keeps the note going longer?",
+            "kurtarma": "If the tremolo breaks up, play slower and smaller."
+          }
+        }
+      ]
+    }
+  ]
+}

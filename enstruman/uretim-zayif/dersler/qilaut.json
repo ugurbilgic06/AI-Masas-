@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "qilaut-1",
+      "enstruman": "qilaut",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kenarından çalınan davul",
+      "en": "A drum played on its rim",
+      "alt": "Sapı tutmak ve ilk kenar vuruşları",
+      "alt_en": "Holding the handle and the first rim strokes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sap solda, tokmak sağda",
+          "anlatim": "Qilaut, Inuit halklarının saplı büyük çerçeve davuludur. Sapını sol eline, kalın tokmağı sağ eline al. İkisini de bel hizasında, gevşek tut. Davul ağırsa kısa çal, kolun yorulunca dinlen.",
+          "bak": "İki elin de gevşek mi?",
+          "kontrol": "Davul sol elde, tokmak sağ elde, ikisi de belde.",
+          "kurtarma": "Parmakların sıkıysa bırakıp yeniden tut.",
+          "ipucu": "Hafif tut, sıkma.",
+          "en": {
+            "baslik": "Handle left, beater right",
+            "anlatim": "The qilaut is the large frame drum with a handle played by Inuit peoples. Take the handle in your left hand and the thick beater in your right. Hold both at waist level with a light grip. If the drum is heavy, play briefly and rest when your arm tires.",
+            "bak": "Are both hands relaxed?",
+            "kurtarma": "If your fingers are tight, let go and take hold again.",
+            "ipucu": "Hold lightly, do not squeeze."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Alttan kenara",
+          "anlatim": "Vuruş deriye değil, çerçevenin alt kenarına yapılır. D harfi bir kenara vuruştur. Birde ve üçte D çal, ikide ve dörtte sus. Davul her vuruşta biraz sallansın.",
+          "bak": "Tokmak deriye değmeden kenara mı geliyor?",
+          "kontrol": "Tahta vuruşunun ardından derinin derin sesi geliyor.",
+          "kurtarma": "Deriye çarpıyorsan daha küçük vur.",
+          "ipucu": "Kenar çalar, deri çınlar.",
+          "en": {
+            "baslik": "Rim from below",
+            "anlatim": "You strike the underside of the rim, not the skin. The letter D is a stroke on one side of the rim. Play D on one and three, rest on two and four. Let the drum swing a little with each stroke.",
+            "bak": "Does the beater meet the rim without touching the skin?",
+            "kurtarma": "If you hit the skin, make a smaller stroke.",
+            "ipucu": "The rim is struck, the skin resounds."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 56,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Karşı kenar",
+          "anlatim": "T harfi karşı kenara vuruştur. D davulu bir yana döndürür, T geri çevirir. Birde D, üçte T çal; aradaki vuruşlarda davulun dönmesini izle. İki kez tekrarla.",
+          "bak": "Davul T’den sonra geri dönüyor mu?",
+          "kontrol": "İki kenar sırayla ses veriyor.",
+          "kurtarma": "Davul dönmüyorsa sol elini gevşet.",
+          "ipucu": "Bir kenar, öbür kenar.",
+          "en": {
+            "baslik": "The opposite side",
+            "anlatim": "The letter T is a stroke on the opposite side of the rim. D turns the drum one way and T brings it back. Play D on one and T on three; watch the drum turn on the beats between. Repeat it.",
+            "bak": "Does the drum swing back after T?",
+            "kurtarma": "If it does not turn, loosen your left hand.",
+            "ipucu": "One side, the other side."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 56,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "qilaut-2",
+      "enstruman": "qilaut",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Gidip gelen davul",
+      "en": "The drum swings back and forth",
+      "alt": "Duraksız iki kenar",
+      "alt_en": "Two sides without a pause",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluksuz sallanış",
+          "anlatim": "Aradaki susları kaldır: D T D T. Her vuruşta davul öbür yana döner. Kolunu bükme, sap gevşek elinin içinde dönsün. Sekiz vuruş boyunca aynı hızda kal.",
+          "bak": "Sap elinin içinde dönebiliyor mu?",
+          "kontrol": "Sekiz vuruş eşit aralıkla geliyor.",
+          "kurtarma": "Kolun yoruluyorsa dur, sol elini gevşet.",
+          "ipucu": "El gevşek, davul özgür.",
+          "en": {
+            "baslik": "Swinging without gaps",
+            "anlatim": "Remove the rests: D T D T. On every beat the drum turns to the other side. Do not work your arm; let the handle pivot inside a loose hand. Keep the same speed for eight beats.",
+            "bak": "Can the handle pivot in your hand?",
+            "kurtarma": "If your arm tires, stop and loosen your left hand.",
+            "ipucu": "Loose hand, free drum."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kenarın iki sesi",
+          "anlatim": "Davul döndükçe iki kenarın sesi az da olsa farklı çıkar; bu, müziğe ikili bir nabız verir. D D T T çal: önce bir kenar iki kez, sonra öbürü iki kez. Farkı dinle.",
+          "bak": "İki kenarı karşılaştırabiliyor musun?",
+          "kontrol": "D ile T arasında küçük bir renk farkı duydun.",
+          "kurtarma": "Fark çok küçükse daha yavaş çal ve bekle.",
+          "ipucu": "Benzer ama aynı değil.",
+          "en": {
+            "baslik": "Two sides, two sounds",
+            "anlatim": "As the drum turns, the two sides sound slightly different, and this gives the music a pulse in twos. Play D D T T: one side twice, then the other side twice. Listen for the difference.",
+            "bak": "Can you compare the two sides?",
+            "kurtarma": "If the difference is tiny, play more slowly and wait.",
+            "ipucu": "Alike, but not the same."
+          },
+          "hedef": {
+            "desen": "DDTTDDTT",
+            "tempo": 52,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bedenin sallasın",
+          "anlatim": "Usta davulcular yalnız bileğini çalıştırmaz, davulu bütün bedenleriyle sallar. D T D T çalarken gövdeni de iki yana hafifçe sal. Bu kez tempo biraz daha hızlı.",
+          "bak": "Omuzların davulla birlikte mi gidiyor?",
+          "kontrol": "Aynı ritim, kolda daha az yorgunluk.",
+          "kurtarma": "Başın dönerse dur; küçük bir salınım yeter.",
+          "ipucu": "Güç bedenden, bilekten değil.",
+          "en": {
+            "baslik": "Let your body swing it",
+            "anlatim": "Skilled drummers do not use only the wrist; they swing the drum with their whole body. While playing D T D T, sway gently from side to side. This time the tempo is a little faster.",
+            "bak": "Are your shoulders moving with the drum?",
+            "kurtarma": "If you feel dizzy, stop; a small sway is enough.",
+            "ipucu": "The power comes from the body, not the wrist."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 72,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "qilaut-3",
+      "enstruman": "qilaut",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yürüyüş gibi",
+      "en": "Like walking",
+      "alt": "Adımla davulu buluşturmak",
+      "alt_en": "Bringing step and drum together",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Adım ve vuruş",
+          "anlatim": "Bir araştırmaya göre bu şarkıların çoğu yolda, yürüyüş ritmiyle bestelenmiştir. Yerinde yürü: her adımda bir vuruş, D bir ayakta, T öbür ayakta. Sekiz adım at.",
+          "bak": "Her adımın bir vuruşu var mı?",
+          "kontrol": "Ayak sesi ile davul aynı anda geliyor.",
+          "kurtarma": "Uymuyorsa önce davulsuz yürü ve say.",
+          "ipucu": "Bir adım, bir vuruş.",
+          "en": {
+            "baslik": "Step and stroke",
+            "anlatim": "According to one study, most of these songs were made while travelling, to the rhythm of walking. Walk on the spot: one stroke for every step, D on one foot and T on the other. Take eight steps.",
+            "bak": "Does every step have a stroke?",
+            "kurtarma": "If they do not match, first walk and count without the drum.",
+            "ipucu": "One step, one stroke."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dur ve dinle",
+          "anlatim": "Yürürken iki adımda bir dur: D T, sonra iki vuruş sus; yeniden D T, iki vuruş sus. Susarken adımların sürsün, davul bel hizasında beklesin.",
+          "bak": "Suslarda ayakların yürüyor mu?",
+          "kontrol": "İki vuruş, iki sessiz adım duyuluyor.",
+          "kurtarma": "Ayakların duruyorsa daha yavaş yürü.",
+          "ipucu": "Davul susar, yol sürer.",
+          "en": {
+            "baslik": "Stop and listen",
+            "anlatim": "While walking, pause after every two strokes: D T, then rest for two beats; D T again, rest for two beats. Keep stepping through the rests while the drum waits at your waist.",
+            "bak": "Do your feet keep walking in the rests?",
+            "kurtarma": "If your feet stop, walk more slowly.",
+            "ipucu": "The drum rests, the road goes on."
+          },
+          "hedef": {
+            "desen": "DT--DT--",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç vuruş bir sus",
+          "anlatim": "Yeni kalıp: D T D, sus; T D T, sus. Her dörtlük öbür kenardan başlar, çünkü davul susta da dönmeyi sürdürür. Bu bir alıştırma kalıbıdır.",
+          "bak": "İkinci dörtlük karşı kenardan mı başlıyor?",
+          "kontrol": "Üç vuruş ve bir boşluk iki kez geliyor.",
+          "kurtarma": "Kenar şaşarsa D ve T’yi yüksek sesle söyle.",
+          "ipucu": "Yer değiştirerek başla.",
+          "en": {
+            "baslik": "Three strokes, one rest",
+            "anlatim": "A new pattern: D T D, rest; T D T, rest. Each group starts from the other side, because the drum keeps turning through the rest. This is an exercise pattern.",
+            "bak": "Does the second group start on the opposite side?",
+            "kurtarma": "If you lose the side, say D and T out loud.",
+            "ipucu": "Start from the other side."
+          },
+          "hedef": {
+            "desen": "DTD-TDT-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "qilaut-4",
+      "enstruman": "qilaut",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Uzak gök gürültüsü",
+      "en": "Distant thunder",
+      "alt": "Deriye hafif dokunuş ve giriş",
+      "alt_en": "Light taps on the skin and an opening",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Alçak gürleme",
+          "anlatim": "Bir anlatımda davulcu, davul belindeyken deriye birkaç kez hafifçe dokunur; uzaktan gök gürler gibi olur. K harfi bu hafif deri dokunuşudur. Dört vuruş K, dört vuruş sus.",
+          "bak": "Dokunuşların gerçekten hafif mi?",
+          "kontrol": "Boğuk, alçak bir gürleme duyuluyor.",
+          "kurtarma": "Ses sertse tokmağı deriye çok daha yakından bırak.",
+          "ipucu": "Vurma, dokun.",
+          "en": {
+            "baslik": "A low rumble",
+            "anlatim": "In one account the drummer first taps the skin lightly a few times with the drum at waist level, and it sounds like rolling thunder. The letter K is this light tap on the skin. Four beats of K, four beats of rest.",
+            "bak": "Are your taps truly light?",
+            "kurtarma": "If it sounds hard, drop the beater from much closer to the skin.",
+            "ipucu": "Do not strike, tap."
+          },
+          "hedef": {
+            "desen": "KKKK----",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gürlemeden kenara",
+          "anlatim": "Aynı anlatımda davul sonra yukarı kaldırılır ve kenarı çalınır. Birden dörde K K K K; davulu kaldır ve D T D T çal. Kenar vuruşları gürlemeden daha güçlü olsun.",
+          "bak": "Beşinci vuruşta kenara geçtin mi?",
+          "kontrol": "Alçak giriş, ardından açık kenar sesleri.",
+          "kurtarma": "Geçiş zorsa dördüncü vuruşta K yerine sus.",
+          "ipucu": "Belde gürle, yukarıda çal.",
+          "en": {
+            "baslik": "From rumble to rim",
+            "anlatim": "In the same account the drum is then lifted and played on its rim. K K K K on one to four; raise the drum and play D T D T. Make the rim strokes stronger than the rumble.",
+            "bak": "Did you move to the rim on beat five?",
+            "kurtarma": "If the change is hard, rest instead of playing K on beat four.",
+            "ipucu": "Rumble at the waist, play up high."
+          },
+          "hedef": {
+            "desen": "KKKKDTDT",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Hızlı gürleme",
+          "anlatim": "Vuruşu ikiye böl: birde ve ikide K K, K K; üçte D, dörtte T. “Bir ve, iki ve, üç, dört” diye say. Gürleme sık, kenar vuruşları seyrektir.",
+          "bak": "K’ler sayının ve “ve”nin üstünde mi?",
+          "kontrol": "Dört sık dokunuşu iki geniş vuruş izliyor.",
+          "kurtarma": "Sıkışırsa yavaşla, dokunuşları küçült.",
+          "ipucu": "Sık sık, geniş geniş.",
+          "en": {
+            "baslik": "A quicker rumble",
+            "anlatim": "Split the beat in two: K K, K K on one and two; D on three, T on four. Count “one and, two and, three, four”. The rumble is dense, the rim strokes are spacious.",
+            "bak": "Do the Ks fall on the number and the “and”?",
+            "kurtarma": "If it feels crowded, slow down and make the taps smaller.",
+            "ipucu": "Dense, dense, wide, wide."
+          },
+          "hedef": {
+            "desen": "KKKKD-T-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "qilaut-5",
+      "enstruman": "qilaut",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Şarkı büyüdükçe",
+      "en": "As the song grows",
+      "alt": "Yavaştan hızlıya",
+      "alt_en": "From slow to fast",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sakin başlangıç",
+          "anlatim": "Bir araştırmada, icra ilerledikçe heyecanın arttığı ve davulun hızlandığı anlatılır. Önce sakin hâli öğren: D T D T, çok yavaş. Her vuruşta davulun bütün dönüşünü tamamlamasını bekle.",
+          "bak": "Davul her kez sonuna kadar dönüyor mu?",
+          "kontrol": "Vuruşlar geniş ve acelesiz.",
+          "kurtarma": "Hızlanıyorsan her vuruşta nefes al.",
+          "ipucu": "Acele yok, yol uzun.",
+          "en": {
+            "baslik": "A calm beginning",
+            "anlatim": "One study describes how excitement rises during a performance and the drum speeds up. Learn the calm version first: D T D T, very slowly. Wait for the drum to finish its whole turn on each beat.",
+            "bak": "Does the drum turn all the way each time?",
+            "kurtarma": "If you speed up, take a breath on each stroke.",
+            "ipucu": "No hurry, the road is long."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 48,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Orta hız",
+          "anlatim": "Aynı kalıp, biraz daha hızlı ve bir vuruş eksik: D T D T, D T D, sus. Sondaki sus, elini gevşetmen içindir. Hızı bilekle değil, daha küçük dönüşlerle bul.",
+          "bak": "Dönüşler küçüldü mü?",
+          "kontrol": "Yedi düzgün vuruş ve bir nefes var.",
+          "kurtarma": "Sol elin sıkıştıysa bir tur boş bekle.",
+          "ipucu": "Küçük dönüş, rahat hız.",
+          "en": {
+            "baslik": "Medium speed",
+            "anlatim": "The same pattern a little faster, with one stroke missing: D T D T, D T D, rest. The rest at the end is for loosening your hand. Find the speed with smaller turns, not with your wrist.",
+            "bak": "Have the turns become smaller?",
+            "kurtarma": "If your left hand has tightened, sit out one round.",
+            "ipucu": "Smaller turns, easy speed."
+          },
+          "hedef": {
+            "desen": "DTDTDTD-",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Canlı bitiş",
+          "anlatim": "Şimdi en hızlısı: D T D T D T, sonra D ve sus. İlk hızının neredeyse iki katı. Bir kez çal, dinlen; istersen yeniden dene. Yorulmak normaldir, zorlamak gerekmez.",
+          "bak": "Son vuruştan sonra duruyor musun?",
+          "kontrol": "Parça canlı başlıyor ve tek vuruşla kapanıyor.",
+          "kurtarma": "Vuruşlar birbirine giriyorsa orta hıza dön.",
+          "ipucu": "Hızlı ama yumuşak.",
+          "en": {
+            "baslik": "A lively ending",
+            "anlatim": "Now the fastest: D T D T D T, then D and a rest. It is almost twice your first speed. Play it once and rest; try again if you like. Getting tired is normal, forcing it is not needed.",
+            "bak": "Do you stop after the last stroke?",
+            "kurtarma": "If the strokes run into each other, go back to medium speed.",
+            "ipucu": "Fast but soft."
+          },
+          "hedef": {
+            "desen": "DTDTDTD-",
+            "tempo": 92,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "qilaut-6",
+      "enstruman": "qilaut",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Davul, beden ve ses",
+      "en": "Drum, body and voice",
+      "alt": "Dans duruşu ve küçük parça",
+      "alt_en": "Dance posture and a short piece",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dansçının duruşu",
+          "anlatim": "Davul dansında dizler hafif bükülür, beden biraz öne eğilir; davul kaldırılıp indirilerek değişik yönlere gezdirilir. Bunu vurmadan dene. Dizin ya da belin ağrırsa hemen doğrul.",
+          "bak": "Dizlerin yumuşak mı?",
+          "kontrol": "Davul hareket ederken dengen bozulmuyor.",
+          "kurtarma": "Dengen kaçıyorsa ayaklarını biraz aç.",
+          "ipucu": "Diz yumuşak, davul gezgin.",
+          "en": {
+            "baslik": "The dancer’s posture",
+            "anlatim": "In drum dancing the knees are lightly bent and the body leans slightly forward; the drum is raised and lowered in different directions. Try it without striking. If your knees or back hurt, straighten up at once.",
+            "bak": "Are your knees soft?",
+            "kurtarma": "If you lose your balance, set your feet a little wider.",
+            "ipucu": "Soft knees, travelling drum."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Şarkıyı dinle",
+          "anlatim": "Bu davul çoğu zaman şarkıya eşlik eder: bir kişi davulla dans eder, çevresindekiler koro olur. Bir kayıt aç. Şarkılar kişilere ait olabilir; dinle, öğren, ama sahibini bilmeden kendi şarkın gibi söyleme.",
+          "bak": "Davulun düzenli nabzını seçebiliyor musun?",
+          "kontrol": "Düzenli davulun üstünde serbest akan sesi duydun.",
+          "kurtarma": "Zorsa yalnız davula parmakla eşlik et.",
+          "ipucu": "Davul düzenli, ses özgür.",
+          "en": {
+            "baslik": "Listen to the song",
+            "anlatim": "This drum usually goes with singing: one person dances with the drum while those around form a chorus. Play a recording. Songs can belong to people; listen and learn, but do not sing one as your own without knowing whose it is.",
+            "bak": "Can you pick out the steady pulse of the drum?",
+            "kurtarma": "If it is hard, tap along with the drum only.",
+            "ipucu": "Steady drum, free voice."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük parça",
+          "anlatim": "Üç bölüm var. Birinci: belde K K K K. İkinci: davulu kaldır, D T D T. Üçüncü: D T D, sus. Bu bizim alıştırmamızdır, tören müziği değildir. Dizlerini yumuşak tut.",
+          "bak": "Her bölümün rengi farklı mı?",
+          "kontrol": "Gürleme, sallanış ve temiz bir bitiş duyuluyor.",
+          "kurtarma": "Bölümleri ayrı ayrı çal, sonra ekle.",
+          "ipucu": "Gürle, sallan, dur.",
+          "en": {
+            "baslik": "A short piece",
+            "anlatim": "There are three parts. First: K K K K at the waist. Second: raise the drum, D T D T. Third: D T D, rest. This is our own exercise, not ceremonial music. Keep your knees soft.",
+            "bak": "Does each part have its own colour?",
+            "kurtarma": "Play the parts separately, then add them together.",
+            "ipucu": "Rumble, swing, stop."
+          },
+          "hedef": {
+            "desen": "KKKKDTDTDTD-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

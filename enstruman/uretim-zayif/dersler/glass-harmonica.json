@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "glass-harmonica-1",
+      "enstruman": "glass-harmonica",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Islak parmak, dönen cam",
+      "en": "Wet finger, spinning glass",
+      "alt": "İlk uzun sesini çıkar",
+      "alt_en": "Make your first long note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kâselerin ortasına otur",
+          "anlatim": "İç içe dizilmiş cam kâselerin karşısına, klavye önündeki gibi tam ortaya otur. Büyük kâseler solda ve kalın, küçükler sağda ve incedir. Kâselerde çatlak varsa dokunma, cam elini kesebilir.",
+          "bak": "İki uca da elin yetişiyor mu?",
+          "kontrol": "Kalın sesler solunda, ince sesler sağında duruyor.",
+          "kurtarma": "Bir uca yetişemiyorsan sandalyeni ortala.",
+          "ipucu": "Cam kırılgandır, sakin ol.",
+          "en": {
+            "baslik": "Sit at the middle",
+            "anlatim": "Sit facing the nested glass bowls, right in the middle as at a keyboard. Large bowls are on the left and low, small ones on the right and high. If a bowl is cracked, do not touch it; glass can cut you.",
+            "bak": "Can you reach both ends?",
+            "kurtarma": "If you cannot reach one end, centre your chair.",
+            "ipucu": "Glass is fragile, so stay calm."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Parmağını hazırla",
+          "anlatim": "Ellerini iyice yıka, yağ kalmasın. Parmaklarını biraz suda beklet. Kâselerin dönüşüne bak: kenar, parmak uçlarından uzağa doğru dönmeli. Çalarken parmağını arada bir yeniden ıslat.",
+          "bak": "Parmağın kaygan mı, yağlı mı?",
+          "kontrol": "Parmakların temiz ve ıslak, dönüş yönünü biliyorsun.",
+          "kurtarma": "Yağlı kaldıysa sabunla yeniden yıka.",
+          "ipucu": "Kuru parmak ses vermez.",
+          "en": {
+            "baslik": "Prepare your fingers",
+            "anlatim": "Wash your hands well so no grease is left. Let your fingers soak in water a little. Watch the bowls turn: the rim should move away from the ends of your fingers. Wet your fingers again now and then.",
+            "bak": "Is your finger wet or greasy?",
+            "kurtarma": "If it is still greasy, wash again with soap.",
+            "ipucu": "A dry finger gives no sound."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’yu söylet",
+          "anlatim": "C4, Do demek. Kâseler dönerken ıslak parmağını Do kâsesinin kenarına hafifçe yasla ve dört sayı tut. Yalnız ucu değil, parmağın daha uzun bir bölümünü değdir. Sonra yinele.",
+          "bak": "Ses hemen mi geldi, geç mi?",
+          "kontrol": "Kesilmeyen, flüt gibi iki uzun ses duyuyorsun.",
+          "kurtarma": "Ses gelmiyorsa parmağını ıslat ve açısını biraz değiştir.",
+          "ipucu": "Vurma, yaslan.",
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "4 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Make C speak",
+            "anlatim": "C4 is the note C. While the bowls turn, rest a wet finger lightly on the rim of the C bowl and hold for four counts. Use a longer part of the finger, not just the tip. Then repeat.",
+            "bak": "Did the sound come at once or late?",
+            "kurtarma": "If nothing comes, wet your finger and change its angle a little.",
+            "ipucu": "Do not tap, lean."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harmonica-2",
+      "enstruman": "glass-harmonica",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Komşu kâseler",
+      "en": "Neighbouring bowls",
+      "alt": "Do, Re, Mi yan yana değil, arada yarım sesler var",
+      "alt_en": "C, D and E have half steps between them",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Do ve Re",
+          "anlatim": "Do’dan Re’ye geç, sonra dön. Beyaz tuşların karşılığı olan kâseler arasında yarım ses kâsesi de bulunur; kimi çalgıda bunların kenarı yaldızlıdır. Do ile Re arasındaki kâseyi atla.",
+          "bak": "Aradaki kâseye değdin mi?",
+          "kontrol": "İki temiz ses ve uzun bir dönüş var.",
+          "kurtarma": "Yanlış ses geliyorsa önce dönmezken kâselerin yerini göster.",
+          "ipucu": "Say, bul, dokun.",
+          "hedef": {
+            "notalar": "C4 D4 C4",
+            "sureler": "2 2 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "C and D",
+            "anlatim": "Move from C to D and back. Between the bowls that match a piano’s white keys there are also half-step bowls; on some instruments these have gold rims. Skip the bowl between C and D.",
+            "bak": "Did you touch the bowl in between?",
+            "kurtarma": "If a wrong note sounds, find the bowls first while they are still.",
+            "ipucu": "Count, find, touch."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’ye çık",
+          "anlatim": "Do, Re, Mi, Re, Do. Her ses iki sayı sürsün, son Do dört sayı. Çalgının mucidi notaları renkle ayırmıştı: Do kırmızı, Re turuncu, Mi sarı.",
+          "bak": "Her ses iki sayı sürdü mü?",
+          "kontrol": "Üç basamak çıkıp aynı yoldan iniyorsun.",
+          "kurtarma": "Geç gelen ses varsa parmağını biraz önce değdir.",
+          "ipucu": "Kırmızı, turuncu, sarı.",
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4",
+            "sureler": "2 2 2 2 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Up to E",
+            "anlatim": "C, D, E, D, C. Hold each note for two counts and the last C for four. The inventor marked the notes by colour: C red, D orange, E yellow.",
+            "bak": "Did each note last two counts?",
+            "kurtarma": "If a note speaks late, touch it slightly earlier.",
+            "ipucu": "Red, orange, yellow."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tekrar eden ses",
+          "anlatim": "Mi, Re, Do, Re çal, ardından üç kez Mi. Aynı sesi yinelemek için parmağını camdan kaldırıp yeniden değdir. Hızlı çalmaya uğraşma.",
+          "bak": "Üç Mi ayrı ayrı duyuldu mu?",
+          "kontrol": "Küçük bir iniş, çıkış ve üç ayrı Mi var.",
+          "kurtarma": "Mi’ler birleşiyorsa parmağını biraz daha uzun kaldır.",
+          "ipucu": "Kaldır, yeniden yasla.",
+          "hedef": {
+            "notalar": "E4 D4 C4 D4 E4 E4 E4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "Repeating a note",
+            "anlatim": "Play E, D, C, D, then E three times. To repeat a note, lift your finger from the glass and touch again. Do not try to play fast.",
+            "bak": "Did you hear three separate Es?",
+            "kurtarma": "If the Es merge, lift your finger a little longer.",
+            "ipucu": "Lift, then lean again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harmonica-3",
+      "enstruman": "glass-harmonica",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Basınçla büyüt",
+      "en": "Swell with pressure",
+      "alt": "Hafif ve güçlü, tek parmakta",
+      "alt_en": "Soft and loud with one finger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sesi şişir ve indir",
+          "anlatim": "Bir kâseye çok hafif dokun, sonra basıncı yavaşça artır ve yine azalt. Basınç artınca ses güçlenir. Çok bastırınca parmağın cama sürtündüğü duyulur; o noktadan geri dön.",
+          "bak": "Sürtünme sesi başladı mı?",
+          "kontrol": "Ses aynı notada büyüyüp küçülüyor.",
+          "kurtarma": "Gıcırtı varsa parmağını ıslat ve hafiflet.",
+          "ipucu": "Güzel ses, az basınçta.",
+          "en": {
+            "baslik": "Swell and fade",
+            "anlatim": "Touch a bowl very lightly, increase the pressure slowly, then ease off. More pressure makes the sound stronger. If you press too hard you hear the finger rub on the glass; back off from there.",
+            "bak": "Has the rubbing noise begun?",
+            "kurtarma": "If it squeaks, wet your finger and lighten up.",
+            "ipucu": "The beautiful sound needs little pressure."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört sayılık dalga",
+          "anlatim": "İlk Mi’de bir ve ikide basıncı artır, üç ve dörtte azalt. İkinci Mi’de aynısını yap. Nota değişmez, yalnız gücü değişir.",
+          "bak": "En güçlü yer ortası mı?",
+          "kontrol": "İki ses de dalga gibi kabarıp iniyor.",
+          "kurtarma": "Ses azalırken kopuyorsa parmağını daha yavaş kaldır.",
+          "ipucu": "Dalga gelir, dalga gider.",
+          "hedef": {
+            "notalar": "E4 E4",
+            "sureler": "4 4",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "A four-count wave",
+            "anlatim": "On the first E, add pressure on one and two and ease off on three and four. Do the same on the second E. The note stays the same; only its strength changes.",
+            "bak": "Is the middle the strongest point?",
+            "kurtarma": "If the sound breaks while fading, lift more slowly.",
+            "ipucu": "The wave comes, the wave goes."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Büyüyen basamaklar",
+          "anlatim": "Do’yu hafif, Re’yi biraz daha dolu, Mi’yi en dolu çal. Son Do yine hafif olsun. Her sesin gücünü başından seç.",
+          "bak": "Mi en dolu ses mi?",
+          "kontrol": "Ses çıkarken büyüyor, sonda yumuşuyor.",
+          "kurtarma": "Fark azsa ilk Do’yu daha da hafiflet.",
+          "ipucu": "Çıkarken aç, inerken kapa.",
+          "hedef": {
+            "notalar": "C4 D4 E4 C4",
+            "sureler": "2 2 2 2",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "Growing steps",
+            "anlatim": "Play C softly, D a little fuller and E the fullest. Let the last C be soft again. Choose the strength of each note from its start.",
+            "bak": "Is E the fullest note?",
+            "kurtarma": "If the difference is small, make the first C even softer.",
+            "ipucu": "Open going up, close coming down."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harmonica-4",
+      "enstruman": "glass-harmonica",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Kaynaşan sesler",
+      "en": "Notes that melt together",
+      "alt": "İki el, kesintisiz bağ",
+      "alt_en": "Two hands, no gaps",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İki el sırayla",
+          "anlatim": "Do’yu bir elinle, Sol’ü öbür elinle çal. Bu çalgıda iki el birlikte kullanılır. Bir el çalarken öbürü yeni sesin üstünde hazır beklesin.",
+          "bak": "Bekleyen elin yerinde mi?",
+          "kontrol": "Kalın ve ince ses rahatça yer değiştiriyor.",
+          "kurtarma": "Geç geliyorsa boş elini daha erken götür.",
+          "ipucu": "Biri çalar, biri bekler.",
+          "hedef": {
+            "notalar": "C4 G4 C4 G4",
+            "sureler": "2 2 2 2",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "Hands in turn",
+            "anlatim": "Play C with one hand and G with the other. Both hands are used on this instrument. While one plays, the other waits ready above the next note.",
+            "bak": "Is the waiting hand in place?",
+            "kurtarma": "If it comes late, move the free hand earlier.",
+            "ipucu": "One plays, one waits."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bağlı yürüyüş",
+          "anlatim": "Beş sesi sırayla çal. Yeni ses duyulmaya başlayınca eski parmağını kaldır, böylece arada boşluk kalmaz. Sol’ü dört sayı tut.",
+          "bak": "Sesler arasında sessizlik var mı?",
+          "kontrol": "Beş ses birbirinin içinden doğuyor.",
+          "kurtarma": "Bulanıklaşıyorsa eski sesi biraz daha erken bırak.",
+          "ipucu": "Eskisi, yenisi gelince gider.",
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4",
+            "sureler": "2 2 2 2 4",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "A joined walk",
+            "anlatim": "Play five notes in order. Lift the old finger once the new note begins to sound, so there is no gap. Hold G for four counts.",
+            "bak": "Is there silence between notes?",
+            "kurtarma": "If it gets blurry, let go of the old note a little sooner.",
+            "ipucu": "The old one leaves when the new one comes."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yumuşak iniş",
+          "anlatim": "Sol’den Do’ya birer sayı inerek gel ve Do’da iki sayı dur. Mi’ye bir kez daha çıkıp Do’da dört sayı bitir. Son sesi hafifletip bırak.",
+          "bak": "Birer sayılık sesler zamanında konuşuyor mu?",
+          "kontrol": "İniş düzgün, son iki ses sakin.",
+          "kurtarma": "Sesler geç kalıyorsa daha yavaş çal.",
+          "ipucu": "Bu çalgı aceleyi sevmez.",
+          "hedef": {
+            "notalar": "G4 F4 E4 D4 C4 E4 C4",
+            "sureler": "1 1 1 1 2 2 4",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "A soft descent",
+            "anlatim": "Come down from G to C one count each and rest on C for two. Go up to E once more and end on C for four. Lighten the last note and let go.",
+            "bak": "Do the one-count notes speak in time?",
+            "kurtarma": "If they are late, play more slowly.",
+            "ipucu": "This instrument does not like to hurry."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harmonica-5",
+      "enstruman": "glass-harmonica",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir oktavlık alan",
+      "en": "A whole octave",
+      "alt": "Yukarıdaki Do’ya ulaş",
+      "alt_en": "Reach the upper C",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Üst yarı",
+          "anlatim": "Sol, La, Si ve üst Do. Si ile Do arasında atlanacak kâse yok, yan yanalar. Üst Do’yu dört sayı tut.",
+          "bak": "Si’den Do’ya geçerken kâse atladın mı?",
+          "kontrol": "Dört ses yukarı çıkıp tepede duruyor.",
+          "kurtarma": "Yanlış ses geliyorsa Si ve Do’yu yan yana ara.",
+          "ipucu": "İnceldikçe kâse küçülür.",
+          "hedef": {
+            "notalar": "G4 A4 B4 C5",
+            "sureler": "2 2 2 4",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "The upper half",
+            "anlatim": "G, A, B and the high C. There is no bowl to skip between B and C; they are side by side. Hold high C for four counts.",
+            "bak": "Did you skip a bowl from B to C?",
+            "kurtarma": "If a wrong note sounds, look for B and C right next to each other.",
+            "ipucu": "The higher the note, the smaller the bowl."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki Do",
+          "anlatim": "Alttaki Do’yu bir elinle, üstteki Do’yu öbür elinle sırayla çal. İki kâse aynı adı taşır, biri ötekinin bir oktav incesidir.",
+          "bak": "İki ses birbirinin eşi gibi mi?",
+          "kontrol": "Kalın ve ince Do düzenli yer değiştiriyor.",
+          "kurtarma": "Üst ses geç geliyorsa oraya daha hafif ama erken dokun.",
+          "ipucu": "Aynı ad, iki boy.",
+          "hedef": {
+            "notalar": "C4 C5 C4 C5",
+            "sureler": "2 2 2 2",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "Two Cs",
+            "anlatim": "Play the lower C with one hand and the upper C with the other, in turn. Both bowls have the same name; one is an octave higher.",
+            "bak": "Do the two sounds match like twins?",
+            "kurtarma": "If the high one is late, touch it earlier and lightly.",
+            "ipucu": "One name, two sizes."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tepeden aşağı",
+          "anlatim": "Üst Do’dan alttaki Do’ya bütün basamakları in. Her ses bir sayı, son Do üç sayı. İki elini basamaklar arasında paylaştır.",
+          "bak": "İnerken hızlandın mı?",
+          "kontrol": "Sekiz ses düzgün bir merdiven gibi iniyor.",
+          "kurtarma": "Zorsa önce Sol’e kadar in, sonra kalanı çalış.",
+          "ipucu": "Eller sırayla yürür.",
+          "hedef": {
+            "notalar": "C5 B4 A4 G4 F4 E4 D4 C4",
+            "sureler": "1 1 1 1 1 1 1 3",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "From top to bottom",
+            "anlatim": "Come down every step from high C to low C. One count each, three for the last C. Share the steps between your two hands.",
+            "bak": "Did you speed up on the way down?",
+            "kurtarma": "If it is hard, go down to G first, then practise the rest.",
+            "ipucu": "The hands walk in turn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harmonica-6",
+      "enstruman": "glass-harmonica",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Camdan bir ninni",
+      "en": "A glass lullaby",
+      "alt": "Öğrendiklerinle yavaş bir parça",
+      "alt_en": "A slow piece with what you know",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Mi’de iki sayı dur, Sol ve La’ya birer sayıyla çık, Sol’e dön. Mi, Re, Do ile ikişer sayı inerek bitir. Bu ninni bu ders için yazıldı.",
+          "bak": "La en yüksek nokta gibi duyuluyor mu?",
+          "kontrol": "Cümle bir tepeye çıkıp sakince iniyor.",
+          "kurtarma": "Atlamalar geç kalıyorsa iki elini kullan.",
+          "ipucu": "Şarkı söyler gibi.",
+          "hedef": {
+            "notalar": "E4 G4 A4 G4 E4 D4 C4",
+            "sureler": "2 1 1 2 2 2 2",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "Stay on E for two counts, climb through G and A one count each, and return to G. Finish by going down E, D, C for two counts each. This lullaby was written for this lesson.",
+            "bak": "Does A feel like the highest point?",
+            "kurtarma": "If the leaps are late, use both hands.",
+            "ipucu": "As if you were singing."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümle",
+          "anlatim": "Aynı başla: Mi, Sol, La. Bu kez üst Do’ya çık. Si ve Sol’den geçip üst Do’da dört sayı dur. O sesi büyütüp küçült.",
+          "bak": "Son Do dalga gibi mi?",
+          "kontrol": "İkinci cümle ilkinden daha yukarıda bitiyor.",
+          "kurtarma": "Parmakların kuruduysa yeniden ıslat.",
+          "ipucu": "Bu kez soru gibi yukarıda kal.",
+          "hedef": {
+            "notalar": "E4 G4 A4 C5 B4 G4 C5",
+            "sureler": "2 1 1 2 1 1 4",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "Second phrase",
+            "anlatim": "Begin the same way: E, G, A. This time climb to high C. Pass through B and G and stay on high C for four counts. Swell and fade that note.",
+            "bak": "Does the last C move like a wave?",
+            "kurtarma": "If your fingers have dried, wet them again.",
+            "ipucu": "This time stay up high, like a question."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün ninni",
+          "anlatim": "Önce soru gibi biten ikinci cümleyi, sonra eve dönen birinci cümleyi çal. En sondaki Do bu kez dört sayı sürsün ve hafifleyerek bitsin. Yorulursan ara ver.",
+          "bak": "İki cümlenin arasında ıslatmaya zaman bıraktın mı?",
+          "kontrol": "Ezgi yukarıda soruyor, aşağıda cevaplıyor.",
+          "kurtarma": "Uzunsa cümleleri ayrı çalış, sonra birleştir.",
+          "ipucu": "Son sesi dinle, sonra elini kaldır.",
+          "hedef": {
+            "notalar": "E4 G4 A4 C5 B4 G4 C5 E4 G4 A4 G4 E4 D4 C4",
+            "sureler": "2 1 1 2 1 1 4 2 1 1 2 2 2 4",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "The whole lullaby",
+            "anlatim": "First play the second phrase, which ends like a question, then the first phrase, which comes home. This time hold the very last C for four counts and let it fade. Take a break if you are tired.",
+            "bak": "Did you leave time to wet your fingers between phrases?",
+            "kurtarma": "If it is long, practise the phrases separately, then join them.",
+            "ipucu": "Listen to the last note, then lift your hand."
+          }
+        }
+      ]
+    }
+  ]
+}

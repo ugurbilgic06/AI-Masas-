@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "kokyu-1",
+      "enstruman": "kokyu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dizde dik duran yaylı",
+      "en": "A bowed lute standing on the knee",
+      "alt": "Oturuş ve ilk çekiş",
+      "alt_en": "Sitting and the first pull of the bow",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çalgıyı dizine dik koy",
+          "anlatim": "Japon kokyūsü küçük bir şamisene benzer ama yayla çalınır. Diz üstü otur. Alttaki çubuğu iki dizinin arasına al ya da gövdeyi dizine koy; sap dik dursun. Bacağın uyuşursa kalk, dinlen.",
+          "bak": "Sap dik mi?",
+          "kontrol": "Çalgı dik duruyor ve kendi ekseninde dönebiliyor.",
+          "kurtarma": "Sallanıyorsa dizlerini biraz yaklaştır.",
+          "ipucu": "Dizde dik, dönmeye hazır.",
+          "en": {
+            "baslik": "Stand it on your knees",
+            "anlatim": "The Japanese kokyū looks like a small shamisen but is played with a bow. Kneel. Hold the spike at the bottom between your knees, or rest the body on your knee; keep the neck upright. If your legs go numb, get up and rest.",
+            "bak": "Is the neck upright?",
+            "kurtarma": "If it wobbles, bring your knees a little closer.",
+            "ipucu": "Upright on the knee, ready to turn."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk ses çekişle",
+          "anlatim": "En ince telle, 3. telle başla. A yayı çekmektir, ilk yay genelde çekiştir. At kılını tele yatır ve birde yavaşça çek, ikide dur; üçte yayı baştan yerleştirip yine çek, dörtte dur.",
+          "bak": "Kıl tele değdikten sonra mı çekiyorsun?",
+          "kontrol": "İki yumuşak ses ve iki boşluk var.",
+          "kurtarma": "Ses kesik geliyorsa yayı düz tut, acele etme.",
+          "ipucu": "Kondur, sonra çek.",
+          "en": {
+            "baslik": "First sound on a pull",
+            "anlatim": "Start on the thinnest string, string 3. A means pulling the bow, and the first bow is usually a pull. Lay the horsehair on the string and pull slowly on one, stop on two; replace the bow and pull again on three, stop on four.",
+            "bak": "Is the hair on the string before you pull?",
+            "kurtarma": "If the sound breaks, keep the bow level and do not hurry.",
+            "ipucu": "Land, then pull."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çek ve it",
+          "anlatim": "Y yayı itmektir. A’da kılın kökünden ucuna kadar çek, Y’de uçtan köke it. Aynı boş telde A Y A Y çal; dört vuruşta dört yay, ses yüksekliği hiç değişmez.",
+          "bak": "Yay iki yönde de düz gidiyor mu?",
+          "kontrol": "Dört ses aynı yükseklikte ve benzer güçte.",
+          "kurtarma": "İtişte ses zayıfsa yalnız Y’yi birkaç kez dene.",
+          "ipucu": "Kökten uca, uçtan köke.",
+          "en": {
+            "baslik": "Pull and push",
+            "anlatim": "Y means pushing the bow. On A pull from the root of the hair to its tip; on Y push from tip to root. Play A Y A Y on the same open string: four bows in four beats, with the pitch never changing.",
+            "bak": "Does the bow run level in both directions?",
+            "kurtarma": "If the push sounds weak, practise only Y a few times.",
+            "ipucu": "Root to tip, tip to root."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokyu-2",
+      "enstruman": "kokyu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Uzun yay, sakin ses",
+      "en": "Long bows, calm sound",
+      "alt": "Yayın bütününü kullanmak",
+      "alt_en": "Using the whole bow",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Her vuruşa bütün yay",
+          "anlatim": "Tempo çok yavaş. İnce boş telde sekiz yay çal: A Y A Y A Y A Y. Her vuruşta kılın bir ucundan öbür ucuna kadar git. Amaç hız değil, titremeyen bir ses.",
+          "bak": "Yayın sonuna kadar gidiyor musun?",
+          "kontrol": "Ses yayın başında ve sonunda aynı kalıyor.",
+          "kurtarma": "Yay yetmiyorsa daha yavaş çek.",
+          "ipucu": "Yavaş yay, uzun ses.",
+          "en": {
+            "baslik": "The whole bow on every beat",
+            "anlatim": "The tempo is very slow. Play eight bows on the thin open string: A Y A Y A Y A Y. Travel from one end of the hair to the other on each beat. The aim is not speed but a sound that does not waver.",
+            "bak": "Do you reach the end of the bow?",
+            "kurtarma": "If you run out of bow, move more slowly.",
+            "ipucu": "Slow bow, long sound."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 40,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çek, bekle, it, bekle",
+          "anlatim": "Bu kez her yaydan sonra dur: A, sus, Y, sus. Yay susarken telin üstünde kalabilir. Yeniden başlarken ses tırmalamadan çıksın.",
+          "bak": "Beklerken yay hareketsiz mi?",
+          "kontrol": "Her ses temiz başlıyor, temiz bitiyor.",
+          "kurtarma": "Başlangıç sertse yayı daha yavaş hareketlendir.",
+          "ipucu": "Dururken de hazır ol.",
+          "en": {
+            "baslik": "Pull, wait, push, wait",
+            "anlatim": "This time stop after each bow: A, rest, Y, rest. The bow may stay on the string while it rests. When you start again, let the sound come out without a scratch.",
+            "bak": "Is the bow still while you wait?",
+            "kurtarma": "If the start is harsh, set the bow moving more slowly.",
+            "ipucu": "Stay ready while you rest."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç yay, bir nefes",
+          "anlatim": "A Y A çal, dördüncü vuruşta nefes al. İkinci dörtlük Y ile başlar: Y A Y, sonra yine nefes. Böylece iki dörtlük birbirinin aynadaki hâli olur.",
+          "bak": "İkinci bölüm itişle mi başlıyor?",
+          "kontrol": "Üç ses, nefes, üç ses, nefes duyuluyor.",
+          "kurtarma": "Yön şaşarsa son yayın yönünü aklında tut.",
+          "ipucu": "Kaldığın uçtan devam et.",
+          "en": {
+            "baslik": "Three bows, one breath",
+            "anlatim": "Play A Y A and breathe on beat four. The second group starts with Y: Y A Y, then breathe again. The two groups mirror each other.",
+            "bak": "Does the second group begin with a push?",
+            "kurtarma": "If the direction slips, remember which way the last bow went.",
+            "ipucu": "Carry on from the end you reached."
+          },
+          "hedef": {
+            "vurus": "A Y A - Y A Y -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokyu-3",
+      "enstruman": "kokyu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yay değil çalgı döner",
+      "en": "Turn the instrument, not the bow",
+      "alt": "Tel değiştirmenin kokyū usulü",
+      "alt_en": "The kokyū way of changing strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yaysız dönüş",
+          "anlatim": "Kokyūnün özelliği şudur: tel değiştirirken yayın eğimi değişmez, çalgı kendi ekseninde döner. Yayı bırak. Sol elinle sapı tut, gövdeyi çok az sağa, sonra sola çevir.",
+          "bak": "Alt çubuk yerinde mi dönüyor?",
+          "kontrol": "Çalgı kaymadan iki yana dönüyor.",
+          "kurtarma": "Kayıyorsa daha küçük dön.",
+          "ipucu": "Kapı gibi, kendi ekseninde.",
+          "en": {
+            "baslik": "Turn without the bow",
+            "anlatim": "This is what sets the kokyū apart: to change strings you do not tilt the bow, you rotate the instrument on its axis. Put the bow down. Hold the neck in your left hand and turn the body very slightly right, then left.",
+            "bak": "Does the spike turn on the spot?",
+            "kurtarma": "If it slides, make a smaller turn.",
+            "ipucu": "Like a door on its hinge."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçüncüden ikinciye",
+          "anlatim": "Yayı düz tut. 3. telde A Y çal, sonra çalgıyı çevirip 2. telde A Y çal. Yay hep aynı düzlemde gidip gelir, yalnız önüne gelen tel değişir.",
+          "bak": "Dönen şey yay değil, çalgı mı?",
+          "kontrol": "İki ince, ardından iki kalın ses geliyor.",
+          "kurtarma": "İki tel birden çınlıyorsa biraz daha çevir.",
+          "ipucu": "Yay düz, çalgı döner.",
+          "en": {
+            "baslik": "From third to second",
+            "anlatim": "Keep the bow level. Play A Y on string 3, then turn the instrument and play A Y on string 2. The bow always moves in the same plane; only the string in front of it changes.",
+            "bak": "Is it the instrument that turns, not the bow?",
+            "kurtarma": "If two strings sound together, turn a little more.",
+            "ipucu": "Level bow, turning instrument."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç telin hepsi",
+          "anlatim": "1. tel en kalın olanıdır. Her telde bir çekiş ve bir itiş: 3. telde A Y, 2. telde A Y, 1. telde A Y. Son iki vuruşta sus ve çalgıyı başlangıç yerine çevir.",
+          "bak": "Her iki yayda bir çalgı dönüyor mu?",
+          "kontrol": "Ses üç basamakta kalınlaşıyor.",
+          "kurtarma": "Kalın telde ses çıkmıyorsa daha yavaş çek.",
+          "ipucu": "Üç, iki, bir.",
+          "en": {
+            "baslik": "All three strings",
+            "anlatim": "String 1 is the lowest. One pull and one push on each: A Y on string 3, A Y on string 2, A Y on string 1. Rest for the last two beats and turn the instrument back to where it began.",
+            "bak": "Does the instrument turn after every two bows?",
+            "kurtarma": "If the low string will not speak, pull more slowly.",
+            "ipucu": "Three, two, one."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokyu-4",
+      "enstruman": "kokyu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "San-sagari akordu",
+      "en": "San-sagari tuning",
+      "alt": "Boş telleri kulakla tanımak",
+      "alt_en": "Knowing the open strings by ear",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üç teli karşılaştır",
+          "anlatim": "Kokyūde en çok san-sagari akordu kullanılır. Kalından inceye teller Re, Sol, Do gibi sıralanır; bütün akort biraz kalın ya da ince de olabilir. Bilen biriyle akort et, sonra telleri parmağınla çekip dinle.",
+          "bak": "Her tel öncekinden ince mi?",
+          "kontrol": "Üç tel üç ayrı yükseklikte duyuluyor.",
+          "kurtarma": "Burguyu azar azar çevir; çok gerilen tel kopar.",
+          "ipucu": "Kalın, orta, ince.",
+          "en": {
+            "baslik": "Compare the three strings",
+            "anlatim": "The tuning used most on the kokyū is san-sagari. From low to high the strings run like D, G, C; the whole tuning may also sit a little lower or higher. Tune with someone who knows, then pluck the strings with a finger and listen.",
+            "bak": "Is each string higher than the last?",
+            "kurtarma": "Turn the peg little by little; an overtightened string snaps.",
+            "ipucu": "Low, middle, high."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalından inceye",
+          "anlatim": "Yayla yukarı çık: 1. telde A, 2. telde Y, 3. telde A, sonra sus. Artık her yayda tel değişiyor; çalgıyı her vuruşta azıcık çevir. İkinci dörtlükte Y ile başla.",
+          "bak": "Her yaydan önce çalgı dönmüş mü?",
+          "kontrol": "Üç ses sırayla inceliyor.",
+          "kurtarma": "Yetişmiyorsa her sesten sonra bir vuruş bekle.",
+          "ipucu": "Çevir, çal, çevir, çal.",
+          "en": {
+            "baslik": "From low to high",
+            "anlatim": "Climb with the bow: A on string 1, Y on string 2, A on string 3, then rest. Now the string changes on every bow, so turn the instrument slightly on every beat. Start the second group with Y.",
+            "bak": "Has the instrument turned before each bow?",
+            "kurtarma": "If you cannot keep up, wait one beat after every note.",
+            "ipucu": "Turn, play, turn, play."
+          },
+          "hedef": {
+            "vurus": "A Y A - Y A Y -",
+            "tempo": 46,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Orta tel evdir",
+          "anlatim": "2. teli ev say: 2, 3, 2, 1. Yaylar A Y A Y. Evden ince tele git, eve dön, kalın tele in. İki kez çal ve dönüş yönünün her seferinde değiştiğini izle.",
+          "bak": "Birinci ve üçüncü ses aynı mı?",
+          "kontrol": "Orta ses iki kez geri geliyor.",
+          "kurtarma": "Karışırsa yaysız, yalnız dönüşleri çalış.",
+          "ipucu": "Orta, ince, orta, kalın.",
+          "en": {
+            "baslik": "The middle string is home",
+            "anlatim": "Call string 2 home: strings 2, 3, 2, 1. The bows are A Y A Y. Leave home for the high string, come back, go down to the low one. Play it twice and notice how the turning direction keeps changing.",
+            "bak": "Are the first and third notes the same?",
+            "kurtarma": "If it gets confusing, practise only the turns without the bow.",
+            "ipucu": "Middle, high, middle, low."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 46,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokyu-5",
+      "enstruman": "kokyu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol el dokunuyor",
+      "en": "The left hand touches",
+      "alt": "İnce telde ses yükseltmek",
+      "alt_en": "Raising the pitch on the thin string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Hafif bir dokunuş",
+          "anlatim": "Sol işaret parmağını içe kıvırıp ince tele dokun. Teli kuvvetle bastırmaya gerek yok. Birde boş telde A çal; üçte parmağını koyup Y çal. İki ve dört hazırlık vuruşudur.",
+          "bak": "Parmak yaydan önce mi yerleşiyor?",
+          "kontrol": "İkinci ses birinciden ince.",
+          "kurtarma": "Ses boğuksa parmağın yerini azıcık değiştir.",
+          "ipucu": "Bastırma, dokun.",
+          "en": {
+            "baslik": "A light touch",
+            "anlatim": "Curl your left index finger inward and touch the thin string. There is no need to press hard. Play A on the open string on one; put the finger down and play Y on three. Beats two and four are for getting ready.",
+            "bak": "Is the finger there before the bow moves?",
+            "kurtarma": "If the sound is muffled, shift the finger slightly.",
+            "ipucu": "Do not press, touch."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 46,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Parmağı kaydır",
+          "anlatim": "Parmak ince telde gövdeye doğru kaydıkça ses yükselir. Dört yay çal: birde boş tel, ikide parmak yukarıda, üçte biraz aşağıda, dörtte daha da aşağıda. “Do, re, mi, fa” gibi bir merdiven ara.",
+          "bak": "Her yayda parmak biraz ilerliyor mu?",
+          "kontrol": "Dört ses adım adım inceliyor.",
+          "kurtarma": "Basamak bulamıyorsan önce sesi söyle, sonra ara.",
+          "ipucu": "Kulağın yeri bulur.",
+          "en": {
+            "baslik": "Slide the finger",
+            "anlatim": "As the finger slides toward the body on the thin string, the pitch rises. Play four bows: open string on one, finger high on the neck on two, a little lower on three, lower still on four. Search for a ladder like “do, re, mi, fa”.",
+            "bak": "Does the finger move on a little with each bow?",
+            "kurtarma": "If you cannot find a step, sing it first and then search.",
+            "ipucu": "Your ear finds the spot."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 40,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Her sese iki yay",
+          "anlatim": "Aynı merdivende her basamakta iki yay kal: boş telde A Y, ikinci basamakta A Y, üçüncüde A Y, dördüncüde A Y. Parmağın yerini her iki vuruşta bir değiştir.",
+          "bak": "İki yayda da ses aynı yükseklikte mi?",
+          "kontrol": "Her basamak iki kez, aynı yükseklikte duyuluyor.",
+          "kurtarma": "Ses kayıyorsa parmağın yay değişirken oynuyor; onu durdur.",
+          "ipucu": "Parmak durur, yay gider.",
+          "en": {
+            "baslik": "Two bows per step",
+            "anlatim": "Stay two bows on every step of the same ladder: A Y on the open string, A Y on the second step, A Y on the third, A Y on the fourth. Move the finger once every two beats.",
+            "bak": "Is the pitch the same on both bows?",
+            "kurtarma": "If the pitch drifts, your finger is moving at the bow change; keep it still.",
+            "ipucu": "The finger stays, the bow moves."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokyu-6",
+      "enstruman": "kokyu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Ağlayan ses",
+      "en": "The weeping sound",
+      "alt": "Dinleme ve küçük parça",
+      "alt_en": "Listening and a short piece",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kabukide kokyū",
+          "anlatim": "Kokyū kabukide ayrılık ve hüzün sahnelerinde duyulur; kesilmeden süren, titreyen ince ezgisi ağlamaya benzetilir. Bir kayıt aç ve yayın yön değiştirdiği anları bulmaya çalış.",
+          "bak": "Sesin hiç kopmadığı yerleri duydun mu?",
+          "kontrol": "Uzun ve bağlı bir ince ezgi ayırt ettin.",
+          "kurtarma": "Zorsa yalnız en ince sesi izle.",
+          "ipucu": "Kopmayan sesi ara.",
+          "en": {
+            "baslik": "The kokyū in kabuki",
+            "anlatim": "In kabuki the kokyū is heard in scenes of parting and sorrow; its high, trembling, unbroken melody is compared to weeping. Play a recording and try to find the moments when the bow changes direction.",
+            "bak": "Did you hear places where the sound never breaks?",
+            "kurtarma": "If that is hard, follow only the highest sound.",
+            "ipucu": "Listen for the unbroken line."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Soru ve cevap",
+          "anlatim": "İki dörtlüklü alıştırma. Soru ince telde: A Y A, sus. Cevap orta telde: Y A Y, sus. Sus vuruşunda çalgıyı çevir ki yay yeni tele hazır konsun.",
+          "bak": "Dönüşü sus vuruşunda mı yapıyorsun?",
+          "kontrol": "İnce soru, kalın cevap duyuluyor.",
+          "kurtarma": "Cevap gecikiyorsa dönüşü yaysız tekrarla.",
+          "ipucu": "Sus, dönüş zamanıdır.",
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "An exercise in two groups. Question on the thin string: A Y A, rest. Answer on the middle string: Y A Y, rest. Turn the instrument during the rest so the bow lands ready on the new string.",
+            "bak": "Do you turn during the rest?",
+            "kurtarma": "If the answer is late, repeat the turn without the bow.",
+            "ipucu": "The rest is for turning."
+          },
+          "hedef": {
+            "vurus": "A Y A - Y A Y -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük parça",
+          "anlatim": "Sekiz yay: ince telde boş, parmaklı, boş (A Y A); orta telde Y; ince telde A; orta telde Y; kalın telde A Y. En sonda yayı durdur ve sesin bitişini dinle. Bu bizim alıştırmamızdır.",
+          "bak": "Yalnız ikinci seste mi parmak var?",
+          "kontrol": "Parça inceden başlayıp en kalın telde bitiyor.",
+          "kurtarma": "İlk üç yayı ayrı, son beş yayı ayrı çalış.",
+          "ipucu": "İncede başla, kalında bitir.",
+          "en": {
+            "baslik": "A short piece",
+            "anlatim": "Eight bows: on the thin string open, fingered, open (A Y A); Y on the middle string; A on the thin string; Y on the middle; A Y on the low string. Stop the bow at the end and listen to the sound finish. This is our own exercise.",
+            "bak": "Is the finger used only on the second note?",
+            "kurtarma": "Practise the first three bows and the last five apart.",
+            "ipucu": "Begin high, end low."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 46,
+            "olcu": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "dersler": [
+    {
+      "id": "erkencho-1",
+      "enstruman": "erkencho",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Boynuzdaki kamış",
+      "en": "A cane in a horn",
+      "alt": "Tut, ağzına al, ilk ses",
+      "alt_en": "Hold it, place it, first sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol el boynuzda",
+          "anlatim": "Erkencho'nun ses veren parçası küçük bir kamıştır; ucundaki boynuz sesi büyütür. Parmak deliği yoktur. Sol elinle boynuzu tut. Sağ elin boş kalsın: ileride caja adlı küçük davulu o çalacak.",
+          "bak": "Sağ elin gerçekten serbest mi?",
+          "kontrol": "Çalgıyı tek elle taşıyorsun.",
+          "kurtarma": "Ağır geliyorsa oturup kısa kısa çalış.",
+          "ipucu": "Sol boynuz, sağ davul.",
+          "en": {
+            "baslik": "Left hand on the horn",
+            "anlatim": "The sounding part of the erkencho is a small cane; the horn at its end makes the sound bigger. There are no finger holes. Hold the horn with your left hand. Keep the right free: later it will play a small drum called caja.",
+            "bak": "Is your right hand really free?",
+            "kurtarma": "If it feels heavy, sit down and play for short spells.",
+            "ipucu": "Left horn, right drum."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Kamış ağızda",
+          "anlatim": "Kamıştan kesilmiş ince bir dil vardır, titreşen odur. Kamışın büyük bölümünü ağzına al, dil ağzının içinde kalsın. Dudaklarını çevresine kapat.",
+          "bak": "Kamıştaki dil ağzının içinde mi?",
+          "kontrol": "Dudakların kamışı sarıyor, dil dışarıda kalmıyor.",
+          "kurtarma": "Dil dışarıdaysa kamışı biraz daha içeri al.",
+          "ipucu": "Dil içeride titreşir.",
+          "en": {
+            "baslik": "The cane in the mouth",
+            "anlatim": "A thin tongue is cut in the cane, and that is what vibrates. Take most of the cane into your mouth so that this tongue stays inside. Close your lips around it.",
+            "bak": "Is the cut tongue inside your mouth?",
+            "kurtarma": "If it is outside, take the cane in a little more.",
+            "ipucu": "The tongue vibrates inside."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk soluklar",
+          "anlatim": "X üflemeyle başlayan sestir, çizgide ses uzar. Karnından destekleyerek birde üfle, üçe kadar tut, dörtte nefes al. İki kez yap. Başın dönerse ya da dudakların yorulursa bırak ve dinlen.",
+          "bak": "Dördüncü sayıda nefes aldın mı?",
+          "kontrol": "Kamıştan iki titreşen ses çıktı.",
+          "kurtarma": "Yalnız hava geliyorsa dudaklarını biraz sıkılaştır.",
+          "ipucu": "Üç sayı ses, bir nefes.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "First breaths",
+            "anlatim": "X is a sound started with the breath; it lasts through the dashes. Supporting from your belly, blow on one, hold to three, breathe on four. Do it twice. If you feel dizzy or your lips tire, stop and rest.",
+            "bak": "Did you breathe on count four?",
+            "kurtarma": "If only air comes, tighten your lips slightly.",
+            "ipucu": "Three counts of sound, one breath."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İkişer sayı",
+          "anlatim": "Bu kez her ses bir sayı sürsün, ardından bir sayı sus. X'te üfle, çizgide havayı kes. Sesin her seferinde yeniden başlaması için dudaklarını aynı yerde tut.",
+          "bak": "Dudakların yerinden oynuyor mu?",
+          "kontrol": "Dört ses aynı kolaylıkla başladı.",
+          "kurtarma": "Başlamıyorsa önceki uzun sese dön.",
+          "ipucu": "Üfle, sus, üfle, sus.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two counts each",
+            "anlatim": "This time each sound lasts one count, then one count of silence. Blow on X, stop the air on the dash. Keep your lips in the same place so that the sound can start again each time.",
+            "bak": "Do your lips shift?",
+            "kurtarma": "If it will not start, go back to the long sound.",
+            "ipucu": "Blow, stop, blow, stop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "erkencho-2",
+      "enstruman": "erkencho",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dudağın orta yolu",
+      "en": "The middle way of the lips",
+      "alt": "Ne çok sıkı ne çok gevşek",
+      "alt_en": "Neither too tight nor too loose",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Sıkarsan susar",
+          "anlatim": "Dudakların çok sıkıysa hem hava hem kamıştaki dil durur. Üfle, sonra ses kesilene dek dudaklarını yavaşça sık ve hemen gevşet. Zorlama; yalnız sınırı tanı. X'te üfle, çizgilerde uzat.",
+          "bak": "Ses hangi anda kesildi?",
+          "kontrol": "Sıkınca susan sınırı buldun.",
+          "kurtarma": "Acıyorsa hemen bırak.",
+          "ipucu": "Çok sıkı, sessiz.",
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Too tight, no sound",
+            "anlatim": "If your lips are too tight, both the air and the cut tongue stop. Blow, then slowly tighten until the sound cuts out and loosen at once. Do not force; just learn the limit. Blow on X, hold through the dashes.",
+            "bak": "At what moment did it stop?",
+            "kurtarma": "If it hurts, stop at once.",
+            "ipucu": "Too tight, silent."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Gevşekse titreşmez",
+          "anlatim": "Dudaklar bütünüyle gevşek kalırsa dil titreşmez, yalnız hava geçer. İlk seste gevşek başla, ikinci seste biraz sık. Hangisinde sesin doğduğunu dinle.",
+          "bak": "İkinci ses daha dolu mu?",
+          "kontrol": "Hava sesi ile gerçek sesi ayırdın.",
+          "kurtarma": "İkisi de havaysa kamışı biraz içeri al.",
+          "ipucu": "Çok gevşek, yalnız hava.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Too loose, no buzz",
+            "anlatim": "If the lips stay fully loose, the tongue does not vibrate and only air passes. Start the first one loose, then tighten a little for the second. Hear which one brings the sound to life.",
+            "bak": "Is the second one fuller?",
+            "kurtarma": "If both are just air, take the cane in a little more.",
+            "ipucu": "Too loose, only air."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Orta yolda kal",
+          "anlatim": "İki sınırın arasında dört eşit ses çal: birde, ikide, üçte ve beşte. Son ses dört sayı uzasın. Bu bir alıştırmadır, geleneksel ezgi değildir.",
+          "bak": "Uzun seste dudakların kıpırdamadan duruyor mu?",
+          "kontrol": "Dört ses de kesilmeden başladı.",
+          "kurtarma": "Yorulduysan üç sesten sonra dinlen.",
+          "ipucu": "Orta yol en uzun sürer.",
+          "hedef": {
+            "vurus": "X X X - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Stay in the middle",
+            "anlatim": "Between the two limits play four even sounds: on one, two, three and five. Let the last one last four counts. This is an exercise, not a traditional tune.",
+            "bak": "Do your lips stay still on the long one?",
+            "kurtarma": "If you are tired, rest after three sounds.",
+            "ipucu": "The middle way lasts longest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "erkencho-3",
+      "enstruman": "erkencho",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Deliksiz ezgi",
+      "en": "A tune without holes",
+      "alt": "Sesi ağızla incelt ve kalınlaştır",
+      "alt_en": "Raise and lower the sound with the mouth",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "İncelt",
+          "anlatim": "Delik olmadığı için sesi ağız değiştirir. Daha çok hava ve biraz daha sıkı dudak sesi inceltir. İlk dört sayıda rahat üfle, ikinci dört sayıda ikisini de artır.",
+          "bak": "Hava ile dudak birlikte mi artıyor?",
+          "kontrol": "İkinci ses birinciden ince.",
+          "kurtarma": "Ses kesilirse dudağını biraz gevşet.",
+          "ipucu": "Çok hava, sıkı dudak: ince.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Raise it",
+            "anlatim": "With no holes, the mouth changes the sound. More air and slightly tighter lips make it higher. Blow easily for the first four counts, then increase both for the next four.",
+            "bak": "Do air and lips increase together?",
+            "kurtarma": "If the sound stops, loosen your lips a little.",
+            "ipucu": "More air, tighter lips: higher."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalınlaştır",
+          "anlatim": "Tersini yap: önce ince başla, sonra havayı azaltıp dudaklarını gevşet. Ses kalın yere iner. Her sesi iki sayı tut: ince, kalın, ince, kalın.",
+          "bak": "İnişte ses sürüyor mu?",
+          "kontrol": "İki ince ve iki kalın ses duydun.",
+          "kurtarma": "İnişte susuyorsa daha az gevşet.",
+          "ipucu": "Az hava, gevşek dudak: kalın.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Lower it",
+            "anlatim": "Do the reverse: start high, then use less air and loosen your lips. The sound drops. Hold each two counts: high, low, high, low.",
+            "bak": "Does the sound continue as it drops?",
+            "kurtarma": "If it dies on the way down, loosen less.",
+            "ipucu": "Less air, looser lips: lower."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kamışı kaydır",
+          "anlatim": "Bir yol daha var: kamışı ağzına biraz daha alırsan ses kalınlaşır, biraz çıkarırsan incelir. Çünkü titreşen dilin boyu değişir. İlk sesi içeride, ikinci sesi biraz dışarıda dene.",
+          "bak": "Yalnız kamış mı oynuyor, dudağın aynı mı?",
+          "kontrol": "Kamışın yeriyle değişen iki ses duydun.",
+          "kurtarma": "Dil ağzından çıkarsa kamışı geri al.",
+          "ipucu": "İçeri kalın, dışarı ince.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 52,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Slide the cane",
+            "anlatim": "There is one more way: take the cane in a little and the sound drops, draw it out a little and it rises, because the vibrating length changes. Try the first sound further in, the second slightly out.",
+            "bak": "Does only the cane move, with the lips the same?",
+            "kurtarma": "If the tongue leaves your mouth, bring the cane back.",
+            "ipucu": "In is lower, out is higher."
+          }
+        }
+      ]
+    },
+    {
+      "id": "erkencho-4",
+      "enstruman": "erkencho",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Kaygan ses",
+      "en": "The sliding sound",
+      "alt": "Coplayı taklit eden dalga",
+      "alt_en": "A wave that imitates the copla",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Tek nefeste dalga",
+          "anlatim": "Ustalar tek tek sesler yerine sürekli ve kaygan bir ses çıkarır. Birde üfle, sekize kadar kesme. Bu sırada havayı ve dudağını yavaşça artırıp azalt. Ses yükselip alçalan bir çizgi olsun.",
+          "bak": "Ses hiç kopmadan mı kayıyor?",
+          "kontrol": "Tek nefeste en az bir iniş çıkış duydun.",
+          "kurtarma": "Nefesin yetmezse dört sayı yap.",
+          "ipucu": "Ses basamak değil, dalga.",
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A wave in one breath",
+            "anlatim": "Traditional players make a continuous, sliding sound rather than separate tones. Blow on one and do not stop until eight. Meanwhile slowly increase and ease your air and lips. Let the sound be a line that rises and falls.",
+            "bak": "Does it slide without breaking?",
+            "kurtarma": "If you run out of breath, do four counts.",
+            "ipucu": "A wave, not steps."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kısa dalga",
+          "anlatim": "Çalanlar coplaların, yani halk dörtlüklerinin söylenişini taklit eder. Dört sayılık iki dalga yap: ilki yükselsin, ikincisi alçalsın. Bir soru ve bir cevap gibi düşün.",
+          "bak": "İkinci dalga aşağıda mı bitti?",
+          "kontrol": "Yükselen ve alçalan iki dalgayı ayırdın.",
+          "kurtarma": "Karışırsa önce sesinle mırıldan.",
+          "ipucu": "Biri çıkar, biri iner.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two short waves",
+            "anlatim": "Players imitate the way coplas, short folk verses, are sung. Make two waves of four counts: the first rises, the second falls. Think of a question and an answer.",
+            "bak": "Did the second wave end low?",
+            "kurtarma": "If you mix them up, hum them first.",
+            "ipucu": "One rises, one falls."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir coplayı dinle",
+          "anlatim": "Kuzeybatı Arjantin'den ya da Bolivya'nın Tarija bölgesinden bir copla kaydı ve bir erkencho kaydı aç. İkisinde de sesin bir notadan öbürüne nasıl kaydığını izle.",
+          "bak": "Kayma sesin başında mı, sonunda mı?",
+          "kontrol": "Şarkıda ve çalgıda benzer bir kayma buldun.",
+          "kurtarma": "Bulamazsan kaydı yavaşlatıp dinle.",
+          "ipucu": "Çalgı şarkıyı izler.",
+          "en": {
+            "baslik": "Listen to a copla",
+            "anlatim": "Play a copla recording from northwest Argentina or from Tarija in Bolivia, and one of the erkencho. In both, follow how the sound slides from one tone to another.",
+            "bak": "Does the slide come at the start or the end?",
+            "kurtarma": "If you cannot find one, slow the recording down.",
+            "ipucu": "The instrument follows the song."
+          }
+        }
+      ]
+    },
+    {
+      "id": "erkencho-5",
+      "enstruman": "erkencho",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Caja ile birlikte",
+      "en": "Together with the caja",
+      "alt": "Bir müzisyen, iki çalgı",
+      "alt_en": "One musician, two instruments",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ elin davulu",
+          "anlatim": "Caja iki derili, hafif bir davuldur; erkencho çalan kişinin sağ bileğinden sarkar ve aynı elle tutulan küçük tokmakla çalınır. D deriye bir vuruş, çizgi susuş olsun. Önce yalnız cajayı çal.",
+          "bak": "Vuruşlar eşit aralıklı mı?",
+          "kontrol": "Dört D aynı hızla geldi.",
+          "kurtarma": "Caja yoksa sağ elinle dizine vur.",
+          "ipucu": "Caja vuruşu tutar.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 63,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The right hand's drum",
+            "anlatim": "The caja is a light drum with two skins; it hangs from the erkencho player's right wrist and is struck with a small beater in that same hand. D is one stroke on the skin, a dash is a rest. Play the caja alone first.",
+            "bak": "Are the strokes evenly spaced?",
+            "kurtarma": "Without a caja, tap your knee with the right hand.",
+            "ipucu": "The caja keeps the beat."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Davul sürer, ses uzar",
+          "anlatim": "Sağ elin dört vuruş çalsın. Bu sırada sol elindeki erkencho'da tek uzun ses üfle. Davul ölçüyü tutar, ses onun üstünde kayar. Sonra nefes al ve yinele.",
+          "bak": "Üflerken davul hızlanıyor mu?",
+          "kontrol": "Tek uzun sesin altında dört eşit vuruş duydun.",
+          "kurtarma": "Dağılırsa önce ayrı ayrı çal.",
+          "ipucu": "Alt düzenli, üst kaygan.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The drum goes on, the sound holds",
+            "anlatim": "Let your right hand play four beats. Meanwhile blow one long sound on the erkencho in your left. The drum keeps time and the sound slides above it. Then breathe and repeat.",
+            "bak": "Does the drum speed up while you blow?",
+            "kurtarma": "If it falls apart, play each one separately first.",
+            "ipucu": "Steady below, sliding above."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört vuruşta iki dalga",
+          "anlatim": "Bu alıştırmada X'lerde yeni bir dalga başlat, sağ elin her sayıda davula vursun. İlk dalga ince, ikinci dalga kalın olsun. Çalgı geleneksel olarak karnavalda, halka danslarının yanında duyulur.",
+          "bak": "Her sayıda bir davul vuruşu var mı?",
+          "kontrol": "İki dalga ve sekiz davul vuruşu birlikte yürüdü.",
+          "kurtarma": "Zorsa davulu yalnız X'lerde çal.",
+          "ipucu": "İki dalga, sekiz vuruş.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two waves over the beat",
+            "anlatim": "In this exercise start a new wave on each X while your right hand strikes the drum on every count. Make the first wave high, the second low. Traditionally the instrument is heard at Carnival, beside round dances.",
+            "bak": "Is there a drum stroke on every count?",
+            "kurtarma": "If it is hard, strike the drum only on each X.",
+            "ipucu": "Two waves, eight strokes."
+          }
+        }
+      ]
+    }
+  ]
+}

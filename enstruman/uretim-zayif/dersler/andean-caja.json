@@ -1,0 +1,445 @@
+{
+ "dersler": [
+  {
+   "id": "andean-caja-1",
+   "enstruman": "andean-caja",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bir el tutar, bir el vurur",
+   "en": "One hand holds, one hand strikes",
+   "alt": "Tutuş ve ilk vuruşlar",
+   "alt_en": "Holding it and the first strokes",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kordonundan as",
+     "anlatim": "Caja, And bölgesinin yassı ve iki derili davuludur. Sol elinle kasnağın ipine bağlı deri halkadan tut, davul elinden sarksın. Sağ elin çubuğu alsın. Solaksan elleri değiştir.",
+     "bak": "Tutan elin deriye değmiyor mu?",
+     "kontrol": "Davul halkadan sarkıyor, vuracağın deri boşta.",
+     "kurtarma": "Davul dönüyorsa halkayı daha kısa tut.",
+     "ipucu": "Sol tutar, sağ vurur.",
+     "en": {
+      "baslik": "Hang it from the loop",
+      "anlatim": "The caja is a flat drum with two skins from the Andes. With your left hand hold the leather loop tied to its cords, so the drum hangs from your hand. Take the stick in your right hand. Swap hands if you are left-handed.",
+      "bak": "Is the holding hand clear of the skin?",
+      "kurtarma": "If the drum spins, take a shorter hold on the loop.",
+      "ipucu": "Left holds, right strikes."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İlk vuruş",
+     "anlatim": "D, derinin üstüne bir çubuk vuruşudur. Birde ve üçte D çal, ikide ve dörtte sus. Çubuk vurup hemen geri sıçrasın. Yalnız bir deriye vurulur, alttaki deri kendiliğinden titrer.",
+     "bak": "Çubuk deride kalmadan geri mi geliyor?",
+     "kontrol": "İki açık vuruş ve arada sessizlik var.",
+     "kurtarma": "Ses boğuksa çubuğu deriye bastırıyorsun; bırak sıçrasın.",
+     "ipucu": "Vur ve bırak.",
+     "en": {
+      "baslik": "First stroke",
+      "anlatim": "D is one stroke of the stick on the skin. Play D on one and three, rest on two and four. Let the stick bounce back at once. Only one skin is struck; the lower one vibrates by itself.",
+      "bak": "Does the stick come back without staying on the skin?",
+      "kurtarma": "If the sound is dull, you are pressing the stick down; let it bounce.",
+      "ipucu": "Strike and let go."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçe kadar say",
+     "anlatim": "Bu davulla söylenen vidala ve baguala üçerli sayılır. Bir, iki, üç de ve her sayıda D çal. Bunu iki kez yap. Toplam altı vuruş eder.",
+     "bak": "Üçten sonra beklemeden bire mi dönüyorsun?",
+     "kontrol": "Altı vuruş aynı aralıkla geliyor.",
+     "kurtarma": "Dörde kayıyorsan sayıları yüksek sesle söyle.",
+     "ipucu": "Bir, iki, üç; bir, iki, üç.",
+     "en": {
+      "baslik": "Count to three",
+      "anlatim": "The vidala and the baguala, songs sung with this drum, are counted in threes. Say one, two, three and play D on every count. Do it twice, six strokes in all.",
+      "bak": "Do you go straight from three back to one?",
+      "kurtarma": "If you slip into four, say the numbers aloud.",
+      "ipucu": "One, two, three; one, two, three."
+     },
+     "hedef": {
+      "desen": "DDDDDD",
+      "tempo": 70,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "andean-caja-2",
+   "enstruman": "andean-caja",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Vidala yürüyüşü",
+   "en": "The vidala pulse",
+   "alt": "Geleneksel eşlik: bir ve üç",
+   "alt_en": "The traditional backing: one and three",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir, boş, üç",
+     "anlatim": "Vidala, Kuzeybatı Arjantin'de caja eşliğinde söylenen bir şarkıdır. Üç sayılık ölçünün birinci ve üçüncü sayısına vurulur. Birde D, ikide sus, üçte D çal. Bu, geleneksel eşlik kalıbıdır.",
+     "bak": "İkide elin havada mı bekliyor?",
+     "kontrol": "İki vuruş arasında bir boş sayı var.",
+     "kurtarma": "İkide vuruyorsan o sayıda \"sus\" de.",
+     "ipucu": "Bir ve üç.",
+     "en": {
+      "baslik": "One, empty, three",
+      "anlatim": "The vidala is a song from northwest Argentina, sung with the caja. In its three-count bar the first and third counts are struck. Play D on one, rest on two, play D on three. This is the traditional backing pattern.",
+      "bak": "Does your hand wait in the air on two?",
+      "kurtarma": "If you strike on two, say \"rest\" on that count.",
+      "ipucu": "One and three."
+     },
+     "hedef": {
+      "desen": "D-D",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ölçüleri bağla",
+     "anlatim": "Aynı kalıbı üç kez arka arkaya çal: birde D, ikide sus, üçte D. Üçten sonra hemen yeni bir gelir, bu yüzden üç ile bir yan yana iki vuruş gibi duyulur.",
+     "bak": "Üçten bire geçerken durmuyor musun?",
+     "kontrol": "Kısa kısa gelen vuruş çiftleri duyuyorsun.",
+     "kurtarma": "Yetişemiyorsan önce iki ölçü çal.",
+     "ipucu": "Üç ile bir komşudur.",
+     "en": {
+      "baslik": "Join the bars",
+      "anlatim": "Play the same pattern three times in a row: D on one, rest on two, D on three. A new one follows right after three, so three and one sound like two strokes side by side.",
+      "bak": "Do you go from three to one without stopping?",
+      "kurtarma": "If you cannot keep up, play two bars first.",
+      "ipucu": "Three and one are neighbours."
+     },
+     "hedef": {
+      "desen": "D-DD-DD-D",
+      "tempo": 70,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun nefes",
+     "anlatim": "Şimdi dört ölçü çal. İlk üçü vidala kalıbı olsun: D, sus, D. Dördüncü ölçüde yalnız birde D çal, iki sayı sus. Şarkıcı burada nefes alabilir.",
+     "bak": "Son ölçüde iki sayı bekledin mi?",
+     "kontrol": "Akış sonda duruyor ve boşluk kalıyor.",
+     "kurtarma": "Yerini kaybedersen ölçüleri parmağınla say.",
+     "ipucu": "Üç ölçü yürü, birinde dur.",
+     "en": {
+      "baslik": "A long breath",
+      "anlatim": "Now play four bars. The first three are the vidala pattern: D, rest, D. In the fourth bar play D only on one and rest for two counts. A singer can breathe there.",
+      "bak": "Did you wait two counts in the last bar?",
+      "kurtarma": "If you lose your place, count the bars on your fingers.",
+      "ipucu": "Walk three bars, stop in one."
+     },
+     "hedef": {
+      "desen": "D-DD-DD-DD--",
+      "tempo": 70,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "andean-caja-3",
+   "enstruman": "andean-caja",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Bagualanın ağır adımı",
+   "en": "The slow step of baguala",
+   "alt": "Yavaş ve hiç değişmeyen üçlü",
+   "alt_en": "A slow three that never changes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yalnız vurgulu sayı",
+     "anlatim": "Baguala da davulu çalanın söylediği bir şarkıdır. Eşliği çok ağır ve eşittir, vurgulu sayıları izler. Alıştırma için yalnız birde D çal, ikide ve üçte sus.",
+     "bak": "İki boş sayı da aynı uzunlukta mı?",
+     "kontrol": "Vuruşlar arasında hep aynı uzun bekleyiş var.",
+     "kurtarma": "Acele ediyorsan boş sayılarda derin nefes al.",
+     "ipucu": "Ağır ve eşit.",
+     "en": {
+      "baslik": "Only the strong count",
+      "anlatim": "The baguala is another song sung by the person who plays the drum. Its beat is very slow and even and follows the stressed counts. As an exercise, play D on one only and rest on two and three.",
+      "bak": "Are both empty counts equally long?",
+      "kurtarma": "If you rush, take a deep breath during the empty counts.",
+      "ipucu": "Slow and even."
+     },
+     "hedef": {
+      "desen": "D--D--",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aynı kal",
+     "anlatim": "Aynı ağır vuruşu dört ölçü sürdür: her ölçüde yalnız birde D. Hızlanma, yavaşlama, güçlenme. Bu eşlikte ustalık değişmemektir.",
+     "bak": "Dördüncü ölçü ilkiyle aynı hızda mı?",
+     "kontrol": "Dört vuruş birbirine çok benziyor.",
+     "kurtarma": "Hızlandığını duyarsan dur ve yeniden say.",
+     "ipucu": "Değişmemek de bir beceri.",
+     "en": {
+      "baslik": "Stay the same",
+      "anlatim": "Keep the same slow stroke for four bars: D only on one in each bar. Do not speed up, slow down or get louder. In this backing the skill is in not changing.",
+      "bak": "Is the fourth bar as fast as the first?",
+      "kurtarma": "If you hear yourself speeding up, stop and count again.",
+      "ipucu": "Staying the same is a skill too."
+     },
+     "hedef": {
+      "desen": "D--D--D--D--",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Üstüne mırıldan",
+     "anlatim": "Caja çalan kişi çoğu zaman şarkıyı da kendi söyler. Birdeki vuruşu sürdür ve üstüne tek bir sesi uzun uzun mırıldan. Sesin uzarken elin aynı vuruşu sürdürsün.",
+     "bak": "Mırıldanırken de vuruyor musun?",
+     "kontrol": "Sesin uzuyor, davul hiç aksamıyor.",
+     "kurtarma": "Elin duruyorsa önce konuşarak say, sonra mırıldan.",
+     "ipucu": "El davulda, ses havada.",
+     "en": {
+      "baslik": "Hum on top",
+      "anlatim": "The person playing the caja usually sings the song as well. Keep the stroke on one and hum a single long note over it. While your voice stretches out, let your hand keep the same stroke.",
+      "bak": "Do you keep striking while you hum?",
+      "kurtarma": "If your hand stops, count aloud first, then hum.",
+      "ipucu": "Hand on the drum, voice in the air."
+     }
+    }
+   ]
+  },
+  {
+   "id": "andean-caja-4",
+   "enstruman": "andean-caja",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Çubuğun iki ucu",
+   "en": "Two ends of the stick",
+   "alt": "Kumaşlı uç kalın, çıplak uç ince",
+   "alt_en": "Wrapped end low, bare end high",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki uç, iki ses",
+     "anlatim": "Çubuğun kumaş sarılı ucu kalın ses verir: bu D. Çıplak tahta ucu ince ve kuru ses verir: bu T. Birde D çal, ikide sus ve ucu çevir. Üçte T çal, dörtte sus.",
+     "bak": "Susta çubuğu çevirdin mi?",
+     "kontrol": "İkinci vuruş ilkinden ince ve kuru.",
+     "kurtarma": "Çevirmek zorsa iki ayrı çubuk kullan.",
+     "ipucu": "Kumaş kalın, tahta ince.",
+     "en": {
+      "baslik": "Two ends, two sounds",
+      "anlatim": "The cloth-wrapped end of the stick gives a low sound: that is D. The bare wooden end gives a high, dry sound: that is T. Play D on one, then rest on two and turn the stick. Play T on three and rest on four.",
+      "bak": "Did you turn the stick during the rest?",
+      "kurtarma": "If turning is hard, use two separate sticks.",
+      "ipucu": "Cloth is low, wood is high."
+     },
+     "hedef": {
+      "desen": "D-T-",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlüde renk",
+     "anlatim": "Vidalanın bir ve üç kalıbına iki ses koy: birde D, ikide sus, üçte T. İki kez çal. Çubuğu ikide çevir. Seslerin bu dizilişi alıştırma içindir.",
+     "bak": "Üçteki vuruş tahtadan mı geliyor?",
+     "kontrol": "Kalın, boş, ince sırası iki kez duyuluyor.",
+     "kurtarma": "Çevirmeye yetişemiyorsan hızı düşür.",
+     "ipucu": "İkide çevir.",
+     "en": {
+      "baslik": "Colour in three",
+      "anlatim": "Put two sounds into the one-and-three vidala pattern: D on one, rest on two, T on three. Play it twice and turn the stick on two. This order of sounds is an exercise.",
+      "bak": "Does the stroke on three come from the wood?",
+      "kurtarma": "If you cannot turn in time, slow down.",
+      "ipucu": "Turn on two."
+     },
+     "hedef": {
+      "desen": "D-TD-T",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Neredeyse birlikte",
+     "anlatim": "Vidalada kumaşlı ve çıplak çubuk neredeyse aynı anda vurulur. Biri öbürünün hemen önüne düşer. İki çubuğu bir elde ya da iki elde tut. \"Bir\"de T, hemen \"ve\"de D çal; sonra bir sayı sus.",
+     "bak": "T hemen D'den önce mi geliyor?",
+     "kontrol": "İki vuruş birbirine çok yakın, ama tek vuruş değil.",
+     "kurtarma": "Üst üste biniyorsa T'yi biraz daha erken çal.",
+     "ipucu": "Tahta önden, kumaş arkadan.",
+     "en": {
+      "baslik": "Almost together",
+      "anlatim": "In the vidala the wrapped and the bare stick are struck almost at the same time. One falls just before the other. Hold the two sticks in one hand or one in each. Play T on \"one\" and D right after on \"and\", then rest for a count.",
+      "bak": "Does T come just before D?",
+      "kurtarma": "If they land together, play T a little earlier.",
+      "ipucu": "Wood first, cloth after."
+     },
+     "hedef": {
+      "desen": "TD--TD--",
+      "tempo": 80,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "andean-caja-5",
+   "enstruman": "andean-caja",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Altta titreşen teller",
+   "en": "The buzzing strings below",
+   "alt": "Chirlera ve dolu ölçü",
+   "alt_en": "The chirlera and the full bar",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Vızıltıyı ara",
+     "anlatim": "Alt derinin üstünden gergin teller geçebilir. Bunlara çoğunlukla chirlera, yani çirlera denir. Üst deriye vurunca teller de sıçrar ve ses kuru kalmaz. Teller takılıysa bir vur ve dinle; sonra tellere hafifçe dokunup yeniden vur.",
+     "bak": "İki vuruşun farkını duydun mu?",
+     "kontrol": "Teller serbestken ses vızıltılı, tutulunca daha kuru.",
+     "kurtarma": "Davulunda tel yoksa bir trampet kaydında aynı vızıltıyı ara.",
+     "ipucu": "Vızıltı alttan gelir.",
+     "en": {
+      "baslik": "Look for the buzz",
+      "anlatim": "Tight strings may run across the lower skin. They are usually called the chirlera. When you strike the top skin the strings bounce too, and the sound is no longer dry. If yours has them, strike once and listen; then touch the strings lightly and strike again.",
+      "bak": "Did you hear the difference between the two strokes?",
+      "kurtarma": "If your drum has no strings, look for the same buzz in a snare drum recording.",
+      "ipucu": "The buzz comes from below."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir uzun, iki kısa",
+     "anlatim": "Tek çubukla çal, bütün vuruşlar D. Birde D çal. \"İki ve\"de iki D, \"üç ve\"de iki D çal. Beş vuruş eder. Teller her vuruşta yeniden titresin.",
+     "bak": "Kısa vuruşlar eşit mi?",
+     "kontrol": "Bir uzun, dört kısa vuruş duyuluyor.",
+     "kurtarma": "Kısalar sıkışıyorsa çubuğu daha alçaktan indir.",
+     "ipucu": "Uzun, kısa kısa, kısa kısa.",
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "Use one stick; every stroke is D. Play D on one. Play two D on \"two and\" and two D on \"three and\". That makes five strokes. Let the strings buzz afresh on each one.",
+      "bak": "Are the short strokes even?",
+      "kurtarma": "If the short ones crowd together, drop the stick from lower down.",
+      "ipucu": "Long, short short, short short."
+     },
+     "hedef": {
+      "desen": "D-DDDD",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşlukla oyna",
+     "anlatim": "Bir ölçü dolu, bir ölçü boşluklu çal. İlk ölçü: birde, ikide, üçte D. İkinci ölçü: birde D, ikide sus, üçte D. Bunu durmadan iki kez yinele.",
+     "bak": "İkinci ölçüde ikiyi boş bırakıyor musun?",
+     "kontrol": "Üç vuruş, sonra boşluklu iki vuruş duyuluyor.",
+     "kurtarma": "Karıştırıyorsan her ölçüyü ayrı çal, sonra birleştir.",
+     "ipucu": "Dolu ölçü, delikli ölçü.",
+     "en": {
+      "baslik": "Play with the gap",
+      "anlatim": "Play one full bar and one bar with a gap. First bar: D on one, two and three. Second bar: D on one, rest on two, D on three. Repeat it twice without stopping.",
+      "bak": "Do you leave two empty in the second bar?",
+      "kurtarma": "If you mix them up, play each bar alone and then join them.",
+      "ipucu": "Full bar, gap bar."
+     },
+     "hedef": {
+      "desen": "DDDD-DDDDD-D",
+      "tempo": 70,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "andean-caja-6",
+   "enstruman": "andean-caja",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Halka şarkısı",
+   "en": "A song in the circle",
+   "alt": "Tek kişi söyler, halka yanıtlar",
+   "alt_en": "One sings, the circle answers",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Çağıran ve yanıtlayan",
+     "anlatim": "Baguala söyleyenin dizelerini ötekiler yineler. Sen de böyle çal: iki ölçü soru, D sus D ve D sus D. Sonra iki ölçü yanıt, yalnız birde D. Bu düzen alıştırma içindir.",
+     "bak": "Yanıt sorudan daha seyrek mi?",
+     "kontrol": "Dört sık vuruştan sonra iki seyrek vuruş geliyor.",
+     "kurtarma": "Sorudan sonra şaşırıyorsan bir ölçü bekle.",
+     "ipucu": "Soru yürür, yanıt bekler.",
+     "en": {
+      "baslik": "Caller and answer",
+      "anlatim": "In a baguala the others repeat the singer's lines. Play the same way: two bars of question, D rest D and D rest D. Then two bars of answer, D only on one. This layout is an exercise.",
+      "bak": "Is the answer more spaced out than the question?",
+      "kurtarma": "If you get lost after the question, wait one bar.",
+      "ipucu": "The question walks, the answer waits."
+     },
+     "hedef": {
+      "desen": "D-DD-DD--D--",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük bir eşlik",
+     "anlatim": "Dört ölçülük bir eşlik çal. İki ölçü vidala: D, sus, D. Bir ölçü dolu: D, D, D. Son ölçü: birde D, sonra iki sayı sus. Üstüne bildiğin bir dörtlüğü yavaşça söyleyebilirsin.",
+     "bak": "Sondaki iki sayıyı bekledin mi?",
+     "kontrol": "Eşlik başlıyor, doluyor ve duruyor.",
+     "kurtarma": "Söylerken elin karışıyorsa önce yalnız çal.",
+     "ipucu": "İki yürü, bir doldur, bir dur.",
+     "en": {
+      "baslik": "A small backing",
+      "anlatim": "Play a backing of four bars. Two bars of vidala: D, rest, D. One full bar: D, D, D. Last bar: D on one, then rest for two counts. You can slowly speak a four-line verse you know over it.",
+      "bak": "Did you wait for the two counts at the end?",
+      "kurtarma": "If your hand gets muddled while you speak, play alone first.",
+      "ipucu": "Walk two, fill one, stop one."
+     },
+     "hedef": {
+      "desen": "D-DD-DDDDD--",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki renkle bitir",
+     "anlatim": "Şimdi iki uçla çal. İlk iki ölçü: birde D, ikide sus, üçte T. Üçüncü ölçü: birde ve ikide D, üçte T. Son ölçü: birde D, sonra sus. Çubuğu T'den hemen önce çevir.",
+     "bak": "T hep üçüncü sayıda mı?",
+     "kontrol": "Her ölçünün sonunda ince ses, bitişte kalın ses var.",
+     "kurtarma": "Çevirme zorsa iki elinde iki çubuk tut.",
+     "ipucu": "Kalın başlar, kalın biter.",
+     "en": {
+      "baslik": "Finish in two colours",
+      "anlatim": "Now use both ends. First two bars: D on one, rest on two, T on three. Third bar: D on one and two, T on three. Last bar: D on one, then rest. Turn the stick just before each T.",
+      "bak": "Does T always come on three?",
+      "kurtarma": "If turning is hard, hold a stick in each hand.",
+      "ipucu": "Starts low, ends low."
+     },
+     "hedef": {
+      "desen": "D-TD-TDDTD--",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

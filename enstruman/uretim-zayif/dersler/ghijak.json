@@ -1,0 +1,487 @@
+{
+ "dersler": [
+  {
+   "id": "ghijak-1",
+   "enstruman": "ghijak",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Demir ayak dizde",
+   "en": "The metal foot on your knee",
+   "alt": "Oturuş, yay ve ilk uzun ses",
+   "alt_en": "Seat, bow and the first long note",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dik tut, dizine bas",
+     "anlatim": "Otur. Gijeğin altındaki demir ayağı dizinin üstüne koy, sapı yukarı baksın. Sol elin sapı tutsun, çalgı dik kalsın. Sol parmakların şimdilik tellere değmesin.",
+     "bak": "Sap dik mi, ayak dizinde sağlam mı?",
+     "kontrol": "Çalgı dizinde dik duruyor ve kaymıyor.",
+     "kurtarma": "Ayak kayıyorsa dizine kaymaz bir bez koy.",
+     "ipucu": "Ayak dizde, sap yukarıda.",
+     "en": {
+      "baslik": "Upright on the knee",
+      "anlatim": "Sit down. Put the metal foot under the ghijak on your knee, with the neck pointing up. Hold the neck with your left hand and keep the instrument upright. For now keep your left fingers off the strings.",
+      "bak": "Is the neck upright and the foot steady on your knee?",
+      "kurtarma": "If the foot slips, put a non-slip cloth on your knee.",
+      "ipucu": "Foot on the knee, neck up."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Avucun yukarı baksın",
+     "anlatim": "Yayı sağ eline gevşekçe al, avucun yukarı baksın. Kılları tele değdirmeden yayı yana doğru yavaşça götür getir. Sıkma, yay elinde rahat dursun.",
+     "bak": "Avucun yukarı mı bakıyor, elin gevşek mi?",
+     "kontrol": "Yay düşmeden yana gidip geliyor.",
+     "kurtarma": "Bileğin sertleşirse yayı bırak, elini salla.",
+     "ipucu": "Gevşek el, açık avuç.",
+     "en": {
+      "baslik": "Palm facing up",
+      "anlatim": "Take the bow loosely in your right hand with the palm facing up. Without touching the strings, move the bow slowly sideways and back. Do not squeeze; let the bow sit easily in your hand.",
+      "bak": "Is your palm up and your hand loose?",
+      "kurtarma": "If your wrist stiffens, put the bow down and shake your hand.",
+      "ipucu": "Loose hand, open palm."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci tel: La",
+     "anlatim": "Yaygın dört telli gijekte teller inceden kalına E5, A4, D4, G3 olur; cihazla bak. İkinci teli, La telini bul. Yayı iki sayı bir yana, iki sayı öbür yana götür. İki kez yap.",
+     "bak": "Yay yalnız tek tele mi değiyor?",
+     "kontrol": "Dört La, hepsi aynı uzunlukta.",
+     "kurtarma": "Cızırdıyorsa daha hafif değdir ve yavaşla.",
+     "ipucu": "Yavaş yay, sakin ses.",
+     "en": {
+      "baslik": "The second string: A",
+      "anlatim": "On the common four-string ghijak the strings from thin to thick are E5, A4, D4, G3; check with a tuner. Find the second string, A. Move the bow one way for two counts and back for two. Do it twice.",
+      "bak": "Is the bow touching only one string?",
+      "kurtarma": "If it scratches, touch more lightly and slow down.",
+      "ipucu": "Slow bow, calm sound.",
+      "yer": "Open second string"
+     },
+     "hedef": {
+      "notalar": "A4 A4 A4 A4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş ikinci tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üçüncü tel: Re",
+     "anlatim": "Şimdi üçüncü tel, Re. Yine iki sayı bir yana, iki sayı öbür yana, iki kez. La'dan kalın bir ses duyacaksın. Yay yön değiştirirken sesi koparma.",
+     "bak": "Yön değişirken ses sürüyor mu?",
+     "kontrol": "Dört Re, aralarında boşluk yok.",
+     "kurtarma": "Kopuyorsa yön değiştirmeden hemen önce yavaşla.",
+     "ipucu": "Dönüşte acele etme.",
+     "en": {
+      "baslik": "The third string: D",
+      "anlatim": "Now the third string, D. Again two counts one way and two counts back, twice. You will hear a lower note than A. Do not break the sound when the bow turns.",
+      "bak": "Does the sound go on through the turn?",
+      "kurtarma": "If it breaks, slow down just before the turn.",
+      "ipucu": "Do not rush the turn.",
+      "yer": "Open third string"
+     },
+     "hedef": {
+      "notalar": "D4 D4 D4 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş üçüncü tel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ghijak-2",
+   "enstruman": "ghijak",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Yay kalır, çalgı döner",
+   "en": "The bow stays, the fiddle turns",
+   "alt": "Tele yayla değil çalgıyla ulaşmak",
+   "alt_en": "Reaching strings by turning the instrument",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sessizce döndür",
+     "anlatim": "Bu çalgının özelliği şu: yay hep aynı düzlemde gider, tel yaya gelir. Yayı tellere dayalı tut, çekme. Çalgıyı ayağının üstünde az az sağa ve sola döndür. Her dönüşte yaya başka bir tel yaklaşır.",
+     "bak": "Yay kolun yerinde kalıyor mu?",
+     "kontrol": "Yalnız çalgı dönüyor, sağ kolun kıpırdamıyor.",
+     "kurtarma": "Kolun da oynuyorsa dirseğini gövdene yakın tut.",
+     "ipucu": "Tel yaya gelir.",
+     "en": {
+      "baslik": "Turn it silently",
+      "anlatim": "This is what makes the instrument special: the bow stays in one plane and the string comes to the bow. Rest the bow on the strings without drawing. Turn the instrument a little right and left on its foot. Each turn brings another string to the bow.",
+      "bak": "Does your bow arm stay where it is?",
+      "kurtarma": "If your arm moves too, keep your elbow near your body.",
+      "ipucu": "The string comes to the bow."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La ile Re arasında dön",
+     "anlatim": "La iki sayı, dön, Re iki sayı. Sonra yine La, yine Re. Her dönüşte yayın yönü de değişsin.",
+     "bak": "İki tel birbirine karışıyor mu?",
+     "kontrol": "La ve Re sırayla, ikisi de temiz.",
+     "kurtarma": "İki tel birden çalıyorsa biraz daha döndür.",
+     "ipucu": "Dön, sonra çek.",
+     "en": {
+      "baslik": "Turn between A and D",
+      "anlatim": "A for two counts, turn, D for two counts. Then A again and D again. Change the bow direction at every turn.",
+      "bak": "Do the two strings mix?",
+      "kurtarma": "If two strings sound together, turn a little more.",
+      "ipucu": "Turn, then draw.",
+      "yer": "Open strings 2 and 3"
+     },
+     "hedef": {
+      "notalar": "A4 D4 A4 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş 2. ve 3. tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört telin turu",
+     "anlatim": "İnceden kalına git: Mi, La, Re, Sol, her biri iki sayı. Sonra kalından inceye dön: Sol, Re, La, Mi. Komşu teller arasında hep aynı büyüklükte, beşli bir adım var.",
+     "bak": "Dönüşlerin eşit büyüklükte mi?",
+     "kontrol": "Sekiz ses, önce kalınlaşan sonra incelen bir yol.",
+     "kurtarma": "Bir teli atlıyorsan yalnız ilk dört sesi çalış.",
+     "ipucu": "Mi, La, Re, Sol; sonra geri.",
+     "en": {
+      "baslik": "A tour of four strings",
+      "anlatim": "Go from thin to thick: E, A, D, G, two counts each. Then return from thick to thin: G, D, A, E. Neighbouring strings are always the same distance apart, a fifth.",
+      "bak": "Are your turns equal in size?",
+      "kurtarma": "If you skip a string, practise only the first four notes.",
+      "ipucu": "E, A, D, G; then back.",
+      "yer": "Open strings 1 2 3 4 4 3 2 1"
+     },
+     "hedef": {
+      "notalar": "E5 A4 D4 G3 G3 D4 A4 E5",
+      "sureler": "2 2 2 2 2 2 2 2",
+      "tempo": 66,
+      "yer": "Boş teller 1 2 3 4 4 3 2 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ghijak-3",
+   "enstruman": "ghijak",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Her sese bir yay",
+   "en": "One bow for each note",
+   "alt": "Detaşe: ayrı ama kopuksuz",
+   "alt_en": "Detache: separate but unbroken",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "A ve Y",
+     "anlatim": "La telinde her sayıya bir yay ver. A aşağı, Y yukarı yay demek: yayı bir yana, sonra öbür yana götürürsün. Buna detaşe denir, ilk öğrenilen yay budur. Sesler ayrı, ama aralarında boşluk yok.",
+     "bak": "Yaylar aynı uzunlukta mı?",
+     "kontrol": "Sekiz eşit ses, arada sessizlik yok.",
+     "kurtarma": "Yaylar kısalıp uzuyorsa yayın yalnız ortasını kullan.",
+     "ipucu": "Ayrı ama bitişik.",
+     "en": {
+      "baslik": "Down and up",
+      "anlatim": "On the A string give each count its own bow. A means a down bow and Y an up bow: you move the bow one way, then the other. This is called detache, the first stroke to learn. The notes are separate, with no gap between them.",
+      "bak": "Are the bows equally long?",
+      "kurtarma": "If they vary, use only the middle of the bow.",
+      "ipucu": "Separate, yet joined."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım sayılık yaylar",
+     "anlatim": "La telinde bir uzun iki kısa: uzun bir sayı, kısalar yarımşar. İki kez yap. Sonra aynısını Re telinde çal. Kısa seste yay da kısa gitsin.",
+     "bak": "Kısa seslerde yayın az mı gidiyor?",
+     "kontrol": "Uzun, kısa kısa düzeni iki telde de aynı.",
+     "kurtarma": "Kısalar gevşiyorsa hızı düşür.",
+     "ipucu": "Kısa ses, kısa yay.",
+     "en": {
+      "baslik": "Half-count bows",
+      "anlatim": "On the A string play one long and two short: the long note is one count, the short ones half a count each. Do it twice. Then play the same on the D string. Use less bow for the short notes.",
+      "bak": "Do you use less bow for the short notes?",
+      "kurtarma": "If the short notes turn loose, slow down.",
+      "ipucu": "Short note, short bow.",
+      "yer": "Open string 2, then string 3"
+     },
+     "hedef": {
+      "notalar": "A4 A4 A4 A4 A4 A4 D4 D4 D4 D4 D4 D4",
+      "sureler": "1 0.5 0.5 1 0.5 0.5 1 0.5 0.5 1 0.5 0.5",
+      "tempo": 60,
+      "yer": "Boş 2. tel, sonra 3. tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dönerek ayrı yay",
+     "anlatim": "Her sese ayrı yay, her çift seste bir dönüş: La La Re Re La La Mi Mi, hepsi birer sayı. Dönüşü yayın yön değiştirdiği ana denk getir.",
+     "bak": "Dönüş ile yay değişimi aynı anda mı?",
+     "kontrol": "Sekiz ses, tel değişince de tempo bozulmuyor.",
+     "kurtarma": "Geç dönüyorsan ikinci sesin sonunda hazırlan.",
+     "ipucu": "Çiftin sonunda hazırlan.",
+     "en": {
+      "baslik": "Separate bows with turns",
+      "anlatim": "A separate bow for each note and a turn after each pair: A A D D A A E E, one count each. Make the turn at the moment the bow changes direction.",
+      "bak": "Do the turn and the bow change happen together?",
+      "kurtarma": "If you turn late, get ready at the end of the second note.",
+      "ipucu": "Prepare at the end of the pair.",
+      "yer": "Open strings 2 2 3 3 2 2 1 1"
+     },
+     "hedef": {
+      "notalar": "A4 A4 D4 D4 A4 A4 E5 E5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 63,
+      "yer": "Boş teller 2 2 3 3 2 2 1 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ghijak-4",
+   "enstruman": "ghijak",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Tek yayda iki ses",
+   "en": "Two notes in one bow",
+   "alt": "Legato: bağlı çalış",
+   "alt_en": "Legato: joined playing",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "La'dan Re'ye kay",
+     "anlatim": "Yayı tek yöne götür: iki sayı La, yayı durdurmadan çalgıyı döndür, iki sayı Re. Sonra yayı öbür yana çevir ve aynısını yap. Buna legato denir. Yayın yarısı La'ya, yarısı Re'ye kalsın.",
+     "bak": "İki ses arasında yay duruyor mu?",
+     "kontrol": "Her yayda iki ses var ve birbirine akıyor.",
+     "kurtarma": "Yay erken bitiyorsa daha yavaş çek.",
+     "ipucu": "Bir yay, iki ses.",
+     "en": {
+      "baslik": "Flow from A to D",
+      "anlatim": "Move the bow in one direction: A for two counts, turn the instrument without stopping the bow, D for two counts. Then turn the bow back and do the same. This is called legato. Leave half the bow for A and half for D.",
+      "bak": "Does the bow stop between the notes?",
+      "kurtarma": "If you run out of bow, draw more slowly.",
+      "ipucu": "One bow, two notes.",
+      "yer": "Open strings 2 and 3, one bow for two notes"
+     },
+     "hedef": {
+      "notalar": "A4 D4 A4 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş 2. ve 3. tel, iki sese bir yay"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç tel, üç bağ",
+     "anlatim": "Aynı bağı üç yerde kur: Mi ile La bir yay, La ile Re bir yay, Re ile Sol bir yay. Her ses bir sayı. Yeni telden önce çalgıyı yavaşça o tele yaklaştır.",
+     "bak": "Geçişte vuruntu duyuyor musun?",
+     "kontrol": "Üç yay, her birinde yumuşak bir iniş.",
+     "kurtarma": "Vuruntu varsa dönüşe daha erken başla.",
+     "ipucu": "Tele yavaşça yanaş.",
+     "en": {
+      "baslik": "Three strings, three links",
+      "anlatim": "Make the same link in three places: E and A in one bow, A and D in one bow, D and G in one bow. Each note is one count. Bring the instrument slowly toward the new string before you reach it.",
+      "bak": "Do you hear a bump at the change?",
+      "kurtarma": "If there is a bump, start turning earlier.",
+      "ipucu": "Approach the string gently.",
+      "yer": "Open strings 1-2, 2-3, 3-4"
+     },
+     "hedef": {
+      "notalar": "E5 A4 A4 D4 D4 G3",
+      "sureler": "1 1 1 1 1 1",
+      "tempo": 54,
+      "yer": "Boş teller 1-2, 2-3, 3-4"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ayrı mı, bağlı mı?",
+     "anlatim": "Önce La Re La Re, her sese ayrı yay. Sonra yine La Re La Re, iki sese bir yay. Notalar aynı, konuşma başka. Hepsi birer sayı.",
+     "bak": "İkinci dörtlü daha yumuşak mı?",
+     "kontrol": "İlk dörtlü tane tane, ikinci dörtlü akıcı.",
+     "kurtarma": "Fark yoksa ilk dörtlüde her sesin başını belli et.",
+     "ipucu": "Aynı ses, başka söyleyiş.",
+     "en": {
+      "baslik": "Separate or joined?",
+      "anlatim": "First A D A D with a separate bow for each note. Then A D A D again with one bow for two notes. Same notes, different speech. All one count.",
+      "bak": "Is the second group softer?",
+      "kurtarma": "If there is no difference, make the start of each note clear in the first group.",
+      "ipucu": "Same notes, another way to say them.",
+      "yer": "Open strings 2 and 3; separate, then joined"
+     },
+     "hedef": {
+      "notalar": "A4 D4 A4 D4 A4 D4 A4 D4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60,
+      "yer": "Boş 2. ve 3. tel; önce ayrı, sonra bağlı"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ghijak-5",
+   "enstruman": "ghijak",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Keskin yay ve çıplak parmak",
+   "en": "Sharp bow and bare finger",
+   "alt": "Martele ve pizzicato",
+   "alt_en": "Martele and pizzicato",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Vurgula ve dur",
+     "anlatim": "La telinde yayı canlı bir vurguyla başlat, hızlı çek ve birden durdur. Sesin süresinin yarısı ses, yarısı sessizlik olsun. Buna martele denir. Ses yarım sayı, sus yarım sayı; dört kez.",
+     "bak": "Sessizlik ses kadar uzun mu?",
+     "kontrol": "Dört keskin ses, dört eşit boşluk.",
+     "kurtarma": "Ses uzuyorsa yayı telin üstünde durdur.",
+     "ipucu": "Çek, dur.",
+     "en": {
+      "baslik": "Accent and stop",
+      "anlatim": "On the A string start the bow with a lively accent, draw fast and stop suddenly. Half of the length is sound and half is silence. This is called martele. Half a count of sound, half a count of rest, four times.",
+      "bak": "Is the silence as long as the sound?",
+      "kurtarma": "If the note drags on, stop the bow on the string.",
+      "ipucu": "Draw, stop.",
+      "yer": "Open string 2"
+     },
+     "hedef": {
+      "notalar": "A4 - A4 - A4 - A4 -",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
+      "tempo": 54,
+      "yer": "Boş 2. tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Parmakla çek",
+     "anlatim": "Yayı bir kenara koy. Tek sesleri sağ elinin işaret parmağıyla, soldan sağa çekerek çal. Buna pizzicato denir. Re, La, Re, La birer sayı; sonra Sol iki sayı, Re iki sayı.",
+     "bak": "Parmak teli çekip hemen bırakıyor mu?",
+     "kontrol": "Altı kısa, yuvarlak ses.",
+     "kurtarma": "Tel tıslıyorsa parmağının etli ucunu kullan.",
+     "ipucu": "Yay dinlensin, parmak konuşsun.",
+     "en": {
+      "baslik": "Pluck with a finger",
+      "anlatim": "Put the bow aside. Pluck single notes with the index finger of your right hand, from left to right. This is called pizzicato. D, A, D, A one count each; then G two counts and D two counts.",
+      "bak": "Does your finger pluck and leave the string at once?",
+      "kurtarma": "If the string hisses, use the fleshy tip of your finger.",
+      "ipucu": "The bow rests, the finger speaks.",
+      "yer": "Open strings 3 2 3 2 4 3, plucked"
+     },
+     "hedef": {
+      "notalar": "D4 A4 D4 A4 G3 D4",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 66,
+      "yer": "Boş teller 3 2 3 2 4 3, parmakla"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir yay, bir sus",
+     "anlatim": "La telinde: A, sus, Y, sus; sonra A Y A, sus. A aşağı, Y yukarı yay, - sus demek. Suslarda yayı telde bırak, bastırma. Sona geldiğinde yay hazır dursun.",
+     "bak": "Suslarda gerçekten ses yok mu?",
+     "kontrol": "İki tek ses, sonra üç ses art arda.",
+     "kurtarma": "Susta ses sızıyorsa yayı tamamen durdur.",
+     "ipucu": "Sus da çalınır.",
+     "en": {
+      "baslik": "One bow, one rest",
+      "anlatim": "On the A string: down, rest, up, rest; then down, up, down, rest. A is a down bow, Y an up bow and - a rest. During rests leave the bow on the string without pressing. At the end keep the bow ready.",
+      "bak": "Is it really silent in the rests?",
+      "kurtarma": "If sound leaks into the rest, stop the bow completely.",
+      "ipucu": "A rest is played too."
+     },
+     "hedef": {
+      "vurus": "A - Y - A Y A -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ghijak-6",
+   "enstruman": "ghijak",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Dört telle küçük parça",
+   "en": "A small piece on four strings",
+   "alt": "Soru, cevap ve kendi düzenin",
+   "alt_en": "Question, answer and your own order",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Bu parça ders için yazıldı ve yalnız boş tel kullanır. Soru: Re La birer sayı, Mi iki sayı; La Re birer sayı, La iki sayı. Her sese ayrı yay ver.",
+     "bak": "Son La'da ezgi yukarıda mı kalıyor?",
+     "kontrol": "Altı ses, iki uzun duruş.",
+     "kurtarma": "Dönüşler karışıyorsa önce yaysız, yalnız çalgıyı döndür.",
+     "ipucu": "İki kısa, bir uzun.",
+     "en": {
+      "baslik": "Question",
+      "anlatim": "This piece was written for the lesson and uses only open strings. Question: D A one count each, E two counts; A D one count each, A two counts. Use a separate bow for each note.",
+      "bak": "Does the tune stay up in the air on the last A?",
+      "kurtarma": "If the turns get mixed up, first turn the instrument without the bow.",
+      "ipucu": "Two short, one long.",
+      "yer": "Open strings 3 2 1 2 3 2"
+     },
+     "hedef": {
+      "notalar": "D4 A4 E5 A4 D4 A4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 63,
+      "yer": "Boş teller 3 2 1 2 3 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap aşağı iner: Mi La birer sayı, Re iki sayı; La Re birer sayı, Sol iki sayı. İlk ikili sesleri tek yayda bağlayabilirsin.",
+     "bak": "Sol gelince ezgi yere iniyor mu?",
+     "kontrol": "Altı ses, kalın Sol'de biten bir cevap.",
+     "kurtarma": "Bağ zor gelirse ayrı yayla çal, o da olur.",
+     "ipucu": "Kalın tele in.",
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "The answer goes down: E A one count each, D two counts; A D one count each, G two counts. You may join the first two notes in one bow.",
+      "bak": "Does the tune land when G arrives?",
+      "kurtarma": "If the link is hard, use separate bows; that is fine too.",
+      "ipucu": "Go down to the thick string.",
+      "yer": "Open strings 1 2 3 2 3 4"
+     },
+     "hedef": {
+      "notalar": "E5 A4 D4 A4 D4 G3",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 63,
+      "yer": "Boş teller 1 2 3 2 3 4"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Düzeni sen kur",
+     "anlatim": "Şimdi soruyu ve cevabı arka arkaya çal. İkinci turda bir yeri değiştir: bir cümleyi parmakla çek, birini bağlı, birini keskin yayla çal. Hangisi daha çok hoşuna gitti?",
+     "bak": "İki turun farkını duyuyor musun?",
+     "kontrol": "Aynı ezgiyi iki ayrı söyleyişle çaldın.",
+     "kurtarma": "Çok seçenek geldiyse yalnız parmakla çekmeyi dene.",
+     "ipucu": "Ezgi aynı, ses senin.",
+     "en": {
+      "baslik": "Arrange it yourself",
+      "anlatim": "Now play question and answer one after the other. In the second round change something: pluck one phrase, join another, play another with the sharp bow. Which did you like more?",
+      "bak": "Can you hear how the two rounds differ?",
+      "kurtarma": "If that is too many choices, try only plucking.",
+      "ipucu": "Same tune, your sound."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+{
+ "dersler": [
+  {
+   "id": "chajchas-1",
+   "enstruman": "chajchas",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bir demet toynak",
+   "en": "A bunch of hooves",
+   "alt": "Elde tutuş ve bilekle ilk ses",
+   "alt_en": "Holding in the hand and the first wrist sound",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Demeti avucuna al",
+     "anlatim": "Chajchas, kumaş bir halkaya dikilmiş kurutulmuş keçi, koyun, lama ya da alpaka toynaklarıdır. Halkayı bir elinle kavra, toynaklar aşağı sarksın.",
+     "bak": "Toynaklar serbestçe sallanıyor mu?",
+     "kontrol": "Halka avucunda, toynaklar birbirine değerek sarkıyor.",
+     "kurtarma": "Toynakları avucunda sıkıştırdıysan yalnız kumaş halkayı tut.",
+     "ipucu": "Kumaş elde, toynaklar serbest.",
+     "en": {
+      "baslik": "Take the bunch in your hand",
+      "anlatim": "Chajchas are dried goat, sheep, llama or alpaca hooves sewn onto a cloth loop. Grasp the loop in one hand and let the hooves hang down.",
+      "bak": "Do the hooves swing freely?",
+      "kurtarma": "If you have squeezed the hooves in your fist, hold only the cloth loop.",
+      "ipucu": "Cloth in the hand, hooves free."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı kısa bir bilek",
+     "anlatim": "X tek ses, - sus demektir. Bir ve üçte bileğini hızlıca aşağı kır ve durdur. İki ve dörtte elin hareketsiz beklesin.",
+     "bak": "Hareket koldan değil bilekten mi geliyor?",
+     "kontrol": "Bir ve üçte toplu bir tıkırtı duyuluyor.",
+     "kurtarma": "Ses dağılıyorsa kolunu sallama, bileği kısa tut.",
+     "ipucu": "Aşağı kır ve dur.",
+     "en": {
+      "baslik": "A short downward flick",
+      "anlatim": "X means one sound, - means rest. On one and three, flick your wrist quickly down and stop. On two and four keep your hand still.",
+      "bak": "Does the movement come from the wrist, not the arm?",
+      "kurtarma": "If the sound scatters, do not swing your arm; keep the flick short.",
+      "ipucu": "Flick down and stop."
+     },
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Her sayıda bir ses",
+     "anlatim": "Birden dörde kadar say. Her sayıda aynı kısa bilek hareketini yap. İki ses arasında eli yumuşakça yukarı getir, bu dönüş sessize yakın olsun.",
+     "bak": "Dönüşte fazladan ses çıkıyor mu?",
+     "kontrol": "Dört belirgin ses var, aralar daha sessiz.",
+     "kurtarma": "Fazla ses çıkarsa eli yukarı daha yavaş kaldır.",
+     "ipucu": "Aşağısı ses, yukarısı hazırlık.",
+     "en": {
+      "baslik": "One sound per count",
+      "anlatim": "Count from one to four. Make the same short flick on every number. Bring your hand up gently in between so the return is nearly silent.",
+      "bak": "Is there an extra sound on the way up?",
+      "kurtarma": "If there is extra noise, raise your hand more slowly.",
+      "ipucu": "Down is sound, up is preparation."
+     },
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "chajchas-2",
+   "enstruman": "chajchas",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Yağmur ve sağanak",
+   "en": "Drizzle and downpour",
+   "alt": "Hafif ve güçlü sallama",
+   "alt_en": "Shaking softly and strongly",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Yağmur sesini ara",
+     "anlatim": "Demeti elinde hafifçe ve durmadan titret. Yavaş titretince ses yağmura benzer. Yavaş yavaş hızlandır, sesin keskinleşip yükseldiğini dinle.",
+     "bak": "Hız artınca ses değişiyor mu?",
+     "kontrol": "Önce hafif hışırtı, sonra güçlü ve keskin ses duyuyorsun.",
+     "kurtarma": "Hep aynı ses çıkıyorsa daha yavaş başla.",
+     "ipucu": "Kulağından uzakta salla.",
+     "en": {
+      "baslik": "Look for the sound of rain",
+      "anlatim": "Shake the bunch gently and without stopping. Shaken softly, it sounds like rain. Speed up little by little and hear the sound grow sharper and louder.",
+      "bak": "Does the sound change as you speed up?",
+      "kurtarma": "If it always sounds the same, start more slowly.",
+      "ipucu": "Shake it away from your ears."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Güçlü ve hafif",
+     "anlatim": "D güçlü, T hafif sallama demektir. Bir ve üçte bileğini belirgin kır, iki ve dörtte yalnız azıcık oynat.",
+     "bak": "İki ses arasındaki fark duyuluyor mu?",
+     "kontrol": "Güçlü, hafif, güçlü, hafif sırası seçiliyor.",
+     "kurtarma": "İkisi de güçlüyse hafif seste hareketi yarıya indir.",
+     "ipucu": "Fark hareketin büyüklüğünde.",
+     "en": {
+      "baslik": "Strong and light",
+      "anlatim": "D means a strong shake and T a light one. Flick your wrist clearly on one and three, and move it only a little on two and four.",
+      "bak": "Can you hear the difference between the two sounds?",
+      "kurtarma": "If both are strong, halve the movement for the light one.",
+      "ipucu": "The difference is the size of the movement."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dörtte bir vurgu",
+     "anlatim": "Şimdi yalnız her dörtlünün başı güçlü. Bir güçlü, iki, üç, dört hafif. Aynısını bir kez daha çal.",
+     "bak": "İkinci dörtlünün başını da vurguluyor musun?",
+     "kontrol": "Sekiz sesin yalnız birincisi ve beşincisi öne çıkıyor.",
+     "kurtarma": "Vurgu kayarsa bir sayısını yüksek sesle söyle.",
+     "ipucu": "Bir güçlü, üç hafif.",
+     "en": {
+      "baslik": "One accent in four",
+      "anlatim": "Now only the first of each four is strong. One is strong, two, three and four are light. Play the same again.",
+      "bak": "Do you also accent the start of the second four?",
+      "kurtarma": "If the accent drifts, say the number one out loud.",
+      "ipucu": "One strong, three light."
+     },
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "chajchas-3",
+   "enstruman": "chajchas",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Vurgunun yerini değiştir",
+   "en": "Move the accent",
+   "alt": "İki ve dört, sonra ikili sesler",
+   "alt_en": "Two and four, then paired sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İkide ve dörtte",
+     "anlatim": "Bu kez bir ve üçte sus, iki ve dörtte bilek hareketini yap. Boş sayılarda yalnız içinden say.",
+     "bak": "Birinci sayıda elin bekleyebiliyor mu?",
+     "kontrol": "Ses yalnız ikinci ve dördüncü sayıda geliyor.",
+     "kurtarma": "Hep bire vuruyorsan ayağınla bir ve üçü say.",
+     "ipucu": "Bekle, vur, bekle, vur.",
+     "en": {
+      "baslik": "On two and four",
+      "anlatim": "This time rest on one and three and flick on two and four. Just count silently on the empty beats.",
+      "bak": "Can your hand wait on count one?",
+      "kurtarma": "If you keep playing on one, tap one and three with your foot.",
+      "ipucu": "Wait, play, wait, play."
+     },
+     "hedef": {
+      "vurus": "- X - X",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç ses, bir durak",
+     "anlatim": "Bir, iki, üçte çal, dörtte toynakları sustur. Susturmak için öteki elini demetin altına yavaşça getir.",
+     "bak": "Dördüncü sayıda tıkırtı kalıyor mu?",
+     "kontrol": "Üç ses duyuluyor ve dördüncü sayı temiz bir boşluk.",
+     "kurtarma": "Tıkırtı sürüyorsa öteki elini daha erken yaklaştır.",
+     "ipucu": "Boşluğu da çal.",
+     "en": {
+      "baslik": "Three sounds and a stop",
+      "anlatim": "Play on one, two and three, and silence the hooves on four. To quiet them, bring your other hand gently under the bunch.",
+      "bak": "Is there any clatter left on count four?",
+      "kurtarma": "If the clatter goes on, bring the other hand in earlier.",
+      "ipucu": "Play the silence too."
+     },
+     "hedef": {
+      "vurus": "X X X -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıya iki ses",
+     "anlatim": "D bir sesi gösterir. Her sayı iki parçaya ayrılır. Bir ve ikide ikişer ses, üç ve dörtte birer ses çal: bir-ve, iki-ve, üç, dört.",
+     "bak": "Çift sesler sayının içine sığıyor mu?",
+     "kontrol": "Dört hızlı sesin ardından iki uzun aralıklı ses geliyor.",
+     "kurtarma": "Sığmıyorsa sayımı yavaşlat, hareketi küçült.",
+     "ipucu": "Çift, çift, tek, tek.",
+     "en": {
+      "baslik": "Two sounds in a count",
+      "anlatim": "D stands for one sound. Each count splits in two. Play two sounds each on one and two, and one each on three and four: one-and, two-and, three, four.",
+      "bak": "Do the pairs fit inside the count?",
+      "kurtarma": "If they do not fit, slow the count and make the movement smaller.",
+      "ipucu": "Pair, pair, single, single."
+     },
+     "hedef": {
+      "desen": "DDDDD-D-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "chajchas-4",
+   "enstruman": "chajchas",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Huayno yürüyüşü",
+   "en": "The huayno gallop",
+   "alt": "Bir uzun, iki kısa",
+   "alt_en": "One long, two short",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa, kısa",
+     "anlatim": "Huayno And Dağları'nın çok yaygın bir ritmidir. Temeli bir uzun vurgulu ses ve iki kısa sestir. Bir uzun, iki-ve kısa. Üç uzun, dört-ve kısa.",
+     "bak": "Uzun ses kısaların iki katı sürüyor mu?",
+     "kontrol": "Dörtnal gibi bir uzun, iki kısa akışı duyuluyor.",
+     "kurtarma": "Üç sesi eşit çalıyorsan bir'den sonra bekle.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "Long, short, short",
+      "anlatim": "Huayno is one of the most common rhythms of the Andes. Its core is one long stressed sound and two short ones. One is long, two-and is short-short. Three is long, four-and short-short.",
+      "bak": "Does the long sound last twice as long as a short one?",
+      "kurtarma": "If all three come out equal, wait after one.",
+      "ipucu": "Long, short-short."
+     },
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 54,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzunu belirginleştir",
+     "anlatim": "Aynı kalıpta D güçlü, T hafif olsun. Bir ve üçte bileği belirgin kır, iki ve dörtteki ikişer sesi küçük çal.",
+     "bak": "Kısa sesler uzun olanı bastırıyor mu?",
+     "kontrol": "Uzun sesler öne çıkıyor, kısalar arkada kalıyor.",
+     "kurtarma": "Kısalar güçlüyse yalnız parmak ucunla oynat.",
+     "ipucu": "Ağırlık uzun seste.",
+     "en": {
+      "baslik": "Bring out the long one",
+      "anlatim": "In the same pattern let D be strong and T light. Flick clearly on one and three, and play the pairs on two and four small.",
+      "bak": "Do the short sounds cover the long one?",
+      "kurtarma": "If the short ones are too strong, move only your fingertips.",
+      "ipucu": "The weight is on the long sound."
+     },
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalıp ve bitiş",
+     "anlatim": "İlk dört sayıda huayno kalıbını çal. Beş, altı ve yedide birer güçlü ses ver, sekizde sus. Bitiş bu ders için yazıldı.",
+     "bak": "Beşinci sayıda kısa sesleri bırakıyor musun?",
+     "kontrol": "Kalıptan sonra üç tek ses ve bir sessizlik geliyor.",
+     "kurtarma": "Geçiş karışırsa beş, altı, yediyi yüksek sesle say.",
+     "ipucu": "Kalıp, üç adım, dur.",
+     "en": {
+      "baslik": "Pattern and ending",
+      "anlatim": "Play the huayno pattern for the first four counts. Give one strong sound each on five, six and seven, and rest on eight. The ending was written for this lesson.",
+      "bak": "Do you drop the short sounds on count five?",
+      "kurtarma": "If the change gets muddled, count five, six, seven out loud.",
+      "ipucu": "Pattern, three steps, stop."
+     },
+     "hedef": {
+      "desen": "D-TTD-TTD-D-D---",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "chajchas-5",
+   "enstruman": "chajchas",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Ayak bileğinde nabız",
+   "en": "Pulse at the ankle",
+   "alt": "Dansçı gibi ayakla çalmak",
+   "alt_en": "Playing with the foot like a dancer",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Halkayı bileğine geçir",
+     "anlatim": "Chajchas çoğu zaman dansta ayak bileğine takılır, el bileğine de takılabilir. Halkayı ayak bileğine geçir. Çok sıkmasın ve ayağının altına kaymasın.",
+     "bak": "Halka ayağının üstünde duruyor mu?",
+     "kontrol": "Ayağını kaldırınca toynaklar ses veriyor, halka kaymıyor.",
+     "kurtarma": "Kayıyorsa halkayı elinde tut ve ayağınla yalnız adım at.",
+     "ipucu": "Kaymayan bir zeminde dur.",
+     "en": {
+      "baslik": "Slip the loop on your ankle",
+      "anlatim": "Chajchas are often worn on the ankle for dancing, and can also go on the wrist. Slip the loop onto your ankle. It should not pinch or slide under your foot.",
+      "bak": "Does the loop stay above your foot?",
+      "kurtarma": "If it slips, hold the loop in your hand and only step with your foot.",
+      "ipucu": "Stand on a floor that is not slippery."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yerinde adım",
+     "anlatim": "Halkalı ayağınla bir ve üçte yere hafifçe bas. İki ve dörtte öteki ayağına geç. Ses halkalı ayaktan gelsin.",
+     "bak": "Dizin yumuşak mı?",
+     "kontrol": "Bir ve üçte toynak sesi, ötekilerde yalnız adım var.",
+     "kurtarma": "Dengen bozulursa bir yere tutun.",
+     "ipucu": "Hafif bas, zıplama.",
+     "en": {
+      "baslik": "Step in place",
+      "anlatim": "Step lightly on one and three with the foot that wears the loop. Shift to the other foot on two and four. Let the sound come from the foot with the loop.",
+      "bak": "Are your knees soft?",
+      "kurtarma": "If you lose your balance, hold on to something.",
+      "ipucu": "Step lightly, do not jump."
+     },
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Hızlı ve yavaş adım",
+     "anlatim": "Halkalı ayağınla ilk dört sayının her birinde yere dokun. Sonra beş ve yedide dokun, altı ve sekizde bekle.",
+     "bak": "Beşten sonra aralık açılıyor mu?",
+     "kontrol": "Dört sık sesten sonra iki seyrek ses duyuluyor.",
+     "kurtarma": "Ayağın yorulursa dur, öteki bileğe geç.",
+     "ipucu": "Dört sık, iki seyrek.",
+     "en": {
+      "baslik": "Quick and slow steps",
+      "anlatim": "Tap the floor with the looped foot on each of the first four counts. Then tap on five and seven, and wait on six and eight.",
+      "bak": "Does the spacing open up after five?",
+      "kurtarma": "If your foot tires, stop and change ankles.",
+      "ipucu": "Four close, two apart."
+     },
+     "hedef": {
+      "vurus": "X X X X X - X -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ayakla küçük dans",
+     "anlatim": "Bir ve üçte dokun, iki ve dörtte bekle. Beş, altı, yedide üst üste dokun, sekizde dur. Bu küçük dansı iki kez yap.",
+     "bak": "Sekizde ayağın yerde mi duruyor?",
+     "kontrol": "İki seyrek, üç sık ses ve bir duruş duyuluyor.",
+     "kurtarma": "Sıra karışırsa önce halkayı elinde sallayarak öğren.",
+     "ipucu": "Bekle, bekle, sonra üç adım.",
+     "en": {
+      "baslik": "A small foot dance",
+      "anlatim": "Tap on one and three, wait on two and four. Tap on five, six and seven in a row, and stop on eight. Do this little dance twice.",
+      "bak": "Is your foot resting on the floor on eight?",
+      "kurtarma": "If the order gets mixed up, learn it first by shaking the loop in your hand.",
+      "ipucu": "Wait, wait, then three steps."
+     },
+     "hedef": {
+      "vurus": "X - X - X X X -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    }
+   ]
+  }
+ ]
+}

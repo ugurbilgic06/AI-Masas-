@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "marimbula-1",
+   "enstruman": "marimbula",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Üstüne oturulan bas",
+   "en": "The bass you sit on",
+   "alt": "Oturuş ve ilk pes ses",
+   "alt_en": "Sitting and the first low sound",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kutunun üstüne otur",
+     "anlatim": "Marímbula, önünde metal diller olan büyük bir tahta kutudur. Kutuyu yere koy, üstüne otur. Bacaklarını aç, iki ayağını yere sağlam bas. Diller bacaklarının arasında kalsın.",
+     "bak": "Kutu altında kıpırdamadan duruyor mu?",
+     "kontrol": "Ayakların yerde, ellerin dillere rahat uzanıyor.",
+     "kurtarma": "Kutu oynuyorsa düz bir zemine geç.",
+     "ipucu": "Önce sağlam otur, sonra çal.",
+     "en": {
+      "baslik": "Sit on top of the box",
+      "anlatim": "The marímbula is a large wooden box with metal tongues on the front. Put it on the floor and sit on it. Open your legs and plant both feet firmly. The tongues are between your legs.",
+      "bak": "Does the box stay still beneath you?",
+      "kurtarma": "If the box rocks, move to a flat floor.",
+      "ipucu": "Sit firmly first, then play."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Pes dili çek",
+     "anlatim": "D pes dildir, çoğu çalgıda en uzun dil ortadadır. İşaret ve orta parmağını birlikte dilin ucuna koy, çekip bırak. Üç sayı dinle.",
+     "bak": "İki parmak birlikte mi çekiyor?",
+     "kontrol": "Kalın ve uzayan bir ses duyuluyor.",
+     "kurtarma": "Tırnağın takılıyorsa parmak etini kullan.",
+     "ipucu": "Çek ve bırak, zorlama.",
+     "en": {
+      "baslik": "Pluck the low tongue",
+      "anlatim": "D is the low tongue; on most instruments the longest one is in the middle. Put your index and middle fingers together on its tip, pull and let go. Listen for three counts.",
+      "bak": "Are two fingers pulling together?",
+      "kurtarma": "If your nail catches, use the flesh of the fingers.",
+      "ipucu": "Pull and let go, do not force it."
+     },
+     "hedef": {
+      "desen": "D---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve üçte bas",
+     "anlatim": "Bir ve üçte aynı dili çek, iki ve dörtte sesin uzamasını dinle. Diller metaldir. Parmağın acırsa bırak ve dinlen.",
+     "bak": "İkinci çekiş ilkiyle aynı güçte mi?",
+     "kontrol": "İki pes ses eşit aralıkla geliyor.",
+     "kurtarma": "Ses cılızsa dilin ucuna daha yakın yerden çek.",
+     "ipucu": "Çek, dinle, çek, dinle.",
+     "en": {
+      "baslik": "Bass on one and three",
+      "anlatim": "Pluck the same tongue on one and three, and listen to it ring on two and four. The tongues are metal. If your finger hurts, stop and rest.",
+      "bak": "Is the second pluck as strong as the first?",
+      "kurtarma": "If the sound is thin, pluck closer to the tip.",
+      "ipucu": "Pluck, listen, pluck, listen."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marimbula-2",
+   "enstruman": "marimbula",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kutu da davuldur",
+   "en": "The box is a drum too",
+   "alt": "Bir el dilde, bir el tahtada",
+   "alt_en": "One hand on the tongues, one on the wood",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Tahtaya vur",
+     "anlatim": "K kutuya elle vurmaktır. Bir elini dillerde beklet, ötekiyle kutunun yanına bir ve üçte hafifçe vur. Tahtanın kısa sesini dinle.",
+     "bak": "Vuran elin gevşek mi?",
+     "kontrol": "İki kısa tahta sesi var, diller sessiz.",
+     "kurtarma": "Diller de titriyorsa daha yandan vur.",
+     "ipucu": "Parmak ucu yeter.",
+     "en": {
+      "baslik": "Tap the wood",
+      "anlatim": "K means tapping the box with your hand. Rest one hand by the tongues and with the other tap the side of the box lightly on one and three. Listen to the short wooden sound.",
+      "bak": "Is the tapping hand loose?",
+      "kurtarma": "If the tongues shake too, tap further to the side.",
+      "ipucu": "Fingertips are enough."
+     },
+     "hedef": {
+      "desen": "K-K-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dil, tahta, dil, tahta",
+     "anlatim": "Bir ve üçte pes dili çek, iki ve dörtte öteki elinle tahtaya vur. İki el sırayla çalışsın.",
+     "bak": "Eller birbirini bekliyor mu?",
+     "kontrol": "Pes ses ve tahta sesi düzenli sırada.",
+     "kurtarma": "İki el birden gidiyorsa sayıları yüksek sesle söyle.",
+     "ipucu": "Çek, vur, çek, vur.",
+     "en": {
+      "baslik": "Tongue, wood, tongue, wood",
+      "anlatim": "Pluck the low tongue on one and three, and tap the wood with the other hand on two and four. Let the hands take turns.",
+      "bak": "Are the hands waiting for each other?",
+      "kurtarma": "If both hands move at once, say the counts out loud.",
+      "ipucu": "Pluck, tap, pluck, tap."
+     },
+     "hedef": {
+      "desen": "DKDK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tahtada ikili vuruş",
+     "anlatim": "Birde pes ses, iki-ve'de tahtaya iki kısa vuruş. Üçte pes ses, dörtte tahtaya tek vuruş. Pes ses vuruşların altında uzasın.",
+     "bak": "İki kısa vuruş tek sayıya sığıyor mu?",
+     "kontrol": "Tahta sesi önce çift, sonra tek duyuluyor.",
+     "kurtarma": "Sığmıyorsa yalnız bir ve ikiyi yinele.",
+     "ipucu": "Bas uzun, tahta kısa.",
+     "en": {
+      "baslik": "Paired taps on the wood",
+      "anlatim": "A low sound on one, two short taps on two-and. A low sound on three, one tap on four. Let the low sound ring beneath the taps.",
+      "bak": "Do the two short taps fit into one count?",
+      "kurtarma": "If they do not fit, repeat only counts one and two.",
+      "ipucu": "Long bass, short wood."
+     },
+     "hedef": {
+      "desen": "D-KKD-K-",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "marimbula-3",
+   "enstruman": "marimbula",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Pes ve tiz",
+   "en": "Low and high",
+   "alt": "İkinci dile geçiş",
+   "alt_en": "Moving to a second tongue",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kenardaki dil",
+     "anlatim": "T daha tiz bir dildir. Çok dilli kutularda uzun ve pes diller ortada, kısa ve tiz diller kenardadır. Birde ortadakini, üçte kenardakini çek.",
+     "bak": "İki ses arasında belirgin fark var mı?",
+     "kontrol": "Önce kalın, sonra daha ince bir ses geliyor.",
+     "kurtarma": "Fark azsa daha kenardaki dili seç.",
+     "ipucu": "Orta pes, kenar tiz.",
+     "en": {
+      "baslik": "The tongue at the edge",
+      "anlatim": "T is a higher tongue. On boxes with many tongues the long low ones are in the middle and the short high ones at the edges. Pluck the middle one on one and an edge one on three.",
+      "bak": "Is there a clear difference between the sounds?",
+      "kurtarma": "If the difference is small, choose a tongue nearer the edge.",
+      "ipucu": "Middle low, edge high."
+     },
+     "hedef": {
+      "desen": "D-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sırayla iki dil",
+     "anlatim": "Her sayıda bir ses çal: pes, tiz, pes, tiz. Bir sonraki dile elini erken götür, ama önceki sesi elinle susturma.",
+     "bak": "Elin doğru dilin önünde mi bekliyor?",
+     "kontrol": "Pes ve tiz sesler eşit aralıkla sıralanıyor.",
+     "kurtarma": "Dili şaşırıyorsan çalmadan yalnız yerlerini göster.",
+     "ipucu": "Göz önden gider.",
+     "en": {
+      "baslik": "Two tongues in turn",
+      "anlatim": "Play one sound on each count: low, high, low, high. Move your hand to the next tongue early, but do not damp the last sound.",
+      "bak": "Is your hand waiting in front of the right tongue?",
+      "kurtarma": "If you miss the tongue, just point to the places without playing.",
+      "ipucu": "The eye goes ahead."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç ses bir arada",
+     "anlatim": "Bir ve beşte pes, üç ve yedide tiz dili çek. Aradaki çift sayılarda tahtaya vur. Diller bas, tahta davul gibi duyulsun.",
+     "bak": "Tahta vuruşları hep çift sayıda mı?",
+     "kontrol": "Pes, tahta, tiz, tahta sırası iki kez duyuluyor.",
+     "kurtarma": "Karışırsa önce yalnız dilleri, sonra yalnız tahtayı çal.",
+     "ipucu": "Dil tek sayıda, tahta çift sayıda.",
+     "en": {
+      "baslik": "Three sounds together",
+      "anlatim": "Pluck low on one and five, high on three and seven. Tap the wood on the even counts in between. Let the tongues sound like a bass and the wood like a drum.",
+      "bak": "Are the taps always on the even counts?",
+      "kurtarma": "If it gets mixed up, play only the tongues, then only the wood.",
+      "ipucu": "Tongues on odd counts, wood on even."
+     },
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marimbula-4",
+   "enstruman": "marimbula",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Do ile Sol",
+   "en": "C and G",
+   "alt": "Bir örnek akortta kök ses ve beşli",
+   "alt_en": "Root and fifth in one sample tuning",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Kök ses ve beşli",
+     "anlatim": "Marímbulada tek bir akort yoktur. Altı dilli bir örnekte ortadan sağa Do, üstteki Do ve Sol vardır. Üstteki Do ile Sol'ü sırayla çal.",
+     "bak": "Sol, Do'dan daha tiz mi?",
+     "kontrol": "İki farklı ses sırayla, eşit aralıkla geliyor.",
+     "kurtarma": "Kendi çalgın farklı akortluysa pes ve tiz iki dil seç.",
+     "ipucu": "En yalın eşlik: kök ses ve beşli.",
+     "en": {
+      "baslik": "Root and fifth",
+      "anlatim": "There is no single marímbula tuning. In one six-tongue example the tongues from the middle to the right are C, the C above it and G. Play the upper C and the G in turn.",
+      "bak": "Is G higher than C?",
+      "kurtarma": "If your instrument is tuned differently, choose one lower and one higher tongue.",
+      "ipucu": "The plainest accompaniment: root and fifth."
+     },
+     "hedef": {
+      "notalar": "C3 G3 C3 G3",
+      "sureler": "1 1 1 1",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En pes Do'dan başla",
+     "anlatim": "Şimdi ortadaki en pes Do'yu ekle. Sıra: pes Do, üstteki Do, Sol, yine üstteki Do. Her ses bir sayı sürer.",
+     "bak": "İlk ses en kalın olan mı?",
+     "kontrol": "Sesler yükseliyor, sonra bir basamak geri iniyor.",
+     "kurtarma": "Sırayı şaşırırsan dillerin yerini söyleyerek çal.",
+     "ipucu": "Orta, yanı, kenar, yanı.",
+     "en": {
+      "baslik": "Start from the lowest C",
+      "anlatim": "Now add the lowest C in the middle. The order is low C, upper C, G, upper C again. Each sound lasts one count.",
+      "bak": "Is the first sound the deepest one?",
+      "kurtarma": "If you lose the order, name the place of each tongue as you play.",
+      "ipucu": "Middle, next, edge, next."
+     },
+     "hedef": {
+      "notalar": "C2 C3 G3 C3",
+      "sureler": "1 1 1 1",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun başla, uzun bitir",
+     "anlatim": "Pes Do iki sayı sürsün. Ardından Sol ve üstteki Do birer sayı. Sonunda pes Do'ya dön ve dört sayı boyunca uzat.",
+     "bak": "Son ses dört sayı boyunca duyuluyor mu?",
+     "kontrol": "Parça başladığı pes sese dönüp bitiyor.",
+     "kurtarma": "Erken geçiyorsan ilk seste iki'ye kadar say.",
+     "ipucu": "İki, bir, bir, dört.",
+     "en": {
+      "baslik": "Begin long, end long",
+      "anlatim": "Let the low C last two counts. Then G and the upper C get one count each. Finally return to the low C and let it ring for four counts.",
+      "bak": "Can you hear the last sound for four counts?",
+      "kurtarma": "If you move on too soon, count to two on the first sound.",
+      "ipucu": "Two, one, one, four."
+     },
+     "hedef": {
+      "notalar": "C2 G3 C3 C2",
+      "sureler": "2 1 1 4",
+      "tempo": 66
+     }
+    }
+   ]
+  },
+  {
+   "id": "marimbula-5",
+   "enstruman": "marimbula",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Changüí'nin yeri",
+   "en": "The place of changüí",
+   "alt": "İki ve dörtte çalmak",
+   "alt_en": "Playing on two and four",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Birde sus",
+     "anlatim": "Doğu Küba'nın changüí müziğinde marímbula çoğunlukla ikinci ve dördüncü vuruşta girer. Birde sus, ikide pes, üçte sus, dörtte tiz dili çek.",
+     "bak": "Birinci sayıda elin bekliyor mu?",
+     "kontrol": "Sesler yalnız iki ve dörtte.",
+     "kurtarma": "Bire kayıyorsan ayağını bire bas.",
+     "ipucu": "Ayak bir ve üçte, el iki ve dörtte.",
+     "en": {
+      "baslik": "Stay silent on one",
+      "anlatim": "In the changüí of eastern Cuba the marímbula mostly comes in on the second and fourth beats. Rest on one, pluck low on two, rest on three, pluck high on four.",
+      "bak": "Does your hand wait on count one?",
+      "kurtarma": "If you slide onto one, put your foot down on one.",
+      "ipucu": "Foot on one and three, hand on two and four."
+     },
+     "hedef": {
+      "desen": "-D-T",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dördün ve'si",
+     "anlatim": "İkinci ses bazen dördün üstüne değil, ve'sine düşer. İkide pes dili çek. Dörtte bekle, dört-ve'de tiz dili çek.",
+     "bak": "Son ses dördün hemen ardından mı?",
+     "kontrol": "Pes ses iki'de, tiz ses yeni bir'den az önce geliyor.",
+     "kurtarma": "Yakalayamıyorsan dört-ve sözünü yüksek söyle.",
+     "ipucu": "İki ... dört-VE.",
+     "en": {
+      "baslik": "The and of four",
+      "anlatim": "Sometimes the second sound falls not on four but on its and. Pluck low on two. Wait on four and pluck high on four-and.",
+      "bak": "Does the last sound come right after four?",
+      "kurtarma": "If you cannot catch it, say four-and out loud.",
+      "ipucu": "Two ... four-AND."
+     },
+     "hedef": {
+      "desen": "--D----T",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tahta zamanı taşısın",
+     "anlatim": "Changüí çalanlar dilleri çekerken kutuya da vurup zamanı taşır. Tek sayılarda tahtaya vur, çift sayılarda sırayla pes ve tiz dili çek. Bu sade diziliş derse özgüdür.",
+     "bak": "Tahta sesi dillerden daha hafif mi?",
+     "kontrol": "Tahta ve dil sesleri bir düzende birbirini izliyor.",
+     "kurtarma": "Eller karışırsa -D-T kalıbına dön.",
+     "ipucu": "Tahta birde, bas ikide.",
+     "en": {
+      "baslik": "Let the wood carry time",
+      "anlatim": "Changüí players strike the box as well as plucking, to carry the time. Tap the wood on the odd counts, and pluck low and high in turn on the even ones. This plain layout was made for the lesson.",
+      "bak": "Is the wood softer than the tongues?",
+      "kurtarma": "If your hands get mixed up, go back to the -D-T pattern.",
+      "ipucu": "Wood on one, bass on two."
+     },
+     "hedef": {
+      "desen": "KDKTKDKT",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marimbula-6",
+   "enstruman": "marimbula",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Mento ve küçük parça",
+   "en": "Mento and a small piece",
+   "alt": "Son vuruşa ağırlık ve bitiş",
+   "alt_en": "Weight on the last beat, and an ending",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ağırlık dörtte",
+     "anlatim": "Jamaika'da bu çalgıya rumba kutusu denir ve mento çalınır. Mento yavaştır, dört vuruşun sonuncusu ağırdır. Üç hafif tahta vuruşundan sonra dörtte pes dili çek.",
+     "bak": "Dörtteki ses en güçlüsü mü?",
+     "kontrol": "Üç hafif vuruşu bir ağır pes ses izliyor.",
+     "kurtarma": "Tahta bastırıyorsa yalnız iki parmakla vur.",
+     "ipucu": "Hafif, hafif, hafif, ağır.",
+     "en": {
+      "baslik": "Weight on four",
+      "anlatim": "In Jamaica this instrument is called the rhumba box and plays mento. Mento is slow, with a heavy last beat of four. After three light taps, pluck the low tongue on four.",
+      "bak": "Is the sound on four the strongest?",
+      "kurtarma": "If the wood is too loud, tap with only two fingers.",
+      "ipucu": "Light, light, light, heavy."
+     },
+     "hedef": {
+      "desen": "KKKD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aynı seslerle iki düzen",
+     "anlatim": "İlk dört sayıda pes ve tiz sesi bir ve üçte çal. Sonraki dört sayıda aynı iki sesi ikide ve dörtte çal, yani altıncı ve sekizinci sayıda.",
+     "bak": "Beşinci sayıda susuyor musun?",
+     "kontrol": "İlk yarı düz, ikinci yarı geriden gelen bir his veriyor.",
+     "kurtarma": "Beşte çalıyorsan o sayıda ayağını vur.",
+     "ipucu": "Önce tek, sonra çift sayılar.",
+     "en": {
+      "baslik": "Two layouts with the same sounds",
+      "anlatim": "In the first four counts play low and high on one and three. In the next four play the same two sounds on two and four, that is on counts six and eight.",
+      "bak": "Are you silent on count five?",
+      "kurtarma": "If you play on five, stamp your foot on that count.",
+      "ipucu": "Odd counts first, then even."
+     },
+     "hedef": {
+      "desen": "D-T--D-T",
+      "tempo": 63,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "On altı sayılık parça",
+     "anlatim": "Sekiz sayı pes, tahta, tiz, tahta çal. Dört sayı changüí gibi iki ve dörtte gir. Son dört sayıda üç hafif vuruş ve bir pes sesle bitir. Parça derse özgüdür.",
+     "bak": "Üç bölümün geçişini duyuyor musun?",
+     "kontrol": "Dolu, seyrek ve ağır biten üç bölüm ayrılıyor.",
+     "kurtarma": "Uzun gelirse her bölümü ayrı ayrı çalış.",
+     "ipucu": "Son pes sesi bırak uzasın.",
+     "en": {
+      "baslik": "A sixteen-count piece",
+      "anlatim": "For eight counts play low, wood, high, wood. For four counts come in on two and four as in changüí. In the last four finish with three light taps and one low sound. The piece was made for the lesson.",
+      "bak": "Do you hear the change between the three parts?",
+      "kurtarma": "If it feels long, practise each part separately.",
+      "ipucu": "Let the last low sound ring."
+     },
+     "hedef": {
+      "desen": "DKTKDKTK-D-TKKKD",
+      "tempo": 69,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

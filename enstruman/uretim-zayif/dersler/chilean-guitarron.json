@@ -1,0 +1,461 @@
+{
+ "dersler": [
+  {
+   "id": "chilean-guitarron-1",
+   "enstruman": "chilean-guitarron",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yirmi beş telle tanış",
+   "en": "Meet twenty-five strings",
+   "alt": "Tutuş, tel sıraları ve başparmak",
+   "alt_en": "Holding, courses and the thumb",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Guitarrónu yerleştir",
+     "anlatim": "Otur, gövdenin belini sağ uyluğuna dayat. Sapı biraz yukarı kaldır. Klasik gitar tutuşuna benzer. Guitarrón, Şili'de şiir söyleyenlere eşlik eden 25 telli bir çalgıdır.",
+     "bak": "Gövdenin beli sağ uyluğunda mı?",
+     "kontrol": "Çalgı uyluğumda duruyor, sapı yukarı bakıyor.",
+     "kurtarma": "Kayıyorsa sapı biraz daha kaldır ve yeniden yerleştir.",
+     "ipucu": "Bel uylukta, sap yukarıda.",
+     "en": {
+      "baslik": "Place the guitarrón",
+      "anlatim": "Sit down and rest the waist of the body on your right thigh. Raise the neck a little. It is similar to holding a guitar. The guitarrón is a 25-string instrument from Chile that accompanies people who sing poetry.",
+      "bak": "Is the waist on your right thigh?",
+      "kurtarma": "If it slides, raise the neck a little more and place it again.",
+      "ipucu": "Waist on the thigh, neck up."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Beş sıra, dört küçük şeytan",
+     "anlatim": "Teller sapta beş sıraya ayrılır; her sırada üç ile altı tel vardır ve hepsi birlikte çalınır. Çalgı kucağındayken yukarıdan aşağı V, IV, III, II, I diye sayılır. Sapın iki yanındaki kısa dört tele \"diablito\", küçük şeytan denir. Teller çok gergindir, akordu bir ustaya bırak.",
+     "bak": "Beş sırayı ayırt edebiliyor musun?",
+     "kontrol": "V. sırayı ve I. sırayı gösterebiliyorum.",
+     "kurtarma": "Karışıyorsa teller arasındaki geniş boşlukları izle.",
+     "ipucu": "Beş sıra, dört diablito.",
+     "en": {
+      "baslik": "Five courses, four little devils",
+      "anlatim": "On the neck the strings form five courses; each has three to six strings that are played together. In playing position count them from top to bottom as V, IV, III, II, I. The four short strings beside the neck are called diablitos, little devils. The strings are very tight, so leave the tuning to someone experienced.",
+      "bak": "Can you tell the five courses apart?",
+      "kurtarma": "If you mix them up, follow the wider gaps between the groups.",
+      "ipucu": "Five courses, four diablitos."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Başparmak V. sırada",
+     "anlatim": "Sağ serçe parmağını köprünün yakınına hafifçe daya. Başparmağınla V. sıranın bütün tellerini tek harekette çal. D bu sıra, çizgi sus demek. Birde ve üçte çal, sus vuruşlarında çınlasın.",
+     "bak": "Başparmağın sıranın bütün tellerine değiyor mu?",
+     "kontrol": "Birkaç tel tek ses gibi birlikte çıkıyor.",
+     "kurtarma": "Yalnız bir tel duyuyorsan başparmağını biraz daha derinden geçir.",
+     "ipucu": "Bir sıra, bir hareket.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Thumb on course V",
+      "anlatim": "Rest your right little finger lightly near the bridge. Play all the strings of course V with one movement of your thumb. D is this course and a dash is a rest. Play on one and three and let it ring on the rests.",
+      "bak": "Does your thumb touch every string of the course?",
+      "kurtarma": "If you hear only one string, move the thumb through a little deeper.",
+      "ipucu": "One course, one movement."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört eşit başparmak",
+     "anlatim": "Aynı V. sırayı her vuruşta bir kez çal. Serçe parmağın yerinde kalsın, ama bastırmasın. İki ölçü sonra elini kaldırıp gevşet. Elin ağrırsa dur.",
+     "bak": "Vuruşların gücü eşit mi?",
+     "kontrol": "Sekiz eşit ses duyuyorum.",
+     "kurtarma": "Ses pürüzlüyse tırnağının kenarını kontrol et.",
+     "ipucu": "Serçe durur, başparmak çalar.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 63,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Four even thumb strokes",
+      "anlatim": "Play course V once on every beat. Keep your little finger in place without pressing. After two bars lift your hand and relax it. Stop if your hand hurts.",
+      "bak": "Are the strokes equally strong?",
+      "kurtarma": "If the sound is rough, check the edge of your nail.",
+      "ipucu": "Little finger rests, thumb plays."
+     }
+    }
+   ]
+  },
+  {
+   "id": "chilean-guitarron-2",
+   "enstruman": "chilean-guitarron",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Başparmak üç sırada gezer",
+   "en": "The thumb walks over three courses",
+   "alt": "V, IV ve III: Re, Sol, Do",
+   "alt_en": "V, IV and III: D, G, C",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Beşten üçe",
+     "anlatim": "Başparmak üç sırayı çalar: V, IV ve III. Alışılmış akortta bunlar Re, Sol, Do'dur. Birde V, ikide IV, üçte III çal, dörtte sus. X her vuruşta bir sıra demek.",
+     "bak": "Her vuruşta tek bir sıra mı çalıyorsun?",
+     "kontrol": "Üç ayrı sıra sırayla duyuluyor.",
+     "kurtarma": "Başparmağın iki sıraya birden değiyorsa hareketi küçült.",
+     "ipucu": "Beş, dört, üç, sus.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "From five to three",
+      "anlatim": "The thumb plays three courses: V, IV and III. In the usual tuning they are D, G and C. Play V on one, IV on two, III on three, and rest on four. X means one course on each beat.",
+      "bak": "Do you play only one course per beat?",
+      "kurtarma": "If your thumb hits two courses at once, make the movement smaller.",
+      "ipucu": "Five, four, three, rest."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Geri dön",
+     "anlatim": "Birde III, ikide IV, üçte V, dörtte sus. Başparmak bu kez öbür yöne yürür. Aynı kalıbı iki kez çal ve her sırayı tam çınlat.",
+     "bak": "Son ses V. sıradan mı geliyor?",
+     "kontrol": "Sıralar öncekinin tersine geliyor.",
+     "kurtarma": "Sırayı kaçırırsan önce çalmadan parmağını yalnız değdir.",
+     "ipucu": "Üç, dört, beş, sus.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Walk back",
+      "anlatim": "Play III on one, IV on two, V on three, and rest on four. This time the thumb walks the other way. Play the pattern twice and let each course ring fully.",
+      "bak": "Does the last sound come from course V?",
+      "kurtarma": "If you miss a course, first just touch them without playing.",
+      "ipucu": "Three, four, five, rest."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü ölçü",
+     "anlatim": "Şimdi ölçü üç vuruş. Birinci ölçü V, IV, IV. İkinci ölçü V, III, III. Her ölçünün birinci sesi biraz daha güçlü olsun. Bu bir alıştırmadır.",
+     "bak": "Her ölçü V ile mi başlıyor?",
+     "kontrol": "Güçlü, hafif, hafif diye sayabiliyorum.",
+     "kurtarma": "Vurgu kaybolursa V'yi tek başına çalıp say.",
+     "ipucu": "V, sonra iki kez komşusu.",
+     "hedef": {
+      "vurus": "X X X X X X",
+      "tempo": 66,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Three in a bar",
+      "anlatim": "Now the bar has three beats. Bar one is V, IV, IV. Bar two is V, III, III. Make the first sound of each bar a little stronger. This is an exercise.",
+      "bak": "Does every bar begin with V?",
+      "kurtarma": "If the accent disappears, play only V and count.",
+      "ipucu": "V, then its neighbour twice."
+     }
+    }
+   ]
+  },
+  {
+   "id": "chilean-guitarron-3",
+   "enstruman": "chilean-guitarron",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İşaret ve orta parmak",
+   "en": "Index and middle finger",
+   "alt": "II. ve I. sıra: Mi ve La",
+   "alt_en": "Courses II and I: E and A",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İşaret parmağı II. sırada",
+     "anlatim": "İşaret parmağın II. sırayı çalar; alışılmış akortta Mi. T bu sıra demek. Birde ve üçte T çal, iki ve dörtte sus. Sıradaki üç tel birlikte çınlasın.",
+     "bak": "İşaret parmağın yalnız II. sıraya mı değiyor?",
+     "kontrol": "II. sıra tek ses gibi çınlıyor.",
+     "kurtarma": "Komşu sıra da çalıyorsa parmağını daha küçük çek.",
+     "ipucu": "İşaret II'nin.",
+     "hedef": {
+      "desen": "T-T-T-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Index on course II",
+      "anlatim": "Your index finger plays course II, which is E in the usual tuning. T means this course. Play T on one and three, rest on two and four. Let its three strings ring together.",
+      "bak": "Does your index touch only course II?",
+      "kurtarma": "If the next course sounds too, use a smaller stroke.",
+      "ipucu": "Index owns II."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Orta parmak I. sırada",
+     "anlatim": "Orta parmağın I. sırayı çalar; alışılmış akortta La. K bu sıra demek. Birde ve ikide T, üçte ve dörtte K çal. İşaret işaret, orta orta.",
+     "bak": "Üçte parmak değişiyor mu?",
+     "kontrol": "İki T, iki K duyuyorum.",
+     "kurtarma": "Aynı parmağı kullanıyorsan yavaşla ve parmağının adını söyle.",
+     "ipucu": "Orta I'in.",
+     "hedef": {
+      "desen": "TTKKTTKK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Middle finger on course I",
+      "anlatim": "Your middle finger plays course I, which is A in the usual tuning. K means this course. Play T on one and two, K on three and four. Index index, middle middle.",
+      "bak": "Does the finger change on three?",
+      "kurtarma": "If you use the same finger, slow down and say the name of the finger.",
+      "ipucu": "Middle owns I."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç parmak buluşur",
+     "anlatim": "Başparmakla V. sıra D, işaretle II. sıra T, ortayla I. sıra K. Birde D, ikide T, üçte K çal, dörtte sus. Üçü de sonuna kadar çınlasın. Bu çalgı taranmaz, sıralar tek tek çekilir.",
+     "bak": "Her sırayı kendi parmağı mı çalıyor?",
+     "kontrol": "Üç ses sonunda birlikte çınlıyor.",
+     "kurtarma": "Bir ses kesiliyorsa parmağın geri dönüp teli susturuyordur.",
+     "ipucu": "Baş, işaret, orta, dinle.",
+     "hedef": {
+      "desen": "DTK-DTK-",
+      "tempo": 58,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three fingers meet",
+      "anlatim": "Thumb on course V is D, index on course II is T, middle on course I is K. Play D on one, T on two, K on three, and rest on four. Let all three ring to the end. This instrument is not strummed; the courses are picked one by one.",
+      "bak": "Does each course get its own finger?",
+      "kurtarma": "If a sound is cut off, your finger is falling back and stopping the strings.",
+      "ipucu": "Thumb, index, middle, listen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "chilean-guitarron-4",
+   "enstruman": "chilean-guitarron",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Akan parmaklar",
+   "en": "Flowing fingers",
+   "alt": "Yarım vuruşlarla tek tek çekiş",
+   "alt_en": "Picking in half beats",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Gidip gelen dörtlü",
+     "anlatim": "Birde D, ikide T, üçte K, dörtte T çal. Artık sus yok: baş, işaret, orta, işaret. Sağ serçe parmağın köprünün yakınında destek olsun.",
+     "bak": "Dördüncü vuruşta işaret mi çalıyor?",
+     "kontrol": "Kesintisiz dört ses dönüp duruyor.",
+     "kurtarma": "Takılırsan parmakların adını söyleyerek çal.",
+     "ipucu": "Baş, işaret, orta, işaret.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 63,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Four in a circle",
+      "anlatim": "Play D on one, T on two, K on three, T on four. There is no rest now: thumb, index, middle, index. Let your right little finger give support near the bridge.",
+      "bak": "Does the index play on beat four?",
+      "kurtarma": "If you get stuck, say the finger names while playing.",
+      "ipucu": "Thumb, index, middle, index."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yarım vuruşlarla",
+     "anlatim": "Aynı sırayı ikiye bölünmüş vuruşlarda çal. Birde D ve T, ikide K ve T, üçte yalnız D, dörtte sus. \"Bir ve iki ve üç\" diye say.",
+     "bak": "Dört çabuk ses eşit mi?",
+     "kontrol": "Çabuk dört ses ve bir uzun ses duyuyorum.",
+     "kurtarma": "Koşuyorsan tempoyu 45'e indir.",
+     "ipucu": "Dört çabuk, bir uzun.",
+     "hedef": {
+      "desen": "DTKTD---",
+      "tempo": 52,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "In half beats",
+      "anlatim": "Play the same order with the beat split in two. D and T on one, K and T on two, only D on three, rest on four. Count \"one and two and three\".",
+      "bak": "Are the four quick notes even?",
+      "kurtarma": "If you rush, bring the tempo down to 45.",
+      "ipucu": "Four quick, one long."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Diablitoları dinle",
+     "anlatim": "Sapın iki yanındaki dört kısa telden birini tek başına hafifçe çek. Bunlara basılmaz, hep boş çınlar ve akora parlaklık katar. Hangisi daha ince geliyor? Bir guitarrón kaydında da bu parıltıyı ara.",
+     "bak": "Kısa telin sesi öbürlerinden ince mi?",
+     "kontrol": "Diablitonun sesini beş sıradan ayırabiliyorum.",
+     "kurtarma": "Bulamıyorsan sapın iki yanındaki en kısa tellere bak.",
+     "ipucu": "Küçük tel, parlak ses.",
+     "en": {
+      "baslik": "Listen to the diablitos",
+      "anlatim": "Gently pluck one of the four short strings beside the neck by itself. They are never pressed; they always ring open and add shine to the chord. Which one sounds higher? Look for this sparkle in a guitarrón recording too.",
+      "bak": "Is the short string higher than the others?",
+      "kurtarma": "If you cannot find them, look at the shortest strings on both sides of the neck.",
+      "ipucu": "Small string, bright sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "chilean-guitarron-5",
+   "enstruman": "chilean-guitarron",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Dört sesle yukarı",
+   "en": "Four notes upward",
+   "alt": "Sol, La, Si ve Do",
+   "alt_en": "G, A, B and C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Sol ve La boş telde",
+     "anlatim": "Başparmakla IV. sıra Sol, orta parmakla I. sıra La. İkisi de boş. Birde Sol, ikide La, üçte Sol, dörtte La çal. Yan yana iki nota, çalgıda birbirinden uzak iki sıradadır.",
+     "bak": "Sol'ü başparmak, La'yı orta parmak mı çalıyor?",
+     "kontrol": "Birbirine komşu iki nota sırayla geliyor.",
+     "kurtarma": "Araya II. veya III. sıra giriyorsa parmaklarını önceden yerleştir.",
+     "ipucu": "Dördüncü, birinci, dördüncü, birinci.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 58,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "G and A on open strings",
+      "anlatim": "Thumb on course IV gives G, middle finger on course I gives A. Both are open. Play G on one, A on two, G on three, A on four. The two notes are neighbours, but the courses are far apart.",
+      "bak": "Does the thumb play G and the middle finger A?",
+      "kurtarma": "If course II or III slips in, set your fingers in place first.",
+      "ipucu": "Four, one, four, one."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Si için bir parmak bas",
+     "anlatim": "I. sırada ikinci perde aralığına sol elinin 3 numaralı parmağıyla bas: Si çıkar. Sıranın üç teline birden bas. Birde La, ikide Si, üçte La çal, dörtte sus. Parmağın acırsa dinlen.",
+     "bak": "Parmağın sıradaki üç tele birden basıyor mu?",
+     "kontrol": "Si cızırdamadan çınlıyor.",
+     "kurtarma": "Cızırtı varsa parmağını perde teline yaklaştır.",
+     "ipucu": "Boş La, basılı Si.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Press one finger for B",
+      "anlatim": "On course I press in the second fret space with finger 3 of your left hand: you get B. Press all three strings of the course together. Play A on one, B on two, A on three, and rest on four. Rest if your finger hurts.",
+      "bak": "Does your finger press all three strings?",
+      "kurtarma": "If it buzzes, move your finger closer to the fret.",
+      "ipucu": "Open A, pressed B."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sol, La, Si, Do",
+     "anlatim": "Birde IV. sıra Sol, ikide I. sıra La, üçte I. sırada ikinci aralık Si, dörtte III. sıra boş Do. Sağ el: baş, orta, orta, baş. Boş teller çınlamaya devam etsin.",
+     "bak": "Do'yu başparmak III. sırada mı çalıyor?",
+     "kontrol": "Sesler basamak basamak ilerliyor ve birbirine karışıp çınlıyor.",
+     "kurtarma": "Kaybolursan her notayı iki kez çal.",
+     "ipucu": "Dört, bir, bir, üç.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 54,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "G, A, B, C",
+      "anlatim": "Course IV is G on one, course I is A on two, course I in the second space is B on three, open course III is C on four. Right hand: thumb, middle, middle, thumb. Let the open strings keep ringing.",
+      "bak": "Does the thumb play C on course III?",
+      "kurtarma": "If you get lost, play each note twice.",
+      "ipucu": "Four, one, one, three."
+     }
+    }
+   ]
+  },
+  {
+   "id": "chilean-guitarron-6",
+   "enstruman": "chilean-guitarron",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Şaire giriş",
+   "en": "An introduction for the poet",
+   "alt": "Küçük bir giriş parçası",
+   "alt_en": "A small introduction",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Toquío ne işe yarar",
+     "anlatim": "Şarkıcı on dizelik bir şiir söyler; guitarrónun her ezgi için çaldığı kalıba \"toquío\" denir. Bir canto a lo poeta kaydı aç. Çalgının sesten önce girişini ve dizeler arasındaki kısa duruşları bul.",
+     "bak": "Çalgı sesten önce mi başlıyor?",
+     "kontrol": "Giriş ile şarkının başladığı yeri ayırıyorum.",
+     "kurtarma": "Dizeleri kaçırıyorsan yalnız ilk dört dizeyi dinle.",
+     "ipucu": "Önce çalgı, sonra şiir.",
+     "en": {
+      "baslik": "What a toquío does",
+      "anlatim": "The singer performs a ten-line poem; the pattern the guitarrón plays for each melody is called a toquío. Play a recording of canto a lo poeta. Find the introduction before the voice and the short pauses between lines.",
+      "bak": "Does the instrument start before the voice?",
+      "kurtarma": "If you lose the lines, listen only to the first four.",
+      "ipucu": "First the instrument, then the poem."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Giriş cümlesi",
+     "anlatim": "Bu kalıp bu ders için yazıldı. Birinci ölçü: D, T, K, sus. İkinci ölçü: D, T, D, sus. İlk ölçü soru gibi, ikincisi cevap gibi kalsın.",
+     "bak": "İkinci ölçü D ile mi bitiyor?",
+     "kontrol": "İki cümlenin sonu farklı duyuluyor.",
+     "kurtarma": "Son D'yi unutuyorsan ikinci ölçüyü ayrı çalış.",
+     "ipucu": "Sor: K. Cevapla: D.",
+     "hedef": {
+      "desen": "DTK-DTD-",
+      "tempo": 58,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "An opening phrase",
+      "anlatim": "This pattern was written for this lesson. Bar one: D, T, K, rest. Bar two: D, T, D, rest. Let bar one sound like a question and bar two like an answer.",
+      "bak": "Does bar two end on D?",
+      "kurtarma": "If you forget the last D, practise bar two alone.",
+      "ipucu": "Ask: K. Answer: D."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük giriş parçası",
+     "anlatim": "Üç ölçü çal. Bir: D, T, K, sus. İki: yarım vuruşlarla D T K T, sonra D ve sus. Üç: D, sus, D, sus. Son iki sesi yavaş bırak, sanki şiir başlayacakmış gibi.",
+     "bak": "İkinci ölçüde tempo aynı kalıyor mu?",
+     "kontrol": "Parça iki ayrı D ile sakin bitiyor.",
+     "kurtarma": "İkinci ölçü zorsa bütün parçayı daha yavaş çal.",
+     "ipucu": "Sakin, akan, sakin.",
+     "hedef": {
+      "desen": "D-T-K---DTKTD---D---D---",
+      "tempo": 52,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A small introduction",
+      "anlatim": "Play three bars. One: D, T, K, rest. Two: D T K T in half beats, then D and a rest. Three: D, rest, D, rest. Play the last two notes calmly, as if the poem were about to begin.",
+      "bak": "Does the tempo stay the same in bar two?",
+      "kurtarma": "If bar two is hard, play the whole piece more slowly.",
+      "ipucu": "Calm, flowing, calm."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+  "dersler": [
+    {
+      "id": "electro-theremin-1",
+      "enstruman": "electro-theremin",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki elin iki işi",
+      "en": "Two hands, two jobs",
+      "alt": "Sağ parmak anahtar, sol el ses gücü",
+      "alt_en": "Right finger on the switch, left hand on the volume",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sürgüyü ve düğmeyi bul",
+          "anlatim": "Elektroteremin, elini havada gezdirdiğin tereminden farklıdır: ona dokunursun. Sağ elini perde sürgüsüne, işaret parmağını küçük anahtara koy. Sol elin ses düğmesinde dursun.",
+          "bak": "Sağ işaret parmağın anahtarın üstünde mi?",
+          "kontrol": "Sağ el sürgüde, sol el ses düğmesinde.",
+          "kurtarma": "Çalgın başka düzendeyse önce anahtarı, sonra düğmeyi ara.",
+          "ipucu": "Sağ el perde, sol el güç.",
+          "en": {
+            "baslik": "Find the slide and the knob",
+            "anlatim": "Unlike the theremin, which is played in the air, you touch an electro-theremin. Put your right hand on the pitch slide with the index finger on the small switch. Rest your left hand on the volume knob.",
+            "bak": "Is your right index finger on the switch?",
+            "kurtarma": "If your instrument is laid out differently, look for the switch first and then the knob.",
+            "ipucu": "Right hand for pitch, left hand for loudness."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dokun ve bırak",
+          "anlatim": "X anahtara dokunup sesi başlatmak demek. Önce sesi iyice kıs. Birde dokun, üçe kadar bas, dörtte bırak. Dokununca ses var, bırakınca yok.",
+          "bak": "Dörtte ses tamamen kesildi mi?",
+          "kontrol": "Üç sayılık ses ve bir sayılık sessizlik duyuyorsun.",
+          "kurtarma": "Ses hiç yoksa sol elinle düğmeyi azıcık aç.",
+          "ipucu": "Kısık başla, yavaş aç.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Touch and release",
+            "anlatim": "X means touch the switch and start the sound. First turn the volume well down. Touch on one, hold through three, release on four. Touching gives sound, letting go gives silence.",
+            "bak": "Did the sound stop completely on four?",
+            "kurtarma": "If there is no sound, open the knob a little with your left hand.",
+            "ipucu": "Start low, open slowly."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört kısa ses",
+          "anlatim": "Her sayıda anahtara kısa dokun ve hemen bırak. Sürgü yerinden oynamasın. İşaret parmağın ne kadar çabuksa sesler o kadar kesik gelir.",
+          "bak": "Sürgü yerinde duruyor mu?",
+          "kontrol": "Aynı yükseklikte dört ayrı kısa ses var.",
+          "kurtarma": "Sesler birleşiyorsa parmağını biraz daha yukarı kaldır.",
+          "ipucu": "Yalnız parmak oynar.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Four short sounds",
+            "anlatim": "Tap the switch briefly on every count and let go at once. The slide does not move. The quicker your index finger, the more detached the notes.",
+            "bak": "Is the slide staying put?",
+            "kurtarma": "If the notes join up, lift your finger a little higher.",
+            "ipucu": "Only the finger moves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "electro-theremin-2",
+      "enstruman": "electro-theremin",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İşaretten işarete",
+      "en": "From mark to mark",
+      "alt": "Çizili klavye sana yolu gösterir",
+      "alt_en": "The drawn keyboard shows the way",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İşaretlere bak",
+          "anlatim": "Sürgünün yanında notaların yerini gösteren çizili bir klavye bulunur. Anahtara basmadan sürgüyü bir işaretten ötekine götür. Gözünle iki komşu işaret seç: A ve B diyelim.",
+          "bak": "İbre işaretin tam üstünde mi?",
+          "kontrol": "Sessizce A’dan B’ye gidip geri dönebiliyorsun.",
+          "kurtarma": "Kaçırıyorsan yaklaşınca yavaşla.",
+          "ipucu": "Önce göz, sonra el.",
+          "en": {
+            "baslik": "Look at the marks",
+            "anlatim": "Beside the slide there is a drawn keyboard showing where the notes are. Without pressing the switch, move the slide from one mark to another. Choose two neighbouring marks and call them A and B.",
+            "bak": "Is the pointer right on the mark?",
+            "kurtarma": "If you overshoot, slow down as you get close.",
+            "ipucu": "Eye first, then hand."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sessizce taşı",
+          "anlatim": "Birde A işaretinde kısa bir ses ver. İkide anahtarı bırakıp sürgüyü B’ye götür, üçte orada çal. Dörtte sessizce A’ya dön.",
+          "bak": "Taşırken ses çıktı mı?",
+          "kontrol": "Arada kayma duyulmadan iki ayrı nota geliyor.",
+          "kurtarma": "Kayma duyuluyorsa parmağını daha erken kaldır.",
+          "ipucu": "Kaldır, taşı, dokun.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Move in silence",
+            "anlatim": "On one, play a short note at mark A. On two, release the switch and move the slide to B; play there on three. Return silently to A on four.",
+            "bak": "Did you hear anything while moving?",
+            "kurtarma": "If you hear a slide, lift your finger earlier.",
+            "ipucu": "Lift, move, touch."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç basamak",
+          "anlatim": "Üç komşu işaret seç. İlk ölçüde sırayla çık, dörtte sus. İkinci ölçüde sırayla in, yine sus. Her sayının arasında anahtarı bırak.",
+          "bak": "Her nota işaretinin üstünde mi başladı?",
+          "kontrol": "Üç basamak çıkıp üç basamak indiğin duyuluyor.",
+          "kurtarma": "Zorsa yalnız iki işaretle çalış.",
+          "ipucu": "İşaret sana söz verir, kulağın denetler.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Three steps",
+            "anlatim": "Choose three neighbouring marks. Climb them in the first bar and rest on four; come down in the second bar and rest again. Release the switch between counts.",
+            "bak": "Did every note start on its mark?",
+            "kurtarma": "If it is hard, work with two marks only.",
+            "ipucu": "The mark promises, your ear checks."
+          }
+        }
+      ]
+    },
+    {
+      "id": "electro-theremin-3",
+      "enstruman": "electro-theremin",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kayan ses",
+      "en": "The sliding sound",
+      "alt": "Anahtarı bırakmadan yol al",
+      "alt_en": "Travel without letting go of the switch",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı uzun kayış",
+          "anlatim": "Birde bas ve anahtarı bırakma. Sürgüyü ses incelen yönde yavaşça götür, dörtte dur. Beşten sekize kadar bırak ve sus. Bu kayışa portamento denir.",
+          "bak": "Hız yol boyunca aynı mı?",
+          "kontrol": "Tek, kopmayan ve yükselen bir ses var.",
+          "kurtarma": "Basamaklı geliyorsa kolunu bütün olarak kaydır.",
+          "ipucu": "Yavaş yol, düz ses.",
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 72,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "A long slide up",
+            "anlatim": "Press on one and do not release. Move the slide slowly in the direction that raises the pitch and stop on four. Release and rest from five to eight. This glide is called portamento.",
+            "bak": "Is your speed even all the way?",
+            "kurtarma": "If it sounds stepped, move your whole arm.",
+            "ipucu": "A slow road, a smooth sound."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa kayış",
+          "anlatim": "Birde A’da başla, ikide B’ye kay, üçe kadar orada kal, dörtte bırak. İkinci ölçüde B’den A’ya dön. Varış işaretinde tam dur.",
+          "bak": "Varışta ses sallanıyor mu?",
+          "kontrol": "Kayış kısa, vardığın nota düz ve uzun.",
+          "kurtarma": "İşareti geçiyorsan son santimde yavaşla.",
+          "ipucu": "Çabuk git, sakin dur.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A short slide",
+            "anlatim": "Start at A on one, slide to B on two, stay there through three and release on four. In the second bar return from B to A. Stop exactly on the mark.",
+            "bak": "Does the note wobble on arrival?",
+            "kurtarma": "If you pass the mark, slow down for the last stretch.",
+            "ipucu": "Go quickly, stop calmly."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kesik, sonra kaygan",
+          "anlatim": "İlk ölçüde A’da üç kısa ses çal ve sus. İkinci ölçüde birde yeniden bas, bu kez B’ye kayarak üçe kadar tut. İki ayrı tavır yan yana gelir.",
+          "bak": "İlk ölçüde sürgü sabit mi?",
+          "kontrol": "Üç kesik ses ve ardından bir kayış ayırt ediliyor.",
+          "kurtarma": "Karışırsa iki ölçüyü ayrı çalış.",
+          "ipucu": "Parmak keser, kol kaydırır.",
+          "hedef": {
+            "vurus": "X X X - X - - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Detached, then smooth",
+            "anlatim": "In the first bar play three short notes at A and rest. In the second bar press again on one, this time sliding to B and holding through three. Two manners side by side.",
+            "bak": "Is the slide still in the first bar?",
+            "kurtarma": "If it gets mixed up, practise the two bars separately.",
+            "ipucu": "The finger cuts, the arm glides."
+          }
+        }
+      ]
+    },
+    {
+      "id": "electro-theremin-4",
+      "enstruman": "electro-theremin",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sol el yumuşatır",
+      "en": "The left hand softens",
+      "alt": "Ses düğmesiyle başlangıcı ve bitişi biçimle",
+      "alt_en": "Shape starts and endings with the knob",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sert başlangıcı duy",
+          "anlatim": "Düğmeyi hafif açık bırakıp anahtara dokun: ses birden başlar. Sonra düğmeyi sıfıra getir, dokun ve düğmeyi çabukça aç. Bu kez ses yumuşak girer.",
+          "bak": "İkinci seste tıkırtı azaldı mı?",
+          "kontrol": "Sert ve yumuşak iki başlangıcı ayırabiliyorsun.",
+          "kurtarma": "Hiç ses yoksa düğmeyi biraz daha çevir.",
+          "ipucu": "Kulağını koru, sonuna kadar açma.",
+          "en": {
+            "baslik": "Hear the hard start",
+            "anlatim": "Leave the knob slightly open and touch the switch: the sound begins suddenly. Then turn the knob to zero, touch, and open it quickly. This time the sound enters softly.",
+            "bak": "Is the second start gentler?",
+            "kurtarma": "If there is no sound, turn the knob a little further.",
+            "ipucu": "Protect your ears; do not open it fully."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aç ve kapat",
+          "anlatim": "Birde düğme kapalıyken anahtara bas ve düğmeyi aç. Üçte düğmeyi kapat, dörtte anahtarı bırak. Ses belirsizce doğup sönsün. İkinci ölçüde yinele.",
+          "bak": "Anahtarı bırakırken ses zaten sönmüş mü?",
+          "kontrol": "Ses büyüyüp küçülüyor, ani kesilme yok.",
+          "kurtarma": "Geç kalıyorsan kapatmaya ikide başla.",
+          "ipucu": "Sol el nefes gibi davranır.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 58,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Open and close",
+            "anlatim": "On one, press the switch with the knob closed, then open the knob. Close it on three and release the switch on four. The sound should appear and fade gently. Repeat in the second bar.",
+            "bak": "Has the sound already faded when you release?",
+            "kurtarma": "If you are late, begin closing on two.",
+            "ipucu": "The left hand behaves like breath."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hafif, güçlü",
+          "anlatim": "Dört kısa ses çal. Sol elinle birde ve ikide kısık, üçte ve dörtte biraz daha açık tut. Sağ parmağının dokunuşu hiç değişmesin.",
+          "bak": "Güç yalnız sol elden mi geliyor?",
+          "kontrol": "İki hafif ve iki güçlü ses eşit aralıklı.",
+          "kurtarma": "El yetişmiyorsa yalnız üçte bir kez aç.",
+          "ipucu": "İki el, iki ayrı iş.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 63,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Soft, loud",
+            "anlatim": "Play four short notes. With your left hand keep it low on one and two, and a little more open on three and four. The touch of your right finger does not change.",
+            "bak": "Does loudness come only from the left hand?",
+            "kurtarma": "If the hand is too slow, open once on three only.",
+            "ipucu": "Two hands, two separate jobs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "electro-theremin-5",
+      "enstruman": "electro-theremin",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Uzaydan bir sahne",
+      "en": "A scene from space",
+      "alt": "Kesik, kaygan ve yumuşak sesleri birleştir",
+      "alt_en": "Combine detached, sliding and soft sounds",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Çağrı",
+          "anlatim": "İlk ölçüde A işaretinde birde ve üçte kısa çal. İkinci ölçüde birde bas ve B’ye kayıp üçe kadar tut, dörtte bırak. Çalgı eskiden film ve dizilerde uzay havası için kullanılırdı.",
+          "bak": "Kayışa zamanında girdin mi?",
+          "kontrol": "İki kısa çağrı ve bir uzun kayış duyuyorsun.",
+          "kurtarma": "Üç ile bir arasında sıkışıyorsan yavaşla.",
+          "ipucu": "İki nokta, bir çizgi.",
+          "hedef": {
+            "vurus": "X - X - X - - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The call",
+            "anlatim": "In the first bar play short notes at A on one and three. In the second bar press on one, slide to B, hold through three and release on four. The instrument was used for outer space moods in films and shows.",
+            "bak": "Did you enter the slide on time?",
+            "kurtarma": "If three to one feels tight, slow down.",
+            "ipucu": "Two dots, one line."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Karşılık",
+          "anlatim": "Aynı ritmi ters yönde kur: iki kısa sesi B’de çal, sonra B’den A’ya kay. Son sesi sol elinle söndürerek bitir.",
+          "bak": "Son ses kesiliyor mu, sönüyor mu?",
+          "kontrol": "Cevap aşağı iniyor ve yumuşak bitiyor.",
+          "kurtarma": "Sönme ile kayış zor geliyorsa önce yalnız kayışı yap.",
+          "ipucu": "Aynı ritim, ters yol.",
+          "hedef": {
+            "vurus": "X - X - X - - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The reply",
+            "anlatim": "Build the same rhythm the other way: play the two short notes at B, then slide from B to A. Fade the last sound with your left hand.",
+            "bak": "Is the last sound cut or faded?",
+            "kurtarma": "If fading and sliding together is hard, do only the slide first.",
+            "ipucu": "Same rhythm, opposite road."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bütün sahne",
+          "anlatim": "Çağrıyı ve karşılığı arka arkaya çal. Beşinci ölçünün birinde A’da bas, altıncı ölçünün başına kadar yavaşça yükselip sus. Toplam altı ölçü.",
+          "bak": "Son kayış öbürlerinden daha yavaş mı?",
+          "kontrol": "Çağrı, karşılık ve uzun bir bitiş ayırt ediliyor.",
+          "kurtarma": "Uzunsa ikişer ölçü çalış, sonra birleştir.",
+          "ipucu": "Bitişte acele etme.",
+          "hedef": {
+            "vurus": "X - X - X - - - X - X - X - - - X - - - - - - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The whole scene",
+            "anlatim": "Play the call and the reply in a row. On one of the fifth bar press at A, rise slowly until the start of the sixth bar, then rest. Six bars in all.",
+            "bak": "Is the last slide slower than the others?",
+            "kurtarma": "If it is long, practise two bars at a time, then join them.",
+            "ipucu": "Do not hurry the ending."
+          }
+        }
+      ]
+    }
+  ]
+}

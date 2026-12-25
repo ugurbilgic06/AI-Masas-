@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "biwa-1",
+      "enstruman": "biwa",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Biwa’yı dik tut",
+      "en": "Hold the biwa upright",
+      "alt": "Satsuma biwa’da oturuş, bachi ve ilk vuruş",
+      "alt_en": "Sitting, the bachi and the first stroke on a Satsuma biwa",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Otur ve kucakla",
+          "anlatim": "Biwa’nın birçok türü var; bu dersler Satsuma biwa içindir. Çalan diz üstü oturur ve çalgıyı dik tutar. Sağ eline yelpaze biçimli büyük mızrabı, yani bachi’yi al. Uçları sivridir, yüzüne yaklaştırma.",
+          "bak": "Çalgının sapı yukarı mı bakıyor?",
+          "kontrol": "Çalgı dik duruyor, bachi sağ elinde.",
+          "kurtarma": "Bacağın uyuşursa hemen kalk, dinlen.",
+          "ipucu": "Dik çalgı, geniş bachi.",
+          "en": {
+            "baslik": "Sit and embrace it",
+            "anlatim": "There are many kinds of biwa; these lessons are for the Satsuma biwa. The player kneels and holds the instrument upright. Take the big fan-shaped plectrum, the bachi, in your right hand. Its corners are sharp, so keep it away from your face.",
+            "bak": "Does the neck point upward?",
+            "kurtarma": "If your legs go numb, get up at once and rest.",
+            "ipucu": "Upright instrument, wide bachi."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dışa doğru vuruş",
+          "anlatim": "A harfi harai vuruşudur: bachi teli senden dışarıya doğru süpürür. En temel vuruş budur. Tek bir tel seç; birde ve üçte A çal, ikide ve dörtte sus.",
+          "bak": "Bachi hep senden uzağa mı gidiyor?",
+          "kontrol": "İki ses ve arada iki boşluk duyuluyor.",
+          "kurtarma": "Ses çıkmıyorsa bachi’yi tele biraz daha yaklaştır.",
+          "ipucu": "Önden karşıya doğru.",
+          "en": {
+            "baslik": "The outward stroke",
+            "anlatim": "The letter A is the harai stroke: the bachi sweeps the string away from you. It is the most basic stroke. Choose one string; play A on one and three, rest on two and four.",
+            "bak": "Does the bachi always travel away from you?",
+            "kurtarma": "If there is no sound, bring the bachi a little closer to the string.",
+            "ipucu": "From you, outward."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Güç değil, yüzey",
+          "anlatim": "Biwa güçle çalınmaz. Bachi’nin sivri ucunu saplama, yüzünü değdir. Sağ dirseğin çalgıya yakın kalsın. Aynı telde dört vuruşta dört A çal ve nefesini tutma.",
+          "bak": "Dirseğin çalgıdan uzaklaşıyor mu?",
+          "kontrol": "Dört ses de benzer duyuluyor, nefesin akıyor.",
+          "kurtarma": "Ses sertleşiyorsa bachi’yi daha yatık değdir.",
+          "ipucu": "Nefes al, sonra vur.",
+          "en": {
+            "baslik": "Surface, not force",
+            "anlatim": "The biwa is not played with force. Do not stab with the tip of the bachi; let its flat face touch the string. Keep your right elbow close to the instrument. Play four As in four beats on the same string, and keep breathing.",
+            "bak": "Is your elbow drifting away from the instrument?",
+            "kurtarma": "If the sound turns harsh, let the bachi meet the string at a flatter angle.",
+            "ipucu": "Breathe, then strike."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "biwa-2",
+      "enstruman": "biwa",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört telin düzeni",
+      "en": "How the four strings relate",
+      "alt": "Honchoshi akordunda boş teller",
+      "alt_en": "Open strings in honchoshi tuning",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Aynı ses, iki tel",
+          "anlatim": "Honchoshi akordunda 1. ve 3. tel aynı sesi verir, en kalın ses 2. teldedir. Sabit bir ses yüksekliği yoktur, çalanın sesine göre seçilir. Akordu bilen birinden yardım iste, telleri tek tek dinle.",
+          "bak": "1 ve 3 aynı mı duyuluyor?",
+          "kontrol": "1 ile 3 aynı, 2 onlardan kalın duyuluyor.",
+          "kurtarma": "Burguyu çok az çevir; aşırı gerilen tel kopabilir.",
+          "ipucu": "Bir ile üç kardeş, iki en kalın.",
+          "en": {
+            "baslik": "One note, two strings",
+            "anlatim": "In honchoshi tuning strings 1 and 3 give the same note, and string 2 is the lowest. There is no fixed pitch; it is chosen to suit the player’s voice. Ask someone who knows the tuning for help and listen to each string.",
+            "bak": "Do 1 and 3 sound the same?",
+            "kurtarma": "Turn the peg only slightly; an overtightened string can snap.",
+            "ipucu": "One and three are twins, two is the lowest."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir, üç, bir, üç",
+          "anlatim": "Dört vuruşta dört harai (A) çal: 1. tel, 3. tel, 1. tel, 3. tel. Tel değişir ama ses aynı kalır. Rengi biraz farklı olabilir, ona kulak ver.",
+          "bak": "Vuruş doğru telde mi başlıyor?",
+          "kontrol": "Dört vuruşta tek bir ses yüksekliği duyuluyor.",
+          "kurtarma": "Araya 2. tel karışıyorsa önce yavaşça yerlerini bul.",
+          "ipucu": "Farklı tel, aynı ses.",
+          "en": {
+            "baslik": "One, three, one, three",
+            "anlatim": "Play four harai strokes (A) in four beats: string 1, string 3, string 1, string 3. The string changes but the pitch stays the same. The colour may differ a little; listen for it.",
+            "bak": "Does each stroke begin on the right string?",
+            "kurtarma": "If string 2 gets in the way, first find the places slowly.",
+            "ipucu": "Different string, same note."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalına in, geri dön",
+          "anlatim": "Şimdi 1. tel, 2. tel, 3. tel, sus. Üç vuruşta üç A çal, dördüncüde sus. Ses önce kalınlaşır, sonra başladığı yüksekliğe döner. İki kez yap.",
+          "bak": "Ortadaki ses en kalını mı?",
+          "kontrol": "İlk ve üçüncü ses aynı, ikincisi daha kalın.",
+          "kurtarma": "Üçüncü ses farklıysa akordu yeniden dinle.",
+          "ipucu": "Orta, kalın, orta.",
+          "en": {
+            "baslik": "Down and back",
+            "anlatim": "Now string 1, string 2, string 3, rest. Play three As on three beats and rest on the fourth. The sound first drops, then returns to where it started. Do it twice.",
+            "bak": "Is the middle note the lowest?",
+            "kurtarma": "If the third note differs, listen to the tuning again.",
+            "ipucu": "Middle, low, middle."
+          },
+          "hedef": {
+            "vurus": "A A A - A A A -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "biwa-3",
+      "enstruman": "biwa",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Geri dönen bachi",
+      "en": "The bachi comes back",
+      "alt": "Sukui: alttan yukarı kaldırma",
+      "alt_en": "Sukui: scooping the string upward",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Ucuyla kaldır",
+          "anlatim": "Yeni vuruş sukui, harfi Y: harai’nin tersidir, bachi’nin ucu teli alttan kaldırır. Tek telde çal: birde A, ikide sus, üçte Y, dörtte sus.",
+          "bak": "Üçte bachi geri mi geliyor?",
+          "kontrol": "İki ayrı yönde iki ses var.",
+          "kurtarma": "Uç tele takılıyorsa daha az daldır.",
+          "ipucu": "Git, bekle, dön, bekle.",
+          "en": {
+            "baslik": "Lift with the tip",
+            "anlatim": "The new stroke is sukui, letter Y: the reverse of harai, where the tip of the bachi scoops the string up. On one string play A on one, rest on two, Y on three, rest on four.",
+            "bak": "Does the bachi come back on three?",
+            "kurtarma": "If the tip catches, dig in less.",
+            "ipucu": "Out, wait, back, wait."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kesintisiz gidiş dönüş",
+          "anlatim": "Bekleme kalksın: A Y A Y. Dört vuruşta bachi iki kez gider, iki kez döner. Aynı telde kal ve iki kez tekrarla.",
+          "bak": "Yön her vuruşta değişiyor mu?",
+          "kontrol": "Sekiz ses eşit aralıkla geliyor.",
+          "kurtarma": "Yön şaşarsa “git, dön” diye söyle.",
+          "ipucu": "Git, dön, git, dön.",
+          "en": {
+            "baslik": "Out and back without a pause",
+            "anlatim": "Remove the waiting: A Y A Y. In four beats the bachi goes out twice and comes back twice. Stay on one string and repeat it.",
+            "bak": "Does the direction change on every beat?",
+            "kurtarma": "If you lose the direction, say “out, back”.",
+            "ipucu": "Out, back, out, back."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hızlanan dizi",
+          "anlatim": "Satsuma biwa’da iki vuruşun art arda hızla çalınmasına shigete denir. Buna hazırlan: A Y A Y, sonra A, sus, A, sus. Bir kez yavaş, bir kez biraz daha hızlı çal.",
+          "bak": "Hızlı bölümde bachi küçük mü hareket ediyor?",
+          "kontrol": "Sık dört ses, ardından seyrek iki ses duyuluyor.",
+          "kurtarma": "Hızlanınca dağılıyorsa yavaş hâline dön.",
+          "ipucu": "Hız, küçük hareketten gelir.",
+          "en": {
+            "baslik": "Toward a tremolo",
+            "anlatim": "On the Satsuma biwa, playing the two strokes in quick succession is called shigete. Prepare for it: A Y A Y, then A, rest, A, rest. Play it once slowly and once a little faster.",
+            "bak": "Does the bachi move only a little in the busy part?",
+            "kurtarma": "If it falls apart at speed, go back to the slow version.",
+            "ipucu": "Speed comes from small movements."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A - A -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "biwa-4",
+      "enstruman": "biwa",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dört teli süpür",
+      "en": "Sweep all the strings",
+      "alt": "Kaki ve kaeshi vuruşları",
+      "alt_en": "The kaki and kaeshi strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Birden dörde",
+          "anlatim": "Kaki vuruşunda bachi 1. telden en ince tele doğru telleri sırayla süpürür. Burada A bütün tellerden geçen tek süpürmedir. Birde A, sonra üç vuruş sus ve sesin sönmesini dinle.",
+          "bak": "Her tel sırayla ses veriyor mu?",
+          "kontrol": "Teller üst üste değil, art arda duyuluyor.",
+          "kurtarma": "Bir tel atlanıyorsa süpürmeyi yavaşlat.",
+          "ipucu": "Bir süpürme, uzun bir dinleme.",
+          "en": {
+            "baslik": "From one to four",
+            "anlatim": "In the kaki stroke the bachi sweeps the strings in order, from string 1 to the thinnest. Here A is one sweep across all the strings. Play A on one, then rest for three beats and listen to the sound fade.",
+            "bak": "Does every string sound in turn?",
+            "kurtarma": "If a string is skipped, slow the sweep down.",
+            "ipucu": "One sweep, a long listen."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ters süpürme",
+          "anlatim": "Kaeshi bunun tersidir: bachi’nin öbür ucuyla ince telden 1. tele dönülür. Harfi Y. Birde A ile git, üçte Y ile dön; iki ve dörtte sus.",
+          "bak": "Dönüş ince telden mi başlıyor?",
+          "kontrol": "Birinci süpürme inceye, ikincisi 1. tele doğru gidiyor.",
+          "kurtarma": "Dönüş zorsa yalnız Y’yi birkaç kez dene.",
+          "ipucu": "Gidiş A, dönüş Y.",
+          "en": {
+            "baslik": "The reverse sweep",
+            "anlatim": "Kaeshi is the opposite: using the other corner of the bachi, you return from the thinnest string to string 1. Its letter is Y. Go out with A on one, come back with Y on three; rest on two and four.",
+            "bak": "Does the return start on the thinnest string?",
+            "kurtarma": "If the return is hard, try only Y a few times.",
+            "ipucu": "A goes out, Y comes back."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Süpür ve kapat",
+          "anlatim": "Çok hızlı bir kaki’nin ardından sol parmakların içiyle telleri kapat; ses birden kesilir. Buna shan denir. Birde süpür, ikide kapat; üçte süpür, dörtte kapat.",
+          "bak": "Sol el ikinci vuruşta tellere değiyor mu?",
+          "kontrol": "Her süpürmenin ardından gerçek sessizlik var.",
+          "kurtarma": "Ses sürüyorsa parmaklarını daha düz yatır.",
+          "ipucu": "Sağ el açar, sol el kapatır.",
+          "en": {
+            "baslik": "Sweep and stop",
+            "anlatim": "After a very fast kaki, lay the flat of your left fingers on the strings and the sound stops at once. This is called shan. Sweep on one, stop on two; sweep on three, stop on four.",
+            "bak": "Does your left hand touch the strings on beat two?",
+            "kurtarma": "If the sound goes on, lay your fingers flatter.",
+            "ipucu": "The right hand opens, the left hand closes."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "biwa-5",
+      "enstruman": "biwa",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Tahtanın sesi",
+      "en": "The sound of the wood",
+      "alt": "Bachi ile hafif gövde vuruşu",
+      "alt_en": "A light tap on the body with the bachi",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tel ve tahta",
+          "anlatim": "Satsuma biwa bir vurmalı gibi de çalınır. D tele harai vuruşu, T ise kara-bachi: tele değmeden bachi ucuyla ön tahtaya hafif bir dokunuş. Birde D, üçte T; iki ve dörtte sus.",
+          "bak": "T’de tellerden uzak mısın?",
+          "kontrol": "Biri tel sesi, biri kuru tahta sesi.",
+          "kurtarma": "Tahta sesi sertse yalnız ucunu düşür, itme.",
+          "ipucu": "T hafif olmalı.",
+          "en": {
+            "baslik": "String and wood",
+            "anlatim": "The Satsuma biwa can also be played like a drum. D is a harai stroke on a string; T is kara-bachi, a light tap of the bachi tip on the front board without touching a string. D on one, T on three; rest on two and four.",
+            "bak": "Are you clear of the strings on T?",
+            "kurtarma": "If the wood sounds harsh, just let the tip drop; do not push.",
+            "ipucu": "T should be light."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tel tel tahta",
+          "anlatim": "Dört vuruşluk alıştırma: D, D, T, sus. İki tel sesinin ardından bir kuru dokunuş gelir, sonra beklersin. İki kez çal.",
+          "bak": "T’den sonra bachi duruyor mu?",
+          "kontrol": "İki tınlayan, bir kuru ses duyuluyor.",
+          "kurtarma": "T gecikiyorsa bachi’yi tellere yakın tut.",
+          "ipucu": "Tın, tın, tık.",
+          "en": {
+            "baslik": "String, string, wood",
+            "anlatim": "A four-beat exercise: D, D, T, rest. Two ringing notes are followed by one dry tap, then you wait. Play it twice.",
+            "bak": "Does the bachi stop after T?",
+            "kurtarma": "If T comes late, keep the bachi close to the strings.",
+            "ipucu": "Ring, ring, tick."
+          },
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vuruş arasında tahta",
+          "anlatim": "Her vuruşu ikiye böl. Birde D, “ve”de T; ikide D, “ve” boş. Üç ve dörtte aynısını yap. “Bir ve iki, üç ve dört” diye say.",
+          "bak": "T tam “ve”ye mi denk geliyor?",
+          "kontrol": "Tahta sesi iki tel sesinin tam ortasında.",
+          "kurtarma": "Karışırsa önce yalnız D’leri çal, sonra T’yi ekle.",
+          "ipucu": "D sayıda, T “ve”de.",
+          "en": {
+            "baslik": "Wood between the beats",
+            "anlatim": "Split each beat in two. D on one, T on the “and”; D on two, its “and” empty. Do the same on three and four. Count “one and two, three and four”.",
+            "bak": "Does T fall exactly on the “and”?",
+            "kurtarma": "If it gets muddled, play only the Ds first, then add T.",
+            "ipucu": "D on the number, T on the “and”."
+          },
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 50,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "biwa-6",
+      "enstruman": "biwa",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Perde arasında bükülen ses",
+      "en": "Bending between the frets",
+      "alt": "Shime, ma ve küçük bir parça",
+      "alt_en": "Shime, ma and a short piece",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Perdelerin arasına bas",
+          "anlatim": "Satsuma biwa’nın perdeleri yüksektir ve parmak perdenin üstüne değil, iki perdenin arasına basar. Sol başparmak sapı sıkmaz, yalnız destek olur. Bir teli böyle tut.",
+          "bak": "Parmağın iki perdenin arasında mı?",
+          "kontrol": "Parmak iki perde arasında, başparmak gevşek.",
+          "kurtarma": "Elin kasılıyorsa bırak, silkele, yeniden koy.",
+          "ipucu": "Başparmak tutmaz, taşır.",
+          "en": {
+            "baslik": "Press between the frets",
+            "anlatim": "The frets of the Satsuma biwa are tall, and the finger presses between two frets, not on top of one. The left thumb does not squeeze the neck; it only supports. Hold one string this way.",
+            "bak": "Is your finger between two frets?",
+            "kurtarma": "If your hand tightens, let go, shake it out and place it again.",
+            "ipucu": "The thumb supports, it does not grip."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bastır, ses yükselsin",
+          "anlatim": "Teli iki perde arasında tut. Birde A çal. İkide tele yeniden vurmadan daha derin bas: ses yükselir. Buna shime denir. Üçte gevşetip yine A çal, dörtte bas.",
+          "bak": "Bastıkça ses inceliyor mu?",
+          "kontrol": "Her vuruşun ardından ses yukarı kayıyor.",
+          "kurtarma": "Kayma yoksa ses sönmeden bas; parmağın acırsa dur.",
+          "ipucu": "Vur, sık; vur, sık.",
+          "en": {
+            "baslik": "Press and the pitch rises",
+            "anlatim": "Hold the string between two frets. Play A on one. On two press deeper without striking again: the pitch rises. This is called shime. On three relax and play A again, on four press.",
+            "bak": "Does the pitch rise as you press?",
+            "kurtarma": "If nothing moves, press before the sound fades; stop if your finger hurts.",
+            "ipucu": "Strike, squeeze; strike, squeeze."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ma ile küçük parça",
+          "anlatim": "Biwa’da ma, dolu bir sessizliktir, boşluk sayılmaz. Parça: A, sus, A, Y; sonra A, sus, sus, sus. İlk A 1. tel, sonraki A ve Y 2. tel, son A bütün telleri süpürsün.",
+          "bak": "Son sessizlikte acele ediyor musun?",
+          "kontrol": "Son süpürme üç vuruş boyunca sönüyor.",
+          "kurtarma": "Beklemek zorsa nefes alıp vererek say.",
+          "ipucu": "Sessizliği de çal.",
+          "en": {
+            "baslik": "A short piece with ma",
+            "anlatim": "On the biwa, ma is a full silence, not an empty gap. The piece: A, rest, A, Y; then A, rest, rest, rest. The first A is on string 1, the next A and Y on string 2, and the last A sweeps all the strings.",
+            "bak": "Are you rushing the final silence?",
+            "kurtarma": "If waiting is hard, count by breathing in and out.",
+            "ipucu": "Play the silence too."
+          },
+          "hedef": {
+            "vurus": "A - A Y A - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    }
+  ]
+}

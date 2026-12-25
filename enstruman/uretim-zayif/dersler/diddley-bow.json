@@ -1,0 +1,524 @@
+{
+  "dersler": [
+    {
+      "id": "diddley-bow-1",
+      "enstruman": "diddley-bow",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tek teli duy",
+      "en": "Hear the single string",
+      "alt": "Yerleşim ve açık telde ilk vuruşlar",
+      "alt_en": "Setting up and first beats on the open string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dizlerin üstüne yatır",
+          "anlatim": "Hazır ve gerilmiş bir çalgı kullan. Çalgıyı dizlerinin üstüne enlemesine yatır. Sağ elinle teli çal, sol elini kaydıraç için boş tut. Solaksan elleri değiştir. Teli kendin germeye çalışma, çok gergin tel ve cam şişe tehlikelidir.",
+          "bak": "Çalgı kaymadan dizlerinde duruyor mu?",
+          "kontrol": "Çalgı dizlerde sabit, sağ el telin üstünde.",
+          "kurtarma": "Kayıyorsa iki dizini aynı yüksekliğe getir.",
+          "ipucu": "Sağ el çalar, sol el kaydırır.",
+          "en": {
+            "baslik": "Lay it across your knees",
+            "anlatim": "Use an instrument that is already built and tensioned. Lay it across your knees. Play the string with your right hand and keep your left hand free for the slide. Swap hands if you are left-handed. Do not tighten the wire yourself: high tension and a glass bottle are dangerous.",
+            "ipucu": "Right hand plays, left hand slides.",
+            "bak": "Does it stay on your knees without slipping?",
+            "kurtarma": "If it slips, bring both knees to the same height."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vur ve dinle",
+          "anlatim": "D açık tel demektir, yani sol el tele değmez. Çizgi susma sayısıdır. Birde ve üçte teli çek ya da ince bir çubukla vur. İkide ve dörtte sesi dinle.",
+          "bak": "Ses bir sonraki sayıya kadar uzuyor mu?",
+          "kontrol": "Birde ve üçte iki ayrı açık tel sesi duyuluyor.",
+          "kurtarma": "Ses kısa kesiliyorsa sol elinin tele değmediğine bak.",
+          "ipucu": "Bir çal, bir dinle.",
+          "en": {
+            "baslik": "Strike and listen",
+            "anlatim": "D means the open string, so the left hand does not touch it. A dash is a silent beat. On one and three, pluck the string or strike it with a thin stick. Listen on two and four.",
+            "ipucu": "Play one, listen one.",
+            "bak": "Does the sound last until the next beat?",
+            "kurtarma": "If it stops short, check that your left hand is off the string."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "Şimdi her sayıda çal: bir, iki, üç, dört. Dördü de açık tel, yani D. Vuruşların hepsi aynı güçte olsun.",
+          "bak": "Sayarken hızın aynı kalıyor mu?",
+          "kontrol": "Dört ses eşit aralıkla geliyor.",
+          "kurtarma": "Hızlanırsan önce yalnız say, sonra çal.",
+          "ipucu": "Önce sayı, sonra ses.",
+          "en": {
+            "baslik": "Four even beats",
+            "anlatim": "Now play on every count: one, two, three, four. All four are the open string, D. Keep every stroke equally strong.",
+            "ipucu": "Count first, then sound.",
+            "bak": "Does your speed stay the same while you count?",
+            "kurtarma": "If you speed up, count alone first, then play."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "diddley-bow-2",
+      "enstruman": "diddley-bow",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kaydıraçla ikinci ses",
+      "en": "A second note with the slide",
+      "alt": "5. konumu bul ve açık telle değiştir",
+      "alt_en": "Find position 5 and alternate with the open string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "5. konumu işaretle",
+          "anlatim": "Kaydıraç cam ya da metal küçük bir borudur. Üst eşikten köprüye kadar tel boyunu ölç. Eşikten başlayıp boyun dörtte birine gelen yeri tahtada işaretle. Burası 5. konumdur.",
+          "bak": "İşaret dörtte birde, eşiğe yakın tarafta mı?",
+          "kontrol": "Tahtada tam dörtte bir noktasında tek işaret var.",
+          "kurtarma": "Emin değilsen ölçüyü bir kez daha al.",
+          "ipucu": "Boyun dörtte biri: 5. konum.",
+          "en": {
+            "baslik": "Mark position 5",
+            "anlatim": "A slide is a small glass or metal tube. Measure the string from the nut to the bridge. Starting at the nut, mark the spot on the board one quarter of the way along. This is position 5.",
+            "ipucu": "One quarter of the length: position 5.",
+            "bak": "Is the mark at one quarter, on the side near the nut?",
+            "kurtarma": "If you are unsure, measure once more."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kaydıraçla çal",
+          "anlatim": "T, kaydıraç 5. konumdayken çıkan ses demektir. Sol elinle kaydıracı işaretin tam üstünde tele değdir. Birde ve üçte sağ elinle çal, ikide ve dörtte bekle.",
+          "bak": "Kaydıraç işaretin tam üstünde mi?",
+          "kontrol": "Açık telden daha ince, temiz iki ses duyuluyor.",
+          "kurtarma": "Ses temiz değilse kaydıracı işaretin üstünde yeniden tele değdir.",
+          "ipucu": "Kaydıraç işarette, sağ el rahat.",
+          "en": {
+            "baslik": "Play with the slide",
+            "anlatim": "T means the sound with the slide at position 5. With your left hand, touch the slide to the string right over the mark. Play with your right hand on one and three, wait on two and four.",
+            "ipucu": "Slide on the mark, right hand relaxed.",
+            "bak": "Is the slide right over the mark?",
+            "kurtarma": "If the sound is not clear, touch the slide to the string over the mark again."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık tel ve 5. konum",
+          "anlatim": "Birde açık teli çal, üçte kaydıracı 5. konuma koyup çal. Yani D, sus, T, sus. Bu dizilişi iki kez yap. Susma sayıları elini hazırlamak içindir.",
+          "bak": "Kaydıraç üçten önce yerine ulaşıyor mu?",
+          "kontrol": "Kalın ve ince ses sırayla duyuluyor.",
+          "kurtarma": "Yetişemezsen kaydıracı telin hemen üstünde beklet.",
+          "ipucu": "Susarken yer değiştir.",
+          "en": {
+            "baslik": "Open string and position 5",
+            "anlatim": "Play the open string on one. On three, play with the slide at position 5. That is D, rest, T, rest. Do it twice. The silent beats give your hand time to get ready.",
+            "ipucu": "Move during the silence.",
+            "bak": "Does the slide arrive before three?",
+            "kurtarma": "If you are late, keep the slide waiting just above the string."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkişer ikişer",
+          "anlatim": "İki kez açık tel, iki kez 5. konum: D, D, T, T. Bu kez susma sayısı yok. İkinci D’den hemen sonra kaydıracı işarete götür.",
+          "bak": "Üçüncü vuruş gecikmeden geliyor mu?",
+          "kontrol": "İki kalın, iki ince ses eşit aralıkla duyuluyor.",
+          "kurtarma": "Üçte takılırsan yalnız ikinci ve üçüncü vuruşu çalış.",
+          "ipucu": "Kaydıraç hep telin yakınında.",
+          "en": {
+            "baslik": "Two and two",
+            "anlatim": "Two open strings, then two at position 5: D, D, T, T. There is no silent beat this time. Take the slide to the mark right after the second D.",
+            "ipucu": "Keep the slide close to the string.",
+            "bak": "Does the third stroke come without delay?",
+            "kurtarma": "If you stumble on three, practise only strokes two and three."
+          },
+          "hedef": {
+            "desen": "DDTT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "diddley-bow-3",
+      "enstruman": "diddley-bow",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üçüncü ses: 7. konum",
+      "en": "The third note: position 7",
+      "alt": "Birçok şarkının kullandığı üç sesi sırala",
+      "alt_en": "Line up three notes that many songs use",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "7. konumu bul",
+          "anlatim": "Tel boyunun üçte birini eşikten ölçüp işaretle. Burası 7. konumdur. Bu derste K, kaydıraç 7. konumdayken çıkan sestir. Birde ve üçte K çal, ikide ve dörtte bekle.",
+          "bak": "Yeni işaret 5. konumdan köprüye doğru biraz ileride mi?",
+          "kontrol": "5. konumdan daha ince iki ses duyuluyor.",
+          "kurtarma": "Yeri şaşırırsan iki işareti ayrı renklerle çiz.",
+          "ipucu": "Üçte bir: 7. konum.",
+          "en": {
+            "baslik": "Find position 7",
+            "anlatim": "Measure one third of the string from the nut and mark it. This is position 7. In this lesson, K is the sound with the slide at position 7. Play K on one and three, wait on two and four.",
+            "ipucu": "One third: position 7.",
+            "bak": "Is the new mark a little further toward the bridge than position 5?",
+            "kurtarma": "If you mix them up, draw the two marks in different colours."
+          },
+          "hedef": {
+            "desen": "K-K-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aç, beş, aç",
+          "anlatim": "Açık telden 5. konuma git ve geri dön: D, T, D, sus. Geri dönerken kaydıracı telden kaldır. Son sayıda dinle ve elini hazırla.",
+          "bak": "Kaydıraç kalkınca tel yeniden kalın sesi veriyor mu?",
+          "kontrol": "Kalın, ince, kalın üç ses duyuluyor.",
+          "kurtarma": "Son ses boğuksa kaydıracı telden tam kaldır.",
+          "ipucu": "Dönüşte kaydıraç havada.",
+          "en": {
+            "baslik": "Open, five, open",
+            "anlatim": "Go from the open string to position 5 and back: D, T, D, rest. Lift the slide off the string on the way back. Listen on the last beat and get your hand ready.",
+            "ipucu": "Slide in the air on the way back.",
+            "bak": "When the slide lifts, does the string give its low note again?",
+            "kurtarma": "If the last note is muffled, lift the slide fully clear."
+          },
+          "hedef": {
+            "desen": "DTD-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aç, yedi, aç",
+          "anlatim": "Şimdi aynı yolu 7. konuma git: D, K, D, sus. El hareketi 5. konumdan biraz daha uzun. Gözünü işaretten ayırma.",
+          "bak": "Kaydıraç 5. işareti geçip 7. işarette duruyor mu?",
+          "kontrol": "Ortadaki ses önceki alıştırmadakinden daha ince.",
+          "kurtarma": "İşareti kaçırırsan önce sağ el olmadan yalnız yolu çalış.",
+          "ipucu": "Göz işarette, kulak seste.",
+          "en": {
+            "baslik": "Open, seven, open",
+            "anlatim": "Now take the same trip to position 7: D, K, D, rest. The hand moves a little further than to position 5. Keep your eyes on the mark.",
+            "ipucu": "Eyes on the mark, ears on the note.",
+            "bak": "Does the slide pass mark 5 and stop at mark 7?",
+            "kurtarma": "If you miss the mark, practise the move alone without the right hand."
+          },
+          "hedef": {
+            "desen": "DKD-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç sesi birleştir",
+          "anlatim": "İki yolculuğu ardı ardına çal: D, T, D, sus, sonra D, K, D, sus. Bir yapımcının kılavuzu, bu gidiş gelişin pek çok ünlü şarkıda duyulduğunu söyler.",
+          "bak": "İkinci bölümde ortadaki ses daha ince mi?",
+          "kontrol": "İki kısa cümle arasında bir sayılık boşluk var.",
+          "kurtarma": "Karışırsa “aç, beş, aç” ve “aç, yedi, aç” diye söyle.",
+          "ipucu": "Önce beş, sonra yedi.",
+          "en": {
+            "baslik": "Join the three notes",
+            "anlatim": "Play both trips in a row: D, T, D, rest, then D, K, D, rest. A maker’s guide says this movement is heard in a huge number of popular songs.",
+            "ipucu": "Five first, then seven.",
+            "bak": "Is the middle note higher in the second half?",
+            "kurtarma": "If it gets mixed up, say “open, five, open” and “open, seven, open”."
+          },
+          "hedef": {
+            "desen": "DTD-DKD-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "diddley-bow-4",
+      "enstruman": "diddley-bow",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tok ses ve yarım vuruş",
+      "en": "The thump and the half beat",
+      "alt": "Sol elle telin sesini kes",
+      "alt_en": "Stop the string with the left hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tok sesi yap",
+          "anlatim": "Bu derste K, tok ve kısa ses demektir. Sol elinin parmaklarını tele değdir, sağ elinle çal. Tel çınlamaz, yalnız vuruş duyulur. Birde ve üçte çal.",
+          "bak": "Ses hemen sönüyor mu?",
+          "kontrol": "Birde ve üçte çınlamayan iki kısa ses var.",
+          "kurtarma": "Hâlâ çınlıyorsa parmaklarını tele biraz daha tam değdir.",
+          "ipucu": "Sol el susturur.",
+          "en": {
+            "baslik": "Make the thump",
+            "anlatim": "In this lesson, K means a short, dull thump. Rest the fingers of your left hand on the string and play with your right hand. The string does not ring, you hear only the stroke. Play on one and three.",
+            "ipucu": "The left hand mutes.",
+            "bak": "Does the sound die at once?",
+            "kurtarma": "If it still rings, let your fingers touch the string more fully."
+          },
+          "hedef": {
+            "desen": "K-K-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çınla, sus, çınla, sus",
+          "anlatim": "Açık tel ile tok sesi sırala: D, K, D, K. D’de sol el havada, K’de telin üstünde. Sağ elin hiç durmasın, bir saat gibi vursun.",
+          "bak": "Sağ elin hızı sol el değişirken bozuluyor mu?",
+          "kontrol": "Uzun ve kısa sesler sırayla geliyor.",
+          "kurtarma": "Sağ el duraksarsa önce dört vuruşu yalnız D ile çal.",
+          "ipucu": "Sağ el zamanı tutar.",
+          "en": {
+            "baslik": "Ring, stop, ring, stop",
+            "anlatim": "Alternate the open string and the thump: D, K, D, K. The left hand is in the air for D and on the string for K. Let the right hand never stop, like a clock.",
+            "ipucu": "The right hand keeps time.",
+            "bak": "Does the right hand stay steady while the left hand changes?",
+            "kurtarma": "If the right hand stalls, first play four beats with D only."
+          },
+          "hedef": {
+            "desen": "DKDK",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sayıyı ikiye böl",
+          "anlatim": "Şimdi “bir ve iki ve üç ve dört ve” diye say. Her sayıda ve ikinin “ve”sinde çal, hepsi açık tel olsun. Yani dört sayının yanına tek bir ara vuruş ekliyorsun.",
+          "bak": "Ara vuruş iki ile üçün tam ortasında mı?",
+          "kontrol": "Beş vuruş var; ikinci, üçüncü ve dördüncü birbirine yakın.",
+          "kurtarma": "Zorlanırsan önce ritmi dizine vur.",
+          "ipucu": "Ara vuruş “ve” hecesinde.",
+          "en": {
+            "baslik": "Split the beat",
+            "anlatim": "Now count “one and two and three and four and”. Play on every number and on the “and” of two, all on the open string. You are adding just one extra stroke to the four beats.",
+            "ipucu": "The extra stroke is on “and”.",
+            "bak": "Is the extra stroke exactly halfway between two and three?",
+            "kurtarma": "If it is hard, tap the rhythm on your knee first."
+          },
+          "hedef": {
+            "desen": "D-DDD-D-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tok sesli yürüyüş",
+          "anlatim": "Aynı ritimde ikinci ve dördüncü sayıyı tok sesle çal. Bir: D. İki: K, “ve”: D. Üç: D. Dört: K. Bu ders için yazılmış bir alıştırmadır.",
+          "bak": "Tok sesler ikide ve dörtte mi?",
+          "kontrol": "İki ve dörtte kısa, ötekilerde çınlayan ses var.",
+          "kurtarma": "Karışırsa ara vuruşu çıkar, sonra geri koy.",
+          "ipucu": "İki ve dört tok.",
+          "en": {
+            "baslik": "Walk with the thump",
+            "anlatim": "In the same rhythm, play beats two and four as a thump. One: D. Two: K, “and”: D. Three: D. Four: K. This exercise was written for this lesson.",
+            "ipucu": "Two and four are thumps.",
+            "bak": "Are the thumps on two and four?",
+            "kurtarma": "If it gets mixed up, leave out the extra stroke, then add it back."
+          },
+          "hedef": {
+            "desen": "D-KDD-K-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "diddley-bow-5",
+      "enstruman": "diddley-bow",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yarıdaki çınlama",
+      "en": "The chime at the halfway point",
+      "alt": "12. konum ve doğuşkan ses",
+      "alt_en": "Position 12 and the harmonic",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çan sesini ara",
+          "anlatim": "Tel boyunun tam yarısını işaretle. Burası 12. konumdur. Teli çal, sonra parmağının ucunu yarı noktaya çok hafif ve kısa değdir. Doğru yerdeyse tel susmaz, çan gibi ince bir ses kalır.",
+          "bak": "Parmağın değip hemen kalkıyor mu?",
+          "kontrol": "Dokunuştan sonra ince, çınlayan bir ses kalıyor.",
+          "kurtarma": "Ses tamamen kesilirse dokunuş yerini çok az kaydır.",
+          "ipucu": "Bastırma, yalnız dokun.",
+          "en": {
+            "baslik": "Look for the bell sound",
+            "anlatim": "Mark the exact halfway point of the string. This is position 12. Play the string, then touch the halfway point very lightly and briefly with a fingertip. At the right spot the string does not stop, a high bell-like sound remains.",
+            "ipucu": "Do not press, only touch.",
+            "bak": "Does your finger touch and lift at once?",
+            "kurtarma": "If the sound stops completely, shift the touch very slightly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kaydıraç yarıda",
+          "anlatim": "Bu derste T, kaydıraç 12. konumdayken çıkan sestir. Birde açık teli çal ve iki sayı dinle. Beşte kaydıracı yarıya koyup çal. Toplam sekiz sayı: D, üç sus, T, üç sus.",
+          "bak": "İnce ses, açık telin daha ince bir benzeri gibi mi geliyor?",
+          "kontrol": "Biri kalın, biri çok ince iki uzun ses var.",
+          "kurtarma": "Ses uyuşmuyorsa kaydıracı çan sesini bulduğun yere getir.",
+          "ipucu": "Uzun boşluk, uzun yolculuk içindir.",
+          "en": {
+            "baslik": "Slide at the halfway point",
+            "anlatim": "In this lesson, T is the sound with the slide at position 12. Play the open string on one and let it ring. On five, put the slide at the halfway point and play. Eight counts in all: D, three rests, T, three rests.",
+            "ipucu": "The long gap is for the long trip.",
+            "bak": "Does the high note sound like a higher version of the open string?",
+            "kurtarma": "If they do not match, move the slide to where you found the bell sound."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzaktan zamanında gel",
+          "anlatim": "Boşluğu kısalt: D, D, T, sus. İkinci D’den sonra kaydıracı yarıya götür ve üçte çal. Dörtte geri dön. Bunu iki kez üst üste yap.",
+          "bak": "Üçteki ses sayıyla aynı anda mı geliyor?",
+          "kontrol": "İki kalın sesten sonra bir çok ince ses duyuluyor.",
+          "kurtarma": "Geç kalırsan hızı düşür, yolu kısaltma.",
+          "ipucu": "Önce göz gider, sonra el.",
+          "en": {
+            "baslik": "Arrive on time from far away",
+            "anlatim": "Shorten the gap: D, D, T, rest. After the second D, take the slide to the halfway point and play on three. Come back on four. Do this twice in a row.",
+            "ipucu": "The eyes go first, then the hand.",
+            "bak": "Does the note on three land with the count?",
+            "kurtarma": "If you are late, slow down rather than cutting the trip short."
+          },
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "diddley-bow-6",
+      "enstruman": "diddley-bow",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kendi tek telli cümlen",
+      "en": "Your own one-string phrase",
+      "alt": "Soru, cevap ve küçük bir parça",
+      "alt_en": "Question, answer and a short piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "T yine 5. konum, K yine 7. konumdur. Soru cümlesi: D, D, T, sus, D, D, K, sus. İkinci yarı daha ince bittiği için cümle açık kalır.",
+          "bak": "İkinci yarı birinciden daha ince mi bitiyor?",
+          "kontrol": "İki yarı da bir susma sayısıyla bitiyor.",
+          "kurtarma": "Son sesi kaçırırsan yalnız ikinci yarıyı çalış.",
+          "ipucu": "Önce 5, sonra 7.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "T is position 5 again and K is position 7 again. The question is: D, D, T, rest, D, D, K, rest. The second half ends higher, so the phrase feels open.",
+            "ipucu": "First 5, then 7.",
+            "bak": "Does the second half end higher than the first?",
+            "kurtarma": "If you miss the last note, practise the second half alone."
+          },
+          "hedef": {
+            "desen": "DDT-DDK-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Cevap yukarıdan aşağı iner: K, T, D, sus. Sonra tek bir D çal ve üç sayı dinlen. Kaydıraç 7’den 5’e kayar, sonra telden kalkar.",
+          "bak": "Son ses en kalın ses mi?",
+          "kontrol": "Üç ses kalınlaşarak iniyor ve açık telde bitiyor.",
+          "kurtarma": "İnişte tıkanırsan önce K, T geçişini tekrarla.",
+          "ipucu": "7, 5, açık tel.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "The answer comes down: K, T, D, rest. Then play a single D and rest for three counts. The slide moves from 7 to 5, then lifts off the string.",
+            "ipucu": "7, 5, open string.",
+            "bak": "Is the last note the lowest one?",
+            "kurtarma": "If you stick on the way down, repeat the K to T move first."
+          },
+          "hedef": {
+            "desen": "KTD-D---",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Parçayı tamamla",
+          "anlatim": "Soru ve cevabı ara vermeden arka arkaya çal. Toplam on altı sayı: D D T sus, D D K sus, K T D sus, D ve üç sus. Bu küçük parça bu ders için yazıldı.",
+          "bak": "Sorudan cevaba geçerken sayı bozuluyor mu?",
+          "kontrol": "Parça açık telde, uzun bir sesle bitiyor.",
+          "kurtarma": "Kaybolursan dört sayılık parçalara böl.",
+          "ipucu": "Dört küçük bölüm, tek parça.",
+          "en": {
+            "baslik": "Finish the piece",
+            "anlatim": "Play the question and the answer back to back. Sixteen counts in all: D D T rest, D D K rest, K T D rest, D and three rests. This little piece was written for this lesson.",
+            "ipucu": "Four small parts, one piece.",
+            "bak": "Does the count hold as you move from question to answer?",
+            "kurtarma": "If you get lost, split it into groups of four counts."
+          },
+          "hedef": {
+            "desen": "DDT-DDK-KTD-D---",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir ezgi ara",
+          "anlatim": "Çok iyi bildiğin kısa bir çocuk şarkısı seç. İlk sesini açık telde ara. Olmazsa 7. konumdan başla. Her seferinde tek bir ses bul, sonra küçük bir cümle kur.",
+          "bak": "Bulduğun ses mırıldandığın sesle aynı mı?",
+          "kontrol": "Şarkının en az ilk üç sesini sırayla buluyorsun.",
+          "kurtarma": "Bulamazsan sesi mırıldanırken kaydıracı yavaşça gezdir.",
+          "ipucu": "Bir ses, bir cümle, sonra şarkı.",
+          "en": {
+            "baslik": "Search for a tune",
+            "anlatim": "Pick a short children’s song you know well. Look for its first note on the open string. If that does not work, start from position 7. Find one note at a time, then build a small phrase.",
+            "ipucu": "One note, one phrase, then the song.",
+            "bak": "Does the note you found match the one you hum?",
+            "kurtarma": "If you cannot find it, hum the note while moving the slide slowly."
+          }
+        }
+      ]
+    }
+  ]
+}

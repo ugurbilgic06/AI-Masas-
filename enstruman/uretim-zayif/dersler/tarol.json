@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "tarol-1",
+   "enstruman": "tarol",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Göğse yaslanan davul",
+   "en": "The drum against your chest",
+   "alt": "Tutuş, çubuk ve ilk vuruş",
+   "alt_en": "Holding, sticks and the first stroke",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kolunun üstüne al",
+     "anlatim": "Tarol, Brezilya'nın ince gövdeli, iki derili trampetidir. Onu sol kolunun üstüne koy ve göğsüne yasla. Sol elin davulun önüne uzansın ve deriye yetişsin. Sağ elin boşta kalsın. Kolun yorulursa davulu bir sehpaya koy.",
+     "bak": "Sol elin deriye yetişiyor mu?",
+     "kontrol": "Davul kolunla göğsün arasında duruyor ve kaymıyor.",
+     "kurtarma": "Kayıyorsa göğsüne biraz daha yaklaştır.",
+     "ipucu": "Kolda durur, göğse yaslanır.",
+     "en": {
+      "baslik": "Take it on your arm",
+      "anlatim": "The tarol is a thin Brazilian snare drum with two skins. Lay it on your left arm and rest it against your chest. Let your left hand reach round the front to the skin. Keep your right hand free. If your arm gets tired, put the drum on a stand.",
+      "bak": "Does your left hand reach the skin?",
+      "kurtarma": "If it slips, bring it closer to your chest.",
+      "ipucu": "On the arm, against the chest."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Çubuk dönsün",
+     "anlatim": "Her eline bir çubuk al. Çubuğu başparmağınla işaret parmağının arasında tut; burası bir menteşe gibi çalışsın. Öteki parmakların sıkmasın, yalnız yol göstersin. Çubuk elinde sıçrayabilmeli.",
+     "bak": "Çubuğu sıkmadan mı tutuyorsun?",
+     "kontrol": "Çubuğun ucu deriye düşünce kendiliğinden sıçrıyor.",
+     "kurtarma": "Sıçramıyorsa alttaki üç parmağını gevşet.",
+     "ipucu": "İki parmak tutar, üçü izler.",
+     "en": {
+      "baslik": "Let the stick swing",
+      "anlatim": "Take a stick in each hand. Hold it between thumb and forefinger and let that point work like a hinge. The other fingers do not squeeze; they only guide. The stick must be able to bounce in your hand.",
+      "bak": "Are you holding the stick without squeezing?",
+      "kurtarma": "If it does not bounce, loosen the three lower fingers.",
+      "ipucu": "Two fingers hold, three follow."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ elle dört",
+     "anlatim": "D, sağ el vuruşudur. Birde ve üçte D çal, ikide ve dörtte sus. Hareket bileğinden gelsin, omzun kıpırdamasın. Bu davulun sesi keskindir; evde yumuşak bir çalışma lastiğinde çal.",
+     "bak": "Hareket bilekten mi geliyor?",
+     "kontrol": "İki temiz vuruş var, çubuk ikinci kez sekmiyor.",
+     "kurtarma": "Çubuk titreyip duruyorsa vurunca hemen kaldır.",
+     "ipucu": "Bilek vurur, omuz dinlenir.",
+     "en": {
+      "baslik": "Right hand alone",
+      "anlatim": "D is a right-hand stroke. Play D on one and three, rest on two and four. Move from the wrist and keep the shoulder still. This drum is sharp and loud; at home, play on a soft practice pad.",
+      "bak": "Does the movement come from the wrist?",
+      "kurtarma": "If the stick keeps buzzing, lift it right after the stroke.",
+      "ipucu": "The wrist strikes, the shoulder rests."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarol-2",
+   "enstruman": "tarol",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sağ, sol, sağ, sol",
+   "en": "Right, left, right, left",
+   "alt": "Tek vuruşlarla akış",
+   "alt_en": "A flow of single strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sırayla",
+     "anlatim": "T sol el vuruşudur. Birde D, ikide T, üçte D, dörtte T çal. İki çubuk da aynı yüksekten insin. Sol kolun davulu tuttuğu için onun yolu daha kısadır; önce davulu sehpada çalabilirsin.",
+     "bak": "İki çubuk aynı yükseğe mi kalkıyor?",
+     "kontrol": "Dört vuruşun gücü birbirine yakın.",
+     "kurtarma": "Sol zayıfsa davulu sehpaya koyup yalnız onu çalış.",
+     "ipucu": "Biri iner, biri kalkar.",
+     "en": {
+      "baslik": "One after the other",
+      "anlatim": "T is a left-hand stroke. Play D on one, T on two, D on three, T on four. Let both sticks fall from the same height. Your left arm holds the drum, so it has less room; you can start with the drum on a stand.",
+      "bak": "Do both sticks rise to the same height?",
+      "kurtarma": "If the left is weak, put the drum on a stand and practise it alone.",
+      "ipucu": "One falls, one rises."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıya iki vuruş",
+     "anlatim": "\"Bir ve iki ve üç ve dört ve\" diye say. Sayılarda D, \"ve\"lerde T çal. Sekiz vuruş eder. Sağdan sola ve soldan sağa geçişin arası aynı olsun.",
+     "bak": "Vuruşlar çift çift kümelenmiyor mu?",
+     "kontrol": "Sekiz vuruş düz bir sıra gibi duyuluyor.",
+     "kurtarma": "İkişer ikişer duyuluyorsa yavaşla ve sayıyı söyle.",
+     "ipucu": "Düz bir yol gibi.",
+     "en": {
+      "baslik": "Two strokes per count",
+      "anlatim": "Count \"one and two and three and four and\". Play D on the numbers and T on each \"and\". That makes eight strokes. Keep the space from right to left the same as from left to right.",
+      "bak": "Are you avoiding pairs?",
+      "kurtarma": "If you hear pairs, slow down and say the count.",
+      "ipucu": "Like a straight road."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıya dört vuruş",
+     "anlatim": "Şimdi bir sayıya dört vuruş sığdır: D T D T. İki sayı çal, sekiz vuruş. Çok yavaş başla. Samba tarolünün akışı bu dörtlü bölünmenin üstünde yürür.",
+     "bak": "Her sayının başında sağ el mi var?",
+     "kontrol": "Dört hızlı vuruşluk iki eşit küme duyuluyor.",
+     "kurtarma": "Yetişemiyorsan hızı yarıya indir.",
+     "ipucu": "Küçük hareket, eşit aralık.",
+     "en": {
+      "baslik": "Four strokes per count",
+      "anlatim": "Now fit four strokes into one count: D T D T. Play two counts, eight strokes. Start very slowly. The flow of the samba tarol runs on this division into four.",
+      "bak": "Is the right hand at the start of each count?",
+      "kurtarma": "If you cannot keep up, halve the speed.",
+      "ipucu": "Small moves, even spaces."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 40,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarol-3",
+   "enstruman": "tarol",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Vurgu sayının başında",
+   "en": "The accent on the beat",
+   "alt": "Sambanın en yalın akışı",
+   "alt_en": "The simplest samba flow",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Güçlü sağ",
+     "anlatim": "K, sağ elin daha güçlü vuruşudur. Birde ve üçte K, ikide ve dörtte T çal. K için çubuğu biraz daha yüksekten bırak, T alçak ve hafif kalsın.",
+     "bak": "Yalnız K mi güçlü?",
+     "kontrol": "Güçlü, hafif, güçlü, hafif sırası duyuluyor.",
+     "kurtarma": "T de güçleniyorsa sol çubuğu deriye yakın tut.",
+     "ipucu": "Yüksekten güçlü, alçaktan hafif.",
+     "en": {
+      "baslik": "Strong right hand",
+      "anlatim": "K is a stronger right-hand stroke. Play K on one and three, T on two and four. Drop the stick from a little higher for K and keep T low and light.",
+      "bak": "Is only K strong?",
+      "kurtarma": "If T gets strong too, keep the left stick close to the skin.",
+      "ipucu": "High is strong, low is light."
+     },
+     "hedef": {
+      "desen": "KTKT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir güçlü, üç hafif",
+     "anlatim": "Bir sayıya dört vuruş: K T D T. İlk vuruş güçlü, ötekiler hafif. İki sayı çal. Bu, bir samba okulunun öğrettiği en yalın trampet akışıdır: tek vuruşlar sırayla, vurgu düzenli.",
+     "bak": "Vurgudan sonra çubuk alçalıyor mu?",
+     "kontrol": "Her sayının başı öne çıkıyor.",
+     "kurtarma": "Vurgu kayboluyorsa önce K'yi tek başına çal.",
+     "ipucu": "Bir büyük, üç küçük.",
+     "en": {
+      "baslik": "One strong, three light",
+      "anlatim": "Four strokes to a count: K T D T. The first is strong, the others light. Play two counts. This is the simplest snare flow taught by one samba group: alternating single strokes with a regular accent.",
+      "bak": "Does the stick drop low after the accent?",
+      "kurtarma": "If the accent gets lost, play K by itself first.",
+      "ipucu": "One big, three small."
+     },
+     "hedef": {
+      "desen": "KTDTKTDT",
+      "tempo": 42,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört sayı boyunca",
+     "anlatim": "Aynı akışı dört sayı sürdür: her sayıda K T D T. Toplam on altı vuruş, dört vurgu. Samba okullarında yüze yakın trampetçi hep birlikte tek bir ritmi böyle taşır.",
+     "bak": "Dördüncü vurgu ilki kadar açık mı?",
+     "kontrol": "Dört vurgu, altlarında kesintisiz bir akış var.",
+     "kurtarma": "Kolun kasılıyorsa dur, gevşet ve daha yavaş başla.",
+     "ipucu": "Akış durmaz, vurgu yürür.",
+     "en": {
+      "baslik": "For four counts",
+      "anlatim": "Keep the same flow going for four counts: K T D T in each. Sixteen strokes in all, four accents. In samba schools around a hundred snare players carry one rhythm together like this.",
+      "bak": "Is the fourth accent as clear as the first?",
+      "kurtarma": "If your arm tightens, stop, loosen it and start slower.",
+      "ipucu": "The flow never stops, the accents walk."
+     },
+     "hedef": {
+      "desen": "KTDTKTDTKTDTKTDT",
+      "tempo": 42,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarol-4",
+   "enstruman": "tarol",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Aynı elle iki vuruş",
+   "en": "Two strokes with one hand",
+   "alt": "Çift vuruş ve sıçrama",
+   "alt_en": "Double strokes and the bounce",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ sağ, sol sol",
+     "anlatim": "Birde ve ikide D, üçte ve dörtte T çal. Aynı el iki kez vurur. İkinci vuruşu yeniden itme, çubuğun sıçramasını kullan.",
+     "bak": "İkinci vuruş sıçramadan mı geliyor?",
+     "kontrol": "Çiftin iki vuruşu da duyuluyor.",
+     "kurtarma": "İkincisi kayboluyorsa daha yavaş çal.",
+     "ipucu": "Biri vurur, biri sıçrar.",
+     "en": {
+      "baslik": "Right right, left left",
+      "anlatim": "Play D on one and two, T on three and four. The same hand strikes twice. Do not push the second stroke again; use the bounce of the stick.",
+      "bak": "Does the second stroke come from the bounce?",
+      "kurtarma": "If the second one disappears, play more slowly.",
+      "ipucu": "One strikes, one bounces."
+     },
+     "hedef": {
+      "desen": "DDTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çiftleri sıklaştır",
+     "anlatim": "Sayıya iki vuruş: \"bir ve\" D D, \"iki ve\" T T, \"üç ve\" D D, \"dört ve\" T T. Sekiz vuruş, eşit aralık. El değişirken boşluk kalmasın.",
+     "bak": "El değişiminde takılma var mı?",
+     "kontrol": "Hangi elin çaldığı sesten anlaşılmıyor.",
+     "kurtarma": "Takılıyorsa yalnız bir çift D ve bir çift T çal.",
+     "ipucu": "Çiftler zincir gibi.",
+     "en": {
+      "baslik": "Closer doubles",
+      "anlatim": "Two strokes per count: D D on \"one and\", T T on \"two and\", D D on \"three and\", T T on \"four and\". Eight strokes, evenly spaced. Leave no hole when the hands change.",
+      "bak": "Is there a snag at the hand change?",
+      "kurtarma": "If it snags, play just one pair of D and one pair of T.",
+      "ipucu": "Pairs like a chain."
+     },
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çift ve tek",
+     "anlatim": "Sağ çift, sol tek, sağ çift, sol tek: D D T, D D T. Altı vuruşu üç sayıya sığdır: \"bir ve iki ve üç ve\". Bu küçük parça bir sonraki dersin anahtarıdır.",
+     "bak": "Sol el hep tek mi vuruyor?",
+     "kontrol": "İki sağ, bir sol sırası iki kez geliyor.",
+     "kurtarma": "Sol da çift çalıyorsa el adlarını yüksek sesle söyle.",
+     "ipucu": "Sağ sağ sol, sağ sağ sol.",
+     "en": {
+      "baslik": "Double and single",
+      "anlatim": "Right double, left single, right double, left single: D D T, D D T. Fit the six strokes into three counts: \"one and two and three and\". This little piece is the key to the next lesson.",
+      "bak": "Does the left always play once?",
+      "kurtarma": "If the left doubles too, say the hands aloud.",
+      "ipucu": "Right right left, right right left."
+     },
+     "hedef": {
+      "desen": "DDTDDT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarol-5",
+   "enstruman": "tarol",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Em cima kalıbı",
+   "en": "The em cima pattern",
+   "alt": "Rio'nun yukarıda çalınan ritmi",
+   "alt_en": "Rio's pattern played up high",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yarısı",
+     "anlatim": "\"Em cima\" yukarıda demektir: davulu kolunun üstünde çalma biçimi ve onun kalıbı. İlk sekiz vuruş: D D T D, D T D T. Yavaşça, sayıya iki vuruş çal; dört sayı sürer.",
+     "bak": "Başta iki sağ çift duydun mu?",
+     "kontrol": "Çift, tek, çift, sonra sırayla vuruşlar geliyor.",
+     "kurtarma": "Şaşırırsan yalnız ilk beş vuruşu yinele.",
+     "ipucu": "Sağ sağ sol, sağ sağ sol, sağ sol.",
+     "en": {
+      "baslik": "The first half",
+      "anlatim": "\"Em cima\" means up above: a way of playing the drum on your arm, and its pattern. The first eight strokes are D D T D, D T D T. Play them slowly, two strokes per count, four counts.",
+      "bak": "Did you hear the two right-hand doubles at the start?",
+      "kurtarma": "If you get lost, repeat only the first five strokes.",
+      "ipucu": "Right right left, right right left, right left."
+     },
+     "hedef": {
+      "desen": "DDTDDTDT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bütünü",
+     "anlatim": "Kalıbın ikinci yarısı yalnız sırayla gider: D T D T, D T D T. Önce ilk yarıyı, hemen ardından bunu çal. On altı vuruş, sayıya dört vuruş, toplam dört sayı.",
+     "bak": "İkinci yarıda çift yok, değil mi?",
+     "kontrol": "Kalıp çiftlerle açılıyor, düz akışla sürüyor.",
+     "kurtarma": "Hız yetmiyorsa sayıya iki vuruşla çalış.",
+     "ipucu": "Başı çiftli, sonu düz.",
+     "en": {
+      "baslik": "The whole pattern",
+      "anlatim": "The second half simply alternates: D T D T, D T D T. Play the first half and go straight on to this. Sixteen strokes, four to a count, four counts in all.",
+      "bak": "There are no doubles in the second half, right?",
+      "kurtarma": "If it is too fast, practise with two strokes per count.",
+      "ipucu": "Doubles first, then straight."
+     },
+     "hedef": {
+      "desen": "DDTDDTDTDTDTDTDT",
+      "tempo": 40,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Vurguyu ekle",
+     "anlatim": "Şimdi sayıların başındaki vuruşu güçlendir: K D T D, K T D T, K T D T, K T D T. Dört vurgu, dört sayı. Vurgular samba okullarında da sayıların üstündedir. Sol el hep hafif kalsın.",
+     "bak": "Sol el hafif mi kalıyor?",
+     "kontrol": "Dört güçlü vuruş ayağınla aynı anda geliyor.",
+     "kurtarma": "Vurgu kalıbı bozuyorsa bir önceki adıma dön.",
+     "ipucu": "Ayak ile K birlikte.",
+     "en": {
+      "baslik": "Add the accents",
+      "anlatim": "Now make the stroke at the start of each count strong: K D T D, K T D T, K T D T, K T D T. Four accents in four counts. In the samba schools too the accents lie on the beats. Keep the left hand light all the time.",
+      "bak": "Does the left hand stay light?",
+      "kurtarma": "If the accents upset the pattern, go back one step.",
+      "ipucu": "Foot and K together."
+     },
+     "hedef": {
+      "desen": "KDTDKTDTKTDTKTDT",
+      "tempo": 40,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarol-6",
+   "enstruman": "tarol",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Boşlukların davulu",
+   "en": "The drum of gaps",
+   "alt": "Rulosuz tarol ve küçük bir gösteri",
+   "alt_en": "Tarol without rolls and a small show",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Vur ve bekle",
+     "anlatim": "Tarol sambada çoğunlukla rulosuz, yani çok hızlı titretme olmadan çalınır. Temizliği boşlukta duyulur. \"Bir ve iki\" için K T D çal, sonra \"ve üç ve dört ve\" boyunca sus.",
+     "bak": "Susta çubuklar deriden uzak mı?",
+     "kontrol": "Üç temiz vuruş, ardından sessizlik var.",
+     "kurtarma": "Boşlukta vızıltı sürüyorsa çubuk hâlâ deriye değiyordur.",
+     "ipucu": "Üç vuruş, uzun boşluk.",
+     "en": {
+      "baslik": "Strike and wait",
+      "anlatim": "In samba the tarol is mostly played without rolls, the very fast buzzing strokes. You hear how clean it is in the gaps. Play K T D on \"one and two\", then rest through \"and three and four and\".",
+      "bak": "Are the sticks off the skin during the rest?",
+      "kurtarma": "If a buzz goes on, a stick is still touching the skin.",
+      "ipucu": "Three strokes, a long gap."
+     },
+     "hedef": {
+      "desen": "KTD-----",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Anons",
+     "anlatim": "Recife'nin maracatu alaylarını anlatan bir kitaba göre tarol, boşluklarla bölünmüş yalın bir ritimle girişi haber verir. Kendi anonsunu çal: K T D, boş; K T D, boş; K T D T K, sonra sus. Kalıp alıştırmadır.",
+     "bak": "Boşlukların uzunluğu aynı mı?",
+     "kontrol": "İki kısa söz, bir uzun söz duyuluyor.",
+     "kurtarma": "Son söz takılıyorsa onu ayrı çalış.",
+     "ipucu": "Kısa, kısa, uzun.",
+     "en": {
+      "baslik": "The announcement",
+      "anlatim": "According to a book on the maracatu parades of Recife, the tarol announces the start with a simple rhythm broken by gaps. Play your own announcement: K T D, gap; K T D, gap; K T D T K, then rest. The pattern is an exercise.",
+      "bak": "Are the gaps equally long?",
+      "kurtarma": "If the last phrase sticks, practise it alone.",
+      "ipucu": "Short, short, long."
+     },
+     "hedef": {
+      "desen": "KTD-KTD-KTDTK---",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük geçit",
+     "anlatim": "Önce em cima kalıbını bir kez çal: K D T D, K T D T, K T D T, K T D T. Hemen ardından bitiriş: K T D T, K T D T, K ve üç boş, K ve üç boş. Toplam sekiz sayı.",
+     "bak": "Bitişteki boşlukları saydın mı?",
+     "kontrol": "Akış sürüyor, sonunda iki tek vuruşla duruyor.",
+     "kurtarma": "Uzunsa iki parçayı ayrı öğren, sonra birleştir.",
+     "ipucu": "Yürü, yürü, dur, dur.",
+     "en": {
+      "baslik": "A little parade",
+      "anlatim": "Play the em cima pattern once: K D T D, K T D T, K T D T, K T D T. Go straight on to the ending: K T D T, K T D T, K and three rests, K and three rests. Eight counts in all.",
+      "bak": "Did you count the gaps in the ending?",
+      "kurtarma": "If it is long, learn the two parts separately and join them.",
+      "ipucu": "Walk, walk, stop, stop."
+     },
+     "hedef": {
+      "desen": "KDTDKTDTKTDTKTDTKTDTKTDTK---K---",
+      "tempo": 40,
+      "bolum": 4
+     }
+    }
+   ]
+  }
+ ]
+}

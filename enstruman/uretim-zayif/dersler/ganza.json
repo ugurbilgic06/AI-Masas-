@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "ganza-1",
+   "enstruman": "ganza",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yatay tutulan boru",
+   "en": "The tube held level",
+   "alt": "Tutuş, ileri ve geri",
+   "alt_en": "Hold, forward and back",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Boruyu yatay tut",
+     "anlatim": "Ganzá, içinde tane bulunan silindir biçimli bir Brezilya çıngırağıdır. Boruyu önünde yatay tut. Kısaysa bir el yeter, uzunsa iki elinle kavra.",
+     "bak": "Boru yere paralel mi?",
+     "kontrol": "Boru düz duruyor, içindeki taneler durulmuş.",
+     "kurtarma": "Bir ucu düşüyorsa iki elinle tut.",
+     "ipucu": "Yatay tut, sıkma.",
+     "en": {
+      "baslik": "Hold the tube level",
+      "anlatim": "The ganzá is a cylinder-shaped Brazilian rattle with grains inside. Hold the tube level in front of you. One hand is enough if it is short; use both if it is long.",
+      "bak": "Is the tube parallel to the floor?",
+      "kurtarma": "If one end drops, hold it with both hands.",
+      "ipucu": "Hold it level, do not squeeze."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir ileri, bir geri",
+     "anlatim": "Burada A boruyu ileri, Y geri sallamaktır. Birde ileri salla ve dur, ikide bekle. Üçte geri salla, dörtte bekle.",
+     "bak": "Taneler durduğunda ses de kesiliyor mu?",
+     "kontrol": "Bir ve üçte birer kısa hışırtı var.",
+     "kurtarma": "Fazla ses çıkıyorsa hareketi daha net durdur.",
+     "ipucu": "Salla ve dur.",
+     "en": {
+      "baslik": "One forward, one back",
+      "anlatim": "Here A means shake the tube forward and Y means back. Shake forward on one and stop, wait on two. Shake back on three and wait on four.",
+      "bak": "Does the sound stop when the grains stop?",
+      "kurtarma": "If there is extra noise, stop the movement more clearly.",
+      "ipucu": "Shake and stop."
+     },
+     "hedef": {
+      "vurus": "A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Vaivém",
+     "anlatim": "Şimdi bekleme yok. Bir ve üçte ileri, iki ve dörtte geri salla. İki yönün hışırtısı birbirine benzesin.",
+     "bak": "Geri hareket ileri kadar uzun mu?",
+     "kontrol": "Dört hışırtı eşit aralıkla sürüyor.",
+     "kurtarma": "Biri güçlü çıkıyorsa o yöndeki hareketi küçült.",
+     "ipucu": "İleri, geri, aynı yol.",
+     "en": {
+      "baslik": "To and fro",
+      "anlatim": "Now there is no waiting. Shake forward on one and three, back on two and four. Let both directions sound alike.",
+      "bak": "Is the backward move as long as the forward one?",
+      "kurtarma": "If one is louder, make the move in that direction smaller.",
+      "ipucu": "Forward, back, same path."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ganza-2",
+   "enstruman": "ganza",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sayının içini doldur",
+   "en": "Fill the count",
+   "alt": "İkiye ve dörde bölme",
+   "alt_en": "Splitting into two and four",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Bir-ve, iki-ve",
+     "anlatim": "Her sayıyı ikiye böl. Sayıda ileri, ve'de geri salla: bir-ve, iki-ve, üç-ve, dört-ve. Hareket küçülsün, sayım değişmesin.",
+     "bak": "Sayılar hep ileri harekete mi denk geliyor?",
+     "kontrol": "Sekiz hışırtı düzenli akıyor.",
+     "kurtarma": "Sayı kayarsa ayağınla dört vuruşu tut.",
+     "ipucu": "Sayı ileri, ve geri.",
+     "en": {
+      "baslik": "One-and, two-and",
+      "anlatim": "Split each count in two. Shake forward on the number and back on the and: one-and, two-and, three-and, four-and. The movement shrinks, the count does not change.",
+      "bak": "Do the numbers always fall on the forward move?",
+      "kurtarma": "If the count slips, keep the four beats with your foot.",
+      "ipucu": "Number forward, and back."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 104,
+      "olcu": 8
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıya dört ses",
+     "anlatim": "Ganzá samba halkasında sayıyı dörde bölerek nabzı taşır. T hafif bir hışırtıdır. İki sayı boyunca, her sayıya dört eşit ses sığdır.",
+     "bak": "İkinci sayıya geçerken akış bozuluyor mu?",
+     "kontrol": "Sekiz hafif ses kesintisiz geliyor.",
+     "kurtarma": "Sıkışıyorsan sayımı yavaşlat, hareketi kısalt.",
+     "ipucu": "İleri, geri, ileri, geri: bir sayı.",
+     "en": {
+      "baslik": "Four sounds per count",
+      "anlatim": "In the samba circle the ganzá carries the pulse by splitting the count in four. T is a light rustle. Fit four even sounds into each of two counts.",
+      "bak": "Does the flow break as you enter the second count?",
+      "kurtarma": "If you feel rushed, slow the count and shorten the movement.",
+      "ipucu": "Forward, back, forward, back: one count."
+     },
+     "hedef": {
+      "desen": "TTTTTTTT",
+      "tempo": 44,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört sayı akış",
+     "anlatim": "Aynı akışı dört sayı boyunca sürdür. Omzunu ve bileğini gevşek tut. Kolun yorulursa bırak, dinlen, sonra yeniden başla.",
+     "bak": "Dördüncü sayıda ses hâlâ eşit mi?",
+     "kontrol": "On altı hafif ses tek bir hışırtı şeridi gibi.",
+     "kurtarma": "Eşitlik bozulursa iki sayılık bölümlere dön.",
+     "ipucu": "Küçük hareket uzun dayanır.",
+     "en": {
+      "baslik": "Flow for four counts",
+      "anlatim": "Keep the same flow for four counts. Keep your shoulder and wrist loose. If your arm tires, put it down, rest and start again.",
+      "bak": "Is the sound still even on count four?",
+      "kurtarma": "If it gets uneven, go back to two-count sections.",
+      "ipucu": "A small movement lasts longer."
+     },
+     "hedef": {
+      "desen": "TTTTTTTTTTTTTTTT",
+      "tempo": 48,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ganza-3",
+   "enstruman": "ganza",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Güçlü ve hafif",
+   "en": "Strong and light",
+   "alt": "Sayı başına ağırlık",
+   "alt_en": "Weight at the start of the count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sayı güçlü, ve hafif",
+     "anlatim": "D güçlü, T hafif hışırtıdır. Sayıda daha belirgin, ve'de daha küçük salla. Say: bir-ve, iki-ve.",
+     "bak": "Güçlü ses hep sayının üstünde mi?",
+     "kontrol": "Güçlü, hafif, güçlü, hafif sırası seçiliyor.",
+     "kurtarma": "İkisi aynıysa hafif sesi neredeyse yerinde çal.",
+     "ipucu": "Sayı güçlü, ve hafif.",
+     "en": {
+      "baslik": "Strong number, light and",
+      "anlatim": "D is a strong rustle, T is a light one. Shake more clearly on the number and smaller on the and. Count: one-and, two-and.",
+      "bak": "Is the strong sound always on the number?",
+      "kurtarma": "If they are the same, play the light one almost in place.",
+      "ipucu": "Strong number, light and."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dörtte bir ağırlık",
+     "anlatim": "Her sayının dört sesinden yalnız ilki güçlü olsun. Boruyu elinde azıcık döndürmek tanelerin düşüşünü değiştirir, ses gücünü de böyle ayarla.",
+     "bak": "Güçlü sesten sonra hemen hafifliyor musun?",
+     "kontrol": "Bir güçlü, üç hafif ses iki kez duyuluyor.",
+     "kurtarma": "Vurgu uzuyorsa ikinci sesi daha küçük salla.",
+     "ipucu": "Ağırlık yalnız başta.",
+     "en": {
+      "baslik": "One heavy sound in four",
+      "anlatim": "Of the four sounds in each count only the first is strong. Turning the tube slightly in your hand changes how the grains fall, so use that to control loudness too.",
+      "bak": "Do you get lighter right after the strong sound?",
+      "kurtarma": "If the accent spills over, shake the second sound smaller.",
+      "ipucu": "Weight only at the start."
+     },
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 46,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört sayı ağırlık",
+     "anlatim": "Aynı düzeni dört sayı boyunca çal. Güçlü sesleri içinden say: bir, iki, üç, dört. Hafif sesler hiç kesilmesin.",
+     "bak": "Hafif sesler arada kayboluyor mu?",
+     "kontrol": "Dört güçlü ses, aralarını dolduran sürekli hışırtı var.",
+     "kurtarma": "Hafifler kesiliyorsa vurguyu biraz azalt.",
+     "ipucu": "Vurgu değişir, akış değişmez.",
+     "en": {
+      "baslik": "Four weighted counts",
+      "anlatim": "Play the same order for four counts. Count the strong sounds in your head: one, two, three, four. The light ones must never stop.",
+      "bak": "Do the light sounds get lost in between?",
+      "kurtarma": "If the light ones stop, reduce the accent a little.",
+      "ipucu": "The accent changes, the flow does not."
+     },
+     "hedef": {
+      "desen": "DTTTDTTTDTTTDTTT",
+      "tempo": 50,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ganza-4",
+   "enstruman": "ganza",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Samba'nın ganzá kalıbı",
+   "en": "The samba ganzá pattern",
+   "alt": "Birinci ve dördüncü sese vurgu",
+   "alt_en": "Accents on the first and fourth sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayı, iki vurgu",
+     "anlatim": "Samba halkasında ganzá'nın ayırt edici kalıbında dört sesin birincisi ve dördüncüsü vurguludur. Tek sayıyı çok yavaş çal: güçlü, hafif, hafif, güçlü.",
+     "bak": "Dördüncü ses de güçlü mü?",
+     "kontrol": "İki ucu güçlü, ortası hafif dört ses var.",
+     "kurtarma": "Son vurgu kayboluyorsa dördüncü sesi söyle.",
+     "ipucu": "Uçlar güçlü, orta hafif.",
+     "en": {
+      "baslik": "One count, two accents",
+      "anlatim": "In the typical ganzá pattern of the samba circle, the first and fourth of the four sounds are accented. Play one count very slowly: strong, light, light, strong.",
+      "bak": "Is the fourth sound strong too?",
+      "kurtarma": "If the last accent disappears, speak the fourth sound.",
+      "ipucu": "Strong ends, light middle."
+     },
+     "hedef": {
+      "desen": "DTTD",
+      "tempo": 36,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki sayı yan yana",
+     "anlatim": "Kalıbı iki kez çal. Birinci sayının sonu ile ikincinin başı arka arkaya iki güçlü sestir. Araya boşluk koyma.",
+     "bak": "İki güçlü ses ayrı ayrı duyuluyor mu?",
+     "kontrol": "Ortada yan yana iki vurgu seçiliyor.",
+     "kurtarma": "İkisi birbirine karışıyorsa daha yavaş çal.",
+     "ipucu": "Son ve baş el ele.",
+     "en": {
+      "baslik": "Two counts side by side",
+      "anlatim": "Play the pattern twice. The end of the first count and the start of the second are two strong sounds in a row. Put no gap between them.",
+      "bak": "Can you hear the two strong sounds separately?",
+      "kurtarma": "If they blur together, play slower.",
+      "ipucu": "End and start hand in hand."
+     },
+     "hedef": {
+      "desen": "DTTDDTTD",
+      "tempo": 40,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki ölçü samba",
+     "anlatim": "Kalıbı dört sayı boyunca sürdür. Bu, ikili ölçüyle yazılan sambada iki ölçü eder. İlk ve son sesler dışında her vurgu çift duyulur.",
+     "bak": "Akış ölçü değişince sürüyor mu?",
+     "kontrol": "Kalıp dört kez, duraksamadan yineleniyor.",
+     "kurtarma": "Kolun gerilirse dur, dinlen ve iki sayıyla başla.",
+     "ipucu": "Önce akış, sonra hız.",
+     "en": {
+      "baslik": "Two bars of samba",
+      "anlatim": "Keep the pattern going for four counts. That makes two bars of samba, which is written in two-beat bars. Except at the very start and end, the accents come in pairs.",
+      "bak": "Does the flow carry on across the bar?",
+      "kurtarma": "If your arm tightens, stop, rest and restart with two counts.",
+      "ipucu": "Flow first, speed later."
+     },
+     "hedef": {
+      "desen": "DTTDDTTDDTTDDTTD",
+      "tempo": 46,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ganza-5",
+   "enstruman": "ganza",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Akışı durdur",
+   "en": "Stop the flow",
+   "alt": "Sus ve yeniden giriş",
+   "alt_en": "Rest and re-entry",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa kes",
+     "anlatim": "Birinci sayıyı doldur. İkinci sayıda tek güçlü ses çal ve boruyu durdur. Kalan üç parçada taneler sussun. Bu bir durdurma alıştırmasıdır.",
+     "bak": "Boru gerçekten hareketsiz mi?",
+     "kontrol": "Güçlü sesten sonra temiz bir sessizlik var.",
+     "kurtarma": "Hışırtı sürüyorsa boruyu yatay ve sakin tut.",
+     "ipucu": "Durmak da çalmaktır.",
+     "en": {
+      "baslik": "Cut it short",
+      "anlatim": "Fill the first count. On the second play one strong sound and stop the tube. Let the grains be silent for the other three parts. This is an exercise in stopping.",
+      "bak": "Is the tube really still?",
+      "kurtarma": "If it keeps rustling, hold the tube level and calm.",
+      "ipucu": "Stopping is playing too."
+     },
+     "hedef": {
+      "desen": "DTTTD---",
+      "tempo": 44,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşluktan geri gel",
+     "anlatim": "İki sayı samba kalıbı, üçüncü sayıda tek ses ve sessizlik, dördüncü sayıda yeniden kalıp. Boşlukta ayağın saymayı sürdürsün.",
+     "bak": "Dördüncü sayıya tam zamanında mı giriyorsun?",
+     "kontrol": "Akış, kısa boşluk ve yeniden akış duyuluyor.",
+     "kurtarma": "Geç giriyorsan boşlukta iki, üç, dört diye fısılda.",
+     "ipucu": "Boşluğu ayağınla ölç.",
+     "en": {
+      "baslik": "Come back from the gap",
+      "anlatim": "Two counts of the samba pattern, a single sound and silence on count three, and the pattern again on count four. Let your foot keep counting through the gap.",
+      "bak": "Do you come in on time on count four?",
+      "kurtarma": "If you enter late, whisper two, three, four in the gap.",
+      "ipucu": "Measure the gap with your foot."
+     },
+     "hedef": {
+      "desen": "DTTDDTTDD---DTTD",
+      "tempo": 44,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kayıtta hışırtıyı izle",
+     "anlatim": "Bir samba ya da coco kaydı aç. Davulların altındaki sürekli hışırtıyı bul. Nerede kesildiğini, nerede yeniden başladığını elini kaldırarak göster.",
+     "bak": "Hışırtıyı davuldan ayırdın mı?",
+     "kontrol": "Sürekli hışırtının girip çıktığı yerleri gösterebiliyorsun.",
+     "kurtarma": "Bulamıyorsan daha az çalgılı bir kayıt seç.",
+     "ipucu": "Ganzá çoğu kez arka planda çalar.",
+     "en": {
+      "baslik": "Follow the rustle in a recording",
+      "anlatim": "Play a samba or coco recording. Find the constant rustle beneath the drums. Raise your hand to show where it stops and where it starts again.",
+      "bak": "Have you separated the rustle from the drums?",
+      "kurtarma": "If you cannot find it, choose a recording with fewer instruments.",
+      "ipucu": "The ganzá often stays in the background."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ganza-6",
+   "enstruman": "ganza",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Soru ve cevap",
+   "en": "Question and answer",
+   "alt": "Kalıpları birleştiren küçük parça",
+   "alt_en": "A small piece joining the patterns",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki ayrı vurgu",
+     "anlatim": "İlk iki sayıda yalnız baş sesler güçlü. Sonraki iki sayıda samba kalıbı var: birinci ve dördüncü güçlü. Değişimi duyur.",
+     "bak": "Üçüncü sayıda dördüncü ses güçleniyor mu?",
+     "kontrol": "İlk yarı düz, ikinci yarı daha kıvrak duyuluyor.",
+     "kurtarma": "Fark yoksa iki yarıyı ayrı çal.",
+     "ipucu": "Düz soru, kıvrak cevap.",
+     "en": {
+      "baslik": "Two kinds of accent",
+      "anlatim": "In the first two counts only the opening sounds are strong. The next two counts have the samba pattern: first and fourth strong. Make the change heard.",
+      "bak": "Does the fourth sound get stronger on count three?",
+      "kurtarma": "If there is no difference, play the halves separately.",
+      "ipucu": "Plain question, lively answer."
+     },
+     "hedef": {
+      "desen": "DTTTDTTTDTTDDTTD",
+      "tempo": 46,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki tek ses",
+     "anlatim": "İki sayı samba kalıbı çal. Üçüncü ve dördüncü sayının başında birer güçlü ses ver, kalanında sus.",
+     "bak": "Son iki ses arasında boru duruyor mu?",
+     "kontrol": "Akıştan sonra iki ayrı güçlü ses geliyor.",
+     "kurtarma": "Arada hışırtı varsa tek sesleri daha kısa salla.",
+     "ipucu": "Akış, tek, tek.",
+     "en": {
+      "baslik": "Two single sounds",
+      "anlatim": "Play two counts of the samba pattern. Give one strong sound at the start of counts three and four, and stay silent in between.",
+      "bak": "Is the tube still between the last two sounds?",
+      "kurtarma": "If it rustles in between, make the single shakes shorter.",
+      "ipucu": "Flow, one, one."
+     },
+     "hedef": {
+      "desen": "DTTDDTTDD---D---",
+      "tempo": 46,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sekiz sayılık parça",
+     "anlatim": "Dört sayı samba kalıbı çal. Beş ve altıda yalnız başı vurgula. Yedide sayı ve ve'de iki güçlü ses, sekizde bir güçlü ses ver ve sus. Bu parça derse özgüdür.",
+     "bak": "Yedinci sayıda iki ses mi var?",
+     "kontrol": "Akış seyrekleşiyor ve tek sesle bitiyor.",
+     "kurtarma": "Uzun gelirse son dört sayıyı ayrı çalış.",
+     "ipucu": "Akış, azalma, son.",
+     "en": {
+      "baslik": "An eight-count piece",
+      "anlatim": "Play four counts of the samba pattern. On five and six accent only the start. Give two strong sounds on count seven, on the number and on its and. Give one on eight, then rest. This piece was made for the lesson.",
+      "bak": "Are there two sounds on count seven?",
+      "kurtarma": "If it feels long, practise the last four counts separately.",
+      "ipucu": "Flow, thinning, end."
+     },
+     "hedef": {
+      "desen": "DTTDDTTDDTTDDTTDDTTTDTTTD-D-D---",
+      "tempo": 48,
+      "bolum": 4
+     }
+    }
+   ]
+  }
+ ]
+}

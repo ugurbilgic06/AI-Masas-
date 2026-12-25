@@ -1,0 +1,435 @@
+{
+ "dersler": [
+  {
+   "id": "satar-1",
+   "enstruman": "satar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tek tel konuşur",
+   "en": "One string does the talking",
+   "alt": "Oturuş, yay ve ana tel",
+   "alt_en": "Seat, bow and the main string",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Uzun sap, dik sırt",
+     "anlatim": "Otur, sırtın düz, göğsün hafifçe önde olsun. Satarın gövdesini sol bacağına koy; karnına değmesin, arada bir parmak boşluk kalsın. Ön yüzü azıcık kendine çevir ki perdeleri görebilesin.",
+     "bak": "Perdeleri eğilmeden görebiliyor musun?",
+     "kontrol": "Gövde sol bacağında, karnınla arasında küçük bir boşluk var.",
+     "kurtarma": "Boynun eğiliyorsa çalgının yüzünü biraz daha kendine çevir.",
+     "ipucu": "Bacakta, ama karna değmeden.",
+     "en": {
+      "baslik": "Long neck, straight back",
+      "anlatim": "Sit with a straight back and your chest slightly forward. Put the body of the satar on your left leg; it should not touch your belly, so leave about a finger's width. Turn its face a little toward you so that you can see the frets.",
+      "bak": "Can you see the frets without bending?",
+      "kurtarma": "If your neck bends, turn the face of the instrument a little more toward you.",
+      "ipucu": "On the leg, off the belly."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "İki kolun rahatlasın",
+     "anlatim": "Sol kolun doğal biçimde aşağı sarksın, dirseğini dışarı açma. Elinle sapı tut. Sağ eline yayı al ve bileğini oynat: yay sağa sola gidip gelirken bilek yumuşak kalmalı.",
+     "bak": "Sol dirseğin dışarı kaçıyor mu?",
+     "kontrol": "İki omuz da aşağıda, bilek oynuyor.",
+     "kurtarma": "Omzun kalkmışsa derin bir nefes verip indir.",
+     "ipucu": "Dirsek düşük, bilek yumuşak.",
+     "en": {
+      "baslik": "Relax both arms",
+      "anlatim": "Let your left arm hang naturally without pushing the elbow out, and hold the neck with that hand. Take the bow in your right hand and move your wrist: it should stay soft while the bow travels right and left.",
+      "bak": "Is your left elbow drifting outward?",
+      "kurtarma": "If a shoulder has crept up, breathe out and let it drop.",
+      "ipucu": "Low elbow, soft wrist."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ana telde iki yön",
+     "anlatim": "Satarda birçok tel vardır, ama yay yalnız birine, yüksekte duran ana tele değer. A bir yön, Y öbür yön, - sus. Her yaydan sonra bir sayı sus ve öbür tellerin yankısını dinle.",
+     "bak": "Yay yalnız ana tele mi değiyor?",
+     "kontrol": "Dört ses, her birinin ardından ince bir yankı.",
+     "kurtarma": "Hışırtı varsa yayı yankı tellerinden uzaklaştır.",
+     "ipucu": "Biri çalar, gerisi yankılar.",
+     "en": {
+      "baslik": "Two directions on the main string",
+      "anlatim": "A satar has many strings, but the bow touches only one, the raised main string. A is one direction, Y the other, - is a rest. After each bow rest for a count and listen to the other strings ringing.",
+      "bak": "Is the bow touching only the main string?",
+      "kurtarma": "If you hear a rustle, move the bow away from the sympathetic strings.",
+      "ipucu": "One plays, the rest ring."
+     },
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "satar-2",
+   "enstruman": "satar",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Uzun yay, kısa yay",
+   "en": "Long bow, short bow",
+   "alt": "Bir sesin boyunu yayla ölçmek",
+   "alt_en": "Measuring a note with the bow",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Uzun yay",
+     "anlatim": "Ana telde yayın büyük bölümünü kullan. Sayılar çok yavaş: A ile bir sayı boyunca bir yöne, Y ile bir sayı boyunca öbür yöne git. Yay sayının sonuna kadar yürüsün. Dört uzun ses çal.",
+     "bak": "Ses yeni sayıya kadar sürüyor mu?",
+     "kontrol": "Dört uzun ses, dönüşlerde kopma yok.",
+     "kurtarma": "Yay bitiyorsa daha yavaş götür.",
+     "ipucu": "Yavaş ve geniş.",
+     "en": {
+      "baslik": "Long bow",
+      "anlatim": "On the main string use most of the bow. The counts are very slow: on A go one way for a whole count, on Y go the other way for a whole count. Let the bow travel to the end of the count. Play four long notes.",
+      "bak": "Does the note last until the next count?",
+      "kurtarma": "If you run out of bow, move it more slowly.",
+      "ipucu": "Slow and wide."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 30,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa yay",
+     "anlatim": "Şimdi her sayıya küçük bir yay: A Y A Y. Yayın yalnız ortasını kullan, bileğin yönetsin. Sekiz ses, hepsi birer sayı.",
+     "bak": "Kolun mu oynuyor, bileğin mi?",
+     "kontrol": "Sekiz kısa, eşit ses.",
+     "kurtarma": "Kolun yorulduysa yayı daha da küçült.",
+     "ipucu": "Az yay, çok bilek.",
+     "en": {
+      "baslik": "Short bow",
+      "anlatim": "Now one small bow for each count: down, up, down, up. Use only the middle of the bow and let the wrist lead. Eight notes, one count each.",
+      "bak": "Is it your arm or your wrist that moves?",
+      "kurtarma": "If your arm gets tired, make the bow even smaller.",
+      "ipucu": "Little bow, lots of wrist."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 80,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ile kısayı karıştır",
+     "anlatim": "D ana telin boş sesi demek, - bu adımda sus. Her sayı ikiye bölünür. Bir sayılık boşluklu ses, sonra iki kısa ses: D, sus, D D. Bunu dört kez arka arkaya çal; her D için yayın yönünü değiştir.",
+     "bak": "Kısa ikili hep aynı hızda mı?",
+     "kontrol": "Dört kez: bir tek ses, bir çift ses.",
+     "kurtarma": "Çiftler koşuyorsa ayağınla sayıyı vur.",
+     "ipucu": "Tek, çift, tek, çift.",
+     "en": {
+      "baslik": "Mix long and short",
+      "anlatim": "D is the open main string and - in this step is a rest. Every count is split in two. One note with a gap, then two short notes: D, rest, D D. Play this four times in a row and change bow direction on every D.",
+      "bak": "Is the short pair always at the same speed?",
+      "kurtarma": "If the pairs rush, tap the count with your foot.",
+      "ipucu": "Single, pair, single, pair."
+     },
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD-DD",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "satar-3",
+   "enstruman": "satar",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İşaret parmağının yolu",
+   "en": "The index finger's road",
+   "alt": "Perdeye basmak ve bırakmak",
+   "alt_en": "Pressing a fret and letting go",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tek parmakla gez",
+     "anlatim": "Satarda sol elin en çok çalışan parmağı işaret parmağıdır, çünkü sap uzun, perdelerin arası geniştir. Yay kullanmadan işaret parmağını ana telde bir perdeden ötekine kaydır. Teli hafifçe bas, sıkma.",
+     "bak": "Elin parmağınla birlikte kayıyor mu?",
+     "kontrol": "Parmağın üç ayrı perdede rahatça durabiliyor.",
+     "kurtarma": "Elin geride kalıyorsa sapı daha gevşek tut.",
+     "ipucu": "El gider, parmak basar.",
+     "en": {
+      "baslik": "Travel with one finger",
+      "anlatim": "On the satar the index finger does most of the left-hand work, because the neck is long and the frets are far apart. Without the bow, slide your index finger along the main string from one fret to another. Press lightly and do not squeeze.",
+      "bak": "Does your hand travel with the finger?",
+      "kurtarma": "If the hand lags behind, hold the neck more loosely.",
+      "ipucu": "The hand goes, the finger presses."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş ve basılı",
+     "anlatim": "D boş ana tel, T işaret parmağıyla bir perdeye basılmış tel; T daha incedir. İki D, iki T; bunu iki kez çal. Hangi perdeyi seçtiysen T hep orada kalsın.",
+     "bak": "T her seferinde aynı ses mi?",
+     "kontrol": "İki kalın, iki ince; iki kez aynı.",
+     "kurtarma": "T cızırdıyorsa parmağını perdeye biraz daha yaklaştır.",
+     "ipucu": "Aynı perde, aynı ses.",
+     "en": {
+      "baslik": "Open and pressed",
+      "anlatim": "D is the open main string, T is the string pressed at a fret with the index finger; T is higher. Two D, two T, and play it twice. Whichever fret you chose, keep T there.",
+      "bak": "Is T the same note each time?",
+      "kurtarma": "If T buzzes, move your finger a little closer to the fret.",
+      "ipucu": "Same fret, same note."
+     },
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç durak",
+     "anlatim": "Şimdi K de var: işaret parmağının T'den daha yukarıda, gövdeye daha yakın bir perdede çıkardığı en ince ses. D T K T, sonra D T D, sus. Parmağın telden kalkmadan kayabilir.",
+     "bak": "K, T'den ince mi?",
+     "kontrol": "Çıkan ve inen küçük bir yol duyuyorsun.",
+     "kurtarma": "Yol karışıyorsa önce yalnız D T K çal.",
+     "ipucu": "Boş, orta, ince.",
+     "en": {
+      "baslik": "Three stops",
+      "anlatim": "Now there is K too: the highest sound, made by the index finger on a fret closer to the body than T. D T K T, then D T D, rest. Your finger may slide without leaving the string.",
+      "bak": "Is K higher than T?",
+      "kurtarma": "If you lose the way, play only D T K first.",
+      "ipucu": "Open, middle, high."
+     },
+     "hedef": {
+      "desen": "DTKTDTD-",
+      "tempo": 56,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "satar-4",
+   "enstruman": "satar",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Duraklı yay",
+   "en": "The bow that stops",
+   "alt": "Yayı durdurmak ve yankıya yer açmak",
+   "alt_en": "Stopping the bow and leaving room for the ring",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Çek ve kes",
+     "anlatim": "Satarda duraklı yay da kullanılır. A'da yayı götür ve birden durdur, sonra bir sayı sus. Y ile öbür yöne aynısı. Son ikilide susma: A Y arka arkaya, sonra iki sayı sus.",
+     "bak": "Yay sus başlamadan duruyor mu?",
+     "kontrol": "İki ayrı ses, bir çift, sonra uzun boşluk.",
+     "kurtarma": "Ses uzuyorsa yayı daha kısa götür.",
+     "ipucu": "Götür, kes, dinle.",
+     "en": {
+      "baslik": "Draw and cut",
+      "anlatim": "A stopping bow is used on the satar too. On A move the bow and stop it suddenly, then rest one count. Do the same the other way on Y. In the last pair do not rest: A Y in a row, then two counts of rest.",
+      "bak": "Does the bow stop before the rest begins?",
+      "kurtarma": "If the note drags on, move the bow a shorter way.",
+      "ipucu": "Draw, cut, listen."
+     },
+     "hedef": {
+      "vurus": "A - Y - A Y - -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İnce sesle kes",
+     "anlatim": "D boş tel, T işaret parmağıyla basılı perde. D, sus, T, sus; sonra D T D, sus. Suslarda parmağını kaldırma, yalnız yayı durdur.",
+     "bak": "Susta parmağın yerinde mi?",
+     "kontrol": "Kesik kesik iki ses, sonra üç bağlı ses.",
+     "kurtarma": "T kayboluyorsa parmağın erken kalkıyor demektir, basılı tut.",
+     "ipucu": "Yay durur, parmak kalır.",
+     "en": {
+      "baslik": "Cut with the higher note",
+      "anlatim": "D is the open string, T the fret pressed by the index finger. D, rest, T, rest; then D T D, rest. During rests do not lift your finger, only stop the bow.",
+      "bak": "Is your finger still in place during the rest?",
+      "kurtarma": "If T disappears, your finger is leaving too early; keep it down.",
+      "ipucu": "The bow stops, the finger stays."
+     },
+     "hedef": {
+      "desen": "D-T-DTD-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü sayım",
+     "anlatim": "Bir iki üç diye say. Birde uzunca bir yay, iki ve üçte kısa yaylar. Dört üçlü çal, son üçlüde yalnız biri çal ve kalan iki sayıda yankıyı dinle.",
+     "bak": "Her üçlünün başı belli mi?",
+     "kontrol": "Üç dolu üçlü, sonunda tek ses ve yankı.",
+     "kurtarma": "Sayı kaçarsa sesli say.",
+     "ipucu": "Bir güçlü, iki üç hafif.",
+     "en": {
+      "baslik": "Counting in three",
+      "anlatim": "Count one two three. A longer bow on one, short bows on two and three. Play four groups; in the last one play only the one and listen to the ring for the two counts left.",
+      "bak": "Is the start of each group clear?",
+      "kurtarma": "If you lose the count, say it aloud.",
+      "ipucu": "Strong one, light two three."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y A Y - -",
+      "tempo": 80,
+      "olcu": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "satar-5",
+   "enstruman": "satar",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Önce parmak, sonra yay",
+   "en": "Finger first, bow later",
+   "alt": "Makama giriş gibi",
+   "alt_en": "Like opening a muqam",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Teli parmakla çek",
+     "anlatim": "Satar çoğu kez On İki Makam şarkılarına eşlik eder. Anlatılana göre çalgıcı önce teli parmakla çeker, ses girince yaya geçer. X, ana teli parmakla bir kez çekmek demek. X, üç sus; X X, iki sus.",
+     "bak": "Çektikten sonra teli serbest bırakıyor musun?",
+     "kontrol": "Bir ses ve uzun boşluk, iki ses ve kısa boşluk.",
+     "kurtarma": "Ses boğuksa parmağın telde kalmasın.",
+     "ipucu": "Çek, bırak, bekle.",
+     "en": {
+      "baslik": "Pluck the string",
+      "anlatim": "The satar often accompanies the songs of the Twelve Muqam. It is said that the player first plucks the string and takes up the bow when the voice comes in. X means plucking the main string once with a finger. X, three rests; X X, two rests.",
+      "bak": "Do you let the string go after plucking?",
+      "kurtarma": "If the sound is dull, do not leave your finger on the string.",
+      "ipucu": "Pluck, release, wait."
+     },
+     "hedef": {
+      "vurus": "X - - - X X - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yaya geç",
+     "anlatim": "Dört sayı boyunca parmakla çek: X, sus, X, sus. Sonraki dört sayı yayın: A Y A Y. Yayı sağ elinde hazır tut ki geçişte boşluk olmasın.",
+     "bak": "Geçişte sayı kaçıyor mu?",
+     "kontrol": "Önce iki damla ses, sonra dört akan ses.",
+     "kurtarma": "Geçiş zorsa araya dört sayı sus koy.",
+     "ipucu": "Damla, sonra ırmak.",
+     "en": {
+      "baslik": "Switch to the bow",
+      "anlatim": "For four counts pluck: X, rest, X, rest. The next four counts belong to the bow: down, up, down, up. Keep the bow ready in your right hand so that there is no gap.",
+      "bak": "Do you lose the count at the switch?",
+      "kurtarma": "If the switch is hard, add four counts of rest in between.",
+      "ipucu": "Drops first, then a river."
+     },
+     "hedef": {
+      "vurus": "X - X - A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Teli sesine uydur",
+     "anlatim": "Satarın ana telinin sesi sabit değildir, şarkı söyleyenin sesine göre ayarlanır. Boş ana teli uzun yayla çal ve aynı sesi mırıldan. Rahat mı, kalın mı, ince mi? Akordu değiştirmeden önce bir bilene danış.",
+     "bak": "Mırıldanırken boğazın rahat mı?",
+     "kontrol": "Tel ile sesin aynı yükseklikte buluşuyor.",
+     "kurtarma": "Bulamıyorsan önce teli dinle, sonra ağzın kapalı ara.",
+     "ipucu": "Tel şarkıcıya uyar.",
+     "en": {
+      "baslik": "Match the string to your voice",
+      "anlatim": "The main string of a satar has no fixed note; it is set to suit the singer's voice. Play the open main string with a long bow and hum the same note. Is it comfortable, too low or too high? Ask someone who knows before you change the tuning.",
+      "bak": "Is your throat relaxed while you hum?",
+      "kurtarma": "If you cannot find the note, listen first, then search with your mouth closed.",
+      "ipucu": "The string follows the singer."
+     }
+    }
+   ]
+  },
+  {
+   "id": "satar-6",
+   "enstruman": "satar",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Serbest giriş, canlı bitiş",
+   "en": "Free opening, lively ending",
+   "alt": "Uzun yaydan kısa yaya bir yolculuk",
+   "alt_en": "A journey from long bows to short bows",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Sayısız giriş",
+     "anlatim": "Makamın girişinde uzun ve bağlı yaylarla, sayıya bağlı kalmadan çalınır. Boş ana telden başla, işaret parmağınla birkaç perde gez, her seste istediğin kadar kal. Sonunda boş tele dön.",
+     "bak": "Bir sesten ötekine geçerken yay sürüyor mu?",
+     "kontrol": "Saymadan ama acelesiz bir giriş çaldın.",
+     "kurtarma": "Ne çalacağını bilemezsen yalnız iki ses arasında gidip gel.",
+     "ipucu": "Sayı yok, nefes var.",
+     "en": {
+      "baslik": "An opening without counting",
+      "anlatim": "A muqam opens with long, joined bows that do not follow a beat. Start from the open main string, visit a few frets with your index finger and stay on each note as long as you like. Return to the open string at the end.",
+      "bak": "Does the bow keep going from one note to the next?",
+      "kurtarma": "If you do not know what to play, move between just two notes.",
+      "ipucu": "No count, only breath."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Canlı bölüm",
+     "anlatim": "Sonra oynak bölüm gelir, yaylar kısalır. Bu düzen ders için yazıldı. D boş tel, T basılı perde; her sayı ikiye bölünür. D, sus, T T, D, sus, T, sus; bunu iki kez çal.",
+     "bak": "Ayağın sayıyı tutuyor mu?",
+     "kontrol": "Hafif zıplayan, iki kez dönen bir düzen.",
+     "kurtarma": "Hızlı gelirse yarı hızda çal.",
+     "ipucu": "Kısa yay, canlı el.",
+     "en": {
+      "baslik": "The lively part",
+      "anlatim": "Then comes a dancing part and the bows get shorter. This pattern was written for the lesson. D is the open string, T the pressed fret; each count is split in two. D, rest, T T, D, rest, T, rest; play it twice.",
+      "bak": "Is your foot keeping the count?",
+      "kurtarma": "If it feels fast, play at half speed.",
+      "ipucu": "Short bow, lively hand."
+     },
+     "hedef": {
+      "desen": "D-TTD-T-D-TTD-T-",
+      "tempo": 72,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Soru yukarıda kalır: D D T T, D T T, sus. Cevap boş tele iner: T T D D, T D D, sus. Hepsi birer sayı. D boş tel, T basılı perde. Arkadaşın varsa soruyu o mırıldansın.",
+     "bak": "Cevap boş telde mi bitiyor?",
+     "kontrol": "Yukarıda duran bir soru, aşağıda dinlenen bir cevap.",
+     "kurtarma": "Uzun geliyorsa soruyu ve cevabı ayrı çalış.",
+     "ipucu": "Yukarıda sor, aşağıda yanıtla.",
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "The question stays up: D D T T, D T T, rest. The answer comes down to the open string: T T D D, T D D, rest. All one count. D is the open string, T the pressed fret. If you have a friend, let them hum the question.",
+      "bak": "Does the answer end on the open string?",
+      "kurtarma": "If it feels long, practise question and answer separately.",
+      "ipucu": "Ask high, answer low."
+     },
+     "hedef": {
+      "desen": "DDTTDTT-TTDDTDD-",
+      "tempo": 76,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

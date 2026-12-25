@@ -1,0 +1,445 @@
+{
+ "dersler": [
+  {
+   "id": "tarka-1",
+   "enstruman": "tarka",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tarkayı tut, ilk sesi bul",
+   "en": "Hold the tarka, find the first note",
+   "alt": "İki elin yeri ve üç kapalı delik",
+   "alt_en": "Hand positions and three closed holes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "İki el, altı delik",
+     "anlatim": "Tarka, And yaylasının altı delikli ahşap düdüklü flütüdür. İki elinle tut. Başparmaklar arkaya dayansın. Her elin ilk üç parmağı öndeki deliklere gelsin: bir el üstteki üçe, öbürü alttaki üçe.",
+     "bak": "Altı parmağın altı deliğin üstünde mi?",
+     "kontrol": "Başparmaklarım arkada, altı parmağım deliklerin üstünde.",
+     "kurtarma": "Parmaklar kayıyorsa delikleri bakmadan, tek tek yoklayarak bul.",
+     "ipucu": "Başparmaklar arkada, üçer parmak önde.",
+     "en": {
+      "baslik": "Two hands, six holes",
+      "anlatim": "The tarka is a wooden duct flute from the Andean highlands with six finger holes. Hold it with both hands. Rest your thumbs against the back. Put the first three fingers of each hand on the holes in front: one hand on the upper three, the other on the lower three.",
+      "bak": "Are six fingers over the six holes?",
+      "kurtarma": "If your fingers slip, find the holes one by one by touch.",
+      "ipucu": "Thumbs behind, three and three in front."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk ses: Si bemol",
+     "anlatim": "Üstteki üç deliği kapat, alttaki üçünü aç. Gagasını ağzına al ve üfle. Ullara denen takımın büyük boyunda bu ses yaklaşık Si bemol. Dört vuruş üfle, dinlen, yine dört vuruş. Başın dönerse bırak ve dinlen.",
+     "bak": "Üst üç delik tam kapalı mı?",
+     "kontrol": "Tek ve sürekli bir ses duyuyorum.",
+     "kurtarma": "Ses çatlıyorsa parmaklarının altında açıklık olup olmadığına bak.",
+     "ipucu": "Üst üç kapalı, alt üç açık.",
+     "hedef": {
+      "notalar": "Bb4 Bb4",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "First note: B flat",
+      "anlatim": "Close the upper three holes and open the lower three. Put the beak in your mouth and blow. On the large tarka of the Ullara type this is roughly B flat. Blow for four beats, rest, then four beats again. If you feel dizzy, stop and rest.",
+      "bak": "Are the upper three holes fully closed?",
+      "kurtarma": "If the sound breaks, check for gaps under your fingers.",
+      "ipucu": "Upper three closed, lower three open."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı sesi dört kez başlat",
+     "anlatim": "Parmakların yerini bozma. Aynı sesi dört kez, her birini iki vuruş çal. Her sesi yeni bir üfleyişle başlat. Tarkan başka boydaysa ses de başka çıkar, parmak yeri aynı kalır.",
+     "bak": "Her sesin başı belli mi?",
+     "kontrol": "Dört ayrı başlangıç duyuyorum.",
+     "kurtarma": "Sesler birbirine yapışıyorsa aralarında üflemeyi kısa kes.",
+     "ipucu": "Parmak sabit, nefes yeni.",
+     "hedef": {
+      "notalar": "Bb4 Bb4 Bb4 Bb4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Start the same note four times",
+      "anlatim": "Keep your fingers where they are. Play the same note four times, two beats each. Start every note with a new breath of air. If your tarka is another size it will sound different, but the finger position stays the same.",
+      "bak": "Can you hear the start of each note?",
+      "kurtarma": "If the notes run together, stop the air briefly between them.",
+      "ipucu": "Fingers still, new air."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarka-2",
+   "enstruman": "tarka",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İkinci ses ve titreyen ses",
+   "en": "Second note and the trembling sound",
+   "alt": "Do sesi ve tara",
+   "alt_en": "The note C and the tara",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Bir parmak kaldır: Do",
+     "anlatim": "Şimdi yalnız en üstteki iki delik kapalı, öbür dördü açık. Ses yaklaşık Do olur. Dört vuruş üfle, dinlen, bir daha çal.",
+     "bak": "Üst elinden yalnız bir parmak mı kalktı?",
+     "kontrol": "Ses Si bemolden daha ince.",
+     "kurtarma": "Ses değişmediyse üstten üçüncü deliği gerçekten açtığına bak.",
+     "ipucu": "İki kapalı, dört açık.",
+     "hedef": {
+      "notalar": "C5 C5",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Lift one finger: C",
+      "anlatim": "Now only the top two holes are closed and the other four are open. The note is roughly C. Blow for four beats, rest, and play it once more.",
+      "bak": "Did only one finger of the upper hand lift?",
+      "kurtarma": "If the pitch did not change, check that the third hole from the top is really open.",
+      "ipucu": "Two closed, four open."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Taranın peşinde",
+     "anlatim": "Köylüler tarkadan titreyen, sanki iki sesli bir tını ister; adı tara. Bu, Do parmağında güçlü üfleyince kolay duyulur. Önce sakin, sonra daha güçlü üfle ve farkı dinle. En çok üç kez dene, sonra dinlen. Ses yüksek, kulağa yakın çalma.",
+     "bak": "Güçlü üfleyince ses titriyor mu?",
+     "kontrol": "Sakin ve güçlü üfleyişin tınısı farklı.",
+     "kurtarma": "Çıkmıyorsa zorlama. Bazı tarkalarda tara iyi oluşmaz.",
+     "ipucu": "Bozuk değil, istenen ses bu.",
+     "en": {
+      "baslik": "Looking for the tara",
+      "anlatim": "Village players want a trembling, double-sounding tone from a tarka; it is called tara. It comes well on this C fingering when you blow hard. Blow calmly first, then harder, and compare. Try three times at most, then rest. It is loud, so keep it away from ears.",
+      "bak": "Does the sound tremble when you blow harder?",
+      "kurtarma": "If it does not come, do not force it. Some tarkas do not make a good tara.",
+      "ipucu": "It is not broken, this is the wanted sound."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki ses arasında",
+     "anlatim": "Si bemol ve Do arasında gidip gel. Her ses iki vuruş. Yalnız üstten üçüncü delikteki parmak kalkıp iner.",
+     "bak": "Öbür parmakların yerinde mi?",
+     "kontrol": "Ses sırayla kalın, ince, kalın, ince.",
+     "kurtarma": "Karışırsa önce üflemeden parmağını oynat.",
+     "ipucu": "Tek parmak çalışır.",
+     "hedef": {
+      "notalar": "Bb4 C5 Bb4 C5",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Between two notes",
+      "anlatim": "Go back and forth between B flat and C, two beats each. Only the finger on the third hole from the top lifts and lands.",
+      "bak": "Do the other fingers stay in place?",
+      "kurtarma": "If it gets messy, move the finger first without blowing.",
+      "ipucu": "Only one finger works."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarka-3",
+   "enstruman": "tarka",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kalın sesler: Sol ve Fa",
+   "en": "Low notes: G and F",
+   "alt": "Alt elin parmakları",
+   "alt_en": "The fingers of the lower hand",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Beş delik kapalı: Sol",
+     "anlatim": "Üstten beş deliği kapat, yalnız en alttaki açık kalsın. Ses yaklaşık Sol. Dört vuruş üfle, dinlen, yeniden çal.",
+     "bak": "Yalnız en alt delik mi açık?",
+     "kontrol": "Ses Si bemolden daha kalın.",
+     "kurtarma": "Ses kırılıyorsa alt elin iki parmağını yeniden yerleştir.",
+     "ipucu": "Beş kapalı, bir açık.",
+     "hedef": {
+      "notalar": "G4 G4",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Five holes closed: G",
+      "anlatim": "Close the five holes from the top and leave only the lowest one open. The note is roughly G. Blow for four beats, rest, and play it again.",
+      "bak": "Is only the lowest hole open?",
+      "kurtarma": "If the note breaks, place the two fingers of the lower hand again.",
+      "ipucu": "Five closed, one open."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Hepsi kapalı: Fa",
+     "anlatim": "Altı deliğin altısını da kapat. Bu, Ullara boyunda en kalın parmaktır, yaklaşık Fa. Önce Sol, sonra Fa çal, her biri iki vuruş. İki kez yap ve dinlen.",
+     "bak": "Altı delik de kapalı mı?",
+     "kontrol": "Fa, Sol'den daha kalın geliyor.",
+     "kurtarma": "Fa çıkmıyorsa en alttaki parmağın deliği tam örtmüyordur.",
+     "ipucu": "Altısı da kapalı.",
+     "hedef": {
+      "notalar": "G4 F4 G4 F4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "All closed: F",
+      "anlatim": "Close all six holes. This is the lowest fingering on the Ullara size, roughly F. Play G first, then F, two beats each. Do it twice and rest.",
+      "bak": "Are all six holes closed?",
+      "kurtarma": "If F does not speak, your lowest finger is probably not covering its hole.",
+      "ipucu": "All six closed."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Alttan yukarı dört ses",
+     "anlatim": "Fa, Sol, Si bemol, Do çal, her biri iki vuruş. Sol'den Si bemole geçerken iki parmak birlikte kalkar. Aradaki ses geleneksel çalışta pek kullanılmaz.",
+     "bak": "Sol'den sonra iki parmak birlikte mi kalkıyor?",
+     "kontrol": "Dört ses sırayla inceliyor.",
+     "kurtarma": "Arada fazladan bir ses çıkıyorsa iki parmağı aynı anda kaldır.",
+     "ipucu": "Altı, beş, üç, iki kapalı.",
+     "hedef": {
+      "notalar": "F4 G4 Bb4 C5",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Four notes going up",
+      "anlatim": "Play F, G, B flat, C, two beats each. From G to B flat two fingers lift together. The note in between is rarely used in traditional playing.",
+      "bak": "Do two fingers lift together after G?",
+      "kurtarma": "If an extra note slips in, lift both fingers at the same moment.",
+      "ipucu": "Six, five, three, two closed."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarka-4",
+   "enstruman": "tarka",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Çatal parmak: Mi bemol",
+   "en": "Fork fingering: E flat",
+   "alt": "Üst iki açık, alt dört kapalı",
+   "alt_en": "Top two open, lower four closed",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Mi bemol",
+     "anlatim": "Bu sesin parmağı tersine döner. Üstteki iki deliği aç, alttaki dört deliği kapat. Ses yaklaşık Mi bemol olur ve Do'dan incedir. Dört vuruş üfle, dinlen, bir daha çal.",
+     "bak": "Alttaki dört delik kapalı mı?",
+     "kontrol": "Ses Do'dan daha ince.",
+     "kurtarma": "Kalın bir ses çıkıyorsa üstteki iki deliğin açık olduğuna bak.",
+     "ipucu": "Üst iki açık, alt dört kapalı.",
+     "hedef": {
+      "notalar": "Eb5 Eb5",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "E flat",
+      "anlatim": "This fingering turns things around. Open the top two holes and close the lower four. The note is roughly E flat and higher than C. Blow for four beats, rest, and play it once more.",
+      "bak": "Are the lower four holes closed?",
+      "kurtarma": "If a low note comes out, check that the top two holes are open.",
+      "ipucu": "Top two open, lower four closed."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do ile Mi bemol",
+     "anlatim": "Do'da üst iki kapalı, alt dört açık. Mi bemolde tam tersi. Yavaşça değiştir: Do iki vuruş, Mi bemol iki vuruş, sonra bir daha. Altı parmak birden hareket eder.",
+     "bak": "Parmaklar aynı anda mı yer değiştiriyor?",
+     "kontrol": "İki sesin arasında başka ses duymuyorum.",
+     "kurtarma": "Arada kargaşa oluyorsa Do'dan sonra üflemeyi kes, parmakları kur, sonra üfle.",
+     "ipucu": "Tam tersi parmak.",
+     "hedef": {
+      "notalar": "C5 Eb5 C5 Eb5",
+      "sureler": "2 2 2 2",
+      "tempo": 54
+     },
+     "en": {
+      "baslik": "C and E flat",
+      "anlatim": "For C the top two are closed and the lower four open. For E flat it is exactly the opposite. Change slowly: C for two beats, E flat for two beats, then again. All six fingers move at once.",
+      "bak": "Do the fingers swap at the same moment?",
+      "kurtarma": "If it is messy, stop the air after C, set your fingers, then blow.",
+      "ipucu": "The exact opposite fingering."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Beş sesle iniş",
+     "anlatim": "Mi bemolden aşağı in: Mi bemol, Do, Si bemol, Sol, Fa. İlk dört ses iki vuruş, Fa dört vuruş. Tarkada çoğunlukla bu beş sesli dizi çalınır.",
+     "bak": "Fa'da altı delik de kapalı mı?",
+     "kontrol": "Beş farklı ses, hep kalına doğru.",
+     "kurtarma": "Takıldığın iki sesi ayırıp dört kez çal, sonra birleştir.",
+     "ipucu": "Beş ses, aşağı doğru.",
+     "hedef": {
+      "notalar": "Eb5 C5 Bb4 G4 F4",
+      "sureler": "2 2 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Down through five notes",
+      "anlatim": "Go down from E flat: E flat, C, B flat, G, F. The first four last two beats each and F lasts four. Tarka tunes mostly use this five-note scale.",
+      "bak": "Are all six holes closed on F?",
+      "kurtarma": "Take the two notes where you get stuck, play them four times, then join everything.",
+      "ipucu": "Five notes, going down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarka-5",
+   "enstruman": "tarka",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "İnce Fa ve kısa sesler",
+   "en": "High F and short notes",
+   "alt": "Yeni parmak, yarım vuruş",
+   "alt_en": "A new fingering and half beats",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İnce Fa",
+     "anlatim": "Yalnız en üstteki deliği aç, alttaki beşini kapat. Ses yaklaşık ince Fa. Önce kalın Fa'yı, sonra ince Fa'yı çal; ikisi arasında yalnız en üst parmak kalkar. Her ses iki vuruş.",
+     "bak": "Yalnız en üst parmağın mı kalktı?",
+     "kontrol": "İki Fa birbirine benziyor, biri daha ince.",
+     "kurtarma": "İnce ses çıkmıyorsa biraz daha güçlü üfle, ama zorlama.",
+     "ipucu": "En üst parmak kalkar.",
+     "hedef": {
+      "notalar": "F4 F5 F4 F5",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "High F",
+      "anlatim": "Open only the top hole and close the five below it. The note is roughly a high F. Play low F, then high F; only the top finger lifts between them. Two beats each.",
+      "bak": "Did only the top finger lift?",
+      "kurtarma": "If the high note does not speak, blow a little harder but do not force it.",
+      "ipucu": "The top finger lifts."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım vuruşlar",
+     "anlatim": "Si bemol, Si bemol, Do, Do: her biri yarım vuruş. Sonra iki vuruşluk bir Si bemol. Aynısını bir kez daha çal. Tek değişen, üstten üçüncü delikteki parmak.",
+     "bak": "Dört kısa ses eşit mi?",
+     "kontrol": "Dört çabuk, bir uzun ses duyuyorum.",
+     "kurtarma": "Koşuyorsan tempoyu düşür.",
+     "ipucu": "Çabuk dört, uzun bir.",
+     "hedef": {
+      "notalar": "Bb4 Bb4 C5 C5 Bb4 Bb4 Bb4 C5 C5 Bb4",
+      "sureler": "0.5 0.5 0.5 0.5 2 0.5 0.5 0.5 0.5 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Half beats",
+      "anlatim": "B flat, B flat, C, C: half a beat each. Then one B flat for two beats. Play the same thing once more. Only the finger on the third hole from the top changes.",
+      "bak": "Are the four short notes even?",
+      "kurtarma": "If you are rushing, slow the tempo down.",
+      "ipucu": "Four quick, one long."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Topluluğu dinle",
+     "anlatim": "Tarka çoğunlukla \"tropa\" denen grupla çalınır. Boyları farklı flütler aynı parmakları basar ve ezgi beşli, sekizli aralıklarla üst üste biner. Bir tarqueada kaydı aç ve en pes flütün ezgisini ayırmaya çalış.",
+     "bak": "Flütler aynı ezgiyi mi çalıyor?",
+     "kontrol": "Kayıtta birden fazla yükseklikte aynı ezgiyi duyuyorum.",
+     "kurtarma": "Ayıramıyorsan önce yalnız davulu, sonra flütleri dinle.",
+     "ipucu": "Aynı parmak, başka boy.",
+     "en": {
+      "baslik": "Listen to the group",
+      "anlatim": "The tarka is mostly played in a group called a tropa. Flutes of different sizes use the same fingerings, so the tune stacks up in fifths and octaves. Play a tarqueada recording and try to follow the lowest flutes.",
+      "bak": "Are the flutes playing the same tune?",
+      "kurtarma": "If you cannot separate them, listen to the drum first, then the flutes.",
+      "ipucu": "Same fingers, other size."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tarka-6",
+   "enstruman": "tarka",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "İki cümlelik parça",
+   "en": "A piece in two phrases",
+   "alt": "Tekrarlanan iki kısa ezgi",
+   "alt_en": "Two short repeated tunes",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Birinci cümle",
+     "anlatim": "Bu ezgi bu ders için yazıldı. Do, Do, Mi bemol, Do: her biri bir vuruş. Sonra Si bemol iki, Sol iki vuruş. Mi bemolde üst iki deliği açıp alt dördü kapatmayı unutma.",
+     "bak": "Mi bemol temiz çıkıyor mu?",
+     "kontrol": "Cümle Sol'de iki vuruş durarak bitiyor.",
+     "kurtarma": "Mi bemole geç kalıyorsan yalnız Do ve Mi bemolü tekrar et.",
+     "ipucu": "Çıkar, sonra iner.",
+     "hedef": {
+      "notalar": "C5 C5 Eb5 C5 Bb4 G4",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "This tune was written for this lesson. C, C, E flat, C: one beat each. Then B flat for two beats and G for two. For E flat remember to open the top two holes and close the lower four.",
+      "bak": "Does E flat speak clearly?",
+      "kurtarma": "If E flat comes late, repeat only C and E flat.",
+      "ipucu": "It climbs, then falls."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci cümle",
+     "anlatim": "Sol, Si bemol, Do, Si bemol: her biri bir vuruş. Sonra Sol iki, Fa iki vuruş. Fa'da altı delik kapanır. Bitince nefes al ve dinlen.",
+     "bak": "Son ses en kalın ses mi?",
+     "kontrol": "Cümle Fa'da bitiyor.",
+     "kurtarma": "Fa titriyorsa altı parmağını tek tek yokla.",
+     "ipucu": "Fa'ya iniş, bitiş.",
+     "hedef": {
+      "notalar": "G4 Bb4 C5 Bb4 G4 F4",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "G, B flat, C, B flat: one beat each. Then G for two beats and F for two. All six holes close on F. When it ends, breathe and rest.",
+      "bak": "Is the last note the lowest one?",
+      "kurtarma": "If F wobbles, check your six fingers one by one.",
+      "ipucu": "Down to F, the end."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Parçanın tamamı",
+     "anlatim": "Tarka ezgileri çoğu kez bir iki kısa cümlenin tekrarıdır. Birinci cümleyi, ardından ikinciyi çal. Cümleler arasında çabuk nefes al. Başın dönerse hemen bırak ve dinlen.",
+     "bak": "İki cümle birbirine bağlanıyor mu?",
+     "kontrol": "Parça Do ile başlıyor, Fa ile bitiyor.",
+     "kurtarma": "Nefes yetmezse cümleler arasında uzunca dur.",
+     "ipucu": "İki cümle, tek parça.",
+     "hedef": {
+      "notalar": "C5 C5 Eb5 C5 Bb4 G4 G4 Bb4 C5 Bb4 G4 F4",
+      "sureler": "1 1 1 1 2 2 1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The whole piece",
+      "anlatim": "Tarka tunes are often one or two short phrases repeated. Play the first phrase, then the second. Take a quick breath between them. If you feel dizzy, stop at once and rest.",
+      "bak": "Do the two phrases connect?",
+      "kurtarma": "If you run out of breath, pause longer between the phrases.",
+      "ipucu": "Two phrases, one piece."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "dersler": [
+  {
+   "id": "tautirut-1",
+   "enstruman": "tautirut",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Kucaktaki yaylı kutu",
+   "en": "A bowed box on your lap",
+   "alt": "Tutuş ve ilk yay sesi",
+   "alt_en": "Holding it and the first bowed sound",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kutuyu kucağına yatır",
+     "anlatim": "Tautirut, Kanada'daki Inuitlerin telli ve yaylı kutu çalgısıdır. Onu omuza değil, kucağına enlemesine koy. Bir elin yayı tutsun. Öteki elin tellerin yanında boş beklesin.",
+     "bak": "Çalgı omzunda değil, kucağında mı?",
+     "kontrol": "Kutu kıpırdamadan kucağında duruyor, teller sana açık.",
+     "kurtarma": "Kayıyorsa otur, dizlerini birbirine yaklaştır.",
+     "ipucu": "Omuz değil, kucak.",
+     "en": {
+      "baslik": "Lay the box on your lap",
+      "anlatim": "The tautirut is a bowed box with strings, played by Inuit people in Canada. Do not put it on your shoulder. Lay it across your lap. One hand holds the bow. The other waits empty beside the strings.",
+      "bak": "Is it on your lap and not on your shoulder?",
+      "kurtarma": "If it slips, sit down and bring your knees closer together.",
+      "ipucu": "Lap, not shoulder."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çek ve dur",
+     "anlatim": "A, yayı bir yöne çekmek demek. Birde yayı tek bir telin üstünde çek, ikide dur. Üçte yine aynı yöne çek, dörtte dur. Durduğun sayılarda yayı kaldırıp başa getir.",
+     "bak": "Yay yalnız bir tele mi değiyor?",
+     "kontrol": "Birde ve üçte ses var, ikide ve dörtte yok.",
+     "kurtarma": "İki tel birden ötüyorsa yayın eğimini biraz değiştir.",
+     "ipucu": "Çek, kaldır, dön.",
+     "en": {
+      "baslik": "Draw and stop",
+      "anlatim": "A means drawing the bow in one direction. Draw it across a single string on one and stop on two. Draw the same way again on three and stop on four. While you rest, lift the bow and bring it back.",
+      "bak": "Does the bow touch only one string?",
+      "kurtarma": "If two strings sound, change the tilt of the bow a little.",
+      "ipucu": "Draw, lift, return."
+     },
+     "hedef": {
+      "vurus": "A - A -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Git ve gel",
+     "anlatim": "Y, yayı ters yöne çekmek demek. Şimdi yayı kaldırma: birde A, ikide Y, üçte A, dörtte Y. Dört sayıda dört ses çıksın, yay telin üstünde kalsın.",
+     "bak": "Yay yön değiştirirken telde kalıyor mu?",
+     "kontrol": "Dört ses de aynı uzunlukta duyuluyor.",
+     "kurtarma": "Dönüşte ses kopuyorsa yayın daha kısa bir parçasını kullan.",
+     "ipucu": "Git, gel, git, gel.",
+     "en": {
+      "baslik": "There and back",
+      "anlatim": "Y means drawing the bow the opposite way. This time do not lift it: A on one, Y on two, A on three, Y on four. Make four sounds in four counts with the bow staying on the string.",
+      "bak": "Does the bow stay on the string as it turns?",
+      "kurtarma": "If the sound breaks at the turn, use a shorter part of the bow.",
+      "ipucu": "There, back, there, back."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tautirut-2",
+   "enstruman": "tautirut",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kalın tel yerinde kalır",
+   "en": "The low string stays put",
+   "alt": "Dem teli ve orta tel",
+   "alt_en": "The drone string and the middle string",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Dem telini bul",
+     "anlatim": "1958'de kaydedilen bir Inuit çalıcı üç tel kullanmış. En kalın tel dem telidir: hep aynı sesi verir. Bu telin sesi D olsun. Birde ve üçte D çal, ikide ve dörtte sus.",
+     "bak": "Yay en kalın telde mi?",
+     "kontrol": "Aynı kalın ses iki kez geliyor.",
+     "kurtarma": "Hangisi kalın emin değilsen telleri tek tek çal ve dinle.",
+     "ipucu": "Dem, yerinden oynamayan ses.",
+     "en": {
+      "baslik": "Find the drone string",
+      "anlatim": "An Inuit player recorded in 1958 used three strings. The lowest one is the drone: it always gives the same note. Call that string D. Play D on one and three, rest on two and four.",
+      "bak": "Is the bow on the lowest string?",
+      "kurtarma": "If you are not sure which is lowest, play the strings one by one and listen.",
+      "ipucu": "The drone never moves."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Orta teli kat",
+     "anlatim": "Aynı çalıcıda orta tel, ezginin en alt sesini verir. Onun sesi T olsun. Birde ve ikide T, üçte ve dörtte D çal. Tel değiştirirken yayı yalnız biraz eğ.",
+     "bak": "Yay iki tel arasında küçük bir yol mu alıyor?",
+     "kontrol": "İki orta ses, ardından iki kalın ses duyuluyor.",
+     "kurtarma": "Araya başka tel karışıyorsa ikiden sonra bir an dur.",
+     "ipucu": "Kolunu değil, yayın eğimini değiştir.",
+     "en": {
+      "baslik": "Add the middle string",
+      "anlatim": "For the same player, the middle string gives the lowest note of the tune. Call it T. Play T on one and two, D on three and four. To change strings, only tilt the bow a little.",
+      "bak": "Does the bow travel only a small way between strings?",
+      "kurtarma": "If another string gets in, pause for a moment after two.",
+      "ipucu": "Change the tilt, not your arm."
+     },
+     "hedef": {
+      "desen": "TTDD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sırayla ikisi",
+     "anlatim": "Birde D, ikide T, üçte D, dörtte T çal. Kangirsuk'ta kaydedilen başka bir çalıcı da dem ve ezgi telleri arasında sık sık gidip gelir. Böylece dem sesi ritmin bir parçası olur.",
+     "bak": "Her sayıda tel değişiyor mu?",
+     "kontrol": "Kalın ve orta ses düzenli olarak yer değiştiriyor.",
+     "kurtarma": "Yetişemiyorsan önce D ile T arasında bir sayı bekle.",
+     "ipucu": "Dem de ritim tutar.",
+     "en": {
+      "baslik": "Taking turns",
+      "anlatim": "Play D on one, T on two, D on three, T on four. Another player, recorded in Kangirsuk, often moves back and forth between the drone and the melody string. The drone becomes part of the rhythm that way.",
+      "bak": "Does the string change on every count?",
+      "kurtarma": "If you cannot keep up, wait one count between D and T.",
+      "ipucu": "The drone keeps time too."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tautirut-3",
+   "enstruman": "tautirut",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İnce teli tanı",
+   "en": "Meet the high string",
+   "alt": "Üçüncü tel ve tel değiştirme",
+   "alt_en": "The third string and string crossing",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İnce tele geç",
+     "anlatim": "K en ince teldir. 1958 kaydında bu tel, orta telden bir büyük üçlü yukarıdaydı. Birde ve ikide T, üçte ve dörtte K çal.",
+     "bak": "Yay en ince telde yalnız mı?",
+     "kontrol": "Son iki ses ilk ikisinden daha ince.",
+     "kurtarma": "İnce telde cızırtı varsa yayı daha hafif bastır.",
+     "ipucu": "Orta orta, ince ince.",
+     "en": {
+      "baslik": "Move to the high string",
+      "anlatim": "K is the highest string. In the 1958 recording it was a major third above the middle string. Play T on one and two, K on three and four.",
+      "bak": "Is the bow alone on the highest string?",
+      "kurtarma": "If it scratches, press the bow more lightly.",
+      "ipucu": "Middle middle, high high."
+     },
+     "hedef": {
+      "desen": "TTKK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç tel, dört sayı",
+     "anlatim": "Birde D, ikide T, üçte K, dörtte yine T çal. Kalından inceye çık, sonra ortaya dön. Bunlar boş teller, hiç parmak basmıyorsun.",
+     "bak": "Orta telden geçerken yay düzgün mü?",
+     "kontrol": "Ses üç basamak çıkıyor, sonra bir basamak iniyor.",
+     "kurtarma": "Sıra karışırsa tel adlarını yüksek sesle söyle: kalın, orta, ince, orta.",
+     "ipucu": "Çık, çık, dön.",
+     "en": {
+      "baslik": "Three strings, four counts",
+      "anlatim": "Play D on one, T on two, K on three and T again on four. Climb from low to high, then come back to the middle. These are open strings, so no finger presses.",
+      "bak": "Is the bow steady as it passes the middle string?",
+      "kurtarma": "If you lose the order, say it aloud: low, middle, high, middle.",
+      "ipucu": "Up, up, back."
+     },
+     "hedef": {
+      "desen": "DTKT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızlı geçiş",
+     "anlatim": "Şimdi her sayıya iki ses sığdır: \"bir ve\" T K, \"iki ve\" T K, \"üç ve\" D T, dörtte K çal ve sus. 1958 kaydındaki çalıcı da boş teller arasında hızla gidip gelir.",
+     "bak": "Yayın kısa parçasını mı kullanıyorsun?",
+     "kontrol": "Üç çift ses, ardından tek ses duyuluyor.",
+     "kurtarma": "Karışıyorsa her çifti ayrı ayrı yinele.",
+     "ipucu": "Hız arttıkça yay kısalır.",
+     "en": {
+      "baslik": "Quick crossing",
+      "anlatim": "Now fit two sounds into each count: T K on \"one and\", T K on \"two and\", D T on \"three and\", then K on four and rest. The player in the 1958 recording also crosses quickly between open strings.",
+      "bak": "Are you using a short part of the bow?",
+      "kurtarma": "If you get tangled, repeat each pair by itself.",
+      "ipucu": "The faster you go, the shorter the bow."
+     },
+     "hedef": {
+      "desen": "TKTKDTK-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tautirut-4",
+   "enstruman": "tautirut",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Parmakla yeni ses",
+   "en": "A new note with a finger",
+   "alt": "Boş ve basılı tel, küçük bir doğaçlama",
+   "alt_en": "Open and stopped string, a short improvisation",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Parmağın yeri",
+     "anlatim": "1958'de yapılan iki tautirutta tek köprü vardır. Köprü, teli gövdeden yukarıda tutan parçadır. Bu çalgılarda tele, gövdeden ayrıldığı yerde basılır. Orta telde bu yeri bul ve parmağını hafifçe koy.",
+     "bak": "Parmağın yalnız orta telde mi?",
+     "kontrol": "Parmağın orta telde, telin gövdeden ayrıldığı yerde duruyor.",
+     "kurtarma": "Komşu tele değiyorsan parmağını daha dik tut.",
+     "ipucu": "Telin başladığı yeri ara.",
+     "en": {
+      "baslik": "Where the finger goes",
+      "anlatim": "Two tautiruts made in 1958 have a single bridge, the part that lifts the strings off the body. On them the string is pressed where it leaves the soundboard. Find that place on the middle string and rest a finger there lightly.",
+      "bak": "Is your finger only on the middle string?",
+      "kurtarma": "If you touch the next string, hold the finger more upright.",
+      "ipucu": "Look for where the string begins."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Boş, boş, basılı, basılı",
+     "anlatim": "Hep orta telde kal. Birde A, ikide Y çal, tel boş olsun. Üçte A, dörtte Y çal ama bu kez parmağın tele bassın. Aynı telden iki ayrı ses çıksın.",
+     "bak": "Parmağın üçten hemen önce iniyor mu?",
+     "kontrol": "Üçüncü sayıda ses değişiyor.",
+     "kurtarma": "Ses boğuksa parmağını biraz daha sıkı bastır.",
+     "ipucu": "Aynı tel, iki ses.",
+     "en": {
+      "baslik": "Open, open, stopped, stopped",
+      "anlatim": "Stay on the middle string. Play A on one and Y on two with the string open. Play A on three and Y on four, but now press the string with your finger. One string gives two notes.",
+      "bak": "Does the finger land just before three?",
+      "kurtarma": "If the note is dull, press a little more firmly.",
+      "ipucu": "One string, two notes."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 56,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dem altta, ezgi üstte",
+     "anlatim": "1958'deki çalıcı dem telini az kullanır, vurgulu seslere denk getirir. Sen de birde D, ikide T, üçte T, dörtte K çal. Dem yalnız başta gelsin, sonra susup ezgiye yer versin.",
+     "bak": "D yalnız birinci sayıda mı?",
+     "kontrol": "Her dörtlünün başında kalın ses duyuluyor.",
+     "kurtarma": "Dem kayboluyorsa D'yi biraz daha uzun yayla çal.",
+     "ipucu": "Dem başta, ezgi arkada.",
+     "en": {
+      "baslik": "Drone below, tune above",
+      "anlatim": "The 1958 player uses the drone sparingly and places it with the stressed notes. Play D on one, T on two, T on three and K on four. Let the drone come only at the start and then make room for the tune.",
+      "bak": "Is D only on the first count?",
+      "kurtarma": "If the drone gets lost, give D a slightly longer bow.",
+      "ipucu": "Drone first, tune after."
+     },
+     "hedef": {
+      "desen": "DTTK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi ezgin",
+     "anlatim": "Kayıttaki çalış hızlıdır ve doğaçlamadır, yani o anda bulunur. Orta ve ince telle kısa bir ezgi uydur. Başına bir kez dem telini koy. Beğendiğin yeri iki kez yinele.",
+     "bak": "Ezginin başında dem var mı?",
+     "kontrol": "Aynı küçük parçayı ikinci kez de çalabiliyorsun.",
+     "kurtarma": "Aklına bir şey gelmiyorsa iki sesle başla.",
+     "ipucu": "Az ses de ezgi olur.",
+     "en": {
+      "baslik": "Your own tune",
+      "anlatim": "The playing on the recording is fast and improvised, made up in the moment. Invent a short tune on the middle and high strings. Put the drone once at the start. Repeat the part you like twice.",
+      "bak": "Is there a drone at the start of your tune?",
+      "kurtarma": "If nothing comes to mind, begin with two notes.",
+      "ipucu": "A few notes can be a tune."
+     }
+    }
+   ]
+  }
+ ]
+}

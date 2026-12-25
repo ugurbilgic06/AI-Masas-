@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "kazoo-1",
+      "enstruman": "kazoo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Üfleme, mırıldan",
+      "en": "Hum, do not blow",
+      "alt": "Kazoo sesini senden alır",
+      "alt_en": "The kazoo takes its sound from you",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Geniş ucu ağzına koy",
+          "anlatim": "Kazooyu başparmağınla işaret parmağının arasında tut. Geniş ve yassı ucunu dudaklarının arasına rahatça yerleştir. Küçük yuvarlak delik karşıya baksın.",
+          "bak": "Ağzındaki uç geniş olan mı?",
+          "kontrol": "Geniş uç dudaklarının arasında, küçük delik dışarıda.",
+          "kurtarma": "Küçük delik ağzındaysa çalgıyı çevir.",
+          "ipucu": "Yürürken ya da koşarken ağzında tutma.",
+          "en": {
+            "baslik": "Wide end in your mouth",
+            "anlatim": "Hold the kazoo between your thumb and first finger. Rest the wide, flattened end comfortably between your lips. The small round hole faces away from you.",
+            "bak": "Is the wide end the one in your mouth?",
+            "kurtarma": "If the small hole is in your mouth, turn the kazoo around.",
+            "ipucu": "Do not walk or run with it in your mouth."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce kazoosuz",
+          "anlatim": "Kazooyu bırak ve ağzın kapalıyken bildiğin kısa bir ezgiyi mırıldan. Sonra aynı mırıltıyı kazoonun içine yap. Yalnız üflersen zar titremez, sesin gerekir.",
+          "bak": "Mırıldanırken boğazında titreşim var mı?",
+          "kontrol": "Kazoodan sesine benzeyen vızıltılı bir ses çıkıyor.",
+          "kurtarma": "Yalnız hava sesi geliyorsa üflemeyi bırak, sesli mırıldan.",
+          "ipucu": "Kazoo üflenmez, içine mırıldanılır.",
+          "en": {
+            "baslik": "First without it",
+            "anlatim": "Put the kazoo down and hum a short tune you know with your mouth closed. Then make the same hum into the kazoo. Plain blowing does not shake the membrane; it needs your voice.",
+            "bak": "Can you feel your throat buzz as you hum?",
+            "kurtarma": "If you hear only air, stop blowing and hum aloud.",
+            "ipucu": "You hum into a kazoo, you do not blow it."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki uzun ses",
+          "anlatim": "X yeni bir mırıltı başlat demek. Birde başla ve üçe kadar sürdür, dörtte sus ve nefes al. İkinci ölçüde aynısını yap. Başın dönerse bırak ve dinlen.",
+          "bak": "Ses üçe kadar aynı kalıyor mu?",
+          "kontrol": "İki uzun vızıltı ve aralarında birer nefes var.",
+          "kurtarma": "Nefesin yetmiyorsa daha hafif mırıldan.",
+          "ipucu": "Rahat nefes, düz ses.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two long sounds",
+            "anlatim": "X means start a new hum. Begin on one and hold it through three, then rest and breathe on four. Do the same in the second bar. If you feel dizzy, stop and rest.",
+            "bak": "Does the sound stay level until three?",
+            "kurtarma": "If you run out of breath, hum more softly.",
+            "ipucu": "Easy breath, level sound."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kazoo-2",
+      "enstruman": "kazoo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Du ve tu",
+      "en": "Doo and too",
+      "alt": "Sesi heceyle başlat",
+      "alt_en": "Start the sound with a syllable",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dört kez “du”",
+          "anlatim": "Kazoonun içine mırıldanırken her sayıda “du” de. Hece her sesi yeniden başlatır. Dört sayıda dört ayrı ses çıkar.",
+          "bak": "Seslerin arası açık mı?",
+          "kontrol": "Dört vızıltıyı tek tek sayabiliyorsun.",
+          "kurtarma": "Birbirine yapışıyorsa “du”nun başını daha belirgin söyle.",
+          "ipucu": "Hece, kazoonun davuludur.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Four times “doo”",
+            "anlatim": "As you hum into the kazoo, say “doo” on every count. The syllable starts each sound again. You get four separate sounds in four counts.",
+            "bak": "Are the sounds separate?",
+            "kurtarma": "If they stick together, say the start of “doo” more clearly.",
+            "ipucu": "The syllable is the kazoo’s drum."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "“Tu” ile başlat",
+          "anlatim": "Bu kez bir, iki ve üçte “tu” de, dörtte sus. “Du” ile “tu” farklı başlar; ikisini de dene ve hangisinin daha keskin geldiğini dinle.",
+          "bak": "Dörtte gerçekten sustun mu?",
+          "kontrol": "Üç ses ve bir sus düzenli tekrar ediyor.",
+          "kurtarma": "Dudakların yorulduysa çalgıyı indirip dinlen.",
+          "ipucu": "Aynı ses, başka kapı.",
+          "hedef": {
+            "vurus": "X X X -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Start with “too”",
+            "anlatim": "This time say “too” on one, two and three, and rest on four. “Doo” and “too” begin differently; try both and hear which one feels sharper.",
+            "bak": "Did you really rest on four?",
+            "kurtarma": "If your lips are tired, lower the kazoo and rest.",
+            "ipucu": "Same sound, another door."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boşluğu bul",
+          "anlatim": "İki ölçüde de bir, iki ve dörtte “du” de, üçte sus. Üçteki sessizlik kalıbın en önemli yeridir. Sayıyı ayağınla tut.",
+          "bak": "Üçte ayağın vuruyor, sesin susuyor mu?",
+          "kontrol": "İki ses, bir boşluk, bir ses duyuluyor.",
+          "kurtarma": "Boşluğu dolduruyorsan üçte dudaklarını kapat.",
+          "ipucu": "Sus da çalınır.",
+          "hedef": {
+            "vurus": "X X - X X X - X",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Find the gap",
+            "anlatim": "In both bars say “doo” on one, two and four, and rest on three. The silence on three is the key to the pattern. Keep the count with your foot.",
+            "bak": "Does your foot tap while your voice rests on three?",
+            "kurtarma": "If you fill the gap, close your lips on three.",
+            "ipucu": "You play the rest too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kazoo-3",
+      "enstruman": "kazoo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kalın, ince, hafif, güçlü",
+      "en": "Low, high, soft, loud",
+      "alt": "Kazoo sesinin peşinden gider",
+      "alt_en": "The kazoo follows your voice",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "İki kalın, iki ince",
+          "anlatim": "Birde ve ikide kalın, üçte ve dörtte ince mırıldan. Kazoonun parmak deliği yok; sesin yüksekliğini yalnız senin mırıltın belirler.",
+          "bak": "Üçte ses gerçekten inceldi mi?",
+          "kontrol": "İki kalın ve iki ince ses ayırt ediliyor.",
+          "kurtarma": "Fark azsa daha kalın bir ses ve rahat çıkan daha ince bir ses seç.",
+          "ipucu": "Boğazını sıkma, rahat aralıkta kal.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two low, two high",
+            "anlatim": "Hum low on one and two, and high on three and four. The kazoo has no finger holes; only your humming sets the pitch.",
+            "bak": "Did the sound really rise on three?",
+            "kurtarma": "If the difference is small, choose a lower low and an easy higher high.",
+            "ipucu": "Do not squeeze your throat; stay in a comfortable range."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Siren",
+          "anlatim": "Birde kalından başla ve üçe kadar sesini koparmadan incelt, dörtte sus. İkinci ölçüde inceden kalına in. Tek X, sesin bir kez başladığını gösterir.",
+          "bak": "Ses basamak basamak mı, kaygan mı?",
+          "kontrol": "Bir çıkan, bir inen kesintisiz ses var.",
+          "kurtarma": "Kopuyorsa daha kısa bir yol kay.",
+          "ipucu": "Siren gibi, tek nefeste.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Siren",
+            "anlatim": "Start low on one and slide up without a break through three, then rest on four. In the second bar slide from high to low. A single X shows the sound starts only once.",
+            "bak": "Does it move in steps or glide?",
+            "kurtarma": "If it breaks, slide a shorter distance.",
+            "ipucu": "Like a siren, in one breath."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Fısıltıdan sese",
+          "anlatim": "İlk ölçüde dört “du”yu çok hafif, ikinci ölçüde dört “du”yu daha güçlü söyle. Mırıltının gücü artınca kazoonun sesi de artar. Bağırma.",
+          "bak": "Güçlü ölçüde hızlandın mı?",
+          "kontrol": "Dört hafif, dört güçlü ses eşit aralıkla geliyor.",
+          "kurtarma": "Hafif ölçüde ses kayboluyorsa biraz daha sesli mırıldan.",
+          "ipucu": "Güç sesinden gelir, nefesinden değil.",
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Whisper to voice",
+            "anlatim": "In the first bar say four very soft “doos”, in the second bar four stronger ones. When your hum gets louder, so does the kazoo. Do not shout.",
+            "bak": "Did you speed up in the strong bar?",
+            "kurtarma": "If the soft bar disappears, hum a little more aloud.",
+            "ipucu": "Loudness comes from your voice, not from air."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kazoo-4",
+      "enstruman": "kazoo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Zarın üstünü kapat",
+      "en": "Cover the top",
+      "alt": "Elinle sesin rengini değiştir",
+      "alt_en": "Change the tone with your hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kapat ve aç",
+          "anlatim": "Uzun bir ses mırıldan. O sırada boş elinin bir parmağıyla üstteki yuvarlak bölümü önce yarım, sonra bütün kapat. Zara bastırma, yalnız üstünü ört.",
+          "bak": "Parmağın zara mı, kenara mı değiyor?",
+          "kontrol": "Kapalı ve açık ses birbirinden farklı geliyor.",
+          "kurtarma": "Fark yoksa açıklığın tamamını örttüğünden emin ol.",
+          "ipucu": "Zar ince, nazik ol.",
+          "en": {
+            "baslik": "Cover and open",
+            "anlatim": "Hum a long sound. Meanwhile use a finger of your free hand to cover the round part on top, first half, then fully. Do not press the membrane, only cover it.",
+            "bak": "Is your finger on the membrane or on the rim?",
+            "kurtarma": "If nothing changes, make sure the opening is fully covered.",
+            "ipucu": "The membrane is thin; be gentle."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Açık, kapalı",
+          "anlatim": "Her sayıda bir “du” de. Birde ve üçte üst açık, ikide ve dörtte kapalı olsun. Mırıltın değişmesin, yalnız elin çalışsın.",
+          "bak": "Elin sayıyla birlikte mi iniyor?",
+          "kontrol": "Aynı ses bir açık, bir örtülü duyuluyor.",
+          "kurtarma": "El yetişmiyorsa yalnız dörtte kapat.",
+          "ipucu": "Ağız düz gider, el renk verir.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Open, covered",
+            "anlatim": "Say one “doo” on every count. Keep the top open on one and three, covered on two and four. Your hum does not change; only the hand works.",
+            "bak": "Does your hand come down with the count?",
+            "kurtarma": "If your hand cannot keep up, cover only on four.",
+            "ipucu": "The mouth goes straight, the hand adds colour."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun seste renk",
+          "anlatim": "Birde sesi başlat ve üçe kadar tut. İkide elinle kapat, üçte aç, dörtte sus. İkinci ölçüde yinele. Yeni hece yok, sesi yalnız elin değiştirir.",
+          "bak": "Ses kesilmeden renk değişti mi?",
+          "kontrol": "Tek bir ses kapanıp açılıyor.",
+          "kurtarma": "Ses kopuyorsa önce kapatmadan üç sayı tut.",
+          "ipucu": "Bir nefes, iki renk.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Colour on a long sound",
+            "anlatim": "Start the sound on one and hold it through three. Cover on two, open on three, rest on four. Repeat in the second bar. No new syllable; only your hand changes the sound.",
+            "bak": "Did the colour change without a break?",
+            "kurtarma": "If the sound breaks, first hold it for three counts without covering.",
+            "ipucu": "One breath, two colours."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kazoo-5",
+      "enstruman": "kazoo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kopya oyunu",
+      "en": "The copy game",
+      "alt": "Bir ritim ver, aynısını geri al",
+      "alt_en": "Give a rhythm and get it back",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Ver ve bekle",
+          "anlatim": "İlk dört sayıda üç kez “du” de ve sus. Beşten sekize kadar bir arkadaşın aynısını çalsın. Yalnızsan cevabı içinden duy.",
+          "bak": "Cevap boyunca sayıyı tuttun mu?",
+          "kontrol": "Üç sesin ardından dört sayılık yer kalıyor.",
+          "kurtarma": "Beklerken kayboluyorsan sayıları parmağınla göster.",
+          "ipucu": "Kısa sor, sonra dinle.",
+          "hedef": {
+            "vurus": "X X X - - - - -",
+            "tempo": 84,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Give and wait",
+            "anlatim": "In the first four counts say “doo” three times and rest. From five to eight a friend plays the same back. If you are alone, hear the answer in your head.",
+            "bak": "Did you keep counting during the answer?",
+            "kurtarma": "If you get lost while waiting, show the counts on your fingers.",
+            "ipucu": "Ask briefly, then listen."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boşluklu soru",
+          "anlatim": "Bir, üç ve dörtte çal, ikide sus. Beşten sekize kadar cevabı bekle. Sonra yer değiştirin: bu kez sen dinle, sonra kopyala.",
+          "bak": "İkideki sus kopyada da var mı?",
+          "kontrol": "Soru ve cevap aynı kalıbı taşıyor.",
+          "kurtarma": "Kopya bozuluyorsa kalıbı önce el çırparak verin.",
+          "ipucu": "Herkes kendi kazoosunu çalsın.",
+          "hedef": {
+            "vurus": "X - X X - - - -",
+            "tempo": 84,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "A question with a gap",
+            "anlatim": "Play on one, three and four, and rest on two. Wait for the answer from five to eight. Then swap: this time you listen and then copy.",
+            "bak": "Is the rest on two in the copy too?",
+            "kurtarma": "If the copy goes wrong, clap the pattern first.",
+            "ipucu": "Everyone plays their own kazoo."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kopyalanmayan kalıp",
+          "anlatim": "Bir gizli kalıp seçin: beş ses, üç sus. Oyunda biri bunu çalarsa kimse kopyalamaz, herkes susar. Önce sen bu kalıbı tanıyana kadar çal.",
+          "bak": "Beşinci sesten sonra duruyor musun?",
+          "kontrol": "Beş ses ve üç sus, her turda aynı.",
+          "kurtarma": "Fazla ses kaçıyorsa beşe kadar parmakla say.",
+          "ipucu": "Bunu duyunca sus!",
+          "hedef": {
+            "vurus": "X X X X X - - -",
+            "tempo": 96,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "The secret pattern",
+            "anlatim": "Agree on a secret pattern: five sounds, three rests. When someone plays it in the game, nobody copies and everyone stays silent. Play it until you know it well.",
+            "bak": "Do you stop after the fifth sound?",
+            "kurtarma": "If extra sounds slip out, count to five on your fingers.",
+            "ipucu": "When you hear this one, stay silent!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kazoo-6",
+      "enstruman": "kazoo",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kendi küçük parçan",
+      "en": "Your own little piece",
+      "alt": "Hece, siren ve el rengi bir arada",
+      "alt_en": "Syllables, siren and hand together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Giriş",
+          "anlatim": "İlk ölçüde üç kalın “du”, ikinci ölçüde üç ince “du” söyle. Dörtlerde sus ve nefes al. Bu giriş, parçanı haber verir.",
+          "bak": "İkinci ölçü daha ince mi?",
+          "kontrol": "Aynı ritim önce kalın, sonra ince geliyor.",
+          "kurtarma": "Ses kaçıyorsa iki ölçüyü önce kazoosuz mırıldan.",
+          "ipucu": "Kalın sor, ince yinele.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 88,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Opening",
+            "anlatim": "Say three low “doos” in the first bar and three high ones in the second. Rest and breathe on the fours. This opening announces your piece.",
+            "bak": "Is the second bar higher?",
+            "kurtarma": "If the pitch slips, hum both bars without the kazoo first.",
+            "ipucu": "Ask low, repeat high."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Siren ve yürüyüş",
+          "anlatim": "Birinci ölçüde birde siren başlat, üçe kadar yukarı kaydır ve sus. İkinci ölçüde üç kısa “tu” söyle. Kaygan ve kesik ses yan yana gelir.",
+          "bak": "Kayan ses üçte bitti mi?",
+          "kontrol": "Bir uzun kayış, ardından üç kısa ses var.",
+          "kurtarma": "Nefes yetmiyorsa kayışı ikide bitir.",
+          "ipucu": "Biri kayar, üçü yürür.",
+          "hedef": {
+            "vurus": "X - - - X X X -",
+            "tempo": 88,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Siren and march",
+            "anlatim": "Start a siren on one in the first bar, slide up through three, and rest. In the second bar say three short “toos”. A smooth sound and short sounds sit side by side.",
+            "bak": "Did the slide end on three?",
+            "kurtarma": "If you run short of breath, end the slide on two.",
+            "ipucu": "One slides, three march."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Baştan sona",
+          "anlatim": "Girişi, sonra siren ve yürüyüşü ara vermeden çal: on altı sayı. Son ölçüde elinle üstü kapat ve ses uzaklaşıyormuş gibi bitir. Yorulursan dinlen.",
+          "bak": "Bölümler arasında durdun mu?",
+          "kontrol": "Dört ölçü aynı hızda, son ölçü örtülü bitiyor.",
+          "kurtarma": "Uzunsa ikişer ölçü çalış, sonra birleştir.",
+          "ipucu": "Bitirince gülümse, parça senin.",
+          "hedef": {
+            "vurus": "X X X - X X X - X - - - X X X -",
+            "tempo": 88,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "From start to end",
+            "anlatim": "Play the opening, then the siren and march without a break: sixteen counts. In the last bar cover the top with your hand and finish as if walking away. Rest if you are tired.",
+            "bak": "Did you stop between the parts?",
+            "kurtarma": "If it is long, practise two bars at a time, then join them.",
+            "ipucu": "Smile when you finish; the piece is yours."
+          }
+        }
+      ]
+    }
+  ]
+}

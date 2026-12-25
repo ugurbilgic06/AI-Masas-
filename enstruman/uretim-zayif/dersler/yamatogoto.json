@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "yamatogoto-1",
+      "enstruman": "yamatogoto",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Altı telli saray çalgısı",
+      "en": "A six-string court instrument",
+      "alt": "Yerleşim, kotosagi ve ilk iki tel",
+      "alt_en": "Placement, the kotosagi and the first two strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çalgının sağ ucuna otur",
+          "anlatim": "Yamatogoto, öteki adıyla wagon, Japonya’nın saray törenlerinde yer alan saygın bir çalgıdır. Yere yatay konur. Dar başı senin önünde, geniş ucu solunda kalsın. Önüne otur; en yakın tel 1. teldir.",
+          "bak": "Geniş uç sol tarafında mı?",
+          "kontrol": "Altı tel önünde yatay uzanıyor, 1. tel sana en yakın.",
+          "kurtarma": "Ters duruyorsa çalgıyı çevir. Uzundur, tek başına kaldırma.",
+          "ipucu": "Dar uç önde, geniş uç solda.",
+          "en": {
+            "baslik": "Sit at the right-hand end",
+            "anlatim": "The yamatogoto, also called wagon, is a highly respected instrument of Japanese court ceremonies. It lies flat. Keep the narrow head in front of you and the wide end to your left. Sit at it; the nearest string is string 1.",
+            "bak": "Is the wide end on your left?",
+            "kurtarma": "If it is the wrong way round, turn it. It is long, so do not lift it alone.",
+            "ipucu": "Narrow end in front, wide end to the left."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kotosagi ile ilk tel",
+          "anlatim": "Kotosagi, sağ elde tutulan küçük, ince uzun bir mızraptır. Onunla 1. teli çal. Kagura şarkıları için kullanılan akortta bu tel Re (D4) sesini verir. Dört vuruşta dört Re.",
+          "bak": "Yalnız 1. tel mi titriyor?",
+          "kontrol": "Dört eşit ses duyuluyor.",
+          "kurtarma": "2. tele de çarpıyorsan hareketi küçült.",
+          "ipucu": "Küçük mızrap, küçük hareket.",
+          "en": {
+            "baslik": "First string with the kotosagi",
+            "anlatim": "The kotosagi is a small, slim plectrum held in the right hand. Use it to play string 1. In the tuning used for kagura songs this string is D4. Play four Ds in four beats.",
+            "bak": "Is only string 1 moving?",
+            "kurtarma": "If you also hit string 2, make the movement smaller.",
+            "ipucu": "Small plectrum, small movement."
+          },
+          "hedef": {
+            "notalar": "D4 D4 D4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci tele geç",
+          "anlatim": "2. tel La (A3) sesidir, 1. telden kalındır. Çal: Re, La, Re, La. İlk üç ses birer vuruş, son La iki vuruş sürsün.",
+          "bak": "Mızrap iki tel arasında mı gidip geliyor?",
+          "kontrol": "İnce ve kalın ses sırayla geliyor.",
+          "kurtarma": "Atlıyorsan önce sessizce tellerin üstünde gezin.",
+          "ipucu": "Yakın ince, uzak kalın.",
+          "en": {
+            "baslik": "Move to string two",
+            "anlatim": "String 2 is A3, lower than string 1. Play: D, A, D, A. The first three notes last one beat each and the last A lasts two.",
+            "bak": "Does the plectrum travel between the two strings?",
+            "kurtarma": "If you miss, first move silently above the strings.",
+            "ipucu": "Near is high, far is low."
+          },
+          "hedef": {
+            "notalar": "D4 A3 D4 A3",
+            "sureler": "1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "yamatogoto-2",
+      "enstruman": "yamatogoto",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sırası şaşırtan teller",
+      "en": "Strings in a surprising order",
+      "alt": "Altı telin sesi",
+      "alt_en": "The sound of all six strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yukarıdan aşağı üç tel",
+          "anlatim": "3. tel yine Re’dir ama kalın olanı (D3). Tellerin ilk üçünü sırayla çal: ince Re, La, kalın Re. Son ses iki vuruş. İlk ve son ses aynı adı taşır, araları bir oktavdır.",
+          "bak": "Üçüncü ses birincinin kalın hâli mi?",
+          "kontrol": "Ses üç adımda iniyor.",
+          "kurtarma": "Benzerlik duyulmuyorsa 1 ve 3’ü ard arda çal.",
+          "ipucu": "Aynı ad, iki yükseklik.",
+          "en": {
+            "baslik": "Three strings downward",
+            "anlatim": "String 3 is D again, but the low one (D3). Play the first three strings in order: high D, A, low D. The last note lasts two beats. The first and last notes share a name, one octave apart.",
+            "bak": "Is the third note a low version of the first?",
+            "kurtarma": "If you do not hear the likeness, play 1 and 3 one after the other.",
+            "ipucu": "Same name, two heights."
+          },
+          "hedef": {
+            "notalar": "D4 A3 D3",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Öbür üç tel",
+          "anlatim": "4. tel Si (B3), 5. tel Sol (G3), 6. tel Mi (E3). Sırayla çal: Si, Sol, Mi; Mi iki vuruş. 3. telden 4. tele geçince ses yeniden incelir.",
+          "bak": "4. telden mi başladın?",
+          "kontrol": "Üç ses yine adım adım kalınlaşıyor.",
+          "kurtarma": "Kaybolursan telleri kendinden uzağa doğru say.",
+          "ipucu": "Dört, beş, altı.",
+          "en": {
+            "baslik": "The other three",
+            "anlatim": "String 4 is B3, string 5 is G3 and string 6 is E3. Play them in order: B, G, E; E lasts two beats. Going from string 3 to string 4 the sound jumps up again.",
+            "bak": "Did you start on string 4?",
+            "kurtarma": "If you get lost, count the strings away from you.",
+            "ipucu": "Four, five, six."
+          },
+          "hedef": {
+            "notalar": "B3 G3 E3",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Altısı bir ezgi",
+          "anlatim": "Teller kalından inceye dizilmediği için sırayla çalınca kendiliğinden bir ezgi doğar. Çal: Re, La, kalın Re, Si, Sol, Mi. İlk beşi birer vuruş, Mi iki vuruş.",
+          "bak": "Teller atlanmadan mı geçiyor?",
+          "kontrol": "İnen üç ses, sıçrama, yine inen üç ses duyuluyor.",
+          "kurtarma": "Üçer telden iki parçaya böl.",
+          "ipucu": "Üç in, sıçra, üç in.",
+          "en": {
+            "baslik": "Six strings, one tune",
+            "anlatim": "Because the strings are not arranged from low to high, playing them in order makes a tune by itself. Play: D, A, low D, B, G, E. The first five last one beat, E lasts two.",
+            "bak": "Do you pass every string without skipping?",
+            "kurtarma": "Split it into two groups of three.",
+            "ipucu": "Three down, jump, three down."
+          },
+          "hedef": {
+            "notalar": "D4 A3 D3 B3 G3 E3",
+            "sureler": "1 1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "yamatogoto-3",
+      "enstruman": "yamatogoto",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Altı teli birden",
+      "en": "All six at once",
+      "alt": "Gyakugaki ve jungaki süpürmeleri",
+      "alt_en": "The gyakugaki and jungaki strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dışa süpür",
+          "anlatim": "Gyakugaki’de kotosagi 1. telden 6. tele, yani senden dışa doğru bütün telleri bir kerede süpürür. Harfi A. Birde A çal, üç vuruş boyunca sus ve çınlamayı dinle.",
+          "bak": "Mızrap altı telden de geçiyor mu?",
+          "kontrol": "Tek hareketten geniş bir ses yayılıyor.",
+          "kurtarma": "Mızrap takılıyorsa onu tellere daha az batır.",
+          "ipucu": "Yakından uzağa.",
+          "en": {
+            "baslik": "Sweep outward",
+            "anlatim": "In gyakugaki the kotosagi sweeps all the strings in one go, from string 1 to string 6, away from you. Its letter is A. Play A on one, rest for three beats and listen to the ring.",
+            "bak": "Does the plectrum pass over all six strings?",
+            "kurtarma": "If it catches, dip it less deeply into the strings.",
+            "ipucu": "From near to far."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kendine süpür",
+          "anlatim": "Jungaki ters yöndür: 6. telden 1. tele, dışarıdan sana doğru. Harfi Y. Birde A, üçte Y çal; iki ve dörtte sus. Aynı teller, ama ses sırası tersine döner.",
+          "bak": "Dönüş 6. telden mi başlıyor?",
+          "kontrol": "İki süpürme birbirinden farklı duyuluyor.",
+          "kurtarma": "Fark etmiyorsan süpürmeyi yavaşlat.",
+          "ipucu": "A gider, Y gelir.",
+          "en": {
+            "baslik": "Sweep toward you",
+            "anlatim": "Jungaki goes the other way: from string 6 to string 1, toward you. Its letter is Y. Play A on one and Y on three; rest on two and four. The strings are the same, but the notes come in reverse order.",
+            "bak": "Does the return start on string 6?",
+            "kurtarma": "If you cannot hear a difference, slow the sweep down.",
+            "ipucu": "A goes, Y comes."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sık ve seyrek",
+          "anlatim": "Birleştir: A, Y, A, sus; sonra Y, sus, sus, sus. İlk üç süpürme art arda gelir, dördüncü vuruşta durursun. Son Y uzun uzun çınlar.",
+          "bak": "Dördüncü vuruşta gerçekten duruyor musun?",
+          "kontrol": "Üç sık süpürme, bir sus, bir uzun çınlama.",
+          "kurtarma": "Yön karışırsa “git, gel, git” diye say.",
+          "ipucu": "Git, gel, git, bekle.",
+          "en": {
+            "baslik": "Busy and open",
+            "anlatim": "Put them together: A, Y, A, rest; then Y, rest, rest, rest. The first three sweeps follow each other closely and you stop on beat four. The last Y rings for a long time.",
+            "bak": "Do you really stop on beat four?",
+            "kurtarma": "If the direction gets mixed up, say “out, in, out”.",
+            "ipucu": "Out, in, out, wait."
+          },
+          "hedef": {
+            "vurus": "A Y A - Y - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "yamatogoto-4",
+      "enstruman": "yamatogoto",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Geride kalan tek ses",
+      "en": "The one note left behind",
+      "alt": "Süpürdükten sonra beş teli susturmak",
+      "alt_en": "Damping five strings after the sweep",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Süpür, birini bırak",
+          "anlatim": "Wagon’da şöyle çalınır: süpürmenin hemen ardından sol el tellere değer, yalnız biri çınlamayı sürdürür. Birde A süpür, ikide sol elinle 2-6. telleri kapat; 1. tel açık kalsın.",
+          "bak": "1. tele değmemeye dikkat ediyor musun?",
+          "kontrol": "Geniş ses kesiliyor, tek ince ses kalıyor.",
+          "kurtarma": "O da susuyorsa elini 1. telden uzaklaştır.",
+          "ipucu": "Hepsi çalar, biri kalır.",
+          "en": {
+            "baslik": "Sweep and spare one",
+            "anlatim": "This is how it goes on the wagon: right after a sweep the left hand touches the strings and only one keeps ringing. Sweep A on one; on two, stop strings 2 to 6 with your left hand and leave string 1 open.",
+            "bak": "Are you careful not to touch string 1?",
+            "kurtarma": "If it stops too, move your hand away from string 1.",
+            "ipucu": "All sound, one remains."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Öbür uçtan bırak",
+          "anlatim": "Şimdi Y: birde 6. telden 1. tele süpür, ikide 1-5. telleri kapat; 6. tel, yani Mi kalsın. Dört vuruşluk bu hareketi iki kez yap.",
+          "bak": "Uzaktaki tel serbest mi?",
+          "kontrol": "Süpürmeden geriye kalın bir ses kalıyor.",
+          "kurtarma": "Elin yetişmiyorsa avucunu biraz daha aç.",
+          "ipucu": "Bu kez uzaktaki kalır.",
+          "en": {
+            "baslik": "Spare the far one",
+            "anlatim": "Now with Y: sweep from string 6 to string 1 on one; on two, stop strings 1 to 5 so that string 6, the E, remains. Do this four-beat move twice.",
+            "bak": "Is the far string free?",
+            "kurtarma": "If your hand does not cover them, open it a little wider.",
+            "ipucu": "This time the far one stays."
+          },
+          "hedef": {
+            "vurus": "Y - - - Y - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalan sesleri dinle",
+          "anlatim": "Kalan sesler bir ezgi kurabilir. Bu kez süpürmeden, yalnız kotosagi ile ince Re, La, Si, La çal; her biri iki vuruş. Çalmadığın telleri sol elinle sustur.",
+          "bak": "Her seste tek tel mi çınlıyor?",
+          "kontrol": "Dört uzun ses birbirine karışmadan geliyor.",
+          "kurtarma": "Karışıyorsa sol eli tellerin üstünde hazır tut.",
+          "ipucu": "Dört uzun ses.",
+          "en": {
+            "baslik": "Hear the notes that remain",
+            "anlatim": "The notes left ringing can make a tune. This time do not sweep; use only the kotosagi to play high D, A, B, A, two beats each. Quieten the other strings with your left hand.",
+            "bak": "Is only one string ringing on each note?",
+            "kurtarma": "If they blur, keep the left hand ready above the strings.",
+            "ipucu": "Four long notes."
+          },
+          "hedef": {
+            "notalar": "D4 A3 B3 A3",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "yamatogoto-5",
+      "enstruman": "yamatogoto",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol elin sırası",
+      "en": "The left hand’s turn",
+      "alt": "Orute: parmakları kapatarak çalma",
+      "alt_en": "Orute: plucking while folding the fingers",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Dört parmak, dört tel",
+          "anlatim": "Orute’de kotosagi susar, çıplak sol el çalar. Parmakların 2, 3, 4 ve 5. telleri sırayla çeker, her çeken parmak avuca kapanır: La, kalın Re, Si, Sol. Her ses bir vuruş.",
+          "bak": "Her parmak çalınca kapanıyor mu?",
+          "kontrol": "Dört yumuşak ses duyuluyor, el sonunda kapalı.",
+          "kurtarma": "Zorlanıyorsan telleri tek tek, saymadan dene.",
+          "ipucu": "Çek ve katla.",
+          "en": {
+            "baslik": "Four fingers, four strings",
+            "anlatim": "In orute the kotosagi is silent and the bare left hand plays. Your fingers pluck strings 2, 3, 4 and 5 in turn, and each finger folds in after plucking: A, low D, B, G. One beat per note.",
+            "bak": "Does each finger fold after it plays?",
+            "kurtarma": "If it is hard, try the strings one by one without counting.",
+            "ipucu": "Pluck and fold."
+          },
+          "hedef": {
+            "notalar": "A3 D3 B3 G3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Serçe parmak geri döner",
+          "anlatim": "Orute’nin ikinci yarısında yalnız serçe parmak çalar; 6. telden 1. tele kadar gelir: Mi, Sol, Si, kalın Re, La, ince Re. Her ses bir vuruş. Parmağın yorulursa bırak ve dinlen.",
+          "bak": "Sıra uzaktan yakına mı geliyor?",
+          "kontrol": "Altı ses serçe parmaktan tek tek çıkıyor.",
+          "kurtarma": "Uzunsa ilk üçünü ve son üçünü ayrı çal.",
+          "ipucu": "Tek parmak, altı tel.",
+          "en": {
+            "baslik": "The little finger returns",
+            "anlatim": "In the second half of orute only the little finger plays, coming from string 6 to string 1: E, G, B, low D, A, high D. One beat per note. If the finger tires, stop and rest.",
+            "bak": "Does the order run from far to near?",
+            "kurtarma": "If it is long, play the first three and the last three apart.",
+            "ipucu": "One finger, six strings."
+          },
+          "hedef": {
+            "notalar": "E3 G3 B3 D3 A3 D4",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki yarıyı bağla",
+          "anlatim": "Şimdi durmadan: önce La, kalın Re, Si, Sol parmakları kapatarak; hemen ardından serçe parmakla Mi, Sol, Si, kalın Re, La, ince Re. Toplam on ses, birer vuruş.",
+          "bak": "Dördüncü sesten sonra duraksamıyor musun?",
+          "kontrol": "On ses eşit aralıkla akıyor.",
+          "kurtarma": "Geçişte takılıyorsan yalnız Sol ile Mi’yi tekrarla.",
+          "ipucu": "Dört kapanır, altı döner.",
+          "en": {
+            "baslik": "Join the two halves",
+            "anlatim": "Now without stopping: first A, low D, B, G while folding the fingers; then straight on with the little finger, E, G, B, low D, A, high D. Ten notes in all, one beat each.",
+            "bak": "Do you go on without a break after the fourth note?",
+            "kurtarma": "If you stumble at the join, repeat just G and E.",
+            "ipucu": "Four fold, six return."
+          },
+          "hedef": {
+            "notalar": "A3 D3 B3 G3 E3 G3 B3 D3 A3 D4",
+            "sureler": "1 1 1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "yamatogoto-6",
+      "enstruman": "yamatogoto",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Tekrar eden küçük parça",
+      "en": "A short repeating piece",
+      "alt": "Süpürme ve tek sesler bir arada",
+      "alt_en": "Sweeps and single notes together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce bir kayıt dinle",
+          "anlatim": "Wagon’da birkaç hareket baştan sona tekrar tekrar çalınır. Bir kayıt aç: süpürmeleri, ardından gelen ani sessizliği ve tek kalan teli ara. Kagura törende çalınan bir müziktir, saygıyla dinle.",
+          "bak": "Süpürmeden sonra kalan sesi yakaladın mı?",
+          "kontrol": "Aynı hareketin geri döndüğünü fark ettin.",
+          "kurtarma": "Bulamıyorsan sesin birden azaldığı anı bekle.",
+          "ipucu": "Tekrarı ara.",
+          "en": {
+            "baslik": "First listen to a recording",
+            "anlatim": "On the wagon a few movements are repeated from beginning to end. Play a recording: look for the sweeps, the sudden quiet after them and the single string that remains. Kagura is ceremonial music, so listen with respect.",
+            "bak": "Did you catch the note left after a sweep?",
+            "kurtarma": "If you cannot find it, wait for the moment the sound suddenly thins out.",
+            "ipucu": "Listen for the repeat."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hazırlık: iki süpürme",
+          "anlatim": "Parçanın girişi: birde A süpür ve ikide 1. tel dışındakileri kapat. Beşte Y süpür ve altıda 6. tel dışındakileri kapat. Sayı sekize kadar gider.",
+          "bak": "Her süpürmeden sonra tek tel mi kalıyor?",
+          "kontrol": "Önce ince, sonra kalın bir ses geride kalıyor.",
+          "kurtarma": "Sekize saymak zorsa iki kez dörde say.",
+          "ipucu": "İnce kalır, kalın kalır.",
+          "en": {
+            "baslik": "Lead-in: two sweeps",
+            "anlatim": "The opening of the piece: sweep A on one and on two stop everything except string 1. Sweep Y on five and on six stop everything except string 6. The count goes to eight.",
+            "bak": "Is a single string left after each sweep?",
+            "kurtarma": "If counting to eight is hard, count to four twice.",
+            "ipucu": "High one stays, low one stays."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 60,
+            "olcu": 8
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Parçanın ezgisi",
+          "anlatim": "Kotosagi ile çal: ince Re, La, kalın Re (iki vuruş); Si, Sol, Mi (iki vuruş); sonra La, Sol, La, ince Re (iki vuruş). Bu bizim alıştırmamızdır, tören müziği değildir.",
+          "bak": "Uzun seslerde ikinci vuruşu bekliyor musun?",
+          "kontrol": "Üç küçük cümle, üçü de uzun sesle bitiyor.",
+          "kurtarma": "Cümleleri tek tek çalış, sonra birleştir.",
+          "ipucu": "Üç cümle, üç nefes.",
+          "en": {
+            "baslik": "The tune of the piece",
+            "anlatim": "Play with the kotosagi: high D, A, low D (two beats); B, G, E (two beats); then A, G, A, high D (two beats). This is our own exercise, not ceremonial music.",
+            "bak": "Do you wait through the second beat of the long notes?",
+            "kurtarma": "Practise the phrases one by one, then join them.",
+            "ipucu": "Three phrases, three breaths."
+          },
+          "hedef": {
+            "notalar": "D4 A3 D3 B3 G3 E3 A3 G3 A3 D4",
+            "sureler": "1 1 2 1 1 2 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

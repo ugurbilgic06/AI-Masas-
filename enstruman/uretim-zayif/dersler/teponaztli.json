@@ -1,0 +1,497 @@
+{
+  "dersler": [
+    {
+      "id": "teponaztli-1",
+      "enstruman": "teponaztli",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki dil, iki ses",
+      "en": "Two tongues, two tones",
+      "alt": "Yerleştir, tokmakları al, ilk vuruşlar",
+      "alt_en": "Set it down, take the mallets, first strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kütüğü yatır",
+          "anlatim": "Teponaztli içi oyulmuş ağaç kütüktür. Yatay durur, iki dili üste bakar. Halka ya da örgü bir altlığa koy. Yalnız günümüzde yapılmış bir çalgı kullan: tarihî olanlara ve toplulukların kutsal saydıklarına dokunulmaz.",
+          "bak": "İki dil de yukarı bakıyor mu?",
+          "kontrol": "Çalgı altlığında yatay ve kıpırdamadan duruyor.",
+          "kurtarma": "Sallanıyorsa altlığını değiştir.",
+          "ipucu": "Diller üstte, kütük yatay.",
+          "en": {
+            "baslik": "Lay the log down",
+            "anlatim": "The teponaztli is a hollowed log. It lies level with its two tongues on top. Rest it on a ring or a braided support. Use only an instrument made today: historic ones, and those held sacred by communities, are not to be touched.",
+            "bak": "Do both tongues face up?",
+            "kurtarma": "If it wobbles, change the support.",
+            "ipucu": "Tongues on top, log level."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın dil",
+          "anlatim": "Ucu kauçuk kaplı iki tokmağı ellerine al. İki dile birer kez vur: kalın ses verenin adı D, ince ses verenin adı T olsun. Çizgi susuştur. Şimdi yalnız kalın dile birde ve üçte vur.",
+          "bak": "Hangi dil daha kalın ses veriyor?",
+          "kontrol": "İki D'yi eşit aralıkla duydun.",
+          "kurtarma": "Emin değilsen iki dile sırayla yeniden vur.",
+          "ipucu": "D kalın dil.",
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The low tongue",
+            "anlatim": "Take two mallets with rubber-covered tips. Strike each tongue once: call the lower one D and the higher one T. A dash is a rest. Now strike only the low tongue on one and three.",
+            "bak": "Which tongue sounds lower?",
+            "kurtarma": "If unsure, strike the two tongues in turn again.",
+            "ipucu": "D is the low tongue."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İnce dil",
+          "anlatim": "Aynı aralıklarla bu kez ince dile vur: birde ve üçte T. Diller farklı uzunlukta ya da kalınlıkta yontulduğu için sesleri de ayrıdır.",
+          "bak": "Vuruşların hep aynı dile mi geliyor?",
+          "kontrol": "İki T aynı incelikte duyuldu.",
+          "kurtarma": "Tokmak öbür dile kayıyorsa daha yavaş vur.",
+          "ipucu": "T ince dil.",
+          "hedef": {
+            "desen": "T-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The high tongue",
+            "anlatim": "At the same spacing strike the high tongue: T on one and three. The tongues are carved to different lengths or thicknesses, so their tones differ.",
+            "bak": "Do your strokes always land on the same tongue?",
+            "kurtarma": "If the mallet drifts to the other tongue, slow down.",
+            "ipucu": "T is the high tongue."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın, ince",
+          "anlatim": "İki dili sırayla konuştur: birde D, üçte T, sonra bir kez daha aynısı. Arada kalan çizgilerde bekle ve sesin sönüşünü dinle.",
+          "bak": "Çizgilerde gerçekten bekliyor musun?",
+          "kontrol": "Kalın ve ince sırayla, eşit aralıkla geldi.",
+          "kurtarma": "Karışırsa önce yüksek sesle “kalın, ince” de.",
+          "ipucu": "Bir kalın, bir ince.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Low, high",
+            "anlatim": "Let the two tongues take turns: D on one, T on three, then the same again. Wait on the dashes and hear the tone fade.",
+            "bak": "Do you really wait on the dashes?",
+            "kurtarma": "If you mix them up, first say “low, high” aloud.",
+            "ipucu": "One low, one high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teponaztli-2",
+      "enstruman": "teponaztli",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Davulun heceleri",
+      "en": "The drum's syllables",
+      "alt": "To, ko, ti, ki",
+      "alt_en": "To, ko, ti, ki",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "To: vuruşta kalın",
+          "anlatim": "Aztek şarkı yazmalarında davul heceyle yazılır. Bugünkü bir okumaya göre to ve ko kalın, ti ve ki ince sestir. To vuruşa denk gelir. Dört kez “to” de, her birinde D çal.",
+          "bak": "Heceyle vuruş aynı anda mı?",
+          "kontrol": "Dört to, dört D üst üste düştü.",
+          "kurtarma": "Tutmuyorsa önce yalnız söyle.",
+          "ipucu": "To kalın, vuruşta.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "To: low on the beat",
+            "anlatim": "In Aztec song manuscripts the drum is written in syllables. In one modern reading, to and ko are low, ti and ki are high. To falls on the beat. Say “to” four times and play a D on each.",
+            "bak": "Do syllable and stroke come together?",
+            "kurtarma": "If they do not, say it alone first.",
+            "ipucu": "To is low, on the beat."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Toko: iki kalın",
+          "anlatim": "Ko, vuruşun ortasına düşer. “Toko” deyince bir vuruşa iki D sığar. İki toko söyle, sonra iki vuruş boyunca bekle.",
+          "bak": "İki D aynı vuruşun içinde mi?",
+          "kontrol": "Toko çabuk ama eşit duyuldu.",
+          "kurtarma": "Sıkışıyorsan ayağını yalnız to hecesinde bas.",
+          "ipucu": "To basar, ko ortada.",
+          "hedef": {
+            "desen": "DDDD----",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Toko: two lows",
+            "anlatim": "Ko falls halfway through the beat. Saying “toko” fits two Ds into one beat. Say toko twice, then wait for two beats.",
+            "bak": "Are both Ds inside one beat?",
+            "kurtarma": "If it feels tight, tap your foot only on to.",
+            "ipucu": "To lands, ko is halfway."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tiki: iki ince",
+          "anlatim": "Şimdi aynı şeyi ince dilde yap. “Tiki, tiki” derken dört T çal, ardından iki vuruş sus. Ti vuruşta, ki ortadadır.",
+          "bak": "Dört T'nin arası eşit mi?",
+          "kontrol": "Dört ince ses düzgün sıralandı.",
+          "kurtarma": "Hızlanıyorsan heceleri fısıldayarak yavaşlat.",
+          "ipucu": "Ti basar, ki ortada.",
+          "hedef": {
+            "desen": "TTTT----",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Tiki: two highs",
+            "anlatim": "Now do the same on the high tongue. Say “tiki, tiki” and play four Ts, then rest for two beats. Ti is on the beat, ki halfway.",
+            "bak": "Are the four Ts evenly spaced?",
+            "kurtarma": "If you rush, whisper the syllables and slow down.",
+            "ipucu": "Ti lands, ki is halfway."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Toko, tiki, to, ti",
+          "anlatim": "Bir alıştırma: “toko tiki to ti.” İlk iki vuruşta ikişer ses, sonraki iki vuruşta birer ses var. Önce söyle, sonra çal.",
+          "bak": "Son iki hecede acele ediyor musun?",
+          "kontrol": "Altı sesi söylediğin sırayla çaldın.",
+          "kurtarma": "Takılırsan ilk yarıyı ayrı çalış.",
+          "ipucu": "Önce ağız, sonra tokmak.",
+          "hedef": {
+            "desen": "DDTTD-T-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Toko, tiki, to, ti",
+            "anlatim": "An exercise: “toko tiki to ti.” The first two beats hold two tones each, the next two beats one each. Say it first, then play.",
+            "bak": "Do you rush the last two syllables?",
+            "kurtarma": "If you get stuck, practise the first half alone.",
+            "ipucu": "Mouth first, then mallets."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teponaztli-3",
+      "enstruman": "teponaztli",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ahuitzotl'un ritmi",
+      "en": "Ahuitzotl's rhythm",
+      "alt": "16. yüzyıl yazmasından bir hece dizisi",
+      "alt_en": "A syllable pattern from a 16th-century manuscript",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Toko ti",
+          "anlatim": "Bu ritim Aztek hükümdarı Ahuitzotl'a adanmış bir şarkının hecelerinden kurulmuştur. Yapı taşı “toko ti”: bir vuruşta iki D, sonraki vuruşta bir T. İki kez çal.",
+          "bak": "T'den sonra hemen mi başlıyorsun?",
+          "kontrol": "Toko ti iki kez aynı duyuldu.",
+          "kurtarma": "Kaçıyorsa T'yi biraz uzun düşün.",
+          "ipucu": "İki kalın, bir ince.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Toko ti",
+            "anlatim": "This rhythm is built from the syllables of a song dedicated to the Aztec ruler Ahuitzotl. Its building block is “toko ti”: two Ds in one beat, one T in the next. Play it twice.",
+            "bak": "Do you start again right after T?",
+            "kurtarma": "If it runs away, think of T as longer.",
+            "ipucu": "Two lows, one high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İnce kuyruk",
+          "anlatim": "Şarkının sonunda üç ince ses üst üste gelir: “toko ti ti ti.” Dört vuruşluk bu sonu ayrıca çalış.",
+          "bak": "Üç T de eşit güçte mi?",
+          "kontrol": "Bir toko ve üç ti saydın.",
+          "kurtarma": "Fazla vuruyorsan ti'leri parmakla say.",
+          "ipucu": "Sonda üç ti.",
+          "hedef": {
+            "desen": "DDT-T-T-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The high tail",
+            "anlatim": "At the end, three high tones follow one another: “toko ti ti ti.” Practise this four-beat ending on its own.",
+            "bak": "Are the three Ts equally strong?",
+            "kurtarma": "If you add strokes, count each ti on your fingers.",
+            "ipucu": "Three ti at the end."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sekiz vuruş tamam",
+          "anlatim": "Şimdi bütünü: “toko ti, toko ti, toko ti, ti ti.” Toplam sekiz vuruş eder. Söyleyerek çal, sonra yalnız çal.",
+          "bak": "Kaç kez toko dedin?",
+          "kontrol": "Üç toko ve beş ti ile sekiz vuruşu bitirdin.",
+          "kurtarma": "Yerini kaybedersen yalnız heceleri söyle.",
+          "ipucu": "Üç toko, beş ti.",
+          "hedef": {
+            "desen": "DDT-DDT-DDT-T-T-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "All eight beats",
+            "anlatim": "Now the whole: “toko ti, toko ti, toko ti, ti ti.” It makes eight beats. Play while speaking, then play only.",
+            "bak": "How many times did you say toko?",
+            "kurtarma": "If you lose your place, just say the syllables.",
+            "ipucu": "Three toko, five ti."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teponaztli-4",
+      "enstruman": "teponaztli",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Kütük davul şarkısı",
+      "en": "The log-drum song",
+      "alt": "Tiki ile başla, tek kalın sesi bekle",
+      "alt_en": "Start with tiki, wait for the one low tone",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İnce başlangıç",
+          "anlatim": "Aynı yazmadaki Kütük Davul Şarkısı bu kez ince sesle açılır: “tiki ti ti ti.” Bir vuruşta iki T, sonra üç vuruşta birer T.",
+          "bak": "İlk iki T bir vuruşa sığıyor mu?",
+          "kontrol": "Beş ince sesi dört vuruşa yerleştirdin.",
+          "kurtarma": "Sığmıyorsa tempoyu düşür.",
+          "ipucu": "Çabuk iki, sakin üç.",
+          "hedef": {
+            "desen": "TTT-T-T-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "A high opening",
+            "anlatim": "The Log-Drum Song in the same manuscript opens on the high tongue: “tiki ti ti ti.” Two Ts in one beat, then one T in each of three beats.",
+            "bak": "Do the first two Ts fit in one beat?",
+            "kurtarma": "If not, lower the tempo.",
+            "ipucu": "Two quick, three calm."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek kalın ses",
+          "anlatim": "İkinci yarı “to ti ti” der ve bir vuruş susar. Buradaki D, bütün ritmin tek kalın sesidir. Onu bekle ve net çal.",
+          "bak": "Sonda bir vuruş susuyor musun?",
+          "kontrol": "Bir D, iki T ve bir susuş duydun.",
+          "kurtarma": "Susuşu atlıyorsan içinden “sus” de.",
+          "ipucu": "Bir kalın, iki ince, sus.",
+          "hedef": {
+            "desen": "D-T-T---",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "One low tone",
+            "anlatim": "The second half says “to ti ti” and rests for one beat. This D is the only low tone in the rhythm. Wait for it and play it clearly.",
+            "bak": "Do you rest for a beat at the end?",
+            "kurtarma": "If you skip the rest, say “rest” silently.",
+            "ipucu": "One low, two high, rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki yarıyı birleştir",
+          "anlatim": "“Tiki ti ti ti, to ti ti, sus.” Sekiz vuruşu kesmeden çal. Bugünkü bir uyarlamada bu ritim Xtoles adlı Maya ezgisine eşlik eder.",
+          "bak": "Tek D beşinci vuruşta mı geliyor?",
+          "kontrol": "Kalın ses ortada bir kez duyuldu.",
+          "kurtarma": "Kayıyorsa beşinci vuruşta ayağını bas.",
+          "ipucu": "Beşinci vuruş kalın.",
+          "hedef": {
+            "desen": "TTT-T-T-D-T-T---",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Join the halves",
+            "anlatim": "“Tiki ti ti ti, to ti ti, rest.” Play the eight beats without a break. In a modern adaptation this rhythm accompanies a Maya tune called Xtoles.",
+            "bak": "Does the one D come on beat five?",
+            "kurtarma": "If it drifts, tap your foot on beat five.",
+            "ipucu": "Beat five is low."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teponaztli-5",
+      "enstruman": "teponaztli",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Ti ile açılan ritim",
+      "en": "A rhythm that opens on ti",
+      "alt": "İnce, sonra iki kalın",
+      "alt_en": "High first, then two lows",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayı ters çevir",
+          "anlatim": "Üçüncü ritimde önce ince ses gelir: “ti toko.” Bir vuruşta tek T, sonraki vuruşta iki D. İki kez çal ve ilk ritimden farkını dinle.",
+          "bak": "Ağır vuruş hissi değişti mi?",
+          "kontrol": "Her dönüş ince sesle başladı.",
+          "kurtarma": "Toko öne geçiyorsa ti'yi uzat.",
+          "ipucu": "Önce ti, sonra toko.",
+          "hedef": {
+            "desen": "T-DDT-DD",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Turn the order around",
+            "anlatim": "In the third rhythm the high tone comes first: “ti toko.” One T in a beat, two Ds in the next. Play it twice and hear how it differs from the first rhythm.",
+            "bak": "Did the feel of the beat change?",
+            "kurtarma": "If toko jumps ahead, lengthen ti.",
+            "ipucu": "First ti, then toko."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ti ile kapat",
+          "anlatim": "Sonu “ti toko ti” ve bir vuruş susuştur. Yani ritim ince sesle açılır, ince sesle kapanır. Dört vuruşu çal.",
+          "bak": "Son T'den sonra sessizlik var mı?",
+          "kontrol": "İnce, iki kalın, ince ve sus sırasını duydun.",
+          "kurtarma": "Fazladan toko geliyorsa ellerini havada tut.",
+          "ipucu": "Açılış ti, kapanış ti.",
+          "hedef": {
+            "desen": "T-DDT---",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Close on ti",
+            "anlatim": "It ends with “ti toko ti” and a one-beat rest. So the rhythm opens and closes on the high tone. Play the four beats.",
+            "bak": "Is there silence after the last T?",
+            "kurtarma": "If an extra toko slips in, hold your hands in the air.",
+            "ipucu": "Opens on ti, closes on ti."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bütün ritim",
+          "anlatim": "“Ti toko ti toko ti toko ti, sus.” Yazmada bu bir şarkının davul ritmidir. Bugünkü uyarlamada ona Huichol halkının geyik avı ezgisi eklenmiştir.",
+          "bak": "Üç toko saydın mı?",
+          "kontrol": "Dört ti ve üç toko, sonunda bir susuş çaldın.",
+          "kurtarma": "Karışırsa önce ilk dört vuruşu çalış.",
+          "ipucu": "Dört ti, üç toko.",
+          "hedef": {
+            "desen": "T-DDT-DDT-DDT---",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The whole rhythm",
+            "anlatim": "“Ti toko ti toko ti toko ti, rest.” In the manuscript this is the drum rhythm of a song. A modern adaptation adds a deer-hunting tune of the Huichol people.",
+            "bak": "Did you count three toko?",
+            "kurtarma": "If you get mixed up, practise the first four beats.",
+            "ipucu": "Four ti, three toko."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teponaztli-6",
+      "enstruman": "teponaztli",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kendi hece dizin",
+      "en": "Your own syllables",
+      "alt": "Hafif çal, bağla ve kur",
+      "alt_en": "Play softly, link and build",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Hafif bir ince ses",
+          "anlatim": "Ölçümlere göre bir dile vurunca öbür dil de belli belirsiz tınlar. Yalnız bir D ve bir T çal, ikisini de hafif. Uzun susuşlarda sesin içine kulak ver.",
+          "bak": "Tek dilden iki ses mi geliyor?",
+          "kontrol": "Susuşlarda tınının sönüşünü izledin.",
+          "kurtarma": "Duyamıyorsan odadaki sesleri azalt.",
+          "ipucu": "Hafif vur, uzun dinle.",
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "One soft tone",
+            "anlatim": "Measurements show that when you strike one tongue, the other faintly sounds too. Play just one D and one T, both soft. In the long rests, listen into the tone.",
+            "bak": "Do you hear two tones from one tongue?",
+            "kurtarma": "If you cannot hear it, make the room quieter.",
+            "ipucu": "Strike softly, listen long."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Bu alıştırmada kalın dil sorar, ince dil cevap verir: “toko to, tiki ti.” İki yarının ritmi aynı, yalnız ses değişir.",
+          "bak": "İki yarı aynı uzunlukta mı?",
+          "kontrol": "Cevap sorunun ritmini tekrarladı.",
+          "kurtarma": "Uymuyorsa iki yarıyı da yalnız D ile çal.",
+          "ipucu": "Aynı ritim, başka dil.",
+          "hedef": {
+            "desen": "DDD-TTT-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "In this exercise the low tongue asks and the high one answers: “toko to, tiki ti.” Both halves share the rhythm; only the tone changes.",
+            "bak": "Are both halves the same length?",
+            "kurtarma": "If they do not match, play both halves on D only.",
+            "ipucu": "Same rhythm, other tongue."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sekiz vuruşluk alıştırma",
+          "anlatim": "Heceler artık senin. Örnek olarak “to tiki to ti, toko ti to, sus” çal. Sonra bir heceyi değiştirip kendi dizini kur. Önce söyle, sonra çal.",
+          "bak": "Söylediğin ile çaldığın aynı mı?",
+          "kontrol": "Sekiz vuruşu kendi ağzından söyleyip çaldın.",
+          "kurtarma": "Zorsa yalnız ilk dört vuruşu kullan.",
+          "ipucu": "Söyleyebildiğini çalarsın.",
+          "hedef": {
+            "desen": "D-TTD-T-DDT-D---",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "An eight-beat exercise",
+            "anlatim": "The syllables are yours now. As an example play “to tiki to ti, toko ti to, rest.” Then change one syllable and build your own line. Say it first, then play.",
+            "bak": "Does what you say match what you play?",
+            "kurtarma": "If it is hard, use only the first four beats.",
+            "ipucu": "What you can say, you can play."
+          }
+        }
+      ]
+    }
+  ]
+}

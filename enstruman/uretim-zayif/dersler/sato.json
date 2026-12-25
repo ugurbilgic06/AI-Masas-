@@ -1,0 +1,364 @@
+{
+ "dersler": [
+  {
+   "id": "sato-1",
+   "enstruman": "sato",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tanburun yaylı kardeşi",
+   "en": "The tanbur's bowed sibling",
+   "alt": "Sol dizde oturuş ve yay",
+   "alt_en": "On the left knee, with a bow",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol dizinin üstünde dik",
+     "anlatim": "Sandalyeye otur. Satoyu sol dizinin üstüne koy, gövde aşağıda, sap yukarıda olsun. Sap uzundur, tepesi başını aşabilir; yanında lamba ya da raf olmasın.",
+     "bak": "Gövde sol dizinde rahat duruyor mu?",
+     "kontrol": "Çalgı dik, çevresinde ona çarpacak bir şey yok.",
+     "kurtarma": "Yana kaçıyorsa gövdeyi dizinin ortasına al.",
+     "ipucu": "Sol diz, dik sap.",
+     "en": {
+      "baslik": "Upright on your left knee",
+      "anlatim": "Sit on a chair. Put the sato on your left knee with the body down and the neck up. The neck is long and may rise above your head, so keep away from lamps and shelves.",
+      "bak": "Does the body rest comfortably on your left knee?",
+      "kurtarma": "If it slides sideways, move the body to the middle of your knee.",
+      "ipucu": "Left knee, upright neck."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yay sola, yay sağa",
+     "anlatim": "Yayı sağ eline al; keman yayı gibi bir yaydır. A yayı sağa çekmek, Y sola götürmek. Boş bir ana telde A, Y, A, Y; her biri bir yavaş sayı. Yay yerde duran bir çizgi gibi düz gitsin.",
+     "bak": "Yay köprüye hep aynı uzaklıkta mı?",
+     "kontrol": "Dört geniş, sakin ses.",
+     "kurtarma": "Yay sapa doğru kayıyorsa hızını azalt.",
+     "ipucu": "Sağa, sola, düz.",
+     "en": {
+      "baslik": "Bow left, bow right",
+      "anlatim": "Take the bow in your right hand; it is like a violin bow. A is drawing it to the right, Y moving it to the left. On one open main string play A, Y, A, Y, one slow count each. Keep the bow as straight as a line.",
+      "bak": "Does the bow stay at the same distance from the bridge?",
+      "kurtarma": "If the bow drifts toward the neck, slow down.",
+      "ipucu": "Right, left, straight."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 32,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sesin insan sesine yakın",
+     "anlatim": "Satonun sesi insan sesine benzetilir. Aynı telde A Y A, sus çal ve susta o sesi kapalı ağızla mırıldan. Sonra yeniden çal: A Y A, sus. - sus demek.",
+     "bak": "Mırıltın telin sesine yakın mı?",
+     "kontrol": "Üç yay, bir mırıltı; iki kez.",
+     "kurtarma": "Sesi tutturamıyorsan önce uzun bir yay çekip dinle.",
+     "ipucu": "Çalgı söyler, sen yanıtla.",
+     "en": {
+      "baslik": "Close to a human voice",
+      "anlatim": "The sound of the sato is compared to the human voice. On the same string play A Y A, rest, and in the rest hum that note with your mouth closed. Then play again: A Y A, rest. The sign - is a rest.",
+      "bak": "Is your humming close to the string?",
+      "kurtarma": "If you cannot match it, draw one long bow first and listen.",
+      "ipucu": "The instrument sings, you reply."
+     },
+     "hedef": {
+      "vurus": "A Y A - A Y A -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "sato-2",
+   "enstruman": "sato",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Ezgi teli ve dem telleri",
+   "en": "Melody string and drones",
+   "alt": "Bir tel konuşur, ötekiler eşlik eder",
+   "alt_en": "One string speaks, the others accompany",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Telleri tanı",
+     "anlatim": "Satoların tel sayısı değişir, dört ya da beş telli olanlar yaygındır. Ezgi yalnız bir telde çalınır: o tel köprüde ötekilerden yüksekte durur. Ötekiler dem tutar, yani arkada hep aynı sesi verir. Kendi çalgında ezgi telini bul.",
+     "bak": "Köprüde yüksekte duran teli gördün mü?",
+     "kontrol": "Ezgi telini parmağınla gösterebiliyorsun.",
+     "kurtarma": "Emin değilsen köprüye yandan bak.",
+     "ipucu": "Yüksekteki tel konuşur.",
+     "en": {
+      "baslik": "Get to know the strings",
+      "anlatim": "The number of strings varies; satos with four or five are common. The melody is played on one string only, which sits higher on the bridge than the rest. The others are drones: they keep giving the same note behind it. Find the melody string on your instrument.",
+      "bak": "Did you see the string that sits higher on the bridge?",
+      "kurtarma": "If you are not sure, look at the bridge from the side.",
+      "ipucu": "The raised string speaks."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Perdeye bas",
+     "anlatim": "D ezgi telinin boş sesi, T bir perdeye basılı sesi. Satonun perdeleri yüksektir, teli az bastırmak yeter. D, sus, T, sus; D, sus, T, sus. Suslarda parmağını hazırla ya da kaldır.",
+     "bak": "T'yi az güçle temiz çıkarabiliyor musun?",
+     "kontrol": "Bir boş, bir basılı ses, aralarında boşluk.",
+     "kurtarma": "Ses boğuksa parmağını perdenin hemen yanına getir.",
+     "ipucu": "Az bas, temiz ses.",
+     "en": {
+      "baslik": "Press at a fret",
+      "anlatim": "D is the open melody string, T the string pressed at a fret. The frets of a sato are high, so light pressure is enough. D, rest, T, rest; D, rest, T, rest. Use the rests to prepare or lift your finger.",
+      "bak": "Can you get a clean T with little force?",
+      "kurtarma": "If it sounds dull, bring your finger right beside the fret.",
+      "ipucu": "Press little, sound clean."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş telin çevresinde",
+     "anlatim": "Boş ses ev gibidir, hep ona dön: D T D D, D T T D. D boş, T basılı, hepsi birer sayı. Yayın yönünü her seste değiştir.",
+     "bak": "Her dörtlü boş telde mi başlayıp bitiyor?",
+     "kontrol": "Evden çıkıp eve dönen iki kısa söz.",
+     "kurtarma": "Dönüş gecikiyorsa parmağını yay dönerken kaldır.",
+     "ipucu": "Evden çık, eve dön.",
+     "en": {
+      "baslik": "Around the open string",
+      "anlatim": "The open note is like home, so keep returning to it: D T D D, D T T D. D is open, T pressed, all one count. Change bow direction on every note.",
+      "bak": "Does each group begin and end on the open string?",
+      "kurtarma": "If the return is late, lift the finger as the bow turns.",
+      "ipucu": "Leave home, come home."
+     },
+     "hedef": {
+      "desen": "DTDDDTTD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sato-3",
+   "enstruman": "sato",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Ayrı yay, bağlı yay, kısa yay",
+   "en": "Separate, joined and short bows",
+   "alt": "Üç söyleyiş",
+   "alt_en": "Three ways of speaking",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Ayrı söyle",
+     "anlatim": "Ezgi telini boş çal. A sağa, Y sola; her sayıya ayrı bir yay ver, sesler arasında boşluk kalmasın. İlk dört ses güçlü, son dört ses hafif olsun.",
+     "bak": "Hafif çalarken tempo aynı mı?",
+     "kontrol": "Sekiz ses; yarısı dolgun, yarısı ince.",
+     "kurtarma": "Hafif sesler kayboluyorsa yayı yavaşlatma, yalnız baskıyı azalt.",
+     "ipucu": "Önce konuş, sonra fısılda.",
+     "en": {
+      "baslik": "Say them separately",
+      "anlatim": "Play the melody string open. A to the right, Y to the left; give each count its own bow and leave no gap between notes. Make the first four strong and the last four soft.",
+      "bak": "Is the tempo the same when you play softly?",
+      "kurtarma": "If the soft notes vanish, do not slow the bow, only lighten it.",
+      "ipucu": "Speak first, then whisper."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bağlı söyle",
+     "anlatim": "Bu kez yay bir yöne giderken iki ses çal: D boş, T basılı. Yani D T bir yay, sonraki D T öbür yöne bir yay. Dört yay, sekiz ses. Parmak hareket ederken yay hiç durmasın.",
+     "bak": "Yay ortasında duraksıyor mu?",
+     "kontrol": "Dört yumuşak ikili.",
+     "kurtarma": "Yay yetmiyorsa daha yavaş götür.",
+     "ipucu": "İki ses, tek yay.",
+     "en": {
+      "baslik": "Say them joined",
+      "anlatim": "This time play two notes while the bow goes one way: D open, T pressed. So D T in one bow, the next D T in one bow the other way. Four bows, eight notes. The bow never stops while the finger moves.",
+      "bak": "Does the bow hesitate in the middle?",
+      "kurtarma": "If you run out of bow, move it more slowly.",
+      "ipucu": "Two notes, one bow."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 58,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa kes",
+     "anlatim": "Her sayı ikiye bölünür: ses, sus. D sus, D sus, T sus, T sus; iki kez. Yayı telden kaldırmadan her sesin sonunda durdur. D boş, T basılı.",
+     "bak": "Sesler noktalar gibi mi?",
+     "kontrol": "Sekiz kısa nokta, aralarında eşit boşluk.",
+     "kurtarma": "Noktalar uzuyorsa daha az yay kullan.",
+     "ipucu": "Dokun ve dur.",
+     "en": {
+      "baslik": "Cut them short",
+      "anlatim": "Each count is split in two: sound, rest. D rest, D rest, T rest, T rest; twice. Stop the bow at the end of each note without lifting it from the string. D is open, T pressed.",
+      "bak": "Do the notes sound like dots?",
+      "kurtarma": "If the dots grow long, use less bow.",
+      "ipucu": "Touch and stop."
+     },
+     "hedef": {
+      "desen": "D-D-T-T-D-D-T-T-",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sato-4",
+   "enstruman": "sato",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sesin kıvrımları",
+   "en": "Curves in the sound",
+   "alt": "Kaydırma ve titretme",
+   "alt_en": "Sliding and trembling",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Teli yoğur",
+     "anlatim": "Satoda perdeler yüksek, teller gevşektir; bu yüzden sesi kıvırmak kolaydır. Yayı kullanmadan bir perdeye bas ve parmağını olduğu yerde hafifçe ileri geri oynat. Sapı sıkma.",
+     "bak": "Oynayan yalnız parmağın ve bileğin mi?",
+     "kontrol": "Tel parmağının altında yumuşakça esniyor.",
+     "kurtarma": "Parmağın acırsa dinlen, sonra daha hafif dene.",
+     "ipucu": "Yumuşak tel, yumuşak el.",
+     "en": {
+      "baslik": "Knead the string",
+      "anlatim": "On a sato the frets are high and the strings are slack, so it is easy to curve the sound. Without the bow, press at a fret and rock your finger gently on the spot. Do not squeeze the neck.",
+      "bak": "Are only your finger and wrist moving?",
+      "kurtarma": "If your finger hurts, rest and then try more lightly.",
+      "ipucu": "Soft string, soft hand."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Düz ve titrek",
+     "anlatim": "T düz basılı ses, K aynı perdede titreyen ses, - sesi sürdürme değil sus. T, sus, K, sus; bir daha. Titremeyi az önceki parmak hareketiyle yap.",
+     "bak": "K'de dalga duyuyor musun?",
+     "kontrol": "Düz ses ile dalgalı ses birbirinden ayrı.",
+     "kurtarma": "Dalga düzensizse daha yavaş oynat.",
+     "ipucu": "Önce düz, sonra dalga.",
+     "en": {
+      "baslik": "Plain and trembling",
+      "anlatim": "T is a plain pressed note, K the same fret with a tremble, and - is a rest, not a held note. T, rest, K, rest; once more. Make the tremble with the finger motion you just practised.",
+      "bak": "Do you hear a wave on K?",
+      "kurtarma": "If the wave is uneven, rock more slowly.",
+      "ipucu": "Plain first, then a wave."
+     },
+     "hedef": {
+      "desen": "T-K-T-K-",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kayarak çık",
+     "anlatim": "D boş ses, T bir perde, K daha ince sesli bir perde. D, sonra T; T'den K'ye parmağını telden kaldırmadan kaydır. Sıra şöyle: D T K sus, K T D sus. İnerken de kaydır.",
+     "bak": "Parmak T ile K arasında telde kalıyor mu?",
+     "kontrol": "Çıkan bir iç çekiş, inen bir iç çekiş.",
+     "kurtarma": "Kayış sesi kesiyorsa parmağını biraz daha bas.",
+     "ipucu": "Zıplama, kay.",
+     "en": {
+      "baslik": "Slide up",
+      "anlatim": "D is the open note, T one fret, K a fret with a higher note. Play D, then T; from T slide to K without lifting the finger. The order is D T K rest, K T D rest. Slide on the way down too.",
+      "bak": "Does the finger stay on the string between T and K?",
+      "kurtarma": "If the slide cuts the sound, press a little more.",
+      "ipucu": "Do not jump, slide."
+     },
+     "hedef": {
+      "desen": "DTK-KTD-",
+      "tempo": 54,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sato-5",
+   "enstruman": "sato",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Ağır ve içli bir parça",
+   "en": "A slow, heartfelt piece",
+   "alt": "Öğrendiklerini birleştir",
+   "alt_en": "Put it all together",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Birinci söz",
+     "anlatim": "Satoda çoğunlukla ağır ve içli ezgiler çalınır. Bu parça ders için yazıldı. D boş, T perde, K daha ince perde: D D T sus, K T D sus. Son D'yi yumuşak bırak.",
+     "bak": "Acele etmeden bekleyebiliyor musun?",
+     "kontrol": "İki kısa nefes; biri yukarıda, biri evde bitiyor.",
+     "kurtarma": "Hızlanıyorsan her sustaki sayıyı fısılda.",
+     "ipucu": "Ağır ağır.",
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "The sato mostly plays slow, heartfelt tunes. This piece was written for the lesson. D open, T a fret, K a higher fret: D D T rest, K T D rest. Let the last D go gently.",
+      "bak": "Can you wait without hurrying?",
+      "kurtarma": "If you speed up, whisper the count in every rest.",
+      "ipucu": "Slowly, slowly."
+     },
+     "hedef": {
+      "desen": "DDT-KTD-",
+      "tempo": 46,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkinci söz",
+     "anlatim": "Şimdi yukarıda dolaş: K K T K, T T D sus. Tekrar eden seslerden ikincisini titret. Harfler aynı: K en ince, T orta, D boş.",
+     "bak": "Tekrar eden sesler birbirinden farklı mı?",
+     "kontrol": "Yukarıda oyalanan, sonunda eve inen bir söz.",
+     "kurtarma": "Titretme karışıyorsa önce düz çal.",
+     "ipucu": "İkinciyi titret.",
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "Now stay up high: K K T K, T T D rest. When a note repeats, make the second one tremble. The letters are the same: K highest, T middle, D open.",
+      "bak": "Do the repeated notes differ?",
+      "kurtarma": "If the tremble confuses you, play it plain first.",
+      "ipucu": "Let the second one tremble."
+     },
+     "hedef": {
+      "desen": "KKTKTTD-",
+      "tempo": 46,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "İkisini birleştir",
+     "anlatim": "Önce birinci sözü, sonra ikinci sözü, sonra yine birinciyi çal. İstediğin yerde kaydır, istediğin yerde bağla. Bittiğinde yayı durdur ve arkada kalan sesi dinle.",
+     "bak": "Son D ile parça gerçekten bitiyor mu?",
+     "kontrol": "Üç sözlü bir parçayı baştan sona çaldın.",
+     "kurtarma": "Uzun gelirse yalnız birinci sözü iki kez çal.",
+     "ipucu": "Bir, iki, bir.",
+     "en": {
+      "baslik": "Join them",
+      "anlatim": "Play the first phrase, then the second, then the first again. Slide where you like and join notes where you like. When you finish, stop the bow and listen to what is left of the sound.",
+      "bak": "Does the piece really end with the last D?",
+      "kurtarma": "If it is too long, play only the first phrase twice.",
+      "ipucu": "One, two, one."
+     }
+    }
+   ]
+  }
+ ]
+}

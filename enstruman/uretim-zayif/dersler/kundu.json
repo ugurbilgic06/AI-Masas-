@@ -1,0 +1,86 @@
+{
+  "dersler": [
+    {
+      "id": "kundu-1",
+      "enstruman": "kundu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kum saati davulu",
+      "en": "The hourglass drum",
+      "alt": "Papua Yeni Gine'nin kundusu",
+      "alt_en": "The kundu of Papua New Guinea",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Armadaki davul",
+          "anlatim": "Kundu, Papua Yeni Gine'nin ortası ince, iki ucu geniş tahta davuludur ve ülkenin armasında yer alır. Bir ucu açıktır, öteki ucuna çoğunlukla kertenkele derisi gerilir. Armanın resmini bul ve davulu göster.",
+          "bak": "Cennet kuşunun altındaki davulu gördün mü?",
+          "kontrol": "Davulun ince belini ve iki geniş ucunu seçiyorsun.",
+          "kurtarma": "Arma küçükse yalnız kundu yazıp bir müze fotoğrafı aç.",
+          "ipucu": "Beli ince, uçları geniş.",
+          "en": {
+            "baslik": "The drum on the emblem",
+            "anlatim": "The kundu is the wooden drum of Papua New Guinea, narrow in the middle and wide at both ends, and it appears on the national emblem. One end is open; the other usually carries lizard skin. Find a picture of the emblem and point to the drum.",
+            "bak": "Did you see the drum under the bird of paradise?",
+            "kurtarma": "If the emblem is too small, search kundu and open a museum photo.",
+            "ipucu": "Narrow waist, wide ends."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Hayalî davulu tut",
+          "anlatim": "Çalan oturuyorsa davulu kucağına yatırır, ayaktaysa bir eliyle sapından tutar. Öteki elin açık avucu deriye vurur, sopa kullanılmaz. Bir şişeyi davul say ve iki duruşu sırayla dene.",
+          "bak": "Vuran elin avucu açık mı?",
+          "kontrol": "Bir el taşıyor, öteki el boşta.",
+          "kurtarma": "Şişe kayıyorsa oturup kucağına yatır.",
+          "ipucu": "Bir el tutar, bir el vurur.",
+          "en": {
+            "baslik": "Hold an imaginary drum",
+            "anlatim": "A seated player lays the drum across the lap; a standing player holds it by the handle with one hand. The open palm of the other hand strikes the skin, with no beaters. Pretend a bottle is the drum and try both positions.",
+            "bak": "Is the striking palm open?",
+            "kurtarma": "If the bottle slips, sit and lay it across your lap.",
+            "ipucu": "One hand holds, one hand strikes."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek, çift, üçlü",
+          "anlatim": "Bir topluluk temsilcisi kundunun dans adımlarına tekli, ikili ve üçlü vuruşla eşlik ettiğini anlatır. Dizine çırp: önce bir vuruş, sonra iki, sonra üç. Her öbek dört sayı sürer. Bu sıra bir alıştırmadır.",
+          "bak": "Her öbek dört sayı mı sürdü?",
+          "kontrol": "Bir, iki ve üç vuruş, araları boş.",
+          "kurtarma": "Karışırsa öbekleri tek tek çalış.",
+          "ipucu": "Bir, iki, üç; hep dört sayıda.",
+          "hedef": {
+            "vurus": "X - - - X X - - X X X -",
+            "tempo": 84,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Single, double, triple",
+            "anlatim": "A community representative explains that the kundu goes with the dance steps in single, double and triple beats. Clap on your knee: first one stroke, then two, then three. Each group lasts four counts. This order is an exercise.",
+            "bak": "Did each group last four counts?",
+            "kurtarma": "If it gets mixed up, practise the groups one at a time.",
+            "ipucu": "One, two, three; always in four counts."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Derideki mum taneleri",
+          "anlatim": "Kundunun derisine küçük arı mumu topakları yapıştırılır; bunlar sesi değiştirir. Dansta gevşeyen deri ateşe yaklaştırılıp yeniden gerginleştirilir. Bir topluluk kaydı dinle ve davulların tek ses gibi mi, dalga gibi mi geldiğine karar ver.",
+          "bak": "Dansçıların adımı davulla birlikte mi?",
+          "kontrol": "Çok sayıda davulun ortak vuruşunu izliyorsun.",
+          "kurtarma": "Şarkı baskınsa ayak seslerini izle, davul onlara eştir.",
+          "ipucu": "Mum sesi, ateş gerginliği ayarlar.",
+          "en": {
+            "baslik": "Wax pellets on the skin",
+            "anlatim": "Small pellets of beeswax are stuck on the kundu's skin and change its sound. When the skin goes slack in the dance, it is warmed at a fire to tighten it. Listen to a group recording and decide whether the drums come as one sound or as a wave.",
+            "bak": "Do the dancers step with the drums?",
+            "kurtarma": "If the singing covers them, follow the footsteps; the drums go with them.",
+            "ipucu": "Wax for the sound, fire for the tension."
+          }
+        }
+      ]
+    }
+  ]
+}

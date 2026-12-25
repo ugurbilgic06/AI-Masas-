@@ -1,0 +1,298 @@
+{
+ "dersler": [
+  {
+   "id": "tinya-1",
+   "enstruman": "tinya",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bir elde davul, bir elde çubuk",
+   "en": "Drum in one hand, stick in the other",
+   "alt": "Tutuş ve ilk vuruş",
+   "alt_en": "Hold and first strokes",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Davulu kulpundan tut",
+     "anlatim": "Tinya And Dağları'nın iki yüzü de derili küçük davuludur. Kenardaki ip kulpu bir elinle kavra, davul elinden sarksın. Öteki eline ince tahta çubuğu al.",
+     "bak": "İki deri de boşta mı?",
+     "kontrol": "Davul kulptan sarkıyor, elin deriye değmiyor.",
+     "kurtarma": "Elin deriye değiyorsa kulbu davulun tahta kenarına doğru kavra.",
+     "ipucu": "Kulp kenarda, deriler serbest.",
+     "en": {
+      "baslik": "Hold the drum by its loop",
+      "anlatim": "The tinya is a small Andean drum with a skin on both sides. Grip the cord loop on the edge with one hand so the drum hangs from it. Take the thin wooden stick in the other hand.",
+      "bak": "Are both skins free?",
+      "kurtarma": "If your hand touches a skin, grip the loop closer to the wooden edge.",
+      "ipucu": "Loop at the edge, skins free."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Vur ve bekle",
+     "anlatim": "X bir vuruş, - sus demektir. Bire kadar say ve çubukla deriye bir kez vur, ikide bekle. Üçte yine vur, dörtte bekle.",
+     "bak": "Çubuk vurduktan sonra deriden ayrılıyor mu?",
+     "kontrol": "Bir ve üçte ses var, iki ve dörtte yeni vuruş yok.",
+     "kurtarma": "Ses boğuksa çubuğu deride bırakma, hemen geri çek.",
+     "ipucu": "Vur, geri çek, bekle.",
+     "en": {
+      "baslik": "Strike and wait",
+      "anlatim": "X means one stroke, - means rest. Strike the skin once with the stick on one and wait on two. Strike again on three and wait on four.",
+      "bak": "Does the stick leave the skin after the stroke?",
+      "kurtarma": "If the sound is choked, do not leave the stick on the skin; draw it back at once.",
+      "ipucu": "Strike, draw back, wait."
+     },
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört eşit vuruş",
+     "anlatim": "Şimdi boşlukları doldur. Birden dörde kadar say ve her sayıda deriye bir kez vur. Vuruşların gücü aynı kalsın.",
+     "bak": "Dördüncü vuruştan sonra yeniden bire rahat dönüyor musun?",
+     "kontrol": "Dört ses de aynı güçte ve eşit aralıkla geliyor.",
+     "kurtarma": "Aralıklar bozulursa önce yalnız sayarak çubuğu havada oynat.",
+     "ipucu": "Küçük hareket yeter.",
+     "en": {
+      "baslik": "Four even strokes",
+      "anlatim": "Now fill the gaps. Count from one to four and strike the skin once on every number. Keep the strokes equally strong.",
+      "bak": "Can you return to one comfortably after the fourth stroke?",
+      "kurtarma": "If the spacing slips, first move the stick in the air while you count.",
+      "ipucu": "A small movement is enough."
+     },
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tinya-2",
+   "enstruman": "tinya",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Hiç susmayan davul",
+   "en": "The drum that never stops",
+   "alt": "Santiago şenliğindeki sürekli nabız",
+   "alt_en": "The constant pulse of the Santiago feast",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Sekiz vuruş boyunca",
+     "anlatim": "Peru'nun Santiago hayvan şenliğinde tinya tekdüze, sürekli bir nabız çalar. Sekize kadar say ve her sayıda bir kez vur. Süs ekleme.",
+     "bak": "Beşinci vuruşta hız değişiyor mu?",
+     "kontrol": "Sekiz sesin arası baştan sona aynı.",
+     "kurtarma": "Yorulup hızlanırsan sayıyı yavaşlat, çubuğu daha az kaldır.",
+     "ipucu": "Tekdüzelik burada istenen şeydir.",
+     "en": {
+      "baslik": "For eight strokes",
+      "anlatim": "At Peru's Santiago cattle feast the tinya plays a steady, unvarying pulse. Count to eight and strike once on every number. Add no decoration.",
+      "bak": "Does the speed change on the fifth stroke?",
+      "kurtarma": "If you tire and speed up, slow the count and lift the stick less.",
+      "ipucu": "Sameness is what we want here."
+     },
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Biraz daha hızlı",
+     "anlatim": "Aynı sekiz vuruşu biraz daha hızlı bir sayımla çal. Hız artınca vuruşu büyütme, bileğini gevşek bırak.",
+     "bak": "Omzun gevşek mi?",
+     "kontrol": "Ses gücü yavaş çalışmadakiyle aynı kalıyor.",
+     "kurtarma": "Kolun sertleşirse dur, elini silkele ve eski hıza dön.",
+     "ipucu": "Hızlı çalmak sert vurmak değildir.",
+     "en": {
+      "baslik": "A little faster",
+      "anlatim": "Play the same eight strokes to a slightly faster count. Do not make the strokes bigger as you speed up; keep your wrist loose.",
+      "bak": "Is your shoulder relaxed?",
+      "kurtarma": "If your arm stiffens, stop, shake out your hand and go back to the earlier speed.",
+      "ipucu": "Playing faster does not mean hitting harder."
+     },
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 84,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Nabzın üstünü dinle",
+     "anlatim": "Bir Santiago kaydı bul. Şarkıyı çoğunlukla kadınlar söyler ve tinyayı da onlar çalar. Önce yalnız davulu izle, sonra kulağını sese kaydır, davulu kaybetme.",
+     "bak": "Davulu şarkının altında duyabiliyor musun?",
+     "kontrol": "Şarkı sürerken davul vuruşunu parmağınla gösterebiliyorsun.",
+     "kurtarma": "Davulu bulamıyorsan sözlerin sustuğu yeri bekle.",
+     "ipucu": "Davul hiç kesilmez.",
+     "en": {
+      "baslik": "Listen above the pulse",
+      "anlatim": "Find a recording of a Santiago song. It is mostly women who sing, and they also play the tinya. Follow only the drum first, then move your ear to the voice without losing the drum.",
+      "bak": "Can you hear the drum beneath the song?",
+      "kurtarma": "If you cannot find the drum, wait for a gap in the words.",
+      "ipucu": "The drum never breaks off."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tinya-3",
+   "enstruman": "tinya",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Boşluk ve ikili vuruş",
+   "en": "Gaps and double strokes",
+   "alt": "Susmak ve bir sayıya iki ses sığdırmak",
+   "alt_en": "Resting, and fitting two sounds into one count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Dördüncüde sus",
+     "anlatim": "Bu bir alıştırma kalıbı. Üç kez vur, dördüncü sayıda sus. Sonra aynısını bir daha yap. Susarken de sayman sürsün.",
+     "bak": "Çubuk dördüncü sayıda havada mı duruyor?",
+     "kontrol": "Üç ses, bir boşluk, üç ses, bir boşluk duyuluyor.",
+     "kurtarma": "Boşluğu atlıyorsan o sayıyı yüksek sesle söyle.",
+     "ipucu": "Boşluk da ritmin parçası.",
+     "en": {
+      "baslik": "Rest on four",
+      "anlatim": "This is a practice pattern. Strike three times and rest on the fourth count. Then do the same again. Keep counting through the rest.",
+      "bak": "Does the stick stay in the air on count four?",
+      "kurtarma": "If you skip the gap, say that number out loud.",
+      "ipucu": "The gap is part of the rhythm too."
+     },
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıya iki vuruş",
+     "anlatim": "D bir vuruş demektir. Her sayıyı ikiye böl: bir-ve, iki-ve. İlk sayıda iki, ikinci sayıda bir vuruş var. Üç ve dörtte bunu yinele.",
+     "bak": "İki hızlı vuruşun arası eşit mi?",
+     "kontrol": "İki kısa, bir uzun ses duyuluyor, sonra yineleniyor.",
+     "kurtarma": "Vuruşlar birbirine karışırsa sayımı yarı hıza indir.",
+     "ipucu": "Bir-ve, iki. Üç-ve, dört.",
+     "en": {
+      "baslik": "Two strokes in one count",
+      "anlatim": "D means one stroke. Split each count in two: one-and, two-and. There are two strokes in the first count and one in the second. Repeat this on three and four.",
+      "bak": "Are the two quick strokes evenly spaced?",
+      "kurtarma": "If the strokes run together, halve the speed of your count.",
+      "ipucu": "One-and, two. Three-and, four."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkiliyi başka yere taşı",
+     "anlatim": "Şimdi ilk sayıda bir, ikinci sayıda iki vuruş var. Üç ve dörtte birer kez vur. Say: bir, iki-ve, üç, dört.",
+     "bak": "İkili vuruş ikinci sayıya mı denk geliyor?",
+     "kontrol": "Tek, çift, tek, tek sırası duyuluyor.",
+     "kurtarma": "Sıra karışırsa çubuğu bırak, kalıbı dilinle söyle.",
+     "ipucu": "Yalnız iki numara çift.",
+     "en": {
+      "baslik": "Move the double stroke",
+      "anlatim": "Now there is one stroke in the first count and two in the second. Strike once each on three and four. Count: one, two-and, three, four.",
+      "bak": "Does the double stroke fall on count two?",
+      "kurtarma": "If the order gets mixed up, put the stick down and speak the pattern.",
+      "ipucu": "Only number two is doubled."
+     },
+     "hedef": {
+      "desen": "D-DDD-D-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tinya-4",
+   "enstruman": "tinya",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yürürken çal",
+   "en": "Play while walking",
+   "alt": "Adım, vuruş ve ses bir arada",
+   "alt_en": "Step, stroke and voice together",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Her adıma bir vuruş",
+     "anlatim": "Santiago'da çalanlar komşudan komşuya yürürken de tinyayı susturmaz. Önü açık bir yerde yavaşça yürü ve her adımda bir kez vur.",
+     "bak": "Ayağın ile çubuğun aynı anda mı iniyor?",
+     "kontrol": "Her adımda tek bir davul sesi var.",
+     "kurtarma": "Adımın kaçarsa yerinde say, sonra yeniden yürü.",
+     "ipucu": "Önce adım, sonra davul.",
+     "en": {
+      "baslik": "One stroke per step",
+      "anlatim": "At Santiago the players keep the tinya going even while walking from neighbour to neighbour. Walk slowly where the way is clear and strike once on every step.",
+      "bak": "Do your foot and stick come down together?",
+      "kurtarma": "If you lose your step, march on the spot, then walk again.",
+      "ipucu": "Feet first, then drum."
+     },
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Vurarken bir ses söyle",
+     "anlatim": "Dur ve sekiz eşit vuruş çal. Aynı anda rahat bir sesle uzun bir la söyle. Nefesin bitince nefes al, ama elin durmasın.",
+     "bak": "Nefes alırken vuruş sürüyor mu?",
+     "kontrol": "Sesin kesilse de sekiz vuruş kesilmeden bitiyor.",
+     "kurtarma": "Elin duruyorsa önce uzun ses yerine sayıları söyle.",
+     "ipucu": "El nabızda, ses serbest.",
+     "en": {
+      "baslik": "Hold a note while you strike",
+      "anlatim": "Stand still and play eight even strokes. At the same time sing a long la on a comfortable note. Breathe when you need to, but do not let your hand stop.",
+      "bak": "Do the strokes continue while you breathe?",
+      "kurtarma": "If your hand stops, speak the numbers first instead of the long note.",
+      "ipucu": "Hand on the pulse, voice free."
+     },
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük bir bitiş",
+     "anlatim": "Bu küçük parça sekiz sayı sürer. Bir ve ikide birer, üçte iki, dörtte bir vuruş yap. Beş, altı ve yedide birer kez vur, sekizde sus.",
+     "bak": "Son sayıda çubuk susuyor mu?",
+     "kontrol": "Yalnız üçüncü sayıda iki ses var ve parça sessizlikle bitiyor.",
+     "kurtarma": "Uzun gelirse ilk dört sayıyı ayrı çalış.",
+     "ipucu": "Üçte çift, sekizde sus.",
+     "en": {
+      "baslik": "A small ending",
+      "anlatim": "This little piece lasts eight counts. Strike once on one and two, twice on three and once on four. Strike once on five, six and seven, and rest on eight.",
+      "bak": "Does the stick stay quiet on the last count?",
+      "kurtarma": "If it feels long, practise the first four counts separately.",
+      "ipucu": "Double on three, rest on eight."
+     },
+     "hedef": {
+      "desen": "D-D-DDD-D-D-D---",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

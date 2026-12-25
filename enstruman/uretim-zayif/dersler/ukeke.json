@@ -1,0 +1,482 @@
+{
+  "dersler": [
+    {
+      "id": "ukeke-1",
+      "enstruman": "ukeke",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Yayı ağzına uzat",
+      "en": "Bring the bow to your mouth",
+      "alt": "Tutuş ve ilk tel sesi",
+      "alt_en": "Hold and first string sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol elle kavra",
+          "anlatim": "ʻŪkēkē, gerilmiş telleri olan ince bir tahta yaydır. Sol elinle tut: avucun yayın bombeli sırtına gelsin, başparmağın alt kenara dayansın. Yay soluna doğru yatay uzansın.",
+          "bak": "Teller avucunun içinde değil, açıkta mı?",
+          "kontrol": "Avuç bombeli yüzde, başparmak alt kenarda.",
+          "kurtarma": "Teller elinin altında kaldıysa yayı kendi ekseninde çevir.",
+          "ipucu": "Avuç sırtta, teller dışta.",
+          "en": {
+            "baslik": "Grip with the left hand",
+            "anlatim": "The ʻūkēkē is a thin wooden bow with stretched strings. Hold it in your left hand: palm against the rounded back, thumb pressing the lower edge. Let the bow point level to your left.",
+            "bak": "Are the strings free, not under your palm?",
+            "kurtarma": "If the strings are under your hand, turn the bow over.",
+            "ipucu": "Palm on the back, strings outside."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yarıklı uç dudakta",
+          "anlatim": "Tellerin geçtiği yarıklı ucu dudaklarının arasına al, balık kuyruğu gibi olan uç solda kalsın. Isırma, yalnız dudakla tut. Uçta kıymık ya da açıkta tel ucu varsa ağzına götürme.",
+          "bak": "Balık kuyruğu uç senden uzakta mı?",
+          "kontrol": "Yarıklı uç dudaklar arasında, dişler değmiyor.",
+          "kurtarma": "Dudağın acıyorsa hemen çek ve ucu kontrol et.",
+          "ipucu": "Isırma, dudakla tut.",
+          "en": {
+            "baslik": "Slotted end at the lips",
+            "anlatim": "Take the slotted end, where the strings pass through, between your lips. The fish-tail end stays to the left. Do not bite, hold it with the lips only. Keep it away from your mouth if there is a splinter or loose string end.",
+            "bak": "Is the fish-tail end away from you?",
+            "kurtarma": "If your lip hurts, take it away at once and check the end.",
+            "ipucu": "Lips, not teeth."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Havada bir tel",
+          "anlatim": "Yayı ağzından uzaklaştır. Sağ elinle ince bir lif ya da ucu burulmuş bez parçası tut ve bir tele dokunup çek. X tek tel sesi demektir: birde çek, iki, üç, dörtte bekle.",
+          "bak": "Yalnız bir tele mi dokundun?",
+          "kontrol": "Hafif, vızıltılı bir ses duyuluyor.",
+          "kurtarma": "Öteki tele de çarptıysan daha küçük bir hareket yap.",
+          "ipucu": "Birde çek, üç sayı dinle.",
+          "hedef": {
+            "vurus": "X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One string in the air",
+            "anlatim": "Move the bow away from your mouth. In your right hand hold a thin fibre or a bit of cloth twisted to a point and pick one string. X means one string sound: pick on one, wait on two, three, four.",
+            "bak": "Did you touch only one string?",
+            "kurtarma": "If you hit the other string too, make a smaller movement.",
+            "ipucu": "Pick on one, listen for three."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ağzında bir tel",
+          "anlatim": "Şimdi yarıklı ucu yine dudaklarının arasına al. Ağzının içi boş ve açık kalsın. Birde ve üçte aynı teli çek. Ağız boşluğun sesi büyütür.",
+          "bak": "Birde ve üçte mi çektin?",
+          "kontrol": "Ses, havadakinden daha dolu geliyor.",
+          "kurtarma": "Fark yoksa ağzının içini biraz daha aç, dişlerini sıkma.",
+          "ipucu": "Ağzın çalgının gövdesidir.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One string at the mouth",
+            "anlatim": "Now take the slotted end between your lips again. Keep the inside of your mouth hollow and open. Pick the same string on one and three. Your mouth cavity makes the sound bigger.",
+            "bak": "Did you pick on one and three?",
+            "kurtarma": "If you hear no difference, open the inside of your mouth more and unclench your teeth.",
+            "ipucu": "Your mouth is the body of the instrument."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ukeke-2",
+      "enstruman": "ukeke",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki tel, iki ses",
+      "en": "Two strings, two sounds",
+      "alt": "Dörtlü aralık ve tel değiştirme",
+      "alt_en": "The fourth and changing strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Telleri ayarla",
+          "anlatim": "İki telli ʻūkēkē çoğunlukla tam dörtlü aralığa ayarlanırdı: kalın tele do dersen ince tel ondan yukarıdaki fa olur. Gerçek perdeyi sen seçersin. Teli az az ger, fazla gerersen kopabilir; yüzünü uzak tut.",
+          "bak": "Kalın telden inceye dört basamak sayabiliyor musun?",
+          "kontrol": "İki tel ayrı ses veriyor, ince olan dört basamak yukarıda.",
+          "kurtarma": "Aralığı bulamazsan do, re, mi, fa diye mırıldan, ilk ve son sesi tellere ver.",
+          "ipucu": "Do ile fa arası kadar.",
+          "en": {
+            "baslik": "Set the strings",
+            "anlatim": "A two-string ʻūkēkē was mostly tuned to a perfect fourth: if you call the low string do, the high one is the fa above it. You choose the actual pitch. Tighten little by little, an overtight string can snap; keep your face away.",
+            "bak": "Can you count four steps from low to high?",
+            "kurtarma": "If you cannot find it, hum do, re, mi, fa and give the first and last sounds to the strings.",
+            "ipucu": "As far as do to fa."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın, sonra ince",
+          "anlatim": "D kalın teli, T ince teli, çizgi beklemeyi gösterir. Kalını iki kez, inceyi iki kez çek; her çekişten sonra bir sayı bekle.",
+          "bak": "Üçüncü çekişte ince tele geçtin mi?",
+          "kontrol": "Önce iki pes, sonra iki tiz ses.",
+          "kurtarma": "Tel şaşarsa önce ağzından uzakta, bakarak dene.",
+          "ipucu": "İki kalın, iki ince.",
+          "hedef": {
+            "desen": "D-D-T-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Low, then high",
+            "anlatim": "D means the low string, T the high string, a dash means wait. Pick the low string twice and the high string twice, waiting one count after each.",
+            "bak": "Did you move to the high string on the third pick?",
+            "kurtarma": "If you miss the string, first try it away from your mouth while looking.",
+            "ipucu": "Two low, two high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her sayıda tel değiştir",
+          "anlatim": "Çalanlar çoğu zaman bir seferde tek tele vurup iki tel arasında gidip gelirdi. Dört sayıda kalın, ince, kalın, ince çek. Arada bekleme yok.",
+          "bak": "Sayı ile çekiş aynı anda mı?",
+          "kontrol": "Pes ve tiz ses eşit aralıkla yer değiştiriyor.",
+          "kurtarma": "Hızlanıyorsan ayağınla say, eli sayıya uydur.",
+          "ipucu": "Bir kalın, bir ince.",
+          "hedef": {
+            "desen": "DTDT",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Change on every count",
+            "anlatim": "Players usually struck one string at a time, moving between the two. Over four counts pick low, high, low, high with no waiting.",
+            "bak": "Do count and pick land together?",
+            "kurtarma": "If you speed up, tap your foot and fit the hand to it.",
+            "ipucu": "One low, one high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "İlk dört sayıda kalın, kalın, ince, bekle. Sonraki dört sayıda ince, ince, kalın, bekle. İlki soru, ikincisi cevap gibi duyulur.",
+          "bak": "Dörtte ve sekizde sustun mu?",
+          "kontrol": "Soru tizde, cevap peste bitiyor.",
+          "kurtarma": "Karışırsa önce yalnız ilk yarıyı üç kez yinele.",
+          "ipucu": "Yukarıda sor, aşağıda bitir.",
+          "hedef": {
+            "desen": "DDT-TTD-",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "In the first four counts: low, low, high, wait. In the next four: high, high, low, wait. The first sounds like a question, the second like an answer.",
+            "bak": "Were you silent on four and eight?",
+            "kurtarma": "If it gets mixed up, repeat only the first half three times.",
+            "ipucu": "Ask high, finish low."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ukeke-3",
+      "enstruman": "ukeke",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yarım vuruşlar",
+      "en": "Half beats",
+      "alt": "Bir sayıya iki çekiş",
+      "alt_en": "Two picks in one count",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Sayıyı yerleştir",
+          "anlatim": "Tek telde kal. Bir, iki, üç, dört diye içinden say ve her sayıda bir kez çek. Ses hafif olduğu için sert vurma, eşitliği dinle.",
+          "bak": "Yay çekerken oynuyor mu?",
+          "kontrol": "Dört ses eşit aralıklı.",
+          "kurtarma": "Yay sallanıyorsa sol başparmağını alt kenara biraz daha bastır.",
+          "ipucu": "Hafif ama eşit.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Settle the count",
+            "anlatim": "Stay on one string. Count one, two, three, four silently and pick once on each count. The sound is faint by nature, so do not strike hard; listen for evenness.",
+            "bak": "Does the bow move when you pick?",
+            "kurtarma": "If it wobbles, press your left thumb a little more on the lower edge.",
+            "ipucu": "Soft but even."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sayının arasına gir",
+          "anlatim": "Şimdi her sayıda iki yer var. Bir-ve-iki diye say: üç kez kalın teli çek, ikinin ve sinde sus. Aynısını üç-ve-dört için yinele.",
+          "bak": "Sus yeri boş mu kaldı?",
+          "kontrol": "Üç ses, kısa bir boşluk, yine üç ses.",
+          "kurtarma": "Sıkışıyorsan önce ağzınla ta-ta-ta de, sonra çek.",
+          "ipucu": "Bir-ve-iki, dur.",
+          "hedef": {
+            "desen": "DDD-DDD-",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Slip between the counts",
+            "anlatim": "Now each count has two places. Say one-and-two: pick the low string three times and stay silent on the and of two. Repeat the same for three-and-four.",
+            "bak": "Did the rest stay empty?",
+            "kurtarma": "If it feels rushed, first say ta-ta-ta, then pick.",
+            "ipucu": "One-and-two, stop."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Hızlı değişim",
+          "anlatim": "Bir ve ikide kalın-ince, kalın-ince diye tel değiştir. Üç ve dörtte yalnız kalın teli birer kez çek. Hızlı yarı ile sakin yarı yan yana gelir.",
+          "bak": "Üçte yavaşladın mı, yoksa sayı mı kaydı?",
+          "kontrol": "İkinci yarıda iki uzun aralıklı pes ses var.",
+          "kurtarma": "Değişim takılıyorsa çekiş hareketini küçült.",
+          "ipucu": "Koş, koş, yürü, yürü.",
+          "hedef": {
+            "desen": "DTDTD-D-",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Quick changes",
+            "anlatim": "On one and two change strings: low-high, low-high. On three and four pick only the low string, once each. A fast half meets a calm half.",
+            "bak": "Did the picks slow down while the count stayed the same?",
+            "kurtarma": "If the change sticks, make the picking movement smaller.",
+            "ipucu": "Run, run, walk, walk."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ukeke-4",
+      "enstruman": "ukeke",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Ağzınla biçim ver",
+      "en": "Shape it with your mouth",
+      "alt": "Dudak, ağız ve dil sesi değiştirir",
+      "alt_en": "Lips, mouth and tongue change the sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dar ve geniş ağız",
+          "anlatim": "Aynı teli birde ve üçte çek. Birde dudaklarını o der gibi yuvarla, üçte ağzının içini a der gibi aç. Kendi sesini çıkarma, yalnız biçim değişsin.",
+          "bak": "Gırtlağın sessiz mi?",
+          "kontrol": "Aynı telin rengi iki çekişte farklı.",
+          "kurtarma": "Fark duymuyorsan sessiz bir odada, daha büyük ağız hareketiyle dene.",
+          "ipucu": "Tel aynı, ağız başka.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Narrow and wide mouth",
+            "anlatim": "Pick the same string on one and three. Round your lips as for o on one, and open the inside of your mouth as for a on three. Do not use your voice, only the shape changes.",
+            "bak": "Is your throat silent?",
+            "kurtarma": "If you hear no difference, try in a quiet room with a bigger mouth movement.",
+            "ipucu": "Same string, new mouth."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sessiz hece",
+          "anlatim": "Eski çalanlar dillerini konuşur gibi oynatır, sözler telin sesinden sezilirdi. Üç heceli bir sözcük seç, örneğin ka-ra-ca. Her heceyi sessizce biçimle, her hecede bir çekiş yap, dörtte sus.",
+          "bak": "Üç hecede üç çekiş oldu mu?",
+          "kontrol": "Çekiş ile hece aynı anda.",
+          "kurtarma": "Dilin telden geride kalıyorsa sözcüğü yavaş söyle.",
+          "ipucu": "Ses telden, biçim ağızdan.",
+          "hedef": {
+            "vurus": "X X X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Silent syllables",
+            "anlatim": "Old players moved the tongue as in speech, and words could be sensed in the string sound. Choose a three-syllable word, for example ba-na-na. Shape each syllable silently with one pick each, and rest on four.",
+            "bak": "Three syllables, three picks?",
+            "kurtarma": "If your tongue lags behind, say the word more slowly.",
+            "ipucu": "Sound from the string, shape from the mouth."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki telle sessiz söz",
+          "anlatim": "Birde iki kalın, ikide iki ince, üçte bir kalın, dörtte bir ince çek. Her çekişte ağzını yeni bir ünlüye getir: a, e, i, o, u, a. Altı çekiş, altı biçim.",
+          "bak": "Altı biçimi de duydun mu?",
+          "kontrol": "Ses hem perde hem renk değiştiriyor.",
+          "kurtarma": "Çok geliyorsa önce ağzını sabit tut, sonra biçimleri ekle.",
+          "ipucu": "Altı çekiş, altı ünlü.",
+          "hedef": {
+            "desen": "DDTTD-T-",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Silent words on two strings",
+            "anlatim": "Pick two low on one, two high on two, one low on three, one high on four. Give your mouth a new vowel on each pick: a, e, i, o, u, a. Six picks, six shapes.",
+            "bak": "Did you hear all six shapes?",
+            "kurtarma": "If it is too much, keep the mouth still first, then add the shapes.",
+            "ipucu": "Six picks, six vowels."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ukeke-5",
+      "enstruman": "ukeke",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Noktalı ritim",
+      "en": "The dotted rhythm",
+      "alt": "ʻŪkēkē ezgilerinin tipik kalıbı",
+      "alt_en": "The typical pattern of ʻūkēkē tunes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "Her sayıyı dörde böl: 1-e-ve-a. Kalın teli 1 de ve a da çek, ortadaki iki yerde bekle. Sonuç uzun-kısa, uzun-kısa olur. Eski kayıtlara göre bu, ʻūkēkē ezgilerinin tipik ritmidir.",
+          "bak": "Kısa ses bir sonraki sayıya yakın mı?",
+          "kontrol": "Topallar gibi, uzun-kısa bir yürüyüş.",
+          "kurtarma": "Eşitleniyorsa kısa sesi biraz daha geç çek.",
+          "ipucu": "Kısa olan, gelene yaslanır.",
+          "hedef": {
+            "desen": "D--DD--D",
+            "tempo": 50,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "Split each count into four: 1-e-and-a. Pick the low string on 1 and on a, and wait in the two middle places. You get long-short, long-short. According to old field notes this is the typical rhythm of ʻūkēkē tunes.",
+            "bak": "Is the short sound close to the next count?",
+            "kurtarma": "If the sounds become even, pick the short one a little later.",
+            "ipucu": "The short one leans on the next."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Düz ile noktalıyı birleştir",
+          "anlatim": "Şimdi iki sayılık bir ölçü: birincide iki eşit çekiş, ikincide uzun-kısa. Notaya alınan ezgilerin ortak hücresi bu ikisinin birleşimiydi. Tek telde yavaşça yinele.",
+          "bak": "İlk iki ses eşit mi?",
+          "kontrol": "Düz, düz, uzun-kısa.",
+          "kurtarma": "Karışıyorsa iki sayıyı ayrı ayrı çalış, sonra birleştir.",
+          "ipucu": "Önce düz, sonra topal.",
+          "hedef": {
+            "desen": "D-D-D--D",
+            "tempo": 50,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Join even and dotted",
+            "anlatim": "Now a measure of two counts: two even picks in the first, long-short in the second. The notated tunes shared a cell made from these two. Repeat slowly on one string.",
+            "bak": "Are the first two sounds even?",
+            "kurtarma": "If they mix, practise the two counts apart and then join them.",
+            "ipucu": "First even, then limping."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aynı hücre, iki tel",
+          "anlatim": "Ritim aynı kalsın, teller değişsin: kalın, ince, sonra uzun kalın ve kısa ince. Bu tel sırası bir alıştırmadır, eski bir ezgi değildir.",
+          "bak": "Kısa ses ince telde mi?",
+          "kontrol": "Ritim bozulmadan iki ses dolaşıyor.",
+          "kurtarma": "Tel şaşarsa önceki adıma dön, tek telde ritmi oturt.",
+          "ipucu": "Ritim aynı, tel yeni.",
+          "hedef": {
+            "desen": "D-T-D--T",
+            "tempo": 50,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Same cell, two strings",
+            "anlatim": "Keep the rhythm and change the strings: low, high, then a long low and a short high. This string order is an exercise, not an old tune.",
+            "bak": "Is the short sound on the high string?",
+            "kurtarma": "If you miss the string, go back one step and settle the rhythm on one string.",
+            "ipucu": "Same rhythm, new string."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ukeke-6",
+      "enstruman": "ukeke",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir serenat",
+      "en": "A small serenade",
+      "alt": "Öğrendiklerini bir araya getir",
+      "alt_en": "Put together what you learned",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dört sayılık cümle",
+          "anlatim": "Bir: kalın, ince. İki: uzun kalın, kısa ince. Üç: ince, ince. Dört: tek kalın ve bekle. Yazılı bir ezgi değil, senin için kurulmuş bir alıştırma.",
+          "bak": "Dördüncü sayı uzun mu bitti?",
+          "kontrol": "Cümle pes telde dinleniyor.",
+          "kurtarma": "Yavaşla ve sayıları tek tek ekle.",
+          "ipucu": "Kalında başla, kalında bit.",
+          "hedef": {
+            "desen": "D-T-D--TT-T-D---",
+            "tempo": 50,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "A four-count phrase",
+            "anlatim": "One: low, high. Two: long low, short high. Three: high, high. Four: one low and wait. This is not a notated tune, it is an exercise made for you.",
+            "bak": "Did the fourth count end long?",
+            "kurtarma": "Slow down and add the counts one by one.",
+            "ipucu": "Start low, end low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cümle ve cevabı",
+          "anlatim": "Aynı cümleyi çal, sonra yinele. İkinci kezde üçüncü sayıya tek ince ses koy. Küçük değişiklik ikinci cümleyi cevap yapar.",
+          "bak": "İkinci kezde üçüncü sayıda bir ses mi var?",
+          "kontrol": "İki cümle benziyor ama sonu daha sakin.",
+          "kurtarma": "Unutuyorsan yedinci sayıyı parmağınla işaretle.",
+          "ipucu": "İkincisi daha sakin.",
+          "hedef": {
+            "desen": "D-T-D--TT-T-D---D-T-D--TT---D---",
+            "tempo": 50,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Phrase and reply",
+            "anlatim": "Play the phrase, then repeat it. The second time put only one high sound in the third count. That small change turns the second phrase into a reply.",
+            "bak": "Is there a single sound in the third count the second time?",
+            "kurtarma": "If you forget, mark the seventh count with a finger.",
+            "ipucu": "The second is calmer."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Fısıltı gibi çal",
+          "anlatim": "ʻŪkēkē en çok sevgi sözü fısıldamak için kullanılırdı; sesi hafif ama ot evin duvarından duyulurdu. Cümleni bir yakınına çal, sessizce bir söz biçimle ve ne sezdiğini sor.",
+          "bak": "Dinleyen sana yakın mı?",
+          "kontrol": "Dinleyen ses renginin değiştiğini fark ediyor.",
+          "kurtarma": "Söz sezilmiyorsa tek bir ünlü ile dene.",
+          "ipucu": "Yakından ve hafif.",
+          "en": {
+            "baslik": "Play like a whisper",
+            "anlatim": "The ʻūkēkē was used most of all to whisper love-talk; it was faint, yet could be heard through the wall of a grass house. Play your phrase to someone close, shape a word silently and ask what they sensed.",
+            "bak": "Is your listener close to you?",
+            "kurtarma": "If no word comes through, try with a single vowel.",
+            "ipucu": "Close and soft."
+          }
+        }
+      ]
+    }
+  ]
+}

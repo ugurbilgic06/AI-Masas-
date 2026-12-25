@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "guacharaca-1",
+   "enstruman": "guacharaca",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Omuzdaki kamış",
+   "en": "The cane on your shoulder",
+   "alt": "Tutuş ve aşağı kazıma",
+   "alt_en": "Hold and downward scrape",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Keman gibi yerleştir",
+     "anlatim": "Guacharaca üstü çentikli, içi oyuk bir borudur. Zayıf elinle tut ve kemandaki gibi omzuna yasla. Telli çatalı, yani trinche'yi öteki eline al.",
+     "bak": "Çentikler çatala bakıyor mu?",
+     "kontrol": "Boru omzunda duruyor, çentikli yüzü açıkta.",
+     "kurtarma": "Boru dönüyorsa çentikli yüzü çatal eline doğru çevir.",
+     "ipucu": "Zayıf el tutar, güçlü el kazır.",
+     "en": {
+      "baslik": "Place it like a violin",
+      "anlatim": "The guacharaca is a hollowed tube with notches cut on the outside. Hold it in your weaker hand and rest it on your shoulder, much like a violin. Take the wire fork, the trinche, in the other hand.",
+      "bak": "Do the notches face the fork?",
+      "kurtarma": "If the tube turns, rotate the notched side toward your fork hand.",
+      "ipucu": "Weaker hand holds, stronger hand scrapes."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı doğru kazı",
+     "anlatim": "A çatalı aşağı çekmek, - susmak demektir. Bir ve üçte telleri çentiklerin üstünden aşağı kaydır. İki ve dörtte çatalı kaldırıp yukarı getir.",
+     "bak": "Tellerin hepsi çentiğe değiyor mu?",
+     "kontrol": "Bir ve üçte kısa, hışırtılı bir kazıma sesi var.",
+     "kurtarma": "Çatal takılıyorsa daha az bastır.",
+     "ipucu": "Bastırma, kaydır.",
+     "en": {
+      "baslik": "Scrape downward",
+      "anlatim": "A means pull the fork down, - means rest. On one and three slide the wires down over the notches. On two and four lift the fork and bring it back up.",
+      "bak": "Are all the wires touching the notches?",
+      "kurtarma": "If the fork catches, press less.",
+      "ipucu": "Do not press, slide."
+     },
+     "hedef": {
+      "vurus": "A - A -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört kez aşağı",
+     "anlatim": "Birden dörde kadar say ve her sayıda aşağı kazı. Yukarı dönerken çatal çentiklere değmesin. Kazıma boyunu hep aynı tut.",
+     "bak": "Dönüşte çatal havada mı?",
+     "kontrol": "Dört eşit aşağı kazıma duyuluyor, arada ses yok.",
+     "kurtarma": "Geç kalıyorsan daha kısa kazı.",
+     "ipucu": "Aynı yol, aynı boy.",
+     "en": {
+      "baslik": "Four times down",
+      "anlatim": "Count from one to four and scrape down on every number. Keep the fork off the notches on the way back up. Keep every scrape the same length.",
+      "bak": "Is the fork in the air on the way back?",
+      "kurtarma": "If you are late, scrape a shorter distance.",
+      "ipucu": "Same path, same length."
+     },
+     "hedef": {
+      "vurus": "A A A A",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "guacharaca-2",
+   "enstruman": "guacharaca",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Aşağı ve yukarı",
+   "en": "Down and up",
+   "alt": "İki yönde kazıma",
+   "alt_en": "Scraping in both directions",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Dönüş de ses versin",
+     "anlatim": "Y çatalı yukarı çekmek demektir. Bir ve üçte aşağı, iki ve dörtte yukarı kazı. Bu kez çatal çentiklerden hiç ayrılmasın.",
+     "bak": "Yukarı ses aşağı ses kadar net mi?",
+     "kontrol": "Aşağı ve yukarı kazıma sırayla, eşit aralıkla geliyor.",
+     "kurtarma": "Yukarı ses kayboluyorsa çatalı çentiklere biraz yaklaştır.",
+     "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
+     "en": {
+      "baslik": "Let the return sound too",
+      "anlatim": "Y means pull the fork up. Scrape down on one and three, up on two and four. This time the fork never leaves the notches.",
+      "bak": "Is the up sound as clear as the down sound?",
+      "kurtarma": "If the up sound disappears, bring the fork a little closer to the notches.",
+      "ipucu": "Down, up, down, up."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sekiz hızlı kazıma",
+     "anlatim": "Şimdi her simge yarım sayıdır. Bir-ve, iki-ve, üç-ve, dört-ve diye say. Sayılar aşağı, ve'ler yukarı kazınır.",
+     "bak": "Her ve yukarı yöne mi denk geliyor?",
+     "kontrol": "Sekiz kazıma kesintisiz ve eşit akıyor.",
+     "kurtarma": "Yön karışırsa yalnız elini havada oynatarak say.",
+     "ipucu": "Sayı aşağı, ve yukarı.",
+     "en": {
+      "baslik": "Eight quick scrapes",
+      "anlatim": "Now each symbol is half a count. Count one-and, two-and, three-and, four-and. The numbers go down and the ands go up.",
+      "bak": "Does every and fall on an up scrape?",
+      "kurtarma": "If the directions get mixed up, move only your hand in the air as you count.",
+      "ipucu": "Number down, and up."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 100,
+      "olcu": 8
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kes ve bekle",
+     "anlatim": "Yine yarım sayılarla: bir-ve, iki, üç-ve, dört. İki ve dörtten sonra çatal yarım sayı susar. Bu bir alıştırma kalıbıdır.",
+     "bak": "Susarken çatal duruyor mu?",
+     "kontrol": "Üç kazıma, kısa boşluk, üç kazıma, kısa boşluk duyuluyor.",
+     "kurtarma": "Boşluk doluyorsa üçüncü kazımadan sonra çatalı kaldır.",
+     "ipucu": "Üç ses, bir nefes.",
+     "en": {
+      "baslik": "Cut and wait",
+      "anlatim": "Half counts again: one-and, two, three-and, four. After two and four the fork rests for half a count. This is a practice pattern.",
+      "bak": "Does the fork stop during the rest?",
+      "kurtarma": "If the gap fills up, lift the fork after the third scrape.",
+      "ipucu": "Three sounds, one breath."
+     },
+     "hedef": {
+      "vurus": "A Y A - A Y A -",
+      "tempo": 100,
+      "olcu": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "guacharaca-3",
+   "enstruman": "guacharaca",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Uzun ve kısalar",
+   "en": "Long and shorts",
+   "alt": "Vallenato kalıbının yarısı",
+   "alt_en": "Half of the vallenato pattern",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Bir uzun, iki kısa",
+     "anlatim": "Her simge yarım sayı. Birinci sayıda tek aşağı kazıma ve bekleme var. İkinci sayıda aşağı ve yukarı iki kısa kazıma var: bir, iki-ve.",
+     "bak": "Birinci sesten sonra bekliyor musun?",
+     "kontrol": "Uzun, kısa kısa sırası duyuluyor.",
+     "kurtarma": "Beklemeyi atlıyorsan içinden bir-ve de, ve'de sus.",
+     "ipucu": "Aşağı, sonra aşağı yukarı.",
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "Each symbol is half a count. The first count has one down scrape and a wait. The second has two short scrapes, down and up: one, two-and.",
+      "bak": "Do you wait after the first sound?",
+      "kurtarma": "If you skip the wait, say one-and to yourself and stay silent on the and.",
+      "ipucu": "Down, then down-up."
+     },
+     "hedef": {
+      "vurus": "A - A Y",
+      "tempo": 92,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Önce uzunlar, sonra kısalar",
+     "anlatim": "İlk iki sayıda birer aşağı kazıma çal ve bekle. Üç ve dörtte aşağı yukarı ikişer kısa kazıma yap: bir, iki, üç-ve, dört-ve.",
+     "bak": "Üçüncü sayıda hız aynı kalıyor mu?",
+     "kontrol": "İki seyrek sesten sonra dört sık ses geliyor.",
+     "kurtarma": "Kısalarda hızlanıyorsan ayağınla sayıları vur.",
+     "ipucu": "Sayı değişmez, içi dolar.",
+     "en": {
+      "baslik": "Longs first, then shorts",
+      "anlatim": "Play one down scrape and wait on each of the first two counts. On three and four play down-up pairs: one, two, three-and, four-and.",
+      "bak": "Does the speed stay the same on count three?",
+      "kurtarma": "If you rush the short ones, tap the counts with your foot.",
+      "ipucu": "The count stays, only its inside fills."
+     },
+     "hedef": {
+      "vurus": "A - A - A Y A Y",
+      "tempo": 92,
+      "olcu": 8
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısalar ortada",
+     "anlatim": "Say: bir, iki-ve, üç-ve, dört. Bir ve dört tek aşağı kazımadır. İki ve üç, aşağı yukarı ikişer kazımadır.",
+     "bak": "Dördüncü sayıda tek ses mi var?",
+     "kontrol": "Tek, çift, çift, tek sırası seçiliyor.",
+     "kurtarma": "Sıra kaçarsa önce kalıbı ağzınla hışırdat.",
+     "ipucu": "Uçlar tek, orta çift.",
+     "en": {
+      "baslik": "Shorts in the middle",
+      "anlatim": "Count: one, two-and, three-and, four. One and four are single down scrapes. Two and three are down-up pairs.",
+      "bak": "Is there a single sound on count four?",
+      "kurtarma": "If you lose the order, whisper the pattern with your mouth first.",
+      "ipucu": "Single at the ends, pairs in the middle."
+     },
+     "hedef": {
+      "vurus": "A - A Y A Y A -",
+      "tempo": 92,
+      "olcu": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "guacharaca-4",
+   "enstruman": "guacharaca",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Paseo ve son",
+   "en": "Paseo and son",
+   "alt": "Vallenato'nun iki aynı kalıbı",
+   "alt_en": "Two vallenato rhythms that share a pattern",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Paseo kalıbı",
+     "anlatim": "Kolombiya'nın vallenato müziğinde paseo böyle yazılır: bir, iki-ve, üç, dört-ve. Tek sesler aşağı, çiftler aşağı ve yukarı. Her simge yarım sayı.",
+     "bak": "Üçüncü sayıda yeniden uzun ses var mı?",
+     "kontrol": "Uzun, kısa kısa iki kez arka arkaya geliyor.",
+     "kurtarma": "Kalıp dağılırsa ilk iki sayıya dönüp onu yinele.",
+     "ipucu": "Aşağı, aşağı-yukarı.",
+     "en": {
+      "baslik": "The paseo pattern",
+      "anlatim": "In Colombian vallenato music the paseo is written like this: one, two-and, three, four-and. Single sounds go down, pairs go down and up. Each symbol is half a count.",
+      "bak": "Is there a long sound again on count three?",
+      "kurtarma": "If the pattern falls apart, go back to the first two counts and repeat them.",
+      "ipucu": "Down, down-up."
+     },
+     "hedef": {
+      "vurus": "A - A Y A - A Y",
+      "tempo": 92,
+      "olcu": 8
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki ölçü kesintisiz",
+     "anlatim": "Aynı kalıbı iki ölçü boyunca, sekiz sayı çal. İkinci ölçünün başında durma. Son adlı vallenato türünde de bu kalıp kullanılır.",
+     "bak": "Ölçü değişirken el akıyor mu?",
+     "kontrol": "Kalıp dört kez, aralıksız duyuluyor.",
+     "kurtarma": "Ölçü başında takılıyorsan biraz daha yavaş çal.",
+     "ipucu": "Kalıp hep başa döner.",
+     "en": {
+      "baslik": "Two bars without a break",
+      "anlatim": "Play the same pattern for two bars, eight counts. Do not stop at the start of the second bar. The vallenato type called son uses this pattern too.",
+      "bak": "Does your hand flow across the bar change?",
+      "kurtarma": "If you stumble at the new bar, play a little slower.",
+      "ipucu": "The pattern always comes round again."
+     },
+     "hedef": {
+      "vurus": "A - A Y A - A Y A - A Y A - A Y",
+      "tempo": 104,
+      "olcu": 8
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kayıtta kalıbı bul",
+     "anlatim": "Bir paseo kaydı aç. Akordeon ile caja davulunun arasında kazıma hışırtısını bul. Çatalı almadan elinle aşağı, aşağı-yukarı hareketini yap.",
+     "bak": "Elin hışırtıyla aynı anda mı iniyor?",
+     "kontrol": "Hışırtının uzun ve kısa seslerini ayırabiliyorsun.",
+     "kurtarma": "Bulamıyorsan daha yavaş bir paseo seç.",
+     "ipucu": "Sabit hışırtıyı ara.",
+     "en": {
+      "baslik": "Find the pattern in a recording",
+      "anlatim": "Play a paseo recording. Between the accordion and the caja drum, find the scratching sound. Without the fork, move your hand down, down-up.",
+      "bak": "Does your hand drop together with the scratch?",
+      "kurtarma": "If you cannot find it, choose a slower paseo.",
+      "ipucu": "Look for the steady scratching."
+     }
+    }
+   ]
+  },
+  {
+   "id": "guacharaca-5",
+   "enstruman": "guacharaca",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üçlü akış",
+   "en": "Flow in threes",
+   "alt": "Merengue ve puya kalıbı",
+   "alt_en": "The merengue and puya pattern",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üçe kadar say",
+     "anlatim": "Bu kez üçlü sayıyoruz. Bir ve ikide aşağı, üçte yukarı kazı. İki aşağı arasında çatalı çentikten kaldırıp geri getir.",
+     "bak": "İki aşağı ses ayrı ayrı duyuluyor mu?",
+     "kontrol": "Aşağı, aşağı, yukarı sırası eşit aralıklı.",
+     "kurtarma": "İkinci aşağı gecikirse kazımayı kısalt.",
+     "ipucu": "İki aşağı, bir yukarı.",
+     "en": {
+      "baslik": "Count to three",
+      "anlatim": "This time we count in threes. Scrape down on one and two, up on three. Between the two downs lift the fork off the notches and bring it back.",
+      "bak": "Do you hear two separate down sounds?",
+      "kurtarma": "If the second down is late, shorten the scrape.",
+      "ipucu": "Two down, one up."
+     },
+     "hedef": {
+      "vurus": "A A Y",
+      "tempo": 96,
+      "olcu": 3
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Altılı ölçü",
+     "anlatim": "Vallenato'da merengue ve puya altılı ölçüyle yazılır. Altı eşit kazıma var: bir ve iki aşağı, üç yukarı, dört ve beş aşağı, altı yukarı.",
+     "bak": "Dörtte çatal yeniden aşağı mı iniyor?",
+     "kontrol": "Altı ses eşit, yön sırası iki kez yineleniyor.",
+     "kurtarma": "Dörtte yön şaşarsa üçten sonra kısa bir an dur.",
+     "ipucu": "İki üçlü yan yana.",
+     "en": {
+      "baslik": "A bar of six",
+      "anlatim": "In vallenato, merengue and puya are written in a bar of six. There are six even scrapes: one and two down, three up, four and five down, six up.",
+      "bak": "Does the fork go down again on four?",
+      "kurtarma": "If the direction slips on four, pause briefly after three.",
+      "ipucu": "Two threes side by side."
+     },
+     "hedef": {
+      "vurus": "A A Y A A Y",
+      "tempo": 120,
+      "olcu": 6
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Altılıyı yinele",
+     "anlatim": "Altılı kalıbı iki kez arka arkaya çal. Her üçlünün ilk kazımasını içinden say: bir, iki, üç, dört. Akış hiç kesilmesin.",
+     "bak": "Kolun gevşek kalıyor mu?",
+     "kontrol": "On iki kazıma tek nefes gibi akıyor.",
+     "kurtarma": "Kolun yorulursa bırak, dinlen, yavaşça yeniden başla.",
+     "ipucu": "Üçlü sayarsan şaşırmazsın.",
+     "en": {
+      "baslik": "Repeat the six",
+      "anlatim": "Play the pattern of six twice in a row. Count only the first scrape of each three in your head: one, two, three, four. Keep the flow unbroken.",
+      "bak": "Does your arm stay loose?",
+      "kurtarma": "If your arm tires, put it down, rest, and start again slowly.",
+      "ipucu": "Count the threes and you will not get lost."
+     },
+     "hedef": {
+      "vurus": "A A Y A A Y A A Y A A Y",
+      "tempo": 132,
+      "olcu": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "guacharaca-6",
+   "enstruman": "guacharaca",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Sürükleme ve dönüş",
+   "en": "The drag and the return",
+   "alt": "Uzun kazıma ile kalıbı karıştır",
+   "alt_en": "Mixing long drags with the pattern",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Arrastrado: sürükle",
+     "anlatim": "Arrastrado sürüklenmiş demektir. Her sayıda bir uzun aşağı kazıma yap. Kısa kesme, çatal sayı boyunca çentiklerin üstünde yavaşça ilerlesin.",
+     "bak": "Ses sayının sonuna kadar sürüyor mu?",
+     "kontrol": "Dört uzun, geniş kazıma duyuluyor.",
+     "kurtarma": "Ses erken bitiyorsa daha yavaş kaydır.",
+     "ipucu": "Kısa değil, uzun çek.",
+     "en": {
+      "baslik": "Arrastrado: drag it",
+      "anlatim": "Arrastrado means dragged. Make one long down scrape on every count. Do not cut it short; let the fork travel slowly over the notches for the whole count.",
+      "bak": "Does the sound last to the end of the count?",
+      "kurtarma": "If the sound ends early, slide more slowly.",
+      "ipucu": "Pull long, not short."
+     },
+     "hedef": {
+      "vurus": "A - A - A - A -",
+      "tempo": 92,
+      "olcu": 8
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sürükle, sonra paseo",
+     "anlatim": "İlk dört sayıda uzun kazımalar çal. Sonraki dört sayıda paseo kalıbına dön: bir, iki-ve, üç, dört-ve.",
+     "bak": "Kalıba geçerken sayı kayıyor mu?",
+     "kontrol": "Önce dört uzun ses, sonra uzun ve kısa sesler geliyor.",
+     "kurtarma": "Geçişte duruyorsan son uzun sesi biraz kısalt.",
+     "ipucu": "Önce geniş, sonra kıvrak.",
+     "en": {
+      "baslik": "Drag, then paseo",
+      "anlatim": "Play long scrapes for the first four counts. In the next four return to the paseo pattern: one, two-and, three, four-and.",
+      "bak": "Does the count slip as you change?",
+      "kurtarma": "If you stop at the change, shorten the last long sound a little.",
+      "ipucu": "First wide, then nimble."
+     },
+     "hedef": {
+      "vurus": "A - A - A - A - A - A Y A - A Y",
+      "tempo": 92,
+      "olcu": 8
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Küçük bir kapanış",
+     "anlatim": "Bir ölçü paseo çal. İkinci ölçüde bir-ve, iki-ve diye dört kısa kazıma yap. Üçte tek aşağı kazıma ver, dörtte sus. Bitiş bu ders için yazıldı.",
+     "bak": "Son sayıda çatal susuyor mu?",
+     "kontrol": "Kalıp, dört kısa ses, bir son ses ve sessizlik sırası var.",
+     "kurtarma": "Bitiş hızlanıyorsa kısaları yüksek sesle say.",
+     "ipucu": "Üçte bitir, dörtte dinle.",
+     "en": {
+      "baslik": "A small ending",
+      "anlatim": "Play one bar of paseo. In the second bar play four short scrapes on one-and, two-and. Give one down scrape on three and rest on four. The ending was written for this lesson.",
+      "bak": "Is the fork silent on the last count?",
+      "kurtarma": "If the ending speeds up, count the short ones out loud.",
+      "ipucu": "Finish on three, listen on four."
+     },
+     "hedef": {
+      "vurus": "A - A Y A - A Y A Y A Y A - - -",
+      "tempo": 92,
+      "olcu": 8
+     }
+    }
+   ]
+  }
+ ]
+}

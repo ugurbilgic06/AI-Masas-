@@ -1,0 +1,521 @@
+{
+  "dersler": [
+    {
+      "id": "electric-sitar-1",
+      "enstruman": "electric-sitar",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Vızıldayan gitar",
+      "en": "The buzzing guitar",
+      "alt": "Yerleşim ve ilk açık teller",
+      "alt_en": "Setting up and first open strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kucağa yerleştir",
+          "anlatim": "Elektrikli sitar altı çalma teli olan, gitar gibi akortlanan bir çalgıdır. Oturup kucağına koy. Küçük gövdeli modeller bacaktan kayabilir, onlarda askı kullan ya da klasik gitar gibi tut. Bir elin sapta, öbürü penada olsun.",
+          "bak": "Çalgı elini çekince yerinde kalıyor mu?",
+          "kontrol": "Gövde kaymıyor, iki elin de serbest.",
+          "kurtarma": "Kayıyorsa askı tak.",
+          "ipucu": "Gövde sabit, eller rahat.",
+          "en": {
+            "baslik": "Settle it on your lap",
+            "anlatim": "The electric sitar has six playing strings and is tuned like a guitar. Sit down and put it on your lap. Small-bodied models can slip off the leg, so use a strap or hold them like a classical guitar. One hand goes to the neck, the other holds the pick.",
+            "ipucu": "Steady body, relaxed hands.",
+            "bak": "Does it stay put when you take your hand away?",
+            "kurtarma": "If it slips, attach a strap."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akort ve ses ayarı",
+          "anlatim": "Amfiyi en kısıktan aç. Akort cihazıyla kalından inceye bak: Mi E2, La A2, Re D3, Sol G3, Si B3, Mi E4. Varsa yandaki ince rezonans tellerine dokunma, onlar ayrı bir anahtarla akortlanır. Teli zorla germe.",
+          "bak": "Altı telin adı cihazda doğru mu?",
+          "kontrol": "Altı tel sırayla kalından inceye yükseliyor.",
+          "kurtarma": "Bir tel uymuyorsa çalmadan önce bir öğretmenden yardım al.",
+          "ipucu": "E2, A2, D3, G3, B3, E4.",
+          "en": {
+            "baslik": "Tuning and volume",
+            "anlatim": "Turn the amplifier on at its lowest. Check from thickest to thinnest with a tuner: E2, A2, D3, G3, B3, E4. If there are thin sympathetic strings at the side, leave them alone, they are tuned with a separate wrench. Never force a string tighter.",
+            "ipucu": "E2, A2, D3, G3, B3, E4.",
+            "bak": "Does the tuner show the right name for all six?",
+            "kurtarma": "If a string does not match, ask a teacher for help before playing."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En ince tel",
+          "anlatim": "En ince teli bul, bu Mi. Tele basmadan pena ile birde çal, ikide dinle. Sonra bir kez daha. Sesin ucundaki vızıltı bozukluk değil, geniş köprünün işidir.",
+          "bak": "Notanın içinde vızıltıyı duyuyor musun?",
+          "kontrol": "İki uzun Mi sesi vızıldayarak uzuyor.",
+          "kurtarma": "Vızıltı yoksa amfinin tonunu değil önce telin çınlayıp çınlamadığını kontrol et.",
+          "ipucu": "Vızıltı bu çalgının sesidir.",
+          "en": {
+            "baslik": "The thinnest string",
+            "anlatim": "Find the thinnest string, this is E. Without pressing it, pick on one and listen on two. Then once more. The buzz inside the note is not a fault, it comes from the wide bridge.",
+            "ipucu": "The buzz is the voice of this instrument.",
+            "bak": "Do you hear the buzz inside the note?",
+            "kurtarma": "If there is no buzz, first check that the string is ringing freely.",
+            "yer": "Open string 1, string 1"
+          },
+          "hedef": {
+            "notalar": "E4 E4",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "Boş 1. tel, 1. tel"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki komşu tel",
+          "anlatim": "Şimdi 2. teli de kat. Bu tel Si. Si, Mi, Si, Mi sırasıyla her sayıda bir kez çal. Teller boş kalsın.",
+          "bak": "Pena yalnız istediğin tele mi değiyor?",
+          "kontrol": "Kalın ve ince ses sırayla duyuluyor.",
+          "kurtarma": "İki tel birden çalıyorsa pena hareketini küçült.",
+          "ipucu": "İkinci tel, birinci tel.",
+          "en": {
+            "baslik": "Two neighbours",
+            "anlatim": "Now add string 2, which is B. Play B, E, B, E, one note per beat. Keep the strings open.",
+            "ipucu": "String two, string one.",
+            "bak": "Does the pick touch only the string you want?",
+            "kurtarma": "If two strings sound together, make the pick motion smaller.",
+            "yer": "Open strings 2, 1, 2, 1"
+          },
+          "hedef": {
+            "notalar": "B3 E4 B3 E4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "Boş 2, 1, 2, 1. teller"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-sitar-2",
+      "enstruman": "electric-sitar",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Altı açık tel",
+      "en": "Six open strings",
+      "alt": "Teller arasında yolunu bul",
+      "alt_en": "Find your way across the strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Üç ince tel",
+          "anlatim": "Sol, Si, Mi: 3, 2 ve 1. teller. Her sayıda bir tel çal, dördüncü sayıda Mi’yi tut. Yani son nota iki sayı sürer. Üç telin de birlikte çınlamasına izin ver.",
+          "bak": "Önceki tel, yenisi gelince çınlamayı sürdürüyor mu?",
+          "kontrol": "Üç ses üst üste binip vızıldıyor.",
+          "kurtarma": "Ses kesiliyorsa elin tellere değiyordur, uzaklaştır.",
+          "ipucu": "3, 2, 1, tut.",
+          "en": {
+            "baslik": "Three thin strings",
+            "anlatim": "G, B, E: strings 3, 2 and 1. Play one string per beat and hold E through beat four, so the last note lasts two beats. Let all three strings ring together.",
+            "ipucu": "3, 2, 1, hold.",
+            "bak": "Does the earlier string keep ringing when the next one comes?",
+            "kurtarma": "If the sound stops, your hand is touching the strings. Move it away.",
+            "yer": "Open strings 3, 2, 1"
+          },
+          "hedef": {
+            "notalar": "G3 B3 E4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "Boş 3, 2, 1. teller"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç kalın tel",
+          "anlatim": "Mi, La, Re: 6, 5 ve 4. teller. Bunlar kalın tellerdir. Önce her birini iki sayı uzat. Vızıltı ince tellerdekinden farklı gelecek, onu dinle.",
+          "bak": "Kalın tellerde vızıltının rengi değişiyor mu?",
+          "kontrol": "Üç uzun kalın ses adım adım inceliyor.",
+          "kurtarma": "Yanlış tele vurursan önce penayı tele dayayıp sonra çek.",
+          "ipucu": "6, 5, 4: kalından inceye.",
+          "en": {
+            "baslik": "Three thick strings",
+            "anlatim": "E, A, D: strings 6, 5 and 4. These are the thick strings. Hold each one for two beats at first. The buzz will differ from the thin strings, so listen to it.",
+            "ipucu": "6, 5, 4: from low to high.",
+            "bak": "Does the colour of the buzz change on the thick strings?",
+            "kurtarma": "If you hit the wrong string, rest the pick on the string first, then play.",
+            "yer": "Open strings 6, 5, 4"
+          },
+          "hedef": {
+            "notalar": "E2 A2 D3",
+            "sureler": "2 2 2",
+            "tempo": 60,
+            "yer": "Boş 6, 5, 4. teller"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona",
+          "anlatim": "Altı teli kalından inceye sırayla çal: Mi, La, Re, Sol, Si, Mi. Son Mi üç sayı sürer. Toplam sekiz sayı eder. Pena hep aynı yönde ilerlesin.",
+          "bak": "Atladığın tel oldu mu?",
+          "kontrol": "Altı ayrı ses, en kalından en inceye çıkıyor.",
+          "kurtarma": "Tel atlıyorsan ikiye böl: önce üç kalın, sonra üç ince.",
+          "ipucu": "Altı tel, sekiz sayı.",
+          "en": {
+            "baslik": "From end to end",
+            "anlatim": "Play all six strings in order from thick to thin: E, A, D, G, B, E. The last E lasts three beats, which makes eight beats in all. Keep the pick travelling the same way.",
+            "ipucu": "Six strings, eight beats.",
+            "bak": "Did you skip a string?",
+            "kurtarma": "If you skip one, split it: three thick strings first, then three thin.",
+            "yer": "Open strings 6, 5, 4, 3, 2, 1"
+          },
+          "hedef": {
+            "notalar": "E2 A2 D3 G3 B3 E4",
+            "sureler": "1 1 1 1 1 3",
+            "tempo": 60,
+            "yer": "Boş 6, 5, 4, 3, 2, 1. teller"
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yan telleri süpür",
+          "anlatim": "Çalgında yandaki rezonans telleri varsa penayla üzerlerinden bir kez hafifçe geç. Bu, arp gibi bir ses verir. Çalgında yoksa altı açık teli yavaşça süpür ve sönmelerini bekle.",
+          "bak": "Sesler birbirine karışarak mı sönüyor?",
+          "kontrol": "Uzun, parlak bir ses bulutu duyuluyor.",
+          "kurtarma": "Ses sertse penayı daha gevşek tut.",
+          "ipucu": "Az dokunuş, uzun çınlama.",
+          "en": {
+            "baslik": "Sweep the side strings",
+            "anlatim": "If your instrument has sympathetic strings at the side, brush the pick across them once, lightly. This gives a harp-like sound. If it has none, sweep slowly over the six open strings and wait for them to fade.",
+            "ipucu": "Light touch, long ring.",
+            "bak": "Do the notes blend as they fade?",
+            "kurtarma": "If it sounds harsh, hold the pick more loosely."
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-sitar-3",
+      "enstruman": "electric-sitar",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Birinci telde yürü",
+      "en": "Walk on string one",
+      "alt": "Perdeye bas, ezgi başlat",
+      "alt_en": "Press the frets, start a tune",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Üçüncü perde: Sol",
+          "anlatim": "Sap elinle 1. telin 3. perdesine bas. Bu ses Sol. Parmağını perde teline yakın koy. Boş Mi ve Sol’ü ikişer sayı uzatarak sırala: Mi, Sol, Mi, Sol.",
+          "bak": "Sol’e basınca ses temiz mi?",
+          "kontrol": "İnce Sol, boş Mi’den sonra açıkça duyuluyor.",
+          "kurtarma": "Ses boğuksa parmağını perdeye biraz daha yaklaştır.",
+          "ipucu": "0, 3, 0, 3.",
+          "en": {
+            "baslik": "Third fret: G",
+            "anlatim": "With your neck hand, press string 1 at fret 3. This note is G. Place your finger close to the fret. Alternate open E and G, two beats each: E, G, E, G.",
+            "ipucu": "0, 3, 0, 3.",
+            "bak": "Is the note clear when you press G?",
+            "kurtarma": "If it is muffled, move your finger a little closer to the fret.",
+            "yer": "String 1: frets 0, 3, 0, 3"
+          },
+          "hedef": {
+            "notalar": "E4 G4 E4 G4",
+            "sureler": "2 2 2 2",
+            "tempo": 66,
+            "yer": "1. tel: 0, 3, 0, 3. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beşinci perde: La",
+          "anlatim": "La, aynı telin 5. perdesindedir. Mi, Sol, La, Sol çal, her biri bir sayı. Elini sap boyunca kaydır, tele yalnız çalarken bas.",
+          "bak": "La, Sol’den biraz daha ince mi?",
+          "kontrol": "Ses iki basamak çıkıp bir basamak iniyor.",
+          "kurtarma": "Perdeyi kaçırırsan sapa bakarak yavaşça say.",
+          "ipucu": "0, 3, 5, 3.",
+          "en": {
+            "baslik": "Fifth fret: A",
+            "anlatim": "A is at fret 5 of the same string. Play E, G, A, G, one beat each. Slide your hand along the neck and press only when you play.",
+            "ipucu": "0, 3, 5, 3.",
+            "bak": "Is A slightly higher than G?",
+            "kurtarma": "If you miss the fret, look at the neck and count slowly.",
+            "yer": "String 1: frets 0, 3, 5, 3"
+          },
+          "hedef": {
+            "notalar": "E4 G4 A4 G4",
+            "sureler": "1 1 1 1",
+            "tempo": 66,
+            "yer": "1. tel: 0, 3, 5, 3. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir basamak daha",
+          "anlatim": "Fa diyez, 1. telin 2. perdesidir. Mi, Fa diyez, Sol, La, Sol, Fa diyez, Mi çal. Son Mi iki sayı sürer. Böylece sekiz sayılık bir çıkış ve iniş olur.",
+          "bak": "İnerken de her sesi ayrı mı duyuyorsun?",
+          "kontrol": "Dört basamak çıkan ve aynı yoldan inen bir ezgi var.",
+          "kurtarma": "Zorlanırsan önce yalnız çıkışı çal.",
+          "ipucu": "0, 2, 3, 5 ve geri.",
+          "en": {
+            "baslik": "One more step",
+            "anlatim": "F sharp is at fret 2 of string 1. Play E, F sharp, G, A, G, F sharp, E. The last E lasts two beats. This makes an eight-beat climb and return.",
+            "ipucu": "0, 2, 3, 5 and back.",
+            "bak": "Do you hear each note separately on the way down too?",
+            "kurtarma": "If it is hard, play only the way up first.",
+            "yer": "String 1: frets 0, 2, 3, 5, 3, 2, 0"
+          },
+          "hedef": {
+            "notalar": "E4 F#4 G4 A4 G4 F#4 E4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 66,
+            "yer": "1. tel: 0, 2, 3, 5, 3, 2, 0. perde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-sitar-4",
+      "enstruman": "electric-sitar",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dem ve ezgi",
+      "en": "Drone and melody",
+      "alt": "Kalın tel sabit, ince tel gezer",
+      "alt_en": "The low string stays, the high string moves",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kalın demi kur",
+          "anlatim": "Dem, altta hep aynı kalan sestir. 5. tel La’yı birde ve üçte çal, ikişer sayı uzat. Bunu dört kez yap. Vızıltı kaybolmadan yenisi gelsin.",
+          "bak": "Bir ses sönmeden öbürü başlıyor mu?",
+          "kontrol": "Kesintisiz, kalın bir La uğultusu duyuluyor.",
+          "kurtarma": "Arada boşluk kalıyorsa teli elinle susturma.",
+          "ipucu": "Hep aynı tel, hep aynı ses.",
+          "en": {
+            "baslik": "Build the low drone",
+            "anlatim": "A drone is a note that stays the same underneath. Play string 5, A, on one and three, two beats each. Do this four times. Let the next one come before the buzz fades.",
+            "ipucu": "Same string, same note.",
+            "bak": "Does one note start before the last one dies?",
+            "kurtarma": "If there is a gap, make sure your hand is not muting the string.",
+            "yer": "Open string 5, four times"
+          },
+          "hedef": {
+            "notalar": "A2 A2 A2 A2",
+            "sureler": "2 2 2 2",
+            "tempo": 70,
+            "yer": "Boş 5. tel, dört kez"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Demle ezgiyi sırala",
+          "anlatim": "Bir sayı dem, bir sayı ezgi: La, Mi, La, Sol, La, La, La, Sol. Kalın La her seferinde 5. telden, ezgi sesleri 1. telden gelir.",
+          "bak": "Kalın La ezginin altında sürüyor mu?",
+          "kontrol": "Aynı kalın ses, değişen üç ince sesin arasında duyuluyor.",
+          "kurtarma": "Tel değiştirirken şaşırırsan önce boş 5 ve boş 1 ile çalış.",
+          "ipucu": "Kalın, ince, kalın, ince.",
+          "en": {
+            "baslik": "Alternate drone and tune",
+            "anlatim": "One beat of drone, one beat of tune: A, E, A, G, A, A, A, G. The low A always comes from string 5, the tune notes from string 1.",
+            "ipucu": "Low, high, low, high.",
+            "bak": "Does the low A keep sounding under the tune?",
+            "kurtarma": "If changing strings confuses you, practise with open 5 and open 1 first.",
+            "yer": "Open string 5 with string 1 at frets 0, 3, 5, 3"
+          },
+          "hedef": {
+            "notalar": "A2 E4 A2 G4 A2 A4 A2 G4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 66,
+            "yer": "5. tel boş ile 1. telde 0, 3, 5, 3. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kapanış cümlesi",
+          "anlatim": "Aynı yolu kısalt: kalın La, Sol, kalın La, Fa diyez, sonra Mi’yi üç sayı ve kalın La’yı bir sayı çal. Sekiz sayı eder. Mi uzarken penayı 5. tele hazırla.",
+          "bak": "Mi üç sayı boyunca çınlıyor mu?",
+          "kontrol": "Ezgi iniyor ve kalın La ile kapanıyor.",
+          "kurtarma": "Mi kısa kalırsa yüksek sesle üçe kadar say.",
+          "ipucu": "Üç, iki, boş, dem.",
+          "en": {
+            "baslik": "Closing phrase",
+            "anlatim": "Shorten the same path: low A, G, low A, F sharp, then E for three beats and low A for one. That makes eight beats. While E rings, get the pick ready at string 5.",
+            "ipucu": "Three, two, open, drone.",
+            "bak": "Does E ring for three full beats?",
+            "kurtarma": "If E is too short, count to three out loud.",
+            "yer": "Open 5, string 1 fret 3; open 5, string 1 fret 2; open 1; open 5"
+          },
+          "hedef": {
+            "notalar": "A2 G4 A2 F#4 E4 A2",
+            "sureler": "1 1 1 1 3 1",
+            "tempo": 66,
+            "yer": "5. tel boş, 1. tel 3; 5 boş, 1. tel 2; 1. tel boş; 5. tel boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-sitar-5",
+      "enstruman": "electric-sitar",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki telde ezgi",
+      "en": "A tune on two strings",
+      "alt": "İkinci telin perdeleri ve yarım vuruş",
+      "alt_en": "Frets on string two and half beats",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İkinci telde Re",
+          "anlatim": "2. telin 3. perdesine bas, bu Re. Boş Si, Re, boş 1. tel Mi, Re sırasıyla çal. Tel değişirken parmağını Re’de bekletebilirsin.",
+          "bak": "Mi çalarken parmağın 1. tele değmiyor mu?",
+          "kontrol": "Üç komşu ses çıkıp geri dönüyor.",
+          "kurtarma": "Mi boğuksa Re’ye basan parmağını biraz dikleştir.",
+          "ipucu": "2. tel 0, 3; 1. tel 0.",
+          "en": {
+            "baslik": "D on string two",
+            "anlatim": "Press string 2 at fret 3, this is D. Play open B, D, open string 1 E, then D. You can leave your finger on D while you change strings.",
+            "ipucu": "String 2: 0, 3; string 1: 0.",
+            "bak": "Is your finger clear of string 1 when you play E?",
+            "kurtarma": "If E is muffled, stand the finger on D up a little more.",
+            "yer": "String 2: 0, 3; string 1: 0; string 2: fret 3"
+          },
+          "hedef": {
+            "notalar": "B3 D4 E4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 66,
+            "yer": "2. tel 0, 3; 1. tel 0; 2. tel 3. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yarım vuruşlar",
+          "anlatim": "“Bir ve iki ve” diye say. İlk iki sayıda Mi ve Re’yi yarımşar vuruşla çal: Mi Re Mi Re. Sonra Si’yi iki sayı uzat. Yarım vuruş, bir sayıda iki nota demektir.",
+          "bak": "Dört hızlı nota eşit aralıkta mı?",
+          "kontrol": "İki sayıda dört nota, sonra uzun bir Si duyuluyor.",
+          "kurtarma": "Takılırsan iki kat yavaş say.",
+          "ipucu": "Dört kısa, bir uzun.",
+          "en": {
+            "baslik": "Half beats",
+            "anlatim": "Count “one and two and”. On the first two beats, play E and D as half beats: E D E D. Then hold B for two beats. A half beat means two notes in one count.",
+            "ipucu": "Four short, one long.",
+            "bak": "Are the four quick notes evenly spaced?",
+            "kurtarma": "If you stumble, count twice as slowly.",
+            "yer": "String 1: 0, string 2: 3, string 1: 0, string 2: 3, string 2: 0"
+          },
+          "hedef": {
+            "notalar": "E4 D4 E4 D4 B3",
+            "sureler": "0.5 0.5 0.5 0.5 2",
+            "tempo": 56,
+            "yer": "1. tel 0, 2. tel 3, 1. tel 0, 2. tel 3, 2. tel 0"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yukarı uzan",
+          "anlatim": "Si, Re, Mi, Sol, La, Sol, Mi çal. İlk altı nota birer, son Mi iki sayı. İki tel boyunca beş ayrı ses kullanmış olursun.",
+          "bak": "Mi’den Sol’e geçerken boşluk kalıyor mu?",
+          "kontrol": "Ses La’ya kadar çıkıyor, sonra Mi’de duruyor.",
+          "kurtarma": "İlk üç notayı ve sonraki dört notayı ayrı çalış.",
+          "ipucu": "İki tel, beş ses.",
+          "en": {
+            "baslik": "Reach up",
+            "anlatim": "Play B, D, E, G, A, G, E. The first six notes last one beat, the last E two. You use five different notes across two strings.",
+            "ipucu": "Two strings, five notes.",
+            "bak": "Is there a gap between E and G?",
+            "kurtarma": "Practise the first three notes and the next four separately.",
+            "yer": "String 2: 0, 3; string 1: frets 0, 3, 5, 3, 0"
+          },
+          "hedef": {
+            "notalar": "B3 D4 E4 G4 A4 G4 E4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 66,
+            "yer": "2. tel 0, 3; 1. tel 0, 3, 5, 3, 0. perde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-sitar-6",
+      "enstruman": "electric-sitar",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Vızıltılı küçük parça",
+      "en": "A little buzzing piece",
+      "alt": "Dem, ezgi ve kapanış",
+      "alt_en": "Drone, tune and ending",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Birde kalın Mi, yani 6. tel. Sonra Mi, Sol, La. Ardından La’yı yarım vuruşla iki kez, Sol’ü bir, Mi’yi iki sayı çal. Sekiz sayılık açılış cümlesi budur.",
+          "bak": "İki hızlı La tek sayıya sığıyor mu?",
+          "kontrol": "Kalın sesle başlayan ve Mi’de duran bir cümle var.",
+          "kurtarma": "Önce yalnız ritmi masaya vur.",
+          "ipucu": "Dem, çık, iki hızlı, in.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "Low E, string 6, on one. Then E, G, A. After that, A twice as half beats, G for one beat and E for two. This is the eight-beat opening phrase.",
+            "ipucu": "Drone, climb, two quick, come down.",
+            "bak": "Do the two quick A notes fit in one beat?",
+            "kurtarma": "Tap only the rhythm on a table first.",
+            "yer": "String 6: 0; string 1: frets 0, 3, 5, 5, 5, 3, 0"
+          },
+          "hedef": {
+            "notalar": "E2 E4 G4 A4 A4 A4 G4 E4",
+            "sureler": "1 1 1 1 0.5 0.5 1 2",
+            "tempo": 60,
+            "yer": "6. tel 0; 1. tel 0, 3, 5, 5, 5, 3, 0. perde"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümle",
+          "anlatim": "Yine kalın Mi ile başla. Ardından Sol, Mi, Re çal. Sonra Si iki sayı, en sonda kalın Mi iki sayı sürer. Bu cümle aşağı indiği için cevap gibi durur.",
+          "bak": "Son iki ses uzun mu?",
+          "kontrol": "Cümle kalın Mi’de sakin biçimde bitiyor.",
+          "kurtarma": "Re’den Si’ye geçerken yalnız parmağını kaldır.",
+          "ipucu": "Dem, in, in, dur.",
+          "en": {
+            "baslik": "Second phrase",
+            "anlatim": "Start with low E again. Then play G, E, D. After that, B for two beats and low E for two beats at the end. This phrase goes down, so it sounds like an answer.",
+            "ipucu": "Drone, down, down, stop.",
+            "bak": "Are the last two notes long?",
+            "kurtarma": "To go from D to B, just lift your finger.",
+            "yer": "String 6: 0; string 1: 3, 0; string 2: 3, 0; string 6: 0"
+          },
+          "hedef": {
+            "notalar": "E2 G4 E4 D4 B3 E2",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60,
+            "yer": "6. tel 0; 1. tel 3, 0; 2. tel 3, 0; 6. tel 0"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Parçayı bağla",
+          "anlatim": "İki cümleyi ara vermeden çal. On altı sayı eder. Bu küçük parça bu ders için yazıldı. Bitince penayı kaldır ve vızıltının sönmesini bekle.",
+          "bak": "İkinci kalın Mi tam dokuzuncu sayıda mı?",
+          "kontrol": "Soru ve cevap gibi iki cümle, tek nefeste geçiyor.",
+          "kurtarma": "Geçişte duruyorsan birinci cümlenin son Mi’si ile ikinci cümlenin başını çalış.",
+          "ipucu": "Sonunda vızıltıyı dinle.",
+          "en": {
+            "baslik": "Join the piece",
+            "anlatim": "Play both phrases without a break. That makes sixteen beats. This little piece was written for this lesson. When it ends, lift the pick and wait for the buzz to fade.",
+            "ipucu": "Listen to the buzz at the end.",
+            "bak": "Does the second low E fall exactly on beat nine?",
+            "kurtarma": "If you stop at the join, practise the last E of phrase one with the start of phrase two.",
+            "yer": "Phrase one, then phrase two; same strings and frets"
+          },
+          "hedef": {
+            "notalar": "E2 E4 G4 A4 A4 A4 G4 E4 E2 G4 E4 D4 B3 E2",
+            "sureler": "1 1 1 1 0.5 0.5 1 2 1 1 1 1 2 2",
+            "tempo": 60,
+            "yer": "Birinci cümle, sonra ikinci cümle; aynı tel ve perdeler"
+          }
+        }
+      ]
+    }
+  ]
+}

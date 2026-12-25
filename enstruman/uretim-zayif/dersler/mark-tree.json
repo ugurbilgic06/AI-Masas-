@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "mark-tree-1",
+      "enstruman": "mark-tree",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk süpürüş",
+      "en": "First sweep",
+      "alt": "Çubukları tanı, parmağını gezdir",
+      "alt_en": "Meet the bars and sweep with a finger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çubuk dizisine bak",
+          "anlatim": "Mark tree, bir taşıyıcıdan sallanan ve boyu sırayla değişen metal çubuklardan oluşur. İki uca birer kez dokun: hangisi ince, hangisi kalın ses veriyor, kulağınla bul.",
+          "bak": "Çubukların boyu sırayla değişiyor mu?",
+          "kontrol": "İnce ucu ve kalın ucu gösterebiliyorsun.",
+          "kurtarma": "Ayıramazsan iki uca arka arkaya yeniden dokun.",
+          "ipucu": "Çalgı asılıdır, elinle taşımazsın.",
+          "en": {
+            "baslik": "Look at the row of bars",
+            "anlatim": "A mark tree is a row of metal bars of graduated length hanging from a support. Touch each end once and find by ear which end is high and which is low.",
+            "bak": "Do the lengths change in order?",
+            "kurtarma": "If you cannot tell, touch the two ends again, one after the other.",
+            "ipucu": "It hangs by itself; you do not carry it."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Parmağınla süpür",
+          "anlatim": "D, inceden kalına giden bir süpürüş demek. Birde başla, parmağını ince uçtan kalın uca yumuşakça gezdir. Sekize kadar say, çubuklar kendi kendine sussun.",
+          "bak": "Parmağın akıyor mu, takılıyor mu?",
+          "kontrol": "Yukarıdan aşağı dökülen parıltılı bir ses duyuyorsun.",
+          "kurtarma": "Takılıyorsa daha az bastır, yalnız dokun.",
+          "ipucu": "Vurma, süpür.",
+          "hedef": {
+            "desen": "D-------",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Sweep with a finger",
+            "anlatim": "D means one sweep from high to low. Start on one and run a finger gently from the high end to the low end. Count to eight and let the bars fall silent by themselves.",
+            "bak": "Is your finger flowing or catching?",
+            "kurtarma": "If it catches, press less; just touch.",
+            "ipucu": "Do not hit, sweep."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki süpürüş",
+          "anlatim": "Birde ve beşte aynı yönde birer süpürüş yap, aradaki sayılarda sus. Elini her seferinde ince uca geri götür; dönerken çubuklara dokunma.",
+          "bak": "Dönüşte çubuklara değdin mi?",
+          "kontrol": "İki süpürüş birbirine benziyor, dönüş sessiz.",
+          "kurtarma": "Değiyorsan elini çubuklardan uzaklaştırıp dön.",
+          "ipucu": "Dönüş yolu havada.",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two sweeps",
+            "anlatim": "Make one sweep in the same direction on one and on five, resting on the counts between. Take your hand back to the high end each time without touching the bars.",
+            "bak": "Did you touch the bars on the way back?",
+            "kurtarma": "If so, move your hand away from the bars before returning.",
+            "ipucu": "The way back is in the air."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-tree-2",
+      "enstruman": "mark-tree",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Aşağı ve yukarı",
+      "en": "Down and up",
+      "alt": "İki yönün iki ayrı havası",
+      "alt_en": "Two directions, two moods",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yönleri karşılaştır",
+          "anlatim": "Bir kez ince uçtan kalına, ses bitince bir kez kalın uçtan inceye süpür. Biri iner, öbürü yükselir. Gözünü kapatıp farkı dinle.",
+          "bak": "Hangisi yükseliyor?",
+          "kontrol": "Gözün kapalıyken yönü sesten bilebiliyorsun.",
+          "kurtarma": "Ayıramıyorsan daha yavaş süpür.",
+          "ipucu": "Biri iner, biri çıkar.",
+          "en": {
+            "baslik": "Compare directions",
+            "anlatim": "Sweep once from high to low and, when the sound ends, once from low to high. One falls, the other rises. Close your eyes and listen to the difference.",
+            "bak": "Which one rises?",
+            "kurtarma": "If you cannot tell, sweep more slowly.",
+            "ipucu": "One goes down, one goes up."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yükselen süpürüş",
+          "anlatim": "T, kalından inceye giden süpürüş demek. Birde kalın uçtan başla ve parmağını ince uca götür. Kalan sayılarda sus ve dinle.",
+          "bak": "Son çubuk da ses verdi mi?",
+          "kontrol": "Aşağıdan yukarı çıkan bir ses duyuyorsun.",
+          "kurtarma": "Sonlara yetişemiyorsan daha kısa bir bölümle başla.",
+          "ipucu": "Yukarı doğru kaldır.",
+          "hedef": {
+            "desen": "T-------",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Rising sweep",
+            "anlatim": "T means a sweep from low to high. On one, start at the low end and bring your finger to the high end. Rest and listen for the remaining counts.",
+            "bak": "Did the last bar sound too?",
+            "kurtarma": "If you do not reach the end, begin with a shorter stretch.",
+            "ipucu": "Lift it upward."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İn ve çık",
+          "anlatim": "Birde D ile in, beşte T ile çık. İnişin bittiği yer çıkışın başladığı yerdir, elini götürmene gerek yok. Aradaki sayılarda sus.",
+          "bak": "Kalın uçta sakince bekledin mi?",
+          "kontrol": "Önce inen, sonra yükselen iki ayrı ses var.",
+          "kurtarma": "Karışıyorsa ses azalana kadar daha uzun bekle.",
+          "ipucu": "Vardığın yerden geri dön.",
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Down and back up",
+            "anlatim": "On one go down with D, on five go up with T. The place where you finish the fall is where the rise begins, so your hand is already there. Rest between.",
+            "bak": "Did you wait calmly at the low end?",
+            "kurtarma": "If they blur, wait longer until the sound thins.",
+            "ipucu": "Turn back from where you arrived."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-tree-3",
+      "enstruman": "mark-tree",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Çınlat ya da sustur",
+      "en": "Let it ring or stop it",
+      "alt": "Sesin bittiği yeri sen seç",
+      "alt_en": "Choose where the sound ends",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Avuçla sustur",
+          "anlatim": "Bir süpürüş yap, sonra açık avucunu çubuklara yumuşakça yasla. Ses kesilir. Bir kez de hiç dokunmadan sönmesini bekle ve iki bitişi karşılaştır.",
+          "bak": "Avucun çubukları itiyor mu, yaslanıyor mu?",
+          "kontrol": "Avuçla biten ses kısa, bırakılan ses uzun.",
+          "kurtarma": "Susturunca şıngırdıyorsa avucunu daha yavaş yaklaştır.",
+          "ipucu": "Yaslan, çarpma.",
+          "en": {
+            "baslik": "Stop it with the palm",
+            "anlatim": "Make a sweep, then rest your open palm softly against the bars. The sound stops. Then do one without touching, let it fade, and compare the two endings.",
+            "bak": "Is your palm pushing or resting?",
+            "kurtarma": "If it jingles as you stop it, bring the palm in more slowly.",
+            "ipucu": "Rest, do not bump."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç sayı çınlasın",
+          "anlatim": "Birde süpür, iki ve üçte bekle, dörtte avucunu yaslayıp sesi kes. Dörtteki çizgi, yeni bir ses değil susturma anıdır.",
+          "bak": "Ses tam dörtte mi bitti?",
+          "kontrol": "Ses üç sayı sürüyor, dörtte sessizlik oluyor.",
+          "kurtarma": "Geç kalıyorsan boş elini önceden çubuklara yaklaştır.",
+          "ipucu": "Bir elin çalar, bir elin susturur.",
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Ring for three",
+            "anlatim": "Sweep on one, wait on two and three, and rest your palm on the bars on four to stop the sound. The dash on four is the moment of silence, not a new sound.",
+            "bak": "Did the sound end exactly on four?",
+            "kurtarma": "If you are late, bring your free hand near the bars earlier.",
+            "ipucu": "One hand plays, one hand stops."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa ve uzun",
+          "anlatim": "Birde D ile süpür ve üçte avucunla sustur. Beşte T ile süpür ve bu kez hiç dokunma, kendi sönsün. Kısa ve uzun ses yan yana gelir.",
+          "bak": "İkincide elini uzak tuttun mu?",
+          "kontrol": "İlk ses kesik, ikinci ses uzun bitiyor.",
+          "kurtarma": "Alışkanlıkla susturuyorsan boş elini arkana koy.",
+          "ipucu": "Bir kısa, bir uzun.",
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Short and long",
+            "anlatim": "Sweep D on one and stop it with your palm on three. Sweep T on five and this time do not touch; let it fade. A short sound and a long one sit side by side.",
+            "bak": "Did you keep your hand away the second time?",
+            "kurtarma": "If you stop it by habit, put your free hand behind your back.",
+            "ipucu": "One short, one long."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-tree-4",
+      "enstruman": "mark-tree",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Küçük bölümler",
+      "en": "Small sections",
+      "alt": "Bütün parmaklarla parıltı",
+      "alt_en": "A shimmer with all fingers",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir bölümü kıpırdat",
+          "anlatim": "K, küçük bir bölümü kıpırdatmak demek. Elini açıp parmaklarının hepsini birkaç çubuğa değdir ve hafifçe oynat. Birde ince uçta, beşte kalın uçta yap.",
+          "bak": "Yalnız dokunduğun bölüm mü ses veriyor?",
+          "kontrol": "İki kısa ve birbirinden farklı parıltı duyuyorsun.",
+          "kurtarma": "Hepsi sallanıyorsa daha az çubuğa dokun.",
+          "ipucu": "Küçük alan, küçük hareket.",
+          "hedef": {
+            "desen": "K---K---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Stir one section",
+            "anlatim": "K means stirring a small section. Open your hand, touch a few bars with all your fingers and wiggle gently. Do it at the high end on one and at the low end on five.",
+            "bak": "Does only the section you touch sound?",
+            "kurtarma": "If everything swings, touch fewer bars.",
+            "ipucu": "Small area, small movement."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört ayrı yer",
+          "anlatim": "Bir, üç, beş ve yedide dört küçük kıpırtı yap. Her seferinde başka bir bölüme git: ince uç, ortanın incesi, ortanın kalını, kalın uç.",
+          "bak": "Dört yer eşit aralıklı mı?",
+          "kontrol": "Kıpırtılar sırayla kalınlaşıyor.",
+          "kurtarma": "Yer bulmak zorsa önce çalmadan elini gezdir.",
+          "ipucu": "Dört durak, tek yol.",
+          "hedef": {
+            "desen": "K-K-K-K-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four places",
+            "anlatim": "Make four small shimmers on one, three, five and seven. Go to a different section each time: high end, upper middle, lower middle, low end.",
+            "bak": "Are the four places evenly spread?",
+            "kurtarma": "If it is hard to find the places, move your hand through them silently first.",
+            "ipucu": "Four stops on one road."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kıpırtı, sonra süpürüş",
+          "anlatim": "Birde ve üçte ince uçta iki kıpırtı yap, beşte D ile boydan boya in. Son üç sayıda sus. Küçük ses büyük sese hazırlık olur.",
+          "bak": "Süpürüş kıpırtılardan daha geniş mi?",
+          "kontrol": "İki küçük ses ve ardından uzun bir iniş var.",
+          "kurtarma": "Beşe yetişemiyorsan ikinci kıpırtıyı kısalt.",
+          "ipucu": "Önce damla, sonra yağmur.",
+          "hedef": {
+            "desen": "K-K-D---",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Shimmer, then sweep",
+            "anlatim": "Make two shimmers at the high end on one and three, then sweep the full length down with D on five. Rest for the last three counts. The small sound prepares the big one.",
+            "bak": "Is the sweep wider than the shimmers?",
+            "kurtarma": "If you are late for five, shorten the second shimmer.",
+            "ipucu": "First drops, then rain."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-tree-5",
+      "enstruman": "mark-tree",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yeni bölüme götür",
+      "en": "Lead into a new part",
+      "alt": "Süpürüşü sayıya ulaştır",
+      "alt_en": "Make the sweep arrive on a count",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte başla",
+          "anlatim": "Bir ve ikide sus, üçte D ile süpürmeye başla. Süpürüşü yavaş yap: parmağın kalın uca beşte varsın. Beş, yeni bölümün başıdır.",
+          "bak": "Parmağın beşte son çubukta mı?",
+          "kontrol": "Süpürüş iki sayı sürüyor ve beşte bitiyor.",
+          "kurtarma": "Erken varıyorsan daha yavaş kay.",
+          "ipucu": "Varışı düşün, başlangıcı değil.",
+          "hedef": {
+            "desen": "--D-----",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Start on three",
+            "anlatim": "Rest on one and two, and begin the D sweep on three. Make it slow: your finger should reach the low end on five. Five is the start of the new part.",
+            "bak": "Is your finger on the last bar at five?",
+            "kurtarma": "If you arrive early, glide more slowly.",
+            "ipucu": "Think of the arrival, not the start."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yükselerek götür",
+          "anlatim": "Aynı şeyi T ile yap: üçte kalın uçtan başla, beşte ince uca var. Beşte ayağını yere bir kez vur ve sesi bırak, çınlasın.",
+          "bak": "Ayağın ve varışın aynı anda mı?",
+          "kontrol": "Yükselen ses beşte, ayak vuruşuyla birlikte bitiyor.",
+          "kurtarma": "Geç kalıyorsan orta çubuklarda biraz hızlan.",
+          "ipucu": "Yukarı çık, sonra kapıyı aç.",
+          "hedef": {
+            "desen": "--T-----",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Lead by rising",
+            "anlatim": "Do the same with T: start at the low end on three and reach the high end on five. Tap your foot once on five and let the sound ring.",
+            "bak": "Do your foot and your arrival coincide?",
+            "kurtarma": "If you are late, move a little faster through the middle bars.",
+            "ipucu": "Climb, then open the door."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki geçiş",
+          "anlatim": "Üçte D ile başlayıp beşe kadar in. Yedide T ile yükselmeye başla ve tekrarın birinci sayısında ince uca var. Sekiz sayıyı durmadan yinele.",
+          "bak": "Her varış bir sayıya denk geliyor mu?",
+          "kontrol": "İniş beşte, çıkış tekrarın başında bitiyor.",
+          "kurtarma": "Çok sıkışıksa yalnız üçteki süpürüşle çalış.",
+          "ipucu": "Sayı yürür, el yetişir.",
+          "hedef": {
+            "desen": "--D---T-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two transitions",
+            "anlatim": "Start D on three and go down until five. Start rising with T on seven and reach the high end on count one of the repeat. Repeat the eight counts without stopping.",
+            "bak": "Does each arrival meet a count?",
+            "kurtarma": "If it is too tight, practise only the sweep on three.",
+            "ipucu": "The count walks, the hand keeps up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-tree-6",
+      "enstruman": "mark-tree",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Masal sayfası",
+      "en": "A storybook page",
+      "alt": "Bildiklerinle küçük bir sahne",
+      "alt_en": "A little scene with what you know",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sayfa açılıyor",
+          "anlatim": "Birde D ile sayfayı aç ve sekize kadar çınlat. Dokuzda ince uçta, on üçte kalın uçta birer kıpırtı yap. Hepsini yumuşak çal.",
+          "bak": "İlk ses kıpırtılara yer bırakıyor mu?",
+          "kontrol": "Uzun bir iniş ve iki küçük parıltı duyuyorsun.",
+          "kurtarma": "Sayı uzunsa sekizer sayı olarak çalış.",
+          "ipucu": "Yavaş aç, küçük konuş.",
+          "hedef": {
+            "desen": "D-------K---K---",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The page opens",
+            "anlatim": "On one, open the page with D and let it ring until eight. Then make one shimmer at the high end on nine and one at the low end on thirteen. Play it all softly.",
+            "bak": "Does the first sound leave room for the shimmers?",
+            "kurtarma": "If the count is long, practise eight at a time.",
+            "ipucu": "Open slowly, speak small."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Birde ve üçte kıpırtı, beşte T ile yükselen bir soru çal. Dokuzda ve on birde kıpırtı, on üçte D ile inen cevabı ver.",
+          "bak": "Soru yükseliyor, cevap iniyor mu?",
+          "kontrol": "İki cümlenin sonları ters yönlerde.",
+          "kurtarma": "Yön karışıyorsa önce yalnız T ve D süpürüşlerini çal.",
+          "ipucu": "Soru çıkar, cevap iner.",
+          "hedef": {
+            "desen": "K-K-T---K-K-D---",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "Shimmer on one and three, then sweep up with T on five as a question. Shimmer on nine and eleven, then answer with a falling D on thirteen.",
+            "bak": "Does the question rise and the answer fall?",
+            "kurtarma": "If you mix the directions, play only the T and D sweeps first.",
+            "ipucu": "The question climbs, the answer falls."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi sahnen",
+          "anlatim": "Bir masal cümlesi seç ve yüksek sesle söyle. Sonuna bir süpürüş ekle: inen mi, yükselen mi, çınlayan mı, susturulan mı olacağına sen karar ver. Üç kez dene.",
+          "bak": "Seçimin cümlenin havasına uyuyor mu?",
+          "kontrol": "Üç denemede de aynı bitişi yapabiliyorsun.",
+          "kurtarma": "Karar veremiyorsan iki yönü de dene, beğendiğini tut.",
+          "ipucu": "Tek süpürüş bir cümleye yeter.",
+          "en": {
+            "baslik": "Your own scene",
+            "anlatim": "Choose one line from a fairy tale and say it aloud. Add a sweep at the end: falling or rising, ringing or stopped, you decide. Try it three times.",
+            "bak": "Does your choice suit the mood of the line?",
+            "kurtarma": "If you cannot decide, try both directions and keep the one you like.",
+            "ipucu": "One sweep is enough for one line."
+          }
+        }
+      ]
+    }
+  ]
+}

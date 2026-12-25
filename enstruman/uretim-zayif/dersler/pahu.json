@@ -1,0 +1,466 @@
+{
+  "dersler": [
+    {
+      "id": "pahu-1",
+      "enstruman": "pahu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Davulun önünde",
+      "en": "In front of the drum",
+      "alt": "Yer, saygı ve ilk ses",
+      "alt_en": "Place, respect and first sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yere koy, önüne otur",
+          "anlatim": "Pahu, ağaç kütüğünden oyulan ve üstüne köpek balığı derisi gerilen Hawaii davuludur. Yere, açık ucu altta duracak biçimde koy. Tek çalıyorsan önünde dursun; bağdaş kur ya da diz çök.",
+          "bak": "Deri yukarıda mı?",
+          "kontrol": "Davul sallanmadan yerde duruyor.",
+          "kurtarma": "Sallanıyorsa zemini düzelt, kucağına alma; ağır olabilir.",
+          "ipucu": "Deri üstte, davul yerde.",
+          "en": {
+            "baslik": "On the floor, sit before it",
+            "anlatim": "The pahu is a Hawaiian drum hollowed from a log with a sharkskin head. Stand it on the floor, open end down. If you play it alone, keep it in front of you; sit cross-legged or kneel.",
+            "bak": "Is the skin on top?",
+            "kurtarma": "If it rocks, level the floor; do not lift it onto your lap, it can be heavy.",
+            "ipucu": "Skin up, drum down."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Avuçla ana ses",
+          "anlatim": "D ana sestir: elinin açık avucuyla deriye vur ve elini hemen kaldır. Birde ve beşte çal, arada üç sayı dinle. Pahu elle çalınır, sopa kullanma.",
+          "bak": "Elin deriden hemen kalktı mı?",
+          "kontrol": "Derin bir ses kendi kendine sönüyor.",
+          "kurtarma": "Ses kısa kesiliyorsa elin deride kalıyordur.",
+          "ipucu": "Vur ve bırak.",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Main sound with the palm",
+            "anlatim": "D is the main sound: strike the skin with your open palm and lift the hand at once. Play on one and five and listen for three counts between. The pahu is played by hand, do not use a stick.",
+            "bak": "Did your hand leave the skin at once?",
+            "kurtarma": "If the sound is cut short, your hand is staying on the skin.",
+            "ipucu": "Strike and release."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Parmak ucuyla hafif ses",
+          "anlatim": "T hafif sestir: deriye yalnız parmak uçlarınla dokun. Birde ve üçte T, beşte avuçla D çal. Eskiden pahu hem parmak ucuyla hem avuçla çalınırdı.",
+          "bak": "İlk iki ses daha mı hafif?",
+          "kontrol": "İki hafif sesin ardından bir güçlü ses.",
+          "kurtarma": "Fark azsa T için daha az güç kullan, D yi sertleştirme.",
+          "ipucu": "Uç hafif, avuç ana.",
+          "hedef": {
+            "desen": "T-T-D---",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Light sound with the fingertips",
+            "anlatim": "T is the light sound: touch the skin with your fingertips only. Play T on one and three, then D with the palm on five. The pahu was played both with fingertips and with the palm.",
+            "bak": "Are the first two sounds lighter?",
+            "kurtarma": "If they sound alike, use less force for T rather than more for D.",
+            "ipucu": "Tips light, palm main."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pahu-2",
+      "enstruman": "pahu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki sayılık ölçü",
+      "en": "A measure of two",
+      "alt": "Hula pahunun 2/4 yürüyüşü",
+      "alt_en": "The 2/4 walk of hula pahu",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Ağır vuruşu yerleştir",
+          "anlatim": "Yazıya geçirilen bir hula pahu, baştan sona düzgün iki sayılık ölçüdedir. Dört ölçü çal: birde D, ikide bekle. Boş sayıyı içinden say.",
+          "bak": "Boş sayılar dolu sayılar kadar uzun mu?",
+          "kontrol": "Dört ana ses eşit aralıklı.",
+          "kurtarma": "Boşluk kısalıyorsa ikiyi sesli söyle.",
+          "ipucu": "Vur, bekle.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Place the heavy beat",
+            "anlatim": "One hula pahu that was written down keeps a regular two-count measure throughout. Play four measures: D on one, wait on two. Count the empty beat inside.",
+            "bak": "Are the empty counts as long as the played ones?",
+            "kurtarma": "If the gap shrinks, say two aloud.",
+            "ipucu": "Strike, wait."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluğu hafifçe doldur",
+          "anlatim": "Aynı dört ölçüde ikinci sayıya bir parmak ucu vuruşu ekle: D, T, D, T. Ana ses önde kalsın, hafif ses onun gölgesi gibi olsun.",
+          "bak": "İkinci sayı birinciden hafif mi?",
+          "kontrol": "Güçlü-hafif, güçlü-hafif.",
+          "kurtarma": "İkisi eşitleniyorsa T yi neredeyse dokunuş gibi yap.",
+          "ipucu": "Ses ve gölgesi.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Fill the gap lightly",
+            "anlatim": "In the same four measures add one fingertip stroke on count two: D, T, D, T. Keep the main sound in front and let the light one be its shadow.",
+            "bak": "Is count two lighter than count one?",
+            "kurtarma": "If they even out, make T almost a mere touch.",
+            "ipucu": "A sound and its shadow."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir boş, bir dolu",
+          "anlatim": "Bir ölçüde ikinci sayı boş kalsın, sonraki ölçüde T ile dolsun. Dört ölçü: D ve bekle, D ve T, D ve bekle, D ve T.",
+          "bak": "Hangi ölçüde olduğunu biliyor musun?",
+          "kontrol": "İkinci ve dördüncü ölçü daha dolu.",
+          "kurtarma": "Şaşırırsan ölçü numarasını sesli say.",
+          "ipucu": "Boş, dolu, boş, dolu.",
+          "hedef": {
+            "desen": "D-DTD-DT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One empty, one filled",
+            "anlatim": "Leave count two empty in one measure and fill it with T in the next. Four measures: D and wait, D and T, D and wait, D and T.",
+            "bak": "Do you know which measure you are in?",
+            "kurtarma": "If you get lost, count the measure numbers aloud.",
+            "ipucu": "Empty, filled, empty, filled."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pahu-3",
+      "enstruman": "pahu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Hafif çift vuruş",
+      "en": "The light double",
+      "alt": "İkinci sayıya iki hafif ses",
+      "alt_en": "Two light sounds on count two",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Yalnız hafif sesler",
+          "anlatim": "Her sayı iki yere bölünür. Birinci sayıda bekle, ikincide parmak uçlarınla iki eşit vuruş yap. Yazılı hula pahuda hafif vuruşlar zaman zaman bu biçimi alır.",
+          "bak": "Birinci sayıyı boş bıraktın mı?",
+          "kontrol": "Boşluk, tık-tık, boşluk, tık-tık.",
+          "kurtarma": "İkisi eşit değilse iki elinin parmaklarını sırayla kullan.",
+          "ipucu": "Bekle, iki-ve.",
+          "hedef": {
+            "desen": "--TT--TT",
+            "tempo": 58,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Light sounds only",
+            "anlatim": "Each count splits into two places. Wait on count one, then make two even fingertip strokes on count two. In the notated hula pahu the light taps now and then take this shape.",
+            "bak": "Did you leave count one empty?",
+            "kurtarma": "If the two are uneven, alternate the fingers of both hands.",
+            "ipucu": "Wait, two-and."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ana sesi ekle",
+          "anlatim": "Şimdi birinci sayıya avuçla D koy, ikincide iki hafif T çal. Dört sayıda iki ölçü eder. Hafif sesler ana sesi bastırmasın.",
+          "bak": "D den sonra kısa bir nefeslik boşluk var mı?",
+          "kontrol": "Bir derin, iki hafif ses.",
+          "kurtarma": "T ler yetişmiyorsa hızını düşür.",
+          "ipucu": "Derin, tık-tık.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 58,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Add the main sound",
+            "anlatim": "Now put D with the palm on count one and two light Ts on count two. Four counts make two measures. The light sounds must not cover the main one.",
+            "bak": "Is there a short gap after D?",
+            "kurtarma": "If the Ts cannot keep up, slow down.",
+            "ipucu": "Deep, tap-tap."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç çeşit ikinci sayı",
+          "anlatim": "Dört ölçü çal. İkinci sayılar sırayla tek T, çift T, tek T ve boş olsun. Sıra bu ders için kuruldu; çeşitlerin değişerek gelmesi ise yazılı örnekte var.",
+          "bak": "Son ölçüde sustun mu?",
+          "kontrol": "Her ölçü aynı başlıyor, farklı bitiyor.",
+          "kurtarma": "Önce yalnız ikinci sayıları söyle: tık, tık-tık, tık, sus.",
+          "ipucu": "Baş aynı, son değişir.",
+          "hedef": {
+            "desen": "D-T-D-TTD-T-D---",
+            "tempo": 58,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Three kinds of count two",
+            "anlatim": "Play four measures. Let count two be single T, double T, single T and empty in turn. The order was made for this lesson; the changing of kinds comes from the notated example.",
+            "bak": "Were you silent in the last measure?",
+            "kurtarma": "First say only the second counts: tap, tap-tap, tap, rest.",
+            "ipucu": "Same start, new ending."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pahu-4",
+      "enstruman": "pahu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Ağırlık yer değiştirir",
+      "en": "The weight moves",
+      "alt": "Ana vuruşu ikinci sayıya taşıma",
+      "alt_en": "Moving the main stroke to count two",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İkide ağırlaş",
+          "anlatim": "Yazılı hula pahuda ana vuruş kimi zaman birinci, kimi zaman ikinci sayıya gelir. Şimdi hafif sesi birde, avucu ikide çal. Say: bir, İKİ, bir, İKİ.",
+          "bak": "Avuç ikide mi iniyor?",
+          "kontrol": "Ağırlık ikinci sayıda duyuluyor.",
+          "kurtarma": "Kendiliğinden D yi bire alıyorsan önce yalnız ikiyi vur.",
+          "ipucu": "Hafif gir, ağır bas.",
+          "hedef": {
+            "desen": "TDTDTDTD",
+            "tempo": 62,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Weigh down on two",
+            "anlatim": "In the notated hula pahu the heavy beat falls sometimes on count one and sometimes on two. Now play the light sound on one and the palm on two. Count: one, TWO, one, TWO.",
+            "bak": "Does the palm land on two?",
+            "kurtarma": "If D keeps slipping to one, first strike only on two.",
+            "ipucu": "Enter light, land heavy."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ortada değiştir",
+          "anlatim": "İki ölçü ana ses birde: D T, D T. Sonra iki ölçü ikide: T D, T D. Değişim yerinde iki hafif ses yan yana gelir; sayı hiç durmaz.",
+          "bak": "Dört ve beşte iki T mi çaldın?",
+          "kontrol": "Ağırlık ortada yer değiştiriyor.",
+          "kurtarma": "Yalnız üç, dört, beş ve altıncı sayıları yavaşça yinele.",
+          "ipucu": "İki T köprüdür.",
+          "hedef": {
+            "desen": "DTDTTDTD",
+            "tempo": 62,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Switch in the middle",
+            "anlatim": "Two measures with the main sound on one: D T, D T. Then two with it on two: T D, T D. At the switch two light sounds stand side by side; the count never stops.",
+            "bak": "Did you play two Ts on four and five?",
+            "kurtarma": "Slowly repeat only counts three, four, five and six.",
+            "ipucu": "Two Ts make the bridge."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Geri dön",
+          "anlatim": "Bu kez tersini yap: önce ağırlık ikide, sonra birde. Değişim yerinde iki ana ses yan yana gelir. İkisini de avuçla, aynı güçte çal.",
+          "bak": "Dört ve beşte iki D mi duydun?",
+          "kontrol": "Ortada iki derin ses art arda.",
+          "kurtarma": "İkinci D zayıfsa elini ilkinden sonra daha çabuk kaldır.",
+          "ipucu": "İki D ile dönersin.",
+          "hedef": {
+            "desen": "TDTDDTDT",
+            "tempo": 62,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Come back",
+            "anlatim": "Now do the reverse: weight on two first, then on one. At the switch two main sounds stand side by side. Play both with the palm and the same force.",
+            "bak": "Did you hear two Ds on four and five?",
+            "kurtarma": "If the second D is weak, lift your hand faster after the first.",
+            "ipucu": "Two Ds bring you home."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pahu-5",
+      "enstruman": "pahu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Küçük davulla konuş",
+      "en": "Talk with the small drum",
+      "alt": "Aradaki sesleri duyma",
+      "alt_en": "Hearing the sounds in between",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki davulun düzeni",
+          "anlatim": "Pahuya çoğu kez pūniu eşlik eder: sağ uyluğa bağlanan, hindistan cevizinden küçük bir davul. Pahu o zaman sol yanda durur ve sol elle çalınır. Pūniun yoksa sağ uyluğuna hafifçe vurman yeter.",
+          "bak": "Sol elin pahuya rahatça ulaşıyor mu?",
+          "kontrol": "Pahu solda, sağ el uylukta.",
+          "kurtarma": "Uzanıyorsan davulu kendine yaklaştır.",
+          "ipucu": "Sol derin, sağ hafif.",
+          "en": {
+            "baslik": "How two drums are set",
+            "anlatim": "The pahu is often joined by a pūniu, a small coconut drum tied to the right thigh. The pahu then stands at the left and is played with the left hand. If you have no pūniu, tap your right thigh lightly instead.",
+            "bak": "Does your left hand reach the pahu easily?",
+            "kurtarma": "If you have to stretch, bring the drum closer.",
+            "ipucu": "Left deep, right light."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol el tek başına",
+          "anlatim": "Sol elinle her sayıda bir D çal. Bu dört ses ana vuruşlardır. Sağ elin uyluğunda sessizce beklesin, birazdan araya girecek.",
+          "bak": "Sağ el kıpırdamadan duruyor mu?",
+          "kontrol": "Dört eşit derin ses.",
+          "kurtarma": "Sol elin zayıfsa güç arama, eşitlik ara.",
+          "ipucu": "Sol yürür.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The left hand alone",
+            "anlatim": "Play one D on every count with your left hand. These four sounds are the main beats. Let the right hand wait silently on your thigh; it will soon step in between.",
+            "bak": "Is the right hand still?",
+            "kurtarma": "If your left hand is weak, look for evenness, not power.",
+            "ipucu": "The left hand walks."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aralara gir",
+          "anlatim": "Şimdi T uyluğundaki küçük davuldur ve hep iki ana vuruşun arasına düşer: bir-ve, iki-ve, üç-ve, dört-ve. Sayılar solda, ve ler sağda.",
+          "bak": "Hiç iki el birden vurdu mu?",
+          "kontrol": "Derin ve hafif sesler iç içe geçiyor.",
+          "kurtarma": "Çakışıyorsan söyleyerek çal: sol, sağ, sol, sağ.",
+          "ipucu": "Ve hep sağda.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Step in between",
+            "anlatim": "Now T is the small drum on your thigh and always falls between two main beats: one-and, two-and, three-and, four-and. Counts on the left, ands on the right.",
+            "bak": "Did both hands ever strike together?",
+            "kurtarma": "If they collide, speak as you play: left, right, left, right.",
+            "ipucu": "And is always right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Seyrek cevap",
+          "anlatim": "Sağ el bu kez yalnız iki ve dördüncü sayının ardından girsin: bir, iki-ve, üç, dört-ve. Sol el hiç değişmez.",
+          "bak": "Birden ve üçten sonra sustun mu?",
+          "kontrol": "Her iki derin seste bir hafif cevap.",
+          "kurtarma": "Sol el duraksıyorsa sağ eli bırakıp solu yeniden kur.",
+          "ipucu": "İkide bir cevap.",
+          "hedef": {
+            "desen": "D-DTD-DT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "A sparser reply",
+            "anlatim": "This time let the right hand enter only after counts two and four: one, two-and, three, four-and. The left hand never changes.",
+            "bak": "Were you silent after one and three?",
+            "kurtarma": "If the left hand hesitates, drop the right and rebuild the left.",
+            "ipucu": "One reply for every two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pahu-6",
+      "enstruman": "pahu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir çalışma",
+      "en": "A small study",
+      "alt": "Hepsini on altı sayıda birleştir",
+      "alt_en": "Join it all in sixteen counts",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dört ölçülük cümle",
+          "anlatim": "Pahunun sesine leo, yani ses denir. Dört ölçülük bir cümle söylet: üç kez D ve T, sonra D ve sus. Susuş cümlenin nefesidir.",
+          "bak": "Sekizinci sayıda gerçekten sustun mu?",
+          "kontrol": "Cümle derin sesle kapanıyor.",
+          "kurtarma": "Susmak zorsa o sayıda elini havada tut.",
+          "ipucu": "Son sayı nefes.",
+          "hedef": {
+            "desen": "DTDTDTD-",
+            "tempo": 64,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A four-measure phrase",
+            "anlatim": "The sound of the pahu is called leo, voice. Let it speak a four-measure phrase: D and T three times, then D and silence. The silence is the breath of the phrase.",
+            "bak": "Were you truly silent on count eight?",
+            "kurtarma": "If silence is hard, hold your hand in the air on that count.",
+            "ipucu": "The last count breathes."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cümle ve gölgesi",
+          "anlatim": "İlk cümleyi çal, ardından ağırlığı ikinci sayıya al: T D, T D, T D, sonra D ve sus. On altı sayılık bu çalışma senin için yazıldı, törensel bir vuruş değildir.",
+          "bak": "Dokuzuncu sayı hafif mi başladı?",
+          "kontrol": "İkinci cümle birincinin tersi gibi.",
+          "kurtarma": "Dokuz ve onu ayrı çalış, sonra başa bağla.",
+          "ipucu": "İkinci cümle hafif girer.",
+          "hedef": {
+            "desen": "DTDTDTD-TDTDTDD-",
+            "tempo": 64,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A phrase and its shadow",
+            "anlatim": "Play the first phrase, then move the weight to count two: T D, T D, T D, then D and silence. This sixteen-count study was written for you, it is not a ceremonial beat.",
+            "bak": "Did count nine begin lightly?",
+            "kurtarma": "Practise nine and ten apart, then link them to the start.",
+            "ipucu": "The second phrase enters lightly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Gerçek vuruşları dinle",
+          "anlatim": "Hula pahu vuruşları ailelerde ve okullarda ustadan öğrenilir, bazıları tapınaktan gelir. Bir kayıt bul ve dinle: ana ses birde mi, ikide mi? Duyduğunu ustasız çalmaya kalkma, yalnız tanı.",
+          "bak": "Tek davul mu, iki davul mu duydun?",
+          "kontrol": "Ana ses ile hafif sesi ayırt ediyorsun.",
+          "kurtarma": "Karışıksa yalnız en derin sesi izle.",
+          "ipucu": "Önce saygı, sonra kulak.",
+          "en": {
+            "baslik": "Listen to the real beats",
+            "anlatim": "Hula pahu beats are learned from a master in families and schools, and some come from the temple. Find a recording and listen: is the main sound on one or on two? Do not try to copy it without a teacher, just recognise it.",
+            "bak": "Did you hear one drum or two?",
+            "kurtarma": "If it is dense, follow only the deepest sound.",
+            "ipucu": "Respect first, then the ear."
+          }
+        }
+      ]
+    }
+  ]
+}

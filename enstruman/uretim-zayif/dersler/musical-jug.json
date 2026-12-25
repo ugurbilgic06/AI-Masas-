@@ -1,0 +1,369 @@
+{
+  "dersler": [
+    {
+      "id": "musical-jug-1",
+      "enstruman": "musical-jug",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dudağını titret",
+      "en": "Buzz your lips",
+      "alt": "Testi, sesi büyüten bir boşluktur",
+      "alt_en": "The jug makes your buzz bigger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Testiyi hazırla",
+          "anlatim": "Boş ve temiz bir testi ya da büyük bir şişe seç. İçinde kimyasal madde durmuş kabı kullanma. Ağzını dudaklarının önüne getir, yaklaşık iki buçuk santim uzakta tut.",
+          "bak": "Testi dudağına değiyor mu?",
+          "kontrol": "Testinin ağzı karşında, arada küçük bir boşluk var.",
+          "kurtarma": "Ağır geliyorsa biri senin için tutsun ya da küçük bir şişe seç.",
+          "ipucu": "Yakın ama değmeden.",
+          "en": {
+            "baslik": "Prepare the jug",
+            "anlatim": "Choose an empty, clean jug or large bottle. Do not use a container that held chemicals. Bring its mouth in front of your lips and hold it about an inch away.",
+            "bak": "Is the jug touching your lips?",
+            "kurtarma": "If it is heavy, let someone hold it for you or choose a small bottle.",
+            "ipucu": "Close, but not touching."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce testisiz titret",
+          "anlatim": "Testiyi indir. Dudaklarını hafifçe kapat ve aralarından hava geçirerek “prrr” gibi titret. Trompet çalar gibi, ama ağızlık yok. Başın dönerse bırak ve dinlen.",
+          "bak": "Titreyen dudakların mı, yalnız hava mı?",
+          "kontrol": "Dudaklarından kesintisiz bir vızıltı duyuyorsun.",
+          "kurtarma": "Yalnız hava çıkıyorsa dudaklarını biraz daha kapat.",
+          "ipucu": "Ses dudaktan doğar.",
+          "en": {
+            "baslik": "Buzz without the jug",
+            "anlatim": "Put the jug down. Close your lips lightly and push air between them so they buzz, like “prrr”. It is like playing a trumpet, but with no mouthpiece. If you feel dizzy, stop and rest.",
+            "bak": "Are your lips buzzing, or is it only air?",
+            "kurtarma": "If only air comes out, close your lips a little more.",
+            "ipucu": "The sound is born at the lips."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Testinin içine",
+          "anlatim": "X, dudak titreşimini yeniden başlat demek. Testiyi önüne getir, birde titreşimi içine yolla ve ikide bitir. Üçte ve dörtte nefes al, ikinci ölçüde yinele.",
+          "bak": "Testinin içinden yankı geliyor mu?",
+          "kontrol": "Vızıltı testinin önünde kalınlaşıp büyüyor.",
+          "kurtarma": "Yankı yoksa testinin ağzını dudaklarının tam karşısına getir.",
+          "ipucu": "Açıklığa nişan al.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Into the jug",
+            "anlatim": "X means start the lip buzz again. Bring the jug in front of you, send the buzz into it on one and end it on two. Breathe on three and four, and repeat in the second bar.",
+            "bak": "Do you hear an echo from inside the jug?",
+            "kurtarma": "If there is no echo, move the jug’s mouth right in front of your lips.",
+            "ipucu": "Aim at the opening."
+          }
+        }
+      ]
+    },
+    {
+      "id": "musical-jug-2",
+      "enstruman": "musical-jug",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kısa bas sesleri",
+      "en": "Short bass notes",
+      "alt": "Bir ve üçte yürü",
+      "alt_en": "Walk on one and three",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Bir ve üç",
+          "anlatim": "Birde ve üçte testiye kısa birer titreşim yolla, ikide ve dörtte sus. Testi, topluluğun ritim bölümünde bas çalgısı gibi görev yapar.",
+          "bak": "İki ses aynı uzunlukta mı?",
+          "kontrol": "Birde ve üçte iki kalın, kısa ses var.",
+          "kurtarma": "Ses uzuyorsa dudaklarını hemen kapat.",
+          "ipucu": "Kısa ve kalın.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "Send a short buzz into the jug on one and three, and rest on two and four. In a band the jug works as a bass instrument in the rhythm section.",
+            "bak": "Are the two sounds the same length?",
+            "kurtarma": "If the sound drags on, close your lips at once.",
+            "ipucu": "Short and low."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dörtte itiş",
+          "anlatim": "Şimdi dörde de bir ses ekle: bir, üç ve dört. Dörtteki ses yeni ölçünün birine doğru iter. İkide sus ve rahatla.",
+          "bak": "Dörtten bire geçişte hız değişti mi?",
+          "kontrol": "Üç ses ve ikide belirgin bir sus var.",
+          "kurtarma": "Dudakların yorulduysa birkaç tur dinlen.",
+          "ipucu": "Dört, biri çağırır.",
+          "hedef": {
+            "vurus": "X - X X",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A push on four",
+            "anlatim": "Now add a sound on four as well: one, three and four. The sound on four pushes toward the next one. Rest and relax on two.",
+            "bak": "Did the speed change from four to one?",
+            "kurtarma": "If your lips are tired, rest for a few rounds.",
+            "ipucu": "Four calls one."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yürüyüş ve durak",
+          "anlatim": "İlk ölçüde birde ve üçte çal. İkinci ölçüde bir, iki ve üçte art arda çal, dörtte sus ve nefes al.",
+          "bak": "Dörtte nefes alacak vaktin oluyor mu?",
+          "kontrol": "Seyrek bir ölçüyü sık bir ölçü izliyor.",
+          "kurtarma": "Nefes yetmiyorsa her sesi daha kısa yap.",
+          "ipucu": "Nefesin yeri kalıbın içinde.",
+          "hedef": {
+            "vurus": "X - X - X X X -",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Walk and stop",
+            "anlatim": "Play on one and three in the first bar. In the second bar play on one, two and three in a row, then rest and breathe on four.",
+            "bak": "Is there time to breathe on four?",
+            "kurtarma": "If you run out of breath, make each sound shorter.",
+            "ipucu": "The breath has its place in the pattern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "musical-jug-3",
+      "enstruman": "musical-jug",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Gevşek ve gergin dudak",
+      "en": "Loose and tight lips",
+      "alt": "Kalın ve ince sesi dudağınla bul",
+      "alt_en": "Find low and high with your lips",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki ucu ara",
+          "anlatim": "Dudaklarını gevşek bırakıp titret: ses kalınlaşır. Sonra gerip aralığı küçült: ses incelir. Zorlamadan iki ucun arasında birkaç kez gidip gel.",
+          "bak": "Dudağın gerilince ses inceliyor mu?",
+          "kontrol": "Bir kalın, bir ince ses bulabiliyorsun.",
+          "kurtarma": "İnce ses çıkmıyorsa önce orta bir ses seç.",
+          "ipucu": "Gevşek kalın, gergin ince.",
+          "en": {
+            "baslik": "Look for both ends",
+            "anlatim": "Leave your lips loose and buzz: the sound gets lower. Then tighten them and make the opening smaller: the sound gets higher. Move between the two a few times without forcing.",
+            "bak": "Does the sound rise when your lips tighten?",
+            "kurtarma": "If the high sound will not come, choose a middle one first.",
+            "ipucu": "Loose is low, tight is high."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalın, ince",
+          "anlatim": "Birde gevşek dudakla kalın, üçte gergin dudakla ince çal. İkide ve dörtte sus ve dudağını yeni sese hazırla.",
+          "bak": "Dudağın susta mı hazırlanıyor?",
+          "kontrol": "İki ses kolayca ayırt ediliyor.",
+          "kurtarma": "Üçte ses çıkmıyorsa gerginliği azalt.",
+          "ipucu": "Hazırlık susta yapılır.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Low, high",
+            "anlatim": "Play low with loose lips on one and high with tight lips on three. On two and four, rest and set your lips for the next sound.",
+            "bak": "Do your lips prepare during the rest?",
+            "kurtarma": "If nothing sounds on three, tighten a little less.",
+            "ipucu": "Prepare during the rest."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sussuz değişim",
+          "anlatim": "Kalın, ince, kalın, ince: her sayıda bir ses. Testi yerinde kalsın, yalnız dudağın değişsin. Dört turdan sonra dinlen.",
+          "bak": "Testi kıpırdıyor mu?",
+          "kontrol": "Sesler sırayla iniyor ve çıkıyor.",
+          "kurtarma": "Karışıyorsa iki kalın, iki ince çal.",
+          "ipucu": "El sakin, dudak çevik.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Change without rests",
+            "anlatim": "Low, high, low, high: one sound on each count. The jug stays still; only your lips change. Rest after four rounds.",
+            "bak": "Is the jug moving?",
+            "kurtarma": "If it gets mixed up, play two low and two high.",
+            "ipucu": "Quiet hand, quick lips."
+          }
+        }
+      ]
+    },
+    {
+      "id": "musical-jug-4",
+      "enstruman": "musical-jug",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sesi kaydır",
+      "en": "Slide the sound",
+      "alt": "Tek nefeste yukarı ve aşağı",
+      "alt_en": "Up and down in one breath",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı kay",
+          "anlatim": "Birde kalın başla, dudağını yavaşça gererek üçe kadar incelt, dörtte sus. İkinci ölçüde yinele. Tek X, sesin bir kez başladığını gösterir.",
+          "bak": "Yolda ses kopuyor mu?",
+          "kontrol": "Kalından inceye kesintisiz bir kayış var.",
+          "kurtarma": "Kopuyorsa daha kısa bir aralıkta kay.",
+          "ipucu": "Dudak yavaş gerilir.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Slide up",
+            "anlatim": "Start low on one, tighten your lips slowly and rise through three, then rest on four. Repeat in the second bar. A single X shows the sound starts only once.",
+            "bak": "Does the sound break on the way?",
+            "kurtarma": "If it breaks, slide over a smaller distance.",
+            "ipucu": "Tighten slowly."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı kay",
+          "anlatim": "Şimdi ince başla ve dudağını gevşeterek kalına in. Birde başla, üçte dibe var, dörtte nefes al. Başın dönerse bırak ve dinlen.",
+          "bak": "En dipte dudağın hâlâ titriyor mu?",
+          "kontrol": "Ses pürüzsüz iniyor ve kalın bitiyor.",
+          "kurtarma": "Dipte ses kayboluyorsa daha önce dur.",
+          "ipucu": "İnerken nefesi bırakma.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 58,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Slide down",
+            "anlatim": "Now start high and sink low by loosening your lips. Begin on one, reach the bottom on three, breathe on four. If you feel dizzy, stop and rest.",
+            "bak": "Are your lips still buzzing at the bottom?",
+            "kurtarma": "If the sound vanishes at the bottom, stop earlier.",
+            "ipucu": "Keep the breath going as you sink."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kay ve yürü",
+          "anlatim": "İlk ölçüde yukarı bir kayış yap. İkinci ölçüde bir, iki ve üçte üç kısa kalın ses çal, dörtte sus.",
+          "bak": "Kayıştan sonra kalın sese dönebildin mi?",
+          "kontrol": "Bir uzun kayış ve üç kısa ses ayrılıyor.",
+          "kurtarma": "Dönüş zor ise kayışı daha alçakta bitir.",
+          "ipucu": "Önce esne, sonra bas.",
+          "hedef": {
+            "vurus": "X - - - X X X -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Slide and walk",
+            "anlatim": "Make one upward slide in the first bar. In the second bar play three short low sounds on one, two and three, and rest on four.",
+            "bak": "Could you get back to the low sound after the slide?",
+            "kurtarma": "If the return is hard, end the slide lower.",
+            "ipucu": "Stretch first, then step."
+          }
+        }
+      ]
+    },
+    {
+      "id": "musical-jug-5",
+      "enstruman": "musical-jug",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Testiyle konuş",
+      "en": "Talk with the jug",
+      "alt": "Soru, cevap ve küçük bir solo",
+      "alt_en": "Question, answer and a tiny solo",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Soru sor",
+          "anlatim": "Bir, iki ve dörtte kalın çal, sonra beşten sekize kadar sus. Son sesi biraz yukarı kaydırırsan cümle soru gibi biter.",
+          "bak": "Susta sayıyı sürdürüyor musun?",
+          "kontrol": "Kısa bir cümle ve dört sayılık boşluk var.",
+          "kurtarma": "Üçteki susu kaçırıyorsan orada sessizce “şş” de.",
+          "ipucu": "Soru yukarı bakar.",
+          "hedef": {
+            "vurus": "X X - X - - - -",
+            "tempo": 80,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Ask",
+            "anlatim": "Play low on one, two and four, then rest from five to eight. If you slide the last sound up a little, the phrase ends like a question.",
+            "bak": "Do you keep counting in the rest?",
+            "kurtarma": "If you miss the rest on three, whisper “sh” there.",
+            "ipucu": "A question looks up."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevap ver",
+          "anlatim": "Dört sayı sus, sonra beş, yedi ve sekizde çal. Bu kez son sesi aşağı bırak. Bir arkadaşın soruyu, sen cevabı çalabilirsin.",
+          "bak": "Beşe tam zamanında girdin mi?",
+          "kontrol": "Cevap, sorunun boş bıraktığı yere oturuyor.",
+          "kurtarma": "Geç giriyorsan dörtte nefes almayı bitir.",
+          "ipucu": "Cevap yere basar.",
+          "hedef": {
+            "vurus": "- - - - X - X X",
+            "tempo": 80,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "Rest for four counts, then play on five, seven and eight. This time let the last sound fall. A friend can play the question while you play the answer.",
+            "bak": "Did you enter exactly on five?",
+            "kurtarma": "If you are late, finish breathing in on four.",
+            "ipucu": "An answer stands on the ground."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük solo",
+          "anlatim": "İlk iki ölçüde soruyla cevabı bitişik çal. Üçüncü ölçünün birinde yukarı, dördüncünün birinde aşağı kay. Aralarda nefes al, yorulursan dinlen.",
+          "bak": "Kayışlar için dudağın rahat mı?",
+          "kontrol": "Ritimli iki ölçü ve ardından iki uzun kayış var.",
+          "kurtarma": "Uzun geliyorsa ilk iki ölçüyü ve son iki ölçüyü ayrı çalış.",
+          "ipucu": "Testi de solo çalar.",
+          "hedef": {
+            "vurus": "X X - X X - X X X - - - X - - -",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A tiny solo",
+            "anlatim": "In the first two bars play the question and answer joined together. Slide up on one of the third bar and down on one of the fourth. Breathe in the gaps and rest if tired.",
+            "bak": "Are your lips relaxed for the slides?",
+            "kurtarma": "If it is long, practise the first two bars and the last two separately.",
+            "ipucu": "The jug can take a solo too."
+          }
+        }
+      ]
+    }
+  ]
+}

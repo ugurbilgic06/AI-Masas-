@@ -1,0 +1,445 @@
+{
+ "dersler": [
+  {
+   "id": "jetigen-1",
+   "enstruman": "jetigen",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yatan çalgı",
+   "en": "The instrument that lies down",
+   "alt": "Jetigeni yatır, ilk telleri çek",
+   "alt_en": "Lay the jetigen down and pluck the first strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yatay yerleştir",
+     "anlatim": "Jetigen yatay çalınan, uzun kutu biçimli bir Kazak telli çalgısıdır. Çalgıyı yatay olarak bir sehpaya ya da dizlerinin üstüne koy. İnce teller sana yakın, kalın teller uzakta kalsın.",
+     "bak": "Sana en yakın tel ince tellerden mi?",
+     "kontrol": "Çalgı sallanmadan yatıyor, ince teller senin tarafında.",
+     "kurtarma": "Dizinde kayıyorsa sehpaya al; uzun çalgıyı tek başına kaldırmaya zorlanma, yardım iste.",
+     "ipucu": "İnce teller sana bakar.",
+     "en": {
+      "baslik": "Lay it flat",
+      "anlatim": "The jetigen is a long, box-shaped Kazakh string instrument that is played lying flat. Place it horizontally on a stand or across your knees. Keep the thin strings near you and the thick ones farther away.",
+      "bak": "Is the string closest to you one of the thin ones?",
+      "kurtarma": "If it slides on your knees, use a stand. If the long instrument is hard to lift alone, ask for help.",
+      "ipucu": "Thin strings face you."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İlk tel",
+     "anlatim": "Sana en yakın teli bir parmağınla çekip bırak. X bir çekiş, - sus demektir. Birde ve üçte çek, ikide ve dörtte sesin sürmesini dinle. İki kez yap.",
+     "bak": "Parmağın teli bırakınca hemen uzaklaştı mı?",
+     "kontrol": "Dört ayrı ses duyuyorsun, araları çınlamayla doluyor.",
+     "kurtarma": "Ses kısaysa parmağın tele geri değiyordur; çekince elini kaldır.",
+     "ipucu": "Çek, bırak, dinle.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The first string",
+      "anlatim": "Pluck the string nearest to you with one finger and let go. X is a pluck, - is a rest. Pluck on one and three, and listen to the sound ring on two and four. Do it twice.",
+      "bak": "Did your finger move away as soon as it let go?",
+      "kurtarma": "If the sound is short, your finger is touching the string again. Lift your hand after plucking.",
+      "ipucu": "Pluck, release, listen."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç çekiş, bir boşluk",
+     "anlatim": "Alıştırma: aynı telde birde, ikide ve üçte çek, dörtte sus. Kalıbı iki kez çal. Dördü içinden say.",
+     "bak": "Dörtte elin havada bekledi mi?",
+     "kontrol": "Üç ses, bir boşluk; sonra yeniden üç ses duyuyorsun.",
+     "kurtarma": "Boşluğu atlıyorsan dört sayısını yüksek sesle söyle.",
+     "ipucu": "Üç ses, bir nefes.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three plucks, one gap",
+      "anlatim": "Exercise: on the same string pluck on one, two and three, and rest on four. Play the pattern twice. Count the four silently.",
+      "bak": "Did your hand wait in the air on four?",
+      "kurtarma": "If you skip the gap, say the number four aloud.",
+      "ipucu": "Three notes, one breath."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jetigen-2",
+   "enstruman": "jetigen",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kalın ve ince",
+   "en": "Low and high",
+   "alt": "Uzak kalın tel ile yakın ince teli birlikte kullan",
+   "alt_en": "Use a far thick string and a near thin string together",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki uç",
+     "anlatim": "D uzaktaki kalın tellerden biri, T sana en yakın ince teldir. Birde D, üçte T çek. İkide ve dörtte sus. Kalıbı iki kez çal ve aradaki farkı dinle.",
+     "bak": "Önce kalın, sonra ince ses mi geldi?",
+     "kontrol": "Kalın ses birde, ince ses üçte duyuluyor.",
+     "kurtarma": "Yanlış tele gidiyorsan kalıp bitene dek gözünü iki telden ayırma.",
+     "ipucu": "Uzak kalın, yakın ince.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 56,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two ends",
+      "anlatim": "D is one of the thick strings far from you, T is the thin string nearest to you. Pluck D on one and T on three. Rest on two and four. Play the pattern twice and listen to the difference.",
+      "bak": "Did the low note come first, then the high one?",
+      "kurtarma": "If you reach the wrong string, keep your eyes on the two strings until the pattern ends.",
+      "ipucu": "Far is low, near is high."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir kalın, iki ince",
+     "anlatim": "Alıştırma: birde kalın tel, ikide ve üçte ince tel, dörtte sus. Kalıbı iki kez çal. Kalın ses alttan sürsün.",
+     "bak": "İki ince ses eşit aralıklı mı?",
+     "kontrol": "Her dörtlüde bir kalın, iki ince ses ve bir boşluk var.",
+     "kurtarma": "Zorlanırsan önce yalnız ince telin iki çekişini çalış.",
+     "ipucu": "Kalın, ince, ince, sus.",
+     "hedef": {
+      "desen": "DTT-DTT-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One low, two high",
+      "anlatim": "Exercise: thick string on one, thin string on two and three, rest on four. Play the pattern twice. Let the low note keep ringing underneath.",
+      "bak": "Are the two high notes evenly spaced?",
+      "kurtarma": "If it is hard, practise only the two thin plucks first.",
+      "ipucu": "Low, high, high, rest."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yer değiştir",
+     "anlatim": "Şimdi sırayı çevir: birinci dörtlüde kalın, kalın, ince, sus. İkinci dörtlüde ince, ince, kalın, sus. D kalın, T ince teldir.",
+     "bak": "İkinci dörtlü ince telle mi başladı?",
+     "kontrol": "İkinci yarı, ilk yarının aynadaki hali gibi duyuluyor.",
+     "kurtarma": "İki dörtlüyü önce ayrı ayrı çal.",
+     "ipucu": "Aynadaki gibi.",
+     "hedef": {
+      "desen": "DDT-TTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Swap places",
+      "anlatim": "Now turn the order around. First four: thick, thick, thin, rest. Second four: thin, thin, thick, rest. D is the thick string, T the thin one.",
+      "bak": "Did the second four begin on the thin string?",
+      "kurtarma": "Play the two groups of four separately first.",
+      "ipucu": "Like a mirror."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jetigen-3",
+   "enstruman": "jetigen",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İki el birlikte",
+   "en": "Two hands together",
+   "alt": "Jetigenin birinci çalma yolu: iki elin parmakları",
+   "alt_en": "The first way to play the jetigen: fingers of both hands",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Her ele bir tel",
+     "anlatim": "Jetigen iki elin parmaklarıyla çalınabilir. Bir elin D için kalın telde, öbür elin T için ince telde dursun. Sırayla çek: D, T, D, T. İki dörtlük sürsün. Hangi elin nerede duracağını rahatına göre seç.",
+     "bak": "Eller birbirine çarpmadan mı çalışıyor?",
+     "kontrol": "Sekiz ses eşit aralıkla, bir kalın bir ince geliyor.",
+     "kurtarma": "Eller karışıyorsa birini masaya koy, öbürünü tek çalış.",
+     "ipucu": "Her elin kendi teli.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One string for each hand",
+      "anlatim": "The jetigen can be played with the fingers of both hands. Keep one hand at a thick string for D and the other at a thin string for T. Take turns: D, T, D, T, for two groups of four. Choose which hand goes where by comfort.",
+      "bak": "Do your hands work without bumping?",
+      "kurtarma": "If your hands get mixed up, rest one on the table and practise the other alone.",
+      "ipucu": "Each hand has its string."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir el sayar",
+     "anlatim": "Alıştırma: kalın teli çalan el yalnız birde çeksin. Öbür el ikide, üçte ve dörtte ince teli çeksin. İki kez çal. D kalın, T incedir.",
+     "bak": "Kalın ses yalnız birde mi?",
+     "kontrol": "Her dörtlü kalın bir sesle açılıyor, üç ince ses izliyor.",
+     "kurtarma": "Kalın el erken geliyorsa birin geldiğini sesli söyle.",
+     "ipucu": "Birde kalın, sonra üç ince.",
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One hand counts",
+      "anlatim": "Exercise: the hand on the thick string plucks only on one. The other hand plucks the thin string on two, three and four. Play it twice. D is low, T is high.",
+      "bak": "Does the low note come only on one?",
+      "kurtarma": "If the low hand comes early, say the number one aloud when it arrives.",
+      "ipucu": "Low on one, then three high."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızlanan el",
+     "anlatim": "Bu kez her sayıya iki çekiş sığar. Birinci ve üçüncü sayıda D ile T'yi art arda çek; ikinci ve dördüncü sayıda yalnız D çal. Yavaş say.",
+     "bak": "İkinci ve dördüncü sayı tek sesli mi?",
+     "kontrol": "İki çabuk, bir rahat ses; bu iki kez yineleniyor.",
+     "kurtarma": "Çabuk ikili bozuluyorsa bütün kalıbı daha yavaş say.",
+     "ipucu": "Çabuk ikili, sonra tek.",
+     "hedef": {
+      "desen": "DTD-DTD-",
+      "tempo": 56,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The quicker hand",
+      "anlatim": "This time two plucks fit into each count. On counts one and three pluck D and T in a row. On counts two and four play only D. Count slowly.",
+      "bak": "Do counts two and four have a single note?",
+      "kurtarma": "If the quick pair falls apart, count the whole pattern more slowly.",
+      "ipucu": "Quick pair, then one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jetigen-4",
+   "enstruman": "jetigen",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Bir elin iki parmağı",
+   "en": "Two fingers of one hand",
+   "alt": "Jetigenin ikinci çalma yolu",
+   "alt_en": "The second way to play the jetigen",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Komşu iki tel",
+     "anlatim": "İkinci yol, bir elin iki parmağıyla çalmaktır. İki komşu tel seç: kalın olan D, ince olan T olsun. Bir parmağın D'yi, öbür parmağın T'yi çeksin. Birde D, ikide T, üçte D, dörtte sus. İki kez çal.",
+     "bak": "Aynı elin iki ayrı parmağını mı kullanıyorsun?",
+     "kontrol": "Tek elden iki farklı ses çıkıyor.",
+     "kurtarma": "Parmaklar dolaşırsa iki parmağını önce tellere dayayıp yerlerini bul.",
+     "ipucu": "Tek el, iki parmak.",
+     "hedef": {
+      "desen": "DTD-DTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two neighbouring strings",
+      "anlatim": "The second way is to play with two fingers of one hand. Choose two strings side by side: the lower is D, the higher is T. One finger plucks D, the other plucks T. Play D on one, T on two, D on three, rest on four. Play it twice.",
+      "bak": "Are you using two different fingers of the same hand?",
+      "kurtarma": "If your fingers tangle, rest both on the strings first to find their places.",
+      "ipucu": "One hand, two fingers."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Parmaklar yürüsün",
+     "anlatim": "Aynı iki telde her sayıya iki ses koy: D T, D T, D T, sonra dördüncü sayıda tek D. Parmaklar yürür gibi sırayla çeksin.",
+     "bak": "İki parmak hep sırayla mı geldi?",
+     "kontrol": "Altı çabuk sesin ardından bir uzun ses duyuyorsun.",
+     "kurtarma": "Biri daha güçlü çıkıyorsa öbürünü biraz daha belirgin çek.",
+     "ipucu": "Parmaklar adım atar.",
+     "hedef": {
+      "desen": "DTDTDTD-",
+      "tempo": 56,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Let the fingers walk",
+      "anlatim": "On the same two strings put two notes in each count: D T, D T, D T, then a single D on count four. Let the fingers pluck in turn, as if walking.",
+      "bak": "Did the two fingers always take turns?",
+      "kurtarma": "If one is louder, pluck a little more clearly with the other.",
+      "ipucu": "The fingers take steps."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yavaş bir eşlik",
+     "anlatim": "Bir usta anlatımına göre jetigene hızlı değil, ağır ve içli şarkılar yakışır. Bir telde birde çek, ikide ve üçte dinle, dörtte yine çek. İki kez çal, sesin sönüşünü acele etmeden izle.",
+     "bak": "İki ve üçte sesin sönmesini dinledin mi?",
+     "kontrol": "Ses boşalmadan bir sonraki çekiş geliyor.",
+     "kurtarma": "Sabırsızlanıyorsan boş sayıları yavaşça mırıldan.",
+     "ipucu": "Ağır ve içli.",
+     "hedef": {
+      "vurus": "X - - X X - - X",
+      "tempo": 52,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A slow accompaniment",
+      "anlatim": "According to one master's account, slow lyrical songs suit the jetigen, not fast ones. On one string pluck on one, listen on two and three, pluck again on four. Play it twice and follow the fading sound without hurry.",
+      "bak": "Did you listen to the sound fade on two and three?",
+      "kurtarma": "If you feel impatient, hum the empty counts slowly.",
+      "ipucu": "Slow and lyrical."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jetigen-5",
+   "enstruman": "jetigen",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sesi titreten el",
+   "en": "The hand that makes it tremble",
+   "alt": "Bir el çeker, öbür el teli bastırıp sesi değiştirir",
+   "alt_en": "One hand plucks, the other presses and bends the sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Basan elin yeri",
+     "anlatim": "Her telin altında, sesi bölen küçük bir köprü vardır. Bir elin çektiğin tarafta kalsın. Öbür elini aynı telin üstüne, köprünün öteki yanına koy. Bu el çalmaz, teli hafifçe bastırır. Tel gergindir: sert bastırma, yüzünü uzak tut.",
+     "bak": "İki elin köprünün iki ayrı yanında mı?",
+     "kontrol": "Bir el çekmeye, öbür el bastırmaya hazır.",
+     "kurtarma": "Parmağın acırsa bırak ve dinlen.",
+     "ipucu": "Köprü iki elin arasında.",
+     "en": {
+      "baslik": "Where the pressing hand goes",
+      "anlatim": "Under each string there is a small bridge that divides it. Keep one hand on the side you pluck. Put the other on the same string, on the far side of the bridge. This hand does not pluck, it presses gently. The string is tight: do not press hard and keep your face away.",
+      "bak": "Are your hands on opposite sides of the bridge?",
+      "kurtarma": "If your finger hurts, stop and rest.",
+      "ipucu": "The bridge sits between your hands."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir telden iki ses",
+     "anlatim": "Teli bastırınca aynı telden ikinci bir ses çıkar. D serbest tel, T bastırılmış teldir. Birde D, üçte T çek; ikide ve dörtte dinle. İki kez çal.",
+     "bak": "T, D'den farklı bir ses mi?",
+     "kontrol": "Aynı telden iki ayrı ses duyuyorsun.",
+     "kurtarma": "Fark yoksa biraz daha bastır, ama zorlama.",
+     "ipucu": "Tek tel, iki ses.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 52,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two notes from one string",
+      "anlatim": "When you press the string, a second note comes from the same string. D is the free string, T is the pressed string. Pluck D on one and T on three; listen on two and four. Play it twice.",
+      "bak": "Is T a different note from D?",
+      "kurtarma": "If you hear no change, press a little more, but do not force it.",
+      "ipucu": "One string, two notes."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Titreyen uzun ses",
+     "anlatim": "Birde teli çek, sonra öbür elinle ikide, üçte ve dörtte teli hafifçe bastırıp bırak. Ses dalgalanır. X yalnız çekiştir. Kalıbı iki kez yap.",
+     "bak": "Bastırıp bırakırken yeniden çekmedin değil mi?",
+     "kontrol": "Tek çekişten sonra dalgalanan bir ses duyuyorsun.",
+     "kurtarma": "Ses hemen ölüyorsa daha hafif bastır.",
+     "ipucu": "Çek, sonra dalgalandır.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A long trembling note",
+      "anlatim": "Pluck the string on one, then gently press and release it with the other hand on two, three and four. The sound wavers. X is only the pluck. Do the pattern twice.",
+      "bak": "Did you avoid plucking again while pressing?",
+      "kurtarma": "If the sound dies at once, press more lightly.",
+      "ipucu": "Pluck, then make it wave."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jetigen-6",
+   "enstruman": "jetigen",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Yedi tele yavaş bir parça",
+   "en": "A slow piece for the strings",
+   "alt": "Köprüyü tanı, sonra öğrendiklerini birleştir",
+   "alt_en": "Learn what the bridge does, then join what you know",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Köprü ne işe yarar?",
+     "anlatim": "Eski jetigenlerde her telin altına koyunun aşık kemiği konurdu. Aşıklar birbirine yaklaşınca ses incelir, uzaklaşınca kalınlaşırdı. Çalgında her telin köprüsünü bul, yerlerine bak. Akort için bir ustadan yardım al; köprüyü zorlama.",
+     "bak": "Her telin kendi köprüsünü gördün mü?",
+     "kontrol": "Köprünün ses yüksekliğini belirlediğini kendi sözünle anlatabiliyorsun.",
+     "kurtarma": "Köprü devrildiyse teli kendin germeye çalışma, yardım iste.",
+     "ipucu": "Yaklaşınca ince, uzaklaşınca kalın.",
+     "en": {
+      "baslik": "What does the bridge do?",
+      "anlatim": "On old jetigens a sheep's ankle bone was set under each string from both sides. Moved closer together, the sound rose; moved apart, it fell. Find the bridge of each string on your instrument. For tuning, get help from a player and do not force the bridge.",
+      "bak": "Did you see that each string has its own bridge?",
+      "kurtarma": "If a bridge falls over, do not tighten the string yourself. Ask for help.",
+      "ipucu": "Closer is higher, apart is lower."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Bu bizim yazdığımız bir alıştırma. Soru: kalın, ince, ince, sus. Cevap: ince, ince, kalın, sus. Sonra ikisini bir kez daha çal. D kalın, T incedir.",
+     "bak": "Cevap kalın telde mi bitti?",
+     "kontrol": "İnce sesle biten soruya, kalın sesle biten cevap geliyor.",
+     "kurtarma": "Önce soruyu iki kez, sonra cevabı iki kez çal.",
+     "ipucu": "Cevap kalında durur.",
+     "hedef": {
+      "desen": "DTT-TTD-DTT-TTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "This is an exercise we wrote. Question: low, high, high, rest. Answer: high, high, low, rest. Then play both once more. D is low, T is high.",
+      "bak": "Did the answer end on the thick string?",
+      "kurtarma": "Play the question twice first, then the answer twice.",
+      "ipucu": "The answer rests on the low string."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ağır parça",
+     "anlatim": "Kendi yazdığımız küçük parça. Dört dörtlük var: D, sus, T, sus. D, T, T, sus. T, T, D, sus. Son dörtlükte birde D çek, sonra teli dalgalandırıp bırak. Hepsini ağır çal.",
+     "bak": "Son sesi dalgalandırdın mı?",
+     "kontrol": "Parça kalın, titreyen tek bir sesle kapanıyor.",
+     "kurtarma": "Uzun geliyorsa her dörtlüğü ayrı öğren, sonra ekle.",
+     "ipucu": "Acele yok.",
+     "hedef": {
+      "desen": "D-T-DTT-TTD-D---",
+      "tempo": 54,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A slow piece",
+      "anlatim": "A small piece we wrote, in four groups of four. D, rest, T, rest. D, T, T, rest. T, T, D, rest. In the last group pluck D on one, then make the string waver and let it go. Play it all slowly.",
+      "bak": "Did you make the last note waver?",
+      "kurtarma": "If it feels long, learn each group separately, then join them.",
+      "ipucu": "No hurry."
+     }
+    }
+   ]
+  }
+ ]
+}

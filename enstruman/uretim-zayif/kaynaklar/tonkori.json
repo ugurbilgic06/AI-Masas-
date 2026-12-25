@@ -1,0 +1,108 @@
+{
+  "ses_araligi": {
+    "id": "tonkori",
+    "alt": "A2",
+    "ust": "G3",
+    "dizi": null,
+    "kaynak": [
+      "https://ainugo.nam.go.jp/siror/monthly/201508.html",
+      "https://www.geidai.ac.jp/labs/koizumi/gcato/japanese/html-text/208-j.html"
+    ]
+  },
+  "teknik": [
+    {
+      "url": "https://ainugo.nam.go.jp/siror/monthly/201508.html",
+      "neyi": "Japonya Ulusal Ainu Müzesi’nin dil arşivindeki aylık dergi yazısı. Vücut önünde tutup omza yaslama ya da sol kolla kucaklama, parmak içiyle çekme, teli parmakla susturma, iki teli birden çekme, tel numaraları, bir ustanın akordu ve ses kaydı, temel cümle ile ikay süsü.",
+      "alinti": "演奏には両手の指を使い、指の腹を弦にかけるようにして弾きます",
+      "dil": "ja"
+    },
+    {
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcato/japanese/html-text/208-j.html",
+      "neyi": "Tokyo Sanat Üniversitesi Koizumi arşivi. Diz üstünde, burgular yukarıda dik tutma, iki elin parmaklarıyla çalma, La Re Sol Do Fa akordu.",
+      "alinti": "奏者は楽器を膝の上に，糸蔵を上にして立てて抱え，両手指で弦をはじく",
+      "dil": "ja"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Tonkori",
+      "neyi": "Vikipedi (İngilizce). Boş tellerin iki elle çekilmesi, ses sırasına uymayan La Re Sol Do Fa akordu, bütün telleri tarayıp öbür elle tek tel çekme.",
+      "alinti": "a player would strum across all the strings, and then pluck a single string with his opposite hand",
+      "dil": "en"
+    },
+    {
+      "url": "https://ja.wikipedia.org/wiki/トンコリ",
+      "neyi": "Vikipedi (Japonca). Ainu çalgısı oluşu, telin basılmadan boş çalınması, beş telden beş ses.",
+      "alinti": "開放弦 のまま演奏する",
+      "dil": "ja"
+    }
+  ],
+  "nota_kaynagi": [
+    {
+      "url": "https://ainugo.nam.go.jp/siror/monthly/201508.html",
+      "neyi": "Tel sırası ve oktav (yazı ve sayfadaki akort kaydı)"
+    },
+    {
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcato/japanese/html-text/208-j.html",
+      "neyi": "La Re Sol Do Fa harfleri"
+    }
+  ],
+  "ezgiler": [
+    {
+      "ders": "tonkori-1",
+      "ezgi": "Fa ve Do boş telleri",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "tonkori-2",
+      "ezgi": "Beş tel sırayla",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "tonkori-3",
+      "ezgi": "Kalından inceye beş ses",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "tonkori-4",
+      "ezgi": "Kuru ve çınlayan sesler",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "tonkori-5",
+      "ezgi": "İki elle sekiz ses",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "tonkori-6",
+      "ezgi": "Temel cümle ve süs",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    }
+  ],
+  "emin_olunmayan": [
+    "Oktav: Üniversite arşivi ve Vikipedi teller için La, Re, Sol, Do, Fa harflerini verir; müze yazısı bir ustanın akordunu yarım ses yukarıda (F# C# G# D# A#) ve kendi oktav sayılarıyla (F#2, A#1) yazar. Aynı sayfadaki akort kaydı frekans ölçümüyle dinlendi: teller yaklaşık 179, 133, 200, 149 ve 109 Hz, yani F3, C3, G3, D3, A2 dolayında. Derslerdeki oktav bu ölçüme dayanır.",
+    "Sınırlar en pes ve en tiz açık teldir; çalgıda başka ses yoktur. Akort icracıdan icracıya değişir.",
+    "Kalıplar alıştırmadır, geleneksel ezgi değildir. Ellerin tellere paylaştırılması bu dersler için seçildi."
+  ],
+  "karar": {
+    "sonuc": "YETERLİ",
+    "tutus_ses": [
+      "https://ainugo.nam.go.jp/siror/monthly/201508.html",
+      "https://www.geidai.ac.jp/labs/koizumi/gcato/japanese/html-text/208-j.html"
+    ],
+    "olcu": [
+      "https://ainugo.nam.go.jp/siror/monthly/201508.html",
+      "https://www.geidai.ac.jp/labs/koizumi/gcato/japanese/html-text/208-j.html",
+      "https://en.wikipedia.org/wiki/Tonkori"
+    ],
+    "gerekce": "Tutuş ve iki elin parmaklarıyla boş telleri çekme müze yazısında ve üniversite arşivinde; akort üç kaynakta."
+  },
+  "acilamayan": [
+    "https://www.hm.pref.hokkaido.lg.jp/wp-content/uploads/2025/01/JPN-2-3.pdf",
+    "https://ainu-center.hm.pref.hokkaido.lg.jp/13_01_009.htm"
+  ]
+}

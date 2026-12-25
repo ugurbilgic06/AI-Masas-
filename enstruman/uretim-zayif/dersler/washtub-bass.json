@@ -1,0 +1,524 @@
+{
+  "dersler": [
+    {
+      "id": "washtub-bass-1",
+      "enstruman": "washtub-bass",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Ayak, sopa, tel",
+      "en": "Foot, stick, string",
+      "alt": "Leğeni sabitle ve ilk kalın sesi çal",
+      "alt_en": "Steady the tub and play the first low note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Leğeni kur",
+          "anlatim": "Leğen ters durur, tel ortasından sopanın üstüne çıkar. Sopanın çentiğini leğenin kenarına oturt. Sağ ayağını karşı kenara koy, solaksan sol ayağını. Ayağın yalnız kenara bassın, tabana değerse ses boğulur.",
+          "bak": "Ayağın yalnız kenar halkasında mı?",
+          "kontrol": "Leğen kaymıyor, sopa kenarda duruyor.",
+          "kurtarma": "Leğen oynuyorsa ayağını kenarda biraz kaydırıp yeniden bas.",
+          "ipucu": "Sopa bir kenarda, ayak karşı kenarda.",
+          "en": {
+            "baslik": "Set up the tub",
+            "anlatim": "The tub sits upside down and the string runs from its centre to the top of the stick. Set the notch of the stick on the rim. Put your right foot on the opposite rim, or your left foot if you are left-handed. Touch only the rim, or the sound will be deadened.",
+            "ipucu": "Stick on one side of the rim, foot on the other.",
+            "bak": "Is your foot only on the rim?",
+            "kurtarma": "If the tub moves, shift your foot along the rim and step down again."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Bir el sopada, bir el telde",
+          "anlatim": "Bir elinle sopayı tepesine yakın tut. Öbür elinin parmaklarıyla teli çekip bırakacaksın. Uzun çalışmada parmak su toplayabilir, çalan parmaklarını bantla sar. Acırsa dur ve dinlen.",
+          "bak": "Sopayı tutan el tepeye yakın mı?",
+          "kontrol": "Bir el sopada, öbür elin parmakları telin yanında.",
+          "kurtarma": "Sopa sallanıyorsa elini biraz daha yukarı al.",
+          "ipucu": "Üst el sesi seçer, alt el çalar.",
+          "en": {
+            "baslik": "One hand on the stick, one on the string",
+            "anlatim": "Hold the stick near its top with one hand. You will pluck the string with the fingers of the other hand. Long practice can cause blisters, so wrap your plucking fingers with tape. Stop and rest if it hurts.",
+            "ipucu": "The upper hand chooses the note, the lower hand plays.",
+            "bak": "Is the hand on the stick near the top?",
+            "kurtarma": "If the stick wobbles, move your hand a little higher."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İlk kalın ses",
+          "anlatim": "D, sopa gevşekken çıkan kalın ses demektir. Çizgi susma sayısıdır. Birde ve üçte teli parmaklarınla çek ve bırak. İkide ve dörtte bekle.",
+          "bak": "Sopa vuruşlar arasında yerinde mi kalıyor?",
+          "kontrol": "Birde ve üçte aynı kalın ses geliyor.",
+          "kurtarma": "İki ses farklıysa sopayı tutan elin oynuyor, onu sabitle.",
+          "ipucu": "Gevşek sopa, kalın ses.",
+          "en": {
+            "baslik": "The first low note",
+            "anlatim": "D means the low note you get when the stick is loose. A dash is a silent beat. On one and three, pluck the string with your fingers and let go. Wait on two and four.",
+            "ipucu": "Loose stick, low note.",
+            "bak": "Does the stick stay in place between strokes?",
+            "kurtarma": "If the two notes differ, your stick hand is moving. Keep it still."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her sayıda çal",
+          "anlatim": "Dört sayının hepsinde D çal: bir, iki, üç, dört. Leğen bası müziğe ritim ve kalın ses desteği verir, bu yüzden eşitlik en önemli iştir.",
+          "bak": "Dört ses aynı aralıkla mı geliyor?",
+          "kontrol": "Dört eşit kalın ses duyuluyor.",
+          "kurtarma": "Hızlanıyorsan yüksek sesle sayarak çal.",
+          "ipucu": "Eşit vuruş, iyi bas demektir.",
+          "en": {
+            "baslik": "Play on every beat",
+            "anlatim": "Play D on all four counts: one, two, three, four. The washtub bass supports the music with rhythm and a low sound, so evenness is the most important job.",
+            "ipucu": "Even strokes make a good bass.",
+            "bak": "Do the four notes come at the same distance?",
+            "kurtarma": "If you speed up, count out loud as you play."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "washtub-bass-2",
+      "enstruman": "washtub-bass",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sopayı çek, ses incelsin",
+      "en": "Pull the stick, raise the note",
+      "alt": "Aynı telden iki ses",
+      "alt_en": "Two notes from one string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İnce sesi bul",
+          "anlatim": "T, sopayı geri çekip teli gerdiğinde çıkan ince ses demektir. Sopayı biraz geri çek, orada tut. Birde ve üçte çal, ikide ve dörtte bekle.",
+          "bak": "Sopa çekiliyken ses D’den daha ince mi?",
+          "kontrol": "Birbirine benzeyen iki ince ses duyuluyor.",
+          "kurtarma": "Ses değişmiyorsa sopayı biraz daha geri çek ama zorlama.",
+          "ipucu": "Geri çek: gergin tel, ince ses.",
+          "en": {
+            "baslik": "Find the high note",
+            "anlatim": "T means the higher note you get when you pull the stick back and tighten the string. Pull the stick back a little and hold it there. Play on one and three, wait on two and four.",
+            "ipucu": "Pull back: tight string, high note.",
+            "bak": "Is the note higher than D when the stick is pulled?",
+            "kurtarma": "If nothing changes, pull the stick back a little more, but do not force it."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gevşek, gergin",
+          "anlatim": "Birde sopa gevşek, üçte sopa geride: D, sus, T, sus. Bunu iki kez çal. Susma sayılarında sopayı yeni yerine götür.",
+          "bak": "Sopa çaldığın anda durmuş oluyor mu?",
+          "kontrol": "Bir kalın bir ince ses sırayla geliyor.",
+          "kurtarma": "Ses kayıyorsa sopayı daha erken yerine getir.",
+          "ipucu": "Önce sopa, sonra parmak.",
+          "en": {
+            "baslik": "Loose, tight",
+            "anlatim": "Stick loose on one, pulled back on three: D, rest, T, rest. Play it twice. Use the silent beats to move the stick to its new place.",
+            "ipucu": "Stick first, then fingers.",
+            "bak": "Has the stick stopped moving when you pluck?",
+            "kurtarma": "If the note slides, get the stick into place earlier."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkişer vuruş",
+          "anlatim": "D, D, T, T: iki gevşek, iki gergin. İkinci D’den hemen sonra sopayı geri çek. İki T’nin aynı ses çıkması için elini sabit tut.",
+          "bak": "İki T birbirinin aynısı mı?",
+          "kontrol": "İki kalın, iki ince ses eşit aralıkla duyuluyor.",
+          "kurtarma": "T’ler farklıysa kolunu gövdene yaklaştırıp sabitle.",
+          "ipucu": "Bir yer bul, orada kal.",
+          "en": {
+            "baslik": "Two of each",
+            "anlatim": "D, D, T, T: two loose, two tight. Pull the stick back right after the second D. Keep your hand still so that both T notes sound the same.",
+            "ipucu": "Find a spot and stay there.",
+            "bak": "Are the two T notes the same?",
+            "kurtarma": "If they differ, bring your arm closer to your body to steady it."
+          },
+          "hedef": {
+            "desen": "DDTT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ters yön",
+          "anlatim": "Şimdi ince sesle başla: T, T, D, D. İkinci T’den sonra sopayı öne bırak. Bırakırken sopayı elinden kaçırma, yavaşça gevşet.",
+          "bak": "Sopa kontrollü mü gevşiyor?",
+          "kontrol": "İki ince sesten sonra iki kalın ses geliyor.",
+          "kurtarma": "Sopa fırlıyorsa daha az geriden başla.",
+          "ipucu": "Bırakmak da bir harekettir.",
+          "en": {
+            "baslik": "The other way round",
+            "anlatim": "Now start with the high note: T, T, D, D. After the second T, let the stick go forward. Do not let it jump out of your hand, loosen it slowly.",
+            "ipucu": "Letting go is a movement too.",
+            "bak": "Does the stick loosen under control?",
+            "kurtarma": "If the stick jumps, start from a smaller pull."
+          },
+          "hedef": {
+            "desen": "TTDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "washtub-bass-3",
+      "enstruman": "washtub-bass",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Boşluğu duy",
+      "en": "Feel the space",
+      "alt": "Az vuruşla eşlik et",
+      "alt_en": "Accompany with few notes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun bekleyiş",
+          "anlatim": "Birde D, beşte T çal, aralarda üçer sayı bekle. Sekiz sayının yalnız ikisinde ses var. Ayağını oynatma, sayıyı içinden ya da sesle sürdür.",
+          "bak": "Beşi tam zamanında yakalıyor musun?",
+          "kontrol": "İki uzun aralıklı ses, eşit bir sayışın içinde duruyor.",
+          "kurtarma": "Kaybolursan sekize kadar yüksek sesle say.",
+          "ipucu": "Sustuğun sayılar da müziktir.",
+          "en": {
+            "baslik": "The long wait",
+            "anlatim": "Play D on one and T on five, waiting three counts after each. Only two of the eight counts have a note. Do not move your foot, keep the count going silently or aloud.",
+            "ipucu": "The silent beats are music too.",
+            "bak": "Do you catch five exactly on time?",
+            "kurtarma": "If you get lost, count to eight out loud."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Son sayıda sürpriz",
+          "anlatim": "D, sus, T, sus, D, sus, T, T çal. Fark yalnız sekizinci sayıda: orada da ses var. Bu ek vuruş dinleyeni başa döndürür.",
+          "bak": "Ek vuruş yedinin hemen ardından, sekizde mi?",
+          "kontrol": "Yedi ve sekizde iki ince ses art arda geliyor.",
+          "kurtarma": "Karışırsa yalnız beşten sekize kadar olan bölümü çal.",
+          "ipucu": "Yedi ve sekiz birlikte.",
+          "en": {
+            "baslik": "A surprise on the last beat",
+            "anlatim": "Play D, rest, T, rest, D, rest, T, T. The only difference is on count eight, which now has a note. This extra stroke leads the listener back to the start.",
+            "ipucu": "Seven and eight together.",
+            "bak": "Is the extra note on eight, right after seven?",
+            "kurtarma": "If it gets mixed up, play only counts five to eight."
+          },
+          "hedef": {
+            "desen": "D-T-D-TT",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Şarkının altına çal",
+          "anlatim": "Bildiğin dört sayılı bir şarkıyı mırıldan. Altına on altı sayı boyunca D, sus, T, sus çal. Şarkı dört kez dönen bu kalıbın üstünde yürüsün.",
+          "bak": "Mırıldanırken elin sayıyı bırakıyor mu?",
+          "kontrol": "Şarkı ve bas aynı anda başlayıp aynı anda bitiyor.",
+          "kurtarma": "Zorlanırsan önce yalnız D ile eşlik et.",
+          "ipucu": "Kalıp sabit, şarkı serbest.",
+          "en": {
+            "baslik": "Play under a song",
+            "anlatim": "Hum a song you know in four. Under it, play D, rest, T, rest for sixteen counts. Let the song walk on top of this pattern, which goes round four times.",
+            "ipucu": "The pattern is fixed, the song is free.",
+            "bak": "Does your hand lose the count while you hum?",
+            "kurtarma": "If it is hard, accompany with D alone first."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-D-T-D-T-",
+            "tempo": 72,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "washtub-bass-4",
+      "enstruman": "washtub-bass",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yarım vuruşlar",
+      "en": "Half beats",
+      "alt": "Sayıyı ikiye böl",
+      "alt_en": "Split the beat in two",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "“Ve” hecesi",
+          "anlatim": "“Bir ve iki ve üç ve dört ve” diye say. Her sayıda D çal, bir de üçün “ve”sinde. Beş vuruşun hepsi kalın ses, sopa hiç oynamıyor.",
+          "bak": "Ek vuruş üç ile dördün ortasında mı?",
+          "kontrol": "Üçten sonra gelen vuruş sayıları bozmuyor.",
+          "kurtarma": "Önce ritmi ağzınla söyle, sonra çal.",
+          "ipucu": "Üç ve dört.",
+          "en": {
+            "baslik": "The “and”",
+            "anlatim": "Count “one and two and three and four and”. Play D on every number and also on the “and” of three. All five strokes are low, the stick does not move.",
+            "ipucu": "Three and four.",
+            "bak": "Is the extra stroke halfway between three and four?",
+            "kurtarma": "Say the rhythm first, then play it."
+          },
+          "hedef": {
+            "desen": "D-D-DDD-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Son vuruş ince",
+          "anlatim": "Aynı ritmi çal, yalnız dördüncü sayıda sopayı geri çek. Bir D, iki D, üç D, “ve” D, dört T. Sopa, “ve” vuruşundan hemen sonra hareket eder.",
+          "bak": "Dörtteki ses ötekilerden ince mi?",
+          "kontrol": "Dört kalın sesten sonra bir ince ses geliyor.",
+          "kurtarma": "Sopa yetişmezse tempoyu düşür.",
+          "ipucu": "“Ve”den sonra çek.",
+          "en": {
+            "baslik": "High on the last beat",
+            "anlatim": "Play the same rhythm, but pull the stick back on beat four only. One D, two D, three D, “and” D, four T. The stick moves right after the “and” stroke.",
+            "ipucu": "Pull after the “and”.",
+            "bak": "Is the note on four higher than the rest?",
+            "kurtarma": "If the stick is late, slow the tempo."
+          },
+          "hedef": {
+            "desen": "D-D-DDT-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukla zıplat",
+          "anlatim": "Bir D, ikide sus, ikinin “ve”sinde D, üçte T, dörtte sus. İkinci sayıdaki boşluk ritmi zıplatır. Sayarken ikiyi söyle ama çalma.",
+          "bak": "İkide elin gerçekten duruyor mu?",
+          "kontrol": "İkinci D, üçteki T’ye çok yakın geliyor.",
+          "kurtarma": "Yanlış yere gelirse “ve” derken dizine vur.",
+          "ipucu": "İki sessiz, “ve” sesli.",
+          "en": {
+            "baslik": "Make it bounce",
+            "anlatim": "D on one, rest on two, D on the “and” of two, T on three, rest on four. The gap on beat two makes the rhythm bounce. Say “two” as you count, but do not play it.",
+            "ipucu": "Two is silent, “and” sounds.",
+            "bak": "Does your hand really stop on two?",
+            "kurtarma": "If it lands in the wrong place, tap your knee as you say “and”."
+          },
+          "hedef": {
+            "desen": "D--DT---",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi kalıbın",
+          "anlatim": "Dört sayılık bir kalıp kur. En az bir yarım vuruş ve en az bir susma kullan. Kalıbını dört kez aynı biçimde çal, sonra yalnız bir vuruşunu değiştir.",
+          "bak": "Dört tekrar da birbirinin aynısı mı?",
+          "kontrol": "Kalıbı sayarak yeniden kurabiliyorsun.",
+          "kurtarma": "Unutuyorsan kalıbı D, T ve çizgiyle kâğıda yaz.",
+          "ipucu": "Az ses, belli kalıp.",
+          "en": {
+            "baslik": "Your own pattern",
+            "anlatim": "Make a pattern four beats long. Use at least one half beat and at least one rest. Play it four times the same way, then change just one stroke.",
+            "ipucu": "Few notes, clear pattern.",
+            "bak": "Are all four repeats the same?",
+            "kurtarma": "If you forget it, write it down with D, T and dashes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "washtub-bass-5",
+      "enstruman": "washtub-bass",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üçlü sayış",
+      "en": "Counting in three",
+      "alt": "Vals gibi dönen bas",
+      "alt_en": "A bass that turns like a waltz",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir, iki, üç",
+          "anlatim": "Bu kez üçe kadar say. Yalnız birde D çal, iki ve üçte bekle. İki kez yap: bir, iki, üç, bir, iki, üç. Birinci sayıyı biraz daha belirgin çal.",
+          "bak": "Dörde kaçmadan yeniden bire dönüyor musun?",
+          "kontrol": "Her üç sayıda bir kalın ses geliyor.",
+          "kurtarma": "Dörde kayarsan iki ve üçte ağzınla “tık” de.",
+          "ipucu": "Üçten sonra yine bir.",
+          "en": {
+            "baslik": "One, two, three",
+            "anlatim": "This time count to three. Play D only on one and wait on two and three. Do it twice: one, two, three, one, two, three. Make the first count a little stronger.",
+            "ipucu": "After three comes one again.",
+            "bak": "Do you return to one without slipping to four?",
+            "kurtarma": "If you slip to four, say “tick” on two and three."
+          },
+          "hedef": {
+            "desen": "D--D--",
+            "tempo": 76,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir kalın, bir ince",
+          "anlatim": "İlk üçlüde birde D, ikinci üçlüde birde T çal. Sopayı geri çekmek için iki ve üç sana zaman verir. Bu altı sayıyı kesintisiz döndür.",
+          "bak": "Sopa üçte yerine gelmiş oluyor mu?",
+          "kontrol": "Kalın ve ince ses üçer sayı arayla değişiyor.",
+          "kurtarma": "Yetişmezse sopayı ikide hareket ettir.",
+          "ipucu": "İki ve üç hazırlık içindir.",
+          "en": {
+            "baslik": "One low, one high",
+            "anlatim": "Play D on one in the first group of three and T on one in the second. Counts two and three give you time to pull the stick. Keep these six counts turning without a break.",
+            "ipucu": "Two and three are for getting ready.",
+            "bak": "Is the stick in place by count three?",
+            "kurtarma": "If it is late, move the stick on two."
+          },
+          "hedef": {
+            "desen": "D--T--",
+            "tempo": 76,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte bir adım",
+          "anlatim": "Birinci üçlü: D, sus, D. İkinci üçlü: T, sus, sus. Üçüncü sayıdaki ikinci D, ince sese geçmeden önce küçük bir adım gibidir.",
+          "bak": "Üçteki D, hemen ardından gelen T’ye yakın mı?",
+          "kontrol": "Kalın, kalın, ince sırası altı sayıda bir dönüyor.",
+          "kurtarma": "Üçteki D gecikirse sopayı ancak o vuruştan sonra çek.",
+          "ipucu": "Üçteki D geçiştir.",
+          "en": {
+            "baslik": "A step on three",
+            "anlatim": "First group: D, rest, D. Second group: T, rest, rest. The second D, on count three, is like a small step before the high note.",
+            "ipucu": "The D on three is a passing step.",
+            "bak": "Is the D on three close to the T that follows?",
+            "kurtarma": "If the D on three is late, pull the stick only after that stroke."
+          },
+          "hedef": {
+            "desen": "D-DT--",
+            "tempo": 76,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "washtub-bass-6",
+      "enstruman": "washtub-bass",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Leğen bası solosu",
+      "en": "Washtub bass solo",
+      "alt": "Soru, cevap ve son",
+      "alt_en": "Question, answer and ending",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Aradaki sesler",
+          "anlatim": "Teli çal ve sopayı her vuruşta biraz daha geri çek. Yapanlar bu çalgıdan yaklaşık bir buçuk oktav çıktığını söyler. Zorlamadan beş ayrı ses bul, sonra aynı yoldan geri dön.",
+          "bak": "Her çekişte ses inceliyor mu?",
+          "kontrol": "En az üç ayrı yüksekliği arka arkaya duyuruyorsun.",
+          "kurtarma": "Tel çok gerilirse dur, sopayı öne bırak.",
+          "ipucu": "Kulağın sopaya yol gösterir.",
+          "en": {
+            "baslik": "The notes in between",
+            "anlatim": "Pluck the string and pull the stick back a little more with each stroke. Players say this instrument covers about an octave and a half. Without forcing, find five different notes, then come back the same way.",
+            "ipucu": "Your ear guides the stick.",
+            "bak": "Does the note rise with each pull?",
+            "kurtarma": "If the string gets very tight, stop and let the stick forward."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru",
+          "anlatim": "D, D, sus, T çal, sonra bir kez daha D, D, sus, T. Cümle ince sesle bittiği için soru gibi durur. Üçteki boşlukta sopayı çek.",
+          "bak": "Boşluk dolmadan üç sayı geçiyor mu?",
+          "kontrol": "İki kez iki kalın, bir boşluk, bir ince ses var.",
+          "kurtarma": "T üçte gelirse “üç” sayısını yüksek sesle söyle.",
+          "ipucu": "Üçte sus, dörtte ince.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Play D, D, rest, T, then once more D, D, rest, T. The phrase ends on the high note, so it sounds like a question. Pull the stick during the rest on three.",
+            "ipucu": "Silent on three, high on four.",
+            "bak": "Does count three pass in silence?",
+            "kurtarma": "If T comes on three, say “three” out loud."
+          },
+          "hedef": {
+            "desen": "DD-TDD-T",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevap",
+          "anlatim": "T, T, sus, D çal, ardından D, sus, sus, sus. Cevap kalın sese iner ve orada dinlenir. Son D’den sonra teli elleme, kendi sönsün.",
+          "bak": "Son ses cümlenin en kalın sesi mi?",
+          "kontrol": "Cevap iki kalın sesle kapanıyor.",
+          "kurtarma": "Sopa gevşemezse üçteki boşluğu bunun için kullan.",
+          "ipucu": "Gergin başla, gevşek bitir.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "Play T, T, rest, D, then D, rest, rest, rest. The answer comes down to the low note and settles there. After the last D, leave the string alone and let it fade.",
+            "ipucu": "Start tight, finish loose.",
+            "bak": "Is the last note the lowest of the phrase?",
+            "kurtarma": "If the stick does not loosen in time, use the rest on three for it."
+          },
+          "hedef": {
+            "desen": "TT-DD---",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bütün solo",
+          "anlatim": "Soruyu ve cevabı art arda çal. On altı sayı: D D sus T, D D sus T, T T sus D, D ve üç sus. Bu solo bu ders için yazılmış bir alıştırmadır.",
+          "bak": "Sayı baştan sona aynı hızda mı?",
+          "kontrol": "Solo kalın bir sesle, telaşsız bitiyor.",
+          "kurtarma": "Dağılırsa soruyu ve cevabı ayrı ayrı iki kez çal.",
+          "ipucu": "Soru, soru, cevap, son.",
+          "en": {
+            "baslik": "The whole solo",
+            "anlatim": "Play the question and the answer one after the other. Sixteen counts: D D rest T, D D rest T, T T rest D, D and three rests. This solo is an exercise written for this lesson.",
+            "ipucu": "Question, question, answer, end.",
+            "bak": "Is the speed the same from start to finish?",
+            "kurtarma": "If it falls apart, play question and answer separately, twice each."
+          },
+          "hedef": {
+            "desen": "DD-TDD-TTT-DD---",
+            "tempo": 72,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

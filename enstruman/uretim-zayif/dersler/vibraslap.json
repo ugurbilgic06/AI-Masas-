@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "vibraslap-1",
+      "enstruman": "vibraslap",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tut ve ilk vuruş",
+      "en": "Hold it and first strike",
+      "alt": "Tel sap, top ve kutu",
+      "alt_en": "Wire handle, ball and box",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üç parçayı tanı",
+          "anlatim": "Vibraslap’te bir tahta top, bir kutu ve ikisini bağlayan bükülmüş metal çubuk var. Kutunun içinde gevşek metal parçalar durur. Topu, kutuyu ve çubuğu sırayla göster.",
+          "bak": "Topla kutuyu ayırt ettin mi?",
+          "kontrol": "Üç parçayı da adıyla gösterebiliyorsun.",
+          "kurtarma": "Karıştırırsan önce içi boş olan parçayı bul: o kutudur.",
+          "ipucu": "Top vurulur, kutu tıkırdar.",
+          "en": {
+            "baslik": "Know the three parts",
+            "anlatim": "A vibraslap has a wooden ball, a box, and a bent metal rod joining them. Loose metal pieces sit inside the box. Point to the ball, the box and the rod in turn.",
+            "bak": "Can you tell the ball from the box?",
+            "kurtarma": "If you mix them up, find the hollow part first: that is the box.",
+            "ipucu": "The ball is struck, the box rattles."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çubuktan tut",
+          "anlatim": "Çubuğu vurmayan elinle, iki ucun ortasından tut. Top kutunun üstünde kalsın ve boş avucuna baksın. Kutu gövdene değmesin, iki uç da serbest titreyebilsin.",
+          "bak": "Elin kutuya ya da topa değiyor mu?",
+          "kontrol": "Yalnız çubuğu tutuyorsun, iki uç boşta.",
+          "kurtarma": "Kutuyu kavradıysan elini çubuğun ortasına kaydır.",
+          "ipucu": "Sıkmadan, düşürmeyecek kadar tut.",
+          "en": {
+            "baslik": "Hold the rod",
+            "anlatim": "Hold the rod in your non-striking hand, midway between the two ends. Keep the ball above the box, facing your free palm. The box must not touch your body, so both ends can vibrate.",
+            "bak": "Is your hand touching the box or the ball?",
+            "kurtarma": "If you grabbed the box, slide your hand to the middle of the rod.",
+            "ipucu": "Hold it securely without clenching."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek vuruş",
+          "anlatim": "X bir vuruş demek, çizgi sus. Birde açık avucunla topa kısa ve hafif vur, elini hemen çek. Sekize kadar say ve takırtının sönmesini dinle.",
+          "bak": "Vuruştan sonra avucun toptan ayrıldı mı?",
+          "kontrol": "Bir vuruştan sonra uzayan bir takırtı duyuyorsun.",
+          "kurtarma": "Ses boğuksa elinin kutuya değmediğine ve topu tutmadığına bak.",
+          "ipucu": "Vur ve hemen ayrıl.",
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 72,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "One strike",
+            "anlatim": "X is one strike, a dash is a rest. On one, tap the ball with your open palm, short and light, and move the hand away at once. Count to eight and listen to the rattle fade.",
+            "bak": "Did your palm leave the ball after the strike?",
+            "kurtarma": "If the sound is dull, check that you are not touching the box or trapping the ball.",
+            "ipucu": "Strike and let go at once."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibraslap-2",
+      "enstruman": "vibraslap",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Birde vur, üç say",
+      "en": "Strike on one, wait three",
+      "alt": "Dört vuruşluk ölçüde yer bırak",
+      "alt_en": "Leave room in a four-beat bar",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız bir",
+          "anlatim": "Bir, iki, üç, dört diye eşit say. Yalnız birde vur, iki, üç ve dörtte sus. Takırtı susların içinde kendiliğinden sönsün.",
+          "bak": "Vuruş her seferinde “bir” ile aynı anda mı?",
+          "kontrol": "Vuruş hep birde geliyor.",
+          "kurtarma": "Kaçırıyorsan önce vurmadan dört ölçü say.",
+          "ipucu": "Sus da ritmin parçası.",
+          "hedef": {
+            "vurus": "X - - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Only one",
+            "anlatim": "Count one, two, three, four evenly. Strike only on one and rest on two, three and four. Let the rattle fade by itself during the rests.",
+            "bak": "Does the strike land exactly on “one”?",
+            "kurtarma": "If you miss it, count four bars first without striking.",
+            "ipucu": "The rests are part of the rhythm."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir ve üç",
+          "anlatim": "Şimdi birde ve üçte vur, ikide ve dörtte sus. Yeni vuruş, öncekinin takırtısı bitmeden gelebilir; bunu dinle.",
+          "bak": "İki vuruşun arası eşit mi?",
+          "kontrol": "Her ölçüde eşit aralıklı iki vuruş var.",
+          "kurtarma": "Sıkışıyorsan daha yavaş say.",
+          "ipucu": "Elini her vuruştan sonra çek.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "Now strike on one and three, and rest on two and four. The new strike may arrive before the last rattle has ended; listen for that.",
+            "bak": "Are the two strikes evenly spaced?",
+            "kurtarma": "If it feels rushed, count more slowly.",
+            "ipucu": "Move the hand away after each strike."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki ölçülük kalıp",
+          "anlatim": "İlk ölçüde yalnız birde vur. İkinci ölçüde birde ve üçte vur. Sekiz sayıyı durmadan baştan al.",
+          "bak": "Hangi ölçüde olduğunu biliyor musun?",
+          "kontrol": "İlk ölçüde bir, ikinci ölçüde iki vuruş duyuluyor.",
+          "kurtarma": "Karışırsa ölçüleri ayrı ayrı çal, sonra birleştir.",
+          "ipucu": "Önce tek, sonra çift.",
+          "hedef": {
+            "vurus": "X - - - X - X -",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two-bar pattern",
+            "anlatim": "In the first bar, strike only on one. In the second bar, strike on one and three. Repeat the eight counts without stopping.",
+            "bak": "Do you know which bar you are in?",
+            "kurtarma": "If you get lost, play each bar on its own, then join them.",
+            "ipucu": "First one, then two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibraslap-3",
+      "enstruman": "vibraslap",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Hafif ve biraz güçlü",
+      "en": "Soft and a little firmer",
+      "alt": "Vuruş gücünü değiştir, tek şeyi değiştir",
+      "alt_en": "Change the force, one thing at a time",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Farkı dinle",
+          "anlatim": "Önce çok hafif, takırtı bitince biraz daha güçlü bir vuruş yap. İlk sese ve ardından sönen takırtıya kulak ver. Çubuğu bükme ve parçaları zorlama.",
+          "bak": "İki denemenin arasında ses tamamen sustu mu?",
+          "kontrol": "Hafif ve güçlü vuruşu birbirinden ayırabiliyorsun.",
+          "kurtarma": "Fark duyulmuyorsa hafif olanı daha da küçült.",
+          "ipucu": "Güç değil denetim ara.",
+          "en": {
+            "baslik": "Hear the difference",
+            "anlatim": "Make one very light strike and, once the rattle ends, a slightly firmer one. Listen to the attack and the fading rattle. Do not bend the rod or force any part.",
+            "bak": "Did the sound stop completely between tries?",
+            "kurtarma": "If you hear no difference, make the light one even smaller.",
+            "ipucu": "Look for control, not force."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hafif ölçü, güçlü ölçü",
+          "anlatim": "İlk ölçünün birinde hafif, ikinci ölçünün birinde biraz daha güçlü vur. Diğer sayılarda sus. Hızın iki ölçüde de aynı kalsın.",
+          "bak": "Güçlü vuruşta hızlanıyor musun?",
+          "kontrol": "Bir hafif, bir güçlü ses sırayla geliyor.",
+          "kurtarma": "Güçlü vuruş taşıyorsa kolunu değil avucunu küçük bir yoldan getir.",
+          "ipucu": "Ses değişir, sayı değişmez.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Light bar, firm bar",
+            "anlatim": "Strike lightly on one in the first bar, and a little more firmly on one in the second. Rest on the other counts. Keep the same speed in both bars.",
+            "bak": "Do you speed up on the firm strike?",
+            "kurtarma": "If the firm strike gets out of hand, bring the palm from a shorter distance.",
+            "ipucu": "The sound changes, the count does not."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç basamak",
+          "anlatim": "Üç vuruşu hafif, orta ve güçlü diye büyüt, dörtte sus. İkinci ölçüde aynı üç vuruşu güçlüden hafife doğru küçült ve yine sus.",
+          "bak": "Orta vuruş gerçekten ortada mı?",
+          "kontrol": "Önce büyüyen, sonra küçülen üç vuruş duyuyorsun.",
+          "kurtarma": "Üç basamak zorsa yalnız hafif ve güçlü ile çalış.",
+          "ipucu": "İlk ölçü tırmanır, ikinci iner.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Three steps",
+            "anlatim": "Grow the three strikes from light to medium to firm, then rest on four. In the second bar, shrink them from firm to light and rest again.",
+            "bak": "Is the middle strike really in the middle?",
+            "kurtarma": "If three steps are hard, use only light and firm.",
+            "ipucu": "The first bar climbs, the second comes down."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibraslap-4",
+      "enstruman": "vibraslap",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dörtte haber ver",
+      "en": "Announce on four",
+      "alt": "Yeni ölçüye kapı aç",
+      "alt_en": "Open the door to the next bar",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız dört",
+          "anlatim": "Bir, iki ve üçte sus, dörtte vur. Takırtı bir sonraki ölçünün başına sarksın. Bu, yeni bir bölümü haber vermek için kullanılabilir.",
+          "bak": "Üçe kadar elin sabırla bekliyor mu?",
+          "kontrol": "Vuruş ölçünün sonunda, takırtı yeni ölçünün başında duyuluyor.",
+          "kurtarma": "Erken vuruyorsan “bir, iki, üç”ü sesli söyle.",
+          "ipucu": "Bekle, sonra haber ver.",
+          "hedef": {
+            "vurus": "- - - X",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Only four",
+            "anlatim": "Rest on one, two and three, and strike on four. Let the rattle spill into the start of the next bar. It can be used to announce a new section.",
+            "bak": "Does your hand wait patiently until three?",
+            "kurtarma": "If you come in early, say “one, two, three” out loud.",
+            "ipucu": "Wait, then announce."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Haber ve varış",
+          "anlatim": "İlk ölçünün dördünde vur, hemen ardından ikinci ölçünün birinde yeniden vur ve üç sayı sus. İki vuruş yan yana gelir.",
+          "bak": "İkinci vuruş tam “bir”e mi denk geldi?",
+          "kontrol": "Dörtte ve birde art arda iki vuruş var.",
+          "kurtarma": "İkinci vuruş boğuksa elini ilkinden sonra daha çabuk çek.",
+          "ipucu": "Dört haber, bir varış.",
+          "hedef": {
+            "vurus": "- - - X X - - -",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Announce and arrive",
+            "anlatim": "Strike on four in the first bar, then again on one in the second bar, and rest for three counts. The two strikes sit side by side.",
+            "bak": "Did the second strike land exactly on “one”?",
+            "kurtarma": "If the second strike is dull, move your hand away faster after the first.",
+            "ipucu": "Four announces, one arrives."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Başta ve sonda",
+          "anlatim": "Birinci ölçünün birinde vur. İkinci ölçünün birinde ve dördünde vur. Öbür sayılarda sus, sonra hiç durmadan başa dön.",
+          "bak": "Sondaki vuruştan başa duraksamadan geçtin mi?",
+          "kontrol": "Tekrarda dört ve bir yan yana duyuluyor.",
+          "kurtarma": "Dönüşte takılırsan yalnız son vuruşla ilk vuruşu çalış.",
+          "ipucu": "Son vuruş, dönüş kapısıdır.",
+          "hedef": {
+            "vurus": "X - - - X - - X",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Start and end",
+            "anlatim": "Strike on one in the first bar. Strike on one and four in the second bar. Rest on the other counts, then go back to the start without stopping.",
+            "bak": "Did you pass from the last strike to the start without a pause?",
+            "kurtarma": "If the return trips you up, practise only the last and first strikes.",
+            "ipucu": "The last strike opens the way back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibraslap-5",
+      "enstruman": "vibraslap",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Baş aşağı çal",
+      "en": "Play it upside down",
+      "alt": "Topu uyluğuna ya da avucuna vur",
+      "alt_en": "Tap the ball on your thigh or palm",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çalgıyı çevir",
+          "anlatim": "Otur. Çalgıyı ters çevir, top aşağı baksın. Bu tutuşta elin topa gitmez, top uyluğuna ya da boş avucuna gider. Çubuğu yine ortasından tut.",
+          "bak": "Kutu boşta mı?",
+          "kontrol": "Top aşağıda, elin yalnız çubukta.",
+          "kurtarma": "Çubuk elinde dönüyorsa biraz daha sağlam kavra.",
+          "ipucu": "Bu kez top yürür.",
+          "en": {
+            "baslik": "Turn it over",
+            "anlatim": "Sit down. Turn the instrument over so the ball points down. In this hold your hand does not go to the ball; the ball goes to your thigh or free palm. Still hold the rod at its middle.",
+            "bak": "Is the box free?",
+            "kurtarma": "If the rod turns in your hand, hold it a little more firmly.",
+            "ipucu": "This time the ball travels."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uylukta iki vuruş",
+          "anlatim": "Topu birde ve üçte uyluğuna hafifçe vur, ikide ve dörtte sus. Küçük bir hareket yeter; canın yanıyorsa yolu kısalt.",
+          "bak": "Top hemen geri kalkıyor mu?",
+          "kontrol": "Birde ve üçte takırtı duyuluyor, bacağın acımıyor.",
+          "kurtarma": "Ses çıkmıyorsa topu uyluğunda bırakma, sektir.",
+          "ipucu": "Dokun ve kalk.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two taps on the thigh",
+            "anlatim": "Tap the ball lightly on your thigh on one and three, and rest on two and four. A small movement is enough; if it hurts, shorten the path.",
+            "bak": "Does the ball lift away at once?",
+            "kurtarma": "If there is no sound, do not leave the ball on your thigh; let it bounce.",
+            "ipucu": "Touch and lift."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki, sonra üç",
+          "anlatim": "İlk ölçüde birde ve üçte vur. İkinci ölçüde bir, iki ve üçte art arda vur, dörtte sus. İstersen uyluk yerine boş avucunu kullan.",
+          "bak": "Üç vuruşun arası eşit mi?",
+          "kontrol": "Önce iki, sonra üç vuruş sayabiliyorsun.",
+          "kurtarma": "Üç vuruş birbirine karışıyorsa daha hafif vur.",
+          "ipucu": "Seyrek başla, sonra sıklaş.",
+          "hedef": {
+            "vurus": "X - X - X X X -",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two, then three",
+            "anlatim": "In the first bar tap on one and three. In the second bar tap on one, two and three in a row, and rest on four. Use your free palm instead of the thigh if you like.",
+            "bak": "Are the three taps evenly spaced?",
+            "kurtarma": "If the three taps blur together, tap more lightly.",
+            "ipucu": "Begin sparse, then get closer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibraslap-6",
+      "enstruman": "vibraslap",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir sahne",
+      "en": "A little scene",
+      "alt": "Soru, cevap ve son vuruş",
+      "alt_en": "Question, answer and a last strike",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Soru cümlesi",
+          "anlatim": "İlk ölçüde bir, üç ve dörtte vur. İkinci ölçüde dört sayı sus ve takırtıyı sönene kadar dinle. Bu senin soru cümlen.",
+          "bak": "Susta elin rahat mı?",
+          "kontrol": "Üç vuruş ve ardından uzun bir sessizlik var.",
+          "kurtarma": "Acele ediyorsan susları parmağınla say.",
+          "ipucu": "Sorunun ardından bekle.",
+          "hedef": {
+            "vurus": "X - X X - - - -",
+            "tempo": 84,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The question",
+            "anlatim": "In the first bar strike on one, three and four. In the second bar rest for four counts and listen to the rattle until it fades. This is your question.",
+            "bak": "Is your hand relaxed in the rest?",
+            "kurtarma": "If you rush, count the rests on your fingers.",
+            "ipucu": "Wait after the question."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevap cümlesi",
+          "anlatim": "İlk ölçüde bu kez iki ve dörtte vur. İkinci ölçünün birinde son vuruşu yap ve sus. Bu kalıp soruya cevap verir.",
+          "bak": "İlk sayıda sustun mu?",
+          "kontrol": "Vuruşlar bu kez ikide ve dörtte, son vuruş birde.",
+          "kurtarma": "Zor geliyorsa bir ve üçte ayağını yere vur, elinle cevap ver.",
+          "ipucu": "Cevap ikide başlar.",
+          "hedef": {
+            "vurus": "- X - X X - - -",
+            "tempo": 84,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "In the first bar, strike on two and four this time. On one of the second bar, make the last strike and rest. This pattern answers the question.",
+            "bak": "Did you rest on the first count?",
+            "kurtarma": "If it is hard, tap your foot on one and three and answer with your hand.",
+            "ipucu": "The answer starts on two."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hepsini birleştir",
+          "anlatim": "Soruyu ve cevabı arka arkaya, on altı sayı boyunca çal. Soruyu hafif, cevabı biraz daha güçlü yap. En sonda takırtı sönene kadar kıpırdama.",
+          "bak": "İki cümlenin sınırı belli mi?",
+          "kontrol": "Soru ve cevap farklı güçte, son ses kendi kendine sönüyor.",
+          "kurtarma": "Uzun geliyorsa sekizer sayı çal, sonra birleştir.",
+          "ipucu": "Son takırtı da parçanın içinde.",
+          "hedef": {
+            "vurus": "X - X X - - - - - X - X X - - -",
+            "tempo": 84,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Put it together",
+            "anlatim": "Play the question and the answer in a row, sixteen counts in all. Make the question light and the answer a little firmer. At the end, stay still until the rattle fades.",
+            "bak": "Can you hear where one phrase ends?",
+            "kurtarma": "If it is too long, play eight counts at a time, then join them.",
+            "ipucu": "The last rattle belongs to the piece."
+          }
+        }
+      ]
+    }
+  ]
+}

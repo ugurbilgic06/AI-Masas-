@@ -1,0 +1,487 @@
+{
+ "dersler": [
+  {
+   "id": "yatga-1",
+   "enstruman": "yatga",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dizinde bir uç, yerde bir uç",
+   "en": "One end on your knee, one on the floor",
+   "alt": "Yerleşim, beş sesli akort ve yeşil tel",
+   "alt_en": "Placement, the five-note tuning and the green string",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yatgayı yerleştir",
+     "anlatim": "Sandalyeye otur. Yatganın baş ucunu sağ dizinin üstüne koy, öbür ucu yere yakın dursun. En ince teller sana en yakın olsun. Çalgı uzundur, taşırken birinden yardım iste.",
+     "bak": "Baş ucu sağ dizinde kaymadan duruyor mu?",
+     "kontrol": "Çalgıyı tutmadan da yerinde duruyor.",
+     "kurtarma": "Kayıyorsa çalgıyı bir sehpaya koy, bu da kullanılan bir yoldur.",
+     "ipucu": "Baş dizde, kuyruk aşağıda.",
+     "en": {
+      "baslik": "Place the yatga",
+      "anlatim": "Sit on a chair. Rest the head end of the yatga on your right knee and let the other end come down near the floor. The thinnest strings should be closest to you. It is a long instrument, so ask for help when you carry it.",
+      "bak": "Does the head end stay on your right knee without slipping?",
+      "kurtarma": "If it slips, put the instrument on a stand, which players also do.",
+      "ipucu": "Head on the knee, tail down low."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Beş sesi dinle",
+     "anlatim": "Telleri sırayla çek ve akort cihazına bak. Yaygın akortta yalnız beş ses döner: Do, Re, Mi, Sol, La, yani C, D, E, G, A. Yeşil teller çoğunlukla La olur. Tutmayan teli zorlayıp germe, bilen birinden yardım al.",
+     "bak": "Cihaz beş harften başka bir harf gösteriyor mu?",
+     "kontrol": "Fa ve Si hiç çıkmıyor.",
+     "kurtarma": "Harf azıcık kaymışsa o telin altındaki eşiği çok az oynat.",
+     "ipucu": "Beş ses, sonra baştan.",
+     "en": {
+      "baslik": "Listen to five notes",
+      "anlatim": "Pluck the strings in order and watch a tuner. In the common tuning only five notes go round: C, D, E, G, A. The green strings are usually A. Do not force a string tighter if it is off; ask someone who knows.",
+      "bak": "Does the tuner show any letter other than these five?",
+      "kurtarma": "If a letter is slightly off, move the bridge under that string a tiny bit.",
+      "ipucu": "Five notes, then round again."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yeşil tel: La",
+     "anlatim": "Cihazda A4 veren yeşil teli bul. Sağ elinin tırnağıyla ya da mızrapla, eşiğin sağ yanından çek. Her sesi iki sayı bekle. Dört kez çal.",
+     "bak": "Eşiğin sağ yanında mısın?",
+     "kontrol": "Dört La da sönmeden ikinci sayıya ulaşıyor.",
+     "kurtarma": "Ses hemen ölürse parmağını telden çabuk uzaklaştır.",
+     "ipucu": "Eşiğin sağı çalar.",
+     "en": {
+      "baslik": "The green string: A",
+      "anlatim": "Find the green string that reads A4 on the tuner. Pluck it with the nail or pick of your right hand, on the right side of the bridge. Let each note last two counts. Play it four times.",
+      "bak": "Are you on the right side of the bridge?",
+      "kurtarma": "If the sound dies at once, take your finger away from the string faster.",
+      "ipucu": "The right side of the bridge sings.",
+      "yer": "Green string, right of the bridge"
+     },
+     "hedef": {
+      "notalar": "A4 A4 A4 A4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Yeşil tel, eşiğin sağı"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Komşu tel: Sol",
+     "anlatim": "Yeşil telden bir tel uzağa geç: Sol. İkisini sırayla çal: La, Sol, La, Sol. Her ses iki sayı. Uzaklaştıkça sesler kalınlaşır.",
+     "bak": "Sol, La sesinden kalın mı?",
+     "kontrol": "İki ayrı ses duyuyorsun, araya başka tel karışmıyor.",
+     "kurtarma": "Yanlış tele değiyorsan önce bakarak, sesi çıkarmadan yerini göster.",
+     "ipucu": "Uzak tel, kalın ses.",
+     "en": {
+      "baslik": "The next string: G",
+      "anlatim": "Move one string away from the green one: G. Play them in turn: A, G, A, G, two counts each. The strings get lower as they get farther from you.",
+      "bak": "Is G lower than A?",
+      "kurtarma": "If you hit the wrong string, first point to it silently while looking.",
+      "ipucu": "Farther string, lower note.",
+      "yer": "Green string and the next one away"
+     },
+     "hedef": {
+      "notalar": "A4 G4 A4 G4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Yeşil tel ve bir uzağı"
+     }
+    }
+   ]
+  },
+  {
+   "id": "yatga-2",
+   "enstruman": "yatga",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Beş basamaklı merdiven",
+   "en": "A ladder of five steps",
+   "alt": "Do, Re, Mi, Sol, La inişi ve çıkışı",
+   "alt_en": "C, D, E, G, A down and up",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Aşağı in",
+     "anlatim": "Yeşil La telinden başla ve her seferinde bir tel uzağa git: La, Sol, Mi, Re, Do. İlk dört ses birer sayı, son Do dört sayı.",
+     "bak": "Hiç tel atlamadan mı gidiyorsun?",
+     "kontrol": "Beş ses kalınlaşarak iniyor.",
+     "kurtarma": "Kaybolursan yeşil tele dön, o senin işaretin.",
+     "ipucu": "Her adım bir tel.",
+     "en": {
+      "baslik": "Walk down",
+      "anlatim": "Start on the green A string and move one string farther each time: A, G, E, D, C. The first four notes last one count, the last C four counts.",
+      "bak": "Are you moving without skipping a string?",
+      "kurtarma": "If you get lost, go back to the green string; it is your landmark.",
+      "ipucu": "One step, one string.",
+      "yer": "From the green string, moving away"
+     },
+     "hedef": {
+      "notalar": "A4 G4 E4 D4 C4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 56,
+      "yer": "Yeşil telden başlayıp uzağa doğru"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yukarı çık",
+     "anlatim": "Şimdi Do telinden kendine doğru gel: Do, Re, Mi, Sol, La. Mi ile Sol arasında eşikler biraz daha aralıklı durur. Son La dört sayı sürsün.",
+     "bak": "Mi ile Sol arasında daha geniş bir adım duyuyor musun?",
+     "kontrol": "Beş ses inceliyor ve yeşil telde bitiyor.",
+     "kurtarma": "Acele ediyorsan sayıları sesli söyle.",
+     "ipucu": "Uzaktan kendine.",
+     "en": {
+      "baslik": "Walk up",
+      "anlatim": "Now come toward yourself from the C string: C, D, E, G, A. The bridges stand a little farther apart between E and G. Hold the last A for four counts.",
+      "bak": "Do you hear a wider step between E and G?",
+      "kurtarma": "If you rush, say the counts aloud.",
+      "ipucu": "From far to near.",
+      "yer": "From the C string to the green string"
+     },
+     "hedef": {
+      "notalar": "C4 D4 E4 G4 A4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 56,
+      "yer": "Do telinden yeşil tele"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Birer tel atla",
+     "anlatim": "Bu kez araya boşluk koy: La, Mi, Sol, Re, Mi, Do. Her ses bir sayı, son Do üç sayı. Elin atlarken gözün gideceğin telde olsun.",
+     "bak": "Gözün elinden önce tele varıyor mu?",
+     "kontrol": "Altı ses de temiz, atlarken ses çarpmıyor.",
+     "kurtarma": "İki telin arasında kalıyorsan ilk üç sesi ayrı çalış.",
+     "ipucu": "Önce göz, sonra el.",
+     "en": {
+      "baslik": "Skip a string",
+      "anlatim": "This time leave gaps: A, E, G, D, E, C. One count each, and three counts for the last C. Keep your eyes on the string you are going to.",
+      "bak": "Do your eyes reach the string before your hand?",
+      "kurtarma": "If you land between strings, practise the first three notes alone.",
+      "ipucu": "Eyes first, hand second.",
+      "yer": "Skipping one string"
+     },
+     "hedef": {
+      "notalar": "A4 E4 G4 D4 E4 C4",
+      "sureler": "1 1 1 1 1 3",
+      "tempo": 56,
+      "yer": "Bir tel atlayarak"
+     }
+    }
+   ]
+  },
+  {
+   "id": "yatga-3",
+   "enstruman": "yatga",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Uzaktaki ikiz",
+   "en": "The faraway twin",
+   "alt": "Aynı sesin sekizlisi",
+   "alt_en": "The same note an octave apart",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İki yeşil tel",
+     "anlatim": "Sana daha yakın olan öteki yeşil teli bul: o da La, ama ince. Kalın La, ince La, kalın La, ince La çal. Her ses iki sayı.",
+     "bak": "İkisi aynı sesin incesi ve kalını gibi mi?",
+     "kontrol": "İki La birbirine benziyor, yalnız boyu değişiyor.",
+     "kurtarma": "Benzemiyorsa cihazda A4 ve A5 yazdığına bak.",
+     "ipucu": "Yeşilden yeşile.",
+     "en": {
+      "baslik": "Two green strings",
+      "anlatim": "Find the other green string, closer to you: it is also A, but high. Play low A, high A, low A, high A, two counts each.",
+      "bak": "Do they sound like a low and a high version of one note?",
+      "kurtarma": "If not, check that the tuner reads A4 and A5.",
+      "ipucu": "Green to green.",
+      "yer": "The two green strings"
+     },
+     "hedef": {
+      "notalar": "A4 A5 A4 A5",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "İki yeşil tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sekizli zinciri",
+     "anlatim": "Yatgada sekizliyle çekmek bilinen bir çalış biçimidir. Kalın Re, ince Re; kalın Mi, ince Mi; kalın Sol, ince Sol; sonra iki La. Hepsi birer sayı.",
+     "bak": "Her çiftte aynı harfi mi buluyorsun?",
+     "kontrol": "Dört çift, dört benzeyen ses.",
+     "kurtarma": "Bir çift uymuyorsa araya beş tel saydığını kontrol et.",
+     "ipucu": "Beş tel ötede ikizi var.",
+     "en": {
+      "baslik": "Octave chain",
+      "anlatim": "Pulling octaves is a known way of playing the yatga. Low D, high D; low E, high E; low G, high G; then the two A strings. All one count.",
+      "bak": "Do you find the same letter in each pair?",
+      "kurtarma": "If a pair does not match, check that you moved five strings.",
+      "ipucu": "Its twin is five strings away.",
+      "yer": "Each note and the string five closer"
+     },
+     "hedef": {
+      "notalar": "D4 D5 E4 E5 G4 G5 A4 A5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 56,
+      "yer": "Her ses ve beş tel yakını"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sekizlide sus",
+     "anlatim": "Yalnız iki yeşil teli kullan. X tek çekiş, - sus demektir. Kalın La birde, ince La ikide; üçte sus, dörtte kalın La. İki kez çal.",
+     "bak": "Üçüncü sayı gerçekten boş mu?",
+     "kontrol": "Bir, iki, boşluk, dört diye duyuluyor.",
+     "kurtarma": "Boşluğu dolduruyorsan üçte elini havada tut.",
+     "ipucu": "Sus da sayılır.",
+     "en": {
+      "baslik": "A rest in the octave",
+      "anlatim": "Use only the two green strings. X is one pluck, - is a rest. Low A on one, high A on two, rest on three, low A on four. Play it twice.",
+      "bak": "Is count three really empty?",
+      "kurtarma": "If you fill the gap, hold your hand in the air on three.",
+      "ipucu": "A rest counts too."
+     },
+     "hedef": {
+      "vurus": "X X - X X X - X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "yatga-4",
+   "enstruman": "yatga",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Bir sayıya iki ses",
+   "en": "Two notes in one count",
+   "alt": "Yarım vuruşlar ve art arda çekiş",
+   "alt_en": "Half counts and repeated plucks",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Önce düz yürüyüş",
+     "anlatim": "Yeşil telde sekiz sayı çal, ama her dördüncü sayıda sus. Bir, iki, üç, sus. Bunu iki kez yap. Ayağın her sayıda yere vursun.",
+     "bak": "Ayağın susta da vuruyor mu?",
+     "kontrol": "Üç ses, bir boşluk; iki kez aynı.",
+     "kurtarma": "Ayak duruyorsa önce yalnız ayağınla say.",
+     "ipucu": "Ayak hiç susmaz.",
+     "en": {
+      "baslik": "A plain walk first",
+      "anlatim": "Play eight counts on the green string, but rest on every fourth: one, two, three, rest. Do it twice. Tap your foot on every count.",
+      "bak": "Does your foot tap on the rest too?",
+      "kurtarma": "If your foot stops, count with the foot alone first.",
+      "ipucu": "The foot never rests."
+     },
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkiye böl",
+     "anlatim": "La telinde: bir uzun, iki kısa, bir uzun, iki kısa. Uzun ses bir sayı, kısa ses yarım sayı. Sonra Sol telinde aynısını yap.",
+     "bak": "İki kısa ses tek sayıya sığıyor mu?",
+     "kontrol": "Uzun, kısa kısa, uzun, kısa kısa diye duyuluyor.",
+     "kurtarma": "Kısalar taşarsa daha küçük bir çekiş yap.",
+     "ipucu": "Kısa ses, küçük hareket.",
+     "en": {
+      "baslik": "Split it in two",
+      "anlatim": "On the A string: one long, two short, one long, two short. A long note is one count, a short note half a count. Then do the same on the G string.",
+      "bak": "Do two short notes fit in one count?",
+      "kurtarma": "If the short notes spill over, use a smaller pluck.",
+      "ipucu": "Short note, small move.",
+      "yer": "Green string, then its neighbour"
+     },
+     "hedef": {
+      "notalar": "A4 A4 A4 A4 A4 A4 G4 G4 G4 G4 G4 G4",
+      "sureler": "1 0.5 0.5 1 0.5 0.5 1 0.5 0.5 1 0.5 0.5",
+      "tempo": 60,
+      "yer": "Yeşil tel, sonra komşusu"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa seslerle in",
+     "anlatim": "Yarımlar yürüsün: La Sol Mi Sol, dördü yarımşar sayı; Mi iki sayı. Sonra Sol Mi Re Mi yarımşar; Do iki sayı. Uzun sesi sonuna kadar dinle.",
+     "bak": "Uzun Mi ve uzun Do acele etmeden sürüyor mu?",
+     "kontrol": "Koşup duran, koşup duran iki cümle duyuyorsun.",
+     "kurtarma": "Takılıyorsan yalnız ilk beş sesi yavaş çal.",
+     "ipucu": "Koş, dur, dinle.",
+     "en": {
+      "baslik": "Run down in short notes",
+      "anlatim": "Let the halves walk: A G E G at half a count each, then E for two counts. Then G E D E at half a count each, and C for two counts. Listen to the long note to its end.",
+      "bak": "Do the long E and the long C last without rushing?",
+      "kurtarma": "If you stumble, play only the first five notes slowly.",
+      "ipucu": "Run, stop, listen.",
+      "yer": "Green string and the four strings beyond"
+     },
+     "hedef": {
+      "notalar": "A4 G4 E4 G4 E4 G4 E4 D4 E4 C4",
+      "sureler": "0.5 0.5 0.5 0.5 2 0.5 0.5 0.5 0.5 2",
+      "tempo": 54,
+      "yer": "Yeşil tel ve uzağındaki dört tel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "yatga-5",
+   "enstruman": "yatga",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sol el sesi büker",
+   "en": "The left hand bends the note",
+   "alt": "Eşiğin solundan basmak ve titretmek",
+   "alt_en": "Pressing left of the bridge, and vibrato",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol eli koy",
+     "anlatim": "Sol elinin işaret ve orta parmağını Mi telinin üstüne, eşiğin sol yanına koy. Başparmak ve yüzük parmağı destek olur. Sağ el her zamanki yerinde, eşiğin sağında kalsın.",
+     "bak": "İki elin eşiğin iki ayrı yanında mı?",
+     "kontrol": "Sol parmakların telin üstünde, henüz bastırmadan duruyor.",
+     "kurtarma": "Parmakların kasılıyorsa elini kaldır, silkele, yeniden koy.",
+     "ipucu": "Solda bük, sağda çek.",
+     "en": {
+      "baslik": "Place the left hand",
+      "anlatim": "Put the index and middle fingers of your left hand on the E string, on the left side of the bridge. The thumb and ring finger support them. The right hand stays in its usual place, right of the bridge.",
+      "bak": "Are your hands on opposite sides of the bridge?",
+      "kurtarma": "If your fingers tense up, lift the hand, shake it and place it again.",
+      "ipucu": "Bend on the left, pluck on the right."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Mi iken Fa",
+     "anlatim": "Mi telini çek: düz ses. Sonra solda tele yavaşça bas ve yeniden çek: ses yarım ses incelir, Fa olur. Bırak, Mi geri gelsin. Mi, Fa, Mi; her biri iki sayı. Teli sonuna kadar zorlama.",
+     "bak": "Basınca ses inceliyor mu?",
+     "kontrol": "Tel aynı, ama arada yeni bir ses duyuyorsun.",
+     "kurtarma": "Çok inceliyorsa az bas; cihaz F göstersin.",
+     "ipucu": "Bas, incelsin; bırak, dönsün.",
+     "en": {
+      "baslik": "E becomes F",
+      "anlatim": "Pluck the E string: the plain note. Then press the string slowly on the left and pluck again: it rises a half step to F. Let go and E comes back. E, F, E, two counts each. Do not push the string to its limit.",
+      "bak": "Does the note rise when you press?",
+      "kurtarma": "If it rises too far, press less; the tuner should show F.",
+      "ipucu": "Press to rise, release to return.",
+      "yer": "E string; press left of the bridge for F"
+     },
+     "hedef": {
+      "notalar": "E4 F4 E4",
+      "sureler": "2 2 2",
+      "tempo": 60,
+      "yer": "Mi teli; Fa için eşiğin solundan bas"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Titreyen La",
+     "anlatim": "Yeşil teli bir kez çek ve dört sayı sürdür. O sırada solda tele küçük küçük bas bırak: ses titrer. Bunu iki kez yap. İlk La düz olsun, ikinci La titresin.",
+     "bak": "İki La arasındaki farkı duyuyor musun?",
+     "kontrol": "Biri düz, biri dalgalı iki uzun ses.",
+     "kurtarma": "Dalga çok büyükse parmağını telden kaldırmadan daha az bas.",
+     "ipucu": "Küçük bas, küçük dalga.",
+     "en": {
+      "baslik": "A trembling A",
+      "anlatim": "Pluck the green string once and let it last four counts. Meanwhile press and release lightly on the left: the note trembles. Do it twice. Keep the first A plain and let the second one tremble.",
+      "bak": "Can you hear the difference between the two?",
+      "kurtarma": "If the wave is too big, press less without lifting your finger.",
+      "ipucu": "Small press, small wave.",
+      "yer": "Green string; the shake is left of the bridge"
+     },
+     "hedef": {
+      "notalar": "A4 A4",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Yeşil tel; titreme eşiğin solunda"
+     }
+    }
+   ]
+  },
+  {
+   "id": "yatga-6",
+   "enstruman": "yatga",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Kendi küçük ezgin",
+   "en": "Your own small tune",
+   "alt": "Soru, cevap ve bitiş",
+   "alt_en": "Question, answer and ending",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Bu, ders için yazılmış bir alıştırma ezgisidir. Soru şöyle: Mi Sol La Sol birer sayı, Mi iki sayı, Re iki sayı. Re havada kalır, bitmemiş gibi durur.",
+     "bak": "Son Re seni devam etmeye çağırıyor mu?",
+     "kontrol": "Altı ses duydun, ezgi açık kaldı.",
+     "kurtarma": "Tel arıyorsan sesleri önce adlarıyla söyle.",
+     "ipucu": "Re'de bitmez, bekler.",
+     "en": {
+      "baslik": "Question",
+      "anlatim": "This is a practice tune written for the lesson. The question goes: E G A G one count each, E two counts, D two counts. The D hangs there as if unfinished.",
+      "bak": "Does the last D invite you to go on?",
+      "kurtarma": "If you search for strings, say the note names first.",
+      "ipucu": "D does not end, it waits.",
+      "yer": "Open strings"
+     },
+     "hedef": {
+      "notalar": "E4 G4 A4 G4 E4 D4",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60,
+      "yer": "Boş teller"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap aynı başlar, başka biter: Mi Sol La Sol birer sayı, sonra Mi ve Re birer sayı, en sonda Do iki sayı. Do eve dönmek gibidir.",
+     "bak": "Do gelince ezgi bitmiş gibi mi?",
+     "kontrol": "Yedi ses, sonunda dinlenen bir Do.",
+     "kurtarma": "Sonu karışıyorsa yalnız Mi, Re, Do çal.",
+     "ipucu": "Do evdir.",
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "The answer starts the same and ends differently: E G A G one count each, then E and D one count each, and C two counts at the end. C feels like coming home.",
+      "bak": "Does the tune sound finished on C?",
+      "kurtarma": "If the ending is muddled, play only E, D, C.",
+      "ipucu": "C is home.",
+      "yer": "Open strings"
+     },
+     "hedef": {
+      "notalar": "E4 G4 A4 G4 E4 D4 C4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Aynı beş sesle sen konuş",
+     "anlatim": "Şimdi soruyu sen uydur. Do, Re, Mi, Sol, La tellerinden istediklerini seç, son sesin Do olmasın. Sonra bir cevap bul ve Do ile bitir. İstersen bir sesi sol elinle titret.",
+     "bak": "Cevabın Do'da dinleniyor mu?",
+     "kontrol": "Kendi sorunu ve cevabını arka arkaya çalabiliyorsun.",
+     "kurtarma": "Aklına bir şey gelmezse yalnız üç sesle başla.",
+     "ipucu": "Az ses de yeter.",
+     "en": {
+      "baslik": "Speak with the same five notes",
+      "anlatim": "Now make up the question yourself. Choose any of the C, D, E, G and A strings, but do not end on C. Then find an answer and finish on C. If you like, let one note tremble with your left hand.",
+      "bak": "Does your answer rest on C?",
+      "kurtarma": "If nothing comes, start with only three notes.",
+      "ipucu": "A few notes are enough."
+     }
+    }
+   ]
+  }
+ ]
+}

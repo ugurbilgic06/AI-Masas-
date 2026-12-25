@@ -1,0 +1,364 @@
+{
+ "dersler": [
+  {
+   "id": "igil-1",
+   "enstruman": "igil",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "At başlı kemençe",
+   "en": "The horse-head fiddle",
+   "alt": "Oturuş, alttan yay tutuşu ve boş tel",
+   "alt_en": "Seat, underhand bow and open string",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Bacaklarının arasına al",
+     "anlatim": "Yere ya da sandalyeye otur. Damla biçimli gövdeyi bacaklarının arasına ya da kucağına yerleştir. Sap dike yakın dursun, tepesi yukarı baksın. Gövdeyi bacaklarınla ezme, yalnız dengele.",
+     "bak": "Sap dike yakın mı?",
+     "kontrol": "Çalgı, sol elini gevşettiğinde de devrilmiyor.",
+     "kurtarma": "Gövde kayıyorsa oturuşunu alçalt ya da yükselt.",
+     "ipucu": "Dengede, sıkmadan.",
+     "en": {
+      "baslik": "Between your legs",
+      "anlatim": "Sit on the floor or on a chair. Place the teardrop-shaped body between your legs or in your lap. The neck is nearly upright with its top pointing up. Do not crush the body with your legs, just balance it.",
+      "bak": "Is the neck nearly upright?",
+      "kurtarma": "If the body slips, sit lower or higher.",
+      "ipucu": "Balanced, not squeezed."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Yayı alttan tut",
+     "anlatim": "İgilin yayı alttan kavranır: sağ elini yayın altına getir, çubuğu gevşekçe al. Telin yanında, havada, sağa ve sola yavaşça götür. Eline ağır gelirse bırakıp dinlen.",
+     "bak": "Elin yayın altında mı?",
+     "kontrol": "Yay havada düz bir yolda gidip geliyor.",
+     "kurtarma": "Parmakların beyazlıyorsa fazla sıkıyorsun, gevşet.",
+     "ipucu": "El altta, tutuş gevşek.",
+     "en": {
+      "baslik": "Hold the bow from below",
+      "anlatim": "The igil bow is held with an underhand grip: bring your right hand under the bow and take the stick loosely. Move it slowly right and left in the air beside the strings. If your hand gets tired, put it down and rest.",
+      "bak": "Is your hand under the bow?",
+      "kurtarma": "If your fingers turn white, you are squeezing; loosen up.",
+      "ipucu": "Hand below, loose grip."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İlk at kılı sesi",
+     "anlatim": "Eski igillerde hem tel hem yay at kılındandır. Tek bir boş tele yayı değdir: A bir yöne, Y öbür yöne, - sus. Bir yay, bir sus; toplam dört yay. Sesi viyolonsele benzetenler var, sen neye benzetiyorsun?",
+     "bak": "Yay yalnız bir tele mi sürtüyor?",
+     "kontrol": "Dört koyu ses ve aralarında sessizlik.",
+     "kurtarma": "Ses çıkmıyorsa yayı biraz daha yavaş götür.",
+     "ipucu": "Yavaş başla, dinle.",
+     "en": {
+      "baslik": "The first horsehair sound",
+      "anlatim": "On old igils both the strings and the bow are horsehair. Touch the bow to one open string: A one way, Y the other way, - is a rest. One bow, one rest, four bows in all. Some compare the sound to a cello; what does it remind you of?",
+      "bak": "Is the bow rubbing only one string?",
+      "kurtarma": "If no sound comes, move the bow a little slower.",
+      "ipucu": "Start slowly, listen."
+     },
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 58,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "igil-2",
+   "enstruman": "igil",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İki telin arası",
+   "en": "Between two strings",
+   "alt": "Kalın tel, ince tel ve ikisi birden",
+   "alt_en": "Low string, high string, and both",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın ve ince",
+     "anlatim": "D kalın boş tel, T ince boş tel demek. İki D, iki T, bir daha iki D, iki T. İki telin arası beşlidir, dörtlü akortlayanlar da var.",
+     "bak": "Tel değiştirirken yay düz kalıyor mu?",
+     "kontrol": "İki kalın, iki ince; iki kez.",
+     "kurtarma": "Öbür tele de değiyorsan yayın eğimini azıcık değiştir.",
+     "ipucu": "Önce kalın, sonra ince.",
+     "en": {
+      "baslik": "Low and high",
+      "anlatim": "D means the low open string, T the high open string. Two D, two T, then two D, two T again. The strings are a fifth apart, and some players tune them a fourth apart.",
+      "bak": "Does the bow stay straight when you change strings?",
+      "kurtarma": "If you touch the other string too, change the tilt of the bow a little.",
+      "ipucu": "Low first, then high."
+     },
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Her sayıda değiştir",
+     "anlatim": "Şimdi tel her sayıda değişsin: D T D T, sonra D D T, sus. D kalın, T ince, - sus. Son boşlukta yayı ince telin üstünde beklet.",
+     "bak": "Değişim sayının tam başında mı?",
+     "kontrol": "Bir aşağı bir yukarı giden sesler, sonra kısa bir durak.",
+     "kurtarma": "Geç kalıyorsan daha küçük yay kullan.",
+     "ipucu": "Küçük yay, çabuk geçiş.",
+     "en": {
+      "baslik": "Change on every count",
+      "anlatim": "Now change the string on every count: D T D T, then D D T, rest. D is low, T high, - a rest. In the last gap let the bow wait on the high string.",
+      "bak": "Does the change fall right on the count?",
+      "kurtarma": "If you are late, use less bow.",
+      "ipucu": "Small bow, quick change."
+     },
+     "hedef": {
+      "desen": "DTDTDDT-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İkisi birden",
+     "anlatim": "Yayı iki telin ikisine birden değdir. A bir yöne, Y öbür yöne. Dört uzun yay çal. İki ses birbirine karışınca akordun iyi olup olmadığını da duyarsın.",
+     "bak": "İki tel de duyuluyor mu?",
+     "kontrol": "Dolgun, çift sesli dört uzun yay.",
+     "kurtarma": "Biri kayboluyorsa yayı iki telin ortasına al.",
+     "ipucu": "İki tel, tek nefes.",
+     "en": {
+      "baslik": "Both at once",
+      "anlatim": "Let the bow touch both strings together. A one way, Y the other. Play four long bows. When the two notes blend you can also hear whether they are well tuned.",
+      "bak": "Can you hear both strings?",
+      "kurtarma": "If one vanishes, bring the bow to the middle of the two strings.",
+      "ipucu": "Two strings, one breath."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 32,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "igil-3",
+   "enstruman": "igil",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Teli bastırma, dokun",
+   "en": "Touch, do not press",
+   "alt": "Sapta perde yok, parmak hafif",
+   "alt_en": "No frets, light fingers",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tüy gibi parmak",
+     "anlatim": "İgilin sapında perde yoktur ve tel sapa bastırılmaz. Sol elinin bir parmağını, tırnağıyla ya da ucuyla, ince tele yandan hafifçe değdir. Tel sapa ulaşmasın, arada boşluk kalsın.",
+     "bak": "Telin altından sapı hâlâ görüyor musun?",
+     "kontrol": "Parmak tele değiyor, tel sapa değmiyor.",
+     "kurtarma": "Tel sapa yapışıyorsa parmağını geri çek.",
+     "ipucu": "Dokun, itme.",
+     "en": {
+      "baslik": "A finger like a feather",
+      "anlatim": "The igil neck has no frets and the string is not pressed down to it. Touch the high string lightly with one finger of your left hand, using the nail or the fingertip. The string must not reach the neck; leave a gap.",
+      "bak": "Can you still see the neck under the string?",
+      "kurtarma": "If the string sticks to the neck, draw your finger back.",
+      "ipucu": "Touch, do not push."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş ses, dokunulan ses",
+     "anlatim": "Yalnız ince teli kullan. D bu telin boş sesi, T parmağının hafifçe dokunduğu ses. D, sus, T, sus; bir daha. Her sesin geri dönüşünü dinlemek için arada bir sayı bekle.",
+     "bak": "T, D'den daha ince mi?",
+     "kontrol": "Parmak gelince ses değişiyor, gidince eskisine dönüyor.",
+     "kurtarma": "T fısıltı gibi kalıyorsa yayı biraz daha dolgun değdir.",
+     "ipucu": "Yay güçlü, parmak hafif.",
+     "en": {
+      "baslik": "Open note, touched note",
+      "anlatim": "Use only the high string. D is its open note, T the note when your finger touches it lightly. D, rest, T, rest; and again. Wait one count between them to hear each change.",
+      "bak": "Is T higher than D?",
+      "kurtarma": "If T stays a whisper, let the bow touch a little more fully.",
+      "ipucu": "Strong bow, light finger."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 58,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki ayrı yer",
+     "anlatim": "Aynı telde ikinci bir yer bul: sapta daha aşağıda, gövdeye daha yakın. Buna K diyelim; en ince ses o. D T K, sus; K T D, sus. Perde olmadığı için yerleri kulağınla arayacaksın.",
+     "bak": "K en ince ses mi?",
+     "kontrol": "Üç basamak çıkıp üç basamak iniyorsun.",
+     "kurtarma": "Yerleri kaybediyorsan önce yalnız D ile T arasında çalış.",
+     "ipucu": "Kulağın sana yolu gösterir.",
+     "en": {
+      "baslik": "Two different places",
+      "anlatim": "Find a second place on the same string: lower on the neck, closer to the body. Call it K; it is the highest note. D T K, rest; K T D, rest. There are no frets, so you search for the places with your ear.",
+      "bak": "Is K the highest note?",
+      "kurtarma": "If you lose the places, work only between D and T first.",
+      "ipucu": "Your ear shows the way."
+     },
+     "hedef": {
+      "desen": "DTK-KTD-",
+      "tempo": 54,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "igil-4",
+   "enstruman": "igil",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yürü, koş, dur",
+   "en": "Walk, run, stop",
+   "alt": "Yarım sayılık yaylar ve üçlü ölçü",
+   "alt_en": "Half-count bows and a measure of three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yürüyüş ve koşu",
+     "anlatim": "D kalın boş tel. Her sayı ikiye bölünür. Önce iki yürüyüş: D, sus, D, sus. Sonra dört koşu: D D D D. Hepsini bir kez daha. Kalıp ders için yazıldı.",
+     "bak": "Koşarken sayı aynı hızda mı?",
+     "kontrol": "İki ağır adım, dört hızlı adım; iki kez.",
+     "kurtarma": "Koşu dağılıyorsa yayı küçült.",
+     "ipucu": "Adım büyük, koşu küçük yay.",
+     "en": {
+      "baslik": "Walk and run",
+      "anlatim": "D is the low open string. Each count is split in two. First two walking steps: D, rest, D, rest. Then four running steps: D D D D. Once more from the top. The pattern was written for the lesson.",
+      "bak": "Does the count keep its speed while you run?",
+      "kurtarma": "If the run falls apart, use less bow.",
+      "ipucu": "Big bow to walk, small bow to run."
+     },
+     "hedef": {
+      "desen": "D-D-DDDDD-D-DDDD",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü salınım",
+     "anlatim": "Boş ince telde bir iki üç say. Birde geniş yay, iki ve üçte dar yay. A bir yön, Y öbür yön. Üç kez üçlü çal, dördüncüde yalnız biri çal ve sus.",
+     "bak": "Birin ağırlığı duyuluyor mu?",
+     "kontrol": "Üç dolu salınım, sonunda tek ses.",
+     "kurtarma": "Salınım düzleşiyorsa birde yayı daha uzun götür.",
+     "ipucu": "Geniş, dar, dar.",
+     "en": {
+      "baslik": "Swing in three",
+      "anlatim": "On the open high string count one two three. A wide bow on one, narrow bows on two and three. A is one direction, Y the other. Play three groups, and in the fourth play only the one and rest.",
+      "bak": "Can you hear the weight of the one?",
+      "kurtarma": "If the swing goes flat, make the bow longer on one.",
+      "ipucu": "Wide, narrow, narrow."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y A Y - -",
+      "tempo": 78,
+      "olcu": 3
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın bir, ince iki üç",
+     "anlatim": "Üçlüye iki teli kat: birde D kalın tel, iki ve üçte T ince tel. Dört üçlü çal. Yayı birden sonra çabucak ince tele geçir.",
+     "bak": "D hep üçlünün başında mı?",
+     "kontrol": "Dönüp duran dört üçlü.",
+     "kurtarma": "Geçiş takılıyorsa önce sesleri söyleyerek say.",
+     "ipucu": "Kalın, ince, ince.",
+     "en": {
+      "baslik": "Low one, high two three",
+      "anlatim": "Bring both strings into the group of three: D the low string on one, T the high string on two and three. Play four groups. Move the bow quickly to the high string after one.",
+      "bak": "Is D always at the start of the group?",
+      "kurtarma": "If the change sticks, first count by naming the sounds.",
+      "ipucu": "Low, high, high."
+     },
+     "hedef": {
+      "desen": "DTTDTTDTTDTT",
+      "tempo": 78,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "igil-5",
+   "enstruman": "igil",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Bozkırda kısa bir yol",
+   "en": "A short road on the steppe",
+   "alt": "Boş ve dokunulan seslerle küçük parça",
+   "alt_en": "A small piece with open and touched notes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yola çık",
+     "anlatim": "Bu parça ders için yazıldı. D kalın boş tel, T ince boş tel, K ince telde hafif dokunuş. Birinci cümle: D D T T, K T D, sus. Hepsi birer sayı.",
+     "bak": "K'de parmağın teli bastırmıyor, değil mi?",
+     "kontrol": "Çıkan ve başa dönen bir cümle.",
+     "kurtarma": "K çıkmıyorsa onun yerine T çal, sonra yeniden dene.",
+     "ipucu": "Kalından inceye, geri.",
+     "en": {
+      "baslik": "Set out",
+      "anlatim": "This piece was written for the lesson. D is the low open string, T the high open string, K a light touch on the high string. First phrase: D D T T, K T D, rest. All one count.",
+      "bak": "You are not pressing on K, are you?",
+      "kurtarma": "If K will not speak, play T in its place and try again later.",
+      "ipucu": "From low to high and back."
+     },
+     "hedef": {
+      "desen": "DDTTKTD-",
+      "tempo": 62,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Koş ve dön",
+     "anlatim": "İkinci cümlede her sayı ikiye bölünür. D sus D D, T sus T T; sonra K sus T sus, D sus sus sus. Harfler aynı: D kalın, T ince, K dokunuş.",
+     "bak": "Kısa çiftler telaşsız mı?",
+     "kontrol": "İki kez koşan, sonra ağır ağır inen bir cümle.",
+     "kurtarma": "Karışıyorsa cümleyi ortadan ikiye böl.",
+     "ipucu": "Koş, koş, in, dinlen.",
+     "en": {
+      "baslik": "Run and return",
+      "anlatim": "In the second phrase each count is split in two. D rest D D, T rest T T; then K rest T rest, D rest rest rest. The letters are the same: D low, T high, K touched.",
+      "bak": "Are the short pairs unhurried?",
+      "kurtarma": "If it gets tangled, cut the phrase in half.",
+      "ipucu": "Run, run, come down, rest."
+     },
+     "hedef": {
+      "desen": "D-DDT-TTK-T-D---",
+      "tempo": 62,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi atını dinle",
+     "anlatim": "İgil Tuva'da atla birlikte anılır, tepesinde çoğu kez at başı vardır. Boş kalın teli uzun yayla çal, üstüne ince telde istediğin hafif dokunuşları kat. Say, sayma; sonunda kalın telde dur.",
+     "bak": "Dokunuşların hafif mi kaldı?",
+     "kontrol": "Bir dakikalık kendi havanı çaldın.",
+     "kurtarma": "Takılırsan kalın tele dön, orası dinlenme yeri.",
+     "ipucu": "Kalın tel evdir.",
+     "en": {
+      "baslik": "Listen to your own horse",
+      "anlatim": "In Tuva the igil goes together with the horse, and a horse's head is often carved at its top. Play the low open string with long bows and add light touches on the high string as you like. Count or do not count; end on the low string.",
+      "bak": "Did your touches stay light?",
+      "kurtarma": "If you get stuck, return to the low string; that is the resting place.",
+      "ipucu": "The low string is home."
+     }
+    }
+   ]
+  }
+ ]
+}

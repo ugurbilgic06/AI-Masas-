@@ -1,0 +1,535 @@
+{
+ "dersler": [
+  {
+   "id": "rawap-1",
+   "enstruman": "rawap",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Göğüste duran çalgı",
+   "en": "Held across the chest",
+   "alt": "Kaşgar revabını tut, ana telden ilk sesi al",
+   "alt_en": "Hold the Kashgar rawap and get a first note from the main string",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Gövdeyi göğsüne al",
+     "anlatim": "Bu derslerde beş telli Kaşgar revabı kullanıyoruz: bir ana tel, dört rezonans teli. Dik otur ya da ayakta dur. Çalgıyı göğsünün önünde yatay tut, yuvarlak gövdesi sağ göğsüne gelsin. Derili yüzü yukarı ve biraz dışarı baksın.",
+     "bak": "Omuzların düz mü, gövde sağ göğsünde mi?",
+     "kontrol": "Yuvarlak gövde sağ göğsüne yaslanıyor, sap sol eline uzanıyor.",
+     "kurtarma": "Çalgı kayıyorsa gövdeyi yeniden sağ göğsüne yasla.",
+     "ipucu": "Gövde sağda, sap solda.",
+     "en": {
+      "baslik": "Bring the body to your chest",
+      "anlatim": "In these lessons we use a five-string Kashgar rawap: one main string and four resonance strings. Sit upright or stand. Hold the instrument across your chest, with its round body against the right side. The skin faces up and slightly outward.",
+      "bak": "Are your shoulders level and is the body on the right side of your chest?",
+      "kurtarma": "If it slips, rest the body against the right side of your chest again.",
+      "ipucu": "Body right, neck left."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Penayı ve sapı tut",
+     "anlatim": "Sol elinin başparmağı ile işaret parmağı arasındaki kıvrıma sapı yerleştir, sapı biraz kaldır. Sağ bileğinle gövdeyi yerinde tut. Penayı sağ başparmağın ve işaret parmağınla kavra.",
+     "bak": "Pena, tellerin bastığı köprünün üst tarafında mı?",
+     "kontrol": "Sap sol elinde duruyor, pena iki parmağının arasında.",
+     "kurtarma": "Pena dönüyorsa iki parmağınla yeniden kavra. Elin ağrırsa bırak ve dinlen.",
+     "ipucu": "Başparmak ve işaret parmağı.",
+     "en": {
+      "baslik": "Hold the pick and the neck",
+      "anlatim": "Rest the neck in the fold between your left thumb and index finger and lift it a little. Keep the body in place with your right wrist. Hold the pick with your right thumb and index finger.",
+      "bak": "Is the pick over the strings, just above the bridge they rest on?",
+      "kurtarma": "If the pick turns, grip it again with both fingers. If your hand hurts, stop and rest.",
+      "ipucu": "Thumb and index finger."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ana teli çınlat",
+     "anlatim": "En dıştaki tel ana teldir, ezgi onda çalınır. Boş sesi orta Do'dur (C4). Sol parmaklarını tele değdirme. Birde vur, ikide dinle. Bunu iki kez yap.",
+     "bak": "Yalnız en dıştaki tele mi vurdun?",
+     "kontrol": "İki ayrı Do duydun, ikisi de ikinci sayıya dek sürdü.",
+     "kurtarma": "Birkaç tel birden çalıyorsa penayı daha az oynat.",
+     "ipucu": "En dıştaki tel, boş.",
+     "hedef": {
+      "notalar": "C4 C4",
+      "sureler": "2 2",
+      "tempo": 60,
+      "yer": "Boş ana tel"
+     },
+     "en": {
+      "baslik": "Ring the main string",
+      "anlatim": "The outermost string is the main string and carries the melody. Open, it sounds middle C (C4). Keep your left fingers off it. Play on one, listen on two. Do this twice.",
+      "bak": "Did you strike only the outermost string?",
+      "kurtarma": "If several strings sound, move the pick less.",
+      "ipucu": "Outermost string, open.",
+      "yer": "Open main string"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki vur, bir sus",
+     "anlatim": "Alıştırma: ana tele birde ve ikide vur, üçte sus, dörtte yine vur. X vuruş, - sus demektir. Kalıbı iki kez çal.",
+     "bak": "Üçüncü sayıda elin bekledi mi?",
+     "kontrol": "Her dörtlüde üç vuruş ve bir boşluk duyuyorsun.",
+     "kurtarma": "Şaşırırsan önce yüksek sesle say, sonra çal.",
+     "ipucu": "Vur, vur, sus, vur.",
+     "hedef": {
+      "vurus": "X X - X X X - X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two strokes, one rest",
+      "anlatim": "Exercise: strike the main string on one and two, rest on three, strike again on four. X is a stroke, - is a rest. Play the pattern twice.",
+      "bak": "Did your hand wait on three?",
+      "kurtarma": "If you get lost, count aloud first, then play.",
+      "ipucu": "Play, play, rest, play."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rawap-2",
+   "enstruman": "rawap",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Akort ve sayı",
+   "en": "Tuning and counting",
+   "alt": "Ana telin sesini denetle, uzun ve kısa sesleri ayır",
+   "alt_en": "Check the main string and tell long notes from short ones",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Ana telin akorduna bak",
+     "anlatim": "Akort cihazını aç ve boş ana teli çal. C4 görmelisin. Teller çeliktir: akort ederken yüzünü uzak tut, küçük küçük çevir. Ses tutmuyorsa zorlama, bilen birinden yardım iste.",
+     "bak": "Cihaz C harfini ve 4 rakamını gösteriyor mu?",
+     "kontrol": "Boş ana tel cihazda C4 olarak görünüyor.",
+     "kurtarma": "Harf doğru ama rakam farklıysa teli germeye çalışma, yardım iste.",
+     "ipucu": "Dış tel C4.",
+     "en": {
+      "baslik": "Check the main string's tuning",
+      "anlatim": "Turn on a tuner and play the open main string. You should see C4. The strings are steel: keep your face away while tuning and turn in small steps. If the note will not match, do not force it. Ask someone who knows.",
+      "bak": "Does the tuner show the letter C and the number 4?",
+      "kurtarma": "If the letter is right but the number is not, do not tighten the string. Ask for help.",
+      "ipucu": "Outer string C4."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört eşit ses",
+     "anlatim": "Boş ana tele her sayıda bir kez vur: bir, iki, üç, dört. Dört Do eşit aralıklarla gelsin.",
+     "bak": "Vuruşların arası aynı mı?",
+     "kontrol": "Dört Do aynı aralıkla sıralanıyor.",
+     "kurtarma": "Hızlanıyorsan ayağınla da say.",
+     "ipucu": "Her sayıda bir Do.",
+     "hedef": {
+      "notalar": "C4 C4 C4 C4",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Boş ana tel"
+     },
+     "en": {
+      "baslik": "Four even notes",
+      "anlatim": "Strike the open main string once on each count: one, two, three, four. Let the four Cs come at equal distances.",
+      "bak": "Is the space between strokes the same?",
+      "kurtarma": "If you speed up, tap the count with your foot too.",
+      "ipucu": "One C per count.",
+      "yer": "Open main string"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa, kısa, uzun",
+     "anlatim": "Şimdi iki kısa, bir uzun ses: birde ve ikide vur, üçte vur ve dörtte bırak çınlasın. Aynısını bir kez daha yap.",
+     "bak": "Üçüncü ses dörtte de duyuluyor mu?",
+     "kontrol": "İki kısa sesin ardından bir uzun ses geliyor.",
+     "kurtarma": "Uzun ses kesiliyorsa elini telden uzaklaştır.",
+     "ipucu": "Uzun sesi susturma.",
+     "hedef": {
+      "notalar": "C4 C4 C4 C4 C4 C4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Boş ana tel"
+     },
+     "en": {
+      "baslik": "Short, short, long",
+      "anlatim": "Now two short notes and a long one: play on one and two, play on three and let it ring through four. Do the same once more.",
+      "bak": "Can you still hear the third note on four?",
+      "kurtarma": "If the long note stops early, move your hand away from the string.",
+      "ipucu": "Let the long one ring.",
+      "yer": "Open main string"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uzakta kalan vuruş",
+     "anlatim": "Alıştırma: birde vur, ikide ve üçte sus, dörtte vur. Dörtteki vuruş yeni birin hemen önünde kalır. Kalıbı iki kez çal.",
+     "bak": "İki boş sayıyı da saydın mı?",
+     "kontrol": "Dörtteki vuruşla sonraki bir yan yana duyuluyor.",
+     "kurtarma": "Boş sayıları fısıldayarak söyle.",
+     "ipucu": "Dört ve bir komşudur.",
+     "hedef": {
+      "vurus": "X - - X X - - X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The stroke far away",
+      "anlatim": "Exercise: play on one, rest on two and three, play on four. The stroke on four lands right before the next one. Play the pattern twice.",
+      "bak": "Did you count both empty beats?",
+      "kurtarma": "Whisper the empty counts.",
+      "ipucu": "Four and one are neighbours."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rawap-3",
+   "enstruman": "rawap",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Pena gider gelir",
+   "en": "The pick goes and returns",
+   "alt": "Aşağı ve yukarı vuruş, sonra kısa bir tremolo",
+   "alt_en": "Down and up strokes, then a short tremolo",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı ve yukarı",
+     "anlatim": "Alıştırma: A penayla aşağı, Y yukarı vuruştur. Boş ana telde birde aşağı, üçte yukarı vur. İki ve dört boş kalsın. İki kez çal.",
+     "bak": "Üçteki vuruş gerçekten yukarı mı gidiyor?",
+     "kontrol": "Aşağı ve yukarı vuruşlar aynı güçte duyuluyor.",
+     "kurtarma": "Yukarı vuruş zayıfsa penayı tele daha az daldır.",
+     "ipucu": "Bir aşağı, üç yukarı.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Down and up",
+      "anlatim": "Exercise: A is a downward stroke of the pick, Y an upward one. On the open main string play down on one and up on three. Leave two and four empty. Play it twice.",
+      "bak": "Does the stroke on three really go up?",
+      "kurtarma": "If the up stroke is weak, dip the pick less into the string.",
+      "ipucu": "One down, three up."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Boşluğu doldur",
+     "anlatim": "Şimdi her sayıda vur: aşağı, yukarı, aşağı, yukarı. Penanın dönüşü de ses versin. Sekiz sayı sürsün.",
+     "bak": "Aynı yöne iki kez vurmadın değil mi?",
+     "kontrol": "Sekiz eşit ses duyuyorsun, yön her seferinde değişiyor.",
+     "kurtarma": "Yönü şaşırırsan yeniden birden, aşağıdan başla.",
+     "ipucu": "Her dönüş bir ses.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Fill the gaps",
+      "anlatim": "Now play on every count: down, up, down, up. Let the returning pick sound too. Keep it going for eight counts.",
+      "bak": "Did you avoid two strokes in the same direction?",
+      "kurtarma": "If you lose the direction, start again from one, going down.",
+      "ipucu": "Every return is a note."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıda iki ses",
+     "anlatim": "D ana telde bir vuruştur. Her sayıya iki vuruş sığdır: biri aşağı, biri yukarı. Dört sayıda sekiz ses olur. Yavaş başla.",
+     "bak": "Her sayıda iki ses var mı?",
+     "kontrol": "Dört sayıda sekiz eşit ses duyuyorsun.",
+     "kurtarma": "Sesler birbirine giriyorsa daha yavaş say.",
+     "ipucu": "Bir ve, iki ve.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two notes per count",
+      "anlatim": "D is one stroke on the main string. Fit two strokes into each count, one down and one up. That makes eight notes in four counts. Start slowly.",
+      "bak": "Are there two notes in each count?",
+      "kurtarma": "If the notes run together, count more slowly.",
+      "ipucu": "One and, two and."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük bir tremolo",
+     "anlatim": "Aynı teli çok hızlı, ardı ardına çalmaya tremolo denir; revabın kendine özgü tekniğidir. Alıştırma: birinci sayıya dört vuruş, ikinci sayıya tek vuruş koy. Bunu iki kez çal.",
+     "bak": "Dört hızlı vuruş bir sayının içine sığdı mı?",
+     "kontrol": "Kısa bir titreşme, ardından tek bir ses duyuyorsun.",
+     "kurtarma": "Kolun kasılırsa bırak ve dinlen, sonra yavaşça yeniden dene.",
+     "ipucu": "Dört çabuk, bir tek.",
+     "hedef": {
+      "desen": "DDDDD---DDDDD---",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "A small tremolo",
+      "anlatim": "Playing one string very fast, again and again, is called tremolo. It is the rawap's characteristic technique. Exercise: put four strokes in the first count and a single stroke in the second. Play it twice.",
+      "bak": "Did four quick strokes fit inside one count?",
+      "kurtarma": "If your arm tenses, stop and rest, then try again slowly.",
+      "ipucu": "Four quick, one single."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rawap-4",
+   "enstruman": "rawap",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Arkada çınlayan teller",
+   "en": "The strings that ring behind",
+   "alt": "Dört rezonans telini tanı, ana telle birlikte duy",
+   "alt_en": "Meet the four resonance strings and hear them with the main string",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Dört teli cihazla bul",
+     "anlatim": "Ana telin yanında dört rezonans teli var. Sesleri Mi (E3), La (A2), Re (D3) ve Sol'dür (G3). Her birini tek başına çal ve cihazda hangisi olduğuna bak. Yerlerini aklında tut.",
+     "bak": "Dört harfin dördünü de gördün mü?",
+     "kontrol": "Hangi telin E, A, D ve G olduğunu gösterebiliyorsun.",
+     "kurtarma": "Çalgında başka sesler çıkıyorsa akordu farklıdır; bir ustaya sor, telleri zorla germe.",
+     "ipucu": "E, A, D, G.",
+     "en": {
+      "baslik": "Find the four strings with a tuner",
+      "anlatim": "Next to the main string there are four resonance strings. They sound E (E3), A (A2), D (D3) and G (G3). Play each one alone and check on the tuner which it is. Remember where they are.",
+      "bak": "Did you see all four letters?",
+      "kurtarma": "If your instrument shows other notes, it is tuned differently. Ask a player and do not force the strings.",
+      "ipucu": "E, A, D, G."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol ve Re",
+     "anlatim": "Cihazla bulduğun Sol teline iki kez, sonra Re teline iki kez vur. Her ses bir sayı sürsün. Re, Sol'den kalındır.",
+     "bak": "İkinci çift daha kalın mı duyuldu?",
+     "kontrol": "İki Sol'ün ardından daha kalın iki Re geliyor.",
+     "kurtarma": "Yanlış tele değiyorsan önce penayı tele değdir, sonra vur.",
+     "ipucu": "Sol Sol, Re Re.",
+     "hedef": {
+      "notalar": "G3 G3 D3 D3",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Boş rezonans telleri"
+     },
+     "en": {
+      "baslik": "G and D",
+      "anlatim": "Strike the G string you found twice, then the D string twice. Each note lasts one count. D is lower than G.",
+      "bak": "Did the second pair sound lower?",
+      "kurtarma": "If you hit the wrong string, touch it with the pick first, then play.",
+      "ipucu": "G G, D D.",
+      "yer": "Open resonance strings"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do ile sırayla",
+     "anlatim": "Rezonans telleri kalın sesler ya da uyumlu sesler vermek için de çalınır. Sırayla vur: Do, Sol, Do, Re. Do hep dıştaki ana telden gelsin.",
+     "bak": "Her ikinci ses ana telden mi başka telden mi?",
+     "kontrol": "Do sesleri aynı kalıyor, aradaki sesler değişiyor.",
+     "kurtarma": "Kaybolursan yalnız Do ile Sol'ü tekrarla.",
+     "ipucu": "Do hep dışta.",
+     "hedef": {
+      "notalar": "C4 G3 C4 D3",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Boş teller"
+     },
+     "en": {
+      "baslik": "Taking turns with C",
+      "anlatim": "The resonance strings are also played for low notes or harmony. Strike in this order: C, G, C, D. The C always comes from the outer main string.",
+      "bak": "Do the notes between the Cs come from other strings?",
+      "kurtarma": "If you get lost, repeat only C and G.",
+      "ipucu": "C is always outside.",
+      "yer": "Open strings"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En kalın ses",
+     "anlatim": "Şimdi en kalın teli de kat: Do, Mi, sonra iki sayı süren La. Bir kez daha çal. La (A2) bu akordun en kalın sesidir.",
+     "bak": "La iki sayı çınladı mı?",
+     "kontrol": "Sesler her seferinde kalınlaşıp La'da duruyor.",
+     "kurtarma": "La teline uzanırken acele etme; önce yerini gözünle bul.",
+     "ipucu": "Do, Mi, La.",
+     "hedef": {
+      "notalar": "C4 E3 A2 C4 E3 A2",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller"
+     },
+     "en": {
+      "baslik": "The lowest note",
+      "anlatim": "Now add the thickest sound: C, E, then an A that lasts two counts. Play it once more. A (A2) is the lowest note of this tuning.",
+      "bak": "Did A ring for two counts?",
+      "kurtarma": "Do not rush to the A string. Find it with your eyes first.",
+      "ipucu": "C, E, A.",
+      "yer": "Open strings"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rawap-5",
+   "enstruman": "rawap",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sol el işe başlar",
+   "en": "The left hand joins in",
+   "alt": "Ana tele bas, boş ses ile basılı sesi ayır",
+   "alt_en": "Press the main string and tell open from pressed notes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Parmağı tele indir",
+     "anlatim": "Sap sol elinin kıvrımında kalsın. İşaret parmağını en dıştaki tele, iki perde bağının arasına indir. Orta, yüzük ve serçe parmağın da basabilir; şimdilik işaret parmağı yeter.",
+     "bak": "Yalnız ana tele mi basıyorsun?",
+     "kontrol": "Parmağın ana telde, sap elinin kıvrımından kaymıyor.",
+     "kurtarma": "Parmağın acırsa bırak ve dinlen; daha hafif bas.",
+     "ipucu": "Bir parmak, bir tel.",
+     "en": {
+      "baslik": "Lower a finger to the string",
+      "anlatim": "Keep the neck in the fold of your left hand. Lower your index finger onto the outermost string, between two frets. The middle, ring and little fingers can press too, but the index finger is enough for now.",
+      "bak": "Are you pressing only the main string?",
+      "kurtarma": "If your finger hurts, stop and rest, then press more lightly.",
+      "ipucu": "One finger, one string."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş ve basılı",
+     "anlatim": "D boş ana tel, T işaret parmağınla basılı ana teldir. Birde boş, üçte basılı çal. İki ve dört boş kalsın. Basılı ses daha incedir. İki kez çal.",
+     "bak": "T sesi D'den ince mi?",
+     "kontrol": "Sırayla bir kalın, bir ince ses duyuyorsun.",
+     "kurtarma": "Basılı ses boğuksa parmağını biraz oynatıp yeniden bas.",
+     "ipucu": "Birde boş, üçte basılı.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open and pressed",
+      "anlatim": "D is the open main string, T is the main string pressed with your index finger. Play open on one, pressed on three. Leave two and four empty. The pressed note is higher. Play it twice.",
+      "bak": "Is T higher than D?",
+      "kurtarma": "If the pressed note is dull, move your finger slightly and press again.",
+      "ipucu": "Open on one, pressed on three."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkişer ikişer",
+     "anlatim": "Alıştırma: iki boş, iki basılı, iki boş, bir basılı, sonra bir sayı sus. Parmağını tam değişim anında indir ve kaldır.",
+     "bak": "Son sayıda sustun mu?",
+     "kontrol": "Yedi vuruş ve sonunda bir boşluk duyuyorsun.",
+     "kurtarma": "Geç kalıyorsan parmağını telin hemen üstünde beklet.",
+     "ipucu": "Parmak az kalksın.",
+     "hedef": {
+      "desen": "DDTTDDT-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "In pairs",
+      "anlatim": "Exercise: two open, two pressed, two open, one pressed, then rest for one count. Lower and lift the finger exactly at the change.",
+      "bak": "Did you rest on the last count?",
+      "kurtarma": "If you are late, keep the finger waiting just above the string.",
+      "ipucu": "Lift the finger only a little."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rawap-6",
+   "enstruman": "rawap",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir revap parçası",
+   "en": "A small rawap piece",
+   "alt": "Soru, cevap ve bütün tellere süpürme",
+   "alt_en": "Question, answer and a sweep across all strings",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Bu bizim yazdığımız bir alıştırma. Soru: Do, Do, uzun Sol. Cevap: Sol, Sol, uzun Do. Uzun sesler iki sayı sürer.",
+     "bak": "Cevap ana telde mi bitti?",
+     "kontrol": "İlk yarı Sol'de asılı kalıyor, ikinci yarı Do'ya dönüyor.",
+     "kurtarma": "Önce yalnız soruyu, sonra yalnız cevabı çal.",
+     "ipucu": "Do'dan çık, Do'ya dön.",
+     "hedef": {
+      "notalar": "C4 C4 G3 G3 G3 C4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller"
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "This is an exercise we wrote. Question: C, C, long G. Answer: G, G, long C. The long notes last two counts.",
+      "bak": "Did the answer end on the main string?",
+      "kurtarma": "Play the question alone first, then the answer alone.",
+      "ipucu": "Leave C, come back to C.",
+      "yer": "Open strings"
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Telleri süpür",
+     "anlatim": "Süpürme, revapta adı geçen tekniklerdendir. D yalnız ana tel, T penayı bütün tellerin üstünden geçirmektir. Birde D, üçte T, beşte ve altıda D, yedide T çal. Öbür sayılar boş.",
+     "bak": "T vuruşunda bütün teller çınladı mı?",
+     "kontrol": "Tek sesle dolu ses birbirinden açıkça ayrılıyor.",
+     "kurtarma": "Pena takılıyorsa daha hafif tut ve tellere az daldır.",
+     "ipucu": "Tek tel, sonra hepsi.",
+     "hedef": {
+      "desen": "D-T-DDT-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Sweep the strings",
+      "anlatim": "The sweep is one of the techniques named for the rawap. D is the main string alone, T is drawing the pick across all the strings. Play D on one, T on three, D on five and six, T on seven. The other counts are empty.",
+      "bak": "Did all the strings ring on T?",
+      "kurtarma": "If the pick catches, hold it more lightly and dip it less.",
+      "ipucu": "One string, then all."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Parçayı çal",
+     "anlatim": "Bütün bildiklerini birleştir: Do Do Sol Sol, Do Do ve uzun Re, sonra Sol Sol Do Do ve dört sayı süren son Do. Bu ezgi bu ders için yazıldı. Yavaş ve eşit çal.",
+     "bak": "Son sesi sonuna dek dinledin mi?",
+     "kontrol": "Parça ana telin uzun Do'suyla bitiyor.",
+     "kurtarma": "Takıldığın yerde dur, o dört sayıyı üç kez yinele.",
+     "ipucu": "Bitiş uzun Do.",
+     "hedef": {
+      "notalar": "C4 C4 G3 G3 C4 C4 D3 G3 G3 C4 C4 C4",
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 4",
+      "tempo": 60,
+      "yer": "Boş teller"
+     },
+     "en": {
+      "baslik": "Play the piece",
+      "anlatim": "Put together what you know: C C G G, C C and a long D, then G G C C and a last C that lasts four counts. This tune was written for this lesson. Play slowly and evenly.",
+      "bak": "Did you listen to the last note until it ended?",
+      "kurtarma": "Stop where you stumble and repeat those four counts three times.",
+      "ipucu": "End on a long C.",
+      "yer": "Open strings"
+     }
+    }
+   ]
+  }
+ ]
+}

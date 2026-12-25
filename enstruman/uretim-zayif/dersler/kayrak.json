@@ -1,0 +1,466 @@
+{
+  "dersler": [
+    {
+      "id": "kayrak-1",
+      "enstruman": "kayrak",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bir elde iki taş",
+      "en": "Two stones in one hand",
+      "alt": "Tutuş ve ilk tık",
+      "alt_en": "Grip and first click",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dört parmak ve bir başparmak",
+          "anlatim": "Kayrak dört yassı taştır, her elde ikisi çalar. Şimdi iki taşla başla. Taşlardan birini dört parmağınla tut: işaret, orta, yüzük, serçe. İkincisini başparmağınla yönet.",
+          "bak": "Taşların yassı yüzleri birbirine bakıyor mu?",
+          "kontrol": "Başparmağın taşlardan birini tek başına oynatabiliyor.",
+          "kurtarma": "Taş kayarsa öbür elinle yerine yerleştir ve yeniden kavra.",
+          "ipucu": "Oturarak ve ayaklarını çekerek çalış, taş düşebilir.",
+          "en": {
+            "baslik": "Four fingers and a thumb",
+            "anlatim": "The kayrak is four flat stones, two played in each hand. Start with two. Hold one stone with four fingers: index, middle, ring and little. Control the second stone with your thumb.",
+            "bak": "Do the flat faces of the stones look at each other?",
+            "kurtarma": "If a stone slips, set it back with your other hand and grip again.",
+            "ipucu": "Sit down and keep your feet clear, a stone may fall."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk tıklar",
+          "anlatim": "Şimdi tek elini kullan. Her X'te bir taşı öbürüne vur ve hemen arala. Bir, iki, üç, dört diye say, her sayıda bir tık çal.",
+          "bak": "Vuruştan sonra taşlar arasında boşluk açılıyor mu?",
+          "kontrol": "Kuru ve kısa dört tık duyuyorsun.",
+          "kurtarma": "Ses boğuksa taşları vuruştan hemen sonra arala.",
+          "ipucu": "Az güç yeter, taşı taşa ezme.",
+          "en": {
+            "baslik": "First clicks",
+            "anlatim": "Use just one hand for now. On each X, strike one stone against the other and open them at once. Count one, two, three, four and play one click on each count.",
+            "bak": "Is there a gap between the stones after each strike?",
+            "kurtarma": "If the sound is dull, open the stones right after striking.",
+            "ipucu": "Little force is enough, do not crush stone on stone."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tık ve sessizlik",
+          "anlatim": "Birde ve üçte tık çal, ikide ve dörtte taşları aralık tut. Çizgi sus demektir. Saymayı susarken de sürdür.",
+          "bak": "Sus sayılarında taşlar birbirine değmeden duruyor mu?",
+          "kontrol": "İki tık arasında bir sayılık sessizlik var.",
+          "kurtarma": "Fazladan tık çıkarsa başparmağını biraz daha uzağa aç.",
+          "ipucu": "Sus da ritmin bir parçası.",
+          "en": {
+            "baslik": "Click and silence",
+            "anlatim": "Click on one and three, and keep the stones apart on two and four. A dash means rest. Keep counting through the rests.",
+            "bak": "Do the stones stay apart on the rests?",
+            "kurtarma": "If an extra click slips out, open your thumb a little wider.",
+            "ipucu": "A rest is part of the rhythm too."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kayrak-2",
+      "enstruman": "kayrak",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Öbür elin sırası",
+      "en": "The other hand's turn",
+      "alt": "İkinci taş çifti ve el değişimi",
+      "alt_en": "Second pair and changing hands",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız öbür el",
+          "anlatim": "İkinci taş çiftini öbür eline al ve aynı biçimde tut. Birde, ikide ve üçte tık çal, dörtte sus. İlk elin bu sırada dinlensin.",
+          "bak": "Dört parmak ve başparmak aynı düzende mi?",
+          "kontrol": "Bu elinden de üç temiz tık çıkıyor.",
+          "kurtarma": "Bu el zayıfsa hızı düşür, tutuşu yeniden kur.",
+          "ipucu": "İki elin de aynı tutuşu öğrenmesi gerekir.",
+          "en": {
+            "baslik": "Only the other hand",
+            "anlatim": "Take the second pair in your other hand and grip it the same way. Click on one, two and three, rest on four. Let your first hand relax meanwhile.",
+            "bak": "Are the four fingers and thumb arranged the same way?",
+            "kurtarma": "If this hand is weaker, slow down and rebuild the grip.",
+            "ipucu": "Both hands need to learn the same grip."
+          },
+          "hedef": {
+            "vurus": "X X X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki sağ, iki sol",
+          "anlatim": "Şimdi her elinde bir çift taş var. Bir ve ikide sağ elinle, üç ve dörtte sol elinle tık çal. Sayıların arası hep eşit kalsın.",
+          "bak": "El değişirken sayı aksıyor mu?",
+          "kontrol": "Dört tık eşit aralıkla, iki ayrı yandan geliyor.",
+          "kurtarma": "Geçiş gecikirse sol elini ikide hazırla.",
+          "ipucu": "Önce sayı, sonra el.",
+          "en": {
+            "baslik": "Two right, two left",
+            "anlatim": "Now each hand has a pair of stones. Click with the right hand on one and two, and with the left on three and four. Keep the counts evenly spaced.",
+            "bak": "Does the count stumble when hands change?",
+            "kurtarma": "If the change is late, ready your left hand on two.",
+            "ipucu": "Count first, hand second."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Eller birlikte",
+          "anlatim": "Birde iki elini aynı anda çal. İkide sus. Üçte ve dörtte yine iki elinle birlikte çal. Hedef dört elin değil, tek bir sesin duyulması.",
+          "bak": "İki el aynı anda mı kapanıyor?",
+          "kontrol": "Birlikte çaldığın yerlerde tek bir tık duyuyorsun.",
+          "kurtarma": "Çift ses duyarsan yavaşla ve yalnız birinci sayıyı çalış.",
+          "ipucu": "Gözün değil kulağın karar versin.",
+          "en": {
+            "baslik": "Hands together",
+            "anlatim": "On one, play both hands at the same moment. Rest on two. Play both hands together again on three and four. Aim to hear one single sound, not two.",
+            "bak": "Do both hands close at the same time?",
+            "kurtarma": "If you hear a double sound, slow down and practise only count one.",
+            "ipucu": "Let your ear decide, not your eye."
+          },
+          "hedef": {
+            "vurus": "X - X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kayrak-3",
+      "enstruman": "kayrak",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sayıyı ikiye böl",
+      "en": "Split the beat in two",
+      "alt": "Vuruşun arasına giren tık",
+      "alt_en": "A click between the counts",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve, iki ve",
+          "anlatim": "D bir tık demektir. Bir ve, iki ve, üç ve, dört ve diye say. Her hecede sağ elinle bir tık çal: her sayıya iki tık düşer. İki elin de elinde taş olsa bile sol bekler.",
+          "bak": "Ve dediğin yerde de tık var mı?",
+          "kontrol": "Sekiz tık eşit aralıkla geliyor.",
+          "kurtarma": "Tıklar birbirine girerse yalnız sayılarda çal, veleri sonra ekle.",
+          "ipucu": "Küçük hareket, eşit aralık.",
+          "en": {
+            "baslik": "One and, two and",
+            "anlatim": "D means one click. Count one and, two and, three and, four and. Click with your right hand on every syllable, so each count gets two clicks. Even if both hands hold stones, the left waits.",
+            "bak": "Is there a click on every and?",
+            "kurtarma": "If the clicks run together, play only the numbers and add the ands later.",
+            "ipucu": "Small motion, even spacing."
+          },
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 54,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun, kısa kısa",
+          "anlatim": "Birde tek tık çal ve velerde sus. İkide iki tık çal: iki ve. Üçte yine tek, dörtte yine iki. Yani tek, çift, tek, çift.",
+          "bak": "Bir ve üçten sonra boşluk duyuluyor mu?",
+          "kontrol": "Tek, çift, tek, çift sırasını duyabiliyorsun.",
+          "kurtarma": "Karışırsa önce ağzınla ta, ta-ka de, sonra çal.",
+          "ipucu": "Ağzınla söyleyebildiğini elin daha kolay bulur.",
+          "en": {
+            "baslik": "Long, short short",
+            "anlatim": "Play one click on one and rest on its and. Play two clicks on two: two and. Three is single again, four is double again. So: single, double, single, double.",
+            "bak": "Can you hear the gap after one and three?",
+            "kurtarma": "If you get mixed up, say ta, ta-ka first, then play.",
+            "ipucu": "What you can say, your hand finds more easily."
+          },
+          "hedef": {
+            "desen": "D-DDD-DD",
+            "tempo": 54,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluğu öne al",
+          "anlatim": "Bu kez birde iki tık, ikide tek tık çal. Üçte iki tık çal, dörtte bütünüyle sus. Kalıbı üç kez döndür. Bu bir alıştırmadır.",
+          "bak": "Dörtte iki el de duruyor mu?",
+          "kontrol": "Her turun sonunda bir sayılık sessizlik var.",
+          "kurtarma": "Sessizlikte hızlanıyorsan dört ve diye sesli say.",
+          "ipucu": "Sessizlik, turun bittiğini haber verir.",
+          "en": {
+            "baslik": "Move the gap",
+            "anlatim": "This time play two clicks on one and one on two. Play two clicks on three and rest for all of four. Go round three times. This is a practice pattern.",
+            "bak": "Do both hands stop on four?",
+            "kurtarma": "If you rush the silence, say four and out loud.",
+            "ipucu": "The silence tells you the round is over."
+          },
+          "hedef": {
+            "desen": "DDD-DD--",
+            "tempo": 56,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kayrak-4",
+      "enstruman": "kayrak",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Titreyen taşlar",
+      "en": "Trembling stones",
+      "alt": "Kısa vuruş ve rez, yani titretme",
+      "alt_en": "Short strokes and rez, the tremble",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Rezi ara",
+          "anlatim": "Özbekler taşları titreterek çıkarılan sürekli sese rez der. Nota dilinde buna tremolo denir. Taşları çok az aralık tut, elini hafifçe titret ve taşların kendi kendine çarpmasını dinle.",
+          "bak": "Taşlar birbirinden az mı uzaklaşıyor?",
+          "kontrol": "Tek tek tıklar yerine kesintisiz bir takırtı duyuyorsun.",
+          "kurtarma": "Takırtı kopuyorsa kavrayışını gevşet ama taşı düşürme.",
+          "ipucu": "Elin yorulursa bırak ve dinlen.",
+          "en": {
+            "baslik": "Look for the rez",
+            "anlatim": "Uzbeks call the continuous sound made by trembling the stones rez. In written music it is tremolo. Keep the stones very slightly apart, tremble your hand lightly and listen to the stones strike by themselves.",
+            "bak": "Do the stones move only a little apart?",
+            "kurtarma": "If the rattle breaks up, loosen your grip without dropping the stones.",
+            "ipucu": "If your hand tires, stop and rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dörtlü akış",
+          "anlatim": "Titretmeye yaklaşmak için her sayıya dört eşit tık sığdır. Birde ve ikide dörder tık çal, üçte tek tık çal ve kalan yerde sus. Yavaş başla.",
+          "bak": "Dört tık birbirine eşit mi?",
+          "kontrol": "Hızlı sekiz tık ve ardından tek bir tık duyuyorsun.",
+          "kurtarma": "Düzensizleşirse her sayıya iki tıkla başla.",
+          "ipucu": "Eşitlik hızdan önce gelir.",
+          "en": {
+            "baslik": "A stream of fours",
+            "anlatim": "To get closer to the tremble, fit four equal clicks into each count. Play four on one and four on two, then a single click on three and rest for what remains. Start slowly.",
+            "bak": "Are the four clicks equal?",
+            "kurtarma": "If it becomes uneven, start with two clicks per count.",
+            "ipucu": "Evenness comes before speed."
+          },
+          "hedef": {
+            "desen": "DDDDDDDDD---",
+            "tempo": 44,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa kısa, sonra akış",
+          "anlatim": "İki çalış biçimini yan yana getir. Birde tek kısa tık, ikide tek kısa tık çal. Üçte dört hızlı tık çal, dörtte tek tıkla bitir. Boş yerlerde taşlar aralık dursun.",
+          "bak": "Kısa tıkların ardı sessiz mi?",
+          "kontrol": "Kısa vuruşla hızlı akış arasındaki farkı duyuyorsun.",
+          "kurtarma": "Üçüncü sayı sıkışırsa bütün tempoyu yavaşlat.",
+          "ipucu": "Kesik çalmaya nota dilinde staccato denir.",
+          "en": {
+            "baslik": "Short, short, then flow",
+            "anlatim": "Put the two ways of playing side by side. Play one short click on one and one on two. Play four fast clicks on three and finish with one click on four. Keep the stones apart in the gaps.",
+            "bak": "Is it silent after the short clicks?",
+            "kurtarma": "If count three feels cramped, slow the whole tempo.",
+            "ipucu": "Written music calls detached playing staccato."
+          },
+          "hedef": {
+            "desen": "D---D---DDDDD---",
+            "tempo": 44,
+            "bolum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kayrak-5",
+      "enstruman": "kayrak",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Altılı sayım: lazgi yürüyüşü",
+      "en": "Counting in six: the feel of lazgi",
+      "alt": "Harezm dansının ölçüsü",
+      "alt_en": "The metre of the Khorezm dance",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Lazgiyi dinle",
+          "anlatim": "Kayrak Harezm'in dans müziğinde yaşar. Kayrak lazgisi denen bir dans bile vardır. Lazgi müziği altı sekizlik ölçüdedir: altı kısa sayı tek bir tur olur. Bir lazgi kaydı aç, bir-iki-üç, dört-beş-altı diye say.",
+          "bak": "Bir ve dört öbür sayılardan güçlü mü geliyor?",
+          "kontrol": "Müzikle birlikte altıya kadar sayabiliyorsun.",
+          "kurtarma": "Kaçırırsan yalnız ayağını vurduran yerleri say.",
+          "ipucu": "Dansçılar taşları kendileri çalar.",
+          "en": {
+            "baslik": "Listen to lazgi",
+            "anlatim": "The kayrak lives in the dance music of Khorezm. There is even a dance called the kayrak lazgi. Lazgi music is in six-eight: six short counts make one round. Open a lazgi recording and count one-two-three, four-five-six.",
+            "bak": "Do one and four feel stronger than the others?",
+            "kurtarma": "If you lose it, count only the spots that make your foot tap.",
+            "ipucu": "The dancers play the stones themselves."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve dört",
+          "anlatim": "Altıya kadar say. Yalnız birde ve dörtte tık çal, öbür sayılarda sus. Bu iki tık dansın adımı gibi seni taşısın. Bu kalıp bir alıştırmadır.",
+          "bak": "İki tık arasında iki boş sayı var mı?",
+          "kontrol": "Turlar birbirine eşit uzunlukta sürüyor.",
+          "kurtarma": "Dört erken gelirse iki ve üçü fısılda.",
+          "ipucu": "Önce iskeleti kur, sonra doldur.",
+          "en": {
+            "baslik": "One and four",
+            "anlatim": "Count to six. Click only on one and four, and rest on the other counts. Let these two clicks carry you like dance steps. This is a practice pattern.",
+            "bak": "Are there two empty counts between the clicks?",
+            "kurtarma": "If four comes early, whisper two and three.",
+            "ipucu": "Build the skeleton first, fill it later."
+          },
+          "hedef": {
+            "desen": "D--D--",
+            "tempo": 60,
+            "bolum": 3
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci yarıyı doldur",
+          "anlatim": "Birde tık çal, iki ve üçte sus. Dört, beş ve altının hepsinde tık çal. Yavaşken temizse biraz hızlan. Kaynaklar geleneksel vuruş sırasını vermiyor, bu da bir alıştırmadır.",
+          "bak": "Üç tık birbirine eşit mi?",
+          "kontrol": "Bir tık, boşluk ve üç tık düzenli dönüyor.",
+          "kurtarma": "Üçlü sıkışırsa yalnız dört ve altıyı çal.",
+          "ipucu": "Tek, boşluk, üçlü.",
+          "en": {
+            "baslik": "Fill the second half",
+            "anlatim": "Click on one, rest on two and three. Click on four, five and six. When it is clean slowly, speed up a little. The sources do not give the traditional stroke order, so this too is an exercise.",
+            "bak": "Are the three clicks equal?",
+            "kurtarma": "If the group of three is cramped, play only four and six.",
+            "ipucu": "Single, gap, three."
+          },
+          "hedef": {
+            "desen": "D--DDD",
+            "tempo": 60,
+            "bolum": 3
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "El ele altılı",
+          "anlatim": "Bir, iki, üçü sağ elinle; dört, beş, altıyı sol elinle çal. Her sayıda bir tık var. Bir ve dördü biraz daha belirgin çal.",
+          "bak": "Vurgu el değiştiği anda mı geliyor?",
+          "kontrol": "Altı tık akarken bir ve dört öne çıkıyor.",
+          "kurtarma": "Vurgu kaybolursa öbür sayıları daha hafif çal.",
+          "ipucu": "Vurgu için sertleşme, ötekileri hafiflet.",
+          "en": {
+            "baslik": "Six from hand to hand",
+            "anlatim": "Play one, two, three with your right hand and four, five, six with your left. There is a click on every count. Make one and four stand out a little.",
+            "bak": "Does the accent fall as the hands change?",
+            "kurtarma": "If the accent disappears, play the other counts more lightly.",
+            "ipucu": "Do not hit harder, lighten the rest."
+          },
+          "hedef": {
+            "desen": "DDDDDD",
+            "tempo": 60,
+            "bolum": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kayrak-6",
+      "enstruman": "kayrak",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük kayrak dansı",
+      "en": "A little kayrak dance",
+      "alt": "Öğrendiklerini birleştir",
+      "alt_en": "Put it all together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soru",
+          "anlatim": "İki turluk bir soru çal. İlk altıda birde ve dörtte tık çal. İkinci altıda birde, dörtte, beşte ve altıda tık çal. Sonunda ses yukarıda asılı kalmış gibi dur.",
+          "bak": "İlk tur seyrek, ikinci tur dolu mu?",
+          "kontrol": "İki farklı turu ayırt ederek çalıyorsun.",
+          "kurtarma": "Unutursan her turu ayrı ayrı üç kez çal.",
+          "ipucu": "Önce boş, sonra dolu.",
+          "en": {
+            "baslik": "The question",
+            "anlatim": "Play a question two rounds long. In the first six, click on one and four. In the second six, click on one, four, five and six. Stop as if the sound were left hanging.",
+            "bak": "Is the first round sparse and the second full?",
+            "kurtarma": "If you forget, play each round three times on its own.",
+            "ipucu": "Empty first, then full."
+          },
+          "hedef": {
+            "desen": "D--D--D--DDD",
+            "tempo": 63,
+            "bolum": 3
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yanıt",
+          "anlatim": "Şimdi yanıt ver. İlk altıda bütün sayılarda tık çal. İkinci altıda yalnız birde tık çal ve turun sonuna kadar sus. Tek tık, cümlenin noktasıdır.",
+          "bak": "Son tıktan sonra beş sayı sessiz kalıyor musun?",
+          "kontrol": "Yanıt dolu başlıyor ve tek tıkla bitiyor.",
+          "kurtarma": "Erken bırakıyorsan boş sayıları parmağınla havada say.",
+          "ipucu": "Nokta koymak için beklemek gerekir.",
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "Now answer. In the first six, click on every count. In the second six, click only on one and rest until the round ends. That single click is the full stop.",
+            "bak": "Do you stay silent for five counts after the last click?",
+            "kurtarma": "If you stop early, count the empty beats in the air with a finger.",
+            "ipucu": "A full stop needs waiting."
+          },
+          "hedef": {
+            "desen": "DDDDDDD-----",
+            "tempo": 63,
+            "bolum": 3
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Hepsi bir arada",
+          "anlatim": "Soruyu ve yanıtı ara vermeden arka arkaya çal. Soruda sağ elini, yanıtta sol elini kullan. İstersen ayağını bir ve dörtte hafifçe vur. Bu küçük parça bu ders için yazıldı.",
+          "bak": "Sorudan yanıta geçerken duraklıyor musun?",
+          "kontrol": "Dört turu saymayı kaybetmeden bitiriyorsun.",
+          "kurtarma": "Kopuyorsa yalnız ikinci ve üçüncü turun birleştiği yeri çalış.",
+          "ipucu": "Yorulursan ellerini açıp dinlendir.",
+          "en": {
+            "baslik": "All together",
+            "anlatim": "Play the question and answer back to back without a break. Use your right hand for the question and your left for the answer. Tap your foot lightly on one and four if you like. This little piece was written for this lesson.",
+            "bak": "Do you pause between question and answer?",
+            "kurtarma": "If it breaks, practise only the join of rounds two and three.",
+            "ipucu": "If you tire, open your hands and rest them."
+          },
+          "hedef": {
+            "desen": "D--D--D--DDDDDDDDDD-----",
+            "tempo": 63,
+            "bolum": 3
+          }
+        }
+      ]
+    }
+  ]
+}

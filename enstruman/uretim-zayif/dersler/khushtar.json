@@ -1,0 +1,492 @@
+{
+ "dersler": [
+  {
+   "id": "khushtar-1",
+   "enstruman": "khushtar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Sapında kuş başı",
+   "en": "A bird on its head",
+   "alt": "Sol dizde duruş ve iki orta tel",
+   "alt_en": "Standing on the left knee, and the two middle strings",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Ayaklığı sol bacağına koy",
+     "anlatim": "Huşter küçük bir ayaklıkla durur. Otur, gövdenin altındaki çatal ayağı sol bacağının üstüne yerleştir. Gövde dik, kuş başı yukarıda olsun. Boynu sol elinle tut.",
+     "bak": "Kuş başı tam yukarıda mı?",
+     "kontrol": "Çalgı sol bacağında dik duruyor.",
+     "kurtarma": "Yana yatıyorsa ayaklığı bacağının düz yerine al.",
+     "ipucu": "Çatal ayak solda.",
+     "en": {
+      "baslik": "Set the stand on your left leg",
+      "anlatim": "The khushtar stands on a small support. Sit down and place the forked foot under the body on top of your left leg. The body is upright and the bird's head is at the top. Hold the neck with your left hand.",
+      "bak": "Is the bird's head right at the top?",
+      "kurtarma": "If it leans over, move the foot to a flatter part of your leg.",
+      "ipucu": "Forked foot on the left."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Akordu kulağınla tanı",
+     "anlatim": "Dört ana teli tek tek yavaşça çek ve cihaza bak: kalından inceye G3, D4, A4, E5, yani Sol, Re, La, Mi. Kemanın sesleriyle aynı. Akort tutmuyorsa teli zorlama, yardım iste; gerilen tel kopabilir.",
+     "bak": "Dört harf de doğru sırada mı?",
+     "kontrol": "Sesler kalından inceye dört basamak çıkıyor.",
+     "kurtarma": "Harf tutup sayı tutmuyorsa çalmadan önce yardım al.",
+     "ipucu": "Sol, Re, La, Mi.",
+     "en": {
+      "baslik": "Know the tuning by ear",
+      "anlatim": "Pluck the four main strings one by one and watch a tuner: from thick to thin G3, D4, A4, E5. These are the same notes as a violin. If the tuning is off, do not force a string; ask for help, because an over-tight string can snap.",
+      "bak": "Are the four letters in the right order?",
+      "kurtarma": "If the letter is right but the number is not, get help before playing.",
+      "ipucu": "G, D, A, E."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Re teline yay",
+     "anlatim": "Keman yayını sağ eline al ve Re telinin üstünde yavaşça götür: üç sayı ses, bir sayı sus. Sonra öbür yöne. Dört ses çal.",
+     "bak": "Üç sayı boyunca ses eşit mi?",
+     "kontrol": "Dört Re, her birinin ardından kısa bir sessizlik.",
+     "kurtarma": "Ses sona doğru sönüyorsa yayı daha yavaş götür.",
+     "ipucu": "Üç çal, bir dinle.",
+     "en": {
+      "baslik": "Bow the D string",
+      "anlatim": "Take a violin bow in your right hand and move it slowly over the D string: three counts of sound, one of rest. Then the other way. Play four notes.",
+      "bak": "Is the sound even for all three counts?",
+      "kurtarma": "If it fades near the end, move the bow more slowly.",
+      "ipucu": "Play three, listen for one.",
+      "yer": "Open D string"
+     },
+     "hedef": {
+      "notalar": "D4 - D4 - D4 - D4 -",
+      "sureler": "3 1 3 1 3 1 3 1",
+      "tempo": 72,
+      "yer": "Boş Re teli"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La teline yay",
+     "anlatim": "Aynısını La telinde dene, bu kez susmadan: her ses dört sayı, dört ses. La, Re'den ince ama yine yumuşaktır.",
+     "bak": "Yay değişirken tempo bozuluyor mu?",
+     "kontrol": "Dört uzun La, arada kopma yok.",
+     "kurtarma": "Yay yetmiyorsa ses üç sayı sürsün.",
+     "ipucu": "Uzun nefes gibi.",
+     "en": {
+      "baslik": "Bow the A string",
+      "anlatim": "Try the same on the A string, without rests this time: four notes of four counts each. A is higher than D but still soft.",
+      "bak": "Does the pace hold when the bow turns?",
+      "kurtarma": "If the bow is too short, make each note three counts.",
+      "ipucu": "Like a long breath.",
+      "yer": "Open A string"
+     },
+     "hedef": {
+      "notalar": "A4 A4 A4 A4",
+      "sureler": "4 4 4 4",
+      "tempo": 72,
+      "yer": "Boş La teli"
+     }
+    }
+   ]
+  },
+  {
+   "id": "khushtar-2",
+   "enstruman": "khushtar",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Gövdeyi çevir",
+   "en": "Swivel the body",
+   "alt": "Dört tele ulaşmak",
+   "alt_en": "Reaching all four strings",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Kalın kıyı",
+     "anlatim": "Huşterin gövdesi ayağının üstünde sağa sola serbestçe döner. Yayını koru, gövdeyi çevir: Re iki sayı, Sol iki sayı. Üç kez tekrar et.",
+     "bak": "Sol sesine gövdeyi çevirerek mi ulaşıyorsun?",
+     "kontrol": "Üç kez Re ve Sol, ikisi ayrı ayrı duyuluyor.",
+     "kurtarma": "Sol çatlıyorsa yayı biraz daha dolgun değdir.",
+     "ipucu": "Yay sabit, gövde döner.",
+     "en": {
+      "baslik": "The low shore",
+      "anlatim": "The khushtar's body turns freely left and right on its foot. Keep the bow steady and turn the body: D for two counts, G for two. Repeat three times.",
+      "bak": "Do you reach G by turning the body?",
+      "kurtarma": "If G cracks, let the bow touch a little more fully.",
+      "ipucu": "Bow steady, body turns.",
+      "yer": "Open D and G strings"
+     },
+     "hedef": {
+      "notalar": "D4 G3 D4 G3 D4 G3",
+      "sureler": "2 2 2 2 2 2",
+      "tempo": 69,
+      "yer": "Boş Re ve Sol telleri"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İnce kıyı",
+     "anlatim": "Şimdi öbür yana: La iki sayı, Mi iki sayı, yine üç kez. Mi çalgının en ince boş telidir, yayı hafiflet.",
+     "bak": "Mi sesi sertleşiyor mu?",
+     "kontrol": "La ve Mi üç kez, Mi parlak ama batmıyor.",
+     "kurtarma": "Mi cırlıyorsa yayı daha hafif ve düz götür.",
+     "ipucu": "İnce tele hafif yay.",
+     "en": {
+      "baslik": "The high shore",
+      "anlatim": "Now the other way: A for two counts, E for two, again three times. E is the thinnest open string of the instrument, so lighten the bow.",
+      "bak": "Is the E turning harsh?",
+      "kurtarma": "If E shrieks, move the bow lighter and straighter.",
+      "ipucu": "Light bow for a thin string.",
+      "yer": "Open A and E strings"
+     },
+     "hedef": {
+      "notalar": "A4 E5 A4 E5 A4 E5",
+      "sureler": "2 2 2 2 2 2",
+      "tempo": 69,
+      "yer": "Boş La ve Mi telleri"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kıyıdan kıyıya",
+     "anlatim": "Sol, Re, La, Mi birer sayı; Mi'yi bir sayı daha çal; La, Re birer sayı; Sol iki sayı. Gövde bir yelpaze gibi açılıp kapansın.",
+     "bak": "Gövden sayılarla birlikte mi dönüyor?",
+     "kontrol": "Sekiz ses, tepede iki Mi, sonda uzun Sol.",
+     "kurtarma": "Karışıyorsa ilk dört sesi ayrı çalış.",
+     "ipucu": "Aç, kapat.",
+     "en": {
+      "baslik": "Shore to shore",
+      "anlatim": "G, D, A, E one count each; E once more for one count; A, D one count each; G two counts. Let the body open and close like a fan.",
+      "bak": "Does the body turn with the counts?",
+      "kurtarma": "If it gets muddled, practise the first four notes alone.",
+      "ipucu": "Open, close.",
+      "yer": "Open strings, low to high and back"
+     },
+     "hedef": {
+      "notalar": "G3 D4 A4 E5 E5 A4 D4 G3",
+      "sureler": "1 1 1 1 1 1 1 2",
+      "tempo": 63,
+      "yer": "Boş teller, kalından inceye ve geri"
+     }
+    }
+   ]
+  },
+  {
+   "id": "khushtar-3",
+   "enstruman": "khushtar",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Görünmeyen tellerin sesi",
+   "en": "The strings you do not bow",
+   "alt": "Yankı telleri ve sessizliği dinlemek",
+   "alt_en": "Sympathetic strings and listening to silence",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Yankı tellerini bul",
+     "anlatim": "Birçok huşterde ana tellerin yanında yedi ince çelik tel daha olur. Bunlara yay değmez; ana tel çalınca kendiliğinden titrerler. Senin çalgında var mı, bak. Yoksa aynı dersi yine yapabilirsin.",
+     "bak": "Boynun sol yanında küçük burgular görüyor musun?",
+     "kontrol": "Hangi tellerin çalındığını, hangilerinin yankı olduğunu gösterebiliyorsun.",
+     "kurtarma": "Ayırt edemiyorsan köprünün altına doğru telleri izle.",
+     "ipucu": "Dördü çalar, yedisi yankılar.",
+     "en": {
+      "baslik": "Find the sympathetic strings",
+      "anlatim": "Many khushtars have seven more thin steel strings beside the main ones. The bow does not touch them; they shake by themselves when a main string sounds. See whether yours has them. If not, you can still do this lesson.",
+      "bak": "Can you see small pegs on the left side of the neck?",
+      "kurtarma": "If you cannot tell them apart, follow the strings down to the bridge.",
+      "ipucu": "Four play, seven echo."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çal ve sus",
+     "anlatim": "Re iki sayı, sus iki sayı. La iki sayı, sus iki sayı. Suslarda yayı telden kaldır ve geriye kalan sesi dinle. Hepsini iki kez yap.",
+     "bak": "Yay kalkınca bir uğultu sürüyor mu?",
+     "kontrol": "Her sesin ardından iki sayılık bir dinleme var.",
+     "kurtarma": "Ses hemen kesiliyorsa yayı telin üstünde durdurma, kaldır.",
+     "ipucu": "Kaldır ve dinle.",
+     "en": {
+      "baslik": "Play and stop",
+      "anlatim": "D for two counts, rest for two. A for two counts, rest for two. During the rests lift the bow off the string and listen to what is left. Do it all twice.",
+      "bak": "Does a hum go on after the bow leaves?",
+      "kurtarma": "If the sound stops at once, lift the bow instead of stopping it on the string.",
+      "ipucu": "Lift and listen.",
+      "yer": "Open D and A; bow in the air during rests"
+     },
+     "hedef": {
+      "notalar": "D4 - A4 - D4 - A4 -",
+      "sureler": "2 2 2 2 2 2 2 2",
+      "tempo": 66,
+      "yer": "Boş Re ve La; suslarda yay havada"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa çal, uzun dinle",
+     "anlatim": "Sol telinde: X bir sayılık ses, - bir sayılık sus. Bir ses, üç sus; sonra iki ses, iki sus. Baştan bir kez daha.",
+     "bak": "Üç susu tam sayıyor musun?",
+     "kontrol": "Bir ses, uzun boşluk; iki ses, kısa boşluk.",
+     "kurtarma": "Erken giriyorsan susları fısıldayarak say.",
+     "ipucu": "Boşluk da müziktir.",
+     "en": {
+      "baslik": "Play short, listen long",
+      "anlatim": "On the G string X is a one-count note and - a one-count rest. One note, three rests; then two notes, two rests. Once more from the top.",
+      "bak": "Do you count all three rests?",
+      "kurtarma": "If you come in early, whisper the rests.",
+      "ipucu": "Space is music too."
+     },
+     "hedef": {
+      "vurus": "X - - - X X - - X - - - X X - -",
+      "tempo": 76,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "khushtar-4",
+   "enstruman": "khushtar",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Üç sayılı salınım",
+   "en": "A swing in three",
+   "alt": "Bir güçlü, iki hafif",
+   "alt_en": "One strong, two light",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Güçlü bir",
+     "anlatim": "La telinde say: bir iki üç, bir iki üç. Birde yayı biraz daha dolgun, iki ve üçte hafif götür. A bir yön, Y öbür yön demek. Yön her seste değiştiği için ikinci üçlü ters yönde başlar.",
+     "bak": "Birleri öbürlerinden ayırt edebiliyor musun?",
+     "kontrol": "Dört üçlü, her birinin başı belirgin.",
+     "kurtarma": "Hepsi aynı çıkıyorsa iki ve üçü daha kısa yayla çal.",
+     "ipucu": "Dolgun, hafif, hafif.",
+     "en": {
+      "baslik": "A strong one",
+      "anlatim": "On the A string count one two three, one two three. Make the bow a little fuller on one and light on two and three. A is one direction and Y the other. Because the direction changes on every note, the second group starts the opposite way.",
+      "bak": "Can you tell the ones from the others?",
+      "kurtarma": "If all sound the same, use a shorter bow on two and three.",
+      "ipucu": "Full, light, light."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y A Y A Y",
+      "tempo": 88,
+      "olcu": 3
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın bir, ince iki üç",
+     "anlatim": "Birde Re, ikide ve üçte La. Dört üçlü çal; son üçlüde Re'yi üç sayı tut. Gövdeyi birden sonra çevir.",
+     "bak": "Kalın ses hep birde mi?",
+     "kontrol": "Dönen bir düzen, sonunda uzun Re.",
+     "kurtarma": "Dönüş geç kalıyorsa hızı düşür.",
+     "ipucu": "Re, La La.",
+     "en": {
+      "baslik": "Low one, high two three",
+      "anlatim": "D on one, A on two and three. Play four groups; in the last one hold D for three counts. Turn the body after one.",
+      "bak": "Is the low note always on one?",
+      "kurtarma": "If the turn is late, slow down.",
+      "ipucu": "D, A A.",
+      "yer": "Open D and A strings"
+     },
+     "hedef": {
+      "notalar": "D4 A4 A4 D4 A4 A4 D4 A4 A4 D4",
+      "sureler": "1 1 1 1 1 1 1 1 1 3",
+      "tempo": 84,
+      "yer": "Boş Re ve La telleri"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki ve bir",
+     "anlatim": "Bu kez üçlünün içi değişsin: iki sayı uzun, bir sayı kısa. La uzun, Mi kısa; Re uzun, La kısa; sonra La uzun, Re kısa; en sonda Sol üç sayı.",
+     "bak": "Uzun ses gerçekten iki sayı mı?",
+     "kontrol": "Topallayan hoş bir yürüyüş duyuyorsun.",
+     "kurtarma": "Uzunları kısaltıyorsan içinden bir iki de.",
+     "ipucu": "Uzun kısa, uzun kısa.",
+     "en": {
+      "baslik": "Two and one",
+      "anlatim": "Now change the inside of the group: a long note of two counts and a short one of one. Long A, short E; long D, short A; then long A, short D; at the end G for three counts.",
+      "bak": "Is the long note really two counts?",
+      "kurtarma": "If you cut the long notes short, say one two to yourself.",
+      "ipucu": "Long short, long short.",
+      "yer": "Open strings"
+     },
+     "hedef": {
+      "notalar": "A4 E5 D4 A4 A4 D4 G3",
+      "sureler": "2 1 2 1 2 1 3",
+      "tempo": 84,
+      "yer": "Boş teller"
+     }
+    }
+   ]
+  },
+  {
+   "id": "khushtar-5",
+   "enstruman": "khushtar",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Ağır hava, oynak hava",
+   "en": "Slow air, lively air",
+   "alt": "Aynı teller, iki ayrı huy",
+   "alt_en": "Same strings, two tempers",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Ağır hava",
+     "anlatim": "Huşterle hem hüzünlü eski parçalar hem canlı yeni parçalar çalınır. Önce ağır olanı: Mi üç sayı, La bir; Re üç sayı, La bir; Re iki, Sol iki. Yayı uzun kullan.",
+     "bak": "Uzun seslerde yay ucuna kadar gidiyor mu?",
+     "kontrol": "Geniş, acelesiz altı ses.",
+     "kurtarma": "Sıkılıp hızlanıyorsan sayıları yavaşça söyle.",
+     "ipucu": "Uzun yay, sakin yüz.",
+     "en": {
+      "baslik": "Slow air",
+      "anlatim": "The khushtar plays both sad old pieces and lively new ones. First the slow one: E three counts, A one; D three counts, A one; D two, G two. Use long bows.",
+      "bak": "Does the bow travel far on the long notes?",
+      "kurtarma": "If you grow impatient and speed up, say the counts slowly.",
+      "ipucu": "Long bow, calm face.",
+      "yer": "Open strings, long bow"
+     },
+     "hedef": {
+      "notalar": "E5 A4 D4 A4 D4 G3",
+      "sureler": "3 1 3 1 2 2",
+      "tempo": 56,
+      "yer": "Boş teller, uzun yay"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Oynak hava",
+     "anlatim": "Şimdi canlı olanı: Re Re yarımşar, La bir sayı; Re Re yarımşar, La bir; Mi Mi yarımşar, La bir; Re iki sayı. Yay küçük ve çevik olsun.",
+     "bak": "Yarımlar eşit mi?",
+     "kontrol": "Üç kez koşan, sonra duran bir ezgi.",
+     "kurtarma": "Yaylar birbirine giriyorsa yayı daha az kullan.",
+     "ipucu": "Küçük yay, çevik el.",
+     "en": {
+      "baslik": "Lively air",
+      "anlatim": "Now the lively one: D D half a count each, A one count; D D halves, A one; E E halves, A one; D two counts. Keep the bow small and quick.",
+      "bak": "Are the halves even?",
+      "kurtarma": "If the bows run into each other, use less bow.",
+      "ipucu": "Small bow, quick hand.",
+      "yer": "Open strings, short bow"
+     },
+     "hedef": {
+      "notalar": "D4 D4 A4 D4 D4 A4 E5 E5 A4 D4",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 0.5 0.5 1 2",
+      "tempo": 80,
+      "yer": "Boş teller, kısa yay"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ritmi tek telde söyle",
+     "anlatim": "Yalnız La telinde: A Y A, sus; A Y A, sus. A bir yön, Y öbür yön. Önce ağır havadaki gibi geniş, sonra oynak havadaki gibi kısa yaylarla çal.",
+     "bak": "İki çalışta tempo aynı, yay boyu farklı mı?",
+     "kontrol": "Üç ses ve sus, iki ayrı huyla.",
+     "kurtarma": "Yalnız biri oluyorsa ona devam et, öbürü sonra gelir.",
+     "ipucu": "Ritim aynı, huy başka.",
+     "en": {
+      "baslik": "Say the rhythm on one string",
+      "anlatim": "Only on the A string: down, up, down, rest; down, up, down, rest. A is one direction, Y the other. Play it first with wide bows as in the slow air, then with short bows as in the lively air.",
+      "bak": "Is the tempo the same and only the bow length different?",
+      "kurtarma": "If only one works, stay with it; the other will come.",
+      "ipucu": "Same rhythm, another temper."
+     },
+     "hedef": {
+      "vurus": "A Y A - A Y A -",
+      "tempo": 69,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "khushtar-6",
+   "enstruman": "khushtar",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Üç bölümlü küçük parça",
+   "en": "A small piece in three parts",
+   "alt": "A, B ve yine A",
+   "alt_en": "A, B and A again",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "A bölümü",
+     "anlatim": "Bu parça ders için yazıldı. A bölümü: Re La birer sayı, Re iki sayı; Re La birer sayı, Mi iki sayı. İki cümle aynı başlar, son sesleri farklıdır.",
+     "bak": "İki cümlenin sonunu ayırt ediyor musun?",
+     "kontrol": "Biri kalın Re'de, biri ince Mi'de duruyor.",
+     "kurtarma": "Cümleleri önce ayrı ayrı çal.",
+     "ipucu": "Aynı baş, başka son.",
+     "en": {
+      "baslik": "Part A",
+      "anlatim": "This piece was written for the lesson. Part A: D A one count each, D two counts; D A one count each, E two counts. The phrases start alike and end on different notes.",
+      "bak": "Can you tell the two endings apart?",
+      "kurtarma": "Play the phrases separately first.",
+      "ipucu": "Same start, new ending.",
+      "yer": "Open strings"
+     },
+     "hedef": {
+      "notalar": "D4 A4 D4 D4 A4 E5",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 69,
+      "yer": "Boş teller"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "B bölümü",
+     "anlatim": "B bölümü aşağı iner: Mi La Re Sol birer sayı, sonra Sol Re birer sayı, La iki sayı. Burada yayı biraz hafiflet ki A bölümünden ayrılsın.",
+     "bak": "B bölümü daha hafif mi?",
+     "kontrol": "İnen dört ses, sonra La'ya dönen üç ses.",
+     "kurtarma": "İniş takılıyorsa gövdeyi yaysız çevirip prova et.",
+     "ipucu": "İn ve geri dön.",
+     "en": {
+      "baslik": "Part B",
+      "anlatim": "Part B goes down: E A D G one count each, then G D one count each and A two counts. Lighten the bow here so that it differs from part A.",
+      "bak": "Is part B lighter?",
+      "kurtarma": "If the descent sticks, rehearse turning the body without the bow.",
+      "ipucu": "Go down and come back.",
+      "yer": "Open strings"
+     },
+     "hedef": {
+      "notalar": "E5 A4 D4 G3 G3 D4 A4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 69,
+      "yer": "Boş teller"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yine A ve bitiş",
+     "anlatim": "A bölümüne dön, sonunu değiştir: Re La birer sayı, Re iki; Re La birer, Re dört sayı. Son Re'den sonra yayı kaldır, yankıyı dinle.",
+     "bak": "Son ses dört sayı sürüyor mu?",
+     "kontrol": "Parça başladığı Re'de bitiyor.",
+     "kurtarma": "Son ses titriyorsa yayı hızlandırma, sakin götür.",
+     "ipucu": "Eve dön, dinle.",
+     "en": {
+      "baslik": "A again, and the end",
+      "anlatim": "Return to part A with a new ending: D A one count each, D two; D A one count each, D four counts. After the last D lift the bow and listen to the echo.",
+      "bak": "Does the last note last four counts?",
+      "kurtarma": "If it shakes, do not hurry the bow; keep it calm.",
+      "ipucu": "Come home, listen.",
+      "yer": "Open D and A strings"
+     },
+     "hedef": {
+      "notalar": "D4 A4 D4 D4 A4 D4",
+      "sureler": "1 1 2 1 1 4",
+      "tempo": 69,
+      "yer": "Boş Re ve La telleri"
+     }
+    }
+   ]
+  }
+ ]
+}
