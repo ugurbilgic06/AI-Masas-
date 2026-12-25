@@ -722,6 +722,15 @@ export function notEkle(metin: string) {
   kaydet();
 }
 
+/** Günün kartı deftere: "günlük" türünde kayıt, kartı ve sözüyle. Kimliği döner. */
+export function gunlukKartEkle(kart: { kart: string; ters: boolean }, soz: string): string {
+  tasanHatirlatmalariIptal();
+  const k: DefterKaydi = { id: rastgeleId(), tur: "gunluk", zaman: Date.now(), ozet: soz, kartlar: [kart] };
+  kayit.defter = [k, ...defter()].slice(0, EN_COK_KAYIT);
+  kaydet();
+  return k.id;
+}
+
 export function kayitNotu(id: string, not: string) {
   const k = defter().find((x) => x.id === id);
   if (!k) return;

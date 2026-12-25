@@ -9,8 +9,9 @@
   import { aboneMi, benimHaritam, bildir, bugunTarih, git, gunlukBildirimAc, gunlukYorum, hatirlatmaDaveti, hatirlatmaDavetiVar, isaretAdi, isaretHatirla, kaydirmaYeri, kayit, kisiselYorum, kisiselYorumHazir, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
   import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, olayListesi, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type GokOlayi, type Transit } from "../gok/gunluk";
+  import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { kisiselDongu, melekSayisi } from "../gok/sayi";
-  import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, type Isaret } from "../gok/temel";
+  import { ISARETLER, ISARET_SEMBOL, type Isaret } from "../gok/temel";
   import { tarihCoz } from "../gok/zaman";
   import { ayBurcuAnlami, cisimAdi, evreAdi, evreAnlami, geriAnlami, kisiselGunAnlami, melekAnlami, transitCumlesi } from "../icerik/anlamlar";
   import { tutulmaAdi } from "../icerik/gok-olaylari";
@@ -18,6 +19,7 @@
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
   import Acilir from "../tasarim/bilesenler/Acilir.svelte";
   import AySeridi from "../tasarim/bilesenler/AySeridi.svelte";
+  import GununKarti from "../tasarim/bilesenler/GununKarti.svelte";
   import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import TransitCizimi from "../tasarim/bilesenler/TransitCizimi.svelte";
   import TutulmaCizimi from "../tasarim/bilesenler/TutulmaCizimi.svelte";
@@ -247,6 +249,8 @@
     {#if yorum && !yorumYukleniyor}
       {#key `${isaret}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share today's reading")} />{/key}
     {/if}
+
+    {#if OZELLIKLER.gununKarti}<GununKarti {gun} />{/if}
 
     {#if davet || (!yorum?.kisisel && (!k || satisMumkun()))}
       <div class="fisler">
