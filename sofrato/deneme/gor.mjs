@@ -21,9 +21,9 @@ const DOLAP_FOTO = fileURLToPath(new URL("../web/tarifler/brokoli-corbasi.jpg", 
 const YONETIM = "http://127.0.0.1:8787/yonetim", KOD = "yerel-test-kodu-1234";
 const ayar = (a) => fetch(`${YONETIM}/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(a), redirect: "manual" });
 const sayfaHtml = await (await fetch(`${YONETIM}?kod=${KOD}`)).text();
-const onceki = Object.fromEntries(["desen_acik", "desen_deneme", "dolap_acik"].map((k) => [k, (sayfaHtml.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v !== undefined));
+const onceki = Object.fromEntries(["desen_acik", "desen_deneme", "desen_cihaz_gunluk", "desen_ag_gunluk", "dolap_acik"].map((k) => [k, (sayfaHtml.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v !== undefined));
 process.on("exit", () => Object.keys(onceki).length && spawnSync("curl", ["-s", "--noproxy", "*", "-o", "/dev/null", "-d", new URLSearchParams(onceki).toString(), `${YONETIM}/ayar?kod=${KOD}`]));
-await ayar({ desen_acik: "1", desen_deneme: "5", dolap_acik: "1" });
+await ayar({ desen_acik: "1", desen_deneme: "5", desen_cihaz_gunluk: "50", desen_ag_gunluk: "100", dolap_acik: "1" });
 
 const tarayici = await chromium.launch();
 const ctx = await tarayici.newContext({

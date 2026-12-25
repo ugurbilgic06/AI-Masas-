@@ -8,7 +8,7 @@ Dal: `claude/hesapa-sofrato`, taban `claude/project-thread-znysq4`. Birleştiril
 - Birleştirdikten sonra sunucuda önce "ceviri_kur" (tarif, 40 dil) çalışmalı: depodaki metni esas alır. Yeniden çevirtmek elle yazılan cümleleri siler. Çeviri iş akışını ondan önce tetiklemeyin.
 
 ## 5.2 Yeni beş özellik (bitti)
-- Aramada anlamsız yazıya (yalnız noktalama, rakam ya da emoji) artık şef önerilmiyor; Çince, Japonca ve Korecede iki harfli yemek adı şefe yazdırılabiliyor, Çince ve Japoncada kelime içindeki eşleşme de bulunuyor. Arama kutusu sunucunun aldığı 60 harfle sınırlı.
+- Aramada anlamsız yazıya (yalnız noktalama, rakam ya da emoji) artık şef önerilmiyor; Çince, Japonca ve Korecede iki harfli yemek adı şefe yazdırılabiliyor, Çince ve Japoncada kelime içindeki eşleşme (Çincede tek harfte de) bulunuyor. Arama kutusu sunucunun aldığı 60 harfle sınırlı.
 - Şefin yazdığı tariflerde malzeme adı yalnız Türkçede küçük harfe çevriliyor ("Italian" artık "ıtalian" olmuyor).
 - Şef okulu karnesinde uzun ders adları dar ekranda kesilmiyor.
 - 41 dil, 320, 360 ve 390 piksel, 15'er ekran: taşma yok.
