@@ -415,7 +415,7 @@
   },
   {
    "k": "Bu ayki canlı şef süren bitti.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Bu ayki canlı şef süren doldu.",
@@ -427,7 +427,7 @@
   },
   {
    "k": "Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
@@ -435,7 +435,7 @@
   },
   {
    "k": "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: cekirdek/uygulama.svelte.ts, sunucu/worker.js"
   },
   {
    "k": "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?",
@@ -451,7 +451,7 @@
   },
   {
    "k": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
@@ -563,7 +563,11 @@
   },
   {
    "k": "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Bugünkü ücretsiz süre doldu.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/DersSonu.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Bugünlük tarif okuma hakkın doldu.",
@@ -671,7 +675,7 @@
   },
   {
    "k": "Dakikaların hazır.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Dakikası {0}",
@@ -1927,7 +1931,7 @@
   },
   {
    "k": "Planlara bak",
-   "n": "ekran: ekranlar/Desen.svelte"
+   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Hazirlik.svelte, ekranlar/Mutfak.svelte"
   },
   {
    "k": "Porsiyon sayısı",
@@ -2143,7 +2147,7 @@
   },
   {
    "k": "Süre doldu: {0}",
-   "n": "{0} = z.etiket · ekran: ders/motor.svelte.ts"
+   "n": "{0} = z.etiket | {0} = etiket · ekran: ders/motor.svelte.ts, ekranlar/Canli.svelte"
   },
   {
    "k": "Süre durdu, kalan {0}",

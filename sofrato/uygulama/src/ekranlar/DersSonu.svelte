@@ -68,6 +68,7 @@
         : t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.");
     }
     if (s.kod === "acil_sure") return t("Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.");
+    if (teklif) return t("Bugünkü ücretsiz süre doldu.");
     if (s.neden && s.kod !== "kullanici") return t(s.neden);
     return "";
   });

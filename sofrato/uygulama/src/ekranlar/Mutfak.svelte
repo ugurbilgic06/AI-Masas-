@@ -25,6 +25,7 @@
     panelAc,
     profileUyar,
     satisMumkun,
+    planlaAcik,
     servisMesaji,
     tarifBul,
     ui
@@ -271,6 +272,7 @@
       <div class="servis" role="status">
         <Simge ad="uyari" boyut={21} />
         <p>{servisMesaji()}</p>
+        {#if planlaAcik()}<button class="bag" onclick={() => git("abonelik")}>{t("Planlara bak")}</button>{/if}
       </div>
     {/if}
 

@@ -16,6 +16,8 @@ export type Durum = {
   servis_neden?: "kurulum" | "yogun" | null;
   /** Bu ağın bugünkü ücretsiz süresi doldu mu (abonede ve ek dakikası olanda hep false). */
   ag_dolu?: boolean;
+  /** Bugünlük dolan yalnız ücretsiz süre: planı ya da ek dakikası olan şu an girebilir (eski sunucu alanı göndermez). */
+  satin_alinca?: boolean;
   plan?: string;
   donem?: string;
   satis?: boolean;

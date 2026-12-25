@@ -91,13 +91,19 @@ export function tabanDkKalan(): number | null {
 }
 /** Satın alma ekranının işi var mı: plan ya da aboneye ek dakika. */
 export const sureAlinabilir = () => (aboneMi() ? ekSatisMumkun() : satisMumkun());
+/** Bugünlük yalnız ücretsiz süre kapalı ve satış açık: uyarının yanında planlara yol verilir. */
+export const planlaAcik = () => !!durum.satin_alinca && satisMumkun();
 export const planAdi = (p?: string) => (p === "bassef" ? t("Baş Şef") : p === "sef" ? t("Şef") : t("Ücretsiz"));
 
 /** Canlı şef kapalıysa kullanıcıya gösterilecek cümle; açıksa (ya da durum henüz gelmediyse) null. */
 export function servisMesaji(): string | null {
   if (!ui.yuklendi) return null;
   if (durum.servis) return durum.ag_dolu ? t("Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.") : null;
-  if (durum.servis_neden === "yogun") return t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
+  if (durum.servis_neden === "yogun") {
+    if (!planlaAcik()) return t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
+    // Ücretsiz süresi zaten kalmayanı bu sınır etkilemez.
+    return (durum.kalan_sn ?? 0) >= 15 ? t("Bugünkü ücretsiz süre doldu.") : null;
+  }
   if (durum.servis_neden === "kurulum") return t("Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.");
   return t("Canlı şef şu an kapalı. Biraz sonra tekrar dene.");
 }
@@ -168,7 +174,7 @@ let tarifDonusu: Ekran | null = null;
 const DONULEN = new Set<Ekran>(["sofra", "okul"]);
 /** Abonelik ekranından geri tuşu, açıldığı ekrana döner. */
 let abonelikDonusu: Ekran = "mutfak";
-const ABONELIK_ACAN = new Set<Ekran>(["mutfak", "hesap", "desen", "son", "sor"]);
+const ABONELIK_ACAN = new Set<Ekran>(["mutfak", "hesap", "desen", "son", "sor", "tarif", "hazirlik"]);
 
 /** donus verilirse tariften geri tuşu o ekrana döner (ör. ders sonundan açılan sıradaki ders → Şef okulu). */
 export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif, donus?: Ekran | null) {

@@ -49,6 +49,7 @@
       case "arka_plan":
         return t("Uygulamadan çıkınca sohbet kapandı. İstediğinde yeniden sorabilirsin.");
       default:
+        if (sureEkle && son.odemeli) return t("Bugünkü ücretsiz süre doldu.");
         return son.neden ?? t("Sohbet bitti. İstediğinde yeniden sorabilirsin.");
     }
   });

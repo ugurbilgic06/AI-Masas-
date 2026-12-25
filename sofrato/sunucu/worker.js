@@ -1338,6 +1338,8 @@ async function durum(req, env, url, ctx) {
     const ag = await env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(await ipKimligi(req, env), gun()).first();
     d.ag_dolu = (ag?.sn || 0) >= ayar.ip_gunluk_sn;
   }
+  // Bugünlük dolan yalnız ücretsiz süreyse (ağ ya da günlük sınır): parasını ödeyen şu an girebilir mi. Eski uygulama alanı okumaz.
+  d.satin_alinca = d.plan === "ucretsiz" && !(d.paket_sn > 0) && (d.ag_dolu || d.servis_neden === "yogun") && (await merkez(env).odemeliAcik());
   if (+ayar.adim_say) d.adim_say = 1;
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   const sepet = (await merkez(env).instacart().catch(() => null)) ? ["instacart"] : [];
