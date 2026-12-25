@@ -1,0 +1,370 @@
+{
+  "dersler": [
+    {
+      "id": "kacapi-1",
+      "enstruman": "kacapi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kacapi Siter ile tanış",
+      "en": "Meet the kacapi siter",
+      "alt": "Çalgının yönü, akort kontrolü ve ilk ses",
+      "alt_en": "Orientation, tuning check and first sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kısa teli bul",
+          "anlatim": "Sunda geleneğinde yeni başlayanların sık kullandığı Kacapi Siter ile çalışacağız. İnce kutu biçimli gövdeyi önüne yerleştir. Küçük eşikler solda, en kısa tel sana en yakın olsun.",
+          "bak": "Eşikler hangi tarafta?",
+          "kontrol": "Eşikler solda, en kısa tel öğrenciye yakın.",
+          "kurtarma": "Uzun tel sana yakınsa çalgıyı yarım tur çevir.",
+          "ipucu": "Kısa tel sana yakın.",
+          "en": {
+            "baslik": "Find the short string",
+            "anlatim": "We’ll use the kacapi siter, a common choice for beginners in the Sundanese tradition. Place the shallow box in front of you with the small bridges on your left and the shortest string closest to you.",
+            "ipucu": "Shortest string closest to you.",
+            "bak": "Which side are the bridges on?",
+            "kurtarma": "If the longest string is nearest you, turn the instrument halfway around."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akordu kontrol ettir",
+          "anlatim": "Kacapi farklı düzenlerde akort edilir. Çalmadan önce bir Kacapi öğretmenine akordu kontrol ettir. En yakın telden başlayarak birinci, üçüncü ve sekizinci telleri göster. Öğretmen bu telleri kontrol ederken seslerini dinle.",
+          "bak": "Kontrol edilen teli gösteriyor musun?",
+          "kontrol": "Öğrenci birinci, üçüncü ve sekizinci telleri sırayla gösteriyor.",
+          "kurtarma": "Düzeni bilmiyorsan eşikleri oynatma. Kontrol edilene kadar telleri sessizce bul.",
+          "ipucu": "En yakın tel bir.",
+          "en": {
+            "baslik": "Have the tuning checked",
+            "anlatim": "The kacapi has several tunings. Before playing, have a kacapi teacher check the tuning. Counting from the nearest string, point to strings one, three and eight. Listen as the teacher checks them.",
+            "ipucu": "The nearest string is one.",
+            "bak": "Are you pointing to the string being checked?",
+            "kurtarma": "If you don’t know the tuning, leave the bridges in place. Locate the strings silently until the tuning is checked."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek telden ses al",
+          "anlatim": "Akort kontrolünden sonra sağ işaret parmağını uzat. Ucunu üçüncü tele koy. Parmağını kendine doğru kıvırarak teli bir kez çekip bırak. Sesin sönüşünü dinle.",
+          "bak": "Parmak ucu sana doğru mu geliyor?",
+          "kontrol": "Tek bir ses başlıyor ve giderek hafifliyor.",
+          "kurtarma": "Komşu tel de çalıyorsa parmağını daha az kıvır. Elin yorulursa dinlen.",
+          "ipucu": "Sağ işaret parmağı kendine doğru.",
+          "en": {
+            "baslik": "Sound one string",
+            "anlatim": "After the tuning check, extend your right index finger. Place its tip on string three. Curl it toward you to pluck and release the string once. Listen as the sound fades.",
+            "ipucu": "Right index toward you.",
+            "bak": "Does the fingertip move toward you?",
+            "kurtarma": "If you also pluck the next string, curl your finger less. Rest if your hand gets tired."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kacapi-2",
+      "enstruman": "kacapi",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Bir telde düzenli vuruş",
+      "en": "A steady beat on one string",
+      "alt": "Aynı tele dön ve sesi uzat",
+      "alt_en": "Return to the same string and let it ring",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üçüncü tele dön",
+          "anlatim": "Sana en yakın telden başlayarak üçe kadar say. Sağ işaret parmağınla üçüncü teli kendine doğru çekip bırak. Ses sönünce aynı teli yeniden çal.",
+          "bak": "Parmağın hangi tele dönüyor?",
+          "kontrol": "İki ses de aynı perdeden geliyor.",
+          "kurtarma": "Ses değiştiyse en yakın telden yeniden say.",
+          "ipucu": "Aynı teli dinle.",
+          "en": {
+            "baslik": "Return to string three",
+            "anlatim": "Count to three from the nearest string. Pluck string three toward you with your right index finger. When the sound fades, play the same string again.",
+            "ipucu": "Listen for the same pitch.",
+            "bak": "Which string does your finger return to?",
+            "kurtarma": "If the pitch changes, count again from the nearest string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dörde kadar say",
+          "anlatim": "Yavaşça bir, iki, üç, dört de. Her sayıda sağ işaret parmağınla üçüncü teli bir kez çal.",
+          "bak": "Sesler sayılarla birlikte mi başlıyor?",
+          "kontrol": "Çekişler eşit aralıklarla duyuluyor.",
+          "kurtarma": "Hızlanıyorsan önce çalmadan eşit aralıklarla say.",
+          "ipucu": "Her sayıda bir çekiş.",
+          "en": {
+            "baslik": "Count to four",
+            "anlatim": "Slowly say one, two, three, four. Pluck string three once on each number with your right index finger.",
+            "ipucu": "One pluck per count.",
+            "bak": "Do the sounds start with the numbers?",
+            "kurtarma": "If you speed up, count evenly without playing first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Araya boşluk koy",
+          "anlatim": "Yine dörde kadar say. Sağ işaret parmağınla üçüncü teli birde ve üçte çal. İki ve dörtte tele dokunmadan sesi dinle.",
+          "bak": "Beklerken parmağın tele değiyor mu?",
+          "kontrol": "İki ve dörtte önceki ses uzuyor.",
+          "kurtarma": "Ses kesiliyorsa yeni sayıya kadar parmağını telden uzak tut.",
+          "ipucu": "Birde çal, ikide dinle.",
+          "en": {
+            "baslik": "Leave a gap",
+            "anlatim": "Count to four again. Pluck string three with your right index on one and three. On two and four, listen without touching the string.",
+            "ipucu": "Play on one, listen on two.",
+            "bak": "Does your finger touch the string while you wait?",
+            "kurtarma": "If the sound cuts off, keep your finger clear until the next count."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kacapi-3",
+      "enstruman": "kacapi",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sağ başparmağın yönü",
+      "en": "Right thumb direction",
+      "alt": "Birinci ve üçüncü telleri ayırt et",
+      "alt_en": "Tell strings one and three apart",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki teli göster",
+          "anlatim": "Sağ başparmağınla sana en yakın teli, sağ işaret parmağınla üçüncü teli göster. Henüz çalma.",
+          "bak": "Arada hangi tel kalıyor?",
+          "kontrol": "İkinci tel iki parmağın arasında kalıyor.",
+          "kurtarma": "Parmakların yan yana tellere geldiyse başparmağını birinci telde tut ve üçüncü teli yeniden sayarak bul.",
+          "ipucu": "Arada bir tel var.",
+          "en": {
+            "baslik": "Point to two strings",
+            "anlatim": "Point to the nearest string with your right thumb and string three with your right index. Don’t play yet.",
+            "ipucu": "Leave one string between them.",
+            "bak": "Which string lies between them?",
+            "kurtarma": "If your fingers are on adjacent strings, keep your thumb on string one and count again to find string three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Başparmakla çal",
+          "anlatim": "Sağ başparmağının ucunu birinci tele koy. Teli kendinden uzağa doğru itip bırak. Ses sönünce tekrarla.",
+          "bak": "Başparmak senden uzaklaşıyor mu?",
+          "kontrol": "Başparmak dışa giderken tek tel duyuluyor.",
+          "kurtarma": "İkinci tel de çalıyorsa hareketi küçült.",
+          "ipucu": "Başparmak dışa.",
+          "en": {
+            "baslik": "Play with your thumb",
+            "anlatim": "Place the tip of your right thumb on string one. Push the string away from you and release it. Repeat when the sound fades.",
+            "ipucu": "Thumb away.",
+            "bak": "Does your thumb move away from you?",
+            "kurtarma": "If you also play string two, make the movement smaller."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Sağ başparmağınla birinci teli dışa doğru çal. Dinle. Sağ işaret parmağınla üçüncü teli kendine doğru çek. Aynı sırayı tekrarla.",
+          "bak": "İki parmak hangi yönde gidiyor?",
+          "kontrol": "İki farklı ses sırayla duyuluyor.",
+          "kurtarma": "Arada başka bir ses duyarsan ikinci tele değip değmediğine bak.",
+          "ipucu": "Başparmak dışa, işaret içe.",
+          "en": {
+            "baslik": "Compare the two sounds",
+            "anlatim": "Pluck string one away from you with your right thumb. Listen. Pluck string three toward you with your right index. Repeat in the same order.",
+            "ipucu": "Thumb away, index toward you.",
+            "bak": "Which way does each finger move?",
+            "kurtarma": "If you hear an extra sound, check whether you’re touching string two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kacapi-4",
+      "enstruman": "kacapi",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Vuruşların arasına ses ekle",
+      "en": "Play between beats",
+      "alt": "Sağ işaret parmağıyla vuruşu koru",
+      "alt_en": "Keep the beat with your right index",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sayıları ve aralarını söyle",
+          "anlatim": "Bir ve iki ve diye yavaşça say. Sağ işaret parmağınla üçüncü teli yalnızca bir ve iki derken çal. Her “ve”de bekle.",
+          "bak": "İki “ve” de aynı uzunlukta mı?",
+          "kontrol": "Sayılarla birlikte iki eşit aralıklı ses duyuluyor.",
+          "kurtarma": "Sözler karışıyorsa önce eşit aralıklarla “bir, ve, iki, ve” de.",
+          "ipucu": "Sayıda çal, “ve”de bekle.",
+          "en": {
+            "baslik": "Say the beats and the spaces",
+            "anlatim": "Count one and two and slowly. Play string three with your right index only on one and two. Wait on each “and”.",
+            "ipucu": "Play the number, wait on “and”.",
+            "bak": "Do both “ands” last equally long?",
+            "kurtarma": "If you stumble, say “one, and, two, and” in four equal parts first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk arayı doldur",
+          "anlatim": "Sağ işaret parmağınla birde üçüncü teli çal. Hemen sonraki “ve”de sağ başparmağınla birinci teli çal. İkide üçüncü tele dön. Son “ve”de bekle.",
+          "bak": "Başparmak iki sayının arasına denk geliyor mu?",
+          "kontrol": "Başparmağın sesi iki işaret parmağı çekişinin ortasında duyuluyor.",
+          "kurtarma": "İkiye erken geliyorsan “ve”yi de sayı kadar uzat.",
+          "ipucu": "İşaret, başparmak, işaret, bekle.",
+          "en": {
+            "baslik": "Fill the first gap",
+            "anlatim": "Play string three with your right index on one. On the next “and”, play string one with your right thumb. Return to string three on two. Wait on the last “and”.",
+            "ipucu": "Index, thumb, index, wait.",
+            "bak": "Does the thumb land between the numbers?",
+            "kurtarma": "If two comes early, give “and” as much time as a number."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki arayı da doldur",
+          "anlatim": "Şimdi bir ve iki ve derken her sayıda sağ işaret parmağınla üçüncü teli, her “ve”de sağ başparmağınla birinci teli çal. İki tur yap.",
+          "bak": "Yeni tura geçerken duruyor musun?",
+          "kontrol": "İki farklı ses düzenli aralıklarla sırayla duyuluyor.",
+          "kurtarma": "Tur başında takılırsan yalnızca “iki, ve, bir” geçişini çalış.",
+          "ipucu": "Sayılar işaret, aralar başparmak.",
+          "en": {
+            "baslik": "Fill both gaps",
+            "anlatim": "Now count one and two and. Play string three with your right index on each number and string one with your right thumb on each “and”. Play two rounds.",
+            "ipucu": "Index on numbers, thumb in between.",
+            "bak": "Do you pause between rounds?",
+            "kurtarma": "If you stumble at the start of a round, practise just “two, and, one”."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kacapi-5",
+      "enstruman": "kacapi",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol elle cevap ver",
+      "en": "Answer with the left hand",
+      "alt": "Üçüncü telden sekizinci tele geç",
+      "alt_en": "Move from string three to string eight",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol elin telini bul",
+          "anlatim": "En yakın teli bir say. Sağ işaret parmağınla üçüncü teli göster. Oradan kendinden uzağa doğru dört, beş, altı, yedi, sekiz diye say. Sol işaret parmağınla sekizinci teli göster.",
+          "bak": "Hangi el sana daha yakın?",
+          "kontrol": "Sağ el yakında, sol el beş tel ötede.",
+          "kurtarma": "Emin değilsen en yakın telden başlayıp sekize kadar tekrar say.",
+          "ipucu": "Sağ üçte, sol sekizde.",
+          "en": {
+            "baslik": "Find the left hand’s string",
+            "anlatim": "Count the nearest string as one. Point to string three with your right index. From there count four, five, six, seven, eight away from you. Point to string eight with your left index.",
+            "ipucu": "Right on three, left on eight.",
+            "bak": "Which hand is closer to you?",
+            "kurtarma": "If unsure, count to eight again from the nearest string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol eli dinle",
+          "anlatim": "Sol işaret parmağını uzat. Ucunu sekizinci tele koy ve kendine doğru kıvırıp teli bırak. Sağ elin beklesin.",
+          "bak": "Sol işaret parmağı sana doğru mu geliyor?",
+          "kontrol": "Yalnızca sekizinci telden ses geliyor.",
+          "kurtarma": "Yedinci tele takılırsan sol parmağının hareketini kısalt.",
+          "ipucu": "Sol işaret de kendine doğru.",
+          "en": {
+            "baslik": "Listen to the left hand",
+            "anlatim": "Extend your left index. Put its tip on string eight and curl it toward you to release the string. Keep your right hand still.",
+            "ipucu": "Left index toward you too.",
+            "bak": "Does the left index move toward you?",
+            "kurtarma": "If you catch string seven, shorten the movement of your left finger."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Dörde kadar say. Birde ve ikide sağ işaret parmağınla üçüncü teli çal. Üçte sol işaret parmağınla sekizinci teli çal. Dörtte dinle.",
+          "bak": "Sol el hangi sayıda giriyor?",
+          "kontrol": "Sağ elin iki sesinden sonra sol el tek sesle cevap veriyor.",
+          "kurtarma": "Eller birlikte çalıyorsa önce “sağ, sağ, sol, bekle” diye söyle.",
+          "ipucu": "Sağ, sağ, sol, bekle.",
+          "en": {
+            "baslik": "Call and response",
+            "anlatim": "Count to four. Play string three with your right index on one and two. Play string eight with your left index on three. Listen on four.",
+            "ipucu": "Right, right, left, wait.",
+            "bak": "On which count does the left hand come in?",
+            "kurtarma": "If the hands play together, say “right, right, left, wait” first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kacapi-6",
+      "enstruman": "kacapi",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük Yankı",
+      "en": "Little Echo",
+      "alt": "İki kısa cümleyi birleştir",
+      "alt_en": "Join two short phrases",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Çağrıyı çal",
+          "anlatim": "Dört eşit vuruş say. Sağ elinle işaret, başparmak, işaret sırasıyla üçüncü, birinci, üçüncü telleri çal. Dördüncü vuruşta bekle.",
+          "bak": "Başparmak hangi vuruşta çalıyor?",
+          "kontrol": "Ortadaki sesin iki yanında aynı ses duyuluyor.",
+          "kurtarma": "Sıra karışırsa çalmadan önce üçüncü, birinci ve üçüncü telleri sırayla göster.",
+          "ipucu": "Üç, bir, üç, bekle.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Count four even beats. With your right hand play strings three, one, three using index, thumb, index. Wait on beat four.",
+            "ipucu": "Three, one, three, wait.",
+            "bak": "On which beat does the thumb play?",
+            "kurtarma": "If you lose the order, point to strings three, one and three in sequence before playing."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyı çal",
+          "anlatim": "Yine dört vuruş say. Birde sağ işaret parmağınla üçüncü teli, ikide sağ başparmağınla birinci teli çal. Üçte sol işaret parmağınla sekizinci teli çek. Dörtte dinle.",
+          "bak": "Üçüncü vuruşu hangi el çalıyor?",
+          "kontrol": "Cümle sol elin sesiyle bitiyor.",
+          "kurtarma": "Sol el gecikiyorsa başlamadan önce sekizinci teli bul.",
+          "ipucu": "Üç, bir, sekiz, bekle.",
+          "en": {
+            "baslik": "Play the echo",
+            "anlatim": "Count four beats again. On one play string three with your right index. On two play string one with your right thumb. On three pluck string eight with your left index. Listen on four.",
+            "ipucu": "Three, one, eight, wait.",
+            "bak": "Which hand plays beat three?",
+            "kurtarma": "If the left hand comes in late, locate string eight before starting."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Küçük Yankı’yı birleştir",
+          "anlatim": "Her tele bir vuruş ayır. Tel sırası üç, bir, üç, bekle. Ardından üç, bir, sekiz, bekle. Üçüncü teli sağ işaret, birinciyi sağ başparmak, sekizinciyi sol işaret parmağınla çal. Son sesi sönene kadar dinle.",
+          "bak": "İki bekleme de birer vuruş mu?",
+          "kontrol": "İki cümle aynı başlıyor ve farklı seslerle bitiyor.",
+          "kurtarma": "İkinci cümleye erken girersen aradaki boşlukta yüksek sesle “dört” de.",
+          "ipucu": "İlkini sağ, ikincisini sol el bitirir.",
+          "en": {
+            "baslik": "Put Little Echo together",
+            "anlatim": "Give each pluck one beat. Play strings three, one, three, wait. Then three, one, eight, wait. Use your right index for three, right thumb for one and left index for eight. Listen until the final sound fades.",
+            "ipucu": "End the first phrase with the right hand and the second with the left.",
+            "bak": "Does each pause take one beat?",
+            "kurtarma": "If you start the second phrase early, say “four” aloud in the gap."
+          }
+        }
+      ]
+    }
+  ]
+}

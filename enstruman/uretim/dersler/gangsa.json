@@ -1,0 +1,370 @@
+{
+  "dersler": [
+    {
+      "id": "gangsa-1",
+      "enstruman": "gangsa",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Gangsa ile ilk ses",
+      "en": "First sound on the gangsa",
+      "alt": "Pemadeyi tanı ve tek tuşu dinle",
+      "alt_en": "Meet the pemade and listen to one key",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "On tuşu tanı",
+          "anlatim": "Bali gong kebyar topluluklarında yaygın olan pemade ile başlayalım. Önündeki on metal tuşu soldan sağa say. Sol uçtaki tuşu bir sayarak beşinci tuşu göster.",
+          "bak": "Gösterdiğin tuşun solunda kaç tuş var?",
+          "kontrol": "Seçtiğin tuşun solunda dört tuş kalıyor.",
+          "kurtarma": "Ortadaki iki tuştan soldakini seç.",
+          "ipucu": "Soldan beşinci tuş.",
+          "en": {
+            "baslik": "Meet the ten keys",
+            "anlatim": "Start with the pemade, a common gangsa in Balinese gong kebyar ensembles. Count the ten metal keys from left to right. Count the far left key as one and point to the fifth.",
+            "ipucu": "Fifth from the left.",
+            "bak": "How many keys are to its left?",
+            "kurtarma": "Choose the left one of the middle pair."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu doğrula",
+          "anlatim": "Çalmadan önce topluluğun sorumlusuna “Bu pemadenin akordu kontrol edildi mi?” diye sor. Eş çalgılar arasında küçük bir ses farkı olabilir.",
+          "bak": "Bu çalgı için onay aldın mı?",
+          "kontrol": "Sorumlunun bu pemadenin akordunu onayladığını duyuyorsun.",
+          "kurtarma": "Emin değilsen onay alana kadar yalnızca tuşları göster.",
+          "ipucu": "Önce akordu doğrula.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before playing, ask the ensemble leader whether this pemade's tuning has been checked. Paired instruments may differ slightly in pitch.",
+            "ipucu": "Confirm the tuning first.",
+            "bak": "Did you get confirmation for this instrument?",
+            "kurtarma": "If unsure, just point to the keys until you get confirmation."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek vuruşu dinle",
+          "anlatim": "Panggul denen tahta tokmağı sağ elinde tut. Sol elini tuşlardan çek. Soldan beşinci tuşun ortasına hafifçe vur ve tokmağı kaldır. Ses kulağını rahatsız ederse dur.",
+          "bak": "İlk tık sesinden sonra ne duyuyorsun?",
+          "kontrol": "Tek vuruşun ardından metalin çınlaması sürüyor.",
+          "kurtarma": "Ses hemen kesiliyorsa tokmağı tuşun üzerinde bırakma.",
+          "ipucu": "Hafifçe vur ve kaldır.",
+          "en": {
+            "baslik": "Listen to one strike",
+            "anlatim": "Hold the wooden mallet, called a panggul, in your right hand. Keep your left hand off the keys. Tap the middle of the fifth key from the left gently and lift the mallet. Stop if the sound hurts your ears.",
+            "ipucu": "Tap gently and lift.",
+            "bak": "What do you hear after the initial click?",
+            "kurtarma": "If the sound cuts off immediately, make sure the mallet does not rest on the key."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gangsa-2",
+      "enstruman": "gangsa",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Çınlamayı durdur",
+      "en": "Stop the ringing",
+      "alt": "Sol elle sesi kısa ya da uzun tut",
+      "alt_en": "Use your left hand to control how long a sound lasts",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Tuşun ucunu bul",
+          "anlatim": "Soldan beşinci tuşa sağ elindeki tokmakla ortadan vur. Çınlamayı duyunca sol elinle aynı tuşun sana yakın ucunu kavra. Ses kesilince bırak.",
+          "bak": "Sol elin hangi tuşa değiyor?",
+          "kontrol": "Tuşu kavradığında çınlama kesiliyor.",
+          "kurtarma": "Ses sürerse soldan beşinci tuşu yeniden say ve ucunu tam kavra.",
+          "ipucu": "Ortaya vur, uçtan sustur.",
+          "en": {
+            "baslik": "Find the end of the key",
+            "anlatim": "Strike the center of the fifth key from the left with the mallet in your right hand. When you hear it ring, grasp the near end of that same key with your left hand. Release once the sound stops.",
+            "ipucu": "Strike the center, damp at the end.",
+            "bak": "Which key does your left hand touch?",
+            "kurtarma": "If it keeps ringing, count to the fifth key from the left again and grasp its end fully."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa ses çıkar",
+          "anlatim": "Bir, iki diye eşit aralıklarla say. Birde soldan beşinci tuşa vur. İkide sol elinle ucunu kavrayıp sustur.",
+          "bak": "İkide ses kesiliyor mu?",
+          "kontrol": "Birde ses başlıyor, ikide sessizlik geliyor.",
+          "kurtarma": "Ses boğuk başlarsa vurmadan önce sol elini çek.",
+          "ipucu": "Birde vur, ikide sustur.",
+          "en": {
+            "baslik": "Play a short sound",
+            "anlatim": "Count one, two evenly. Strike the fifth key from the left on one. Grasp its end with your left hand on two to stop the sound.",
+            "ipucu": "Strike on one, damp on two.",
+            "bak": "Does the sound stop on two?",
+            "kurtarma": "If the strike sounds muffled, take your left hand off before striking."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sesi uzat",
+          "anlatim": "Aynı hızda dörde kadar say. Birde soldan beşinci tuşa vur. İki ve üçte dinle. Dörtte sol elinle sustur.",
+          "bak": "Üçte hâlâ ses var mı?",
+          "kontrol": "Bu kez çınlama önceki denemeden uzun sürüyor.",
+          "kurtarma": "Erken kesiliyorsa sol elini dörde kadar tuştan uzak tut.",
+          "ipucu": "Bir vuruş, uzun çınlama.",
+          "en": {
+            "baslik": "Let it ring",
+            "anlatim": "Count to four at the same pace. Strike the fifth key from the left on one. Listen on two and three. Damp with your left hand on four.",
+            "ipucu": "One strike, a long ring.",
+            "bak": "Can you still hear it on three?",
+            "kurtarma": "If it cuts off early, keep your left hand off the key until four."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gangsa-3",
+      "enstruman": "gangsa",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki komşu tuş",
+      "en": "Two neighboring keys",
+      "alt": "Ortadaki tuşları ayırt et ve sırayla çal",
+      "alt_en": "Tell the middle keys apart and play them in turn",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Orta çifti bul",
+          "anlatim": "Soldan beşinci tuşu göster. Hemen sağındaki altıncı tuşa geç. Tokmağı vurmadan sırayla iki tuşun ortasına getir.",
+          "bak": "İki tuş arasında başka tuş var mı?",
+          "kontrol": "Tokmak ortadaki iki komşu tuşun üzerinde sırayla duruyor.",
+          "kurtarma": "Çiftin her iki yanında dörder tuş kaldığına bak.",
+          "ipucu": "Beş solda, altı sağda.",
+          "en": {
+            "baslik": "Find the middle pair",
+            "anlatim": "Point to the fifth key from the left. Move to the sixth key immediately to its right. Bring the mallet over the center of each key in turn without striking.",
+            "ipucu": "Five on the left, six on the right.",
+            "bak": "Is there another key between them?",
+            "kurtarma": "Check that four keys remain on either side of the pair."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Araya sessizlik koy",
+          "anlatim": "Birde soldan beşinci tuşa vur, ikide sustur ve bırak. Üçte altıncı tuşa vur, dörtte sustur. İki sesi dinle.",
+          "bak": "Arada sessizlik duyuyor musun?",
+          "kontrol": "İki farklı sesi kısa bir sessizlik ayırıyor.",
+          "kurtarma": "Sesler karışırsa altıncı tuşa geçmeden çınlamanın kesilmesini bekle.",
+          "ipucu": "Vur, sustur, sağa geç.",
+          "en": {
+            "baslik": "Leave a gap",
+            "anlatim": "Strike the fifth key from the left on one, then damp and release on two. Strike the sixth on three and damp on four. Listen to both sounds.",
+            "ipucu": "Strike, damp, move right.",
+            "bak": "Do you hear silence between them?",
+            "kurtarma": "If they blend, wait for the ringing to stop before moving to the sixth key."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Geri dön",
+          "anlatim": "Şimdi soldan altıncı tuşla başla. Birde vur, ikide sustur ve bırak. Üçte hemen solundaki beşinci tuşa vur, dörtte sustur.",
+          "bak": "Tokmak hangi yöne gitti?",
+          "kontrol": "Aynı iki ses bu kez ters sırada duyuluyor.",
+          "kurtarma": "Başlangıç için orta çiftin sağındaki tuşu gösterip sonra çal.",
+          "ipucu": "Altıdan beşe, sola.",
+          "en": {
+            "baslik": "Go back",
+            "anlatim": "Now start on the sixth key from the left. Strike on one, damp and release on two. On three strike the fifth key immediately to its left, then damp on four.",
+            "ipucu": "From six to five, move left.",
+            "bak": "Which way did the mallet move?",
+            "kurtarma": "Point to the right key of the middle pair before you start playing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gangsa-4",
+      "enstruman": "gangsa",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sesleri boşluksuz bağla",
+      "en": "Connect the sounds",
+      "alt": "Yeni tuşa vururken öncekini sustur",
+      "alt_en": "Damp the previous key as you strike the next",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Elleri hazırla",
+          "anlatim": "Soldan beşinci tuşa sağ elinle vur. Çınlarken tokmağı altıncı tuşun ortasına doğru götür. Sol elini beşinci tuşun ucuna yaklaştır, sonra sesi kes.",
+          "bak": "Ses sürerken tokmak nerede?",
+          "kontrol": "Tokmak sağdaki komşuya geçerken soldaki tuş hâlâ çınlıyor.",
+          "kurtarma": "Ses erken kesilirse sol elini tuşa değdirmeden beklet.",
+          "ipucu": "Tokmak önde, sol el geride.",
+          "en": {
+            "baslik": "Prepare both hands",
+            "anlatim": "Strike the fifth key from the left with your right hand. While it rings, move the mallet toward the center of the sixth key. Bring your left hand near the end of the fifth key, then damp it.",
+            "ipucu": "Mallet leads, left hand follows.",
+            "bak": "Where is the mallet while the sound continues?",
+            "kurtarma": "If the sound stops early, hover your left hand without touching the key."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sağa bağla",
+          "anlatim": "Birde soldan beşinci tuşa vur. İkide sağ elinle altıncı tuşa vururken sol elinle beşinciyi sustur. Üçte altıncıyı sustur.",
+          "bak": "İkide iki el birlikte mi hareket ediyor?",
+          "kontrol": "Arada boşluk duyulmuyor ve ikide yalnız altıncı tuş çınlıyor.",
+          "kurtarma": "Boşluk varsa sol elinle biraz daha geç dokun. Sesler karışıyorsa biraz daha erken dokun.",
+          "ipucu": "İkide vur ve sustur.",
+          "en": {
+            "baslik": "Connect to the right",
+            "anlatim": "Strike the fifth key from the left on one. On two strike the sixth with your right hand as you damp the fifth with your left. Damp the sixth on three.",
+            "ipucu": "Strike and damp together on two.",
+            "bak": "Do both hands move together on two?",
+            "kurtarma": "If there is a gap, damp later. If the tones overlap, damp a little earlier."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sola bağla",
+          "anlatim": "Birde soldan altıncı tuşa vur. İkide beşinciye vururken altıncıyı sustur. Üçte beşinciyi sustur.",
+          "bak": "Sol elin ikide hangi tuşta?",
+          "kontrol": "İkide sağ el beşinciye vururken sol el altıncı tuşun ucunda.",
+          "kurtarma": "Yeni ses boğulursa sol elini sağdaki tuşun ucuna yönelt.",
+          "ipucu": "Sol el altıncıyı susturur.",
+          "en": {
+            "baslik": "Connect to the left",
+            "anlatim": "Strike the sixth key from the left on one. On two strike the fifth as you damp the sixth. Damp the fifth on three.",
+            "ipucu": "The left hand damps the sixth.",
+            "bak": "Which key is your left hand on at two?",
+            "kurtarma": "If the new sound is muffled, aim your left hand at the end of the key on the right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gangsa-5",
+      "enstruman": "gangsa",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç ses ve bir sus",
+      "en": "Three sounds and a rest",
+      "alt": "İki tuş arasında gidip dön ve dördüncü vuruşta sus",
+      "alt_en": "Move between two keys and back, then rest on beat four",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Ritmi söyle",
+          "anlatim": "Dört eşit vuruş say. Sonra aynı hızda “vur, vur, vur” de ve dördüncü vuruşu içinden say. Henüz çalma.",
+          "bak": "Sessiz vuruş da aynı uzunlukta mı?",
+          "kontrol": "Üç hecenin ardından bir vuruşluk boşluk duyuluyor.",
+          "kurtarma": "Boşluk kısalıyorsa önce dördüncü vuruşta sesli olarak “sus” de.",
+          "ipucu": "Vur, vur, vur, sus.",
+          "en": {
+            "baslik": "Speak the rhythm",
+            "anlatim": "Count four even beats. At the same pace say tap, tap, tap and count the fourth beat silently. Leave the instrument quiet for now.",
+            "ipucu": "Tap, tap, tap, rest.",
+            "bak": "Is the silent beat just as long?",
+            "kurtarma": "If the gap is short, try saying rest aloud on the fourth beat first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Gidip dön",
+          "anlatim": "Ortadaki iki tuştan soldakine, sonra sağdakine, sonra yeniden soldakine vur. Her geçişte yeni tuşa vururken öncekini sustur ve bırak. Dörtte soldakini sustur.",
+          "bak": "Döndüğünde soldaki tuş serbest mi?",
+          "kontrol": "Başlangıç sesi üçüncü vuruşta yeniden net duyuluyor.",
+          "kurtarma": "Dönüş boğuksa sağdaki tuş çınlarken sol elini soldaki tuştan çek.",
+          "ipucu": "Sol, sağ, sol, sus.",
+          "en": {
+            "baslik": "There and back",
+            "anlatim": "Play the left key of the middle pair, then the right, then the left again. At each change damp the previous key as you strike the new one, then release it. Damp the left key on four.",
+            "ipucu": "Left, right, left, rest.",
+            "bak": "Is the left key free when you return?",
+            "kurtarma": "If the return sounds muffled, lift your left hand off the left key while the right key rings."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Susu koru",
+          "anlatim": "Orta çiftte sol, sağ, sol, sus kalıbını iki tur çal. Her turda dörtte sesi kes. Sonraki turun ilk vuruşuna kadar bekle.",
+          "bak": "İkinci tur erken mi başlıyor?",
+          "kontrol": "İki tur arasında bir vuruş boyunca sessizlik var.",
+          "kurtarma": "Acele ediyorsan çalarken dörde kadar sesli say.",
+          "ipucu": "Dördü de say.",
+          "en": {
+            "baslik": "Keep the rest",
+            "anlatim": "Play left, right, left, rest twice on the middle pair. Stop the sound on four each time. Wait until beat one of the next round.",
+            "ipucu": "Count beat four too.",
+            "bak": "Does the second round start early?",
+            "kurtarma": "If you rush, count to four aloud while playing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gangsa-6",
+      "enstruman": "gangsa",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa parça: Soru ve cevap",
+      "en": "Miniature: Question and answer",
+      "alt": "Üç komşu tuşla iki kısa cümle çal",
+      "alt_en": "Play two short phrases on three neighboring keys",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üç tuşu seç",
+          "anlatim": "Soldan beşinci tuş bu parçada merkez olsun. Hemen solundaki dördüncü ve hemen sağındaki altıncı tuşu göster. Tokmakla vurmadan merkez, sol, merkez yolunu izle.",
+          "bak": "Merkeze dönünce solda kaç tuş kalıyor?",
+          "kontrol": "Tokmak soldan beşinci tuştan dördüncüye gidip beşinciye dönüyor.",
+          "kurtarma": "Orta çifti bul. Bu parçanın merkezi o çiftin sol tuşu.",
+          "ipucu": "Merkez soldan beşinci.",
+          "en": {
+            "baslik": "Choose three keys",
+            "anlatim": "Use the fifth key from the left as home for this piece. Point to the fourth immediately to its left and the sixth immediately to its right. Trace home, left, home with the mallet without striking.",
+            "ipucu": "Home is fifth from the left.",
+            "bak": "How many keys remain to the left when you return home?",
+            "kurtarma": "Find the middle pair. Home is the left key of that pair."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Soldan beşinci, dördüncü ve beşinci tuşlara eşit aralıklarla vur. Her yeni vuruşta önceki tuşu sustur ve bırak. Dördüncü vuruşta merkezdeki sesi kes.",
+          "bak": "İlk sesle dönüş sesi aynı mı?",
+          "kontrol": "Ortadaki ses değişiyor, ardından başlangıç sesi geri geliyor.",
+          "kurtarma": "Yanlış komşuya gidersen önce merkezden bir tuş sola geçişi yavaşça çalış.",
+          "ipucu": "Merkez, sol, merkez, sus.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play the fifth, fourth and fifth keys from the left at even intervals. Damp and release the previous key with each new strike. Stop the home sound on beat four.",
+            "ipucu": "Home, left, home, rest.",
+            "bak": "Do the opening and returning sounds match?",
+            "kurtarma": "If you go to the wrong neighbor, slowly practice moving one key left from home first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı ekle",
+          "anlatim": "Merkez soldan beşinci tuş. Soruyu çal. Merkez, sol, merkez, sus. Ardından aynı hızda cevap ver. Merkez, sağ, merkez, sus. Her geçişte önceki sesi kes. Her susun başında merkezdeki sesi kes.",
+          "bak": "İki cümlede de aynı tuşa mı döndün?",
+          "kontrol": "Soruda sola, cevapta sağa gidiyorsun. İki cümle de aynı sesle bitiyor.",
+          "kurtarma": "Yönler karışırsa önce yalnız cevabı çalış. Soldan beşinci, altıncı, beşinci tuşlara vur ve sustur.",
+          "ipucu": "Soru sola, cevap sağa.",
+          "en": {
+            "baslik": "Add the answer",
+            "anlatim": "Home is the fifth key from the left. Play the question. Home, left, home, rest. Answer at the same pace. Home, right, home, rest. Damp the previous sound at each change. Damp the home key on each rest.",
+            "ipucu": "Question to the left, answer to the right.",
+            "bak": "Did you return to the same key in both phrases?",
+            "kurtarma": "If you mix up directions, practice just the answer first. Play the fifth, sixth and fifth keys from the left, then damp."
+          }
+        }
+      ]
+    }
+  ]
+}
