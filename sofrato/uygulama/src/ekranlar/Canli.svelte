@@ -293,11 +293,11 @@
             <span>
               {d.serbest
                 ? t(
-                    "{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+                    "{0} konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
                     sef.ad
                   )
                 : t(
-                    "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+                    "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
                     sef.ad,
                     d.ilerleme.adim + 1
                   )}
@@ -440,7 +440,7 @@
           {#if d.mola === "arka_plan"}
             <h1 class="h1">{t("Ara verdin")}</h1>
             <p>
-              {t("Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.")}
+              {t("Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.")}
             </p>
           {:else if d.mola === "ses"}
             <!-- Telefon görüşmesi ya da başka bir uygulamanın sesi araya girdi. -->
@@ -1691,6 +1691,10 @@
     visibility: hidden;
   }
 
+  /* Korecede satır sözcük arasından bölünür ("듣고 / 있어요"). */
+  :global(:lang(ko)) .kumanda-dugme {
+    word-break: keep-all;
+  }
   .kumanda-dugme.dinliyor {
     border-color: var(--basari-zemin);
     background: var(--basari-zemin);

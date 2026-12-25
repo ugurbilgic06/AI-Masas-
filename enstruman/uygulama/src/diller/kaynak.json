@@ -1026,10 +1026,6 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
-   "k": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.",
-   "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
    "k": "Hoca konuşurken de seni duyar. Metronom tıkları mikrofona karışmaz.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -1184,10 +1180,6 @@
   {
    "k": "Kendi dilinde konuş, anında geri bildirim al. Telefonun dinlediği dersler, akort ve metronom hep ücretsiz.",
    "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
-   "k": "Kendine bak:",
-   "n": "ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "Kesik çizgiler ara (koma) perdeleridir.",
@@ -1638,10 +1630,6 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
-   "k": "Sürenin %{0}'inde çaldın",
-   "n": "{0} = yuz(aktifOran) · ekran: muzik/degerlendir.ts"
-  },
-  {
    "k": "Süz",
    "n": "ekran: ekranlar/Koleksiyon.svelte"
   },
@@ -1878,14 +1866,6 @@
    "n": "ekran: cekirdek/magaza.ts"
   },
   {
-   "k": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür.",
-   "n": "ekran: ders/canli.svelte.ts"
-  },
-  {
-   "k": "Uygulamaya döndüğünde hoca kaldığınız yerden sürer.",
-   "n": "ekran: ders/CanliKatman.svelte"
-  },
-  {
    "k": "Uygun bütçe",
    "n": "ekran: icerik/kesif.ts, icerik/test.ts"
   },
@@ -2068,10 +2048,6 @@
   {
    "k": "ek dakikan var, süresi dolmaz.",
    "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
-   "k": "eksik",
-   "n": "ekran: muzik/nota.ts"
   },
   {
    "k": "gün üst üste",
@@ -2274,28 +2250,12 @@
    "n": "{0} = tel; {1} = k.parmak · ekran: muzik/sap.ts"
   },
   {
-   "k": "{0} uzun notada perde oynadı",
-   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
-  },
-  {
-   "k": "{0} uzun notada ses düzeyi dalgalandı",
-   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
-  },
-  {
    "k": "{0} vuruş duyulmadı",
    "n": "{0} = eksik · ekran: muzik/degerlendir.ts"
   },
   {
    "k": "{0} vuruş, {1} farklı nota",
    "n": "{0} = vur.length; {1} = notalarSet.length · ekran: muzik/degerlendir.ts"
-  },
-  {
-   "k": "{0} vuruşun {1} tanesi pes çıktı",
-   "n": "{0} = adT; {1} = tini.tizPes · ekran: muzik/degerlendir.ts"
-  },
-  {
-   "k": "{0} vuruşun {1} tanesi tiz çıktı",
-   "n": "{0} = adD; {1} = tini.pesTiz · ekran: muzik/degerlendir.ts"
   },
   {
    "k": "{0} yerine {1} duyuldu",
@@ -2576,6 +2536,50 @@
   {
    "k": "Şimdilik değil",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan devam eder.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Kendini kontrol et:",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Sürenin %{0} kadarında çaldın",
+   "n": "{0} = yuz(aktifOran) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığın yerden sürdürür.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Uygulamaya döndüğünde hoca kaldığın yerden sürdürür.",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Uzun {0} notasında perde oynadı",
+   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Uzun {0} notasında ses düzeyi dalgalandı",
+   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "eksilmiş",
+   "n": "ekran: muzik/nota.ts"
+  },
+  {
+   "k": "{0} vuruşlarının {1} tanesi pes çıktı",
+   "n": "{0} = adT; {1} = tini.tizPes · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} vuruşlarının {1} tanesi tiz çıktı",
+   "n": "{0} = adD; {1} = tini.pesTiz · ekran: muzik/degerlendir.ts"
   }
  ]
 }

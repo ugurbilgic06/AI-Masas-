@@ -83,7 +83,7 @@ export function akorCoz(ad: string): Akor | null {
 export const akorSiniflari = (a: Akor): number[] => ARALIKLAR[a.tur].map((x) => (a.kok + x) % 12);
 
 // Akor türlerinin adları arayüz sözlüğünden gelir (İngilizcesi major, minor...; 7, sus2, sus4 her dilde aynı).
-const TUR_TR: Record<AkorTuru, string> = { "": m("majör"), m: m("minör"), "7": "7", m7: m("minör 7"), maj7: m("majör 7"), sus2: "sus2", sus4: "sus4", dim: m("eksik"), "5": m("beşli") };
+const TUR_TR: Record<AkorTuru, string> = { "": m("majör"), m: m("minör"), "7": "7", m7: m("minör 7"), maj7: m("majör 7"), sus2: "sus2", sus4: "sus4", dim: m("eksilmiş"), "5": m("beşli") };
 
 /** Akorun okunuşu: "Em" → "Mi minör" (solfej, Türkçe) ya da "E minor" (seçili dilin sözlüğüyle). */
 export function akorOkunusu(ad: string, a: Adlandirma = "solfej", dil = "tr"): string {
@@ -91,6 +91,8 @@ export function akorOkunusu(ad: string, a: Adlandirma = "solfej", dil = "tr"): s
   if (!k) return ad;
   const kok = notaAdi(k.kok + 60, a, false);
   const tur = TUR_TR[k.tur];
+  // Almancada majör ve minör adı köke tireyle bağlanır: "C-Dur", "A-Moll".
+  if (dil === "de" && (k.tur === "" || k.tur === "m")) return `${kok}-${t(tur)}`;
   return `${kok} ${dil === "tr" || /^(7|sus2|sus4)$/.test(tur) ? tur : t(tur)}`;
 }
 

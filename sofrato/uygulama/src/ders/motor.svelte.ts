@@ -966,7 +966,7 @@ export class Ders {
   /** Uygulamadan uzun süre çıkıldı: kamera ve mikrofon da kapanır, dönüşte tek dokunuşla sürer. Ara, pişirme süresine
    *  yazılmaz. */
   private duraklat(son: number) {
-    this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür."), "arka_plan", son);
+    this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığın yerden sürdürür."), "arka_plan", son);
   }
 
   /** Uygulama arka plana geçti / öne geldi. */

@@ -313,6 +313,13 @@
     text-align: start;
   }
 
+  /* Dar ekranda uzun fiyat ("249,99 SEK") sayının ya da birimin ortasından bölünmesin: iki paket alt alta. */
+  @media (max-width: 350px) {
+    .ek .planlar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .al {
     width: 100%;
   }

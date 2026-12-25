@@ -48,13 +48,19 @@ export const sagdanMi = (): boolean => SAGDAN.has(kod);
 /** Türkçe mi. */
 export const turkceMi = (): boolean => kod === "tr";
 
-/** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Sayı alan metinlerde ilk argüman sayıdır. */
+/** Çoğul biçimini seçen sayı: ilk sayısal argüman ("{0} yarım kaldı: {1} adım daha" metninde {1}). */
+const ilkSayi = (args: (string | number | null | undefined)[]): number => {
+  const x = args.find((a) => a != null && a !== "" && Number.isFinite(Number(a)));
+  return x == null ? Number.NaN : Number(x);
+};
+
+/** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Çoğul biçimini ilk sayısal argüman seçer. */
 export function t(kaynak: string, ...args: (string | number | null | undefined)[]): string {
   const v = sozluk[kaynak];
   let s: string;
   if (v == null) s = kaynak;
   else if (typeof v === "string") s = v;
-  else s = v[cogul.select(Number(args[0]))] ?? v.other ?? kaynak;
+  else s = v[cogul.select(ilkSayi(args))] ?? v.other ?? kaynak;
   return args.length ? s.replace(/\{(\d+)\}/g, (m, i) => (args[+i] != null ? String(args[+i]) : m)) : s;
 }
 

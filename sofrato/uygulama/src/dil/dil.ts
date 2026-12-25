@@ -81,15 +81,29 @@ export const turkceMi = (): boolean => kod === "tr";
 /** "2–4" satır sonunda bölünmez: çizgiden sonra görünmez birleştirici (U+2060) girer. */
 const aralik = (s: string): string => s.replace(/(\d)–(?=\d)/g, "$1–\u2060");
 
-/** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Sayı alan metinlerde ilk argüman sayıdır. */
+// Bengalce ve Marathi metinler, tarifler ve tarihler kendi rakamlarıyla yazılır (৫, ५): araya giren sayı da öyle yazılır.
+const SIFIR: Record<string, number> = { bn: 0x9e6, mr: 0x966 };
+const rakam = (x: string | number): string => {
+  const s = String(x);
+  const sifir = SIFIR[kod];
+  return sifir && /^[\d:.,]+$/.test(s) ? s.replace(/\d/g, (r) => String.fromCharCode(sifir + Number(r))) : s;
+};
+
+/** Çoğul biçimini seçen sayı: ilk sayısal argüman ("{0} yarım kaldı: {1} adım daha" metninde {1}). */
+const ilkSayi = (args: (string | number | null | undefined)[]): number => {
+  const x = args.find((a) => a != null && a !== "" && Number.isFinite(Number(a)));
+  return x == null ? Number.NaN : Number(x);
+};
+
+/** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Çoğul biçimini ilk sayısal argüman seçer. */
 export function t(kaynak: string, ...args: (string | number | null | undefined)[]): string {
   const v = sozluk[kaynak];
   let s: string;
   if (v == null) s = kaynak;
   else if (typeof v === "string") s = v;
-  else s = v[cogul.select(Number(args[0]))] ?? v.other ?? kaynak;
+  else s = v[cogul.select(ilkSayi(args))] ?? v.other ?? kaynak;
   s = aralik(s);
-  return args.length ? s.replace(/\{(\d+)\}/g, (m, i) => (args[+i] != null ? String(args[+i]) : m)) : s;
+  return args.length ? s.replace(/\{(\d+)\}/g, (m, i) => (args[+i] != null ? rakam(args[+i]!) : m)) : s;
 }
 
 /**

@@ -65,7 +65,7 @@
         </div>
         {#if ekSatisMumkun()}
           <div class="teklif-yer ek">
-            <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Abonelik istemiyorsan yalnız dakika alabilirsin.")} />
+            <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Abonelik istemiyorsan tek seferlik dakika alabilirsin.")} />
             {@render ekBakiye()}
           </div>
         {/if}

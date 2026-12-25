@@ -64,7 +64,7 @@
         <p>{t("Telefonu, hoca ellerini ve enstrümanını görecek şekilde karşına koy. Kulaklık takarsan hoca seni daha iyi duyar.")}</p>
         <button type="button" class="dugme pirinc orta cagir" onclick={cagir}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
       {:else if hoca.hal === "bekliyor"}
-        <p>{hoca.mola === "arka_plan" ? t("Uygulamaya döndüğünde hoca kaldığınız yerden sürer.") : hoca.mola === "elle" ? t("Süren işlemiyor. Hazır olunca Devam'a bas.") : t("Bir süredir sessizdin; süren işlemiyor. Konuşunca ya da Devam'a basınca hoca döner.")}</p>
+        <p>{hoca.mola === "arka_plan" ? t("Uygulamaya döndüğünde hoca kaldığın yerden sürdürür.") : hoca.mola === "elle" ? t("Süren işlemiyor. Hazır olunca Devam'a bas.") : t("Bir süredir sessizdin; süren işlemiyor. Konuşunca ya da Devam'a basınca hoca döner.")}</p>
         <button type="button" class="dugme pirinc orta cagir" onclick={() => hoca.devamEt()}><Simge ad="cal" boyut={18} /> {t("Devam")}</button>
       {:else}
         {#if hoca.not}
