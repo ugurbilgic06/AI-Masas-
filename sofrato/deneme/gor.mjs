@@ -2,9 +2,10 @@
 // açıklamadan tarif ve kaynak kartı, tarif sayfasında kaynak, yemek fotoğrafından tahmin, tarif yok yanıtı,
 // dolap fotoğrafından malzemeler ve emin olunamayan öneriler. Yerel sunucunun interneti olmadığı için
 // TikTok gönderisi okunamaz; bu, açıklama yapıştırma yolunu da sınar.
-// Önce: sofrato/deneme/baslat.sh ve yerel ayar desen_acik=1, dolap_acik=1 (OKU.md).
+// Önce: sofrato/deneme/baslat.sh. Gereken yerel ayarları (tarif okuma ve dolap açık, birkaç deneme hakkı) kendisi açar, sonda geri verir.
 // Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/gor.mjs <çıktı>
 import { createRequire } from "node:module";
+import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
@@ -16,6 +17,13 @@ mkdirSync(CIKTI, { recursive: true });
 const ADRES = process.env.VITRIN_ADRES || "http://127.0.0.1:5173/";
 const FOTO = fileURLToPath(new URL("../web/tarifler/menemen.jpg", import.meta.url));
 const DOLAP_FOTO = fileURLToPath(new URL("../web/tarifler/brokoli-corbasi.jpg", import.meta.url));
+
+const YONETIM = "http://127.0.0.1:8787/yonetim", KOD = "yerel-test-kodu-1234";
+const ayar = (a) => fetch(`${YONETIM}/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(a), redirect: "manual" });
+const sayfaHtml = await (await fetch(`${YONETIM}?kod=${KOD}`)).text();
+const onceki = Object.fromEntries(["desen_acik", "desen_deneme", "dolap_acik"].map((k) => [k, (sayfaHtml.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v !== undefined));
+process.on("exit", () => Object.keys(onceki).length && spawnSync("curl", ["-s", "--noproxy", "*", "-o", "/dev/null", "-d", new URLSearchParams(onceki).toString(), `${YONETIM}/ayar?kod=${KOD}`]));
+await ayar({ desen_acik: "1", desen_deneme: "5", dolap_acik: "1" });
 
 const tarayici = await chromium.launch();
 const ctx = await tarayici.newContext({
