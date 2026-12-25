@@ -2,7 +2,7 @@
 // Sohbetin kendisi (mikrofon, şefle bağlantı) ders/sohbet.svelte.ts'te.
 import { Sohbet, type SohbetSonu } from "../ders/sohbet.svelte";
 import { malzemeler, sohbetTarifi } from "./dolap.svelte";
-import { defter, ders, durum, durumYenile, git, hafizaAcik, hafizayaEkle, kayit, profil, tarifBul } from "./uygulama.svelte";
+import { aboneMi, defter, ders, durum, durumYenile, git, hafizaAcik, hafizayaEkle, kayit, profil, sureAlinabilir, tarifBul } from "./uygulama.svelte";
 import { titres } from "./platform";
 import { hafizaMetni } from "../icerik/hafiza";
 import { t } from "../dil/dil";
@@ -17,6 +17,15 @@ export const sohbet = $state({
   oneriler: [] as string[],
 });
 
+/** Süre bitmişken sorulursa söylenecek cümle: süre eklenebiliyorsa o, yoksa sürenin ne zaman yenileneceği. */
+function sureBittiMetni(): string {
+  if (sureAlinabilir()) return t("Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.");
+  if (aboneMi()) return t("Bu ayki canlı şef süren bitti.");
+  if (durum.donem === "ay") return t("Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.");
+  if (durum.donem === "gun") return t("Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.");
+  return t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.");
+}
+
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
 export function sorBaslat() {
   if (ders.etkin || sohbet.etkin) return;
@@ -24,7 +33,7 @@ export function sorBaslat() {
   sohbet.yaziyor = null;
   sohbet.oneriler = [];
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
-    sohbet.son = { kod: "kota", neden: t("Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.") };
+    sohbet.son = { kod: "kota", neden: sureBittiMetni() };
     return git("sor", null);
   }
   const s: Sohbet = new Sohbet({

@@ -175,6 +175,15 @@ await page.getByRole("button", { name: /^Bitir/ }).click();
 d = await bekleDurum((x) => !x.etkin && x.ekran === "mutfak", 5000, "bitir");
 kontrol("Bitir mutfağa döner, sohbet kapanır", !d.etkin && d.ekran === "mutfak", JSON.stringify(d));
 
+console.log("Süre bitmişken");
+// Süre eklenemiyorsa (satış kapalı) cümle süre eklemeyi önermez, dönemi söyler.
+for (const [donem, metin] of [["bir", "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti."], ["ay", "Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir."], ["gun", "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir."]]) {
+  const eski = await page.evaluate((donem) => { const { durum, sorBaslat } = window.__sofrato; const { kalan_sn } = durum; const o = durum.donem; Object.assign(durum, { kalan_sn: 0, satis: false, donem }); sorBaslat(); return { kalan_sn, donem: o }; }, donem);
+  kontrol(`satış kapalı, dönem ${donem}: ${metin}`, await page.getByText(metin, { exact: true }).isVisible() && !(await durum()).etkin);
+  await page.evaluate((e) => { Object.assign(window.__sofrato.durum, e); window.__sofrato.git("mutfak", null); }, eski);
+  await bekle(300);
+}
+
 console.log("Sunucu: dolap tarifi");
 const tarifIste = (govde) => page.evaluate(async ([u, g]) => (await fetch(u + "/api/dolap/tarif", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(g) })).status, [SUNUCU, govde]);
 const cihaz = await page.evaluate(() => JSON.parse(localStorage.getItem("sofrato")).cihaz);
