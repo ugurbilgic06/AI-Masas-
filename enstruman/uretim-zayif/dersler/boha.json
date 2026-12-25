@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "boha-1",
+   "enstruman": "boha",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tek tahtada iki boru",
+   "en": "Two pipes in one piece of wood",
+   "alt": "Tutuş, üfleme ve uzun Sol",
+   "alt_en": "Hold, blowing and a long Sol",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Boha'yı kucakla",
+     "anlatim": "Boha, Fransa'nın Landes bölgesinin küçük tulumudur. Torbayı sol ön kolunun altına al, üfleme borusunu ağzına götür. İki elin pihet'te olsun: bu köşeli tahtanın içinde yan yana iki boru var. Sol el üstte, sağ el altta.",
+     "bak": "İki boruyu tahtanın içinde ayırt edebiliyor musun?",
+     "kontrol": "Torba kolunun altında, iki elin pihet'te.",
+     "kurtarma": "Torba kayıyorsa önce onu yerleştir, sonra ellerini koy.",
+     "ipucu": "Bir torba, bir tahta, iki boru.",
+     "en": {
+      "baslik": "Take up the boha",
+      "anlatim": "The boha is the small bagpipe of the Landes in France. Tuck the bag under your left forearm and bring the blowpipe to your mouth. Put both hands on the pihet: this square-edged piece of wood holds two pipes side by side. Left hand above, right hand below.",
+      "bak": "Can you make out the two bores in the wood?",
+      "kurtarma": "If the bag slips, settle it first, then place your hands.",
+      "ipucu": "One bag, one piece of wood, two pipes."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Beş sayıda bir nefes",
+     "anlatim": "X üfleme anıdır. Birde üfle, iki ile beş arasında yalnız kolunla bas. Altıda yeniden üfle. Boha az basınç ister; iyi bir çalgıda iki nefes arası beş saniye kadar sürebilir. Başın dönerse bırak ve dinlen.",
+     "bak": "Üflemediğin sayılarda ses sürüyor mu?",
+     "kontrol": "Ses üfleme aralarında da kesilmiyor.",
+     "kurtarma": "Ses sönüyorsa nefesi üç sayıda bir al.",
+     "ipucu": "Kısa üfle, uzun bas.",
+     "hedef": {
+      "vurus": "X - - - - X - - - -",
+      "tempo": 60,
+      "olcu": 5
+     },
+     "en": {
+      "baslik": "One breath every five counts",
+      "anlatim": "X is the moment you blow. Blow on one, then only press with your arm from two to five. Blow again on six. The boha needs little pressure; on a good one about five seconds can pass between breaths. If you feel dizzy, stop and rest.",
+      "bak": "Does the sound go on while you are not blowing?",
+      "kurtarma": "If it fades, blow every three counts instead.",
+      "ipucu": "Blow short, press long."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kapalı Sol",
+     "anlatim": "Sol tonlu bir boha'da altı ön delik ile arkadaki başparmak deliği kapalıyken Sol duyulur. Yan borunun deliği açık kalsın, o da aynı Sol'ü verir. Birde başla, sekiz sayı tut; dokuzda bir kez daha sekiz sayı.",
+     "bak": "İki boru tek ses gibi mi duyuluyor?",
+     "kontrol": "İki Sol birbirine yapışık, düz duruyor.",
+     "kurtarma": "Sesler çatışıyorsa basınç fazla ya da azdır, kolunu yavaşça ayarla.",
+     "ipucu": "Çok basarsan kamış kapanır.",
+     "hedef": {
+      "vurus": "X - - - - - - - X - - - - - - -",
+      "tempo": 66,
+      "olcu": 8
+     },
+     "en": {
+      "baslik": "Closed Sol",
+      "anlatim": "On a boha in G, Sol sounds when the six front holes and the thumb hole at the back are covered. Leave the hole of the side pipe open: it gives the same Sol. Start on one and hold for eight counts, then eight more from nine.",
+      "bak": "Do the two pipes sound like one?",
+      "kurtarma": "If they clash, the pressure is too high or too low; adjust the arm slowly.",
+      "ipucu": "Press too hard and the reed shuts."
+     }
+    }
+   ]
+  },
+  {
+   "id": "boha-2",
+   "enstruman": "boha",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kapalı parmak düzeni",
+   "en": "Closed fingering",
+   "alt": "Sağ elle Sol, La, Si, Do",
+   "alt_en": "Sol, La, Si, Do with the right hand",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Tek delik açık",
+     "anlatim": "Kapalı düzende her sesin tek bir deliği açılır, öbürleri kapalı kalır. Birde Sol, hepsi kapalı. Üçte yalnız sağ yüzük parmağını kaldır: La. Beşte Sol, yedide yine La. Çizgilerde ses uzar.",
+     "bak": "La çalarken öbür parmaklar yerinde mi?",
+     "kontrol": "La temiz, Sol'e dönüş hemen oluyor.",
+     "kurtarma": "La kısıksa altındaki delikler de örtülü mü diye bak.",
+     "ipucu": "Birini aç, ötekiler kapalı.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One hole open",
+      "anlatim": "In closed fingering each note opens a single hole while the others stay shut. Sol on one, all closed. On three lift only the right ring finger: La. Sol on five, La again on seven. On the dashes the note goes on.",
+      "bak": "Are the other fingers in place during La?",
+      "kurtarma": "If La is muffled, check that the holes around it are covered.",
+      "ipucu": "Open one, keep the rest shut."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Parmak değiş tokuşu",
+     "anlatim": "Birde Sol. İkide yüzük kalksın: La. Üçte yüzük inerken orta kalksın: Si. Dörtte orta inerken işaret kalksın: Do. Beşte hepsini kapat, Sol sekize kadar uzasın. İki parmak tam aynı anda yer değiştirsin.",
+     "bak": "Arada kısa bir Sol kaçıyor mu?",
+     "kontrol": "Dört ses merdiven gibi, arada boşluk yok.",
+     "kurtarma": "İki parmaklı geçişi sessizce, torbasız çalış.",
+     "ipucu": "Biri iner, biri kalkar.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Finger swap",
+      "anlatim": "Sol on one. On two the ring finger lifts: La. On three the ring finger lands as the middle lifts: Si. On four the middle lands as the index lifts: Do. Close everything on five and let Sol last to eight. The two fingers must swap at the same instant.",
+      "bak": "Does a short Sol slip in between?",
+      "kurtarma": "Practise the two-finger swap silently, without the bag.",
+      "ipucu": "One lands, one lifts."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kapat ve yinele",
+     "anlatim": "Boha'da ses kesilmez; parmağını kapatınca hep Sol'e dönersin. Bir ve üçte La, ikide Sol: aynı La iki kez duyulur. Beş ve yedide Si, altıda Sol. Dokuzda Do, on birde La, on üçte Sol.",
+     "bak": "İkinci La ayrı bir ses gibi mi?",
+     "kontrol": "La ve Si ikişer kez, aralarında kısa Sol ile duyuluyor.",
+     "kurtarma": "Sol çok uzarsa parmağını daha çabuk kaldır.",
+     "ipucu": "Aynı sesin arası Sol'dür.",
+     "hedef": {
+      "vurus": "X X X - X X X - X - X - X - - -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Close and repeat",
+      "anlatim": "The boha never falls silent; when you close the finger you always return to Sol. La on one and three with Sol on two: the same La is heard twice. Si on five and seven, Sol on six. Do on nine, La on eleven, Sol on thirteen.",
+      "bak": "Does the second La sound separate?",
+      "kurtarma": "If Sol drags on, lift the finger sooner.",
+      "ipucu": "Sol fills the gap between equal notes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "boha-3",
+   "enstruman": "boha",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Konuşan dem borusu",
+   "en": "The drone that speaks",
+   "alt": "Yan boruda iki ses: Sol ve kalın Re",
+   "alt_en": "Two notes on the side pipe: Sol and low Re",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Serçenin görevi",
+     "anlatim": "Yan borunun tek deliği vardır. Alttaki elin serçe parmağı onu açıp kapatır. Açıkken Sol, kapalıyken alttaki Re duyulur. Bunun için brunidèr denen ek parça takılı olmalı. Parmağını önce torba boşken dene.",
+     "bak": "Serçe, yüzük parmağından ayrı kalkabiliyor mu?",
+     "kontrol": "Serçe deliği tek başına açıp kapatıyor.",
+     "kurtarma": "Yüzük de oynuyorsa elini gevşetip yavaşla.",
+     "ipucu": "Serçe kendi başına çalışır.",
+     "en": {
+      "baslik": "The little finger's job",
+      "anlatim": "The side pipe has a single hole. The little finger of the lower hand opens and closes it. Open it gives Sol, closed it gives the Re below. The extension piece called the brunidèr must be in place. Try the finger with the bag empty first.",
+      "bak": "Can the little finger move without the ring finger?",
+      "kurtarma": "If the ring finger moves too, relax the hand and slow down.",
+      "ipucu": "The little finger works alone."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört sayıda bir değiş",
+     "anlatim": "Üstte uzun Sol çal, öbür parmakların kıpırdamasın. Birde serçeyi kapat: altta Re. Beşte aç: Sol. Dokuzda kapat, on üçte aç. X serçenin hareketidir.",
+     "bak": "Alttaki ses değişirken üstteki sabit mi?",
+     "kontrol": "Üst ses hep aynı, alt ses iki renk arasında gidip geliyor.",
+     "kurtarma": "Üst ses kayıyorsa öbür parmakların aralanmıştır.",
+     "ipucu": "Kapalı Re, açık Sol.",
+     "hedef": {
+      "vurus": "X - - - X - - - X - - - X - - -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Change every four counts",
+      "anlatim": "Play a long Sol on the melody pipe and keep the other fingers still. Close the little finger on one: Re underneath. Open on five: Sol. Close on nine, open on thirteen. X is the move of the little finger.",
+      "bak": "Does the top note stay put while the lower one changes?",
+      "kurtarma": "If the top note shifts, other fingers have slipped.",
+      "ipucu": "Closed Re, open Sol."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Serçeyle ritim",
+     "anlatim": "Boha'nın yan borusu dem vermekle kalmaz, ezgiye ritim tutar. Tekler kapalı: bir, beş, dokuz, on bir ve on üç. Açık olanlar: üç, yedi, on, on iki. Son Re on altıya kadar uzasın.",
+     "bak": "Kısa dört hareket eşit mi?",
+     "kontrol": "Altta kalın ince, kalın ince diye bir yürüyüş duyuluyor.",
+     "kurtarma": "Hız bozulursa yalnız ilk sekiz sayıyı çal.",
+     "ipucu": "Kalın, ince, kalın, ince.",
+     "hedef": {
+      "vurus": "X - X - X - X - X X X X X - - -",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Rhythm with the little finger",
+      "anlatim": "The boha's side pipe does more than drone: it keeps rhythm for the tune. Closed on one, five, nine, eleven and thirteen. Open on three, seven, ten and twelve. Let the last Re ring to sixteen.",
+      "bak": "Are the four short moves even?",
+      "kurtarma": "If the speed breaks, play only the first eight counts.",
+      "ipucu": "Low, high, low, high."
+     }
+    }
+   ]
+  },
+  {
+   "id": "boha-4",
+   "enstruman": "boha",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol el ve sekiz ses",
+   "en": "Left hand and eight notes",
+   "alt": "Re, Mi, Fa diyez ve ince Sol",
+   "alt_en": "Re, Mi, F sharp and high Sol",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Dört üst ses",
+     "anlatim": "Sol elin parmakları kapalı düzende tek tek açılır. Birde yüzük: Re. Üçte orta: Mi. Beşte işaret: Fa diyez. Yedide başparmak: ince Sol. Dokuzda Re'ye dön. Her seste önceki parmak yerine insin.",
+     "bak": "Başparmak arkada rahat kalkıyor mu?",
+     "kontrol": "Sesler sırayla incelip Re'ye dönüyor.",
+     "kurtarma": "İnce Sol boğuksa başparmağını delikten tam ayır.",
+     "ipucu": "Yüzük, orta, işaret, başparmak.",
+     "hedef": {
+      "vurus": "X - X - X - X - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four upper notes",
+      "anlatim": "In closed fingering the left fingers open one at a time. Ring on one: Re. Middle on three: Mi. Index on five: F sharp. Thumb on seven: high Sol. Back to Re on nine. Each time the previous finger returns to its hole.",
+      "bak": "Does the thumb lift easily at the back?",
+      "kurtarma": "If high Sol is choked, take the thumb fully off the hole.",
+      "ipucu": "Ring, middle, index, thumb."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir sekizli",
+     "anlatim": "Sol, La, Si, Do sağ elden; Re, Mi, Fa diyez, ince Sol sol elden gelir. Her sayıda bir ses. Dörtten beşe geçerken sağ işaret iner, sol yüzük kalkar. Önce yan boruyu açık bırak.",
+     "bak": "El değişiminde ses kopuyor mu?",
+     "kontrol": "Sekiz ses eşit aralıkla çıkıyor.",
+     "kurtarma": "Yalnız Do ile Re arasını sekiz kez çalış.",
+     "ipucu": "Her sayıda tek açık delik.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One octave",
+      "anlatim": "Sol, La, Si, Do come from the right hand; Re, Mi, F sharp, high Sol from the left. One note per count. From four to five the right index lands and the left ring lifts. Leave the side pipe open at first.",
+      "bak": "Does the sound break when the hands change?",
+      "kurtarma": "Practise only Do to Re eight times.",
+      "ipucu": "One open hole per count."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü ölçüde iniş",
+     "anlatim": "Birde ince Sol iki sayı, üçte Fa diyez. Dörtte Mi iki sayı, altıda Re. Yedide Do iki sayı, dokuzda Si. Onda Sol üç sayı. Uzun kısa salınımını kolun değil parmakların versin.",
+     "bak": "Kol basıncı uzun ve kısa seslerde aynı mı?",
+     "kontrol": "İniş sallanarak ama düzgün geliyor.",
+     "kurtarma": "Önce sesleri eşit uzunlukta çal, sonra salla.",
+     "ipucu": "Uzun kısa, uzun kısa.",
+     "hedef": {
+      "vurus": "X - X X - X X - X X - -",
+      "tempo": 92,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Coming down in three",
+      "anlatim": "High Sol for two counts on one, F sharp on three. Mi for two on four, Re on six. Do for two on seven, Si on nine. Sol for three on ten. Let the fingers make the long-short swing, not the arm.",
+      "bak": "Is the arm pressure the same on long and short notes?",
+      "kurtarma": "Play the notes equal first, then add the swing.",
+      "ipucu": "Long short, long short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "boha-5",
+   "enstruman": "boha",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Ezgi ve ritim birlikte",
+   "en": "Tune and rhythm together",
+   "alt": "Üst ses yürürken alt ses vurur",
+   "alt_en": "The upper pipe walks, the lower one beats",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Aynı anda iki parmak",
+     "anlatim": "Birde La çalarken serçeyi kapat: altta Re. Üçte Si'ye geçerken serçeyi aç: altta Sol. Beşte La ve kapalı, yedide Sol ve açık. Her X'te iki boru aynı anda değişir.",
+     "bak": "İki değişim tam üst üste mi?",
+     "kontrol": "Ses her değişimde tek bir hareket gibi duyuluyor.",
+     "kurtarma": "Serçe geç kalıyorsa onu biraz önce hazırla.",
+     "ipucu": "İki boru, tek an.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two fingers at once",
+      "anlatim": "On one play La and close the little finger: Re underneath. On three move to Si and open it: Sol underneath. La and closed on five, Sol and open on seven. Both pipes change together at each X.",
+      "bak": "Do the two changes land together?",
+      "kurtarma": "If the little finger is late, prepare it slightly earlier.",
+      "ipucu": "Two pipes, one moment."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ezgi uzar, alt boru vurur",
+     "anlatim": "Ezgiyi yavaş tut: birde La, beşte Si, her biri dört sayı. Serçe ise her sayıda oynar: birde kapalı, ikide açık, üçte kapalı, dörtte açık; beşten sekize aynı. X serçenin vuruşudur.",
+     "bak": "Ezgi sesi serçeyle birlikte titriyor mu?",
+     "kontrol": "Üstte iki uzun ses, altta sekiz eşit vuruş var.",
+     "kurtarma": "Titriyorsa önce ezgiyi tek ses Sol'de bırak.",
+     "ipucu": "Üst sakin, alt yürüyor.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Tune holds, lower pipe beats",
+      "anlatim": "Keep the tune slow: La on one, Si on five, four counts each. The little finger moves on every count: closed on one, open on two, closed on three, open on four; the same from five to eight. X is the beat of the little finger.",
+      "bak": "Does the tune note tremble with the little finger?",
+      "kurtarma": "If so, leave the tune on a single Sol first.",
+      "ipucu": "Calm above, walking below."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dansçıya ritim",
+     "anlatim": "Boha dans için çalınır. Üstte Sol uzasın. Serçe birde kapalı iki sayı, üçte açık, dörtte kapalı; beşte açık iki sayı, yedide kapalı, sekizde açık. Dokuzdan on ikiye ilk dört sayıyı yinele, on üçte açık bırak.",
+     "bak": "Uzun kısa kısa kalıbını duyuyor musun?",
+     "kontrol": "Kalıp üç kez aynı hızda dönüyor.",
+     "kurtarma": "Önce kalıbı masaya parmağınla vur.",
+     "ipucu": "Uzun, kısa, kısa.",
+     "hedef": {
+      "vurus": "X - X X X - X X X - X X X - - -",
+      "tempo": 88,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Rhythm for dancers",
+      "anlatim": "The boha is played for dancing. Hold Sol above. Little finger closed on one for two counts, open on three, closed on four; open on five for two, closed on seven, open on eight. Repeat the first four counts from nine to twelve, and leave it open on thirteen.",
+      "bak": "Can you hear the long short short pattern?",
+      "kurtarma": "Tap the pattern on a table first.",
+      "ipucu": "Long, short, short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "boha-6",
+   "enstruman": "boha",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Minör renk ve küçük parça",
+   "en": "A minor colour and a small piece",
+   "alt": "Brunidèr çıkınca alttaki ses değişir",
+   "alt_en": "Remove the brunidèr and the low note changes",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "La minör",
+     "anlatim": "Brunidèr'i yuvasından çıkar, zinciriyle asılı kalsın. Artık serçe kapalıyken altta Re yerine Mi duyulur. Üstte uzun La çal. Serçe birde kapalı, beşte açık, dokuzda kapalı, on üçte açık.",
+     "bak": "Kapalı ses öncekinden ince mi?",
+     "kontrol": "La ile Mi birlikte daha koyu, içli bir renk veriyor.",
+     "kurtarma": "Parça çıkmıyorsa zorlama, hafifçe döndürerek çek.",
+     "ipucu": "Ek parça yoksa altta Mi var.",
+     "hedef": {
+      "vurus": "X - - - X - - - X - - - X - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A minor",
+      "anlatim": "Take the brunidèr out and let it hang from its chain. With the little finger closed you now hear Mi underneath instead of Re. Play a long La above. Little finger closed on one, open on five, closed on nine, open on thirteen.",
+      "bak": "Is the closed note higher than before?",
+      "kurtarma": "If the piece will not come out, do not force it; twist gently.",
+      "ipucu": "No extension, Mi below."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Soru: La, Si, Do, Re ve beşte Mi, sekize kadar. Cevap: Re, Do, Si, Sol ve on üçte La, on altıya kadar. Uzun Mi'de ve uzun La'da serçeyi kapat, kısa seslerde aç.",
+     "bak": "Cevap La'da dinleniyor mu?",
+     "kontrol": "Soru havada kalıyor, cevap La'da oturuyor.",
+     "kurtarma": "Serçeyi sona bırak, önce ezgiyi ezberle.",
+     "ipucu": "Mi sorar, La yanıtlar.",
+     "hedef": {
+      "vurus": "X X X X X - - - X X X X X - - -",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Call and answer",
+      "anlatim": "Call: La, Si, Do, Re and Mi on five, held to eight. Answer: Re, Do, Si, Sol and La on thirteen, held to sixteen. Close the little finger on the long Mi and long La, open it on the short notes.",
+      "bak": "Does the answer settle on La?",
+      "kurtarma": "Leave the little finger for later; memorise the tune first.",
+      "ipucu": "Mi asks, La answers."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çam ormanı alıştırması",
+     "anlatim": "Üçerli sekiz ölçülük bu parça ders için yazıldı. La iki, Do bir; Si iki, Re bir; Do, Si, La birer; Sol üç sayı. Sonra Mi iki, Re bir; Do iki, Si bir; La, Si, Sol birer; La üç sayı. Her ölçü başında serçeyi kapat.",
+     "bak": "İki yarının sonu farklı mı?",
+     "kontrol": "İlk yarı Sol'de asılı, ikinci yarı La'da bitiyor.",
+     "kurtarma": "Önce yalnız ezgi, sonra yalnız serçe, sonra ikisi.",
+     "ipucu": "Sol bekletir, La bitirir.",
+     "hedef": {
+      "vurus": "X - X X - X X X X X - - X - X X - X X X X X - -",
+      "tempo": 96,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Pine forest study",
+      "anlatim": "This eight-bar piece in three was written for the lesson. La two, Do one; Si two, Re one; Do, Si, La one each; Sol three. Then Mi two, Re one; Do two, Si one; La, Si, Sol one each; La three. Close the little finger at the start of each bar.",
+      "bak": "Do the two halves end differently?",
+      "kurtarma": "Tune alone, little finger alone, then both.",
+      "ipucu": "Sol waits, La finishes."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+  "dersler": [
+    {
+      "id": "trautonium-1",
+      "enstruman": "trautonium",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tele bas, sesi aç",
+      "en": "Press the wire, open the sound",
+      "alt": "Tel, plaka ve deri dil",
+      "alt_en": "Wire, plate and leather tongue",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Teli, plakayı ve dilleri tanı",
+          "anlatim": "Trautoniumda tuş yoktur. Metal bir plakanın üstünde bir tel gerilidir. Telin üstünde deri kaplı küçük metal diller durur. Bir ayağını ses pedalına koy, bir parmağını bir dilin üstünde beklet.",
+          "bak": "Parmağının altında dil, onun altında tel var mı?",
+          "kontrol": "Bastırmadan önce çalgı sessiz.",
+          "kurtarma": "Pedala ulaşamıyorsan sandalyeyi yaklaştır.",
+          "ipucu": "Dil, tel, plaka: üç kat.",
+          "en": {
+            "baslik": "Meet the wire, the plate and the tongues",
+            "anlatim": "A trautonium has no keys. A wire is stretched above a metal plate. Small metal tongues covered in leather sit over the wire. Put one foot on the volume pedal and rest a finger on a tongue.",
+            "bak": "Is the tongue under your finger and the wire under it?",
+            "kurtarma": "If you cannot reach the pedal, move your chair closer.",
+            "ipucu": "Tongue, wire, plate: three layers."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk Sol",
+          "anlatim": "Dilleri Do, Re, Sol ve La'ya ayarladığımızı düşünelim. En kalın Sol'ün dilini yumuşakça bastır. Tel plakaya değince ses çıkar. İki sayı bas, iki sayı bırak, bir kez yinele.",
+          "bak": "Parmağını kaldırınca ses kesiliyor mu?",
+          "kontrol": "Aynı Sol iki kez duyuluyor.",
+          "kurtarma": "Ses yoksa pedalı biraz aç.",
+          "ipucu": "Değince ses, ayrılınca sessizlik.",
+          "en": {
+            "baslik": "The first G",
+            "anlatim": "Let us assume the tongues are set to C, D, G and A. Gently press the tongue of the lowest G. Sound comes when the wire touches the plate. Press for two counts, release for two, repeat once.",
+            "bak": "Does the sound stop when you lift the finger?",
+            "kurtarma": "If there is no sound, open the pedal a little.",
+            "ipucu": "Touch for sound, lift for silence."
+          },
+          "hedef": {
+            "notalar": "G4 - G4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Komşu dil",
+          "anlatim": "La'nın dili Sol'ün yanındadır. İki parmak kullan: Sol, La, Sol, La birer sayı, son Sol iki sayı. Bir parmak basarken öbürü dilin üstünde hazır beklesin.",
+          "bak": "İki parmak aynı anda basmıyor mu?",
+          "kontrol": "İki ses temiz biçimde yer değiştiriyor.",
+          "kurtarma": "Ses sıçrarsa parmakların üst üste biniyor, sırayla bas.",
+          "ipucu": "Kalın Sol, ince La.",
+          "en": {
+            "baslik": "The next tongue",
+            "anlatim": "The A tongue is beside G. Use two fingers: G, A, G, A for one count each, the last G for two. While one finger presses, the other waits ready on its tongue.",
+            "bak": "Do you avoid pressing both at once?",
+            "kurtarma": "If the pitch jumps, your fingers overlap. Take turns.",
+            "ipucu": "Low G, high A."
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4 A4 G4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "trautonium-2",
+      "enstruman": "trautonium",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört dilin yolu",
+      "en": "A path of four tongues",
+      "alt": "Sol, La, Do ve Re",
+      "alt_en": "G, A, C and D",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Dilden dile çık",
+          "anlatim": "Sol, La, Do, Re dillerine sırayla birer sayı bas. La ile Do arası ötekilerden daha geniştir, parmağını oraya önceden hazırla.",
+          "bak": "Geniş aralığı gördün mü?",
+          "kontrol": "Dört ses incelerek çıkıyor.",
+          "kurtarma": "Do'yu kaçırırsan önce La ve Do arasında gidip gel.",
+          "ipucu": "Dar, geniş, dar.",
+          "en": {
+            "baslik": "Climb tongue by tongue",
+            "anlatim": "Press the G, A, C and D tongues in turn for one count each. The gap between A and C is wider than the others, so prepare your finger early.",
+            "bak": "Did you notice the wide gap?",
+            "kurtarma": "If you miss C, go back and forth between A and C first.",
+            "ipucu": "Narrow, wide, narrow."
+          },
+          "hedef": {
+            "notalar": "G4 A4 C5 D5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aynı yoldan in",
+          "anlatim": "Re, Do, La, Sol diye in. Her ses bir sayı. Sonra iki sayı sus ve ilk dili gözünle bul. İnerken de aynı hafif basınçla bas.",
+          "bak": "Son sesten sonra gözün ilk dilde mi?",
+          "kontrol": "Dört ses kalınlaşarak iniyor.",
+          "kurtarma": "Hızlanırsan pedala basmadan parmak sırasını dene.",
+          "ipucu": "İniş de çıkış kadar yavaş.",
+          "en": {
+            "baslik": "Come back the same way",
+            "anlatim": "Go down D, C, A, G, one count each. Then rest two counts and find the first tongue with your eyes. Use the same light pressure on the way down.",
+            "bak": "Are your eyes on the first tongue after the last note?",
+            "kurtarma": "If you rush, try the finger order without the pedal.",
+            "ipucu": "Down as slowly as up."
+          },
+          "hedef": {
+            "notalar": "D5 C5 A4 G4 -",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dil atla",
+          "anlatim": "Sol, Do, La, Re birer sayı. Sonra Sol iki sayı ve bir üstteki Sol iki sayı. İki Sol'ün dilleri birbirinden uzaktır, elini kaldırarak taşı.",
+          "bak": "Üstteki Sol'ü bakarak buldun mu?",
+          "kontrol": "Son iki ses aynı adın kalını ve incesi.",
+          "kurtarma": "Uzak dili bulamazsan araya iki sayı sus koy.",
+          "ipucu": "Sallanarak çık.",
+          "en": {
+            "baslik": "Skip over tongues",
+            "anlatim": "G, C, A, D for one count each. Then G for two counts and the next G up for two. The two G tongues are far apart, so lift and carry your hand.",
+            "bak": "Did you look for the upper G?",
+            "kurtarma": "If you cannot find it, add a two-count rest.",
+            "ipucu": "Climb with a swing."
+          },
+          "hedef": {
+            "notalar": "G4 C5 A4 D5 G4 G5",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "trautonium-3",
+      "enstruman": "trautonium",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Basınçla ritim",
+      "en": "Rhythm by pressure",
+      "alt": "Güçlü ve hafif basışlar",
+      "alt_en": "Strong and light presses",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dört eşit basış",
+          "anlatim": "X tele bir basış demektir. Tek bir dil seç. Dört sayının her birinde bas ve hemen bırak. Basışların hepsi aynı güçte olsun.",
+          "bak": "Tel her seferinde plakadan ayrılıyor mu?",
+          "kontrol": "Dört ayrı, eşit ses geliyor.",
+          "kurtarma": "Sesler yapışıyorsa parmağını daha çok kaldır.",
+          "ipucu": "Bas, bırak, bas, bırak.",
+          "en": {
+            "baslik": "Four equal presses",
+            "anlatim": "X means one press on the wire. Choose one tongue. Press and release at once on each of four counts. Make every press equally strong.",
+            "bak": "Does the wire leave the plate each time?",
+            "kurtarma": "If the sounds stick together, lift the finger higher.",
+            "ipucu": "Press, release, press, release."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçe bölünmüş sayı",
+          "anlatim": "D daha derin basış, T hafif basış demektir. Her sayıda üç basış var: D, T, T. Bunu üç sayı yap. Dördüncü sayının ilk basışında sus, sonra iki hafif T çal.",
+          "bak": "Yalnız D'ler mi derin?",
+          "kontrol": "Bir güçlü, iki hafif basış dalga gibi yineleniyor.",
+          "kurtarma": "Yetişemezsen her sayıda yalnız D çal.",
+          "ipucu": "Derin, hafif, hafif.",
+          "en": {
+            "baslik": "A count split in three",
+            "anlatim": "D means a deeper press, T a light one. Each count holds three presses: D, T, T. Do this for three counts. On the fourth, rest for the first press, then play two light Ts.",
+            "bak": "Are only the Ds deep?",
+            "kurtarma": "If you cannot keep up, play just the D on each count.",
+            "ipucu": "Deep, light, light."
+          },
+          "hedef": {
+            "desen": "DTTDTTDTT-TT",
+            "tempo": 60,
+            "bolum": 3
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ayağınla da büyüt",
+          "anlatim": "Pedal bütün sesin gücünü ayarlar. Birinci ölçüde birde ve üçte bas, pedal kısık olsun. İkinci ölçüde bir, iki, üçte bas ve pedalı yavaşça aç. Dörtte sus.",
+          "bak": "Pedalı parmak kalkıkken bile yavaş mı açıyorsun?",
+          "kontrol": "İkinci ölçü birinciden daha güçlü.",
+          "kurtarma": "İkisi birlikte zorsa önce yalnız ayağını çalış.",
+          "ipucu": "Parmak ayrıntı, ayak genel güç.",
+          "en": {
+            "baslik": "Grow with your foot",
+            "anlatim": "The pedal sets the overall loudness. In bar one press on one and three with the pedal low. In bar two press on one, two and three and open the pedal slowly. Rest on four.",
+            "bak": "Do you open the pedal slowly even when the finger is up?",
+            "kurtarma": "If both together are hard, practise the foot alone.",
+            "ipucu": "Finger for detail, foot for overall power."
+          },
+          "hedef": {
+            "vurus": "X - X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "trautonium-4",
+      "enstruman": "trautonium",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Kay ve titret",
+      "en": "Slide and shake",
+      "alt": "Telin asıl becerisi",
+      "alt_en": "What the wire does best",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La'dan Do'ya süzül",
+          "anlatim": "Bu kez parmağını dillerin yanından, doğrudan tele koy. La'nın yerinde bas, bırakmadan Do'nun yerine kay, sonra geri dön. Her durakta iki sayı kal. İki sayı sus.",
+          "bak": "Kayarken tel plakada kalıyor mu?",
+          "kontrol": "Ses basamak yapmadan yükselip alçalıyor.",
+          "kurtarma": "Ses koparsa kayarken biraz daha bas.",
+          "ipucu": "Kemandaki kayma gibi.",
+          "en": {
+            "baslik": "Glide from A to C",
+            "anlatim": "This time place your finger on the wire itself, beside the tongues. Press at the A spot, slide to the C spot without letting go, then return. Stay two counts at each stop. Rest two.",
+            "bak": "Does the wire stay on the plate as you slide?",
+            "kurtarma": "If the sound breaks, press a little more while sliding.",
+            "ipucu": "Like a slide on a violin."
+          },
+          "hedef": {
+            "notalar": "A4 C5 A4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük hareketle titret",
+          "anlatim": "Do'ya iki sayı düz bas. Sonra dört sayı boyunca parmağını tel üzerinde çok az sağa sola oynat. Ses küçük bir dalgayla titrer. İki sayı dinlen.",
+          "bak": "Hareket çok küçük mü?",
+          "kontrol": "İkinci Do dalgalı ama yine Do gibi.",
+          "kurtarma": "Siren gibi oluyorsa hareketi yarıya indir.",
+          "ipucu": "Titretme bir mini kaymadır.",
+          "en": {
+            "baslik": "Shake with a tiny move",
+            "anlatim": "Press C plainly for two counts. Then for four counts rock your finger very slightly left and right on the wire. The pitch trembles in a small wave. Rest two counts.",
+            "bak": "Is the movement very small?",
+            "kurtarma": "If it sounds like a siren, halve the movement.",
+            "ipucu": "Vibrato is a mini slide."
+          },
+          "hedef": {
+            "notalar": "C5 C5 -",
+            "sureler": "2 4 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kayma, durak, titreme",
+          "anlatim": "Sol ve La'yı dillerle birer sayı çal. La'dan Re'ye tel üstünde kay, iki sayı kal. Do'ya geri kay, üç sayı titret. Bir sayı sus.",
+          "bak": "Hangi seste kaydığını ayırt ediyor musun?",
+          "kontrol": "İlk iki ses basamaklı, sonrası süzülerek geliyor.",
+          "kurtarma": "Karışırsa yalnız Re'den Do'ya kaymayı çalış.",
+          "ipucu": "Dil adım, tel kayma verir.",
+          "en": {
+            "baslik": "Slide, stop, shake",
+            "anlatim": "Play G and A on the tongues for one count each. Slide on the wire from A to D and stay two counts. Slide back to C and shake it for three. Rest one.",
+            "bak": "Can you tell which notes slide?",
+            "kurtarma": "If it blurs, practise only the slide from D to C.",
+            "ipucu": "Tongues give steps, the wire gives slides."
+          },
+          "hedef": {
+            "notalar": "G4 A4 D5 C5 -",
+            "sureler": "1 1 2 3 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "trautonium-5",
+      "enstruman": "trautonium",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dili olmayan sesler",
+      "en": "Notes without a tongue",
+      "alt": "Kulağınla yer bul",
+      "alt_en": "Find the spot by ear",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La ile Do arasındaki Si",
+          "anlatim": "Si'nin dili yok. La'yı çal, sonra tel üstünde Do'ya doğru aralığın yarısını aşan bir yere bas. Do'yu dille çalıp karşılaştır. Si, Do'nun hemen altında duyulmalı.",
+          "bak": "Si, La'dan çok Do'ya mı yakın?",
+          "kontrol": "Üç ses eşit olmayan iki adımla çıkıyor.",
+          "kurtarma": "Kalın kaldıysa parmağını Do'ya doğru biraz kaydır.",
+          "ipucu": "Diller durak, kulak harita.",
+          "en": {
+            "baslik": "B between A and C",
+            "anlatim": "B has no tongue. Play A, then press the wire more than halfway towards C. Play C on its tongue and compare. B should sound just below C.",
+            "bak": "Is B closer to C than to A?",
+            "kurtarma": "If it is too low, roll the finger a little towards C.",
+            "ipucu": "Tongues are stops, your ear is the map."
+          },
+          "hedef": {
+            "notalar": "A4 B4 C5 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re'nin üstündeki Mi",
+          "anlatim": "Re ile Sol arasındaki geniş boşlukta Mi'yi ara. Yeri Re'ye daha yakındır. Re, Mi, Sol ikişer sayı, sonra iki sayı sus. Parmağını Mi'nin yerinde azıcık oynatıp düzelt.",
+          "bak": "Mi, Re'ye daha mı yakın duyuluyor?",
+          "kontrol": "Mi iki dilin arasında ayrı bir basamak gibi.",
+          "kurtarma": "Bulamazsan bir piyanoda ya da telefonda Re ve Mi dinle.",
+          "ipucu": "Bas, dinle, düzelt.",
+          "en": {
+            "baslik": "E above D",
+            "anlatim": "Look for E in the wide gap between D and G. Its spot is nearer to D. D, E, G last two counts each, then rest two. Adjust E by rolling the finger slightly.",
+            "bak": "Does E sound closer to D?",
+            "kurtarma": "If you cannot find it, listen to D and E on a piano or phone.",
+            "ipucu": "Press, listen, correct."
+          },
+          "hedef": {
+            "notalar": "D5 E5 G5 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dil ve tel sırayla",
+          "anlatim": "Sol, La dille; Si telle; Do, Re dille; Mi telle birer sayı. Son Re iki sayı, yine dille. Dilsiz sesleri önceki adımdaki yerlerinde ara.",
+          "bak": "Dilsiz iki ses hangileriydi?",
+          "kontrol": "Yedi ses tek bir yol gibi bağlanıyor.",
+          "kurtarma": "Si ya da Mi kayıyorsa hızını yarıya indir.",
+          "ipucu": "Dil, dil, tel, dil, dil, tel, dil.",
+          "en": {
+            "baslik": "Tongues and wire in turn",
+            "anlatim": "G and A on tongues, B on the wire, C and D on tongues, E on the wire, one count each. The last D is two counts, on its tongue. Find the free notes where you found them before.",
+            "bak": "Which two notes had no tongue?",
+            "kurtarma": "If B or E drifts, halve your speed.",
+            "ipucu": "Tongue, tongue, wire, tongue, tongue, wire, tongue."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 C5 D5 E5 D5",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "trautonium-6",
+      "enstruman": "trautonium",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Dört dilli küçük parça",
+      "en": "A little piece on four tongues",
+      "alt": "Soru, cevap ve kayan bitiş",
+      "alt_en": "Question, answer and a sliding end",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru cümlesi",
+          "anlatim": "Sol'ü iki kez çal, La ve Do'yla çık, Re'de üç sayı kal. Her ses dille gelsin. Re'de parmağını azar azar derinleştir. Son sayıda sus.",
+          "bak": "İki Sol ayrı ayrı duyuluyor mu?",
+          "kontrol": "Cümle Re'de güçlenerek asılı kalıyor.",
+          "kurtarma": "İki Sol birleşirse arada parmağını tam kaldır.",
+          "ipucu": "Soru yukarıda bekler.",
+          "en": {
+            "baslik": "The question",
+            "anlatim": "Play G twice, climb through A and C and stay on D for three counts. Play every note on a tongue. Deepen the finger little by little on D. Rest on the last count.",
+            "bak": "Can you hear the two Gs apart?",
+            "kurtarma": "If the two Gs join, lift your finger fully between them.",
+            "ipucu": "A question waits up high."
+          },
+          "hedef": {
+            "notalar": "G4 G4 A4 C5 D5 -",
+            "sureler": "1 1 1 1 3 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap cümlesi",
+          "anlatim": "Re, Do, La, Do birer sayı, Sol üç sayı. Sol'de parmağını yavaşça hafiflet, ses kapanmadan bir sayı susmaya geç. Pedal yerinde kalsın.",
+          "bak": "Sol'e geldiğinde ses hafifliyor mu?",
+          "kontrol": "Cümle kalın Sol'de sakinleşiyor.",
+          "kurtarma": "Sol erken kesilirse basıncı daha geç azalt.",
+          "ipucu": "Cevap aşağıda dinlenir.",
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "D, C, A, C last one count each, G three. On G slowly lighten the finger, then move into the one-count rest. Leave the pedal where it is.",
+            "bak": "Does the sound soften when you reach G?",
+            "kurtarma": "If G stops too early, ease the pressure later.",
+            "ipucu": "The answer rests down low."
+          },
+          "hedef": {
+            "notalar": "D5 C5 A4 C5 G4 -",
+            "sureler": "1 1 1 1 3 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Parçanın tamamı",
+          "anlatim": "Soruyu ve cevabı arka arkaya çal. Bu ders için yazıldı. Son Do'dan Sol'e bu kez dille değil, tel üstünde kayarak in ve Sol'ü hafifçe titret.",
+          "bak": "Kayma yalnız sonda mı?",
+          "kontrol": "Basamaklı bir ezgi süzülerek kapanıyor.",
+          "kurtarma": "Kayma uzun sürerse Do'nun sonunda biraz erken yola çık.",
+          "ipucu": "Adım adım başla, kayarak bitir.",
+          "en": {
+            "baslik": "The whole piece",
+            "anlatim": "Play question and answer in a row. They were written for this lesson. This time go from the last C to G by sliding on the wire instead of using the tongue, and shake the G lightly.",
+            "bak": "Is the slide only at the end?",
+            "kurtarma": "If the slide takes too long, leave C a little early.",
+            "ipucu": "Start in steps, end in a slide."
+          },
+          "hedef": {
+            "notalar": "G4 G4 A4 C5 D5 - D5 C5 A4 C5 G4 -",
+            "sureler": "1 1 1 1 3 1 1 1 1 1 3 1",
+            "tempo": 66
+          }
+        }
+      ]
+    }
+  ]
+}

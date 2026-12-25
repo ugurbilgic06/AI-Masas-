@@ -1,0 +1,503 @@
+{
+ "dersler": [
+  {
+   "id": "provencal-tambourin-1",
+   "enstruman": "provencal-tambourin",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Uzun davulu taşı",
+   "en": "Carry the long drum",
+   "alt": "Askı, massette ve ilk vuruşlar",
+   "alt_en": "Strap, massette and first strokes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol yanda uzun gövde",
+     "anlatim": "Bu davulun boyu çapının yaklaşık iki katıdır. Askısını sol dirseğine geçir, gövde sol kalçanın altında dursun. Tek derisine vurulur. Ağır gelirse ya da kolun yorulursa davulu indir ve dinlen.",
+     "bak": "Davul sol yanında mı?",
+     "kontrol": "Askı sol dirseğinde, sağ elin boş.",
+     "kurtarma": "Davul kayıyorsa askıyı kısalt ve yeniden dene.",
+     "ipucu": "Sol taraf taşır, sağ el çalar.",
+     "en": {
+      "baslik": "Long body at your left",
+      "anlatim": "This drum is about twice as tall as it is wide. Put its strap over your left elbow and let the body sit below your left hip. Only one skin is struck. If it feels heavy or your arm tires, put it down and rest.",
+      "bak": "Is the drum at your left side?",
+      "kurtarma": "If the drum slips, shorten the strap and try again.",
+      "ipucu": "The left side carries, the right hand plays."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Küçük tokmak: massette",
+     "anlatim": "Tek ve hafif bir çubukla çalınır; adı massette, 'maset' diye okunur. Bir ucunda karşı ağırlık olan topuz, ötekinde vuran küçük baş vardır. Topuzu sağ avucuna al, küçük başı üst derinin üstüne getir.",
+     "bak": "Küçük baş deriye mi bakıyor?",
+     "kontrol": "Topuz avucunda, küçük baş derinin üstünde.",
+     "kurtarma": "Çubuk elinden kayıyorsa sıkma, topuzu avucuna daha iyi oturt.",
+     "ipucu": "Topuz elde, küçük baş deride.",
+     "en": {
+      "baslik": "The little beater: massette",
+      "anlatim": "It is played with one light stick called a massette, said 'mah-SET'. One end has a knob that acts as a counterweight, the other a small striking tip. Put the knob in your right palm and hold the tip over the upper skin.",
+      "bak": "Is the small tip facing the skin?",
+      "kurtarma": "If the stick slips, seat the knob better in your palm instead of squeezing.",
+      "ipucu": "Knob in the hand, tip at the skin."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört hafif vuruş",
+     "anlatim": "D, üst deriye bir vuruş demektir. Üst deri çok incedir, bu yüzden Provence'ta 'vurmak' yerine 'dokunmak' denir. Dörde kadar say ve her sayıda bir kez hafifçe dokun.",
+     "bak": "Massette deriden hemen kalkıyor mu?",
+     "kontrol": "Dört ses eşit aralıklarla geliyor.",
+     "kurtarma": "Ses boğuksa başı deriye bastırma, değer değmez kaldır.",
+     "ipucu": "Dokun ve bırak.",
+     "en": {
+      "baslik": "Four light strokes",
+      "anlatim": "D means one stroke on the upper skin. That skin is very thin, so in Provence people say 'touch' the drum rather than 'hit' it. Count to four and touch it lightly once on each number.",
+      "bak": "Does the massette leave the skin at once?",
+      "kurtarma": "If the sound is choked, do not press; lift as soon as you touch.",
+      "ipucu": "Touch and let go."
+     },
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Vızıldayan ip",
+     "anlatim": "Vurduğun derinin üstünde kenevir ya da bağırsaktan ince bir ip gerilidir; adı chanterelle, 'şantrel' diye okunur. Deri titreşince ip de titreşir. Bir kez vur ve ses bitene kadar vızıltıyı dinle.",
+     "bak": "İp derinin üstünden geçiyor mu?",
+     "kontrol": "Vuruştan sonra süren bir vızıltı duyuyorsun.",
+     "kurtarma": "Vızıltı yoksa derinin elinle ya da giysinle susturulmadığına bak.",
+     "ipucu": "Vuruş kısa, vızıltı uzun.",
+     "en": {
+      "baslik": "The buzzing string",
+      "anlatim": "A thin string of hemp or gut is stretched over the skin you strike. It is called the chanterelle, said 'shahn-tuh-REL'. When the skin vibrates, so does the string. Strike once and listen to the buzz until it ends.",
+      "bak": "Does the string cross the skin?",
+      "kurtarma": "If there is no buzz, check that your hand or clothes are not damping the skin.",
+      "ipucu": "Short stroke, long buzz."
+     }
+    }
+   ]
+  },
+  {
+   "id": "provencal-tambourin-2",
+   "enstruman": "provencal-tambourin",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Uzun tınıya yer aç",
+   "en": "Make room for the long ring",
+   "alt": "Vuruşların arasında sus bırakmak",
+   "alt_en": "Leaving rests between the strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir vuruş, üç bekleyiş",
+     "anlatim": "Bu davul pes ses verir ve sesi uzun sürer. Birde vur; iki, üç ve dörtte bekle ve sönen sesi dinle. Kalıbı iki kez çal. Çizgi, vuruş yok demektir.",
+     "bak": "İki, üç ve dörtte elin havada mı?",
+     "kontrol": "Her ses, sonraki birden önce sönmeye başlıyor.",
+     "kurtarma": "Beklerken hızlanıyorsan sayıları yüksek sesle söyle.",
+     "ipucu": "Birde vur, üç sayı dinle.",
+     "en": {
+      "baslik": "One stroke, three waits",
+      "anlatim": "This drum has a low sound that rings for a long time. Strike on one; wait and listen to it fade on two, three and four. Play the pattern twice. A dash means no stroke.",
+      "bak": "Is your hand in the air on two, three and four?",
+      "kurtarma": "If you rush the wait, say the numbers aloud.",
+      "ipucu": "Strike on one, listen for three."
+     },
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve üç",
+     "anlatim": "Şimdi birde ve üçte vur, iki ve dörtte bekle. Kalıbı iki kez çal. Yeni vuruş, önceki ses daha sürerken gelebilir; bunu durdurmaya çalışma.",
+     "bak": "Yalnız bir ve üçte mi vuruyorsun?",
+     "kontrol": "Vuruşların arası hep eşit.",
+     "kurtarma": "Karışırsa önce sayıp yalnız bir ve üçte elini dizine vur.",
+     "ipucu": "Vur, bekle, vur, bekle.",
+     "en": {
+      "baslik": "One and three",
+      "anlatim": "Now strike on one and three and wait on two and four. Play the pattern twice. A new stroke may come while the last one still rings; do not try to stop it.",
+      "bak": "Do you strike only on one and three?",
+      "kurtarma": "If it gets muddled, count first and tap your knee on one and three.",
+      "ipucu": "Strike, wait, strike, wait."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dördüncü sayı boş",
+     "anlatim": "Bir, iki ve üçte vur, dörtte bekle. İki kez arka arkaya çal. Dörtteki sessizlikte vızıltının tek başına kaldığını duy.",
+     "bak": "Dörtte elin duruyor mu?",
+     "kontrol": "Üç vuruşun ardından her seferinde bir boşluk var.",
+     "kurtarma": "Dörtte de vuruyorsan o sayıyı fısılda ve elini kaldır.",
+     "ipucu": "Boşlukta davul konuşur.",
+     "en": {
+      "baslik": "Four stays empty",
+      "anlatim": "Strike on one, two and three and wait on four. Play it twice in a row. In the silence on four, hear the buzz left on its own.",
+      "bak": "Does your hand stop on four?",
+      "kurtarma": "If you strike on four as well, whisper that number and lift your hand.",
+      "ipucu": "The drum speaks in the gap."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "provencal-tambourin-3",
+   "enstruman": "provencal-tambourin",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Her sayıya iki vuruş",
+   "en": "Two strokes per count",
+   "alt": "Sekizlikleri eşit çalmak",
+   "alt_en": "Playing even eighth notes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve, iki ve",
+     "anlatim": "Sayıların arasına 've' koy: bir ve iki ve üç ve dört ve. Her sayıda ve her 've'de bir vuruş yap, toplam sekiz vuruş. Bu eşlik, Provence davulcularının sınav parçalarında da geçer.",
+     "bak": "'Ve'deki vuruşlar tam ortada mı?",
+     "kontrol": "Sekiz vuruşun arası aynı.",
+     "kurtarma": "İkişer ikişer kümelenirse yavaşla ve 've'yi uzun söyle.",
+     "ipucu": "Sayı ve 've' aynı uzunlukta.",
+     "en": {
+      "baslik": "One and, two and",
+      "anlatim": "Put an 'and' between the numbers: one and two and three and four and. Strike on every number and every 'and', eight strokes in all. This accompaniment also appears in the exam pieces of Provençal drummers.",
+      "bak": "Do the 'and' strokes fall exactly halfway?",
+      "kurtarma": "If the strokes bunch in pairs, slow down and stretch the 'and'.",
+      "ipucu": "Number and 'and' are the same length."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir uzun, iki kısa",
+     "anlatim": "Birde bir kez vur, sonra 'iki ve' derken iki kez vur. Üçte bir kez, 'dört ve'de iki kez. İlk vuruş bir sayı boyunca sürer, sonrakiler yarımşar sayıdır.",
+     "bak": "Birden sonraki 've' boş mu?",
+     "kontrol": "Bir uzun ve iki kısa ses sırayla geliyor.",
+     "kurtarma": "Sıra bozulursa 'uzun, kı-sa' diye söyleyerek çal.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "Strike once on one, then twice while saying 'two and'. Once on three, twice on 'four and'. The first stroke lasts a full count, the next two half a count each.",
+      "bak": "Is the 'and' after one empty?",
+      "kurtarma": "If the order slips, say 'long, short short' as you play.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört dolu, dört sakin",
+     "anlatim": "Bu alıştırma iki parçadır. Önce dört sayı boyunca sayıda ve 've'de vur. Sonra dört sayı boyunca yalnız sayılarda vur. Geçişte hız değişmesin.",
+     "bak": "İkinci parçada 've'ler boş mu?",
+     "kontrol": "Sekiz sık vuruşun ardından dört seyrek vuruş duyuluyor.",
+     "kurtarma": "Geçişte yavaşlıyorsan 've'leri içinden saymayı sürdür.",
+     "ipucu": "Vuruş azalır, sayı aynı kalır.",
+     "en": {
+      "baslik": "Four busy, four calm",
+      "anlatim": "This exercise has two halves. For four counts, strike on the numbers and the 'and's. For the next four, strike on the numbers only. The speed must not change at the join.",
+      "bak": "Are the 'and's empty in the second half?",
+      "kurtarma": "If you slow down at the join, keep saying the 'and's silently.",
+      "ipucu": "Fewer strokes, same count."
+     },
+     "hedef": {
+      "desen": "DDDDDDDDD-D-D-D-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "provencal-tambourin-4",
+   "enstruman": "provencal-tambourin",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Eski dans vuruşu",
+   "en": "The old dance beat",
+   "alt": "İki kısa ve bir uzun: kontrdans eşliği",
+   "alt_en": "Two short and one long: the contredanse beat",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kı-sa, uzun",
+     "anlatim": "Provence davulcuları kontrdans ezgilerine gelenekte bu kalıbı vururdu: iki sekizlik, bir dörtlük. 'Bir ve' derken iki kez, 'iki'de bir kez vur. İkinci 've' boş kalır.",
+     "bak": "İkiden sonra bekliyor musun?",
+     "kontrol": "İki kısa, bir uzun ses duyuluyor.",
+     "kurtarma": "İkinci 've'ye de vuruyorsan onu fısılda ve elini kaldır.",
+     "ipucu": "Kısa kısa uzun.",
+     "en": {
+      "baslik": "Short short, long",
+      "anlatim": "Provençal drummers traditionally beat this pattern to contredanse tunes: two eighth notes and a quarter. Strike twice on 'one and', once on 'two'. The second 'and' stays empty.",
+      "bak": "Do you wait after two?",
+      "kurtarma": "If you also strike the second 'and', whisper it and lift your hand.",
+      "ipucu": "Short short long."
+     },
+     "hedef": {
+      "desen": "DDD-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört kez, durmadan",
+     "anlatim": "Aynı kalıbı dört kez arka arkaya çal: bir ve iki, bir ve iki. Eskiler bunu farandol türünden altı sekizlik ezgilere de vururdu; bugün farandolde çoğunlukla altı sekizlik eşlik yeğlenir.",
+     "bak": "Her kalıp aynı hızda mı başlıyor?",
+     "kontrol": "Dört kalıbın arasında fazladan boşluk yok.",
+     "kurtarma": "Soluklanıyorsan iki kalıpla başla, sonra dörde çık.",
+     "ipucu": "Son sayı biter bitmez yine bir.",
+     "en": {
+      "baslik": "Four times without stopping",
+      "anlatim": "Play the same pattern four times in a row: one and two, one and two. The old players also beat it to six-eight tunes of the farandole kind; today a six-eight beat is mostly preferred for the farandole.",
+      "bak": "Does each pattern start at the same speed?",
+      "kurtarma": "If you pause between them, start with two patterns, then go to four.",
+      "ipucu": "As soon as the last count ends, back to one."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-DDD-DDD-",
+      "tempo": 55,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Birinciyi öne çıkar",
+     "anlatim": "Kalıbı dört kez daha çal, ama her 'bir'deki vuruşu ötekilerden biraz belirgin yap. Bunun için sert vurma; öteki vuruşları hafiflet.",
+     "bak": "'Bir'ler ötekilerden belirgin mi?",
+     "kontrol": "Kalıbın nerede başladığı dinlerken anlaşılıyor.",
+     "kurtarma": "Fark duyulmuyorsa öteki iki vuruşu daha da hafiflet.",
+     "ipucu": "Güç ekleme, ötekilerden azalt.",
+     "en": {
+      "baslik": "Bring out the first",
+      "anlatim": "Play the pattern four more times, but make the stroke on each 'one' a little clearer than the others. Do not strike hard for this; lighten the other strokes.",
+      "bak": "Do the 'one's stand out?",
+      "kurtarma": "If you hear no difference, make the other two strokes lighter still.",
+      "ipucu": "Do not add force, take some away."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-DDD-DDD-",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Bir alıştırma: soru iki kez 'kısa kısa uzun', cevap dört sakin vuruş. Yani 'bir ve iki, bir ve iki', ardından bir, iki, üç, dört. Vızıltı cevapta daha uzun duyulur.",
+     "bak": "Cevapta 've'ler boş mu?",
+     "kontrol": "Hareketli bir soru, sakin bir cevap duyuluyor.",
+     "kurtarma": "Cevapta hızlanırsan 've'leri içinden say.",
+     "ipucu": "Soru kıpırdar, cevap yürür.",
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "An exercise: the question is 'short short long' twice, the answer four calm strokes. So 'one and two, one and two', then one, two, three, four. The buzz is heard longer in the answer.",
+      "bak": "Are the 'and's empty in the answer?",
+      "kurtarma": "If you rush the answer, count the 'and's silently.",
+      "ipucu": "The question moves, the answer walks."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-D-D-D-D-",
+      "tempo": 55,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "provencal-tambourin-5",
+   "enstruman": "provencal-tambourin",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Parmaktan mı, bilekten mi?",
+   "en": "Fingers or wrist?",
+   "alt": "İki çalış yolu ve sekizlik ile iki onaltılık",
+   "alt_en": "Two ways of playing, and an eighth with two sixteenths",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "İki tutuşu dene",
+     "anlatim": "Massette iki yolla kullanılır. Eski yol topuzu yumrukta tutup bilekten vurmaktır; sesi daha serttir. Öteki yolda parmaklar çalışır, çubuk deriden seker. İkisiyle birer hafif vuruş yap.",
+     "bak": "Birinde bileğin, ötekinde parmakların mı oynuyor?",
+     "kontrol": "İki yolun sesi arasındaki farkı duyuyorsun.",
+     "kurtarma": "Fark yoksa ikinci yolda elini gevşet, çubuğun sekmesine izin ver.",
+     "ipucu": "Bilek sertleştirir, parmak yumuşatır.",
+     "en": {
+      "baslik": "Try both grips",
+      "anlatim": "The massette is used in two ways. The older way holds the knob in the fist and strikes from the wrist; its sound is harder. In the other the fingers work and the stick bounces off the skin. Make one light stroke each way.",
+      "bak": "Does the wrist move in one and the fingers in the other?",
+      "kurtarma": "If you hear no difference, relax your hand in the second way and let the stick bounce.",
+      "ipucu": "Wrist is harder, fingers are softer."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıya üç vuruş",
+     "anlatim": "Bir sayıyı dört küçük parçaya böl. Birinci parçada vur, ikincide bekle, üçüncü ve dördüncüde vur. Bu, davulcu sınavlarında geçen 'sekizlik ve iki onaltılık' kalıbıdır. Çok yavaş, iki kez çal.",
+     "bak": "İkinci parça boş mu?",
+     "kontrol": "Bir uzunca ve iki çabuk vuruş duyuluyor.",
+     "kurtarma": "Karışırsa 'taa-ta-ka' diye söyle, sonra çal.",
+     "ipucu": "Taa-ta-ka.",
+     "en": {
+      "baslik": "Three strokes in one count",
+      "anlatim": "Split one count into four small parts. Strike on the first, wait on the second, strike on the third and fourth. This is the 'eighth and two sixteenths' figure found in drummers' exams. Play it twice, very slowly.",
+      "bak": "Is the second part empty?",
+      "kurtarma": "If it tangles, say 'taa-ta-ka' first, then play.",
+      "ipucu": "Taa-ta-ka."
+     },
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 40,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Her vuruş ayrı duyulsun",
+     "anlatim": "Aynı kalıbı dört kez çal. Sınavlarda aranan şey, her vuruşun ayrı ayrı duyulmasıdır; çubuk denetimsizce seker gibi olmamalı. Hangi tutuş kolayına geliyorsa onu kullan.",
+     "bak": "Çabuk iki vuruşu sayabiliyor musun?",
+     "kontrol": "Çabuk vuruşlar birbirine yapışmıyor.",
+     "kurtarma": "Yapışıyorsa hızı düşür ve çubuğu daha az kaldır.",
+     "ipucu": "Önce açık, sonra hızlı.",
+     "en": {
+      "baslik": "Hear every stroke",
+      "anlatim": "Play the same figure four times. What exams look for is that each stroke is heard separately, not a stick bouncing out of control. Use whichever grip feels easier.",
+      "bak": "Can you count the two quick strokes?",
+      "kurtarma": "If they stick together, slow down and lift the stick less.",
+      "ipucu": "Clear first, fast later."
+     },
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD-DD",
+      "tempo": 45,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dans ve koşu",
+     "anlatim": "Bu alıştırmada önce 'kısa kısa uzun' kalıbı, sonra iki kez 'taa-ta-ka' var. Her biri iki sayı sürer. İkisini durmadan birbirine bağla.",
+     "bak": "İki kalıp da iki sayı mı sürüyor?",
+     "kontrol": "Hız değişmeden kalıp değişiyor.",
+     "kurtarma": "Zorlanırsan iki kalıbı ayrı ayrı çal, sonra birleştir.",
+     "ipucu": "Sayı aynı, dolgu farklı.",
+     "en": {
+      "baslik": "Dance and run",
+      "anlatim": "This exercise has the 'short short long' pattern, then 'taa-ta-ka' twice. Each half lasts two counts. Join them without stopping.",
+      "bak": "Do both halves last two counts?",
+      "kurtarma": "If it is hard, play each half alone, then join them.",
+      "ipucu": "Same count, different filling."
+     },
+     "hedef": {
+      "desen": "D-D-D---D-DDD-DD",
+      "tempo": 45,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "provencal-tambourin-6",
+   "enstruman": "provencal-tambourin",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir davulcu parçası",
+   "en": "A small drummer's piece",
+   "alt": "Öğrendiğin kalıpları birleştir",
+   "alt_en": "Join the patterns you have learned",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Giriş: iki geniş vuruş",
+     "anlatim": "Parçayı sakin aç: birde vur, ikide bekle, üçte vur, dörtte bekle. Bunu bir kez çal ve uzun vızıltıyı duy.",
+     "bak": "Vuruşların arasında tam bir sayı mı var?",
+     "kontrol": "İki geniş ses duyuluyor.",
+     "kurtarma": "Kısalıyorsa sayıları yüksek sesle söyle.",
+     "ipucu": "Geniş ve rahat.",
+     "en": {
+      "baslik": "Opening: two wide strokes",
+      "anlatim": "Open the piece calmly: strike on one, wait on two, strike on three, wait on four. Play it once and hear the long buzz.",
+      "bak": "Is there one full count between the strokes?",
+      "kurtarma": "If it gets shorter, say the numbers aloud.",
+      "ipucu": "Wide and easy."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 50,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Orta bölüm: dans",
+     "anlatim": "Şimdi 'kısa kısa uzun' kalıbını iki kez, sonra 'uzun kısa kısa' kalıbını iki kez çal. Toplam sekiz sayı eder. Hangi vuruşun uzun olduğunu içinden söyle.",
+     "bak": "Ortada kalıp yön değiştiriyor mu?",
+     "kontrol": "İlk yarıda uzun ses sonda, ikinci yarıda başta.",
+     "kurtarma": "Dönüşte takılıyorsan yalnız ikinci ve üçüncü kalıbı bağlamayı çalış.",
+     "ipucu": "Önce sonda uzun, sonra başta uzun.",
+     "en": {
+      "baslik": "Middle: the dance",
+      "anlatim": "Now play 'short short long' twice, then 'long short short' twice. That makes eight counts. Say silently which stroke is the long one.",
+      "bak": "Does the pattern flip in the middle?",
+      "kurtarma": "If you trip at the turn, practise joining only the second and third patterns.",
+      "ipucu": "Long at the end, then long at the start."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-D-DDD-DD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hepsi bir arada",
+     "anlatim": "Parçanın tamamı on iki sayı: iki geniş vuruş için dört sayı, iki kez 'kısa kısa uzun', sonra bir, iki, üçte üç sakin vuruş ve dörtte sus. Yavaş başla, hızı sonuna kadar koru.",
+     "bak": "Son sayıda elin duruyor mu?",
+     "kontrol": "Baştaki ve sondaki hız aynı.",
+     "kurtarma": "Bir yerde bozulursa oradan değil, o bölümün başından al.",
+     "ipucu": "Aç, dans et, kapat.",
+     "en": {
+      "baslik": "All together",
+      "anlatim": "The whole piece is twelve counts: four counts for two wide strokes, 'short short long' twice, then three calm strokes on one, two, three and a rest on four. Start slowly and keep the speed to the end.",
+      "bak": "Is your hand still on the last count?",
+      "kurtarma": "If it breaks down, restart from the beginning of that section.",
+      "ipucu": "Open, dance, close."
+     },
+     "hedef": {
+      "desen": "D---D---DDD-DDD-D-D-D---",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

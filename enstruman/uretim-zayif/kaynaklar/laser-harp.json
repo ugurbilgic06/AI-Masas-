@@ -1,0 +1,93 @@
+{
+  "ses_araligi": {
+    "id": "laser-harp",
+    "alt": "C4",
+    "ust": "A4",
+    "dizi": null,
+    "kaynak": [
+      "https://makezine.com/projects/laser-harp"
+    ]
+  },
+  "teknik": [
+    {
+      "url": "https://makezine.com/projects/laser-harp",
+      "neyi": "Make dergisi, altı ışınlı lazer arp yapımı. Eli ışına sokunca ses başlar; ışınlara verilen notalar 60, 62, 64, 65, 67, 69 (Do4, Re4, Mi4, Fa4, Sol4, La4).",
+      "alinti": "The software assigns the MIDI note numbers 60, 62, 64, 65, 67, and 69 to the beams",
+      "dil": "en"
+    },
+    {
+      "url": "https://harpelaser.com/files/manual/GENESIS_LASER_HARP_UM_EN.pdf",
+      "neyi": "Genesis lazer arp denetleyicisinin kullanım kılavuzu (gerçek yapımcı). Işına bakmama uyarısı, beyaz eldiven, elin ışını kesmesi, el çekilene kadar sesin sürmesi, algılayıcının çalanın önünde durması.",
+      "alinti": "If the “Notes” is used the note is played until the hand is removed of the beam",
+      "dil": "en"
+    },
+    {
+      "url": "https://makezine.com/projects/build-two-octave-laser-harp",
+      "neyi": "Make dergisi, çerçevesiz lazer arp. Işığa el sokunca çalması, başın arpın üstüne hiç getirilmemesi.",
+      "alinti": "don’t let your head EVER go over the laser harp",
+      "dil": "en"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Laser_harp",
+      "neyi": "Vikipedi. Çerçeveli ve çerçevesiz türler, ışın kesilince ses, eldivenin yararı.",
+      "alinti": "played by the musician by blocking them to produce sounds",
+      "dil": "en"
+    }
+  ],
+  "nota_kaynagi": [
+    {
+      "url": "https://makezine.com/projects/laser-harp",
+      "neyi": "Altı ışının notaları: Do, Re, Mi, Fa, Sol, La"
+    }
+  ],
+  "ezgiler": [
+    {
+      "ders": "laser-harp-1",
+      "ezgi": "Tek ışın alıştırması",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "laser-harp-2",
+      "ezgi": "Üç ışın alıştırması",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "laser-harp-3",
+      "ezgi": "Altı ışın merdiveni",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "laser-harp-5",
+      "ezgi": "İki el alıştırması",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "laser-harp-6",
+      "ezgi": "Işıkta küçük şarkı",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    }
+  ],
+  "emin_olunmayan": [
+    "Lazer arpta sabit akort yoktur; notalar programla değişir. Dersler Make dergisindeki altı ışınlı düzene göre yazıldı.",
+    "Işınların hangi yandan sayıldığı kaynakta yazmıyor; ders en kalın sesi birinci ışın sayar."
+  ],
+  "karar": {
+    "sonuc": "YETERLİ",
+    "tutus_ses": [
+      "https://makezine.com/projects/laser-harp",
+      "https://harpelaser.com/files/manual/GENESIS_LASER_HARP_UM_EN.pdf"
+    ],
+    "olcu": [
+      "https://makezine.com/projects/laser-harp"
+    ],
+    "gerekce": "Elin ışını kesmesi ve sesin böyle doğması bir kılavuzda ve bir yapım yazısında; altı ışının notaları yazılı."
+  },
+  "acilamayan": [
+    "https://www.techniquest.org/?p=1416"
+  ]
+}

@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "accordina-1",
+   "enstruman": "accordina",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Soluk ve düğme",
+   "en": "Breath and button",
+   "alt": "Tutuş, üfleme ve ilk ses",
+   "alt_en": "Hold, blow and find the first note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol el taşır",
+     "anlatim": "Akordina, ağızla üflenen düğmeli küçük bir çalgıdır. Sol elin çalgıyı taşır, sağ elin düğmelere basar. Ağızlığı dudaklarının arasına al. Göründüğünden ağırdır; sol elin yorulunca bırak ve dinlen.",
+     "bak": "Sağ elin serbest kalıyor mu?",
+     "kontrol": "Çalgı yalnız sol elinde duruyor, sağ parmakların düğmelerin üstünde.",
+     "kurtarma": "Sağ başparmağın yükü taşıyorsa sol elini biraz kaydır.",
+     "ipucu": "Yük solda, hareket sağda.",
+     "en": {
+      "baslik": "The left hand carries",
+      "anlatim": "The accordina is a small button instrument that you blow into. Your left hand holds it up and your right hand presses the buttons. Place the mouthpiece between your lips. It is heavier than it looks; when your left hand tires, put it down and rest.",
+      "bak": "Is your right hand free?",
+      "kurtarma": "If your right thumb is taking the weight, shift your left hand a little.",
+      "ipucu": "Weight on the left, movement on the right."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yalnız üflerken ses var",
+     "anlatim": "Herhangi bir beyaz düğmeye bas ve üfle. Düğme havaya yol açar, içerideki metal dil titrer. Ses yalnız üflerken çıkar, nefes alırken çıkmaz. Birde ve üçte üfle, iki ve dörtte sus. X bir üflemedir. Başın dönerse bırak ve dinlen.",
+     "bak": "Susarken de düğme basılı mı?",
+     "kontrol": "Ses soluğunla başlıyor, soluğunla bitiyor.",
+     "kurtarma": "Ses yoksa düğmeyi dibine kadar bas.",
+     "ipucu": "Zorlamadan, konuşur gibi üfle.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Sound only when you blow",
+      "anlatim": "Press any white button and blow. The button opens a path for the air and a metal reed inside vibrates. It sounds only when you blow out, never when you breathe in. Blow on one and three, rest on two and four. X is one breath of sound. If you feel dizzy, stop and rest.",
+      "bak": "Is the button still down during the rests?",
+      "kurtarma": "If there is no sound, press the button all the way down.",
+      "ipucu": "Blow gently, as if speaking."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk nota: Do",
+     "anlatim": "Klavye düzeni modelden modele değişir. Çalgının klavye planında C4, yani orta Do düğmesini bul ve küçük bir işaretle aklında tut. C4'ü iki sayı çal, iki sayı sus. Bunu üç kez yinele.",
+     "bak": "Planın kendi modeline mi ait?",
+     "kontrol": "Üç kez aynı ses, arada eşit boşluklar duyuyorsun.",
+     "kurtarma": "Ses değişiyorsa parmağın iki düğmeye birden değiyor olabilir.",
+     "ipucu": "Önce plan, sonra parmak.",
+     "hedef": {
+      "notalar": "C4 - C4 - C4 -",
+      "sureler": "2 2 2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "First note: C",
+      "anlatim": "The button layout differs from model to model. Find C4, middle C, on the keyboard chart of your instrument and remember where it is. Play C4 for two counts and rest for two. Do this three times.",
+      "bak": "Does the chart belong to your model?",
+      "kurtarma": "If the note changes, your finger may be touching two buttons.",
+      "ipucu": "Chart first, then finger."
+     }
+    }
+   ]
+  },
+  {
+   "id": "accordina-2",
+   "enstruman": "accordina",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Üç beyaz düğme",
+   "en": "Three white buttons",
+   "alt": "Do, Re ve Mi arasında yürü",
+   "alt_en": "Walk between C, D and E",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do ile Re",
+     "anlatim": "Beyaz düğmeler diyezsiz ve bemolsüz seslerdir. Planda D4'ü bul; bu Re sesidir. C4 iki sayı, D4 iki sayı sürsün, sonra ikisi bir daha. Tek solukla dört sayı gitmeye çalış.",
+     "bak": "Parmak değişirken soluğun sürüyor mu?",
+     "kontrol": "İkinci ses birinciden biraz daha ince.",
+     "kurtarma": "Araya boşluk giriyorsa üflemeyi kesmeden parmak değiştir.",
+     "ipucu": "Soluk çizgi, parmak nokta.",
+     "hedef": {
+      "notalar": "C4 D4 C4 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "C and D",
+      "anlatim": "The white buttons are the notes without sharps or flats. Find D4 on the chart. Play C4 for two counts and D4 for two, then both again. Try to last four counts on one breath.",
+      "bak": "Does your breath continue while you change fingers?",
+      "kurtarma": "If a gap appears, keep blowing as you change.",
+      "ipucu": "Breath is the line, fingers are the dots."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Mi'yi ekle",
+     "anlatim": "E4, yani Mi düğmesini bul. Birer sayıyla C4, D4, E4 çal ve dördüncü sayıda sus. Sonra E4, D4, C4 ile geri in ve yine sus. Susarken nefes al.",
+     "bak": "Sustuğunda nefes alabildin mi?",
+     "kontrol": "Üç ses çıkıyor, bir boşluktan sonra üç ses iniyor.",
+     "kurtarma": "Nefesin yetmiyorsa daha hafif üfle.",
+     "ipucu": "Üç adım çık, üç adım in.",
+     "hedef": {
+      "notalar": "C4 D4 E4 - E4 D4 C4 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Add E",
+      "anlatim": "Find the E4 button. Play C4, D4, E4 for one count each and rest on the fourth count. Then come back down with E4, D4, C4 and rest again. Breathe in during the rests.",
+      "bak": "Did you manage to breathe in the rest?",
+      "kurtarma": "If you run out of air, blow more lightly.",
+      "ipucu": "Three steps up, three steps down."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Atlayarak git",
+     "anlatim": "Şimdi komşu düğmeyi atla: C4, E4, D4, E4 birer sayı. Ardından C4'ü dört sayı uzat. Atlamadan önce parmağın bir sonraki düğmenin üstünde hazır olsun. Bu bir alıştırmadır.",
+     "bak": "Bir sonraki parmak hazır mı?",
+     "kontrol": "Dört hareketli sesten sonra uzun bir Do duyuyorsun.",
+     "kurtarma": "Yanlış düğmeye gidiyorsan önce üflemeden parmakla çal.",
+     "ipucu": "Göz önden gitsin.",
+     "hedef": {
+      "notalar": "C4 E4 D4 E4 C4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Go by leaps",
+      "anlatim": "Now skip a neighbour: C4, E4, D4, E4, one count each. Then hold C4 for four counts. Have your finger ready above the next button before you leap. This is an exercise.",
+      "bak": "Is the next finger ready?",
+      "kurtarma": "If you hit the wrong button, finger it silently first.",
+      "ipucu": "Let your eyes go ahead."
+     }
+    }
+   ]
+  },
+  {
+   "id": "accordina-3",
+   "enstruman": "accordina",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Dil sesi böler",
+   "en": "The tongue divides the sound",
+   "alt": "Aynı notayı yinele, sayıyı ikiye böl",
+   "alt_en": "Repeat a note and split the beat",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üç kısa hece",
+     "anlatim": "Aynı düğmede art arda ses çalmak için düğmeyi bırakma; dilinle havayı bir an kes, \"dü\" der gibi. Her sayıda bir kez \"dü\" de, dörtte sus. X bir dil vuruşudur. İki tur çal.",
+     "bak": "Parmağın düğmede sabit mi?",
+     "kontrol": "Üç ayrı ses ve bir boşluk duyuyorsun.",
+     "kurtarma": "Sesler birleşiyorsa önce üflemeden \"dü dü dü\" de.",
+     "ipucu": "Parmak durur, dil çalışır.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three short syllables",
+      "anlatim": "To repeat a note on one button, do not release it; stop the air for a moment with your tongue, as if saying \"doo\". Say one \"doo\" on each count and rest on four. X is one tongue stroke. Play two rounds.",
+      "bak": "Does your finger stay on the button?",
+      "kurtarma": "If the notes merge, first say \"doo doo doo\" without blowing.",
+      "ipucu": "The finger stays, the tongue works."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım sayılar",
+     "anlatim": "D4 düğmesinde kal. Önce bir sayılık iki ses, sonra yarım sayılık dört ses çal: \"bir, iki, üç ve dört ve\". Hepsini bir kez daha yinele. Her sese dilinle başla.",
+     "bak": "Yarım sesler eşit mi?",
+     "kontrol": "İki uzun sesi dört kısa ses izliyor.",
+     "kurtarma": "Dil dolaşırsa sayıyı yavaşlat.",
+     "ipucu": "\"Ve\" tam ortada.",
+     "hedef": {
+      "notalar": "D4 D4 D4 D4 D4 D4 D4 D4 D4 D4 D4 D4",
+      "sureler": "1 1 0.5 0.5 0.5 0.5 1 1 0.5 0.5 0.5 0.5",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Half counts",
+      "anlatim": "Stay on D4. Play two notes of one count, then four notes of half a count: \"one, two, three and four and\". Do it all once more. Start every note with your tongue.",
+      "bak": "Are the half notes even?",
+      "kurtarma": "If your tongue trips, slow the count.",
+      "ipucu": "\"And\" sits right in the middle."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dil ve parmak birlikte",
+     "anlatim": "Her sesi iki kez çal: C4 C4, D4 D4, E4 E4, hepsi yarım sayı. Sonra bir sayı sus. Aynı yolu geri in: E4 E4, D4 D4, C4 C4 ve yine sus. Yeni düğmeyle dil vuruşu aynı anda olsun.",
+     "bak": "Yeni ses temiz mi başlıyor?",
+     "kontrol": "İkişer ikişer çıkan ve inen altı çift ses duyuyorsun.",
+     "kurtarma": "Arada yabancı ses varsa düğmeyi dilden hemen önce bas.",
+     "ipucu": "İkişer adım.",
+     "hedef": {
+      "notalar": "C4 C4 D4 D4 E4 E4 - E4 E4 D4 D4 C4 C4 -",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1 0.5 0.5 0.5 0.5 0.5 0.5 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Tongue and finger together",
+      "anlatim": "Play each note twice: C4 C4, D4 D4, E4 E4, all half counts. Then rest for one count. Come back the same way: E4 E4, D4 D4, C4 C4, and rest again. Let the new button and the tongue meet at the same moment.",
+      "bak": "Does each new note start cleanly?",
+      "kurtarma": "If a stray sound slips in, press the button just before the tongue.",
+      "ipucu": "Two steps at a time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "accordina-4",
+   "enstruman": "accordina",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Soluğun rengi",
+   "en": "Shades of breath",
+   "alt": "Fa ve Sol, hafif ve güçlü ses",
+   "alt_en": "F and G, soft and loud",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Beş sesli merdiven",
+     "anlatim": "Planda F4 ve G4 düğmelerini bul. C4, D4, E4, F4 birer sayı, G4 dört sayı sürsün. G4'ü uzatırken soluğun aynı güçte kalsın. Başın dönerse bırak, dinlen, sonra sürdür.",
+     "bak": "Son ses titremeden duruyor mu?",
+     "kontrol": "Beş basamak çıkıyor ve en üstte uzun kalıyorsun.",
+     "kurtarma": "Son ses sönüyorsa önceki seslerde daha az hava harca.",
+     "ipucu": "Havayı sona sakla.",
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A ladder of five notes",
+      "anlatim": "Find F4 and G4 on the chart. Play C4, D4, E4, F4 for one count each and hold G4 for four. Keep your breath equally strong through G4. If you feel dizzy, stop, rest and then go on.",
+      "bak": "Does the last note stay steady?",
+      "kurtarma": "If the last note fades, spend less air on the earlier ones.",
+      "ipucu": "Save air for the end."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Hafif, sonra güçlü",
+     "anlatim": "Akordinada ses kısık da gür de olabilir. G4'ü dört sayı hafif çal, iki sayı sus ve nefes al. Sonra G4'ü dört sayı daha dolgun üfle, yine iki sayı sus. Zorlamadan, yalnız biraz daha çok hava ver.",
+     "bak": "İkinci ses gerçekten daha dolgun mu?",
+     "kontrol": "Aynı nota iki ayrı güçte duyuluyor.",
+     "kurtarma": "Ses kabalaşıyorsa üflemeyi azalt.",
+     "ipucu": "Aynı düğme, iki ayrı soluk.",
+     "hedef": {
+      "notalar": "G4 - G4 -",
+      "sureler": "4 2 4 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Soft, then full",
+      "anlatim": "The accordina can sound soft or loud. Play G4 softly for four counts, rest for two and breathe. Then blow G4 more fully for four counts and rest for two again. Do not force it; just give a little more air.",
+      "bak": "Is the second note really fuller?",
+      "kurtarma": "If the sound turns rough, blow less.",
+      "ipucu": "Same button, two breaths."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İnerken yumuşa",
+     "anlatim": "G4, F4, E4, D4 birer sayı, C4 dört sayı. Dolgun başla, her basamakta soluğunu biraz hafiflet. Merdivenin sonunda ses neredeyse fısıltı olsun. Bu bir alıştırmadır.",
+     "bak": "Ses basamak basamak hafifliyor mu?",
+     "kontrol": "En hafif ses en alttaki uzun Do.",
+     "kurtarma": "Ses erken kesiliyorsa daha dolgun başla.",
+     "ipucu": "İn ve sakinleş.",
+     "hedef": {
+      "notalar": "G4 F4 E4 D4 C4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Soften on the way down",
+      "anlatim": "Play G4, F4, E4, D4 for one count each and C4 for four. Start fully and ease your breath a little on each step. By the bottom the sound should be almost a whisper. This is an exercise.",
+      "bak": "Does the sound soften step by step?",
+      "kurtarma": "If it cuts out early, start more fully.",
+      "ipucu": "Come down and calm down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "accordina-5",
+   "enstruman": "accordina",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Siyah düğmeler",
+   "en": "The black buttons",
+   "alt": "Fa diyez ve Si bemol",
+   "alt_en": "F sharp and B flat",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Fa ile Fa diyez",
+     "anlatim": "Beyaz ve siyah düğmeli modelde siyahlar, piyanodaki gibi diyez ve bemol seslerdir. Planda F#4'ü bul. F4 iki sayı, F#4 iki sayı, G4 dört sayı çal. Aradaki küçük basamakları dinle.",
+     "bak": "Fa diyez iki sesin arasında mı kalıyor?",
+     "kontrol": "Üç ses çok küçük adımlarla inceliyor.",
+     "kurtarma": "Adım büyük geliyorsa planda F#4'ü yeniden bul.",
+     "ipucu": "Siyah düğme ara basamaktır.",
+     "hedef": {
+      "notalar": "F4 F#4 G4",
+      "sureler": "2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "F and F sharp",
+      "anlatim": "On models with white and black buttons, the black ones are sharps and flats, as on a piano. Find F#4 on the chart. Play F4 for two counts, F#4 for two and G4 for four. Listen to the small steps.",
+      "bak": "Does F sharp sit between the other two?",
+      "kurtarma": "If the step sounds big, find F#4 on the chart again.",
+      "ipucu": "A black button is an in-between step."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Fa diyezli merdiven",
+     "anlatim": "D4, E4, F#4, G4 birer sayı çık. Sonra G4, F#4, E4 birer sayı in ve son sayıda sus. Bu yolda F4 yok, yerine F#4 var. Yavaş tempoda düğmeyi önceden gözünle bul.",
+     "bak": "Her seferinde siyah düğmeye mi basıyorsun?",
+     "kontrol": "Çıkış ve iniş aynı sesleri kullanıyor.",
+     "kurtarma": "F4 kaçıyorsa yalnız E4 ve F#4 arasında git gel.",
+     "ipucu": "Üçüncü basamak siyah.",
+     "hedef": {
+      "notalar": "D4 E4 F#4 G4 G4 F#4 E4 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A ladder with F sharp",
+      "anlatim": "Climb D4, E4, F#4, G4, one count each. Then come down G4, F#4, E4, one count each, and rest on the last count. There is no F4 on this path; F#4 takes its place. At this slow tempo, spot the button with your eyes first.",
+      "bak": "Do you reach the black button every time?",
+      "kurtarma": "If F4 slips in, go back and forth between E4 and F#4 only.",
+      "ipucu": "The third step is black."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Si bemolü tanı",
+     "anlatim": "A4 ve Bb4 düğmelerini bul; Bb4, Si bemoldür ve o da siyahtır. F4, G4, A4, Bb4 birer sayı çık, A4'ü iki sayı tut, F4'ü iki sayı çalıp bitir. Bu bir alıştırmadır.",
+     "bak": "Dördüncü ses küçük bir adımla mı geliyor?",
+     "kontrol": "Merdivenin tepesinde küçük bir basamak duyuyorsun.",
+     "kurtarma": "Büyük bir adım duyuyorsan Bb4 yerine B4'e basmış olabilirsin.",
+     "ipucu": "Tepede dar basamak.",
+     "hedef": {
+      "notalar": "F4 G4 A4 Bb4 A4 F4",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Meet B flat",
+      "anlatim": "Find A4 and Bb4; Bb4 is B flat and it is black too. Climb F4, G4, A4, Bb4 for one count each, hold A4 for two and finish with F4 for two. This is an exercise.",
+      "bak": "Does the fourth note come with a small step?",
+      "kurtarma": "If the step is big, you may have pressed B4 instead of Bb4.",
+      "ipucu": "A narrow step at the top."
+     }
+    }
+   ]
+  },
+  {
+   "id": "accordina-6",
+   "enstruman": "accordina",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Üçlü ölçüde küçük hava",
+   "en": "A little air in three",
+   "alt": "Soru, cevap ve bitiş",
+   "alt_en": "Question, answer and ending",
+   "dk": 7,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Akordinayı 1930'larda Parisli bir yapımcı geliştirdi. Parçamız üç sayılık ölçüde. Soru: C4, E4, G4 birer sayı; A4 iki sayı, G4 bir sayı; E4 iki sayı, D4 bir sayı; sonra D4 iki sayı ve bir sayı sus. Birinci sayıyı hafifçe belirt.",
+     "bak": "Her ölçüde üç sayı var mı?",
+     "kontrol": "Cümle havada kalıyor, sanki devamını bekliyor.",
+     "kurtarma": "Karışıyorsa ölçüleri tek tek çal.",
+     "ipucu": "Bir güçlü, iki üç hafif.",
+     "hedef": {
+      "notalar": "C4 E4 G4 A4 G4 E4 D4 D4 -",
+      "sureler": "1 1 1 2 1 2 1 2 1",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "The question",
+      "anlatim": "A Parisian maker developed the accordina in the 1930s. Our piece has three counts in a bar. The question: C4, E4, G4, one count each; A4 for two, G4 for one; E4 for two, D4 for one; then D4 for two and one rest. Lean gently on count one.",
+      "bak": "Are there three counts in every bar?",
+      "kurtarma": "If it gets muddled, play one bar at a time.",
+      "ipucu": "One strong, two and three light."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap aynı başlar: C4, E4, G4 birer sayı; A4 iki sayı, G4 bir sayı. Sonra F4, E4, D4 birer sayı iner ve C4 iki sayı kalır, bir sayı susarsın. Ezgi bu ders için yazıldı.",
+     "bak": "Son ses eve dönmüş gibi mi?",
+     "kontrol": "Bu kez cümle Do sesinde rahatça bitiyor.",
+     "kurtarma": "Bitiş aceleyse son Do'yu tam iki sayı tut.",
+     "ipucu": "Aynı kapı, başka çıkış.",
+     "hedef": {
+      "notalar": "C4 E4 G4 A4 G4 F4 E4 D4 C4 -",
+      "sureler": "1 1 1 2 1 1 1 1 2 1",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The answer begins the same way: C4, E4, G4, one count each; A4 for two, G4 for one. Then F4, E4, D4 come down one count each, C4 stays for two counts and you rest for one. The tune was written for this lesson.",
+      "bak": "Does the last note feel like home?",
+      "kurtarma": "If the ending rushes, hold the last C for a full two counts.",
+      "ipucu": "Same door, different way out."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkisi birlikte",
+     "anlatim": "Soruyu ve cevabı durmadan art arda çal. Soruyu hafif, cevabı biraz daha dolgun üfle. İki cümlenin arasındaki susta sessizce nefes al. Çalman bitince çalgının içindeki nemi boşaltma düğmesini açıp üfleyerek dışarı at.",
+     "bak": "Nefesi susta mı alıyorsun?",
+     "kontrol": "Hafif bir soruyu dolgun bir cevap izliyor.",
+     "kurtarma": "Nefes yetmiyorsa sorudan sonra bir ölçü bekle.",
+     "ipucu": "Tek ezgi, iki renk.",
+     "hedef": {
+      "notalar": "C4 E4 G4 A4 G4 E4 D4 D4 - C4 E4 G4 A4 G4 F4 E4 D4 C4 -",
+      "sureler": "1 1 1 2 1 2 1 2 1 1 1 1 2 1 1 1 1 2 1",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "Both together",
+      "anlatim": "Play the question and the answer without stopping. Blow the question softly and the answer a little more fully. Breathe quietly in the rest between them. When you finish, open the purge valve and blow to clear the moisture from the instrument.",
+      "bak": "Do you breathe in the rest?",
+      "kurtarma": "If you run short of air, wait one bar after the question.",
+      "ipucu": "One tune, two colours."
+     }
+    }
+   ]
+  }
+ ]
+}

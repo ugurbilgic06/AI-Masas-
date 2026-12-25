@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "ondes-martenot-1",
+      "enstruman": "ondes-martenot",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Yüzük ve cam tuş",
+      "en": "The ring and the glass key",
+      "alt": "Sağ el sesi, sol el gücü seçer",
+      "alt_en": "Right hand picks pitch, left hand loudness",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sağ parmağını yüzüğe geçir",
+          "anlatim": "Klavyenin önünde bir tel uzanır, telde bir yüzük vardır. Sağ işaret parmağını yüzüğe sok. Parmağını tahtaya dayayıp yüzüğü sağa sola kaydır. Seçici anahtar şerit konumunda olsun.",
+          "bak": "Yüzük klavyenin önünde rahat kayıyor mu?",
+          "kontrol": "Yüzük parmağınla birlikte iki yana gidiyor.",
+          "kurtarma": "Tel zorluyorsa çekme, elini düz bir çizgide oynat.",
+          "ipucu": "Yüzük bir keman parmağı gibi kayar.",
+          "en": {
+            "baslik": "Put your right finger in the ring",
+            "anlatim": "A wire with a ring runs along the front of the keyboard. Slip your right index finger into the ring. Rest the finger on the board and slide left and right. Set the selector switch to ribbon.",
+            "bak": "Does the ring slide freely along the keyboard?",
+            "kurtarma": "If the wire resists, do not pull. Move your hand in a straight line.",
+            "ipucu": "The ring slides like a finger on a violin."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sol parmağını cam tuşa koy",
+          "anlatim": "Sol yanda küçük bir çekmece vardır. İçindeki şiddet tuşunu sol işaret parmağınla bul. Bastıkça ses güçlenir, bırakınca susar. Önce bastırmadan üstüne dokun.",
+          "bak": "Sol parmağın tuşun üstünde mi?",
+          "kontrol": "Bastırmadığın sürece çalgı sessiz.",
+          "kurtarma": "Kendiliğinden ses varsa parmağını tamamen kaldır.",
+          "ipucu": "Bu tuş senin yayın.",
+          "en": {
+            "baslik": "Put your left finger on the glass key",
+            "anlatim": "A small drawer sits on the left. Find the intensity key in it with your left index finger. The harder you press, the louder it gets, and letting go brings silence. First just touch it.",
+            "bak": "Is your left finger on the key?",
+            "kurtarma": "If you hear sound already, lift the finger completely.",
+            "ipucu": "This key is your bow."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk La",
+          "anlatim": "Yüzüğü klavyenin ortasındaki La'nın tam önüne getir. Sol parmağınla iki sayı yumuşakça bas, iki sayı bırak. Bunu iki kez yap. Sağ elin kıpırdamasın.",
+          "bak": "Yüzük iki seferde de aynı yerde mi?",
+          "kontrol": "Aynı La iki kez duyuluyor, arada sessizlik var.",
+          "kurtarma": "Ses kayıyorsa sağ parmağını tahtaya daha iyi yasla.",
+          "ipucu": "Yüzük tuşun önünde, ses tuşun sesi.",
+          "en": {
+            "baslik": "The first A",
+            "anlatim": "Bring the ring exactly in front of the A in the middle of the keyboard. Press softly with the left finger for two counts, release for two. Do it twice. Keep the right hand still.",
+            "bak": "Is the ring in the same place both times?",
+            "kurtarma": "If the pitch drifts, rest the right finger more firmly on the board.",
+            "ipucu": "Ring at the key, sound of the key."
+          },
+          "hedef": {
+            "notalar": "A4 - A4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondes-martenot-2",
+      "enstruman": "ondes-martenot",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kay ya da gizlice geç",
+      "en": "Slide, or move in secret",
+      "alt": "Sesli kayma ile sessiz geçişi ayır",
+      "alt_en": "Tell a heard slide from a silent move",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sesi bırakmadan kay",
+          "anlatim": "Sol parmağın basılı kalsın. Yüzüğü Do'nun önünden Sol'ün önüne, sonra yine Do'ya kaydır. Do ve Sol ikişer sayı, son Do üç sayı, ardından bir sayı sus.",
+          "bak": "Aradaki sesleri de duyuyor musun?",
+          "kontrol": "İki ses arasında kesintisiz bir süzülme var.",
+          "kurtarma": "Sol'ü geçersen klavyeye bakarak yavaşla.",
+          "ipucu": "Teremine benzeyen ses budur.",
+          "en": {
+            "baslik": "Slide without letting go",
+            "anlatim": "Keep the left finger down. Slide the ring from in front of C to G and back to C. C and G last two counts each, the last C three, then rest one.",
+            "bak": "Do you hear the pitches in between?",
+            "kurtarma": "If you pass G, slow down and look at the keyboard.",
+            "ipucu": "This is the theremin-like sound."
+          },
+          "hedef": {
+            "notalar": "C4 G4 C4 -",
+            "sureler": "2 2 3 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sessizce taşı",
+          "anlatim": "Do'yu bir sayı çal, sol parmağını kaldır. Sustuğun sayıda yüzüğü Sol'e götür, sonra bas. Aynı yolla Do'ya dön.",
+          "bak": "Yüzük yalnız sessizken mi hareket ediyor?",
+          "kontrol": "Sesler arasında kayma duyulmuyor.",
+          "kurtarma": "Kayma duyuluyorsa sol parmağını daha erken kaldır.",
+          "ipucu": "Kaldır, taşı, bas.",
+          "en": {
+            "baslik": "Carry it silently",
+            "anlatim": "Play C for one count and lift the left finger. During the rest take the ring to G, then press. Return to C the same way.",
+            "bak": "Does the ring move only in silence?",
+            "kurtarma": "If you hear a slide, lift the left finger earlier.",
+            "ipucu": "Lift, carry, press."
+          },
+          "hedef": {
+            "notalar": "C4 - G4 - C4 -",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En küçük adım",
+          "anlatim": "Mi ile Fa yan yana iki beyaz tuştur. Yüzüğü bu kısa yolda gidip getir. Mi, Fa, Mi, Fa birer sayı, son Mi iki sayı sürsün.",
+          "bak": "Yüzük tuşların tam önünde duruyor mu?",
+          "kontrol": "İki komşu ses birbirinden ayırt ediliyor.",
+          "kurtarma": "Sesler aynı gibiyse hareketi biraz büyüt.",
+          "ipucu": "Küçük yol, dikkatli kulak.",
+          "en": {
+            "baslik": "The smallest step",
+            "anlatim": "E and F are two white keys side by side. Take the ring back and forth over this short path. E, F, E, F last one count each, the last E two.",
+            "bak": "Does the ring stop right in front of the keys?",
+            "kurtarma": "If they sound the same, make the move a little bigger.",
+            "ipucu": "Short path, careful ear."
+          },
+          "hedef": {
+            "notalar": "E4 F4 E4 F4 E4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondes-martenot-3",
+      "enstruman": "ondes-martenot",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol parmağın yayı",
+      "en": "The left finger's bow",
+      "alt": "Uzun, kısa ve vurmalı ses",
+      "alt_en": "Long, short and tapped sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dört kısa ses",
+          "anlatim": "Yüzük bir seste dursun. X sol parmakla şiddet tuşuna basıp hemen bırakmaktır. Dört sayının her birinde kısa bas.",
+          "bak": "Tuş her seferinde yerine dönüyor mu?",
+          "kontrol": "Dört kısa ses birbirinden ayrı.",
+          "kurtarma": "Uzuyorsa parmağını daha çabuk kaldır.",
+          "ipucu": "Kısa dokunuş, sonra boşluk.",
+          "en": {
+            "baslik": "Four short sounds",
+            "anlatim": "Leave the ring on one note. X means pressing the intensity key with the left finger and letting go at once. Press briefly on each of four counts.",
+            "bak": "Does the key spring back each time?",
+            "kurtarma": "If they last too long, lift the finger sooner.",
+            "ipucu": "A short touch, then space."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir sus ekle",
+          "anlatim": "Çizgi susmak demektir. Birde bas, ikide bekle, üçte ve dörtte bas. İkinci ölçüde kalıbı yinele. Sağ elin yüzükte sabit kalsın.",
+          "bak": "İkide parmağın yukarıda mı?",
+          "kontrol": "Bir ses, boşluk, iki ses duyuluyor.",
+          "kurtarma": "Karışırsa önce yalnız birde ve üçte bas.",
+          "ipucu": "Boşluğu da say.",
+          "en": {
+            "baslik": "Add a rest",
+            "anlatim": "A dash means silence. Press on one, wait on two, press on three and four. Repeat the pattern in the second bar. Keep the right hand still on the ring.",
+            "bak": "Is your finger up on two?",
+            "kurtarma": "If it gets muddled, press only on one and three first.",
+            "ipucu": "Count the gap too."
+          },
+          "hedef": {
+            "vurus": "X - X X X - X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tuşa hafifçe tıkla",
+          "anlatim": "Şiddet tuşuna çok kısa ama nazik bir fiske vur. Ses küçük bir tıkırtıya döner. Birinci ölçüde bir, iki ve dörtte; ikincide bir ve üçte vur.",
+          "bak": "Fiskeler kısa ama nazik mi?",
+          "kontrol": "Vurmalı çalgı gibi kısa sesler geliyor.",
+          "kurtarma": "Ses uzarsa parmağın tuşta kalıyor, hemen geri çek.",
+          "ipucu": "Sert değil, çabuk.",
+          "en": {
+            "baslik": "Tap the key lightly",
+            "anlatim": "Give the intensity key a very short but gentle flick. The sound turns into a small click. In bar one tap on one, two and four, in bar two on one and three.",
+            "bak": "Are the flicks short yet gentle?",
+            "kurtarma": "If the sound lasts, your finger is staying down. Pull it back at once.",
+            "ipucu": "Quick, not hard."
+          },
+          "hedef": {
+            "vurus": "X X - X X - X -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondes-martenot-4",
+      "enstruman": "ondes-martenot",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yüzükle beş ses",
+      "en": "Five notes with the ring",
+      "alt": "Klavyeyi harita gibi kullan",
+      "alt_en": "Use the keyboard as a map",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Dur, bas, taşı",
+          "anlatim": "Do, Re, Mi'yi arada susarak çal. Her sus sırasında yüzüğü bir sonraki beyaz tuşun önüne getir. Her ses ve her sus bir sayı.",
+          "bak": "Yüzük basmadan önce yerinde mi?",
+          "kontrol": "Üç ses de kaymadan başlıyor.",
+          "kurtarma": "Yetişemezsen susları iki sayı yap.",
+          "ipucu": "Önce yer, sonra ses.",
+          "en": {
+            "baslik": "Stop, press, carry",
+            "anlatim": "Play C, D, E with rests in between. During each rest bring the ring in front of the next white key. Every note and every rest lasts one count.",
+            "bak": "Is the ring in place before you press?",
+            "kurtarma": "If you cannot keep up, make the rests two counts.",
+            "ipucu": "Place first, then sound."
+          },
+          "hedef": {
+            "notalar": "C4 - D4 - E4 -",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Susları kaldır",
+          "anlatim": "Şimdi Do'dan Sol'e durmadan yürü. Her sayıda yeni tuşun önüne çabucak geç, orada bekle. Sesi hafif tut ki kaymalar da hafif kalsın.",
+          "bak": "Her tuşun önünde kısa süre duruyor musun?",
+          "kontrol": "Beş basamak tek bir kayma gibi değil, adım adım duyuluyor.",
+          "kurtarma": "Bulanıksa daha yavaş say.",
+          "ipucu": "Çabuk git, sakin bekle.",
+          "en": {
+            "baslik": "Take away the rests",
+            "anlatim": "Now walk from C to G without stopping. On each count move quickly to the next key and wait there. Keep the sound soft so the slides stay soft too.",
+            "bak": "Do you pause briefly at each key?",
+            "kurtarma": "If it is blurry, count more slowly.",
+            "ipucu": "Go quickly, wait calmly."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4 -",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Karışık yol",
+          "anlatim": "Sol, Mi, Do, Re, Mi birer sayı, son Do üç sayı. İkili atlayışlarda klavyeye bak, gideceğin tuşu önceden seç.",
+          "bak": "Gözün bir sonraki tuşta mı?",
+          "kontrol": "Son Do uzun ve sabit.",
+          "kurtarma": "Atlayış kayıyorsa sol parmağınla kısa bir ara ver.",
+          "ipucu": "Göz önden gider.",
+          "en": {
+            "baslik": "A mixed path",
+            "anlatim": "G, E, C, D, E last one count each, the final C three. Look at the keyboard on the skips and choose the next key early.",
+            "bak": "Are your eyes on the next key?",
+            "kurtarma": "If the skip smears, make a short break with the left finger.",
+            "ipucu": "Eyes go first."
+          },
+          "hedef": {
+            "notalar": "G4 E4 C4 D4 E4 C4",
+            "sureler": "1 1 1 1 1 3",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondes-martenot-5",
+      "enstruman": "ondes-martenot",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Klavyeye geç",
+      "en": "Move to the keyboard",
+      "alt": "Kalın tuş kazanır, tuş titrer",
+      "alt_en": "The low key wins, the keys shake",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Aynı sol el, yeni sağ el",
+          "anlatim": "Seçici anahtarı klavyeye al. Sağ elinle Do, Re, Mi, Re, Do çal. Sesi yine sol parmak açar, bu yüzden şiddet tuşunu basılı tut. Sonda bir sayı sus.",
+          "bak": "Sol parmağın basılı mı?",
+          "kontrol": "Sesler kaymadan, piyano gibi basamaklı geliyor.",
+          "kurtarma": "Ses yoksa anahtarın konumuna bak.",
+          "ipucu": "Sol el yine yay.",
+          "en": {
+            "baslik": "Same left hand, new right hand",
+            "anlatim": "Turn the selector to keyboard. Play C, D, E, D, C with the right hand. The left finger still opens the sound, so keep the intensity key down. Rest one count at the end.",
+            "bak": "Is your left finger down?",
+            "kurtarma": "If there is no sound, check the switch.",
+            "ipucu": "The left hand is still the bow."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4 -",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın tuş önce gelir",
+          "anlatim": "Bu klavye tek seslidir ve basılı tuşların en kalınını çalar. Sol'ü hep basılı tut. İkinci ve dördüncü sayıda Do'ya bas, sonra kaldır.",
+          "bak": "Do'yu kaldırınca Sol geri geliyor mu?",
+          "kontrol": "Do basılıyken yalnız Do duyuluyor.",
+          "kurtarma": "Sol gelmiyorsa o parmak kalkmış olabilir.",
+          "ipucu": "Aşağıdaki kazanır.",
+          "en": {
+            "baslik": "The low key comes first",
+            "anlatim": "This keyboard plays one note at a time and chooses the lowest key held. Keep G down throughout. Press C on counts two and four, then lift it.",
+            "bak": "Does G return when you lift C?",
+            "kurtarma": "If G does not return, that finger may have lifted.",
+            "ipucu": "The lower one wins."
+          },
+          "hedef": {
+            "notalar": "G4 C4 G4 C4 G4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tuşu yana titret",
+          "anlatim": "Klavye asılıdır ve iki yana sallanabilir. La'yı iki sayı düz çal. Sonra dört sayı boyunca tuşu basılıyken elini azıcık sağa sola oynat. İki sayı dinlen.",
+          "bak": "Elin yana mı, aşağı mı hareket ediyor?",
+          "kontrol": "İkinci La hafifçe dalgalanıyor.",
+          "kurtarma": "Dalga kabaysa hareketi küçült.",
+          "ipucu": "Kemancının parmağı gibi.",
+          "en": {
+            "baslik": "Shake the key sideways",
+            "anlatim": "The keyboard is suspended and can sway from side to side. Play A plainly for two counts. Then for four counts keep it down and move your hand slightly left and right. Rest two counts.",
+            "bak": "Does your hand move sideways, not down?",
+            "kurtarma": "If the wave is rough, make the movement smaller.",
+            "ipucu": "Like a violinist's finger."
+          },
+          "hedef": {
+            "notalar": "A4 A4 -",
+            "sureler": "2 4 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondes-martenot-6",
+      "enstruman": "ondes-martenot",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Dalga gibi bir cümle",
+      "en": "A phrase like a wave",
+      "alt": "Yüzük ve şiddet birlikte",
+      "alt_en": "Ring and loudness together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yüksel ve büyü",
+          "anlatim": "Yeniden şeride geç. Mi ve Sol'ü birer sayı hafif çal, La'ya kay. La dört sayı sürerken sol parmağınla yavaşça daha çok bas. İki sayı sus.",
+          "bak": "Ses La'da büyüyor mu?",
+          "kontrol": "Cümle en ince ve en güçlü yerinde kesiliyor.",
+          "kurtarma": "Erken patlıyorsa La'ya çok hafif başla.",
+          "ipucu": "Dalga kıyıya yaklaşır.",
+          "en": {
+            "baslik": "Rise and grow",
+            "anlatim": "Go back to the ribbon. Play E and G softly for one count each and slide to A. While A lasts four counts, slowly press more with the left finger. Rest two counts.",
+            "bak": "Does the sound grow on A?",
+            "kurtarma": "If it bursts too soon, start A very softly.",
+            "ipucu": "The wave nears the shore."
+          },
+          "hedef": {
+            "notalar": "E4 G4 A4 -",
+            "sureler": "1 1 4 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Alçal ve sön",
+          "anlatim": "La, Sol, Mi, Re birer sayı, Do dört sayı. Do'da sol parmağını azar azar kaldır, ses sönsün. Yüzük yerinden oynamasın.",
+          "bak": "Son seste yüzük sabit mi?",
+          "kontrol": "Do yavaşça sessizliğe karışıyor.",
+          "kurtarma": "Ses birden kesiliyorsa parmağını daha yavaş kaldır.",
+          "ipucu": "Dalga geri çekilir.",
+          "en": {
+            "baslik": "Sink and fade",
+            "anlatim": "A, G, E, D last one count each and C four. On C lift the left finger little by little so the sound fades. The ring stays put.",
+            "bak": "Is the ring still on the last note?",
+            "kurtarma": "If it cuts off suddenly, lift the finger more slowly.",
+            "ipucu": "The wave draws back."
+          },
+          "hedef": {
+            "notalar": "A4 G4 E4 D4 C4 -",
+            "sureler": "1 1 1 1 4 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki yarıyı birleştir",
+          "anlatim": "Bu ders için yazılan cümlenin tamamını çal. Ortadaki iki sayılık susta yüzüğü La'da bırak, yalnız sol elin dinlensin. İkinci yarı aynı La'dan başlar.",
+          "bak": "Susta yüzük La'da kalıyor mu?",
+          "kontrol": "Büyüyen ve sönen iki yarı duyuluyor.",
+          "kurtarma": "İkinci La başka çıkarsa susta sağ elini kıpırdatma.",
+          "ipucu": "Sağ el bekler, sol el nefes alır.",
+          "en": {
+            "baslik": "Join the two halves",
+            "anlatim": "Play the whole phrase written for this lesson. In the two-count rest in the middle leave the ring on A and rest only the left hand. The second half starts on the same A.",
+            "bak": "Does the ring stay on A during the rest?",
+            "kurtarma": "If the second A differs, do not move the right hand in the rest.",
+            "ipucu": "The right hand waits, the left hand breathes."
+          },
+          "hedef": {
+            "notalar": "E4 G4 A4 - A4 G4 E4 D4 C4 -",
+            "sureler": "1 1 4 2 1 1 1 1 4 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

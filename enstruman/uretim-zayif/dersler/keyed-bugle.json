@@ -1,0 +1,576 @@
+{
+ "dersler": [
+  {
+   "id": "keyed-bugle-1",
+   "enstruman": "keyed-bugle",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "İki el, altı tuş",
+   "en": "Two hands, six keys",
+   "alt": "Tut, parmakları yerleştir, ilk sesi bul",
+   "alt_en": "Hold it, place the fingers, find a first note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Ağırlık sağ elde",
+     "anlatim": "Bu dersler altı tuşlu, Do sesinden borazan içindir. Sağ el ağırlığı taşır: orta parmak eyerin (parmak desteğinin) üstünde, başparmak ağız borusuna dolanır. Sol el dengeler. Geniş ucu dinleyene çevir.",
+     "bak": "Çalgının ağırlığı sağ elinde mi?",
+     "kontrol": "Sol elin gevşekken de çalgı düşmeden duruyor.",
+     "kurtarma": "Kolun yorulursa çalgıyı kucağına indir ve dinlen.",
+     "ipucu": "Sağ taşır, sol dengeler.",
+     "en": {
+      "baslik": "Weight in the right hand",
+      "anlatim": "These lessons are for a six-key bugle in C. The right hand carries the weight: middle finger over the saddle (the finger support), thumb around the lead pipe. The left hand steadies. Turn the wide end to the listener.",
+      "bak": "Is the weight in your right hand?",
+      "kurtarma": "If your arm tires, lower it to your lap and rest.",
+      "ipucu": "Right carries, left steadies."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Parmakların evi",
+     "anlatim": "Tuşları geniş uçtan başlayarak say. Sağ serçe 1., yüzük 2., işaret 3., başparmak 4. tuşta. Sol başparmak 5., sol işaret 6. tuşta. 1. tuş boşken açıktır ve basınca kapanır. Ötekiler basınca açılır.",
+     "bak": "1. tuşa basınca kapak deliğe iniyor mu?",
+     "kontrol": "1. tuşun kapandığını, 3. tuşun açıldığını görüyorsun.",
+     "kurtarma": "Karıştırırsan yalnız sağ serçe ve sağ işaretle dene.",
+     "ipucu": "Biri kapanır, beşi açılır.",
+     "en": {
+      "baslik": "Where the fingers live",
+      "anlatim": "Count the keys from the wide end. Right little finger on key 1, ring on 2, index on 3, thumb on 4. Left thumb on 5, left index on 6. Key 1 stands open and closes when pressed. The others open when pressed.",
+      "bak": "Does the pad drop onto the hole when you press key 1?",
+      "kurtarma": "If you mix them up, try only right little and right index.",
+      "ipucu": "One closes, five open."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tuşsuz Sol",
+     "anlatim": "Dudaklarını ağızlığa koy, titreterek üfle. Hiçbir tuşa basma. Sol sesini iki vuruş tut, iki vuruş sus ve bir daha çal. Zorlama. Başın dönerse bırak ve dinlen.",
+     "bak": "Ses iki vuruş boyunca aynı yükseklikte mi?",
+     "kontrol": "İki ayrı ve düz Sol duyuyorsun.",
+     "kurtarma": "Daha kalın bir ses çıkarsa dudaklarını biraz sıkılaştır.",
+     "ipucu": "Tuş yok, dudak var.",
+     "hedef": {
+      "notalar": "G4 - G4 -",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "G with no keys",
+      "anlatim": "Set your lips on the mouthpiece and buzz them as you blow. Press no key. Hold G for two beats, rest for two, and play it again. Do not force it. If you feel dizzy, stop and rest.",
+      "bak": "Does the pitch stay level for two beats?",
+      "kurtarma": "If a lower note comes out, firm your lips a little.",
+      "ipucu": "No keys, just lips."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç ses, bir nefes payı",
+     "anlatim": "Aynı Sol sesinde kal. Bir, iki ve üçte çal, dörtte sus ve nefes al. Bunu iki kez yap. Her sese dilinle başla.",
+     "bak": "Üç ses birbirinden ayrılıyor mu?",
+     "kontrol": "Üç ayrı ses ve bir sessizlik duyuyorsun, sonra aynısı yineleniyor.",
+     "kurtarma": "Sesler yapışırsa her birinde sessizce tu de.",
+     "ipucu": "Üç çal, bir nefes.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three notes and a breath",
+      "anlatim": "Stay on the same G. Play on one, two and three, then rest and breathe on four. Do this twice. Start each note with your tongue.",
+      "bak": "Are the three notes separate?",
+      "kurtarma": "If they run together, think tu on each one.",
+      "ipucu": "Three notes, one breath."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-bugle-2",
+   "enstruman": "keyed-bugle",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Tuşa basmadan dört ses",
+   "en": "Four notes with no keys",
+   "alt": "Dudakla Do, Sol, ince Do ve Mi",
+   "alt_en": "C, G, high C and E with the lips alone",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Kalın Do",
+     "anlatim": "Parmaklar kıpırdamaz. Dudaklarını Sol için kullandığından biraz gevşet, daha kalın olan Do gelir. Do ve Sol'ü ikişer vuruşla sırayla çal: Do, Sol, Do, Sol.",
+     "bak": "Yalnız dudakların mı değişiyor?",
+     "kontrol": "Kalın ve ince iki ses dönüşümlü duyuluyor.",
+     "kurtarma": "Do gelmezse daha yavaş ve bol hava ver.",
+     "ipucu": "Gevşet, kalınlaşsın.",
+     "hedef": {
+      "notalar": "C4 G4 C4 G4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Low C",
+      "anlatim": "The fingers stay still. Loosen your lips a little from the G and the lower C appears. Play C and G in turn for two beats each: C, G, C, G.",
+      "bak": "Are only your lips changing?",
+      "kurtarma": "If C does not speak, use slower, fuller air.",
+      "ipucu": "Loosen to go low."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İnce Do",
+     "anlatim": "Sol'den yukarı çıkıyoruz. Dudaklarını biraz sıkılaştır, yine tuşa basma. Sırayla Sol, Do, Sol, Do çal. İkinci ve dördüncü ses incedir.",
+     "bak": "Do, Sol'den ince mi?",
+     "kontrol": "İki sesin farklı olduğunu ve Do'nun üstte kaldığını duyuyorsun.",
+     "kurtarma": "Ağızlığı dudağına bastırma. Sıkışırsa dinlen.",
+     "ipucu": "Sıkılaştır, bastırma.",
+     "hedef": {
+      "notalar": "G4 C5 G4 C5",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "High C",
+      "anlatim": "Now go up from G. Firm your lips a little and still press no key. Play G, C, G, C in turn. The second and fourth notes are the high ones.",
+      "bak": "Is C higher than G?",
+      "kurtarma": "Do not push the mouthpiece into your lip. Rest if it feels tight.",
+      "ipucu": "Firm up, don't press."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bir basamak daha: Mi",
+     "anlatim": "İnce Do'dan sonra yine tuşsuz Mi gelir. Do'yu iki, Mi'yi iki, Do'yu dört vuruş çal. İnce ses dudağı yorar, üç denemeden sonra ara ver.",
+     "bak": "Mi'ye geçerken parmağın oynuyor mu?",
+     "kontrol": "Do, daha ince Mi ve yeniden Do duyuyorsun.",
+     "kurtarma": "Mi çıkmazsa bugün Do'da kal, sonra dön.",
+     "ipucu": "Dudak merdiveni.",
+     "hedef": {
+      "notalar": "C5 E5 C5",
+      "sureler": "2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "One step more: E",
+      "anlatim": "After high C comes E, again with no keys. Play C for two beats, E for two and C for four. High notes tire the lip, so take a break after three tries.",
+      "bak": "Do any fingers move on the way to E?",
+      "kurtarma": "If E will not speak, stay on C today and come back later.",
+      "ipucu": "A ladder made of lips."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Boru çağrısı",
+     "anlatim": "Dört tuşsuz sesten küçük bir çağrı kur: kalın Do, Sol, ince Do birer vuruş, Mi üç vuruş, sonra Sol iki vuruş. Bu bir alıştırmadır, geleneksel bir işaret değil.",
+     "bak": "En uzun ses Mi mi?",
+     "kontrol": "Üç kısa basamak, uzun Mi ve kapanış Sol'ü duyuyorsun.",
+     "kurtarma": "Atlayış kaçarsa sesleri önce yavaşça tek tek bul.",
+     "ipucu": "Çık, tut, dön.",
+     "hedef": {
+      "notalar": "C4 G4 C5 E5 G4",
+      "sureler": "1 1 1 3 2",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "A bugle call",
+      "anlatim": "Build a small call from the four keyless notes: low C, G and high C for one beat each, E for three beats, then G for two. This is an exercise, not a traditional signal.",
+      "bak": "Is E the longest note?",
+      "kurtarma": "If you miss a leap, find the notes slowly one by one.",
+      "ipucu": "Climb, hold, return."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-bugle-3",
+   "enstruman": "keyed-bugle",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Bir parmak, iki yeni ses",
+   "en": "One finger, two new notes",
+   "alt": "Sağ işaret parmağıyla Re ve La",
+   "alt_en": "D and A with the right index finger",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Re sesi",
+     "anlatim": "Sağ işaret parmağınla 3. tuşa bas: kapak açılır, Do sesi Re'ye yükselir. Do'yu tuşsuz, Re'yi basarak çal: Do, Re, Do. İlk ikisi ikişer, sonuncusu dört vuruş.",
+     "bak": "Parmak ile dil aynı anda mı?",
+     "kontrol": "Do, bir basamak yukarıda Re ve yine Do duyuyorsun.",
+     "kurtarma": "Geçiş bulanıksa önce parmağı sessizce çalıştır.",
+     "ipucu": "Aç, yükselsin.",
+     "hedef": {
+      "notalar": "C4 D4 C4",
+      "sureler": "2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The note D",
+      "anlatim": "Press key 3 with your right index finger. The pad opens and C rises to D. Play C with no key and D with the key: C, D, C. The first two last two beats each, the last lasts four.",
+      "bak": "Do finger and tongue move together?",
+      "kurtarma": "If the change is blurry, practise the finger in silence first.",
+      "ipucu": "Open it and the note rises."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı parmakla La",
+     "anlatim": "Şimdi Sol'den başla ve aynı 3. tuşa bas: bu kez La çıkar. Parmak aynı, dudak farklı. Sol, La, Sol, La çal, sonra Sol'ü dört vuruş tut.",
+     "bak": "Aynı tuşla farklı bir ses mi geldi?",
+     "kontrol": "Sol ile La arasında bir basamak duyuyorsun.",
+     "kurtarma": "La yerine Re çıkarsa dudaklarını biraz sıkılaştır.",
+     "ipucu": "Tek tuş, iki kat.",
+     "hedef": {
+      "notalar": "G4 A4 G4 A4 G4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "A with the same finger",
+      "anlatim": "Now start from G and press the same key 3. This time A appears. Same finger, different lips. Play G, A, G, A, then hold G for four beats.",
+      "bak": "Did the same key give a different note?",
+      "kurtarma": "If D comes out instead of A, firm your lips a little.",
+      "ipucu": "One key, two floors."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın soru, ince yanıt",
+     "anlatim": "Önce altta Do, Re, Do çal ve bir vuruş sus. Sonra üstte Sol, La, Sol çal ve sus. Parmak hareketi iki yarıda da aynıdır.",
+     "bak": "Sus yerinde gerçekten sessizlik var mı?",
+     "kontrol": "Aynı biçimli iki kısa cümle duyuyorsun, ikincisi daha ince.",
+     "kurtarma": "Sus kısalırsa dördü yüksek sesle say.",
+     "ipucu": "Aynı parmak, yukarıdan yanıt.",
+     "hedef": {
+      "notalar": "C4 D4 C4 - G4 A4 G4 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Low question, high answer",
+      "anlatim": "First play C, D, C below and rest for one beat. Then play G, A, G above and rest. The finger does the same thing in both halves.",
+      "bak": "Is the rest truly silent?",
+      "kurtarma": "If the rest gets short, count four out loud.",
+      "ipucu": "Same finger, answer from above."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım vuruşlar",
+     "anlatim": "La'yı ikiye bölelim. İki La bir vuruşa sığar, ardından Sol bir vuruş sürer. Bunu üç kez çal, sonunda Sol'ü iki vuruş uzat. Dilini hafif tut.",
+     "bak": "İki La eşit uzunlukta mı?",
+     "kontrol": "Kısa kısa uzun biçiminde bir akış duyuyorsun.",
+     "kurtarma": "Yetişemezsen sayıyı yavaşlat.",
+     "ipucu": "Ta-ka taa.",
+     "hedef": {
+      "notalar": "A4 A4 G4 A4 A4 G4 A4 A4 G4",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 0.5 0.5 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Half beats",
+      "anlatim": "Let us split A in two. Two A notes fit in one beat, then G lasts one beat. Play this three times and let the last G last two beats. Keep the tongue light.",
+      "bak": "Are the two A notes equal?",
+      "kurtarma": "If you cannot keep up, count more slowly.",
+      "ipucu": "Ta-ka taa."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-bugle-4",
+   "enstruman": "keyed-bugle",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol el devreye giriyor",
+   "en": "The left hand joins in",
+   "alt": "Mi ve Fa ile beş sesi tamamla",
+   "alt_en": "Complete five notes with E and F",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Mi sesi",
+     "anlatim": "Sol işaret parmağınla 6. tuşa bas, kalın Do'nun üstündeki Mi çıkar. Do'yu tuşsuz, Mi'yi basarak çal. Do, Mi, Do, Mi: hepsi iki vuruş.",
+     "bak": "Sağ el boş mu duruyor?",
+     "kontrol": "Do'dan iki basamak yukarıda bir ses duyuyorsun.",
+     "kurtarma": "Sol elin gerilirse tuşu bırakıp yeniden yerleştir.",
+     "ipucu": "Sol işaret, Mi.",
+     "hedef": {
+      "notalar": "C4 E4 C4 E4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The note E",
+      "anlatim": "Press key 6 with your left index finger and the E above low C appears. Play C with no key and E with the key. C, E, C, E: two beats each.",
+      "bak": "Is the right hand idle?",
+      "kurtarma": "If the left hand tenses, release and place it again.",
+      "ipucu": "Left index, E."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Fa: iki parmak birden",
+     "anlatim": "Mi'deyken sol başparmağı da 5. tuşa ekle: Fa çıkar. İki tuş birlikte açık kalır. Mi, Fa, Mi, Fa çal, sonunda Mi'yi dört vuruş tut.",
+     "bak": "Başparmak gelince ses yükseliyor mu?",
+     "kontrol": "Mi ile Fa arasında küçücük bir basamak duyuyorsun.",
+     "kurtarma": "Fa boğuksa iki tuşa da sonuna kadar bas.",
+     "ipucu": "İşaret kalır, baş eklenir.",
+     "hedef": {
+      "notalar": "E4 F4 E4 F4 E4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "F: two fingers at once",
+      "anlatim": "While on E, add your left thumb on key 5 and F appears. Both keys stay open together. Play E, F, E, F, then hold E for four beats.",
+      "bak": "Does the note rise when the thumb joins?",
+      "kurtarma": "If F is dull, press both keys all the way.",
+      "ipucu": "Index stays, thumb joins."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Beş basamak yukarı",
+     "anlatim": "Sırayla çık: Do tuşsuz, Re sağ işaret, Mi sol işaret, Fa sol işaret ve baş, Sol tuşsuz. İlk dördü birer, Sol dört vuruş.",
+     "bak": "Re'den Mi'ye geçerken eller yer değiştiriyor mu?",
+     "kontrol": "Beş ses kesintisiz yükseliyor.",
+     "kurtarma": "Re ile Mi arasında takılırsan yalnız o ikisini çalış.",
+     "ipucu": "Boş, sağ, sol, sol iki, boş.",
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Five steps up",
+      "anlatim": "Climb in order: C no keys, D right index, E left index, F left index and thumb, G no keys. The first four last one beat, G lasts four.",
+      "bak": "Do the hands swap between D and E?",
+      "kurtarma": "If you stumble between D and E, practise just those two.",
+      "ipucu": "None, right, left, left two, none."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İn ve atla",
+     "anlatim": "Şimdi in: Sol, Fa, Mi, Re birer vuruş. Sonra Do'yu iki vuruş çal, Sol'e atla ve iki vuruş tut. Atlayışta parmak yok, yalnız dudak değişir.",
+     "bak": "İnerken hiçbir basamak atlandı mı?",
+     "kontrol": "Dört inen ses, Do ve üstte Sol duyuyorsun.",
+     "kurtarma": "Son atlayışı ayrıca birkaç kez dene.",
+     "ipucu": "İn, dur, atla.",
+     "hedef": {
+      "notalar": "G4 F4 E4 D4 C4 G4",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Step down and leap",
+      "anlatim": "Now go down: G, F, E, D for one beat each. Then play C for two beats, leap to G and hold it for two. No fingers in the leap, only the lips change.",
+      "bak": "Did you skip any step going down?",
+      "kurtarma": "Try the last leap a few times by itself.",
+      "ipucu": "Down, land, leap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-bugle-5",
+   "enstruman": "keyed-bugle",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Kapanan büyük tuş",
+   "en": "The big key that closes",
+   "alt": "Si sesi ve Do'dan Do'ya merdiven",
+   "alt_en": "The note B and the ladder from C to C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Si sesi",
+     "anlatim": "İnce Do'yu tuşsuz çal. Sonra sağ serçeyle 1. tuşa bas: bu tuş kapanır ve ses yarım basamak inip Si olur. Do, Si, Do, Si çal, Do'da dört vuruş bitir.",
+     "bak": "Basınca ses yükseliyor mu, alçalıyor mu?",
+     "kontrol": "Basınca sesin alçaldığını duyuyorsun.",
+     "kurtarma": "Ses pürüzlüyse kapak tam oturmamıştır, biraz daha bas.",
+     "ipucu": "Bu tuş indirir.",
+     "hedef": {
+      "notalar": "C5 B4 C5 B4 C5",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The note B",
+      "anlatim": "Play high C with no keys. Then press key 1 with your right little finger. This key closes, and the note drops a half step to B. Play C, B, C, B and finish on C for four beats.",
+      "bak": "Does the note rise or fall when you press?",
+      "kurtarma": "If it sounds rough the pad is not sealed, so press a bit more.",
+      "ipucu": "This key lowers."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört basamaklı üst yarı",
+     "anlatim": "Sol'den yukarı çık: Sol tuşsuz, La sağ işaret, Si sağ serçe, ince Do tuşsuz. İlk üçü birer vuruş, Do üç vuruş, sonra iki vuruş sus.",
+     "bak": "İşaret kalkarken serçe iniyor mu?",
+     "kontrol": "Dört ses çıkıyor ve Do'da duruyor.",
+     "kurtarma": "La ile Si'yi yavaşça karşılıklı çalış.",
+     "ipucu": "Boş, işaret, serçe, boş.",
+     "hedef": {
+      "notalar": "G4 A4 B4 C5 -",
+      "sureler": "1 1 1 3 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The upper four steps",
+      "anlatim": "Climb from G: G no keys, A right index, B right little finger, high C no keys. The first three last one beat, C lasts three, then rest two.",
+      "bak": "Does the little finger go down as the index lifts?",
+      "kurtarma": "Trade A and B slowly back and forth.",
+      "ipucu": "None, index, little, none."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bütün merdiven",
+     "anlatim": "Kalın Do'dan ince Do'ya sekiz ses çal, her biri bir vuruş: Do, Re, Mi, Fa, Sol, La, Si, Do. Sol'den sonra bir an durup nefes alabilirsin.",
+     "bak": "Hangi geçişte yavaşlıyorsun?",
+     "kontrol": "Sekiz ses sırayla yükseliyor.",
+     "kurtarma": "Merdiveni ikiye böl: ilk dördü, sonra son dördü çal.",
+     "ipucu": "Dört alt, dört üst.",
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4 A4 B4 C5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The whole ladder",
+      "anlatim": "Play eight notes from low C to high C, one beat each: C, D, E, F, G, A, B, C. You may stop after G for a quick breath.",
+      "bak": "Which change slows you down?",
+      "kurtarma": "Split the ladder: play the first four, then the last four.",
+      "ipucu": "Four below, four above."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İnen merdiven",
+     "anlatim": "İnce Do'dan Si, La, Sol'e birer vuruşla in ve Sol'den sonra iki vuruş sus. Sonra Fa, Mi, Re, Do ile bitir. Dudağın yorulursa burada dinlen.",
+     "bak": "Si'de serçe hemen basıyor mu?",
+     "kontrol": "İki inen grup ve ortada sessizlik duyuyorsun.",
+     "kurtarma": "Fa'da iki parmağı aynı anda indir.",
+     "ipucu": "Dört in, sus, dört in.",
+     "hedef": {
+      "notalar": "C5 B4 A4 G4 - F4 E4 D4 C4",
+      "sureler": "1 1 1 1 2 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The ladder down",
+      "anlatim": "From high C go down through B, A and G, one beat each, then rest two beats after G. Finish with F, E, D, C. If your lip is tired, rest here.",
+      "bak": "Does the little finger press at once on B?",
+      "kurtarma": "On F put both fingers down together.",
+      "ipucu": "Four down, rest, four down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-bugle-6",
+   "enstruman": "keyed-bugle",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Yarım basamaklar ve küçük parça",
+   "en": "Half steps and a small piece",
+   "alt": "Diyez sesler ve kendi borazan havan",
+   "alt_en": "Sharps and your own bugle air",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do ile Re'nin arası",
+     "anlatim": "Sağ yüzük parmağınla 2. tuşa bas: Do diyez çıkar. Do tuşsuz, Do diyez yüzük, Re işaret. Birer vuruş çal, Re'yi üç vuruş tut, iki vuruş sus.",
+     "bak": "Üç ses eşit küçük basamaklarla mı çıkıyor?",
+     "kontrol": "Do ile Re arasında yeni bir ses duyuyorsun.",
+     "kurtarma": "Yüzük parmağın zayıfsa önce yalnız tuşu açıp kapat.",
+     "ipucu": "Boş, yüzük, işaret.",
+     "hedef": {
+      "notalar": "C4 C#4 D4 -",
+      "sureler": "1 1 3 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Between C and D",
+      "anlatim": "Press key 2 with your right ring finger and C sharp appears. C no keys, C sharp ring, D index. Play one beat each, hold D for three beats and rest for two.",
+      "bak": "Do the three notes rise in equal small steps?",
+      "kurtarma": "If the ring finger is weak, just open and close the key first.",
+      "ipucu": "None, ring, index."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol'ün hemen altı",
+     "anlatim": "Sol'ü tuşsuz çal, sonra sağ serçeyle 1. tuşu kapat: Fa diyez çıkar. Sol, Fa diyez, Sol, Fa diyez birer vuruş, sonunda Sol dört vuruş.",
+     "bak": "Serçe parmağı Si'deki hareketi mi yapıyor?",
+     "kontrol": "Sol'ün altına inip geri dönen bir ses duyuyorsun.",
+     "kurtarma": "Ses inmezse kapağın tam kapandığına bak.",
+     "ipucu": "Kapat, yarım in.",
+     "hedef": {
+      "notalar": "G4 F#4 G4 F#4 G4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Just below G",
+      "anlatim": "Play G with no keys, then close key 1 with your right little finger and F sharp appears. G, F sharp, G, F sharp for one beat each, then G for four.",
+      "bak": "Is the little finger doing the same as on B?",
+      "kurtarma": "If the note does not drop, check that the pad closes fully.",
+      "ipucu": "Close it, half step down."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Parçanın nabzı",
+     "anlatim": "Parçadan önce ritmi tek Sol ile çal. Bir ve ikide çal, üçte sus, dörtte çal. Sonra bir, iki, üçte çal, dörtte sus.",
+     "bak": "Üçüncü vuruştaki boşluk duyuluyor mu?",
+     "kontrol": "İki farklı ölçü duyuyorsun: biri ortadan, biri sondan boş.",
+     "kurtarma": "Çalmadan önce ritmi el çırparak dene.",
+     "ipucu": "Boşluk da ritimdir.",
+     "hedef": {
+      "vurus": "X X - X X X X -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The pulse of the piece",
+      "anlatim": "Before the piece, play its rhythm on one G. Play on one and two, rest on three, play on four. Then play on one, two and three and rest on four.",
+      "bak": "Can you hear the gap on beat three?",
+      "kurtarma": "Clap the rhythm before you play it.",
+      "ipucu": "Gaps are rhythm too."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küçük borazan havası",
+     "anlatim": "Bu ders için yazılmış dört ölçü. Do Mi Sol Sol, sonra La La Sol ve bir sus. Ardından Fa Mi Re Sol ve en sonda dört vuruşluk Do. Müzedeki eski çalgıyı üfleme, uzmanına sor.",
+     "bak": "Son Do, ilk sesle aynı mı?",
+     "kontrol": "Parça Do'da başlayıp Do'da bitiyor.",
+     "kurtarma": "Ölçüleri tek tek çalış, sonra birleştir.",
+     "ipucu": "Do'dan çık, Do'ya dön.",
+     "hedef": {
+      "notalar": "C4 E4 G4 G4 A4 A4 G4 - F4 E4 D4 G4 C4",
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 4",
+      "tempo": 72
+     },
+     "en": {
+      "baslik": "A little bugle air",
+      "anlatim": "Four bars written for this lesson. C E G G, then A A G and a rest. After that F E D G and at the end a four-beat C. Never blow an old museum instrument, ask an expert.",
+      "bak": "Is the last C the same as the first note?",
+      "kurtarma": "Work on one bar at a time, then join them.",
+      "ipucu": "Leave C, come home to C."
+     }
+    }
+   ]
+  }
+ ]
+}

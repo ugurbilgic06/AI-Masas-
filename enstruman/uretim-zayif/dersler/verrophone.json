@@ -1,0 +1,466 @@
+{
+ "dersler": [
+  {
+   "id": "verrophone-1",
+   "enstruman": "verrophone",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Islak parmak, cam boru",
+   "en": "Wet finger, glass tube",
+   "alt": "İlk uzun ses",
+   "alt_en": "The first long sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kenarı kontrol et",
+     "anlatim": "Verrophone, tahta gövdede dik duran, üstü açık cam borulardan oluşur. Çalmadan önce boruların üst kenarına bak. Çatlak ya da kırık varsa o boruya dokunma. Ellerini yıka ve parmak uçlarını suyla ıslat.",
+     "bak": "Kenarlar düzgün, parmakların ıslak mı?",
+     "kontrol": "Çalacağın boruda çatlak yok, parmak uçların ıslak.",
+     "kurtarma": "Parmağın yağlıysa sabunla yeniden yıka.",
+     "ipucu": "Önce güvenlik, sonra ses.",
+     "en": {
+      "baslik": "Check the rim",
+      "anlatim": "The verrophone has glass tubes standing upright in a wooden body, open at the top. Look at the rims before you play. If a tube is cracked or chipped, do not touch it. Wash your hands and wet your fingertips.",
+      "bak": "Are the rims smooth and your fingers wet?",
+      "kurtarma": "If your fingers are greasy, wash again with soap.",
+      "ipucu": "Safety first, sound second."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kenarda gezin",
+     "anlatim": "Do (C5) borusunun üst kenarına ıslak parmağını koy ve hafifçe sürterek kenar boyunca gezdir. Altı sayı çal, sonra iki sayı elini kaldır. Cam hemen konuşmayabilir, sabırla sürdür.",
+     "bak": "Parmak camda kayarken titreşimi hissediyor musun?",
+     "kontrol": "Gıcırtı yerine uzayan bir ses çıkıyor.",
+     "kurtarma": "Ses gelmezse parmağını yeniden ıslat, bastırma.",
+     "ipucu": "Hafif dokun, durmadan kay.",
+     "hedef": {
+      "notalar": "C5 -",
+      "sureler": "6 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Travel round the rim",
+      "anlatim": "Put a wet finger on the upper rim of the C5 tube and rub gently along the edge. Play for six counts, then lift your hand for two. Glass may not speak at once, so keep going patiently.",
+      "bak": "Can you feel the vibration as you slide?",
+      "kurtarma": "If nothing sounds, wet your finger again; do not press.",
+      "ipucu": "Light touch, constant glide."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa boru, uzun boru",
+     "anlatim": "Dört sayı Do çal, iki sayı sus. Sonra Sol (G4) borusunda dört sayı çal ve yine sus. Uzun boru kalın, kısa boru ince ses verir. Gözünle boylarını karşılaştır.",
+     "bak": "Kalın ses veren boru daha uzun mu?",
+     "kontrol": "İki ayrı yükseklikte iki uzun ses duydun.",
+     "kurtarma": "İkinci boru geç başlıyorsa parmağını biraz daha yavaş gezdir.",
+     "ipucu": "Boy uzar, ses kalınlaşır.",
+     "hedef": {
+      "notalar": "C5 - G4 -",
+      "sureler": "4 2 4 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Short tube, long tube",
+      "anlatim": "Play C for four counts and rest for two. Then play the G4 tube for four counts and rest again. A long tube sounds low, a short one high. Compare their lengths by eye.",
+      "bak": "Is the lower-sounding tube the longer one?",
+      "kurtarma": "If the second tube starts late, slow your finger a little.",
+      "ipucu": "Longer tube, lower sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "verrophone-2",
+   "enstruman": "verrophone",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Başlangıcı duymak",
+   "en": "Hearing the start",
+   "alt": "Sesi zamanında açmak",
+   "alt_en": "Opening the sound in time",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Aç ve kapat",
+     "anlatim": "İki sayı çal, iki sayı sus, üç kez. Sesi durdurmak için parmağını kenardan kaldır. Camın nasıl söndüğünü dinle. Bir sonraki sesi sayının tam başında duyurmaya çalış.",
+     "bak": "Ses sayının başında mı açıldı?",
+     "kontrol": "Üç ses de birbirine benzer uzunlukta.",
+     "kurtarma": "Hep geç kalıyorsan parmağını yarım sayı önce harekete geçir.",
+     "ipucu": "Cam biraz erken uyandırılır.",
+     "hedef": {
+      "notalar": "C5 - C5 - C5 -",
+      "sureler": "2 2 2 2 2 2",
+      "tempo": 54
+     },
+     "en": {
+      "baslik": "Open and close",
+      "anlatim": "Play two counts and rest two, three times. Lift your finger from the rim to stop. Listen to the glass fade. Try to have the next note sounding right at the start of the count.",
+      "bak": "Did the sound open at the start of the count?",
+      "kurtarma": "If you are always late, start your finger half a count earlier.",
+      "ipucu": "Wake the glass a little early."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Komşuya geç",
+     "anlatim": "Do, Re (D5) ve Mi (E5), her biri dört sayı. Bir elin Do'da ses verirken öbür elin ıslak parmağı Re'nin kenarında hazır beklesin. Sıra ondayken harekete geçsin.",
+     "bak": "Yeni ses başlarken eskisi hâlâ duyuluyor mu?",
+     "kontrol": "Üç ses arasında boşluk kalmadı.",
+     "kurtarma": "Boşluk oluyorsa ilk eli biraz geç kaldır.",
+     "ipucu": "Biri biterken öbürü başlar.",
+     "hedef": {
+      "notalar": "C5 D5 E5",
+      "sureler": "4 4 4",
+      "tempo": 54
+     },
+     "en": {
+      "baslik": "Move to the neighbour",
+      "anlatim": "C, D5 and E5, four counts each. While one hand sounds C, let a wet finger of the other hand wait on the rim of D. When its turn comes, set it moving.",
+      "bak": "Is the old note still there when the new one starts?",
+      "kurtarma": "If there is a gap, lift the first hand a little later.",
+      "ipucu": "One ends as the other begins."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Su molası",
+     "anlatim": "Mi, Re, Do, Re ikişer sayı, sonra dört sayılık Mi. Bittiğinde parmaklarını yeniden ıslat. Kuruyan parmak camda takılır ve ses kesilir.",
+     "bak": "Parmağın son sese kadar ıslak kaldı mı?",
+     "kontrol": "Ezgi kesilmeden sona ulaştı.",
+     "kurtarma": "Gıcırtı başlarsa dur, ıslat, baştan al.",
+     "ipucu": "Su kabı elinin altında dursun.",
+     "hedef": {
+      "notalar": "E5 D5 C5 D5 E5",
+      "sureler": "2 2 2 2 4",
+      "tempo": 54
+     },
+     "en": {
+      "baslik": "Water break",
+      "anlatim": "E, D, C, D two counts each, then a four-count E. When you finish, wet your fingers again. A drying finger catches on the glass and the sound breaks.",
+      "bak": "Did your finger stay wet to the last note?",
+      "kurtarma": "If it squeaks, stop, wet it and start over.",
+      "ipucu": "Keep the water bowl within reach."
+     }
+    }
+   ]
+  },
+  {
+   "id": "verrophone-3",
+   "enstruman": "verrophone",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Tokmakla vuruş",
+   "en": "Playing with mallets",
+   "alt": "Kısa ve belirgin sesler",
+   "alt_en": "Short, clear notes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Yumuşak dene",
+     "anlatim": "Verrophone yalnız sürterek çalınmaz, özel tokmakla da vurulur. Cam çalgısına uygun, yumuşak başlı bir tokmak kullan. En hafif vuruşla başla ve gözlerini koru. Sert cisimle vurma, cam kırılabilir.",
+     "bak": "Tokmağın başı yumuşak mı?",
+     "kontrol": "Hafif vuruşta bile belirgin bir ses çıktı.",
+     "kurtarma": "Uygun tokmağın yoksa bu dersi parmakla çal.",
+     "ipucu": "Cam güç istemez.",
+     "en": {
+      "baslik": "Try it gently",
+      "anlatim": "The verrophone is not only rubbed, it can also be struck with special mallets. Use a soft-headed mallet meant for glass. Begin with the lightest tap and protect your eyes. Never use a hard object, glass can break.",
+      "bak": "Is the mallet head soft?",
+      "kurtarma": "If you have no suitable mallet, play this lesson with your fingers.",
+      "ipucu": "Glass does not need force."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Damlalar",
+     "anlatim": "Do, Mi, Sol (G5), Mi: dört hafif vuruş, iki kez. Sürterek çalınan ses yavaşça doğar, vurulan ses ise birden başlar. Aradaki farkı dinle.",
+     "bak": "Sesler damla gibi tek tek mi düşüyor?",
+     "kontrol": "Her sesin başı belirgin.",
+     "kurtarma": "Vuruşlar sert duyuluyorsa tokmağı daha yakından bırak.",
+     "ipucu": "Damla damla.",
+     "hedef": {
+      "notalar": "C5 E5 G5 E5 C5 E5 G5 E5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 72
+     },
+     "en": {
+      "baslik": "Drops",
+      "anlatim": "C, E, G5, E: four light taps, twice through. A rubbed note grows slowly, a struck one starts at once. Listen to the difference.",
+      "bak": "Do the notes fall one by one like drops?",
+      "kurtarma": "If the taps sound hard, drop the mallet from closer.",
+      "ipucu": "Drop by drop."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Vur ve söndür",
+     "anlatim": "Sol'den Do'ya hafif vuruşlarla in: Sol, Fa, Mi, Re birer sayı, Do iki sayı. Son iki sayıda ıslak olmayan avucunu Do borusuna usulca değdir ve sesi sustur.",
+     "bak": "Avucun boruyu itmeden mi dokundu?",
+     "kontrol": "Son iki sayıda çalgı sessiz.",
+     "kurtarma": "Boru sallanıyorsa dokunuşunu hafiflet.",
+     "ipucu": "Sessizlik de senin elinde.",
+     "hedef": {
+      "notalar": "G5 F5 E5 D5 C5 -",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 72
+     },
+     "en": {
+      "baslik": "Tap and damp",
+      "anlatim": "Come down from G to C with light taps: G, F, E, D one count each, C for two. In the last two counts, rest a dry palm softly on the C tube to silence it.",
+      "bak": "Did your palm touch without pushing?",
+      "kurtarma": "If the tube wobbles, lighten your touch.",
+      "ipucu": "Silence is in your hands too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "verrophone-4",
+   "enstruman": "verrophone",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Üçlü bir ninni",
+   "en": "A lullaby in three",
+   "alt": "Yavaş üç vuruş ve bağlı sesler",
+   "alt_en": "Slow three-beat time and joined notes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Üç sayılık soluk",
+     "anlatim": "Yine ıslak parmağa dön. Mi, Re, Do: her ses üç sayı sürer. Ardından üç sayı sus. Her sesi hafif başlat, ortasında biraz büyüt, sonunda yine hafiflet.",
+     "bak": "Ses ortada büyüyüp sonunda küçüldü mü?",
+     "kontrol": "Üç ses dalga gibi kabarıp indi.",
+     "kurtarma": "Büyümüyorsa parmağını biraz daha çabuk gezdir.",
+     "ipucu": "Her ses bir dalga.",
+     "hedef": {
+      "notalar": "E5 D5 C5 -",
+      "sureler": "3 3 3 3",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Three-count breaths",
+      "anlatim": "Go back to wet fingers. E, D, C: each note lasts three counts. Then rest for three. Start each note softly, let it swell a little in the middle and fade at the end.",
+      "bak": "Did the sound swell and shrink?",
+      "kurtarma": "If it does not grow, move your finger a little faster.",
+      "ipucu": "Every note is a wave."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun kısa uzun",
+     "anlatim": "Sol iki sayı, Do bir sayı, Mi üç sayı, Re üç sayı. Sonra Sol iki, Re bir, Do üç. Tek sayılık sesler için parmağın önceden yerinde olsun.",
+     "bak": "Kısa sesler de tam duyuldu mu?",
+     "kontrol": "İki cümleyi karıştırmadan çaldın.",
+     "kurtarma": "Kısa ses kaybolursa hızı düşür.",
+     "ipucu": "Kısa ses erken hazırlık ister.",
+     "hedef": {
+      "notalar": "G4 C5 E5 D5 G4 D5 C5",
+      "sureler": "2 1 3 3 2 1 3",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Long short long",
+      "anlatim": "G for two counts, C for one, E for three, D for three. Then G for two, D for one, C for three. Have your finger in place early for the one-count notes.",
+      "bak": "Did the short notes sound fully?",
+      "kurtarma": "If a short note vanishes, slow down.",
+      "ipucu": "Short notes need early hands."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sallanan ninni",
+     "anlatim": "Mi iki, Sol bir. Mi iki, Re bir. Do iki, Re bir. Mi üç ve Do üç sayı. Beşik gibi, hiç acele etmeden. Bu ezgi bu ders için yazıldı.",
+     "bak": "Uzun ve kısa sesler sırayla mı geldi?",
+     "kontrol": "Sallanma son iki uzun sese kadar sürdü.",
+     "kurtarma": "Sallanma bozulursa bedeninle hafifçe sağa sola salın.",
+     "ipucu": "İki bir, iki bir.",
+     "hedef": {
+      "notalar": "E5 G5 E5 D5 C5 D5 E5 C5",
+      "sureler": "2 1 2 1 2 1 3 3",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Rocking lullaby",
+      "anlatim": "E two, G one. E two, D one. C two, D one. Then E for three and C for three. Rock like a cradle, never in a hurry. This tune was written for this lesson.",
+      "bak": "Did long and short notes take turns?",
+      "kurtarma": "If the rocking breaks, sway gently from side to side.",
+      "ipucu": "Two one, two one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "verrophone-5",
+   "enstruman": "verrophone",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Tek elde iki ses",
+   "en": "Two notes in one hand",
+   "alt": "Üçlü aralığı ayrı ayrı ve birlikte",
+   "alt_en": "A third, apart and together",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Önce ayrı ayrı",
+     "anlatim": "Borular birbirine yakın durduğu için tek elle birden çok ses çalınabilir. Bir elinin iki parmağını Do ve Mi kenarlarına yerleştir. Önce sırayla ikişer sayı çal.",
+     "bak": "İki parmak da kendi borusunda mı?",
+     "kontrol": "Tek elle iki ayrı sesi sırayla duyurdun.",
+     "kurtarma": "Elin geriliyorsa dur, parmaklarını gevşet ve dinlen.",
+     "ipucu": "Bir el, iki kenar.",
+     "hedef": {
+      "notalar": "C5 E5 C5 E5",
+      "sureler": "2 2 2 2",
+      "tempo": 54
+     },
+     "en": {
+      "baslik": "Apart first",
+      "anlatim": "The tubes stand close together, so one hand can play several notes. Place two fingers of one hand on the rims of C and E. First play them in turn, two counts each.",
+      "bak": "Is each finger on its own tube?",
+      "kurtarma": "If your hand feels stretched, stop, relax your fingers and rest.",
+      "ipucu": "One hand, two rims."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Şimdi birlikte",
+     "anlatim": "Aynı iki parmağı bu kez birlikte gezdir. Bir çalan, tek elle her büyük ve küçük üçlüyü çalabildiğini yazıyor. İki sesin aynı güçte olmasını bekleme, önce ikisinin de duyulması yeter.",
+     "bak": "İki sesi aynı anda seçebiliyor musun?",
+     "kontrol": "Do ile Mi en az birkaç saniye birlikte duyuldu.",
+     "kurtarma": "Yalnız biri çıkıyorsa susan parmağı yeniden ıslat.",
+     "ipucu": "İki parmak, tek hareket.",
+     "en": {
+      "baslik": "Now together",
+      "anlatim": "Move the same two fingers at the same time. One player writes that every major and minor third can be reached with one hand. Do not expect equal strength yet; it is enough that both notes sound.",
+      "bak": "Can you pick out both notes at once?",
+      "kurtarma": "If only one speaks, wet the silent finger again.",
+      "ipucu": "Two fingers, one motion."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yükselen çiftler",
+     "anlatim": "Do Mi, Re Fa, Mi Sol: üç çift, her ses iki sayı. Sonra dört sayılık Do. Her çift için elini bir basamak yukarı taşı.",
+     "bak": "Her çiftte el bir basamak yükseldi mi?",
+     "kontrol": "Üç çift de aynı uzaklıkta duyuluyor.",
+     "kurtarma": "Geçişler zorsa çiftleri iki el arasında paylaştır.",
+     "ipucu": "Üç çift, sonra eve dönüş.",
+     "hedef": {
+      "notalar": "C5 E5 D5 F5 E5 G5 C5",
+      "sureler": "2 2 2 2 2 2 4",
+      "tempo": 54
+     },
+     "en": {
+      "baslik": "Rising pairs",
+      "anlatim": "C E, D F, E G: three pairs, two counts per note. Then a four-count C. Shift your hand up one step for each pair.",
+      "bak": "Did the hand climb one step per pair?",
+      "kurtarma": "If the shifts are hard, share the pairs between two hands.",
+      "ipucu": "Three pairs, then home."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çevir ve in",
+     "anlatim": "Bu kez çiftin üst sesi önce gelir: Mi Do, Fa Re birer sayı. Son çift Mi Do ikişer sayı sürer. Parmakların yer değiştirmez, yalnız sırası değişir.",
+     "bak": "Üst sesle başladın mı?",
+     "kontrol": "Çiftler yukarıdan aşağıya duyuldu.",
+     "kurtarma": "Alışkanlıkla alttan başlıyorsan 'üst, alt' diye say.",
+     "ipucu": "Üst, sonra alt.",
+     "hedef": {
+      "notalar": "E5 C5 F5 D5 E5 C5",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Turn it over",
+      "anlatim": "Now the upper note of each pair comes first: E C, F D, one count each. The last pair, E C, lasts two counts per note. Your fingers stay put; only the order changes.",
+      "bak": "Did you start with the upper note?",
+      "kurtarma": "If habit starts you from below, say 'top, bottom'.",
+      "ipucu": "Top, then bottom."
+     }
+    }
+   ]
+  },
+  {
+   "id": "verrophone-6",
+   "enstruman": "verrophone",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Camdan bir gece müziği",
+   "en": "Night music in glass",
+   "alt": "Bağlı ezgi, damlalar ve son",
+   "alt_en": "Joined melody, drops and ending",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Birinci bölüm: sis",
+     "anlatim": "Islak parmakla Do ve Mi ikişer sayı, Sol dört sayı. Sonra Mi iki, Re dört sayı ve iki sayı sus. Sesler sis gibi birbirine karışsın, başlangıçları duyulmasın.",
+     "bak": "Seslerin birleştiği yerler yumuşak mı?",
+     "kontrol": "Bölüm Re'de, havada kalmış gibi durdu.",
+     "kurtarma": "Sesler kopuksa öbür elini daha erken hazırla.",
+     "ipucu": "Kapıları kapatmadan ilerle.",
+     "hedef": {
+      "notalar": "C5 E5 G5 E5 D5 -",
+      "sureler": "2 2 4 2 4 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Part one: mist",
+      "anlatim": "With wet fingers, C and E for two counts each, G for four. Then E for two, D for four and a two-count rest. Let the notes blend like mist, with no audible starts.",
+      "bak": "Are the joins between notes soft?",
+      "kurtarma": "If the notes are separate, prepare the other hand sooner.",
+      "ipucu": "Move on without closing doors."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci bölüm: damlalar",
+     "anlatim": "Sol, Mi, Re, Do: her sesten sonra bir sayı sus. İstersen yumuşak tokmakla, istersen kısa parmak hareketleriyle çal. Sis dağılıyor, tek tek damlalar kalıyor.",
+     "bak": "Her damlanın ardından sessizlik var mı?",
+     "kontrol": "Dört ayrı ses ve dört boşluk duydun.",
+     "kurtarma": "Ses uzuyorsa borunun kenarına avucunu hafifçe değdir.",
+     "ipucu": "Az ses, çok hava.",
+     "hedef": {
+      "notalar": "G5 - E5 - D5 - C5 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Part two: drops",
+      "anlatim": "G, E, D, C: rest for one count after every note. Use a soft mallet or short finger strokes, as you like. The mist clears and single drops remain.",
+      "bak": "Is there silence after every drop?",
+      "kurtarma": "If a note rings on, touch the tube lightly with your palm.",
+      "ipucu": "Little sound, plenty of air."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Baştan sona",
+     "anlatim": "Sis bölümünü yeniden çal, iki sayı sus, sonra bu kez bağlı olarak in: Sol, Mi, Re ikişer sayı, Do altı sayı. Son sesi yavaşça yok olacak kadar hafiflet.",
+     "bak": "Son Do sessizliğe karıştı mı?",
+     "kontrol": "Parça bir solukta başlayıp eridi.",
+     "kurtarma": "Son ses erken kesilirse parmağını sondan önce ıslat.",
+     "ipucu": "Son ses en hafif olandır.",
+     "hedef": {
+      "notalar": "C5 E5 G5 E5 D5 - G5 E5 D5 C5",
+      "sureler": "2 2 4 2 4 2 2 2 2 6",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "From start to end",
+      "anlatim": "Play the mist part again and rest for two counts. Then come down, joined this time: G, E, D two counts each, C for six. Fade the last note until it disappears.",
+      "bak": "Did the last C melt into silence?",
+      "kurtarma": "If the last note breaks early, wet your finger just before the end.",
+      "ipucu": "The last note is the softest."
+     }
+    }
+   ]
+  }
+ ]
+}

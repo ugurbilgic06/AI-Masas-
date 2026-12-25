@@ -1,0 +1,471 @@
+{
+ "dersler": [
+  {
+   "id": "ophicleide-1",
+   "enstruman": "ophicleide",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Anahtarlı yılan",
+   "en": "The keyed serpent",
+   "alt": "Kucağına al, dudağını titret, ilk sesi bul",
+   "alt_en": "Settle it, buzz, find the first note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol üstte, sağ altta",
+     "anlatim": "Çalgıyı çanı göğe bakacak biçimde önünde dik tut. Sol elin çana yakın üst perdelerde, sağ elin aşağıdaki perdelerde dursun. Sağ el çoğu zaman yalnız taşır ve dengeler. Çalgı uzundur, oturarak başla.",
+     "bak": "Ağızlık ağzına geliyor mu, sen mi eğiliyorsun?",
+     "kontrol": "Çan yukarı bakıyor, iki elin de yerinde.",
+     "kurtarma": "Kayıyorsa sağ elinle daha aşağıdan destekle.",
+     "ipucu": "Sol çalar, sağ taşır.",
+     "en": {
+      "baslik": "Left above, right below",
+      "anlatim": "Hold the instrument upright in front of you, bell to the sky. Your left hand rests on the upper keys near the bell, your right on the lower ones. Mostly the right hand only carries and steadies. It is long, so begin seated.",
+      "bak": "Does the mouthpiece come to you, or do you stoop?",
+      "kurtarma": "If it slips, support it lower down with your right hand.",
+      "ipucu": "Left plays, right carries."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Önce vızıltı",
+     "anlatim": "Ağızlık bugünkü eufonyumunkine benzer, geniş ve çanaklıdır. Dudaklarını içinde titreştir. Her X için dilinle bir ses başlat: bir ve ikide çal, üç ve dörtte nefes al. Başın dönerse bırak ve dinlen.",
+     "bak": "Dudakların gevşek ama kapalı mı?",
+     "kontrol": "İkişer ikişer, tok sesler duyuyorsun.",
+     "kurtarma": "Hava kaçıyorsa ağız köşelerini toparla.",
+     "ipucu": "Geniş ağızlık, rahat dudak.",
+     "hedef": {
+      "vurus": "X X - - X X - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Buzz first",
+      "anlatim": "The mouthpiece is wide and cup-shaped, like that of a modern euphonium. Buzz your lips in it. Start a note with your tongue for each X: play on one and two, breathe on three and four. If you feel dizzy, stop and rest.",
+      "bak": "Are your lips loose but closed?",
+      "kurtarma": "If air leaks, firm the corners of your mouth.",
+      "ipucu": "Wide mouthpiece, easy lips."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Boş duran Do",
+     "anlatim": "Hiçbir perdeye basma. Do boyundaki çalgıda perdesiz seslerden biri kalın Do'dur. Üç vuruş uzat, bir vuruş nefes al. En büyük perde şu an açık durur, bu doğrudur.",
+     "bak": "Hiçbir parmağın basılı değil mi?",
+     "kontrol": "Üç uzun ve aynı yükseklikte Do duyuyorsun.",
+     "kurtarma": "Daha ince bir ses gelirse dudağını gevşet.",
+     "ipucu": "Parmak yok, Do var.",
+     "hedef": {
+      "notalar": "C3 - C3 - C3 -",
+      "sureler": "3 1 3 1 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "C with no keys",
+      "anlatim": "Press nothing. On an ophicleide in C, one of the notes you get this way is a low C. Hold it for three beats and breathe for one. The biggest key stands open now, and that is right.",
+      "bak": "Is every finger off the keys?",
+      "kurtarma": "If a higher note comes, loosen your lips.",
+      "ipucu": "No fingers, just C."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ophicleide-2",
+   "enstruman": "ophicleide",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Perdesiz merdiven",
+   "en": "A ladder without keys",
+   "alt": "Do, Sol ve ince Do arasında yürü",
+   "alt_en": "Walk between C, G and high C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do ile Sol",
+     "anlatim": "Parmakların yine boşta. Do çal, sonra dudağını biraz sıkıp Sol'e çık. Bütün bakır nefeslilerdeki gibi, aynı boru birkaç ses verir. Her sesi iki vuruş tut.",
+     "bak": "Sol'e çıkarken havayı mı zorluyorsun?",
+     "kontrol": "İkinci ses ilkinden açıkça ince.",
+     "kurtarma": "Çıkmazsa Sol'ü önce mırıldan.",
+     "ipucu": "Aynı boru, başka dudak.",
+     "hedef": {
+      "notalar": "C3 G3 C3 G3",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "C and G",
+      "anlatim": "Your fingers are still free. Play C, then firm your lips a little and climb to G. As on every brass instrument, one tube gives several notes. Hold each for two beats.",
+      "bak": "Are you forcing the air on the way up?",
+      "kurtarma": "If it will not come, hum the G first.",
+      "ipucu": "Same tube, other lips."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İnce Do'ya kadar",
+     "anlatim": "Üçüncü basamak ince Do. Kalın Do ile ince Do arası bu çalgının en güçlü bölgesidir, sen de orada kalacaksın. Çık, tepede iki vuruş dur, geri in.",
+     "bak": "Tepede sesin inceliyor mu, sıkışıyor mu?",
+     "kontrol": "Üç basamak çıkıp iniyorsun.",
+     "kurtarma": "İnce Do yoksa Sol'den geri dön.",
+     "ipucu": "Do, Sol, Do.",
+     "hedef": {
+      "notalar": "C3 G3 C4 G3 C3",
+      "sureler": "1 1 2 1 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Up to high C",
+      "anlatim": "The third step is high C. From low C to high C is the strongest region of this instrument, and that is where you will stay. Climb, wait two beats on top, come back.",
+      "bak": "At the top, is the sound thin or pinched?",
+      "kurtarma": "If high C is missing, turn back at G.",
+      "ipucu": "C, G, C."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bando geçiyor",
+     "anlatim": "Ofikleit 19. yüzyılda bandoların kalın sesiydi. Bu yürüyüş alıştırması ders için yazıldı. Ayağınla vuruş tut: Do, Sol, Do, Sol, sonra iki ince Do ve uzun kalın Do.",
+     "bak": "Ayağın sesle aynı anda mı iniyor?",
+     "kontrol": "Düzenli bir yürüyüş ve uzun bir bitiş duyuyorsun.",
+     "kurtarma": "Sesler karışırsa önce yalnız ayağınla yürü.",
+     "ipucu": "Sağ, sol, sağ, sol.",
+     "hedef": {
+      "notalar": "C3 G3 C3 G3 C4 C4 C3",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 84
+     },
+     "en": {
+      "baslik": "The band goes by",
+      "anlatim": "In the 19th century the ophicleide was a bass voice of the bands. This marching exercise was written for the lesson. Keep the beat with your foot: C, G, C, G, then two high Cs and a long low C.",
+      "bak": "Does your foot land with the note?",
+      "kurtarma": "If the notes tangle, march with your feet alone first.",
+      "ipucu": "Right, left, right, left."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ophicleide-3",
+   "enstruman": "ophicleide",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Tersine çalışan perde",
+   "en": "The key that works backwards",
+   "alt": "Birinci perdeyle yarım ses in",
+   "alt_en": "Drop a half step with the first key",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Bas ve in",
+     "anlatim": "Çana en yakın büyük perde öbürlerinin tersidir: basınca delik kapanır ve ses yarım ses iner. Sol işaret parmağınla dene. İnce Do boş, Si basılı. Dudağın kıpırdamasın.",
+     "bak": "Basınca ses iniyor mu?",
+     "kontrol": "Si, Do'nun hemen altında duruyor.",
+     "kurtarma": "Fark duymuyorsan perde tam kapanmıyor olabilir.",
+     "ipucu": "Bas: bir minik adım aşağı.",
+     "hedef": {
+      "notalar": "C4 B3 C4 B3 C4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Press and drop",
+      "anlatim": "The big key nearest the bell works opposite to the rest: press it, the hole closes and the note falls a half step. Try it with your left first finger. High C is open, B is pressed. Keep your lips still.",
+      "bak": "Does the note fall when you press?",
+      "kurtarma": "If you hear no change, the key may not be closing fully.",
+      "ipucu": "Press: one tiny step down."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı perde, aşağıda",
+     "anlatim": "Şimdi aynı parmağı Sol sesinde kullan. Sol boş, basınca Fa diyez olur. Perde aynı işi her basamakta yapar: yarım ses indirir.",
+     "bak": "Parmağın yine sol işaret mi?",
+     "kontrol": "Sol ile Fa diyez birbirine çok yakın duyuluyor.",
+     "kurtarma": "Karışırsa Sol'ü uzat, sonra yalnız parmağı oynat.",
+     "ipucu": "Tek perde, her yerde aynı iş.",
+     "hedef": {
+      "notalar": "G3 F#3 G3 F#3 G3",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Same key, lower down",
+      "anlatim": "Now use the same finger on G. G is open, and pressing turns it into F sharp. The key does the same job on every step: it lowers the note by a half step.",
+      "bak": "Is it still your left first finger?",
+      "kurtarma": "If you get lost, hold G, then move only the finger.",
+      "ipucu": "One key, same job everywhere."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sessiz parmak",
+     "anlatim": "Do'da kal. Bir ve üçte çal, iki ve dörtte sus. Suslarda birinci perdeye bas ve bırak, ama üfleme. Böylece parmağın ses olmadan yer öğrenir.",
+     "bak": "Suslarda hava tamamen duruyor mu?",
+     "kontrol": "Yalnız dört ses ve aralarda perdenin tıkırtısı var.",
+     "kurtarma": "Şaşırırsan önce yalnız perdeyi çalıştır.",
+     "ipucu": "Çal, bas, çal, bas.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The silent finger",
+      "anlatim": "Stay on C. Play on one and three, rest on two and four. In the rests press and release the first key, but do not blow. So your finger learns its place without sound.",
+      "bak": "Does the air stop completely in the rests?",
+      "kurtarma": "If it confuses you, work the key alone first.",
+      "ipucu": "Play, press, play, press."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ophicleide-4",
+   "enstruman": "ophicleide",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol elin üç parmağı",
+   "en": "Three fingers of the left hand",
+   "alt": "La sesini ekle, Sol'den Do'ya bağla",
+   "alt_en": "Add A and link G to C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "La için iki perde",
+     "anlatim": "La sesi iki perdeyle çıkar: ikinci ve üçüncü. Do çalgıda bunlar sol orta parmak ile sol başparmaktır. Basınca bu delikler açılır, ses yükselir. Sol boş, La iki perde.",
+     "bak": "İki perde aynı anda mı açılıyor?",
+     "kontrol": "La, Sol'den bir tam ses yukarıda.",
+     "kurtarma": "Kekeliyorsa parmakları üflemeden birkaç kez birlikte bas.",
+     "ipucu": "Orta parmak ve başparmak birlikte.",
+     "hedef": {
+      "notalar": "G3 A3 G3 A3 G3",
+      "sureler": "2 2 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Two keys for A",
+      "anlatim": "A takes two keys, the second and the third. On an instrument in C they lie under the left middle finger and the left thumb. Pressing opens these holes, so the note rises. G is open, A uses both keys.",
+      "bak": "Do the two keys open together?",
+      "kurtarma": "If it stutters, press both a few times without blowing.",
+      "ipucu": "Middle finger and thumb together."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört basamak",
+     "anlatim": "Sol, La, Si, Do. Parmak sırası: boş, orta ile başparmak, yalnız işaret, boş. Önce sırayı üflemeden yap. Si için işaret parmağı basılırken ötekiler bırakılır.",
+     "bak": "Si'ye geçerken iki perde kapanıyor mu?",
+     "kontrol": "Dört ses düzgünce çıkıyor.",
+     "kurtarma": "La ile Si arasında takılırsan yalnız o ikisini çal.",
+     "ipucu": "Boş, iki, bir, boş.",
+     "hedef": {
+      "notalar": "G3 A3 B3 C4",
+      "sureler": "1 1 1 3",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "Four steps",
+      "anlatim": "G, A, B, C. The fingers go: open, middle and thumb, first finger only, open. Do the order without blowing. For B the first finger goes down as the other two let go.",
+      "bak": "Do the two keys close as you move to B?",
+      "kurtarma": "If you stumble between A and B, play just those two.",
+      "ipucu": "Open, two, one, open."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aşağı bir ezgi",
+     "anlatim": "Bu küçük ezgi alıştırma için yazıldı. İnce Do'dan Sol'e in, La'ya dön, Sol'de bitir. Sesleri birbirine yakın tut, araya hava boşluğu koyma.",
+     "bak": "La iki kez geliyor, ikisi de temiz mi?",
+     "kontrol": "Ezgi iniyor, dönüyor ve Sol'de dinleniyor.",
+     "kurtarma": "Zorsa her sesi iki vuruşa uzat.",
+     "ipucu": "İn, dön, dinlen.",
+     "hedef": {
+      "notalar": "C4 B3 A3 G3 A3 G3",
+      "sureler": "1 1 1 1 1 3",
+      "tempo": 63
+     },
+     "en": {
+      "baslik": "A tune going down",
+      "anlatim": "This small tune was written for practice. Come down from high C to G, turn back to A and end on G. Keep the notes close, with no gap of air between them.",
+      "bak": "A comes twice: are both clean?",
+      "kurtarma": "If it is hard, stretch each note to two beats.",
+      "ipucu": "Down, turn, rest."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ophicleide-5",
+   "enstruman": "ophicleide",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sağ el uyanıyor",
+   "en": "The right hand wakes up",
+   "alt": "Mi ve Fa için sağ eli kullan",
+   "alt_en": "Use the right hand for E and F",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Mi: sağ başparmak",
+     "anlatim": "Beşinci perde, bu yerleşimde sağ başparmağın altındadır ve kalın Do'yu Mi'ye çıkarır. Do boş, Mi başparmak. Sağ elin hem taşıyıp hem çaldığı için acele etme.",
+     "bak": "Çalgı sağ el oynayınca sallanıyor mu?",
+     "kontrol": "Mi, Do ile Sol arasında duyuluyor.",
+     "kurtarma": "Sallanıyorsa çalgıyı oturduğun yere yasla.",
+     "ipucu": "Başparmak açar, Mi gelir.",
+     "hedef": {
+      "notalar": "C3 E3 C3 E3 C3",
+      "sureler": "2 2 2 2 4",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "E: the right thumb",
+      "anlatim": "In this layout the fifth key lies under the right thumb and lifts low C to E. C is open, E is the thumb. Your right hand now carries and plays at once, so do not hurry.",
+      "bak": "Does the instrument wobble when the right hand moves?",
+      "kurtarma": "If it does, rest it against your seat.",
+      "ipucu": "The thumb opens, E arrives."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Fa: bir parmak daha",
+     "anlatim": "Fa için başparmağı bırakma, sağ serçe parmağınla altıncı perdeyi de aç. Mi başparmak, Fa başparmak ile serçe, Sol hepsi boş. Sırayı önce sessiz dene.",
+     "bak": "Fa çalarken başparmak hâlâ basılı mı?",
+     "kontrol": "Mi, Fa, Sol art arda yükseliyor.",
+     "kurtarma": "Sol'de perde açık kalırsa iki parmağı birden kaldır.",
+     "ipucu": "Bir, iki, hiç.",
+     "hedef": {
+      "notalar": "E3 F3 G3 F3 E3",
+      "sureler": "1 1 2 1 3",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "F: one more finger",
+      "anlatim": "For F keep the thumb down and also open the sixth key with your right little finger. E is thumb, F is thumb and little finger, G is nothing at all. Try the order silently first.",
+      "bak": "Is your thumb still down on F?",
+      "kurtarma": "If a key stays open on G, lift both fingers together.",
+      "ipucu": "One, two, none."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki el konuşuyor",
+     "anlatim": "Alt yarı sağ elin, üst yarı sol elin. Mi, Fa, Sol, sonra La, Sol. Sol sesi iki elin arasında kapı gibidir: orada hiçbir perde basılı değildir. Bu dizi alıştırma için yazıldı.",
+     "bak": "Sol'de iki elin de boşta mı?",
+     "kontrol": "Beş ses kesilmeden akıyor.",
+     "kurtarma": "Yalnız Fa, Sol, La üçlüsünü yinele.",
+     "ipucu": "Sağ, kapı, sol.",
+     "hedef": {
+      "notalar": "E3 F3 G3 A3 G3",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Two hands talking",
+      "anlatim": "The lower half belongs to the right hand, the upper to the left. E, F, G, then A, G. The note G is like a door between them: no key is pressed there. This line was written for practice.",
+      "bak": "Are both hands idle on G?",
+      "kurtarma": "Repeat only the three notes F, G, A.",
+      "ipucu": "Right, door, left."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ophicleide-6",
+   "enstruman": "ophicleide",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Bütün merdiven",
+   "en": "The whole ladder",
+   "alt": "Do dizisini kur, küçük bir solo çal",
+   "alt_en": "Build the C scale, play a small solo",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Eksik basamak: Re",
+     "anlatim": "Kalın Re, La ile aynı iki perdeyi kullanır: sol orta parmak ile sol başparmak. Do boş, Re iki perde, Mi sağ başparmak. Burada iş sol elden sağ ele geçer.",
+     "bak": "Re'den Mi'ye geçerken sol el bırakıyor mu?",
+     "kontrol": "Do, Re, Mi eşit aralıklarla çıkıyor.",
+     "kurtarma": "Re pesse dudağını biraz sık.",
+     "ipucu": "Boş, sol iki, sağ bir.",
+     "hedef": {
+      "notalar": "C3 D3 E3 D3 C3",
+      "sureler": "1 1 2 1 3",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "The missing step: D",
+      "anlatim": "Low D uses the same two keys as A: left middle finger and left thumb. C is open, D takes two keys, E the right thumb. Here the work passes from left hand to right.",
+      "bak": "Does the left hand let go from D to E?",
+      "kurtarma": "If D is flat, firm your lips a little.",
+      "ipucu": "Open, left two, right one."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do dizisi",
+     "anlatim": "Sekiz sesi birleştir: Do, Re, Mi, Fa, Sol, La, Si, Do. Ortada, Sol'den sonra nefes al. Birçok bas nefeslinin bugün pistonla yaptığı işi sen perdelerle yapıyorsun.",
+     "bak": "Nefes yerinde ritim duruyor mu?",
+     "kontrol": "Sekiz basamak kalından inceye çıkıyor.",
+     "kurtarma": "Diziyi ikiye böl, her yarıyı ayrı çalış.",
+     "ipucu": "Dört aşağıdan, dört yukarıdan.",
+     "hedef": {
+      "notalar": "C3 D3 E3 F3 G3 - A3 B3 C4",
+      "sureler": "1 1 1 1 1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The C scale",
+      "anlatim": "Join eight notes: C, D, E, F, G, A, B, C. Breathe in the middle, after G. What many low brass instruments now do with valves, you do with keys.",
+      "bak": "Does the rhythm stop where you breathe?",
+      "kurtarma": "Split the scale and practise each half alone.",
+      "ipucu": "Four from below, four from above."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küçük solo",
+     "anlatim": "Ders için yazılmış bir solo. İlk yarı çıkar ve Sol'de bekler, ikinci yarı inip Do'da biter. En güzel yerinde bu çalgı eufonyum ile fagot arasında, şarkı gibi tınlar.",
+     "bak": "Bekleyen Sol sonuna dek canlı mı?",
+     "kontrol": "Bir soru gibi çıkan, yanıt gibi inen iki cümle var.",
+     "kurtarma": "Cümleleri ayrı ayrı çal, sonra birleştir.",
+     "ipucu": "Çık ve bekle, in ve bitir.",
+     "hedef": {
+      "notalar": "C3 E3 G3 A3 G3 G3 F3 E3 D3 C3",
+      "sureler": "1 1 1 1 4 1 1 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "A small solo",
+      "anlatim": "A solo written for the lesson. The first half climbs and waits on G, the second comes down and ends on C. At its best this instrument sings, somewhere between a euphonium and a bassoon.",
+      "bak": "Is the waiting G alive to the end?",
+      "kurtarma": "Play the phrases apart, then join them.",
+      "ipucu": "Climb and wait, fall and end."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Berlioz ne istedi?",
+     "anlatim": "Berlioz ve Mendelssohn bu çalgıya partiler yazdı. Bugün o partileri çoğu kez tuba çalar. Bir ofikleit kaydı bul, sonra aynı türden bir tuba kaydı dinle ve ikisini iki sözcükle karşılaştır.",
+     "bak": "Hangisi daha ince bir çizgi çiziyor?",
+     "kontrol": "İki çalgının farkını iki sözcükle söylüyorsun.",
+     "kurtarma": "Aklına sözcük gelmezse renk söyle.",
+     "ipucu": "Ararken \"ophicleide\" yaz.",
+     "en": {
+      "baslik": "What did Berlioz want?",
+      "anlatim": "Berlioz and Mendelssohn wrote parts for this instrument. Today a tuba often plays them. Find a recording of an ophicleide, then one of a tuba, and compare them in two words.",
+      "bak": "Which one draws a thinner line?",
+      "kurtarma": "If no word comes, name a colour.",
+      "ipucu": "Search for \"ophicleide\"."
+     }
+    }
+   ]
+  }
+ ]
+}

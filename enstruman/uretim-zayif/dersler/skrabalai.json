@@ -1,0 +1,445 @@
+{
+ "dersler": [
+  {
+   "id": "skrabalai-1",
+   "enstruman": "skrabalai",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "İki çubuk, ağaç kutular",
+   "en": "Two sticks, wooden boxes",
+   "alt": "Vuruş, kalın kutu ve ince kutu",
+   "alt_en": "Striking, low box and high box",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Çubukları eline al",
+     "anlatim": "Skrabalai, bir çerçeveye dizilmiş ağaç kutulardan oluşan Litvanya çalgısıdır. Her eline bir ağaç çubuk al. Kutuların önüne, ikisine de rahat uzanabileceğin kadar yaklaş.",
+     "bak": "Her elinde bir çubuk var mı?",
+     "kontrol": "İki çubuk da kutulara eğilmeden yetişiyor.",
+     "kurtarma": "Uzanmak zorundaysan çerçeveye biraz yaklaş.",
+     "ipucu": "Bir el, bir çubuk.",
+     "en": {
+      "baslik": "Pick up the sticks",
+      "anlatim": "The skrabalai is a Lithuanian instrument made of wooden boxes set on a frame. Take one wooden stick in each hand. Stand close enough to reach the boxes comfortably with both.",
+      "bak": "Is there one stick in each hand?",
+      "kurtarma": "If you have to stretch, move a little closer to the frame.",
+      "ipucu": "One hand, one stick."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tek kutuda dört vuruş",
+     "anlatim": "Bir kutu seç. Birden dörde kadar say ve her sayıda ona bir kez vur. Çubuk vurur vurmaz geri kalksın. Ses boğuk ama belirgin çıkar.",
+     "bak": "Çubuk kutunun üstünde kalmıyor, değil mi?",
+     "kontrol": "Dört kısa ve eşit ses duydun.",
+     "kurtarma": "Ses kapalıysa çubuğu bastırma, geri sıçramasına izin ver.",
+     "ipucu": "Değ ve kalk.",
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four strokes on one box",
+      "anlatim": "Choose one box. Count from one to four and strike it once on each number. Let the stick lift as soon as it lands. The sound is hollow but clear.",
+      "bak": "Is the stick leaving the box each time?",
+      "kurtarma": "If the sound is choked, stop pressing and let the stick bounce back.",
+      "ipucu": "Touch and lift."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Büyük kutu, küçük kutu",
+     "anlatim": "D büyük bir kutu, T küçük bir kutu olsun. Birde D, üçte T çal, ikide ve dörtte sus. Kutunun boyu sesi belirler: büyük olan kalın, küçük olan ince duyulur.",
+     "bak": "Sesin kalından inceye gittiğini duyuyor musun?",
+     "kontrol": "Kalın ve ince ses sırayla geliyor, aralarında boşluk var.",
+     "kurtarma": "Fark azsa boyları birbirinden daha uzak iki kutu seç.",
+     "ipucu": "Boy değişir, ses değişir.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Big box, small box",
+      "anlatim": "Let D be a large box and T a small one. Play D on one and T on three, and rest on two and four. The size sets the pitch: the big one sounds low, the small one high.",
+      "bak": "Can you hear the sound go from low to high?",
+      "kurtarma": "If they sound alike, pick two boxes further apart in size.",
+      "ipucu": "Size changes, pitch changes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "skrabalai-2",
+   "enstruman": "skrabalai",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sol, La, Si",
+   "en": "G, A, B",
+   "alt": "Üç kutuyla ilk ezgi",
+   "alt_en": "A first tune on three boxes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Üç kutuyu kulağınla bul",
+     "anlatim": "Bu derste Sol (G4), La (A4) ve Si (B4) kutularını kullanacağız. Bir akort uygulamasıyla ya da başka bir çalgıyla karşılaştırarak onları bul. Sonra sırayla vurup yükselen üç sesi dinle.",
+     "bak": "Üç kutunun yerini gösterebiliyor musun?",
+     "kontrol": "Üç ses arka arkaya yükseliyor.",
+     "kurtarma": "Karıştırıyorsan kutunun yanına küçük bir kâğıtla adını yaz.",
+     "ipucu": "Önce yer, sonra ezgi.",
+     "en": {
+      "baslik": "Find three boxes by ear",
+      "anlatim": "In this lesson we use the G4, A4 and B4 boxes. Find them with a tuner app or by comparing with another instrument. Then strike them in order and listen to three rising notes.",
+      "bak": "Can you point to all three boxes?",
+      "kurtarma": "If you mix them up, mark each box with a small paper label.",
+      "ipucu": "Place first, tune later."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkişer ikişer",
+     "anlatim": "Her kutuya iki kez vur: iki Sol, iki La, iki Si, sonra yine iki La. İlk vuruşu bir elinle, ikinciyi öbür elinle yap.",
+     "bak": "Eller sırayla mı vuruyor?",
+     "kontrol": "Aynı kutuda iki elin sesi birbirine benziyor.",
+     "kurtarma": "Bir el daha güçlüyse onu alçaktan indir.",
+     "ipucu": "Sağ, sol, sağ, sol.",
+     "hedef": {
+      "notalar": "G4 G4 A4 A4 B4 B4 A4 A4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Two by two",
+      "anlatim": "Strike each box twice: two G, two A, two B, then two A again. Play the first stroke with one hand and the second with the other.",
+      "bak": "Are your hands taking turns?",
+      "kurtarma": "If one hand is louder, start its stroke from lower down.",
+      "ipucu": "Right, left, right, left."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çık, in, bekle",
+     "anlatim": "Birer vuruşla Sol, La, Si çık, sonra La ve Sol diye in. Bir La daha çal ve Sol ile bitir. Son Sol için iki sayı say. Ağacın sesi çabuk söner, ama sayman sürsün.",
+     "bak": "Son sesin ardından bir sayı daha bekledin mi?",
+     "kontrol": "Ezgi başladığı kutuda bitiyor.",
+     "kurtarma": "Sırayı unutursan önce çubuksuz, kutuları göstererek git.",
+     "ipucu": "Ses biter, sayı bitmez.",
+     "hedef": {
+      "notalar": "G4 A4 B4 A4 G4 A4 G4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Up, down, wait",
+      "anlatim": "Go up G, A, B with one beat each, then down through A and G. Play one more A and finish on G. Count two beats for the last G. Wood fades fast, but keep counting.",
+      "bak": "Did you wait one more count after the last note?",
+      "kurtarma": "If you lose the order, point at the boxes without playing first.",
+      "ipucu": "The sound ends, the count goes on."
+     }
+    }
+   ]
+  },
+  {
+   "id": "skrabalai-3",
+   "enstruman": "skrabalai",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Beş kutuluk merdiven",
+   "en": "A ladder of five boxes",
+   "alt": "Do ve Re eklenir",
+   "alt_en": "Adding C and D",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Basamak basamak",
+     "anlatim": "Sol, La ve Si kutularına Do (C5) ile Re (D5) ekleniyor. Aşağıdan yukarı beş basamak çık, aynı yoldan geri in. En alttaki son Sol iki sayı sürer.",
+     "bak": "Her basamakta kutu değişiyor mu?",
+     "kontrol": "Beş ses yükseliyor, sonra aynı seslerle iniyor.",
+     "kurtarma": "Takıldığın iki kutu arasında birkaç kez gidip gel.",
+     "ipucu": "Yavaş çık, yavaş in.",
+     "hedef": {
+      "notalar": "G4 A4 B4 C5 D5 C5 B4 A4 G4",
+      "sureler": "1 1 1 1 1 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Step by step",
+      "anlatim": "C5 and D5 join the G, A and B boxes. Climb five steps from the bottom, then come down the same way. The last G at the bottom lasts two counts.",
+      "bak": "Do you change box on every step?",
+      "kurtarma": "Go back and forth a few times between the two boxes that trip you up.",
+      "ipucu": "Slow up, slow down."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bir atla",
+     "anlatim": "Şimdi komşu kutuyu atla: Sol, Si, La, Do, Si, Re. Sonra Sol'e dön. Gözün vuracağın kutuya elinden önce gitsin.",
+     "bak": "Gözün bir sonraki kutuda mı?",
+     "kontrol": "Atlamalarda yanlış kutuya çarpmadan ilerledin.",
+     "kurtarma": "Şaşırırsan ilk iki sesi beş kez yinele, sonra yenisini ekle.",
+     "ipucu": "Önce göz, sonra çubuk.",
+     "hedef": {
+      "notalar": "G4 B4 A4 C5 B4 D5 G4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "Skip one",
+      "anlatim": "Now skip the neighbouring box: G, B, A, C, B, D. Then return to G. Let your eyes reach the next box before your hand does.",
+      "bak": "Are your eyes on the next box?",
+      "kurtarma": "If you get lost, repeat the first two notes five times, then add the next.",
+      "ipucu": "Eyes first, stick second."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç kutulu iniş",
+     "anlatim": "Re, Si, Sol: üç kutuyla aşağı in ve bunu bir kez daha yap. Başlangıç elini ikinci inişte değiştir. Böylece iki elin de aynı yolu öğrenir.",
+     "bak": "İkinci iniş öbür elle mi başladı?",
+     "kontrol": "İki iniş de aynı hızda ve aynı seslerle duyuluyor.",
+     "kurtarma": "Zorlanan eli tek başına bir kez yürüt.",
+     "ipucu": "Aynı yol, öbür el.",
+     "hedef": {
+      "notalar": "D5 B4 G4 D5 B4 G4",
+      "sureler": "1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Three boxes down",
+      "anlatim": "D, B, G: walk down three boxes, then do it once more. Change the starting hand for the second time so both hands learn the same path.",
+      "bak": "Did the second time start with the other hand?",
+      "kurtarma": "Walk the weaker hand through it once by itself.",
+      "ipucu": "Same path, other hand."
+     }
+    }
+   ]
+  },
+  {
+   "id": "skrabalai-4",
+   "enstruman": "skrabalai",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yarım vuruşlar",
+   "en": "Half beats",
+   "alt": "Bir sayıya iki ses",
+   "alt_en": "Two notes in one count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Koşan eller",
+     "anlatim": "Tek kutuda iki elini sırayla kullan ve sekiz eşit ses çal. Bu kez sayı biraz hızlı. Kolun değil, bileğin çalışsın.",
+     "bak": "Sekiz sesin arası eşit mi?",
+     "kontrol": "Vuruşlar at nalı gibi topallamıyor, düzgün akıyor.",
+     "kurtarma": "Topallıyorsa hızı düşür ve elleri sesli say.",
+     "ipucu": "Küçük hareket hızlı olur.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 100,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Running hands",
+      "anlatim": "Use your hands in turn on one box and play eight even notes. The count is a little faster this time. Let your wrists work, not your arms.",
+      "bak": "Are the eight notes evenly spaced?",
+      "kurtarma": "If it limps, slow down and name each hand aloud.",
+      "ipucu": "Small moves are quick moves."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa kısa uzun",
+     "anlatim": "Yarım, yarım, tam: iki hızlı Sol, bir La. Sonra iki hızlı Si, bir La. En sonda iki sayılık Sol var. İki yarım ses birlikte tek sayı eder.",
+     "bak": "Kısa sesler bir sayının içine sığıyor mu?",
+     "kontrol": "'Kısa kısa uzun' kalıbını iki kez duydun.",
+     "kurtarma": "Önce el çırparak say, sonra kutulara geç.",
+     "ipucu": "İki yarım, bir tam eder.",
+     "hedef": {
+      "notalar": "G4 G4 A4 B4 B4 A4 G4",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Short short long",
+      "anlatim": "Half, half, whole: two quick G notes and one A. Then two quick B notes and one A. A two-count G comes last. Two half beats make one count.",
+      "bak": "Do the short notes fit inside one count?",
+      "kurtarma": "Clap the pattern first, then move to the boxes.",
+      "ipucu": "Two halves make one."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çabuk iniş",
+     "anlatim": "Re, Do, Si, La, Sol diye yarım vuruşlarla in. Ardından bir yarım Sol ve bir tam Sol gelir. Altı kısa ses, sonra bir uzun ses.",
+     "bak": "Altı kısa sesi saydın mı?",
+     "kontrol": "İniş kesilmeden dibe vardı.",
+     "kurtarma": "İnişi iki parçaya böl: önce ilk üç, sonra son üç kısa ses.",
+     "ipucu": "Merdivenden koşarak in.",
+     "hedef": {
+      "notalar": "D5 C5 B4 A4 G4 G4 G4",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Quick descent",
+      "anlatim": "Come down D, C, B, A, G in half beats. One more half-beat G and a full G follow. That is six short notes, then one long one.",
+      "bak": "Did you count six short notes?",
+      "kurtarma": "Split it in two: the first three short notes, then the last three.",
+      "ipucu": "Run down the stairs."
+     }
+    }
+   ]
+  },
+  {
+   "id": "skrabalai-5",
+   "enstruman": "skrabalai",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Susmayı çalmak",
+   "en": "Playing the silence",
+   "alt": "Boşluk ve yumuşak vuruş",
+   "alt_en": "Rests and soft strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Bir çal, bir sus",
+     "anlatim": "Tek sayılarda çal, çift sayılarda sus: Sol, sus, Si, sus, Re, sus, Si, sus. Susarken çubuğun bir sonraki kutunun üstüne gelsin.",
+     "bak": "Boşlukta çubuk yer değiştirdi mi?",
+     "kontrol": "Her sesin ardından temiz bir sessizlik var.",
+     "kurtarma": "Boşlukta acele ediyorsan 'sus' sözcüğünü sesli söyle.",
+     "ipucu": "Boşluk, hazırlık zamanıdır.",
+     "hedef": {
+      "notalar": "G4 - B4 - D5 - B4 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Play one, rest one",
+      "anlatim": "Play on odd counts and rest on even ones: G, rest, B, rest, D, rest, B, rest. During each rest, move the stick over the next box.",
+      "bak": "Did the stick travel during the rest?",
+      "kurtarma": "If you rush, say the word 'rest' out loud.",
+      "ipucu": "A rest is time to prepare."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Ucu yumuşat",
+     "anlatim": "Çubuğun ucu sesi değiştirir. Bir skrabalai ustası uçlara keten iplik sardığında daha yumuşak ses elde ediyor. Bir çubuğun ucuna iplik sar ve aynı kutuda iki çubuğu karşılaştır.",
+     "bak": "Hangi çubuk daha yumuşak ses veriyor?",
+     "kontrol": "İplikli ve ipliksiz ucun farkını duyuyorsun.",
+     "kurtarma": "İplik kayıyorsa düğümü ucun arkasına al.",
+     "ipucu": "Aynı kutu, başka ses.",
+     "en": {
+      "baslik": "Soften the tip",
+      "anlatim": "The tip of the stick changes the sound. One skrabalai player wraps the ends in linen thread for a softer tone. Wrap one stick and compare both on the same box.",
+      "bak": "Which stick sounds softer?",
+      "kurtarma": "If the thread slips, move the knot behind the tip.",
+      "ipucu": "Same box, different voice."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yankı",
+     "anlatim": "Mi (E5) ve Re çal, bir sayı sus. Aynı iki sesi bu kez daha hafif çal, yine bir sayı sus. En sonda iki sayılık Sol var. İkinci çift, uzaktan gelen bir yankı gibi olsun.",
+     "bak": "İkinci çift ilkinden daha hafif mi?",
+     "kontrol": "Önce ses, sonra onun yankısı duyuluyor.",
+     "kurtarma": "Fark yoksa yankıda çubuğu kutuya daha yakından indir.",
+     "ipucu": "Yankı alçaktan vurulur.",
+     "hedef": {
+      "notalar": "E5 D5 - E5 D5 - G4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Echo",
+      "anlatim": "Play E5 and D, then rest one count. Play the same two notes more softly and rest one count again. A two-count G comes last. Make the second pair sound like a distant echo.",
+      "bak": "Is the second pair softer than the first?",
+      "kurtarma": "If there is no difference, drop the stick from closer to the box.",
+      "ipucu": "Echoes start from low down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "skrabalai-6",
+   "enstruman": "skrabalai",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir çoban ezgisi",
+   "en": "A small herding tune",
+   "alt": "Soru, cevap ve bütün parça",
+   "alt_en": "Question, answer and the whole piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Skrabalai eskiden otlayan hayvanların boynuna takılan çandı. Şimdi bizim yazdığımız bir çağrı çal: Sol, La, Si, Re birer sayı. Si ve La ikişer sayı. La'da durmak soruyu açık bırakır.",
+     "bak": "Son iki ses daha uzun mu?",
+     "kontrol": "Ezgi bitmemiş gibi havada kalıyor.",
+     "kurtarma": "Son iki sesten sonra yüksek sesle bir sayı ekle.",
+     "ipucu": "Soru yukarıda kalır.",
+     "hedef": {
+      "notalar": "G4 A4 B4 D5 B4 A4",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Question",
+      "anlatim": "The skrabalai was once a bell on the necks of grazing animals. Now play a call written for this lesson: G, A, B, D, one count each. B and A last two counts each. Stopping on A leaves the question open.",
+      "bak": "Are the last two notes longer?",
+      "kurtarma": "Say one extra count aloud after each of the last two notes.",
+      "ipucu": "A question stays up in the air."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap Re ile başlar ve Sol'e iner: Re, Si, La, Si, sonra uzun Sol. Son sesten sonra dörde kadar say ve çubukları kaldır.",
+     "bak": "Son sesi dört sayı bekledin mi?",
+     "kontrol": "Ezgi evine dönmüş gibi bitiyor.",
+     "kurtarma": "Sondan önceki Si'yi atlıyorsan son üç sesi ayrı çalış.",
+     "ipucu": "Cevap eve döner.",
+     "hedef": {
+      "notalar": "D5 B4 A4 B4 G4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "The answer starts on D and comes down to G: D, B, A, B, then a long G. After the last note count to four and lift your sticks.",
+      "bak": "Did you wait four counts on the last note?",
+      "kurtarma": "If you skip the B before the end, practise the last three notes alone.",
+      "ipucu": "The answer comes home."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Hepsi bir arada",
+     "anlatim": "Soruyu ve cevabı arada durmadan birleştir. Soru biraz güçlü, cevap biraz hafif olsun. Bu ezgi bir alıştırmadır, istersen cevabın sonunu kendin değiştir.",
+     "bak": "Soru ile cevap arasında duraklamadın, değil mi?",
+     "kontrol": "On bir sesi sayıyı bozmadan bitirdin.",
+     "kurtarma": "Birleşme yerinde durursan La ile Re arasını beş kez çal.",
+     "ipucu": "Sor, dinle, cevapla.",
+     "hedef": {
+      "notalar": "G4 A4 B4 D5 B4 A4 D5 B4 A4 B4 G4",
+      "sureler": "1 1 1 1 2 2 1 1 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "All together",
+      "anlatim": "Join the question and the answer without stopping. Make the question a little stronger and the answer a little softer. This tune is an exercise, so feel free to invent your own ending.",
+      "bak": "Did you go from question to answer without a break?",
+      "kurtarma": "If you stop at the join, play from A to D five times.",
+      "ipucu": "Ask, listen, answer."
+     }
+    }
+   ]
+  }
+ ]
+}

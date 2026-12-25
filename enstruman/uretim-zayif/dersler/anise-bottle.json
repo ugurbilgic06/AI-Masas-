@@ -1,0 +1,374 @@
+{
+ "dersler": [
+  {
+   "id": "anise-bottle-1",
+   "enstruman": "anise-bottle",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Şişeden çalgıya",
+   "en": "From bottle to instrument",
+   "alt": "Tutuş ve ilk kazıma",
+   "alt_en": "Holding and first scrape",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Boş şişe, metal kaşık",
+     "anlatim": "İspanya'da kabartmalı anason şişesi Noel şarkılarına eşlik eder. Boş ve kapalı bir şişe seç, çatlak olmasın. Otur, şişeyi dizine dik koy ve bir elinle boynundan sıkıca tut. Öbür eline metal kaşık al.",
+     "bak": "Oturuyor musun, şişe sağlam mı duruyor?",
+     "kontrol": "Şişe dizinde oynamıyor, boynu elinde.",
+     "kurtarma": "Kayıyorsa altına bir havlu koy ya da masaya daya.",
+     "ipucu": "Cam elindeyken yürüme.",
+     "en": {
+      "baslik": "Empty bottle, metal spoon",
+      "anlatim": "In Spain a glass anise bottle with a raised pattern accompanies Christmas songs. Choose an empty, closed one with no cracks. Sit down, stand it on your knee and hold the neck firmly. Take a metal spoon in the other hand.",
+      "bak": "Are you seated and is the bottle steady?",
+      "kurtarma": "If it slides, put a towel under it or rest it on a table.",
+      "ipucu": "Never walk with the glass in hand."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı doğru kazı",
+     "anlatim": "A aşağı kazıma demektir. Kaşığın sırtını kabartmanın üstüne koy ve yukarıdan aşağı çek. Birden dörde kadar say, her sayıda bir kez kazı. Vurma, yalnız sürt.",
+     "bak": "Kaşık kabartmanın üstünden mi geçiyor?",
+     "kontrol": "Dört kez kısa ve parlak bir 'ras' sesi çıktı.",
+     "kurtarma": "Ses çıkmıyorsa düz camda değil, kabartmada olduğuna bak.",
+     "ipucu": "Kazı, vurma.",
+     "hedef": {
+      "vurus": "A A A A",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Scrape downward",
+      "anlatim": "A means a downward scrape. Lay the back of the spoon on the raised pattern and pull it from top to bottom. Count one to four and scrape once per number. Do not hit, only rub.",
+      "bak": "Is the spoon crossing the raised pattern?",
+      "kurtarma": "If there is no sound, check that you are not on smooth glass.",
+      "ipucu": "Scrape, do not strike."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kaşığı geri getir",
+     "anlatim": "Birde kazı, ikide kaşığı camdan ayırıp yukarı taşı. Üçte yine kazı, dörtte yine taşı. Bunu iki kez çal. Sus işaretinde hiç ses çıkmasın.",
+     "bak": "Kaşık yukarı çıkarken cama değmiyor mu?",
+     "kontrol": "Her kazımanın ardından bir sayılık sessizlik var.",
+     "kurtarma": "Dönüşte ses çıkıyorsa kaşığı camdan daha çok uzaklaştır.",
+     "ipucu": "Kazı, taşı, kazı, taşı.",
+     "hedef": {
+      "vurus": "A - A - A - A -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Bring the spoon back",
+      "anlatim": "Scrape on one, then lift the spoon off the glass and carry it up on two. Scrape again on three, carry on four. Play this twice. The rests must be silent.",
+      "bak": "Is the spoon clear of the glass on the way up?",
+      "kurtarma": "If the return makes noise, move the spoon further from the glass.",
+      "ipucu": "Scrape, carry, scrape, carry."
+     }
+    }
+   ]
+  },
+  {
+   "id": "anise-bottle-2",
+   "enstruman": "anise-bottle",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Üçe kadar say",
+   "en": "Count to three",
+   "alt": "Jota gibi üçlü ölçü",
+   "alt_en": "Three-beat bars, as in the jota",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Yalnız birler",
+     "anlatim": "Şişe, İspanyol dansı jotaya da eşlik eder. Murcia'nın jotası üçlü ölçüdedir. Üçe kadar üç kez say ve yalnız 'bir' derken kazı.",
+     "bak": "İki ve üçte elin bekliyor mu?",
+     "kontrol": "Üç kazıma arasında ikişer sayılık boşluk var.",
+     "kurtarma": "Şaşırırsan 'iki' ve 'üç'ü fısıltıyla say.",
+     "ipucu": "Bir'de ses, gerisi sessiz.",
+     "hedef": {
+      "vurus": "A - - A - - A - -",
+      "tempo": 90,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Only the ones",
+      "anlatim": "The bottle also accompanies the Spanish jota dance. The jota of Murcia is in three-beat time. Count to three, three times over, and scrape only on 'one'.",
+      "bak": "Is your hand waiting on two and three?",
+      "kurtarma": "If you get lost, whisper 'two' and 'three'.",
+      "ipucu": "Sound on one, silence after."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Güçlü, hafif, hafif",
+     "anlatim": "Şimdi her sayıda kazı. 'Bir' için uzun ve belirgin çek, 'iki' ve 'üç' için kısacık. Üç ölçü boyunca aynı düzeni koru.",
+     "bak": "Uzun ve kısa çekişi görebiliyor musun?",
+     "kontrol": "Her üç kazımanın ilki öne çıkıyor.",
+     "kurtarma": "Hepsi aynıysa kısa olanlarda kaşığı yalnız iki parmak kadar yürüt.",
+     "ipucu": "Yol uzarsa ses büyür.",
+     "hedef": {
+      "vurus": "A A A A A A A A A",
+      "tempo": 96,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Strong, light, light",
+      "anlatim": "Now scrape on every count. Pull long and clear for 'one', very short for 'two' and 'three'. Keep the same order for three bars.",
+      "bak": "Can you see the long and short pulls?",
+      "kurtarma": "If they are all alike, move only two finger-widths on the short ones.",
+      "ipucu": "A longer path, a bigger sound."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört ölçülük eşlik",
+     "anlatim": "İlk iki ölçüde bir ve üçte kazı. Üçüncü ölçüde her sayıda kazı. Son ölçüde yalnız birde kazı ve dur. Bu kalıp bu ders için yazıldı.",
+     "bak": "Son iki sayıda sustun mu?",
+     "kontrol": "Eşlik dolup sonra tek sesle kapandı.",
+     "kurtarma": "Önce el çırparak dene, sonra şişeye geç.",
+     "ipucu": "İki aynı, bir dolu, bir son.",
+     "hedef": {
+      "vurus": "A - A A - A A A A A - -",
+      "tempo": 96,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Four bars of accompaniment",
+      "anlatim": "In the first two bars, scrape on one and three. In the third, scrape on every count. In the last, scrape only on one and stop. This pattern was written for the lesson.",
+      "bak": "Were you silent for the last two counts?",
+      "kurtarma": "Clap it first, then move to the bottle.",
+      "ipucu": "Two alike, one full, one end."
+     }
+    }
+   ]
+  },
+  {
+   "id": "anise-bottle-3",
+   "enstruman": "anise-bottle",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Aşağı ve yukarı",
+   "en": "Down and up",
+   "alt": "Dönüşü de sese katmak",
+   "alt_en": "Making the return sound too",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Kaşık camdan ayrılmasın",
+     "anlatim": "Buraya kadar hep aşağı kazıdık. Şimdi alıştırma olarak dönüşü de seslendirelim: A aşağı, Y yukarı. Kaşık camda kalsın ve sekiz sayı boyunca bir aşağı bir yukarı gitsin.",
+     "bak": "Yukarı giderken de ses var mı?",
+     "kontrol": "Sekiz ses duydun, dördü yukarı giderken geldi.",
+     "kurtarma": "Yukarıda kaşık takılırsa sapını biraz yatır.",
+     "ipucu": "İn, çık, in, çık.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 70,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Keep the spoon on the glass",
+      "anlatim": "So far we scraped only downward. As an exercise, let the return sound too: A is down, Y is up. Keep the spoon on the glass and go down and up for eight counts.",
+      "bak": "Is there sound on the way up too?",
+      "kurtarma": "If the spoon catches on the way up, tilt its handle a little.",
+      "ipucu": "Down, up, down, up."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir uzun, iki bağlı",
+     "anlatim": "Birde aşağı kazı, ikide sus. Üçte aşağı, dörtte yukarı git. Aynı dörtlüğü bir kez daha çal. Susarken kaşığı yukarı taşı ki üçte hazır olsun.",
+     "bak": "İkide kaşık havada mı?",
+     "kontrol": "Tek ses ve çift ses sırayla geliyor.",
+     "kurtarma": "Yön karışırsa 'in, taşı, in, çık' diye say.",
+     "ipucu": "İn, taşı, in, çık.",
+     "hedef": {
+      "vurus": "A - A Y A - A Y",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One alone, two joined",
+      "anlatim": "Scrape down on one and rest on two. Go down on three and up on four. Play the same four counts once more. Carry the spoon up during the rest so it is ready for three.",
+      "bak": "Is the spoon in the air on two?",
+      "kurtarma": "If the directions mix, say 'down, carry, down, up'.",
+      "ipucu": "Down, carry, down, up."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kaşık mı, çatal mı?",
+     "anlatim": "Aynı yeri önce kaşıkla, sonra çatalla kazı. Bir kaynağa göre çatal daha pürüzlü, kaşık daha yuvarlak ses verir. Kaşığın sapını da dene ve en sevdiğini seç.",
+     "bak": "Hangisi daha pürüzlü duyuluyor?",
+     "kontrol": "İki gerecin sesini ayırt ettin.",
+     "kurtarma": "Fark duymuyorsan sessiz bir odada, aynı hızla dene.",
+     "ipucu": "Mutfak çekmecen ses dolu.",
+     "en": {
+      "baslik": "Spoon or fork?",
+      "anlatim": "Scrape the same spot with a spoon, then with a fork. One source says the fork sounds rougher and the spoon rounder. Try the spoon handle as well and choose your favourite.",
+      "bak": "Which one sounds rougher?",
+      "kurtarma": "If you hear no difference, try in a quiet room at the same speed.",
+      "ipucu": "Your kitchen drawer is full of sounds."
+     }
+    }
+   ]
+  },
+  {
+   "id": "anise-bottle-4",
+   "enstruman": "anise-bottle",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Aguilando kalıbı",
+   "en": "The aguilando pattern",
+   "alt": "Bir uzun, iki kısa",
+   "alt_en": "One long, two short",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıyı ikiye böl",
+     "anlatim": "D bir kazımadır. Dört sayı say, her sayıya iki eşit kazıma sığdır. Böylece sekiz ses çıkar. 'Bir ve iki ve' diye saymak işini kolaylaştırır.",
+     "bak": "Her sayıda iki kazıma var mı?",
+     "kontrol": "Sekiz ses eşit aralıklı.",
+     "kurtarma": "Sıkışıyorsan kazımaları kısalt.",
+     "ipucu": "Bir ve iki ve.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 56,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Split the count in two",
+      "anlatim": "D is one scrape. Count to four and fit two even scrapes into each count. That makes eight sounds. Counting 'one and two and' will help.",
+      "bak": "Are there two scrapes in every count?",
+      "kurtarma": "If you feel squeezed, make the scrapes shorter.",
+      "ipucu": "One and two and."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa kısa",
+     "anlatim": "Murcia'nın Noel ezgisi aguilando şu kalıpla ilerler: yarım sayılık bir ses, ardından iki çeyrek ses. 'Uzun, kısa kısa' diye söyle ve her sayıda bir kez, toplam dört kez kazı.",
+     "bak": "Kısa sesler uzun sesin yarısı kadar mı?",
+     "kontrol": "'Ras, ra-ra' kalıbını dört kez duydun.",
+     "kurtarma": "Önce söyle, sonra söyleyerek kazı.",
+     "ipucu": "Uzun, kısa kısa.",
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD-DD",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Long, short short",
+      "anlatim": "The Murcian Christmas tune called aguilando moves in this pattern: a half-count sound, then two quarter-count sounds. Say 'long, short short' and scrape it once per count, four times in all.",
+      "bak": "Are the short sounds half as long?",
+      "kurtarma": "Say it first, then scrape while you say it.",
+      "ipucu": "Long, short short."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalıp ve nefes",
+     "anlatim": "Birde kalıbı çal, ikide tek kazıma yap ve bekle. Üçte yine kalıp, dörtte yine tek kazıma. Tek kazımadan sonra kaşığı yukarı taşıyacak zamanın olur.",
+     "bak": "İki ve dört daha sakin mi?",
+     "kontrol": "Kalıplar arasında kısa bir dinlenme duyuyorsun.",
+     "kurtarma": "Kalıp aceleye geliyorsa daha yavaş say.",
+     "ipucu": "Dolu sayı, sakin sayı.",
+     "hedef": {
+      "desen": "D-DDD---D-DDD---",
+      "tempo": 54,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Pattern and breath",
+      "anlatim": "Play the pattern on one, then a single scrape on two and wait. Pattern again on three, single scrape on four. After each single scrape you have time to carry the spoon up.",
+      "bak": "Are two and four calmer?",
+      "kurtarma": "If the pattern feels rushed, count more slowly.",
+      "ipucu": "Busy count, calm count."
+     }
+    }
+   ]
+  },
+  {
+   "id": "anise-bottle-5",
+   "enstruman": "anise-bottle",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Şarkının altında",
+   "en": "Under the song",
+   "alt": "Giriş, eşlik ve bitiş",
+   "alt_en": "Intro, backing and ending",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Giriş yap",
+     "anlatim": "Şarkıdan önce kısa bir giriş çal: bir ve üçte birer kazıma. İkinci dörtlükte bir, iki ve üçte kazı, dörtte dur. O sessizlik şarkıcının başlama işaretidir.",
+     "bak": "Son dörtte tam sessizlik oldu mu?",
+     "kontrol": "Beş kazıma ve net bir duruş duydun.",
+     "kurtarma": "Son boşluğu dolduruyorsan kaşığı camdan uzağa kaldır.",
+     "ipucu": "Dur ki şarkı başlasın.",
+     "hedef": {
+      "vurus": "A - A - A A A -",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Play an intro",
+      "anlatim": "Play a short intro before the song: one scrape on one and one on three. In the second group of four, scrape on one, two and three, then stop on four. That silence cues the singer.",
+      "bak": "Was the last four truly silent?",
+      "kurtarma": "If you fill the last gap, lift the spoon away from the glass.",
+      "ipucu": "Stop so the song can start."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Söz varken az çal",
+     "anlatim": "Bir ve ikide birer kazıma, üçte uzun kısa kısa, dörtte tek kazıma. Bildiğin bir Noel ya da halk şarkısını mırıldanırken yinele. Şarkının sözü hep daha önde duyulsun.",
+     "bak": "Kendi mırıltını duyabiliyor musun?",
+     "kontrol": "Kalıp dönerken şarkıyı bırakmadın.",
+     "kurtarma": "İkisi birden zorsa önce şarkıyı biri söylesin.",
+     "ipucu": "Eşlik, öne geçmez.",
+     "hedef": {
+      "desen": "D---D---D-DDD---",
+      "tempo": 60,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Less under the words",
+      "anlatim": "One scrape on one and two, long short short on three, one scrape on four. Repeat it while humming a Christmas or folk song you know. The words should always stay in front.",
+      "bak": "Can you hear your own humming?",
+      "kurtarma": "If doing both is hard, let someone else sing first.",
+      "ipucu": "Backing stays behind."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Coşkulu son",
+     "anlatim": "Sonda kalıbı üç sayı üst üste çal, dörtte tek kazıma. Sonra bir kez daha kalıp, bir tek kazıma ve en sonda uzun bir kazıma. Son sayıda sus ve şişeyi yavaşça bırak.",
+     "bak": "Son sayıda sustun mu?",
+     "kontrol": "Parça uzun bir kazıma ve sessizlikle bitti.",
+     "kurtarma": "Üç kalıp zorluyorsa ikiyle başla.",
+     "ipucu": "Büyü, sonra tek sesle bitir.",
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD---D-DDD---D-------",
+      "tempo": 58,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Lively ending",
+      "anlatim": "To finish, play the pattern on three counts in a row, then a single scrape on four. Then the pattern once more, one single scrape, and a last long scrape. Rest on the final count and put the bottle down gently.",
+      "bak": "Were you silent on the final count?",
+      "kurtarma": "If three patterns are too many, begin with two.",
+      "ipucu": "Grow, then end on one sound."
+     }
+    }
+   ]
+  }
+ ]
+}

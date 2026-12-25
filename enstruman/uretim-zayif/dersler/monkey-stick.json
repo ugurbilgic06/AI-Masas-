@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "monkey-stick-1",
+   "enstruman": "monkey-stick",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yerden gelen ses",
+   "en": "The sound from the floor",
+   "alt": "Sırığı tut ve sektir",
+   "alt_en": "Hold the pole and bounce it",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sırığı kavra",
+     "anlatim": "Monkey stick, üstüne gevşekçe şişe kapakları takılmış bir sırıktır, İngiliz halk müziğinde çalınır. Bir elinle kapak olmayan boş yerden, yukarıdan tut. Alt ucunda lastik olsun. Ayak parmakların sırığın altında kalmasın.",
+     "bak": "Elin boş yerde, ayakların uzakta mı?",
+     "kontrol": "Sırık dik duruyor, kapaklar elini çizmiyor.",
+     "kurtarma": "Kenarı keskin kapak varsa çalmadan önce onu çıkar.",
+     "ipucu": "Önce ayaklarını kolla.",
+     "en": {
+      "baslik": "Grip the pole",
+      "anlatim": "A monkey stick is a pole with bottle tops fixed loosely to it, played in English folk music. Hold it high up with one hand, on a bare spot with no tops. Have a rubber foot on the bottom. Keep your toes out from under it.",
+      "bak": "Is your hand on the bare spot and your feet clear?",
+      "kurtarma": "If a top has a sharp edge, take it off before you play.",
+      "ipucu": "Mind your feet first."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kaldır, bırak",
+     "anlatim": "D sırığın yere vurmasıdır. Sırığı iki parmak kadar kaldır ve bırak. Dört sayı, dört vuruş. Yerden tok bir ses, kapaklardan şıkırtı gelir. Halıda ya da korunan bir zeminde çalış.",
+     "bak": "Tok ses ile şıkırtı birlikte mi geliyor?",
+     "kontrol": "Dört vuruş, dört şıkırtı duydun.",
+     "kurtarma": "Sırık iki kez sekiyorsa yere değince hafifçe tut.",
+     "ipucu": "Az kaldır, çok çalar.",
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Lift and drop",
+      "anlatim": "D is the pole hitting the floor. Lift the pole about two finger-widths and let it drop. Four counts, four hits. The floor gives a thud and the tops jingle. Work on a carpet or a protected floor.",
+      "bak": "Do the thud and the jingle come together?",
+      "kurtarma": "If the pole bounces twice, steady it as it lands.",
+      "ipucu": "Lift a little, hear a lot."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Seyrek, sonra sık",
+     "anlatim": "Birde ve üçte yere vur, iki ve dörtte bekle. Sonra üç sayı üst üste vur ve dördüncüde bekle. Beklerken sırık yerde dinlensin ki kapaklar sussun.",
+     "bak": "Beklerken kapaklar sustu mu?",
+     "kontrol": "Beş vuruş ve üç boşluk duydun.",
+     "kurtarma": "Şıkırtı sürüyorsa sırığı yere biraz bastır.",
+     "ipucu": "Yer, sesi susturur.",
+     "hedef": {
+      "desen": "D-D-DDD-",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Sparse, then busy",
+      "anlatim": "Hit the floor on one and three, wait on two and four. Then hit three counts in a row and wait on the fourth. Rest the pole on the floor while you wait so the tops go quiet.",
+      "bak": "Did the tops go quiet in the gaps?",
+      "kurtarma": "If they keep jingling, press the pole down gently.",
+      "ipucu": "The floor hushes the sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monkey-stick-2",
+   "enstruman": "monkey-stick",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İkinci el gelir",
+   "en": "The second hand arrives",
+   "alt": "Yere güçlü, çubukla hafif",
+   "alt_en": "Floor on the strong beat, stick on the weak",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Çubukla dokun",
+     "anlatim": "Öbür eline çentikli küçük çubuğu al. T, bu çubuğun sırığa vurmasıdır. Sırık yerde dursun, sen dört sayı boyunca ortasına hafifçe vur. Tutan elinden uzak bir yer seç.",
+     "bak": "Çubuk tutan elinden uzakta mı?",
+     "kontrol": "Tok ses yok, yalnız kapak şıkırtısı ve tık var.",
+     "kurtarma": "Sırık sallanıyorsa onu daha dik tut.",
+     "ipucu": "Bu kez yer susar.",
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Tap with the stick",
+      "anlatim": "Take the small notched stick in your other hand. T is this stick hitting the pole. Leave the pole on the floor and tap its middle lightly for four counts. Choose a spot well away from your holding hand.",
+      "bak": "Is the stick clear of your holding hand?",
+      "kurtarma": "If the pole wobbles, hold it more upright.",
+      "ipucu": "This time the floor stays silent."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yer, çubuk",
+     "anlatim": "Birde yere, ikide çubukla: D, T, D, T. Sekiz sayı sürdür. Frizya'daki kardeş çalgı kuttepiel de böyle çalınır: güçlü vuruş yere, ardından gelen hafif vuruş üste.",
+     "bak": "İki el sırayla mı çalışıyor?",
+     "kontrol": "'Tok, tık' yürüyüşü sekiz sayı bozulmadı.",
+     "kurtarma": "Eller karışırsa 'yer, çubuk' diye sesli söyle.",
+     "ipucu": "Yer, çubuk, yer, çubuk.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 84,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Floor, stick",
+      "anlatim": "Floor on one, stick on two: D, T, D, T. Keep it up for eight counts. Its sister in Friesland, the kuttepiel, is played this way too: strong beat on the floor, the light one after it up on top.",
+      "bak": "Are your hands taking turns?",
+      "kurtarma": "If they tangle, say 'floor, stick' aloud.",
+      "ipucu": "Floor, stick, floor, stick."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cümlenin sonu",
+     "anlatim": "Altı sayı boyunca yer, çubuk diye git. Yedinci sayıda çubukla bir kez daha vur ve sekizincide sus. İki çubuk vuruşu yan yana gelince cümlenin bittiği anlaşılır.",
+     "bak": "Son sayıda her şey sustu mu?",
+     "kontrol": "Altıncı ve yedinci sesler ikisi de çubuktan geldi.",
+     "kurtarma": "Yedide alışkanlıkla yere vuruyorsan son üç sayıyı ayrı çalış.",
+     "ipucu": "Tık, tık, dur.",
+     "hedef": {
+      "desen": "DTDTDTT-",
+      "tempo": 84,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "End of the phrase",
+      "anlatim": "Go floor, stick for six counts. On count seven tap with the stick once more, and rest on eight. Two stick taps side by side tell everyone the phrase is over.",
+      "bak": "Was everything silent on the last count?",
+      "kurtarma": "If habit sends you to the floor on seven, practise the last three counts alone.",
+      "ipucu": "Tap, tap, stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monkey-stick-3",
+   "enstruman": "monkey-stick",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Çentikler konuşur",
+   "en": "The notches speak",
+   "alt": "Çubuğu sürterek çalmak",
+   "alt_en": "Playing by rubbing the stick",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yay gibi çek",
+     "anlatim": "K, çentikli çubuğu sırığa sürtmektir. Çubuğu keman yayı gibi, kapaksız bir yerin üstünden çek. Tek sayılarda bir çekiş yap, çift sayılarda çubuğu geri getir. Uzun bir 'tırrr' çıkar.",
+     "bak": "Çentikler sırığa tek tek değiyor mu?",
+     "kontrol": "Dört pürüzlü, uzun ses duydun.",
+     "kurtarma": "Çubuk takılıyorsa daha az bastır.",
+     "ipucu": "Çek, taşı.",
+     "hedef": {
+      "desen": "K-K-K-K-",
+      "tempo": 70,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Pull it like a bow",
+      "anlatim": "K means rubbing the notched stick on the pole. Draw it like a violin bow across a spot with no tops. Pull on odd counts and bring the stick back on even ones. You get a long 'trrr'.",
+      "bak": "Do the notches catch one by one?",
+      "kurtarma": "If the stick jams, press less.",
+      "ipucu": "Pull, carry."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sürt ve vur",
+     "anlatim": "Bir halk müziği kulübü, sürtmeyi ve vurmayı sırayla kullanmayı önerir. Birde K, ikide T: sekiz sayı böyle git. Sürtme biterken çubuk zaten vuruşa hazır olsun.",
+     "bak": "İki sesi ayırt edebiliyor musun?",
+     "kontrol": "Uzun ve kısa sesler sırayla geldi.",
+     "kurtarma": "Yetişemiyorsan sürtme yolunu kısalt.",
+     "ipucu": "Tırrr, tık.",
+     "hedef": {
+      "desen": "KTKTKTKT",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Rub and tap",
+      "anlatim": "One folk music club advises alternating rubbing and tapping. K on one, T on two: go on for eight counts. As the rub ends, the stick should already be ready to tap.",
+      "bak": "Can you tell the two sounds apart?",
+      "kurtarma": "If you cannot keep up, shorten the rub.",
+      "ipucu": "Trrr, tick."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç ses bir arada",
+     "anlatim": "Artık üç sesin var: D yer, T vuruş, K sürtme. Yer ve sürtmeyi bir sayı arayla iki kez çal. Dört sayı yer, çubuk diye yürü. En sonda yer, boşluk, sürtme, boşluk gelir.",
+     "bak": "Hangi sesin geldiğini görmeden bilebilir misin?",
+     "kontrol": "On altı sayıda üç ayrı ses duydun.",
+     "kurtarma": "Uzunsa sekizer sayılık iki parçaya böl.",
+     "ipucu": "Tok, tık, tırrr.",
+     "hedef": {
+      "desen": "D-K-D-K-DTDTD-K-",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three sounds together",
+      "anlatim": "You now have three sounds: D floor, T tap, K rub. Play floor and rub twice with a one-count gap after each. Walk floor, stick for four counts. Last come floor, gap, rub, gap.",
+      "bak": "Could you name each sound with eyes shut?",
+      "kurtarma": "If it is long, split it into two halves of eight counts.",
+      "ipucu": "Thud, tick, trrr."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monkey-stick-4",
+   "enstruman": "monkey-stick",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Karşı ritim",
+   "en": "Counter rhythm",
+   "alt": "Yer yürür, çubuk koşar",
+   "alt_en": "The floor walks, the stick runs",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üç kısa vuruş",
+     "anlatim": "Her sayıyı ikiye böl. Birin başında yere vur, kalan üç yarımda çubukla vur. Aynısını üçüncü sayıda yinele. 'Yer, tık tık tık' diye söyle.",
+     "bak": "Çubuk vuruşları eşit mi?",
+     "kontrol": "Bir tok sesin ardından üç çabuk tık geliyor.",
+     "kurtarma": "Üçü sıkışıyorsa tempoyu düşür.",
+     "ipucu": "Yer, tık tık tık.",
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Three short taps",
+      "anlatim": "Split every count in two. Hit the floor at the start of one and tap the three half beats that follow. Do the same from count three. Say 'floor, tick tick tick'.",
+      "bak": "Are the taps even?",
+      "kurtarma": "If the three taps crowd together, lower the tempo.",
+      "ipucu": "Floor, tick tick tick."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Atlayan eşlik",
+     "anlatim": "Birde yalnız yer, ikide iki çabuk çubuk. Bu ikiliyi üç kez çal. Yedinci sayıda tek yer vuruşu yap ve sekizinci sayıyı bekle.",
+     "bak": "Son sayı boş kaldı mı?",
+     "kontrol": "'Tok, tık-tık' kalıbı üç kez döndü ve kapandı.",
+     "kurtarma": "Önce ayağınla ve el çırparak dene.",
+     "ipucu": "Tok, tık-tık.",
+     "hedef": {
+      "desen": "D-TTD-TTD-TTD---",
+      "tempo": 72,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The skipping pattern",
+      "anlatim": "Only the floor on one, two quick taps on two. Play this pair three times. On count seven make a single floor hit and wait through count eight.",
+      "bak": "Was the last count empty?",
+      "kurtarma": "Try it first with your foot and hand claps.",
+      "ipucu": "Thud, tick-tick."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Vurguyu gezdir",
+     "anlatim": "Yalnız yere vur, sekiz sayı. Birinci ve beşinci vuruş daha güçlü olsun. Sonra yeniden çal ve bu kez üçüncü ile yedinciyi güçlendir. Güç kolundan değil, kaldırma yüksekliğinden gelsin.",
+     "bak": "Güçlü vuruşların yeri değişti mi?",
+     "kontrol": "Aynı sekiz vuruştan iki ayrı yürüyüş çıktı.",
+     "kurtarma": "Hepsi güçlüyse zayıfları bir parmak kadar kaldır.",
+     "ipucu": "Yükseklik, güçtür.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 92,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Move the accent",
+      "anlatim": "Hit only the floor for eight counts. Make strokes one and five stronger. Then play it again and strengthen three and seven instead. Let the strength come from the height of the lift, not from pushing.",
+      "bak": "Did the strong strokes change place?",
+      "kurtarma": "If they are all strong, lift the weak ones only a finger-width.",
+      "ipucu": "Height is strength."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monkey-stick-5",
+   "enstruman": "monkey-stick",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üçe kadar sayan sırık",
+   "en": "A pole that counts to three",
+   "alt": "Üçlü ölçü ve bekleyiş",
+   "alt_en": "Three-beat time and waiting",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yer, tık, tık",
+     "anlatim": "Üçlü ölçüde yalnız 'bir' yere düşer, 'iki' ve 'üç' çubuğundur. Üç ölçü çal. Sırık yere inerken bedenin de hafifçe sallanabilir.",
+     "bak": "Her üç sayıda bir kez mi yere vurdun?",
+     "kontrol": "Tok ses üç sayıda bir geliyor.",
+     "kurtarma": "Çubuk geç kalırsa sırığa daha yakın beklet.",
+     "ipucu": "Bir yerde, ikisi üstte.",
+     "hedef": {
+      "desen": "DTTDTTDTT",
+      "tempo": 104,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Floor, tick, tick",
+      "anlatim": "In three-beat time only 'one' lands on the floor; 'two' and 'three' belong to the stick. Play three bars. Your body can sway a little as the pole comes down.",
+      "bak": "Did you hit the floor once in every three?",
+      "kurtarma": "If the stick is late, keep it waiting closer to the pole.",
+      "ipucu": "One below, two above."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sürtme sona kayar",
+     "anlatim": "İlk iki ölçüde birde yere vur, ikide sus, üçte sürt. Üçüncü ölçü yer, tık, tık. Dördüncüde yalnız yere vur ve iki sayı bekle.",
+     "bak": "Sürtmeler üçüncü sayıya mı düştü?",
+     "kontrol": "Dört ölçü tek bir tok sesle kapandı.",
+     "kurtarma": "İkinci sayıda boşluk kaybolursa orada nefes al.",
+     "ipucu": "Boşluk, sürtmeyi öne çıkarır.",
+     "hedef": {
+      "desen": "D-KD-KDTTD--",
+      "tempo": 100,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The rub slides to the end",
+      "anlatim": "In the first two bars, hit the floor on one, rest on two, rub on three. Bar three is floor, tick, tick. In bar four hit only the floor and wait two counts.",
+      "bak": "Did the rubs fall on count three?",
+      "kurtarma": "If the gap on two gets lost, breathe there.",
+      "ipucu": "The gap makes the rub stand out."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Bir şarkıya katıl",
+     "anlatim": "Sevdiğin bir halk şarkısı aç ve önce sayısını bul: ikişer mi, üçer mi yürüyor? İkişerse yer ve tık, üçerse yer, tık, tık çal. Çalgının işi ezgiyi örtmek değil, taşımaktır.",
+     "bak": "Şarkının sözlerini hâlâ duyuyor musun?",
+     "kontrol": "Şarkıya uyan sayıyı bulup ona eşlik ettin.",
+     "kurtarma": "Sayıyı bulamazsan önce yalnız ayağınla vur.",
+     "ipucu": "Az çal, iyi taşı.",
+     "en": {
+      "baslik": "Join a song",
+      "anlatim": "Put on a folk song you like and find its count first: does it walk in twos or threes? For twos play floor and tick, for threes floor, tick, tick. The instrument is there to carry the tune, not to cover it.",
+      "bak": "Can you still hear the words?",
+      "kurtarma": "If you cannot find the count, tap your foot first.",
+      "ipucu": "Play little, carry well."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monkey-stick-6",
+   "enstruman": "monkey-stick",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Köy odasında dans",
+   "en": "A village hall dance",
+   "alt": "Açılış, orta ve kapanış",
+   "alt_en": "Opening, middle and close",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Dansa çağrı",
+     "anlatim": "Yalnız yere vurarak aç: birinci ve beşinci sayılarda tek vuruş. Sonra dokuz ve on birde. En sonda üç vuruş üst üste ve bir sus. Vuruşlar yaklaştıkça heyecan artar.",
+     "bak": "Vuruşlar gittikçe sıklaştı mı?",
+     "kontrol": "Yedi tok ses, son sayıda sessizlik duydun.",
+     "kurtarma": "Sayıyı yitirirsen dörder dörder say.",
+     "ipucu": "Yaklaşan adımlar gibi.",
+     "hedef": {
+      "desen": "D---D---D-D-DDD-",
+      "tempo": 96,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Call to the dance",
+      "anlatim": "Open with the floor alone: single hits on counts one and five. Then on nine and eleven. Last come three hits in a row and a rest. As the hits draw closer, the excitement grows.",
+      "bak": "Did the hits come closer together?",
+      "kurtarma": "If you lose count, count in groups of four.",
+      "ipucu": "Like footsteps coming near."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dansçılar döner",
+     "anlatim": "Yer, çubuk diye yürü, ama yedinci sayıda yere vurmak yerine sürt. İkinci sekizliğin sonunda iki tık ve bir sus gelir. Küçük değişiklikler aynı kalıbı canlı tutar.",
+     "bak": "Yedide sürtme sesi geldi mi?",
+     "kontrol": "İki sekizlik birbirinden farklı bitti.",
+     "kurtarma": "Sürtmeye yetişemiyorsan önce yalnız ilk sekiz sayıyı çal.",
+     "ipucu": "Aynı yol, küçük sürpriz.",
+     "hedef": {
+      "desen": "DTDTDTKTDTDTDTT-",
+      "tempo": 96,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The dancers turn",
+      "anlatim": "Walk floor, stick, but on count seven rub instead of hitting the floor. The second eight ends with two ticks and a rest. Small changes keep one pattern alive.",
+      "bak": "Did you hear the rub on seven?",
+      "kurtarma": "If you cannot reach the rub, play only the first eight counts first.",
+      "ipucu": "Same road, small surprise."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Son dans",
+     "anlatim": "Önceki on altı sayıyı bir kez çal. Sonra ilk sekiz sayıyı yinele ve yalnız yere üç ağır vuruşla kapat, aralarında birer sayı sus. Bitince sırığı yerde tut. Bu parça bu ders için yazıldı.",
+     "bak": "Son üç vuruşu acele etmeden yaptın mı?",
+     "kontrol": "Parça tek başına gelen tok bir sesle bitti.",
+     "kurtarma": "Yoruluyorsan arada dur, sırığı duvara yasla.",
+     "ipucu": "Üç adım ve son.",
+     "hedef": {
+      "desen": "DTDTDTKTDTDTDTT-DTDTDTKTD-D-D---",
+      "tempo": 96,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Last dance",
+      "anlatim": "Play the previous sixteen counts once. Then repeat the first eight and close with three heavy hits on the floor alone, resting one count between them. Hold the pole down at the end. This piece was written for the lesson.",
+      "bak": "Were the last three hits unhurried?",
+      "kurtarma": "If you tire, pause and lean the pole on a wall.",
+      "ipucu": "Three steps and done."
+     }
+    }
+   ]
+  }
+ ]
+}

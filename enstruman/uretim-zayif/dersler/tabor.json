@@ -1,0 +1,487 @@
+{
+ "dersler": [
+  {
+   "id": "tabor-1",
+   "enstruman": "tabor",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Kola asılı küçük davul",
+   "en": "A small drum on your arm",
+   "alt": "Askı, tek çubuk ve ilk vuruşlar",
+   "alt_en": "Strap, single stick and first strokes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Davulu ön koluna as",
+     "anlatim": "Tabor iki derili küçük bir davuldur. Askısını sol koluna, dirsek ile bilek arasına geçir. Davul oradan sarksın, gövdesi yere koşut, derileri dik dursun. Kolun yorulursa davulu indir.",
+     "bak": "Derilerden biri sana mı bakıyor?",
+     "kontrol": "Davul ön kolunda asılı, sağ elin boş.",
+     "kurtarma": "Çok sallanıyor ya da dönüyorsa askıyı kısalt.",
+     "ipucu": "Kol taşır, el özgür kalır.",
+     "en": {
+      "baslik": "Hang it on your forearm",
+      "anlatim": "The tabor is a small drum with two skins. Put its strap over your left arm, between elbow and wrist. Let the drum hang there with its body level and its skins upright. If your arm tires, take the drum off.",
+      "bak": "Is one of the skins facing you?",
+      "kurtarma": "If it swings or spins too much, shorten the strap.",
+      "ipucu": "The arm carries, the hand stays free."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Telli yüzü bul",
+     "anlatim": "Derilerden birinin üstünde ince bir ip gerilidir: kiriş, ipek ya da kenevir. Çubukla bu yüze vurulur. Davulu göğsüne bastırma, yoksa sesi boğulur. Çubuğu sağ eline al.",
+     "bak": "İpli yüz çubuğun geldiği yanda mı?",
+     "kontrol": "Davul gövdene yapışık değil, çubuk ipli yüzün önünde.",
+     "kurtarma": "İp öteki yandaysa davulu kolunda çevir.",
+     "ipucu": "İpli yüz sana, davul serbest.",
+     "en": {
+      "baslik": "Find the snare side",
+      "anlatim": "A thin cord lies across one of the skins: gut, silk or hemp. The stick strikes this side. Do not press the drum against your chest or the sound is choked. Take the stick in your right hand.",
+      "bak": "Is the corded side where the stick lands?",
+      "kurtarma": "If the cord is on the far side, turn the drum on your arm.",
+      "ipucu": "Cord towards you, drum hanging free."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört adım, dört vuruş",
+     "anlatim": "D, ipli deriye bir vuruş demektir. Yerinde yürür gibi say: bir, iki, üç, dört. Her sayıda bir kez vur. Eski dansçılara eşlik eden davulcunun ilk işi bu düzenli vuruştur.",
+     "bak": "Her vuruş bir sayının üstünde mi?",
+     "kontrol": "Dört vızıltılı ses eşit aralıklı.",
+     "kurtarma": "Hızlanıyorsan önce ayağınla say, sonra vur.",
+     "ipucu": "Yürüyüş gibi düzenli.",
+     "en": {
+      "baslik": "Four steps, four strokes",
+      "anlatim": "D means one stroke on the corded skin. Count as if walking on the spot: one, two, three, four. Strike once on each number. This steady beat is the first job of a drummer who plays for dancers.",
+      "bak": "Does each stroke land on a number?",
+      "kurtarma": "If you speed up, count with your foot first, then strike.",
+      "ipucu": "Steady as walking."
+     },
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 70,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç vuruş, bir boşluk",
+     "anlatim": "Birde, ikide ve üçte vur, dörtte bekle. Kalıbı iki kez çal. Küçük taborun sesi çabuk söner; boşlukta sessizliği duyacaksın.",
+     "bak": "Dörtte çubuk havada mı?",
+     "kontrol": "Her üç vuruştan sonra kısa bir sessizlik var.",
+     "kurtarma": "Boşluğu atlıyorsan dördü yüksek sesle söyle.",
+     "ipucu": "Dört söylenir, çalınmaz.",
+     "en": {
+      "baslik": "Three strokes, one gap",
+      "anlatim": "Strike on one, two and three and wait on four. Play the pattern twice. The sound of a small tabor dies away quickly, so you will hear silence in the gap.",
+      "bak": "Is the stick in the air on four?",
+      "kurtarma": "If you skip the gap, say four aloud.",
+      "ipucu": "Four is said, not played."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 70,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tabor-2",
+   "enstruman": "tabor",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Pavan yürüyüşü",
+   "en": "The pavane walk",
+   "alt": "1588'den bir vuruş: uzun, kısa, kısa",
+   "alt_en": "A beat from 1588: long, short, short",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa, kısa",
+     "anlatim": "1588'de basılan bir Fransız dans kitabı pavan dansı için bu davul ritmini verir. Birde bir kez vur, 'iki ve' derken iki kez vur. Uzun vuruş bir sayı, kısalar yarımşar sayıdır.",
+     "bak": "Birden sonraki 've' boş mu?",
+     "kontrol": "Bir uzun, iki kısa ses duyuluyor.",
+     "kurtarma": "Karışırsa 'uuun, kı-sa' diye söyle, sonra çal.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "Long, short, short",
+      "anlatim": "A French dance book printed in 1588 gives this drum rhythm for the dance called the pavane. Strike once on one, then twice while saying 'two and'. The long stroke lasts one count, the short ones half a count.",
+      "bak": "Is the 'and' after one empty?",
+      "kurtarma": "If it tangles, say 'loong, short short' first, then play.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "D-DD",
+      "tempo": 55,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört kez aynı",
+     "anlatim": "Kalıbı dört kez arka arkaya çal. Kitapta bu ritim dans boyunca hiç değişmez. Dansçı ilk sayıyı senden duyar, bu yüzden süs ekleme.",
+     "bak": "Dördü de birbirinin aynısı mı?",
+     "kontrol": "Uzun vuruşlar hep aynı aralıkla geri geliyor.",
+     "kurtarma": "Bozulursa iki kez çal, dur, yeniden iki kez çal.",
+     "ipucu": "Sade ve değişmez.",
+     "en": {
+      "baslik": "Four times the same",
+      "anlatim": "Play the pattern four times in a row. In the book this rhythm never changes through the whole dance. The dancers hear the first count from you, so add no decoration.",
+      "bak": "Are all four exactly alike?",
+      "kurtarma": "If it breaks, play it twice, stop, then twice again.",
+      "ipucu": "Plain and unchanging."
+     },
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD-DD",
+      "tempo": 55,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bitişi yerine koy",
+     "anlatim": "Kalıbı üç kez çal, sonra birde tek bir vuruşla bitir ve ikide sus. Bu bitiş bir alıştırmadır; bir dansın durduğunu herkese duyurur.",
+     "bak": "Son vuruştan sonra elin duruyor mu?",
+     "kontrol": "Son ses tek başına kalıyor.",
+     "kurtarma": "Alışkanlıkla kısa vuruşları da çalıyorsan 'son' de ve elini kaldır.",
+     "ipucu": "Üç kez yürü, bir kez dur.",
+     "en": {
+      "baslik": "Place the ending",
+      "anlatim": "Play the pattern three times, then finish with one stroke on one and stay silent on two. This ending is an exercise; it tells everyone that a dance has stopped.",
+      "bak": "Is your hand still after the last stroke?",
+      "kurtarma": "If you add the short strokes out of habit, say 'end' and lift your hand.",
+      "ipucu": "Walk three times, stop once."
+     },
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD---",
+      "tempo": 55,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tabor-3",
+   "enstruman": "tabor",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üçerli bir dans",
+   "en": "A dance in threes",
+   "alt": "Basse danse: bir uzun, dört kısa",
+   "alt_en": "Basse danse: one long, four short",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üçe kadar yürü",
+     "anlatim": "Basse danse, 'bas dans' diye okunur, üçerli sayılan eski bir danstır. Önce yalnız sayıları vur: bir, iki, üç. İki kez çal ve üçten sonra durmadan bire dön.",
+     "bak": "Üçten sonra bekleme var mı?",
+     "kontrol": "Altı vuruşun arası aynı.",
+     "kurtarma": "Dörde kadar sayıyorsan her birde ayağını yere vur.",
+     "ipucu": "Üçten hemen bire.",
+     "en": {
+      "baslik": "Walk to three",
+      "anlatim": "The basse danse, said 'bahss dahnss', is an old dance counted in threes. First strike only the numbers: one, two, three. Play it twice and go from three straight back to one.",
+      "bak": "Is there a wait after three?",
+      "kurtarma": "If you count to four, tap your foot on every one.",
+      "ipucu": "From three straight to one."
+     },
+     "hedef": {
+      "desen": "DDDDDD",
+      "tempo": 70,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir uzun, dört kısa",
+     "anlatim": "1588 tarihli kitap bu dans için davula ya da tabora şu ritmi verir: birde bir uzun vuruş, 'iki ve üç ve' derken dört kısa vuruş. Yavaş çal.",
+     "bak": "Dört kısa vuruşu sayabiliyor musun?",
+     "kontrol": "Bir uzun sesin ardından dört kısa ses geliyor.",
+     "kurtarma": "Kısalar koşuyorsa 'iki ve üç ve'yi yüksek sesle söyle.",
+     "ipucu": "Uzun, sonra dört küçük adım.",
+     "en": {
+      "baslik": "One long, four short",
+      "anlatim": "For this dance the 1588 book gives a drum or tabor this rhythm: one long stroke on one, then four short strokes while saying 'two and three and'. Play slowly.",
+      "bak": "Can you count the four short strokes?",
+      "kurtarma": "If the short ones run away, say 'two and three and' aloud.",
+      "ipucu": "Long, then four small steps."
+     },
+     "hedef": {
+      "desen": "D-DDDD",
+      "tempo": 55,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört kez döndür",
+     "anlatim": "Aynı kalıbı dört kez çal. Uzun vuruş hep bire düşsün. Birinci sayının nerede olduğu, gözü kapalı bir dansçıya bile belli olmalı.",
+     "bak": "Uzun vuruş her seferinde birde mi?",
+     "kontrol": "Uzun sesler düzenli aralıkla dönüyor.",
+     "kurtarma": "Kayarsan dur ve kalıbı tek başına bir kez çal.",
+     "ipucu": "Uzun ses kapıyı açar.",
+     "en": {
+      "baslik": "Turn it four times",
+      "anlatim": "Play the same pattern four times. The long stroke must always fall on one. Even a dancer with closed eyes should know where the first count is.",
+      "bak": "Is the long stroke on one every time?",
+      "kurtarma": "If you slip, stop and play the pattern once by itself.",
+      "ipucu": "The long sound opens the door."
+     },
+     "hedef": {
+      "desen": "D-DDDDD-DDDDD-DDDDD-DDDD",
+      "tempo": 55,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tabor-4",
+   "enstruman": "tabor",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Havada kalan vuruş",
+   "en": "The stroke lost in the air",
+   "alt": "Galyard: altı sayı, beş vuruş",
+   "alt_en": "Galliard: six counts, five strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Altıyı say",
+     "anlatim": "Galyard da üçerli bir danstır; iki üçlü yan yana gelir. Altıya kadar say ve her sayıda vur. Bir ve dört, üçlülerin başıdır.",
+     "bak": "Dörtte yeni bir üçlü başladığını duyuyor musun?",
+     "kontrol": "Altı eşit vuruş var.",
+     "kurtarma": "Sayıyı kaçırıyorsan 'bir-iki-üç, dört-beş-altı' diye ikiye böl.",
+     "ipucu": "İki kere üç.",
+     "en": {
+      "baslik": "Count to six",
+      "anlatim": "The galliard is also a dance in threes, with two groups side by side. Count to six and strike on every number. One and four are the starts of the groups.",
+      "bak": "Can you hear a new group begin on four?",
+      "kurtarma": "If you lose count, split it: 'one-two-three, four-five-six'.",
+      "ipucu": "Twice three."
+     },
+     "hedef": {
+      "desen": "DDDDDD",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Beşinci sessiz",
+     "anlatim": "Eski kitap galyardı altı vuruş diye anlatır, ama beşincisi 'havada kaybolur'. Bir, iki, üç, dörtte vur, beşte bekle, altıda vur. Dansçı beşte havadadır diye düşün.",
+     "bak": "Beşte çubuğun durdu mu?",
+     "kontrol": "Dört ses, bir boşluk, bir ses duyuluyor.",
+     "kurtarma": "Beşte de vuruyorsan o sayıda nefes al.",
+     "ipucu": "Beşte havadasın.",
+     "en": {
+      "baslik": "Five is silent",
+      "anlatim": "The old book describes the galliard as six strokes, but the fifth is 'lost in the air'. Strike on one, two, three and four, wait on five, strike on six. Imagine the dancer in the air on five.",
+      "bak": "Did your stick stop on five?",
+      "kurtarma": "If you strike on five, take a breath on that number.",
+      "ipucu": "On five you are in the air."
+     },
+     "hedef": {
+      "desen": "DDDD-D",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört tur galyard",
+     "anlatim": "Kalıbı dört kez çal. Altıdaki vuruştan sonra durmadan bire geç. Boşluk, dansçıya hangi sayıda olduğunu söyler; o yüzden onu doldurma.",
+     "bak": "Her turda yalnız beş mi boş?",
+     "kontrol": "Dört turda da boşluk aynı yerde.",
+     "kurtarma": "Boşluk kayıyorsa iki tur çal, dinlen, iki tur daha çal.",
+     "ipucu": "Boşluk da ritmin parçasıdır.",
+     "en": {
+      "baslik": "Four rounds of galliard",
+      "anlatim": "Play the pattern four times. After the stroke on six, go straight to one. The gap tells the dancer which count it is, so do not fill it.",
+      "bak": "Is only five empty in each round?",
+      "kurtarma": "If the gap wanders, play two rounds, rest, then two more.",
+      "ipucu": "The gap is part of the rhythm."
+     },
+     "hedef": {
+      "desen": "DDDD-DDDDD-DDDDD-DDDDD-D",
+      "tempo": 80,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tabor-5",
+   "enstruman": "tabor",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Morris dansçısını izle",
+   "en": "Watch the morris dancer",
+   "alt": "Adıma vuruş, sıçrayışa çift vuruş",
+   "alt_en": "A beat for the step, a double for the hop",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ayak yere değince",
+     "anlatim": "İngiliz morris dansında davulcu, dansçının ayağı yere değdiğinde vurur. Yerinde dört adım at ve her adımda bir kez vur. Kalıbı iki kez çal.",
+     "bak": "Vuruş ile ayak aynı anda mı?",
+     "kontrol": "Ayak sesi ile davul sesi birlikte geliyor.",
+     "kurtarma": "Ayakta zorlanırsan otur ve yalnız ayağını yere vur.",
+     "ipucu": "Ayak nerede, vuruş orada.",
+     "en": {
+      "baslik": "When the foot lands",
+      "anlatim": "In English morris dancing the drummer strikes when the dancer's foot touches the floor. Take four steps on the spot and strike once with each step. Play the pattern twice.",
+      "bak": "Do stroke and foot come together?",
+      "kurtarma": "If standing is hard, sit and just tap your foot.",
+      "ipucu": "Where the foot is, the stroke is."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 70,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dörtte çift vuruş",
+     "anlatim": "Bazı morris oyunlarında ölçünün son sayısında bir sıçrayış olur; davulcu orada çift vurur. Bir, iki, üçte birer kez vur, 'dört ve'de iki kez. Kalıbı iki kez çal.",
+     "bak": "Çift vuruş yalnız dörtte mi?",
+     "kontrol": "Her ölçünün sonunda iki çabuk ses var.",
+     "kurtarma": "Çift vuruş erken geliyorsa üçü biraz uzat.",
+     "ipucu": "Çift vuruş bir sonraki adımı iter.",
+     "en": {
+      "baslik": "Double on four",
+      "anlatim": "In some morris dances there is a hop on the last count of the bar, and the drummer plays a double beat there. Strike once on one, two and three and twice on 'four and'. Play the pattern twice.",
+      "bak": "Is the double beat only on four?",
+      "kurtarma": "If the double comes early, stretch three a little.",
+      "ipucu": "The double pushes the next step."
+     },
+     "hedef": {
+      "desen": "D-D-D-DDD-D-D-DD",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir vuruşu eksilt",
+     "anlatim": "Bölümün bittiğini göstermek için son ölçüden bir vuruş çıkarılabilir. İlk ölçüyü çift vuruşla çal, ikincide bir, iki ve üçte vur, dördü tümüyle boş bırak.",
+     "bak": "İkinci ölçünün dördü boş mu?",
+     "kontrol": "İlk ölçü dolu, ikincisi boşlukla bitiyor.",
+     "kurtarma": "Unutup çift vuruyorsan ikinci ölçüde 'bir iki üç sus' de.",
+     "ipucu": "Eksik vuruş nokta koyar.",
+     "en": {
+      "baslik": "Take one beat away",
+      "anlatim": "To mark the end of a section you can leave a beat out of the last bar. Play the first bar with its double beat; in the second, strike on one, two and three and leave four completely empty.",
+      "bak": "Is four empty in the second bar?",
+      "kurtarma": "If you double by habit, say 'one two three hush' in the second bar.",
+      "ipucu": "The missing beat is a full stop."
+     },
+     "hedef": {
+      "desen": "D-D-D-DDD-D-D---",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Seken çubukla kısa bir yuvarlama",
+     "anlatim": "Tek çubukla da yuvarlama yapılır. Çubuğun başını derinin üstünde, kenara yakın yerini davulun çemberine değdirip sektir. Küçük taborda bu, vuruşların arasını doldurur. Birkaç kez dene.",
+     "bak": "Çubuk hem deriye hem kenara değiyor mu?",
+     "kontrol": "Tek vuruş yerine kısa bir tıkırtı dizisi duyuyorsun.",
+     "kurtarma": "Çubuk sekmiyorsa elini gevşet, deriye bastırma.",
+     "ipucu": "Kaldıraç gibi: bir ucu deride, ortası kenarda.",
+     "en": {
+      "baslik": "A short roll with a bouncing stick",
+      "anlatim": "You can play a roll with a single stick. Bounce its head on the skin and the part near the rim off the rim. On a small tabor this fills the space between strokes. Try it a few times.",
+      "bak": "Does the stick touch both skin and rim?",
+      "kurtarma": "If the stick will not bounce, loosen your hand and do not press.",
+      "ipucu": "Like a lever: tip on the skin, middle on the rim."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tabor-6",
+   "enstruman": "tabor",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Dansı baştan sona taşı",
+   "en": "Carry a dance from start to end",
+   "alt": "İşaret, dans ve son vuruş",
+   "alt_en": "Signal, dance and final beat",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Başlama işareti",
+     "anlatim": "Lichfield kentinin morris davulcuları dansı bir ya da iki vuruşla başlatır. İki vuruşlu işareti çal: birde ve ikide vur, üç ve dörtte bekle. Dansçılar bu boşlukta hazırlanır.",
+     "bak": "İki vuruştan sonra bekledin mi?",
+     "kontrol": "İki belirgin ses ve ardından sessizlik var.",
+     "kurtarma": "Hemen devam ediyorsan üç ve dördü fısılda.",
+     "ipucu": "İki vuruş: hazır ol.",
+     "en": {
+      "baslik": "The starting signal",
+      "anlatim": "The morris drummers of Lichfield start a dance with one or two beats. Play the two-beat signal: strike on one and two, wait on three and four. The dancers get ready in that space.",
+      "bak": "Did you wait after the two strokes?",
+      "kurtarma": "If you go straight on, whisper three and four.",
+      "ipucu": "Two beats: get ready."
+     },
+     "hedef": {
+      "desen": "DD--",
+      "tempo": 65,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İşaret ve ilk ölçüler",
+     "anlatim": "Önce işareti çal: iki vuruş, iki sayı bekleyiş. Ardından iki ölçü boyunca bir, iki, üçte vur ve 'dört ve'de çift vur. Hız işaretten belli olsun.",
+     "bak": "Dansın hızı işaretle aynı mı?",
+     "kontrol": "İki vuruş, sessizlik ve sonra düzenli adımlar duyuluyor.",
+     "kurtarma": "Hız değişiyorsa işaretten önce içinden dört say.",
+     "ipucu": "Hızı işaret kurar.",
+     "en": {
+      "baslik": "Signal and first bars",
+      "anlatim": "Play the signal first: two strokes and two counts of waiting. Then for two bars strike on one, two, three and double on 'four and'. The signal should set the speed.",
+      "bak": "Is the dance as fast as the signal?",
+      "kurtarma": "If the speed changes, count four silently before the signal.",
+      "ipucu": "The signal sets the speed."
+     },
+     "hedef": {
+      "desen": "D-D-----D-D-D-DDD-D-D-DD",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kapanış",
+     "anlatim": "Lichfield'da dansın sonunda tek bir davul vuruşu, kolları indirme işaretidir. Bir çift vuruşlu ölçü çal, sonra bir, iki, üçte vur ve dörtte bekle. En sonda birde tek vuruş yap ve üç sayı sus.",
+     "bak": "Son vuruştan sonra üç sayı bekledin mi?",
+     "kontrol": "Son ses tek başına ve belirgin.",
+     "kurtarma": "Son vuruş aceleye geliyorsa ondan önceki boşluğu uzun say.",
+     "ipucu": "Son vuruş: kollar iner.",
+     "en": {
+      "baslik": "The close",
+      "anlatim": "At Lichfield a single drum beat at the end tells the dancers to lower their arms. Play one bar with a double beat, then strike on one, two, three and wait on four. Last, strike once on one and stay silent for three counts.",
+      "bak": "Did you wait three counts after the last stroke?",
+      "kurtarma": "If the last stroke is rushed, count the gap before it more slowly.",
+      "ipucu": "Last beat: arms down."
+     },
+     "hedef": {
+      "desen": "D-D-D-DDD-D-D---D-------",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

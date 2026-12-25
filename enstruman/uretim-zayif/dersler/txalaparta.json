@@ -1,0 +1,466 @@
+{
+ "dersler": [
+  {
+   "id": "txalaparta-1",
+   "enstruman": "txalaparta",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tahta, destek, dik sopalar",
+   "en": "Board, supports, upright sticks",
+   "alt": "Kurulum, tutuş ve ilk vuruşlar",
+   "alt_en": "Setup, grip and first strokes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tahtayı yatır",
+     "anlatim": "Çalaparta, Bask ülkesinden iki kişilik bir tahta çalgıdır. Uzun tahta iki desteğin üstüne yatay konur, araya kuru mısır yaprağı ya da kumaş gibi yumuşak bir şey girer. Destekler uçlardan yaklaşık beşte bir içeride durur.",
+     "bak": "Tahta sallanmadan yatıyor mu?",
+     "kontrol": "Tahtanın ortası boşta, destekler iki uca yakın.",
+     "kurtarma": "Sallanıyorsa altındaki yumuşak parçayı düzelt.",
+     "ipucu": "Tahta ağırsa iki kişi kaldırın, ayağınızı altından uzak tutun.",
+     "en": {
+      "baslik": "Lay the board down",
+      "anlatim": "The txalaparta is a wooden instrument for two players from the Basque Country. A long board lies flat on two supports, with something soft in between, such as dry corn husks or cloth. The supports stand about one fifth of the way in from each end.",
+      "bak": "Does the board lie without rocking?",
+      "kurtarma": "If it rocks, straighten the soft layer underneath.",
+      "ipucu": "If the board is heavy, lift it with two people and keep your feet clear."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sopaları dik tut",
+     "anlatim": "Her elinde bir kalın sopa olsun; sopaya Baskçada \"makila\" denir. Sopaları dik tut, alt uçları tahtaya baksın. Vuruş yukarıdan aşağıya iner, sopanın ucu tahtaya değer. Öbür elinin parmaklarını tahtadan uzak tut.",
+     "bak": "Sopalar yere dik mi?",
+     "kontrol": "İki sopanın da alt ucu tahtayı gösteriyor.",
+     "kurtarma": "Sopa yana yatıyorsa bileğini düzelt.",
+     "ipucu": "Davul çubuğu gibi değil, havan tokmağı gibi.",
+     "en": {
+      "baslik": "Hold the sticks upright",
+      "anlatim": "Take one thick stick in each hand; in Basque a stick is called a \"makila\". Hold them upright with the lower ends facing the board. The stroke goes straight down and the tip meets the board. Keep the fingers of your other hand off the board.",
+      "bak": "Are the sticks vertical?",
+      "kurtarma": "If a stick leans over, straighten your wrist.",
+      "ipucu": "Not like a drumstick, more like a pestle."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tek elle dört vuruş",
+     "anlatim": "D tahtaya bir vuruş, çizgi sustur. Önce yalnız sağ elinle bir ve üçte vur, iki ve dörtte sus. İki tur çal. Vurunca sopayı hemen kaldır ki tahta çınlasın. Ses çok gürse daha hafif vur.",
+     "bak": "Sopa tahtanın üstünde kalmıyor mu?",
+     "kontrol": "Dört ayrı ve açık ses duyuyorsun.",
+     "kurtarma": "Ses tıkanıyorsa sopayı daha çabuk kaldır.",
+     "ipucu": "Düşür ve kaldır.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Four strokes with one hand",
+      "anlatim": "D is a stroke on the board, a dash is a rest. With your right hand only, strike on one and three and rest on two and four. Play two rounds. Lift the stick at once so the board can ring. If it is too loud, strike more lightly.",
+      "bak": "Does the stick leave the board?",
+      "kurtarma": "If the sound is choked, lift the stick faster.",
+      "ipucu": "Drop and lift."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki el sırayla",
+     "anlatim": "Şimdi her sayıda bir vuruş var: sağ, sol, sağ, sol. İki el aynı yükseklikten insin. Sekiz vuruş çal. Bu bir alıştırmadır.",
+     "bak": "İki elin sesi birbirine yakın mı?",
+     "kontrol": "Hangi elin vurduğunu sesten ayırmak zor.",
+     "kurtarma": "Zayıf elin geç kalıyorsa herkesi yavaşlat, önce onu dinle.",
+     "ipucu": "Sağ, sol, sağ, sol.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Hands take turns",
+      "anlatim": "Now there is a stroke on every count: right, left, right, left. Let both hands fall from the same height. Play eight strokes. This is an exercise.",
+      "bak": "Do both hands sound alike?",
+      "kurtarma": "If the weaker hand is late, slow everything down and listen to it first.",
+      "ipucu": "Right, left, right, left."
+     }
+    }
+   ]
+  },
+  {
+   "id": "txalaparta-2",
+   "enstruman": "txalaparta",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Ttakun: iki vuruş, bir boşluk",
+   "en": "Ttakun: two strokes, one gap",
+   "alt": "Dengeyi kuran oyuncunun görevi",
+   "alt_en": "The job of the player who keeps the balance",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki vuruş bırak",
+     "anlatim": "\"Ttakun\" iki eşit vuruştur. Her sayı iki bölümdür: birinci sayıda iki D vur, ikinci sayıda sus. O boşluk arkadaşınındır. Dört kez yinele. Ttakun geleneksel çalışın temelidir.",
+     "bak": "İkinci sayıda iki sopa da havada mı?",
+     "kontrol": "Vuruş çifti ve boşluk eşit uzunlukta.",
+     "kurtarma": "Boşluk kısalıyorsa \"ta-kun, bir-ki\" diye say.",
+     "ipucu": "İki vur, iki bekle.",
+     "hedef": {
+      "desen": "DD--DD--DD--DD--",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Leave two strokes",
+      "anlatim": "A \"ttakun\" is two even strokes. Each count has two parts: play two Ds on count one and rest on count two. That gap belongs to your partner. Do it four times. The ttakun is the basis of traditional playing.",
+      "bak": "Are both sticks in the air on count two?",
+      "kurtarma": "If the gap shrinks, say \"ta-kun, one-two\".",
+      "ipucu": "Two strokes, two waits."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşluğa sen gir",
+     "anlatim": "Şimdi yer değiştir: birinci sayıda sus, ikinci sayıda iki D vur. Dört kez yinele. Arkadaşın yoksa birinci sayıyı ayağınla göster. Az önceki kalıbın aynasıdır.",
+     "bak": "Vuruşların hep ikinci sayıya mı düşüyor?",
+     "kontrol": "Her çiftten önce tam bir sayılık sessizlik var.",
+     "kurtarma": "Erken giriyorsan birinci sayıda \"bekle\" de.",
+     "ipucu": "Önce dinle, sonra gir.",
+     "hedef": {
+      "desen": "--DD--DD--DD--DD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "You fill the gap",
+      "anlatim": "Now swap: rest on count one and play two Ds on count two. Do it four times. If you have no partner, mark count one with your foot. It is the mirror image of the last pattern.",
+      "bak": "Do your strokes always fall on count two?",
+      "kurtarma": "If you come in early, say \"wait\" on count one.",
+      "ipucu": "Listen first, then enter."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İlk vuruş az güçlü",
+     "anlatim": "Geleneksel ttakunda ilk vuruş biraz daha belirgindir. D ilk vuruş, T aynı yerdeki daha hafif ikinci vuruş olsun. Birinci sayıda D ve T, ikinci sayıda sus. Dört kez yinele.",
+     "bak": "İkinci vuruş gerçekten daha hafif mi?",
+     "kontrol": "Her çiftin başını sesten seçebiliyorsun.",
+     "kurtarma": "Fark çok büyükse ilk vuruşu yumuşat.",
+     "ipucu": "Küçük bir fark yeter.",
+     "hedef": {
+      "desen": "DT--DT--DT--DT--",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A slightly stronger first",
+      "anlatim": "In a traditional ttakun the first stroke is slightly stressed. Let D be the first stroke and T the lighter second stroke on the same spot. Play D and T on count one and rest on count two. Do it four times.",
+      "bak": "Is the second stroke really lighter?",
+      "kurtarma": "If the difference is too big, soften the first stroke.",
+      "ipucu": "A small difference is enough."
+     }
+    }
+   ]
+  },
+  {
+   "id": "txalaparta-3",
+   "enstruman": "txalaparta",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Herrena: aksayan oyuncu",
+   "en": "Herrena: the limping player",
+   "alt": "İki vuruş, tek vuruş ya da hiç",
+   "alt_en": "Two strokes, one or none",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Tek vuruş",
+     "anlatim": "\"Herrena\" aksak demektir; bu oyuncu düzeni bozar. Birinci sayı arkadaşının, orada sus. İkinci sayıda yalnız ilk yarıda bir D vur, ikinci yarıyı boş bırak. Dört kez yinele.",
+     "bak": "Tek vuruştan sonra sopayı tutabildin mi?",
+     "kontrol": "Her turda tek bir vuruş duyuyorsun.",
+     "kurtarma": "İkinci vuruş kaçıyorsa öbür elini havada sabitle.",
+     "ipucu": "Bir vur, gerisini boş bırak.",
+     "hedef": {
+      "desen": "--D---D---D---D-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A single stroke",
+      "anlatim": "\"Herrena\" means limping; this player upsets the order. Count one is your partner's, so rest there. On count two play one D in the first half and leave the second half empty. Do it four times.",
+      "bak": "Could you hold back after the single stroke?",
+      "kurtarma": "If a second stroke slips out, keep your other hand still in the air.",
+      "ipucu": "One stroke, leave the rest empty."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki, bir, hiç, iki",
+     "anlatim": "Herrena her sırada seçer: iki vuruş, bir vuruş ya da hiç. Dört sıra çal. Birinci sırada iki D, ikincide bir D, üçüncüde hiç, dördüncüde yine iki D. Birinci sayılarda hep sus. Boş bırakmaya \"hutsunea\" denir.",
+     "bak": "Üçüncü sırada gerçekten sustun mu?",
+     "kontrol": "İki, bir, hiç, iki sırasını duyuyorsun.",
+     "kurtarma": "Kayboluyorsan sıraları parmağınla say.",
+     "ipucu": "Susmak da bir hamledir.",
+     "hedef": {
+      "desen": "--DD--D-------DD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two, one, none, two",
+      "anlatim": "On each turn the herrena chooses: two strokes, one, or none. Play four turns. Two Ds on the first turn, one D on the second, none on the third, two Ds again on the fourth. Always rest on count one. An empty turn is called \"hutsunea\".",
+      "bak": "Were you really silent on the third turn?",
+      "kurtarma": "If you get lost, count the turns on your fingers.",
+      "ipucu": "Silence is a move too."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi seçimin",
+     "anlatim": "Şimdi seçimi sen yap. Arkadaşın ya da ayağın birinci sayıyı tutsun. Her ikinci sayıda iki, bir ya da hiç vur. Geleneksel çalışta da oyuncu kurallar içinde böyle doğaçlar.",
+     "bak": "Hep aynı seçimi mi yapıyorsun?",
+     "kontrol": "En az üç ayrı seçim kullandın ve sayı kopmadı.",
+     "kurtarma": "Sayı koparsa bir süre yalnız ttakuna dön.",
+     "ipucu": "Bozmak için önce düzeni duy.",
+     "en": {
+      "baslik": "Your own choice",
+      "anlatim": "Now you choose. Let your partner or your foot keep count one. On every count two play two strokes, one or none. In traditional playing too, the player improvises like this within the rules.",
+      "bak": "Do you keep making the same choice?",
+      "kurtarma": "If the count falls apart, go back to plain ttakun for a while.",
+      "ipucu": "Hear the order before you break it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "txalaparta-4",
+   "enstruman": "txalaparta",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Dört sopa tek ritim",
+   "en": "Four sticks, one rhythm",
+   "alt": "İki oyuncunun sesi birleşiyor",
+   "alt_en": "Two players join into one line",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kesintisiz zincir",
+     "anlatim": "D birinci oyuncu, T ikinci oyuncu demek; T başka bir noktaya vurur. Birinci sayı D D, ikinci sayı T T. Dört tur çalın. Yalnızsan iki sayıyı da kendin vur, ikincide tahtanın başka yerine geç.",
+     "bak": "İki oyuncu arasında boşluk kalıyor mu?",
+     "kontrol": "Sekiz sayı boyunca akan bir ses zinciri var.",
+     "kurtarma": "Boşluk oluşuyorsa ikiniz de sayıyı birlikte söyleyin.",
+     "ipucu": "Birinin bittiği yerde öbürü başlar.",
+     "hedef": {
+      "desen": "DDTTDDTTDDTTDDTT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "An unbroken chain",
+      "anlatim": "D means the first player and T the second, who strikes a different spot. Count one is D D, count two is T T. Play four rounds. If you are alone, play both counts yourself and move to another spot on the board for the second.",
+      "bak": "Is there a gap between the players?",
+      "kurtarma": "If there is, both say the counts aloud together.",
+      "ipucu": "One begins where the other ends."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Zincire bir aksama",
+     "anlatim": "Birinci oyuncu hep D D vurur. İkinci oyuncu ilk turda T T, sonraki turda tek T vurup bir boşluk bırakır. Bu iki tur bir kez daha gelir. Aksamayı duy, ama birinci sayıyı kaydırma.",
+     "bak": "Boşluktan sonra D zamanında mı geliyor?",
+     "kontrol": "Zincirde iki küçük delik duyuyorsun.",
+     "kurtarma": "D erken geliyorsa boşlukta \"hop\" de.",
+     "ipucu": "Delik de sayının içindedir.",
+     "hedef": {
+      "desen": "DDTTDDT-DDTTDDT-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A limp in the chain",
+      "anlatim": "The first player always plays D D. The second plays T T in the first round, then a single T and a gap in the next. These two rounds come once more. Hear the limp, but do not shift count one.",
+      "bak": "Does D arrive on time after the gap?",
+      "kurtarma": "If D comes early, say \"hop\" in the gap.",
+      "ipucu": "The hole is part of the count."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Önce birinci oyuncu iki kez D D vurur, ikinci oyuncu susar. Sonra ikinci oyuncu boşluklara girer: D D, T T, D D, T T. Yalnızsan iki rengi tahtanın iki ayrı yerinde ara. Bu bir alıştırmadır.",
+     "bak": "İkinci yarıda ses doluyor mu?",
+     "kontrol": "Seyrek bir başlangıcı dolu bir zincir izliyor.",
+     "kurtarma": "Zorlanırsan iki yarıyı ayrı çalışın.",
+     "ipucu": "Önce soru, sonra birlikte cevap.",
+     "hedef": {
+      "desen": "DD--DD--DDTTDDTT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "First the first player plays D D twice while the second is silent. Then the second player fills the gaps: D D, T T, D D, T T. If you are alone, look for two colours at two places on the board. This is an exercise.",
+      "bak": "Does the sound fill up in the second half?",
+      "kurtarma": "If it is hard, practise the halves separately.",
+      "ipucu": "First the question, then the answer together."
+     }
+    }
+   ]
+  },
+  {
+   "id": "txalaparta-5",
+   "enstruman": "txalaparta",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üçlü düzene geç",
+   "en": "Move to groups of three",
+   "alt": "Ttukuttuna ve sarkaç kollar",
+   "alt_en": "The ttukuttuna and pendulum arms",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üç eşit vuruş",
+     "anlatim": "Yeni çalışta her sıraya üç vuruş da sığar; buna \"ttukuttuna\" denir. Birinci sayıda üç D, ikinci sayıda sus. Birinci ve üçüncü vuruşu aynı elinle yap: sağ, sol, sağ. Dört kez yinele.",
+     "bak": "Üçüncü vuruş yine sağ elden mi geliyor?",
+     "kontrol": "Üç eşit vuruş ve aynı uzunlukta bir boşluk duyuyorsun.",
+     "kurtarma": "Sıkışırsa \"ta-ka-ta\" diye söyle.",
+     "ipucu": "Kollar sarkaç gibi gider gelir.",
+     "hedef": {
+      "desen": "DDD---DDD---DDD---DDD---",
+      "tempo": 50,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Three even strokes",
+      "anlatim": "In newer playing each turn can hold three strokes; this is called \"ttukuttuna\". Play three Ds on count one and rest on count two. Use the same hand for the first and third strokes: right, left, right. Do it four times.",
+      "bak": "Does the third stroke come from the right hand again?",
+      "kurtarma": "If it feels cramped, say \"ta-ka-ta\".",
+      "ipucu": "The arms swing like a pendulum."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ortası boş",
+     "anlatim": "Üçlünün ortasını sil: vur, sus, vur. İki vuruşu da sağ elinle yap, sol sopa havada beklesin. İkinci sayıda sus. Dört kez yinele.",
+     "bak": "Ortadaki boşluk ötekiler kadar uzun mu?",
+     "kontrol": "İki vuruş arasında bir vuruşluk yer var.",
+     "kurtarma": "İki vuruş birbirine yaklaşıyorsa ortada \"ve\" de.",
+     "ipucu": "Ta, boş, ta.",
+     "hedef": {
+      "desen": "D-D---D-D---D-D---D-D---",
+      "tempo": 50,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Empty in the middle",
+      "anlatim": "Remove the middle of the three: strike, rest, strike. Play both strokes with your right hand while the left stick waits in the air. Rest on count two. Do it four times.",
+      "bak": "Is the middle gap as long as the others?",
+      "kurtarma": "If the two strokes drift together, say \"and\" in the middle.",
+      "ipucu": "Ta, empty, ta."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlü konuşma",
+     "anlatim": "D birinci, T ikinci oyuncu. İlk turda D D D ve T T T. İkinci turda D, sus, D ve tek T ile iki sus. Sonra ikisi bir daha. Yalnızsan iki ayrı noktaya vur. Bu diziliş bu ders için yazıldı.",
+     "bak": "Tek T tam sayının başında mı?",
+     "kontrol": "Dolu tur ile seyrek tur sırayla geliyor.",
+     "kurtarma": "Karışırsa önce yalnız dolu turu çalın.",
+     "ipucu": "Dolu, seyrek, dolu, seyrek.",
+     "hedef": {
+      "desen": "DDDTTTD-DT--DDDTTTD-DT--",
+      "tempo": 50,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Talking in threes",
+      "anlatim": "D is the first player and T the second. Round one is D D D and T T T. Round two is D, rest, D and a single T with two rests. Then both rounds again. If you are alone, strike two different spots. This order was written for this lesson.",
+      "bak": "Does the single T land right on the count?",
+      "kurtarma": "If it blurs, play only the full round first.",
+      "ipucu": "Full, sparse, full, sparse."
+     }
+    }
+   ]
+  },
+  {
+   "id": "txalaparta-6",
+   "enstruman": "txalaparta",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Hızlanan oyun",
+   "en": "A game that speeds up",
+   "alt": "Yavaş başla, dengeyi bul, birlikte bitir",
+   "alt_en": "Start slowly, find the balance, finish together",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sakin giriş",
+     "anlatim": "Geleneksel çalış gitgide hızlanır ve sonunda sağlam bir dengeye ulaşır. Yavaş başla: ttakun iki kez tek başına, sonra T ile aksayan tek vuruşlar gelsin. D D, sus, D D, sus, D D, T ve boşluk, D D, T ve boşluk.",
+     "bak": "Tempo hâlâ yavaş mı?",
+     "kontrol": "İki yalnız ttakundan sonra tek T vuruşları duyuluyor.",
+     "kurtarma": "Erken hızlanıyorsan ayağınla sayıyı tut.",
+     "ipucu": "Oyun daha yeni başlıyor.",
+     "hedef": {
+      "desen": "DD--DD--DDT-DDT-",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A calm opening",
+      "anlatim": "Traditional playing speeds up bit by bit until it reaches a firm balance. Start slowly: two ttakuns alone, then single limping T strokes. D D, rest, D D, rest, D D, T and a gap, D D, T and a gap.",
+      "bak": "Is the tempo still slow?",
+      "kurtarma": "If you speed up early, hold the count with your foot.",
+      "ipucu": "The game has only just begun."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hız artıyor",
+     "anlatim": "Aynı oyunu daha canlı çal. D D ve T T dört tur boyunca hiç boşluk bırakmadan dönsün. Vuruşlar küçülsün, sopalar tahtaya yakın kalsın. Kolun yorulursa dur ve dinlen.",
+     "bak": "Sopalar tahtaya yakın mı?",
+     "kontrol": "Hızlı tempoda D ve T hâlâ sırayla geliyor.",
+     "kurtarma": "Vuruşlar üst üste biniyorsa bir önceki tempoya dön.",
+     "ipucu": "Hız için küçük hareket.",
+     "hedef": {
+      "desen": "DDTTDDTTDDTTDDTT",
+      "tempo": 90,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Picking up speed",
+      "anlatim": "Play the same game with more life. Let D D and T T go round four times without any gaps. Make the strokes smaller and keep the sticks close to the board. If your arm tires, stop and rest.",
+      "bak": "Are the sticks close to the board?",
+      "kurtarma": "If strokes pile up, go back to the earlier tempo.",
+      "ipucu": "Small movements for speed."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük gösteri",
+     "anlatim": "Üç bölümü birleştir. Önce iki yalnız ttakun, sonra iki aksak tur, en sonda üç dolu tur ve tek bir D ile bitiş. Dolu tur D D T T, aksak tur D D T ve boşluktur. Bu parça bu ders için yazıldı.",
+     "bak": "Son D tek başına mı kalıyor?",
+     "kontrol": "Seyrekten doluya giden ve tek vuruşla biten bir parça duyuyorsun.",
+     "kurtarma": "Bölümler karışırsa her birini ayrı çal.",
+     "ipucu": "Yalnız, aksak, dolu, bitiş.",
+     "hedef": {
+      "desen": "DD--DD--DDT-DDT-DDTTDDTTDDTTD---",
+      "tempo": 70,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A small performance",
+      "anlatim": "Join three sections. First two ttakuns alone, then two limping rounds, and finally three full rounds and a single D to end. A full round is D D T T; a limping round is D D T and a gap. This piece was written for this lesson.",
+      "bak": "Does the last D stand alone?",
+      "kurtarma": "If the sections blur, play each one separately.",
+      "ipucu": "Alone, limping, full, end."
+     }
+    }
+   ]
+  }
+ ]
+}

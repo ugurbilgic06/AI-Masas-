@@ -6,3 +6,6 @@ Ağ: kabuktan (curl) dış siteler kapalı; WebSearch ve WebFetch çalışıyor.
 
 | Parti | Yazım | Şüpheci denetim |
 |---|---|---|
+| 1 | bitti | 10 çalgı, 285 iddia, 4 hatalı, yüzde 1,4; ayrıca ilk 20 çalgının tamamı ayrı denetlendi |
+| 2 | bitti | 10 çalgı, 394 iddia, 13 hatalı, yüzde 3,3; hepsi düzeltildi |
+| 3 | bitti | sürüyor |

@@ -1,0 +1,576 @@
+{
+ "dersler": [
+  {
+   "id": "helicon-1",
+   "enstruman": "helicon",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tubayı giyinmek",
+   "en": "Putting on a tuba",
+   "alt": "Halkanın içine gir, ilk kalın sesi üfle",
+   "alt_en": "Step inside the ring and blow a first low note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Halkanın içine gir",
+     "anlatim": "Helikon taşınmaz, giyilir. Boru halkası sağ kolunun altından geçer, sol omzuna oturur. Bu dersler kalın si bemol helikon içindir. Çalgı ağırdır (örnek bir model 8 kilo), takarken birinden yardım iste.",
+     "bak": "Halka sol omzunda, sağ kolun üstünde mi kaldı?",
+     "kontrol": "Çalgı omzunda duruyor, ellerin onu yukarı çekmiyor.",
+     "kurtarma": "Omzun ya da belin acırsa hemen çıkar ve dinlen.",
+     "ipucu": "Sağdan geç, sola otur.",
+     "en": {
+      "baslik": "Step into the ring",
+      "anlatim": "You wear a helicon rather than carry it. The ring of tube passes under your right arm and sits on your left shoulder. These lessons are for the low B flat helicon. It is heavy (one model weighs 8 kg), so ask for help putting it on.",
+      "bak": "Is the ring on your left shoulder and under your right arm?",
+      "kurtarma": "If your shoulder or back hurts, take it off and rest.",
+      "ipucu": "Under the right, onto the left."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sağ el ventilde",
+     "anlatim": "Sağ elini ventillere (sesi değiştiren düğmelere) götür: işaret 1., orta 2., yüzük 3. ventilde. Sol el boş kalır. Süvari bandolarında sol el atın dizginini tutabilirdi.",
+     "bak": "Üç parmağın ucu üç düğmede mi?",
+     "kontrol": "Sol elini kaldırınca çalgı yerinde kalıyor.",
+     "kurtarma": "Uzanamıyorsan halkayı omzunda biraz döndür.",
+     "ipucu": "Sağ çalar, sol serbest.",
+     "en": {
+      "baslik": "Right hand on the valves",
+      "anlatim": "Bring your right hand to the valves (the buttons that change the note): index on 1, middle on 2, ring on 3. The left hand stays free. A mounted player could hold the reins with it.",
+      "bak": "Are three fingertips on three buttons?",
+      "kurtarma": "If you cannot reach, turn the ring a little on your shoulder.",
+      "ipucu": "Right plays, left is free."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk ses: Fa",
+     "anlatim": "Dudaklarını derin ağızlığa daya ve titreştir. Ventile basma, ortadaki Fa'yı ara. İki vuruş çal, iki vuruş sus, yeniden çal. Çok hava ister: başın dönerse bırak ve dinlen.",
+     "bak": "Omuzların havayla yukarı kalkıyor mu?",
+     "kontrol": "İki kalın ve düz Fa duyuyorsun.",
+     "kurtarma": "Yalnız hava çıkarsa dudaklarını birbirine biraz yaklaştır.",
+     "ipucu": "Derin nefes, gevşek dudak.",
+     "hedef": {
+      "notalar": "F2 - F2 -",
+      "sureler": "2 2 2 2",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "First note: F",
+      "anlatim": "Set your lips in the deep mouthpiece and make them vibrate. Press no valve and look for the middle F. Play two beats, rest two and play again. It takes a lot of air: if you feel dizzy, stop and rest.",
+      "bak": "Do your shoulders rise as you breathe?",
+      "kurtarma": "If only air comes out, bring your lips a little closer.",
+      "ipucu": "Deep breath, loose lips."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yürüyüşün ayağı",
+     "anlatim": "Aynı Fa ile bir ve üçte çal, iki ve dörtte sus. Bandoda bas çalgı çoğu zaman armoninin tabanını kurar. İki ölçü çal, susarken nefes alabilirsin.",
+     "bak": "Ses sus vuruşuna taşıyor mu?",
+     "kontrol": "Dört eşit kalın ses ve aralarında dört boşluk duyuyorsun.",
+     "kurtarma": "Taşarsa sesi dilinle değil, havayı keserek bitir.",
+     "ipucu": "Um, boş, um, boş.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The foot of the march",
+      "anlatim": "On the same F play on one and three and rest on two and four. In a band the bass lays the floor under the harmony. Play two bars and breathe in the rests if you need to.",
+      "bak": "Does the note spill into the rest?",
+      "kurtarma": "If it does, end it by stopping the air, not with the tongue.",
+      "ipucu": "Oom, gap, oom, gap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "helicon-2",
+   "enstruman": "helicon",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Ventilsiz üç kat",
+   "en": "Three floors without valves",
+   "alt": "Kalın si bemol, Fa ve üst si bemol",
+   "alt_en": "Low B flat, F and upper B flat",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Zemin kat",
+     "anlatim": "Fa'dan aşağı in: dudaklarını gevşet, ventile basma, kalın si bemol gelir. Fa iki vuruş, si bemol iki vuruş, bir kez daha aynısı. Son sesten sonra dinlen.",
+     "bak": "Çenen aşağı doğru gevşiyor mu?",
+     "kontrol": "Fa'nın altında daha geniş ve yavaş titreşen bir ses var.",
+     "kurtarma": "İnmiyorsa havayı yavaşlat, dudağı büyüt.",
+     "ipucu": "Yavaş hava, derin ses.",
+     "hedef": {
+      "notalar": "F2 Bb1 F2 Bb1",
+      "sureler": "2 2 2 2",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "Ground floor",
+      "anlatim": "Drop from F: loosen your lips, press nothing, and low B flat arrives. F for two beats, B flat for two, then the same again. Rest after the last note.",
+      "bak": "Is your jaw loosening downwards?",
+      "kurtarma": "If it won't drop, slow the air and open the lips more.",
+      "ipucu": "Slow air, deep note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üst kat",
+     "anlatim": "Bu kez Fa'dan yukarı: dudakları biraz topla, yine ventilsiz üst si bemol çıkar. Fa bir vuruş, si bemol üç vuruş; bunu iki kez çal.",
+     "bak": "Boynun gerilmeden çıkabildin mi?",
+     "kontrol": "Kısa Fa'yı uzun ve ince bir ses izliyor.",
+     "kurtarma": "Sıkışıyorsan daha hızlı hava kullan, ağızlığı bastırma.",
+     "ipucu": "Kısa bas, uzun tut.",
+     "hedef": {
+      "notalar": "F2 Bb2 F2 Bb2",
+      "sureler": "1 3 1 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Upper floor",
+      "anlatim": "Now go up from F: gather the lips a little and the upper B flat comes, still with no valve. F for one beat, B flat for three. Play that twice.",
+      "bak": "Did you get up there without a stiff neck?",
+      "kurtarma": "If you feel squeezed, use faster air and don't press the mouthpiece.",
+      "ipucu": "Short step, long hold."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Asansör",
+     "anlatim": "Üç katı arka arkaya gez: alt si bemol, Fa, üst si bemol, Fa. Her katta iki vuruş dur. Parmaklar bekler, işi dudak ve hava yapar.",
+     "bak": "Katlar arasında başka sesler kayıyor mu?",
+     "kontrol": "Üç ayrı yükseklik, aralarında temiz atlayışlar duyuyorsun.",
+     "kurtarma": "Kayma olursa her katın önüne kısa bir sus koy.",
+     "ipucu": "Üç kat, sıfır parmak.",
+     "hedef": {
+      "notalar": "Bb1 F2 Bb2 F2",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The lift",
+      "anlatim": "Visit all three floors in a row: low B flat, F, upper B flat, F. Stop for two beats on each. The fingers wait while lips and air do the work.",
+      "bak": "Do other notes slide in between floors?",
+      "kurtarma": "If so, put a short rest before each floor.",
+      "ipucu": "Three floors, zero fingers."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki ayaklı bas",
+     "anlatim": "Bas partisi gibi çal: üst si bemol, sus, Fa, sus. Her şey bir vuruş, iki ölçü boyunca. İki ses sol ve sağ ayak gibidir.",
+     "bak": "Sus vuruşlarında dudağın ağızlıkta mı?",
+     "kontrol": "Bir ince bir kalın bas ve düzenli boşluklar duyuyorsun.",
+     "kurtarma": "Sesler kısalırsa her birini boşluğa kadar tut.",
+     "ipucu": "Sol ayak, sağ ayak.",
+     "hedef": {
+      "notalar": "Bb2 - F2 - Bb2 - F2 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 76
+     },
+     "en": {
+      "baslik": "Two-footed bass",
+      "anlatim": "Play it like a bass part: upper B flat, rest, F, rest. Everything lasts one beat, for two bars. The two notes are like left foot and right foot.",
+      "bak": "Do your lips stay on the mouthpiece in the rests?",
+      "kurtarma": "If the notes get clipped, hold each one up to the gap.",
+      "ipucu": "Left foot, right foot."
+     }
+    }
+   ]
+  },
+  {
+   "id": "helicon-3",
+   "enstruman": "helicon",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Orta ve işaret parmağı",
+   "en": "Middle and index finger",
+   "alt": "2. ventil yarım, 1. ventil bir ses indirir",
+   "alt_en": "Valve 2 lowers a half step, valve 1 a whole step",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Yarım basamak",
+     "anlatim": "Ventile basınca boru uzar ve ses alçalır. Üst si bemolden sonra orta parmakla 2. ventile bas: La çıkar. Si bemol, La, si bemol çal; ikişer vuruş, sonuncusu dört.",
+     "bak": "Düğme sonuna kadar iniyor mu?",
+     "kontrol": "Ses azıcık alçalıp geri dönüyor.",
+     "kurtarma": "Ses boğuksa düğmeye yarım basıyorsundur.",
+     "ipucu": "İki, yarım iner.",
+     "hedef": {
+      "notalar": "Bb2 A2 Bb2",
+      "sureler": "2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A half step",
+      "anlatim": "Pressing a valve lengthens the tube and lowers the note. After upper B flat press valve 2 with your middle finger: A appears. Play B flat, A, B flat, two beats each and four for the last.",
+      "bak": "Does the button go all the way down?",
+      "kurtarma": "If the note is choked, you are pressing only halfway.",
+      "ipucu": "Two drops a half."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tam basamak",
+     "anlatim": "Şimdi işaret parmağıyla 1. ventile bas. Üst si bemol bu kez la bemole, yani bir tam ses aşağı iner. Aynı sırayı çal ve aradaki farkı dinle.",
+     "bak": "Bu iniş öncekinden geniş mi?",
+     "kontrol": "Az önceki yarım basamaktan daha büyük bir iniş duyuyorsun.",
+     "kurtarma": "Ayıramıyorsan La ile la bemolü art arda dene.",
+     "ipucu": "Bir, tam iner.",
+     "hedef": {
+      "notalar": "Bb2 Ab2 Bb2",
+      "sureler": "2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A whole step",
+      "anlatim": "Now press valve 1 with your index finger. This time upper B flat drops a whole step to A flat. Play the same order and listen for the difference.",
+      "bak": "Is this drop wider than the last one?",
+      "kurtarma": "If you can't tell, try A and A flat one after the other.",
+      "ipucu": "One drops a whole."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı iş, alt katta",
+     "anlatim": "Fa'dan in: 2. ventille Mi, 1. ventille mi bemol. Fa, Mi, Fa, mi bemol birer vuruş, sonra Fa dört vuruş. Parmak sırası orta, boş, işaret, boş.",
+     "bak": "Fa her dönüşte aynı yükseklikte mi?",
+     "kontrol": "Biri dar biri geniş iki iniş, hep Fa'ya dönüş duyuyorsun.",
+     "kurtarma": "Parmakları önce çalmadan söyleyerek oynat.",
+     "ipucu": "Orta dar, işaret geniş.",
+     "hedef": {
+      "notalar": "F2 E2 F2 Eb2 F2",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Same job, lower floor",
+      "anlatim": "Drop from F: valve 2 gives E, valve 1 gives E flat. F, E, F, E flat for one beat each, then F for four. The fingers go middle, none, index, none.",
+      "bak": "Is F at the same height each time you return?",
+      "kurtarma": "First move the fingers silently while naming them.",
+      "ipucu": "Middle narrow, index wide."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Parmak ve dil birlikte",
+     "anlatim": "Fa'da kal ve iki ölçü çal: bir, iki, dört; sonra bir, üç, dört. Birinci ölçüyü boş, ikinciyi 1. ventille çal. İkinci ölçüde ses mi bemole iner.",
+     "bak": "Boşluk ilk ölçüde üçte, ikincide ikide mi?",
+     "kontrol": "İki ölçünün boşluğu farklı yerde, ikincisi daha kalın.",
+     "kurtarma": "Boş vuruşları ayağınla yere vurarak say.",
+     "ipucu": "Boşluk yer değiştirir.",
+     "hedef": {
+      "vurus": "X X - X X - X X",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Finger and tongue together",
+      "anlatim": "Play two bars: one, two, four; then one, three, four. Play the first bar on open F and the second with valve 1, which lowers it to E flat.",
+      "bak": "Is the gap on three in the first bar and on two in the second?",
+      "kurtarma": "Tap your foot on the silent beats.",
+      "ipucu": "The gap moves."
+     }
+    }
+   ]
+  },
+  {
+   "id": "helicon-4",
+   "enstruman": "helicon",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "İki ventil birden",
+   "en": "Two valves at once",
+   "alt": "1 ve 2 birlikte: Sol ve Re",
+   "alt_en": "Valves 1 and 2 together: G and D",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Birlikte bas: Sol",
+     "anlatim": "1. ventil bir ses, 2. ventil yarım ses indirir. İkisi birlikte üst si bemolü Sol'e indirir. Si bemol, La, Sol, La çal: boş, iki, bir iki, iki. Hepsi iki vuruş.",
+     "bak": "İki düğme aynı anda mı iniyor?",
+     "kontrol": "Ses iki basamak iner, sonra bir basamak çıkar.",
+     "kurtarma": "Araya başka ses girerse iki parmağı tek parmak gibi düşün.",
+     "ipucu": "Toplam bir buçuk ses.",
+     "hedef": {
+      "notalar": "Bb2 A2 G2 A2",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Press both: G",
+      "anlatim": "Valve 1 lowers a whole step and valve 2 a half. Together they take upper B flat down to G. Play B flat, A, G, A: open, two, one-two, two. Two beats each.",
+      "bak": "Do both buttons drop at the same moment?",
+      "kurtarma": "If another note slips in, think of two fingers as one.",
+      "ipucu": "One and a half in total."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı ikili: Re",
+     "anlatim": "Fa'dan başla. 1. ventille mi bemol, 1 ve 2 birlikte Re gelir. Fa, mi bemol, Re birer vuruş ve bir sus. Sonra Re, mi bemol, Fa ile çık ve sus.",
+     "bak": "İnerken orta parmak işarete ekleniyor mu?",
+     "kontrol": "İnen üç ses, boşluk ve çıkan üç ses duyuyorsun.",
+     "kurtarma": "Re pürüzlüyse dudağını biraz daha gevşet.",
+     "ipucu": "Ekle in, kaldır çık.",
+     "hedef": {
+      "notalar": "F2 Eb2 D2 - D2 Eb2 F2 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The same pair: D",
+      "anlatim": "Start on F. Valve 1 gives E flat, valves 1 and 2 give D. F, E flat, D for one beat each and a rest. Then climb D, E flat, F and rest.",
+      "bak": "Does the middle finger join the index on the way down?",
+      "kurtarma": "If D is rough, loosen your lips a little more.",
+      "ipucu": "Add to go down, lift to go up."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Fa'dan üste yürü",
+     "anlatim": "Dört basamak çık: Fa boş, Sol bir iki, La iki, si bemol boş. İlk üçü birer vuruş, si bemol üç vuruş; iki vuruş sus.",
+     "bak": "Sol'den La'ya yalnız işaret mi kalkıyor?",
+     "kontrol": "Fa'dan üst kata kadar dört eşit adım duyuyorsun.",
+     "kurtarma": "Sol ile La'yı dört kez gidip gel.",
+     "ipucu": "Boş, iki parmak, tek, boş.",
+     "hedef": {
+      "notalar": "F2 G2 A2 Bb2 -",
+      "sureler": "1 1 1 3 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Walk up from F",
+      "anlatim": "Climb four steps: F open, G one-two, A two, B flat open. The first three last one beat, B flat lasts three, then rest two.",
+      "bak": "From G to A, does only the index lift?",
+      "kurtarma": "Go back and forth between G and A four times.",
+      "ipucu": "None, two fingers, one, none."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa ve uzun Sol",
+     "anlatim": "Ventiller 1 ve 2'de kalsın. Sol'ü yarım yarım bir vuruş çal: yarım, yarım, bir, sonra yine yarım, yarım, bir. En sonda boş si bemolü dört vuruş tut.",
+     "bak": "Kısa sesler eşit mi?",
+     "kontrol": "Kısa kısa uzun iki kez, ardından uzun üst ses duyuyorsun.",
+     "kurtarma": "Kısa sesler birleşirse dilini daha hafif vur.",
+     "ipucu": "Kısa kısa uzun.",
+     "hedef": {
+      "notalar": "G2 G2 G2 G2 G2 G2 Bb2",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Short and long G",
+      "anlatim": "Keep valves 1 and 2 down. Play G as half, half, one, then again half, half, one. At the end hold open B flat for four beats.",
+      "bak": "Are the short notes equal?",
+      "kurtarma": "If the short ones blur, use a lighter tongue.",
+      "ipucu": "Short short long."
+     }
+    }
+   ]
+  },
+  {
+   "id": "helicon-5",
+   "enstruman": "helicon",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üçüncü ventil ve bütün dizi",
+   "en": "Valve three and the whole scale",
+   "alt": "Do sesiyle si bemol dizisini tamamla",
+   "alt_en": "Finish the B flat scale with C",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do sesi",
+     "anlatim": "Yüzük parmağının 3. ventili bir buçuk ses indirir. 1 ve 3 birlikte Fa'yı Do'ya götürür. Fa, Do, Fa, Do çal, ikişer vuruş. Dördüncü ventilin varsa tek başına onu da deneyebilirsin.",
+     "bak": "Orta parmak havada mı kaldı?",
+     "kontrol": "Fa'nın altında, alt si bemolün üstünde bir ses duyuyorsun.",
+     "kurtarma": "Do biraz tiz gelebilir, bu ikilinin bilinen huyudur.",
+     "ipucu": "İşaret ve yüzük.",
+     "hedef": {
+      "notalar": "F2 C2 F2 C2",
+      "sureler": "2 2 2 2",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "The note C",
+      "anlatim": "Valve 3 under your ring finger lowers one and a half steps. Valves 1 and 3 together take F to C. Play F, C, F, C for two beats each. If you have a fourth valve, you may try it alone instead.",
+      "bak": "Did the middle finger stay up?",
+      "kurtarma": "C may be a little sharp, a known habit of this pair.",
+      "ipucu": "Index and ring."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Alt yarı",
+     "anlatim": "Alt si bemolden çık: si bemol boş, Do bir üç, Re bir iki, mi bemol bir, Fa boş. Dördü birer vuruş, Fa dört vuruş. İşaret parmağı üç ses boyunca basılı kalır.",
+     "bak": "İşaret parmağı Do'dan mi bemole kadar aşağıda mı?",
+     "kontrol": "Beş ses derinden yukarı yürüyor.",
+     "kurtarma": "Do ile Re arasında yüzük ve orta parmağı değiştirerek çalış.",
+     "ipucu": "Boş, bir üç, bir iki, bir, boş.",
+     "hedef": {
+      "notalar": "Bb1 C2 D2 Eb2 F2",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The lower half",
+      "anlatim": "Climb from low B flat: B flat open, C one-three, D one-two, E flat one, F open. Four notes of one beat, then F for four. The index stays down for three notes.",
+      "bak": "Is the index down from C to E flat?",
+      "kurtarma": "Between C and D practise swapping ring and middle finger.",
+      "ipucu": "None, one-three, one-two, one, none."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sekiz basamak",
+     "anlatim": "İki yarıyı birleştir: si bemol, Do, Re, mi bemol, Fa, Sol, La, si bemol. Her ses bir vuruş. Nefes gerekirse Fa'dan sonra durup al, sonra sürdür.",
+     "bak": "Üst yarıda hava hızlanıyor mu?",
+     "kontrol": "Alt kattan üst kata sekiz ses çıkıyor.",
+     "kurtarma": "Fa'ya kadar bir gün, Fa'dan sonrası öbür gün çalış.",
+     "ipucu": "Alt kattan üst kata.",
+     "hedef": {
+      "notalar": "Bb1 C2 D2 Eb2 F2 G2 A2 Bb2",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Eight steps",
+      "anlatim": "Join the halves: B flat, C, D, E flat, F, G, A, B flat. One beat each. If you need air, stop after F, breathe and go on.",
+      "bak": "Does the air speed up in the top half?",
+      "kurtarma": "Practise up to F one day and the rest the next.",
+      "ipucu": "Ground floor to upper floor."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Geri dönüş",
+     "anlatim": "Üstten in ama ikişer ikişer dur: si bemol La, Sol Fa, mi bemol Re, Do si bemol. Her çiftin ilki bir, ikincisi iki vuruş. Çok uzun gelirse arada dinlen.",
+     "bak": "Her çiftin ikinci sesi uzun mu?",
+     "kontrol": "Kısa uzun, kısa uzun diye inen dört çift duyuyorsun.",
+     "kurtarma": "Çiftleri önce ayrı ayrı çal.",
+     "ipucu": "Bir adım, bir duruş.",
+     "hedef": {
+      "notalar": "Bb2 A2 G2 F2 Eb2 D2 C2 Bb1",
+      "sureler": "1 2 1 2 1 2 1 2",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "The way back",
+      "anlatim": "Come down from the top but stop in pairs: B flat A, G F, E flat D, C B flat. The first of each pair lasts one beat, the second two. If it feels long, rest in between.",
+      "bak": "Is the second note of each pair long?",
+      "kurtarma": "Play each pair on its own first.",
+      "ipucu": "One step, one stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "helicon-6",
+   "enstruman": "helicon",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Yürüyen bas",
+   "en": "Marching bass",
+   "alt": "Adım, bas ve küçük bir marş",
+   "alt_en": "Steps, bass line and a small march",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Adımla çal",
+     "anlatim": "Yerinde say: bir ve üçte sol ayak, iki ve dörtte sağ ayak. Ventilsiz Fa'yı bir, üç ve dörtte çal, ikide sus. İki ölçü sürsün. Halka oynarsa dur, yerleştir.",
+     "bak": "Adımın sesi titretiyor mu?",
+     "kontrol": "Ayakların düzenli, her sol adımda bir ses var.",
+     "kurtarma": "Ses sarsılırsa dizlerini yumuşat ya da ayakta dur.",
+     "ipucu": "Ayak saat gibi.",
+     "hedef": {
+      "vurus": "X - X X X - X X",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Play with your steps",
+      "anlatim": "March on the spot: left foot on one and three, right on two and four. Play open F on one, three and four and rest on two. Keep it going for two bars. If the ring shifts, stop and settle it.",
+      "bak": "Do your steps shake the sound?",
+      "kurtarma": "If it wobbles, soften your knees or stand still.",
+      "ipucu": "Feet like a clock."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Si bemol ölçüsü, mi bemol ölçüsü",
+     "anlatim": "Bas iki yerde gezsin. İlk ölçü: si bemol, sus, Fa, sus. İkinci ölçü: mi bemol, sus, alt si bemol, sus. Mi bemol 1. ventille, ötekiler boş.",
+     "bak": "İkinci ölçü başka bir yere gitmiş gibi mi?",
+     "kontrol": "İki farklı bas ölçüsü duyuyorsun.",
+     "kurtarma": "İkinci ölçüyü tek başına dört kez çal.",
+     "ipucu": "Yalnız mi bemolde parmak.",
+     "hedef": {
+      "notalar": "Bb2 - F2 - Eb2 - Bb1 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "A B flat bar, an E flat bar",
+      "anlatim": "Let the bass visit two places. First bar: B flat, rest, F, rest. Second bar: E flat, rest, low B flat, rest. E flat uses valve 1, the others are open.",
+      "bak": "Does the second bar feel like somewhere else?",
+      "kurtarma": "Play the second bar by itself four times.",
+      "ipucu": "A finger only on E flat."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bağlayan yürüyüş",
+     "anlatim": "Baslar arasına adım ekle: Fa bir vuruş, sus, Fa, Sol, La birer vuruş, sonra si bemol iki vuruş ve sus. Fa'dan üst si bemole ara basamaklarla yürüyorsun.",
+     "bak": "Son adım si bemole tam yetişiyor mu?",
+     "kontrol": "Kalın ses yürüyüp üst katta duruyor.",
+     "kurtarma": "Fa, Sol, La üçlüsünü ayrıca hızlandır.",
+     "ipucu": "Boşluğu adımla doldur.",
+     "hedef": {
+      "notalar": "F2 - F2 G2 A2 Bb2 -",
+      "sureler": "1 1 1 1 1 2 1",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "A walking link",
+      "anlatim": "Add steps between the bass notes: F for one beat, a rest, then F, G and A for one beat each, then B flat for two and a rest. You walk from F to upper B flat by step.",
+      "bak": "Does the last step land on B flat in time?",
+      "kurtarma": "Work the F, G, A group up to speed by itself.",
+      "ipucu": "Fill the gap with steps."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küçük marş bası",
+     "anlatim": "Bu ders için yazılmış dört ölçü: si bemol sus Fa sus; mi bemol sus Fa sus; Fa Sol La Fa; en sonda üst si bemol iki vuruş, alt si bemol iki vuruş.",
+     "bak": "Üçüncü ölçüde boşluk kalmadı, fark ettin mi?",
+     "kontrol": "Marş yürüyor ve en kalın seste bitiyor.",
+     "kurtarma": "Ölçüleri sırayla ekle: önce bir, sonra iki, sonra hepsi.",
+     "ipucu": "Bas yürür, bando izler.",
+     "hedef": {
+      "notalar": "Bb2 - F2 - Eb2 - F2 - F2 G2 A2 F2 Bb2 Bb1",
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "A little march bass",
+      "anlatim": "Four bars written for this lesson: B flat rest F rest; E flat rest F rest; F G A F; and at the end upper B flat for two beats, low B flat for two.",
+      "bak": "Did you notice the third bar has no gaps?",
+      "kurtarma": "Add the bars one at a time: one, then two, then all.",
+      "ipucu": "The bass walks, the band follows."
+     }
+    }
+   ]
+  }
+ ]
+}

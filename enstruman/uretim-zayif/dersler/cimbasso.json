@@ -1,0 +1,576 @@
+{
+ "dersler": [
+  {
+   "id": "cimbasso-1",
+   "enstruman": "cimbasso",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yere basan bakır",
+   "en": "Brass that stands on the floor",
+   "alt": "Otur, ayağı ayarla, Do sesini bul",
+   "alt_en": "Sit, set the peg, find C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dizlerin arasına yerleştir",
+     "anlatim": "Çimbasso (cimbasso) oturarak çalınır. Ventilli bölüm dizlerinin arasında durur, altındaki ayarlı çubuk çellodaki gibi yere basar. Geniş uç sol omzunun üstünden öne bakar. Çubuk kaymasın, vidasını sıkıca kapat.",
+     "bak": "Ağızlık, sen eğilmeden dudağına geliyor mu?",
+     "kontrol": "Ağırlık yerde, sırtın dik.",
+     "kurtarma": "Eğiliyorsan çubuğu biraz uzat.",
+     "ipucu": "Ağırlık yerde, omuz serbest.",
+     "en": {
+      "baslik": "Between the knees",
+      "anlatim": "You play the cimbasso sitting down. The valve section stands between your knees and its adjustable peg rests on the floor, like a cello. The wide end points forward over your left shoulder. Tighten the peg screw so it can't slip.",
+      "bak": "Does the mouthpiece reach your lips without leaning?",
+      "kurtarma": "If you are bending, lengthen the peg a little.",
+      "ipucu": "Weight on the floor, shoulders free."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Beş ventil, iki yardımcı",
+     "anlatim": "Bu dersler fa sesinden, beş döner ventilli çalgı içindir. Beş ventili de sağ el çalar, beşincisi başparmağa düşer. Sol el, ilk iki ventilin ince ayar kollarındadır. Bugün yalnız yerlerini bul.",
+     "bak": "Sağ başparmağın ayrı bir kolda mı?",
+     "kontrol": "Dört parmak ve başparmak kendi kolunda duruyor.",
+     "kurtarma": "Kolların başka dizildiyse çalgının kendi kılavuzuna bak.",
+     "ipucu": "Sağ çalar, sol ince ayar yapar.",
+     "en": {
+      "baslik": "Five valves, two helpers",
+      "anlatim": "These lessons are for a cimbasso in F with five rotary valves. The right hand plays all five, the fifth with the thumb. The left hand works tuning triggers on the first two. Today just find where they are.",
+      "bak": "Is your right thumb on a lever of its own?",
+      "kurtarma": "If your levers are laid out differently, check the maker's guide.",
+      "ipucu": "Right plays, left fine-tunes."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Orta Do",
+     "anlatim": "Tuba ağızlığı kadar derin bir ağızlığı var. Dudaklarını titreştir, ventile basma ve orta bölgedeki Do'yu ara. Üç vuruş çal, bir vuruş sus, yinele. Başın dönerse bırak ve dinlen.",
+     "bak": "Ses başladığı yükseklikte mi bitiyor?",
+     "kontrol": "İki uzun, düz ve sıcak ses duyuyorsun.",
+     "kurtarma": "Titreşim gelmezse önce ağızlıksız dudağını vızıldat.",
+     "ipucu": "Derin ağızlık, sakin hava.",
+     "hedef": {
+      "notalar": "C3 - C3 -",
+      "sureler": "3 1 3 1",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "The middle C",
+      "anlatim": "Its mouthpiece is as deep as a tuba's. Buzz your lips, press nothing and look for C in the middle of the range. Play three beats, rest one and repeat. If you feel dizzy, stop and rest.",
+      "bak": "Does the note end at the height where it began?",
+      "kurtarma": "If nothing buzzes, first buzz your lips without the mouthpiece.",
+      "ipucu": "Deep cup, calm air."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört, iki, bir",
+     "anlatim": "Aynı Do ile say. İlk ölçüde dört vuruşun hepsinde çal. İkincide bir ve üçte çal. Üçüncüde yalnız birde çal. Boşluklar gittikçe büyür.",
+     "bak": "Boşluklarda sayıyı sürdürüyor musun?",
+     "kontrol": "Seslerin seyrekleştiğini duyuyorsun: dört, iki, bir.",
+     "kurtarma": "Kaybolursan sus vuruşlarını parmağınla dizine vur.",
+     "ipucu": "Az ses, çok sayı.",
+     "hedef": {
+      "vurus": "X X X X X - X - X - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four, two, one",
+      "anlatim": "Count on the same C. In the first bar play all four beats. In the second play on one and three. In the third play only on one. The gaps keep growing.",
+      "bak": "Do you keep counting through the gaps?",
+      "kurtarma": "If you get lost, tap the silent beats on your knee.",
+      "ipucu": "Fewer notes, more counting."
+     }
+    }
+   ]
+  },
+  {
+   "id": "cimbasso-2",
+   "enstruman": "cimbasso",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Üç açık ses",
+   "en": "Three open notes",
+   "alt": "Ventilsiz Fa, Do ve üst Fa",
+   "alt_en": "Low F, C and upper F with no valves",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do'nun altındaki Fa",
+     "anlatim": "Do'dan sonra çeneni gevşet ve havayı genişlet: alttaki Fa açılır. Do bir vuruş, Fa üç vuruş. Bunu iki kez yap. Ventil yok.",
+     "bak": "Kalın Fa'da oda da titriyor mu?",
+     "kontrol": "Do'nun altında dolgun ve uzun bir ses duyuyorsun.",
+     "kurtarma": "Fa çatlarsa daha az bastır, daha çok üfle.",
+     "ipucu": "Kısa Do, uzun Fa.",
+     "hedef": {
+      "notalar": "C3 F2 C3 F2",
+      "sureler": "1 3 1 3",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "The F below C",
+      "anlatim": "After C, relax your jaw and widen the air: the F below opens up. C for one beat, F for three. Do it twice. No valves.",
+      "bak": "Does the room hum with the low F?",
+      "kurtarma": "If F cracks, press less and blow more.",
+      "ipucu": "Short C, long F."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'nun üstündeki Fa",
+     "anlatim": "Şimdi Do'dan yukarı, üst Fa'ya çık. Do iki, Fa iki, Do iki vuruş, sonra iki vuruş sus. Üst Fa, alttakinden bir sekizli incedir.",
+     "bak": "Üst Fa'da ağızlığı bastırıyor musun?",
+     "kontrol": "Do, ince Fa ve Do duyuyorsun.",
+     "kurtarma": "Dudağın acırsa hemen dinlen, bastırarak çıkma.",
+     "ipucu": "Hava hızlanır, el gevşek kalır.",
+     "hedef": {
+      "notalar": "C3 F3 C3 -",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The F above C",
+      "anlatim": "Now go up from C to the upper F. C for two beats, F for two, C for two, then rest for two. The upper F is one octave above the low one.",
+      "bak": "Are you pushing the mouthpiece on the upper F?",
+      "kurtarma": "If your lip hurts, rest at once. Don't press your way up.",
+      "ipucu": "Faster air, loose hands."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kapıyı aç, kapıyı kapat",
+     "anlatim": "Üç açık sesi bir cümle yap: alt Fa, Do, üst Fa birer vuruş ve sus. Sonra tersine: üst Fa, Do, alt Fa ve sus. Kalın giden cümleyi kapanış gibi düşün.",
+     "bak": "İkinci yarı birincinin aynası mı?",
+     "kontrol": "Yükselen bir soru, inen bir yanıt duyuyorsun.",
+     "kurtarma": "İki yarıyı ayrı ayrı çalış.",
+     "ipucu": "Çık sor, in yanıtla.",
+     "hedef": {
+      "notalar": "F2 C3 F3 - F3 C3 F2 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 63
+     },
+     "en": {
+      "baslik": "Open the door, close the door",
+      "anlatim": "Turn the three open notes into a phrase: low F, C, upper F for one beat each and a rest. Then backwards: upper F, C, low F and a rest. Think of the falling half as an ending.",
+      "bak": "Is the second half a mirror of the first?",
+      "kurtarma": "Practise the halves separately.",
+      "ipucu": "Ask going up, answer going down."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa ses, uzun ses",
+     "anlatim": "Do'da kal. Bir ve ikide kısa, kopuk iki ses çal; üçte başlayan sesi dörde kadar uzatabilirsin. Dizilişte dördüncü vuruş boş görünür, orada yeni ses başlatma.",
+     "bak": "Kısa seslerin arasında hava boşluğu var mı?",
+     "kontrol": "Kısa, kısa, uzun duyuyorsun; üç kez.",
+     "kurtarma": "Kopmuyorsa sesi dilinle değil soluğunu kesip bitir.",
+     "ipucu": "Kısa, kısa, uzun.",
+     "hedef": {
+      "vurus": "X X X - X X X - X X X -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Short note, long note",
+      "anlatim": "Stay on C. Play two short, clipped notes on one and two. You may stretch the note that starts on three through beat four. The fourth beat looks empty in the pattern: start nothing new there.",
+      "bak": "Is there air between the short notes?",
+      "kurtarma": "If they won't separate, end them by stopping the breath.",
+      "ipucu": "Short, short, long."
+     }
+    }
+   ]
+  },
+  {
+   "id": "cimbasso-3",
+   "enstruman": "cimbasso",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İki küçük iniş",
+   "en": "Two small drops",
+   "alt": "2. ventil yarım, 1. ventil tam iner",
+   "alt_en": "Valve 2 drops a half, valve 1 a whole",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do'dan Si'ye",
+     "anlatim": "İkinci ventil sesi yarım basamak indirir. Do'yu açık, Si'yi 2. ventille çal. Do iki, Si iki, Do iki, Si iki vuruş. Bu dar iniş operada iç çekiş gibi duyulur.",
+     "bak": "Kol yolun sonuna kadar gidiyor mu?",
+     "kontrol": "Do'nun hemen altında komşu bir ses duyuyorsun.",
+     "kurtarma": "Ses arada kalırsa kola daha çabuk bas.",
+     "ipucu": "İki, dar iniş.",
+     "hedef": {
+      "notalar": "C3 B2 C3 B2",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "From C to B",
+      "anlatim": "Valve 2 lowers the note a half step. Play C open and B with valve 2. C, B, C, B for two beats each. This narrow drop can sound like a sigh in an opera.",
+      "bak": "Does the lever travel all the way?",
+      "kurtarma": "If the note gets stuck in between, press the lever faster.",
+      "ipucu": "Two, a narrow drop."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'dan si bemole",
+     "anlatim": "Birinci ventil bir tam ses indirir. Do açık, si bemol 1. ventille. Do, si bemol, Do birer vuruş ve sus; sonra aynısını bir kez daha yap.",
+     "bak": "Si bemol, az önceki Si'den kalın mı?",
+     "kontrol": "Bir tam basamak inip dönen iki kısa cümle duyuyorsun.",
+     "kurtarma": "Fark belirsizse Si ile si bemolü art arda çal.",
+     "ipucu": "Bir, geniş iniş.",
+     "hedef": {
+      "notalar": "C3 Bb2 C3 - C3 Bb2 C3 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "From C to B flat",
+      "anlatim": "Valve 1 lowers a whole step. C is open, B flat uses valve 1. C, B flat, C for one beat each and a rest, then the same once more.",
+      "bak": "Is B flat lower than the B you just played?",
+      "kurtarma": "If the difference is unclear, play B and B flat back to back.",
+      "ipucu": "One, a wide drop."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üst Fa'dan aynı inişler",
+     "anlatim": "Üst Fa'ya geç. 2. ventille Mi, 1. ventille mi bemol gelir. Fa iki, Mi iki, Fa iki, mi bemol iki vuruş, sonunda Fa dört vuruş.",
+     "bak": "Her dönüşte Fa aynı yerde mi?",
+     "kontrol": "Fa'dan bir dar, bir geniş iniş duyuyorsun.",
+     "kurtarma": "Fa kayarsa önce onu uzun tutup yerini ezberle.",
+     "ipucu": "Aynı kollar, üst kat.",
+     "hedef": {
+      "notalar": "F3 E3 F3 Eb3 F3",
+      "sureler": "2 2 2 2 4",
+      "tempo": 63
+     },
+     "en": {
+      "baslik": "Same drops from upper F",
+      "anlatim": "Move to the upper F. Valve 2 gives E and valve 1 gives E flat. F, E, F, E flat for two beats each, then F for four.",
+      "bak": "Is F in the same place each time?",
+      "kurtarma": "If F drifts, hold it long first and memorise its spot.",
+      "ipucu": "Same levers, upper floor."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İç çekişler",
+     "anlatim": "Üç iniş yan yana: Fa Mi, sonra Do Si, sonra Do si bemol. Her çiftin ilki iki, ikincisi bir vuruş; her çiftten sonra bir vuruş sus.",
+     "bak": "Çiftin ikinci sesi daha yumuşak mı?",
+     "kontrol": "Üç kez uzun kısa iniş ve arada sessizlik duyuyorsun.",
+     "kurtarma": "Atlamalar zorsa çiftler arasındaki susu uzat.",
+     "ipucu": "Uzun, kısa, sus.",
+     "hedef": {
+      "notalar": "F3 E3 - C3 B2 - C3 Bb2 -",
+      "sureler": "2 1 1 2 1 1 2 1 1",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Sighs",
+      "anlatim": "Three drops side by side: F E, then C B, then C B flat. The first of each pair lasts two beats, the second one. Rest one beat after each pair.",
+      "bak": "Is the second note of the pair softer?",
+      "kurtarma": "If the leaps are hard, make the rests longer.",
+      "ipucu": "Long, short, rest."
+     }
+    }
+   ]
+  },
+  {
+   "id": "cimbasso-4",
+   "enstruman": "cimbasso",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Üçüncü kol",
+   "en": "The third lever",
+   "alt": "Re ve La: bir buçuk seslik inişler",
+   "alt_en": "D and A: drops of one and a half steps",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "La sesi",
+     "anlatim": "3. ventil bir buçuk ses indirir. Do'yu açık çal, sonra 3. kola bas: La gelir. Do, La, Do, La ikişer vuruş; bu inişi Si ve si bemolle karşılaştır.",
+     "bak": "Üç inişin en genişi bu mu?",
+     "kontrol": "Do'nun altında belirgin bir aralık duyuyorsun.",
+     "kurtarma": "Yanlış kola basıyorsan parmaklarına bakarak yavaşla.",
+     "ipucu": "Üç, en geniş.",
+     "hedef": {
+      "notalar": "C3 A2 C3 A2",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The note A",
+      "anlatim": "Valve 3 lowers one and a half steps. Play C open, then press lever 3: A arrives. C, A, C, A for two beats each. Compare this drop with B and B flat.",
+      "bak": "Is this the widest of the three drops?",
+      "kurtarma": "If you hit the wrong lever, slow down and look at your fingers.",
+      "ipucu": "Three, the widest."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Re sesi",
+     "anlatim": "Aynı kol üst Fa'dan Re'ye indirir. Fa, Re, Fa, Re birer vuruş çal, sonra Do'ya geçip dört vuruş kal. Do için kolu bırak.",
+     "bak": "Re'den Do'ya geçerken kol kalktı mı?",
+     "kontrol": "İnce bölgede sallanan iki ses ve altta uzun Do duyuyorsun.",
+     "kurtarma": "Re'den sonra kısa bir sus koyabilirsin.",
+     "ipucu": "Bas Re, bırak Do.",
+     "hedef": {
+      "notalar": "F3 D3 F3 D3 C3",
+      "sureler": "1 1 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "The note D",
+      "anlatim": "The same lever takes upper F down to D. Play F, D, F, D for one beat each, then move to C and stay for four beats. Let go of the lever for C.",
+      "bak": "Did the lever come up between D and C?",
+      "kurtarma": "You may put a short rest after D.",
+      "ipucu": "Press for D, release for C."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'dan Fa'ya dört adım",
+     "anlatim": "Açık Do, 3. kolla Re, 2. kolla Mi, açık Fa. Do, Re, Mi birer vuruş, Fa üç vuruş, sonra iki vuruş nefes. Kollar: boş, üç, iki, boş.",
+     "bak": "Re'den Mi'ye parmak değişimi temiz mi?",
+     "kontrol": "Dört ses eşit adımlarla yükseliyor.",
+     "kurtarma": "Re ile Mi'yi sessizce, yalnız parmakla çalış.",
+     "ipucu": "Boş, üç, iki, boş.",
+     "hedef": {
+      "notalar": "C3 D3 E3 F3 -",
+      "sureler": "1 1 1 3 2",
+      "tempo": 63
+     },
+     "en": {
+      "baslik": "Four steps from C to F",
+      "anlatim": "Open C, D with lever 3, E with lever 2, open F. C, D and E last one beat, F lasts three, then breathe for two. The levers go none, three, two, none.",
+      "bak": "Is the swap from D to E clean?",
+      "kurtarma": "Practise D and E in silence, fingers only.",
+      "ipucu": "None, three, two, none."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım vuruşla in",
+     "anlatim": "Fa'dan inerken sesleri ikizle: Fa Fa, Mi Mi, Re Re, hepsi yarım vuruş. Do bir vuruş çalınsın. Bütün diziyi iki kez çal, sonra dinlen.",
+     "bak": "İkizlerin ikisi de eşit güçte mi?",
+     "kontrol": "İkişer ikişer inen ses çiftleri ve bir Do duyuyorsun.",
+     "kurtarma": "Dil yetişmezse sayıyı yavaşlat.",
+     "ipucu": "Çift çift merdiven.",
+     "hedef": {
+      "notalar": "F3 F3 E3 E3 D3 D3 C3 F3 F3 E3 E3 D3 D3 C3",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 1 0.5 0.5 0.5 0.5 0.5 0.5 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Down in half beats",
+      "anlatim": "Going down from F, double each note: F F, E E, D D, all half beats. Play C for one beat. Do the whole pattern twice, then rest.",
+      "bak": "Are both twins equally strong?",
+      "kurtarma": "If your tongue can't keep up, count more slowly.",
+      "ipucu": "A staircase in pairs."
+     }
+    }
+   ]
+  },
+  {
+   "id": "cimbasso-5",
+   "enstruman": "cimbasso",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Fa dizisi",
+   "en": "The F scale",
+   "alt": "Sol sesiyle alt yarıyı tamamla",
+   "alt_en": "Fill in the lower half with G",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İki kol: Sol",
+     "anlatim": "1. ve 3. kol birlikte iki buçuk ses indirir ve Do'yu Sol'e götürür. Do, Sol, Do, Sol çal, ikişer vuruş. Bu ikili biraz tiz gelebilir, dudağınla azıcık gevşet.",
+     "bak": "İki kol birlikte mi iniyor?",
+     "kontrol": "Sol, La'nın altında ve dolgun duyuluyor.",
+     "kurtarma": "Sol çıkmazsa önce La'dan ona in.",
+     "ipucu": "Bir ile üç, Sol.",
+     "hedef": {
+      "notalar": "C3 G2 C3 G2",
+      "sureler": "2 2 2 2",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "Two levers: G",
+      "anlatim": "Levers 1 and 3 together lower two and a half steps and take C to G. Play C, G, C, G for two beats each. This pair can sound a little sharp, so relax the lips slightly.",
+      "bak": "Do both levers go down together?",
+      "kurtarma": "If G won't speak, step down to it from A first.",
+      "ipucu": "One and three, G."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Alt Fa'dan Do'ya",
+     "anlatim": "Beş adım: Fa boş, Sol bir üç, La üç, si bemol bir, Do boş. İlk dördü birer vuruş, Do dört vuruş. Yavaş hava ile başla, yukarı çıktıkça hızlandır.",
+     "bak": "Sol'den La'ya yalnız 1. kol mu kalkıyor?",
+     "kontrol": "Kalın Fa'dan orta Do'ya beş basamak duyuyorsun.",
+     "kurtarma": "Üçer üçer böl: Fa Sol La, La si bemol Do.",
+     "ipucu": "Boş, bir üç, üç, bir, boş.",
+     "hedef": {
+      "notalar": "F2 G2 A2 Bb2 C3",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "From low F to C",
+      "anlatim": "Five steps: F none, G one-three, A three, B flat one, C none. The first four last one beat and C lasts four. Start with slow air and speed it up as you climb.",
+      "bak": "From G to A, does only lever 1 lift?",
+      "kurtarma": "Split it into threes: F G A, A B flat C.",
+      "ipucu": "None, one-three, three, one, none."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bir sekizli",
+     "anlatim": "Bütün diziyi çal: Fa, Sol, La, si bemol, Do, Re, Mi, Fa. Sekiz ses, sekiz vuruş. Do ortadaki dinlenme yeridir, gerekirse orada nefes al.",
+     "bak": "Do'dan sonra kollar üç, iki, boş mu?",
+     "kontrol": "Alt Fa'dan üst Fa'ya kesintisiz yol duyuyorsun.",
+     "kurtarma": "Do'ya kadar öğren, sonra kalanını ekle.",
+     "ipucu": "Fa'dan Fa'ya.",
+     "hedef": {
+      "notalar": "F2 G2 A2 Bb2 C3 D3 E3 F3",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "One octave",
+      "anlatim": "Play the whole scale: F, G, A, B flat, C, D, E, F. Eight notes, eight beats. C in the middle is the resting place, breathe there if you need to.",
+      "bak": "After C, do the levers go three, two, none?",
+      "kurtarma": "Learn it up to C, then add the rest.",
+      "ipucu": "From F to F."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dönerek in",
+     "anlatim": "Üst Fa'dan aşağı üçlü gruplarla in: Fa Mi Re, sonra Re Do si bemol, sonra La Sol Fa. Her grubun ardından bir vuruş sus.",
+     "bak": "Son grup alt Fa'da mı duruyor?",
+     "kontrol": "Üç inen grup duyuyorsun, her biri bir öncekinden kalın.",
+     "kurtarma": "Yorulursan her grubun arasında dinlen.",
+     "ipucu": "Üç, sus, üç, sus, üç.",
+     "hedef": {
+      "notalar": "F3 E3 D3 - D3 C3 Bb2 - A2 G2 F2 -",
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Down in turns",
+      "anlatim": "Come down from the upper F in groups of three: F E D, then D C B flat, then A G F. Rest one beat after each group.",
+      "bak": "Does the last group stop on low F?",
+      "kurtarma": "If you tire, take a longer rest between groups.",
+      "ipucu": "Three, rest, three, rest, three."
+     }
+    }
+   ]
+  },
+  {
+   "id": "cimbasso-6",
+   "enstruman": "cimbasso",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Opera çukurunda",
+   "en": "In the opera pit",
+   "alt": "Trombonların altını doldur",
+   "alt_en": "Fill in below the trombones",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Vur ve sön",
+     "anlatim": "Verdi ve Puccini operalarında bu çalgı trombonların altındaki en kalın sestir. Do'da kısa ve güçlü başla, sesi hemen söndür. Yalnız her ölçünün birinde çal. Kulağın için uzun süre sert çalma.",
+     "bak": "Ses başta güçlü, sonra yumuşak mı?",
+     "kontrol": "Vurgulu bir başlangıç, sönen bir ses, uzun bir boşluk duyuyorsun.",
+     "kurtarma": "Başlangıç patlıyorsa havayı azalt.",
+     "ipucu": "Vur, sön, bekle.",
+     "hedef": {
+      "vurus": "X - - - X - - - X - - -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Strike and fade",
+      "anlatim": "In operas by Verdi and Puccini this is the lowest voice under the trombones. On C start short and strong, then let the sound fade at once. Play only on beat one of each bar. For your ears' sake, don't play hard for long.",
+      "bak": "Is the note strong first and soft after?",
+      "kurtarma": "If the start explodes, use less air.",
+      "ipucu": "Strike, fade, wait."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç katlı kapanış",
+     "anlatim": "Bir sahne kapanışı kur: Do bir vuruş, sus, Do bir vuruş, sus. Sonra si bemol, Sol birer vuruş ve alt Fa iki vuruş. Son sesi en dolgun yap.",
+     "bak": "Son Fa ötekilerden uzun mu?",
+     "kontrol": "İki beklemeli Do, iki adım ve kalın bir bitiş duyuyorsun.",
+     "kurtarma": "Sol'de takılırsan Sol Fa'yı ayrıca çal.",
+     "ipucu": "Bekle, bekle, in, otur.",
+     "hedef": {
+      "notalar": "C3 - C3 - Bb2 G2 F2",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "A three-level ending",
+      "anlatim": "Build the end of a scene: C for one beat, rest, C for one beat, rest. Then B flat and G for one beat each and low F for two. Make the last note the fullest.",
+      "bak": "Is the last F longer than the others?",
+      "kurtarma": "If you trip on G, practise G F by itself.",
+      "ipucu": "Wait, wait, step down, sit."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Şarkıcının altında",
+     "anlatim": "Şarkıcı uzun ses tutarken bas yürür. Fa, Do, La, Do birer vuruş; sonra si bemol, Do, alt Fa birer vuruş ve sus. Yumuşak çal, birinin şarkısını bastırma.",
+     "bak": "Sesler birbirine yakın yükseklikte güçlü mü?",
+     "kontrol": "Sakin yürüyen bir bas ve kısa bir bitiş duyuyorsun.",
+     "kurtarma": "Do'dan La'ya geçişi dört kez dene.",
+     "ipucu": "Bas taşır, bağırmaz.",
+     "hedef": {
+      "notalar": "F2 C3 A2 C3 Bb2 C3 F2 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 69
+     },
+     "en": {
+      "baslik": "Under the singer",
+      "anlatim": "While the singer holds a long note, the bass walks. F, C, A, C for one beat each, then B flat, C, low F for one beat each and a rest. Play softly and don't cover the song.",
+      "bak": "Are the notes about equally loud?",
+      "kurtarma": "Try the change from C to A four times.",
+      "ipucu": "The bass carries, it doesn't shout."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Perde inerken",
+     "anlatim": "Bu ders için yazılmış küçük parça. Üst Fa iki, Mi bir, Re bir. Do iki, La iki. Si bemol, Sol, Do birer vuruş ve sus. En sonda alt Fa dört vuruş.",
+     "bak": "Parça en kalın Fa'da mı bitiyor?",
+     "kontrol": "Yukarıdan aşağı sakin bir iniş ve uzun son ses duyuyorsun.",
+     "kurtarma": "Her ölçüyü ayrı çalış, sonra ikişer ikişer birleştir.",
+     "ipucu": "Perde iner, Fa kalır.",
+     "hedef": {
+      "notalar": "F3 E3 D3 C3 A2 Bb2 G2 C3 - F2",
+      "sureler": "2 1 1 2 2 1 1 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "As the curtain falls",
+      "anlatim": "A small piece written for this lesson. Upper F for two, E one, D one. C two, A two. B flat, G and C for one beat each and a rest. At the end low F for four.",
+      "bak": "Does the piece end on the lowest F?",
+      "kurtarma": "Practise each bar alone, then join them in twos.",
+      "ipucu": "The curtain falls, F remains."
+     }
+    }
+   ]
+  }
+ ]
+}

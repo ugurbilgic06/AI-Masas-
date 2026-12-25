@@ -1,0 +1,492 @@
+{
+ "dersler": [
+  {
+   "id": "lambeg-drum-1",
+   "enstruman": "lambeg-drum",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dev davulun önünde",
+   "en": "In front of the giant drum",
+   "alt": "Kayış, kamışlar ve tek vuruş",
+   "alt_en": "Strap, canes and single strokes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kulağın ve sırtın",
+     "anlatim": "Lambeg, Kuzey İrlanda'nın Ulster bölgesinden dev bir davuldur. 16-18 kilo gelir, sesi 120 desibeli bulur. Kulaklık takmadan çalma, yanındakiler de taksın. Boyun kayışını yardımla tak; boynun ya da belin ağrırsa hemen bırak.",
+     "bak": "Kulaklığın takılı mı?",
+     "kontrol": "Kulakların korunuyor ve ağrı duymadan duruyorsun.",
+     "kurtarma": "Davul ağırsa sağlam bir sehpaya koyup çalış.",
+     "ipucu": "Önce kulaklık, sonra kayış.",
+     "en": {
+      "baslik": "Your ears and your back",
+      "anlatim": "The Lambeg is a giant drum from Ulster, in the north of Ireland. It weighs 16 to 18 kilos and can reach 120 decibels. Never play without ear defenders, and have others nearby wear them too. Get help with the neck strap, and stop at once if your neck or back hurts.",
+      "bak": "Are your ear defenders on?",
+      "kurtarma": "If the drum is too heavy, practise with it on a sturdy stand.",
+      "ipucu": "Ear defenders first, then the strap."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Kamışlar içe baksın",
+     "anlatim": "Davul karnının önünde yan durur; bir derisi sağında, öteki solundadır. Her eline eğri bir kamış al, eğrisi içe baksın. Kayışı öyle ayarla ki ön kolların yere paralelken kamışlar derinin ortasını boydan boya kessin.",
+     "bak": "Ön kolların yere paralel mi?",
+     "kontrol": "Kamışlar iki derinin de ortasına uzanıyor.",
+     "kurtarma": "Kamış ortayı bulmuyorsa kayışı kısalt ya da uzat.",
+     "ipucu": "Eğri içe, kamış ortaya.",
+     "en": {
+      "baslik": "Canes curve inwards",
+      "anlatim": "The drum sits sideways against your belly, one skin on your right and one on your left. Take a curved cane in each hand, with the curve pointing inwards. Set the strap so that the canes strike across the centre while your forearms are level with the ground.",
+      "bak": "Are your forearms level?",
+      "kurtarma": "If the canes miss the centre, shorten or lengthen the strap.",
+      "ipucu": "Curve in, cane across the centre."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sağ, bir sol",
+     "anlatim": "Burada tek harf var: D, derinin ortasına bir kamış vuruşu. İki deri aynı perdeye gerilir, o yüzden iki elin sesi eş olmalı. Çizgi sustur. Dört D'yi sağ, sol, sağ, sol çal. Hafif vur.",
+     "bak": "İki deri aynı ses veriyor mu?",
+     "kontrol": "Sağ ve sol vuruşlar kulağına aynı geliyor.",
+     "kurtarma": "Davulun yoksa iki yastığa iki çubukla vur.",
+     "ipucu": "İki el, tek ses.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One right, one left",
+      "anlatim": "There is only one letter here: D, a cane stroke across the centre of the skin. Both skins are tightened to the same pitch, so your two hands should sound alike. A dash is a rest. Play the four Ds right, left, right, left. Strike lightly.",
+      "bak": "Do both skins give the same sound?",
+      "kurtarma": "No drum? Tap two cushions with two sticks.",
+      "ipucu": "Two hands, one sound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hep aynı yere",
+     "anlatim": "Bu alıştırmada dört vuruş ard arda gelir, sonra dört sayı susarsın. Kamışların her seferinde aynı yere, aynı açıyla insin. Tutarlı ses böyle çıkar.",
+     "bak": "Kamış derinin aynı yerine mi iniyor?",
+     "kontrol": "Dört vuruşun gücü de sesi de birbirine benziyor.",
+     "kurtarma": "Kayıyorsa daha alçaktan, daha hafif vur.",
+     "ipucu": "Aynı yer, aynı açı.",
+     "hedef": {
+      "desen": "DDDD----",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Always the same spot",
+      "anlatim": "In this exercise four strokes come in a row, then you rest for four counts. Let the canes land on the same spot at the same angle every time. That is how you get an even sound.",
+      "bak": "Does the cane land on the same place?",
+      "kurtarma": "If it wanders, strike more softly from lower down.",
+      "ipucu": "Same spot, same angle."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lambeg-drum-2",
+   "enstruman": "lambeg-drum",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "I Think I Can Drum",
+   "en": "I Think I Can Drum",
+   "alt": "Armagh'da ilk öğrenilen ritim",
+   "alt_en": "The first rhythm learnt in Armagh",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa kısa uzun",
+     "anlatim": "Lambeg ritimleri kulaktan, tekerlemelerle öğrenilirdi. Önce bir parça: iki kısa, sonra iki uzun vuruş. “Ta-ka tum tum” diye söyle, sonra çal. Parça iki kez gelir.",
+     "bak": "Kısalar ilk uzuna bitişik mi?",
+     "kontrol": "Söylediğin ile çaldığın aynı sırada gidiyor.",
+     "kurtarma": "Ellerin dolanırsa önce yalnız söyle.",
+     "ipucu": "Ta-ka tum tum.",
+     "hedef": {
+      "desen": "DDD-D-DDD-D-",
+      "tempo": 50,
+      "bolum": 6
+     },
+     "en": {
+      "baslik": "Short short long",
+      "anlatim": "Lambeg rhythms were learnt by ear, often with rhymes. Start with one piece: two short strokes, then two long ones. Say \"ta-ka tum tum\", then play it. The piece comes twice.",
+      "bak": "Do the short ones run straight into the first long one?",
+      "kurtarma": "If your hands tangle, just say it first.",
+      "ipucu": "Ta-ka tum tum."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Parça ve cevabı",
+     "anlatim": "Şimdi parçadan sonra iki vuruş daha gelir: biri uzun bekler, öbürü kısadır. “Ta-ka tum tum, tuum, tum” de ve çal. Bu, ritmin birinci ölçüsüdür; iki kez dön.",
+     "bak": "Uzun vuruştan sonra bekliyor musun?",
+     "kontrol": "Uzun vuruştan sonraki boşluğu duyuyorsun.",
+     "kurtarma": "Acele ediyorsan “tuum” sözünü uzat.",
+     "ipucu": "Tuum bekler, tum koşar.",
+     "hedef": {
+      "desen": "DDD-D-D---D-DDD-D-D---D-",
+      "tempo": 50,
+      "bolum": 6
+     },
+     "en": {
+      "baslik": "The piece and its answer",
+      "anlatim": "Now two more strokes follow the piece: one waits, the other is short. Say \"ta-ka tum tum, tuum, tum\" and play it. This is the first bar of the rhythm; go round twice.",
+      "bak": "Do you wait after the long stroke?",
+      "kurtarma": "If you rush, stretch the word \"tuum\".",
+      "ipucu": "Tuum waits, tum runs."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ritmin tamamı",
+     "anlatim": "I Think I Can Drum, Armagh'da genellikle ilk öğrenilen geleneksel ritimdir. Birinci ölçüyü iki kez çal, sonra “ta-ka tum tum” parçasını iki kez, en sonda parça ve tek uzun vuruş.",
+     "bak": "Üçüncü ölçüde parça iki kez geldi mi?",
+     "kontrol": "Dört ölçüyü durmadan bitiriyorsun.",
+     "kurtarma": "Kaybolursan her ölçüyü ayrı ayrı çal.",
+     "ipucu": "Aynı, aynı, çift, bitiş.",
+     "hedef": {
+      "desen": "DDD-D-D---D-DDD-D-D---D-DDD-D-DDD-D-DDD-D-D-----",
+      "tempo": 50,
+      "bolum": 6
+     },
+     "en": {
+      "baslik": "The whole rhythm",
+      "anlatim": "I Think I Can Drum is a traditional rhythm, typically the first one learnt in Armagh. Play the first bar twice, then the \"ta-ka tum tum\" piece twice, and end with the piece and one long stroke.",
+      "bak": "Did the piece come twice in the third bar?",
+      "kurtarma": "If you get lost, play each bar on its own.",
+      "ipucu": "Same, same, double, end."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lambeg-drum-3",
+   "enstruman": "lambeg-drum",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Three and Seven",
+   "en": "Three and Seven",
+   "alt": "Antrim'den dörtlü bir ritim",
+   "alt_en": "A rhythm in four from Antrim",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa cümle",
+     "anlatim": "Antrim yöresinin Three and Seven ritmi dört sayılıdır. İlk ölçü: iki orta vuruş, “ta-ka tum”, sonra üçüncü sayıda tek vuruş ve uzun bekleyiş. Toplam altı vuruş var.",
+     "bak": "Son vuruştan sonra bir sayı boş kaldı mı?",
+     "kontrol": "Üçüncü sayıdaki vuruş tek başına çınlıyor.",
+     "kurtarma": "“Tum tum, ta-ka tum, tuuum” diye söyle.",
+     "ipucu": "Altı vuruş, sonra nefes.",
+     "hedef": {
+      "desen": "D-D-DDD-D-------",
+      "tempo": 60,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "The short phrase",
+      "anlatim": "Three and Seven, from County Antrim, is counted in four. First bar: two medium strokes, \"ta-ka tum\", then one stroke on beat three and a long wait. That makes six strokes.",
+      "bak": "Was one whole beat left empty after the last stroke?",
+      "kurtarma": "Say \"tum tum, ta-ka tum, tuuum\".",
+      "ipucu": "Six strokes, then breathe."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun cümle",
+     "anlatim": "İkinci ölçüde bekleyiş yoktur: iki orta vuruş, “ta-ka tum” iki kez, sonra yine iki orta vuruş. Toplam on vuruş. Ellerini sırayla kullanıp çal.",
+     "bak": "“Ta-ka tum” tam iki kez mi?",
+     "kontrol": "Ölçü boyunca vuruşlar kesilmeden akıyor.",
+     "kurtarma": "On vuruş çoksa ortadan ikiye böl.",
+     "ipucu": "Tum tum, ta-ka tum, ta-ka tum, tum tum.",
+     "hedef": {
+      "desen": "D-D-DDD-DDD-D-D-",
+      "tempo": 60,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "The long phrase",
+      "anlatim": "The second bar has no wait: two medium strokes, \"ta-ka tum\" twice, then two medium strokes again. Ten strokes in all. Play it with alternating hands.",
+      "bak": "Is \"ta-ka tum\" there exactly twice?",
+      "kurtarma": "If ten strokes are too many, split the bar in half.",
+      "ipucu": "Tum tum, ta-ka tum, ta-ka tum, tum tum."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa, uzun, kısa",
+     "anlatim": "Ritmin ilk üç ölçüsünü birleştir: kısa cümle, uzun cümle, yine kısa cümle. Asıl ritim bundan uzundur, sen başını çalıyorsun. Bekleyişleri kısaltma.",
+     "bak": "Kısa cümlelerin sonunda bekledin mi?",
+     "kontrol": "Üç cümlenin nerede başlayıp bittiğini duyuyorsun.",
+     "kurtarma": "Ayağınla dört sayı vur.",
+     "ipucu": "Kısa, uzun, kısa.",
+     "hedef": {
+      "desen": "D-D-DDD-D-------D-D-DDD-DDD-D-D-D-D-DDD-D-------",
+      "tempo": 60,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Short, long, short",
+      "anlatim": "Join the first three bars of the rhythm: short phrase, long phrase, short phrase. The full rhythm is longer; you are playing its opening. Do not cut the waits short.",
+      "bak": "Did you wait at the end of the short phrases?",
+      "kurtarma": "Tap four beats with your foot.",
+      "ipucu": "Short, long, short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lambeg-drum-4",
+   "enstruman": "lambeg-drum",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yuvarlama ve salınım",
+   "en": "The roll and the swing",
+   "alt": "Bir sayıyı üçe bölmek",
+   "alt_en": "Splitting one beat into three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıda üç vuruş",
+     "anlatim": "Lambeg'de kısa yuvarlama çoğu kez bir sayıya üç eşit vuruştur. Tek vuruş ile yuvarlamayı sırayla çal: “bir, bi-ri-ki, bir, bi-ri-ki.” Eller sırayla gelir.",
+     "bak": "Üç vuruş eşit aralıklı mı?",
+     "kontrol": "Yuvarlamadaki üç vuruş eşit duyuluyor.",
+     "kurtarma": "İkinci vuruş kaçıyorsa daha yavaş söyle.",
+     "ipucu": "Bir, bi-ri-ki.",
+     "hedef": {
+      "desen": "D--DDDD--DDD",
+      "tempo": 60,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Three strokes in a beat",
+      "anlatim": "On the Lambeg a short roll is often three even strokes in one beat. Alternate a single stroke and a roll: \"one, trip-a-let, one, trip-a-let.\" The hands take turns.",
+      "bak": "Are the three strokes evenly spaced?",
+      "kurtarma": "If the second one slips, say it more slowly.",
+      "ipucu": "One, trip-a-let."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Salınan ikili",
+     "anlatim": "Birçok ritimde ikinci vuruş biraz gecikir, buna salınım denir. Üç vuruşun ortasını sus: “bi, sus, ki.” D-D böyle çıkar. Dört sayıda dört kez çal.",
+     "bak": "İkinci vuruş biraz geç mi geliyor?",
+     "kontrol": "Ritim düz yürümüyor, sallanıyor.",
+     "kurtarma": "Eşit çıkıyorsa önce yuvarlamayı söyle, ortasını sus.",
+     "ipucu": "Uzun kısa, uzun kısa.",
+     "hedef": {
+      "desen": "D-DD-DD-DD-D",
+      "tempo": 60,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "The swinging pair",
+      "anlatim": "In many rhythms the second stroke comes a little late; this is called swing. Leave out the middle of the three strokes: \"trip, rest, let.\" That gives D-D. Play it four times over four beats.",
+      "bak": "Does the second stroke come a little late?",
+      "kurtarma": "If they are even, say the roll and leave out its middle.",
+      "ipucu": "Long short, long short."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkisi bir arada",
+     "anlatim": "Bu alıştırmada sıra şöyle: tek vuruş, yuvarlama, salınan ikili, tek vuruş. Dört sayının her birinde ne geldiğini önce söyle, sonra çal. İki kez dön.",
+     "bak": "Üçüncü sayıda iki vuruş mu var?",
+     "kontrol": "Her sayıda kaç vuruş olduğunu duyarak söylüyorsun.",
+     "kurtarma": "Karışırsa her sayıyı ayrı çalış.",
+     "ipucu": "Bir, üç, iki, bir.",
+     "hedef": {
+      "desen": "D--DDDD-DD--D--DDDD-DD--",
+      "tempo": 60,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Both together",
+      "anlatim": "The order in this exercise is: single stroke, roll, swinging pair, single stroke. Say what comes on each of the four beats, then play. Go round twice.",
+      "bak": "Are there two strokes on beat three?",
+      "kurtarma": "If you mix them up, practise each beat alone.",
+      "ipucu": "One, three, two, one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lambeg-drum-5",
+   "enstruman": "lambeg-drum",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Kingshill Single Time",
+   "en": "Kingshill Single Time",
+   "alt": "Down'dan salınan bir ritim",
+   "alt_en": "A swinging rhythm from County Down",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bekle, sonra yürü",
+     "anlatim": "Kingshill Single Time, County Down'dan geleneksel bir ritimdir. İlk ölçüde birde ve dörtte birer vuruş var. İkinci ölçü: tek, yuvarlama, tek, tek. İkisini art arda çal.",
+     "bak": "İlk vuruştan sonra iki sayı bekledin mi?",
+     "kontrol": "Birinci ölçünün boşluğu acele etmeden doluyor.",
+     "kurtarma": "Beklerken “iki, üç” diye say.",
+     "ipucu": "Bir... dört, sonra yürü.",
+     "hedef": {
+      "desen": "D--------D--D--DDDD--D--",
+      "tempo": 72,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Wait, then walk",
+      "anlatim": "Kingshill Single Time is a traditional rhythm from County Down. The first bar has one stroke on beat one and one on beat four. Second bar: single, roll, single, single. Play the two in a row.",
+      "bak": "Did you wait two beats after the first stroke?",
+      "kurtarma": "Count \"two, three\" while you wait.",
+      "ipucu": "One... four, then walk."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşluktan gelen vuruş",
+     "anlatim": "Üçüncü ölçü: yuvarlama, tek vuruş, salınan ikili, sonra sus ve sayının en sonunda tek vuruş. Son vuruş dördüncü sayının başında değil, ucundadır. İki kez çal.",
+     "bak": "Dördüncü sayının başı boş mu?",
+     "kontrol": "Ayağın dörtte, elin hemen ardından vuruyor.",
+     "kurtarma": "Dörtte ayağını vur, elin ardından gelsin.",
+     "ipucu": "Ayak önce, el sonra.",
+     "hedef": {
+      "desen": "DDDD--D-D--DDDDD--D-D--D",
+      "tempo": 66,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "The stroke from the gap",
+      "anlatim": "Third bar: roll, single stroke, swinging pair, then a rest and one stroke at the very end of the beat. That last stroke is not on beat four but on its tail. Play it twice.",
+      "bak": "Is the start of beat four empty?",
+      "kurtarma": "Tap your foot on four and let the hand follow.",
+      "ipucu": "Foot first, hand after."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun yuvarlama",
+     "anlatim": "Dördüncü ölçü: birde tek vuruş, sonra üç sayı boyunca yuvarlama, yani dokuz eşit vuruş. Kollarını sıkma, vuruşları küçük tut. İki kez çal.",
+     "bak": "Dokuz vuruş da eşit mi?",
+     "kontrol": "Yuvarlama sonuna kadar aynı hızda gidiyor.",
+     "kurtarma": "Bileğin ya da kolun yorulursa dur, dinlen.",
+     "ipucu": "Bir ve dokuz.",
+     "hedef": {
+      "desen": "D--DDDDDDDDDD--DDDDDDDDD",
+      "tempo": 60,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "The long roll",
+      "anlatim": "Fourth bar: a single stroke on one, then a roll for three beats, which is nine even strokes. Keep your arms loose and the strokes small. Play it twice.",
+      "bak": "Are all nine strokes even?",
+      "kurtarma": "If your wrist or arm gets tired, stop and rest.",
+      "ipucu": "One and nine."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört ölçü birden",
+     "anlatim": "Şimdi dört ölçüyü sırayla bağla: bekleyen ölçü, yürüyen ölçü, boşluklu ölçü, uzun yuvarlama. Bu, ritmin açılışıdır; tamamı on altı ölçü sürer.",
+     "bak": "Ölçü değişirken hız aynı kalıyor mu?",
+     "kontrol": "Dört ölçü tek nefeste akıyor.",
+     "kurtarma": "Takılırsan ölçüleri ikişer ikişer birleştir.",
+     "ipucu": "Bekle, yürü, boşluk, yuvarla.",
+     "hedef": {
+      "desen": "D--------D--D--DDDD--D--DDDD--D-D--DD--DDDDDDDDD",
+      "tempo": 66,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "All four bars",
+      "anlatim": "Now join the four bars in order: the waiting bar, the walking bar, the bar with the gap, the long roll. This is the opening of the rhythm; the whole thing lasts sixteen bars.",
+      "bak": "Does the speed stay the same as the bars change?",
+      "kurtarma": "If you get stuck, join the bars two at a time.",
+      "ipucu": "Wait, walk, gap, roll."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lambeg-drum-6",
+   "enstruman": "lambeg-drum",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Davulu dolu tut",
+   "en": "Keep the drum filled",
+   "alt": "Vurgu, hız ve küçük bir gösteri",
+   "alt_en": "Accents, speed and a small performance",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki deri birden",
+     "anlatim": "Çoğu vuruşta eller sırayla gelir. Vurgu istenince iki deriye aynı anda vurulur. Bu alıştırmada her dörtlünün ilk D'sini iki elle birden, öbürlerini sırayla çal. Ses artar, kulaklığın takılı olsun.",
+     "bak": "İki kamış aynı anda mı iniyor?",
+     "kontrol": "Her dörtlünün başı ötekilerden dolgun çıkıyor.",
+     "kurtarma": "İki ses duyuyorsan daha alçaktan başla.",
+     "ipucu": "Vurgu iki elle.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 84,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Both skins at once",
+      "anlatim": "Most strokes take turns between the hands. For an accent, both skins are struck at the same time. In this exercise play the first D of each four with both hands, the others in turn. It gets louder, so keep your ear defenders on.",
+      "bak": "Do both canes land together?",
+      "kurtarma": "If you hear two sounds, start from lower down.",
+      "ipucu": "Accents use both hands."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dinle ve hız seç",
+     "anlatim": "Çınlaması uzun bir davul biraz yavaş çalınır, sesi yayılsın diye. Çabuk susan davul daha sık vuruş ister. I Think I Can Drum'ın üçüncü ölçüsünü iki kez çal ve davulunun nasıl sustuğunu dinle.",
+     "bak": "Vuruşların arası boş mu, dolu mu?",
+     "kontrol": "Davulunun sesinin ne kadar sürdüğünü anlatabiliyorsun.",
+     "kurtarma": "Boş geliyorsa biraz hızlan, boğuksa yavaşla.",
+     "ipucu": "Hızı davul söyler.",
+     "hedef": {
+      "desen": "DDD-D-DDD-D-DDD-D-DDD-D-",
+      "tempo": 56,
+      "bolum": 6
+     },
+     "en": {
+      "baslik": "Listen and choose a speed",
+      "anlatim": "A drum that rings on is played a little slower so the sound can spread. A drum that dies quickly wants busier strokes. Play the third bar of I Think I Can Drum twice and listen to how your drum fades.",
+      "bak": "Is the space between strokes empty or full?",
+      "kurtarma": "If it feels empty, speed up a little; if blurred, slow down.",
+      "ipucu": "The drum tells you the speed."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük gösterin",
+     "anlatim": "Yarışmalarda davulcu bildiği ritimleri serbestçe birleştirir. Bu düzen ders için yazıldı: Three and Seven'ın kısa cümlesi, uzun cümlesi, en sonda dört eşit vuruş. Son vuruştan sonra kamışları deriden uzak tut.",
+     "bak": "Dört son vuruş eşit mi?",
+     "kontrol": "Son vuruş susana dek bekliyorsun.",
+     "kurtarma": "Bitişte hızlanıyorsan yüksek sesle say.",
+     "ipucu": "Kısa, uzun, dört vuruş.",
+     "hedef": {
+      "desen": "D-D-DDD-D-------D-D-DDD-DDD-D-D-D---D---D---D---",
+      "tempo": 63,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Your small performance",
+      "anlatim": "In competitions drummers freely combine rhythms they know. This plan was written for the lesson: the short phrase of Three and Seven, the long phrase, then four even strokes. After the last one, keep the canes off the skin.",
+      "bak": "Are the last four strokes even?",
+      "kurtarma": "If you speed up at the end, count aloud.",
+      "ipucu": "Short, long, four strokes."
+     }
+    }
+   ]
+  }
+ ]
+}

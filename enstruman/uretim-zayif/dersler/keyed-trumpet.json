@@ -1,0 +1,508 @@
+{
+ "dersler": [
+  {
+   "id": "keyed-trumpet-1",
+   "enstruman": "keyed-trumpet",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yumuşak bir başlangıç",
+   "en": "A gentle start",
+   "alt": "Tut, dilini yumuşat, ilk sesi bul",
+   "alt_en": "Hold it, soften your tongue, find a first note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yatay tut, sol elle aç",
+     "anlatim": "Trompeti yatay tut. Sol elinin parmakları perdelerin üstünde dursun, sağ elin çalgıyı taşısın. Viyana tipi çalgıda böyledir. İtalyan yapımlarında perdeler çoğu kez sağ eldedir, kendi çalgına bak.",
+     "bak": "Perdelerin hepsi kapalı mı?",
+     "kontrol": "Boru yatay duruyor, parmakların perdelere basmadan değiyor.",
+     "kurtarma": "Bileğin geriliyorsa çalgıyı indir ve omuzlarını gevşet.",
+     "ipucu": "Bir el taşır, bir el açar.",
+     "en": {
+      "baslik": "Level, with the left hand on the keys",
+      "anlatim": "Hold the trumpet level. Rest your left fingers on the keys and carry the instrument with your right hand. That is the Viennese way. On Italian instruments the keys are often for the right hand, so check yours.",
+      "bak": "Are all the keys closed?",
+      "kurtarma": "If your wrist tightens, lower the trumpet and loosen your shoulders.",
+      "ipucu": "One hand carries, one hand opens."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dilin fısıldasın",
+     "anlatim": "Bütün perdeler kapalı kalsın. Dudaklarını ağızlıkta titreştir ve her X için dilinle yumuşak bir ses başlat. Birde ve üçte çal, ikide ve dörtte sus. Sert vurursan ses çatlar. Başın dönerse bırak ve dinlen.",
+     "bak": "Ses patlayarak mı, yumuşakça mı başlıyor?",
+     "kontrol": "Dört kısa ses ve aralarında dört sessizlik duyuyorsun.",
+     "kurtarma": "Ses çıkmazsa daha az hava ver ve dudaklarını hafif kapat.",
+     "ipucu": "Az güç, temiz ses.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Let your tongue whisper",
+      "anlatim": "Keep every key closed. Buzz your lips in the mouthpiece and start a soft note with your tongue for each X. Play on one and three, rest on two and four. A hard attack splits the note. If you feel dizzy, stop and rest.",
+      "bak": "Does the note burst out or begin softly?",
+      "kurtarma": "If nothing sounds, use less air and close your lips lightly.",
+      "ipucu": "Less force, cleaner note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Evdeki ses",
+     "anlatim": "Mi bemol bu çalgının ev sesidir. Perdeler kapalıyken çalınır. Üç kez üç vuruş uzat, her birinden sonra bir vuruş nefes al. Aradığın ses kalın Mi bemol: üstte ve altta başka sesler de çıkabilir.",
+     "bak": "Ses baştan sona aynı yükseklikte mi?",
+     "kontrol": "Üç uzun sesin hepsi aynı ses.",
+     "kurtarma": "Ses yukarı kaçarsa dudaklarını biraz gevşet.",
+     "ipucu": "Perde yok, yalnız dudak.",
+     "hedef": {
+      "notalar": "Eb4 - Eb4 - Eb4 -",
+      "sureler": "3 1 3 1 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The home note",
+      "anlatim": "E flat is home on this trumpet. It sounds with all keys closed. Hold it three times for three beats and breathe for one beat after each. You want the lower E flat: other notes can pop out above and below it.",
+      "bak": "Does the pitch stay level from start to end?",
+      "kurtarma": "If the note jumps up, loosen your lips a little.",
+      "ipucu": "No keys, only lips."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-trumpet-2",
+   "enstruman": "keyed-trumpet",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Perdesiz üç ses",
+   "en": "Three notes with no keys",
+   "alt": "Yalnız dudağınla ses değiştir",
+   "alt_en": "Change notes with your lips alone",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Bir basamak yukarı",
+     "anlatim": "Perdelere dokunma. Önce Mi bemol, sonra Sol çal. Sol için dudaklarını biraz sıkılaştır, daha sert üfleme. Çalgı şimdi eski doğal trompet gibi davranır.",
+     "bak": "Parmakların kıpırdamadan ses değişti mi?",
+     "kontrol": "İkinci ses birinciden belirgin biçimde ince.",
+     "kurtarma": "Sol çıkmazsa önce iki sesi ağzınla mırıldan.",
+     "ipucu": "Dudak merdiveni çıkar.",
+     "hedef": {
+      "notalar": "Eb4 G4 Eb4 G4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "One step up",
+      "anlatim": "Leave the keys alone. Play E flat, then G. For the G firm your lips a little, but do not blow harder. Right now the instrument behaves like an old natural trumpet.",
+      "bak": "Did the note change while your fingers stayed still?",
+      "kurtarma": "If G will not speak, hum the two notes first.",
+      "ipucu": "The lips climb the ladder."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üçüncü ses: Si bemol",
+     "anlatim": "Şimdi üç sesi sırayla çık: Mi bemol, Sol, Si bemol. Son sesi iki vuruş tut. Sonra aynı yoldan in. Bunların hepsi perdeler kapalıyken gelir.",
+     "bak": "En ince seste omzun kalkıyor mu?",
+     "kontrol": "Üç ayrı ses çıkıyor, inerken aynı üç sesi duyuyorsun.",
+     "kurtarma": "Si bemol sıkışırsa Mi bemol ile Sol arasında biraz daha çalış.",
+     "ipucu": "Üç basamak yukarı, üç aşağı.",
+     "hedef": {
+      "notalar": "Eb4 G4 Bb4 Bb4 G4 Eb4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A third note: B flat",
+      "anlatim": "Now climb three notes in order: E flat, G, B flat. Hold the last one for two beats, then come down the same way. All of them sound with the keys closed.",
+      "bak": "Do your shoulders rise on the highest note?",
+      "kurtarma": "If B flat feels tight, spend longer between E flat and G.",
+      "ipucu": "Three steps up, three down."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küçük boru çağrısı",
+     "anlatim": "Bu kısa çağrı alıştırma için yazıldı. İki kısa Mi bemol, bir uzun Sol; sonra iki kısa Sol, bir uzun Si bemol. Kısalar yarım vuruş sürer. Bittiğinde dudaklarını dinlendir.",
+     "bak": "Kısa sesler birbirine yapışıyor mu?",
+     "kontrol": "Her uzun sesten önce iki ayrı kısa ses duyuyorsun.",
+     "kurtarma": "Yapışıyorsa önce ritmi sessizce dilinle söyle.",
+     "ipucu": "Kısa kısa uzun.",
+     "hedef": {
+      "notalar": "Eb4 Eb4 G4 G4 G4 Bb4",
+      "sureler": "0.5 0.5 3 0.5 0.5 3",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "A small trumpet call",
+      "anlatim": "This short call was written for practice. Two short E flats and a long G, then two short Gs and a long B flat. The short ones last half a beat. Rest your lips when you finish.",
+      "bak": "Do the short notes stick together?",
+      "kurtarma": "If they do, whisper the rhythm with your tongue first.",
+      "ipucu": "Short short long."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-trumpet-3",
+   "enstruman": "keyed-trumpet",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İkinci perde açılıyor",
+   "en": "The second key opens",
+   "alt": "Fa sesini iki basamağın arasına koy",
+   "alt_en": "Place F between two steps",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sessizce aç kapa",
+     "anlatim": "Geniş uçtan başlayarak say: oraya en yakın perde birincidir. Perde basınca açılır, bırakınca kapanır. Üflemeden ikinci perdeyi dört kez yavaşça aç kapa.",
+     "bak": "Perde bırakınca tam kapanıyor mu?",
+     "kontrol": "Perde her seferinde kendiliğinden yerine dönüyor.",
+     "kurtarma": "Hava kaçıran perdeyi zorlama, bir ustaya göster.",
+     "ipucu": "Basınca açık, bırakınca kapalı.",
+     "en": {
+      "baslik": "Open and close quietly",
+      "anlatim": "Count from the bell: the key nearest the wide end is the first. A key opens when you press and closes when you let go. Without blowing, open and close the second key slowly four times.",
+      "bak": "Does the key shut fully when you let go?",
+      "kurtarma": "Do not force a key that leaks air; show it to a repairer.",
+      "ipucu": "Press to open, release to close."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Fa ortaya çıkıyor",
+     "anlatim": "Mi bemolü kapalı çal. Aynı dudakla ikinci perdeyi aç: ses bir tam ses yükselir ve Fa olur. Perdeyi kapat, eve dön. Her ses iki vuruş.",
+     "bak": "Perde açılınca sesin rengi değişiyor mu?",
+     "kontrol": "Fa, Mi bemolden biraz ince ve biraz daha yumuşak renkli.",
+     "kurtarma": "Ses çok sıçrarsa dudağın değişmiş olabilir, yalnız parmağı oynat.",
+     "ipucu": "Dudak durur, parmak konuşur.",
+     "hedef": {
+      "notalar": "Eb4 F4 Eb4 F4 Eb4",
+      "sureler": "2 2 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "F appears",
+      "anlatim": "Play E flat with the keys closed. With the same lips, open the second key: the note rises a whole tone and becomes F. Close the key and return home. Each note lasts two beats.",
+      "bak": "Does the tone colour change when the key opens?",
+      "kurtarma": "If the note leaps, your lips may have moved. Move only the finger.",
+      "ipucu": "Lips stay, finger speaks."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dil ile parmak birlikte",
+     "anlatim": "Şimdi üç komşu ses: Mi bemol kapalı, Fa ikinci perde, Sol yine kapalı. Perdeyi dilinle aynı anda oynat. Doğal trompette bu bölgede Fa yoktu; perdeler işte bunun için geldi.",
+     "bak": "Parmağın dilinden geç mi kalıyor?",
+     "kontrol": "Üç ses arada başka ses olmadan art arda geliyor.",
+     "kurtarma": "Araya ses karışırsa her sesten sonra bir an dur.",
+     "ipucu": "Kapalı, aç, kapalı.",
+     "hedef": {
+      "notalar": "Eb4 F4 G4 F4 Eb4",
+      "sureler": "1 1 2 1 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Tongue and finger together",
+      "anlatim": "Now three neighbours: E flat closed, F with the second key, G closed again. Move the key exactly with your tongue. The natural trumpet had no F down here, and that is why keys were added.",
+      "bak": "Is your finger later than your tongue?",
+      "kurtarma": "If a stray note slips in, pause briefly after each note.",
+      "ipucu": "Closed, open, closed."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç sesle gezinti",
+     "anlatim": "Aynı üç sesle yazılmış bir alıştırma. Önce Solden aşağı in, sonra yeniden çık, iki kez Fa çal ve evde bitir. Acele etme, sesleri hafif başlat.",
+     "bak": "İki Fa arasında perde açık kaldı mı?",
+     "kontrol": "İki Fa art arda geliyor ve ezgi Mi bemolde bitiyor.",
+     "kurtarma": "Zor gelirse önce yalnız ilk üç sesi yinele.",
+     "ipucu": "Son durak ev sesi.",
+     "hedef": {
+      "notalar": "G4 F4 Eb4 G4 F4 F4 Eb4",
+      "sureler": "1 1 2 1 1 1 3",
+      "tempo": 63
+     },
+     "en": {
+      "baslik": "A walk on three notes",
+      "anlatim": "An exercise written with the same three notes. Come down from G first, then go back up, play F twice and finish at home. Do not hurry, and begin each note lightly.",
+      "bak": "Did the key stay open between the two Fs?",
+      "kurtarma": "If it is hard, repeat only the first three notes.",
+      "ipucu": "Last stop, the home note."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-trumpet-4",
+   "enstruman": "keyed-trumpet",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Beş ses yan yana",
+   "en": "Five notes in a row",
+   "alt": "Birinci perdeyle La bemolü ekle",
+   "alt_en": "Add A flat with the first key",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Yarım adım",
+     "anlatim": "Sol sesini kapalı çal. Aynı dudakla birinci perdeyi aç: ses yarım ses yükselir ve La bemol olur. Fark küçüktür, dikkatle dinle. Her ses iki vuruş.",
+     "bak": "İki ses birbirine çok yakın mı?",
+     "kontrol": "La bemol, Solün hemen üstünde duruyor.",
+     "kurtarma": "Fark çok büyükse yanlış perdeyi açmış olabilirsin.",
+     "ipucu": "Birinci perde, en küçük adım.",
+     "hedef": {
+      "notalar": "G4 Ab4 G4 Ab4 G4",
+      "sureler": "2 2 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A half step",
+      "anlatim": "Play G closed. With the same lips, open the first key: the note rises a half step and becomes A flat. The change is small, so listen closely. Each note lasts two beats.",
+      "bak": "Are the two notes very close together?",
+      "kurtarma": "If the gap is wide, you may have opened the wrong key.",
+      "ipucu": "First key, smallest step."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Beş basamak",
+     "anlatim": "Mi bemol, Fa, Sol, La bemol, Si bemol. Parmakların sırası: kapalı, ikinci, kapalı, birinci, kapalı. Önce bu sırayı üflemeden yap, sonra yavaşça çal.",
+     "bak": "Hangi iki sesin arası en dar?",
+     "kontrol": "Beş ses de çıkıyor ve en dar aralığı Sol ile La bemolde duyuyorsun.",
+     "kurtarma": "Takıldığın iki sesi ayırıp dört kez çal.",
+     "ipucu": "Kapalı, iki, kapalı, bir, kapalı.",
+     "hedef": {
+      "notalar": "Eb4 F4 G4 Ab4 Bb4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "Five steps",
+      "anlatim": "E flat, F, G, A flat, B flat. The fingers go: closed, second, closed, first, closed. Do this order without blowing, then play it slowly.",
+      "bak": "Which two notes are closest?",
+      "kurtarma": "Take the two notes where you stumble and play them four times.",
+      "ipucu": "Closed, two, closed, one, closed."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yukarıdan eve",
+     "anlatim": "Bu kez Si bemolden başla ve aşağı in. İnerken hava azalmasın, yalnız dudakların gevşesin. Son sesi dört vuruş tut. Sonra ağızlığı dudağından çek ve dinlen.",
+     "bak": "İnerken ses kısılıyor mu?",
+     "kontrol": "Son ses de ilk ses kadar dolgun.",
+     "kurtarma": "Aşağıda ses kaybolursa daha yavaş in.",
+     "ipucu": "Hava sürer, dudak gevşer.",
+     "hedef": {
+      "notalar": "Bb4 Ab4 G4 F4 Eb4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "Down to home",
+      "anlatim": "This time start on B flat and come down. Keep the air going as you descend and only relax your lips. Hold the last note for four beats, then take the mouthpiece away and rest.",
+      "bak": "Does the sound fade on the way down?",
+      "kurtarma": "If the low notes vanish, go down more slowly.",
+      "ipucu": "Air goes on, lips relax."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-trumpet-5",
+   "enstruman": "keyed-trumpet",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Aradaki sesler",
+   "en": "The notes in between",
+   "alt": "Kromatik yürümeyi dene",
+   "alt_en": "Try walking by half steps",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Birinci, sonra ikinci",
+     "anlatim": "Mi bemol kapalı, Mi birinci perde, Fa ikinci perde. Üçü de yan yana iki yarım adımdır. Böyle yarım adımlarla yürümeye kromatik denir. Eski doğal trompet bunu bu kalın bölgede yapamazdı.",
+     "bak": "Adımlar eşit büyüklükte mi?",
+     "kontrol": "Üç ses birbirine sıkıca komşu.",
+     "kurtarma": "Mi pes kalırsa dudağınla azıcık yukarı it.",
+     "ipucu": "Sıfır, bir, iki.",
+     "hedef": {
+      "notalar": "Eb4 E4 F4 E4 Eb4",
+      "sureler": "1 1 2 1 3",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "First, then second",
+      "anlatim": "E flat closed, E with the first key, F with the second. These are two half steps in a row. Walking like this by half steps is called chromatic. The old natural trumpet could not do it this low.",
+      "bak": "Are the steps the same size?",
+      "kurtarma": "If E sounds low, nudge it up slightly with your lips.",
+      "ipucu": "Zero, one, two."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı parmak, yeni yer",
+     "anlatim": "Soldan başlayınca aynı iki parmak yeni sesler verir: birinci perde La bemol, ikinci perde La. Sonra perdeler kapanır ve Si bemol gelir. Dudağın Solde kalır, yalnız sonda sıkılaşır.",
+     "bak": "Hangi seste dudağın değişti?",
+     "kontrol": "Dört ses yarım adımlarla yükseliyor.",
+     "kurtarma": "Son ses gelmezse La ile Si bemol arasında dur ve nefes al.",
+     "ipucu": "Parmak aynı, basamak başka.",
+     "hedef": {
+      "notalar": "G4 Ab4 A4 Bb4",
+      "sureler": "1 1 1 3",
+      "tempo": 56
+     },
+     "en": {
+      "baslik": "Same fingers, new place",
+      "anlatim": "Start from G and the same two fingers give new notes: first key A flat, second key A. Then the keys close and B flat arrives. Your lips stay as for G and firm up only at the end.",
+      "bak": "On which note did your lips change?",
+      "kurtarma": "If the last note fails, pause and breathe between A and B flat.",
+      "ipucu": "Same fingers, another step."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki ses, boşluk, bir ses",
+     "anlatim": "Mi bemolde kal. Birde ve ikide çal, üçte sus, dörtte yine çal. İki kez yinele. Diline yumuşak bir \"dü\" söylet. Bu çalgıda yumuşak dil, sesleri bağlamaktan daha iyi sonuç verir.",
+     "bak": "Üçüncü vuruş gerçekten sessiz mi?",
+     "kontrol": "İki ses, bir boşluk, bir ses duyuyorsun.",
+     "kurtarma": "Boşluğu kaçırırsan orada ayağını hafifçe vur.",
+     "ipucu": "Çal, çal, sus, çal.",
+     "hedef": {
+      "vurus": "X X - X X X - X",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two, a gap, one",
+      "anlatim": "Stay on E flat. Play on one and two, rest on three, play again on four. Do it twice. Let your tongue say a soft \"du\". On this trumpet gentle tonguing works better than slurring.",
+      "bak": "Is beat three truly silent?",
+      "kurtarma": "If you miss the gap, tap your foot lightly there.",
+      "ipucu": "Play, play, rest, play."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kayan ezgi",
+     "anlatim": "Yarım adımlı küçük bir alıştırma: Soldan başla, La bemol ve Laya kay, Si bemolde dur. Sonra Sol ve Fa üstünden eve in. Perdeli sesler daha yumuşak çıkar, bunu düzeltmeye uğraşma.",
+     "bak": "Perdeli seslerle kapalı seslerin rengini ayırıyor musun?",
+     "kontrol": "Ezgi yavaşça yükseliyor, sonra Mi bemolde bitiyor.",
+     "kurtarma": "Hızlı gelirse tempoyu kendin yavaşlat.",
+     "ipucu": "İki renk, bir ezgi.",
+     "hedef": {
+      "notalar": "G4 Ab4 A4 Bb4 G4 F4 Eb4",
+      "sureler": "1 1 1 3 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A sliding tune",
+      "anlatim": "A small exercise in half steps: begin on G, slide through A flat and A, stop on B flat. Then come home through G and F. Keyed notes sound softer, so do not try to fix that.",
+      "bak": "Can you tell keyed notes from closed ones by colour?",
+      "kurtarma": "If it feels fast, slow the beat yourself.",
+      "ipucu": "Two colours, one tune."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyed-trumpet-6",
+   "enstruman": "keyed-trumpet",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Viyana akşamı",
+   "en": "An evening in Vienna",
+   "alt": "Çağrı ve şarkıyı bir parçada birleştir",
+   "alt_en": "Join a call and a song in one piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Önce çağrı",
+     "anlatim": "Bu alıştırma parçasının ilk yarısı bir boru çağrısı. Yalnız kapalı sesler var: Mi bemol, Sol, Si bemol. Eski trompet de böyle konuşurdu. Parlak ama zorlamadan çal.",
+     "bak": "Parmakların bütünüyle boşta mı?",
+     "kontrol": "Çağrı üç basamakla yükselip Si bemolde duruyor.",
+     "kurtarma": "Üst ses zorsa çağrıyı Solde bitir.",
+     "ipucu": "Kapalı sesler, eski trompet.",
+     "hedef": {
+      "notalar": "Eb4 Eb4 G4 Eb4 G4 Bb4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 76
+     },
+     "en": {
+      "baslik": "First the call",
+      "anlatim": "The first half of this practice piece is a trumpet call. It uses only closed notes: E flat, G, B flat. The old trumpet spoke like this. Play it bright, but do not force it.",
+      "bak": "Are your fingers completely free?",
+      "kurtarma": "If the top note is hard, end the call on G.",
+      "ipucu": "Closed notes, old trumpet."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sonra şarkı",
+     "anlatim": "İkinci yarıda yan yana sesler gelir, burada perdeler gerekir. Daha hafif çal. Parmak sırası: kapalı, birinci, kapalı, ikinci, kapalı.",
+     "bak": "Şarkı çağrıdan daha yumuşak mı?",
+     "kontrol": "Beş ses basamak basamak iniyor.",
+     "kurtarma": "Parmak şaşarsa sırayı sesli söyle.",
+     "ipucu": "Yan yana sesler, yeni trompet.",
+     "hedef": {
+      "notalar": "Bb4 Ab4 G4 F4 Eb4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 76
+     },
+     "en": {
+      "baslik": "Then the song",
+      "anlatim": "The second half brings neighbouring notes, and here you need the keys. Play more lightly. The finger order is: closed, first, closed, second, closed.",
+      "bak": "Is the song softer than the call?",
+      "kurtarma": "If the fingers get lost, say the order aloud.",
+      "ipucu": "Neighbour notes, new trumpet."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Hepsi bir arada",
+     "anlatim": "Çağrıyı ve şarkıyı arada bir ölçü susarak birleştir. O dört vuruşta nefes al ve daha hafif bir sese hazırlan. Başın dönerse bırak ve dinlen, sonra yeniden başla.",
+     "bak": "Susma dört vuruş sürüyor mu?",
+     "kontrol": "Parlak bir çağrı, sessizlik ve yumuşak bir iniş duyuyorsun.",
+     "kurtarma": "İki yarıyı ayrı ayrı çalıp sonra birleştir.",
+     "ipucu": "Parlak, sus, yumuşak.",
+     "hedef": {
+      "notalar": "Eb4 Eb4 G4 Eb4 G4 Bb4 - Bb4 Ab4 G4 F4 Eb4",
+      "sureler": "1 1 2 1 1 2 4 1 1 1 1 4",
+      "tempo": 76
+     },
+     "en": {
+      "baslik": "All together",
+      "anlatim": "Join the call and the song with one bar of silence. In those four beats breathe and get ready for a lighter sound. If you feel dizzy, stop and rest, then begin again.",
+      "bak": "Does the silence last four beats?",
+      "kurtarma": "Play the halves apart, then join them.",
+      "ipucu": "Bright, rest, soft."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Haydn bunu duydu",
+     "anlatim": "Haydn trompet konçertosunu 1796'da bu çalgının ustası için yazdı, ilk kez 28 Mart 1800'de Viyana'da çalındı. Klapeli trompetle çalınmış bir kayıt bul ve yavaş bölümü dinle.",
+     "bak": "Ses bugünkü trompetten daha yumuşak mı?",
+     "kontrol": "En az bir yerde sesin renginin değiştiğini fark ediyorsun.",
+     "kurtarma": "Kayıt bulamazsan bugünkü trompetle olanı dinle ve kendi sesinle karşılaştır.",
+     "ipucu": "Ararken \"keyed trumpet\" yaz.",
+     "en": {
+      "baslik": "Haydn wrote for this",
+      "anlatim": "Haydn wrote his trumpet concerto in 1796 for a master of this instrument, and it was first played in Vienna on 28 March 1800. Find a recording on keyed trumpet and listen to the slow movement.",
+      "bak": "Is the sound softer than a modern trumpet?",
+      "kurtarma": "If you find none, hear one on modern trumpet and compare it with your own sound.",
+      "ipucu": "Search for \"keyed trumpet\"."
+     }
+    }
+   ]
+  }
+ ]
+}

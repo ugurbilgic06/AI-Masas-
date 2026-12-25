@@ -1,0 +1,455 @@
+{
+  "dersler": [
+    {
+      "id": "ondioline-1",
+      "enstruman": "ondioline",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tuş seni dinler",
+      "en": "The key listens to you",
+      "alt": "Hafif ve derin basış, diz kolu",
+      "alt_en": "Light and deep touch, knee lever",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kola dizinle ulaş",
+          "anlatim": "Ondioline'ın önüne otur. Sağ elin klavyenin üstünde, dizin sesi ayarlayan metal kolun yanında olsun. İstersen kolu sol elinle de çevirebilirsin. Tuşa basmadan kolun yolunu dene.",
+          "bak": "Kol zorlanmadan dönüyor mu?",
+          "kontrol": "Sağ elin ve dizin aynı anda rahat.",
+          "kurtarma": "Dizin yetişmiyorsa kolu sol elinle oynat.",
+          "ipucu": "Sağ el sesi, diz gücü yönetir.",
+          "en": {
+            "baslik": "Reach the lever with your knee",
+            "anlatim": "Sit in front of the Ondioline. Keep your right hand over the keyboard and your knee beside the metal lever that sets the loudness. You may also turn it with your left hand. Try its path without pressing a key.",
+            "bak": "Does the lever turn without effort?",
+            "kurtarma": "If your knee does not reach, use your left hand.",
+            "ipucu": "Right hand for notes, knee for power."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Hafif bas, derin bas",
+          "anlatim": "Kolu açık bırak. Klavyenin ortasındaki Do'ya önce hafif, ikinci kez daha derin bas. Her ses iki sayı, her ara iki sayı. Ondioline'da parmağın basıncı sesin gücünü değiştirir.",
+          "bak": "İkinci ses daha mı güçlü?",
+          "kontrol": "Aynı Do bir hafif, bir güçlü duyuluyor.",
+          "kurtarma": "Fark yoksa ilkini daha da hafif çal.",
+          "ipucu": "Vurma, bastır.",
+          "en": {
+            "baslik": "Press lightly, press deeply",
+            "anlatim": "Leave the lever open. Press the C in the middle of the keyboard lightly, then more deeply. Each note and each gap lasts two counts. On the Ondioline finger pressure changes the loudness.",
+            "bak": "Is the second note louder?",
+            "kurtarma": "If there is no difference, play the first one softer still.",
+            "ipucu": "Press, do not hit."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tek seste büyü ve küçül",
+          "anlatim": "Do'ya altı sayı bas. İlk üç sayıda parmağının basıncını artır, sonraki üçte azalt ama tuşu bırakma. İki sayı dinlen. Dizin kıpırdamasın.",
+          "bak": "Tuş altı sayı basılı mı?",
+          "kontrol": "Ses bir tepe gibi yükselip alçalıyor.",
+          "kurtarma": "Ses kesilirse azaltırken parmağını fazla kaldırmışsın.",
+          "ipucu": "Basınç bir ses düğmesidir.",
+          "en": {
+            "baslik": "Swell on one note",
+            "anlatim": "Hold C for six counts. Increase the finger pressure for the first three, reduce it for the next three, but do not let go. Rest two counts. Keep the knee still.",
+            "bak": "Is the key down for all six counts?",
+            "kurtarma": "If the sound breaks, you lifted too far while easing off.",
+            "ipucu": "Pressure is a volume knob."
+          },
+          "hedef": {
+            "notalar": "C4 -",
+            "sureler": "6 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondioline-2",
+      "enstruman": "ondioline",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Beş ses, iki güç",
+      "en": "Five notes, two strengths",
+      "alt": "Ezgide parmak basıncı",
+      "alt_en": "Finger pressure in a melody",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Hafif çık",
+          "anlatim": "Do, Re, Mi, Fa birer sayı, Sol iki sayı. Bütün tuşlara aynı hafif basınçla dokun. Sonra iki sayı sus. Klavye yaylarda durur, bastırmak için güç gerekmez.",
+          "bak": "Beş ses eşit hafiflikte mi?",
+          "kontrol": "Hiçbir ses öbürlerinden fırlamıyor.",
+          "kurtarma": "Bir ses patlarsa o parmağı ayrı dene.",
+          "ipucu": "Tuşlar çok hafiftir.",
+          "en": {
+            "baslik": "Climb softly",
+            "anlatim": "C, D, E, F last one count each and G two. Touch every key with the same light pressure. Then rest two counts. The keyboard hangs on springs, so it needs no force.",
+            "bak": "Are all five notes equally soft?",
+            "kurtarma": "If one pops out, practise that finger alone.",
+            "ipucu": "The keys are very light."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Güçlü in",
+          "anlatim": "Sol'den Do'ya in, ama bu kez her tuşa daha derin bas. Do iki sayı sürsün, sonra iki sayı sus. Kolu değiştirme, farkı yalnız parmakların yapsın.",
+          "bak": "Dizin aynı yerde mi?",
+          "kontrol": "İniş çıkıştan daha güçlü duyuluyor.",
+          "kurtarma": "Elin sertleşirse omzunu gevşet.",
+          "ipucu": "Derin ama yumuşak.",
+          "en": {
+            "baslik": "Come down strongly",
+            "anlatim": "Go from G down to C, but press each key deeper this time. C lasts two counts, then rest two. Leave the lever alone and let only the fingers make the change.",
+            "bak": "Is your knee in the same place?",
+            "kurtarma": "If your hand stiffens, relax the shoulder.",
+            "ipucu": "Deep but soft."
+          },
+          "hedef": {
+            "notalar": "G4 F4 E4 D4 C4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir güçlü, bir hafif",
+          "anlatim": "Do, Mi, Re, Fa, Mi, Sol birer sayı, Do iki sayı. Birinci, üçüncü, beşinci sese biraz derin, aradakilere hafif bas. Son Do yumuşak bitsin.",
+          "bak": "Güçlü sesler tek sayılarda mı?",
+          "kontrol": "Ezgi hafifçe sallanıyor.",
+          "kurtarma": "Karışırsa önce bütün sesleri eşit çal.",
+          "ipucu": "Derin, hafif, derin, hafif.",
+          "en": {
+            "baslik": "One strong, one light",
+            "anlatim": "C, E, D, F, E, G last one count each, C two. Press a little deeper on the first, third and fifth notes and lightly in between. End softly on C.",
+            "bak": "Are the strong notes on odd counts?",
+            "kurtarma": "If it gets mixed up, play all notes evenly first.",
+            "ipucu": "Deep, light, deep, light."
+          },
+          "hedef": {
+            "notalar": "C4 E4 D4 F4 E4 G4 C4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondioline-3",
+      "enstruman": "ondioline",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Klavyeyi yana titret",
+      "en": "Shake the keyboard sideways",
+      "alt": "El ile vibrato",
+      "alt_en": "Vibrato by hand",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Düz sesten titreyen sese",
+          "anlatim": "Vibrato, sesin küçük bir dalgayla titremesidir. Mi'yi iki sayı düz çal. Sonra dört sayı boyunca basılı tuşla birlikte klavyeyi azıcık sağa sola oynat. İki sayı sus.",
+          "bak": "Hareket yana doğru mu?",
+          "kontrol": "İkinci Mi dalgalanıyor, birincisi düz.",
+          "kurtarma": "Ses şiddeti titriyorsa aşağı bastırıyorsun, yana dön.",
+          "ipucu": "Bütün klavye seninle sallanır.",
+          "en": {
+            "baslik": "From plain to trembling",
+            "anlatim": "Vibrato is a small wave in the pitch. Play E plainly for two counts. Then for four counts rock the keyboard slightly left and right with the key held down. Rest two counts.",
+            "bak": "Is the movement sideways?",
+            "kurtarma": "If the loudness trembles, you are pushing down. Go sideways.",
+            "ipucu": "The whole keyboard sways with you."
+          },
+          "hedef": {
+            "notalar": "E4 E4 -",
+            "sureler": "2 4 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yalnız uzun sesi titret",
+          "anlatim": "Do ve Re'yi birer sayı düz çal. Sol'de dört sayı kal ve ikinci sayıdan sonra titretmeye başla. Dalga küçük başlasın.",
+          "bak": "Kısa sesler düz kalıyor mu?",
+          "kontrol": "Titreme yalnız uzun Sol'de duyuluyor.",
+          "kurtarma": "Erken titrerse Sol'ün ilk iki sayısını yüksek sesle say.",
+          "ipucu": "Önce ses, sonra dalga.",
+          "en": {
+            "baslik": "Shake only the long note",
+            "anlatim": "Play C and D plainly for one count each. Stay on G for four and begin the vibrato after its second count. Let the wave start small.",
+            "bak": "Do the short notes stay plain?",
+            "kurtarma": "If you shake too soon, count the first two beats of G aloud.",
+            "ipucu": "First the note, then the wave."
+          },
+          "hedef": {
+            "notalar": "C4 D4 G4 -",
+            "sureler": "1 1 4 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki titreyen durak",
+          "anlatim": "Sol bir sayı, Mi üç sayı, bir sus. Sonra Fa bir sayı, Re üç sayı, bir sus. Mi'de geniş, Re'de dar bir dalga yap ve farkı dinle.",
+          "bak": "İki dalga birbirinden farklı mı?",
+          "kontrol": "İlk durak daha çok, ikincisi daha az dalgalanıyor.",
+          "kurtarma": "Fark duyulmazsa Re'yi neredeyse düz çal.",
+          "ipucu": "Geniş dalga, dar dalga.",
+          "en": {
+            "baslik": "Two trembling stops",
+            "anlatim": "G for one count, E for three, a rest. Then F for one, D for three, a rest. Make a wide wave on E and a narrow one on D and listen for the difference.",
+            "bak": "Do the two waves differ?",
+            "kurtarma": "If you hear no difference, play D almost plainly.",
+            "ipucu": "Wide wave, narrow wave."
+          },
+          "hedef": {
+            "notalar": "G4 E4 - F4 D4 -",
+            "sureler": "1 3 1 1 3 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondioline-4",
+      "enstruman": "ondioline",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Öndeki metal tel",
+      "en": "The metal string in front",
+      "alt": "Sol elle vurmalı ses",
+      "alt_en": "Percussive sound with the left hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Tele dokun, ses çıkar",
+          "anlatim": "Bazı modellerde klavyenin önünde, metal çubuğun üstünde gergin bir tel durur. Sağ elin bir tuşu tutsun. X sol elinle teli çubuğa değdirmektir. Birde ve üçte dokun, iki ölçü çal.",
+          "bak": "Tel çubuğa her seferinde değiyor mu?",
+          "kontrol": "Mandolin gibi kısa sesler geliyor.",
+          "kurtarma": "Ses yoksa sağ elin tuşu bırakmış olabilir.",
+          "ipucu": "Sağ el tutar, sol el çalar.",
+          "en": {
+            "baslik": "Touch the string, make a sound",
+            "anlatim": "On some models a string is stretched above a metal bar in front of the keyboard. Hold a key with the right hand. X means tapping the string onto the bar with the left hand. Tap on one and three, play two bars.",
+            "bak": "Does the string meet the bar each time?",
+            "kurtarma": "If there is no sound, your right hand may have let go of the key.",
+            "ipucu": "Right hand holds, left hand plays."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç vuruş, bir sus",
+          "anlatim": "Sağ elin aynı tuşta kalsın. Sol elinle bir, iki, üçte tele dokun, dörtte bekle. İkinci ölçüde yinele. Parmağın telin üstünde yapışıp kalmasın.",
+          "bak": "Dörtte sol elin havada mı?",
+          "kontrol": "Üç kısa ses ve bir boşluk yineleniyor.",
+          "kurtarma": "Eşit değilse önce masaya vurarak say.",
+          "ipucu": "Dokun ve kaldır.",
+          "en": {
+            "baslik": "Three taps, one rest",
+            "anlatim": "Keep the right hand on the same key. Tap the string with the left hand on one, two and three, wait on four. Repeat in the second bar. Do not let the finger stick to the string.",
+            "bak": "Is your left hand in the air on four?",
+            "kurtarma": "If it is uneven, count while tapping a table first.",
+            "ipucu": "Touch and lift."
+          },
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sayıyı ikiye böl",
+          "anlatim": "D tele bir dokunuş demektir. Birde bir kez, ikide iki hızlı kez dokun. Üçte ve dörtte birer kez dokun. İki hızlı vuruşu parmaklarını değiştirerek çalabilirsin.",
+          "bak": "İki hızlı vuruş ikinci sayıya sığıyor mu?",
+          "kontrol": "Uzun, kısa kısa, uzun, uzun duyuluyor.",
+          "kurtarma": "Sığmazsa daha yavaş say.",
+          "ipucu": "Gitar tıngırtısı gibi.",
+          "en": {
+            "baslik": "Split the count in two",
+            "anlatim": "D means one tap on the string. Tap once on one and twice quickly on two. Tap once on three and once on four. You can alternate fingers for the two quick taps.",
+            "bak": "Do the two quick taps fit into count two?",
+            "kurtarma": "If they do not fit, count more slowly.",
+            "ipucu": "Like a guitar strum."
+          },
+          "hedef": {
+            "desen": "D-DDD-D-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondioline-5",
+      "enstruman": "ondioline",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Oktav düğmesi",
+      "en": "The register knob",
+      "alt": "Üç oktavdan daha fazlası",
+      "alt_en": "More than three octaves",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir konum aşağı",
+          "anlatim": "Klavye üç oktavdır, ama bir düğme bütün sesleri oktav oktav taşır. Ortadaki Do'yu iki sayı çal. Susarken düğmeyi bir konum kalına al, aynı tuşu yine iki sayı çal.",
+          "bak": "Aynı tuşa mı bastın?",
+          "kontrol": "İkinci ses aynı Do'nun daha kalını.",
+          "kurtarma": "Ses inceldiyse düğmeyi öbür yöne çevir.",
+          "ipucu": "Düğme seni taşır, elin yerinde kalır.",
+          "en": {
+            "baslik": "One position down",
+            "anlatim": "The keyboard spans three octaves, but a knob moves every note by octaves. Play the middle C for two counts. In the rest turn the knob one position lower and play the same key for two counts.",
+            "bak": "Did you press the same key?",
+            "kurtarma": "If it went higher, turn the knob the other way.",
+            "ipucu": "The knob travels, your hand stays."
+          },
+          "hedef": {
+            "notalar": "C4 - C3 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın soru, ince yankı",
+          "anlatim": "Düğme kalın konumdayken Do, Re, Mi çal. Dördüncü sayıda düğmeyi eski yerine getir. Aynı üç tuşu yinele. İkinci üçlü bir yankı gibi yukarıdan gelsin.",
+          "bak": "Düğmeyi susarken mi çevirdin?",
+          "kontrol": "Aynı ezgi iki yükseklikte duyuluyor.",
+          "kurtarma": "Yetişemezsen susu iki sayı yap.",
+          "ipucu": "Aynı parmaklar, başka ses rengi.",
+          "en": {
+            "baslik": "Low question, high echo",
+            "anlatim": "With the knob in the low position play C, D, E. On count four return the knob to its old place. Repeat the same three keys. Let the second group answer from above like an echo.",
+            "bak": "Did you turn the knob during the rest?",
+            "kurtarma": "If you are late, make the rest two counts.",
+            "ipucu": "Same fingers, another height."
+          },
+          "hedef": {
+            "notalar": "C3 D3 E3 - C4 D4 E4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Elinle bir oktav çık",
+          "anlatim": "Şimdi düğmeye dokunma. Do bir sayı, Sol iki sayı. Bir sayı susarken elini sağa taşı ve bir üstteki Do'yu iki sayı çal. Oktavı bu kez elin buldu.",
+          "bak": "Üstteki Do'yu bakarak buldun mu?",
+          "kontrol": "Son ses ilk Do'nun ince eşi.",
+          "kurtarma": "Yanlış tuşa basarsan sekiz beyaz tuş say, ilk Do dahil.",
+          "ipucu": "İki yol, aynı oktav.",
+          "en": {
+            "baslik": "Climb an octave by hand",
+            "anlatim": "Now leave the knob alone. C for one count, G for two. While you rest for one, move your hand right and play the next C up for two. This time your hand found the octave.",
+            "bak": "Did you look for the upper C?",
+            "kurtarma": "If you miss, count eight white keys including the first C.",
+            "ipucu": "Two ways, one octave."
+          },
+          "hedef": {
+            "notalar": "C4 G4 - C5 -",
+            "sureler": "1 2 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondioline-6",
+      "enstruman": "ondioline",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Diz ve parmak birlikte",
+      "en": "Knee and finger together",
+      "alt": "Yay gibi başlayan küçük parça",
+      "alt_en": "A short piece that starts like a bow",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dizinle yay çek",
+          "anlatim": "Tuşu basılı tut. X kolu dizinle açmak, çizgi kapatmaktır. İlk ölçüde birde ve üçte aç. İkinci ölçüde bir, iki, üçte kısa kısa aç, dörtte sus.",
+          "bak": "Parmağın tuştan kalkmıyor mu?",
+          "kontrol": "Sesler yumuşak başlıyor, vuruş gibi değil.",
+          "kurtarma": "Diz yetişmezse kolu sol elinle çevir.",
+          "ipucu": "Diz bir keman yayıdır.",
+          "en": {
+            "baslik": "Bow with your knee",
+            "anlatim": "Hold a key down. X means opening the lever with your knee, a dash means closing it. In bar one open on one and three. In bar two open briefly on one, two and three, rest on four.",
+            "bak": "Does your finger stay on the key?",
+            "kurtarma": "If your knee cannot keep up, turn the lever with your left hand.",
+            "ipucu": "The knee is a violin bow."
+          },
+          "hedef": {
+            "vurus": "X - X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Mi ve Sol birer sayı, La iki sayı, Sol bir, Mi iki sayı, sonra bir sus. La'ya giderken kolu dizinle biraz daha aç, Mi'de kapatmaya başla.",
+          "bak": "En güçlü yer La mı?",
+          "kontrol": "Cümle ortada yükselip sonda yumuşuyor.",
+          "kurtarma": "Diz ve parmak karışırsa önce kolsuz çal.",
+          "ipucu": "Tepe La'da.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "E and G for one count each, A for two, G for one, E for two, then a rest. Open the lever a little more towards A and begin closing it on E.",
+            "bak": "Is A the strongest point?",
+            "kurtarma": "If knee and finger clash, play without the lever first.",
+            "ipucu": "The peak is on A."
+          },
+          "hedef": {
+            "notalar": "E4 G4 A4 G4 E4 -",
+            "sureler": "1 1 2 1 2 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün parça",
+          "anlatim": "Birinci cümleyi yinele. İkinci cümle: Re, Mi birer, Sol iki, Re bir, Do iki sayı, sonra bir sus. Bu ders için yazıldı. Son Do'yu hafifçe yana titret.",
+          "bak": "İki cümlenin süreleri aynı mı?",
+          "kontrol": "Parça kalın Do'da titreyerek bitiyor.",
+          "kurtarma": "İkinci cümle zor gelirse onu ayrı çalış.",
+          "ipucu": "Aynı kalıp, yeni sesler.",
+          "en": {
+            "baslik": "The whole piece",
+            "anlatim": "Repeat the first phrase. The second is D and E for one count each, G for two, D for one, C for two, then a rest. It was written for this lesson. Shake the last C gently sideways.",
+            "bak": "Do both phrases have the same rhythm?",
+            "kurtarma": "If the second phrase is hard, practise it alone.",
+            "ipucu": "Same pattern, new notes."
+          },
+          "hedef": {
+            "notalar": "E4 G4 A4 G4 E4 - D4 E4 G4 D4 C4 -",
+            "sureler": "1 1 2 1 2 1 1 1 2 1 2 1",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

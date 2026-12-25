@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "crotales-1",
+      "enstruman": "crotales",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Uzun çınlayan disk",
+      "en": "A disk that rings long",
+      "alt": "Düzen, vuruş ve susturma",
+      "alt_en": "Layout, stroke and damping",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Diskleri klavye gibi gör",
+          "anlatim": "Krotaller akortlu küçük metal disklerdir. Sehpada piyano tuşları gibi dizilir. Do'yu bul: ikili grubun solunda durur. Somun çok sıkıysa ses çabuk söner, çok gevşekse disk sallanır.",
+          "bak": "Disk hafifçe kıpırdayabiliyor mu?",
+          "kontrol": "Do'nun diskini gösterebiliyorsun.",
+          "kurtarma": "Disk oynuyorsa somunu elinle azıcık sık.",
+          "ipucu": "Ne sıkı, ne gevşek.",
+          "en": {
+            "baslik": "See the disks as a keyboard",
+            "anlatim": "Crotales are small tuned metal disks. On the stand they are laid out like piano keys. Find C, just left of the group of two. A nut that is too tight kills the sound, too loose and the disk wobbles.",
+            "bak": "Can the disk move very slightly?",
+            "kurtarma": "If the disk wobbles, tighten the nut a touch by hand.",
+            "ipucu": "Not tight, not loose."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Vur ve dinle",
+          "anlatim": "Sert bir tokmak al. Do diskine hafifçe vur ve tokmağı hemen çek. Dört sayı boyunca sönen sesi dinle, sonra bir kez daha vur. Ses çok ince ve parlaktır, kulağını diske yaklaştırma.",
+          "bak": "Tokmak diskten hemen ayrıldı mı?",
+          "kontrol": "Ses dört sayı boyunca çınlıyor.",
+          "kurtarma": "Ses boğuksa tokmak diskte kalmış, daha çabuk kaldır.",
+          "ipucu": "Az güç yeter.",
+          "en": {
+            "baslik": "Strike and listen",
+            "anlatim": "Take a hard mallet. Tap the C disk lightly and lift the mallet at once. Listen to the sound fade for four counts, then tap again. The sound is very high and bright, so keep your ear away from the disk.",
+            "bak": "Did the mallet leave the disk at once?",
+            "kurtarma": "If it is dull, the mallet stayed on the disk. Lift faster.",
+            "ipucu": "A little force is enough."
+          },
+          "hedef": {
+            "notalar": "C7 C7",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Parmağınla sustur",
+          "anlatim": "Do'ya vur. Üçüncü sayıda boş elinin parmağıyla diske dokun ve sesi kes. İki sayı sus, sonra yinele. Krotaller uzun çınladığı için çalan sık sık parmağıyla susturur.",
+          "bak": "Dokununca ses kesiliyor mu?",
+          "kontrol": "Ses ve sessizlik eşit uzunlukta.",
+          "kurtarma": "Çınlama kalırsa parmağını biraz daha bastır.",
+          "ipucu": "Vuran el başka, susturan el başka.",
+          "en": {
+            "baslik": "Stop it with a finger",
+            "anlatim": "Tap C. On count three touch the disk with a finger of your free hand and stop the sound. Rest two counts, then repeat. Crotales ring so long that players often damp them with a finger.",
+            "bak": "Does the sound stop when you touch it?",
+            "kurtarma": "If some ringing remains, press the finger a little more.",
+            "ipucu": "One hand strikes, the other silences."
+          },
+          "hedef": {
+            "notalar": "C7 - C7 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "crotales-2",
+      "enstruman": "crotales",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Do'dan Sol'e beş disk",
+      "en": "Five disks from C to G",
+      "alt": "Klavye sırasıyla küçük ezgi",
+      "alt_en": "A small tune in keyboard order",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Üç komşu disk",
+          "anlatim": "Alt sıradaki Do, Re ve Mi disklerine birer sayı vur, dördüncü sayıda bekle. Sesler üst üste çınlar, bu doğaldır. Tokmağı her diskin üstünde aynı yükseklikten indir.",
+          "bak": "Üç vuruş aynı güçte mi?",
+          "kontrol": "Üç ses inceliyor ve birbirine karışarak sönüyor.",
+          "kurtarma": "Yanındaki diske değersen daha küçük hareket et.",
+          "ipucu": "Çanlar gibi üst üste.",
+          "en": {
+            "baslik": "Three neighbour disks",
+            "anlatim": "Tap the C, D and E disks in the lower row for one count each and wait on four. The notes ring over each other, which is natural. Bring the mallet down from the same height each time.",
+            "bak": "Are the three taps equally strong?",
+            "kurtarma": "If you touch the next disk, make a smaller movement.",
+            "ipucu": "Overlapping, like bells."
+          },
+          "hedef": {
+            "notalar": "C7 D7 E7 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol'e kadar yürü",
+          "anlatim": "Do, Re, Mi, Fa birer sayı, Sol iki sayı, sonra iki sayı sus. Mi ile Fa arasında üst sırada disk yoktur. Buna bakarak yerini bul.",
+          "bak": "Mi ile Fa'yı ayırt ettin mi?",
+          "kontrol": "Beş ses basamak basamak çıkıyor.",
+          "kurtarma": "Kaybolursan her diskin adını söyleyerek vur.",
+          "ipucu": "Boşluk Mi ile Fa'yı gösterir.",
+          "en": {
+            "baslik": "Walk up to G",
+            "anlatim": "C, D, E, F for one count each, G for two, then rest two. There is no upper-row disk between E and F. Use that to find your place.",
+            "bak": "Did you tell E from F?",
+            "kurtarma": "If you get lost, say each name as you tap.",
+            "ipucu": "The gap shows you E and F."
+          },
+          "hedef": {
+            "notalar": "C7 D7 E7 F7 G7 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Zikzak in",
+          "anlatim": "Sol'den Mi'ye atla, Fa'ya çık, Re'ye atla, Do'da iki sayı kal. Sonra iki sayı sus. Gözün hep bir sonraki diskte olsun.",
+          "bak": "Atlarken doğru diske mi bakıyorsun?",
+          "kontrol": "Ezgi zikzak çizerek Do'ya iniyor.",
+          "kurtarma": "Zorlanırsan iki sesi bir grup yap: Sol Mi, sonra Fa Re.",
+          "ipucu": "Göz tokmaktan önce varır.",
+          "en": {
+            "baslik": "Zigzag down",
+            "anlatim": "Leap from G to E, up to F, leap to D and stay on C for two counts. Then rest two. Keep your eyes on the next disk.",
+            "bak": "Are you looking at the right disk as you leap?",
+            "kurtarma": "If it is hard, group the notes in pairs: G E, then F D.",
+            "ipucu": "The eye gets there before the mallet."
+          },
+          "hedef": {
+            "notalar": "G7 E7 F7 D7 C7 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "crotales-3",
+      "enstruman": "crotales",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Temiz bırak, karıştır",
+      "en": "Clean or blended",
+      "alt": "Ne zaman susturacağını seç",
+      "alt_en": "Choose when to damp",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Her sesi kes",
+          "anlatim": "Mi, Re, Do. Her vuruştan bir sayı sonra öbür elinin parmağıyla o diski sustur. Yeni ses temiz bir sessizliğin içinden gelsin.",
+          "bak": "Susturan parmak doğru diske mi gidiyor?",
+          "kontrol": "Hiçbir ses ötekine karışmıyor.",
+          "kurtarma": "Geç kalırsan susturan eli diskin yanında beklet.",
+          "ipucu": "Vur, dokun, geç.",
+          "en": {
+            "baslik": "Cut every note",
+            "anlatim": "E, D, C. One count after each tap, damp that disk with a finger of the other hand. Let each new note come out of clean silence.",
+            "bak": "Does the damping finger find the right disk?",
+            "kurtarma": "If you are late, keep the damping hand beside the disk.",
+            "ipucu": "Tap, touch, move on."
+          },
+          "hedef": {
+            "notalar": "E7 - D7 - C7 -",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üçünü birden çınlat",
+          "anlatim": "Do, Mi, Sol disklerine vur ve bu kez hiçbirine dokunma. Sol iki sayı sürsün, ardından dört sayı daha yalnız dinle. Sesler birleşip parlak bir küme olur.",
+          "bak": "Hiç dokunmadan dinleyebildin mi?",
+          "kontrol": "Üç ses birlikte çınlayıp yavaşça sönüyor.",
+          "kurtarma": "Biri baskınsa ona daha hafif vur.",
+          "ipucu": "Dinlemek de çalmaktır.",
+          "en": {
+            "baslik": "Let all three ring",
+            "anlatim": "Tap C, E and G and this time touch none of them. G lasts two counts, then just listen for four more. The notes merge into a bright cluster.",
+            "bak": "Could you listen without touching?",
+            "kurtarma": "If one dominates, tap it more lightly.",
+            "ipucu": "Listening is playing too."
+          },
+          "hedef": {
+            "notalar": "C7 E7 G7 -",
+            "sureler": "1 1 2 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yalnız birini sustur",
+          "anlatim": "Do ve Sol'e vur; sus geldiğinde yalnız Do'yu sustur, Sol çınlasın. Re ve Sol'de de yalnız Re'yi sustur. Sonda Do'ya vur ve onu da kes.",
+          "bak": "Sol hâlâ çınlıyor mu?",
+          "kontrol": "İnce ses kalıyor, kalın ses gidiyor.",
+          "kurtarma": "İkisi birden kesilirse yalnız bir parmak kullan.",
+          "ipucu": "Kalanı seçen sensin.",
+          "en": {
+            "baslik": "Damp only one",
+            "anlatim": "Tap C and G. At the rest damp only C and let G ring. Do the same with D and G, damping only D. At the end tap C and stop it too.",
+            "bak": "Is G still ringing?",
+            "kurtarma": "If both stop, use just one finger.",
+            "ipucu": "You choose what remains."
+          },
+          "hedef": {
+            "notalar": "C7 G7 - D7 G7 - C7 -",
+            "sureler": "1 2 1 1 2 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "crotales-4",
+      "enstruman": "crotales",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki tokmak",
+      "en": "Two mallets",
+      "alt": "Eller sırayla vurur",
+      "alt_en": "Hands take turns",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ sol, eşit",
+          "anlatim": "Her eline bir tokmak al ve iki komşu disk seç. D kalın sesli disk, T ince sesli disktir. Her sayıda bir vuruş: D bir elle, T öbür elle. İki ölçü sürdür.",
+          "bak": "Eller aynı yükseklikten mi iniyor?",
+          "kontrol": "İki ses saat gibi eşit geliyor.",
+          "kurtarma": "Bir el ağır basarsa onu alçalt.",
+          "ipucu": "Tik tak, tik tak.",
+          "en": {
+            "baslik": "Left and right, even",
+            "anlatim": "Take a mallet in each hand and pick two neighbouring disks. D is the lower-sounding disk, T the higher one. One tap per count: D with one hand, T with the other. Keep going for two bars.",
+            "bak": "Do both hands fall from the same height?",
+            "kurtarma": "If one hand is heavier, lower it.",
+            "ipucu": "Tick tock, tick tock."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol yerinde kalsın",
+          "anlatim": "Bir el hep Sol'e vursun. Öbür el Do, Re, Mi ve yine Do'ya yürüsün. Eller sırayla vursun, her vuruş bir sayı. Sekizinci sayıda sus.",
+          "bak": "Sol'e vuran el yerinde mi?",
+          "kontrol": "İnce Sol sabit, altındaki ses yürüyor.",
+          "kurtarma": "Şaşırırsan yürüyen eli yalnız çalış.",
+          "ipucu": "Bir el direk, bir el yolcu.",
+          "en": {
+            "baslik": "G stays put",
+            "anlatim": "One hand always taps G. The other walks through C, D, E and back to C. The hands take turns, one tap per count. Rest on count eight.",
+            "bak": "Does the G hand stay in place?",
+            "kurtarma": "If you get confused, practise the walking hand alone.",
+            "ipucu": "One hand a post, one a traveller."
+          },
+          "hedef": {
+            "notalar": "C7 G7 D7 G7 E7 G7 C7 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Hızlı yürüyüş",
+          "anlatim": "Aynı beş diski yarım sayılarla çal: her sayıya iki vuruş. Eller dönüşümlü vursun. Do'dan Sol'e çık, geri in, son Do iki sayı çınlasın.",
+          "bak": "Tokmaklar çarpışıyor mu?",
+          "kontrol": "Sesler eşit aralıklı bir çıngırak gibi akıyor.",
+          "kurtarma": "Çarpışırsa bir tokmağı diskin önünde, öbürünü arkasında tut.",
+          "ipucu": "Hızlı ama hafif.",
+          "en": {
+            "baslik": "A quick walk",
+            "anlatim": "Play the same five disks in half counts, two taps to each count. Alternate the hands. Climb from C to G, come back, and let the last C ring for two counts.",
+            "bak": "Do the mallets collide?",
+            "kurtarma": "If they do, keep one mallet nearer you and one further away.",
+            "ipucu": "Fast but light."
+          },
+          "hedef": {
+            "notalar": "C7 D7 E7 F7 G7 F7 E7 D7 C7",
+            "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 2",
+            "tempo": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "crotales-5",
+      "enstruman": "crotales",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yayla çalmak",
+      "en": "Playing with a bow",
+      "alt": "Diskin kenarından uzun ses",
+      "alt_en": "A long tone from the edge",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Diski ortasından tut",
+          "anlatim": "Krotal yayla da çalınır. Tek bir diski boş elinin parmaklarıyla ortasından tut. Yay sürtünce disk dönmek ister, parmakların onu durdurur ama kenarına değmez.",
+          "bak": "Parmakların yalnız ortada mı?",
+          "kontrol": "Diskin kenarı her yandan boşta.",
+          "kurtarma": "Ses boğulursa parmaklarını merkeze topla.",
+          "ipucu": "Orta tutar, kenar söyler.",
+          "en": {
+            "baslik": "Hold the disk by its centre",
+            "anlatim": "Crotales can be bowed too. Hold one disk by the centre with the fingers of your free hand. The bow makes the disk want to turn, so your fingers steady it without touching the edge.",
+            "bak": "Are your fingers only at the centre?",
+            "kurtarma": "If it sounds choked, gather your fingers in the middle.",
+            "ipucu": "The centre holds, the edge sings."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir uzun çekiş, bir uzun itiş",
+          "anlatim": "Reçineli yayı diskin kenarına değdir. A yayı aşağı çekmek, Y yukarı itmektir. Dört sayı aşağı, dört sayı yukarı git. Çizgilerde yay durmasın, yavaşça aynı yönde sürsün.",
+          "bak": "Yay kenardan kaymıyor mu?",
+          "kontrol": "İnce, uzun bir ses yavaşça doğuyor.",
+          "kurtarma": "Yalnız hışırtı varsa daha yavaş ve biraz daha sıkı sürt.",
+          "ipucu": "Yavaş yay, uzun ses.",
+          "en": {
+            "baslik": "One long pull, one long push",
+            "anlatim": "Set a rosined bow against the edge of the disk. A means pulling the bow down, Y pushing it up. Travel down for four counts and up for four. The bow keeps moving slowly through the dashes.",
+            "bak": "Does the bow stay on the edge?",
+            "kurtarma": "If you hear only a hiss, bow more slowly and a little more firmly.",
+            "ipucu": "Slow bow, long tone."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yay ve tokmağı karşılaştır",
+          "anlatim": "Aynı diski önce A ile yayı çekerek dört sayı söylet. Sonra yayı bırak ya da birinden yardım iste ve X'te tokmakla bir kez vur. İki sesin nasıl başladığını dinle.",
+          "bak": "Hangi ses birden başlıyor?",
+          "kontrol": "Yay sesi büyüyerek, tokmak sesi birden geliyor.",
+          "kurtarma": "Geçiş yetişmezse araya istediğin kadar sus koy.",
+          "ipucu": "Aynı disk, iki başlangıç.",
+          "en": {
+            "baslik": "Compare bow and mallet",
+            "anlatim": "Make one disk sing for four counts by pulling the bow at A. Then put the bow down, or ask a friend to help, and tap once with a mallet at X. Listen to how each sound begins.",
+            "bak": "Which sound begins suddenly?",
+            "kurtarma": "If the change is too quick, add as much rest as you need.",
+            "ipucu": "Same disk, two beginnings."
+          },
+          "hedef": {
+            "vurus": "A - - - X - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "crotales-6",
+      "enstruman": "crotales",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük çan parçası",
+      "en": "A little bell piece",
+      "alt": "Çınlama, susturma ve iki el",
+      "alt_en": "Ringing, damping and two hands",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Sol, Mi, Do, sus. Sol, Mi, Re, sus. Bu ders için yazıldı. Suslarda bütün diskleri bırak, çınlasınlar. Eller dönüşümlü vursun.",
+          "bak": "İkinci grupta Re'ye mi vurdun?",
+          "kontrol": "İki benzer grup, biri Do'da biri Re'de bitiyor.",
+          "kurtarma": "Karışırsa yalnız son sesleri çalış: Do, sonra Re.",
+          "ipucu": "İkisi kardeş, sonları farklı.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "G, E, C, rest. G, E, D, rest. It was written for this lesson. Leave the disks ringing in the rests. Alternate your hands.",
+            "bak": "Did you tap D in the second group?",
+            "kurtarma": "If they mix up, practise just the endings: C, then D.",
+            "ipucu": "Two siblings with different endings."
+          },
+          "hedef": {
+            "notalar": "G7 E7 C7 - G7 E7 D7 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümle",
+          "anlatim": "Mi ve Fa yarımşar sayı, Sol, Mi, Re birer sayı, Do iki sayı. Sonra iki sayı sus ve susun başında Do'yu parmağınla kes.",
+          "bak": "İki hızlı vuruş bir sayıya sığdı mı?",
+          "kontrol": "Cümle Do'da temiz bir sessizlikle bitiyor.",
+          "kurtarma": "Başlangıç aceleyse önce Mi ve Fa'yı birer sayı çal.",
+          "ipucu": "Koş, yürü, dur.",
+          "en": {
+            "baslik": "Second phrase",
+            "anlatim": "E and F take half a count each, G, E and D one count each, C two. Then rest two counts and stop C with a finger as the rest begins.",
+            "bak": "Did the two quick taps fit in one count?",
+            "kurtarma": "If the start feels rushed, play E and F as full counts first.",
+            "ipucu": "Run, walk, stop."
+          },
+          "hedef": {
+            "notalar": "E7 F7 G7 E7 D7 C7 -",
+            "sureler": "0.5 0.5 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün parça",
+          "anlatim": "İki cümleyi birleştir. Birinci cümlede her şey çınlasın, ikinci cümle başlamadan önceki susta diskleri sustur. Böylece hızlı sesler açık duyulur.",
+          "bak": "İkinci cümle temiz bir sessizlikten mi başlıyor?",
+          "kontrol": "Önce bulanık, sonra berrak bir çan sesi var.",
+          "kurtarma": "Susturmaya yetişemezsen o susu iki sayı yap.",
+          "ipucu": "Önce sis, sonra güneş.",
+          "en": {
+            "baslik": "The whole piece",
+            "anlatim": "Join the two phrases. Let everything ring in the first, then damp the disks in the rest before the second. That way the quick notes sound clear.",
+            "bak": "Does the second phrase start from clean silence?",
+            "kurtarma": "If there is no time to damp, make that rest two counts.",
+            "ipucu": "Fog first, then sun."
+          },
+          "hedef": {
+            "notalar": "G7 E7 C7 - G7 E7 D7 - E7 F7 G7 E7 D7 C7 -",
+            "sureler": "1 1 1 1 1 1 1 1 0.5 0.5 1 1 1 2 2",
+            "tempo": 66
+          }
+        }
+      ]
+    }
+  ]
+}

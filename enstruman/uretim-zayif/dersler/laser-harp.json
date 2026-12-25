@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "laser-harp-1",
+      "enstruman": "laser-harp",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Işığa güvenle yaklaş",
+      "en": "Approach the light safely",
+      "alt": "Güvenlik ve ilk ses",
+      "alt_en": "Safety and the first note",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gözünü ve başını koru",
+          "anlatim": "Lazer tehlikelidir. Işına doğrudan bakma. Başını hiçbir zaman arpın üstüne eğme. Yalnız elinle uzan, yüzün ışınların dışında kalsın. Yanındaki kişileri de uyar.",
+          "bak": "Yüzün bütün ışınlardan uzak mı?",
+          "kontrol": "Yalnız elin ışınlara ulaşabiliyor.",
+          "kurtarma": "Işın yüzüne yakınsa arpı kapat, yerini değiştir.",
+          "ipucu": "Önce göz, sonra müzik.",
+          "en": {
+            "baslik": "Protect your eyes and head",
+            "anlatim": "Lasers are dangerous. Never look straight into a beam. Never lean your head over the harp. Reach in with your hand only and keep your face outside the beams. Warn the people near you too.",
+            "bak": "Is your face away from every beam?",
+            "kurtarma": "If a beam is near your face, switch the harp off and move.",
+            "ipucu": "Eyes first, music second."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Algılayıcının önünde dur",
+          "anlatim": "Çerçevesiz arpta algılayıcı önünde durur ve elinden dönen ışığı arar. Beyaz eldiven onun işini kolaylaştırır. Çerçeveli arpta ışın karşıdaki algılayıcıya vurur, elin onu keser.",
+          "bak": "Arpın çerçeveli mi, çerçevesiz mi?",
+          "kontrol": "Elin ışının yoluna rahatça giriyor.",
+          "kurtarma": "Ses algılanmazsa odayı biraz karart, eldiven giy.",
+          "ipucu": "Çalgı ışığı izler, dokunuşu değil.",
+          "en": {
+            "baslik": "Stand facing the sensor",
+            "anlatim": "On a frameless harp the sensor sits in front of you and looks for light bouncing off your hand. A white glove helps it. On a framed harp the beam hits a sensor and your hand cuts it.",
+            "bak": "Is your harp framed or frameless?",
+            "kurtarma": "If it does not react, dim the room a little and wear a glove.",
+            "ipucu": "It follows light, not touch."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Birinci ışını kes",
+          "anlatim": "Bu derslerde altı ışın Do, Re, Mi, Fa, Sol, La sesini verir. En kalın sese birinci ışın diyoruz. Elini iki sayı içine sok, iki sayı çek. Bunu iki kez yap.",
+          "bak": "Elini çekince ses duruyor mu?",
+          "kontrol": "Aynı Do iki kez duyuluyor.",
+          "kurtarma": "Ses yoksa arpın bağlı olduğu ses üreticisini kontrol et.",
+          "ipucu": "Elin içerideyken ses sürer.",
+          "en": {
+            "baslik": "Cut the first beam",
+            "anlatim": "In these lessons the six beams give C, D, E, F, G and A. We call the lowest sound beam one. Put your hand in for two counts and take it out for two. Do this twice.",
+            "bak": "Does the note stop when you take your hand away?",
+            "kurtarma": "If there is no sound, check the synthesizer the harp is connected to.",
+            "ipucu": "The note lasts while your hand is in."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "laser-harp-2",
+      "enstruman": "laser-harp",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Üç komşu ışın",
+      "en": "Three neighbour beams",
+      "alt": "Do, Re, Mi arasında geç",
+      "alt_en": "Move between C, D and E",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir, iki, üç",
+          "anlatim": "Birinci, ikinci ve üçüncü ışını sırayla kes: Do, Re, Mi. Her biri bir sayı. Dördüncü sayıda elini bütün ışınlardan çıkar.",
+          "bak": "Dörtte elin dışarıda mı?",
+          "kontrol": "Üç ses inceliyor, sonra sessizlik geliyor.",
+          "kurtarma": "İki ses birden çıkarsa elini daralt.",
+          "ipucu": "Çık, sonra gir.",
+          "en": {
+            "baslik": "One, two, three",
+            "anlatim": "Cut beams one, two and three in turn: C, D, E. Each lasts one count. On count four take your hand out of every beam.",
+            "bak": "Is your hand outside on four?",
+            "kurtarma": "If two notes sound together, make your hand narrower.",
+            "ipucu": "Leave, then enter."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç, iki, bir",
+          "anlatim": "Şimdi üçüncü ışından geri dön: Mi, Re, Do, sonra bir sayı sus. Elini ışınların arasındaki boşluktan geçirirken acele etme.",
+          "bak": "Aradaki boşluğu görüyor musun?",
+          "kontrol": "Üç ses kalınlaşarak iniyor.",
+          "kurtarma": "Atlarsan bir ışında dur, sonra devam et.",
+          "ipucu": "Boşluk da müziğin parçası.",
+          "en": {
+            "baslik": "Three, two, one",
+            "anlatim": "Now come back from beam three: E, D, C, then rest for one count. Do not hurry as your hand crosses the gap between beams.",
+            "bak": "Can you see the gap between beams?",
+            "kurtarma": "If you skip one, stop on a beam and then go on.",
+            "ipucu": "The gap is part of the music."
+          },
+          "hedef": {
+            "notalar": "E4 D4 C4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortadakinin üstünden geç",
+          "anlatim": "Do'dan Mi'ye atla. İkinci ışına değmemek için elini geri çek, üçüncüde içeri sok. Sıra: Do, Mi, Re, Mi birer sayı, Do iki sayı.",
+          "bak": "Atlarken Re susuyor mu?",
+          "kontrol": "İlk geçişte arada Re duyulmuyor.",
+          "kurtarma": "Re kaçıyorsa elini ışınlardan daha çok uzaklaştır.",
+          "ipucu": "Geri çek, kaydır, sok.",
+          "en": {
+            "baslik": "Pass over the middle one",
+            "anlatim": "Leap from C to E. Pull your hand back so it misses beam two, then put it into beam three. The order is C, E, D, E for one count each, then C for two.",
+            "bak": "Is D silent when you leap?",
+            "kurtarma": "If D slips in, pull your hand further from the beams.",
+            "ipucu": "Back, across, in."
+          },
+          "hedef": {
+            "notalar": "C4 E4 D4 E4 C4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "laser-harp-3",
+      "enstruman": "laser-harp",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Altı ışınlık merdiven",
+      "en": "A six-beam ladder",
+      "alt": "Do'dan La'ya bütün ışınlar",
+      "alt_en": "All the beams from C to A",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Üst yarıyı tanı",
+          "anlatim": "Dördüncü, beşinci ve altıncı ışın Fa, Sol ve La verir. Birer sayı kes, dördüncü sayıda sus. Gövdeni ışınlara eğme, yalnız kolun uzansın.",
+          "bak": "Başın hâlâ dışarıda mı?",
+          "kontrol": "Üç ince ses sırayla geliyor.",
+          "kurtarma": "Uzanamıyorsan arpın ortasına geç.",
+          "ipucu": "Kol uzar, baş kalır.",
+          "en": {
+            "baslik": "Meet the upper half",
+            "anlatim": "Beams four, five and six give F, G and A. Cut each for one count and rest on count four. Do not lean into the beams, only reach with your arm.",
+            "bak": "Is your head still outside?",
+            "kurtarma": "If you cannot reach, stand at the middle of the harp.",
+            "ipucu": "The arm reaches, the head stays."
+          },
+          "hedef": {
+            "notalar": "F4 G4 A4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Merdiveni çık",
+          "anlatim": "Altı ışını sırayla kes: Do, Re, Mi, Fa, Sol, La. Her ses bir sayı. Bir ışından çıkmadan ötekine girme.",
+          "bak": "Sesler üst üste biniyor mu?",
+          "kontrol": "Altı ayrı ses basamak basamak inceliyor.",
+          "kurtarma": "Karışırsa üçer ışınlık iki parça çalış.",
+          "ipucu": "Altı ışın, altı sayı.",
+          "en": {
+            "baslik": "Climb the ladder",
+            "anlatim": "Cut the six beams in turn: C, D, E, F, G, A. Each note lasts one count. Do not enter a beam before leaving the last one.",
+            "bak": "Do the notes overlap?",
+            "kurtarma": "If they blur, practise two groups of three beams.",
+            "ipucu": "Six beams, six counts."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4 A4",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Merdiveni in",
+          "anlatim": "La'dan geri dön: La, Sol, Fa, Mi, Re birer sayı, Do iki sayı, sonra bir sayı sus. Elini aynı yükseklikte taşı.",
+          "bak": "Son ışında iki sayı kaldın mı?",
+          "kontrol": "Ses Do'da uzuyor ve kesiliyor.",
+          "kurtarma": "Hızlanıyorsan sayıları yüksek sesle söyle.",
+          "ipucu": "Son ışında dinlen.",
+          "en": {
+            "baslik": "Go down the ladder",
+            "anlatim": "Come back from A: A, G, F, E, D for one count each, C for two, then rest one count. Carry your hand at one height.",
+            "bak": "Did you stay two counts in the last beam?",
+            "kurtarma": "If you speed up, say the numbers aloud.",
+            "ipucu": "Rest in the last beam."
+          },
+          "hedef": {
+            "notalar": "A4 G4 F4 E4 D4 C4 -",
+            "sureler": "1 1 1 1 1 2 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "laser-harp-4",
+      "enstruman": "laser-harp",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Işıkta ritim",
+      "en": "Rhythm in the light",
+      "alt": "Gir, çık ve sus",
+      "alt_en": "In, out and rest",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Her sayıda bir giriş",
+          "anlatim": "X elini ışına sokmak demektir. Tek bir ışın seç. Dört sayının her birinde elini kısa süre sok ve hemen çek.",
+          "bak": "Elin her vuruştan sonra dışarı çıkıyor mu?",
+          "kontrol": "Dört ayrı ses eşit aralıkla geliyor.",
+          "kurtarma": "Tek uzun ses çıkarsa elini tam çek.",
+          "ipucu": "Gir ve çık, kısa.",
+          "en": {
+            "baslik": "One entry per count",
+            "anlatim": "X means putting your hand into the beam. Choose one beam. On each of four counts put your hand in briefly and take it out at once.",
+            "bak": "Does your hand leave after each beat?",
+            "kurtarma": "If you get one long note, pull your hand right out.",
+            "ipucu": "In and out, short."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İkinci sayıda sus",
+          "anlatim": "Çizgi sus demektir. Birde gir, ikide dışarıda bekle, üçte ve dörtte yine gir. Aynı kalıbı ikinci ölçüde yinele.",
+          "bak": "İkide elin dışarıda mı?",
+          "kontrol": "Tek ses, boşluk, iki ses duyuluyor.",
+          "kurtarma": "Boşluk kaybolursa ikide elini göğsüne getir.",
+          "ipucu": "Bir, sus, üç, dört.",
+          "en": {
+            "baslik": "Rest on count two",
+            "anlatim": "A dash means rest. Enter on one, wait outside on two, enter again on three and four. Repeat the pattern in the second bar.",
+            "bak": "Is your hand outside on two?",
+            "kurtarma": "If the gap vanishes, bring your hand to your chest on two.",
+            "ipucu": "One, rest, three, four."
+          },
+          "hedef": {
+            "vurus": "X - X X X - X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki ışın, yarım sayılar",
+          "anlatim": "D kalın sesli ışın, T ince sesli ışın olsun. Her sayıyı ikiye böl. Birde D çal ve yarım sayı bekle, ikide iki hızlı T çal. Üç ve dörtte aynısını yap.",
+          "bak": "İki T bir sayıya sığıyor mu?",
+          "kontrol": "Bir kalın, iki hızlı ince ses yineleniyor.",
+          "kurtarma": "Hızlı gelirse önce yalnız D'leri çal.",
+          "ipucu": "Kalın, sonra iki ince.",
+          "en": {
+            "baslik": "Two beams, half counts",
+            "anlatim": "Let D be a low beam and T a high beam. Split each count in two. On one play D and wait half a count, on two play two quick Ts. Do the same on three and four.",
+            "bak": "Do the two Ts fit in one count?",
+            "kurtarma": "If it feels fast, play only the Ds first.",
+            "ipucu": "One low, then two high."
+          },
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 50,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "laser-harp-5",
+      "enstruman": "laser-harp",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki elle",
+      "en": "With both hands",
+      "alt": "Eller sırayla ışına girer",
+      "alt_en": "Hands take turns",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir el Do'da, bir el Sol'de",
+          "anlatim": "Bir elin birinci ışının, öbür elin beşinci ışının yanında beklesin. Do, Sol, Do, Sol diye sırayla gir. Her ses bir sayı.",
+          "bak": "Bir el girerken öbürü çıkıyor mu?",
+          "kontrol": "İki uzak ses kopmadan yer değiştiriyor.",
+          "kurtarma": "Çakışırsa her sesten sonra bir sayı bekle.",
+          "ipucu": "Eller tahterevalli gibi.",
+          "en": {
+            "baslik": "One hand on C, one on G",
+            "anlatim": "Let one hand wait by beam one and the other by beam five. Enter in turn: C, G, C, G. Each note lasts one count.",
+            "bak": "Does one hand leave as the other enters?",
+            "kurtarma": "If they collide, wait one count after each note.",
+            "ipucu": "Hands like a seesaw."
+          },
+          "hedef": {
+            "notalar": "C4 G4 C4 G4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir el kalsın, öbürü gezsin",
+          "anlatim": "Bir elin hep Do ışınına girip çıksın. Öbür el sırayla Mi, Fa ve Sol'e girsin. Aralarda Do hep geri dönsün. Sekizinci sayıda sus.",
+          "bak": "Gezen el doğru ışını buluyor mu?",
+          "kontrol": "Do her ikinci sayıda geri dönüyor.",
+          "kurtarma": "Kaybolursan yalnız gezen eli dene.",
+          "ipucu": "Bir el ev, bir el yolcu.",
+          "en": {
+            "baslik": "One hand stays, one travels",
+            "anlatim": "One hand keeps entering the C beam. The other goes to E, F and G in turn. C always comes back between them. Rest on count eight.",
+            "bak": "Does the travelling hand find its beam?",
+            "kurtarma": "If you get lost, practise the travelling hand alone.",
+            "ipucu": "One hand home, one hand away."
+          },
+          "hedef": {
+            "notalar": "C4 E4 C4 F4 C4 G4 C4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dıştan içe yaklaş",
+          "anlatim": "Ellerin iki uçtan ortaya yürüsün: Do ve La, Re ve Sol birer sayı, sonra Mi ve Fa ikişer sayı. Ortada elleri çarpıştırma.",
+          "bak": "Eller ortada buluşuyor mu?",
+          "kontrol": "Uzak sesler giderek birbirine yaklaşıyor.",
+          "kurtarma": "Şaşırırsan her çifti ayrı çalış.",
+          "ipucu": "Uçlardan ortaya.",
+          "en": {
+            "baslik": "Close in from the edges",
+            "anlatim": "Let your hands walk from the ends to the middle: C and A, D and G for one count each, then E and F for two each. Do not bump hands in the middle.",
+            "bak": "Do the hands meet in the middle?",
+            "kurtarma": "If you are confused, practise each pair alone.",
+            "ipucu": "From the ends to the centre."
+          },
+          "hedef": {
+            "notalar": "C4 A4 D4 G4 E4 F4",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "laser-harp-6",
+      "enstruman": "laser-harp",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Işıkta küçük şarkı",
+      "en": "A little song in light",
+      "alt": "İki cümlelik özgün parça",
+      "alt_en": "An original piece in two phrases",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Bu ders için yazılmış cümle: iki Do, iki Sol, sonra La ve Fa birer sayı, Sol iki sayı. Aynı ışına ikinci girişten önce elini tam çek.",
+          "bak": "Yinelenen sesler ayrı duyuluyor mu?",
+          "kontrol": "Cümle Sol'de uzayarak duruyor.",
+          "kurtarma": "İki Do birleşirse aradaki çıkışı büyüt.",
+          "ipucu": "Çift, çift, sonra dalga.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "A phrase written for this lesson: two Cs, two Gs, then A and F for one count each, G for two. Take your hand right out before entering the same beam again.",
+            "bak": "Do the repeated notes sound separate?",
+            "kurtarma": "If the two Cs join, make the exit between them bigger.",
+            "ipucu": "Pair, pair, then a wave."
+          },
+          "hedef": {
+            "notalar": "C4 C4 G4 G4 A4 F4 G4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümle",
+          "anlatim": "Fa, Mi, Re ile in, Sol'e sıçra, sonra Mi, Re birer sayı ve Do iki sayı. Re'den Sol'e giderken iki ışın atlıyorsun.",
+          "bak": "Re'den Sol'e temiz geçtin mi?",
+          "kontrol": "Cümle en kalın ışında bitiyor.",
+          "kurtarma": "Sıçrama zorsa Sol'ü öbür elinle çal.",
+          "ipucu": "İn, sıçra, eve dön.",
+          "en": {
+            "baslik": "Second phrase",
+            "anlatim": "Go down F, E, D, leap to G, then E and D for one count each and C for two. From D to G you skip two beams.",
+            "bak": "Was the move from D to G clean?",
+            "kurtarma": "If the leap is hard, play G with the other hand.",
+            "ipucu": "Down, leap, home."
+          },
+          "hedef": {
+            "notalar": "F4 E4 D4 G4 E4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün parça",
+          "anlatim": "İki cümleyi arka arkaya çal. Birinci cümlenin sonundaki uzun Sol'de sonraki ışını gözünle bul. Işının kaynağına değil, elinin gireceği yere bak.",
+          "bak": "Uzun Sol sana hazırlanma zamanı veriyor mu?",
+          "kontrol": "İki cümle kesilmeden bağlanıyor.",
+          "kurtarma": "Bağlantıda durursan yalnız son iki ve ilk iki sesi çalış.",
+          "ipucu": "Uzun ses, bakma zamanı.",
+          "en": {
+            "baslik": "The whole piece",
+            "anlatim": "Play both phrases in a row. During the long G at the end of the first phrase, find the next beam. Look at where your hand will go, not at the source of the beam.",
+            "bak": "Does the long G give you time to prepare?",
+            "kurtarma": "If you stall at the join, practise just the two notes on each side.",
+            "ipucu": "A long note is time to look."
+          },
+          "hedef": {
+            "notalar": "C4 C4 G4 G4 A4 F4 G4 F4 E4 D4 G4 E4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2",
+            "tempo": 66
+          }
+        }
+      ]
+    }
+  ]
+}

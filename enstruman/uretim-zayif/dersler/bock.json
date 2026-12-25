@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "bock-1",
+   "enstruman": "bock",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "İki torba, bir keçi başı",
+   "en": "Two bags and a goat's head",
+   "alt": "Kuşanma, körük ve ilk uzun ses",
+   "alt_en": "Strapping in, bellows and a first long note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Bock'u kuşan",
+     "anlatim": "Bock Almancada teke demektir; ezgi borusunun başında çoğu kez oyma bir teke kafası durur. Bohemya usulünde ana torba sağ kolunun, küçük körük sol kolunun altındadır. Dem borusu omzundan arkaya sarkar. Eller ezgi borusunda, sağ el üstte.",
+     "bak": "Körük ile torbayı karıştırmadan gösterebiliyor musun?",
+     "kontrol": "Torba sağda, körük solda, dem borusu omuzda.",
+     "kurtarma": "Boru omzundan kayıyorsa torbayı biraz öne al.",
+     "ipucu": "Sağ torba, sol körük.",
+     "en": {
+      "baslik": "Strap on the bock",
+      "anlatim": "Bock is German for a male goat, and a carved goat's head often sits at the top of the melody pipe. In the Bohemian way the main bag is under your right arm and the small bellows under your left. The drone hangs back over your shoulder. Both hands are on the melody pipe, right hand on top.",
+      "bak": "Can you point to the bellows and the bag without mixing them up?",
+      "kurtarma": "If the drone slides off, bring the bag forward a little.",
+      "ipucu": "Bag right, bellows left."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Körük sol kolda",
+     "anlatim": "X işaretinde sol kolunla körüğü yavaşça sık, sonra üç sayıda aç. Sağ kolun torbaya hep aynı güçle bassın. Hava çok yumuşak gitmeli. Kolların yorulursa ara ver ve dinlen.",
+     "bak": "Sağ kolun körükle birlikte oynuyor mu?",
+     "kontrol": "Sol kol dört kez çalışıyor, sağ kol sakin kalıyor.",
+     "kurtarma": "Kollar birbirine uyuyorsa önce yalnız sol kolu çalış.",
+     "ipucu": "Sol pompalar, sağ taşır.",
+     "hedef": {
+      "vurus": "X - - - X - - - X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Bellows on the left arm",
+      "anlatim": "At each X squeeze the bellows slowly with your left arm, then open it over three counts. Your right arm presses the bag with the same force all the time. Send the air very gently. If your arms get tired, take a break and rest.",
+      "bak": "Is your right arm moving with the bellows?",
+      "kurtarma": "If the arms copy each other, practise the left arm alone.",
+      "ipucu": "The left pumps, the right carries."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ana ses: Fa",
+     "anlatim": "Fa tonlu bir bock'ta delikler yukarıdan aşağı sayılır: bir numara başparmağın, yedi en alttakidir. Yalnız altıncıyı aç, öbürlerini kapat: Fa. Sekiz sayı düz tut, sonra sekiz sayı daha.",
+     "bak": "Ses körük sıkılırken titriyor mu?",
+     "kontrol": "Fa on altı sayı boyunca düz kalıyor.",
+     "kurtarma": "Dalga varsa körüğü daha yavaş sık.",
+     "ipucu": "Yalnız altıncı delik açık.",
+     "hedef": {
+      "notalar": "F4 F4",
+      "sureler": "8 8",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "The home note: Fa",
+      "anlatim": "On a bock in F, count the holes from the top: number one is under the thumb, seven is the lowest. Open only hole six and keep the rest closed: Fa (F). Hold it steady for eight counts, then eight more.",
+      "bak": "Does the note shake when you squeeze the bellows?",
+      "kurtarma": "If it wavers, squeeze the bellows more slowly.",
+      "ipucu": "Only hole six is open."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bock-2",
+   "enstruman": "bock",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Tek delik kuralı",
+   "en": "The one-hole rule",
+   "alt": "Kapalı düzende Fa, Sol, La",
+   "alt_en": "Fa, Sol, La in closed fingering",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Altı ile beş",
+     "anlatim": "Bock'ta her an yalnız bir delik açıktır. Fa için altıncı, Sol için beşinci delik. Geçerken altıncının parmağı insin, aynı anda beşincinin parmağı kalksın. İkişer sayı git.",
+     "bak": "İki parmak aynı anda mı hareket ediyor?",
+     "kontrol": "Fa ile Sol arasında başka ses duyulmuyor.",
+     "kurtarma": "Araya kalın bir ses giriyorsa inen parmak erken davranıyor.",
+     "ipucu": "Biri iner, öteki kalkar.",
+     "hedef": {
+      "notalar": "F4 G4 F4 G4 F4",
+      "sureler": "2 2 2 2 4",
+      "tempo": 63
+     },
+     "en": {
+      "baslik": "Six and five",
+      "anlatim": "On the bock only one hole is open at any time. Hole six gives Fa, hole five gives Sol. As you change, the finger on six comes down while the finger on five goes up. Move every two counts.",
+      "bak": "Do the two fingers move at the same time?",
+      "kurtarma": "If a deep note slips in, the landing finger is too early.",
+      "ipucu": "One down, one up."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La'ya uzan",
+     "anlatim": "La için yalnız dördüncü delik açılır. Fa ve Sol birer sayı, La iki sayı; sonra La, Sol birer sayı, Fa iki sayı. İkinci La'dan önce bütün delikleri bir an kapat ki ayrı duyulsun.",
+     "bak": "İki La birbirinden ayrılıyor mu?",
+     "kontrol": "İnip çıkan kısa bir tepe gibi duyuluyor.",
+     "kurtarma": "La'lar birleşiyorsa kapatmayı biraz uzat.",
+     "ipucu": "Altı, beş, dört.",
+     "hedef": {
+      "notalar": "F4 G4 A4 A4 G4 F4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Reach La",
+      "anlatim": "La opens only hole four. Fa and Sol take one count each, La two; then La and Sol one each, Fa two. Before the second La close every hole for an instant so it sounds separate.",
+      "bak": "Are the two La notes apart?",
+      "kurtarma": "If they melt together, close for slightly longer.",
+      "ipucu": "Six, five, four."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Atlama ve dönüş",
+     "anlatim": "La'dan Fa'ya atla: dördüncü kapanırken altıncı açılır. La iki, Fa bir; Sol iki, Fa bir; La ve Sol birer; Fa dört sayı. Körüğü uzun seslerde sık.",
+     "bak": "Atlamada beşinci delik kapalı mı kalıyor?",
+     "kontrol": "La'dan Fa'ya tek hamlede iniyorsun.",
+     "kurtarma": "Atlamayı ses çıkarmadan on kez dene.",
+     "ipucu": "Uzun seste pompala.",
+     "hedef": {
+      "notalar": "A4 F4 G4 F4 A4 G4 F4",
+      "sureler": "2 1 2 1 1 1 4",
+      "tempo": 84
+     },
+     "en": {
+      "baslik": "Leap and return",
+      "anlatim": "Leap from La to Fa: hole four closes as hole six opens. La two, Fa one; Sol two, Fa one; La and Sol one each; Fa for four. Squeeze the bellows on the long notes.",
+      "bak": "Does hole five stay closed in the leap?",
+      "kurtarma": "Try the leap ten times silently.",
+      "ipucu": "Pump on the long notes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bock-3",
+   "enstruman": "bock",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kapanınca kalın Do",
+   "en": "Close up for low Do",
+   "alt": "Kesik çalış ve sıçrayan alt ses",
+   "alt_en": "Crisp playing and the low bouncing note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Hepsi kapalı",
+     "anlatim": "Bütün delikleri kapatınca ses kesilmez; Fa'nın dört ses altındaki kalın Do duyulur. Fa iki sayı, Do bir sayı; yinele ve Fa'yı üç sayı tut. Bu alt ses bock'un gizli vuruşudur.",
+     "bak": "Do çalarken yedi delik de kapalı mı?",
+     "kontrol": "Kalın Do davul gibi araya giriyor.",
+     "kurtarma": "Do cızırdıyorsa başparmağını ve en alttaki parmağını yokla.",
+     "ipucu": "Kapat: Do. Aç: Fa.",
+     "hedef": {
+      "notalar": "F4 C4 F4 C4 F4",
+      "sureler": "2 1 2 1 3",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "Everything closed",
+      "anlatim": "When you close every hole the sound does not stop; you hear low Do (C), a fourth below Fa. Fa two counts, Do one; repeat, then hold Fa for three. This low note is the bock's hidden beat.",
+      "bak": "Are all seven holes closed for Do?",
+      "kurtarma": "If Do crackles, check the thumb and the lowest finger.",
+      "ipucu": "Closed: Do. Open: Fa."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kesik Fa'lar",
+     "anlatim": "Fa'yı aç, her X'ten önce bir an bütün delikleri kapat. Bir, iki, üç, dört ve beşte vur, altıda ses uzasın, yedide yine vur. Do'yu o kadar kısa yap ki tık gibi kalsın. Bock'un kesik havası buradan gelir.",
+     "bak": "Do'lar Fa'lardan çok daha kısa mı?",
+     "kontrol": "Altı ayrı Fa başlangıcı sayabiliyorsun.",
+     "kurtarma": "Fa'lar yutuluyorsa parmağı daha çabuk kaldır.",
+     "ipucu": "Tık ve ses.",
+     "hedef": {
+      "vurus": "X X X X X - X -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Crisp Fa notes",
+      "anlatim": "Keep Fa open and close every hole for an instant before each X. Strike on one, two, three, four and five, let the note ring on six, strike again on seven. Make Do so short that it is only a click. This gives the bock its crisp sound.",
+      "bak": "Are the Do notes far shorter than the Fa notes?",
+      "kurtarma": "If Fa gets swallowed, lift the finger faster.",
+      "ipucu": "Click, then note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kesik yürüyüş",
+     "anlatim": "Fa, Sol, La, Fa, Sol, Do, Fa, Fa: her biri bir sayı. Altıncı ses gerçek bir Do'dur, tam bir sayı sürer. Öbür seslerin arasında kapanış yalnız bir tık olsun.",
+     "bak": "Altıncı sayıdaki Do öbür tıklardan uzun mu?",
+     "kontrol": "Sekiz ses eşit adımlarla yürüyor.",
+     "kurtarma": "Önce tıksız, bağlı çal; sonra tıkları ekle.",
+     "ipucu": "Yalnız altıncı Do uzun.",
+     "hedef": {
+      "notalar": "F4 G4 A4 F4 G4 C4 F4 F4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 84
+     },
+     "en": {
+      "baslik": "Crisp walk",
+      "anlatim": "Fa, Sol, La, Fa, Sol, Do, Fa, Fa: one count each. The sixth note is a real Do and lasts a full count. Between the other notes the closing is only a click.",
+      "bak": "Is the Do on six longer than the clicks?",
+      "kurtarma": "Play it smoothly first, then add the clicks.",
+      "ipucu": "Only the sixth Do is long."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bock-4",
+   "enstruman": "bock",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yukarı delikler",
+   "en": "The upper holes",
+   "alt": "Si bemol, Do ve Re",
+   "alt_en": "Si flat, Do and Re",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Üç ve iki",
+     "anlatim": "Üçüncü delik Si bemol, ikinci delik ince Do verir. La iki, Si bemol iki, Do iki sayı; Si bemol ve La birer; Fa dört sayı. Açılan her delikten sonra parmak hemen yerine dönsün.",
+     "bak": "İnce Do, kalın Do'nun bir oktav üstü gibi mi?",
+     "kontrol": "Sesler tek tek, bulanıklık olmadan inceliyor.",
+     "kurtarma": "Si bemol boğuksa altındaki delikler tam kapalı mı diye bak.",
+     "ipucu": "Dört, üç, iki.",
+     "hedef": {
+      "notalar": "A4 Bb4 C5 Bb4 A4 F4",
+      "sureler": "2 2 2 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Three and two",
+      "anlatim": "Hole three gives Si flat (B flat) and hole two gives high Do. La two counts, Si flat two, Do two; Si flat and La one each; Fa for four. After each hole opens, the finger returns to its place at once.",
+      "bak": "Does high Do sound an octave above low Do?",
+      "kurtarma": "If Si flat is choked, check the holes below it.",
+      "ipucu": "Four, three, two."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Başparmağın sesi: Re",
+     "anlatim": "En ince ses Re, arkadaki başparmak deliğinden çıkar. Do iki, Re bir; Do iki, La bir; Do bir, Re iki; Do üç sayı. İnce seslerde sağ kolunun basıncını bozma.",
+     "bak": "Re'de borunun açısı değişiyor mu?",
+     "kontrol": "Re parlak ve kısa, Do'ya temiz dönüyor.",
+     "kurtarma": "Boru oynuyorsa başparmağı delikten çok az uzaklaştır.",
+     "ipucu": "Re başparmakta.",
+     "hedef": {
+      "notalar": "C5 D5 C5 A4 C5 D5 C5",
+      "sureler": "2 1 2 1 1 2 3",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "The thumb's note: Re",
+      "anlatim": "The highest note, Re (D), comes from the thumb hole at the back. Do two counts, Re one; Do two, La one; Do one, Re two; Do for three. Keep the right arm's pressure steady on the high notes.",
+      "bak": "Does the pipe tilt when you play Re?",
+      "kurtarma": "If it moves, lift the thumb only slightly off the hole.",
+      "ipucu": "Re belongs to the thumb."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Altı basamak yukarı",
+     "anlatim": "Fa'dan Re'ye tırman, sonra in. Delikler sırayla altı, beş, dört, üç, iki, bir. Her sayıda bir ses; son Fa dört sayı. Arada kalın Do duyulmasın.",
+     "bak": "Çıkarken hızlanıyor musun?",
+     "kontrol": "On sesin aralığı eşit.",
+     "kurtarma": "İki parçaya böl: önce Fa'dan Si bemol'e, sonra Si bemol'den Re'ye.",
+     "ipucu": "Altıdan bire, birden altıya.",
+     "hedef": {
+      "notalar": "F4 G4 A4 Bb4 C5 D5 C5 Bb4 A4 G4 F4",
+      "sureler": "1 1 1 1 1 1 1 1 1 1 4",
+      "tempo": 72
+     },
+     "en": {
+      "baslik": "Six steps up",
+      "anlatim": "Climb from Fa to Re and come back. The holes go six, five, four, three, two, one. One note per count; the last Fa lasts four. No low Do should sound in between.",
+      "bak": "Do you speed up on the way?",
+      "kurtarma": "Split it: first Fa to Si flat, then Si flat to Re.",
+      "ipucu": "Six to one, one to six."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bock-5",
+   "enstruman": "bock",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Eksik basamaklı dizi",
+   "en": "The scale with a missing step",
+   "alt": "Mi, kalın Do ve arpejler",
+   "alt_en": "Mi, low Do and broken chords",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Yarım adım aşağı: Mi",
+     "anlatim": "En alttaki yedinci delik Mi'yi verir; Fa'nın hemen yarım adım altıdır ve seni Fa'ya çeker. Fa iki, Mi bir; Fa iki, Sol bir; Mi iki; Fa dört sayı.",
+     "bak": "Mi'den sonra Fa'ya dönmek istiyor musun?",
+     "kontrol": "Mi gergin, Fa rahat duyuluyor.",
+     "kurtarma": "Mi çıkmıyorsa yalnız en alttaki delik açık mı, bak.",
+     "ipucu": "Mi, Fa'yı çağırır.",
+     "hedef": {
+      "notalar": "F4 E4 F4 G4 E4 F4",
+      "sureler": "2 1 2 1 2 4",
+      "tempo": 69
+     },
+     "en": {
+      "baslik": "Half a step down: Mi",
+      "anlatim": "The lowest hole, number seven, gives Mi (E); it sits half a step below Fa and pulls you home. Fa two counts, Mi one; Fa two, Sol one; Mi two; Fa for four.",
+      "bak": "Do you feel like returning to Fa after Mi?",
+      "kurtarma": "If Mi will not speak, check that only the lowest hole is open.",
+      "ipucu": "Mi calls for Fa."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bock'un sekiz sesi",
+     "anlatim": "Kalın Do ile Mi arasında Re yoktur: bock dizisi bir basamak atlar. Do, Mi, Fa, Sol, La, Si bemol, Do, Re diye çık ve son Re'yi dört sayı tut. Boşluğu duymaya çalış.",
+     "bak": "İlk iki ses arasındaki sıçrama kulağa geliyor mu?",
+     "kontrol": "Sekiz ses çıkıyor, ilk adım geniş.",
+     "kurtarma": "İlk iki sesi ayrı çalış: hepsi kapalı, sonra yalnız en alt açık.",
+     "ipucu": "Baştaki boşluk bock'a özgü.",
+     "hedef": {
+      "notalar": "C4 E4 F4 G4 A4 Bb4 C5 D5",
+      "sureler": "1 1 1 1 1 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "Eight notes of the bock",
+      "anlatim": "There is no Re between low Do and Mi: the bock's scale skips a step. Climb Do, Mi, Fa, Sol, La, Si flat, Do, Re and hold the last Re for four counts. Listen for the gap.",
+      "bak": "Can you hear the leap between the first two notes?",
+      "kurtarma": "Practise the first two alone: all closed, then only the lowest open.",
+      "ipucu": "The gap at the start belongs to the bock."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Geniş adımlar",
+     "anlatim": "Kalın Do, Fa, La birer sayı, ince Do üç sayı. Sonra La, Fa, kalın Do birer sayı ve Fa üç sayı. Bir kapı gibi açılıp kapanan bir ezgi. Uzun seslerde körüğü sık.",
+     "bak": "Sıçramalarda ara ses var mı?",
+     "kontrol": "Dört geniş adımda tepeye varıyorsun.",
+     "kurtarma": "Her komşu çifti ayrı ayrı on kez yinele.",
+     "ipucu": "Do, Fa, La, Do.",
+     "hedef": {
+      "notalar": "C4 F4 A4 C5 A4 F4 C4 F4",
+      "sureler": "1 1 1 3 1 1 1 3",
+      "tempo": 88
+     },
+     "en": {
+      "baslik": "Wide steps",
+      "anlatim": "Low Do, Fa, La one count each, high Do for three. Then La, Fa, low Do one each and Fa for three. A tune that opens and closes like a gate. Squeeze the bellows on the long notes.",
+      "bak": "Are there stray notes in the leaps?",
+      "kurtarma": "Repeat each neighbouring pair ten times.",
+      "ipucu": "Do, Fa, La, Do."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bock-6",
+   "enstruman": "bock",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Üçlü bir teke dansı",
+   "en": "A goat dance in three",
+   "alt": "Ölçü, soru cevap ve parça",
+   "alt_en": "Bars, call and answer, and a piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü kesik ritim",
+     "anlatim": "La sesinde kal ve X'lerde yeniden başlat. İlk ölçü üç vuruş; ikincisi bir ve üç; üçüncüsü üç vuruş; dördüncüsü yalnız bir. Yeniden başlatmak için delikleri bir an kapat.",
+     "bak": "Her ölçünün biri belli mi?",
+     "kontrol": "Dört ölçü aynı uzunlukta geçiyor.",
+     "kurtarma": "Önce ritmi dizine vurarak çalış.",
+     "ipucu": "Üç, iki, üç, bir vuruş.",
+     "hedef": {
+      "vurus": "X X X X - X X X X X - -",
+      "tempo": 112,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Crisp rhythm in three",
+      "anlatim": "Stay on La and restart it at each X. The first bar has three strokes; the second has one and three; the third has three; the fourth only one. To restart, close the holes for an instant.",
+      "bak": "Can you tell the first beat of each bar?",
+      "kurtarma": "Tap the rhythm on your knee first.",
+      "ipucu": "Three, two, three, one stroke."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Soru dört ölçü: Fa Sol La; Do iki, La bir; Si bemol La Sol; kalın Do üç sayı. Cevap: La Sol Mi; Fa Do Fa; ve Fa üç sayı. Cevap bir ölçü kısa biter; dördüncü ölçüde sus yerine kolunu dinlendir.",
+     "bak": "Soru kalın Do'da mı asılı kalıyor?",
+     "kontrol": "Cevap Fa'ya varınca ezgi kapanıyor.",
+     "kurtarma": "Önce yalnız soruyu, sonra yalnız cevabı çal.",
+     "ipucu": "Do sorar, Fa yanıtlar.",
+     "hedef": {
+      "notalar": "F4 G4 A4 C5 A4 Bb4 A4 G4 C4 A4 G4 E4 F4 C4 F4 F4",
+      "sureler": "1 1 1 2 1 1 1 1 3 1 1 1 1 1 1 3",
+      "tempo": 116
+     },
+     "en": {
+      "baslik": "Call and answer",
+      "anlatim": "The call has four bars: Fa Sol La; Do two, La one; Si flat La Sol; low Do for three. The answer: La Sol Mi; Fa Do Fa; and Fa for three. The answer ends a bar early; use the fourth bar to relax your arm.",
+      "bak": "Does the call hang on low Do?",
+      "kurtarma": "Play only the call, then only the answer.",
+      "ipucu": "Do asks, Fa answers."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Teke dansı",
+     "anlatim": "Bu ders için yazılmış sekiz ölçü. Do Re Do; La iki, Fa bir; Si bemol La Sol; kalın Do üç. Sonra Do Re Do; La iki, Fa bir; Sol La Mi; Fa üç sayı. Ölçü başlarını kapatıp açarak kesik çal. Ses gürdür, küçük odada kısa çal.",
+     "bak": "İki yarı aynı başlayıp farklı mı bitiyor?",
+     "kontrol": "Parça Fa'da, dem borusuyla birleşerek bitiyor.",
+     "kurtarma": "Tempoyu yarıya indir, tıkları sona bırak.",
+     "ipucu": "Aynı baş, iki ayrı son.",
+     "hedef": {
+      "notalar": "C5 D5 C5 A4 F4 Bb4 A4 G4 C4 C5 D5 C5 A4 F4 G4 A4 E4 F4",
+      "sureler": "1 1 1 2 1 1 1 1 3 1 1 1 2 1 1 1 1 3",
+      "tempo": 116
+     },
+     "en": {
+      "baslik": "Goat dance",
+      "anlatim": "Eight bars written for this lesson. Do Re Do; La two, Fa one; Si flat La Sol; low Do three. Then Do Re Do; La two, Fa one; Sol La Mi; Fa for three. Close and open at the start of each bar to make it crisp. It is loud, so keep it short in a small room.",
+      "bak": "Do the halves start alike and end differently?",
+      "kurtarma": "Halve the tempo and leave the clicks for last.",
+      "ipucu": "Same start, two endings."
+     }
+    }
+   ]
+  }
+ ]
+}

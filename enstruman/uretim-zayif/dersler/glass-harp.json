@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "glass-harp-1",
+      "enstruman": "glass-harp",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bardağı söylet",
+      "en": "Make the glass sing",
+      "alt": "Temiz el, ıslak parmak, yavaş daire",
+      "alt_en": "Clean hands, wet finger, slow circle",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ellerini ve bardağı hazırla",
+          "anlatim": "Ellerini sabunla yıka ve iyice durula, çünkü yağlı parmak cama tutunmaz. Kenarı çatlak ya da çentikli bardak kullanma. Ayaklı bardağı masaya koy, tabanını öbür elinle masada sabit tut.",
+          "bak": "Bardağın kenarı pürüzsüz mü?",
+          "kontrol": "Bardak masada kıpırdamadan duruyor.",
+          "kurtarma": "Bardak kayıyorsa altındaki suyu sil.",
+          "ipucu": "Kırık kenar yok, yağ yok.",
+          "en": {
+            "baslik": "Prepare your hands and the glass",
+            "anlatim": "Wash your hands with soap and rinse them well, because an oily finger will not grip the glass. Never use a chipped or cracked rim. Stand a stemmed glass on the table and hold its base down with your other hand.",
+            "bak": "Is the rim of the glass smooth?",
+            "kurtarma": "If the glass slips, wipe the water from under it.",
+            "ipucu": "No broken rims, no oil."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Islak parmakla daire çiz",
+          "anlatim": "İşaret parmağını suya batır. X parmağını kenarda döndürmeye başlamaktır, çizgilerde dönmeyi sürdür. Yumuşak bastır. İlk ses birkaç turdan sonra gelebilir. İkinci X'te daireye yeniden başla.",
+          "bak": "Parmağın kenardan hiç ayrılmıyor mu?",
+          "kontrol": "Hışırtının içinden uzun, ince bir ses doğuyor.",
+          "kurtarma": "Ses yoksa hızını ya da basıncını azıcık değiştir.",
+          "ipucu": "Acele etme, cam uyanır.",
+          "en": {
+            "baslik": "Draw a circle with a wet finger",
+            "anlatim": "Dip your index finger in water. X means starting to circle the rim, and you keep circling through the dashes. Press gently. The first tone may need a few turns. Start the circle afresh on the second X.",
+            "bak": "Does your finger never leave the rim?",
+            "kurtarma": "If there is no tone, change your speed or pressure slightly.",
+            "ipucu": "Do not hurry, the glass wakes up."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kaldır ve dinle",
+          "anlatim": "Bardağı dört sayı söylet. Beşinci sayıda parmağını kaldır ve kalan sesi dinle. Sonra yinele ama bu kez parmağını kaldırmadan kenarda durdur. İki bitişi karşılaştır.",
+          "bak": "Hangi bitişte ses daha uzun kalıyor?",
+          "kontrol": "İki bitiş arasındaki farkı duyabiliyorsun.",
+          "kurtarma": "Parmak kuruduysa yeniden ıslat.",
+          "ipucu": "Bitiş de sesin parçası.",
+          "en": {
+            "baslik": "Lift and listen",
+            "anlatim": "Make the glass sing for four counts. On count five lift the finger and listen to what remains. Then repeat, but this time stop the finger on the rim without lifting. Compare the two endings.",
+            "bak": "Which ending rings longer?",
+            "kurtarma": "If the finger has dried, wet it again.",
+            "ipucu": "The ending is part of the sound."
+          },
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harp-2",
+      "enstruman": "glass-harp",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kaşıkla yumuşak ritim",
+      "en": "A gentle spoon rhythm",
+      "alt": "İki bardak, iki ses",
+      "alt_en": "Two glasses, two sounds",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Su sesi kalınlaştırır",
+          "anlatim": "Eş iki bardak al. Birini boş bırak, ötekine yarısına kadar su koy. Metal kaşıkla yanlarına çok hafifçe dokun. Sulu bardak daha kalın ses verir. Sert vurursan cam kırılabilir.",
+          "bak": "Hangi bardağın sesi daha kalın?",
+          "kontrol": "İki bardağın sesini gözün kapalı ayırabiliyorsun.",
+          "kurtarma": "Fark azsa sulu bardağa biraz daha su ekle.",
+          "ipucu": "Çok su, kalın ses.",
+          "en": {
+            "baslik": "Water lowers the sound",
+            "anlatim": "Take two matching glasses. Leave one empty and fill the other halfway with water. Touch their sides very gently with a metal spoon. The one with water sounds lower. A hard hit can break the glass.",
+            "bak": "Which glass sounds lower?",
+            "kurtarma": "If the difference is small, add a little more water.",
+            "ipucu": "More water, lower sound."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın, ince",
+          "anlatim": "D sulu, kalın sesli bardak; T boş, ince sesli bardaktır. Birde D, üçte T çal; ikide ve dörtte bekle. İki ölçü yap. Cam arpın ilk ustası da bardaklara çubukla vururmuş.",
+          "bak": "Kaşık cama yalnız değip geçiyor mu?",
+          "kontrol": "Kalın ve ince ses sırayla çınlıyor.",
+          "kurtarma": "Ses tok geliyorsa kaşığı camda bekletme.",
+          "ipucu": "Dokunur gibi vur.",
+          "en": {
+            "baslik": "Low, high",
+            "anlatim": "D is the glass with water and the low sound, T is the empty glass and the high sound. Play D on one and T on three, wait on two and four. Play two bars. The first glass harp virtuoso used sticks on his glasses too.",
+            "bak": "Does the spoon only brush the glass?",
+            "kurtarma": "If it sounds dull, do not leave the spoon on the glass.",
+            "ipucu": "Strike as if touching."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir kalın, iki ince",
+          "anlatim": "Şimdi kalıp dolsun: birde D, ikide ve üçte T, dörtte sus. İkinci ölçüde aynısını çal. Her vuruş aynı hafiflikte olsun.",
+          "bak": "Dörtte kaşığın havada mı?",
+          "kontrol": "Kalın, ince, ince ve boşluk yineleniyor.",
+          "kurtarma": "Hızlanırsan sayıları sesli söyle.",
+          "ipucu": "Sus da sayılır.",
+          "en": {
+            "baslik": "One low, two high",
+            "anlatim": "Now fill the pattern: D on one, T on two and three, rest on four. Play the same in the second bar. Keep every tap equally light.",
+            "bak": "Is the spoon in the air on four?",
+            "kurtarma": "If you speed up, say the numbers aloud.",
+            "ipucu": "The rest counts too."
+          },
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harp-3",
+      "enstruman": "glass-harp",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üç bardağı akortla",
+      "en": "Tune three glasses",
+      "alt": "Do, Re, Mi suyla kurulur",
+      "alt_en": "Build C, D and E with water",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Suyla ses ara",
+          "anlatim": "Üç bardak seç. En büyüğü en kalın sesi verir. Bir akort aygıtı aç. Birinciyi Do, ikinciyi Re, üçüncüyü Mi olana kadar azar azar su ekle. Su sesi kalınlaştırır, almak inceltir.",
+          "bak": "Akort aygıtı doğru adı gösteriyor mu?",
+          "kontrol": "Üç bardak yan yana, kalından inceye duruyor.",
+          "kurtarma": "Ses çok kalınlaştıysa kaşıkla biraz su al.",
+          "ipucu": "Damla damla.",
+          "en": {
+            "baslik": "Search for notes with water",
+            "anlatim": "Choose three glasses. The biggest gives the lowest sound. Open a tuner. Add water bit by bit until the first is C, the second D and the third E. Adding water lowers the pitch, removing it raises it.",
+            "bak": "Does the tuner show the right name?",
+            "kurtarma": "If it went too low, spoon some water out.",
+            "ipucu": "Drop by drop."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sırayla uyandır",
+          "anlatim": "Do, Re, Mi bardaklarını dörder sayı döndür. Her bardaktan önce parmağını suya değdirebilirsin. Kendi bardakların başka oktavdaysa sorun değil, adları aynı kalsın.",
+          "bak": "Her bardak ses verene kadar bekliyor musun?",
+          "kontrol": "Üç uzun ses inceliyor.",
+          "kurtarma": "Biri geç uyanıyorsa ona bir sayı erken başla.",
+          "ipucu": "Her camın kendi hızı var.",
+          "en": {
+            "baslik": "Wake them in turn",
+            "anlatim": "Circle the C, D and E glasses for four counts each. You may dip your finger before each one. If your glasses are in another octave, that is fine. Keep the same names.",
+            "bak": "Do you wait until each glass speaks?",
+            "kurtarma": "If one wakes late, start it one count early.",
+            "ipucu": "Each glass has its own speed."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5",
+            "sureler": "4 4 4",
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Geri dön ve uzat",
+          "anlatim": "Mi ve Re dörder sayı, Do altı sayı, sonra iki sayı sus. Do'yu döndürürken hızını hiç değiştirme. Ses titriyorsa basıncı azalt.",
+          "bak": "Do altı sayı boyunca aynı mı?",
+          "kontrol": "Son ses kesintisiz uzuyor.",
+          "kurtarma": "Ses kopuyorsa parmağın kurumuştur, ıslat.",
+          "ipucu": "Eşit daire, eşit ses.",
+          "en": {
+            "baslik": "Return and sustain",
+            "anlatim": "E and D last four counts, C six, then rest two. Keep exactly the same speed while circling C. If the sound shakes, press less.",
+            "bak": "Is C the same for all six counts?",
+            "kurtarma": "If the sound breaks, your finger is dry. Wet it.",
+            "ipucu": "Even circle, even tone."
+          },
+          "hedef": {
+            "notalar": "E5 D5 C5 -",
+            "sureler": "4 4 6 2",
+            "tempo": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harp-4",
+      "enstruman": "glass-harp",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bir ses biterken öbürü başlar",
+      "en": "One begins as the other ends",
+      "alt": "İki elle bağlama",
+      "alt_en": "Joining with two hands",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Eller sırayla",
+          "anlatim": "İki bardağı aralarında boşlukla yan yana koy. X yeni bir daire başlatmaktır. Birde sağ el, üçte sol el başlasın. Öbür el, yeni ses gelene kadar dönmeyi sürdürsün.",
+          "bak": "Bir el başlarken öbürü hâlâ dönüyor mu?",
+          "kontrol": "Arada sessizlik kalmıyor.",
+          "kurtarma": "Bardak yürürse altına nemli bir bez ser.",
+          "ipucu": "Bırakmadan önce başla.",
+          "en": {
+            "baslik": "Hands in turn",
+            "anlatim": "Set two glasses side by side with space between them. X means starting a new circle. Start the right hand on one and the left hand on three. Each hand keeps circling until the new sound arrives.",
+            "bak": "Is one hand still circling as the other starts?",
+            "kurtarma": "If a glass creeps, put a damp cloth under it.",
+            "ipucu": "Start before you stop."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do ile Mi arasında sallan",
+          "anlatim": "Do sol elde, Mi sağ elde. Dörder sayı sırayla döndür. Yeni bardağa bir sayı erkenden başla ki sesi tam zamanında duyulsun.",
+          "bak": "Geçiş anında iki ses kısa süre üst üste mi?",
+          "kontrol": "İki ses salıncak gibi yer değiştiriyor.",
+          "kurtarma": "Arada boşluk varsa daha erken başla.",
+          "ipucu": "Cam sesi biraz geç gelir.",
+          "en": {
+            "baslik": "Swing between C and E",
+            "anlatim": "C is in the left hand, E in the right. Circle them in turn for four counts each. Start the new glass one count early so its sound arrives on time.",
+            "bak": "Do the two notes overlap briefly at the change?",
+            "kurtarma": "If there is a gap, start earlier.",
+            "ipucu": "Glass speaks a little late."
+          },
+          "hedef": {
+            "notalar": "C5 E5 C5 E5",
+            "sureler": "4 4 4 4",
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük dalga",
+          "anlatim": "Do ve Re ikişer sayı, Mi dört sayı, Re iki, Do dört sayı. Do'yu sol, Mi'yi sağ elin çalsın. Re'yi hangi el boşsa o alsın.",
+          "bak": "Re'yi hangi elinle çaldın?",
+          "kontrol": "Ezgi kopmadan yükselip iniyor.",
+          "kurtarma": "Kopuyorsa bütün sesleri iki kat uzat.",
+          "ipucu": "Boş el hazır el.",
+          "en": {
+            "baslik": "A small wave",
+            "anlatim": "C and D last two counts, E four, D two, C four. Play C with the left hand and E with the right. Let whichever hand is free take D.",
+            "bak": "Which hand played D?",
+            "kurtarma": "If it breaks, make every note twice as long.",
+            "ipucu": "A free hand is a ready hand."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 D5 C5",
+            "sureler": "2 2 4 2 4",
+            "tempo": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harp-5",
+      "enstruman": "glass-harp",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Beş bardak",
+      "en": "Five glasses",
+      "alt": "Fa ve Sol'ü ekle",
+      "alt_en": "Add F and G",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İki yeni bardak",
+          "anlatim": "İki küçük bardağı aynı yolla Fa ve Sol'e akortla ve sıranın incesine ekle. Mi, Fa, Sol dörder sayı, sonra dört sayı sus. Akort aygıtıyla arada yeniden bak.",
+          "bak": "Bardaklar kalından inceye sıralı mı?",
+          "kontrol": "Üç ses temiz basamaklarla çıkıyor.",
+          "kurtarma": "Sol'e çıkamıyorsan daha küçük bardak dene.",
+          "ipucu": "Küçük bardak, ince ses.",
+          "en": {
+            "baslik": "Two new glasses",
+            "anlatim": "Tune two smaller glasses to F and G in the same way and add them at the high end. E, F, G last four counts each, then rest four. Check the tuner again now and then.",
+            "bak": "Are the glasses in order from low to high?",
+            "kurtarma": "If you cannot reach G, try a smaller glass.",
+            "ipucu": "Small glass, high sound."
+          },
+          "hedef": {
+            "notalar": "E5 F5 G5 -",
+            "sureler": "4 4 4 4",
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beşini bağla",
+          "anlatim": "Beş bardağı ikişer sayı, Sol'ü dört sayı döndür. Ellerin sırayla ilerlesin: sol, sağ, sol, sağ, sol. Bir el çalarken öbürü bir sonraki bardağa uzansın.",
+          "bak": "Boştaki el önden gidiyor mu?",
+          "kontrol": "Beş ses tek bir çizgi gibi çıkıyor.",
+          "kurtarma": "Eller dolanırsa önce sessizce bardaklara dokunarak dene.",
+          "ipucu": "Eller merdiven çıkar gibi.",
+          "en": {
+            "baslik": "Join all five",
+            "anlatim": "Circle the five glasses for two counts each and G for four. Let your hands take turns: left, right, left, right, left. While one plays, the other reaches for the next glass.",
+            "bak": "Does the free hand go ahead?",
+            "kurtarma": "If your hands tangle, first touch the glasses silently in order.",
+            "ipucu": "Hands climbing a ladder."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 F5 G5",
+            "sureler": "2 2 2 2 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Zikzakla dön",
+          "anlatim": "Sol, Mi, Fa, Re ikişer sayı, Do dört sayı, sonra dört sayı sus. Bardak atlarken kolunu kaldır, ıslak elinle komşu bardağa çarpma.",
+          "bak": "Kolun bardakların üstünden mi geçiyor?",
+          "kontrol": "Ezgi iniş çıkışlarla Do'ya varıyor.",
+          "kurtarma": "Çarpma korkusu varsa bardakları biraz aç.",
+          "ipucu": "Yüksekten geç, yumuşak in.",
+          "en": {
+            "baslik": "Zigzag home",
+            "anlatim": "G, E, F, D last two counts each, C four, then rest four. Lift your arm when you skip a glass so your wet hand does not knock its neighbour.",
+            "bak": "Does your arm pass above the glasses?",
+            "kurtarma": "If you fear knocking one, spread the glasses out.",
+            "ipucu": "Pass high, land softly."
+          },
+          "hedef": {
+            "notalar": "G5 E5 F5 D5 C5 -",
+            "sureler": "2 2 2 2 4 4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-harp-6",
+      "enstruman": "glass-harp",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Cam ninnisi",
+      "en": "A glass lullaby",
+      "alt": "İki cümlelik özgün parça",
+      "alt_en": "An original piece in two phrases",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Mi dört sayı, Sol iki, Mi iki, Re dört sayı. Bu ders için yazıldı. Mi'ye iki kez geliyorsun, ikincisi kısa. Bardakların hepsi ıslak parmakla uyansın.",
+          "bak": "İkinci Mi birincinin yarısı kadar mı?",
+          "kontrol": "Cümle Re'de soru sorar gibi duruyor.",
+          "kurtarma": "Kısa sesler uyanmazsa daha yavaş say.",
+          "ipucu": "Uzun, kısa, kısa, uzun.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "E for four counts, G for two, E for two, D for four. It was written for this lesson. You visit E twice and the second is short. Wake every glass with a wet finger.",
+            "bak": "Is the second E half as long as the first?",
+            "kurtarma": "If the short notes do not speak, count more slowly.",
+            "ipucu": "Long, short, short, long."
+          },
+          "hedef": {
+            "notalar": "E5 G5 E5 D5",
+            "sureler": "4 2 2 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümle",
+          "anlatim": "Fa dört sayı, Mi ve Re ikişer sayı, Do altı sayı. Do'da daireyi giderek yavaşlat ve parmağını usulca kaldır.",
+          "bak": "Do'da sesi yavaşça bıraktın mı?",
+          "kontrol": "Cümle Do'da uzayıp sönüyor.",
+          "kurtarma": "Ses birden kesilirse parmağını daha erken hafiflet.",
+          "ipucu": "Uykuya dalar gibi.",
+          "en": {
+            "baslik": "Second phrase",
+            "anlatim": "F for four counts, E and D for two each, C for six. On C slow the circle little by little and lift your finger softly.",
+            "bak": "Did you let C go gently?",
+            "kurtarma": "If it cuts off, lighten the finger earlier.",
+            "ipucu": "Like falling asleep."
+          },
+          "hedef": {
+            "notalar": "F5 E5 D5 C5",
+            "sureler": "4 2 2 6",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ninninin tamamı",
+          "anlatim": "İki cümleyi arka arkaya çal. Birinci cümlenin sonundaki uzun Re'de boş elinin parmağını suya batır, Fa'ya hazırla. Yorulursan arada dur.",
+          "bak": "Re sürerken öbür elin ıslandı mı?",
+          "kontrol": "İki cümle kesilmeden bağlanıyor.",
+          "kurtarma": "Fa geç gelirse bir sayı erken başla.",
+          "ipucu": "Bir el söyler, bir el hazırlanır.",
+          "en": {
+            "baslik": "The whole lullaby",
+            "anlatim": "Play both phrases in a row. During the long D at the end of the first phrase, dip the free hand's finger and prepare F. Stop for a while if you get tired.",
+            "bak": "Did the other hand get wet while D was sounding?",
+            "kurtarma": "If F is late, start it one count early.",
+            "ipucu": "One hand sings, one gets ready."
+          },
+          "hedef": {
+            "notalar": "E5 G5 E5 D5 F5 E5 D5 C5",
+            "sureler": "4 2 2 4 4 2 2 6",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

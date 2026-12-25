@@ -7,21 +7,21 @@
       "sira": 1,
       "baslik": "Dilli salamuriyi tut",
       "en": "Hold the tongued salamuri",
-      "alt": "Bütün delikler kapalı, en pes ses",
-      "alt_en": "All holes closed, the lowest note",
+      "alt": "Altı parmak ve başparmakla ilk ses: Do",
+      "alt_en": "Six fingers and a thumb for the first note, C",
       "dk": 5,
       "adimlar": [
         {
           "tur": "durus",
           "baslik": "Sağ el yukarıda",
-          "anlatim": "Salamuri Gürcistan'ın çoban düdüğüdür. Ağızlığında dili olan çeşidini iki elle, önünde hafif eğik tut. Sağ elin üst delikleri, sol elin alt delikleri kapatır. Sağ başparmak arkadaki deliğe gelir.",
+          "anlatim": "Salamuri Gürcistan'ın çoban düdüğüdür. Dilli çeşidini iki elle, hafif eğik tut. Üstten altı deliği kapat: ilk üçü sağ elin, sonraki üçü sol elin işaret, orta ve yüzük parmağıyla. Sağ başparmak arkadaki deliğe gelir. Daha alttaki delikler açık kalsın.",
           "bak": "Üstteki elin sağ elin mi?",
-          "kontrol": "Önde boş delik kalmıyor, arkadakini başparmağın kapatıyor.",
+          "kontrol": "Üstteki altı delik kapalı, arkadakini başparmağın kapatıyor.",
           "kurtarma": "Hava kaçıyorsa parmak ucunu değil, etli yerini deliğe yatır.",
           "ipucu": "Sağ üstte, sol altta.",
           "en": {
             "baslik": "Right hand on top",
-            "anlatim": "The salamuri is the shepherd's pipe of Georgia. Take the kind with a tongue in its mouthpiece and hold it in both hands, slightly slanted. Your right hand covers the upper holes, your left hand the lower ones. The right thumb covers the hole at the back.",
+            "anlatim": "The salamuri is the shepherd's pipe of Georgia. Hold the tongued kind in both hands, slightly slanted. Cover six holes from the top: the first three with the index, middle and ring fingers of your right hand, the next three with those of your left. The right thumb covers the back hole. Leave any lower hole open.",
             "bak": "Is your right hand the upper one?",
             "kurtarma": "If air leaks, use the soft pad of the finger, not the tip.",
             "ipucu": "Right on top, left below."
@@ -30,7 +30,7 @@
         {
           "tur": "ritim",
           "baslik": "Nefesi dille başlat",
-          "anlatim": "Bütün delikler kapalıyken yumuşakça üfle. X, dilinle tü der gibi başlattığın kısa sestir. Birde çal, üç sayı sus. Zorlama; başın dönerse bırak ve dinlen.",
+          "anlatim": "Bu altı delik ve arkadaki delik kapalıyken yumuşakça üfle. X, dilinle tü der gibi başlattığın kısa sestir. Birde çal, üç sayı sus. Zorlama; başın dönerse bırak ve dinlen.",
           "bak": "Ses başında cızırtı var mı?",
           "kontrol": "Her birde temiz ve sakin bir ses duyuyorsun.",
           "kurtarma": "Ses tiz fırlarsa daha az üfle.",
@@ -42,7 +42,7 @@
           },
           "en": {
             "baslik": "Start the breath with your tongue",
-            "anlatim": "With all holes closed, blow gently. X is a short note that you start with the tongue, as if saying too. Play on one and rest for three counts. Do not force it; if you feel dizzy, stop and rest.",
+            "anlatim": "With these six holes and the back hole closed, blow gently. X is a short note that you start with the tongue, as if saying too. Play on one and rest for three counts. Do not force it; if you feel dizzy, stop and rest.",
             "bak": "Is there a scratch at the start of the note?",
             "kurtarma": "If the note jumps up high, blow less.",
             "ipucu": "Little air, clean sound."
@@ -50,23 +50,23 @@
         },
         {
           "tur": "nota",
-          "baslik": "En pes sesi uzat",
-          "anlatim": "Yedi delikli salamuride bütün delikler kapalıyken en pes ses çıkar; bu akortta C5'tir, yani ince Do. Dört sayı çal, dört sayı sus ve yine dört sayı çal.",
+          "baslik": "Do sesini uzat",
+          "anlatim": "Üstteki altı delik ve arkadaki delik kapalı, daha alttaki açıkken çıkan ses bu akortta C5'tir, yani ince Do. Dört sayı çal, dört sayı sus ve yine dört sayı çal.",
           "bak": "Ses dört sayı boyunca aynı kalıyor mu?",
           "kontrol": "İki uzun ses de titremeden bitiyor.",
           "kurtarma": "Ses kırılırsa alttaki parmaklarını yeniden yerleştir.",
-          "ipucu": "Kapalı düdük, pes ses.",
+          "ipucu": "Altı delik kapalı, ses Do.",
           "hedef": {
             "notalar": "C5 - C5",
             "sureler": "4 4 4",
             "tempo": 60
           },
           "en": {
-            "baslik": "Stretch the lowest note",
-            "anlatim": "On a seven-hole salamuri the lowest note sounds with every hole closed; in this tuning it is C5, a high C. Play for four counts, rest for four, then play for four again.",
+            "baslik": "Stretch the note C",
+            "anlatim": "With the top six holes and the back hole closed and anything lower open, the note in this tuning is C5, a high C. Play for four counts, rest for four, then play for four again.",
             "bak": "Does the note stay the same for four counts?",
             "kurtarma": "If it breaks, set your lower fingers again.",
-            "ipucu": "Closed pipe, low note."
+            "ipucu": "Six holes closed, the note is C."
           }
         }
       ]
@@ -76,8 +76,8 @@
       "enstruman": "salamuri",
       "seviye": "Çırak",
       "sira": 2,
-      "baslik": "Alttan ilk parmak",
-      "en": "The first finger from the bottom",
+      "baslik": "Sol yüzük parmağı kalkıyor",
+      "en": "The left ring finger lifts",
       "alt": "C ve D arasında yürü",
       "alt_en": "Walk between C and D",
       "dk": 4,
@@ -85,10 +85,10 @@
         {
           "tur": "nota",
           "baslik": "D sesini aç",
-          "anlatim": "En alttaki deliği kapatan parmağını kaldır. Ses bir basamak incelir: D5. Önce iki sayı C5, sonra iki sayı D5 çal. Kalkan parmak deliğin hemen üstünde beklesin.",
+          "anlatim": "Kapalı deliklerin en altındakinden parmağını kaldır; bu, sol yüzük parmağındır. Ses bir basamak incelir: D5. Önce iki sayı C5, sonra iki sayı D5 çal. Kalkan parmak deliğin hemen üstünde beklesin.",
           "bak": "Öteki parmakların yerinde kaldı mı?",
           "kontrol": "İkinci ses birinciden biraz daha ince.",
-          "kurtarma": "Değişmiyorsa en alttaki parmağı kaldırdığından emin ol.",
+          "kurtarma": "Değişmiyorsa sol yüzük parmağını kaldırdığından emin ol.",
           "ipucu": "Kalkan parmak yakında beklesin.",
           "hedef": {
             "notalar": "C5 D5 C5 D5",
@@ -97,9 +97,9 @@
           },
           "en": {
             "baslik": "Open the D",
-            "anlatim": "Lift the finger that covers the lowest hole. The sound rises one step to D5. Play C5 for two counts, then D5 for two counts. Let the lifted finger wait just above its hole.",
+            "anlatim": "Lift your left ring finger, the lowest of the six. The sound rises one step to D5. Play C5 for two counts, then D5 for two counts. Let the lifted finger wait just above its hole.",
             "bak": "Did your other fingers stay in place?",
-            "kurtarma": "If nothing changes, check that you lifted the lowest finger.",
+            "kurtarma": "If nothing changes, check that you lifted the left ring finger.",
             "ipucu": "Keep the lifted finger close."
           }
         },
@@ -161,7 +161,7 @@
         {
           "tur": "nota",
           "baslik": "Üçüncü sesi bul",
-          "anlatim": "Alttan ikinci parmağını da kaldır: ses Eb5 olur, yani mi bemol. D5 ile arasındaki basamak dardır. C5, D5 ve Eb5'i ikişer sayı çal, iki sayı sus.",
+          "anlatim": "Sol orta parmağını da kaldır: ses Eb5 olur, yani mi bemol. D5 ile arasındaki basamak dardır. C5, D5 ve Eb5'i ikişer sayı çal, iki sayı sus.",
           "bak": "Son basamağın daha dar olduğunu duyuyor musun?",
           "kontrol": "Üç ses art arda inceliyor, hiçbiri geri düşmüyor.",
           "kurtarma": "Ses boğuksa kaldırdığın parmaklar deliğe değiyor olabilir.",
@@ -173,7 +173,7 @@
           },
           "en": {
             "baslik": "Find the third note",
-            "anlatim": "Lift the second finger from the bottom as well: the note becomes Eb5, E flat. The step from D5 is a narrow one. Play C5, D5 and Eb5 for two counts each and rest for two.",
+            "anlatim": "Lift your left middle finger as well: the note becomes Eb5, E flat. The step from D5 is a narrow one. Play C5, D5 and Eb5 for two counts each and rest for two.",
             "bak": "Can you hear that the last step is narrower?",
             "kurtarma": "If it sounds choked, a lifted finger may still touch its hole.",
             "ipucu": "Wide step, narrow step."
@@ -184,7 +184,7 @@
           "baslik": "Yukarıdan aşağı in",
           "anlatim": "İnerken parmakları tek tek kapat: Eb5, D5, C5. İlk iki ses birer sayı, C5 iki sayı sürsün. Aynı inişi bir kez daha çal.",
           "bak": "Kapanan parmak deliği tam örtüyor mu?",
-          "kontrol": "İniş en pes seste dinleniyor.",
+          "kontrol": "İniş C5'te dinleniyor.",
           "kurtarma": "C5 çıkmıyorsa bütün parmaklarını sırayla yokla.",
           "ipucu": "Üstteki parmak önce, alttaki sonra.",
           "hedef": {
@@ -237,7 +237,7 @@
         {
           "tur": "nota",
           "baslik": "F sesine tırman",
-          "anlatim": "Alttan üçüncü parmağını kaldırınca F5, yani fa çıkar. C5, D5, Eb5 ve F5'i birer sayı çal. F5'i dört sayı daha uzat.",
+          "anlatim": "Sol işaret parmağını da kaldırınca F5, yani fa çıkar. C5, D5, Eb5 ve F5'i birer sayı çal. F5'i dört sayı daha uzat.",
           "bak": "Üstteki parmakların hâlâ kapalı mı?",
           "kontrol": "Dört ses merdiven gibi çıkıyor.",
           "kurtarma": "Düdük elinde oynuyorsa iki başparmağınla alttan destekle.",
@@ -249,7 +249,7 @@
           },
           "en": {
             "baslik": "Climb to F",
-            "anlatim": "Lift the third finger from the bottom and F5 sounds. Play C5, D5, Eb5 and F5 for one count each. Then hold F5 for four more counts.",
+            "anlatim": "Lift your left index finger too and F5 sounds. Play C5, D5, Eb5 and F5 for one count each. Then hold F5 for four more counts.",
             "bak": "Are your upper fingers still closed?",
             "kurtarma": "If the pipe wobbles, support it from behind with both thumbs.",
             "ipucu": "From the bottom up, one by one."
@@ -313,7 +313,7 @@
         {
           "tur": "nota",
           "baslik": "G sesi",
-          "anlatim": "Alttan dördüncü parmağı da kaldır: G5, yani sol. F5 ve G5'i ikişer sayı çal, sonra ikisini bir kez daha yinele.",
+          "anlatim": "Sağ yüzük parmağını da kaldır: G5, yani sol. F5 ve G5'i ikişer sayı çal, sonra ikisini bir kez daha yinele.",
           "bak": "Düdüğü şimdi hangi parmaklar taşıyor?",
           "kontrol": "G5, F5'ten net biçimde daha ince.",
           "kurtarma": "Düdük kayıyorsa başparmaklarını arkada sabit tut.",
@@ -325,7 +325,7 @@
           },
           "en": {
             "baslik": "The note G",
-            "anlatim": "Lift the fourth finger from the bottom too: G5. Play F5 and G5 for two counts each, then repeat the pair.",
+            "anlatim": "Lift your right ring finger too: G5. Play F5 and G5 for two counts each, then repeat the pair.",
             "bak": "Which fingers carry the pipe now?",
             "kurtarma": "If it slips, keep your thumbs firm at the back.",
             "ipucu": "Fewer fingers, more balance."
@@ -334,7 +334,7 @@
         {
           "tur": "nota",
           "baslik": "A sesine uzan",
-          "anlatim": "Beşinci parmağı kaldırınca A5, yani la gelir. F5, G5, A5 birer sayı; A5 ağızlığa en yakın açık delikten çıkar. Sonra bir sayı sus ve aynı üç sesi geri in.",
+          "anlatim": "Sağ orta parmağını da kaldırınca A5, yani la gelir. F5, G5, A5 birer sayı; A5 ağızlığa en yakın açık delikten çıkar. Sonra bir sayı sus ve aynı üç sesi geri in.",
           "bak": "A5'te nefesin değişti mi?",
           "kontrol": "Üç ses eşit güçte çıkıp iniyor.",
           "kurtarma": "A5 cızırdıyorsa biraz daha az üfle.",
@@ -346,7 +346,7 @@
           },
           "en": {
             "baslik": "Reach for A",
-            "anlatim": "Lift the fifth finger and A5 arrives. Play F5, G5 and A5 for one count each; A5 comes from the open hole nearest the mouthpiece. Rest for one count and come back down the same three notes.",
+            "anlatim": "Lift your right middle finger too and A5 arrives. Play F5, G5 and A5 for one count each; A5 comes from the open hole nearest the mouthpiece. Rest for one count and come back down the same three notes.",
             "bak": "Did your breath change on A5?",
             "kurtarma": "If A5 crackles, blow a little less.",
             "ipucu": "Hole near the mouth, high note."
@@ -410,10 +410,10 @@
         {
           "tur": "nota",
           "baslik": "Eve dönen cevap",
-          "anlatim": "A5 bir, G5 bir, F5 iki sayı; Eb5 bir, D5 bir, C5 iki sayı. Cevap en ince sesten başlayıp en pes sese iner.",
+          "anlatim": "A5 bir, G5 bir, F5 iki sayı; Eb5 bir, D5 bir, C5 iki sayı. Cevap A5'ten başlayıp C5'e iner.",
           "bak": "Son C5 temiz çıkıyor mu?",
-          "kontrol": "Ezgi en pes seste rahatça duruyor.",
-          "kurtarma": "C5 boğulursa alttaki deliği tam kapatıp daha yumuşak üfle.",
+          "kontrol": "Ezgi C5'te rahatça duruyor.",
+          "kurtarma": "C5 boğulursa sol yüzük parmağının deliğini tam kapatıp daha yumuşak üfle.",
           "ipucu": "Cevap aşağıda biter.",
           "hedef": {
             "notalar": "A5 G5 F5 Eb5 D5 C5",
@@ -422,9 +422,9 @@
           },
           "en": {
             "baslik": "An answer that comes home",
-            "anlatim": "A5 one count, G5 one, F5 two; Eb5 one, D5 one, C5 two. The answer starts on the highest note and falls to the lowest.",
+            "anlatim": "A5 one count, G5 one, F5 two; Eb5 one, D5 one, C5 two. The answer starts on A5 and falls to C5.",
             "bak": "Does the last C5 speak cleanly?",
-            "kurtarma": "If C5 chokes, seal the lowest hole and blow more gently.",
+            "kurtarma": "If C5 chokes, seal the hole under your left ring finger and blow more gently.",
             "ipucu": "The answer ends low."
           }
         },

@@ -1,0 +1,102 @@
+{
+ "dersler": [
+  {
+   "id": "torama-1",
+   "enstruman": "torama",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Gürleyen boru",
+   "en": "The thundering horn",
+   "alt": "Mordvin halkının ağaç borusu toramayı tanı",
+   "alt_en": "Meet the torama, the wooden horn of the Mordvins",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Adı gürlemekten",
+     "anlatim": "Torama, Rusya'da yaşayan Erzya ve Mokşa halklarının, yani Mordvinlerin ağaç borusudur. Adı “gürlemek” anlamına gelen bir sözden gelir. Haritada Mordovya'yı ve başkenti Saransk'ı bul.",
+     "bak": "Mordovya Moskova'nın hangi yanında?",
+     "kontrol": "Haritada Mordovya'yı gösterebiliyorsun.",
+     "kurtarma": "Bulamazsan arama kutusuna “Saransk” yaz.",
+     "ipucu": "Torams: gürlemek.",
+     "en": {
+      "baslik": "Named after thunder",
+      "anlatim": "The torama is the wooden horn of the Erzya and Moksha peoples, the Mordvins, who live in Russia. Its name comes from a word meaning \"to thunder\". Find Mordovia and its capital Saransk on a map.",
+      "bak": "On which side of Moscow is Mordovia?",
+      "kurtarma": "If you can't find it, type \"Saransk\" in the search box.",
+      "ipucu": "Torams: to thunder."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "İki yapım yolu",
+     "anlatim": "İlk türde bir huş ya da akçaağaç dalı boydan yarılır, içi oyulur, iki yarı huş kabuğuyla sarılır. Boyu 80 ile 100 santim arasıdır. İkinci tür, iç içe geçen ıhlamur kabuğu halkalarından yapılır ve 50 ile 80 santimdir. İki boyu yerde adımla göster.",
+     "bak": "Hangisi kolundan uzun?",
+     "kontrol": "Yerde biri uzun, biri kısa iki boy duruyor.",
+     "kurtarma": "Metre yoksa bir karışını 20 santim say.",
+     "ipucu": "Dal ya da kabuk halkası.",
+     "en": {
+      "baslik": "Two ways to make it",
+      "anlatim": "In the first kind, a birch or maple branch is split lengthwise, hollowed out, and the halves are wrapped in birch bark. It is 80 to 100 centimetres long. The second kind is made of rings of linden bark set into each other and is 50 to 80 centimetres. Mark both lengths on the floor.",
+      "bak": "Which one is longer than your arm?",
+      "kurtarma": "No ruler? Count one hand span as 20 centimetres.",
+      "ipucu": "A branch, or rings of bark."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Deliği yok, dudağı var",
+     "anlatim": "Toramada parmak deliği bulunmaz. Ses, trompetteki gibi dudaklardan gelen havayla doğar ve doğal seslerden yalnız birkaçı çıkar. Elinde çalgı olmadan dudaklarını birleştirip hafifçe “pırr” diye titret. Başın dönerse dur ve dinlen.",
+     "bak": "Titreyen boğazın mı, dudağın mı?",
+     "kontrol": "Dudaklarında kısa bir titreşim hissediyorsun.",
+     "kurtarma": "Titreşim yoksa dudaklarını gevşet.",
+     "ipucu": "Parmak yok, dudak var.",
+     "en": {
+      "baslik": "No holes, just lips",
+      "anlatim": "A torama has no finger holes. As on a trumpet, the player's lips feed the air into the tube, and only a few natural notes come out. Without an instrument, close your lips and let them flutter lightly. If you feel dizzy, stop and rest.",
+      "bak": "Is it your throat that shakes, or your lips?",
+      "kurtarma": "If nothing flutters, relax your lips.",
+      "ipucu": "No fingers, just lips."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Günde üç kez",
+     "anlatim": "Erzya çobanları toramayı günde üç kez çalarmış: sabah sürü çıkarken, öğlen inekler sağılırken, akşam dönüşte. Bunu anmak için üç kez el çırp, sonra bir vuruş sus. X bir çırpıştır. Bu kalıp bu ders içindir, gerçek çağrı değildir.",
+     "bak": "Üç çırpış eşit aralıklı mı?",
+     "kontrol": "Üç çırpış ve bir boşluk duyuyorsun.",
+     "kurtarma": "Kaçırıyorsan “sabah, öğle, akşam” diye say.",
+     "ipucu": "Sabah, öğle, akşam, sus.",
+     "hedef": {
+      "vurus": "X X X -",
+      "tempo": 70,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three times a day",
+      "anlatim": "Erzya herders blew the torama three times a day: in the morning as the herd went out, at noon when the cows were milked, and in the evening on the way home. Remember it with three claps and one silent beat. Each X is a clap. The pattern is ours, not a real call.",
+      "bak": "Are the three claps evenly spaced?",
+      "kurtarma": "If you lose it, say \"morning, noon, evening\".",
+      "ipucu": "Morning, noon, evening, rest."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Tyuştya'nın borusu",
+     "anlatim": "Efsaneye göre Mordvinlerin önderi Tyuştya giderken halkına toramasını bırakmış: boru, tehlike gelince insanları bir araya çağıracakmış. Saransk'taki bir topluluk da adını buradan alır. “Toorama” yazıp bir kayıtlarını dinle; insan sesi ile boruyu ayırmaya çalış.",
+     "bak": "Kayıtta boru var mı, yoksa yalnız ses mi?",
+     "kontrol": "Efsaneyi bir cümleyle anlatabiliyorsun.",
+     "kurtarma": "Boru yoksa başka bir kayıt dene, çoğu şarkıdır.",
+     "ipucu": "Boru: toplanma çağrısı.",
+     "en": {
+      "baslik": "Tyushtya's horn",
+      "anlatim": "Legend says that Tyushtya, leader of the Mordvins, left his torama to the people when he went away: it would call them together when danger came. A group in Saransk takes its name from it. Search \"Toorama\", play a recording, and try to tell voices from horn.",
+      "bak": "Is there a horn, or only voices?",
+      "kurtarma": "If there is no horn, try another recording. Many are songs.",
+      "ipucu": "A horn that calls people together."
+     }
+    }
+   ]
+  }
+ ]
+}

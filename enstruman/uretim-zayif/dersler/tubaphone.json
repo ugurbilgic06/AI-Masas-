@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "tubaphone-1",
+   "enstruman": "tubaphone",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Borulardan ilk ses",
+   "en": "First sound from the tubes",
+   "alt": "Tokmak, vuruş ve çınlama",
+   "alt_en": "Mallets, stroke and ring",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tokmakları al",
+     "anlatim": "Tubaphone, içi boş metal boruların bir çerçeveye klavye gibi dizildiği vurmalı çalgıdır. Keçe başlı iki tokmak al, her eline birini. Ksilofon çalar gibi boruların üstünde tut.",
+     "bak": "İki tokmağın başı da boruların üstünde mi?",
+     "kontrol": "Tokmaklar elinde rahat, borulara değmeden bekliyor.",
+     "kurtarma": "Bileğin gerginse sapı biraz gevşek tut.",
+     "ipucu": "Ksilofon çalar gibi.",
+     "en": {
+      "baslik": "Pick up the mallets",
+      "anlatim": "The tubaphone is a percussion instrument with hollow metal tubes laid out on a frame like a keyboard. Take two felt-covered mallets, one in each hand. Hold them above the tubes as you would for a xylophone.",
+      "bak": "Are both mallet heads above the tubes?",
+      "kurtarma": "If your wrist is tense, loosen your hold on the stick a little.",
+      "ipucu": "Just like a xylophone."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Vur ve dinle",
+     "anlatim": "Bir boruya bire denk gelecek biçimde vur, sonra üç sayı boyunca çınlamayı dinle. Bunu iki kez yap. Glockenspiel gibi parlak olan sesi elinle kesme.",
+     "bak": "Üç sayı boyunca elin havada mı kaldı?",
+     "kontrol": "Ses vurduktan sonra bir süre daha çınlıyor.",
+     "kurtarma": "Ses tıkırtı gibiyse tokmağı daha çabuk geri çek.",
+     "ipucu": "Vur, çekil, dinle.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Strike and listen",
+      "anlatim": "Strike one tube on count one, then listen to it ring for three counts. Do this twice. Do not stop the bright, glockenspiel-like sound with your hand.",
+      "bak": "Did your hand stay in the air for three counts?",
+      "kurtarma": "If it only clicks, pull the mallet away more quickly.",
+      "ipucu": "Strike, leave, listen."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki komşu",
+     "anlatim": "Do (C6) ve Re (D6) borularına sırayla vur. Her ses iki sayı sürsün. Do için bir elini, Re için öbür elini kullan. Çalgının oktavı başkaysa aynı adlı boruları seç.",
+     "bak": "Her boruya ayrı el mi vuruyor?",
+     "kontrol": "İki ses eşit aralıklarla yer değiştiriyor.",
+     "kurtarma": "Boruları bulamazsan bir akort uygulamasıyla adlarına bak.",
+     "ipucu": "Do bir elde, Re öbüründe.",
+     "hedef": {
+      "notalar": "C6 D6 C6 D6",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Two neighbours",
+      "anlatim": "Strike the C6 and D6 tubes in turn, two counts each. Use one hand for C and the other for D. If your instrument is in another octave, choose the tubes with the same names.",
+      "bak": "Does each tube have its own hand?",
+      "kurtarma": "If you cannot find the tubes, check their names with a tuner app.",
+      "ipucu": "C in one hand, D in the other."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tubaphone-2",
+   "enstruman": "tubaphone",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İlk beş boru",
+   "en": "The first five tubes",
+   "alt": "Do'dan Sol'e el değiştirerek",
+   "alt_en": "From C to G with alternating hands",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Sol'e çık",
+     "anlatim": "Do, Re, Mi, Fa birer sayı, Sol (G6) dört sayı. Her yeni boruda el değiştir. Sol çınlarken sayıları içinden sürdür.",
+     "bak": "Eller hiç üst üste binmeden yer değiştirdi mi?",
+     "kontrol": "Dört kısa adımdan sonra uzun bir çınlama duydun.",
+     "kurtarma": "İki el çarpışıyorsa biri boruya biraz daha yakından vursun.",
+     "ipucu": "Merdivenin tepesinde dur.",
+     "hedef": {
+      "notalar": "C6 D6 E6 F6 G6",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Climb to G",
+      "anlatim": "C, D, E and F last one count each, G6 lasts four. Change hands on every tube. Keep counting silently while G rings.",
+      "bak": "Did your hands swap without bumping?",
+      "kurtarma": "If your hands collide, let one strike a little nearer to you.",
+      "ipucu": "Pause at the top of the stairs."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'ya in",
+     "anlatim": "Aynı beş sesi ters yönde çal: Sol, Fa, Mi, Re, sonra dört sayılık Do. Bu kez inişe öbür elinle başla.",
+     "bak": "Başlayan el değişti mi?",
+     "kontrol": "İniş, çıkış kadar düzgün ilerledi.",
+     "kurtarma": "Do'yu kaçırıyorsan inişten önce ona bir kez bak.",
+     "ipucu": "Hedefin alttaki Do.",
+     "hedef": {
+      "notalar": "G6 F6 E6 D6 C6",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Down to C",
+      "anlatim": "Play the same five notes in reverse: G, F, E, D, then a four-count C. This time start with the other hand.",
+      "bak": "Did the starting hand change?",
+      "kurtarma": "If you miss the C, glance at it once before you set off.",
+      "ipucu": "Your target is the C at the bottom."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aralıklı üç ses",
+     "anlatim": "Yalnız Do, Mi, Sol ve dönüşte Mi. Bu dört vuruşu iki kez çal. Sesler üst üste çınlayıp birbirine karışır, bu çok hoş bir akor duygusu verir.",
+     "bak": "Aradaki boruları atladın mı?",
+     "kontrol": "Üç sesin birlikte çınladığını duyuyorsun.",
+     "kurtarma": "Ara borulara çarpıyorsan tokmakları daha dik indir.",
+     "ipucu": "Birer boru atla.",
+     "hedef": {
+      "notalar": "C6 E6 G6 E6 C6 E6 G6 E6",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Three spaced notes",
+      "anlatim": "Only C, E, G, then E on the way back. Play these four strokes twice. The notes ring over each other and blend into a pleasant chord.",
+      "bak": "Did you skip the tubes in between?",
+      "kurtarma": "If you clip the tubes in between, bring the mallets down more vertically.",
+      "ipucu": "Skip one tube each time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tubaphone-3",
+   "enstruman": "tubaphone",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üst oktav",
+   "en": "The upper octave",
+   "alt": "Aynı ad, daha ince ses",
+   "alt_en": "Same name, higher sound",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İki Do",
+     "anlatim": "Do (C6) ile bir oktav üstteki Do (C7) arasında gidip gel, her ses iki sayı. Bir el altta, öbür el üstte beklesin.",
+     "bak": "Üstteki el yerinden kımıldamadan bekliyor mu?",
+     "kontrol": "İki ses aynı ad, ama biri belirgin biçimde ince.",
+     "kurtarma": "Üst Do'yu bulamazsan alttakinden başlayıp sekizinci sese kadar say.",
+     "ipucu": "Bir el bodrumda, biri çatıda.",
+     "hedef": {
+      "notalar": "C6 C7 C6 C7",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Two Cs",
+      "anlatim": "Go back and forth between C6 and C7, one octave higher, two counts each. Let one hand wait below and the other above.",
+      "bak": "Is the upper hand waiting in place?",
+      "kurtarma": "If you cannot find the upper C, count up from the lower one to the eighth note.",
+      "ipucu": "One hand in the cellar, one on the roof."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tepeyi aş",
+     "anlatim": "Sol'den başla, La (A6) ve Si (B6) üstünden Do'ya (C7) çık. Üst Do iki sayı sürer. Sonra Si, La, Sol diye in.",
+     "bak": "Tepede iki sayı kaldın mı?",
+     "kontrol": "Ezgi yükselip aynı yoldan geri indi.",
+     "kurtarma": "Si ile Do'yu karıştırırsan yalnız bu ikisini beş kez çal.",
+     "ipucu": "Tepede biraz oyalan.",
+     "hedef": {
+      "notalar": "G6 A6 B6 C7 B6 A6 G6",
+      "sureler": "1 1 1 2 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Over the top",
+      "anlatim": "Start on G and climb through A6 and B6 to C7. The top C lasts two counts. Then come down B, A, G.",
+      "bak": "Did you stay two counts at the top?",
+      "kurtarma": "If B and C get mixed up, play just those two five times.",
+      "ipucu": "Linger at the top."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çınlayan iniş",
+     "anlatim": "Üst Do, Sol, Mi ve alt Do: dört vuruşta bütün oktavı in. Sonra iki sayı hiçbir şey çalma, boruların birlikte sönmesini dinle.",
+     "bak": "İki sayı boyunca kıpırdamadın mı?",
+     "kontrol": "Dört ses birbirine karışarak yavaşça sönüyor.",
+     "kurtarma": "Son ses öbürlerini örtüyorsa alt Do'yu hafifçe vur.",
+     "ipucu": "Son iki sayı dinleme zamanı.",
+     "hedef": {
+      "notalar": "C7 G6 E6 C6 - -",
+      "sureler": "1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Ringing descent",
+      "anlatim": "High C, G, E and low C: cross the whole octave in four strokes. Then play nothing for two counts and hear the tubes fade together.",
+      "bak": "Did you stay still for two counts?",
+      "kurtarma": "If the last note covers the others, strike the low C more lightly.",
+      "ipucu": "The last two counts are for listening."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tubaphone-4",
+   "enstruman": "tubaphone",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Üçlü sayı",
+   "en": "Counting in three",
+   "alt": "Vals gibi: bir, iki, üç",
+   "alt_en": "Like a waltz: one, two, three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Birinci vuruş belirgin",
+     "anlatim": "Tek boruda üçe kadar say ve bunu üç kez yinele. Her 'bir' biraz güçlü, 'iki' ve 'üç' hafif olsun. Elleri sırayla kullan: güçlü vuruş her seferinde öbür ele düşer.",
+     "bak": "Güçlü vuruş el değiştiriyor mu?",
+     "kontrol": "Dokuz vuruşta üç güçlü ses duydun.",
+     "kurtarma": "Güçlü vuruş kayıyorsa 'bir' derken ayağını yere vur.",
+     "ipucu": "Bir büyük, iki küçük.",
+     "hedef": {
+      "vurus": "X X X X X X X X X",
+      "tempo": 90,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "A clear first beat",
+      "anlatim": "Count to three on one tube, three times over. Make each 'one' a little stronger, 'two' and 'three' light. Alternate your hands: the strong stroke lands in the other hand each time.",
+      "bak": "Does the strong stroke change hands?",
+      "kurtarma": "If it drifts, tap your foot when you say 'one'.",
+      "ipucu": "One big, two small."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üçer üçer",
+     "anlatim": "Do, Mi, Sol. Sonra Re, Fa, La. Sonra yine Do, Mi, Sol ve üst Do'da üç sayı kal. Her üçlünün ilk sesini biraz belirgin vur.",
+     "bak": "Her üçlü yeni bir borudan mı başladı?",
+     "kontrol": "Dört ölçüyü duydun, sonuncusu tek uzun ses.",
+     "kurtarma": "İkinci üçlüde takılırsan Re, Fa, La'yı ayrı çalış.",
+     "ipucu": "Her ölçü bir kapı gibi açılır.",
+     "hedef": {
+      "notalar": "C6 E6 G6 D6 F6 A6 C6 E6 G6 C7",
+      "sureler": "1 1 1 1 1 1 1 1 1 3",
+      "tempo": 84
+     },
+     "en": {
+      "baslik": "Three at a time",
+      "anlatim": "C, E, G. Then D, F, A. Then C, E, G again, and hold the high C for three counts. Mark the first note of each group a little.",
+      "bak": "Did each group begin on the right tube?",
+      "kurtarma": "If the second group trips you, practise D, F, A alone.",
+      "ipucu": "Each bar opens like a door."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sallanan ezgi",
+     "anlatim": "Uzun ve kısa: Sol iki sayı, Mi bir sayı. Sol iki, La bir. Fa iki sayı, sonra bir sayı sus. Sol, Mi, Re birer sayı ve Do üç sayı.",
+     "bak": "Fa'dan sonra sustun mu?",
+     "kontrol": "Ezgi beşik gibi sallanıp Do'da durdu.",
+     "kurtarma": "Uzun sesleri erken bırakıyorsan 'bir iki' diye sesli say.",
+     "ipucu": "Uzun, kısa, uzun, kısa.",
+     "hedef": {
+      "notalar": "G6 E6 G6 A6 F6 - G6 E6 D6 C6",
+      "sureler": "2 1 2 1 2 1 1 1 1 3",
+      "tempo": 84
+     },
+     "en": {
+      "baslik": "A swaying tune",
+      "anlatim": "Long and short: G two counts, E one. G two, A one. F two counts, then rest one. G, E, D one count each, and C for three.",
+      "bak": "Did you rest after the F?",
+      "kurtarma": "If you leave the long notes early, count 'one two' aloud.",
+      "ipucu": "Long, short, long, short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tubaphone-5",
+   "enstruman": "tubaphone",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Tokmağın rengi",
+   "en": "The colour of the mallet",
+   "alt": "Farklı tokmaklar ve güç",
+   "alt_en": "Different mallets and strength",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "İki tokmağı karşılaştır",
+     "anlatim": "Eski katalog, çalgıyla birlikte verilen değişik tokmakların değişik etkiler çıkardığını söyler. Aynı boruya önce keçeli, sonra varsa daha sert bir tokmakla hafifçe vur. Metal çekiç kullanma, boru ezilebilir.",
+     "bak": "Hangi tokmağın sesi daha parlak?",
+     "kontrol": "İki tokmağın sesini gözün kapalı ayırabiliyorsun.",
+     "kurtarma": "Tek tokmağın varsa başına ince bir bez sarıp karşılaştır.",
+     "ipucu": "Aynı boru, iki renk.",
+     "en": {
+      "baslik": "Compare two mallets",
+      "anlatim": "The old catalogue says the different mallets supplied with the instrument give different effects. Tap one tube with a felt mallet, then with a harder one if you have it. Do not use a metal hammer, it may dent the tube.",
+      "bak": "Which mallet sounds brighter?",
+      "kurtarma": "If you own only one mallet, wrap its head in thin cloth and compare.",
+      "ipucu": "One tube, two colours."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uzaktan yakına",
+     "anlatim": "Tek boruda sekiz vuruş: ilkini fısıltı gibi, sonuncusunu güçlü yap. Tokmağı her seferinde biraz daha yukarıdan indir. Hız hiç değişmesin.",
+     "bak": "Hız aynı kalırken ses büyüdü mü?",
+     "kontrol": "Sekiz ses birer basamak güçleniyor.",
+     "kurtarma": "Hızlanıyorsan yanında bir metronom çalıştır.",
+     "ipucu": "Yükseklik gücü belirler.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "From far to near",
+      "anlatim": "Eight strokes on one tube: the first like a whisper, the last strong. Bring the mallet down from a little higher each time. Keep the speed the same.",
+      "bak": "Did the sound grow while the speed stayed?",
+      "kurtarma": "If you speed up, run a metronome beside you.",
+      "ipucu": "Height controls strength."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çift çift",
+     "anlatim": "Her sesi iki yarım vuruşla çal: Mi Mi, Sol Sol, sonra tam bir üst Do ve bir sus. Ardından Mi Mi, Re Re, tam bir Do ve bir sus. İlk yarı güçlü, ikinci yarı hafif olsun.",
+     "bak": "Aynı boruya iki el sırayla mı vurdu?",
+     "kontrol": "Güçlü ve hafif iki cümle duydun.",
+     "kurtarma": "Çiftler tek ses gibi çıkıyorsa daha yavaş başla.",
+     "ipucu": "İki el, bir boru.",
+     "hedef": {
+      "notalar": "E6 E6 G6 G6 C7 - E6 E6 D6 D6 C6 -",
+      "sureler": "0.5 0.5 0.5 0.5 1 1 0.5 0.5 0.5 0.5 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "In pairs",
+      "anlatim": "Play each note as two half beats: E E, G G, then one full high C and a rest. Then E E, D D, one full C and a rest. Make the first half strong and the second soft.",
+      "bak": "Did both hands take turns on each tube?",
+      "kurtarma": "If the pairs blur into one, start more slowly.",
+      "ipucu": "Two hands, one tube."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tubaphone-6",
+   "enstruman": "tubaphone",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir bando havası",
+   "en": "A little band tune",
+   "alt": "İki cümle ve bitiriş",
+   "alt_en": "Two phrases and an ending",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Yürüyen cümle",
+     "anlatim": "Tubaphone 1920'lerde ve 1930'larda askerî bandolarda sevilen bir çalgıydı. Yürür gibi çal: iki Do, iki Mi, iki Sol, sonra iki sayılık Mi.",
+     "bak": "Adımların sayıya uyuyor mu?",
+     "kontrol": "Yerinde yürürken cümleyi bozmadan çaldın.",
+     "kurtarma": "Önce yalnız yürü ve say, sonra vuruşları ekle.",
+     "ipucu": "Sol ayak, sağ ayak.",
+     "hedef": {
+      "notalar": "C6 C6 E6 E6 G6 G6 E6",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 88
+     },
+     "en": {
+      "baslik": "The marching phrase",
+      "anlatim": "The tubaphone was popular in military bands in the 1920s and 1930s. Play as if marching: two C, two E, two G, then a two-count E.",
+      "bak": "Do your steps match the count?",
+      "kurtarma": "March and count first, then add the strokes.",
+      "ipucu": "Left foot, right foot."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Karşılık veren cümle",
+     "anlatim": "Karşılık iki Fa ve iki La ile başlar. Sonra birer Sol ve Mi gelir, iki sayılık Do ile kapanır. İlk cümleden biraz daha hafif çal.",
+     "bak": "Cümle Do'da mı kapandı?",
+     "kontrol": "İkinci cümle ilkine yanıt gibi duyuluyor.",
+     "kurtarma": "La'dan Sol'e geçiş zorsa bu iki sesi yavaşça yinele.",
+     "ipucu": "Do evdir.",
+     "hedef": {
+      "notalar": "F6 F6 A6 A6 G6 E6 C6",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 88
+     },
+     "en": {
+      "baslik": "The replying phrase",
+      "anlatim": "The reply starts with two F and two A. Then comes one G and one E, and it closes on a two-count C. Play it a little softer than the first phrase.",
+      "bak": "Did the phrase close on C?",
+      "kurtarma": "If moving from A to G is hard, repeat those two notes slowly.",
+      "ipucu": "C is home."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bütün parça",
+     "anlatim": "İki cümleyi arka arkaya çal. Sonuna kısa bir selam ekle: yarım Do, yarım Mi, tam Sol ve iki sayılık üst Do. Bu ezgi bu ders için yazılmış bir alıştırmadır.",
+     "bak": "Selam bölümünde hızlanmadan yükseldin mi?",
+     "kontrol": "Parça üst Do'nun çınlamasıyla bitti.",
+     "kurtarma": "Selamı ayrı çalış, sonra parçanın sonuna ekle.",
+     "ipucu": "İki cümle, bir selam.",
+     "hedef": {
+      "notalar": "C6 C6 E6 E6 G6 G6 E6 F6 F6 A6 A6 G6 E6 C6 C6 E6 G6 C7",
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 0.5 0.5 1 2",
+      "tempo": 88
+     },
+     "en": {
+      "baslik": "The whole piece",
+      "anlatim": "Play both phrases back to back. Add a short salute at the end: half-beat C, half-beat E, one-beat G and a two-count high C. This tune was written as an exercise for this lesson.",
+      "bak": "Did you climb the salute without rushing?",
+      "kurtarma": "Practise the salute alone, then attach it to the end.",
+      "ipucu": "Two phrases, one salute."
+     }
+    }
+   ]
+  }
+ ]
+}

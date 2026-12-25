@@ -1,0 +1,466 @@
+{
+ "dersler": [
+  {
+   "id": "alboka-1",
+   "enstruman": "alboka",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "İki boynuz, iki boru",
+   "en": "Two horns, two pipes",
+   "alt": "Tutuş ve bütün delikler kapalıyken ilk ses",
+   "alt_en": "Grip and the first note with every hole closed",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Parçaları bul",
+     "anlatim": "Alboka Bask ülkesinden çift borulu bir kamış çalgıdır. Küçük boynuz ağızlık, büyük boynuz sesin çıktığı uçtur. Ahşap yay parçaları birleştirir ve tutma yeridir. Ağızlık yönünden bakınca soldaki boruda beş, sağdakinde üç delik vardır.",
+     "bak": "Beş delikli boru solunda mı?",
+     "kontrol": "Küçük boynuzu, büyük boynuzu, yayı ve iki boruyu gösterebiliyorsun.",
+     "kurtarma": "Borular ters geliyorsa küçük boynuzu kendine çevir.",
+     "ipucu": "Küçük boynuz sana bakar.",
+     "en": {
+      "baslik": "Find the parts",
+      "anlatim": "The alboka is a reed instrument with two pipes from the Basque Country. The small horn is the mouthpiece and the large horn is where the sound comes out. The wooden yoke joins the parts and is where you hold it. Seen from the mouthpiece, the left pipe has five holes and the right one three.",
+      "bak": "Is the five-hole pipe on your left?",
+      "kurtarma": "If the pipes look reversed, turn the small horn toward you.",
+      "ipucu": "The small horn faces you."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Delikleri ört",
+     "anlatim": "Dudaklarını küçük boynuza yasla; kamışlar içeride kalır, ağzına değmez. Yan yana duran iki deliği bir parmak birlikte örter. Parmaklarını düz koy ve bütün delikleri kapat. Henüz üfleme.",
+     "bak": "Hiçbir deliğin kenarı açıkta mı?",
+     "kontrol": "Bütün delikler kapalı, parmakların gevşek.",
+     "kurtarma": "Delik açık kalıyorsa parmak ucunu değil, etli kısmını kullan.",
+     "ipucu": "Bir parmak, iki delik.",
+     "en": {
+      "baslik": "Cover the holes",
+      "anlatim": "Rest your lips on the small horn; the reeds stay inside and never touch your mouth. One finger covers two neighbouring holes together. Lay your fingers flat and close every hole. Do not blow yet.",
+      "bak": "Is the edge of any hole showing?",
+      "kurtarma": "If a hole leaks, use the pad of the finger, not the tip.",
+      "ipucu": "One finger, two holes."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En kalın ses",
+     "anlatim": "Bütün delikler kapalıyken çıkan sese A3, yani La diyoruz. Üç sayı üfle, bir sayı sus; dört kez yinele. Yanaklarını ve boğazını zorlama. Başın dönerse hemen bırak ve dinlen.",
+     "bak": "Ses baştan sona aynı mı?",
+     "kontrol": "Dört uzun ses eşit güçte duyuluyor.",
+     "kurtarma": "Ses çatlıyorsa önce deliklerin tam kapandığına bak.",
+     "ipucu": "Eski albokalarda bu ses biraz pes ya da tiz olabilir.",
+     "hedef": {
+      "notalar": "A3 - A3 - A3 - A3 -",
+      "sureler": "3 1 3 1 3 1 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The lowest note",
+      "anlatim": "We call the note with every hole closed A3. Blow for three counts and rest for one; do it four times. Do not strain your cheeks or throat. If you feel dizzy, stop at once and rest.",
+      "bak": "Is the note the same from start to end?",
+      "kurtarma": "If it cracks, first check that the holes are fully closed.",
+      "ipucu": "On old albokas this note may be a little lower or higher."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa soluklar",
+     "anlatim": "Parmaklarını hiç kaldırma. Birde ve ikide kısa üfle, üçte üfle, dörtte sus ve nefes al. X yeni bir üflemedir, çizgi sustur. Alboka aslında kesintisiz çalınır; başlangıçta susarak nefes alıyoruz.",
+     "bak": "Dörtte nefes alabildin mi?",
+     "kontrol": "Üç ses ve bir nefeslik boşluk duyuyorsun.",
+     "kurtarma": "Nefesin daralıyorsa bir tur bekle.",
+     "ipucu": "Önce kısa, sonra uzun soluk.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Short breaths",
+      "anlatim": "Do not lift any finger. Blow short notes on one, two and three, then rest and breathe on four. X is a new breath of sound, a dash is a rest. The alboka is really played without breaks; as beginners we stop to breathe.",
+      "bak": "Could you breathe on four?",
+      "kurtarma": "If you run short of breath, sit out one round.",
+      "ipucu": "Short breaths first, long ones later."
+     }
+    }
+   ]
+  },
+  {
+   "id": "alboka-2",
+   "enstruman": "alboka",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "En alttaki delik",
+   "en": "The lowest hole",
+   "alt": "La ile Si arasında yürü",
+   "alt_en": "Walk between A and B",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İlk deliği aç",
+     "anlatim": "Borunun büyük boynuza en yakın deliği en alttakidir. Onu örten parmağı kaldır, ötekiler kapalı kalsın: ses B3, yani Si olur. A3 iki sayı, B3 iki sayı; sonra ikisi bir daha.",
+     "bak": "Öteki parmaklar yerinde mi?",
+     "kontrol": "İkinci ses biraz daha ince.",
+     "kurtarma": "Ses değişmiyorsa en alttaki parmağı kaldırdığından emin ol.",
+     "ipucu": "Kalkan parmak yakında beklesin.",
+     "hedef": {
+      "notalar": "A3 B3 A3 B3",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Open the first hole",
+      "anlatim": "The hole nearest the large horn is the lowest one. Lift the finger that covers it and keep the others closed: the note becomes B3. Play A3 for two counts and B3 for two, then both again.",
+      "bak": "Are the other fingers in place?",
+      "kurtarma": "If nothing changes, make sure you lifted the lowest finger.",
+      "ipucu": "Keep the lifted finger close."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tek solukta dört ses",
+     "anlatim": "A3, B3, A3, B3 birer sayı sürsün, sonra A3'ü iki sayı tut ve iki sayı sus. Üflemeyi kesme, sesleri yalnız parmağın değiştirsin.",
+     "bak": "Soluğun parmakla birlikte kesiliyor mu?",
+     "kontrol": "Sesler arasında boşluk yok.",
+     "kurtarma": "Kesiliyorsa önce yalnız uzun A3 üfle, sonra parmağı ekle.",
+     "ipucu": "Soluk düz, parmak oynak.",
+     "hedef": {
+      "notalar": "A3 B3 A3 B3 A3 -",
+      "sureler": "1 1 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Four notes on one breath",
+      "anlatim": "Play A3, B3, A3, B3 for one count each, then hold A3 for two and rest for two. Do not stop blowing; let only the finger change the notes.",
+      "bak": "Does your breath stop along with the finger?",
+      "kurtarma": "If it does, blow one long A3 first and then add the finger.",
+      "ipucu": "Steady breath, lively finger."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Hızlı kanat",
+     "anlatim": "Şimdi B3 ve A3 yarım sayı sürsün: dört çift, yani sekiz kısa ses. Sonra A3 iki sayı ve iki sayı sus. Parmağın küçük bir kanat gibi kalkıp insin. Bu bir alıştırmadır.",
+     "bak": "Parmak delikten az mı kalkıyor?",
+     "kontrol": "Sekiz kısa ses eşit aralıklı.",
+     "kurtarma": "Düzensizse sayıyı yavaşlat.",
+     "ipucu": "Az kaldır, çabuk indir.",
+     "hedef": {
+      "notalar": "B3 A3 B3 A3 B3 A3 B3 A3 A3 -",
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A quick wing",
+      "anlatim": "Now B3 and A3 last half a count each: four pairs, eight short notes. Then A3 for two counts and a two-count rest. Let the finger rise and fall like a small wing. This is an exercise.",
+      "bak": "Does the finger stay close to the hole?",
+      "kurtarma": "If it is uneven, slow the count.",
+      "ipucu": "Lift a little, drop quickly."
+     }
+    }
+   ]
+  },
+  {
+   "id": "alboka-3",
+   "enstruman": "alboka",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kapalı parmak düzeni",
+   "en": "Closed fingering",
+   "alt": "İkinci delik ve Do sesi",
+   "alt_en": "The second hole and the note C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do sesini aç",
+     "anlatim": "Eski ustalar kapalı düzen kullanırdı: her ses için bir delik açılır, ötekiler kapanır. Alttan ikinci deliği aç, birinciyi kapat: C4, yani Do. B3 iki sayı, C4 iki sayı; bir daha yinele.",
+     "bak": "Birinci delik yeniden kapandı mı?",
+     "kontrol": "C4, B3'ten biraz daha ince.",
+     "kurtarma": "Ses bulanıksa kapanan parmağa bak.",
+     "ipucu": "Biri açılır, biri kapanır.",
+     "hedef": {
+      "notalar": "B3 C4 B3 C4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Open the C",
+      "anlatim": "The old players used closed fingering: one hole opens for each note and the others close. Open the second hole from the bottom and close the first: C4. Play B3 for two counts and C4 for two, then repeat.",
+      "bak": "Is the first hole closed again?",
+      "kurtarma": "If the note is unclear, check the finger that closes.",
+      "ipucu": "One opens, one closes."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç basamak",
+     "anlatim": "A3, B3, C4 birer sayı çık, bir sayı sus. C4, B3, A3 birer sayı in, yine sus. A3'te bütün delikler kapalıdır. Geçişlerde acele etme.",
+     "bak": "A3'te bütün parmaklar kapalı mı?",
+     "kontrol": "Üç ses çıkıyor, üç ses aynı yoldan iniyor.",
+     "kurtarma": "Karışıyorsa üflemeden yalnız parmakları çalıştır.",
+     "ipucu": "Hepsi kapalı, birinci, ikinci.",
+     "hedef": {
+      "notalar": "A3 B3 C4 - C4 B3 A3 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Three steps",
+      "anlatim": "Climb A3, B3, C4 for one count each and rest for one. Come down C4, B3, A3 for one count each and rest again. On A3 every hole is closed. Do not rush the changes.",
+      "bak": "Are all fingers down on A3?",
+      "kurtarma": "If you mix them up, move the fingers without blowing.",
+      "ipucu": "All closed, first, second."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Eve dönen sesler",
+     "anlatim": "Her sesten sonra A3'e dön: B3, A3, C4, A3 birer sayı. Sonra B3 bir sayı, A3 iki sayı ve bir sayı sus. A3 bu çalgıda sık duyulan dayanak sestir. Bu bir alıştırmadır.",
+     "bak": "Dönüşlerde bütün delikler kapanıyor mu?",
+     "kontrol": "A3 her seferinde aynı ses olarak geri geliyor.",
+     "kurtarma": "A3 bozuluyorsa parmakları sırayla değil birlikte kapat.",
+     "ipucu": "Uzaklaş ve dön.",
+     "hedef": {
+      "notalar": "B3 A3 C4 A3 B3 A3 -",
+      "sureler": "1 1 1 1 1 2 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Notes that come home",
+      "anlatim": "Return to A3 after every note: B3, A3, C4, A3 for one count each. Then B3 for one, A3 for two and a one-count rest. A3 is a frequent resting note on this instrument. This is an exercise.",
+      "bak": "Do all the holes close on the way back?",
+      "kurtarma": "If A3 breaks, close the fingers together, not one by one.",
+      "ipucu": "Go away and come back."
+     }
+    }
+   ]
+  },
+  {
+   "id": "alboka-4",
+   "enstruman": "alboka",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Re ve dönen soluk",
+   "en": "D and the turning breath",
+   "alt": "Üçüncü delik ve bardakta kabarcık",
+   "alt_en": "The third hole and bubbles in a glass",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Re sesini aç",
+     "anlatim": "Alttan üçüncü deliği aç, ötekileri kapat: D4, yani Re. C4 iki sayı, D4 iki sayı çal, sonra D4'ü üç sayı tut ve bir sayı sus. Zorlanırsan önce üflemeden parmak değiştir.",
+     "bak": "Açık olan yalnız üçüncü delik mi?",
+     "kontrol": "D4, C4'ten bir basamak daha ince.",
+     "kurtarma": "Ses kalın kalıyorsa üçüncü deliğin tam açıldığına bak.",
+     "ipucu": "Üçüncü delik, dördüncü ses.",
+     "hedef": {
+      "notalar": "C4 D4 D4 -",
+      "sureler": "2 2 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Open the D",
+      "anlatim": "Open the third hole from the bottom and close the others: D4. Play C4 for two counts and D4 for two, then hold D4 for three and rest for one. If it is hard, change fingers without blowing first.",
+      "bak": "Is only the third hole open?",
+      "kurtarma": "If the note stays low, check that the third hole is fully open.",
+      "ipucu": "Third hole, fourth note."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Bardakta kabarcık",
+     "anlatim": "Alboka çalan, ağzıyla üflerken burnundan nefes alır; buna dönen nefes denir. Eskiden beri şöyle çalışılır: bir bardak suya pipet koy ve kabarcıkları kesmeden üfle. Kısa dene. Başın dönerse hemen bırak ve dinlen.",
+     "bak": "Kabarcıklar nefes alırken de sürüyor mu?",
+     "kontrol": "Kabarcıklar birkaç saniye hiç kesilmiyor.",
+     "kurtarma": "Kesiliyorsa yanağındaki havayı iterken burnundan kısa nefes al.",
+     "ipucu": "Bu beceri zamanla gelir, acele yok.",
+     "en": {
+      "baslik": "Bubbles in a glass",
+      "anlatim": "An alboka player breathes in through the nose while blowing out through the mouth; this is called circular breathing. The usual way to practise is to blow through a straw into a glass of water without letting the bubbles stop. Keep it short. If you feel dizzy, stop at once and rest.",
+      "bak": "Do the bubbles go on while you breathe in?",
+      "kurtarma": "If they stop, take a short sniff while your cheeks push out the air.",
+      "ipucu": "This skill comes with time; there is no hurry."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört basamak",
+     "anlatim": "A3, B3, C4, D4 birer sayı çık. D4, C4, B3 birer sayı in ve A3'te dört sayı kal. Arada nefes gerekirse dur ve yeniden başla; dönen nefes şart değil.",
+     "bak": "Her seste yalnız bir delik mi açık?",
+     "kontrol": "Çıkış ve iniş düzgün bir merdiven gibi.",
+     "kurtarma": "Takıldığın iki sesi ayrı çalış.",
+     "ipucu": "Merdivenin sonunda eve gel.",
+     "hedef": {
+      "notalar": "A3 B3 C4 D4 D4 C4 B3 A3",
+      "sureler": "1 1 1 1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Four steps",
+      "anlatim": "Climb A3, B3, C4, D4 for one count each. Come down D4, C4, B3 for one count each and stay on A3 for four. If you need air, stop and start again; circular breathing is not required.",
+      "bak": "Is only one hole open on each note?",
+      "kurtarma": "Practise the two notes where you get stuck on their own.",
+      "ipucu": "Come home at the end of the ladder."
+     }
+    }
+   ]
+  },
+  {
+   "id": "alboka-5",
+   "enstruman": "alboka",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "İki boru iki ses",
+   "en": "Two pipes, two notes",
+   "alt": "Mi sesi ve altındaki La",
+   "alt_en": "The note E with A beneath it",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Mi sesini aç",
+     "anlatim": "Dördüncü delik yalnız beş delikli boruda vardır. Onu aç, ötekileri kapat: o boru E4, yani Mi verir. Üç delikli boru kapalı kaldığı için La'da bekler. E4'ü üç sayı çal, bir sayı sus; iki kez.",
+     "bak": "İki ayrı ses duyuyor musun?",
+     "kontrol": "İnce sesin altında kalın bir ses sürüyor.",
+     "kurtarma": "Tek ses varsa üç delikli borunun bütün deliklerini yokla.",
+     "ipucu": "Biri söyler, biri bekler.",
+     "hedef": {
+      "notalar": "E4 - E4 -",
+      "sureler": "3 1 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Open the E",
+      "anlatim": "Only the five-hole pipe has a fourth hole. Open it and close the others: that pipe gives E4. The three-hole pipe stays closed, so it waits on A. Play E4 for three counts and rest for one, twice.",
+      "bak": "Do you hear two different notes?",
+      "kurtarma": "If there is only one, check all the holes of the three-hole pipe.",
+      "ipucu": "One sings, one waits."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Mi'den aşağı",
+     "anlatim": "E4, D4, C4, B3 birer sayı, sonra A3 üç sayı ve bir sayı sus. Hedefteki notalar beş delikli borunun ezgisidir. Aşağı indikçe iki ses birbirine yaklaşır; A3'te buluşurlar.",
+     "bak": "Sonda iki boru aynı sesi mi veriyor?",
+     "kontrol": "İniş La sesinde sakinleşiyor.",
+     "kurtarma": "İki La uyuşmuyorsa parmaklarını yeniden yerleştir.",
+     "ipucu": "İki ses evde buluşur.",
+     "hedef": {
+      "notalar": "E4 D4 C4 B3 A3 -",
+      "sureler": "1 1 1 1 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Down from E",
+      "anlatim": "Play E4, D4, C4, B3 for one count each, then A3 for three and rest for one. The written notes are the tune of the five-hole pipe. As you come down the two sounds draw closer and meet on A3.",
+      "bak": "Do both pipes give the same note at the end?",
+      "kurtarma": "If the two As disagree, place your fingers again.",
+      "ipucu": "Two voices meet at home."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Mi ile La arasında",
+     "anlatim": "A3 bir sayı, E4 bir sayı, D4 iki sayı; A3 bir sayı, E4 bir sayı, C4 iki sayı; en sonda B3 iki sayı ve A3 iki sayı. A3'ten E4'e geçerken yalnız dördüncü delik açılır. Bu bir alıştırmadır.",
+     "bak": "Atlarken başka delik açılıyor mu?",
+     "kontrol": "Mi her seferinde temiz ve hemen geliyor.",
+     "kurtarma": "Atlama kirliyse A3 ve E4'ü yavaşça yinele.",
+     "ipucu": "Uzak atlayış, tek parmak.",
+     "hedef": {
+      "notalar": "A3 E4 D4 A3 E4 C4 B3 A3",
+      "sureler": "1 1 2 1 1 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Between E and A",
+      "anlatim": "Play A3 for one count, E4 for one, D4 for two; A3 for one, E4 for one, C4 for two; finally B3 for two and A3 for two. From A3 to E4 only the fourth hole opens. This is an exercise.",
+      "bak": "Does another hole open when you leap?",
+      "kurtarma": "If the leap is messy, repeat A3 and E4 slowly.",
+      "ipucu": "A long leap, one finger."
+     }
+    }
+   ]
+  },
+  {
+   "id": "alboka-6",
+   "enstruman": "alboka",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Vadide küçük ezgi",
+   "en": "A little tune in the valley",
+   "alt": "Soru, cevap ve bütün parça",
+   "alt_en": "Question, answer and the whole piece",
+   "dk": 7,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru cümlesi",
+     "anlatim": "Albokacılar bilinen ezgileri bile kendi süsüyle çalardı; biz de yeni bir ezgi kuruyoruz. Soru: A3 ve C4 birer sayı, D4 iki sayı; E4 ve D4 birer sayı, C4 iki sayı. Sonunda bir sayı sus ve nefes al.",
+     "bak": "C4'te bekleyebildin mi?",
+     "kontrol": "Cümle yarım kalmış gibi duruyor.",
+     "kurtarma": "Karışıyorsa dörder sayılık iki parçaya böl.",
+     "ipucu": "Çık, dön, bekle.",
+     "hedef": {
+      "notalar": "A3 C4 D4 E4 D4 C4 -",
+      "sureler": "1 1 2 1 1 2 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The question",
+      "anlatim": "Alboka players gave even well-known tunes their own touch; we are building a new one. The question: A3 and C4 for one count each, D4 for two; E4 and D4 for one each, C4 for two. Then rest for one count and breathe.",
+      "bak": "Could you wait on C4?",
+      "kurtarma": "If it gets muddled, split it into two parts of four counts.",
+      "ipucu": "Rise, turn, wait."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap cümlesi",
+     "anlatim": "Cevap daha hareketli: E4, D4, C4, B3 yarımşar sayı, C4 iki sayı. Sonra D4, C4 birer sayı, B3 bir sayı ve A3 üç sayı. Sonunda bir sayı sus. Yarım sayılarda parmakların alçak kalsın.",
+     "bak": "Dört kısa ses eşit mi?",
+     "kontrol": "Cümle La sesinde rahatça bitiyor.",
+     "kurtarma": "Kısa sesler dökülüyorsa onları birer sayı çal, sonra hızlandır.",
+     "ipucu": "Koş, dur, eve dön.",
+     "hedef": {
+      "notalar": "E4 D4 C4 B3 C4 D4 C4 B3 A3 -",
+      "sureler": "0.5 0.5 0.5 0.5 2 1 1 1 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The answer moves more: E4, D4, C4, B3 for half a count each and C4 for two. Then D4, C4 and B3 for one count each and A3 for three. Rest for one count at the end. Keep your fingers low in the half counts.",
+      "bak": "Are the four short notes even?",
+      "kurtarma": "If they tumble, play them as whole counts first and speed up later.",
+      "ipucu": "Run, stop, come home."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bütün ezgi",
+     "anlatim": "Soruyu ve cevabı art arda çal. Aradaki susta nefes al. Bitirince birkaç dakika ara ver; bu çalgı çok soluk ister. Ezgi bu ders için yazıldı, geleneksel bir Bask havası değildir.",
+     "bak": "Susta sakin nefes alabiliyor musun?",
+     "kontrol": "İki cümle tek bir küçük ezgi gibi bağlanıyor.",
+     "kurtarma": "Yorulduysan cümleleri ayrı günlerde çalış.",
+     "ipucu": "Soru havada, cevap yerde biter.",
+     "hedef": {
+      "notalar": "A3 C4 D4 E4 D4 C4 - E4 D4 C4 B3 C4 D4 C4 B3 A3 -",
+      "sureler": "1 1 2 1 1 2 1 0.5 0.5 0.5 0.5 2 1 1 1 3 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The whole tune",
+      "anlatim": "Play the question and the answer in a row. Breathe in the rest between them. Take a break of a few minutes when you finish; this instrument asks for a lot of breath. The tune was written for this lesson and is not a traditional Basque air.",
+      "bak": "Can you breathe calmly in the rest?",
+      "kurtarma": "If you are tired, practise the phrases on separate days.",
+      "ipucu": "The question ends in the air, the answer on the ground."
+     }
+    }
+   ]
+  }
+ ]
+}

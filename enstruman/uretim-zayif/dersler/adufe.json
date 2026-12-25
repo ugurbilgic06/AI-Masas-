@@ -1,0 +1,471 @@
+{
+ "dersler": [
+  {
+   "id": "adufe-1",
+   "enstruman": "adufe",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Köşesi yukarıda",
+   "en": "One corner up",
+   "alt": "Tutuş ve iki temel vuruş",
+   "alt_en": "The hold and two basic strokes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Karedeki yerin",
+     "anlatim": "Adufe, Portekiz'in kare biçimli def ailesinden davuludur. Bir köşesi yukarı baksın. Çalgıyı bedenine değdirme, üst köşeyi biraz öne eğ. Ellerin, aşağı bakan iki kenarın üst bölümünde dursun.",
+     "bak": "Davul göğsüne değiyor mu?",
+     "kontrol": "Davulun dört köşesinden biri tam yukarıda.",
+     "kurtarma": "Değiyorsa kollarını biraz ileri uzat.",
+     "ipucu": "Tek köşe yukarı, davul bedenden uzak.",
+     "en": {
+      "baslik": "Your place on the square",
+      "anlatim": "The adufe is a square frame drum from Portugal. Point one corner up. Keep the drum off your body and tilt the top corner slightly forward. Your hands go on the upper part of the two sides that face down.",
+      "bak": "Is the drum touching your chest?",
+      "kurtarma": "If it is, move your arms a little forward.",
+      "ipucu": "One corner up, drum away from the body."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Başparmaklar taşır",
+     "anlatim": "İki başparmağınla ve sol işaret parmağınla çerçeveyi destekle. Öbür parmakların vuruş için serbest kalsın. Çok sıkarsan ses boğulur, çok gevşetirsen davul kaçar. Bir ucu hafifçe salla: içindeki taneler hışırdar.",
+     "bak": "Serbest parmakların kıpırdayabiliyor mu?",
+     "kontrol": "Davul düşmeden parmaklarını oynatabiliyorsun.",
+     "kurtarma": "Davul kayıyorsa sol başparmak ile işaret parmağını yaklaştır.",
+     "ipucu": "Başparmaklar tutar, parmaklar çalar.",
+     "en": {
+      "baslik": "Thumbs carry it",
+      "anlatim": "Support the frame with both thumbs and your left index finger. The other fingers stay free to play. Squeeze too hard and the sound dies, hold too loosely and the drum escapes. Shake it gently: the bits inside will rustle.",
+      "bak": "Can your free fingers move?",
+      "kurtarma": "If the drum slips, bring your left thumb and index finger closer together.",
+      "ipucu": "Thumbs hold, fingers play."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın ses: vur ve kaç",
+     "anlatim": "D kalın sestir: elin bütünüyle deriye vurup hemen geri çekilir, deri titremeye devam eder. Çizgi susuştur. Sağ elinle birde ve üçte D çal.",
+     "bak": "Elin deride kalıyor mu?",
+     "kontrol": "Vuruştan sonra derinin titreştiğini duyuyorsun.",
+     "kurtarma": "Ses kısaysa elini daha çabuk geri çek.",
+     "ipucu": "Değ ve kaç.",
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Low sound: hit and leave",
+      "anlatim": "D is the low sound: the whole hand hits the skin and springs back at once, so the skin keeps ringing. A dash is a rest. Play D with your right hand on one and three.",
+      "bak": "Does your hand stay on the skin?",
+      "kurtarma": "If the sound is short, take your hand away faster.",
+      "ipucu": "Touch and go."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İnce ses: vur ve kal",
+     "anlatim": "T ince sestir: parmaklarınla deriye şaplak at ve elini orada bırak, ses kesilir. Birde D, üçte T çal ve ikisini karşılaştır.",
+     "bak": "T'den sonra ses hemen susuyor mu?",
+     "kontrol": "Biri uzun ve kalın, öteki kısa ve ince iki ses duyuyorsun.",
+     "kurtarma": "Susmuyorsa parmaklarını deride bir an tut.",
+     "ipucu": "D açık, T kapalı.",
+     "hedef": {
+      "desen": "D-T-",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "High sound: hit and stay",
+      "anlatim": "T is the high sound: slap the skin with your fingers and leave them there, so the sound stops. For now play D on one and T on three, and compare the two.",
+      "bak": "Does the sound stop at once after T?",
+      "kurtarma": "If not, keep your fingers on the skin for a moment.",
+      "ipucu": "D open, T closed."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adufe-2",
+   "enstruman": "adufe",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Adım ritmi",
+   "en": "The stepping rhythm",
+   "alt": "Geleneksel ritmo de passo, dört sayı",
+   "alt_en": "The traditional ritmo de passo in four",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın, kalın, ince, ince",
+     "anlatim": "Geleneksel ritmo de passo, yani adım ritmi dört sayılıdır: D D T T. Söyleyerek başla: “kalın, kalın, ince, ince.” Sonra ağır çal, iki kez dön.",
+     "bak": "İki T de kapalı mı?",
+     "kontrol": "Sözün ile vuruşların aynı sırada gidiyor.",
+     "kurtarma": "Karışıyorsa önce yalnız söyle, sonra çal.",
+     "ipucu": "İki açık, iki kapalı.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Low, low, high, high",
+      "anlatim": "The traditional ritmo de passo, the stepping rhythm, has four counts: D D T T. Start by saying it: \"low, low, high, high.\" Then play it slowly, twice round.",
+      "bak": "Are both Ts closed?",
+      "kurtarma": "If you mix them up, say it first, then play.",
+      "ipucu": "Two open, two closed."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Eller paylaşsın",
+     "anlatim": "Bir öğretim çizelgesi sağ elini kullanan için elleri şöyle böler: iki D sol elden, iki T sağ elden. Aynı kalıbı böyle çal. Davulu başparmakların taşımayı sürdürsün.",
+     "bak": "Sol elinin D'si sağınki kadar dolgun mu?",
+     "kontrol": "Kalın sesler soldan, ince sesler sağdan geliyor.",
+     "kurtarma": "Sol zayıfsa yalnız sol elle dört D çalış.",
+     "ipucu": "Sol sol, sağ sağ.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Share it between the hands",
+      "anlatim": "One teaching chart divides the hands like this for right-handers: the two Ds with the left, the two Ts with the right. Play the same pattern that way. Your thumbs keep carrying the drum.",
+      "bak": "Is the left-hand D as full as the right?",
+      "kurtarma": "If the left is weak, practise four Ds with it alone.",
+      "ipucu": "Left left, right right."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Vuruş başına iki ses",
+     "anlatim": "Şimdi vuruş başına iki ses çal: birinci vuruşta D D, ikinci vuruşta T T. Ayağını her vuruşta yere bas. Dört vuruşta kalıp iki kez döner.",
+     "bak": "Ayağın eşit mi basıyor?",
+     "kontrol": "Her ayak basışında iki ses duyuyorsun.",
+     "kurtarma": "Yetişemiyorsan önceki adıma dön.",
+     "ipucu": "Ayak bir, eller iki.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two sounds to a beat",
+      "anlatim": "Now play two sounds in each beat: D D on the first, T T on the second. Tap your foot on every beat. In four beats the pattern goes round twice.",
+      "bak": "Is your foot steady?",
+      "kurtarma": "If you can't keep up, go back one step.",
+      "ipucu": "Foot once, hands twice."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adufe-3",
+   "enstruman": "adufe",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Halka ritmi",
+   "en": "The round rhythm",
+   "alt": "Geleneksel ritmo de roda, üç sayı",
+   "alt_en": "The traditional ritmo de roda in three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üçe geç",
+     "anlatim": "Ritmo de roda halka ritmidir ve üç sayılıdır: D D T, yani “kalın, kalın, ince.” İnce sesten hemen sonra başa dön, dördüncü bir sayı ekleme. İki kez çal.",
+     "bak": "T'den sonra araya boşluk giriyor mu?",
+     "kontrol": "Kalıp üçerli dönüyor, durmadan.",
+     "kurtarma": "Giriyorsa “bir iki üç, bir iki üç” diye say.",
+     "ipucu": "Üçte bir kapalı ses.",
+     "hedef": {
+      "desen": "DDTDDT",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Move to three",
+      "anlatim": "Ritmo de roda is the round rhythm and has three counts: D D T, \"low, low, high.\" Go straight back to the start after the high sound and don't add a fourth count. Play it twice.",
+      "bak": "Does a gap creep in after T?",
+      "kurtarma": "If so, count \"one two three, one two three\".",
+      "ipucu": "One closed sound in three."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört tur dönüş",
+     "anlatim": "Aynı kalıbı dört kez üst üste çal. İki D sol elden, T sağ elden gelsin. Portekiz'de adufe halka danslarına da eşlik eder; dönen bir halka düşün.",
+     "bak": "Dördüncü turda hızlandın mı?",
+     "kontrol": "On iki sesi duraksamadan çalıyorsun.",
+     "kurtarma": "Hızlandıysan daha hafif vur.",
+     "ipucu": "Halka eşit hızda döner.",
+     "hedef": {
+      "desen": "DDTDDTDDTDDT",
+      "tempo": 88,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Four times round",
+      "anlatim": "Play the same pattern four times in a row. The two Ds come from the left hand, the T from the right. In Portugal the adufe also accompanies circle dances, so picture a turning ring.",
+      "bak": "Did you speed up on the fourth round?",
+      "kurtarma": "If you did, strike more lightly.",
+      "ipucu": "The ring turns evenly."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Adım mı, halka mı?",
+     "anlatim": "İki ritmi yan yana koy: önce adım ritmi D D T T, sonra bir kez halka ritmi D D T, sonra bir sus. Toplam sekiz sayı. Aradaki farkı T sayısından duy.",
+     "bak": "Halkada tek T çaldın mı?",
+     "kontrol": "İki ritmi ayırt edip adını söyleyebiliyorsun.",
+     "kurtarma": "Şaşırırsan iki ritmi ayrı ayrı üçer kez çal.",
+     "ipucu": "İki T adım, bir T halka.",
+     "hedef": {
+      "desen": "DDTTDDT-",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Stepping or round?",
+      "anlatim": "Put the two side by side: the stepping rhythm D D T T, then the round rhythm D D T once, then a rest. That makes eight counts. Hear the difference in the number of Ts.",
+      "bak": "Did you play just one T in the round rhythm?",
+      "kurtarma": "If you slip, play each rhythm three times on its own.",
+      "ipucu": "Two Ts step, one T turns."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adufe-4",
+   "enstruman": "adufe",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Adım ritmi süsleniyor",
+   "en": "The stepping rhythm grows",
+   "alt": "Sekiz sayılı geleneksel biçim",
+   "alt_en": "The traditional eight-count form",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Çift kalın",
+     "anlatim": "Kalıbın yeni yeri şu: tek D, bir boşluk, sonra art arda iki D. Yalnız bu parçayı çal: D, sus, D, D. İki kez dön. Üçüncü sayıda sağ, dördüncüde sol el çalsın.",
+     "bak": "Boşluk gerçekten boş mu?",
+     "kontrol": "Tek bir D, sonra çift D duyuyorsun.",
+     "kurtarma": "Boşluk doluyorsa ikinci sayıda içinden “sus” de.",
+     "ipucu": "Bir, sus, çift.",
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 84,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The double low",
+      "anlatim": "The new part is this: one D, a gap, then two Ds in a row. Play just that piece: D, rest, D, D. Go round twice. Use the right hand on count three and the left on four.",
+      "bak": "Is the gap really empty?",
+      "kurtarma": "If it fills up, think \"rest\" on count two.",
+      "ipucu": "One, rest, double."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bütün sekizli",
+     "anlatim": "Sekiz sayılı ritmo de passo: D, sus, D, D, T, sus, T, sus. Yani birde D, üç ve dörtte D, beş ve yedide T. Önce ağır çal ve sayıları sesli söyle.",
+     "bak": "Yedideki T'yi unuttun mu?",
+     "kontrol": "Üç D ve iki T sayıyorsun.",
+     "kurtarma": "Uzun geliyorsa ilk dördü ve son dördü ayrı çalış.",
+     "ipucu": "D · DD · T · T.",
+     "hedef": {
+      "desen": "D-DDT-T-",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The whole eight",
+      "anlatim": "The eight-count ritmo de passo: D, rest, D, D, T, rest, T, rest. So D on one, D on three and four, T on five and seven. Go slowly at first and count aloud.",
+      "bak": "Did you forget the T on seven?",
+      "kurtarma": "If it feels long, work on the first four and last four apart.",
+      "ipucu": "D · DD · T · T."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yürür gibi",
+     "anlatim": "Aynı kalıbı vuruş başına iki sayı ile çal ve yerinde yürü. Adımların bir, üç, beş ve yedinci sayılara denk gelir. Kalıbı iki kez dön.",
+     "bak": "İkinci D çifti adımların arasına mı düşüyor?",
+     "kontrol": "Yürürken ritim bozulmadan iki kez dönüyor.",
+     "kurtarma": "Adım şaşarsa dur, önce yalnız yürü.",
+     "ipucu": "Adım dört, sayı sekiz.",
+     "hedef": {
+      "desen": "D-DDT-T-D-DDT-T-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "As if walking",
+      "anlatim": "Play the same pattern with two counts to each beat and walk on the spot. Your steps fall on counts one, three, five and seven. Go round twice.",
+      "bak": "Does the second D of the pair fall between steps?",
+      "kurtarma": "If your feet get lost, stop and just walk first.",
+      "ipucu": "Four steps, eight counts."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adufe-5",
+   "enstruman": "adufe",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Halka ritmi süsleniyor",
+   "en": "The round rhythm grows",
+   "alt": "Altı sayılı geleneksel biçim",
+   "alt_en": "The traditional six-count form",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Altıya aç",
+     "anlatim": "Altı sayılı ritmo de roda: D, sus, D, D, T, sus. Geçen dersteki çift kalın burada da var, ama sonda tek T kalır. İki kez çal.",
+     "bak": "Sondaki susu tuttun mu?",
+     "kontrol": "Her turda üç D ve bir T duyuyorsun.",
+     "kurtarma": "Sekize kaçıyorsan altıya kadar sesli say.",
+     "ipucu": "D · DD · T ·",
+     "hedef": {
+      "desen": "D-DDT-D-DDT-",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open it to six",
+      "anlatim": "The six-count ritmo de roda: D, rest, D, D, T, rest. The double low from the last lesson is here too, but only one T remains. Play it twice.",
+      "bak": "Did you keep the rest at the end?",
+      "kurtarma": "If you drift into eight, count aloud to six.",
+      "ipucu": "D · DD · T ·"
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ortadaki davul",
+     "anlatim": "Çizelge, birkaç adufenin birlikte çaldığı bir düzen de verir. Orta boy adufe halka ritminde daha yalın çalar: D, sus, D, sus, T, sus. Bunu iki kez çal ve arkadaşının partisini kafanda duy.",
+     "bak": "Üçten sonra ikinci bir D eklemiyor musun?",
+     "kontrol": "Eşit aralıklı üç vuruş duyuyorsun: kalın, kalın, ince.",
+     "kurtarma": "Elin alışkanlıkla vuruyorsa dörtte elini havada tut.",
+     "ipucu": "Az vuruş, çok yer.",
+     "hedef": {
+      "desen": "D-D-T-D-D-T-",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The middle drum",
+      "anlatim": "The chart also shows several adufes playing together. In the round rhythm the middle-sized adufe plays more simply: D, rest, D, rest, T, rest. Play it twice and hear your friend's part in your head.",
+      "bak": "Are you adding a second D after three?",
+      "kurtarma": "If your hand strikes out of habit, hold it in the air on four.",
+      "ipucu": "Fewer strokes, more space."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki partiyi değiş",
+     "anlatim": "Önce süslü partiyi bir kez, sonra yalın partiyi bir kez çal: D sus D D T sus, D sus D sus T sus. Yanında biri varsa aynı anda birer partiyi üstlenin.",
+     "bak": "İkinci yarıda hangi vuruş eksik?",
+     "kontrol": "İki yarıdan ikincisi daha seyrek duyuluyor.",
+     "kurtarma": "Karışıyorsa her partiyi ayrı ayrı dört kez çal.",
+     "ipucu": "Biri süsler, biri tutar.",
+     "hedef": {
+      "desen": "D-DDT-D-D-T-",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Swap the parts",
+      "anlatim": "Play the ornamented part once, then the plain part once: D rest D D T rest, D rest D rest T rest. If someone is with you, each take one part at the same time.",
+      "bak": "Do you hear what is missing in the second half?",
+      "kurtarma": "If you mix them, play each part four times alone.",
+      "ipucu": "One decorates, one holds."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adufe-6",
+   "enstruman": "adufe",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Şarkıya eşlik",
+   "en": "Behind a song",
+   "alt": "İki ritimle küçük bir düzen",
+   "alt_en": "A small arrangement of both rhythms",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sesin altında kal",
+     "anlatim": "Adufe çoğu kez kadınların söylediği şarkılara eşlik eder. Dört sayılı adım ritmini hafif çal ve üstüne uzun bir “la” sesi tut. Ses ile ritim yan yana yürüsün.",
+     "bak": "Şarkı söylerken T'ler hâlâ kapalı mı?",
+     "kontrol": "Uzun sesin altında ritim durmadan sürüyor.",
+     "kurtarma": "Söylerken takılıyorsan önce yalnız mırıldan.",
+     "ipucu": "Ses üstte, davul altta.",
+     "hedef": {
+      "desen": "DDTTDDTTDDTTDDTT",
+      "tempo": 84,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Stay under the voice",
+      "anlatim": "The adufe most often accompanies songs sung by women. Play the four-count stepping rhythm lightly and hold a long \"la\" above it. Let voice and rhythm walk side by side.",
+      "bak": "Are your Ts still closed while you sing?",
+      "kurtarma": "If singing trips you up, just hum first.",
+      "ipucu": "Voice above, drum below."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yalından süslüye",
+     "anlatim": "Bu derse yazılmış bir düzen: önce D D T T iki kez, sonra süslü biçim D sus D D T sus T sus bir kez. Sayılar aynı hızda aksın.",
+     "bak": "Süslü bölümde yavaşladın mı?",
+     "kontrol": "İki bölüm arasında hız değişmiyor.",
+     "kurtarma": "Yavaşladıysan bütününü daha ağır başlat.",
+     "ipucu": "Yalın iki, süslü bir.",
+     "hedef": {
+      "desen": "DDTTDDTTD-DDT-T-",
+      "tempo": 88,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "From plain to ornate",
+      "anlatim": "Here is a plan written for this lesson: D D T T twice, then the ornate form D rest D D T rest T rest once. Keep the counts flowing at one speed.",
+      "bak": "Did you slow down in the ornate part?",
+      "kurtarma": "If so, start the whole thing slower.",
+      "ipucu": "Plain twice, ornate once."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bitiriş",
+     "anlatim": "Son düzen de bu derse yazıldı. Altı sayılı halka ritmini iki kez çal, sonra D D T ve üç sayı sessizlik ile bitir. Son T'de parmakların deride kalsın.",
+     "bak": "Bitişte içerideki taneler de sustu mu?",
+     "kontrol": "Son T'den sonra tam bir sessizlik duyuyorsun.",
+     "kurtarma": "Susmuyorsa davulu son vuruşta kıpırdatma.",
+     "ipucu": "Kapat ve bekle.",
+     "hedef": {
+      "desen": "D-DDT-D-DDT-DDT---",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The ending",
+      "anlatim": "This last plan was also written for the lesson. Play the six-count round rhythm twice, then finish with D D T and three counts of silence. Leave your fingers on the skin after the last T.",
+      "bak": "Did the rattles inside go quiet too?",
+      "kurtarma": "If not, keep the drum still on the last stroke.",
+      "ipucu": "Close it and wait."
+     }
+    }
+   ]
+  }
+ ]
+}

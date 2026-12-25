@@ -1,0 +1,476 @@
+{
+ "dersler": [
+  {
+   "id": "tambori-1",
+   "enstruman": "tambori",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Avuç kadar bir davul",
+   "en": "A drum the size of a palm",
+   "alt": "Askı, küçük çubuk ve kuru ses",
+   "alt_en": "Strap, little stick and dry sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol kola as",
+     "anlatim": "Tamborí, Katalonya'nın küçük davuludur; çapı sekiz ile on iki santim arasıdır. Onu sol koluna, dirsek ile bilek arasına as. Bazı çalanlar askıyı boynundan sol kolunun üstüne geçirir.",
+     "bak": "Davulun derisi sağ elinin yetiştiği yerde mi?",
+     "kontrol": "Davul sol kolunda, sağ elin boş.",
+     "kurtarma": "Davul dönüyorsa askıyı kısalt.",
+     "ipucu": "Sol kol taşır, sağ el vurur.",
+     "en": {
+      "baslik": "Hang it on the left arm",
+      "anlatim": "The tamborí is the little drum of Catalonia, eight to twelve centimetres across. Hang it on your left arm between elbow and wrist. Some players pass the strap round the neck and over the left arm.",
+      "bak": "Can your right hand reach the skin?",
+      "kurtarma": "If the drum turns, shorten the strap.",
+      "ipucu": "Left arm carries, right hand strikes."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kuru ve kısa ses",
+     "anlatim": "Sağ eline küçük bir tahta çubuk al; Katalancada adı broqueta'dır, 'bruketa' diye okunur. D, deriye bir vuruş demektir. Dörde kadar say, her sayıda bir kez vur.",
+     "bak": "Çubuk deriden hemen kalkıyor mu?",
+     "kontrol": "Ses kısa ve kuru, uzayıp gitmiyor.",
+     "kurtarma": "Ses boğuksa çubuğu deride bekletme.",
+     "ipucu": "Değ ve çek.",
+     "en": {
+      "baslik": "Dry and short",
+      "anlatim": "Take a small wooden stick in your right hand; in Catalan it is called broqueta, said 'broo-KEH-tuh'. D means one stroke on the skin. Count to four and strike once on each number.",
+      "bak": "Does the stick leave the skin at once?",
+      "kurtarma": "If the sound is choked, do not leave the stick on the skin.",
+      "ipucu": "Touch and pull away."
+     },
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşluğu duy",
+     "anlatim": "Birde vur, ikide bekle, üçte vur, dörtte bekle. İki kez çal. Ses kısa olduğu için aradaki sessizlik çok açık duyulur; onu tam bir sayı tut.",
+     "bak": "İki ve dörtte elin duruyor mu?",
+     "kontrol": "Ses ve sessizlik sırayla geliyor.",
+     "kurtarma": "Boşluk kısalıyorsa ikiyi ve dördü yüksek sesle söyle.",
+     "ipucu": "Ses kısa, sessizlik tam.",
+     "en": {
+      "baslik": "Hear the gap",
+      "anlatim": "Strike on one, wait on two, strike on three, wait on four. Play it twice. Because the sound is short the silence between is very clear; keep it a full count long.",
+      "bak": "Does your hand rest on two and four?",
+      "kurtarma": "If the gap shrinks, say two and four aloud.",
+      "ipucu": "Short sound, full silence."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tambori-2",
+   "enstruman": "tambori",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sardanayı başlatan tık",
+   "en": "The tap that starts a sardana",
+   "alt": "Girişin sonundaki tek vuruş",
+   "alt_en": "The single stroke that ends the introduction",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bekle ve bir kez vur",
+     "anlatim": "Sardana, el ele halka olup oynanan Katalan dansıdır. Kısa bir kaval girişiyle açılır; giriş tamborínin tek vuruşuyla biter. Bir, iki, üçte bekle, dörtte bir kez vur.",
+     "bak": "Üç sayı boyunca hiç vurmadın mı?",
+     "kontrol": "Sessizliğin sonunda tek ve net bir ses var.",
+     "kurtarma": "Erken vuruyorsan sayıları parmağınla göster.",
+     "ipucu": "Tek vuruş, tam yerinde.",
+     "en": {
+      "baslik": "Wait, then strike once",
+      "anlatim": "The sardana is a Catalan dance in a ring, hand in hand. It opens with a short pipe introduction that ends with a single tap of the tamborí. Wait on one, two and three and strike once on four.",
+      "bak": "Were you silent for three counts?",
+      "kurtarma": "If you strike early, show the numbers with your fingers.",
+      "ipucu": "One stroke, right on time."
+     },
+     "hedef": {
+      "desen": "---D",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun bekleyiş",
+     "anlatim": "Şimdi yedi sayı bekle ve sekizde vur. Beklerken aklından kısa bir kaval ezgisi geçir; gerçek girişte kaval serbest çalar ve son sesin ardından tık gelir.",
+     "bak": "Yediye kadar elin kıpırdamadı mı?",
+     "kontrol": "Ses tam sekizinci sayıda geliyor.",
+     "kurtarma": "Sayıyı yitiriyorsan sekizi iki dörtlü say.",
+     "ipucu": "Kaval söyler, davul noktayı koyar.",
+     "en": {
+      "baslik": "The long wait",
+      "anlatim": "Now wait for seven counts and strike on eight. While you wait, imagine a short pipe tune; in a real introduction the pipe plays freely and the tap comes after its last notes.",
+      "bak": "Was your hand still up to seven?",
+      "kurtarma": "If you lose count, count the eight as two fours.",
+      "ipucu": "The pipe speaks, the drum adds the full stop."
+     },
+     "hedef": {
+      "desen": "-------D",
+      "tempo": 70,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tık ve yola çık",
+     "anlatim": "Üç sayı bekle, dörtte işareti ver. Hemen ardından dört sayı boyunca her sayıda vur. İşaret bütün gruba ve dansçılara 'başlıyoruz' der.",
+     "bak": "İşaretten sonra ara verdin mi?",
+     "kontrol": "Bir işaret ve durmadan gelen dört vuruş duyuluyor.",
+     "kurtarma": "İşaretten sonra duraklıyorsan dördü ve biri birlikte söyle: 'dört-bir'.",
+     "ipucu": "İşaret biter, yürüyüş başlar.",
+     "en": {
+      "baslik": "Tap and set off",
+      "anlatim": "Wait three counts and give the signal on four. Straight after it, strike on every number for four counts. The signal tells the whole band and the dancers 'here we go'.",
+      "bak": "Did you pause after the signal?",
+      "kurtarma": "If you stop after the signal, say four and one together: 'four-one'.",
+      "ipucu": "The signal ends, the walk begins."
+     },
+     "hedef": {
+      "desen": "---DDDDD",
+      "tempo": 70,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tambori-3",
+   "enstruman": "tambori",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İki iki sayan dans",
+   "en": "The dance that counts in twos",
+   "alt": "Kısa adımlar bölümü: curts",
+   "alt_en": "The short-step section: curts",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir-iki, bir-iki",
+     "anlatim": "Sardana çoğunlukla ikili ölçüyle yazılır. Dört ölçü boyunca 'bir iki' diye say ve her sayıda vur. Toplam sekiz vuruş. Her 'bir'i biraz daha belirgin yap.",
+     "bak": "'Bir'ler ötekilerden belirgin mi?",
+     "kontrol": "İkişer ikişer yürüyen bir ses duyuluyor.",
+     "kurtarma": "Fark yoksa 'iki'deki vuruşu hafiflet.",
+     "ipucu": "Bir belirgin, iki hafif.",
+     "en": {
+      "baslik": "One-two, one-two",
+      "anlatim": "The sardana is mostly written with two beats in a bar. Count 'one two' for four bars and strike on every number, eight strokes in all. Make each 'one' a little clearer.",
+      "bak": "Do the 'one's stand out?",
+      "kurtarma": "If there is no difference, lighten the stroke on 'two'.",
+      "ipucu": "One clear, two light."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki ölçülük küme",
+     "anlatim": "Dansın kısa adımlarına Katalanca 'curts' denir ve iki ölçüde bir tamamlanır. Bir, iki, üçte vur, dörtte bekle; bu iki ölçü eder. Kalıbı iki kez çal.",
+     "bak": "Her kümenin sonunda boşluk var mı?",
+     "kontrol": "Üç vuruş ve bir boşluk iki kez duyuluyor.",
+     "kurtarma": "Boşluğu kaçırırsan dörtte çubuğu yukarı kaldır.",
+     "ipucu": "İki ölçü, bir küme.",
+     "en": {
+      "baslik": "Groups of two bars",
+      "anlatim": "The short steps of the dance are called 'curts' in Catalan and are complete every two bars. Strike on one, two and three and wait on four; that makes two bars. Play the pattern twice.",
+      "bak": "Is there a gap at the end of each group?",
+      "kurtarma": "If you miss the gap, lift the stick high on four.",
+      "ipucu": "Two bars, one group."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dans hızına yaklaş",
+     "anlatim": "Kısa adımlar dakikada yaklaşık 112 ile 120 vuruşla oynanır. Aynı kalıbı önce yavaş, rahat olunca 112'de çal. Kalıp iki kez gelir. Vuruşları büyütme, yalnız sayıyı hızlandır.",
+     "bak": "Omzun ve elin gevşek mi?",
+     "kontrol": "Hızlıyken de boşluk yerinde duruyor.",
+     "kurtarma": "Dağılıyorsa 90'a dön, sonra biraz biraz artır.",
+     "ipucu": "Hızlı ama küçük vuruş.",
+     "en": {
+      "baslik": "Closer to dance speed",
+      "anlatim": "The short steps are danced at about 112 to 120 beats a minute. Play the same pattern slowly first, then at 112 when it feels easy. The pattern comes twice. Do not make the strokes bigger, only the count faster.",
+      "bak": "Are your shoulder and hand loose?",
+      "kurtarma": "If it falls apart, go back to 90 and build up little by little.",
+      "ipucu": "Fast, but small strokes."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 112,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tambori-4",
+   "enstruman": "tambori",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Dörtlü uzun cümle",
+   "en": "The long phrase of four",
+   "alt": "Uzun adımlar bölümü: llargs",
+   "alt_en": "The long-step section: llargs",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sekiz sayılık yol",
+     "anlatim": "Uzun adımlara 'llargs' denir, 'lyarks' gibi okunur ve dört ölçüde bir tamamlanır. İkili ölçüyle bu sekiz sayı eder. Yediye kadar her sayıda vur, sekizde sus.",
+     "bak": "Boşluk yalnız sekizde mi?",
+     "kontrol": "Yedi vuruştan sonra tek bir sessizlik var.",
+     "kurtarma": "Dörtte duruyorsan sayıyı sekize kadar kesmeden söyle.",
+     "ipucu": "Dört ölçü, tek soluk.",
+     "en": {
+      "baslik": "A road of eight counts",
+      "anlatim": "The long steps are called 'llargs', said roughly 'lyarks', and are complete every four bars. With two beats in a bar that makes eight counts. Strike on every number to seven and be silent on eight.",
+      "bak": "Is the only gap on eight?",
+      "kurtarma": "If you stop on four, say the numbers to eight without a break.",
+      "ipucu": "Four bars, one breath."
+     },
+     "hedef": {
+      "desen": "DDDDDDD-",
+      "tempo": 90,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Biraz daha ağır",
+     "anlatim": "Uzun adımlar genellikle kısalardan biraz ağır oynanır: dakikada yaklaşık 100 ile 108 vuruş. Sekiz sayılık cümleyi 100'de iki kez çal. İkinci cümle birincinin aynısıdır.",
+     "bak": "İki cümle aynı uzunlukta mı?",
+     "kontrol": "İki eşit cümle duyuluyor.",
+     "kurtarma": "Hızlanıyorsan sessiz sayıda derin bir nefes al.",
+     "ipucu": "Acele yok, cümle uzun.",
+     "en": {
+      "baslik": "A little slower",
+      "anlatim": "The long steps usually go a little slower than the short ones: about 100 to 108 beats a minute. Play the eight-count phrase twice at 100. The second phrase is the same as the first.",
+      "bak": "Are both phrases the same length?",
+      "kurtarma": "If you speed up, take a deep breath on the silent count.",
+      "ipucu": "No hurry, the phrase is long."
+     },
+     "hedef": {
+      "desen": "DDDDDDD-DDDDDDD-",
+      "tempo": 100,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa cümle, uzun cümle",
+     "anlatim": "Farkı elinde duy: önce iki kez dört sayılık kısa küme, 'vur vur vur sus'. Sonra bir kez sekiz sayılık uzun cümle. Hız ikisinde de aynı kalsın; bu bir alıştırmadır.",
+     "bak": "Uzun cümlede dörtte durmadın mı?",
+     "kontrol": "İki kısa kümeden sonra kesintisiz bir cümle geliyor.",
+     "kurtarma": "Karışırsa kümeleri ayrı ayrı çalıp birleştir.",
+     "ipucu": "İki kısa, bir uzun.",
+     "en": {
+      "baslik": "Short phrase, long phrase",
+      "anlatim": "Feel the difference in your hand: first the short four-count group twice, 'strike strike strike hush'. Then the long eight-count phrase once. Keep the same speed in both; this is an exercise.",
+      "bak": "Did you keep going on four in the long phrase?",
+      "kurtarma": "If it tangles, play the groups separately, then join them.",
+      "ipucu": "Two short, one long."
+     },
+     "hedef": {
+      "desen": "DDD-DDD-DDDDDDD-",
+      "tempo": 95,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tambori-5",
+   "enstruman": "tambori",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Uzun, kısa, kısa",
+   "en": "Long, short, short",
+   "alt": "Sayıyı ikiye bölmek",
+   "alt_en": "Splitting the count in two",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıyı böl",
+     "anlatim": "'Bir ve iki ve' diye say. Her sayıda ve her 've'de bir vuruş yap; dört vuruş eder. İki kez çal. Kuru ses, vuruşların eşit olup olmadığını hemen belli eder.",
+     "bak": "'Ve'ler tam ortada mı?",
+     "kontrol": "Sekiz vuruşun arası aynı.",
+     "kurtarma": "Topallıyorsa yavaşla ve 've'yi uzun söyle.",
+     "ipucu": "Sayı, ve, sayı, ve.",
+     "en": {
+      "baslik": "Split the count",
+      "anlatim": "Count 'one and two and'. Strike on every number and every 'and'; that makes four strokes. Play it twice. The dry sound shows at once whether the strokes are even.",
+      "bak": "Are the 'and's exactly halfway?",
+      "kurtarma": "If it limps, slow down and stretch the 'and'.",
+      "ipucu": "Number, and, number, and."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir uzun, iki kısa",
+     "anlatim": "Sardananın uzun bölümünde ezgiye 'uzun, kısa, kısa' ritminin türleri eşlik eder. Onu davulda dene: birde bir vuruş, 'iki ve'de iki vuruş. Kalıbı iki kez çal.",
+     "bak": "Birden sonra 've'yi boş bıraktın mı?",
+     "kontrol": "Bir uzun, iki kısa ses dönüp geliyor.",
+     "kurtarma": "'Uuun, kı-sa' diye söyleyerek çal.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "In the long section of a sardana the tune is accompanied by variants of a 'long, short, short' rhythm. Try it on the drum: one stroke on one, two strokes on 'two and'. Play the pattern twice.",
+      "bak": "Did you leave the 'and' after one empty?",
+      "kurtarma": "Say 'loong, short short' as you play.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 70,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört ölçülük uzun ritim",
+     "anlatim": "Aynı kalıbı dört kez çal; her kalıp bir ölçüdür, dördü bir uzun cümle eder. Son kalıpta iki kısa yerine tek vuruş yap ve bekle ki cümlenin bittiği duyulsun.",
+     "bak": "Son ölçüde kısa vuruşlar yok, değil mi?",
+     "kontrol": "Üç aynı kalıp ve sakin bir bitiş var.",
+     "kurtarma": "Bitişi unutursan önce yalnız son iki ölçüyü çalış.",
+     "ipucu": "Üç kez aynı, dördüncüde kapat.",
+     "en": {
+      "baslik": "The rhythm over four bars",
+      "anlatim": "Play the same pattern through four bars; each pattern is one bar and four make a long phrase. In the last bar play one stroke instead of the two short ones and wait, so the end is heard.",
+      "bak": "Are there no short strokes in the last bar?",
+      "kurtarma": "If you forget the ending, practise just the last two bars first.",
+      "ipucu": "Three times the same, close on the fourth."
+     },
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD-D-",
+      "tempo": 80,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tambori-6",
+   "enstruman": "tambori",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir sardana provası",
+   "en": "A little sardana rehearsal",
+   "alt": "Giriş, adımlar, ara ve son vuruş",
+   "alt_en": "Introduction, steps, break and final beat",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Açılış",
+     "anlatim": "Üç sayı bekle, dörtte işareti ver. Ardından dört sayılık kısa kümeyi iki kez çal: vur, vur, vur, sus. Bu, provanın giriş ve kısa adım bölümüdür.",
+     "bak": "İşaretle ilk vuruş arasında boşluk yok, değil mi?",
+     "kontrol": "Bir işaret ve iki kısa küme duyuluyor.",
+     "kurtarma": "Takılıyorsan işareti ve ilk kümeyi ayrı çalış.",
+     "ipucu": "İşaret, küme, küme.",
+     "en": {
+      "baslik": "The opening",
+      "anlatim": "Wait three counts and give the signal on four. Then play the short four-count group twice: strike, strike, strike, hush. This is the introduction and the short-step part of the rehearsal.",
+      "bak": "Is there no gap between the signal and the first stroke?",
+      "kurtarma": "If you trip, practise the signal and the first group separately.",
+      "ipucu": "Signal, group, group."
+     },
+     "hedef": {
+      "desen": "---DDDD-DDD-",
+      "tempo": 90,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ara: kaval yalnız",
+     "anlatim": "Son uzun bölümden önce kaval iki ölçülük bir ara çalar; Katalancada adı 'contrapunt'tur. Dört sayı boyunca sus ve kavalı düşün, sonra sekiz sayılık uzun cümleyi çal.",
+     "bak": "Dört sayı tam bekledin mi?",
+     "kontrol": "Sessizliğin ardından yedi vuruş geliyor.",
+     "kurtarma": "Erken giriyorsan ayağınla dört say.",
+     "ipucu": "Önce sus, sonra uzun cümle.",
+     "en": {
+      "baslik": "Break: pipe alone",
+      "anlatim": "Before the last long section the pipe plays a two-bar break, called 'contrapunt' in Catalan. Stay silent for four counts and imagine the pipe, then play the long eight-count phrase.",
+      "bak": "Did you wait the full four counts?",
+      "kurtarma": "If you come in early, tap four with your foot.",
+      "ipucu": "Hush first, then the long phrase."
+     },
+     "hedef": {
+      "desen": "----DDDDDDD-",
+      "tempo": 90,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Son vuruş",
+     "anlatim": "Sardana herkesin birlikte yaptığı bir son hareketle ve kuru bir vuruşla biter. Altı sayı boyunca her sayıda vur, yedide sus, sekizde tek ve net bir son vuruş yap.",
+     "bak": "Yedideki boşluğu duydun mu?",
+     "kontrol": "Son ses ayrı ve belirgin.",
+     "kurtarma": "Son vuruş kayıyorsa 'yedi'yi fısıldayıp 'sekiz'i yüksek söyle.",
+     "ipucu": "Boşluk, sonra nokta.",
+     "en": {
+      "baslik": "The final beat",
+      "anlatim": "A sardana ends with one movement made by everybody together and a dry stroke. Strike on every number for six counts, be silent on seven, and make one clear last stroke on eight.",
+      "bak": "Did you hear the gap on seven?",
+      "kurtarma": "If the last stroke slips, whisper 'seven' and say 'eight' aloud.",
+      "ipucu": "A gap, then the full stop."
+     },
+     "hedef": {
+      "desen": "DDDDDD-D",
+      "tempo": 90,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Baştan sona",
+     "anlatim": "Hepsini birleştir: işaret için dört sayı, iki kısa küme, dört sayı sessiz ara ve sekiz sayılık bitiş. Bitişte altı vuruş, bir boşluk, bir son vuruş var. Yavaş başla.",
+     "bak": "Hangi bölümde olduğunu biliyor musun?",
+     "kontrol": "İşaret, adımlar, sessiz ara ve son vuruş sırayla duyuluyor.",
+     "kurtarma": "Bölümleri bir kâğıda sırayla yaz ve oradan izle.",
+     "ipucu": "İşaret, kısa, ara, bitiş.",
+     "en": {
+      "baslik": "From start to end",
+      "anlatim": "Put it all together: four counts for the signal, two short groups, a silent break of four counts and an eight-count ending. The ending is six strokes, a gap and a last stroke. Start slowly.",
+      "bak": "Do you know which section you are in?",
+      "kurtarma": "Write the sections in order on paper and follow them.",
+      "ipucu": "Signal, short, break, ending."
+     },
+     "hedef": {
+      "desen": "---DDDD-DDD-----DDDDDD-D",
+      "tempo": 90,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

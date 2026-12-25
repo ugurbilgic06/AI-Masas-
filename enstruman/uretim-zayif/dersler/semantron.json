@@ -1,0 +1,466 @@
+{
+ "dersler": [
+  {
+   "id": "semantron-1",
+   "enstruman": "semantron",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tahtayı dengede tut",
+   "en": "Balance the board",
+   "alt": "Tutuş ve üç ayrı vuruş",
+   "alt_en": "Grip and three separate strokes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Bir çağrı tahtası",
+     "anlatim": "Semantron, Ortodoks manastırlarında keşişleri duaya çağıran uzun bir tahtadır. Köylerde insanları toplamak için de vurulmuştur. Burada dua çağrısını taklit etmiyor, tahtanın vuruşlarını çalışıyoruz. Bir kayıt dinle.",
+     "bak": "Ses bir davula mı, tahtaya mı benziyor?",
+     "kontrol": "Kayıtta kuru ve keskin tahta sesini tanıyorsun.",
+     "kurtarma": "Çan sesi duyuyorsan kaydın tahta bölümünü bul.",
+     "ipucu": "Bir manastırdaysan izinsiz vurma; orada bu ses gerçek bir çağrıdır.",
+     "en": {
+      "baslik": "A board that calls",
+      "anlatim": "The semantron is a long board that calls monks to prayer in Orthodox monasteries. In villages it has also been beaten to gather people. Here we do not copy the call to prayer; we practise strokes on a board. Listen to a recording.",
+      "bak": "Does it sound like a drum or like wood?",
+      "kurtarma": "If you hear bells, find the part of the recording with the board.",
+      "ipucu": "In a monastery, never strike one without permission; there the sound is a real call."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Ortasından kavra",
+     "anlatim": "Tahtanın ortası iki kenardan oyulup daraltılmıştır. Orayı sol elinle tut, iki uç dengede kalsın. Tokmak sağ elinde olsun. İki ucu daralmamış, hafif bir tahtayla da deneyebilirsin. Ağır tahtayı tek elle kaldırma.",
+     "bak": "İki uç da aynı yükseklikte mi?",
+     "kontrol": "Tahta sol elinde devrilmeden duruyor.",
+     "kurtarma": "Bir uç düşüyorsa elini o uca doğru biraz kaydır.",
+     "ipucu": "Kolun yorulursa tahtayı bırak ve dinlen.",
+     "en": {
+      "baslik": "Hold it at the middle",
+      "anlatim": "The middle of the board is cut narrower from both edges. Hold it there with your left hand so the two ends balance. Keep the mallet in your right hand. A light board without the notch will do for practice. Do not lift a heavy board with one hand.",
+      "bak": "Are both ends at the same height?",
+      "kurtarma": "If one end drops, slide your hand a little toward it.",
+      "ipucu": "If your arm tires, put the board down and rest."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç açık vuruş",
+     "anlatim": "D, tahtaya tek vuruş demektir; çizgi sustur. Birde, üçte ve beşte birer kez vur, sonra üç sayı sus. Tokmağı vurduktan sonra hemen geri çek. Ses keskindir, tahtayı kulağından uzak tut.",
+     "bak": "Tokmak tahtanın üstünde kalmıyor mu?",
+     "kontrol": "Üç ayrı ses ve ardından bir sessizlik duyuyorsun.",
+     "kurtarma": "Ses boğuksa tokmağı daha çabuk geri çek.",
+     "ipucu": "Vur ve hemen ayrıl.",
+     "hedef": {
+      "desen": "D-D-D---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three clear strokes",
+      "anlatim": "D means one stroke on the board; a dash is a rest. Strike once on one, three and five, then stay silent for three counts. Pull the mallet back right after each stroke. The sound is piercing, so keep the board away from your ears.",
+      "bak": "Does the mallet leave the board at once?",
+      "kurtarma": "If the sound is dull, pull the mallet back faster.",
+      "ipucu": "Strike and let go."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört sayıda bir",
+     "anlatim": "Şimdi yalnız birde vur; iki, üç ve dörtte sus. Dört kez yinele. Sessiz sayılarda sesin tahtada nasıl söndüğünü dinle. Bu bir alıştırmadır.",
+     "bak": "Sustuğun sayıları içinden sayıyor musun?",
+     "kontrol": "Dört vuruş arasındaki boşluklar eşit.",
+     "kurtarma": "Boşluk kısalıyorsa sayıları fısılda.",
+     "ipucu": "Acele yok, uzun boşluk.",
+     "hedef": {
+      "desen": "D---D---D---D---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One stroke in four",
+      "anlatim": "Now strike only on one and rest on two, three and four. Do it four times. During the silent counts, listen to the sound fading in the wood. This is an exercise.",
+      "bak": "Do you keep counting silently in the rests?",
+      "kurtarma": "If the gaps shrink, whisper the counts.",
+      "ipucu": "No hurry, long gaps."
+     }
+    }
+   ]
+  },
+  {
+   "id": "semantron-2",
+   "enstruman": "semantron",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Ortası kalın, ucu ince",
+   "en": "Low in the middle, high at the end",
+   "alt": "Bir tahtadan iki ses",
+   "alt_en": "Two sounds from one board",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ortaya yakın vur",
+     "anlatim": "Vuruş yeri sesi değiştirir. D, tuttuğun yere yakın vuruştur; temel ve kalın ses orada öne çıkar. Bir ve üçte D vur, iki ve dörtte sus. İki tur çal. Tokmağı kendi eline değdirme.",
+     "bak": "Tokmak elinden bir karış uzakta mı?",
+     "kontrol": "Dört vuruşun rengi birbirine yakın.",
+     "kurtarma": "Renk değişiyorsa hep aynı noktayı hedefle.",
+     "ipucu": "Eline yakın, ama güvenli uzaklıkta.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Strike near the middle",
+      "anlatim": "Where you strike changes the sound. D is a stroke near the place you hold; the basic low sound stands out there. Play D on one and three and rest on two and four. Play two rounds. Keep the mallet clear of your own hand.",
+      "bak": "Is the mallet a hand span away from your hand?",
+      "kurtarma": "If the colour changes, aim at the same spot every time.",
+      "ipucu": "Near your hand, but at a safe distance."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uca doğru kay",
+     "anlatim": "T, uca yakın vuruştur; orada ince sesler daha çok duyulur. Birde D, üçte T vur; iki ve dörtte sus. Bunu dört kez yinele ve iki rengi karşılaştır.",
+     "bak": "Üçte tokmak uca gidiyor mu?",
+     "kontrol": "Birinci ses kalın, ikincisi daha ince geliyor.",
+     "kurtarma": "Fark duymuyorsan T için uca biraz daha yaklaş.",
+     "ipucu": "Kol kayar, tahta sabit kalır.",
+     "hedef": {
+      "desen": "D-T-D-T-D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Move toward the end",
+      "anlatim": "T is a stroke near the end, where the higher sounds come through more. Play D on one and T on three; rest on two and four. Do it four times and compare the two colours.",
+      "bak": "Does the mallet move to the end on three?",
+      "kurtarma": "If you hear no difference, go a little closer to the end for T.",
+      "ipucu": "The arm moves, the board stays still."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki kalın, iki ince",
+     "anlatim": "Şimdi boşluk yok. Bir ve ikide D, üç ve dörtte T vur. Dört tur çal. Yer değiştirirken hızın bozulmasın. Bu bir alıştırmadır.",
+     "bak": "Üçe geçerken gecikiyor musun?",
+     "kontrol": "İki kalın sesi aynı hızda iki ince ses izliyor.",
+     "kurtarma": "Gecikiyorsan bütün sayıları yavaşlat.",
+     "ipucu": "Önce hedefe bak, sonra vur.",
+     "hedef": {
+      "desen": "DDTTDDTTDDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two low, two high",
+      "anlatim": "Now there are no gaps. Play D on one and two, T on three and four. Play four rounds. Keep the speed steady when you change places. This is an exercise.",
+      "bak": "Do you arrive late on three?",
+      "kurtarma": "If you do, slow down all four counts.",
+      "ipucu": "Look at the target, then strike."
+     }
+    }
+   ]
+  },
+  {
+   "id": "semantron-3",
+   "enstruman": "semantron",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Güçlü ve hafif",
+   "en": "Strong and light",
+   "alt": "Sayıyı ikiye böl, vuruş gücünü ayarla",
+   "alt_en": "Split the beat and control your force",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sayının arasına gir",
+     "anlatim": "Her sayıyı ikiye böl: \"bir ve iki ve\". Birinci ve üçüncü sayıda tek D, ikinci ve dördüncü sayıda iki D vur. Yani \"bir, iki ve, üç, dört ve\". İki tur çal.",
+     "bak": "\"Ve\" tam ortaya mı düşüyor?",
+     "kontrol": "İkili vuruşlar tekli vuruşların arasına eşit yerleşiyor.",
+     "kurtarma": "Sıkışıyorsan önce kalıbı ağzınla söyle.",
+     "ipucu": "İkili vuruşta tokmak az kalksın.",
+     "hedef": {
+      "desen": "D-DDD-DDD-DDD-DD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Step between the counts",
+      "anlatim": "Split each count in two: \"one and two and\". Play one D on counts one and three, and two Ds on counts two and four. So you say \"one, two and, three, four and\". Play two rounds.",
+      "bak": "Does \"and\" fall exactly in the middle?",
+      "kurtarma": "If it gets crowded, speak the pattern first.",
+      "ipucu": "Lift the mallet less for the double strokes."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Fısıltı ve seslenme",
+     "anlatim": "Tahtanın sesi vuruş gücüyle de değişir. Aynı noktaya önce çok hafif, sonra orta, sonra biraz daha güçlü vur. Her vuruştan önce sesin sönmesini bekle. Kapalı odada güçlü vuruşu kısa tut.",
+     "bak": "Tokmağı hep aynı noktaya mı indiriyorsun?",
+     "kontrol": "Aynı yerden üç ayrı güçte ses çıkıyor.",
+     "kurtarma": "Hepsi aynıysa hafif vuruşta tokmağı daha az kaldır.",
+     "ipucu": "Kulakların çınlarsa bırak ve ara ver.",
+     "en": {
+      "baslik": "Whisper and call",
+      "anlatim": "The sound also changes with force. Strike the same spot very lightly, then at medium force, then a little harder. Wait for each sound to fade before the next. Indoors, keep the strong strokes few.",
+      "bak": "Do you hit the same spot every time?",
+      "kurtarma": "If they all sound alike, lift the mallet less for the light stroke.",
+      "ipucu": "If your ears ring, stop and take a break."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Baştaki güçlü olsun",
+     "anlatim": "Dört sayılık kalıpta birinci vuruşu güçlü, ötekileri hafif yap. Birde D; iki, üç ve dörtte uca yakın T vur. Dört tur çal. Vurgu bu alıştırma için seçildi.",
+     "bak": "Güçlü vuruş hep birde mi?",
+     "kontrol": "Her turun başını yalnız sesten anlayabiliyorsun.",
+     "kurtarma": "Vurgu kayıyorsa birde başını hafifçe salla.",
+     "ipucu": "Bir güçlü, üç hafif.",
+     "hedef": {
+      "desen": "DTTTDTTTDTTTDTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Make the first one strong",
+      "anlatim": "In a four-count pattern make the first stroke strong and the others light. Play D on one, and T near the end on two, three and four. Play four rounds. The accent was chosen for this exercise.",
+      "bak": "Is the strong stroke always on one?",
+      "kurtarma": "If the accent drifts, nod gently on one.",
+      "ipucu": "One strong, three light."
+     }
+    }
+   ]
+  },
+  {
+   "id": "semantron-4",
+   "enstruman": "semantron",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sözden doğan ritim",
+   "en": "Rhythm born from words",
+   "alt": "Bulgar çağrısının hecelerini tahtaya taşı",
+   "alt_en": "Move the syllables of a Bulgarian call to the board",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Heceleri çırp",
+     "anlatim": "Bulgar manastırlarındaki temel ritim bir çağrı cümlesine dayanır: \"tuka, tuka, tuka, tuka, vsiçki tuka\", yani \"buraya, herkes buraya\". Yavaşça söyle ve her hecede el çırp. X bir hecedir; on iki hece var.",
+     "bak": "Her heceye tek alkış mı düşüyor?",
+     "kontrol": "On iki alkış cümleyle birlikte bitiyor.",
+     "kurtarma": "\"Vsiçki\"yi iki heceye böl: vsiç-ki.",
+     "ipucu": "Önce söz, sonra el.",
+     "hedef": {
+      "vurus": "X X X X X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Clap the syllables",
+      "anlatim": "The basic rhythm in Bulgarian monasteries is based on a calling phrase: \"tuka, tuka, tuka, tuka, vsichki tuka\", meaning \"hither, all come hither\". Say it slowly and clap on every syllable. X is one syllable; there are twelve.",
+      "bak": "Is there one clap for each syllable?",
+      "kurtarma": "Split \"vsichki\" into two: vsich-ki.",
+      "ipucu": "Words first, then hands."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki heceyi iki yere böl",
+     "anlatim": "Her \"tuka\"nın ilk hecesini D, ikincisini T vur. \"Vsiçki\" de aynı: D, T. Böylece altı kez D ve T gelir. Kaynak hece sürelerini vermiyor; eşit süre ve iki yer bu ders için seçildi.",
+     "bak": "Tokmak her hecede yer değiştiriyor mu?",
+     "kontrol": "Altı kalın ve altı ince ses sırayla geliyor.",
+     "kurtarma": "Karışırsa ilk iki sözcükle çalış.",
+     "ipucu": "Tu kalın, ka ince.",
+     "hedef": {
+      "desen": "DTDTDTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two syllables, two places",
+      "anlatim": "Play the first syllable of each \"tuka\" as D and the second as T. \"Vsichki\" works the same way: D, T. That makes D and T six times. The source gives no syllable lengths; equal lengths and the two places were chosen for this lesson.",
+      "bak": "Does the mallet change place on each syllable?",
+      "kurtarma": "If you get lost, practise the first two words only.",
+      "ipucu": "Tu is low, ka is high."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cümlede nefes yeri",
+     "anlatim": "Aynı cümleyi iki parçaya ayır. Önce dört \"tuka\" vur, yani sekiz hece; iki sayı sus. Sonra \"vsiçki tuka\" için dört hece vur ve yine iki sayı sus. Susmalar bu ders için eklendi.",
+     "bak": "Susarken tokmak havada bekliyor mu?",
+     "kontrol": "Uzun parça, boşluk, kısa parça sırasını duyuyorsun.",
+     "kurtarma": "Boşluğu atlıyorsan orada sessizce nefes al.",
+     "ipucu": "Çağrı da nefes alır.",
+     "hedef": {
+      "desen": "DTDTDTDT--DTDT--",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Where the phrase breathes",
+      "anlatim": "Split the phrase in two. First play four \"tuka\", that is eight syllables, and rest for two counts. Then play four syllables for \"vsichki tuka\" and rest for two counts again. The rests were added for this lesson.",
+      "bak": "Does the mallet wait in the air during the rests?",
+      "kurtarma": "If you skip the gap, take a quiet breath there.",
+      "ipucu": "A call needs to breathe too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "semantron-5",
+   "enstruman": "semantron",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yavaş başla, hızlan",
+   "en": "Start slowly, speed up",
+   "alt": "Çalgının en tanınan yürüyüşü",
+   "alt_en": "The instrument's best-known motion",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yavaş yürüyüş",
+     "anlatim": "Bu çalgıda ritim çoğu kez yavaş başlayıp hızlanır. Önce yavaş basamağı kur: her sayıya bir D, sekiz vuruş. Tempo sakin; vuruşlar arasında tokmağın dinlensin.",
+     "bak": "Vuruşlar saat gibi eşit mi?",
+     "kontrol": "Sekiz vuruş boyunca hız değişmiyor.",
+     "kurtarma": "Hızlanıyorsan ayağınla da say.",
+     "ipucu": "Şimdilik hızlanmak yok.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 50,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A slow walk",
+      "anlatim": "On this instrument the rhythm often starts slowly and speeds up. First build the slow step: one D on each count, eight strokes. The tempo is calm; let the mallet rest between strokes.",
+      "bak": "Are the strokes as even as a clock?",
+      "kurtarma": "If you speed up, count with your foot as well.",
+      "ipucu": "No speeding up yet."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dörtten sekize",
+     "anlatim": "Dört sayıda birer D vur, sonraki dört sayıda ikişer D. Sayı hızı aynı kalır, vuruşlar iki kat sıklaşır. Yani önce \"bir, iki, üç, dört\", sonra \"bir ve iki ve üç ve dört ve\".",
+     "bak": "Ayağının hızı aynı mı kalıyor?",
+     "kontrol": "Dört seyrek vuruşu sekiz sık vuruş izliyor.",
+     "kurtarma": "Sık bölümde kasılıyorsan daha hafif vur.",
+     "ipucu": "Sayı değişmez, vuruş çoğalır.",
+     "hedef": {
+      "desen": "D-D-D-D-DDDDDDDD",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "From four to eight",
+      "anlatim": "Play one D on each of four counts, then two Ds on each of the next four. The count keeps its speed while the strokes double. So first \"one, two, three, four\", then \"one and two and three and four and\".",
+      "bak": "Does your foot keep the same speed?",
+      "kurtarma": "If you tense up in the fast part, strike more lightly.",
+      "ipucu": "The count stays, the strokes multiply."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Daha hızlı sayı",
+     "anlatim": "Şimdi sayının kendisi hızlansın. Aynı sekiz vuruşu daha canlı tempoda, sırayla D ve T vurarak çal. Bileğin gevşek, vuruşların küçük olsun. Bileğin ağrırsa dur ve dinlen.",
+     "bak": "D ve T hâlâ ayrılıyor mu?",
+     "kontrol": "Hızlı tempoda da vuruşlar üst üste binmiyor.",
+     "kurtarma": "Karışıyorsa yalnız D ile çal, sonra T ekle.",
+     "ipucu": "Hız küçük hareketten gelir.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 90,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A faster count",
+      "anlatim": "Now let the count itself speed up. Play the same eight strokes at a livelier tempo, alternating D and T. Keep your wrist loose and the strokes small. If your wrist hurts, stop and rest.",
+      "bak": "Can you still tell D from T?",
+      "kurtarma": "If they blur, play only D and add T later.",
+      "ipucu": "Speed comes from small movements."
+     }
+    }
+   ]
+  },
+  {
+   "id": "semantron-6",
+   "enstruman": "semantron",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Kendi çağrın",
+   "en": "A call of your own",
+   "alt": "Üç vuruşla aç, hızlan, üç vuruşla kapat",
+   "alt_en": "Open with three strokes, speed up, close with three",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Açılış vuruşları",
+     "anlatim": "Anlatılan bir çalışta tören üç sert ve ayrı vuruşla başlar, sonunda benzer üç vuruş gelir. Dua çağrısını değil, yalnız bu biçimi alıyoruz: birde, üçte ve beşte D, sonra üç sayı sus. Bu kez vuruşlar kararlı olsun.",
+     "bak": "Üç vuruşun gücü aynı mı?",
+     "kontrol": "Üç eşit ses net bir açılış gibi duyuluyor.",
+     "kurtarma": "İlki güçlü, sonuncusu zayıfsa hepsini orta güçte vur.",
+     "ipucu": "Kararlı, ama bağırmadan.",
+     "hedef": {
+      "desen": "D-D-D---",
+      "tempo": 70,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Opening strokes",
+      "anlatim": "In one described ritual the playing begins with three hard, distinct blows and ends with three similar ones. We borrow only this shape, not the call to prayer: D on one, three and five, then rest for three counts. This time make the strokes decisive.",
+      "bak": "Are the three strokes equally strong?",
+      "kurtarma": "If the first is strong and the last is weak, play all of them at medium force.",
+      "ipucu": "Decisive, not shouting."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Orta bölüm",
+     "anlatim": "Orta bölüm sıklaşan bir yürüyüştür. İki sayı birer D, iki sayı D ve T, sonra iki sayı yine D ve T, en sonda tek D ve sus. Her sayı iki bölümdür. Bu alıştırma bu ders için yazıldı.",
+     "bak": "Sondaki tek D açık duyuluyor mu?",
+     "kontrol": "Vuruşlar sıklaşıyor, sonunda kısa bir duruş geliyor.",
+     "kurtarma": "Zorlanırsan ilk dört sayıyı ayrı çalış.",
+     "ipucu": "Seyrek başla, sık bitir.",
+     "hedef": {
+      "desen": "D-D-DTDTDTDTD---",
+      "tempo": 70,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The middle section",
+      "anlatim": "The middle is a walk that grows denser. Two counts of single D, two counts of D and T, two more counts of D and T, then a single D and a rest. Each count has two parts. This exercise was written for this lesson.",
+      "bak": "Is the last single D clear?",
+      "kurtarma": "If it is hard, practise the first four counts on their own.",
+      "ipucu": "Start sparse, end dense."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bütün parça",
+     "anlatim": "Üç açılış vuruşu, sekiz sayılık orta bölüm ve üç kapanış vuruşunu birleştir. Her sayı iki bölümdür; açılış ve kapanışta sayı başına bir D var, dördüncü sayı sus. Durmadan çal.",
+     "bak": "Kapanışa geçerken hızın aynı mı?",
+     "kontrol": "Başla ve bitir vuruşları birbirine benziyor.",
+     "kurtarma": "Kopuyorsa üç bölümü ayrı ayrı çal, sonra ekle.",
+     "ipucu": "Üç vuruş, yürüyüş, üç vuruş.",
+     "hedef": {
+      "desen": "D-D-D---D-D-DTDTDTDTD---D-D-D---",
+      "tempo": 70,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The whole piece",
+      "anlatim": "Join the three opening strokes, the eight-count middle and the three closing strokes. Each count has two parts; the opening and closing have one D per count and a rest on the fourth. Play without stopping.",
+      "bak": "Do you keep the speed into the ending?",
+      "kurtarma": "If it breaks apart, play the three sections separately and then join them.",
+      "ipucu": "Three strokes, a walk, three strokes."
+     }
+    }
+   ]
+  }
+ ]
+}
