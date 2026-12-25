@@ -679,7 +679,7 @@
       </div>
     {:else if !hoca && kapanis === "istemci_bitirdi" && ucretsizDk > 0}
       <div class="kart bilgi-kart" role="status">
-        <p class="kalan"><Simge ad="saat" boyut={18} /> <b class="sayi">{t("{0} dk kaldı", ucretsizDk)}</b>{#if !ui.durum.paket_sn} · {t("Ücretsiz")}{/if}</p>
+        <p class="kalan"><Simge ad="saat" boyut={18} /> <b class="sayi">{t("{0} dk kaldı", ucretsizDk)}</b>{#if !ui.durum.paket_sn}{" · "}{t("Ücretsiz")}{/if}</p>
         <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
         {#if ui.satisMumkun}<button type="button" class="dugme ikincil" onclick={() => ui.git({ ad: "abonelik" })}>{t("Planları gör")}</button>{/if}
       </div>
@@ -1025,11 +1025,10 @@
   .bilgi-kart .dugme + .dugme {
     margin-top: 8px;
   }
-  .bilgi-kart .kalan {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+  .bilgi-kart .kalan :global(svg) {
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: -3px;
   }
 
   .onay .bag {
