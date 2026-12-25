@@ -43,7 +43,7 @@
   <div class="bolum-baslik"><h2>{t("Your chart in words")}</h2></div>
 
   {#if p}
-    <article class="portre yuzey">
+    <article class="portre">
       <h3 class="h2">{p.baslik}</h3>
       <p class="acilis">{p.acilis}</p>
       {#if p.tam}
@@ -58,7 +58,7 @@
         {/each}
       {:else if satisMumkun()}
         <ul class="kilitli">
-          {#each p.bolumler as b (b.id)}<li><Simge ad="kilit" boyut={17} />{b.baslik}</li>{/each}
+          {#each p.bolumler as b (b.id)}<li>{b.baslik}<Simge ad="kilit" boyut={17} /></li>{/each}
         </ul>
         <button class="dugme" onclick={() => git("abonelik")}>{t("Open all five chapters")}</button>
         <p class="kucuk-not orta">{t("Included with Mantia Plus and Pro.")}</p>
@@ -68,15 +68,15 @@
     {#if hata}<p class="kucuk-not" role="alert">{hata}</p>{/if}
     {#key p.imza}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your portrait")} />{/key}
   {:else if yaziliyor}
-    <article class="portre yuzey" role="status">
+    <article class="portre" role="status">
       <p class="yaziliyor">{t("Writing your portrait. This takes about half a minute.")}</p>
       <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
     </article>
   {:else}
-    <article class="portre davet yuzey">
+    <article class="portre davet">
       <p>{t("A short portrait written only from your placements: what you need, how you love, how you work and where you trip over your own feet.")}</p>
-      <button class="dugme" onclick={yaz}><Simge ad="kalem" boyut={20} />{t("Write my portrait")}</button>
+      <button class="dugme" onclick={yaz}>{t("Write my portrait")}</button>
       {#if hata}
         <p class="kucuk-not orta" role="alert">{hata}</p>
       {:else if satisMumkun() && !aboneMi()}
@@ -87,11 +87,10 @@
 </section>
 
 <style>
+/* Harita ekranındaki kâğıdın üstüne yazılır, kendi kutusu yoktur. */
 .portre {
   display: grid;
-  gap: 1.125rem;
-  padding: 1.375rem 1.25rem;
-  background: var(--sicak-kart);
+  gap: 1rem;
 }
 
 .portre p {
@@ -99,10 +98,8 @@
 }
 
 .acilis {
-  font-family: var(--baslik);
   font-size: 1.1875rem;
-  font-weight: 430;
-  line-height: 1.58;
+  line-height: 1.48;
   letter-spacing: -0.008em;
 }
 
@@ -122,7 +119,7 @@ details {
 }
 
 details + details {
-  margin-top: -1.125rem;
+  margin-top: -1rem;
 }
 
 summary {
@@ -147,16 +144,15 @@ summary:focus-visible {
 
 summary h4 {
   min-width: 0;
-  font-family: var(--baslik);
-  font-size: 1.25rem;
-  font-weight: 520;
+  font-size: 1.1875rem;
+  font-weight: 680;
   line-height: 1.28;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
 summary > :global(svg) {
-  color: var(--vurgu-yazi);
+  color: var(--ikincil);
   transition: transform 0.2s var(--egri);
 }
 
@@ -169,7 +165,7 @@ details[open] summary > :global(svg) {
   gap: 0.875rem;
   padding-bottom: 1.25rem;
   font-size: 1.0625rem;
-  line-height: 1.62;
+  line-height: 1.52;
 }
 
 .kilitli {
@@ -180,13 +176,13 @@ details[open] summary > :global(svg) {
 .kilitli li {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
   min-height: 3rem;
   padding-block: 0.625rem;
   color: var(--ikincil);
-  font-family: var(--baslik);
-  font-size: 1.1875rem;
-  font-weight: 500;
+  font-size: 1.0625rem;
+  font-weight: 620;
   line-height: 1.3;
 }
 
@@ -194,20 +190,14 @@ details[open] summary > :global(svg) {
   border-top: 1px solid var(--cizgi);
 }
 
-.kilitli :global(svg) {
-  color: var(--vurgu-yazi);
-}
-
 .imza {
-  padding-top: 1.125rem;
-  border-top: 1px solid var(--vurgu-sinir);
-  color: var(--vurgu-yazi);
-  font-family: var(--baslik);
-  font-size: 1.25rem;
-  font-style: italic;
-  font-weight: 440;
-  line-height: 1.45;
-  letter-spacing: -0.012em;
+  padding-top: 1rem;
+  border-top: 2px solid var(--murekkep);
+  font-size: 1.375rem;
+  font-weight: 640;
+  font-stretch: 92%;
+  line-height: 1.25;
+  letter-spacing: -0.014em;
 }
 
 .yaziliyor,

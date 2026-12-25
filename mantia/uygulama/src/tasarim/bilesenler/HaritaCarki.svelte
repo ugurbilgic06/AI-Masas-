@@ -1,6 +1,6 @@
 <script lang="ts">
   // Doğum haritası çarkı: dışta burç halkası, içte evler (saat biliniyorsa), gezegen işaretleri ve ortada açı
-  // çizgileri. Yükselen solda, burçlar saat yönünün tersine ilerler (geleneksel çizim). Saat bilinmiyorsa
+  // çizgileri. Kenarı boyalı bir porselen tabaktır; iki görünümde de ve canlı sahnede aynı renklerdedir. Yükselen solda, burçlar saat yönünün tersine ilerler (geleneksel çizim). Saat bilinmiyorsa
   // Güneş burcunun başı solda durur ve ev çizilmez. vurgu: rehberin o an anlattığı noktalar parlar, ötekiler geri çekilir.
   import { t } from "../../dil/dil";
   import type { Harita } from "../../gok/harita";
@@ -11,11 +11,13 @@
 
   const parlakMi = (x: HaritaNoktasi) => vurgu.includes(x);
 
-  const R_DIS = 98;
-  const R_BURC = 80;
-  const R_GEZEGEN = 66;
-  const R_ACI = 44;
-  const EN_AZ_ARALIK = 9;
+  const R_TABAK = 109;
+  const R_BOYA = 102;
+  const R_DIS = 93;
+  const R_BURC = 75;
+  const R_GEZEGEN = 61;
+  const R_ACI = 40;
+  const EN_AZ_ARALIK = 10;
 
   const ref = $derived(harita.asc ?? isaretNo(harita.cisimler.sun.boylam) * 30);
   const nokta = (boylam: number, r: number) => {
@@ -75,8 +77,10 @@
   };
 </script>
 
-<svg viewBox="-108 -108 216 216" width={boyut} height={boyut} role="img" aria-label={t("Birth chart wheel")} class="cark">
-  <circle r={R_DIS} class="zemin" />
+<svg viewBox="-110 -110 220 220" width={boyut} height={boyut} role="img" aria-label={t("Birth chart wheel")} class="cark">
+  <circle r={R_TABAK} class="zemin" />
+  <circle r={R_BOYA} class="boya" pathLength="288" stroke-dasharray="1.2 1.8" />
+  <circle r={R_DIS + 3} class="serit" />
   {#each ISARETLER as isaret, i (isaret)}
     <path d={dilim(i * 30, i * 30 + 30, R_DIS, R_BURC)} class={["burc", i % 2 ? "tek" : "cift"]} />
     {const orta = $derived(nokta(i * 30 + 15, (R_DIS + R_BURC) / 2))}
@@ -100,8 +104,8 @@
     {/each}
   {/if}
   {#if harita.asc != null && harita.mc != null}
-    {const ac = $derived(nokta(harita.asc, R_DIS + 6))}
-    {const mc = $derived(nokta(harita.mc, R_DIS + 6))}
+    {const ac = $derived(nokta(harita.asc, R_BOYA))}
+    {const mc = $derived(nokta(harita.mc, R_BOYA))}
     <text x={f(ac.x)} y={f(ac.y)} class={["eksen-yazi", { sonuk: vurgu.length && !parlakMi("asc") }]} text-anchor="middle" dominant-baseline="central">AC</text>
     <text x={f(mc.x)} y={f(mc.y)} class={["eksen-yazi", { sonuk: vurgu.length && !parlakMi("mc") }]} text-anchor="middle" dominant-baseline="central">MC</text>
   {/if}
@@ -134,100 +138,114 @@
 }
 
 .zemin {
-  fill: var(--beyaz);
+  fill: var(--porselen-ust);
+  filter: var(--nesne-golge);
+}
+
+.boya {
+  fill: none;
+  stroke: var(--levha-cizgi);
+  stroke-width: 5;
+}
+
+.serit {
+  fill: none;
+  stroke: var(--levha-iz);
+  stroke-width: 0.8;
 }
 
 .burc.cift {
-  fill: var(--keten);
+  fill: var(--porselen-alt);
 }
 
 .burc.tek {
-  fill: var(--beyaz);
+  fill: var(--porselen-ust);
 }
 
 .burc {
-  stroke: var(--sinir);
+  stroke: var(--levha-cizgi);
   stroke-width: 0.45;
 }
 
 .burc-isaret {
-  fill: var(--vurgu-yazi);
-  font-size: 0.625rem;
+  fill: var(--levha-cizgi);
+  font-size: 0.6875rem;
 }
 
 .halka {
   fill: none;
-  stroke: var(--sinir);
-  stroke-width: 0.6;
-}
-
-.halka.ic {
-  fill: var(--kagit);
-  stroke: var(--cizgi);
+  stroke: var(--levha-cizgi);
+  stroke-width: 0.7;
 }
 
 .cizgi {
-  stroke: var(--soluk);
+  stroke: var(--levha-cizgi);
   stroke-width: 0.48;
 }
 
 .ev {
-  stroke: var(--sinir);
-  stroke-width: 0.48;
+  stroke: var(--levha-cizgi);
+  stroke-width: 0.4;
+  opacity: 0.7;
 }
 
 .ev.eksen {
-  stroke: var(--ikincil);
-  stroke-width: 0.95;
+  stroke: var(--levha-yazi);
+  stroke-width: 1;
+  opacity: 1;
 }
 
 .ev-no {
-  fill: var(--ikincil);
+  fill: var(--levha-cizgi);
   font-family: var(--govde);
-  font-size: 0.34375rem;
-  font-weight: 680;
+  font-size: 0.46875rem;
+  font-weight: 620;
 }
 
 .eksen-yazi {
-  fill: var(--vurgu-yazi);
+  fill: var(--levha-yazi);
   font-family: var(--govde);
-  font-size: 0.40625rem;
+  font-size: 0.53125rem;
   font-weight: 760;
-  letter-spacing: 0.04em;
+  paint-order: stroke fill;
+  stroke: var(--porselen-ust);
+  stroke-width: 6;
+  stroke-linejoin: round;
 }
 
 .uyumlu {
-  stroke: var(--uyumlu);
-  stroke-width: 0.8;
+  stroke: var(--levha-cizgi);
+  stroke-width: 0.9;
 }
 
 .gergin {
-  stroke: var(--gergin);
-  stroke-width: 0.8;
+  stroke: var(--levha-iz);
+  stroke-width: 0.9;
   stroke-dasharray: 2.5 1.2;
 }
 
 .gezegen-cizgi {
-  stroke: var(--murekkep);
+  stroke: var(--levha-yazi);
   stroke-width: 0.95;
 }
 
 .bag-cizgi {
-  stroke: var(--soluk);
-  stroke-width: 0.4;
+  stroke: var(--levha-yazi);
+  stroke-width: 0.35;
+  opacity: 0.6;
 }
 
 .gezegen {
-  fill: var(--murekkep);
-  font-size: 0.65625rem;
+  fill: var(--levha-yazi);
+  font-size: 0.75rem;
   paint-order: stroke fill;
-  stroke: var(--beyaz);
+  stroke: var(--porselen-ust);
   stroke-width: 1.35;
   stroke-linejoin: round;
 }
 
 .gezegen.isik {
-  fill: var(--vurgu-yazi);
+  fill: var(--levha-iz);
 }
 
 .gezegen,
@@ -235,20 +253,23 @@
   transition: opacity 0.4s ease;
 }
 
-.gezegen.sonuk,
-.eksen-yazi.sonuk {
+.gezegen.sonuk {
   opacity: 0.42;
 }
 
+/* Yalnız harf solar, altındaki kenar boyası yazının içinden görünmez. */
+.eksen-yazi.sonuk {
+  fill-opacity: 0.42;
+}
+
 .gezegen.parlak {
-  fill: var(--vurgu-yazi);
+  fill: var(--porselen-ust);
   font-size: 0.8125rem;
+  stroke: none;
 }
 
 .hale {
-  fill: var(--vurgu-zemin);
-  stroke: var(--vurgu-sinir);
-  stroke-width: 0.7;
+  fill: var(--levha-iz);
   animation: hale 0.6s ease-out;
 }
 
