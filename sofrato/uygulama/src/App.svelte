@@ -28,6 +28,7 @@
   import DefterKaydiPaneli from "./paneller/DefterKaydiPaneli.svelte";
   import GunSecPaneli from "./paneller/GunSecPaneli.svelte";
   import SefSecPaneli from "./paneller/SefSecPaneli.svelte";
+  import AktarimPaneli from "./paneller/AktarimPaneli.svelte";
   import MarketPaneli from "./paneller/MarketPaneli.svelte";
   import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
   import { sofraUi } from "./cekirdek/sofra.svelte";
@@ -114,6 +115,8 @@
     <GunSecPaneli />
   {:else if ui.panel === "sefSec"}
     <SefSecPaneli />
+  {:else if ui.panel === "aktarim"}
+    <AktarimPaneli />
   {:else if ui.panel === "market"}
     <MarketPaneli />
   {/if}

@@ -45,7 +45,9 @@ export type Kayit = {
   cihaz: string;
   ilerleme: Record<string, Ilerleme>;
   ayar: Ayar;
-  onay?: { t: number; surum: number };
+  /** İlk açılış onayı. aktarim: false = görüntü ve ses onayı verilmedi (canlı şef ilk açılışında sorulur); eski
+   *  kayıtlarda alan yoktur, onlarda onay verilmiştir. yazi: şefe yazılanlar, dolap ve profil için onayın zamanı. */
+  onay?: { t: number; surum: number; aktarim?: boolean; yazi?: number };
   /** "Kendi desenin": desen fotoğraflarının yurt dışındaki yapay zekâya aktarılmasına açık rıza (zaman). */
   desen_onay?: number;
   /** Gördüğünü pişir açık rızası (bağlantı, yazı ve fotoğraflar; tarif fotoğrafını da kapsar). */

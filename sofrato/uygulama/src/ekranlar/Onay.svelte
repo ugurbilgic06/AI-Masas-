@@ -36,7 +36,8 @@
 
   /** Sunucu yanıt verene dek ücretsiz dakika yazılmaz: önce varsayılan, sonra gerçek sayı görünmesin. */
   const durumGeldi = $derived(durum.kalan_sn != null);
-  const izinTamam = $derived(aktarim && yas);
+  // Yapay zekâ onayı isteğe bağlı: onsuz da tarifler, dolap ve menü kullanılır. 18 yaş onayı zorunlu.
+  const izinTamam = $derived(yas);
 
   // Rıza cümlesi tek parça çevrilir: dillerde aydınlatma metni bağlantısının yeri değişir ({0}).
   const aydinlatmaMetniBaglantisi = "\u0000";
@@ -530,24 +531,25 @@
         <button
           type="button"
           class="dugme"
-          disabled={!izinTamam}
-          aria-describedby={!izinTamam ? "izin-yardim" : undefined}
+          disabled={!izinTamam || !aktarim}
+          aria-describedby={!aktarim ? "izin-yardim" : undefined}
           onclick={() => git(3)}
         >
           {t("Kabul ediyorum")}
         </button>
-        {#if !izinTamam}
-          <small id="izin-yardim">{t("Devam etmek için iki kutuyu da işaretle.")}</small>
+        {#if !aktarim}
+          <button type="button" class="atla" disabled={!izinTamam} onclick={() => git(3)}>{t("Şimdilik atla")}</button>
+          <small id="izin-yardim">{t("Bu onay isteğe bağlı: tarifleri, dolabı ve menüyü onsuz da kullanabilirsin. Şefi ilk açtığında yeniden sorulur.")}</small>
         {/if}
       {:else if adim === 3}
         <button type="button" class="dugme" onclick={() => git(4)}>
           {t("Devam et")}<Simge ad="ileri" boyut={24} />
         </button>
       {:else}
-        <button type="button" class="dugme" onclick={onayVer}>
+        <button type="button" class="dugme" onclick={() => onayVer(aktarim)}>
           {t("Mutfağa geç")}<Simge ad="ileri" boyut={24} />
         </button>
-        <button type="button" class="atla" onclick={onayVer}>
+        <button type="button" class="atla" onclick={() => onayVer(aktarim)}>
           {t("Şimdilik atla")}
         </button>
       {/if}

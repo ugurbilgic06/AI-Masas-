@@ -27,7 +27,7 @@ import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
 export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor" | "sofra" | "okul";
-export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | "market" | null;
+export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | "market" | "aktarim" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
 export type Sekme = (typeof SEKMELER)[number];
@@ -430,10 +430,49 @@ async function abonelikTazele() {
  * 2: yalnız 18 yaş ve üstü (Gemini API ek koşulları, 23 Mart 2026). */
 export const ONAY_SURUM = 2;
 
-export function onayVer() {
-  kayit.onay = { t: Date.now(), surum: ONAY_SURUM };
+export function onayVer(aktarimda = true) {
+  kayit.onay = { t: Date.now(), surum: ONAY_SURUM, ...(aktarimda ? {} : { aktarim: false }) };
   kaydet();
   window.scrollTo(0, 0);
+}
+
+/** canli: şefle pişirirken görüntü ve ses; yazi: şefe yazılanlar, dolap, mutfak profili ve şefin notları. */
+export type AktarimTuru = "canli" | "yazi";
+export const aktarim = $state({ tur: "canli" as AktarimTuru });
+let aktarimSonrasi: (() => void) | null = null;
+export const aktarimOnayli = (tur: AktarimTuru): boolean =>
+  !!kayit.onay && kayit.onay.surum >= ONAY_SURUM && (tur === "canli" ? kayit.onay.aktarim !== false : !!kayit.onay.yazi);
+
+/** Yapay zekâya veri gönderen her işten önce: onay varsa iş hemen yapılır, yoksa panel sorar ve kabulde sürdürür. */
+export function aktarimIste(tur: AktarimTuru, is: () => void) {
+  if (aktarimOnayli(tur)) return is();
+  aktarim.tur = tur;
+  aktarimSonrasi = is;
+  panelAc("aktarim");
+}
+export function aktarimKabul() {
+  if (!kayit.onay) return;
+  if (aktarim.tur === "canli") delete kayit.onay.aktarim;
+  else kayit.onay.yazi = Date.now();
+  kaydet();
+  ui.panel = null;
+  const is = aktarimSonrasi;
+  aktarimSonrasi = null;
+  is?.();
+}
+
+/** Verilmiş yapay zekâ onayı var mı (canlı şef, yazı ya da tarif okuma). */
+export const onayVar = () => aktarimOnayli("canli") || aktarimOnayli("yazi") || !!kayit.gor_onay;
+/** Onayları geri alır; 18 yaş onayı ve uygulamanın geri kalanı durur. */
+export function onayGeriAl() {
+  if (kayit.onay) {
+    kayit.onay.aktarim = false;
+    delete kayit.onay.yazi;
+  }
+  delete kayit.gor_onay;
+  delete kayit.gor_surum;
+  kaydet();
+  bildir(t("Onayın geri alındı."));
 }
 
 // ---------- ders ----------
@@ -532,6 +571,7 @@ export function desenKaldir(p: Tarif) {
  */
 export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean } = {}) {
   if (ders.etkin) return;
+  if (!aktarimOnayli("canli")) return aktarimIste("canli", () => dersBaslat(p, secenek));
   ders.tarif = p;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };
@@ -802,7 +842,7 @@ export async function abonelikYonet() {
 // ---------- veriler ----------
 export async function verileriSil() {
   const desenVardi = desenler().length > 0;
-  await sunucudaSil(kayit.cihaz);
+  const sunucuTamam = await sunucudaSil(kayit.cihaz);
   const yeni = yereliSil(kayit.cihaz);
   // Cihaz kimliği, boş ilerleme ve ilk ayarlar dışında her şey gider (dolap, profil, defter, menü dahil).
   for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
@@ -812,6 +852,8 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("mutfak", null);
+  // Sunucuya ulaşılamadıysa "silindi" denmez; cihaz kimliği durur, yeniden denenebilir.
+  if (!sunucuTamam) return bildir(t("Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene."));
   bildir(desenVardi ? t("Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.") : t("Pişirme geçmişin, ilerlemen, şefin hafızası ve fotoğrafların silindi."));
 }
 

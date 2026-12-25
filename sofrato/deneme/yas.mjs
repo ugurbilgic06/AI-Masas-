@@ -33,7 +33,7 @@ async function yeniSayfa(cevap) {
       window.__yasSay = 0;
       if (cevap) window.Capacitor = { Plugins: { YasSinyali: { kontrol: async () => (window.__yasSay++, cevap) } } };
       if (!localStorage.getItem("sofrato"))
-        localStorage.setItem("sofrato", JSON.stringify({ cihaz, ilerleme: {}, ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2 }, dolap: { malzemeler: ["yumurta", "domates", "biber"], temel: true } }));
+        localStorage.setItem("sofrato", JSON.stringify({ cihaz, ilerleme: {}, ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2, yazi: Date.now() }, dolap: { malzemeler: ["yumurta", "domates", "biber"], temel: true } }));
     },
     { cevap, cihaz: "yas-" + randomUUID() },
   );

@@ -2,7 +2,7 @@
 // Sohbetin kendisi (mikrofon, şefle bağlantı) ders/sohbet.svelte.ts'te.
 import { Sohbet, type SohbetSonu } from "../ders/sohbet.svelte";
 import { malzemeler, sohbetTarifi } from "./dolap.svelte";
-import { defter, ders, durum, durumYenile, git, hafizaAcik, hafizayaEkle, kayit, profil, tarifBul } from "./uygulama.svelte";
+import { aktarimIste, aktarimOnayli, defter, ders, durum, durumYenile, git, hafizaAcik, hafizayaEkle, kayit, profil, tarifBul } from "./uygulama.svelte";
 import { titres } from "./platform";
 import { hafizaMetni } from "../icerik/hafiza";
 import { t } from "../dil/dil";
@@ -20,6 +20,8 @@ export const sohbet = $state({
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
 export function sorBaslat() {
   if (ders.etkin || sohbet.etkin) return;
+  if (!aktarimOnayli("canli")) return aktarimIste("canli", sorBaslat);
+  if (!aktarimOnayli("yazi")) return aktarimIste("yazi", sorBaslat);
   sohbet.son = null;
   sohbet.yaziyor = null;
   sohbet.oneriler = [];

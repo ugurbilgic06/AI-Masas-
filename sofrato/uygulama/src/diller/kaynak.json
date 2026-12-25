@@ -203,7 +203,7 @@
   },
   {
    "k": "Aydınlatma metnini",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
   },
   {
    "k": "Aylık süren bitince ek dakikayla devam edersin.",
@@ -484,6 +484,10 @@
   {
    "k": "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Bu onay isteğe bağlı: tarifleri, dolabı ve menüyü onsuz da kullanabilirsin. Şefi ilk açtığında yeniden sorulur.",
+   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.",
@@ -796,10 +800,6 @@
   {
    "k": "Devam et",
    "n": "ekran: ekranlar/Canli.svelte, ekranlar/Onay.svelte"
-  },
-  {
-   "k": "Devam etmek için iki kutuyu da işaretle.",
-   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Değiştir",
@@ -1159,7 +1159,7 @@
   },
   {
    "k": "Gizlilik ve KVKK",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, paneller/AktarimPaneli.svelte"
   },
   {
    "k": "Gram, mililitre ve °C",
@@ -1195,7 +1195,11 @@
   },
   {
    "k": "Görüntün ve sesin nereye gider?",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
+  },
+  {
+   "k": "Görüntün, sesin ve yazdıkların artık gönderilmez. Şefi yeniden açarsan onayın yine sorulur.",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Görünüm",
@@ -1339,7 +1343,7 @@
   },
   {
    "k": "Kabul ediyorum",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
   },
   {
    "k": "Kahvaltı sofrası",
@@ -1794,6 +1798,10 @@
    "n": "{0} = p.adimlar.length · ekran: ekranlar/Desen.svelte"
   },
   {
+   "k": "Onayın geri alındı.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
    "k": "Paket seç",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
@@ -2071,7 +2079,7 @@
   },
   {
    "k": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
   },
   {
    "k": "Sofrato sofra listesi",
@@ -2143,7 +2151,7 @@
   },
   {
    "k": "Süre doldu: {0}",
-   "n": "{0} = z.etiket · ekran: ders/motor.svelte.ts"
+   "n": "{0} = z.etiket | {0} = etiket · ekran: ders/motor.svelte.ts, ekranlar/Canli.svelte"
   },
   {
    "k": "Süre durdu, kalan {0}",
@@ -2390,6 +2398,10 @@
    "n": "ekran: ekranlar/DersSonu.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
    "k": "Telefonu tencereyi görecek şekilde yasla, ocağın hemen üstüne koyma.",
    "n": "ekran: ekranlar/Canli.svelte"
   },
@@ -2574,6 +2586,10 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
+   "k": "Yapay zekâ onayını geri al",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
    "n": "ekran: cekirdek/yas.ts"
   },
@@ -2612,6 +2628,10 @@
   {
    "k": "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
    "n": "{0} = saatDakika(onizleme) · ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Yazdıkların nereye gider?",
+   "n": "ekran: paneller/AktarimPaneli.svelte"
   },
   {
    "k": "Yazılar net ve düz olsun, ışık önden gelsin",
@@ -3019,7 +3039,7 @@
   },
   {
    "k": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
-   "n": "{0} = aydinlatmaMetniBaglantisi · ekran: ekranlar/Onay.svelte"
+   "n": "{0} = aydinlatmaMetniBaglantisi | {0} = BAG · ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
   },
   {
    "k": "{0} ons (oz)",
@@ -3530,7 +3550,7 @@
    "n": "ekran: cekirdek/magaza.ts"
   },
   {
-   "k": "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez.",
+   "k": "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez. Sesin yapay zekâ hizmetine (Google Gemini) gider.",
    "n": "ekran: icerik/izinMetinleri.ts"
   },
   {
@@ -3544,6 +3564,10 @@
   {
    "k": "Şefe sor, o bir şey bulur.",
    "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Şefe yazdıkların, dolabın, mutfak profilin ve şefin notları yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>. Google kötüye kullanım denetimi için 55 güne kadar tutabilir.",
+   "n": "ekran: paneller/AktarimPaneli.svelte"
   },
   {
    "k": "Şefi bildir",
@@ -3659,10 +3683,10 @@
   },
   {
    "k": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
   },
   {
-   "k": "Şefle pişirirken şef kameradan tencereni ve ellerini görür, adım adım yönlendirir. Sofrato görüntüyü kaydetmez.",
+   "k": "Şefle pişirirken şef kameradan tencereni ve ellerini görür, adım adım yönlendirir. Sofrato görüntüyü kaydetmez. Dolabının ya da bir tarifin fotoğrafını da çekebilirsin. Görüntüler yapay zekâ hizmetine (Google Gemini) gider.",
    "n": "ekran: icerik/izinMetinleri.ts"
   },
   {
@@ -3691,7 +3715,7 @@
   },
   {
    "k": "Şimdilik atla",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
   },
   {
    "k": "Şimdilik değil",

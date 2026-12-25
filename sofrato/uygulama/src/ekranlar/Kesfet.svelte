@@ -3,6 +3,8 @@
   import { aramaDurumu, aramaTarifi, sefOnerisiAcik } from "../cekirdek/dolap.svelte";
   import { t } from "../dil/dil";
   import {
+    aktarimIste,
+    aktarimOnayli,
     basaKaydir,
     desenler,
     favoriler,
@@ -65,6 +67,7 @@
 
   async function yazdir() {
     if (aramaDurumu.yaziyor || !yazdirabilir) return;
+    if (!aktarimOnayli("yazi")) return aktarimIste("yazi", () => void yazdir());
     const baslik = q;
     hata = "";
     const sonuc = await aramaTarifi(baslik);

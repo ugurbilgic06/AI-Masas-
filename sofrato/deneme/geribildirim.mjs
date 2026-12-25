@@ -24,7 +24,7 @@ try {
 
   await page.addInitScript(() => {
     if (!localStorage.getItem("sofrato")) localStorage.setItem("sofrato", JSON.stringify({
-      cihaz: "geribildirim-" + crypto.randomUUID(), onay: { t: Date.now(), surum: 2 },
+      cihaz: "geribildirim-" + crypto.randomUUID(), onay: { t: Date.now(), surum: 2, yazi: Date.now() },
       ayar: { dil: "tr" }, dolap: { malzemeler: ["domates"], temel: true },
     }));
 

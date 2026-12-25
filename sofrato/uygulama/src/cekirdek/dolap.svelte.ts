@@ -3,7 +3,7 @@
 
 import { dolapFotoOkut, dolapIste, type DolapOneri } from "./api";
 import { jpegHazirla } from "./gorsel";
-import { desenKaldir, desenler, durum, git, icerik, kaydet, kayit, olcuyeUyar, profil, profileUyar } from "./uygulama.svelte";
+import { aktarimIste, aktarimOnayli, desenKaldir, desenler, durum, git, icerik, kaydet, kayit, olcuyeUyar, profil, profileUyar } from "./uygulama.svelte";
 import { titres } from "./platform";
 import { sadelestir } from "../icerik/kesfet";
 import { eslestir, malzemeAdi, type Eslesme } from "../icerik/malzemeler";
@@ -154,6 +154,7 @@ export async function sefOnersin(): Promise<void> {
     dolap.hata = t("Önce dolabına birkaç malzeme ekle.");
     return;
   }
+  if (!aktarimOnayli("yazi")) return aktarimIste("yazi", () => void sefOnersin());
   dolap.bekliyor = "oneri";
   dolap.hata = "";
   const r = await dolapIste("oneri", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), tercih: tercih(), profil: profilGonder(profil()) ?? undefined });
@@ -175,6 +176,7 @@ export async function oneriyiPisir(i: number): Promise<void> {
   if (!o || dolap.bekliyor !== null) return;
   const hazir = o.tarif_id ? desenler().find((p) => p.id === o.tarif_id) : null;
   if (hazir) return git("tarif", hazir);
+  if (!aktarimOnayli("yazi")) return aktarimIste("yazi", () => void oneriyiPisir(i));
   dolap.bekliyor = i;
   dolap.hata = "";
   const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik: o.baslik, alt: o.alt }, profil: profilGonder(profil()) ?? undefined });

@@ -3,7 +3,7 @@
   import { gunOnce } from "../dil/bicim";
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, ekDkKalan, ekSatisMumkun, git, gorunumSec, hafizaAcik, hafizaAyarla, hareketAyari, hareketAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, tabanDkKalan, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, ekDkKalan, ekSatisMumkun, git, gorunumSec, hafizaAcik, hafizaAyarla, hareketAyari, hareketAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, onayGeriAl, onayVar, profil, profilYaz, satisMumkun, tabanDkKalan, verileriSil } from "../cekirdek/uygulama.svelte";
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { KACINILANLAR, type Diyet, type Seviye } from "../icerik/profil";
   import { etiketAdi } from "../icerik/tipler";
@@ -365,6 +365,11 @@
       </button>
     </div>
 
+    {#if onayVar()}
+      <button class="satir" onclick={onayGeriAl}>
+        <span class="dolgu">{t("Yapay zekâ onayını geri al")} <small>{t("Görüntün, sesin ve yazdıkların artık gönderilmez. Şefi yeniden açarsan onayın yine sorulur.")}</small></span>
+      </button>
+    {/if}
     <button class={["satir tehlike", { onay: silOnay }]} onclick={sil}>
       <span class="dolgu" aria-live="polite">{silOnay ? t("Emin misin? Tekrar dokun, her şey silinir") : t("Verilerimi sil")}</span>
       {#if silOnay}

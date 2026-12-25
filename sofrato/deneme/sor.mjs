@@ -48,7 +48,7 @@ await ctx.addInitScript(
     if (!localStorage.getItem("sofrato"))
       localStorage.setItem(
         "sofrato",
-        JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2 }, dolap: { malzemeler: ["yumurta", "domates", "sivri biber"], temel: true }, profil: { diyet: "vejetaryen", kacin: [] } }),
+        JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2, yazi: t }, dolap: { malzemeler: ["yumurta", "domates", "sivri biber"], temel: true }, profil: { diyet: "vejetaryen", kacin: [] } }),
       );
   },
   [simdi, "sor-deneme-" + simdi.toString(36) + "-abcdef"],

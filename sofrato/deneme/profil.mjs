@@ -39,7 +39,7 @@ const ctx = await tarayici.newContext({
 const simdi = Date.now();
 await ctx.addInitScript(
   ([t, c]) => {
-    if (!localStorage.getItem("sofrato")) localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2 } }));
+    if (!localStorage.getItem("sofrato")) localStorage.setItem("sofrato", JSON.stringify({ cihaz: c, ilerleme: {}, ayar: {}, onay: { t, surum: 2, yazi: t } }));
     document.addEventListener("DOMContentLoaded", () => {
       const s = document.createElement("style");
       s.textContent = ":root{--ust:47px !important;--alt:34px !important}";
