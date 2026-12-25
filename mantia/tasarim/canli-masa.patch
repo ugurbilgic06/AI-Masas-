@@ -1,0 +1,300 @@
+diff --git a/mantia/uygulama/src/ekranlar/Canli.svelte b/mantia/uygulama/src/ekranlar/Canli.svelte
+index f58c6b2f..c486482c 100644
+--- a/mantia/uygulama/src/ekranlar/Canli.svelte
++++ b/mantia/uygulama/src/ekranlar/Canli.svelte
+@@ -143,7 +143,6 @@
+ 
+     {#if !d.kameraAcik}
+       <div class={["ses-sahnesi", { cizimli, altyazisiz: !d.basladi }]} aria-hidden={!tur.kamera}>
+-        <Yildizlar adet={70} tohum={5} />
+         {#if cizimli}
+           <div class="cizim" in:fade={{ duration: gecis * 3 }}><YorumSahnesi {d} {bolum} {yaziyor} /></div>
+         {:else}
+@@ -226,11 +225,6 @@
+           <span class="sayim mono">{d.yakinSayim}</span>
+           <span class="sayim-metin">{sayimYazisi}</span>
+         </div>
+-      {:else if d.altyazi && d.hal === "canli"}
+-        <div class="altyazi" aria-live="polite" aria-atomic="true" transition:fade={{ duration: gecis }}>
+-          <span class="altyazi-etiket">{rehber.ad}</span>
+-          <span>{d.altyazi}</span>
+-        </div>
+       {/if}
+     </div>
+   </div>
+@@ -332,6 +326,12 @@
+           {:else}
+             <p class="anlatim">{ipucu}</p>
+           {/if}
++          {#if d.altyazi && d.hal === "canli"}
++            <div class="altyazi" aria-live="polite" aria-atomic="true" in:fade={{ duration: gecis }}>
++              <span class="altyazi-etiket">{rehber.ad}</span>
++              <span>{d.altyazi}</span>
++            </div>
++          {/if}
+         </div>
+ 
+         {#if oneri}
+@@ -1375,4 +1375,262 @@ video.gizli {
+     opacity: 0.3;
+   }
+ }
++
++/* "Masa" yönü (tasarim/canli-masa.md): görüntü üstte, altta tek kâğıt. Yalnız görünüş; yukarıdaki kuralları ezer. */
++.plaka,
++.kamera-dugme,
++.uyari,
++.kartlar,
++.altigram,
++.semboller li,
++.yakin-sayim {
++  border: 0;
++  border-radius: var(--kucuk-yaricap);
++  background: var(--beyaz);
++  box-shadow: var(--kart-golge);
++  color: var(--murekkep);
++}
++
++.plaka,
++.kamera-dugme {
++  min-height: 44px;
++}
++
++.kamera-dugme {
++  flex-basis: 44px;
++  width: 44px;
++  height: 44px;
++}
++
++.kamera-dugme:not(:disabled):active {
++  background: var(--keten);
++}
++
++.sure.son {
++  background: var(--vurgu);
++  color: var(--ters);
++}
++
++.uyari {
++  background: var(--uyari-zemin);
++  color: var(--uyari);
++}
++
++.kartlar,
++.altigram {
++  --ikincil: inherit;
++  --vurgu: inherit;
++  --vurgu-yazi: inherit;
++  --kagit: inherit;
++  --cizgi: inherit;
++  --sinir: inherit;
++}
++
++.altigram-ad .hanzi,
++.sayim {
++  color: var(--vurgu-yazi);
++}
++
++.sayim {
++  border: 0;
++  border-radius: 0;
++  background: var(--saydam);
++  font-size: 3rem;
++  font-weight: 700;
++}
++
++.sayim-metin {
++  color: inherit;
++}
++
++/* Altyazı kâğıda indi, sahnenin altı boşaldı. */
++.ses-sahnesi::before,
++.ses-sahnesi::after {
++  content: none;
++}
++
++.ses-sahnesi.cizimli,
++.ses-sahnesi.cizimli.altyazisiz {
++  padding-bottom: 3rem;
++}
++
++.sayfa,
++.sayfa.hazirlik,
++.sayfa.bekliyor {
++  border: 0;
++  border-radius: 0;
++  box-shadow: var(--alt-golge);
++}
++
++.sayfa:not(.hazirlik, .bekliyor) {
++  max-height: min(58%, calc(100% - var(--ust) - 12rem));
++}
++
++.ana-dugme {
++  border-radius: var(--kucuk-yaricap);
++}
++
++.kontrol-simge,
++.kontrol-simge.iyi,
++.kontrol-simge.eksik,
++.mola-simge {
++  flex-basis: 1.75rem;
++  border: 0;
++  background: var(--saydam);
++}
++
++.mola-simge {
++  height: auto;
++}
++
++.durum,
++.sayfa:has(.dinliyor) .durum:not(.yaziyor) {
++  color: var(--ikincil);
++  font-size: 1rem;
++  font-weight: 600;
++}
++
++/* Kısa ekranda bölüm kayar, altyazı hep görünür. */
++.altyazi {
++  position: sticky;
++  bottom: -0.25rem;
++  background: var(--beyaz);
++}
++
++/* Bölüm adı, altındaki kısa anlam ve üç satır altyazı: bölümler değişirken görüntü zıplamasın. */
++.yorum-alani {
++  min-height: 11.75rem;
++}
++
++.altyazi {
++  max-width: none;
++  width: auto;
++  min-height: 4.2em;
++  max-height: none;
++  margin-top: 0.75rem;
++  padding: 0;
++  border: 0;
++  border-radius: 0;
++  box-shadow: none;
++  color: var(--murekkep);
++  font-size: clamp(1.0625rem, 4.6vw, 1.25rem);
++  font-weight: 560;
++}
++
++.anlatim:has(+ .altyazi) {
++  color: var(--ikincil);
++}
++
++/* Kimin konuştuğu üstteki satırda yazar; ekran okuyucu yine duyar. */
++.altyazi-etiket {
++  position: absolute;
++  overflow: hidden;
++  width: 1px;
++  height: 1px;
++  clip-path: inset(50%);
++}
++
++.rehber-notu {
++  padding: 0;
++  border: 0;
++  background: none;
++}
++
++.oneri button,
++.oneri .zaman-kur,
++.kumanda-dugme,
++.kumanda-dugme.dinliyor,
++.kumanda-dugme.sessiz {
++  border: 2px solid var(--eylem);
++  border-radius: var(--kucuk-yaricap);
++  background: var(--saydam);
++  box-shadow: none;
++  color: var(--murekkep);
++}
++
++.kumanda-dugme,
++.kumanda:has(> :nth-child(3)) .kumanda-dugme {
++  flex-direction: row;
++  gap: 0.5rem;
++  min-height: 3.5rem;
++}
++
++.kumanda:has(> :nth-child(3)) .kumanda-dugme {
++  flex-direction: column;
++  gap: 0.125rem;
++}
++
++.kumanda-dugme.dinliyor {
++  border-color: var(--basari);
++  color: var(--basari);
++}
++
++.kumanda-dugme.sessiz {
++  border-color: var(--vurgu-sinir);
++  color: var(--vurgu-yazi);
++}
++
++.kumanda-dugme.tamamla,
++.kumanda:not(:has(.tamamla)) .konusuyor {
++  border-color: var(--eylem);
++  background: var(--eylem);
++  color: var(--eylem-yazi);
++}
++
++.kumanda .kumanda-dugme.konusuyor span {
++  color: inherit;
++}
++
++.kumanda:has(.tamamla) .konusuyor {
++  border-color: var(--eylem);
++  color: var(--murekkep);
++}
++
++.oneri button:disabled,
++.kumanda .kumanda-dugme:disabled {
++  border-color: var(--pasif);
++  background: var(--pasif);
++  color: var(--pasif-yazi);
++}
++
++@media (max-height: 720px) and (orientation: portrait) {
++  .yorum-alani {
++    min-height: 9.5rem;
++  }
++
++  .altyazi {
++    min-height: 2.8em;
++    margin-top: 0.5rem;
++  }
++}
++
++/* Dar ekranda simge üstte: uzun adlar (Almanca) sözcük ortasından bölünmesin. */
++@media (max-width: 370px) {
++  .kumanda .kumanda-dugme {
++    flex-direction: column;
++    gap: 0.125rem;
++    padding-inline: 0.125rem;
++    font-size: 0.9375rem;
++  }
++
++  .kumanda:has(> :nth-child(3)) .kumanda-dugme {
++    font-size: 0.875rem;
++    font-stretch: 85%;
++  }
++}
++
++@media (orientation: landscape) and (max-height: 620px) {
++  .sayfa:not(.hazirlik, .bekliyor) {
++    max-height: 100%;
++  }
++
++  .ses-sahnesi.cizimli,
++  .ses-sahnesi.cizimli.altyazisiz {
++    padding-bottom: 1rem;
++  }
++
++  .yorum-alani {
++    min-height: 0;
++  }
++}
+ </style>
