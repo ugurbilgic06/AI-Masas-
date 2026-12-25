@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "kutiyapi-1",
+      "enstruman": "kutiyapi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kayık lavta",
+      "en": "The boat lute",
+      "alt": "Yer, mızrap ve hiç susmayan tel",
+      "alt_en": "Place, pick and the string that never stops",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kucağına al",
+          "anlatim": "Kutiyapi, Filipinler’in güneyinden kayık biçimli, iki telli bir lavtadır. Oturup kucağına bir gitar gibi yerleştir. Sol elin sapta, sağ elin tellerde olsun. Mızrap sağ işaret ya da orta parmağa bağlanır.",
+          "bak": "Çalgı kucağında kendi başına duruyor mu?",
+          "kontrol": "Gövde kucağında, sol el sapta, mızrap parmağında.",
+          "kurtarma": "Mızrap ipi parmağını sıkıyorsa hemen gevşet.",
+          "ipucu": "Kucakta, gitar gibi.",
+          "en": {
+            "baslik": "On your lap",
+            "anlatim": "The kutiyapi is a boat-shaped lute with two strings from the southern Philippines. Sit and rest it on your lap like a guitar. Left hand on the neck, right hand at the strings. The pick is tied to the right index or middle finger.",
+            "bak": "Does it rest on your lap by itself?",
+            "kurtarma": "If the cord squeezes your finger, loosen it at once.",
+            "ipucu": "On the lap, like a guitar."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı çek",
+          "anlatim": "Gitarın tersine, burada asıl vuruş yukarı doğrudur. Altında perde olmayan teli bul. Bu “dem” telidir: hep aynı pes sesi verir. Yukarı doğru dört kez çal, her vuruştan sonra bir sayı dinle.",
+          "bak": "Elin yukarı doğru mu gidiyor?",
+          "kontrol": "Aynı pes ses dört kez geliyor.",
+          "kurtarma": "Alışkanlıkla aşağı vuruyorsan elini telin altından başlat.",
+          "ipucu": "Alttan yukarı.",
+          "en": {
+            "baslik": "Pull upward",
+            "anlatim": "Unlike on a guitar, the main stroke here goes up. Find the string with no frets under it. This is the drone: it always gives the same low sound. Play it upward four times, listening for one count after each stroke.",
+            "bak": "Is your hand moving up?",
+            "kurtarma": "If you strike down out of habit, start your hand below the string.",
+            "ipucu": "From below, up."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kesilmeyen dem",
+          "anlatim": "Şimdi demi boşluksuz çal: her sayıda bir yukarı vuruş, sekiz sayı. Dem bütün parça boyunca altta sürer, bu yüzden sakin ve eşit olsun.",
+          "bak": "Sekiz vuruş birbirinin aynı mı?",
+          "kontrol": "Durmadan akan pes bir uğultu duyuyorsun.",
+          "kurtarma": "Bileğin kasılırsa dur, elini salla ve dinlen.",
+          "ipucu": "Eşit, sakin, sürekli.",
+          "en": {
+            "baslik": "An unbroken drone",
+            "anlatim": "Now play the drone without gaps: one up stroke on every count, eight counts. The drone runs under the whole piece, so keep it calm and even.",
+            "bak": "Are the eight strokes alike?",
+            "kurtarma": "If your wrist tightens, stop, shake your hand and rest.",
+            "ipucu": "Even, calm, constant."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kutiyapi-2",
+      "enstruman": "kutiyapi",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Ezgi teli",
+      "en": "The melody string",
+      "alt": "İki telin ayrı görevi",
+      "alt_en": "Separate jobs for two strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Perdeli teli duy",
+          "anlatim": "Altında perdeler olan tel ezgi telidir. Sol elinle basmadan yukarı doğru çal. Birde ve üçte çal, ikide ve dörtte dinle. İki kez yap. Ses demden incedir.",
+          "bak": "Bu tel demden daha mı tiz?",
+          "kontrol": "Dört parlak ses duyuyorsun.",
+          "kurtarma": "Dem teline değiyorsan hareketi küçült.",
+          "ipucu": "Perdeli tel, ince ses.",
+          "en": {
+            "baslik": "Hear the fretted string",
+            "anlatim": "The string with frets beneath it is the melody string. Play it upward without pressing. Play on one and three, listen on two and four. Do it twice. It sounds higher than the drone.",
+            "bak": "Is it higher than the drone?",
+            "kurtarma": "If you touch the drone string, make the motion smaller.",
+            "ipucu": "Fretted string, high sound."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dem ve ezgi",
+          "anlatim": "D dem teli, T boş ezgi teli demek. Birde D, ikide T, üçte D, dörtte T çal. İki kez yap. Hep yukarı vur.",
+          "bak": "Pes ve tiz ses sırayla mı geliyor?",
+          "kontrol": "İki tel nöbetleşe konuşuyor.",
+          "kurtarma": "Tel karışıyorsa önce yalnız D’leri çal.",
+          "ipucu": "D dem, T ezgi.",
+          "en": {
+            "baslik": "Drone and melody",
+            "anlatim": "D means the drone string, T the open melody string. Play D on one, T on two, D on three, T on four. Do it twice. Always strike upward.",
+            "bak": "Do low and high take turns?",
+            "kurtarma": "If you mix the strings, play only the Ds first.",
+            "ipucu": "D drone, T melody."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 58,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ezgi nefes alır",
+          "anlatim": "Alıştırma: D, T, T, sus. İki ölçü çal. Dördüncü sayıda elini çek ama iki telin tınısını kesme.",
+          "bak": "Boş sayıda teller hâlâ çınlıyor mu?",
+          "kontrol": "Pes, tiz, tiz ve uzayan bir uğultu var.",
+          "kurtarma": "Susta acele ediyorsan “dört” de.",
+          "ipucu": "D T T, dinle.",
+          "en": {
+            "baslik": "The melody breathes",
+            "anlatim": "An exercise: D, T, T, rest. Play two bars. On count four move your hand away but do not stop the strings.",
+            "bak": "Are the strings still ringing on the empty count?",
+            "kurtarma": "If you rush the rest, say “four”.",
+            "ipucu": "D T T, listen."
+          },
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kutiyapi-3",
+      "enstruman": "kutiyapi",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kayan işaret parmağı",
+      "en": "The gliding index finger",
+      "alt": "Perdeden perdeye",
+      "alt_en": "From fret to fret",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Parmağın yeri",
+          "anlatim": "Sol elde işin çoğunu işaret parmağı yapar. Ezgi teline tam perdenin üstünden bas. Perdeler balmumundan ya da balmumuyla yapıştırılmış yüksek parçalardır, zorlamadan bas.",
+          "bak": "Parmağın perdenin tam üstünde mi?",
+          "kontrol": "Tel hafif bir basışla perdeye değiyor.",
+          "kurtarma": "Perde oynarsa daha hafif bas.",
+          "ipucu": "Tam üstüne, hafifçe.",
+          "en": {
+            "baslik": "Where the finger goes",
+            "anlatim": "The left index finger does most of the work. Press the melody string right on top of the fret. The frets are tall pieces of beeswax or are stuck on with it, so press without force.",
+            "bak": "Is the finger right on top of the fret?",
+            "kurtarma": "If a fret moves, press more lightly.",
+            "ipucu": "Right on top, gently."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kaydır ve çal",
+          "anlatim": "İşaret parmağını bir perdeye koy. Birde çal, ikide parmağını telden ayırmadan komşu perdeye kaydır, üçte çal, dörtte geri kaydır. İki kez yap.",
+          "bak": "Kayarken parmak telde kaldı mı?",
+          "kontrol": "İki komşu ses sırayla geliyor.",
+          "kurtarma": "Ses boğuksa parmağını perdenin tam üstüne getir.",
+          "ipucu": "Çal, kay, çal, dön.",
+          "en": {
+            "baslik": "Glide and play",
+            "anlatim": "Put the index finger on a fret. Play on one, glide to the next fret on two without leaving the string, play on three, glide back on four. Do it twice.",
+            "bak": "Did the finger stay on the string while gliding?",
+            "kurtarma": "If the sound is dull, bring the finger right over the fret.",
+            "ipucu": "Play, glide, play, back."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört perdelik yol",
+          "anlatim": "Şimdi dört komşu perdede yürü. Gövdeye doğru git, ses her adımda tizleşsin. Dört sayı ilerle, dört sayı geri dön. Hepsini işaret parmağınla yap.",
+          "bak": "Her sayıda yeni bir perdede misin?",
+          "kontrol": "Ses dört basamak çıkıp aynı yoldan dönüyor.",
+          "kurtarma": "Perde atlıyorsan önce çalmadan yalnız kaydır.",
+          "ipucu": "Dört git, dört dön.",
+          "en": {
+            "baslik": "A four-fret road",
+            "anlatim": "Now walk across four neighboring frets. Move toward the body so the sound rises at each step. Go for four counts and come back for four. Use the index finger all the way.",
+            "bak": "Are you on a new fret on each count?",
+            "kurtarma": "If you skip a fret, just glide first without plucking.",
+            "ipucu": "Four out, four back."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 52,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kutiyapi-4",
+      "enstruman": "kutiyapi",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Başparmak davul olur",
+      "en": "The thumb becomes a drum",
+      "alt": "Gövdeye vurarak tempo tutmak",
+      "alt_en": "Keeping time by tapping the body",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üçüncü ses",
+          "anlatim": "Usta çalanlar arada sağ başparmaklarıyla kapağa davul gibi vurur. K bu vuruş, D dem teli demek. Birde D, üçte K yap. İki ölçü sürsün. Vuruş hafif olsun, çalgı incedir.",
+          "bak": "Tahta sesi telden ayrı duyuluyor mu?",
+          "kontrol": "Tel, sonra tok bir tahta sesi geliyor.",
+          "kurtarma": "Başparmağın acırsa daha hafif dokun.",
+          "ipucu": "Tel, tahta.",
+          "en": {
+            "baslik": "A third sound",
+            "anlatim": "Experienced players sometimes tap the soundboard like a drum with the right thumb. K is that tap, D is the drone string. Play D on one and K on three for two bars. Tap lightly, the instrument is thin.",
+            "bak": "Can you tell the wood from the string?",
+            "kurtarma": "If your thumb hurts, touch more lightly.",
+            "ipucu": "String, wood."
+          },
+          "hedef": {
+            "desen": "D-K-D-K-",
+            "tempo": 58,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç ses bir arada",
+          "anlatim": "Alıştırma: D dem, T ezgi teli, K başparmak. Sıra D, T, K, T. İki ölçü çal, her sayıya bir ses gelsin.",
+          "bak": "K her ölçüde üçüncü sayıda mı?",
+          "kontrol": "Üç ayrı renk düzenli dönüyor.",
+          "kurtarma": "Karışırsa harfleri söyleyerek boşta dene.",
+          "ipucu": "Dem, ezgi, tahta, ezgi.",
+          "en": {
+            "baslik": "Three sounds together",
+            "anlatim": "An exercise: D drone, T melody string, K thumb. The order is D, T, K, T. Play two bars with one sound on each count.",
+            "bak": "Is K on count three of each bar?",
+            "kurtarma": "If it tangles, say the letters and try it in the air.",
+            "ipucu": "Drone, melody, wood, melody."
+          },
+          "hedef": {
+            "desen": "DTKTDTKT",
+            "tempo": 56,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Demi sustur",
+          "anlatim": "Başparmağın öbür işi demi ritimle susturmaktır. Birde D çal, ikide başparmağını dem teline değdirip kes. Üçte T, dörtte yine T çal. İki kez yap.",
+          "bak": "Dem ikide gerçekten kesildi mi?",
+          "kontrol": "Kısa bir pes ses, bir boşluk, iki tiz ses var.",
+          "kurtarma": "Dem sürüyorsa başparmağını tele daha tam değdir.",
+          "ipucu": "Çal, kes, tiz, tiz.",
+          "en": {
+            "baslik": "Stop the drone",
+            "anlatim": "The thumb’s other job is to damp the drone in rhythm. Play D on one and touch the drone string with your thumb on two to stop it. Play T on three and T again on four. Do it twice.",
+            "bak": "Did the drone really stop on two?",
+            "kurtarma": "If it keeps going, let the thumb touch the string more fully.",
+            "ipucu": "Play, stop, high, high."
+          },
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 56,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kutiyapi-5",
+      "enstruman": "kutiyapi",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Küçük tıkırtılar",
+      "en": "Little clicks",
+      "alt": "Orta parmağın süsü",
+      "alt_en": "The middle finger’s ornament",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Çek ve tıkla",
+          "anlatim": "İşaret parmağın bir perdede dursun. Birde ezgi telini çal, ikide sol orta parmağınla tele yandaki perdede vur. Hafif bir tıkırtı çıkar. Üçte çal, dörtte tıkla. İki kez yap.",
+          "bak": "Tıkırtı mızrap olmadan mı geldi?",
+          "kontrol": "Çalınan ses ve küçük tıkırtı sırayla duyuluyor.",
+          "kurtarma": "Tıkırtı yoksa orta parmağını biraz daha çabuk indir.",
+          "ipucu": "Çal, tıkla.",
+          "en": {
+            "baslik": "Pluck and click",
+            "anlatim": "Keep the index finger on a fret. Pluck the melody string on one, then on two tap the string at the next fret with the left middle finger. It makes a soft click. Pluck on three, click on four. Do it twice.",
+            "bak": "Did the click come without the pick?",
+            "kurtarma": "If there is no click, drop the middle finger more quickly.",
+            "ipucu": "Pluck, click."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tıkırtılı yürüyüş",
+          "anlatim": "Burada D mızrapla çalınan ezgi teli, T orta parmağın tıkırtısı. Her sayıya bir D ve bir T sığdır. Dört sayı sürer. Parmak yorulursa ara ver.",
+          "bak": "Tıkırtı iki vuruşun ortasında mı?",
+          "kontrol": "Tıkır tıkır ilerleyen eşit bir akış var.",
+          "kurtarma": "Sıkışıyorsa yarı hızda yap.",
+          "ipucu": "Sayıda ses, arada tık.",
+          "en": {
+            "baslik": "A clicking walk",
+            "anlatim": "Here D is the plucked melody string and T is the middle finger’s click. Fit one D and one T into each count. It lasts four counts. Take a break if the finger tires.",
+            "bak": "Is the click midway between plucks?",
+            "kurtarma": "If it feels crowded, go at half speed.",
+            "ipucu": "Sound on the count, click between."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 50,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tıkırtı ve dem",
+          "anlatim": "Karışım alıştırması: D dem, T ezgi teli, K orta parmağın tıkırtısı. Sıra D, T, K, sus. İki kez çal ve susta demin uzayışını dinle.",
+          "bak": "Dem susarken hâlâ duyuluyor mu?",
+          "kontrol": "Pes, tiz, tık ve boşluk ayrı ayrı seçiliyor.",
+          "kurtarma": "Demi yanlışlıkla kesiyorsan sağ başparmağını uzak tut.",
+          "ipucu": "Dem, ezgi, tık.",
+          "en": {
+            "baslik": "Click and drone",
+            "anlatim": "A mixed exercise: D drone, T melody string, K the middle finger’s click. The order is D, T, K, rest. Play it twice and hear the drone stretch through the rest.",
+            "bak": "Is the drone still there in the rest?",
+            "kurtarma": "If you stop it by accident, keep the right thumb clear.",
+            "ipucu": "Drone, melody, click."
+          },
+          "hedef": {
+            "desen": "DTK-DTK-",
+            "tempo": 56,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kutiyapi-6",
+      "enstruman": "kutiyapi",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kendi ezgin",
+      "en": "Your own tune",
+      "alt": "Demin üstünde küçük doğaçlama",
+      "alt_en": "A small improvisation over the drone",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Zemin",
+          "anlatim": "Sekiz sayılık bir zemin kur. D dem, T ezgi teli: D, T, T, T, D, T, T, sus. T’lerde istediğin tek bir perdede kal. İki kez çal.",
+          "bak": "Dem birde ve beşte mi?",
+          "kontrol": "Zemin iki kez aynı biçimde dönüyor.",
+          "kurtarma": "Kaybolursan yalnız D’leri çalıp say.",
+          "ipucu": "Birde dem, beşte dem.",
+          "en": {
+            "baslik": "The ground",
+            "anlatim": "Build an eight-count ground. D is the drone, T the melody string: D, T, T, T, D, T, T, rest. Stay on any single fret for the Ts. Play it twice.",
+            "bak": "Is the drone on one and five?",
+            "kurtarma": "If you get lost, play only the Ds and count.",
+            "ipucu": "Drone on one, drone on five."
+          },
+          "hedef": {
+            "desen": "DTTTDTT-DTTTDTT-",
+            "tempo": 62,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gezen ezgi",
+          "anlatim": "Aynı zemini çal ama her T’de işaret parmağını başka bir komşu perdeye kaydır. Son T hep başladığın perdeye dönsün. Bu senin ilk küçük ezgin. İki kez çal.",
+          "bak": "Son ses başladığın perdede mi?",
+          "kontrol": "Dem sabit, üstündeki ses geziyor ve eve dönüyor.",
+          "kurtarma": "Zor gelirse yalnız iki perde kullan.",
+          "ipucu": "Gez ve eve dön.",
+          "en": {
+            "baslik": "The wandering tune",
+            "anlatim": "Play the same ground, but on each T glide the index finger to another neighboring fret. Let the last T return to your starting fret. This is your first little tune. Play it twice.",
+            "bak": "Is the last note on your starting fret?",
+            "kurtarma": "If it is hard, use only two frets.",
+            "ipucu": "Wander and come home."
+          },
+          "hedef": {
+            "desen": "DTTTDTT-DTTTDTT-",
+            "tempo": 58,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dinle ve yanıtla",
+          "anlatim": "Maguindanao ustalarının iki ayrı dizisi vardır: “binalig” ve öğretmede kullanılan “dinaladay”. İkisinden de birer kayıt bul ve dinle. Sonra kendi ezgini bir kez daha, hissettiğin gibi değiştirerek çal.",
+          "bak": "İki dizinin havası farklı mı?",
+          "kontrol": "Kayıtları ayırt ettin ve kendi ezgini değiştirdin.",
+          "kurtarma": "Kayıt bulamazsan adları “kutyapi” sözcüğüyle birlikte ara.",
+          "ipucu": "Önce dinle, sonra çal.",
+          "en": {
+            "baslik": "Listen and answer",
+            "anlatim": "Maguindanao masters have two different scales: “binalig” and “dinaladay”, the one used for teaching. Find and hear a recording of each. Then play your own tune again, changing it as you feel.",
+            "bak": "Do the two scales have a different mood?",
+            "kurtarma": "If you find nothing, search the names together with the word “kutyapi”.",
+            "ipucu": "Listen first, then play."
+          }
+        }
+      ]
+    }
+  ]
+}

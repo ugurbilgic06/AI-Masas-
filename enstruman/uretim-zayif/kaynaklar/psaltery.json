@@ -1,11 +1,12 @@
 {
   "ses_araligi": {
     "id": "psaltery",
-    "alt": "C4",
-    "ust": "C6",
+    "alt": "C3",
+    "ust": "G5",
     "dizi": "DO_MAJOR",
     "kaynak": [
-      "https://jcmonzani.com/psalterion.php"
+      "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/636",
+      "https://omeka-s.grinnell.edu/s/MusicalInstruments/page/pitchnaming"
     ]
   },
   "teknik": [
@@ -32,12 +33,28 @@
       "neyi": "Grove'un eski müzik sözlüğü. Parmak ya da plektrum; Chaucer'dan geceleri çalınan psalteryum dizesi.",
       "alinti": "A dulcimer, played with the fingers or a plectrum instead of by hammers.",
       "dil": "en"
+    },
+    {
+      "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/636",
+      "neyi": "Grinnell Koleji çalgı koleksiyonu. On dokuz tek telli bir psalteryumun Do majör dizisinde C3'ten G5'e akordu (yalnız WebFetch ile açıldı).",
+      "alinti": "The tuning of the instrument pictured here is a C major scale from C3 to G5",
+      "dil": "en"
+    },
+    {
+      "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/page/pitchnaming",
+      "neyi": "Aynı koleksiyonun nota adlandırma sayfası: orta Do C4'tür, yani C3 onun bir oktav altıdır (yalnız WebFetch ile açıldı).",
+      "alinti": "'Middle C' is therefore C4.",
+      "dil": "en"
     }
   ],
   "nota_kaynagi": [
     {
-      "url": "https://jcmonzani.com/psalterion.php",
-      "neyi": "Do'dan Do'ya iki diyatonik sekizli, her ses için bir çift tel"
+      "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/636",
+      "neyi": "Derslerdeki bütün seslerin oktavı: C3'ten G5'e Do majör akort"
+    },
+    {
+      "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/page/pitchnaming",
+      "neyi": "C3 ve C4 adlarının hangi sesi gösterdiği"
     }
   ],
   "ezgiler": [
@@ -79,8 +96,8 @@
     }
   ],
   "emin_olunmayan": [
-    "Kaynak 'iki diyatonik sekizli, Do'dan Do'ya' der ama hangi oktav olduğunu yazmaz; C4 ile C6 bizim varsayımımızdır. Öğrenciye 1. derste çalgısının başka yükseklikte olabileceği söylenir.",
-    "Ortaçağ psalteryumlarının tel sayısı ve akordu değişkendir; dersler bugün yapılmış 15 çift telli bir çalgıya göredir.",
+    "Oktav tek bir müze çalgısına dayanır. Aynı sayfa C3-G5 için 'bir buçuk oktav' der; bu sayım tutmaz ama on dokuz tel C3-G5 Do majör dizisine tam uyar. Başka bir yapımcı G3-G5 Sol majör akort verir (https://www.harpkit.com/mm5/pdf/Instructions/hogfin.pdf, yalnız WebFetch ile açıldı).",
+    "Psalteryumların tel sayısı ve akordu değişkendir; öğrenciye 1. derste çalgısının başka akortlu olabileceği söylenir.",
     "Hangi elin kalın, hangi elin ince sesleri çaldığı kaynaklarda yok; derste el adı verilmedi.",
     "Yayla çalınan psalteryum başka bir çalgıdır, burada anlatılmadı. Ezgiler alıştırmadır. Web arama kotası dolduğu için kaynaklara Vikipedi maddelerindeki bağlantılardan ulaşıldı."
   ],
@@ -91,9 +108,9 @@
       "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Psaltery"
     ],
     "olcu": [
-      "https://jcmonzani.com/psalterion.php"
+      "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/636"
     ],
-    "gerekce": "Dizde ya da göğüste tutuş ve parmak ya da plektrumla çekme iki bağımsız kaynakta; diyatonik iki sekizli akort yapımcı sayfasında."
+    "gerekce": "Dizde ya da göğüste tutuş ve parmak ya da plektrumla çekme iki bağımsız kaynakta; oktavıyla birlikte akort bir müze koleksiyonunda yazılı."
   },
   "acilamayan": [
     "https://www.britannica.com/art/psaltery"

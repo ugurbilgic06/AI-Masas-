@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "naqareh-1",
+      "enstruman": "naqareh",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki küçük kâse, iki çubuk",
+      "en": "Two small bowls, two sticks",
+      "alt": "Oturuş, sağ el ve sol el",
+      "alt_en": "Sitting, right hand and left hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulların önüne otur",
+          "anlatim": "Nakkare, derisi gerilmiş bir çift küçük kâse davuldur, biri ötekinden küçüktür. Yere bağdaş kur ve davulları önüne koy. Büyük kâse sağında, küçük kâse solunda dursun. Her eline bir ince çubuk al.",
+          "bak": "Her elinde bir çubuk var mı?",
+          "kontrol": "Davullar önünde, iki kâseye de rahatça uzanıyorsun.",
+          "kurtarma": "Yerde oturmak zorsa sandalyeye geç ve davulları kucağına al.",
+          "ipucu": "Büyük sağda, küçük solda.",
+          "en": {
+            "baslik": "Sit down in front of the drums",
+            "anlatim": "The nakkare is a pair of small bowl drums with stretched skins, one smaller than the other. Sit cross-legged on the floor and put the drums in front of you. Let the large bowl be on your right and the small one on your left. Take a thin stick in each hand.",
+            "bak": "Is there a stick in each hand?",
+            "kurtarma": "If the floor is hard for you, move to a chair and hold the drums in your lap.",
+            "ipucu": "Large on the right, small on the left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el düm der",
+          "anlatim": "Sağ çubuk büyük kâseye vurur, bu sesin adı dümdür. Yazıda D ile gösterilir. Birde ve üçte vur, ikide ve dörtte bekle. Çubuk deriye değer değmez geri gelsin.",
+          "bak": "Çubuk deriden hemen kalkıyor mu?",
+          "kontrol": "Kalın ses iki kez, aralarında boşlukla duyuluyor.",
+          "kurtarma": "Ses boğuksa çubuğu deriye bastırma.",
+          "ipucu": "Vur ve geri çek.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The right hand says düm",
+            "anlatim": "The right stick strikes the large bowl and this sound is called düm. It is written as D. Strike on one and three, wait on two and four. Let the stick come back as soon as it touches the skin.",
+            "bak": "Does the stick leave the skin at once?",
+            "kurtarma": "If the sound is dull, do not press the stick into the skin.",
+            "ipucu": "Strike and pull back."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol el tek der",
+          "anlatim": "Sol çubuk küçük kâseye vurur, adı tektir ve T ile yazılır. Şimdi D, sus, T, sus çal: birde sağ, üçte sol. Küçük kâsenin sesi daha incedir.",
+          "bak": "İki kâse farklı ses veriyor mu?",
+          "kontrol": "Sağdan kalın, soldan ince ses sırayla geliyor.",
+          "kurtarma": "Eller karışırsa düm ve tek diye söyleyerek vur.",
+          "ipucu": "Sağ düm, sol tek.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The left hand says tek",
+            "anlatim": "The left stick strikes the small bowl, it is called tek and written as T. Now play D, rest, T, rest: right on one, left on three. The small bowl sounds higher.",
+            "bak": "Do the two bowls sound different?",
+            "kurtarma": "If your hands get mixed up, say düm and tek as you strike.",
+            "ipucu": "Right düm, left tek."
+          }
+        }
+      ]
+    },
+    {
+      "id": "naqareh-2",
+      "enstruman": "naqareh",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Düm tek: iki vuruşluk usul",
+      "en": "Düm tek: the two-beat usul",
+      "alt": "Nim sofyan, kuvvetli ve hafif",
+      "alt_en": "Nim sofyan, strong and light",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Usulü dizinde kur",
+          "anlatim": "Türk müziğinde ritim kalıbına usul denir. En küçüğü iki vuruşluk nim sofyandır: düm, tek. Çubukları bırak, ellerini dizlerine koy. Sağ, sol, sağ, sol vur. Her X bir vuruştur, durmadan sürdür.",
+          "bak": "Sağ el hep birinci vuruşta mı?",
+          "kontrol": "İki elin eşit aralıkla sırayla vuruyor.",
+          "kurtarma": "Şaşırırsan dur ve sağ elle yeniden başla.",
+          "ipucu": "Sağ, sol, sağ, sol.",
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Build the usul on your knees",
+            "anlatim": "In Turkish music a rhythm pattern is called an usul. The smallest is nim sofyan with two beats: düm, tek. Put the sticks down and your hands on your knees. Tap right, left, right, left. Each X is one beat, keep going.",
+            "bak": "Is the right hand always on the first beat?",
+            "kurtarma": "If you get lost, stop and start again with the right hand.",
+            "ipucu": "Right, left, right, left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Nim sofyanı davulda çal",
+          "anlatim": "Aynı kalıbı kâselere taşı: D, T, D, T. İlk vuruş kuvvetli, ikincisi hafiftir. Sağ elin güçlü, sol elin daha yumuşak vursun.",
+          "bak": "D, T'den biraz daha güçlü mü?",
+          "kontrol": "Güçlü kalın ve hafif ince ses durmadan sıralanıyor.",
+          "kurtarma": "Sol elin fazla gür çıkıyorsa çubuğu daha az kaldır.",
+          "ipucu": "Birinci güçlü, ikinci hafif.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play nim sofyan on the drums",
+            "anlatim": "Move the same pattern to the bowls: D, T, D, T. The first stroke is strong, the second light. Let your right hand strike firmly and your left more softly.",
+            "bak": "Is D a little stronger than T?",
+            "kurtarma": "If the left hand is too loud, raise the stick less.",
+            "ipucu": "First strong, second light."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek'i sakla",
+          "anlatim": "Bu bir alıştırmadır. İki kez D, T çal, sonra yalnız D çal ve sus, ardından D, T ile bitir: D, T, D, T, D, sus, D, T. Sus altıncı vuruşta. Susarken sol çubuk havada beklesin.",
+          "bak": "Altıncı vuruş gerçekten boş mu?",
+          "kontrol": "Tek bir boşluk duyuluyor, tempo değişmiyor.",
+          "kurtarma": "Boşlukta hızlanıyorsan içinden tek de.",
+          "ipucu": "Boş vuruş da sayılır.",
+          "hedef": {
+            "desen": "DTDTD-DT",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Hide the tek",
+            "anlatim": "This is an exercise. Play D, T twice, then only D and a rest, then finish with D, T: D, T, D, T, D, rest, D, T. The rest is on the sixth beat. Let the left stick wait in the air during the rest.",
+            "bak": "Is the sixth beat really empty?",
+            "kurtarma": "If you rush in the gap, say tek in your head.",
+            "ipucu": "An empty beat counts too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "naqareh-3",
+      "enstruman": "naqareh",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Mehteri çağıran üç vuruş",
+      "en": "The call that gathers the mehter",
+      "alt": "Sofyan usulü: dü-üm, te, ke",
+      "alt_en": "The sofyan usul: dü-üm, te, ke",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Uzun hece, kısa heceler",
+          "anlatim": "Sofyan dört vuruşluk bir usuldür: dü-üm, te, ke. Dü-üm iki vuruş sürer, te ve ke birer vuruştur. Söyleyerek çırp: birde çırp, ikide sesini uzat, üçte ve dörtte çırp.",
+          "bak": "Dü-üm iki vuruş sürüyor mu?",
+          "kontrol": "Bir uzun, iki kısa hece duyuluyor.",
+          "kurtarma": "İkide el çırpıyorsan ellerini o an açık tut.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "hedef": {
+            "vurus": "X - X X X - X X",
+            "tempo": 69,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One long syllable, two short ones",
+            "anlatim": "Sofyan is an usul of four beats: dü-üm, te, ke. Dü-üm lasts two beats, te and ke one beat each. Say it and clap: clap on one, stretch your voice on two, clap on three and four.",
+            "bak": "Does dü-üm last two beats?",
+            "kurtarma": "If you clap on two, keep your hands open at that moment.",
+            "ipucu": "Long, short, short."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sofyanı iki elle çal",
+          "anlatim": "D, sus, T, T. Birde sağ el büyük kâsede dü-üm çalar. Üçteki te yine sağ elle, dörtteki ke sol elle vurulur. İkisini de küçük kâsede çal.",
+          "bak": "Te sağ elden, ke sol elden mi çıkıyor?",
+          "kontrol": "Sağ el büyük kâseden küçüğe geçiyor, sol el dörtte tamamlıyor.",
+          "kurtarma": "Sağ el geç kalırsa iki kâseyi birbirine yaklaştır.",
+          "ipucu": "Sağ, bekle, sağ, sol.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play sofyan with both hands",
+            "anlatim": "D, rest, T, T. On one the right hand plays dü-üm on the large bowl. The te on three is again the right hand, the ke on four is the left. Play both on the small bowl.",
+            "bak": "Does te come from the right hand and ke from the left?",
+            "kurtarma": "If the right hand is late, bring the two bowls closer together.",
+            "ipucu": "Right, wait, right, left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç kez çağır",
+          "anlatim": "Anlatıma göre mehter nöbete dururken nakkarezenbaşı ortaya çıkar ve sofyan usulünü üç kez vurur, takım buna göre dizilir. Sen de D, sus, T, T kalıbını tam üç kez çal ve dur.",
+          "bak": "Tam üç kez mi çaldın?",
+          "kontrol": "Üçüncü ke'den sonra tam sessizlik geliyor.",
+          "kurtarma": "Sayıyı kaçırırsan her dü-üm'de bir parmak kaldıran birini yanına al.",
+          "ipucu": "Üç kez vur, sonra sus.",
+          "hedef": {
+            "desen": "D-TTD-TTD-TT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Call three times",
+            "anlatim": "It is told that when the mehter takes its place, the chief nakkare player steps forward and strikes the sofyan usul three times, and the band lines up. You too play D, rest, T, T exactly three times and stop.",
+            "bak": "Did you play it exactly three times?",
+            "kurtarma": "If you lose count, ask someone to raise a finger at each dü-üm.",
+            "ipucu": "Strike three times, then silence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "naqareh-4",
+      "enstruman": "naqareh",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üçlü adım: semai",
+      "en": "A step of three: semai",
+      "alt": "Düm tek tek",
+      "alt_en": "Düm tek tek",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Üçe kadar say",
+          "anlatim": "Semai üç vuruşluk bir usuldür: düm, tek, tek. Dizlerinde dene. Birde sağ el, ikide ve üçte sol el vurur. Her X bir vuruş, kalıp dört kez döner.",
+          "bak": "Sol el arka arkaya iki kez mi vuruyor?",
+          "kontrol": "Üçerli dönüş kesilmeden sürüyor.",
+          "kurtarma": "Dörde kadar sayıyorsan yüksek sesle bir iki üç de.",
+          "ipucu": "Sağ, sol, sol.",
+          "hedef": {
+            "vurus": "X X X X X X X X X X X X",
+            "tempo": 84,
+            "olcu": 3
+          },
+          "en": {
+            "baslik": "Count to three",
+            "anlatim": "Semai is an usul of three beats: düm, tek, tek. Try it on your knees. The right hand taps on one, the left hand on two and three. Each X is a beat and the pattern goes round four times.",
+            "bak": "Does the left hand tap twice in a row?",
+            "kurtarma": "If you keep counting to four, say one two three aloud.",
+            "ipucu": "Right, left, left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Semaiyi davulda çal",
+          "anlatim": "Kâselere geç: D, T, T. Sağ el büyük kâsede bir, sol el küçük kâsede iki kez vurur. Dört kez döndür. İki tek aynı uzunlukta olsun.",
+          "bak": "İki T birbirine eşit mi?",
+          "kontrol": "Bir kalın, iki ince ses dört kez dönüyor.",
+          "kurtarma": "Sol el yorulursa çubuğu gevşek tut ve yavaşla.",
+          "ipucu": "Kalın, ince, ince.",
+          "hedef": {
+            "desen": "DTTDTTDTTDTT",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play semai on the drums",
+            "anlatim": "Move to the bowls: D, T, T. The right hand strikes the large bowl once, the left strikes the small bowl twice. Go round four times. Keep the two teks equally long.",
+            "bak": "Are the two Ts equal?",
+            "kurtarma": "If the left hand gets tired, hold the stick loosely and slow down.",
+            "ipucu": "Low, high, high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir dolu, bir yarım",
+          "anlatim": "Alıştırma: bir ölçü D, T, T, sonraki ölçü D, sus, sus. İkisini iki kez çal. Uzun susta içinden iki, üç diye say ve sağ elle yeniden gir.",
+          "bak": "Sustan sonra tam zamanında mı giriyorsun?",
+          "kontrol": "Dolu ve boş ölçü sırayla duyuluyor.",
+          "kurtarma": "Erken giriyorsan susta başınla iki kez onayla.",
+          "ipucu": "Dolu ölçü, boş ölçü.",
+          "hedef": {
+            "desen": "DTTD--DTTD--",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One full, one half empty",
+            "anlatim": "An exercise: one bar D, T, T, the next bar D, rest, rest. Play the two bars twice. In the long rest count two, three inside your head and come back with the right hand.",
+            "bak": "Do you come back exactly on time after the rest?",
+            "kurtarma": "If you come in early, nod twice during the rest.",
+            "ipucu": "Full bar, empty bar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "naqareh-5",
+      "enstruman": "naqareh",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "On vuruşluk ceng-i harbi",
+      "en": "The ten-beat ceng-i harbi",
+      "alt": "İki ikili, iki üçlü",
+      "alt_en": "Two twos, two threes",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İkililer önce",
+          "anlatim": "Ceng-i harbi, mehter müziğinde hücum parçalarında kullanılan on vuruşluk bir usuldür. İki nim sofyan ve iki semaiden kurulur. İlk parçayı çal: D, T, D, T. Sonra dört vuruş sus ve yeniden çal.",
+          "bak": "Dört vuruşluk susta sayıyor musun?",
+          "kontrol": "Dört vuruş, dört boşluk, dört vuruş duyuluyor.",
+          "kurtarma": "Susta kayboluyorsan sesli say.",
+          "ipucu": "İki kez düm tek.",
+          "hedef": {
+            "desen": "DTDT----DTDT",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The twos first",
+            "anlatim": "Ceng-i harbi is a ten-beat usul used for attack pieces in mehter music. It is built from two nim sofyans and two semais. Play the first part: D, T, D, T. Then rest for four beats and play it again.",
+            "bak": "Do you count during the four-beat rest?",
+            "kurtarma": "If you get lost in the rest, count aloud.",
+            "ipucu": "Düm tek, twice."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçlüler sonra",
+          "anlatim": "İkinci parça iki semaidir: D, T, T, D, T, T. Ardından dört vuruş sus ve bir daha çal. İlk parçadan farkı, sol elin her seferinde iki kez vurmasıdır.",
+          "bak": "Sol el her düm'den sonra iki kez vuruyor mu?",
+          "kontrol": "Altı vuruş, dört boşluk, altı vuruş duyuluyor.",
+          "kurtarma": "İkililere kayarsan bir iki üç diye say.",
+          "ipucu": "İki kez düm tek tek.",
+          "hedef": {
+            "desen": "DTTDTT----DTTDTT",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Then the threes",
+            "anlatim": "The second part is two semais: D, T, T, D, T, T. Then rest for four beats and play it once more. The difference from the first part is that the left hand strikes twice each time.",
+            "bak": "Does the left hand strike twice after every düm?",
+            "kurtarma": "If you slip into twos, count one two three.",
+            "ipucu": "Düm tek tek, twice."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "On vuruşu birleştir",
+          "anlatim": "Şimdi hepsi: D, T, D, T, D, T, T, D, T, T. Say: bir iki, bir iki, bir iki üç, bir iki üç. Kalıbı iki kez çal. Önce yavaş çal, hız sonra gelir.",
+          "bak": "Dört düm sayabiliyor musun?",
+          "kontrol": "İki kısa, iki uzun adım duraksamadan dönüyor.",
+          "kurtarma": "Üçlülere geçerken takılırsan yalnız beşinci vuruştan başla.",
+          "ipucu": "Kısa, kısa, uzun, uzun.",
+          "hedef": {
+            "desen": "DTDTDTTDTTDTDTDTTDTT",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Join the ten beats",
+            "anlatim": "Now all of it: D, T, D, T, D, T, T, D, T, T. Count: one two, one two, one two three, one two three. Play the pattern twice. Play it slowly first, speed comes later.",
+            "bak": "Can you count four düms?",
+            "kurtarma": "If you stumble when the threes begin, start from the fifth beat only.",
+            "ipucu": "Short, short, long, long."
+          }
+        }
+      ]
+    },
+    {
+      "id": "naqareh-6",
+      "enstruman": "naqareh",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Zurnanın yanında",
+      "en": "Beside the zurna",
+      "alt": "Dinle, yanıtla, küçük parçanı çal",
+      "alt_en": "Listen, answer, play your small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Mazenderan'dan bir çift dinle",
+          "anlatim": "İran'ın kuzeyindeki Mazenderan'da çömlek gövdeli çifte desarkutan denir. Büyüğüne bam, küçüğüne zil adı verilir. Düğünlerde sorna denen zurnaya eşlik eder. \"desarkutan\" yazıp bir kayıt ara ve ince kâseyi izle.",
+          "bak": "İnce ve kalın vuruşu zurnanın altında ayırıyor musun?",
+          "kontrol": "Zurnanın altında iki ayrı davul sesi seçtin.",
+          "kurtarma": "Bulamazsan \"naqareh sorna\" diye ara.",
+          "ipucu": "Bam kalın, zil ince.",
+          "en": {
+            "baslik": "Listen to a pair from Mazandaran",
+            "anlatim": "In Mazandaran in northern Iran the pair with clay bodies is called desarkutan. The large one is called bam, the small one zil. At weddings it accompanies the oboe called sorna. Search for \"desarkutan\" and follow the high bowl.",
+            "bak": "Can you tell high from low strokes under the sorna?",
+            "kurtarma": "If you cannot find it, search for \"naqareh sorna\".",
+            "ipucu": "Bam is low, zil is high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kâse konuşsun",
+          "anlatim": "Alıştırma: soru D, D, T, sus. Cevap T, T, D, sus. Soru küçük kâsede, cevap büyük kâsede biter. Bir arkadaşınla sırayla çalabilirsin. Kalıbı iki kez çal.",
+          "bak": "Cevap büyük kâsede mi bitiyor?",
+          "kontrol": "İki cümle arasında kısa bir nefes var.",
+          "kurtarma": "Karışırsa önce düm düm tek, tek tek düm diye söyle.",
+          "ipucu": "Soru ince biter, cevap kalın.",
+          "hedef": {
+            "desen": "DDT-TTD-DDT-TTD-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Let the two bowls talk",
+            "anlatim": "An exercise: the question is D, D, T, rest. The answer is T, T, D, rest. The question ends on the small bowl, the answer on the large one. You can take turns with a friend. Play the pattern twice.",
+            "bak": "Does the answer end on the large bowl?",
+            "kurtarma": "If you get mixed up, first say düm düm tek, tek tek düm.",
+            "ipucu": "The question ends high, the answer low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük nakkare parçan",
+          "anlatim": "İki sofyan ile başla: D, sus, T, T, iki kez. Sonra bir ceng-i harbi: D, T, D, T, D, T, T, D, T, T. En sonda bir D çal ve bekle. Usuller geleneksel, bu sıralama ders için yapıldı.",
+          "bak": "Sofyandan sonra vuruş hızı aynı kalıyor mu?",
+          "kontrol": "Sakin açılış, on vuruşluk koşu ve tek bir düm duyuluyor.",
+          "kurtarma": "Geçiş zorsa iki parçayı ayrı ayrı çal.",
+          "ipucu": "Çağır, koş, dur.",
+          "hedef": {
+            "desen": "D-TTD-TTDTDTDTTDTTD-",
+            "tempo": 76,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Your small nakkare piece",
+            "anlatim": "Begin with two sofyans: D, rest, T, T, twice. Then one ceng-i harbi: D, T, D, T, D, T, T, D, T, T. At the very end play one D and wait. The usuls are traditional, this order was made for the lesson.",
+            "bak": "Does the beat stay the same after the sofyans?",
+            "kurtarma": "If the change is hard, play the two parts separately.",
+            "ipucu": "Call, run, stop."
+          }
+        }
+      ]
+    }
+  ]
+}

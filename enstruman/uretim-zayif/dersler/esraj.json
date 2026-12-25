@@ -1,0 +1,609 @@
+{
+ "dersler": [
+  {
+   "id": "esraj-1",
+   "enstruman": "esraj",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Esraj'ı yerleştir, yayı çek",
+   "en": "Settle the esraj, draw the bow",
+   "alt": "Tutuş ve boş melodi teli",
+   "alt_en": "Hold and the open melody string",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kucağa ve omza",
+     "anlatim": "Otur. Gövdeyi kucağına ya da hemen önüne koy. Uzun sapı sol omzuna yasla. Yay sağ elinde, sol elin perdelerin üstünde olacak.",
+     "bak": "Sap sol omzunda dengede mi?",
+     "kontrol": "Çalgı kucakta ya da önde duruyor, sap sol omza yaslı.",
+     "kurtarma": "Çalgı sallanıyorsa gövdenin altına bir tabla minderi koymayı dene.",
+     "ipucu": "Gövde aşağıda, sap sol omuzda.",
+     "en": {
+      "baslik": "Lap and shoulder",
+      "anlatim": "Sit down. Place the body on your lap or right in front of you. Lean the long neck on your left shoulder. The bow goes in your right hand, and your left hand will work over the frets.",
+      "bak": "Is the neck balanced on your left shoulder?",
+      "kurtarma": "If it sways, try resting the body on a tabla cushion.",
+      "ipucu": "Body low, neck on the left shoulder."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Boş melodi teli",
+     "anlatim": "Yayla çalınan dört ana tel var. Melodi teli bunların en ince seslisidir: bu derslerde La (A3). Tele basma. Yayı hafifçe çek, dört sayı boyunca sürdür, sonra yön değiştirip yine dört say.",
+     "bak": "Ses dört sayı boyunca sürüyor mu?",
+     "kontrol": "Tek bir ses kesilmeden dört sayı uzuyor.",
+     "kurtarma": "Gıcırtı varsa yayın baskısını azalt; ağır yay fazla bastırmaya yol açar.",
+     "ipucu": "Yay hafif, ses uzun.",
+     "en": {
+      "baslik": "Open melody string",
+      "anlatim": "Four main strings are bowed. The melody string is the highest of them: A3 in these lessons. Do not touch it with your left hand. Draw the bow lightly for four beats, then change direction for four more.",
+      "bak": "Does the sound last all four beats?",
+      "kurtarma": "If it squeaks, use less bow pressure; the heavy bow tempts you to push.",
+      "ipucu": "Light bow, long sound.",
+      "yer": "Open melody string"
+     },
+     "hedef": {
+      "notalar": "A3 A3",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Boş melodi teli"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki yön",
+     "anlatim": "A yayı bir yöne çekmek, Y geri dönmek demek. Boş melodi telinde her sayıda yön değiştir: A Y A Y. Parmakla tele basma.",
+     "bak": "Yön değişince yeni bir ses başlıyor mu?",
+     "kontrol": "Dört sayıda dört ayrı yay sesi duyuluyor.",
+     "kurtarma": "Yetişemiyorsan yayın küçük bir parçasını kullan.",
+     "ipucu": "Her sayı yeni yön.",
+     "en": {
+      "baslik": "Two directions",
+      "anlatim": "A means drawing the bow one way, Y means coming back. On the open melody string, change direction on every beat: A Y A Y. Keep the left hand off the string.",
+      "bak": "Does each change start a new sound?",
+      "kurtarma": "If you fall behind, use a small part of the bow.",
+      "ipucu": "New direction on every beat."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çek ve sus",
+     "anlatim": "Birde A, ikide Y çal. Üçte ve dörtte yayı telden kaldır ve dinle. Yayın değmediği yedek teller de titreşip sesi uzatır.",
+     "bak": "Yay durunca hafif bir çınlama kalıyor mu?",
+     "kontrol": "İki ses, ardından iki sayı yaysız dinleme duyuluyor.",
+     "kurtarma": "Sus anında ses sürüyorsa yayı telden tam kaldır.",
+     "ipucu": "İki çal, iki dinle.",
+     "en": {
+      "baslik": "Bow and rest",
+      "anlatim": "Play A on one and Y on two. On three and four, lift the bow and listen. The sympathetic strings, which are never bowed, vibrate too and prolong the sound.",
+      "bak": "Is there a soft ring after the bow stops?",
+      "kurtarma": "If the sound carries on in the rest, lift the bow fully off the string.",
+      "ipucu": "Play two, listen for two."
+     },
+     "hedef": {
+      "vurus": "A Y - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "esraj-2",
+   "enstruman": "esraj",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Dört ana tel",
+   "en": "Four main strings",
+   "alt": "Boş teller ve tel değiştirme",
+   "alt_en": "Open strings and string crossing",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İkinci tel: Sa",
+     "anlatim": "Melodi telinin komşusuna geç. Adı Sa, burada Mi (E3). Hint müziğinde Sa dizinin ilk sesidir. Boş telde iki sayılık iki yay çek.",
+     "bak": "Bu ses melodi telinden daha kalın mı?",
+     "kontrol": "İki sayılık iki kalın ses duyuluyor.",
+     "kurtarma": "İki tel birden ötüyorsa yayın açısını biraz değiştir.",
+     "ipucu": "Komşu tel Sa.",
+     "en": {
+      "baslik": "Second string: Sa",
+      "anlatim": "Move to the string next to the melody string. Its name is Sa, here E3. In Indian music Sa is the first note of the scale. Play two bows of two beats each on the open string.",
+      "bak": "Is it lower than the melody string?",
+      "kurtarma": "If two strings sound together, change the bow angle a little.",
+      "ipucu": "The neighbour is Sa.",
+      "yer": "Open second string"
+     },
+     "hedef": {
+      "notalar": "E3 E3",
+      "sureler": "2 2",
+      "tempo": 60,
+      "yer": "Boş 2. tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Melodi teli ve Sa",
+     "anlatim": "Birde melodi teli, ikide ikinci tel, üçte melodi teli, dörtte ikinci tel. Tellere basma; yalnız yayın eğimini değiştir.",
+     "bak": "Her sayıda tek tel mi ötüyor?",
+     "kontrol": "İnce ve kalın ses sırayla geliyor.",
+     "kurtarma": "Teller karışıyorsa her sesten sonra durup yayı yeniden yerleştir.",
+     "ipucu": "Eğim değişir, tel değişir.",
+     "en": {
+      "baslik": "Melody string and Sa",
+      "anlatim": "Melody string on one, second string on two, melody string on three, second string on four. Do not press the strings; only tilt the bow.",
+      "bak": "Does only one string sound per beat?",
+      "kurtarma": "If they blur, stop after each note and place the bow again.",
+      "ipucu": "Change the tilt, change the string.",
+      "yer": "Open strings 1, 2, 1, 2"
+     },
+     "hedef": {
+      "notalar": "A3 E3 A3 E3",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Boş teller 1, 2, 1, 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En kalın tel: Pa",
+     "anlatim": "Üçüncü tel de Sa'dır, ikinciyle aynı ses. Dördüncü tel Pa, burada Si (B2). Sa'dan Pa'ya in, sonra Sa'ya dön.",
+     "bak": "Pa, Sa'dan daha kalın mı?",
+     "kontrol": "Ses kalınlaşıp geri dönüyor.",
+     "kurtarma": "Pa zor ötüyorsa yayı daha yavaş çek.",
+     "ipucu": "Sa, Pa, Sa.",
+     "en": {
+      "baslik": "Lowest string: Pa",
+      "anlatim": "The third string is also Sa, the same note as the second. The fourth is Pa, here B2. Go down from Sa to Pa, then return to Sa.",
+      "bak": "Is Pa lower than Sa?",
+      "kurtarma": "If Pa will not speak, draw the bow more slowly.",
+      "ipucu": "Sa, Pa, Sa.",
+      "yer": "Open strings 3, 4, 3"
+     },
+     "hedef": {
+      "notalar": "E3 B2 E3",
+      "sureler": "2 2 2",
+      "tempo": 60,
+      "yer": "Boş teller 3, 4, 3"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört tel turu",
+     "anlatim": "Kalından inceye git: Pa, Sa, melodi teli. İlk ikisi birer sayı, melodi teli iki sayı. Buradaki Sa üçüncü ya da ikinci tel olabilir, sesleri aynı.",
+     "bak": "Son ses daha uzun mu?",
+     "kontrol": "Üç ses yükseliyor, sonuncusu uzuyor.",
+     "kurtarma": "Sıra karışırsa önce tel adlarını söyle: Pa, Sa, Ma.",
+     "ipucu": "Kalından inceye.",
+     "en": {
+      "baslik": "String tour",
+      "anlatim": "Go from low to high: Pa, Sa, melody string. The first two get one beat each, the melody string gets two. Use the third or second string for Sa, they sound the same.",
+      "bak": "Is the last note longer?",
+      "kurtarma": "If you lose the order, say the string names first: Pa, Sa, Ma.",
+      "ipucu": "Low to high.",
+      "yer": "Open strings 4, 3, 1"
+     },
+     "hedef": {
+      "notalar": "B2 E3 A3",
+      "sureler": "1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller 4, 3, 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "esraj-3",
+   "enstruman": "esraj",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İlk perdeler",
+   "en": "First frets",
+   "alt": "Pa ve Sa'yı melodi telinde bul",
+   "alt_en": "Find Pa and Sa on the melody string",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Bastırma, dokun",
+     "anlatim": "Sol işaret parmağını melodi telinin üstünde, ikinci perdenin tam üstüne getir. Teli perdeye sıkıca bastırma, yalnız dokun. Perdeler sana sesin yerini gösterir.",
+     "bak": "Parmağın perdenin arasında değil, tam üstünde mi?",
+     "kontrol": "Parmak telin üstünde, perde hizasında ve hafif.",
+     "kurtarma": "Parmak telin yanına kayıyorsa eli perdeye yeniden hizala.",
+     "ipucu": "Perde bir işaret, dokunuş hafif.",
+     "en": {
+      "baslik": "Touch, do not press",
+      "anlatim": "Place your left index finger on the melody string, right above the second fret. Do not press the string hard against the fret, only touch it. The frets show you where the notes are.",
+      "bak": "Is your finger right over the fret, not between frets?",
+      "kurtarma": "If the finger slips off the string, line your hand up with the fret again.",
+      "ipucu": "The fret is a guide, the touch is light."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Boş tel ve Pa",
+     "anlatim": "Boş melodi teli Ma, burada La. İkinci perdede Pa var, burada Si (B3). Sırayla çal: Ma, Pa, Ma, Pa. Her ses iki sayı.",
+     "bak": "Pa, Ma'dan biraz daha ince mi?",
+     "kontrol": "İki komşu ses sırayla duyuluyor.",
+     "kurtarma": "Pa boğuksa parmağı perdenin tam üstüne getir.",
+     "ipucu": "Boş, iki, boş, iki.",
+     "en": {
+      "baslik": "Open string and Pa",
+      "anlatim": "The open melody string is Ma, here A3. The second fret gives Pa, here B3. Play Ma, Pa, Ma, Pa, two beats each.",
+      "bak": "Is Pa slightly higher than Ma?",
+      "kurtarma": "If Pa is dull, move your finger right over the fret.",
+      "ipucu": "Open, two, open, two.",
+      "yer": "Melody string: open, fret 2, open, fret 2"
+     },
+     "hedef": {
+      "notalar": "A3 B3 A3 B3",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Melodi teli: boş, 2. perde, boş, 2. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sa'yı bul",
+     "anlatim": "Yedinci perdeye kay: burada Sa var, Mi (E4). İki uzun yay çek. Ardından boş ikinci teli çal; o da Sa, ama bir oktav kalın.",
+     "bak": "İki Sa birbirine benziyor mu?",
+     "kontrol": "İnce Sa'dan sonra aynı adlı kalın ses geliyor.",
+     "kurtarma": "İkisi uyuşmuyorsa parmağını çok az aşağı yukarı kaydırıp dinle.",
+     "ipucu": "Yedi, Sa'nın yeri.",
+     "en": {
+      "baslik": "Find Sa",
+      "anlatim": "Slide to the seventh fret: this is Sa, E4. Play two long bows. Then play the open second string; it is also Sa, but an octave lower.",
+      "bak": "Do the two Sa notes match?",
+      "kurtarma": "If they disagree, slide your finger a tiny bit up or down and listen.",
+      "ipucu": "Seven is home for Sa.",
+      "yer": "Melody string fret 7 twice, then open string 2"
+     },
+     "hedef": {
+      "notalar": "E4 E4 E3",
+      "sureler": "2 2 2",
+      "tempo": 60,
+      "yer": "Melodi teli 7. perde iki kez, sonra boş 2. tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç durak",
+     "anlatim": "Üç durağı art arda çal: boş Ma, ikinci perdede Pa, yedinci perdede Sa. Ma ve Pa birer sayı, Sa iki sayı.",
+     "bak": "Sa'ya büyük bir adımla mı geçtin?",
+     "kontrol": "Ses iki kez yükseliyor, sonuncusu uzuyor.",
+     "kurtarma": "Sa'yı kaçırıyorsan önce yalnız iki ile yedi arasında gidip gel.",
+     "ipucu": "Boş, iki, yedi.",
+     "en": {
+      "baslik": "Three stops",
+      "anlatim": "Play three stops in a row: open Ma, Pa on fret two, Sa on fret seven. Ma and Pa get one beat, Sa gets two.",
+      "bak": "Did you make a big move up to Sa?",
+      "kurtarma": "If you miss Sa, first practise moving only between two and seven.",
+      "ipucu": "Open, two, seven.",
+      "yer": "Melody string: open, 2, 7"
+     },
+     "hedef": {
+      "notalar": "A3 B3 E4",
+      "sureler": "1 1 2",
+      "tempo": 60,
+      "yer": "Melodi teli: boş, 2, 7"
+     }
+    }
+   ]
+  },
+  {
+   "id": "esraj-4",
+   "enstruman": "esraj",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sa'ya tırman",
+   "en": "Climb to Sa",
+   "alt": "Dha ve Ni eklenir",
+   "alt_en": "Add Dha and Ni",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Dha: dördüncü perde",
+     "anlatim": "Pa ikinci perdede, Dha dördüncü perdede, burada Do diyez (C#4). Pa, Dha, Pa, Dha çal. Hep işaret parmağını kullanabilirsin.",
+     "bak": "İki ses arasında bir perde atlıyor musun?",
+     "kontrol": "İki komşu dizi sesi sırayla geliyor.",
+     "kurtarma": "Dha pes kalıyorsa kaç perde saydığını kontrol et.",
+     "ipucu": "İki ve dört.",
+     "en": {
+      "baslik": "Dha: fourth fret",
+      "anlatim": "Pa is on fret two, Dha is on fret four, here C#4. Play Pa, Dha, Pa, Dha. You may use the index finger for all of them.",
+      "bak": "Do you skip one fret between the notes?",
+      "kurtarma": "If Dha is too low, recount the frets.",
+      "ipucu": "Two and four.",
+      "yer": "Melody string: 2, 4, 2, 4"
+     },
+     "hedef": {
+      "notalar": "B3 C#4 B3 C#4",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Melodi teli: 2, 4, 2, 4"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ni, Sa'ya yaslanır",
+     "anlatim": "Ni altıncı perdede, burada Re diyez (D#4). Hemen üstündeki yedinci perde Sa. Ni bir sayı, Sa üç sayı.",
+     "bak": "Ni'den sonra Sa bir varış gibi mi duyuluyor?",
+     "kontrol": "Kısa bir sesten sonra hemen üstünde uzun bir ses geliyor.",
+     "kurtarma": "İkisi aynı duyuluyorsa parmağını bir perde ilerlet.",
+     "ipucu": "Altı, yedi, dur.",
+     "en": {
+      "baslik": "Ni leans into Sa",
+      "anlatim": "Ni is on fret six, here D#4. The next fret, seven, is Sa. Ni gets one beat, Sa gets three.",
+      "bak": "Does Sa feel like an arrival after Ni?",
+      "kurtarma": "If they sound the same, move your finger one fret further.",
+      "ipucu": "Six, seven, rest there.",
+      "yer": "Melody string: 6, 7"
+     },
+     "hedef": {
+      "notalar": "D#4 E4",
+      "sureler": "1 3",
+      "tempo": 60,
+      "yer": "Melodi teli: 6, 7"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört basamak",
+     "anlatim": "Pa, Dha, Ni, Sa çal: iki, dört, altı ve yedinci perdeler. Her ses bir sayı. Her sayıda yayın yönünü değiştir.",
+     "bak": "Yay ve parmak aynı anda mı değişiyor?",
+     "kontrol": "Dört ses sırayla yükseliyor.",
+     "kurtarma": "El geç kalıyorsa önce yaysız, yalnız parmak yerlerini dolaş.",
+     "ipucu": "İki, dört, altı, yedi.",
+     "en": {
+      "baslik": "Four steps",
+      "anlatim": "Play Pa, Dha, Ni, Sa: frets two, four, six and seven. One beat each. Change bow direction on every beat.",
+      "bak": "Do bow and finger change together?",
+      "kurtarma": "If your hand is late, first walk the finger places without the bow.",
+      "ipucu": "Two, four, six, seven.",
+      "yer": "Melody string: 2, 4, 6, 7"
+     },
+     "hedef": {
+      "notalar": "B3 C#4 D#4 E4",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Melodi teli: 2, 4, 6, 7"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Geri in",
+     "anlatim": "Şimdi aynı yoldan dön: Sa, Ni, Dha, Pa. Sonunda boş tele in ve Ma'yı iki sayı tut.",
+     "bak": "İnerken perdeleri geri mi sayıyorsun?",
+     "kontrol": "Ses adım adım kalınlaşıyor, sonuncusu uzuyor.",
+     "kurtarma": "Bir sesi kaçırırsan bir üst perdeden yeniden başla.",
+     "ipucu": "Yedi, altı, dört, iki, boş.",
+     "en": {
+      "baslik": "Come back down",
+      "anlatim": "Now return the same way: Sa, Ni, Dha, Pa. Finish on the open string and hold Ma for two beats.",
+      "bak": "Are you counting the frets backwards?",
+      "kurtarma": "If you miss a note, start again from the fret above it.",
+      "ipucu": "Seven, six, four, two, open.",
+      "yer": "Melody string: 7, 6, 4, 2, open"
+     },
+     "hedef": {
+      "notalar": "E4 D#4 C#4 B3 A3",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "Melodi teli: 7, 6, 4, 2, boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "esraj-5",
+   "enstruman": "esraj",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Kaydırma ve hız",
+   "en": "Slides and speed",
+   "alt": "Meend ve orta parmak",
+   "alt_en": "Meend and the middle finger",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Meend: sesi kaydır",
+     "anlatim": "Parmağını Pa'dan Dha'ya telden kaldırmadan, tel boyunca yavaşça kaydır. Yay hiç durmasın. Buna meend denir. Teli yana çekme.",
+     "bak": "İki ses arasında basamak yok mu?",
+     "kontrol": "Ses kesilmeden inceliyor.",
+     "kurtarma": "Ses kopuyorsa yayı daha yavaş çek, parmağı telde tut.",
+     "ipucu": "Tel boyunca kay, yana çekme.",
+     "en": {
+      "baslik": "Meend: slide the note",
+      "anlatim": "Slide your finger slowly along the string from Pa to Dha without lifting it. Keep the bow moving. This is called meend. Do not pull the string sideways.",
+      "bak": "Is the change smooth, with no step?",
+      "kurtarma": "If the sound breaks, slow the bow and keep the finger on the string.",
+      "ipucu": "Slide along, never sideways."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kayarak Sa'ya",
+     "anlatim": "Ni ile Sa'yı tek yay içinde bağla: iki sayı Ni, iki sayı Sa. İkinci seste yeni yay başlatma, yalnız parmağını kaydır.",
+     "bak": "İki ses tek yayda mı?",
+     "kontrol": "Yay yönü değişmeden ses incelip yerleşiyor.",
+     "kurtarma": "Yay yetmiyorsa daha yavaş çek.",
+     "ipucu": "Bir yay, iki ses.",
+     "en": {
+      "baslik": "Slide into Sa",
+      "anlatim": "Join Ni and Sa in one bow: two beats of Ni, two beats of Sa. Do not start a new bow for the second note, just slide the finger.",
+      "bak": "Are both notes in one bow?",
+      "kurtarma": "If you run out of bow, draw it more slowly.",
+      "ipucu": "One bow, two notes.",
+      "yer": "Melody string: 6, 7 in one bow"
+     },
+     "hedef": {
+      "notalar": "D#4 E4",
+      "sureler": "2 2",
+      "tempo": 60,
+      "yer": "Melodi teli: 6, 7, tek yay"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Orta parmak yardım eder",
+     "anlatim": "İşaret parmağı ikinci perdede Pa'yı, orta parmak dördüncü perdede Dha'yı alsın. Sesler yarım sayı: Pa Dha Pa Dha. Orta parmak hız için kullanılır.",
+     "bak": "İki parmak sırayla mı çalışıyor?",
+     "kontrol": "İki sayıda dört eşit ses duyuluyor.",
+     "kurtarma": "Eşit değilse tempoyu düşür, sonra yeniden hızlan.",
+     "ipucu": "İşaret Pa, orta Dha.",
+     "en": {
+      "baslik": "The middle finger helps",
+      "anlatim": "Let the index finger take Pa on fret two and the middle finger take Dha on fret four. The notes are half beats: Pa Dha Pa Dha. The middle finger is used for speed.",
+      "bak": "Do the two fingers take turns?",
+      "kurtarma": "If they are uneven, slow down, then build up again.",
+      "ipucu": "Index Pa, middle Dha.",
+      "yer": "Melody string: 2, 4, 2, 4"
+     },
+     "hedef": {
+      "notalar": "B3 C#4 B3 C#4",
+      "sureler": "0.5 0.5 0.5 0.5",
+      "tempo": 60,
+      "yer": "Melodi teli: 2, 4, 2, 4"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa kısa uzun",
+     "anlatim": "Pa ve Dha yarımşar sayı, ardından Pa bir sayı. Kalıbı iki kez çal, ikincinin sonunda boş Ma'ya inip iki sayı kal.",
+     "bak": "Kısa sesler acele etmeden geçiyor mu?",
+     "kontrol": "İki kısa ve bir uzun ses iki kez, sonra uzun bir kalın ses geliyor.",
+     "kurtarma": "Karışırsa önce söyle: ta-ka taa.",
+     "ipucu": "Kısa kısa uzun.",
+     "en": {
+      "baslik": "Short short long",
+      "anlatim": "Pa and Dha get half a beat each, then Pa gets one beat. Play the pattern twice, then drop to open Ma and stay for two beats.",
+      "bak": "Are the short notes unhurried?",
+      "kurtarma": "If it tangles, say it first: ta-ka taa.",
+      "ipucu": "Short short long.",
+      "yer": "Melody string: 2, 4, 2, 2, 4, 2, open"
+     },
+     "hedef": {
+      "notalar": "B3 C#4 B3 B3 C#4 B3 A3",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 2",
+      "tempo": 60,
+      "yer": "Melodi teli: 2, 4, 2, 2, 4, 2, boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "esraj-6",
+   "enstruman": "esraj",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Sa'nın üstü ve küçük parça",
+   "en": "Above Sa and a small piece",
+   "alt": "Re, Ga ve soru-cevap",
+   "alt_en": "Re, Ga, and question and answer",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Re ve Ga",
+     "anlatim": "Sa'dan sonra sekizinci perde Re (F#4), onuncu perde Ga (G#4). Sa, Re, Ga, Re çal. Yedinci ve sekizinci perdelerin arası geniştir, oraya bak.",
+     "bak": "Dokuzuncu perdeyi atladın mı?",
+     "kontrol": "Üç ses yükselip bir adım geri iniyor.",
+     "kurtarma": "Yerini kaybedersen yedinci perdeye, Sa'ya dön.",
+     "ipucu": "Yedi, sekiz, on, sekiz.",
+     "en": {
+      "baslik": "Re and Ga",
+      "anlatim": "After Sa, fret eight is Re (F#4) and fret ten is Ga (G#4). Play Sa, Re, Ga, Re. The gap between frets seven and eight is wide, so watch for it.",
+      "bak": "Did you skip fret nine?",
+      "kurtarma": "If you get lost, go back to fret seven, Sa.",
+      "ipucu": "Seven, eight, ten, eight.",
+      "yer": "Melody string: 7, 8, 10, 8"
+     },
+     "hedef": {
+      "notalar": "E4 F#4 G#4 F#4",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Melodi teli: 7, 8, 10, 8"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Bu dersin alıştırması bir soru ile başlıyor: Sa, Re, Ga birer sayı, sonra Re bir sayı ve Re'de iki sayı daha kal. Cümle havada kalsın.",
+     "bak": "Son ses cümleyi açık mı bırakıyor?",
+     "kontrol": "Melodi yükselip Re'de bekliyor.",
+     "kurtarma": "Son Re için yeni yay başlat ve iki say.",
+     "ipucu": "Re'de bekle, soru bu.",
+     "en": {
+      "baslik": "Question",
+      "anlatim": "This practice tune opens with a question: Sa, Re, Ga for one beat each, then Re for one beat and Re again for two. Leave the phrase hanging.",
+      "bak": "Does the last note leave the phrase open?",
+      "kurtarma": "Start a new bow for the last Re and count two.",
+      "ipucu": "Wait on Re, that is the question.",
+      "yer": "Melody string: 7, 8, 10, 8, 8"
+     },
+     "hedef": {
+      "notalar": "E4 F#4 G#4 F#4 F#4",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "Melodi teli: 7, 8, 10, 8, 8"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap Re'den başlar ve eve döner: Re, Sa, Ni birer sayı, sonra Sa üç sayı. Ni'den Sa'ya kayarak geçebilirsin.",
+     "bak": "Sa'da bitince dinlenme duygusu var mı?",
+     "kontrol": "Melodi inip yarım adım yukarıda uzun bir sesle bitiyor.",
+     "kurtarma": "Ni'yi kaçırıyorsan altıncı perdeyi ayrıca çalış.",
+     "ipucu": "Sa'ya dön, cevap bu.",
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "The answer starts on Re and comes home: Re, Sa, Ni for one beat each, then Sa for three. You may slide from Ni to Sa.",
+      "bak": "Does ending on Sa feel settled?",
+      "kurtarma": "If you miss Ni, practise fret six on its own.",
+      "ipucu": "Come home to Sa, that is the answer.",
+      "yer": "Melody string: 8, 7, 6, 7"
+     },
+     "hedef": {
+      "notalar": "F#4 E4 D#4 E4",
+      "sureler": "1 1 1 3",
+      "tempo": 60,
+      "yer": "Melodi teli: 8, 7, 6, 7"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru ile cevabı bağla",
+     "anlatim": "Soruyu ve cevabı durmadan çal. Sorunun sonundaki Re iki sayı, cevabın sonundaki Sa üç sayı. Aralarda yayı kaldırma.",
+     "bak": "İki yarı tek bir cümle gibi mi?",
+     "kontrol": "Bekleyen bir yarı ve yerine oturan bir yarı duyuluyor.",
+     "kurtarma": "Zor gelirse iki yarıyı ayrı ayrı yeniden çal.",
+     "ipucu": "Re'de sor, Sa'da cevapla.",
+     "en": {
+      "baslik": "Join question and answer",
+      "anlatim": "Play the question and the answer without stopping. The Re ending the question gets two beats, the Sa ending the answer gets three. Keep the bow on the string between them.",
+      "bak": "Do the halves sound like one phrase?",
+      "kurtarma": "If it is hard, play each half on its own again.",
+      "ipucu": "Ask on Re, answer on Sa.",
+      "yer": "Melody string: 7, 8, 10, 8, 8, then 8, 7, 6, 7"
+     },
+     "hedef": {
+      "notalar": "E4 F#4 G#4 F#4 F#4 F#4 E4 D#4 E4",
+      "sureler": "1 1 1 1 2 1 1 1 3",
+      "tempo": 60,
+      "yer": "Melodi teli: 7, 8, 10, 8, 8, sonra 8, 7, 6, 7"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "chakhe-1",
+      "enstruman": "chakhe",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Timsahın yanına otur",
+      "en": "Sit beside the crocodile",
+      "alt": "Yerleşim, mızrap ve iki dış tel",
+      "alt_en": "Position, pick and the two outer strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yer ve mızrap",
+          "anlatim": "Chakhe adını timsahtan alır. Arkasında yere otur, bacaklarını bir yana katla, sırtın dik olsun. Geniş baş kısmı sağında kalsın. Büyük mızrap sağ işaret parmağına bağlanır, başparmak onu dik tutar.",
+          "bak": "Geniş gövde sağ elinin yanında mı?",
+          "kontrol": "Baş sağda, mızrap işaret parmağında sıkı duruyor.",
+          "kurtarma": "Mızrap dönüyorsa bağını yenile. İp parmağını morartıyorsa hemen gevşet.",
+          "ipucu": "Baş sağda, sırt dik.",
+          "en": {
+            "baslik": "Place and pick",
+            "anlatim": "The chakhe takes its name from the crocodile. Sit on the floor behind it with your legs folded to one side and your back straight. Keep the wide head on your right. A large pick is tied to the right index finger and the thumb keeps it straight.",
+            "bak": "Is the wide body beside your right hand?",
+            "kurtarma": "If the pick turns, tie it again. If the cord discolors your finger, loosen it at once.",
+            "ipucu": "Head on the right, back straight."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzaktaki ince tel",
+          "anlatim": "Üç telden sana en uzak olanı en ince seslidir. Mızrapla bu teli kendine doğru çek: buna “içe” vuruş denir. Birde ve üçte çal, ikide ve dörtte dinle. İki kez yap.",
+          "bak": "Yalnız en uzaktaki tel mi titreşiyor?",
+          "kontrol": "Vızıltılı, parlak dört ses duyuyorsun.",
+          "kurtarma": "Yan tele çarpıyorsan hareketi küçült.",
+          "ipucu": "Uzak tel, içe doğru.",
+          "en": {
+            "baslik": "The far, high string",
+            "anlatim": "Of the three strings the one farthest from you sounds highest. Pull the pick across it toward yourself: this is called an “in” stroke. Play on one and three, listen on two and four. Do it twice.",
+            "bak": "Is only the farthest string vibrating?",
+            "kurtarma": "If you hit its neighbor, make the motion smaller.",
+            "ipucu": "Far string, inward."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yakındaki metal tel",
+          "anlatim": "Sana en yakın tel metaldir ve en pes sesi verir. Aynı içe vuruşla birde çal, dörde kadar dinle. İki kez yap. İnce telin bir oktav altındadır.",
+          "bak": "İki tel aynı sesin kalını ve incesi gibi mi?",
+          "kontrol": "Pes ve uzun iki ses duyuyorsun.",
+          "kurtarma": "Tel zırlayıp duruyorsa daha hafif çal.",
+          "ipucu": "Yakın tel, derin ses.",
+          "en": {
+            "baslik": "The near metal string",
+            "anlatim": "The string nearest you is metal and gives the lowest sound. With the same in stroke play it on one and listen until four. Do it twice. It lies one octave below the high string.",
+            "bak": "Do the two strings sound like a low and a high version of one note?",
+            "kurtarma": "If the string rattles hard, play more lightly.",
+            "ipucu": "Near string, deep sound."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 58,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "chakhe-2",
+      "enstruman": "chakhe",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dışa ve içe",
+      "en": "Out and in",
+      "alt": "Mızrabın iki yönü",
+      "alt_en": "The two directions of the pick",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Önce dışa",
+          "anlatim": "A “dışa” demek: mızrap telden geçip senden uzaklaşır. Y “içe” demek: mızrap sana doğru gelir. En ince boş telde A, sus, Y, sus çal. İki kez yap.",
+          "bak": "İki yönün sesi aynı güçte mi?",
+          "kontrol": "Dört ses var, biri dışa biri içe, güçleri eşit.",
+          "kurtarma": "Dışa vuruş zayıfsa bileğini biraz daha rahat salla.",
+          "ipucu": "A uzağa, Y sana.",
+          "en": {
+            "baslik": "Out comes first",
+            "anlatim": "A means “out”: the pick crosses the string away from you. Y means “in”: the pick comes toward you. On the open high string play A, rest, Y, rest. Do it twice.",
+            "bak": "Are both directions equally loud?",
+            "kurtarma": "If the out stroke is weak, swing the wrist more freely.",
+            "ipucu": "A away, Y toward you."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boşluksuz sallanma",
+          "anlatim": "Şimdi aradaki susları kaldır: dışa, içe, dışa, içe. Sekiz sayı çal. Hep dışa ile başla, içe ile bitir. Tayland’da temel çalışma budur.",
+          "bak": "Sekizinci vuruş içe mi geldi?",
+          "kontrol": "Sekiz eşit ses, son hareket sana doğru.",
+          "kurtarma": "Yön şaşarsa yavaşla ve “dış, iç” diye say.",
+          "ipucu": "Dışa başla, içe bitir.",
+          "en": {
+            "baslik": "Swing without gaps",
+            "anlatim": "Now drop the rests: out, in, out, in. Play eight counts. Always start with out and finish with in. This is the basic drill in Thailand.",
+            "bak": "Was the eighth stroke an in stroke?",
+            "kurtarma": "If you lose the direction, slow down and say “out, in”.",
+            "ipucu": "Start out, end in."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Orta teli ekle",
+          "anlatim": "Ortadaki tel, ince telin dört ses altındadır. İlk dört sayıyı en uzak telde, sonraki dördü orta telde çal. Yön hiç değişmesin: A, Y, A, Y.",
+          "bak": "Tel değişince yön bozuldu mu?",
+          "kontrol": "Dört ince, sonra dört daha kalın ses var, akış kesilmiyor.",
+          "kurtarma": "Teli bulamıyorsan önce yalnız orta telde çal.",
+          "ipucu": "Tel değişir, yön değişmez.",
+          "en": {
+            "baslik": "Add the middle string",
+            "anlatim": "The middle string is a fourth below the high one. Play the first four counts on the farthest string and the next four on the middle string. Keep the direction going: A, Y, A, Y.",
+            "bak": "Did the direction survive the string change?",
+            "kurtarma": "If you cannot find the string, play only the middle one first.",
+            "ipucu": "String changes, direction does not."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "chakhe-3",
+      "enstruman": "chakhe",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Perdenin soluna bas",
+      "en": "Press left of the fret",
+      "alt": "İlk iki perde: Re ve Mi",
+      "alt_en": "The first two frets: Re and Mi",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol elin yeri",
+          "anlatim": "Gövdede “nom” denen on bir yüksek perde vardır. Sol kolunu ve parmaklarını düz uzat. Parmağını perdenin üstüne değil, hemen soluna bas. Tel acıtırsa bırak ve dinlen.",
+          "bak": "Parmağın perdeye yakın ama onun solunda mı?",
+          "kontrol": "Tel perdeye değiyor, parmağın hemen solda.",
+          "kurtarma": "Ses boğuksa parmağını perdeye biraz yaklaştır.",
+          "ipucu": "Üstüne değil, soluna.",
+          "en": {
+            "baslik": "Where the left hand goes",
+            "anlatim": "The body carries eleven tall frets called “nom”. Stretch out the left arm and fingers. Press not on top of the fret but just to its left. Let go and rest if the string hurts.",
+            "bak": "Is your finger close to the fret but on its left?",
+            "kurtarma": "If the sound is dull, move the finger nearer to the fret.",
+            "ipucu": "Not on top, just left."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Do, Re, Do, Re",
+          "anlatim": "İnce boş tele Do denirse birinci perde Re olur. Birde boş çal, ikide birinci perdeye bas, üçte boş, dörtte yine bas. İki kez yap. Mızrap A, Y, A, Y gitsin.",
+          "bak": "Basınca ses bir basamak yükseliyor mu?",
+          "kontrol": "İki ses sırayla ve temiz geliyor.",
+          "kurtarma": "Zırlıyorsa parmağını biraz daha sıkı bas.",
+          "ipucu": "Boş, bas, boş, bas.",
+          "en": {
+            "baslik": "Do, Re, Do, Re",
+            "anlatim": "If the open high string is called Do, the first fret is Re. Play open on one, press the first fret on two, open on three, press again on four. Do it twice. The pick goes A, Y, A, Y.",
+            "bak": "Does pressing raise the sound by a step?",
+            "kurtarma": "If it buzzes badly, press a little more firmly.",
+            "ipucu": "Open, press, open, press."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Mi’ye çık",
+          "anlatim": "İkinci perde Mi’dir. Aynı telde Do, Re, Mi, Re çal, bunu iki kez yap. Yukarı çıkarken işaret parmağını kaydırarak kullan. Mızrap yine dışa ile başlasın.",
+          "bak": "Üçüncü sayıda en tiz ses mi var?",
+          "kontrol": "Ses iki basamak çıkıp bir basamak iniyor.",
+          "kurtarma": "Kaybolursan önce perdelere bakarak yavaşça yalnız bas.",
+          "ipucu": "Çık, çık, in.",
+          "en": {
+            "baslik": "Up to Mi",
+            "anlatim": "The second fret is Mi. On the same string play Do, Re, Mi, Re, and do that twice. Going up, use the index finger and move it along. Start the pick with out again.",
+            "bak": "Is the highest sound on count three?",
+            "kurtarma": "If you get lost, look at the frets and press slowly without plucking first.",
+            "ipucu": "Up, up, down."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 54,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "chakhe-4",
+      "enstruman": "chakhe",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Ting-noy",
+      "en": "Thing-noi",
+      "alt": "Kalın ve ince telin ünlü ikilisi",
+      "alt_en": "The famous pair of low and high strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Ting, sonra noy",
+          "anlatim": "D metal teldeki “ting” sesi, T ince teldeki “noy” sesi. İkisini de boş tellerde içe vuruşla çal: birde D, ikide T, üçte D, dörtte T. İki kez yap.",
+          "bak": "İki vuruş da sana doğru mu?",
+          "kontrol": "Aynı sesin kalını ve incesi sırayla geliyor.",
+          "kurtarma": "Orta tele çarpıyorsan mızrabı onun üstünden kaldırarak geçir.",
+          "ipucu": "Ting kalın, noy ince.",
+          "en": {
+            "baslik": "Thing, then noi",
+            "anlatim": "D is the “thing” sound on the metal string, T the “noi” sound on the high string. Play both on open strings with in strokes: D on one, T on two, D on three, T on four. Do it twice.",
+            "bak": "Do both strokes come toward you?",
+            "kurtarma": "If you hit the middle string, lift the pick over it.",
+            "ipucu": "Thing is low, noi is high."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 56,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Nefes alan ting-noy",
+          "anlatim": "Bu alıştırmada birde D, ikide T, üçte yine T çal, dörtte sus. Bütün vuruşlar içe. İki kez yap ve boş sayıda tellerin uğultusunu dinle.",
+          "bak": "Dördüncü sayı boş kaldı mı?",
+          "kontrol": "Kalın, ince, ince, boşluk diye duyuluyor.",
+          "kurtarma": "Acele ediyorsan dördü fısılda.",
+          "ipucu": "D T T, dinle.",
+          "en": {
+            "baslik": "Thing-noi with a breath",
+            "anlatim": "In this exercise play D on one, T on two, T again on three and rest on four. All strokes go in. Do it twice and hear the strings hum on the empty count.",
+            "bak": "Did count four stay empty?",
+            "kurtarma": "If you rush, whisper “four”.",
+            "ipucu": "D T T, listen."
+          },
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 58,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kat sık",
+          "anlatim": "Şimdi her sayıya bir D ve bir T sığdır. Dört sayıda dört kez ting-noy eder. Elin kasılırsa yavaşla.",
+          "bak": "Noy iki sayının ortasında mı?",
+          "kontrol": "Dört ikili eşit aralıkla akıyor.",
+          "kurtarma": "İkililer sıkışırsa önce iki sayı çal, iki sayı dinle.",
+          "ipucu": "Sayıda ting, arada noy.",
+          "en": {
+            "baslik": "Twice as close",
+            "anlatim": "Now fit one D and one T into each count. That makes four thing-nois in four counts. Slow down if your hand tightens.",
+            "bak": "Is noi midway between counts?",
+            "kurtarma": "If the pairs bunch up, play two counts and listen for two.",
+            "ipucu": "Thing on the count, noi between."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 48,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "chakhe-5",
+      "enstruman": "chakhe",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İnen ve çıkan yol",
+      "en": "The road down and up",
+      "alt": "Sol elde üç parmağın sırası",
+      "alt_en": "The order of three left-hand fingers",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Üç parmakla iniş",
+          "anlatim": "İnce telde üçüncü perdeye işaret, ikinciye orta, birinciye yüzük parmağınla bas: Fa, Mi, Re. Dördüncü sayıda boş tel, Do. İki kez yap, mızrap dışa ile başlasın.",
+          "bak": "Her perdeye ayrı parmak mı gitti?",
+          "kontrol": "Dört ses basamak basamak iniyor.",
+          "kurtarma": "Parmaklar karışırsa mızrapsız, yalnız sol elle dene.",
+          "ipucu": "İşaret, orta, yüzük, boş.",
+          "en": {
+            "baslik": "Down with three fingers",
+            "anlatim": "On the high string press the third fret with the index finger, the second with the middle and the first with the ring finger: Fa, Mi, Re. On count four play the open string, Do. Do it twice, starting with an out stroke.",
+            "bak": "Did each fret get its own finger?",
+            "kurtarma": "If the fingers mix up, try the left hand alone without the pick.",
+            "ipucu": "Index, middle, ring, open."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 52,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çıkış yolu",
+          "anlatim": "Çıkarken sıra tersine döner: boş tel, birinciye yüzük, ikinciye orta, üçüncüye işaret. Sonra dördüncü perdeye, Sol sesine de işaretle kay ve üç sayı bekle. Toplam beş ses.",
+          "bak": "Son ses üç sayı daha çınlıyor mu?",
+          "kontrol": "Beş basamak çıkıp duruyorsun.",
+          "kurtarma": "Son kayış zor gelirse dördüncü sesten sonra bekle.",
+          "ipucu": "Yüzük, orta, işaret, işaret.",
+          "en": {
+            "baslik": "The way up",
+            "anlatim": "Going up the order turns around: open string, ring on the first fret, middle on the second, index on the third. Then slide on with the index to the fourth fret, Sol, and wait three counts. Five sounds in all.",
+            "bak": "Does the last sound ring for three more counts?",
+            "kurtarma": "If the last move is hard, wait after the fourth sound instead.",
+            "ipucu": "Ring, middle, index, index."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A - - -",
+            "tempo": 52,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çık ve in",
+          "anlatim": "İki yolu bağla: Do, Re, Mi, Fa çık, sonra Sol, Fa, Mi, Re in. Sekiz ses, hiç boşluk yok. Mızrap dışa başlar, içe biter. Bilek yorulursa ara ver.",
+          "bak": "Tepe ses beşinci sayıda mı?",
+          "kontrol": "Ses bir tepe çizip geri iniyor.",
+          "kurtarma": "İki yarıyı ayrı ayrı çalış, sonra birleştir.",
+          "ipucu": "Beşte tepe.",
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "Join the two roads: go up Do, Re, Mi, Fa, then down Sol, Fa, Mi, Re. Eight sounds with no gaps. The pick starts out and ends in. Take a break if the wrist tires.",
+            "bak": "Is the peak on count five?",
+            "kurtarma": "Practise the halves apart, then join them.",
+            "ipucu": "Peak on five."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 54,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "chakhe-6",
+      "enstruman": "chakhe",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Üç tel birden",
+      "en": "Three strings at once",
+      "alt": "Küçük bir parça ve üçlü süs",
+      "alt_en": "A small piece and a triple ornament",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Tek hamlede üç tel",
+          "anlatim": "İşaret parmağınla orta tele üçüncü perdenin solundan bas. Orta tel de Do olur. İçe tek vuruşla üç teli birden tara. Birde çal, dörde kadar dinle. İki kez.",
+          "bak": "Üç tel tek ses gibi mi duyuluyor?",
+          "kontrol": "Geniş, kalın bir Do çınlıyor.",
+          "kurtarma": "Orta tel aykırı geliyorsa perdeyi yeniden say.",
+          "ipucu": "Bas, içe tara.",
+          "en": {
+            "baslik": "Three strings in one sweep",
+            "anlatim": "With the index finger press the middle string just left of the third fret. Now the middle string is Do as well. Sweep all three strings with one in stroke. Play on one and listen until four. Twice.",
+            "bak": "Do the three strings sound like one note?",
+            "kurtarma": "If the middle string clashes, count the frets again.",
+            "ipucu": "Press, sweep in."
+          },
+          "hedef": {
+            "vurus": "Y - - - Y - - -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sabat: içe dışa içe",
+          "anlatim": "“Sabat” tek sese sıkıştırılan üç vuruştur: içe, dışa, içe. İnce boş telde yap. D her vuruş demek. Birinci sayıda üç vuruş, ikinci sayıda sus. Dört kez yap.",
+          "bak": "Üç vuruş da ayrı duyuluyor mu?",
+          "kontrol": "Üç hızlı ses, sonra bir boş sayı.",
+          "kurtarma": "Sesler yapışırsa hareketi küçült, yavaşla.",
+          "ipucu": "İçe, dışa, içe.",
+          "en": {
+            "baslik": "Sabat: in, out, in",
+            "anlatim": "“Sabat” is three strokes squeezed onto one note: in, out, in. Do it on the open high string. D is each stroke. Three strokes on count one, rest on count two. Do it four times.",
+            "bak": "Can you hear all three strokes?",
+            "kurtarma": "If they stick together, make the motion smaller and slow down.",
+            "ipucu": "In, out, in."
+          },
+          "hedef": {
+            "desen": "DDD---DDD---DDD---DDD---",
+            "tempo": 50,
+            "bolum": 3
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Timsahın küçük yürüyüşü",
+          "anlatim": "Bu ders için yazılmış bir parça: Do, Re, Mi, Fa, Sol, Fa, Mi, Re ile sekiz sayı yürü. Sonra ince boş telde Do, Do, Do çal ve üç tel birden içe tarayıp bitir. Son sesi dinle.",
+          "bak": "On ikinci vuruş içe geldi mi?",
+          "kontrol": "Yürüyüş geniş bir Do ile kapanıyor.",
+          "kurtarma": "Bitişi ayrı çalış: üç Do ve bir tarama.",
+          "ipucu": "Yürü, üç Do, tara.",
+          "en": {
+            "baslik": "The crocodile’s little walk",
+            "anlatim": "A piece written for this lesson: walk eight counts with Do, Re, Mi, Fa, Sol, Fa, Mi, Re. Then play Do, Do, Do on the open high string and finish by sweeping all three strings inward. Listen to the last sound.",
+            "bak": "Was the twelfth stroke an in stroke?",
+            "kurtarma": "Practise the ending alone: three Dos and one sweep.",
+            "ipucu": "Walk, three Dos, sweep."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y - - - -",
+            "tempo": 58,
+            "olcu": 4
+          }
+        }
+      ]
+    }
+  ]
+}

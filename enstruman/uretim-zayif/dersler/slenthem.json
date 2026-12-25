@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "slenthem-1",
+   "enstruman": "slenthem",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Vuran el, susturan el",
+   "en": "One hand strikes, one hand damps",
+   "alt": "Tek tokmak ve uzun çınlayan çubuklar",
+   "alt_en": "One mallet and long-ringing keys",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Ellerin işini ayır",
+     "anlatim": "Slenthem'de ince bronz çubuklar bambu boruların üstünde iplere asılıdır. Önüne bağdaş kur. Kısa saplı, yassı başlı tek tokmağı sağ eline al. Sol elin boş kalsın: çınlamayı o durduracak.",
+     "bak": "Tokmak yalnız sağ elinde mi?",
+     "kontrol": "Sağ elin vurmaya, sol elin çubuğu tutmaya hazır.",
+     "kurtarma": "Sol elinde bir şey varsa bırak, o el hep boş kalmalı.",
+     "ipucu": "Yassı başın kenarı kumaş ya da kauçukla kaplıdır.",
+     "en": {
+      "baslik": "Give each hand its job",
+      "anlatim": "On the slenthem, thin bronze keys hang on cords above bamboo tubes. Sit cross-legged in front of it. Take the single mallet, with its short handle and flat round head, in your right hand. Keep your left hand free: it will stop the ringing.",
+      "bak": "Is the mallet only in your right hand?",
+      "kurtarma": "If you are holding something in your left hand, put it down. That hand must stay free.",
+      "ipucu": "The edge of the flat head is covered in cloth or rubber."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çınlamayı dinle",
+     "anlatim": "D tek vuruştur. Bir çubuğa bir kez vur ve dörde kadar say. Boruların uzattığı yumuşak, pes uğultuyu dinle.",
+     "bak": "Vurduktan sonra tokmak çubuktan ayrıldı mı?",
+     "kontrol": "Ses vuruştan sonra da sürüyor.",
+     "kurtarma": "Ses hemen kesiliyorsa tokmağı çubuğun üstünde bırakmıyor musun, bak.",
+     "ipucu": "Aynı ailedeki demung daha gür, slenthem daha yumuşaktır.",
+     "en": {
+      "baslik": "Listen to it ring",
+      "anlatim": "D is a single stroke. Strike one key once and count to four. Listen to the soft, low hum that the tubes sustain.",
+      "bak": "Did the mallet leave the key after the stroke?",
+      "kurtarma": "If the sound stops at once, check that you are not leaving the mallet on the key.",
+      "ipucu": "The demung is brighter, the slenthem softer."
+     },
+     "hedef": {
+      "desen": "D---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Vur, tut, vur, tut",
+     "anlatim": "Birde sağ elinle çubuğa vur, ikide sol elinle aynı çubuğu tutup sesi kes. D vuruş, çizgi susturmadır. Aynı çubukta sekize kadar sürdür.",
+     "bak": "Sol el çift sayılarda mı geliyor?",
+     "kontrol": "Ses her çift sayıda duruyor.",
+     "kurtarma": "Uğultu kalıyorsa çubuğu başparmağınla öteki parmakların arasında sıkıca tut.",
+     "ipucu": "Bu susturmaya mithet ya da pathet denir.",
+     "en": {
+      "baslik": "Strike, hold, strike, hold",
+      "anlatim": "Strike the key with your right hand on one, then hold the same key with your left hand on two to stop the sound. D is a stroke, a dash is damping. Keep going to eight on the same key.",
+      "bak": "Does the left hand arrive on the even counts?",
+      "kurtarma": "If a hum remains, hold the key firmly between your thumb and the other fingers.",
+      "ipucu": "This damping is called mithet or pathet."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "slenthem-2",
+   "enstruman": "slenthem",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Yeni ses gelirken eskisi sussun",
+   "en": "The new note silences the old",
+   "alt": "Mithet ile komşu çubuğa geçiş",
+   "alt_en": "Moving to the next key with mithet",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "2'den 3'e geç",
+     "anlatim": "D 2 numaralı, T onun yanındaki 3 numaralı çubuktur. 3'e vurduğun anda sol elinle 2'yi tut. Sonra 2'ye vururken 3'ü tut. Vurma ile tutma aynı ana denk gelsin.",
+     "bak": "Sol el hep bir önceki çubukta mı?",
+     "kontrol": "Aynı anda yalnız tek ses duyuluyor.",
+     "kurtarma": "İki ses karışıyorsa çok daha yavaş çal ve sol eli erkenden hazırla.",
+     "ipucu": "Numaralar gamelan yazısındaki ses adlarıdır.",
+     "en": {
+      "baslik": "Move from 2 to 3",
+      "anlatim": "D is key 2 and T is its neighbour, key 3. The moment you strike 3, hold 2 with your left hand. Then hold 3 as you strike 2. Striking and holding should happen together.",
+      "bak": "Is your left hand always on the previous key?",
+      "kurtarma": "If two notes blur, play much more slowly and get the left hand ready early.",
+      "ipucu": "The numbers are the note names of gamelan notation."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 45,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "2 1 2 3 çal",
+     "anlatim": "Şimdi 1 numaralı çubuğu da ekle, K o olsun. Sırayla 2, 1, 2, 3 çal. Her yeni seste bir önceki çubuğu tut. Bu dizi, saron öğreten bir sayfada da basit alıştırma olarak verilir.",
+     "bak": "2'nin iki yanına da gittin mi?",
+     "kontrol": "Dört ses arka arkaya, birbirine karışmadan geliyor.",
+     "kurtarma": "Yön şaşırtıyorsa önce sayıları söyle: iki, bir, iki, üç.",
+     "ipucu": "Slenthem saronla aynı biçimde çalınır.",
+     "en": {
+      "baslik": "Play 2 1 2 3",
+      "anlatim": "Now add key 1, which is K. Play 2, 1, 2, 3 in order, holding the previous key on every new note. A page that teaches the saron gives this same row as a simple exercise.",
+      "bak": "Did you visit both sides of key 2?",
+      "kurtarma": "If the direction confuses you, say the numbers first: two, one, two, three.",
+      "ipucu": "The slenthem is played in the same way as the saron."
+     },
+     "hedef": {
+      "desen": "DKDT",
+      "tempo": 45,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "3 2 1 2 çal",
+     "anlatim": "Bu kez tepeden başla: 3, 2, 1, 2. T 3, D 2, K 1 numaralı çubuktur. Her ses bir vuruş sürer. Son 2'yi bir süre çınlat, sonra tut.",
+     "bak": "İlk ses en tiz olan mı?",
+     "kontrol": "Ezgi iniyor ve sonunda bir basamak geri çıkıyor.",
+     "kurtarma": "Son sesten önce duraksıyorsan ilk üç sesi ayrı tekrar et.",
+     "ipucu": "Yazıda her rakam bir vuruştur.",
+     "en": {
+      "baslik": "Play 3 2 1 2",
+      "anlatim": "Start from the top this time: 3, 2, 1, 2. T is 3, D is 2, K is 1. Each note lasts one beat. Let the last 2 ring for a while, then hold it.",
+      "bak": "Is the first note the highest?",
+      "kurtarma": "If you hesitate before the last note, repeat the first three on their own.",
+      "ipucu": "In the notation each number is one beat."
+     },
+     "hedef": {
+      "desen": "TDKD",
+      "tempo": 45,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "slenthem-3",
+   "enstruman": "slenthem",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Ana ezgiyi taşı: mbalung",
+   "en": "Carry the main melody: mbalung",
+   "alt": "Dolu ve boş sayılar",
+   "alt_en": "Full and empty beats",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "3 5 3 2 yürüyüşü",
+     "anlatim": "Slenthem çoğu kez grubun yalın ana ezgisini, balungan'ı çalar. Dört vuruşluk bir örnek: 3, 5, 3, 2. D 3, T 5, K 2 numaralı çubuktur. Her geçişte öncekini sustur.",
+     "bak": "Dört vuruş eşit mi?",
+     "kontrol": "Dört sesin arasında boşluk da uğultu da yok.",
+     "kurtarma": "5'ten 3'e dönüş zorsa D ve T arasında birkaç kez gidip gel.",
+     "ipucu": "Dört vuruşluk gruba gatra denir.",
+     "en": {
+      "baslik": "The walk 3 5 3 2",
+      "anlatim": "The slenthem mostly plays the group's plain main melody, the balungan. A four-beat example: 3, 5, 3, 2. D is 3, T is 5, K is 2. Damp the previous key at every move.",
+      "bak": "Are the four beats even?",
+      "kurtarma": "If going back from 5 to 3 is hard, go back and forth between D and T a few times.",
+      "ipucu": "A group of four beats is called a gatra."
+     },
+     "hedef": {
+      "desen": "DTDK",
+      "tempo": 50,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boş sayıyla başla",
+     "anlatim": "Bazı ezgilerde her ikinci vuruş doludur: sus, 3, sus, 2. D 3, T 2 numaralı çubuktur. Birde ve üçte çalma, ikide ve dörtte çal.",
+     "bak": "Birinci sayıda bekledin mi?",
+     "kontrol": "Sesler ikide ve dörtte geliyor.",
+     "kurtarma": "Birde vuruyorsan o sayıda sol elini dizine değdir.",
+     "ipucu": "Bu seyrek ezgi türüne balungan nibani denir.",
+     "en": {
+      "baslik": "Start with an empty beat",
+      "anlatim": "In some melodies every second beat is full: rest, 3, rest, 2. D is 3 and T is 2. Do not play on one and three, play on two and four.",
+      "bak": "Did you wait on count one?",
+      "kurtarma": "If you strike on one, touch your knee with your left hand on that count.",
+      "ipucu": "This sparse melody type is called balungan nibani."
+     },
+     "hedef": {
+      "desen": "-D-T",
+      "tempo": 50,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki türü bağla",
+     "anlatim": "Önce dolu gatra: 3, 5, 3, 2. Ardından seyrek gatra: sus, 3, sus, 2. Dikkat: D hep 3, T ilk gatrada 5, ikincide 2 olur, K ise 2'dir. Sekize kadar say.",
+     "bak": "İkinci gatra sessizlikle mi başlıyor?",
+     "kontrol": "İkinci yarı ilk yarıdan daha ferah duyuluyor.",
+     "kurtarma": "Beşinci sayıda duramıyorsan iki gatrayı ayrı çalış.",
+     "ipucu": "İki yarı da 2'de biter.",
+     "en": {
+      "baslik": "Join the two kinds",
+      "anlatim": "First the full gatra: 3, 5, 3, 2. Then the sparse one: rest, 3, rest, 2. Note that D is always 3, T is 5 in the first gatra and 2 in the second, and K is 2. Count to eight.",
+      "bak": "Does the second gatra begin with silence?",
+      "kurtarma": "If you cannot stop on count five, practise the two gatras separately.",
+      "ipucu": "Both halves end on 2."
+     },
+     "hedef": {
+      "desen": "DTDK-D-T",
+      "tempo": 50,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "slenthem-4",
+   "enstruman": "slenthem",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yogyakarta kalıbı: ngenyut lamba",
+   "en": "A Yogyakarta pattern: ngenyut lamba",
+   "alt": "Ezginin sustuğu yerde çal",
+   "alt_en": "Play where the melody rests",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "6 ve 5",
+     "anlatim": "Ana ezgi sus 6 sus 5 ağır ağır yürürken slenthem her sesi önceden iki kez çalar: 6 sus 6 sus, 5 sus 5 sus. D 6, T 5 numaralı çubuktur. Tek sayılarda çal, çift sayılarda bekle.",
+     "bak": "Her sesten iki tane çaldın mı?",
+     "kontrol": "İki aynı ses, sonra bir basamak pes iki ses duyuluyor.",
+     "kurtarma": "Kaç kez çaldığını unutuyorsan parmakla say.",
+     "ipucu": "Çift sayılarda sesi tutup sustur.",
+     "en": {
+      "baslik": "6 and 5",
+      "anlatim": "While the main melody moves slowly as rest 6 rest 5, the slenthem plays each note twice ahead of it: 6 rest 6 rest, 5 rest 5 rest. D is 6 and T is 5. Play on odd counts, wait on even counts.",
+      "bak": "Did you play each note twice?",
+      "kurtarma": "If you lose track of how many you played, count on your fingers.",
+      "ipucu": "Hold the key to damp it on the even counts."
+     },
+     "hedef": {
+      "desen": "D-D-T-T-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "3 ve 2",
+     "anlatim": "Aynı kalıbı ezginin ikinci yarısına taşı: 3 sus 3 sus, 2 sus 2 sus. Bu kez D 3, T 2 numaralı çubuktur. Vuruş düzeni hiç değişmez, yalnız çubuklar değişir.",
+     "bak": "Kalıp aynı mı kaldı?",
+     "kontrol": "Üç numaradan iki numaraya iniş net duyuluyor.",
+     "kurtarma": "Yanlış çubuğa gidiyorsan önce gözünle bul, sonra vur.",
+     "ipucu": "Bu kalıp Yogyakarta çalışına özgü sayılır.",
+     "en": {
+      "baslik": "3 and 2",
+      "anlatim": "Take the same pattern to the second half of the melody: 3 rest 3 rest, 2 rest 2 rest. This time D is 3 and T is 2. The rhythm stays the same, only the keys change.",
+      "bak": "Did the pattern stay the same?",
+      "kurtarma": "If you go to the wrong key, find it with your eyes first, then strike.",
+      "ipucu": "This pattern is considered typical of the Yogyakarta style."
+     },
+     "hedef": {
+      "desen": "D-D-T-T-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bütün cümle",
+     "anlatim": "X bir vuruştur. İki yarıyı birleştir: 6 6 5 5 3 3 2 2, her sesin ardından bir sus. Toplam sekiz vuruş, sekiz sus var.",
+     "bak": "6, 5, 3, 2 sırasını izledin mi?",
+     "kontrol": "Dört basamak iniyor, her basamakta iki ses var.",
+     "kurtarma": "Sıra karışırsa yalnız sayıları söyleyerek bir kez geç.",
+     "ipucu": "5'ten sonra 3 gelir: slendroda arada 4 yoktur.",
+     "en": {
+      "baslik": "The whole phrase",
+      "anlatim": "X is one stroke. Join the two halves: 6 6 5 5 3 3 2 2, with a rest after every note. That makes eight strokes and eight rests.",
+      "bak": "Did you follow the order 6, 5, 3, 2?",
+      "kurtarma": "If the order gets mixed up, go through it once just saying the numbers.",
+      "ipucu": "3 comes after 5: in slendro there is no 4 between them."
+     },
+     "hedef": {
+      "vurus": "X - X - X - X - X - X - X - X -",
+      "tempo": 80,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "slenthem-5",
+   "enstruman": "slenthem",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üç vuruş, bir boşluk: ngenyut dados",
+   "en": "Three strokes and a gap: ngenyut dados",
+   "alt": "Aynı kalıbın sıklaşan hâli",
+   "alt_en": "The denser form of the pattern",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "6 6 6 sus",
+     "anlatim": "Müzik ağırlaşınca slenthem her basamakta üç kez vurur, dördüncü sayıyı ezgiye bırakır. D 6 numaralı çubuktur. Bir, iki, üçte vur, dörtte sesi tut.",
+     "bak": "Dördüncü sayıda sessiz misin?",
+     "kontrol": "Üç ses ve ardından bir boşluk duyuluyor.",
+     "kurtarma": "Dörtte de vuruyorsan dördü sesli söyle ve sağ elini kaldır.",
+     "ipucu": "Dördüncü sayıda ana ezgi kendi sesini çalar.",
+     "en": {
+      "baslik": "6 6 6 rest",
+      "anlatim": "When the music broadens, the slenthem strikes three times on each step and leaves the fourth count to the melody. D is key 6. Strike on one, two, three and hold the key on four.",
+      "bak": "Are you silent on count four?",
+      "kurtarma": "If you strike on four as well, say four aloud and lift your right hand.",
+      "ipucu": "On count four the main melody plays its own note."
+     },
+     "hedef": {
+      "desen": "DDD-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "6'dan 5'e",
+     "anlatim": "Üç kez 6, sus, üç kez 5, sus. D 6, T 5 numaralı çubuktur. Boş sayıyı yeni çubuğa gitmek için kullan.",
+     "bak": "Boşlukta yeni çubuğun üstüne vardın mı?",
+     "kontrol": "İkinci üçlü bir basamak pesten geliyor.",
+     "kurtarma": "Yetişemiyorsan tempoyu düşür, boşluğu kısaltma.",
+     "ipucu": "Üçlünün son sesi de öncekiler kadar yumuşak olsun.",
+     "en": {
+      "baslik": "From 6 to 5",
+      "anlatim": "Three times 6, rest, three times 5, rest. D is 6 and T is 5. Use the empty count to travel to the new key.",
+      "bak": "Did you reach the new key during the gap?",
+      "kurtarma": "If you cannot get there in time, lower the tempo. Do not shorten the gap.",
+      "ipucu": "Keep the last of the three as soft as the others."
+     },
+     "hedef": {
+      "desen": "DDD-TTT-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört basamak in",
+     "anlatim": "X bir vuruştur. Şimdi kalıbı dört basamakta sürdür: 6 6 6 sus, 5 5 5 sus, 3 3 3 sus, 2 2 2 sus.",
+     "bak": "Her basamakta üç vuruş var mı?",
+     "kontrol": "Dört üçlü duyuluyor ve her biri bir öncekinden pes.",
+     "kurtarma": "Kaybolursan bir üçlünün başında bekle, oradan sürdür.",
+     "ipucu": "Lamba biçiminde ses ikiydi, dados biçiminde üç oldu.",
+     "en": {
+      "baslik": "Go down four steps",
+      "anlatim": "X is one stroke. Now keep the pattern going over four steps: 6 6 6 rest, 5 5 5 rest, 3 3 3 rest, 2 2 2 rest.",
+      "bak": "Are there three strokes on every step?",
+      "kurtarma": "If you get lost, wait for the start of a group of three and go on from there.",
+      "ipucu": "In the lamba form there were two notes, in dados there are three."
+     },
+     "hedef": {
+      "vurus": "X X X - X X X - X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "slenthem-6",
+   "enstruman": "slenthem",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir geçiş parçası",
+   "en": "A short piece with changes",
+   "alt": "Seyrek ezgi, lamba ve dados arka arkaya",
+   "alt_en": "Sparse melody, lamba and dados in a row",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Boşluğu dinle",
+     "anlatim": "Bir gamelan kaydı aç ya da bir arkadaşın sus 6 sus 5 ezgisini mırıldansın. Sen çalmadan dinle ve ezginin sustuğu anlarda elini havada hafifçe indir.",
+     "bak": "Elin sesle mi, sessizlikle mi iniyor?",
+     "kontrol": "Hareketin ezginin boşluklarına denk geliyor.",
+     "kurtarma": "Kayıtta ana ezgiyi seçemiyorsan arkadaşın mırıldansın, daha kolaydır.",
+     "ipucu": "Slenthem en önde, yumuşak çalgıların yanında durur.",
+     "en": {
+      "baslik": "Listen for the gap",
+      "anlatim": "Play a gamelan recording, or let a friend hum rest 6 rest 5. Listen without playing and lower your hand gently in the air where the melody rests.",
+      "bak": "Does your hand fall with the sound or with the silence?",
+      "kurtarma": "If you cannot pick out the main melody in a recording, ask a friend to hum it, which is easier.",
+      "ipucu": "The slenthem sits at the front with the soft instruments."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ezgiden eşliğe",
+     "anlatim": "Önce ezgiyi çal: sus 6 sus 5. Ardından lamba kalıbına geç: 6 sus 6 sus, 5 sus 5 sus. D 6, T 5 numaralı çubuktur. Toplam on iki sayı var.",
+     "bak": "Beşinci sayıda hemen 6'ya vurdun mu?",
+     "kontrol": "Önce boşlukla, sonra vuruşla başlayan iki bölüm duyuluyor.",
+     "kurtarma": "Geçişte şaşırıyorsan dördüncü ve beşinci sayıyı ayrı çalış.",
+     "ipucu": "Dörtten beşe geçerken 5'i tutmayı unutma.",
+     "en": {
+      "baslik": "From melody to accompaniment",
+      "anlatim": "Play the melody first: rest 6 rest 5. Then switch to the lamba pattern: 6 rest 6 rest, 5 rest 5 rest. D is 6 and T is 5. There are twelve counts in all.",
+      "bak": "Did you strike 6 right on count five?",
+      "kurtarma": "If the change confuses you, practise counts four and five on their own.",
+      "ipucu": "Remember to hold key 5 as you go from four to five."
+     },
+     "hedef": {
+      "desen": "-D-TD-D-T-T-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç bölümü bağla",
+     "anlatim": "Sırayla çal: sus 6 sus 5, sonra 6 sus 6 sus 5 sus 5 sus, en son 6 6 6 sus 5 5 5 sus. D 6, T 5. Yirmi sayılık küçük bir parça bu.",
+     "bak": "Her bölümde vuruş sayısı artıyor mu?",
+     "kontrol": "Parça seyrek başlıyor, sonunda sıklaşıyor.",
+     "kurtarma": "Nefessiz kalırsan bölümler arasında dört sayı bekle.",
+     "ipucu": "Sıralama bu ders için yazıldı, kalıplar gelenektendir.",
+     "en": {
+      "baslik": "Join three sections",
+      "anlatim": "Play in order: rest 6 rest 5, then 6 rest 6 rest 5 rest 5 rest, and last 6 6 6 rest 5 5 5 rest. D is 6, T is 5. It is a small piece of twenty counts.",
+      "bak": "Does each section have more strokes?",
+      "kurtarma": "If it feels breathless, wait four counts between sections.",
+      "ipucu": "The order was written for this lesson, the patterns are traditional."
+     },
+     "hedef": {
+      "desen": "-D-TD-D-T-T-DDD-TTT-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

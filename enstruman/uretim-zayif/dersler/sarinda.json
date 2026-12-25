@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "sarinda-1",
+      "enstruman": "sarinda",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dik duran küçük gövde",
+      "en": "A small body held upright",
+      "alt": "Tutuş, alttan kavranan yay, ilk sesler",
+      "alt_en": "The hold, the underhand bow, the first sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kucakta dik, omuzda sap",
+          "anlatim": "Sarinda, tek parça ağaçtan oyulan, alt yarısı deri kaplı yaylı bir halk çalgısıdır. Kucağında dik tut; gövde sana yaslansın, sapın üstü sol omzuna gelsin. Sol elin çalgıyı tutar, sağ elin yaya kalır.",
+          "bak": "Sapın üst ucu sol omzunda mı?",
+          "kontrol": "Çalgı dik, sağ elin serbest.",
+          "kurtarma": "Kayarsa gövdeyi kendine biraz daha yasla.",
+          "ipucu": "Dik gövde, sol omuz.",
+          "en": {
+            "baslik": "Upright in the lap, neck at the shoulder",
+            "anlatim": "The sarinda is a bowed folk instrument carved from one piece of wood, its lower half covered with skin. Hold it upright in your lap; let the body lean on you and the top of the neck reach your left shoulder. The left hand holds it and the right is kept for the bow.",
+            "bak": "Is the top of the neck at your left shoulder?",
+            "kurtarma": "If it slides, lean the body a little closer to you.",
+            "ipucu": "Upright body, left shoulder."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Avuç yukarı, uzun yay",
+          "anlatim": "Kavisli yayı avucun yukarı bakacak biçimde alttan tut. A yayı bir yöne çekmek, Y geri getirmektir. Orta teli seç; birde A, beşte Y çek, ikisi de dörder sayı sürsün.",
+          "bak": "Avucun yukarı mı bakıyor?",
+          "kontrol": "İki yönde de kesilmeyen bir ses var.",
+          "kurtarma": "Bileğin gerilirse yayı bırakıp elini salla.",
+          "ipucu": "Alttan tut, uzun çek.",
+          "en": {
+            "baslik": "Palm up, a long bow",
+            "anlatim": "Hold the curved bow from below, with your palm facing up. A means drawing the bow one way, Y bringing it back. Choose the middle string; draw A on one and Y on five, each lasting four counts.",
+            "bak": "Is your palm facing up?",
+            "kurtarma": "If the wrist tightens, put the bow down and shake your hand.",
+            "ipucu": "Hold from below, draw long."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "Orta telde A iki, Y iki sayı sürsün; sonra A dört sayı uzasın. Kuzey Bengal'de bu çalgının yay sesinde rüzgâr gibi bir hışırtı olduğu anlatılır. Hışırtıdan korkma, sesin parçası.",
+          "bak": "Son yay ötekilerin iki katı mı?",
+          "kontrol": "Kısa, kısa, uzun diye bir cümle var.",
+          "kurtarma": "Uzun yay yetmiyorsa onu daha yavaş başlat.",
+          "ipucu": "İki, iki, dört.",
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "On the middle string let A last two counts and Y two; then stretch A to four. In North Bengal people speak of a wind-like whisper in this instrument's bowing. Do not fear the whisper, it is part of the sound.",
+            "bak": "Is the last bow twice as long as the others?",
+            "kurtarma": "If the long bow runs out, begin it more slowly.",
+            "ipucu": "Two, two, four."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarinda-2",
+      "enstruman": "sarinda",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Üç telin adları",
+      "en": "The names of three strings",
+      "alt": "Bir telden ötekine geçmek",
+      "alt_en": "Moving from string to string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Byom, sur, cin",
+          "anlatim": "Kuzey Bengal'de üç tele byom, sur ve cin denir; sur, ezginin ana sesidir. Sıra: byom'da A, sur'da Y, cin'de A, yine sur'da Y. Her yay dört sayı. Telleri hocandan ya da akort eden kişiden öğren; tel gergindir, burguyu zorlama.",
+          "bak": "Yay tek tele mi değiyor?",
+          "kontrol": "Üç ayrı ses ve ortada dönülen bir ev var.",
+          "kurtarma": "İki tel birden ötüyorsa yayın açısını biraz değiştir.",
+          "ipucu": "Byom, sur, cin, sur.",
+          "en": {
+            "baslik": "Byom, sur, jin",
+            "anlatim": "In North Bengal the three strings are called byom, sur and jin; sur is the home note of the tune. The order: A on byom, Y on sur, A on jin, Y on sur again. Four counts per bow. Ask your teacher or whoever tunes it which is which; the strings are tight, so do not force the pegs.",
+            "bak": "Does the bow touch only one string?",
+            "kurtarma": "If two strings sound together, tilt the bow slightly.",
+            "ipucu": "Byom, sur, jin, sur."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - - A - - - Y - - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki sayıda bir tel",
+          "anlatim": "Aynı telleri iki sayılık yaylarla dolaş: byom, sur, cin, sur. Yön her telde değişir. Kolunu yayla birlikte oynat, çalgıyı sabit bırak. Bu dolaşma bir alıştırmadır.",
+          "bak": "Çalgı yerinde duruyor mu?",
+          "kontrol": "Dört ses eşit aralıkla geliyor.",
+          "kurtarma": "Geçişte takılırsan yalnız byom ve sur çal.",
+          "ipucu": "Tel değişir, sayı değişmez.",
+          "en": {
+            "baslik": "A string every two counts",
+            "anlatim": "Walk round the same strings with two-count bows: byom, sur, jin, sur. The direction changes on every string. Move the arm with the bow and leave the instrument still. This walk is an exercise.",
+            "bak": "Does the instrument stay in place?",
+            "kurtarma": "If the crossing catches, play only byom and sur.",
+            "ipucu": "The string changes, the count does not."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Evden çık, eve dön",
+          "anlatim": "İlk ölçü: sur, cin, sur ve bir sus. İkinci ölçü: sur, byom, sur ve bir sus. İlk ölçü A ile, ikincisi Y ile başlar. İki cümle de ana sesten çıkar, ana seste dinlenir.",
+          "bak": "İki ölçü de sur telinde mi bitiyor?",
+          "kontrol": "Aynı eve iki ayrı yoldan dönüyorsun.",
+          "kurtarma": "Kısa yayda tel kaçıyorsa yavaşla.",
+          "ipucu": "Çık, uğra, dön, sus.",
+          "en": {
+            "baslik": "Leave home, come home",
+            "anlatim": "First bar: sur, jin, sur and a rest. Second bar: sur, byom, sur and a rest. The first begins with A, the second with Y. Both phrases leave the home note and rest on it.",
+            "bak": "Do both bars end on the sur string?",
+            "kurtarma": "If you miss the string in the short bow, slow down.",
+            "ipucu": "Leave, visit, return, rest."
+          },
+          "hedef": {
+            "vurus": "A Y A - Y A Y -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarinda-3",
+      "enstruman": "sarinda",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Basmadan parmaklamak",
+      "en": "Fingering without pressing",
+      "alt": "Parmağı telin üzerinde kaydırmak",
+      "alt_en": "Gliding the finger on the string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Hafif kayan parmak",
+          "anlatim": "Sur telinde sekiz sayılık tek A çek. Sol parmağını telin üzerinde, bastırmadan, yukarıdan aşağı yavaşça kaydır. Perde yoktur; yer arama, sesin yolculuğunu dinle.",
+          "bak": "Parmak teli bastırmadan mı kayıyor?",
+          "kontrol": "Ses basamaksız değişiyor.",
+          "kurtarma": "Ses boğulursa parmağını daha hafif tut.",
+          "ipucu": "Hafif parmak, düzgün yay.",
+          "en": {
+            "baslik": "A light gliding finger",
+            "anlatim": "Draw a single A of eight counts on the sur string. Glide a left finger slowly along the string from top to bottom without pressing. There are no frets; do not look for places, listen to the sound travelling.",
+            "bak": "Does the finger glide without pressing?",
+            "kurtarma": "If the sound chokes, make the finger lighter.",
+            "ipucu": "Light finger, even bow."
+          },
+          "hedef": {
+            "vurus": "A - - - - - - -",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boş ve parmaklı",
+          "anlatim": "A yayında sur boş kalsın. Y yayında parmağını tele hafifçe değdir ve yerinde tut. İki sesi üst üste düşün: biri ev, öteki pencereden görünen yer. Parmak yerini kaynaklar vermez, kulağınla seç.",
+          "bak": "Y yayında parmak kıpırdamadan duruyor mu?",
+          "kontrol": "İki ayrı ve düzgün ses var.",
+          "kurtarma": "Ses cızırdıyorsa parmağını azıcık oynat.",
+          "ipucu": "Boş tel, dokunulan tel.",
+          "en": {
+            "baslik": "Open and fingered",
+            "anlatim": "Leave sur open during A. During Y touch the string lightly with a finger and hold it still. Think of the two sounds together: one is home, the other a place seen from the window. The sources give no finger places, so choose by ear.",
+            "bak": "Does the finger stay still during Y?",
+            "kurtarma": "If it buzzes, shift the finger a tiny bit.",
+            "ipucu": "Open string, touched string."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 58,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Seçtiğin sesi gez",
+          "anlatim": "Boş ses, dokunulan ses, boş ses, dokunulan ses: ikişer sayı. Ardından sekiz sayılık A içinde boş telden dokunulan sese kayarak git. Aynı yolu önce adımla, sonra kayarak almış olursun.",
+          "bak": "Kayış seçtiğin seste mi bitti?",
+          "kontrol": "Dört adım, sonra tek bir uzun kayış duyuluyor.",
+          "kurtarma": "Hedefi kaçırırsan önce onu tek başına bul.",
+          "ipucu": "Adım adım, sonra kay.",
+          "en": {
+            "baslik": "Travel to your chosen sound",
+            "anlatim": "Open, touched, open, touched: two counts each. Then, inside an A of eight counts, glide from the open string to the touched sound. You take the same road first in steps, then in a glide.",
+            "bak": "Did the glide end on your chosen sound?",
+            "kurtarma": "If you miss the target, find it alone first.",
+            "ipucu": "Step by step, then glide."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y - A - - - - - - -",
+            "tempo": 62,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarinda-4",
+      "enstruman": "sarinda",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Hem ezgi hem ritim",
+      "en": "Both tune and rhythm",
+      "alt": "Yayla tempo tutmak",
+      "alt_en": "Keeping time with the bow",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Vuran yay",
+          "anlatim": "Kuzey Bengal'in bhawaiya türkülerinde sarinda hem ezgiyi çalar hem ritmi tutar. Birde iki sayılık A, üç ve dörtte art arda iki kısa Y çek; ikisinin arasında yayı hafifçe durdur.",
+          "bak": "İki Y ayrı ayrı duyuluyor mu?",
+          "kontrol": "Uzun, kısa, kısa diye bir nabız var.",
+          "kurtarma": "İki Y birleşiyorsa araya küçük bir duruş koy.",
+          "ipucu": "Uzun git, iki kez dön.",
+          "en": {
+            "baslik": "The striking bow",
+            "anlatim": "In the bhawaiya songs of North Bengal the sarinda both plays the tune and keeps the rhythm. Draw an A of two counts on one, then two short Ys in a row on three and four, stopping the bow lightly between them.",
+            "bak": "Do you hear the two Ys apart?",
+            "kurtarma": "If the two Ys merge, put a tiny stop between them.",
+            "ipucu": "Go long, return twice."
+          },
+          "hedef": {
+            "vurus": "A - Y Y A - Y Y",
+            "tempo": 80,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Koşan yay",
+          "anlatim": "Sur telinde her sayıya bir yay koy. Birinci ve beşinci sayıyı biraz daha belirgin çek; ötekiler gölgede kalsın. Yayın yalnız ortasını kullanırsan kolun yorulmaz, yorulursa ara ver.",
+          "bak": "Birinci ve beşinci sayı öne çıkıyor mu?",
+          "kontrol": "Hafif bir koşu ve iki vurgu var.",
+          "kurtarma": "Vurgu dağılırsa sayıları söyleyerek çal.",
+          "ipucu": "Bir ve beş belirgin.",
+          "en": {
+            "baslik": "The running bow",
+            "anlatim": "Put one bow on every count on the sur string. Draw counts one and five a little more clearly and leave the others in the shade. If you use only the middle of the bow your arm will not tire; rest if it does.",
+            "bak": "Do counts one and five stand out?",
+            "kurtarma": "If the accents scatter, say the counts as you play.",
+            "ipucu": "One and five are clear."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 88,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Nabız ve dinlenme",
+          "anlatim": "İki ölçü uzun, kısa, kısa; ardından dört hızlı yay ve dört sayılık bir A. Son uzun yayda parmağını tele değdirip hafifçe kaydır. Ritim biter bitmez ezgiye geçmiş olursun.",
+          "bak": "Dört hızlı yay eşit mi?",
+          "kontrol": "Nabız duruyor ve yerini uzun bir ses alıyor.",
+          "kurtarma": "Son ölçüyü önce boş telde çal.",
+          "ipucu": "Nabız, koşu, dinlenme.",
+          "en": {
+            "baslik": "Pulse and rest",
+            "anlatim": "Two bars of long, short, short; then four quick bows and an A of four counts. In the last long bow touch the string and glide a little. The moment the rhythm ends you are back in the tune.",
+            "bak": "Are the four quick bows even?",
+            "kurtarma": "Play the last bar on the open string first.",
+            "ipucu": "Pulse, run, rest."
+          },
+          "hedef": {
+            "vurus": "A - Y Y A - Y Y A Y A Y A - - -",
+            "tempo": 80,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarinda-5",
+      "enstruman": "sarinda",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir türkü cümlesi",
+      "en": "A phrase of a song",
+      "alt": "Sus, soru ve uzun cevap",
+      "alt_en": "Rest, question and a long answer",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Boşluk bırak",
+          "anlatim": "İkişer sayılık A ve Y, iki sayı sus, iki kısa yay, ardından sekiz sayılık A. Susarken yay telden kalksın ama elin havada hazır beklesin. Boşluk, dinleyeni sonraki sese çeker.",
+          "bak": "Beş ve altıda sessizlik var mı?",
+          "kontrol": "Cümle duruyor, sonra uzun sese açılıyor.",
+          "kurtarma": "Erken başlıyorsan boşlukta beş altı de.",
+          "ipucu": "Söyle, sus, tamamla.",
+          "en": {
+            "baslik": "Leave a gap",
+            "anlatim": "A and Y of two counts each, two counts of rest, two short bows, then an A of eight counts. While resting lift the bow but keep the hand ready in the air. The gap draws the listener to the next sound.",
+            "bak": "Is there silence on five and six?",
+            "kurtarma": "If you start early, say five six in the gap.",
+            "ipucu": "Speak, rest, complete."
+          },
+          "hedef": {
+            "vurus": "A - Y - - - A Y A - - - - - - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki soru, bir cevap",
+          "anlatim": "Cin telinde A, Y, A ve sus; aynısını yinele. Sonra sur telinde sekiz sayılık Y ile cevap ver. Sorular kısa ve yukarıda asılı, cevap uzun ve evde olsun. Cümle bizim yazdığımız bir alıştırmadır.",
+          "bak": "Cevap sur telinde mi?",
+          "kontrol": "İki kısa soru, bir uzun cevap duyuluyor.",
+          "kurtarma": "Tel değişimi gecikirse susta yayı yerine taşı.",
+          "ipucu": "Sor, sor, cevapla.",
+          "en": {
+            "baslik": "Two questions, one answer",
+            "anlatim": "A, Y, A and rest on the jin string; repeat it. Then answer with a Y of eight counts on sur. Let the questions be short and left hanging, the answer long and at home. The phrase is an exercise we wrote.",
+            "bak": "Is the answer on the sur string?",
+            "kurtarma": "If the string change is late, move the bow during the rest.",
+            "ipucu": "Ask, ask, answer."
+          },
+          "hedef": {
+            "vurus": "A Y A - A Y A - Y - - - - - - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kapanış cümlesi",
+          "anlatim": "Üç uzun yay byom, sur ve cin tellerinde dörder sayı sürsün. Son ölçüde sur telinde Y, A, Y ve sus. Uzun yaylar yolu gösterir, üç kısa yay kapıyı kapatır.",
+          "bak": "Kısa yaylar sur telinde mi?",
+          "kontrol": "Yürüyüş üç kısa sesle bitiyor.",
+          "kurtarma": "Son ölçüyü ayrı çalışıp ekle.",
+          "ipucu": "Üç uzun, üç kısa, sus.",
+          "en": {
+            "baslik": "The closing phrase",
+            "anlatim": "Three long bows on byom, sur and jin last four counts each. In the last bar play Y, A, Y and a rest on sur. The long bows show the road and three short ones close the door.",
+            "bak": "Are the short bows on the sur string?",
+            "kurtarma": "Practise the last bar alone, then add it.",
+            "ipucu": "Three long, three short, rest."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - - A - - - Y A Y -",
+            "tempo": 70,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarinda-6",
+      "enstruman": "sarinda",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Ay ışığında sarinda",
+      "en": "The sarinda by moonlight",
+      "alt": "Dinle ve kendi parçanı çal",
+      "alt_en": "Listen and play your own piece",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Hüzünlü ses",
+          "anlatim": "Kuzey Bengal'de köşede duran sarindanın dolunay gecesi kendi kendine öttüğü söylenir; sesi tatlı ama hüzünlü bulunur. Bir bhawaiya kaydı aç. Kayan sesleri, yayın hışırtısını ve türkücünün sustuğu yerleri dinle.",
+          "bak": "Yayın hışırtısını duydun mu?",
+          "kontrol": "Kayan sesleri düz seslerden ayırabildin.",
+          "kurtarma": "Çalgı kalabalıkta kayboluyorsa yavaş bir türkü seç.",
+          "ipucu": "Hışırtı, kayış, boşluk.",
+          "en": {
+            "baslik": "A wistful sound",
+            "anlatim": "In North Bengal they say a sarinda left in a corner plays by itself on a full-moon night; its sound is called sweet but wistful. Open a bhawaiya recording. Listen for the glides, the whisper of the bow and the places where the singer rests.",
+            "bak": "Did you hear the whisper of the bow?",
+            "kurtarma": "If the instrument is lost in the crowd, choose a slow song.",
+            "ipucu": "Whisper, glide, gap."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ay doğuyor",
+          "anlatim": "Parçanın başı: sur telinde sekiz sayılık A, sonra sekiz sayılık Y. A boyunca tel boş kalsın, Y boyunca parmağını hafifçe kaydır. Çok yavaş başla; hışırtı sesten önce gelebilir.",
+          "bak": "Kayış yalnız ikinci yayda mı?",
+          "kontrol": "Düz bir ses, ardından kıvrılan bir ses var.",
+          "kurtarma": "Yay titrerse omzunu indir.",
+          "ipucu": "Önce düz, sonra kıvrım.",
+          "en": {
+            "baslik": "The moon rises",
+            "anlatim": "The start of the piece: an A of eight counts on sur, then a Y of eight counts. Leave the string open during A and glide a finger lightly during Y. Begin very slowly; the whisper may come before the note.",
+            "bak": "Is the glide only in the second bow?",
+            "kurtarma": "If the bow trembles, lower your shoulder.",
+            "ipucu": "First straight, then a curve."
+          },
+          "hedef": {
+            "vurus": "A - - - - - - - Y - - - - - - -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Gece türküsü",
+          "anlatim": "Uzun girişi çal, ardından iki ölçü uzun, kısa, kısa nabzı. Sonra A, Y, A ve bir sus, en sonda dört sayılık Y. Bütünü otuz iki sayıdır ve bu ders için yazıldı. Tel değiştirmek istersen önce sur ile öğren.",
+          "bak": "Nabız girişten hemen sonra mı başladı?",
+          "kontrol": "Sakin giriş, canlı orta, yumuşak son var.",
+          "kurtarma": "Üç bölümü ayrı ayrı oturt.",
+          "ipucu": "Ay, yol, ev.",
+          "en": {
+            "baslik": "A night song",
+            "anlatim": "Play the long opening, then two bars of the long, short, short pulse. Then A, Y, A and a rest, and at the end a Y of four counts. It makes thirty-two counts and was written for this lesson. Learn it on sur before you try changing strings.",
+            "bak": "Did the pulse begin right after the opening?",
+            "kurtarma": "Settle the three parts one by one.",
+            "ipucu": "Moon, road, home."
+          },
+          "hedef": {
+            "vurus": "A - - - - - - - Y - - - - - - - A - Y Y A - Y Y A Y A - Y - - -",
+            "tempo": 68,
+            "olcu": 4
+          }
+        }
+      ]
+    }
+  ]
+}

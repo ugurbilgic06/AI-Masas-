@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "kepyak-1",
+   "enstruman": "kepyak",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Ayakla çalınan levhalar",
+   "en": "Plates played with the foot",
+   "alt": "Yeri, tokmağı ve tek vuruş",
+   "alt_en": "Place, mallet and single stroke",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sandığın yanındaki levhalar",
+     "anlatim": "Kepyak, Cava gölge oyununda kuklacının çaldığı, kukla sandığına asılı üç ya da dört metal levhadır. Küçük tokmak cempala, sağ ayağın baş ve ikinci parmağı arasına sıkışır. Levhaların kenarı sert olabilir, yavaş dene.",
+     "bak": "Levhalar ayağının ucunda mı?",
+     "kontrol": "Tokmak iki ayak parmağının arasında duruyor.",
+     "kurtarma": "Tokmak düşüyorsa önce ayağını oynatmadan tut.",
+     "ipucu": "Kuklacının elleri kuklada, ritmi ayağındadır.",
+     "en": {
+      "baslik": "Plates beside the chest",
+      "anlatim": "The kepyak is a set of three or four metal plates hung on the puppet chest and played by the puppeteer in Javanese shadow theatre. A small mallet, the cempala, sits between the big and second toes of the right foot. Plate edges may be hard, so go slowly.",
+      "bak": "Are the plates at the tip of your foot?",
+      "kurtarma": "If the mallet drops, first just hold it without moving.",
+      "ipucu": "The puppeteer's hands hold puppets, the rhythm is in the foot."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tek vuruş: lamba",
+     "anlatim": "D levhalara bir vuruş demektir. Tek vuruşa lamba denir. Birde vur, sekize kadar sus; dokuzda bir daha vur ve on altıya kadar bekle. Ayağın zorlanırsa tokmağı eline al; dans eşliğinde kepyak elle çalınır.",
+     "bak": "Bacağın değil, ayağın mı hareket etti?",
+     "kontrol": "Uzak aralıkla iki kısa şakırtı duydun.",
+     "kurtarma": "Levhalar uzun sallanıyorsa daha hafif vur.",
+     "ipucu": "Az hareket yeter.",
+     "hedef": {
+      "desen": "D-------D-------",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Single stroke: lamba",
+      "anlatim": "D means one stroke on the plates. A single stroke is called lamba. Strike on one and rest until eight; strike again on nine and wait until sixteen. If your foot strains, take the mallet in your hand; for dance the kepyak is played by hand.",
+      "bak": "Did your foot move rather than your leg?",
+      "kurtarma": "If the plates swing for long, strike more lightly.",
+      "ipucu": "A small movement is enough."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Düzenli tek vuruşlar",
+     "anlatim": "Bir, üç, beş ve yedide vur. Topuğunu yerde tutup yalnız ayak ucunu oynatmayı dene; bu bizim önerimiz. Her şakırtı aynı uzunlukta olsun.",
+     "bak": "Aralar eşit mi?",
+     "kontrol": "Dört şakırtı eşit aralıkla geldi.",
+     "kurtarma": "Ayağın yorulursa dört vuruştan sonra dinlen.",
+     "ipucu": "Vuruş, bekleme, vuruş, bekleme.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Steady single strokes",
+      "anlatim": "Strike on one, three, five and seven. Try keeping the heel down and moving only the front of the foot; this is our own suggestion. Make every rattle equally long.",
+      "bak": "Are the gaps equal?",
+      "kurtarma": "If your foot tires, rest after four strokes.",
+      "ipucu": "Stroke, wait, stroke, wait."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kepyak-2",
+   "enstruman": "kepyak",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Çift vuruş: geter",
+   "en": "Double stroke: geter",
+   "alt": "Bir sayıya iki vuruş",
+   "alt_en": "Two strokes in one beat",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki eşit yarım",
+     "anlatim": "Geter, ikiz iki sestir. Bir sayıyı iki yarıma böl ve ikisine de vur: \"bir ve\". Sonra bir sayı bekle. Üçüncü sayıda aynısını yap. Toplam dört sayı.",
+     "bak": "İki vuruş birbirine yapıştı mı?",
+     "kontrol": "Çift, boşluk, çift, boşluk duyuluyor.",
+     "kurtarma": "Yapışıyorsa daha yavaş say.",
+     "ipucu": "Bir ve, bekle, üç ve, bekle.",
+     "hedef": {
+      "desen": "DD--DD--",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two equal halves",
+      "anlatim": "Geter is a twin sound. Split one beat into two halves and strike on both: \"one and\". Then wait one beat. Do the same on beat three. Four beats in all.",
+      "bak": "Did the two strokes merge?",
+      "kurtarma": "If they merge, count more slowly.",
+      "ipucu": "One and, wait, three and, wait."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tek mi, çift mi",
+     "anlatim": "Birinci sayıda tek vuruş, üçüncü sayıda çift vuruş yap. İkinci ve dördüncü sayılar boş. Lamba ile geteri yan yana duyacaksın. İki kez çal.",
+     "bak": "İkisi arasındaki farkı duyuyor musun?",
+     "kontrol": "Bir tek, bir çift ses sırayla geliyor.",
+     "kurtarma": "Çift geç kalıyorsa üçten hemen önce ayağını hazırla.",
+     "ipucu": "Lamba tek, geter çift.",
+     "hedef": {
+      "desen": "D---DD--D---DD--",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Single or double",
+      "anlatim": "Play a single stroke on beat one and a double on beat three. Beats two and four are empty. You will hear lamba and geter side by side. Play it twice.",
+      "bak": "Can you hear the difference?",
+      "kurtarma": "If the double is late, prepare your foot just before three.",
+      "ipucu": "Lamba is single, geter is double."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızlanma işareti",
+     "anlatim": "Kuklacı geter ile hızlı parçalar ister ya da çalan müziği hızlandırır. Dört sayının her birine çift vuruş koy. Sekiz ses olacak. Emir verir gibi net, ama sert olmadan çal.",
+     "bak": "Sekiz vuruş da ayrı ayrı duyuldu mu?",
+     "kontrol": "Dört çift, aralıksız sıralandı.",
+     "kurtarma": "Ayağın sertleşiyorsa iki çift çalıp dur.",
+     "ipucu": "İşaret net olmalı, gürültülü değil.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 56,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The signal to speed up",
+      "anlatim": "With geter the puppeteer calls for fast pieces or speeds up the music. Put a double stroke on each of four beats. That makes eight sounds. Play clearly, as if giving an order, but not harshly.",
+      "bak": "Did you hear all eight strokes?",
+      "kurtarma": "If your foot stiffens, play two doubles and stop.",
+      "ipucu": "A signal should be clear, not noisy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kepyak-3",
+   "enstruman": "kepyak",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üçlü işaret: rangkep",
+   "en": "The triple signal: rangkep",
+   "alt": "Bir geter, bir lamba",
+   "alt_en": "One geter, one lamba",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki kısa, bir uzun",
+     "anlatim": "Rangkep üç sestir: önce geter, hemen ardından lamba. Birinci sayıyı iki yarıma bölüp ikisine de vur, ikinci sayıda bir kez vur. Üç ve dört boş kalsın.",
+     "bak": "Üçüncü ses ikinci sayıya mı düştü?",
+     "kontrol": "Kısa, kısa, uzun diye üç ses duydun.",
+     "kurtarma": "Eşit çıkıyorsa \"bir ve iki\" diye söyle.",
+     "ipucu": "Bir ve iki.",
+     "hedef": {
+      "desen": "DDD-----",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two short, one long",
+      "anlatim": "Rangkep has three sounds: a geter followed at once by a lamba. Split beat one into two halves and strike both, then strike once on beat two. Leave three and four empty.",
+      "bak": "Did the third sound fall on beat two?",
+      "kurtarma": "If they come out equal, say \"one and two\".",
+      "ipucu": "One and two."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Konuşmanın arasına",
+     "anlatim": "Rangkep kuklaların konuşmasını böler, konunun değiştiğini bildirir. Sekiz sayı say: birinci ve beşinci sayıda rangkep başlat. Aradaki iki boş sayıda içinden kısa bir cümle söyle.",
+     "bak": "Boş sayılarda ayağın durdu mu?",
+     "kontrol": "Üçlü işaret iki kez, arada sessizlikle geldi.",
+     "kurtarma": "Cümle uzarsa iki sözcükle yetin.",
+     "ipucu": "İşaret, söz, işaret, söz.",
+     "hedef": {
+      "desen": "DDD-----DDD-----",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Between the lines of speech",
+      "anlatim": "Rangkep separates the puppets' speech and shows that the subject changes. Count eight beats: start a rangkep on beats one and five. In the two empty beats between, say a short sentence in your head.",
+      "bak": "Did your foot rest on the empty beats?",
+      "kurtarma": "If the sentence is too long, use two words.",
+      "ipucu": "Signal, words, signal, words."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç işareti sırala",
+     "anlatim": "On iki sayı var. Birde lamba, beşte geter, dokuzda rangkep çal; hepsinden sonra bekle. Bir, iki ve üç sesli işaretler büyüyerek gelir. Sıralamayı biz yazdık.",
+     "bak": "Her işaretin adını söyleyebildin mi?",
+     "kontrol": "Önce bir, sonra iki, sonra üç ses duydun.",
+     "kurtarma": "Karışırsa ayağını oynatmadan adları sırayla söyle.",
+     "ipucu": "Lamba, geter, rangkep.",
+     "hedef": {
+      "desen": "D-------DD------DDD-----",
+      "tempo": 72,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Three signals in a row",
+      "anlatim": "There are twelve beats. Play lamba on one, geter on five and rangkep on nine, waiting after each. Signals of one, two and three sounds grow in turn. We wrote this order.",
+      "bak": "Could you name each signal?",
+      "kurtarma": "If you get lost, say the names in order without moving.",
+      "ipucu": "Lamba, geter, rangkep."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kepyak-4",
+   "enstruman": "kepyak",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Kesintisiz şakırtı: nyisir",
+   "en": "Steady rattle: nyisir",
+   "alt": "Boşlukları aynı hızda doldur",
+   "alt_en": "Fill gaps at an even speed",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Cer, cer, cer",
+     "anlatim": "Nyisir, sabit hızda süren vuruşlardır; kaynak sesini cer-cer-cer diye yazar. Sekiz sayı boyunca her sayıda bir kez vur. Amaç yüksek ses değil, hiç değişmeyen aralıktır.",
+     "bak": "Son vuruşta hız aynı mı?",
+     "kontrol": "Sekiz eşit şakırtı duydun.",
+     "kurtarma": "Hızlanıyorsan her vuruşta sayıyı sesli söyle.",
+     "ipucu": "Tarak gibi düzgün.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Cer, cer, cer",
+      "anlatim": "Nyisir means strokes at a steady speed; the source writes the sound as cer-cer-cer. Strike once on every count for eight counts. The aim is not volume but an interval that never changes.",
+      "bak": "Is the speed the same at the end?",
+      "kurtarma": "If you rush, say the count aloud with each stroke.",
+      "ipucu": "Even as a comb."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kukla kıpırdarken",
+     "anlatim": "Nyisir, hızlı müzikte kukla hareketleri arasındaki boşlukları doldurur. Bir elini kukla gibi yavaşça gezdir, ayağın on altı sayı boyunca vursun. Elin hızı ayağını etkilemesin.",
+     "bak": "Elin yavaşlayınca ayağın da yavaşladı mı?",
+     "kontrol": "El serbest gezerken ayak düzenli kaldı.",
+     "kurtarma": "Zorsa elini kucağında tut, yalnız ayakla çal.",
+     "ipucu": "El anlatır, ayak sayar.",
+     "hedef": {
+      "desen": "DDDDDDDDDDDDDDDD",
+      "tempo": 84,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "While the puppet moves",
+      "anlatim": "Nyisir fills the gaps between puppet movements in fast music. Move one hand slowly like a puppet while your foot strikes for sixteen counts. Do not let the hand change the speed of the foot.",
+      "bak": "Did your foot slow down with your hand?",
+      "kurtarma": "If it is hard, rest your hand and play with the foot only.",
+      "ipucu": "The hand tells, the foot counts."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Akışa geter kat",
+     "anlatim": "Dört sayı tek tek vur, sonra iki sayıya çift vuruş koy, son iki sayıda dur. Düzenli akışın içinden bir işaret çıkar. Sayma hızın hiç değişmez. Bu bizim alıştırmamız.",
+     "bak": "Çiftler sayının içine sığdı mı?",
+     "kontrol": "Dört tek, iki çift, ardından sessizlik geldi.",
+     "kurtarma": "Çiftler taşıyorsa bütün sayıyı yavaşlat.",
+     "ipucu": "Dört tek, iki çift, dur.",
+     "hedef": {
+      "desen": "D-D-D-D-DDDD----",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Add a geter to the flow",
+      "anlatim": "Strike once on each of four beats, then put double strokes on two beats, and rest for the last two. A signal rises out of the steady flow. Your counting speed never changes. This is our own exercise.",
+      "bak": "Did the doubles fit inside the beat?",
+      "kurtarma": "If they spill over, slow the whole count.",
+      "ipucu": "Four singles, two doubles, stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kepyak-5",
+   "enstruman": "kepyak",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Kısa kısa uzun: minjal",
+   "en": "Short short long: minjal",
+   "alt": "Bir müzik isteme kalıbı",
+   "alt_en": "A pattern that calls for music",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Minjali dinleyerek kur",
+     "anlatim": "Minjal, bir bölünmüş bir de düz vuruşun yan yana gelmesidir. İki kez arka arkaya çalınır: \"bir ve iki, üç ve dört\". Birinci ve üçüncü sayı bölünür, iki ve dört düz kalır.",
+     "bak": "Düz sayılarda tek mi vurdun?",
+     "kontrol": "Kısa kısa uzun sesi iki kez, boşluksuz geldi.",
+     "kurtarma": "Bölünme kayarsa \"ve\" sözünü abart.",
+     "ipucu": "Bir ve iki, üç ve dört.",
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Build minjal by ear",
+      "anlatim": "Minjal puts a split stroke next to a plain one. It is played twice in a row: \"one and two, three and four\". Beats one and three are split, two and four are plain.",
+      "bak": "Did you strike once on the plain beats?",
+      "kurtarma": "If the split drifts, exaggerate the word \"and\".",
+      "ipucu": "One and two, three and four."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Müziği çağır",
+     "anlatim": "Kuklacı minjal ile srepeg adlı hareketli parçayı ister. Önce dört sayı bekle, sonra minjali iki kez çal. Son vuruştan sonra çalgıcılar girecekmiş gibi dur ve dinle.",
+     "bak": "İlk dört sayı sessiz mi geçti?",
+     "kontrol": "Sessizliğin ardından altı sesli çağrı geldi.",
+     "kurtarma": "Erken giriyorsan bekleme sayılarını fısılda.",
+     "ipucu": "Bekle, çağır, dinle.",
+     "hedef": {
+      "desen": "--------DDD-DDD-",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Call the music",
+      "anlatim": "With minjal the puppeteer calls for a lively piece named srepeg. First wait four beats, then play minjal twice. After the last stroke stop and listen as if the musicians were about to come in.",
+      "bak": "Did the first four beats pass in silence?",
+      "kurtarma": "If you come in early, whisper the waiting counts.",
+      "ipucu": "Wait, call, listen."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çağrıdan akışa",
+     "anlatim": "İki kez minjal çal, ardından dört sayı düzenli tek vuruşla sürdür. Sanki müzik gelmiş, sen de ona katılmışsın. Aralarda boşluk bırakma. Birleşimi biz yazdık.",
+     "bak": "Akış çağrıyla aynı hızda mı?",
+     "kontrol": "Çağrı bitince dört düz şakırtı geldi.",
+     "kurtarma": "Geçişte duruyorsan yalnız dördüncü ve beşinci sayıyı çalış.",
+     "ipucu": "Çağır, katıl.",
+     "hedef": {
+      "desen": "DDD-DDD-D-D-D-D-",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "From call to flow",
+      "anlatim": "Play minjal twice, then continue for four beats with steady single strokes. It is as if the music arrived and you joined it. Leave no gap between. We wrote this combination.",
+      "bak": "Is the flow at the same speed as the call?",
+      "kurtarma": "If you stop at the change, practise only beats four and five.",
+      "ipucu": "Call, join."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kepyak-6",
+   "enstruman": "kepyak",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir sahne",
+   "en": "A small scene",
+   "alt": "Başlat, hareket ettir, bitir",
+   "alt_en": "Start, move, finish",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Bir gösteride kulak kesil",
+     "anlatim": "Bir wayang kulit kaydı aç. Metal şakırtıyı ve tahta sandığın tok sesini ayır; kuklacı ikisini de çalar. Konuşma arasında üçlü, dövüşte sert tek vuruş ara. Kaydı orta seste dinle.",
+     "bak": "Şakırtı mı önce geldi, müzik mi?",
+     "kontrol": "En az bir işaretten sonra müziğin değiştiğini duydun.",
+     "kurtarma": "Bulamıyorsan kuklaların konuştuğu bir bölüm seç.",
+     "ipucu": "Şakırtı metal, tok ses tahtadır.",
+     "en": {
+      "baslik": "Listen to a performance",
+      "anlatim": "Open a wayang kulit recording. Tell the metal rattle from the dull knock of the wooden chest; the puppeteer plays both. Look for triples between speech and hard single strokes in fights. Keep the volume moderate.",
+      "bak": "Which came first, the rattle or the music?",
+      "kurtarma": "If you cannot find it, choose a part where puppets talk.",
+      "ipucu": "The rattle is metal, the knock is wood."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sahne: giriş ve hareket",
+     "anlatim": "Dört sayılık bölümler kur. Önce iki minjal ile müziği iste. Sonra dört düzenli vuruşla kuklayı yürüt. En sonda rangkep ile sözü başlat, iki sayı bekle. Sahneyi biz yazdık.",
+     "bak": "Üç bölümü ayırt edebildin mi?",
+     "kontrol": "Çağrı, yürüyüş ve üçlü işaret sırayla geldi.",
+     "kurtarma": "Karışırsa her bölümü tek başına çal.",
+     "ipucu": "Çağır, yürüt, konuştur.",
+     "hedef": {
+      "desen": "DDD-DDD-D-D-D-D-DDD-----",
+      "tempo": 66,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Scene: entry and movement",
+      "anlatim": "Build sections of four beats. First call the music with two minjals. Then walk the puppet with four steady strokes. At the end start the speech with a rangkep and wait two beats. We wrote the scene.",
+      "bak": "Could you tell the three sections apart?",
+      "kurtarma": "If it blurs, play each section alone.",
+      "ipucu": "Call, walk, speak."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sahneyi kapat",
+     "anlatim": "Kepyak, parçanın biteceğini de haber verir. Dört sayı düzenli vur, iki sayı çift vur, bir tek vuruşla kapat ve bir sayı sus. Son sesten sonra ayağını levhalardan uzak tut.",
+     "bak": "Kapanış vuruşu tek ve net mi?",
+     "kontrol": "Düzenli, sık, tek ve sessizlik duydun.",
+     "kurtarma": "Son tek kayboluyorsa çiftlerden sonra içinden \"dur\" de.",
+     "ipucu": "Bitiş de bir işarettir.",
+     "hedef": {
+      "desen": "D-D-D-D-DDDDD---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Close the scene",
+      "anlatim": "The kepyak also announces that a piece is about to end. Strike steadily for four beats, double for two beats, close with one single stroke and rest one beat. Keep your foot off the plates after the last sound.",
+      "bak": "Is the closing stroke single and clear?",
+      "kurtarma": "If the last one gets lost, say \"stop\" in your head after the doubles.",
+      "ipucu": "An ending is a signal too."
+     }
+    }
+   ]
+  }
+ ]
+}

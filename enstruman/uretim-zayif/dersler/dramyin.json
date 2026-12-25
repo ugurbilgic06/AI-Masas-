@@ -1,0 +1,499 @@
+{
+  "dersler": [
+    {
+      "id": "dramyin-1",
+      "enstruman": "dramyin",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "La, Re, Sol",
+      "en": "La, re, sol",
+      "alt": "Tutuş ve üç açık çift tel",
+      "alt_en": "Holding it and the three open pairs",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövde sağ bacakta",
+          "anlatim": "Dramyin, Himalaya'nın perdesiz halk lavtasıdır; dranyen de denir. Yere ya da sandalyeye otur. Gövdeyi eğik olarak sağ bacağına koy, sap sola yukarı baksın. Sol elin sapı tutsun, sağ eline pena al.",
+          "bak": "Sol başparmağın tellerin üstünden uzak mı?",
+          "kontrol": "Sap solda, gövde sağ bacağında duruyor.",
+          "kurtarma": "Çalgı kayıyorsa gövdeyi bacağında biraz yatır.",
+          "ipucu": "Gövde sağda, sap sol yukarıda.",
+          "en": {
+            "baslik": "Body on the right leg",
+            "anlatim": "The dramyin is the fretless folk lute of the Himalayas, also called dranyen. Sit on the floor or a chair. Rest the body at a slant on your right leg with the neck pointing up to the left. Hold the neck with your left hand and take a pick in your right.",
+            "bak": "Is your left thumb clear of the strings?",
+            "kurtarma": "If the instrument slides, tilt the body a little on your leg.",
+            "ipucu": "Body right, neck up to the left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç çift tel",
+          "anlatim": "Bu derslerde altı telli Tibet dramyini var. Teller ikişer ikişer durur: La çifti D3, ortadaki Re çifti G3, Sol çifti C3. Akort cihazıyla denetle. Yüksekliği çalgıdan çalgıya değişir; teli zorlayıp germe.",
+          "bak": "Çiftlerin iki teli aynı sesi mi veriyor?",
+          "kontrol": "Üç çiftten üç ayrı ses duyuyorsun, en incesi ortada.",
+          "kurtarma": "Bir çift dalgalıysa bilen birinden akort yardımı al.",
+          "ipucu": "La, Re, Sol: ortadaki en ince.",
+          "en": {
+            "baslik": "Three pairs of strings",
+            "anlatim": "These lessons use the six-string Tibetan dramyin. The strings lie in pairs: the La pair is D3, the middle Re pair G3 and the Sol pair C3. Check with a tuner. The exact pitch differs from one instrument to another; do not force a string tighter.",
+            "bak": "Do the two strings of each pair match?",
+            "kurtarma": "If a pair sounds wavy, ask someone who knows to help with tuning.",
+            "ipucu": "La, re, sol: the middle one is highest."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortadaki Re",
+          "anlatim": "Sol elin yalnız sapı tutsun. Penayla ortadaki çiftin iki telini birlikte çal. Ses G3. Birde çal, ikide dinle; aynısını bir kez daha yap.",
+          "bak": "Pena iki telden birden geçiyor mu?",
+          "kontrol": "İki tel tek ses gibi çınlıyor.",
+          "kurtarma": "Tek tel duyuluyorsa penayı biraz daha uzağa götür.",
+          "ipucu": "İki tel, tek ses.",
+          "hedef": {
+            "notalar": "G3 G3",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "ortadaki (Re) açık çift"
+          },
+          "en": {
+            "baslik": "Re in the middle",
+            "anlatim": "Let your left hand only hold the neck. With the pick play both strings of the middle pair together. The note is G3. Play on one, listen on two; do it once more.",
+            "bak": "Does the pick cross both strings?",
+            "kurtarma": "If you hear only one string, carry the pick a little further.",
+            "ipucu": "Two strings, one sound.",
+            "yer": "open middle (re) pair"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç açık ses",
+          "anlatim": "Şimdi üç çifti sırayla çal: Sol çifti C3, La çifti D3, Re çifti G3. İlk ikisi birer sayı, sonuncusu iki sayı sürsün.",
+          "bak": "Her seferinde doğru çifte mi gidiyorsun?",
+          "kontrol": "Ses her adımda inceliyor.",
+          "kurtarma": "Çifti kaçırıyorsan önce yavaşça yerlerine bak.",
+          "ipucu": "Sol, La, Re.",
+          "hedef": {
+            "notalar": "C3 D3 G3",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "açık çiftler: Sol, La, Re"
+          },
+          "en": {
+            "baslik": "Three open sounds",
+            "anlatim": "Now play the three pairs in turn: the Sol pair C3, the La pair D3, the Re pair G3. The first two last one count each, the last one two counts.",
+            "bak": "Do you reach the right pair each time?",
+            "kurtarma": "If you miss a pair, look at their places slowly first.",
+            "ipucu": "Sol, la, re.",
+            "yer": "open pairs: sol, la, re"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dramyin-2",
+      "enstruman": "dramyin",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İn ve çık",
+      "en": "Down and up",
+      "alt": "Penanın iki yönü",
+      "alt_en": "Two directions of the pick",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı, sonra yukarı",
+          "anlatim": "A penanın aşağı, Y yukarı gidişi. Ortadaki Re çiftinde birde A, üçte Y çal, ikide ve dörtte dinle. Dramyinde alışılmış vuruş böyle inip çıkar.",
+          "bak": "Üçüncü sayıda pena yukarı mı gidiyor?",
+          "kontrol": "İki yönde de aynı ses çıkıyor.",
+          "kurtarma": "Yukarı giderken takılıyorsa penayı gevşek tut.",
+          "ipucu": "İn, dinle, çık, dinle.",
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Down, then up",
+            "anlatim": "A is the pick going down, Y is the pick coming up. On the middle re pair play A on one and Y on three, and listen on two and four. This down-and-up is the standard stroke of the dramyin.",
+            "bak": "Does the pick go up on three?",
+            "kurtarma": "If it catches on the way up, hold the pick loosely.",
+            "ipucu": "Down, listen, up, listen."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı daha gür",
+          "anlatim": "Şimdi boşluksuz: A Y A Y. Aşağı vuruş doğal olarak daha gür, yukarı vuruş daha hafif olsun. Böylece bir ve üç kendiliğinden öne çıkar.",
+          "bak": "Bir ve üç daha gür mü?",
+          "kontrol": "Gür, hafif, gür, hafif diye giden bir ses var.",
+          "kurtarma": "Hepsi aynıysa yukarı vuruşta elini gevşet.",
+          "ipucu": "Gür in, hafif çık.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Louder going down",
+            "anlatim": "Now without gaps: A Y A Y. Let the down-stroke be naturally louder and the up-stroke lighter. One and three then stand out by themselves.",
+            "bak": "Are one and three louder?",
+            "kurtarma": "If they are all the same, relax your hand on the up-stroke.",
+            "ipucu": "Down loud, up light."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çift değiştir",
+          "anlatim": "La çiftinde iki vuruş, Sol çiftinde iki vuruş: D3 D3 C3 C3. Her sayıda bir vuruş yap, ilki aşağı, ikincisi yukarı. Sonra bir kez Re çiftini çal ve iki sayı dinle.",
+          "bak": "Tel değiştirirken inip çıkma sırası sürüyor mu?",
+          "kontrol": "İki, iki ve bir uzun ses duyuyorsun.",
+          "kurtarma": "Sıra bozulursa önce yalnız sağ elini çalış.",
+          "ipucu": "La La, Sol Sol, Re.",
+          "hedef": {
+            "notalar": "D3 D3 C3 C3 G3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60,
+            "yer": "açık çiftler: La, Sol, Re"
+          },
+          "en": {
+            "baslik": "Change pairs",
+            "anlatim": "Two strokes on the la pair, two on the sol pair: D3 D3 C3 C3. One stroke per count, the first down, the second up. Then play the re pair once and listen for two counts.",
+            "bak": "Does the down-up order go on when you change strings?",
+            "kurtarma": "If the order breaks, practise the right hand alone first.",
+            "ipucu": "La la, sol sol, re.",
+            "yer": "open pairs: la, sol, re"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dramyin-3",
+      "enstruman": "dramyin",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İşaret parmağı",
+      "en": "The index finger",
+      "alt": "Si ve Mi heceleri",
+      "alt_en": "The syllables ti and mi",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La'dan Si'ye",
+          "anlatim": "Sol işaret parmağınla La çiftine bas; ses E3 olur, hecesi Si. Perde olmadığı için yeri akort cihazıyla ya da kulağınla ara. Açık D3, basılı E3, sonra yine D3 ve E3.",
+          "bak": "Parmağın iki teli birden bastırıyor mu?",
+          "kontrol": "Ses bir basamak çıkıp iniyor.",
+          "kurtarma": "Kalın kalırsa parmağını gövdeye doğru azıcık kaydır.",
+          "ipucu": "Açık, bas, açık, bas.",
+          "hedef": {
+            "notalar": "D3 E3 D3 E3",
+            "sureler": "1 1 1 1",
+            "tempo": 56,
+            "yer": "La çifti: açık, işaret, açık, işaret"
+          },
+          "en": {
+            "baslik": "From la to ti",
+            "anlatim": "Press the la pair with your left index finger; it becomes E3, the syllable ti. With no frets, find the place with a tuner or by ear. Open D3, pressed E3, then D3 and E3 again.",
+            "bak": "Does your finger press both strings?",
+            "kurtarma": "If it is too low, slide slightly toward the body.",
+            "ipucu": "Open, press, open, press.",
+            "yer": "la pair: open, index, open, index"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re'den Mi'ye",
+          "anlatim": "Aynı parmak bu kez ortadaki çifte bassın. Açık G3 hecesi Re, basılı A3 hecesi Mi. Re, Mi, sonra iki sayı Re çal.",
+          "bak": "İşaret parmağın yalnız ortadaki çiftte mi?",
+          "kontrol": "Mi, Re'den bir basamak ince.",
+          "kurtarma": "Komşu tel boğuluyorsa parmağını biraz dik tut.",
+          "ipucu": "Re, Mi, Re.",
+          "hedef": {
+            "notalar": "G3 A3 G3",
+            "sureler": "1 1 2",
+            "tempo": 56,
+            "yer": "Re çifti: açık, işaret, açık"
+          },
+          "en": {
+            "baslik": "From re to mi",
+            "anlatim": "Now let the same finger press the middle pair. Open G3 is re, pressed A3 is mi. Play re, mi, then re for two counts.",
+            "bak": "Is your index finger only on the middle pair?",
+            "kurtarma": "If the next string is muffled, hold your finger a little more upright.",
+            "ipucu": "Re, mi, re.",
+            "yer": "re pair: open, index, open"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir parmak, iki çift",
+          "anlatim": "La, Si, Re, Mi: D3 E3 G3 A3. İşaret parmağın önce La çiftine, sonra Re çiftine basar. Son sesi iki sayı tut. Önce heceleri söyle, sonra çal.",
+          "bak": "Parmağın açık seslerde kalkıyor mu?",
+          "kontrol": "Dört ses de basamak basamak inceliyor.",
+          "kurtarma": "Karışırsa heceleri çalmadan söyle.",
+          "ipucu": "Açık, bas, açık, bas.",
+          "hedef": {
+            "notalar": "D3 E3 G3 A3",
+            "sureler": "1 1 1 2",
+            "tempo": 56,
+            "yer": "La çifti: açık, işaret; Re çifti: açık, işaret"
+          },
+          "en": {
+            "baslik": "One finger, two pairs",
+            "anlatim": "La, ti, re, mi: D3 E3 G3 A3. Your index presses the la pair first, then the re pair. Hold the last note for two counts. Sing the syllables first, then play.",
+            "bak": "Does your finger lift for the open notes?",
+            "kurtarma": "If you get mixed up, sing the syllables without playing.",
+            "ipucu": "Open, press, open, press.",
+            "yer": "la pair: open, index; re pair: open, index"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dramyin-4",
+      "enstruman": "dramyin",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Orta parmak Do'yu bulur",
+      "en": "The middle finger finds do",
+      "alt": "Do, Re, Mi, Fa tamamlanır",
+      "alt_en": "Completing do, re, mi, fa",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Do'nun yeri",
+          "anlatim": "Orta parmağınla La çiftine bas; ses F3, hecesi Do. Sol elin yalnız iki parmak kullanır: işaret ve orta. La, Si, Do çal, Do'yu iki sayı tut.",
+          "bak": "Orta parmak işaretten sonra mı geliyor?",
+          "kontrol": "Do, Si'nin hemen üstünde, yarım basamak ince.",
+          "kurtarma": "Do kalınsa orta parmağını gövdeye doğru kaydır.",
+          "ipucu": "Açık, işaret, orta.",
+          "hedef": {
+            "notalar": "D3 E3 F3",
+            "sureler": "1 1 2",
+            "tempo": 56,
+            "yer": "La çifti: açık, işaret, orta"
+          },
+          "en": {
+            "baslik": "The place of do",
+            "anlatim": "Press the la pair with your middle finger; the note is F3, the syllable do. Your left hand uses only two fingers, index and middle. Play la, ti, do and hold do for two counts.",
+            "bak": "Does the middle finger follow the index?",
+            "kurtarma": "If do is too low, slide the middle finger toward the body.",
+            "ipucu": "Open, index, middle.",
+            "yer": "la pair: open, index, middle"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa'nın yeri",
+          "anlatim": "Aynı iş ortadaki çiftte: açık Re G3, işaret Mi A3, orta parmak Fa B♭3 (Si bemol sesi). Fa'yı iki sayı tut.",
+          "bak": "Aynı iki parmağı mı kullandın?",
+          "kontrol": "Üç ses de sırayla inceliyor.",
+          "kurtarma": "Fa bulanıksa parmağınla iki teli de tam bastır.",
+          "ipucu": "Aynı parmaklar, başka çift.",
+          "hedef": {
+            "notalar": "G3 A3 Bb3",
+            "sureler": "1 1 2",
+            "tempo": 56,
+            "yer": "Re çifti: açık, işaret, orta"
+          },
+          "en": {
+            "baslik": "The place of fa",
+            "anlatim": "The same work on the middle pair: open re is G3, index mi is A3, middle finger fa is B♭3 (B flat). Hold fa for two counts.",
+            "bak": "Did you use the same two fingers?",
+            "kurtarma": "If fa is unclear, press both strings fully.",
+            "ipucu": "Same fingers, another pair.",
+            "yer": "re pair: open, index, middle"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do Re Mi Fa",
+          "anlatim": "Şimdi iki çift birlikte: Do orta parmakla La çiftinde, Re açık, Mi işaret, Fa orta. Dört sesi birer sayı çal, sonra Do'ya dön ve iki sayı tut.",
+          "bak": "Do'dan Re'ye geçerken parmağın kalkıyor mu?",
+          "kontrol": "'Do re mi fa do' diye söyleyebiliyorsun.",
+          "kurtarma": "Dönüş zorsa yalnız Fa ile Do arasını çalış.",
+          "ipucu": "Orta, açık, işaret, orta.",
+          "hedef": {
+            "notalar": "F3 G3 A3 Bb3 F3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 56,
+            "yer": "Do: La çifti, orta; Re, Mi, Fa: Re çifti, açık, işaret, orta"
+          },
+          "en": {
+            "baslik": "Do re mi fa",
+            "anlatim": "Now both pairs together: do with the middle finger on the la pair, re open, mi index, fa middle. Play the four notes one count each, then return to do and hold it two counts.",
+            "bak": "Does your finger lift from do to re?",
+            "kurtarma": "If the return is hard, practise only fa to do.",
+            "ipucu": "Middle, open, index, middle.",
+            "yer": "do: la pair, middle; re, mi, fa: re pair, open, index, middle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dramyin-5",
+      "enstruman": "dramyin",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aşağı atlayan dizi",
+      "en": "The scale that jumps down",
+      "alt": "Önce söyle, sonra çal",
+      "alt_en": "Sing first, then play",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Heceleri söyle",
+          "anlatim": "Tibet okullarında ezgi önce heceyle söylenir. Çalgıyı bırak: her X'te el çırpıp bir hece söyle. Do re mi fa sol la si, sonra bir sayı sus.",
+          "bak": "Her çırpmada bir hece mi var?",
+          "kontrol": "Yedi hece ve bir sessizlik sayıyorsun.",
+          "kurtarma": "Nefesin yetmezse 'fa'dan sonra soluk al.",
+          "ipucu": "Önce ses, sonra tel.",
+          "hedef": {
+            "vurus": "X X X X X X X -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Sing the syllables",
+            "anlatim": "In Tibetan schools a tune is first sung in syllables. Put the instrument down: clap on every X and sing one syllable. Do re mi fa sol la ti, then rest for one count.",
+            "bak": "Is there one syllable for each clap?",
+            "kurtarma": "If you run out of breath, breathe after 'fa'.",
+            "ipucu": "Voice first, strings after."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Alt yarı: Sol La Si Do",
+          "anlatim": "Dramyinde Sol, Fa'dan sonra yukarı çıkmaz, açık Sol çiftinde aşağıdan başlar: C3. Sonra La açık D3, Si işaret E3, Do orta F3. Do'yu iki sayı tut.",
+          "bak": "Si ve Do aynı çiftte mi?",
+          "kontrol": "Dört ses basamak basamak çıkıyor.",
+          "kurtarma": "Sol çiftini karıştırıyorsan en kalın sesi ara.",
+          "ipucu": "Açık, açık, işaret, orta.",
+          "hedef": {
+            "notalar": "C3 D3 E3 F3",
+            "sureler": "1 1 1 2",
+            "tempo": 56,
+            "yer": "Sol çifti açık; La çifti: açık, işaret, orta"
+          },
+          "en": {
+            "baslik": "Lower half: sol la ti do",
+            "anlatim": "On the dramyin sol does not go up after fa; it starts below on the open sol pair, C3. Then la open D3, ti index E3, do middle F3. Hold do for two counts.",
+            "bak": "Are ti and do on the same pair?",
+            "kurtarma": "If you mix up the sol pair, look for the lowest sound.",
+            "ipucu": "Open, open, index, middle.",
+            "yer": "sol pair open; la pair: open, index, middle"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün dizi",
+          "anlatim": "Do Re Mi Fa, sonra ses aşağı atlar: Sol La Si Do. Notalar F3 G3 A3 B♭3 C3 D3 E3 F3. Hepsi birer sayı. Atlama hata değil, çalgının akordundan gelir.",
+          "bak": "Fa'dan sonra ses aşağı mı atladı?",
+          "kontrol": "Yarısı yukarıda, yarısı aşağıda bir dizi duyuyorsun.",
+          "kurtarma": "Uzun gelirse dörder dörder çal.",
+          "ipucu": "Çık, atla, yine çık.",
+          "hedef": {
+            "notalar": "F3 G3 A3 Bb3 C3 D3 E3 F3",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60,
+            "yer": "Do La çiftinde; Re Mi Fa Re çiftinde; Sol açık; La Si Do La çiftinde"
+          },
+          "en": {
+            "baslik": "The whole scale",
+            "anlatim": "Do re mi fa, then the sound jumps down: sol la ti do. The notes are F3 G3 A3 B♭3 C3 D3 E3 F3, one count each. The jump is not a mistake, it comes from the tuning.",
+            "bak": "Did the sound jump down after fa?",
+            "kurtarma": "If it feels long, play it four notes at a time.",
+            "ipucu": "Climb, jump, climb again.",
+            "yer": "do on the la pair; re mi fa on the re pair; sol open; la ti do on the la pair"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dramyin-6",
+      "enstruman": "dramyin",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir yol ezgisi",
+      "en": "A little walking tune",
+      "alt": "Soru, cevap ve bütün ezgi",
+      "alt_en": "Question, answer and the whole tune",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Do Re Mi Re, sonra iki sayı Do. Notalar F3 G3 A3 G3 F3. Önce heceyle söyle. Bu ezgi bu ders için yazıldı.",
+          "bak": "Son Do iki sayı sürüyor mu?",
+          "kontrol": "Ezgi çıkıp başladığı yere dönüyor.",
+          "kurtarma": "Mi kaçarsa yalnız Re Mi Re'yi yinele.",
+          "ipucu": "Do re mi re do.",
+          "hedef": {
+            "notalar": "F3 G3 A3 G3 F3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 66,
+            "yer": "Do: La çifti, orta; Re açık; Mi: Re çifti, işaret"
+          },
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Do re mi re, then do for two counts. The notes are F3 G3 A3 G3 F3. Sing the syllables first. This tune was written for this lesson.",
+            "bak": "Does the last do last two counts?",
+            "kurtarma": "If mi escapes you, repeat only re mi re.",
+            "ipucu": "Do re mi re do.",
+            "yer": "do: la pair, middle; re open; mi: re pair, index"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap",
+          "anlatim": "Cevap daha aşağıda: La Sol La Do, sonra iki sayı La. Notalar D3 C3 D3 F3 D3. Üçü açık teldir, yalnız Do'da orta parmağın iner.",
+          "bak": "Açık tellerde sol parmakların kalkık mı?",
+          "kontrol": "Daha kalın, sakin bir cümle duyuyorsun.",
+          "kurtarma": "Sol ile La karışırsa ikisini dönüşümlü çal.",
+          "ipucu": "La sol la do la.",
+          "hedef": {
+            "notalar": "D3 C3 D3 F3 D3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 66,
+            "yer": "La ve Sol açık; Do: La çifti, orta"
+          },
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "The answer lies lower: la sol la do, then la for two counts. The notes are D3 C3 D3 F3 D3. They are all open strings except do, where your middle finger comes down.",
+            "bak": "Are your left fingers lifted on the open strings?",
+            "kurtarma": "If sol and la get mixed up, play them in turn.",
+            "ipucu": "La sol la do la.",
+            "yer": "la and sol open; do: la pair, middle"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona",
+          "anlatim": "Soru, cevap ve kapanış: Do Re Mi Re Do, La Sol La Do La, sonra Sol La ve uzun Do. Aşağı ve yukarı vuruşu sen sırala, bir sayılık seslerde inip çık.",
+          "bak": "Ezgi Do'da mı bitiyor?",
+          "kontrol": "Üç kısa cümle ve uzun bir son ses duyuyorsun.",
+          "kurtarma": "Takıldığın cümleyi ayır, tek başına çal.",
+          "ipucu": "Sor, cevapla, eve dön.",
+          "hedef": {
+            "notalar": "F3 G3 A3 G3 F3 D3 C3 D3 F3 D3 C3 D3 F3",
+            "sureler": "1 1 1 1 2 1 1 1 1 2 1 1 2",
+            "tempo": 66,
+            "yer": "önceki iki adımdaki yerler"
+          },
+          "en": {
+            "baslik": "From start to end",
+            "anlatim": "Question, answer and ending: do re mi re do, la sol la do la, then sol la and a long do. Arrange the strokes yourself, going down and up on the one-count notes.",
+            "bak": "Does the tune end on do?",
+            "kurtarma": "Take out the phrase that trips you and play it alone.",
+            "ipucu": "Ask, answer, come home.",
+            "yer": "as in the two steps before"
+          }
+        }
+      ]
+    }
+  ]
+}

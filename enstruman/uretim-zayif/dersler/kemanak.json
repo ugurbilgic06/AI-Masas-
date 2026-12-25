@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "kemanak-1",
+   "enstruman": "kemanak",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Muz biçimli tunç",
+   "en": "The banana-shaped bronze",
+   "alt": "Sol el tutar, sağ el vurur",
+   "alt_en": "Left hand holds, right hand strikes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sapından tut",
+     "anlatim": "Kemanak, Cava gamelanında kullanılan, muz gibi kıvrık, içi boş ve yarıklı küçük bir tunç çalgıdır. Kıvrık sapını sol elinle tut. Ucuna kumaş sarılı tokmağı sağ eline al.",
+     "bak": "Yarığı görebiliyor musun?",
+     "kontrol": "Sol elde kemanak, sağ elde tokmak var.",
+     "kurtarma": "Gövdeyi avuçladıysan elini sapa kaydır.",
+     "ipucu": "Gövde açıkta, sap elde.",
+     "en": {
+      "baslik": "Hold it by the handle",
+      "anlatim": "The kemanak is a small hollow bronze instrument with a slit, curved like a banana, used in the Javanese gamelan. Hold its curved handle in your left hand. Take the beater, its tip wrapped in cloth, in your right.",
+      "bak": "Can you see the slit?",
+      "kurtarma": "If you are gripping the body, slide your hand to the handle.",
+      "ipucu": "Body free, handle in the hand."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bırak çınlasın",
+     "anlatim": "D açık vuruştur. Birde ve beşte gövdeye yumuşakça vur, tokmağı hemen çek. Aradaki sayılarda çınlamayı dinle. Başparmağın yarıktan uzak dursun.",
+     "bak": "Yarık açık mı?",
+     "kontrol": "İki çan gibi ses duydun, ikisi de sönerek bitti.",
+     "kurtarma": "Boğuk çıkıyorsa parmaklarını gövdeden çek.",
+     "ipucu": "Vur, çek, dinle.",
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 70,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Let it ring",
+      "anlatim": "D is an open stroke. Strike the body softly on one and five and take the beater away at once. Listen to the ringing in between. Keep your thumb away from the slit.",
+      "bak": "Is the slit open?",
+      "kurtarma": "If it sounds dull, take your fingers off the body.",
+      "ipucu": "Strike, move away, listen."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Her iki sayıda bir",
+     "anlatim": "Birde, üçte, beşte ve yedide vur. Çift sayılarda tokmak havada beklesin. Her vuruş aynı güçte olsun; kemanak ezgi çalmaz, zamanı böler.",
+     "bak": "Vuruşlar eşit güçte mi?",
+     "kontrol": "Dört ses eşit aralıkla geldi.",
+     "kurtarma": "Hızlanıyorsan çift sayıları sesli söyle.",
+     "ipucu": "Vuruş, bekleme, vuruş, bekleme.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Every other count",
+      "anlatim": "Strike on one, three, five and seven. Let the beater wait in the air on even counts. Keep every stroke equal; the kemanak does not play the tune, it divides time.",
+      "bak": "Are the strokes equally strong?",
+      "kurtarma": "If you rush, say the even counts aloud.",
+      "ipucu": "Stroke, wait, stroke, wait."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemanak-2",
+   "enstruman": "kemanak",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Başparmağın sırrı",
+   "en": "The secret of the thumb",
+   "alt": "Vurduktan sonra yarığı kapat",
+   "alt_en": "Cover the slit after the stroke",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Vur, kaldır, kapat",
+     "anlatim": "Orta Cava'da çalan kişi vurur vurmaz sol elini hızla yukarı kaldırır ve başparmağıyla yarığı kapatır. O anda ses incelir. Birde ve beşte vur, hemen ardından yarığı kapat.",
+     "bak": "Başparmak vuruştan sonra mı kapandı?",
+     "kontrol": "Her vuruştan sonra sesin yukarı kaydığını duydun.",
+     "kurtarma": "Ses değişmiyorsa yarığı daha tam kapat.",
+     "ipucu": "Önce vuruş, sonra başparmak.",
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Strike, lift, cover",
+      "anlatim": "In Central Java the player strikes, then at once moves the left hand up and covers the slit with the thumb. At that moment the pitch rises. Strike on one and five, and cover the slit right after.",
+      "bak": "Did the thumb close after the stroke?",
+      "kurtarma": "If the sound does not change, cover the slit more fully.",
+      "ipucu": "Stroke first, thumb second."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Başparmak geri dönsün",
+     "anlatim": "Şimdi birde, üçte, beşte ve yedide vur. Her vuruştan sonra kapat, çift sayıda başparmağını kaldır. Yarık açılmadan yeni vuruşa geçme.",
+     "bak": "Her vuruştan önce yarık açık mı?",
+     "kontrol": "Dört kez aynı incelen ses geldi.",
+     "kurtarma": "Yetişemiyorsan ilk iki vuruşu çalıp dur.",
+     "ipucu": "Kapat, aç, vur.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Bring the thumb back",
+      "anlatim": "Now strike on one, three, five and seven. Cover after each stroke and lift the thumb on the even count. Do not strike again until the slit is open.",
+      "bak": "Is the slit open before each stroke?",
+      "kurtarma": "If you cannot keep up, play two strokes and stop.",
+      "ipucu": "Close, open, strike."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Açık ve kayan ses",
+     "anlatim": "On altı sayıda dört vuruş var: bir, beş, dokuz ve on üç. İlk ikisini açık bırak, son ikisinde başparmakla sesi incelt. İki rengi yan yana duy. Bu bizim alıştırmamız.",
+     "bak": "Hangi vuruşlarda başparmağını kullandın?",
+     "kontrol": "İki düz, ardından iki kayan ses duydun.",
+     "kurtarma": "Karışırsa yalnız kayan vuruşları yinele.",
+     "ipucu": "Açık, açık, kayan, kayan.",
+     "hedef": {
+      "desen": "D---D---D---D---",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open and sliding sound",
+      "anlatim": "There are four strokes in sixteen counts: one, five, nine and thirteen. Leave the first two open; on the last two raise the pitch with your thumb. Hear the two colours side by side. This is our own exercise.",
+      "bak": "On which strokes did you use the thumb?",
+      "kurtarma": "If it blurs, repeat only the sliding strokes.",
+      "ipucu": "Open, open, sliding, sliding."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemanak-3",
+   "enstruman": "kemanak",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kısa ses: theg",
+   "en": "The short sound: theg",
+   "alt": "Açık ve kapalı vuruş",
+   "alt_en": "Open and closed strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kapalı vuruşu bul",
+     "anlatim": "K kapalı vuruştur; Cavalı çalgıcılar ona theg der. Bu kez yarığı vururken kapalı tut. Ses kısa ve tok çıkar. Bir, üç, beş ve yedide theg çal.",
+     "bak": "Başparmak vuruştan önce mi kapandı?",
+     "kontrol": "Dört kısa ses duydun, çınlama yok.",
+     "kurtarma": "Çınlıyorsa yarığı daha sıkı kapat.",
+     "ipucu": "Önce kapat, sonra vur.",
+     "hedef": {
+      "desen": "K-K-K-K-",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Find the closed stroke",
+      "anlatim": "K is the closed stroke; Javanese players call it theg. This time keep the slit covered while you strike. The sound is short and dull. Play theg on one, three, five and seven.",
+      "bak": "Was the thumb closed before the stroke?",
+      "kurtarma": "If it rings, cover the slit more tightly.",
+      "ipucu": "Cover first, then strike."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve kısa",
+     "anlatim": "Birde açık (D), beşte kapalı (K) vur. Açık ses beşe kadar çınlasın, kapalı ses onu kessin. Başparmağını dörtte hazırla.",
+     "bak": "Dörtte başparmağın hazır mıydı?",
+     "kontrol": "Bir uzun, bir kısa ses duydun.",
+     "kurtarma": "İkisi de çınlıyorsa beşi yavaşça yeniden dene.",
+     "ipucu": "Aç, bekle, kapat.",
+     "hedef": {
+      "desen": "D---K---",
+      "tempo": 70,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Long and short",
+      "anlatim": "Play open (D) on one and closed (K) on five. Let the open sound ring until five, then let the closed one cut it. Prepare your thumb on four.",
+      "bak": "Was your thumb ready on four?",
+      "kurtarma": "If both ring, try count five again slowly.",
+      "ipucu": "Open, wait, close."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç açık, bir kapalı",
+     "anlatim": "Bir, üç ve beşte açık vur, yedide kapalı bitir. Kapalı ses cümlenin sonundaki nokta gibidir. İki kez yinele, toplam on altı sayı. Kalıbı biz yazdık.",
+     "bak": "Her cümle theg ile mi bitti?",
+     "kontrol": "Üç çınlayan, bir kısa ses iki kez geldi.",
+     "kurtarma": "Yediyi kaçırırsan altıda başparmağını indir.",
+     "ipucu": "Çın, çın, çın, theg.",
+     "hedef": {
+      "desen": "D-D-D-K-D-D-D-K-",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three open, one closed",
+      "anlatim": "Play open on one, three and five, and finish closed on seven. The closed sound is like a full stop. Repeat it twice, sixteen counts in all. We wrote the pattern.",
+      "bak": "Did each phrase end with theg?",
+      "kurtarma": "If you miss seven, lower your thumb on six.",
+      "ipucu": "Ring, ring, ring, theg."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemanak-4",
+   "enstruman": "kemanak",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "İki kemanak, iki kişi",
+   "en": "Two kemanak, two players",
+   "alt": "Kalın ve ince sesi paylaş",
+   "alt_en": "Share the low and high sounds",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Thong ve thing",
+     "anlatim": "Kemanak çift olarak ve iki kişiyle çalınır. Kalın sesli olana wadon, sesine thong denir; ince sesli lanang, sesi thing. D kalın, T ince kemanaktır. Sekiz sayıda sırayla vurun, kalın başlasın.",
+     "bak": "Sıra hiç bozulmadı mı?",
+     "kontrol": "Kalın, ince, kalın, ince diye sekiz ses geldi.",
+     "kurtarma": "Yalnızsan kendi payını çal, ötekini say.",
+     "ipucu": "Tek sayılar kalın, çiftler ince.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Thong and thing",
+      "anlatim": "Kemanak are played as a pair by two people. The lower one is called wadon and its sound thong; the higher one is lanang, its sound thing. D is the low kemanak, T the high one. Take turns for eight counts, low first.",
+      "bak": "Did the order hold throughout?",
+      "kurtarma": "If you are alone, play your share and count the other.",
+      "ipucu": "Odd counts low, even counts high."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yalnız ince pay",
+     "anlatim": "Şimdi ince kemanağın payını tek başına çal. Tek sayılarda bekle, çift sayılarda vur. Boşlukta arkadaşının kalın sesini içinden duy.",
+     "bak": "İlk sayıda bekledin mi?",
+     "kontrol": "Dört vuruş da çift sayılara düştü.",
+     "kurtarma": "Birde vuruyorsan tokmağı havada tutarak başla.",
+     "ipucu": "Bekle, vur.",
+     "hedef": {
+      "vurus": "- X - X - X - X",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Only the high part",
+      "anlatim": "Now play the high kemanak's share alone. Wait on odd counts, strike on even ones. Hear your friend's low sound in the gaps.",
+      "bak": "Did you wait on count one?",
+      "kurtarma": "If you strike on one, start with the beater in the air.",
+      "ipucu": "Wait, strike."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Seyrek sıra",
+     "anlatim": "Aynı sırayı araya boşluk koyarak çalın: kalın bir ve beşte, ince üç ve yedide. Çift sayılarda ikiniz de susun. Seslerin birbirine karışarak çınlamasını dinleyin.",
+     "bak": "Çift sayılarda ikiniz de sustunuz mu?",
+     "kontrol": "Dört ses eşit aralıkla, iki yükseklikte geldi.",
+     "kurtarma": "Biri erken girerse ikiniz de sesli sayın.",
+     "ipucu": "Arada bırakılan boşluk da ortaktır.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The spaced turn",
+      "anlatim": "Play the same order with gaps: low on one and five, high on three and seven. Both stay silent on even counts. Listen to the sounds ringing into each other.",
+      "bak": "Were you both silent on even counts?",
+      "kurtarma": "If someone comes in early, both count aloud.",
+      "ipucu": "The gap belongs to both of you."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemanak-5",
+   "enstruman": "kemanak",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Saray dansından kalıp",
+   "en": "A pattern from court dance",
+   "alt": "Serimpi: sus, iki, bir, iki",
+   "alt_en": "Serimpi: rest, two, one, two",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İkinci çalgıcının işi",
+     "anlatim": "Kemanak, bedhaya ve serimpi adlı saray danslarına eşlik eder. Bir serimpi parçasında yazılan sıra sus, iki, bir, iki'dir. Önce iki numarayı çal: her dörtlünün ikinci ve dördüncü sayısında vur.",
+     "bak": "Birler ve üçler boş mu?",
+     "kontrol": "Dört vuruş iki, dört, altı ve sekize düştü.",
+     "kurtarma": "Karışırsa bir dörtlü çal, bir dörtlü dinle.",
+     "ipucu": "İki ve dört senin.",
+     "hedef": {
+      "vurus": "- X - X - X - X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The second player's job",
+      "anlatim": "Kemanak accompany the court dances bedhaya and serimpi. In one serimpi piece the written order is rest, two, one, two. First play number two: strike on the second and fourth counts of every four.",
+      "bak": "Are the ones and threes empty?",
+      "kurtarma": "If it blurs, play one group and listen to one.",
+      "ipucu": "Two and four are yours."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalıbın tamamı",
+     "anlatim": "İki kişi birleşin. Birde ikiniz de susun; o anda gamelanın öbür çalgıları duyulur. İkide ince (T), üçte kalın (D), dörtte ince (T). Hangi numaranın ince olduğu kaynakta yazmıyor, biz ikiyi ince seçtik.",
+     "bak": "Birinci sayı gerçekten sessiz mi?",
+     "kontrol": "Sus, ince, kalın, ince sırası iki kez döndü.",
+     "kurtarma": "Birde vuran olursa o sayıda başınızı sallayın.",
+     "ipucu": "Sus, iki, bir, iki.",
+     "hedef": {
+      "desen": "-TDT-TDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The whole pattern",
+      "anlatim": "Join as two players. Both rest on one; at that moment the other gamelan instruments are heard. High (T) on two, low (D) on three, high (T) on four. The source does not say which number is higher; we chose two.",
+      "bak": "Is the first count truly silent?",
+      "kurtarma": "If someone strikes on one, nod on that count instead.",
+      "ipucu": "Rest, two, one, two."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Değişmeyen hız",
+     "anlatim": "Aynı kalıbı on altı sayı boyunca sürdürün. Kaynakta bu sıra parça boyunca aynı hızda gider. Sakin dansçıları düşünün: ne hızlanın ne yavaşlayın, ne de sesi yükseltin.",
+     "bak": "Sonuncu dörtlü ilkiyle aynı hızda mı?",
+     "kontrol": "Dört dörtlü de aynı düzende geçti.",
+     "kurtarma": "Hız kayarsa durun, birlikte sayıp yeniden başlayın.",
+     "ipucu": "Sakinlik bu müziğin gücüdür.",
+     "hedef": {
+      "desen": "-TDT-TDT-TDT-TDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Unchanging speed",
+      "anlatim": "Keep the same pattern going for sixteen counts. In the source this order runs at one speed through the whole piece. Think of calm dancers: do not speed up, slow down or get louder.",
+      "bak": "Is the last group at the same speed as the first?",
+      "kurtarma": "If it drifts, stop, count together and restart.",
+      "ipucu": "Calm is the strength of this music."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kemanak-6",
+   "enstruman": "kemanak",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Theg ile küçük parça",
+   "en": "A small piece with theg",
+   "alt": "Dörtlü sonlarına kısa ses",
+   "alt_en": "Short sounds at the end of groups",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Birinci ve üçüncü dörtlü",
+     "anlatim": "Gamelanda dört vuruşluk birime gatra denir. Theg sesi birinci ve üçüncü gatranın sonunda duyulur. On altı sayı say; yalnız dörtte ve on ikide theg (K) çal.",
+     "bak": "İkinci dörtlü sessiz geçti mi?",
+     "kontrol": "İki kısa ses dörde ve on ikiye düştü.",
+     "kurtarma": "Kaçırırsan her dörtlüyü bir parmakla göster.",
+     "ipucu": "Bir ve üç kapanır, iki ve dört açık kalır.",
+     "hedef": {
+      "desen": "---K-------K----",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "First and third group",
+      "anlatim": "In gamelan a unit of four beats is called a gatra. The theg sound comes at the end of the first and third gatra. Count sixteen; play theg (K) only on four and twelve.",
+      "bak": "Did the second group pass in silence?",
+      "kurtarma": "If you miss it, show each group with a finger.",
+      "ipucu": "One and three close, two and four stay open."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki dörtlü, iki son",
+     "anlatim": "İlk dörtlüde ikide ince, üçte kalın, dörtte theg var. İkinci dörtlüde ikide ince, üçte kalın, dörtte yine ince. Theg'i kalın kemanağı tutan kişi çalar. Bu birleşimi biz yazdık.",
+     "bak": "İki dörtlünün sonu farklı mı?",
+     "kontrol": "İlki kısa, ikincisi çınlayan sesle bitti.",
+     "kurtarma": "Zorsa yalnız dördüncü sayıları çalın.",
+     "ipucu": "Önce theg, sonra thing.",
+     "hedef": {
+      "desen": "-TDK-TDT",
+      "tempo": 56,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two groups, two endings",
+      "anlatim": "In the first group play high on two, low on three, theg on four. In the second play high on two, low on three, high again on four. The player with the low kemanak plays theg. We wrote this combination.",
+      "bak": "Do the two groups end differently?",
+      "kurtarma": "If it is hard, play only the fourth counts.",
+      "ipucu": "First theg, then thing."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Önceki sekiz sayıyı iki kez çalın. En sona tek bir kalın vuruş ekleyin ve sönmesini bekleyin; toplam yirmi sayı eder. Parçayı bu ders için yazdık.",
+     "bak": "Son sesin bitişini birlikte dinlediniz mi?",
+     "kontrol": "Parça tek ve uzun bir kalın sesle kapandı.",
+     "kurtarma": "Sonu kaçırıyorsanız on altıdan sonra başınızı sallayın.",
+     "ipucu": "Bitiş, sesin bittiği yerdir.",
+     "hedef": {
+      "desen": "-TDK-TDT-TDK-TDTD---",
+      "tempo": 56,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "Play the previous eight counts twice. At the very end add one low stroke and let it fade; it makes twenty counts in all. We wrote the piece for this lesson.",
+      "bak": "Did you both listen to the end of the last sound?",
+      "kurtarma": "If you miss the ending, nod after count sixteen.",
+      "ipucu": "The end is where the sound ends."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "dersler": [
+  {
+   "id": "gong-ageng-1",
+   "enstruman": "gong-ageng",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tek vuruş, uzun dalga",
+   "en": "One stroke, a long wave",
+   "alt": "Oturuş, tokmak ve göbek",
+   "alt_en": "Sitting, beater and boss",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Göbeğin karşısında yer al",
+     "anlatim": "Gong ageng, Cava gamelanının en büyük asılı gongudur; dik asılı durur. Çalan bağdaş kurar, yuvarlak ve yumuşak başlı tokmağı sağ elinde tutar. Gong çok ağırdır: askıyı itme, çalgıyı kendin asma ya da kaldırma.",
+     "bak": "Tokmağın ortadaki çıkıntıya ulaşıyor mu?",
+     "kontrol": "Gong dik asılı, tokmak sağ elde.",
+     "kurtarma": "Uzak kalıyorsan askıyı değil, oturduğun yeri yaklaştır.",
+     "ipucu": "Vurulacak yer ortadaki göbektir.",
+     "en": {
+      "baslik": "Take your place by the boss",
+      "anlatim": "The gong ageng is the largest hanging gong of the Javanese gamelan and hangs upright. The player sits cross-legged and holds the round padded beater in the right hand. It is very heavy: do not push the stand, and do not hang or lift the gong yourself.",
+      "bak": "Can your beater reach the knob in the middle?",
+      "kurtarma": "If you are too far, move your seat, not the stand.",
+      "ipucu": "The place to strike is the central boss."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir vuruş, sekiz sayı",
+     "anlatim": "D, gongun ortadaki göbeğine yumuşak bir vuruş demektir. Birde vur, tokmağı geri çek ve sekize kadar say. Ses yavaşça söner; içindeki dalgalanmaya ombak denir. Kulağını gonga yaklaştırma.",
+     "bak": "Sesin dalgalandığını duyuyor musun?",
+     "kontrol": "Tek vuruştan sonra ses uzun süre sürdü.",
+     "kurtarma": "Ses hemen boğulduysa tokmağı göbekte bırakmış olabilirsin.",
+     "ipucu": "Vur, çekil, dinle.",
+     "hedef": {
+      "desen": "D-------",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One stroke, eight counts",
+      "anlatim": "D means a soft stroke on the central boss. Strike on one, take the beater away and count to eight. The sound fades slowly; the wave inside it is called ombak. Do not put your ear close to the gong.",
+      "bak": "Can you hear the sound waver?",
+      "kurtarma": "If it was choked, you may have left the beater on the boss.",
+      "ipucu": "Strike, move away, listen."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki eşit vuruş",
+     "anlatim": "Birde ve dokuzda vur, toplam on altı sayı. İkinci vuruş birincinin kopyası olsun: aynı yer, aynı güç. Bu gong genellikle tek bir gürlükte çalınır.",
+     "bak": "İki ses aynı gürlükte mi?",
+     "kontrol": "Aralarında yedi sessiz sayı olan iki eş ses duydun.",
+     "kurtarma": "İkincisi sertse tokmağı daha az geri çek.",
+     "ipucu": "Aynı yer, aynı güç.",
+     "hedef": {
+      "desen": "D-------D-------",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two equal strokes",
+      "anlatim": "Strike on one and nine, sixteen counts in all. Make the second a copy of the first: same place, same strength. This gong is generally played at one loudness.",
+      "bak": "Are the two sounds equally loud?",
+      "kurtarma": "If the second is harder, draw the beater back less.",
+      "ipucu": "Same place, same strength."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gong-ageng-2",
+   "enstruman": "gong-ageng",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Lancaran: gong sekizde",
+   "en": "Lancaran: gong on eight",
+   "alt": "Kısa döngünün sonunu işaretle",
+   "alt_en": "Mark the end of the short cycle",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Sekizde el çırp",
+     "anlatim": "İki gong arasındaki bölüme gongan denir. Lancaran biçiminde bir gongan sekiz vuruştur ve gong sonuncusuna düşer. Önce el çırparak dene: yediye kadar bekle, sekizde çırp.",
+     "bak": "Bire değil sekize mi çırptın?",
+     "kontrol": "Yedi sessiz sayının ardından tek çırpış geldi.",
+     "kurtarma": "Erken çırpıyorsan sayıları sesli söyle.",
+     "ipucu": "Gong başı değil, sonu gösterir.",
+     "hedef": {
+      "vurus": "- - - - - - - X",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Clap on eight",
+      "anlatim": "The stretch between two gongs is called a gongan. In the lancaran form a gongan has eight beats and the gong falls on the last. Try it with claps first: wait until seven, clap on eight.",
+      "bak": "Did you clap on eight, not on one?",
+      "kurtarma": "If you clap early, say the numbers aloud.",
+      "ipucu": "The gong marks the end, not the start."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aynısını gongla çal",
+     "anlatim": "Sekize kadar say ve yalnız sekizde gonga vur. Yedide tokmağı hazırla ki ses tam sekizde çıksın. Sonra sesin üstüne yeniden birden saymaya başla.",
+     "bak": "Tokmak yedide hazır mıydı?",
+     "kontrol": "Ses sekizinci sayıyla aynı anda çıktı.",
+     "kurtarma": "Geç kalıyorsan tokmağı altıda kaldır.",
+     "ipucu": "Yedide hazırlan, sekizde vur.",
+     "hedef": {
+      "desen": "-------D",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Now with the gong",
+      "anlatim": "Count to eight and strike the gong only on eight. Prepare the beater on seven so the sound arrives exactly on eight. Then start counting from one again over the ringing.",
+      "bak": "Was the beater ready on seven?",
+      "kurtarma": "If you are late, raise it on six.",
+      "ipucu": "Prepare on seven, strike on eight."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç döngü arka arkaya",
+     "anlatim": "Yirmi dört vuruş say; gong sekizde, on altıda ve yirmi dörtte. Her gongdan sonra içinden bir demeyi unutma. Önceki ses sürerken saymak bu işin zor yanıdır.",
+     "bak": "Üç gong da eşit aralıklı mı?",
+     "kontrol": "Üç döngünün her biri gongla kapandı.",
+     "kurtarma": "Yerini yitirirsen parmaklarınla sekize kadar say.",
+     "ipucu": "Gong çınlar, sayı durmaz.",
+     "hedef": {
+      "desen": "-------D-------D-------D",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three cycles in a row",
+      "anlatim": "Count twenty-four beats; the gong falls on eight, sixteen and twenty-four. After every gong, begin again from one in your head. Counting while the last sound still rings is the hard part.",
+      "bak": "Are the three gongs evenly spaced?",
+      "kurtarma": "If you get lost, count to eight on your fingers.",
+      "ipucu": "The gong rings, the count goes on."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gong-ageng-3",
+   "enstruman": "gong-ageng",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Öbür gongları duy",
+   "en": "Hear the other gongs",
+   "alt": "Lancaranda kenong ve kempul",
+   "alt_en": "Kenong and kempul in lancaran",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Kenongun yerini çırp",
+     "anlatim": "Gong yalnız değildir. Lancaranda kenong adlı yatık gong iki, dört, altı ve sekizde çalar. Bu sayılarda el çırp. Sekizde kenong ile gong aynı anda gelir.",
+     "bak": "Tek sayılarda elin durdu mu?",
+     "kontrol": "Dört çırpış çift sayılara düştü.",
+     "kurtarma": "Karışırsa tek sayıları fısılda.",
+     "ipucu": "İki, dört, altı, sekiz.",
+     "hedef": {
+      "vurus": "- X - X - X - X",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Clap the kenong",
+      "anlatim": "The gong is not alone. In lancaran the kenong, a gong lying on a rack, plays on two, four, six and eight. Clap on those counts. On eight, kenong and gong come together.",
+      "bak": "Did your hands rest on odd counts?",
+      "kurtarma": "If it blurs, whisper the odd numbers.",
+      "ipucu": "Two, four, six, eight."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kempulun yerini vur",
+     "anlatim": "Kempul adlı küçük asılı gong üç, beş ve yedide duyulur; birde susar. Bu sayılarda dizine hafifçe vur. Böylece gongdan önceki son işareti, yediyi, tanırsın.",
+     "bak": "Birinci sayı boş kaldı mı?",
+     "kontrol": "Üç vuruş üç, beş ve yediye düştü.",
+     "kurtarma": "Birde vuruyorsan elini dizinden kaldırıp başla.",
+     "ipucu": "Yedi geldi, gong yakın.",
+     "hedef": {
+      "vurus": "- - X - X - X -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Tap the kempul",
+      "anlatim": "The small hanging gong called kempul sounds on three, five and seven, and is silent on one. Tap your knee lightly on those counts. You learn to know seven, the last sign before the gong.",
+      "bak": "Did count one stay empty?",
+      "kurtarma": "If you tap on one, start with your hand off the knee.",
+      "ipucu": "Seven is here, the gong is near."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kafanda hepsini duy",
+     "anlatim": "Şimdi yalnız gongu çal, ötekileri içinden duy: çiftlerde kenong, üç, beş ve yedide kempul. İki döngü sürdür; gong sekizde ve on altıda. Bir arkadaşın kenong sayılarını çırpabilir.",
+     "bak": "Yediyi duyunca hazırlandın mı?",
+     "kontrol": "İki gong, içindeki kenongla aynı anda geldi.",
+     "kurtarma": "Zor geliyorsa yalnız çift sayıları düşün.",
+     "ipucu": "Az çalan, çok dinler.",
+     "hedef": {
+      "desen": "-------D-------D",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Hear it all in your head",
+      "anlatim": "Now play only the gong and hear the others inside: kenong on even counts, kempul on three, five and seven. Keep going for two cycles, with the gong on eight and sixteen. A friend can clap the kenong counts.",
+      "bak": "Did seven make you prepare?",
+      "kurtarma": "If it is hard, think only of the even counts.",
+      "ipucu": "Whoever plays little listens much."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gong-ageng-4",
+   "enstruman": "gong-ageng",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Ketawang: on altı vuruş",
+   "en": "Ketawang: sixteen beats",
+   "alt": "Döngü iki katına çıkıyor",
+   "alt_en": "The cycle doubles",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Yarı yolu çırp",
+     "anlatim": "Ketawang biçiminde bir gongan on altı vuruştur. Kenong sekizde ve on altıda gelir. Bu iki yerde el çırp. İlk çırpış yarı yol, ikincisi varıştır.",
+     "bak": "Sekizde yarı yolda olduğunu bildin mi?",
+     "kontrol": "İki çırpış arasında yedi sessiz sayı var.",
+     "kurtarma": "On altıya sayamıyorsan iki kez sekize say.",
+     "ipucu": "Yarı yol, sonra varış.",
+     "hedef": {
+      "vurus": "- - - - - - - X - - - - - - - X",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Clap the halfway point",
+      "anlatim": "In the ketawang form a gongan has sixteen beats. The kenong comes on eight and sixteen. Clap in those two places. The first clap is halfway, the second is arrival.",
+      "bak": "Did you know you were halfway on eight?",
+      "kurtarma": "If counting to sixteen is hard, count to eight twice.",
+      "ipucu": "Halfway, then arrival."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "On ikideki işaret",
+     "anlatim": "Ketawangda kempul yalnız on ikinci vuruşta duyulur. On ikide dizine vur, on altıda el çırp. İkisi arasındaki dört sayı, gonga hazırlanma süren demektir.",
+     "bak": "On ikiden sonra dört saydın mı?",
+     "kontrol": "İki vuruş arasında üç sessiz sayı kaldı.",
+     "kurtarma": "On ikiyi kaçırırsan dörder dörder say.",
+     "ipucu": "On iki haber verir.",
+     "hedef": {
+      "vurus": "- - - - - - - - - - - X - - - X",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The sign on twelve",
+      "anlatim": "In ketawang the kempul sounds only on beat twelve. Tap your knee on twelve and clap on sixteen. The four counts between them are your time to prepare for the gong.",
+      "bak": "Did you count four after twelve?",
+      "kurtarma": "If you miss twelve, count in groups of four.",
+      "ipucu": "Twelve gives you notice."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun bekleyiş",
+     "anlatim": "On altı vuruş say ve yalnız on altıda gonga vur. On ikide tokmağı eline yerleştir, on beşte hazır ol. Uzun süre susmak da çalmanın parçasıdır.",
+     "bak": "On altıdan önce tokmak kıpırdadı mı?",
+     "kontrol": "On beş sessiz sayıdan sonra tek ses geldi.",
+     "kurtarma": "Dalıp gidiyorsan her dörtte başını hafifçe salla.",
+     "ipucu": "Dört kere dört.",
+     "hedef": {
+      "desen": "---------------D",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The long wait",
+      "anlatim": "Count sixteen beats and strike the gong only on sixteen. Settle the beater in your hand on twelve and be ready on fifteen. Staying silent for long is part of playing.",
+      "bak": "Did the beater move before sixteen?",
+      "kurtarma": "If your mind wanders, nod gently on every fourth count.",
+      "ipucu": "Four times four."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gong-ageng-5",
+   "enstruman": "gong-ageng",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Ladrang ve bitiş",
+   "en": "Ladrang and the ending",
+   "alt": "Otuz iki vuruş, baş ve son",
+   "alt_en": "Thirty-two beats, start and finish",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Dört kapı",
+     "anlatim": "Ladrangda bir gongan otuz iki vuruştur. Kenong her sekizincide bir gelir, yani dört kez. Sekiz, on altı, yirmi dört ve otuz ikide el çırp. Dördüncü çırpış gongun yeridir.",
+     "bak": "Kaçıncı kapıda olduğunu biliyor musun?",
+     "kontrol": "Dört çırpış eşit aralıklı geldi.",
+     "kurtarma": "Her çırpışta bir parmağını aç.",
+     "ipucu": "Dördüncü kapı gongun.",
+     "hedef": {
+      "vurus": "- - - - - - - X - - - - - - - X - - - - - - - X - - - - - - - X",
+      "tempo": 92,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four gates",
+      "anlatim": "In ladrang a gongan has thirty-two beats. The kenong comes every eighth beat, so four times. Clap on eight, sixteen, twenty-four and thirty-two. The fourth clap is the gong's place.",
+      "bak": "Do you know which gate you are at?",
+      "kurtarma": "Open one finger with each clap.",
+      "ipucu": "The fourth gate belongs to the gong."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Otuz ikide gong",
+     "anlatim": "Şimdi el çırpmadan say ve yalnız otuz ikide gonga vur. Dört kez sekize kadar say; dördüncü sekizin yedisinde tokmağı hazırla. Ses, uzun bölümün noktasıdır.",
+     "bak": "Kaç sekiz saydığını yitirmedin mi?",
+     "kontrol": "Tek vuruş dördüncü sekizin sonuna düştü.",
+     "kurtarma": "Yitirirsen parmak açma yöntemine dön.",
+     "ipucu": "Uzun cümle, tek nokta.",
+     "hedef": {
+      "desen": "-------------------------------D",
+      "tempo": 92,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Gong on thirty-two",
+      "anlatim": "Now count without clapping and strike the gong only on thirty-two. Count to eight four times; on seven of the fourth eight, prepare the beater. The sound is the full stop of a long sentence.",
+      "bak": "Did you keep track of the eights?",
+      "kurtarma": "If you lose count, go back to opening fingers.",
+      "ipucu": "A long sentence, one full stop."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aç ve kapat",
+     "anlatim": "Gong parçanın başını da sonunu da belirtir. Önce bir açılış vuruşu yap. Ardından iki lancaran döngüsü say ve ikisini de sekizde kapat. Son vuruştan sonra ses bitene kadar kıpırdama. Sıralamayı biz yazdık.",
+     "bak": "Açılış vuruşundan sonra birden mi saydın?",
+     "kontrol": "Bir açılış, iki kapanış vuruşu duydun.",
+     "kurtarma": "Karışırsa açılıştan sonra kısa bir nefes al.",
+     "ipucu": "Gong açar, gong kapatır.",
+     "hedef": {
+      "desen": "D-------D-------D",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open and close",
+      "anlatim": "The gong marks both the beginning and the end of a piece. First play one opening stroke. Then count two lancaran cycles and close each on eight. After the last stroke stay still until the sound is gone. We wrote this order.",
+      "bak": "Did you count from one after the opening stroke?",
+      "kurtarma": "If it blurs, take a short breath after the opening.",
+      "ipucu": "The gong opens, the gong closes."
+     }
+    }
+   ]
+  }
+ ]
+}

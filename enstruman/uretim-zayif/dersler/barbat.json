@@ -1,0 +1,487 @@
+{
+  "dersler": [
+    {
+      "id": "barbat-1",
+      "enstruman": "barbat",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Barbatı kucağına al",
+      "en": "Take the barbat on your lap",
+      "alt": "Tutuş ve aşağı vuruş",
+      "alt_en": "Hold and downstroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Uyluğun üstünde",
+          "anlatim": "Barbat, İran'ın kısa saplı, perdesiz telli çalgısıdır. Otur, çalgıyı uyluğunun üstüne yatay koy. Gövde sağında, sap solunda olsun. Ağırlığı uyluğun ve sağ kolun taşısın.",
+          "bak": "Sol elini çekince çalgı yerinde duruyor mu?",
+          "kontrol": "Sol elin sapta serbestçe geziyor.",
+          "kurtarma": "Çalgı kayıyorsa sağ kolunla gövdeyi biraz daha sar.",
+          "ipucu": "Sol el taşımaz, çalar.",
+          "en": {
+            "baslik": "On your thigh",
+            "anlatim": "The barbat is a short-necked, fretless Persian lute. Sit down and lay it across your thigh, body to your right and neck to your left. Your thigh and right arm carry the weight.",
+            "bak": "Does the instrument stay put when you take your left hand away?",
+            "kurtarma": "If it slides, wrap your right arm a little further round the body.",
+            "ipucu": "The left hand plays; it does not carry."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Mızrabı al",
+          "anlatim": "Mızrap tüyden ya da yumuşak plastikten, uzun ve esnektir. Sağ elinin parmaklarıyla tut. Çalgının yüzü öne dik baksın; onu görmek için kendine çevirme. Yalnız gereken kadar güç kullan.",
+          "bak": "Bileğin ve omzun gevşek mi?",
+          "kontrol": "Mızrap elinde, yüz karşıya bakıyor.",
+          "kurtarma": "Elin sertleşirse mızrabı bırak, parmaklarını salla, yeniden al.",
+          "ipucu": "Gevşek el uzun çalar.",
+          "en": {
+            "baslik": "Take the plectrum",
+            "anlatim": "The plectrum is long and flexible, made of quill or soft plastic. Hold it with the fingers of your right hand. Keep the face of the barbat upright and pointing forward; do not tilt it to look. Use only the strength you need.",
+            "bak": "Are your wrist and shoulder loose?",
+            "kurtarma": "If your hand stiffens, put the plectrum down, shake your fingers and start again.",
+            "ipucu": "A loose hand plays longer."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı vuruş",
+          "anlatim": "A, mızrabın yukarıdan aşağı inmesidir. Bir tel çifti seç; iki tel birlikte ses versin. Birde ve üçte aşağı vur, ikide ve dörtte sesin sönüşünü dinle. İki kez çal.",
+          "bak": "Mızrap iki tele de değiyor mu?",
+          "kontrol": "Dört dolgun ses duyuyorsun.",
+          "kurtarma": "Tek tel duyuluyorsa mızrabı biraz daha düz indir.",
+          "ipucu": "İki tel, tek ses.",
+          "en": {
+            "baslik": "Downstroke",
+            "anlatim": "A means the plectrum moves from top to bottom. Choose one pair of strings; both strings sound together. Strike down on one and three, and listen to the fading sound on two and four. Play it twice.",
+            "bak": "Does the plectrum touch both strings?",
+            "kurtarma": "If you hear only one string, bring the plectrum down a little flatter.",
+            "ipucu": "Two strings, one sound."
+          },
+          "hedef": {
+            "vurus": "A - A - A - A -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Her sayıda aşağı",
+          "anlatim": "Aynı tel çiftinde bu kez her sayıda aşağı vur. Sekize kadar say. Her vuruştan sonra elini yukarı götürürken tellere değdirme.",
+          "bak": "Dönüşte mızrap sessiz mi kalıyor?",
+          "kontrol": "Sekiz sayıda sekiz eşit ses var.",
+          "kurtarma": "Dönüşte tel ötüyorsa elini tellerden az uzaklaştır.",
+          "ipucu": "İnerken çal, çıkarken sus.",
+          "en": {
+            "baslik": "Down on every count",
+            "anlatim": "On the same pair, strike down on every count now. Count to eight. As your hand goes back up after each stroke, keep it off the strings.",
+            "bak": "Is the plectrum silent on the way back?",
+            "kurtarma": "If a string rings on the way back, move your hand slightly away.",
+            "ipucu": "Sound going down, silence going up."
+          },
+          "hedef": {
+            "vurus": "A A A A A A A A",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbat-2",
+      "enstruman": "barbat",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Yukarı vuruş",
+      "en": "The upstroke",
+      "alt": "Mızrap iki yönde de çalar",
+      "alt_en": "The plectrum plays both ways",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı ve yukarı",
+          "anlatim": "Y, mızrabın aşağıdan yukarı çıkmasıdır. Birde aşağı, üçte yukarı vur. İkide ve dörtte sus. Bunu iki kez yap. İki yönün sesi hafifçe farklıdır; dinle.",
+          "bak": "Yukarı vuruş da iki tele değiyor mu?",
+          "kontrol": "Aşağı ve yukarı sesler sırayla geliyor.",
+          "kurtarma": "Yukarı vuruş takılıyorsa mızrabın ucunu daha az daldır.",
+          "ipucu": "İn, dinle, çık, dinle.",
+          "en": {
+            "baslik": "Down and up",
+            "anlatim": "Y means the plectrum moves from bottom to top. Strike down on one and up on three. Rest on two and four. Do it twice. The two directions sound slightly different; listen.",
+            "bak": "Does the upstroke touch both strings too?",
+            "kurtarma": "If the upstroke catches, dip the tip in less.",
+            "ipucu": "Down, listen, up, listen."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boşluk bırakmadan",
+          "anlatim": "Şimdi hiç sus yok: aşağı, yukarı, aşağı, yukarı. Tek sayılar aşağı, çift sayılar yukarıdır. Sekiz sayı boyunca aynı tel çiftinde kal.",
+          "bak": "Beşinci sayı da aşağı mı geliyor?",
+          "kontrol": "Sekiz ses aynı uzunlukta.",
+          "kurtarma": "Yön karışırsa \"in, çık\" diye söyleyerek çal.",
+          "ipucu": "Tek sayı in, çift sayı çık.",
+          "en": {
+            "baslik": "No gaps",
+            "anlatim": "No rests now: down, up, down, up. Odd counts go down and even counts go up. Stay on the same pair for eight counts.",
+            "bak": "Is count five a downstroke too?",
+            "kurtarma": "If the directions get mixed, say \"down, up\" as you play.",
+            "ipucu": "Odd is down, even is up."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 76,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun, kısa kısa",
+          "anlatim": "Birde aşağı vur ve ikide bekle; üçte aşağı, dörtte yukarı vur. Aynısını bir daha yap. Bu bir uzun ve iki kısa ses demektir. Kalıp bizim alıştırmamızdır.",
+          "bak": "Uzun ses iki sayı sürüyor mu?",
+          "kontrol": "Bir uzun, iki kısa sıralaması iki kez duyuluyor.",
+          "kurtarma": "Uzun sesi kısaltıyorsan ikide \"bekle\" de.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "en": {
+            "baslik": "Long, short short",
+            "anlatim": "Strike down on one and wait on two; down on three, up on four. Do the same again. That makes one long and two short sounds. The pattern is our own exercise.",
+            "bak": "Does the long note last two counts?",
+            "kurtarma": "If you cut the long note short, say \"wait\" on two.",
+            "ipucu": "Long, short, short."
+          },
+          "hedef": {
+            "vurus": "A - A Y A - A Y",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbat-3",
+      "enstruman": "barbat",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Beş tel çifti",
+      "en": "Five pairs of strings",
+      "alt": "Teller arasında geçiş",
+      "alt_en": "Moving between strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Çiftleri tek tek duy",
+          "anlatim": "Barbatta beş tel çifti, on tel vardır. İran akordu C, G, D, A, G harfleriyle yazılır. Çiftlere sırayla birer aşağı vuruş yap; ses değişimini dinle. Son üç sayıda sus.",
+          "bak": "Her çiftte iki tel birbiriyle aynı sesi veriyor mu?",
+          "kontrol": "Beş farklı tel sesi arka arkaya duyuluyor.",
+          "kurtarma": "Bir çift çatallı duyuluyorsa akordunu bir bilene yaptır.",
+          "ipucu": "Harfler tellerin adıdır.",
+          "en": {
+            "baslik": "Hear each pair",
+            "anlatim": "A barbat has five pairs, ten strings. The Persian tuning is written with the letters C, G, D, A, G. Strike down once on each pair in turn and hear the pitch change. Rest for the last three counts.",
+            "bak": "Do the two strings of each pair sound the same?",
+            "kurtarma": "If a pair sounds split, ask someone experienced to tune it.",
+            "ipucu": "The letters are the names of the strings."
+          },
+          "hedef": {
+            "vurus": "A A A A A - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki komşu çift",
+          "anlatim": "İki komşu tel çifti seç. İlk dört sayıda birincide, sonraki dört sayıda ikincide çal: her seferinde aşağı, yukarı, aşağı, sus. Geçişi susta yap.",
+          "bak": "Yeni tele susta mı geçiyorsun?",
+          "kontrol": "Dördüncü ve sekizinci sayılar sessiz.",
+          "kurtarma": "Yanlış tele değiyorsan geçişi çok yavaş, sessizce dene.",
+          "ipucu": "Susta yer değiştir.",
+          "en": {
+            "baslik": "Two neighbours",
+            "anlatim": "Choose two neighbouring pairs. Play the first for four counts and the second for the next four, each time down, up, down, rest. Move across during the rest.",
+            "bak": "Do you move to the new pair during the rest?",
+            "kurtarma": "If you hit the wrong strings, rehearse the move slowly and silently.",
+            "ipucu": "Change places in the rest."
+          },
+          "hedef": {
+            "vurus": "A Y A - A Y A -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç çiftte dolaş",
+          "anlatim": "Üç komşu çift seç. Birde birinci, ikide ikinci, üçte üçüncü çifte aşağı vur, dörtte sus. Beşte üçüncü, altıda ikinci, yedide birinciye yine aşağı vur, sekizde sus.",
+          "bak": "Dönüşte aynı üç çiftten mi geçiyorsun?",
+          "kontrol": "Sesler üç basamak gidip geri dönüyor.",
+          "kurtarma": "Kaybolursan her çifte vurmadan önce adını söyle.",
+          "ipucu": "Git, sus, dön, sus.",
+          "en": {
+            "baslik": "Wander over three",
+            "anlatim": "Choose three neighbouring pairs. Strike down on the first on one, the second on two, the third on three, and rest on four. Then third on five, second on six, first on seven, all down, and rest on eight.",
+            "bak": "Do you pass through the same three pairs on the way back?",
+            "kurtarma": "If you get lost, say the name of each pair before you strike.",
+            "ipucu": "Go, rest, return, rest."
+          },
+          "hedef": {
+            "vurus": "A A A - A A A -",
+            "tempo": 63,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbat-4",
+      "enstruman": "barbat",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Titretme: sık mızrap",
+      "en": "Tremolo: fast plectrum",
+      "alt": "Sesi titreterek uzat",
+      "alt_en": "Lengthen a note by trembling",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yavaş hazırlık",
+          "anlatim": "Barbatın sesi vurulduktan sonra söner. Uzatmak için mızrap hızla in çık yapar; buna titretme (tremolo) denir. Önce yavaş: on iki sayı boyunca aşağı, yukarı sırayla çal.",
+          "bak": "İki yön aynı güçte mi?",
+          "kontrol": "On iki eşit ses duyuyorsun.",
+          "kurtarma": "Biri kalın kalıyorsa hareketi yarıya küçült.",
+          "ipucu": "Önce eşitlik, sonra hız.",
+          "en": {
+            "baslik": "Slow warm-up",
+            "anlatim": "A barbat note fades after you strike it. To sustain it, the plectrum moves quickly down and up; this is called tremolo. Slowly first: play down and up in turn for twelve counts.",
+            "bak": "Are both directions equally strong?",
+            "kurtarma": "If one stays heavier, halve the size of the movement.",
+            "ipucu": "Evenness first, speed later."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y",
+            "tempo": 80,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aynı hareket, daha hızlı",
+          "anlatim": "Bileğini gevşek tut ve aynı in çık hareketini daha hızlı yap. On altı sayı boyunca aynı çiftte kal. Mızrap tellerin üstünde küçük bir yol gitsin.",
+          "bak": "Hareket bilekten mi geliyor?",
+          "kontrol": "Sesler birbirine yaklaşıyor ama hâlâ sayılıyor.",
+          "kurtarma": "Kolun kasılırsa dur, dinlen, daha yavaş başla.",
+          "ipucu": "Küçük hareket, gevşek bilek.",
+          "en": {
+            "baslik": "Same motion, faster",
+            "anlatim": "Keep your wrist loose and do the same down-up motion faster. Stay on one pair for sixteen counts. Let the plectrum travel only a short way over the strings.",
+            "bak": "Is the motion coming from the wrist?",
+            "kurtarma": "If your arm tightens, stop, rest and begin more slowly.",
+            "ipucu": "Small motion, loose wrist."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y A Y A Y",
+            "tempo": 132,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek sese dönüştür",
+          "anlatim": "Sayma. Yavaş başla, sesler birbirine karışana kadar yavaş yavaş hızlan, sonra yavaşla ve tek bir aşağı vuruşla bitir. Önce hafif, sonra biraz dolgun dene.",
+          "bak": "Hızlanınca sesin gücü sana mı bağlı?",
+          "kontrol": "Bir an için tek uzun ses varmış gibi duyuluyor.",
+          "kurtarma": "Sesler tökezliyorsa bir basamak yavaşla.",
+          "ipucu": "Titreyen bir çizgi çiz.",
+          "en": {
+            "baslik": "Turn it into one note",
+            "anlatim": "Do not count. Start slowly, speed up little by little until the sounds blend, then slow down and end with one downstroke. Try it softly first, then a little fuller.",
+            "bak": "Do you still control the loudness when you go fast?",
+            "kurtarma": "If the notes stumble, slow down one step.",
+            "ipucu": "Draw a trembling line."
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbat-5",
+      "enstruman": "barbat",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol elle ses üret",
+      "en": "Sounding with the left hand",
+      "alt": "Mızrapsız ikinci ses",
+      "alt_en": "A second note without the plectrum",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Çekiç gibi bas",
+          "anlatim": "Sapta perde yoktur. Açık tele birde aşağı vur; ikide sol işaret parmağını tele çevikçe bastır, mızrap vurmasın. İkinci ses parmaktan doğar. Beş ve altıda yinele.",
+          "bak": "İkinci sayıda sağ el gerçekten bekliyor mu?",
+          "kontrol": "Mızrap sesinin ardından daha ince bir ses geliyor.",
+          "kurtarma": "İkinci ses çıkmıyorsa parmağını daha çevik indir, daha sert değil.",
+          "ipucu": "Sağ çalar, sol cevap verir.",
+          "en": {
+            "baslik": "Press like a hammer",
+            "anlatim": "The neck has no frets. Strike an open string down on one; on two, press the left index finger down nimbly without the plectrum. The second note is born from the finger. Repeat on five and six.",
+            "bak": "Is the right hand really waiting on count two?",
+            "kurtarma": "If the second note does not sound, land the finger faster, not harder.",
+            "ipucu": "The right hand plays, the left hand answers."
+          },
+          "hedef": {
+            "vurus": "A - - - A - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Parmağı çekerek indir",
+          "anlatim": "Şimdi tersi. İşaret parmağın telde basılıyken birde aşağı vur, üçte parmağını telden çek: açık telin pes sesi duyulur. Beşte bas ve vur, yedide yine çek.",
+          "bak": "Parmağı çekerken tel ötüyor mu?",
+          "kontrol": "Önce tiz, sonra pes ses geliyor.",
+          "kurtarma": "Ses ölüyorsa parmağını dik kaldırma, hafifçe yana çek.",
+          "ipucu": "Bas, vur, çek.",
+          "en": {
+            "baslik": "Let go to go down",
+            "anlatim": "Now the reverse. With the index finger holding the string, strike down on one and pull the finger off on three: the lower open string sounds. Press and strike on five, pull off again on seven.",
+            "bak": "Does the string sound as the finger leaves?",
+            "kurtarma": "If the sound dies, pull slightly sideways instead of lifting straight up.",
+            "ipucu": "Press, strike, pull."
+          },
+          "hedef": {
+            "vurus": "A - - - A - - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç mızrap, bir parmak",
+          "anlatim": "Birde aşağı, ikide yukarı, üçte aşağı vur; dördüncü sesi sol işaret parmağını bastırarak çıkar. Aynısını beşten sekize kadar yinele. Dört sesin eşit aralıkla gelmesine bak.",
+          "bak": "Dördüncü ses gecikiyor mu?",
+          "kontrol": "Üç mızrap sesi ve bir parmak sesi sırayla duyuluyor.",
+          "kurtarma": "Parmak geç kalırsa üçüncü vuruşta tele yaklaştır.",
+          "ipucu": "Vur, vur, vur, bas.",
+          "en": {
+            "baslik": "Three strokes, one finger",
+            "anlatim": "Strike down on one, up on two and down on three; make the fourth note by pressing the left index finger. Repeat from five to eight. Aim for four evenly spaced sounds.",
+            "bak": "Does the fourth sound come late?",
+            "kurtarma": "If the finger is late, bring it near the string on the third stroke.",
+            "ipucu": "Strike, strike, strike, press."
+          },
+          "hedef": {
+            "vurus": "A Y A - A Y A -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbat-6",
+      "enstruman": "barbat",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru, cevap ve parça",
+      "en": "Question, answer and a piece",
+      "alt": "Öğrendiklerini birleştir",
+      "alt_en": "Put it all together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Soru",
+          "anlatim": "Pes bir çiftte sor: birde aşağı, üçte aşağı, dörtte yukarı, beşte aşağı vur. Altıdan sekize kadar sesin sönmesini bekle. Son sesi biraz daha dolgun çal ki soru asılı kalsın.",
+          "bak": "Son sesten sonra üç sayı bekliyor musun?",
+          "kontrol": "Cümle bitmemiş gibi duyuluyor.",
+          "kurtarma": "Beklemeyi atlıyorsan altı, yedi, sekizi yüksek sesle say.",
+          "ipucu": "Sor ve bekle.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Ask on a low pair: down on one, down on three, up on four, down on five. Wait from six to eight as the sound fades. Play the last note a little fuller so the question hangs in the air.",
+            "bak": "Do you wait three counts after the last note?",
+            "kurtarma": "If you skip the wait, say six, seven, eight out loud.",
+            "ipucu": "Ask, then wait."
+          },
+          "hedef": {
+            "vurus": "A - A Y A - - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevap",
+          "anlatim": "Daha tiz bir çifte geç ve cevap ver: birde aşağı, ikide yukarı, üçte aşağı, beşte aşağı. Dörtte sus, beşten sonra sesin sönmesini dinle. Cevap sorudan daha yumuşak olsun.",
+          "bak": "Cevap hangi çiftte, önceden seçtin mi?",
+          "kontrol": "Aynı uzunlukta ama farklı bir cümle duyuluyor.",
+          "kurtarma": "Soruyla karışıyorsa ikisini arka arkaya konuşur gibi söyle.",
+          "ipucu": "Yumuşak cevap ver.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "Move to a higher pair and answer: down on one, up on two, down on three, down on five. Rest on four, and after five listen to the sound fade. Make the answer softer than the question.",
+            "bak": "Did you choose the pair for the answer beforehand?",
+            "kurtarma": "If it blurs with the question, speak both aloud one after the other.",
+            "ipucu": "Answer softly."
+          },
+          "hedef": {
+            "vurus": "A Y A - A - - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kırık ses dizisi",
+          "anlatim": "Üç komşu çifte birer kez vur, sırayla: aşağı, aşağı, aşağı. Dörtte ortadaki çifte yukarı vur. Bu dörtlüyü üç kez çal, teller birbirine karışarak çınlasın.",
+          "bak": "Her sayıda başka bir çift mi ses veriyor?",
+          "kontrol": "Teller üst üste çınlayan bir dalga oluşturuyor.",
+          "kurtarma": "Karışıyorsa dörtlüyü tek başına, yavaş yinele.",
+          "ipucu": "Dalga gibi: üç git, bir dön.",
+          "en": {
+            "baslik": "Broken strings",
+            "anlatim": "Strike three neighbouring pairs once each: down, down, down. On four, strike the middle pair up. Play this group of four three times and let the strings ring into each other.",
+            "bak": "Does a different pair sound on each count?",
+            "kurtarma": "If you get tangled, repeat one group of four slowly.",
+            "ipucu": "Like a wave: three out, one back."
+          },
+          "hedef": {
+            "vurus": "A A A Y A A A Y A A A Y",
+            "tempo": 69,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük parça",
+          "anlatim": "Kendi parçamız: önce soruyu, sonra cevabı çal. Son sesi istersen titreterek uzat. Barbat yalnız da topluluk içinde de çalınır; burada tek başına konuşuyorsun.",
+          "bak": "Soru ve cevap ayrı çiftlerde mi?",
+          "kontrol": "İki cümle on altı sayıda tamamlanıyor.",
+          "kurtarma": "Zor gelirse iki cümlenin arasına ek sus koy.",
+          "ipucu": "Sor, cevapla, uzat.",
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "Our own piece: play the question, then the answer. If you like, sustain the last note with tremolo. The barbat is played alone and in groups; here you speak alone.",
+            "bak": "Are the question and answer on different pairs?",
+            "kurtarma": "If it is hard, add extra rests between the two phrases.",
+            "ipucu": "Ask, answer, sustain."
+          },
+          "hedef": {
+            "vurus": "A - A Y A - - - A Y A - A - - -",
+            "tempo": 76,
+            "olcu": 4
+          }
+        }
+      ]
+    }
+  ]
+}

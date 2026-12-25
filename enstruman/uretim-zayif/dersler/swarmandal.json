@@ -1,0 +1,474 @@
+{
+ "dersler": [
+  {
+   "id": "swarmandal-1",
+   "enstruman": "swarmandal",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Kucağına al ve süpür",
+   "en": "On your lap, first sweep",
+   "alt": "Tutuş ve tellerin üstünde süpürme",
+   "alt_en": "Hold and sweeping across the strings",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kucakta tut",
+     "anlatim": "Swarmandal'i kucağına al ve bir elinle tut. Öbür elin telleri çalacak. Dik tutup göğsüne yaklaştırabilir ya da kucağına yatırabilirsin; şarkıcılar ikisini de yapar.",
+     "bak": "Çalan elin serbest mi?",
+     "kontrol": "Çalgı kucakta duruyor, bir el tutuyor, öbür el serbest.",
+     "kurtarma": "Kayıyorsa kucağına yatır ve tutan elini yeniden yerleştir.",
+     "ipucu": "Bir el tutar, bir el çalar.",
+     "en": {
+      "baslik": "Hold it on your lap",
+      "anlatim": "Take the swarmandal on your lap and steady it with one hand. The other hand will play the strings. You can hold it upright near your chest or lay it flat on your lap; singers do both.",
+      "bak": "Is your playing hand free?",
+      "kurtarma": "If it slides, lay it flat and place the holding hand again.",
+      "ipucu": "One hand holds, one hand plays."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İlk süpürme",
+     "anlatim": "A, işaret parmağını kalın tellerden ince tellere tek harekette kaydırmak demek. Birde süpür, iki, üç ve dörtte tellerin çınlamasını dinle.",
+     "bak": "Sesler kalından inceye art arda mı geliyor?",
+     "kontrol": "Tek harekette kalından inceye açılan bir ses dizisi duyuluyor.",
+     "kurtarma": "Parmağın takılıyorsa tellere daha az gömül.",
+     "ipucu": "Kalından inceye, tek hareket.",
+     "en": {
+      "baslik": "First sweep",
+      "anlatim": "A means sliding your index finger from the thick strings to the thin ones in one motion. Sweep on one, then listen to the ring on two, three and four.",
+      "bak": "Do the notes come one after another, low to high?",
+      "kurtarma": "If the finger catches, dig less into the strings.",
+      "ipucu": "Low to high, one motion."
+     },
+     "hedef": {
+      "vurus": "A - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Git ve gel",
+     "anlatim": "Y, inceden kalına dönmek demek. Birde A ile git, üçte Y ile dön. İki ve dörtte elini tellerden uzak tut.",
+     "bak": "Dönüşte sesler inceden kalına mı iniyor?",
+     "kontrol": "Bir çıkan, bir inen ses dizisi duyuluyor.",
+     "kurtarma": "İki süpürme karışıyorsa aralarda daha uzun bekle.",
+     "ipucu": "A çıkar, Y iner.",
+     "en": {
+      "baslik": "There and back",
+      "anlatim": "Y means coming back from thin to thick. Go with A on one and return with Y on three. Keep your hand off the strings on two and four.",
+      "bak": "Do the notes fall on the way back?",
+      "kurtarma": "If the sweeps blur together, wait longer between them.",
+      "ipucu": "A rises, Y falls."
+     },
+     "hedef": {
+      "vurus": "A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uzun ve kısa bekleme",
+     "anlatim": "İki ölçü çal. İlk ölçüde yalnız birde A var, sonra üç sayı bekle. İkinci ölçüde birde A, üçte Y var.",
+     "bak": "İlk ölçüdeki üç boş sayıyı saydın mı?",
+     "kontrol": "Bir süpürme, uzun bekleme, sonra iki süpürme duyuluyor.",
+     "kurtarma": "Erken giriyorsan boş sayıları yüksek sesle söyle.",
+     "ipucu": "Önce uzun nefes, sonra git gel.",
+     "en": {
+      "baslik": "Long wait, short wait",
+      "anlatim": "Play two bars. In the first bar there is only A on one, then a three-beat wait. In the second bar play A on one and Y on three.",
+      "bak": "Did you count the three empty beats?",
+      "kurtarma": "If you come in early, say the empty beats aloud.",
+      "ipucu": "First a long breath, then there and back."
+     },
+     "hedef": {
+      "vurus": "A - - - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "swarmandal-2",
+   "enstruman": "swarmandal",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Tek teli bul",
+   "en": "Find a single string",
+   "alt": "Kalın Sa ve ince Sa",
+   "alt_en": "Low Sa and high Sa",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "İki Sa",
+     "anlatim": "Her tel tek bir sestir ve dizinin sesleri üst oktavda yeniden başlar. Çalgın akortluysa bir Sa telini, yani dizinin ilk sesini bul. Telleri sırayla çekerek bir üstteki Sa'yı ara.",
+     "bak": "İki tel aynı sesin kalını ve incesi gibi mi?",
+     "kontrol": "Birbirine benzeyen bir kalın, bir ince ses bulundu.",
+     "kurtarma": "Bulamıyorsan Sa'yı mırıldan ve ona uyan teli ara.",
+     "ipucu": "Aynı ad, iki yükseklik.",
+     "en": {
+      "baslik": "Two Sa strings",
+      "anlatim": "Each string gives one note, and the notes of the scale start again in the next octave. With the instrument tuned, find a Sa string, the first note of the scale. Pluck along the strings to find the next Sa above.",
+      "bak": "Do the two strings sound like a low and a high version of one note?",
+      "kurtarma": "If you cannot find it, hum Sa and look for the string that matches.",
+      "ipucu": "Same name, two heights."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın Sa",
+     "anlatim": "D kalın Sa teli demek. Teli işaret parmağınla tek başına çek. Birde ve üçte çal, iki ve dörtte dinle.",
+     "bak": "Yalnız tek tel mi çınlıyor?",
+     "kontrol": "İki kez aynı kalın ses duyuluyor.",
+     "kurtarma": "Komşu tel de ötüyorsa parmağını telden hemen uzaklaştır.",
+     "ipucu": "Tek tel, tek ses.",
+     "en": {
+      "baslik": "Low Sa",
+      "anlatim": "D means the low Sa string. Pluck it alone with your index finger. Play on one and three, listen on two and four.",
+      "bak": "Is only one string ringing?",
+      "kurtarma": "If the next string sounds too, move the finger away at once.",
+      "ipucu": "One string, one note."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalından inceye atla",
+     "anlatim": "T ince Sa teli demek. Birde D, üçte T çal. Elini iki tel arasında taşırken gözünle yeri önceden bul.",
+     "bak": "İkinci ses birincinin incesi mi?",
+     "kontrol": "Kalın ve ince Sa sırayla duyuluyor.",
+     "kurtarma": "Yanlış tele değiyorsan önce iki yeri sessizce göster.",
+     "ipucu": "Bak, taşı, çek.",
+     "en": {
+      "baslik": "Jump up",
+      "anlatim": "T means the high Sa string. Play D on one and T on three. Look for the string before you move your hand.",
+      "bak": "Is the second note a higher version of the first?",
+      "kurtarma": "If you hit the wrong string, first point to both places silently.",
+      "ipucu": "Look, move, pluck."
+     },
+     "hedef": {
+      "desen": "D-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki kalın, bir ince",
+     "anlatim": "Bir ve ikide D, üçte T, dörtte sus. Kalıbı iki kez çal. Bu bir alıştırmadır.",
+     "bak": "Dördüncü sayıda el bekliyor mu?",
+     "kontrol": "İki kalın, bir ince ses ve bir boşluk iki kez geliyor.",
+     "kurtarma": "Atlama geç kalıyorsa D'den sonra eli hemen taşı.",
+     "ipucu": "Kalın kalın ince, bekle.",
+     "en": {
+      "baslik": "Two low, one high",
+      "anlatim": "D on one and two, T on three, rest on four. Play the pattern twice. This is a practice pattern.",
+      "bak": "Does your hand wait on beat four?",
+      "kurtarma": "If the jump is late, move right after the second D.",
+      "ipucu": "Low low high, wait."
+     },
+     "hedef": {
+      "desen": "DDT-DDT-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "swarmandal-3",
+   "enstruman": "swarmandal",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Telleri tek tek yürü",
+   "en": "Walk along the strings",
+   "alt": "Komşu teller ve yarım sayı",
+   "alt_en": "Neighbouring strings and half beats",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Sa'dan Sa'ya",
+     "anlatim": "Kalın Sa'dan başla ve sekiz komşu teli sırayla çek. Yedi sesli bir dizide her ses tek telse sekizinci tel yine Sa'dır. Her sayıda bir X, yani bir tel.",
+     "bak": "Son tel ilkine benziyor mu?",
+     "kontrol": "Sekiz ses basamak basamak yükseliyor.",
+     "kurtarma": "İki tel aynı sesi veriyorsa akortta o ses çiftlenmiştir; ince Sa'ya kadar sürdür.",
+     "ipucu": "Yedi ses, sonra yine Sa.",
+     "en": {
+      "baslik": "From Sa to Sa",
+      "anlatim": "Start on the low Sa and pluck eight neighbouring strings in order. In a seven-note scale with one string per note, the eighth string is Sa again. Each X is one string, one beat.",
+      "bak": "Does the last string resemble the first?",
+      "kurtarma": "If two strings match, that note was doubled in the tuning; carry on up to the high Sa.",
+      "ipucu": "Seven notes, then Sa again."
+     },
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç tel, bir soluk",
+     "anlatim": "Şarkıcılar arada iki ya da üç tel çeker. Üç komşu teli bir, iki ve üçte çek, dörtte sus. Sonra aynı üç teli yeniden çal.",
+     "bak": "İki grup birbirinin aynısı mı?",
+     "kontrol": "Üç sesli küçük bir cümle iki kez duyuluyor.",
+     "kurtarma": "Telleri kaybediyorsan parmağını ilk telin üstünde hazır tut.",
+     "ipucu": "Üç tel, bir boşluk.",
+     "en": {
+      "baslik": "Three strings, one breath",
+      "anlatim": "Singers now and then pluck two or three strings. Pluck three neighbouring strings on one, two and three, rest on four. Then play the same three again.",
+      "bak": "Are the two groups the same?",
+      "kurtarma": "If you lose the strings, keep your finger ready over the first one.",
+      "ipucu": "Three strings, one gap."
+     },
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki kat hızlı yürü",
+     "anlatim": "Burada D, sıradaki tel demek. Bir sayıya iki tel sığdır: kalın Sa'dan başlayan sekiz teli dört sayıda çek. Say: bir ve iki ve üç ve dört ve.",
+     "bak": "Teller eşit aralıkla mı geliyor?",
+     "kontrol": "Dört sayıda sekiz eşit ses duyuluyor.",
+     "kurtarma": "Acele ediyorsan tempoyu düşür.",
+     "ipucu": "Her sayıya iki tel.",
+     "en": {
+      "baslik": "Walk twice as fast",
+      "anlatim": "Here D means the next string in line. Fit two strings into each beat: pluck eight strings from the low Sa in four beats. Count: one and two and three and four and.",
+      "bak": "Are the strings evenly spaced?",
+      "kurtarma": "If you rush, slow the tempo.",
+      "ipucu": "Two strings per beat."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yürü ve süpür",
+     "anlatim": "İlk ölçüde dört komşu teli tek tek çek, bunlar X. İkinci ölçünün birinde A ile hepsini süpür ve üç sayı dinle.",
+     "bak": "Tek teller ile süpürmenin farkını duyuyor musun?",
+     "kontrol": "Dört ayrı ses, sonra tek hareketle açılan bir dizi duyuluyor.",
+     "kurtarma": "Süpürme geç geliyorsa dördüncü telden sonra eli kalın tellere götür.",
+     "ipucu": "Dört tek, bir bütün.",
+     "en": {
+      "baslik": "Walk, then sweep",
+      "anlatim": "In the first bar pluck four neighbouring strings one by one, these are X. On one of the second bar sweep them all with A and listen for three beats.",
+      "bak": "Can you hear the difference between single strings and a sweep?",
+      "kurtarma": "If the sweep is late, return to the thick strings right after the fourth pluck.",
+      "ipucu": "Four singles, one whole."
+     },
+     "hedef": {
+      "vurus": "X X X X A - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "swarmandal-4",
+   "enstruman": "swarmandal",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Süpürme ve tek tel",
+   "en": "Sweep and single string",
+   "alt": "İki hareketi birleştir",
+   "alt_en": "Combine the two motions",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Süpür, sonra Sa",
+     "anlatim": "Bu derste D bütün telleri süpürmek, T tek ince Sa teli. Birde D, dörtte T çal. Arada çınlamayı dinle.",
+     "bak": "T, süpürmenin içinden seçiliyor mu?",
+     "kontrol": "Geniş bir ses, ardından tek bir ince ses duyuluyor.",
+     "kurtarma": "T kaybolursa süpürmeyi daha hafif yap.",
+     "ipucu": "Geniş, sonra tek.",
+     "en": {
+      "baslik": "Sweep, then Sa",
+      "anlatim": "In this lesson D is a sweep across all strings and T is the single high Sa string. Play D on one and T on four. Listen to the ring in between.",
+      "bak": "Can you pick out T from the ringing?",
+      "kurtarma": "If T is lost, sweep more softly.",
+      "ipucu": "Wide, then single."
+     },
+     "hedef": {
+      "desen": "D--T",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki T yan yana",
+     "anlatim": "İlk ölçüde birde D, üçte T. İkinci ölçüde birde D, üç ve dörtte T. Aynı ince Sa telini kullan.",
+     "bak": "İkinci ölçünün sonunda iki T var mı?",
+     "kontrol": "Her ölçü süpürmeyle başlıyor, ikincisi iki tek sesle bitiyor.",
+     "kurtarma": "İkinci ölçüyü önce ayrı çal, sonra birleştir.",
+     "ipucu": "Bir T, sonra iki T.",
+     "en": {
+      "baslik": "Two T in a row",
+      "anlatim": "First bar: D on one, T on three. Second bar: D on one, T on three and four. Use the same high Sa string.",
+      "bak": "Are there two T at the end of bar two?",
+      "kurtarma": "Practise the second bar alone first, then join them.",
+      "ipucu": "One T, then two T."
+     },
+     "hedef": {
+      "desen": "D-T-D-TT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Araya sıkıştır",
+     "anlatim": "Bir sayı iki parçaya bölünür. İlk sayıda D ve sus, ikinci sayıda T T, üçüncü sayıda D ve sus, dördüncü sayıda T ve sus.",
+     "bak": "İkinci sayıda iki eşit T duyuyor musun?",
+     "kontrol": "Süpürmenin ardından iki hızlı tek ses, sonra süpürme ve bir tek ses geliyor.",
+     "kurtarma": "Yetişmiyorsa önce süpürmeleri çıkarıp yalnız T'leri çal.",
+     "ipucu": "Geniş, tik tik, geniş, tik.",
+     "en": {
+      "baslik": "Fit them in",
+      "anlatim": "Each beat splits into two parts. Beat one: D and a rest. Beat two: T T. Beat three: D and a rest. Beat four: T and a rest.",
+      "bak": "Do you hear two even T notes on beat two?",
+      "kurtarma": "If you cannot keep up, leave out the sweeps and play only the T notes.",
+      "ipucu": "Wide, tick tick, wide, tick."
+     },
+     "hedef": {
+      "desen": "D-TTD-T-",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Fısıltı gibi",
+     "anlatim": "Şarkı sürerken swarmandal neredeyse duyulmaz. Aynı git gel süpürmeyi iki kez çal, ikincisi çok daha hafif olsun: A - Y - A - Y -.",
+     "bak": "İkinci çift birinciden hafif mi?",
+     "kontrol": "Önce belirgin, sonra çok hafif iki süpürme çifti duyuluyor.",
+     "kurtarma": "Hafifletemiyorsan parmağın yalnız ucuyla değ.",
+     "ipucu": "Önce görün, sonra saklan.",
+     "en": {
+      "baslik": "Like a whisper",
+      "anlatim": "While the singing goes on, the swarmandal is almost inaudible. Play the same there-and-back sweep twice, the second time much softer: A - Y - A - Y -.",
+      "bak": "Is the second pair softer than the first?",
+      "kurtarma": "If you cannot get softer, touch with just the tip of the finger.",
+      "ipucu": "First show, then hide."
+     },
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "swarmandal-5",
+   "enstruman": "swarmandal",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sesine eşlik et",
+   "en": "Accompany your voice",
+   "alt": "Şarkıcının swarmandal'i",
+   "alt_en": "The singer's swarmandal",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Akort fikri",
+     "anlatim": "Ölçünlü akort yoktur; teller söylenecek raganın seslerine göre ayarlanır. En kalın telden başlanır, ilk ses Sa ya da Pa seçilir, sonra sırayla yukarı çıkılır. Teli zorlama: fazla gerilen tel kopabilir, yüzünü uzak tut.",
+     "bak": "En kalın tel Sa ya da Pa mı?",
+     "kontrol": "Teller kalından inceye raganın seslerini sırayla veriyor.",
+     "kurtarma": "Bir tel çok geriliyorsa onu komşusuyla aynı sese getir.",
+     "ipucu": "Kalından başla, rahat gerginlikte kal.",
+     "en": {
+      "baslik": "The idea of tuning",
+      "anlatim": "There is no standard tuning; the strings are set to the notes of the raga to be sung. Start with the lowest string, choose Sa or Pa for it, then work upwards. Do not force a string: too much tension can break it, so keep your face away.",
+      "bak": "Is the lowest string Sa or Pa?",
+      "kurtarma": "If a string gets too tight, tune it to the same note as its neighbour.",
+      "ipucu": "Start low, stay at a comfortable tension."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Süpür ve söyle",
+     "anlatim": "Birde A ile süpür. İki, üç ve dörtte rahat bir sesle uzun bir \"aa\" söyle. Tellerin içinden bir ses seçip ona uymaya çalış.",
+     "bak": "Sesin çınlayan tellerden birine karışıyor mu?",
+     "kontrol": "Süpürmenin ardından uzun bir insan sesi geliyor.",
+     "kurtarma": "Sesi bulamıyorsan tek bir teli çekip onu taklit et.",
+     "ipucu": "Teller başlar, sesin sürer.",
+     "en": {
+      "baslik": "Sweep and sing",
+      "anlatim": "Sweep with A on one. On two, three and four sing a long, easy \"aa\". Pick one note out of the strings and try to match it.",
+      "bak": "Does your voice blend with one of the ringing strings?",
+      "kurtarma": "If you cannot find a note, pluck one string and copy it.",
+      "ipucu": "Strings begin, your voice carries on."
+     },
+     "hedef": {
+      "vurus": "A - - -",
+      "tempo": 50,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Telle sına",
+     "anlatim": "Önce sen söyle: bir, iki ve üçte Sa'yı tut. Dörtte X, yani Sa telini çek ve sesinle karşılaştır. Swarmandal şarkıcının sesini hizalamasına yarar.",
+     "bak": "Tel ile sesin aynı yerde mi?",
+     "kontrol": "Uzun insan sesine dördüncü sayıda tel katılıyor.",
+     "kurtarma": "Uymuyorsa sesini tele doğru yavaşça kaydır.",
+     "ipucu": "Önce sen, sonra tel.",
+     "en": {
+      "baslik": "Check with the string",
+      "anlatim": "You sing first: hold Sa on one, two and three. On four play X, the Sa string, and compare. The swarmandal helps a singer line up the voice.",
+      "bak": "Do the string and your voice agree?",
+      "kurtarma": "If not, slide your voice slowly towards the string.",
+      "ipucu": "You first, then the string."
+     },
+     "hedef": {
+      "vurus": "- - - X",
+      "tempo": 50,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Küçük giriş",
+     "anlatim": "Bir şarkının önünü açan üç ölçülük bir alıştırma. Birinci ölçü: birde A. İkinci ölçü: bir, iki ve üçte üç komşu tel. Üçüncü ölçü: birde Y ve uzun dinleme.",
+     "bak": "Üç ölçünün her biri başka türlü mü?",
+     "kontrol": "Çıkan bir süpürme, üç tek ses ve inen bir süpürme duyuluyor.",
+     "kurtarma": "Kalıbı önce ellerini kıpırdatmadan say.",
+     "ipucu": "Aç, konuş, kapat.",
+     "en": {
+      "baslik": "A small opening",
+      "anlatim": "A three-bar practice piece that opens a song. Bar one: A on one. Bar two: three neighbouring strings on one, two and three. Bar three: Y on one and a long listen.",
+      "bak": "Is each bar different?",
+      "kurtarma": "First count the pattern without moving your hands.",
+      "ipucu": "Open, speak, close."
+     },
+     "hedef": {
+      "vurus": "A - - - X X X - Y - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  }
+ ]
+}

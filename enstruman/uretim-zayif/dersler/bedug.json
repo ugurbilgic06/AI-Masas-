@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "bedug-1",
+      "enstruman": "bedug",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Yanında dur, yumuşak başla",
+      "en": "Stand beside it, start softly",
+      "alt": "Duruş, tokmak ve uzun bekleyişler",
+      "alt_en": "Stance, mallet and long waits",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Camiye ait bir ses",
+          "anlatim": "Bedug, Endonezya camilerinde namaz vaktini duyuran iri davuldur; çerçevesinde yan durur. Cami bedugunda izinsiz çalışma, insanlar vakit sanabilir. Dik dur, rahat bir uzaklık bırak, tokmağı bir ya da iki elinle sıkıca tut.",
+          "bak": "Kolun davula rahatça yetişiyor mu?",
+          "kontrol": "Dik duruyorsun, tokmak elinden kaymıyor.",
+          "kurtarma": "Tokmak ağırsa iki elinle tut.",
+          "ipucu": "Dik dur, sağlam tut.",
+          "en": {
+            "baslik": "A sound that belongs to the mosque",
+            "anlatim": "The bedug is the huge drum that announces prayer time in Indonesian mosques; it lies sideways in a frame. Do not practise on a mosque's drum without permission, people may think it is time to pray. Stand upright at a comfortable distance and hold the mallet firmly with one or two hands.",
+            "bak": "Does your arm reach the drum easily?",
+            "kurtarma": "If the mallet is heavy, use both hands.",
+            "ipucu": "Stand tall, hold firm."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yoklama vuruşları",
+          "anlatim": "D, tokmağın deriye vuruşudur. Dört sayının her birinde yumuşakça vur; ilk vuruşlar sesin eşit çıkıp çıkmadığını yoklamak içindir. Bu davulun sesi çok gürdür, yakınında kulağını koru ve gücü yavaş yavaş artır.",
+          "bak": "Yumuşak mı başladın?",
+          "kontrol": "Dört vuruş eşit ve derin.",
+          "kurtarma": "Ses çatlak geliyorsa daha hafif vur.",
+          "ipucu": "Önce yumuşak.",
+          "en": {
+            "baslik": "Testing strokes",
+            "anlatim": "D is the mallet striking the skin. Strike softly on each of four counts; the first strokes are there to check that the sound is even. This drum is very loud, so protect your ears near it and add strength little by little.",
+            "bak": "Did you begin softly?",
+            "kurtarma": "If the sound cracks, strike more lightly.",
+            "ipucu": "Soft first."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 50,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir vur, üç say",
+          "anlatim": "Batı Java'da bir köyde vakit işareti böyle anlatılır: duuur, bir iki üç; duuur, bir iki üç; duuur, bir iki üç. Bir kez vur, üç sayı bekle ve bunu üç kez yap. Sesin havada uzayışını dinle.",
+          "bak": "Her vuruştan sonra üçe kadar saydın mı?",
+          "kontrol": "Üç vuruş, aralarında geniş boşluklar var.",
+          "kurtarma": "Acele edersen sayıları fısılda.",
+          "ipucu": "Duuur, bir, iki, üç.",
+          "en": {
+            "baslik": "One stroke, count three",
+            "anlatim": "In a village of West Java the time signal is described like this: duuur, one two three; duuur, one two three; duuur, one two three. Strike once, wait three counts, and do it three times. Listen to the sound hanging in the air.",
+            "bak": "Did you count to three after each stroke?",
+            "kurtarma": "If you rush, whisper the counts.",
+            "ipucu": "Duuur, one, two, three."
+          },
+          "hedef": {
+            "desen": "D---D---D---",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedug-2",
+      "enstruman": "bedug",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Üçlü çağrı",
+      "en": "The call in threes",
+      "alt": "Dug dug dug ve kapanış vuruşu",
+      "alt_en": "Dug dug dug and the closing stroke",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dug dug dug",
+          "anlatim": "Şimdi vuruşlar birbirine yaklaşıyor: bir, iki ve üçte vur, dörtte dur. Bedug yapan bir atölye bunu dug dug dug diye yazar. Tokmağı her vuruştan sonra geri çek ki deri titreşebilsin. Dört kez yinele.",
+          "bak": "Dörtte tokmak havada mı?",
+          "kontrol": "Üç vuruş aynı güçte.",
+          "kurtarma": "Kolun geride kalıyorsa daha küçük salla.",
+          "ipucu": "Üç vur, bir bekle.",
+          "en": {
+            "baslik": "Dug dug dug",
+            "anlatim": "Now the strokes move closer: strike on one, two and three, stop on four. A workshop that makes bedugs writes it as dug dug dug. Draw the mallet back after each stroke so the skin can vibrate. Repeat four times.",
+            "bak": "Is the mallet in the air on four?",
+            "kurtarma": "If your arm lags, use a smaller swing.",
+            "ipucu": "Three strokes, one wait."
+          },
+          "hedef": {
+            "desen": "DDD-",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç kere üç",
+          "anlatim": "Geleneksel sıra üç gruptur: dug dug dug, dug dug dug, dug dug dug. Gruplar arasında bir sayı bekle. Dokuz vuruş eder. Hangi grupta olduğunu bil; dördüncüye başlama.",
+          "bak": "Üçüncü gruptan sonra durdun mu?",
+          "kontrol": "Üç grubun hızı birbirinin aynısı.",
+          "kurtarma": "Grupları boştaki parmağınla say.",
+          "ipucu": "Dokuz vuruş, üç nefes.",
+          "en": {
+            "baslik": "Three times three",
+            "anlatim": "The traditional order has three groups: dug dug dug, dug dug dug, dug dug dug. Wait one count between groups. That is nine strokes. Know which group you are in, and do not start a fourth.",
+            "bak": "Did you stop after the third group?",
+            "kurtarma": "Count the groups on a free finger.",
+            "ipucu": "Nine strokes, three breaths."
+          },
+          "hedef": {
+            "desen": "DDD-DDD-DDD-",
+            "tempo": 76,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Son vuruşu koy",
+          "anlatim": "Üç gruptan sonra bir sayı bekle ve tek, kararlı bir vuruşla bitir. Bu son vuruş dinleyene işaretin tamamlandığını anlatır. Kararlı demek gergin demek değildir; omzunu serbest bırak.",
+          "bak": "Son vuruş ötekilerden belirgin mi?",
+          "kontrol": "Dokuz vuruş, sonra tek bir kapanış.",
+          "kurtarma": "Omzun ağrırsa bırak, kolunu dinlendir.",
+          "ipucu": "Üç üçlü ve bir nokta.",
+          "en": {
+            "baslik": "Place the final stroke",
+            "anlatim": "After the three groups wait one count and end with a single, decided stroke. It tells listeners that the signal is complete. Decided does not mean tense; leave the shoulder free.",
+            "bak": "Does the last stroke stand out?",
+            "kurtarma": "If your shoulder aches, stop and rest the arm.",
+            "ipucu": "Three threes and a full stop."
+          },
+          "hedef": {
+            "desen": "DDD-DDD-DDD-D---",
+            "tempo": 76,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedug-3",
+      "enstruman": "bedug",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Tahta kenarın sesi",
+      "en": "The sound of the wooden rim",
+      "alt": "Kenar vuruşu ve köy işareti",
+      "alt_en": "The rim stroke and the village signal",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tok sesi",
+          "anlatim": "T, tokmağın derinin değil davulun tahta kenarına vuruşudur; tok diye kuru bir ses verir. Dört sayının her birinde kenara hafifçe vur. Tahta sert olduğu için tokmak geri sekebilir, yüzünü uzak tut.",
+          "bak": "Tokmak yalnız tahtaya mı değiyor?",
+          "kontrol": "Kısa ve kuru dört ses var.",
+          "kurtarma": "Deriye kaçıyorsa daha yakın dur ve küçük vur.",
+          "ipucu": "Tahta: tok.",
+          "en": {
+            "baslik": "The tok sound",
+            "anlatim": "T is the mallet on the drum's wooden rim instead of the skin; it gives a dry tok. Strike the rim lightly on each of four counts. Wood is hard and the mallet may bounce, so keep your face away.",
+            "bak": "Does the mallet touch only wood?",
+            "kurtarma": "If you catch the skin, stand closer and strike smaller.",
+            "ipucu": "Wood: tok."
+          },
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tok, tolok, tok, tok",
+          "anlatim": "Köy işaretinde kenar böyle söylenir: tok, tolok, tok, tok. Birde bir, ikide iki, üçte ve dörtte birer vuruş çal. Kaynak yalnız heceleri yazar; sayılara yerleştirmeyi biz yaptık.",
+          "bak": "İki vuruş yalnız ikinci sayıda mı?",
+          "kontrol": "Tolok hecesinde iki çabuk ses var.",
+          "kurtarma": "Önce söyle, sonra çal.",
+          "ipucu": "Tok, tolok, tok, tok.",
+          "en": {
+            "baslik": "Tok, tolok, tok, tok",
+            "anlatim": "In the village signal the rim says: tok, tolok, tok, tok. Play one stroke on one, two on two, one each on three and four. The source gives only the syllables; placing them on counts is our choice.",
+            "bak": "Are there two strokes only on count two?",
+            "kurtarma": "Say it first, then play.",
+            "ipucu": "Tok, tolok, tok, tok."
+          },
+          "hedef": {
+            "desen": "T-TTT-T-",
+            "tempo": 58,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Köyün işareti",
+          "anlatim": "Hepsini sırala: üç kez duuur ve üç sayı bekleyiş, sonra kenarda tok tolok tok tok, en sonda bir duuur. Anlatıya göre sabah, ikindi, akşam ve yatsı böyle duyurulurdu. Bunu yalnız öğrenmek için çal.",
+          "bak": "Deriden kenara geçerken sayı sürdü mü?",
+          "kontrol": "Derin, kuru, yine derin sesler sırayla geldi.",
+          "kurtarma": "Geçişi ayrı çalış: üçüncü duuur, sonra tok.",
+          "ipucu": "Üç duuur, toklar, bir duuur.",
+          "en": {
+            "baslik": "The village signal",
+            "anlatim": "Put it in order: three times duuur with three counts of waiting, then tok tolok tok tok on the rim, and a last duuur. By this account dawn, afternoon, sunset and night prayers were announced so. Play it only to learn.",
+            "bak": "Did the count go on as you moved to the rim?",
+            "kurtarma": "Practise the change alone: third duuur, then tok.",
+            "ipucu": "Three duuurs, the toks, one duuur."
+          },
+          "hedef": {
+            "desen": "D-------D-------D-------T-TTT-T-D-------",
+            "tempo": 72,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedug-4",
+      "enstruman": "bedug",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Öğle işareti hızlanır",
+      "en": "The noon signal speeds up",
+      "alt": "Sık vuruş ve üç tur",
+      "alt_en": "Closer strokes and three rounds",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dört yavaş, dört çabuk",
+          "anlatim": "Öğle vakti için bedug daha uzun çalınır. Önce dört sayıda dört vuruş, sonra iki sayıya sığan dört çabuk vuruş, ardından iki sayı sessizlik. Tokmağı çabuk bölümde deriye daha yakın tut.",
+          "bak": "Çabuk vuruşlar eşit mi?",
+          "kontrol": "Hız iki katına çıkıyor ama sayı aynı.",
+          "kurtarma": "Çabuk bölüm dağılırsa yalnız onu yinele.",
+          "ipucu": "Dört uzun, dört kısa.",
+          "en": {
+            "baslik": "Four slow, four quick",
+            "anlatim": "For noon the bedug is played longer. First four strokes on four counts, then four quick strokes in two counts, then two counts of silence. Keep the mallet nearer the skin in the quick part.",
+            "bak": "Are the quick strokes even?",
+            "kurtarma": "If the quick part falls apart, loop only that.",
+            "ipucu": "Four long, four short."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-DDDD----",
+            "tempo": 54,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ardından bir uzun",
+          "anlatim": "Çabuk dörtlünün hemen arkasına uzun bir vuruş koy: duuur duuur duuur duuur, duur duur duur duur, duuur. Anlatıdaki öğle işareti bu dokuz vuruştur. Süreleri biz seçtik, çünkü kaynak yalnız heceleri verir.",
+          "bak": "Dokuzuncu vuruştan sonra bekliyor musun?",
+          "kontrol": "Hızlanma tek uzun sesle çözülüyor.",
+          "kurtarma": "Son vuruşu kaçırırsan beşe kadar say.",
+          "ipucu": "Dört, dört, bir.",
+          "en": {
+            "baslik": "Then one long",
+            "anlatim": "Right after the quick four, place one long stroke: duuur four times, duur four times quickly, duuur. In the account the noon signal is these nine strokes. We chose the lengths, since the source gives only the syllables.",
+            "bak": "Do you wait after the ninth stroke?",
+            "kurtarma": "If you miss the last one, count to five in the quick part.",
+            "ipucu": "Four, four, one."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-DDDDD---",
+            "tempo": 54,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç tur öğle işareti",
+          "anlatim": "Dokuz vuruşluk işaret baştan üç kez çalınır. Bütün turlarda başlangıç hızın aynı kalsın. Perşembe ikindisinde de böyle çalınır ve köylü ertesi günün cuma olduğunu anlardı. Yorulursan iki turda bırak.",
+          "bak": "İkinci tura yine yavaş mı girdin?",
+          "kontrol": "Üç tur birbirine eşit.",
+          "kurtarma": "Her turun başında sayıyı yeniden yüksek sesle ver.",
+          "ipucu": "Üç tur, hep aynı hız.",
+          "en": {
+            "baslik": "Three rounds of the noon signal",
+            "anlatim": "The nine-stroke signal is played three times from the start. Keep the opening speed the same in each round. It was also played on Thursday afternoon, and villagers knew the next day was Friday. Stop after two rounds if you tire.",
+            "bak": "Did you enter round two slowly again?",
+            "kurtarma": "Say the count aloud at the start of each round.",
+            "ipucu": "Three rounds, one speed."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-DDDDD---D-D-D-D-DDDDD---D-D-D-D-DDDDD---",
+            "tempo": 56,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedug-5",
+      "enstruman": "bedug",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Ramazan şenliği: dulag",
+      "en": "Ramadan joy: dulag",
+      "alt": "İki sopa, sırayla iki el",
+      "alt_en": "Two sticks, two hands in turn",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki el, iki sopa",
+          "anlatim": "Banten'in rampak bedug gösterisinde çalanlar davula iki elle sırayla vurur. İki tahta sopa al: sağ, sol, sağ, sol. Dört sayıda sekiz eşit vuruş çal. Derinin ortası ile üstü ya da altı ayrı ses verir, dene.",
+          "bak": "İki elin sesi eşit mi?",
+          "kontrol": "Sekiz vuruş pürüzsüz akıyor.",
+          "kurtarma": "Zayıf elini tek başına dört kez çalıştır.",
+          "ipucu": "Sağ, sol, hiç durmadan.",
+          "en": {
+            "baslik": "Two hands, two sticks",
+            "anlatim": "In the rampak bedug shows of Banten, players strike the drum with both hands in turn. Take two wooden sticks: right, left, right, left. Play eight even strokes in four counts. The middle and the upper or lower part of the skin sound different, so try them.",
+            "bak": "Do both hands sound equal?",
+            "kurtarma": "Train the weaker hand alone four times.",
+            "ipucu": "Right, left, without stopping."
+          },
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir uzun, iki kısa",
+          "anlatim": "Dulag, Ramazan gecelerinde çalınan coşkulu bedug ritmidir. Kalıbının ilk parçası: sayının başında bir uzun, ardından iki kısa vuruş. İki sayıda iki kez çal. Üç vuruşu da derinin aynı yerine vur.",
+          "bak": "İlk vuruş en uzunu mu?",
+          "kontrol": "Dörtnala giden bir akış duyuyorsun.",
+          "kurtarma": "Üçü eşitleniyorsa dug, dulug diye söyle.",
+          "ipucu": "Uzun, kısa kısa.",
+          "en": {
+            "baslik": "One long, two short",
+            "anlatim": "Dulag is the lively bedug rhythm of Ramadan nights. The first piece of its pattern: one long stroke at the start of the count, then two short ones. Play it twice in two counts. Strike the same spot all three times.",
+            "bak": "Is the first stroke the longest?",
+            "kurtarma": "If all three even out, say dug, dulug.",
+            "ipucu": "Long, short short."
+          },
+          "hedef": {
+            "desen": "D-DDD-DD",
+            "tempo": 46,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dulag'ın büyük davulu",
+          "anlatim": "Birde uzun, kısa, kısa; ikide sayının başı ve sonu boş, ortada iki kısa vuruş. Üç ve dörtte aynısı. Bir dergide notaya alınan dulag kalıbında büyük bedug bunu çalar; boşlukları küçük davul doldurur.",
+          "bak": "İkinin tam başında susuyor musun?",
+          "kontrol": "Boşluklar da vuruşlar kadar belli.",
+          "kurtarma": "İkinci sayıyı ayrı çalış: sus, vur vur, sus.",
+          "ipucu": "Dug dulug, sus dulug sus.",
+          "en": {
+            "baslik": "The big drum in dulag",
+            "anlatim": "Long, short, short on one; on two the start and end of the count are empty, with two short strokes in the middle. The same on three and four. In a dulag pattern written down in a journal the big bedug plays this, and a small drum fills the gaps.",
+            "bak": "Are you silent right on two?",
+            "kurtarma": "Practise count two alone: rest, strike strike, rest.",
+            "ipucu": "Dug dulug, rest dulug rest."
+          },
+          "hedef": {
+            "desen": "D-DD-DD-D-DD-DD-",
+            "tempo": 48,
+            "bolum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedug-6",
+      "enstruman": "bedug",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Birlikte çalmak",
+      "en": "Playing together",
+      "alt": "Küçük davul katılır, parça tamamlanır",
+      "alt_en": "The small drum joins and the piece is complete",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Rampak bedug izle",
+          "anlatim": "Rampak, topluca demektir: çoğu kez on kadar kişi bedug çalar ve dans eder, hareketlerinde silat dövüş sanatının izi vardır. Bir kayıt aç. Önce büyük davulların ortak vuruşunu, sonra ince sesli küçük davulu ayır.",
+          "bak": "Vuruşlar hep birlikte mi iniyor?",
+          "kontrol": "Büyük ve küçük davulu ayrı duydun.",
+          "kurtarma": "Görüntü dağıtıyorsa gözünü kapatıp yeniden dinle.",
+          "ipucu": "Çok kişi, tek vuruş.",
+          "en": {
+            "baslik": "Watch rampak bedug",
+            "anlatim": "Rampak means all together: often about ten people play bedugs and dance, with moves borrowed from the martial art silat. Open a recording. First find the shared strokes of the big drums, then the thin-voiced small drum.",
+            "bak": "Do the strokes land together?",
+            "kurtarma": "If the picture distracts you, close your eyes and listen again.",
+            "ipucu": "Many people, one stroke."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukları doldur",
+          "anlatim": "D yine büyük davul. T, küçük davul tilingtit'in ince sesidir; ikinci ve dördüncü sayının başında ve sonunda gelir. T'yi bir arkadaşın çalsın. Yalnızsan kendi uyarlaman olarak davulun tahta kenarına vur.",
+          "bak": "İkinci sayı T ile mi başlıyor?",
+          "kontrol": "Hiç boşluk kalmadan iki ses örülüyor.",
+          "kurtarma": "Önce T'leri susarak, sonra ekleyerek çal.",
+          "ipucu": "Dug dulug, ting dulug ting.",
+          "en": {
+            "baslik": "Fill the gaps",
+            "anlatim": "D is again the big drum. T is the thin sound of the small drum, the tilingtit; it comes at the start and end of counts two and four. Let a friend play T. If you are alone, strike the wooden rim as your own adaptation.",
+            "bak": "Does count two begin with T?",
+            "kurtarma": "Play it first with silent Ts, then add them.",
+            "ipucu": "Dug dulug, ting dulug ting."
+          },
+          "hedef": {
+            "desen": "D-DDTDDTD-DDTDDT",
+            "tempo": 46,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Giriş, dulag, son",
+          "anlatim": "İki sayıda sekiz hızlı vuruş ve üçte bir vuruşla gir; kalapa samanggar adlı kalıp da böyle başlar. İki ölçü dulag çal, son ölçünün birinde tek vuruşla bitir. Dört ölçü eder, sıralama bizim. Kolun yanarsa dur.",
+          "bak": "Girişten sonra sayının dörde tamamlanmasını bekledin mi?",
+          "kontrol": "Gürültülü giriş, örgülü orta, tek vuruşluk son.",
+          "kurtarma": "Girişi ve dulag'ı ayrı ayrı oturt.",
+          "ipucu": "Sekiz artı bir, dulag, son.",
+          "en": {
+            "baslik": "Entrance, dulag, end",
+            "anlatim": "Enter with eight fast strokes in two counts and one on three; the pattern called kalapa samanggar also opens this way. Play two bars of dulag and finish with one stroke on one. Four bars, in our own order. Stop if your arm burns.",
+            "bak": "Did you let the count finish to four after the entrance?",
+            "kurtarma": "Settle the entrance and the dulag separately.",
+            "ipucu": "Eight plus one, dulag, end."
+          },
+          "hedef": {
+            "desen": "DDDDDDDDD-------D-DDTDDTD-DDTDDTD-DDTDDTD-DDTDDTD---------------",
+            "tempo": 46,
+            "bolum": 4
+          }
+        }
+      ]
+    }
+  ]
+}

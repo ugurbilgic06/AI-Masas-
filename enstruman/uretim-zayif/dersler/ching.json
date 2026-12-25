@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "ching-1",
+   "enstruman": "ching",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Uzun ching, kısa chap",
+   "en": "Long ching, short chap",
+   "alt": "Tutuş, açık ses, kapalı ses",
+   "alt_en": "Grip, open sound, closed sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "İpi iki parmakla tut",
+     "anlatim": "Ching iki küçük kalın zildir, ortalarından iple bağlanır. Sırtın dik otur. Her elde ipi başparmak ve işaret parmağınla tut. Sağdaki zil aşağı, soldaki yukarı baksın. Zilleri göğüs hizasında tut, sağ elin biraz üstte olsun.",
+     "bak": "İki zilin çukuru birbirine bakıyor mu?",
+     "kontrol": "Üst zil aşağı, alt zil yukarı bakıyor.",
+     "kurtarma": "Ters geldiyse sağ elini aşağı, sol elini yukarı çevir.",
+     "ipucu": "Rahat değilse iki elin yerini değiştirebilirsin.",
+     "en": {
+      "baslik": "Hold the cord with two fingers",
+      "anlatim": "Ching are two small, thick cymbals joined by a cord through their centres. Sit up straight. In each hand hold the cord with thumb and index finger. The right cymbal faces down, the left faces up. Keep them at chest level, right hand slightly higher.",
+      "bak": "Do the hollows of the two cymbals face each other?",
+      "kurtarma": "If not, turn the right hand down and the left hand up.",
+      "ipucu": "If it feels awkward you may swap hands."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Açık ses: ching",
+     "anlatim": "D açık sesi gösterir, adı ching'dir. Üst zilin kenarını alttakinin kenarına hafifçe vur ve hemen kaldır. Bir ve beşte vur, öbür sayılarda sesin uzamasını dinle.",
+     "bak": "Vurduktan sonra ziller ayrıldı mı?",
+     "kontrol": "Uzun süren, çınlayan iki ses duyuyorsun.",
+     "kurtarma": "Ses hemen kesiliyorsa üst zili daha çabuk kaldır.",
+     "ipucu": "Vur, kaldır, bırak çınlasın.",
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 70,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open sound: ching",
+      "anlatim": "D is the open sound, called ching. Lightly strike the edge of the upper cymbal on the edge of the lower one and lift at once. Play on one and five, and listen to the ring on the other counts.",
+      "bak": "Did the cymbals part after the stroke?",
+      "kurtarma": "If the sound stops at once, lift the upper cymbal sooner.",
+      "ipucu": "Strike, lift, let it ring."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kapalı ses: chap",
+     "anlatim": "T kapalı sesi gösterir, adı chap'tir. Üst zili alttakine sert vurmadan bastır ve üstünde tut. Sağ elinin orta, yüzük ve serçe parmağını kapat. Bir, üç, beş ve yedide çal.",
+     "bak": "Ziller birbirine kapalı kaldı mı?",
+     "kontrol": "Dört kısa, çınlamayan ses duyuyorsun.",
+     "kurtarma": "Çınlıyorsa üst zili kaldırmadan bir an bekle.",
+     "ipucu": "Vurma, bastır.",
+     "hedef": {
+      "desen": "T-T-T-T-",
+      "tempo": 70,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Closed sound: chap",
+      "anlatim": "T is the closed sound, called chap. Press the upper cymbal onto the lower one without hitting hard, and keep it there. Close the middle, ring and little fingers of your right hand. Play on one, three, five and seven.",
+      "bak": "Did the cymbals stay together?",
+      "kurtarma": "If it rings, wait a moment before lifting the upper cymbal.",
+      "ipucu": "Press rather than hit."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ching-2",
+   "enstruman": "ching",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İki sesi sırayla çal",
+   "en": "Take turns with the two sounds",
+   "alt": "Ching ve chap yan yana",
+   "alt_en": "Ching and chap side by side",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ching, bir chap",
+     "anlatim": "Ziller Tay müziğinde hep sırayla çalar: ching, chap. Sekize kadar say. Tek sayılarda ching (D), çift sayılarda chap (T) çal. Açık ses, kapalı ses gelene kadar çınlasın.",
+     "bak": "Tek sayılar açık mı?",
+     "kontrol": "Sesler uzun, kısa, uzun, kısa diye gidiyor.",
+     "kurtarma": "Karışıyorsa önce sesleri ağzınla söyle: ching, chap.",
+     "ipucu": "Tek sayı açık, çift sayı kapalı.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One ching, one chap",
+      "anlatim": "In Thai music the cymbals normally alternate: ching, chap. Count to eight. Play ching (D) on odd numbers and chap (T) on even numbers. Let the open sound ring until the closed one comes.",
+      "bak": "Are the odd numbers open?",
+      "kurtarma": "If they get mixed up, say the sounds first: ching, chap.",
+      "ipucu": "Odd is open, even is closed."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Araya bekleme koy",
+     "anlatim": "Şimdi her sesten sonra bir sayı bekle. Birde ching, üçte chap, beşte ching, yedide chap. Çift sayılarda vurma.",
+     "bak": "Chap'ten sonraki sayı gerçekten sessiz mi?",
+     "kontrol": "Ching'den sonra çınlama, chap'ten sonra sessizlik var.",
+     "kurtarma": "Bekleyemiyorsan çift sayıları fısılda.",
+     "ipucu": "Bir ching, üç chap.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Add a wait",
+      "anlatim": "Now wait one count after each sound. Ching on one, chap on three, ching on five, chap on seven. Do not strike on even numbers.",
+      "bak": "Is the count after chap truly silent?",
+      "kurtarma": "If you cannot wait, whisper the even numbers.",
+      "ipucu": "One ching, three chap."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Chap'e ağırlık ver",
+     "anlatim": "Bu çalgıda vurgu kapalı seste, yani chap'tedir; ching daha hafiftir. Tek sayılarda hafif ching, çift sayılarda biraz daha belirgin chap çal. Sertleşme, yalnız farkı duyur.",
+     "bak": "Hangi ses daha ağır geliyor?",
+     "kontrol": "Kulağın çift sayılara yaslanıyor.",
+     "kurtarma": "İkisi eşitse ching'i daha hafif çal, chap'i büyütme.",
+     "ipucu": "Hafif ching, ağır chap.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 52,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Lean on chap",
+      "anlatim": "On this instrument the accent is on the closed sound, chap; ching is lighter. Play a light ching on odd numbers and a slightly clearer chap on even numbers. Do not hit hard, just let the difference show.",
+      "bak": "Which sound feels heavier?",
+      "kurtarma": "If they are equal, make the ching lighter instead of the chap louder.",
+      "ipucu": "Light ching, heavy chap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ching-3",
+   "enstruman": "ching",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Orta hız: song chan",
+   "en": "Medium speed: song chan",
+   "alt": "Üç say, dördüncüde çal",
+   "alt_en": "Count three, play on four",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Önce el çırp",
+     "anlatim": "Tay müziği nota yazısında dörtlü kutular kullanır, ses kutunun sonuna düşer. Dörde kadar say, yalnız dörtte el çırp. Dört kutu boyunca sürdür.",
+     "bak": "Birde değil, dörtte mi çırpıyorsun?",
+     "kontrol": "Üç sessiz sayı ve ardından bir çırpış duyuluyor.",
+     "kurtarma": "Kaçırıyorsan sayıları sesli söyle.",
+     "ipucu": "Bir, iki, üç, çırp.",
+     "hedef": {
+      "vurus": "- - - X - - - X - - - X - - - X",
+      "tempo": 120,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Clap first",
+      "anlatim": "Thai notation uses boxes of four, and the sound falls at the end of the box. Count to four and clap only on four. Keep going for four boxes.",
+      "bak": "Are you clapping on four, not on one?",
+      "kurtarma": "If you miss it, say the numbers aloud.",
+      "ipucu": "One, two, three, clap."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir iki üç ching",
+     "anlatim": "Bu, orta hızın geleneksel kalıbıdır; adı song chan. İlk kutunun dördünde ching, ikinci kutunun dördünde chap çal. İki kutuyu bir kez daha yinele.",
+     "bak": "Her kutunun ilk üç sayısı boş mu?",
+     "kontrol": "Ching ve chap eşit aralıkla, sırayla geliyor.",
+     "kurtarma": "Kayarsan yine el çırpmaya dön, sonra zile geç.",
+     "ipucu": "Bir iki üç ching, bir iki üç chap.",
+     "hedef": {
+      "desen": "---D---T---D---T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "One two three ching",
+      "anlatim": "This is the traditional medium-speed pattern, called song chan. Play ching on four of the first box and chap on four of the second. Repeat the two boxes once more.",
+      "bak": "Are the first three counts of each box empty?",
+      "kurtarma": "If you drift, go back to clapping, then to the cymbals.",
+      "ipucu": "One two three ching, one two three chap."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir satırı tamamla",
+     "anlatim": "Aynı kalıp sekiz kutu sürünce, yazıda bir satır eder. Dört ching, dört chap çalacaksın. Baştan sona ne hızlan ne yavaşla.",
+     "bak": "Son vuruşun chap mi?",
+     "kontrol": "Sekiz ses eşit aralıkla geldi, sonuncusu kapalıydı.",
+     "kurtarma": "Sayıyı yitirirsen durma, bir sonraki ching'e katıl.",
+     "ipucu": "Topluluğa zamanı sen gösteriyorsun.",
+     "hedef": {
+      "desen": "---D---T---D---T---D---T---D---T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Finish a full line",
+      "anlatim": "Eight boxes of the same pattern make one written line. You will play four chings and four chaps. Do not speed up or slow down from start to end.",
+      "bak": "Is your last stroke a chap?",
+      "kurtarma": "If you lose count, keep going and rejoin at the next ching.",
+      "ipucu": "You are showing the ensemble the time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ching-4",
+   "enstruman": "ching",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yavaş hız: sam chan",
+   "en": "Slow speed: sam chan",
+   "alt": "Yedi sayı sabır",
+   "alt_en": "Seven counts of patience",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Yedi bekle, sekizde çırp",
+     "anlatim": "Yavaş kalıpta ses iki kutuda bir gelir. Dört ve dört diye say. Yalnız ikinci dörtte el çırp. Bunu iki kez yap.",
+     "bak": "İlk dörtte elin durdu mu?",
+     "kontrol": "On altı sayıda iki çırpış oldu.",
+     "kurtarma": "İlk dörtte çırpıyorsan o sayıyı fısılda.",
+     "ipucu": "Bir boş kutu, bir dolu kutu.",
+     "hedef": {
+      "vurus": "- - - - - - - X - - - - - - - X",
+      "tempo": 120,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Wait seven, clap on eight",
+      "anlatim": "In the slow pattern the sound comes once every two boxes. Count four and four again. Clap only on the second four. Do it twice.",
+      "bak": "Did your hands rest on the first four?",
+      "kurtarma": "If you clap on the first four, whisper that number.",
+      "ipucu": "One empty box, one full box."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yavaş ching, yavaş chap",
+     "anlatim": "Bu geleneksel yavaş kalıptır, adı sam chan. İkinci kutunun dördünde ching, dördüncü kutunun dördünde chap çal. Ching'in çınlaması uzun boşluğu doldursun.",
+     "bak": "İki ses arasında yedi boş sayı var mı?",
+     "kontrol": "Uzun boşluğa rağmen iki ses de yerine düştü.",
+     "kurtarma": "Erken çalıyorsan dörtleri parmağınla say.",
+     "ipucu": "Boşluk da ritmin parçası.",
+     "hedef": {
+      "desen": "-------D-------T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Slow ching, slow chap",
+      "anlatim": "This is the traditional slow pattern, called sam chan. Play ching on four of the second box and chap on four of the fourth box. Let the ringing ching fill the long gap.",
+      "bak": "Are there seven empty counts between the sounds?",
+      "kurtarma": "If you come in early, count the fours on your fingers.",
+      "ipucu": "The gap is part of the rhythm too."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun soluklu satır",
+     "anlatim": "Yavaş kalıbı iki kez arka arkaya çal: ching, chap, ching, chap. Sekiz kutuda yalnız dört ses var. Aralarda bedenin gevşek, sayman sürekli olsun.",
+     "bak": "Dört ses de kutu sonunda mı?",
+     "kontrol": "Otuz iki sayıda sırayla dört ses çaldın.",
+     "kurtarma": "Yoruluyorsan yalnız ilk iki sesi çal, dinlen.",
+     "ipucu": "Say, bekle, çal.",
+     "hedef": {
+      "desen": "-------D-------T-------D-------T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "A long line",
+      "anlatim": "Play the slow pattern twice in a row: ching, chap, ching, chap. Eight boxes hold only four sounds. Stay loose in between and keep counting.",
+      "bak": "Do all four sounds land at the end of a box?",
+      "kurtarma": "If you tire, play just the first two sounds and rest.",
+      "ipucu": "Count, wait, play."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ching-5",
+   "enstruman": "ching",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Hızlı kalıp: chan diao",
+   "en": "Fast pattern: chan diao",
+   "alt": "Her kutuda iki ses",
+   "alt_en": "Two sounds in every box",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki ching, dört ching",
+     "anlatim": "Önce eli hızlandır. İlk iki kutuda yalnız dörtte ching çal. Sonraki iki kutuda ikide ve dörtte ching çal. Bu bizim alıştırmamız.",
+     "bak": "Son iki kutuda ses sayısı iki katına çıktı mı?",
+     "kontrol": "Önce iki seyrek, ardından dört sık ses duydun.",
+     "kurtarma": "Sık bölüm takılıyorsa bütün kutuları yavaşlat.",
+     "ipucu": "Önce dört; sonra iki ve dört.",
+     "hedef": {
+      "desen": "---D---D-D-D-D-D",
+      "tempo": 48,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Two chings, four chings",
+      "anlatim": "Warm up the hand first. In the first two boxes play ching only on four. In the next two boxes play ching on two and four. This is our own exercise.",
+      "bak": "Did the number of sounds double in the last two boxes?",
+      "kurtarma": "If the busy part stumbles, slow every box down.",
+      "ipucu": "First four; then two and four."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir kutuda ching ve chap",
+     "anlatim": "Bu geleneksel hızlı kalıptır, adı chan diao. Her kutunun ikisinde ching, dördünde chap çal. Bir ve üç boş kalır. Dört kutu sürdür.",
+     "bak": "Her kutu chap ile mi bitiyor?",
+     "kontrol": "Dört kez hızlı ching chap duydun.",
+     "kurtarma": "Karışırsa bir kutu çal, bir kutu dinlen.",
+     "ipucu": "İki ching, dört chap.",
+     "hedef": {
+      "desen": "-D-T-D-T-D-T-D-T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "Ching and chap in one box",
+      "anlatim": "This is the traditional fast pattern, called chan diao. In every box play ching on two and chap on four. One and three stay empty. Keep it up for four boxes.",
+      "bak": "Does every box end with chap?",
+      "kurtarma": "If it tangles, play one box and rest one box.",
+      "ipucu": "Two ching, four chap."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızlı satır",
+     "anlatim": "Şimdi sekiz kutu: sekiz ching, sekiz chap. Elini çok kaldırma, küçük hareket yeter. Metal ses keskindir, zilleri kulağından uzakta tut.",
+     "bak": "Sonda da baştaki hızda mısın?",
+     "kontrol": "On altı ses eşit aralıkla geldi.",
+     "kurtarma": "Hızlanıyorsan chap'te bir an daha kapalı kal.",
+     "ipucu": "Küçük hareket, düzenli zaman.",
+     "hedef": {
+      "desen": "-D-T-D-T-D-T-D-T-D-T-D-T-D-T-D-T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "The fast line",
+      "anlatim": "Now eight boxes: eight chings, eight chaps. Do not lift far, a small movement is enough. The metal sound is sharp, so keep the cymbals away from your ears.",
+      "bak": "Are you still at the opening speed?",
+      "kurtarma": "If you rush, stay closed a little longer on chap.",
+      "ipucu": "Small movement, steady time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ching-6",
+   "enstruman": "ching",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Üç hız, bir yuvarlama",
+   "en": "Three speeds and one roll",
+   "alt": "Hız değiştir, sık vur, parça çal",
+   "alt_en": "Change speed, roll, play a piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yavaştan ortaya",
+     "anlatim": "Dört kutu yavaş kalıp, dört kutu orta kalıp çal. Sayma hızın aynı kalır, yalnız sesler sıklaşır. Yavaşta iki, ortada dört ses var. Bu sıralama bizim alıştırmamızdır.",
+     "bak": "Geçişte sayman değişmedi mi?",
+     "kontrol": "İki seyrek sesin ardından dört daha sık ses geldi.",
+     "kurtarma": "Geçişi kaçırırsan son yavaş chap'i yüksek sesle say.",
+     "ipucu": "Sayı aynı, sesler sık.",
+     "hedef": {
+      "desen": "-------D-------T---D---T---D---T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "From slow to medium",
+      "anlatim": "Play four boxes of the slow pattern, then four of the medium one. Your counting speed stays the same; only the sounds get closer. The slow part has two sounds, the medium part four. The order is our own exercise.",
+      "bak": "Did your counting stay the same at the change?",
+      "kurtarma": "If you miss the change, count the last slow chap aloud.",
+      "ipucu": "Same count, closer sounds."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yuvarlama",
+     "anlatim": "Zilleri yaklaşık iki buçuk santim aralıkla tut. Sağ elinle alttakine düzgün ve sık vur. Burada iki seyrek, sonra dört sık açık ses var; gerçek yuvarlama daha da hızlıdır.",
+     "bak": "Sık vuruşlar birbirine eşit mi?",
+     "kontrol": "İki aralıklı, dört bitişik ses duydun.",
+     "kurtarma": "Takılırsan zilleri biraz daha yaklaştır.",
+     "ipucu": "Küçük, eşit dokunuşlar.",
+     "hedef": {
+      "desen": "D-D-DDDD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The roll",
+      "anlatim": "Hold the cymbals about an inch, or two and a half centimetres, apart. Strike the lower one evenly and quickly with the right hand. Here you have two spaced and then four close open sounds; a real roll is faster still.",
+      "bak": "Are the quick strokes equal?",
+      "kurtarma": "If you stumble, bring the cymbals a little closer.",
+      "ipucu": "Small, even touches."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Üç kalıbı birleştir: dört kutu yavaş, dört kutu orta, dört kutu hızlı. Hızlı bölüm dört kez ching chap demektir. En sondaki chap'te zilleri kapalı tut ve dur.",
+     "bak": "Üç bölüm de chap ile mi kapandı?",
+     "kontrol": "Sesler giderek sıklaştı, sayın hiç değişmedi.",
+     "kurtarma": "Zor geliyorsa bölümleri önce ayrı ayrı çal.",
+     "ipucu": "Yavaş, orta, hızlı, dur.",
+     "hedef": {
+      "desen": "-------D-------T---D---T---D---T-D-T-D-T-D-T-D-T",
+      "tempo": 50,
+      "bolum": 4
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "Join the three patterns: four boxes slow, four medium, four fast. The fast part means four times ching chap. On the very last chap keep the cymbals closed and stop.",
+      "bak": "Did each section close with chap?",
+      "kurtarma": "If it is hard, play the sections separately first.",
+      "ipucu": "Slow, medium, fast, stop."
+     }
+    }
+   ]
+  }
+ ]
+}

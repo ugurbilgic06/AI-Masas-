@@ -1,0 +1,298 @@
+{
+ "dersler": [
+  {
+   "id": "calung-1",
+   "enstruman": "calung",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bambu demetini kaldır",
+   "en": "Lift the bamboo bundle",
+   "alt": "Calung jinjing tutuşu ve ilk vuruşlar",
+   "alt_en": "Holding the calung jinjing and first strokes",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Bir el taşır, bir el vurur",
+     "anlatim": "Calung, Endonezya'da Sunda halkının bambu borulardan yapılmış vurmalı çalgısıdır. Elde taşınan türü jinjing'dir. Ayakta dur, boruları birbirine bağlayan demeti sol elinle tut, tokmağı sağ eline al.",
+     "bak": "Demet sol elinde asılı mı duruyor?",
+     "kontrol": "Borular serbestçe sallanıyor, tokmak sağ elinde.",
+     "kurtarma": "Demet ağır gelirse otur ve dizinin üstünde dinlendir.",
+     "ipucu": "Angklung sallanarak çalınır, calung ise vurularak.",
+     "en": {
+      "baslik": "One hand carries, one strikes",
+      "anlatim": "The calung is a percussion instrument of bamboo tubes played by the Sundanese of Indonesia. The hand-carried kind is the jinjing. Stand, hold the bundle that joins the tubes in your left hand and take the beater in your right.",
+      "bak": "Is the bundle hanging from your left hand?",
+      "kurtarma": "If the bundle feels heavy, sit down and rest it on your knee.",
+      "ipucu": "An angklung is shaken, a calung is struck."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tek boruya vur",
+     "anlatim": "X tek vuruştur. Boruların birini seç, birde ve üçte tokmakla vur, ikide ve dörtte dinle. Bambunun tahtamsı, kuru sesini duy.",
+     "bak": "Hep aynı boruya mı vuruyorsun?",
+     "kontrol": "İki ses ve iki sessizlik eşit uzunlukta.",
+     "kurtarma": "Demet savruluyorsa daha hafif vur.",
+     "ipucu": "Sol el demeti sıkmaz, yalnız taşır.",
+     "en": {
+      "baslik": "Strike one tube",
+      "anlatim": "X is one stroke. Choose one of the tubes, strike it with the beater on one and three, and listen on two and four. Hear the dry, woody sound of the bamboo.",
+      "bak": "Are you hitting the same tube every time?",
+      "kurtarma": "If the bundle swings about, strike more lightly.",
+      "ipucu": "The left hand carries the bundle without squeezing it."
+     },
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Büyük boru, küçük boru",
+     "anlatim": "D elindeki en büyük borudur, T en küçüğüdür. Birde D, üçte T, beşte D, yedide T çal; aradaki sayılarda bekle. İki sesin farkını dinle.",
+     "bak": "Tokmak iki uç arasında rahat mı gidiyor?",
+     "kontrol": "İki ayrı ses sırayla duyuluyor.",
+     "kurtarma": "Araya başka borular giriyorsa tokmağı biraz daha yukarıdan geçir.",
+     "ipucu": "Borular büyükten küçüğe dizilidir.",
+     "en": {
+      "baslik": "Big tube, small tube",
+      "anlatim": "D is the largest tube in your bundle and T the smallest. Play D on one, T on three, D on five, T on seven and wait in between. Listen to the difference between the two sounds.",
+      "bak": "Does the beater travel easily between the two ends?",
+      "kurtarma": "If you brush other tubes on the way, lift the beater a little higher.",
+      "ipucu": "The tubes are arranged from largest to smallest."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "calung-2",
+   "enstruman": "calung",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Da mi na ti la",
+   "en": "Da mi na ti la",
+   "alt": "Sunda dizisinin beş adı",
+   "alt_en": "The five names of the Sundanese scale",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Adları söyle ve alkışla",
+     "anlatim": "Calung'un sesleri beş adla anılır: da, mi, na, ti, la. X bir alkıştır. Her adı söylerken bir kez alkışla, sonra üç sayı bekle.",
+     "bak": "Beş ad da bir alkış aldı mı?",
+     "kontrol": "Beş hece ve beş alkış aynı anda geliyor.",
+     "kurtarma": "Sıra karışırsa ikili ve üçlü böl: da mi, na ti la.",
+     "ipucu": "Bu adlar Batı'nın do re mi'siyle aynı sesler değildir.",
+     "en": {
+      "baslik": "Say and clap the names",
+      "anlatim": "The notes of the calung have five names: da, mi, na, ti, la. X is one clap. Clap once as you say each name, then wait three counts.",
+      "bak": "Did each of the five names get a clap?",
+      "kurtarma": "If the order gets mixed up, split it: da mi, na ti la.",
+      "ipucu": "These names are not the same notes as the Western do re mi."
+     },
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Beş komşu boru",
+     "anlatim": "Şimdi X bir vuruştur. En büyük borudan başla, yan yana beş boruya sırayla birer kez vur. Sonra üç sayı bekle ve başa dön.",
+     "bak": "Hiç boru atlamadan beşe ulaştın mı?",
+     "kontrol": "Beş farklı ses art arda geliyor.",
+     "kurtarma": "Boru atlıyorsan önce tokmakla yalnız dokunarak geç.",
+     "ipucu": "Demetinde beşten az boru varsa olanları sırayla çal.",
+     "en": {
+      "baslik": "Five neighbouring tubes",
+      "anlatim": "Now X is one stroke. Start from the largest tube and strike five tubes in a row, once each. Then wait three counts and return to the start.",
+      "bak": "Did you reach five without skipping a tube?",
+      "kurtarma": "If you skip a tube, go across first just touching them with the beater.",
+      "ipucu": "If your bundle has fewer than five tubes, play the ones you have in order."
+     },
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç boruda dalga",
+     "anlatim": "Yan yana üç boru seç. D büyüğü, T ortadaki, K küçüğüdür. D, T, K, T sırasını iki kez çal. Her sayıya bir vuruş düşer.",
+     "bak": "K'dan sonra ortadaki boruya döndün mü?",
+     "kontrol": "Sesler gidip geliyor, hiç boşluk yok.",
+     "kurtarma": "Dönüşte şaşırıyorsan yalnız K ile T arasında çalış.",
+     "ipucu": "Bu dalga ders için yazılmış bir alıştırmadır.",
+     "en": {
+      "baslik": "A wave on three tubes",
+      "anlatim": "Choose three tubes side by side. D is the large one, T the middle, K the small one. Play D, T, K, T twice, one stroke to a count.",
+      "bak": "Did you return to the middle tube after K?",
+      "kurtarma": "If the turn confuses you, practise just between K and T.",
+      "ipucu": "This wave is an exercise written for the lesson."
+     },
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "calung-3",
+   "enstruman": "calung",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Topluluktaki dört görev",
+   "en": "Four jobs in the group",
+   "alt": "Ezgi, çeşitleme, eşlik ve gong",
+   "alt_en": "Melody, variation, accompaniment and gong",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Gonggong: iki boruluk gong",
+     "anlatim": "En büyük calung'un adı gonggong'dur. Yalnız iki borusu vardır ve toplulukta gong görevi yapar. D büyük, T küçük borudur. Beşte D, on üçte T çal, gerisinde sabırla say.",
+     "bak": "Uzun boşluklarda saymayı sürdürdün mü?",
+     "kontrol": "İki ses, aralarında yedi sayılık sessizlikle duyuluyor.",
+     "kurtarma": "Kayboluyorsan sayıları dörderli grupla.",
+     "ipucu": "Kalıp ders için yazıldı, görev gelenektendir.",
+     "en": {
+      "baslik": "Gonggong: a two-tube gong",
+      "anlatim": "The largest calung is called the gonggong. It has only two tubes and acts as the gong of the group. D is the large tube, T the small one. Play D on five, T on thirteen and count patiently through the rest.",
+      "bak": "Did you keep counting through the long gaps?",
+      "kurtarma": "If you get lost, group the counts in fours.",
+      "ipucu": "The pattern was written for the lesson, the job is traditional."
+     },
+     "hedef": {
+      "desen": "----D-------T--",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Jongjrong: eşlik yürüyüşü",
+     "anlatim": "Ondan küçük jongjrong ezgiye eşlik eder. Bu alıştırmada komşu iki boru arasında düzenli yürü: D büyük, T küçük boru. Sekiz vuruş, hiç sus yok.",
+     "bak": "Yürüyüş eşit mi?",
+     "kontrol": "İki ses saat gibi sırayla geliyor.",
+     "kurtarma": "Aksıyorsa ayaklarınla da sırayla yere bas.",
+     "ipucu": "Gerçek jongjrong üç ve iki boruluk iki demetten oluşur.",
+     "en": {
+      "baslik": "Jongjrong: a walking accompaniment",
+      "anlatim": "The next one down in size, the jongjrong, accompanies the melody. In this exercise walk steadily between two neighbouring tubes: D large, T small. Eight strokes and no rests.",
+      "bak": "Is the walk even?",
+      "kurtarma": "If it limps, step with your feet in turn too.",
+      "ipucu": "A real jongjrong is made of two bundles, of three and two tubes."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Panempas: araya renk",
+     "anlatim": "Panempas ezgiyi çeşitlemelerle süsler. Komşu iki boruda dene: bir sus, iki ve biçiminde say. D büyük boru, T küçük boru. Kalıp D, sus, D T, sonra yeniden D, sus, D T.",
+     "bak": "T yalnız ve derken mi geliyor?",
+     "kontrol": "Bir uzun, iki kısa vuruş sırayla dönüyor.",
+     "kurtarma": "Kısa vuruşlar sıkışıyorsa tempoyu düşür.",
+     "ipucu": "Panempas yedi borulu, kingking on iki borulu ve ezgiyi taşır.",
+     "en": {
+      "baslik": "Panempas: colour in between",
+      "anlatim": "The panempas decorates the melody with variations. Try it on two neighbouring tubes, counting one rest, two and. D is the large tube, T the small one. The pattern is D, rest, D T, then again D, rest, D T.",
+      "bak": "Does T fall only on the and?",
+      "kurtarma": "If the short strokes feel cramped, lower the tempo.",
+      "ipucu": "The panempas has seven tubes. The kingking has twelve and carries the melody."
+     },
+     "hedef": {
+      "desen": "D-DTD-DT",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "calung-4",
+   "enstruman": "calung",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Oturarak, iki elle: calung rantay",
+   "en": "Seated with two hands: calung rantay",
+   "alt": "Eski türün iki tokmaklı çalışı",
+   "alt_en": "The older kind, with two beaters",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tokmak sayısını ikiye çıkar",
+     "anlatim": "Calung rantay'da borular iple merdiven gibi dizilir, büyükten küçüğe uzanır ve bir yere bağlanır ya da sehpaya konur. Önüne bağdaş kur, iki eline birer tokmak al.",
+     "bak": "İki elin de boruların önünde mi?",
+     "kontrol": "Taşıyacak bir şey yok, iki elin de vurmaya hazır.",
+     "kurtarma": "Dizin zorlanırsa alçak bir tabureye otur.",
+     "ipucu": "Jinjing bu eski türden doğdu.",
+     "en": {
+      "baslik": "Go up to two beaters",
+      "anlatim": "On the calung rantay the tubes are strung together like a ladder, from large to small, and tied up somewhere or laid on a stand. Sit cross-legged in front of it and take a beater in each hand.",
+      "bak": "Are both hands in front of the tubes?",
+      "kurtarma": "If your knees complain, sit on a low stool.",
+      "ipucu": "The jinjing grew out of this older kind."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki el sırayla",
+     "anlatim": "Komşu iki boru seç. D birinci boru ve bir elin, T ikinci boru ve öbür elin. Elleri sırayla indir: her sayıya bir vuruş, toplam sekiz.",
+     "bak": "Her el kendi borusunda mı kalıyor?",
+     "kontrol": "İki elin sesi eşit güçte.",
+     "kurtarma": "Bir elin cılızsa o elle dört kez tek başına vur.",
+     "ipucu": "Eller sırayla çalışınca kol yorulmaz.",
+     "en": {
+      "baslik": "Hands in turn",
+      "anlatim": "Choose two neighbouring tubes. D is the first tube with one hand, T the second tube with the other hand. Bring the hands down in turn, one stroke to a count, eight in all.",
+      "bak": "Does each hand stay on its own tube?",
+      "kurtarma": "If one hand is weak, strike four times with that hand alone.",
+      "ipucu": "When the hands take turns, the arms do not tire."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çift ve tek",
+     "anlatim": "Aynı iki boruda her sayıya iki vuruş sığdır: önce ikişer, sonra birer. D D, T T, D T, D T. D bir elin, T öbür elindir.",
+     "bak": "Üçüncü sayıda eller sıralı çalışmaya geçti mi?",
+     "kontrol": "İlk yarı ikişerli, ikinci yarı birerli duyuluyor.",
+     "kurtarma": "Geçiş karışıyorsa iki yarıyı ayrı çal.",
+     "ipucu": "Bu da ders için yazılmış bir alıştırmadır.",
+     "en": {
+      "baslik": "Pairs and singles",
+      "anlatim": "On the same two tubes, fit two strokes into each count: first in pairs, then singly. D D, T T, D T, D T. D is one hand, T is the other.",
+      "bak": "Did the hands start alternating on count three?",
+      "kurtarma": "If the change gets muddled, play the two halves separately.",
+      "ipucu": "This too is an exercise written for the lesson."
+     },
+     "hedef": {
+      "desen": "DDTTDTDT",
+      "tempo": 70,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

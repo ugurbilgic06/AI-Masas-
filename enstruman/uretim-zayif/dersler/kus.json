@@ -1,0 +1,102 @@
+{
+  "dersler": [
+    {
+      "id": "kus-1",
+      "enstruman": "kus",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Mehterin gök gürültüsü",
+      "en": "The thunder of the mehter",
+      "alt": "Kösü tanı, ağır vuruşunu duy",
+      "alt_en": "Meet the kös and hear its heavy stroke",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dev bir kazan düşün",
+          "anlatim": "Kös, bakır gövdesine deve derisi gerilen dev bir kâse davuldur. Adı Farsça kustan gelir, Osmanlı mehterinde çalınmıştır. Askerî Müze'deki Mohaç kösünün ağzı yaklaşık 125 santimdir. Yerde iki kolunu açıp bu genişliği göster.",
+          "bak": "Gösterdiğin genişlik bir metreden fazla mı?",
+          "kontrol": "Kösün ne kadar büyük olduğunu bedeninle gördün.",
+          "kurtarma": "Tahmin zorsa bir metre ile ölç.",
+          "ipucu": "Bir kazan kadar derin, bir masa kadar geniş.",
+          "en": {
+            "baslik": "Imagine a giant cauldron",
+            "anlatim": "The kös is a giant bowl drum with camel skin stretched over a copper body. Its name comes from the Persian kus and it was played in the Ottoman mehter. The Mohács kös in the Military Museum is about 125 centimetres across. Open your arms and show this width.",
+            "bak": "Is the width you show more than a metre?",
+            "kurtarma": "If it is hard to guess, use a tape measure.",
+            "ipucu": "Deep as a cauldron, wide as a table."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Deveden yere",
+          "anlatim": "Seferde küçük kösleri atlar, büyükleri develer, en büyükleri filler taşırdı. Mehter nöbet vururken kösler takımın ortasında yan yana yere konurdu. Kâğıda yarım bir ay çiz, ortasına iki yuvarlak koy: takım ve kösler.",
+          "bak": "İki yuvarlak yarım ayın ortasında mı?",
+          "kontrol": "Çiziminde köslerin yeri belli oluyor.",
+          "kurtarma": "Çizmek istemezsen masaya iki kâse koy.",
+          "ipucu": "Kösler ortada, takım çevrede.",
+          "en": {
+            "baslik": "From the camel to the ground",
+            "anlatim": "On campaign small kös drums were carried by horses, larger ones by camels and the largest by elephants. When the mehter played its nevbet, the drums stood side by side on the ground in the middle. Draw a half moon on paper with two circles in its centre: the band and the kös drums.",
+            "bak": "Are the two circles in the middle of the half moon?",
+            "kurtarma": "If you do not want to draw, put two bowls on a table.",
+            "ipucu": "The drums in the middle, the band around them."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki eşit tokmak",
+          "anlatim": "Kösçü iki elinde eşit boyda, ucu yuvarlak iki tahta tokmak tutar. Çift köste her tokmak kendi davuluna iner. Tokmaksız dene: gevşek yumruklarınla sağ kolunu, sonra sol kolunu kaldırıp havada indir.",
+          "bak": "Kolların sırayla mı inip kalkıyor?",
+          "kontrol": "Sağ ve sol kol aynı güçte, sırayla hareket ediyor.",
+          "kurtarma": "Omzun gerilirse kollarını daha az kaldır.",
+          "ipucu": "Bir sağ, bir sol, ikisi de eşit.",
+          "en": {
+            "baslik": "Two equal beaters",
+            "anlatim": "The player holds two wooden beaters of equal length with round heads, one in each hand. With a pair of drums each beater falls on its own drum. Try it without beaters: with loose fists raise and lower your right arm in the air, then your left.",
+            "bak": "Do your arms rise and fall in turn?",
+            "kurtarma": "If your shoulders get tense, raise your arms less.",
+            "ipucu": "One right, one left, both equal."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız ağır vuruşlar",
+          "anlatim": "Kös her vuruşu çalmaz, ritmin en kuvvetli yerlerini belirtir. Sekize kadar say. Birde sağ, beşte sol elinle dizine vur, öbür sayılarda bekle. Bu bir dinleme alıştırmasıdır, mehter kalıbı değildir.",
+          "bak": "Birde sağ, beşte sol el mi vuruyor?",
+          "kontrol": "Geniş boşlukların arasında iki ağır vuruş duyuluyor.",
+          "kurtarma": "Acele ediyorsan sayıları yüksek sesle söyle.",
+          "ipucu": "Az vuruş, çok ağırlık.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Only the heavy strokes",
+            "anlatim": "The kös does not play every stroke, it marks the strongest places of the rhythm. Count to eight. Tap your knee with the right hand on one and the left on five, and wait on the other counts. This is a listening exercise, not a mehter pattern.",
+            "bak": "Is it the right hand on one and the left on five?",
+            "kurtarma": "If you rush, say the numbers aloud.",
+            "ipucu": "Few strokes, much weight."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ezginin altını dinle",
+          "anlatim": "\"mehter kös\" yazıp bir kayıt bul. Kös ezgi çalmaz, ezgi zurnanın ve borunundur. Sen en kalın, gök gürültüsüne benzeyen sesi ara. Sesi kısık başlat. Bir gün yanında durursan uzak dur, kulağını koru: sesi çok gürdür.",
+          "bak": "En alttaki kalın sesi davuldan ayırabiliyor musun?",
+          "kontrol": "Zurnanın altında ağır ve seyrek vuruşlar duydun.",
+          "kurtarma": "Seçemiyorsan kösün göründüğü bir görüntü aç.",
+          "ipucu": "Üstte zurna, en altta kös.",
+          "en": {
+            "baslik": "Listen under the tune",
+            "anlatim": "Search for \"mehter kös\" and find a recording. The kös plays no melody, the tune belongs to the zurna and the boru. Look for the lowest sound, the one like thunder. Start with the volume low. If you ever stand near one, keep your distance and protect your ears: it is very loud.",
+            "bak": "Can you tell the lowest sound from the davul?",
+            "kurtarma": "If you cannot pick it out, open a video where the kös is visible.",
+            "ipucu": "Zurna on top, kös at the very bottom."
+          }
+        }
+      ]
+    }
+  ]
+}

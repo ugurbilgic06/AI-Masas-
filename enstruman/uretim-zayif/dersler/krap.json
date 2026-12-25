@@ -1,0 +1,487 @@
+{
+  "dersler": [
+    {
+      "id": "krap-1",
+      "enstruman": "krap",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki tahta, bir ses",
+      "en": "Two sticks, one sound",
+      "alt": "Krap khu'yu tut ve eşit vur",
+      "alt_en": "Hold the krap khu and strike evenly",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Her ele bir parça",
+          "anlatim": "Krap Tayland'ın ve Kamboçya'nın çarpma çalgısıdır. İkili türüne krap khu denir: yarılmış iki bambu parçası. Bağdaş kur, her eline bir parça al. Düz yüzleri birbirine baksın.",
+          "bak": "Düz yüzler karşı karşıya mı?",
+          "kontrol": "Her elinde bir parça var, düz yüzler karşılıklı.",
+          "kurtarma": "Yuvarlak yüz içerideyse parçayı çevir.",
+          "ipucu": "Düz yüz düz yüze.",
+          "en": {
+            "baslik": "One piece in each hand",
+            "anlatim": "The krap is a clapper from Thailand and Cambodia. The paired kind is called krap khu: two pieces of split bamboo. Sit cross-legged and take one piece in each hand. Let the flat faces look at each other.",
+            "bak": "Are the flat faces opposite each other?",
+            "kurtarma": "If a round side faces in, turn that piece.",
+            "ipucu": "Flat face to flat face."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "İki parçayı birbirine vur. Bir, iki, üç, dört diye say ve her sayıda bir kez vur. X bir vuruştur. Parmaklarını iki tahtanın arasında bırakma.",
+          "bak": "Her sayıda tek bir ses mi var?",
+          "kontrol": "Dört vuruş eşit aralıklarla geliyor.",
+          "kurtarma": "İki ses çıkıyorsa daha küçük bir hareket yap.",
+          "ipucu": "Say ve vur.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Four even beats",
+            "anlatim": "Strike the two pieces together. Count one, two, three, four and strike once on each number. X is one strike. Keep your fingers out from between the sticks.",
+            "bak": "Is there just one sound per number?",
+            "kurtarma": "If you hear two, make a smaller movement.",
+            "ipucu": "Count and strike."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sus da vuruştur",
+          "anlatim": "Şimdi birde ve ikide vur, üçte bekle, dörtte vur. Bunu iki kez çal. Çizgi sessiz vuruştur; beklerken saymayı sürdür.",
+          "bak": "Üçte ellerin duruyor mu?",
+          "kontrol": "Üçüncü vuruşta ses yok, sayı sürüyor.",
+          "kurtarma": "Üçte vurursan sayıyı sesli söyle.",
+          "ipucu": "Bir, iki, bekle, dört.",
+          "hedef": {
+            "vurus": "X X - X X X - X",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A rest is a beat too",
+            "anlatim": "Now strike on one and two, wait on three, strike on four. Play it twice. The dash is a silent beat; keep counting while you wait.",
+            "bak": "Do your hands stay still on three?",
+            "kurtarma": "If you strike on three, say the numbers aloud.",
+            "ipucu": "One, two, wait, four."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krap-2",
+      "enstruman": "krap",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Ching ve chap",
+      "en": "Ching and chap",
+      "alt": "Topluluktaki yerini bul",
+      "alt_en": "Find your place in the ensemble",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız chap'ta vur",
+          "anlatim": "Tay müziğinde küçük ziller sırayla ching ve chap der. Krap, zilin kapalı sesi olan chap ile birlikte vurur. Birde ching, ikide chap, üçte ching, dörtte chap de; yalnız chap derken vur.",
+          "bak": "Ching derken sessiz misin?",
+          "kontrol": "Vuruşların hep chap sözüyle birlikte geliyor.",
+          "kurtarma": "Karışırsa önce yalnız sözleri söyle.",
+          "ipucu": "Ching sus, chap vur.",
+          "hedef": {
+            "vurus": "- X - X",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Strike only on chap",
+            "anlatim": "In Thai music small cymbals say ching and chap in turn. The krap strikes together with chap, the closed cymbal sound. Say ching on one, chap on two, ching on three, chap on four, and strike only on chap.",
+            "bak": "Are you silent on ching?",
+            "kurtarma": "If you mix them up, say only the words first.",
+            "ipucu": "Ching is silent, chap is struck."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aynı yer, daha yavaş",
+          "anlatim": "Sözleri iki katı uzat: birde ching, üçte chap de. Beşte yine ching, yedide chap. Yalnız üçte ve yedide vur. Aradaki sayıları içinden say.",
+          "bak": "İki vuruş arasındaki bekleme eşit mi?",
+          "kontrol": "Üçte ve yedide birer vuruş var.",
+          "kurtarma": "Erken vuruyorsan sayıları fısılda.",
+          "ipucu": "Uzun bekle, chap'ta vur.",
+          "hedef": {
+            "vurus": "- - X - - - X -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Same place, slower",
+            "anlatim": "Stretch the words to twice the length: ching on one, chap on three. Then ching on five, chap on seven. Strike only on three and seven. Count the numbers in between silently.",
+            "bak": "Are the waits between strikes equal?",
+            "kurtarma": "If you strike early, whisper the numbers.",
+            "ipucu": "Wait long, strike on chap."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir zil kaydına katıl",
+          "anlatim": "Önce sessizce ching, chap say. Sonra dört ölçü boyunca her chap'ta vur. İstersen bir Tay müziği kaydı aç ve tiz zilin kapalı, kısa sesini bulup onunla birlikte çal.",
+          "bak": "Kısa zil sesiyle aynı anda mısın?",
+          "kontrol": "Dört ölçü boyunca chap'tan kaymadın.",
+          "kurtarma": "Kayıt hızlıysa kayıtsız çal.",
+          "ipucu": "Kısa zil senin işaretin.",
+          "hedef": {
+            "vurus": "- X - X - X - X - X - X - X - X",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Join a cymbal recording",
+            "anlatim": "First count ching, chap silently. Then strike on every chap for four bars. If you like, play a recording of Thai music, find the short, closed sound of the small cymbals and play with it.",
+            "bak": "Are you together with the short cymbal sound?",
+            "kurtarma": "If the recording is fast, play without it.",
+            "ipucu": "The short cymbal is your cue."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krap-3",
+      "enstruman": "krap",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Krap sepha: her elde bir çift",
+      "en": "Krap sepha: a pair in each hand",
+      "alt": "Açık ses ve kapalı ses",
+      "alt_en": "The open sound and the closed sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dört çubuk, iki el",
+          "anlatim": "Krap sepha, sepha denen anlatıyı söyleyen kişinin kendi çaldığı türdür. Dört sert ağaç çubuktan oluşur. Her eline iki çubuk al. Pes sesli çift sağ elinde, tiz sesli çift sol elinde olsun.",
+          "bak": "Her elde iki çubuk var mı?",
+          "kontrol": "Her elinde bir çift çubuk var.",
+          "kurtarma": "Hangisi pes bilemezsen iki çifti sırayla tıklat.",
+          "ipucu": "Pes sağda, tiz solda.",
+          "en": {
+            "baslik": "Four sticks, two hands",
+            "anlatim": "The krap sepha is the kind played by the person who chants the story called sepha. It has four hardwood sticks. Take two in each hand. Keep the lower-sounding pair in your right hand and the higher pair in your left.",
+            "bak": "Are there two sticks in each hand?",
+            "kurtarma": "If you cannot tell which is lower, click each pair in turn.",
+            "ipucu": "Low on the right, high on the left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapalı ses",
+          "anlatim": "Yalnız sağ elini kullan. İki çubuğu hızla birbirine kapat ve elini sık, geri sıçramasınlar. Tek, kısa bir tık duyulur. T bu kapalı sestir. Her sayıda bir kez, toplam dört kez çal.",
+          "bak": "Tek bir tık mı duyuluyor?",
+          "kontrol": "Dört kısa ve tek tık duyuluyor.",
+          "kurtarma": "Tıkırdıyorsa kapatınca elini daha çok sık.",
+          "ipucu": "Kapat ve sık.",
+          "hedef": {
+            "desen": "TTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The closed sound",
+            "anlatim": "Use only your right hand. Snap the two sticks together and squeeze so they cannot bounce back. You hear one short click. T is this closed sound. Play it once on each count, four in all.",
+            "bak": "Do you hear a single click?",
+            "kurtarma": "If it rattles, squeeze more after closing.",
+            "ipucu": "Snap and squeeze."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık ses",
+          "anlatim": "Şimdi çubukları birbirine çarp ama sıkma. Elinle hafifçe destekle, kendi kendilerine sık sık tıkırdasınlar. D bu açık sestir. Birde ve üçte çal; ustalarda tıkırtı yaklaşık bir saniye sürer.",
+          "bak": "Birden çok tıkırtı duyuyor musun?",
+          "kontrol": "Her vuruş kısa bir titreme gibi uzuyor.",
+          "kurtarma": "Tek tık çıkıyorsa elini gevşet.",
+          "ipucu": "Gevşek el, uzun tıkırtı.",
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The open sound",
+            "anlatim": "Now clash the sticks together but do not squeeze. Support them lightly so they rattle quickly by themselves. D is this open sound. Play on one and three; skilled players make the rattle last about a second.",
+            "bak": "Do you hear more than one tap?",
+            "kurtarma": "If there is only one click, loosen your hand.",
+            "ipucu": "Loose hand, long rattle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık, kapalı",
+          "anlatim": "Sağ elinle iki sesi sırayla çal: birde açık D, ikide kapalı T, üçte açık D, dörtte kapalı T. Eli bir gevşet, bir sık.",
+          "bak": "İki ses birbirinden ayrı mı?",
+          "kontrol": "Uzun tıkırtı ile kısa tık sırayla geliyor.",
+          "kurtarma": "Aynı geliyorsa daha yavaş çal.",
+          "ipucu": "Gevşet, sık.",
+          "hedef": {
+            "desen": "DTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Open, closed",
+            "anlatim": "With your right hand play the two sounds in turn: open D on one, closed T on two, open D on three, closed T on four. Loosen the hand, then squeeze it.",
+            "bak": "Can you tell the two sounds apart?",
+            "kurtarma": "If they sound the same, play more slowly.",
+            "ipucu": "Loosen, squeeze."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krap-4",
+      "enstruman": "krap",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sağ kro, sol kri",
+      "en": "Right kro, left kri",
+      "alt": "İki eli sırayla ve birlikte kullan",
+      "alt_en": "Use the hands in turn and together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Solun daha ince",
+          "anlatim": "Seslerin hece adları vardır. Sağ elin açık sesi kro, sol elin açık sesi kri diye anılır. Bu derste D sağ, T sol eldir. Birde sağ, üçte sol çal.",
+          "bak": "Sol elin sesi daha ince mi?",
+          "kontrol": "Kalın ve ince açık ses sırayla duyuluyor.",
+          "kurtarma": "Fark yoksa çiftleri değiştirip dinle.",
+          "ipucu": "Kro kalın, kri ince.",
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The left is higher",
+            "anlatim": "The sounds have syllable names. The right hand's open sound is called kro, the left hand's kri. In this lesson D is the right hand and T the left. Play right on one, left on three.",
+            "bak": "Is the left hand higher?",
+            "kurtarma": "If there is no difference, swap the pairs and listen.",
+            "ipucu": "Kro is low, kri is high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kri kro kri",
+          "anlatim": "Geleneksel kısa kalıplardan biri üç sestir: kri, kro, kri. Yani sol, sağ, sol: T, D, T. Dördüncü vuruşta bekle. Bunu iki kez çal. Vuruş hızını bu alıştırma için biz seçtik.",
+          "bak": "Sol elle başlayıp solla mı bitirdin?",
+          "kontrol": "Üç ses ve bir bekleme iki kez geliyor.",
+          "kurtarma": "Karışırsa heceleri söyleyerek çal.",
+          "ipucu": "Sol, sağ, sol, bekle.",
+          "hedef": {
+            "desen": "TDT-TDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Kri kro kri",
+            "anlatim": "One of the traditional short patterns has three sounds: kri, kro, kri. That is left, right, left: T, D, T. Wait on the fourth beat. Play it twice. We chose the speed for this exercise.",
+            "bak": "Did you start and end with the left?",
+            "kurtarma": "If you mix them up, say the syllables as you play.",
+            "ipucu": "Left, right, left, wait."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kro kri kro kri",
+          "anlatim": "Uzun kalıplardan biri dört sesten oluşur: kro, kri, kro, kri. Sağ, sol, sağ, sol çal: D, T, D, T. Her sese bir vuruş ver.",
+          "bak": "Sesler eşit aralıklı mı?",
+          "kontrol": "Dört açık ses sağdan sola sırayla geliyor.",
+          "kurtarma": "Bir el gecikirse yavaşla.",
+          "ipucu": "Sağ elle başla.",
+          "hedef": {
+            "desen": "DTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Kro kri kro kri",
+            "anlatim": "One of the longer patterns has four sounds: kro, kri, kro, kri. Play right, left, right, left: D, T, D, T. Give each sound one beat.",
+            "bak": "Are the sounds evenly spaced?",
+            "kurtarma": "If one hand is late, slow down.",
+            "ipucu": "Begin with the right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Krae: iki el birden",
+          "anlatim": "İki el aynı anda açık çalınca ses krae adını alır. K bu birlikte sestir. Birde K, ikide bekle, üçte D, dörtte T çal: krae, sus, kro, kri. Bu sıra bir alıştırmadır.",
+          "bak": "İki el aynı anda mı kapanıyor?",
+          "kontrol": "İlk vuruşta iki çift birlikte tıkırdıyor.",
+          "kurtarma": "Biri geç kalıyorsa yalnız K'yi çalış.",
+          "ipucu": "Birlikte, bekle, sağ, sol.",
+          "hedef": {
+            "desen": "K-DT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Krae: both hands at once",
+            "anlatim": "When both hands play open together, the sound is called krae. K is this joint sound. Play K on one, wait on two, D on three, T on four: krae, rest, kro, kri. This order is an exercise.",
+            "bak": "Do both hands close together?",
+            "kurtarma": "If one is late, practise K alone.",
+            "ipucu": "Together, wait, right, left."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krap-5",
+      "enstruman": "krap",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Krae, krak krik",
+      "en": "Krae, krak krik",
+      "alt": "Açık ve kapalı sesleri bir kalıpta birleştir",
+      "alt_en": "Join open and closed sounds in one pattern",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kapalının da iki adı var",
+          "anlatim": "Kapalı ses sağ elde krak, sol elde krik diye söylenir. Bu derste T krak, K krik demektir. Birde sağ, ikide sol çal, üçte ve dörtte bekle.",
+          "bak": "İki tık da kısa mı?",
+          "kontrol": "Önce sağdan, sonra soldan kısa bir tık geliyor.",
+          "kurtarma": "Tıkırdıyorsa vurur vurmaz sık.",
+          "ipucu": "Krak sağ, krik sol.",
+          "hedef": {
+            "desen": "TK--",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The closed sound has two names",
+            "anlatim": "The closed sound is called krak in the right hand and krik in the left. In this lesson T means krak and K means krik. Play right on one, left on two, then wait on three and four.",
+            "bak": "Are both clicks short?",
+            "kurtarma": "If they rattle, squeeze as soon as you strike.",
+            "ipucu": "Krak right, krik left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa kalıp",
+          "anlatim": "Geleneksel kalıp: krae, sonra krak krik. D burada iki elin birlikte açık sesidir. Birde D, ikide bekle, üçte T, dörtte K çal. Sıra gelenektendir, vuruş uzunlukları alıştırma içindir.",
+          "bak": "Krae uzarken bekliyor musun?",
+          "kontrol": "Uzun ses, bekleme ve iki kısa tık var.",
+          "kurtarma": "Acele ediyorsan ikiyi sesli say.",
+          "ipucu": "Uzun, bekle, tık tık.",
+          "hedef": {
+            "desen": "D-TK",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The short pattern",
+            "anlatim": "A traditional pattern: krae, then krak krik. Here D is the open sound of both hands together. Play D on one, wait on two, T on three, K on four. The order is traditional, the beat lengths are for practice.",
+            "bak": "Do you wait while krae rattles?",
+            "kurtarma": "If you rush, count two aloud.",
+            "ipucu": "Long, wait, click click."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun kalıp",
+          "anlatim": "Uzun olanında krae iki kez gelir: krae krae, sonra krak krik. Birde ve ikide D, üçte bekle, dörtte T, beşte K çal; altı, yedi ve sekizde dinlen.",
+          "bak": "İki krae birbirine eşit mi?",
+          "kontrol": "İki uzun sesten sonra iki kısa tık geliyor.",
+          "kurtarma": "Zorsa önce yalnız iki krae çal.",
+          "ipucu": "İki uzun, bekle, iki kısa.",
+          "hedef": {
+            "desen": "DD-TK---",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The long pattern",
+            "anlatim": "In the longer one krae comes twice: krae krae, then krak krik. Play D on one and two, wait on three, T on four, K on five; rest on six, seven and eight.",
+            "bak": "Are the two kraes alike?",
+            "kurtarma": "If it is hard, play only the two kraes first.",
+            "ipucu": "Two long, wait, two short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krap-6",
+      "enstruman": "krap",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kesintisiz mai kro",
+      "en": "The rolling mai kro",
+      "alt": "Anlatıya eşlik eden kaynaşmış ses",
+      "alt_en": "The blended sound that follows the story",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ sol yuvarlan",
+          "anlatim": "Mai kro, sağ ve sol açık seslerin birbirine binerek sürmesidir. D sağ, T sol. Bir ses bitmeden öbürüne başla. Her vuruşa iki ses sığdır; bu, sekiz ses eder.",
+          "bak": "Sesler arasında boşluk var mı?",
+          "kontrol": "Sesler birbirine bağlanıyor.",
+          "kurtarma": "Boşluk varsa bir öncekini daha uzun tıkırdat.",
+          "ipucu": "Biri sönmeden öbürü gelsin.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Roll right and left",
+            "anlatim": "Mai kro is a run of right and left open sounds that overlap. D is right, T is left. Start one before the other ends. Fit two sounds into each beat; that makes eight.",
+            "bak": "Are there gaps between the sounds?",
+            "kurtarma": "If so, let the one before rattle longer.",
+            "ipucu": "Start before the last one fades."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cümle aralarına koy",
+          "anlatim": "Mai kro genel anlatıda, söylenen dizelerin arasına girer. Bildiğin bir şiirden iki dize seç. Birinci dizeyi söyle, birkaç saniye mai kro çal, ikinci dizeyi söyle ve yine çal.",
+          "bak": "Söz söylerken ellerin duruyor mu?",
+          "kontrol": "Söz ile krap sırayla geliyor.",
+          "kurtarma": "Sözler zor gelirse yalnız sayı say.",
+          "ipucu": "Söz, tıkırtı, söz, tıkırtı.",
+          "en": {
+            "baslik": "Place it between the lines",
+            "anlatim": "In ordinary storytelling mai kro comes between the chanted lines. Choose two lines of a poem you know. Say the first line, play mai kro for a few seconds, say the second line and play again.",
+            "bak": "Do your hands rest while you speak?",
+            "kurtarma": "If the words are hard, just count numbers.",
+            "ipucu": "Words, rattle, words, rattle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük kapanış",
+          "anlatim": "D sağ açık, T sol açık, K iki el birlikte açık. Dört vuruş boyunca D ve T'yi sırayla çal, sonra K, sus, K, sus. Bu kapanış bir alıştırmadır.",
+          "bak": "Son iki ses birlikte mi?",
+          "kontrol": "Dört ayrı sesten sonra iki birleşik ses geliyor.",
+          "kurtarma": "Geçişte takılırsan yalnız K'leri çalış.",
+          "ipucu": "Sırayla, sonra birlikte.",
+          "hedef": {
+            "desen": "DTDTK-K-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A small ending",
+            "anlatim": "D is right open, T is left open, K is both hands open together. For four beats play D and T in turn, then K, rest, K, rest. This ending is an exercise.",
+            "bak": "Are the last two sounds together?",
+            "kurtarma": "If the change trips you, practise only the Ks.",
+            "ipucu": "In turn, then together."
+          }
+        }
+      ]
+    }
+  ]
+}

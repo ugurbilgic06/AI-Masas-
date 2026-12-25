@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "rebana-1",
+      "enstruman": "rebana",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Ortaya vur: dung",
+      "en": "Strike the middle: dung",
+      "alt": "Tutuş ve derinin ortasındaki ses",
+      "alt_en": "The hold and the sound of the middle",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Uyluğunda dik dursun",
+          "anlatim": "Rebana, Endonezya'da ilahi topluluklarının çaldığı yassı, tek derili davuldur. Otur, davulu sol uyluğuna dik koy ve sol elinle kasnağından tut. Sağ elin vurmak için boş kalsın. Ayakta çalarken de sol el taşır.",
+          "bak": "Deri sağ eline dönük mü?",
+          "kontrol": "Davul dik ve sağ elin serbest.",
+          "kurtarma": "Kayıyorsa sol elinle uyluğuna biraz bastır.",
+          "ipucu": "Sol tutar, sağ çalar.",
+          "en": {
+            "baslik": "Upright on your thigh",
+            "anlatim": "The rebana is a flat, one-skinned drum played by devotional singing groups in Indonesia. Sit, stand it upright on your left thigh and hold the frame with your left hand. Keep the right hand free to strike. When you play standing, the left hand carries it too.",
+            "bak": "Does the skin face your right hand?",
+            "kurtarma": "If it slides, press it gently onto the thigh with the left hand.",
+            "ipucu": "Left holds, right plays."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bitişik parmaklar",
+          "anlatim": "D, dung denen dolgun sestir. Sağ elinin parmaklarını birleştir, avucunu derinin ortasına doğru getirip vur. Dört sayının her birinde bir dung çal ve seslerin aynı dolgunlukta olmasına bak.",
+          "bak": "Parmakların bitişik mi?",
+          "kontrol": "Dört dolgun ses duyuluyor.",
+          "kurtarma": "Ses inceliyorsa elin kenara kaymış; ortaya yaklaştır.",
+          "ipucu": "Orta ve bitişik: dung.",
+          "en": {
+            "baslik": "Fingers together",
+            "anlatim": "D is the full sound called dung. Join the fingers of your right hand, bring the palm towards the middle of the skin and strike. Play one dung on each of four counts and keep them equally full.",
+            "bak": "Are your fingers together?",
+            "kurtarma": "If the sound thins out, the hand has slipped to the edge; move it back in.",
+            "ipucu": "Middle and joined: dung."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç dung, uzun boşluk",
+          "anlatim": "Birde bir dung, ikide ve ikinin ve'sinde iki dung, üç ve dörtte sessizlik. İki sayı süren boşluğu acele etmeden bekle; topluluk çalışında bu boşluklara öteki davullar girer. Dizi alıştırmadır.",
+          "bak": "Üç ve dördü saydın mı?",
+          "kontrol": "Üç vuruştan sonra iki sayı sessiz.",
+          "kurtarma": "Beklemek zorsa boşlukta başınla say.",
+          "ipucu": "Bir, iki ve, sus, sus.",
+          "en": {
+            "baslik": "Three dungs, a long gap",
+            "anlatim": "One dung on one, two dungs on two and its and, silence on three and four. Wait out the two-count gap without hurrying; in a group the other drums fill such gaps. This one is an exercise.",
+            "bak": "Did you count three and four?",
+            "kurtarma": "If waiting is hard, nod the counts during the gap.",
+            "ipucu": "One, two and, rest, rest."
+          },
+          "hedef": {
+            "desen": "D-DD----",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebana-2",
+      "enstruman": "rebana",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kenara vur: tak",
+      "en": "Strike the edge: tak",
+      "alt": "İnce sesi bul, ikisini ayır",
+      "alt_en": "Find the thin sound and tell the two apart",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Açık parmaklar",
+          "anlatim": "T, tak denen ince ve keskin sestir. Bu kez parmaklarını ayır, elini derinin kenarına getir ve vur. Dört sayıda dört tak çal. Kasnağın sert kenarına çarpmamaya dikkat et, parmakların acıyabilir.",
+          "bak": "Parmakların aralık mı?",
+          "kontrol": "Sesler dung'dan daha ince ve keskin.",
+          "kurtarma": "Boğuk geliyorsa elini biraz daha dışa al.",
+          "ipucu": "Kenar ve aralık: tak.",
+          "en": {
+            "baslik": "Fingers apart",
+            "anlatim": "T is the thin, sharp sound called tak. This time spread the fingers, bring the hand to the edge of the skin and strike. Play four taks on four counts. Take care not to hit the hard rim, which can hurt your fingers.",
+            "bak": "Are your fingers spread?",
+            "kurtarma": "If it sounds dull, move the hand a little further out.",
+            "ipucu": "Edge and spread: tak."
+          },
+          "hedef": {
+            "desen": "TTTT",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ortadan kenara git gel",
+          "anlatim": "Birde ve üçte dung, ikide ve dörtte tak. Aynı sağ el çalıyor: ortada parmaklar kapanır, kenarda açılır. Kolunu değil, yalnız elini taşı.",
+          "bak": "Parmakların yolda açılıp kapanıyor mu?",
+          "kontrol": "Dolgun ve ince ses sırayla geliyor.",
+          "kurtarma": "İki ses birbirine benziyorsa her birini dört kez ayrı çal.",
+          "ipucu": "Kapalı orta, açık kenar.",
+          "en": {
+            "baslik": "Between middle and edge",
+            "anlatim": "Dung on one and three, tak on two and four. The same right hand plays both: fingers close in the middle and open at the edge. Move only the hand, not the whole arm.",
+            "bak": "Do the fingers open and close on the way?",
+            "kurtarma": "If they sound alike, play four of each separately.",
+            "ipucu": "Closed middle, open edge."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir dung, iki tak",
+          "anlatim": "Birde dung, birin ve'sinde ve ikide tak, sonra bir sus. Üç ve dörtte yinele. Dung'dan sonra elin hemen kenara varmalı; bu yüzden vuruşları küçük tut.",
+          "bak": "İkinin ve'sinde sustun mu?",
+          "kontrol": "Her grupta bir dolgun, iki ince ses var.",
+          "kurtarma": "Kenara yetişemiyorsan tempoyu düşür.",
+          "ipucu": "Dung tak tak, sus.",
+          "en": {
+            "baslik": "One dung, two taks",
+            "anlatim": "Dung on one, tak on the and of one and on two, then a rest. Repeat on three and four. The hand must reach the edge right after dung, so keep the strokes small.",
+            "bak": "Did you rest on the and of two?",
+            "kurtarma": "If you cannot reach the edge in time, slow down.",
+            "ipucu": "Dung tak tak, rest."
+          },
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 52,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebana-3",
+      "enstruman": "rebana",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ana kalıp: umak",
+      "en": "The mother pattern: umak",
+      "alt": "Hadrah topluluklarının temel vuruşu",
+      "alt_en": "The basic stroke pattern of hadrah groups",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kalıbın ilk yarısı",
+          "anlatim": "Hadrah, davul eşliğinde söylenen övgü müziğidir. Ana kalıbının başı: birde dung, birin ve'sinde tak, ikide sus, ikinin ve'sinde tak. Üç ve dört şimdilik boş. Dung tak, sus, tak diye söyle.",
+          "bak": "İkinci sayının başı boş mu?",
+          "kontrol": "Son tak sayının üstüne değil, arasına düşüyor.",
+          "kurtarma": "Şaşırıyorsan ikide başını salla, sonra vur.",
+          "ipucu": "Dung tak, sus, tak.",
+          "en": {
+            "baslik": "First half of the pattern",
+            "anlatim": "Hadrah is praise singing with drums. Its mother pattern begins: dung on one, tak on the and of one, rest on two, tak on the and of two. Three and four stay empty for now. Say dung tak, rest, tak.",
+            "bak": "Is the start of count two empty?",
+            "kurtarma": "If you lose it, nod on two and then strike.",
+            "ipucu": "Dung tak, rest, tak."
+          },
+          "hedef": {
+            "desen": "DT-T----",
+            "tempo": 52,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Umak'ın tamamı",
+          "anlatim": "Üçüncü sayıya bir dung ekle, dördü boş bırak: dung tak, sus tak, dung, sus. Bu, bir Sumatra hadrah topluluğundan notaya alınmış temel kalıptır. Ona umak, yani bütün vuruşların anası denir.",
+          "bak": "Üçteki dung tam sayının üstünde mi?",
+          "kontrol": "Kalıp dung ile açılıp dung ile kapanıyor.",
+          "kurtarma": "Son iki sesi ayrı çalış: ikinin ve'sinde tak, üçte dung.",
+          "ipucu": "Dung tak, tak dung.",
+          "en": {
+            "baslik": "The whole umak",
+            "anlatim": "Add a dung on count three and leave four empty: dung tak, rest tak, dung, rest. This basic pattern was written down from a hadrah group in Sumatra. It is called umak, the mother of all strokes.",
+            "bak": "Is the dung exactly on three?",
+            "kurtarma": "Practise the last two sounds: tak on the and of two, dung on three.",
+            "ipucu": "Dung tak, tak dung."
+          },
+          "hedef": {
+            "desen": "DT-TD---",
+            "tempo": 54,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç kez çal, bir ölçü sus",
+          "anlatim": "Umak'ı üç kez yinele, ardından dört sayı sus. Notaya alınan örnekte de kalıp üç ölçü çalınır, sonra davullar susar. Sessiz ölçüde saymayı bırakma ki yeniden aynı yerden girebilesin.",
+          "bak": "Üç kezden sonra gerçekten durdun mu?",
+          "kontrol": "Sessiz ölçü öbürleri kadar uzun.",
+          "kurtarma": "Kaçıncı tekrarda olduğunu yüksek sesle söyle.",
+          "ipucu": "Üç umak, bir sessizlik.",
+          "en": {
+            "baslik": "Three times, then a silent bar",
+            "anlatim": "Repeat umak three times, then rest for four counts. In the written example too the pattern lasts three bars before the drums fall silent. Keep counting in the silent bar so you can come back in at the same place.",
+            "bak": "Did you really stop after three?",
+            "kurtarma": "Say aloud which repeat you are on.",
+            "ipucu": "Three umaks, one silence."
+          },
+          "hedef": {
+            "desen": "DT-TD---DT-TD---DT-TD-----------",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebana-4",
+      "enstruman": "rebana",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dördü dolduran tak",
+      "en": "The tak that fills count four",
+      "alt": "Birinci davulun geçme kalıbı",
+      "alt_en": "The first drum's interlocking pattern",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Vur, taşı, vur",
+          "anlatim": "Yeni kalıbın sonunu hazırla: birde dung, üçte tak çal, ikiyi ve dördü boş bırak. Ortadan kenara giderken iki sayılık zamanın var; elini sakin taşı ve vuruştan önce hazır beklet.",
+          "bak": "Elin üçten önce kenarda mı?",
+          "kontrol": "Dolgun ve ince ses rahat aralıklarla geliyor.",
+          "kurtarma": "Geç kalıyorsan ikide elini kenara taşı.",
+          "ipucu": "Acele yok, iki sayın var.",
+          "en": {
+            "baslik": "Dung, then travel, then tak",
+            "anlatim": "Prepare for a new pattern: dung on one, tak on three, with two and four left empty. You have two counts to travel from middle to edge; move the hand calmly and let it wait there.",
+            "bak": "Is your hand at the edge before three?",
+            "kurtarma": "If you are late, move the hand on two.",
+            "ipucu": "No rush, you have two counts."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapanmayan kalıp",
+          "anlatim": "Umak'ın boş kalan dördüncü sayısına bir tak koy: dung tak, sus tak, dung, tak. Pola ningkah, yani geçmeli çalışta iki rebanadan biri bunu yineler. Artık ölçünün sonu başa doğru akar.",
+          "bak": "Dörtte tak var mı?",
+          "kontrol": "Kalıp duraksamadan başa dönüyor.",
+          "kurtarma": "Önce üç ve dördü çalış: dung, tak.",
+          "ipucu": "Umak artı bir tak.",
+          "en": {
+            "baslik": "The pattern that never closes",
+            "anlatim": "Put a tak on umak's empty fourth count: dung tak, rest tak, dung, tak. In pola ningkah, the interlocking style, one of the two rebanas repeats this. Now the end of the bar flows back to the start.",
+            "bak": "Is there a tak on four?",
+            "kurtarma": "Work on counts three and four first: dung, tak.",
+            "ipucu": "Umak plus one tak."
+          },
+          "hedef": {
+            "desen": "DT-TD-T-",
+            "tempo": 54,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapalı ve açık ölçü",
+          "anlatim": "Bir ölçü umak, bir ölçü geçme kalıbı çal, ikisini bir kez daha sırala. Birinci ve üçüncü ölçüde dört boş, ikinci ve dördüncü ölçüde dört tak'tır. Bu sıralama alıştırma için yazıldı.",
+          "bak": "Hangi ölçüde dördün boş olduğunu biliyor musun?",
+          "kontrol": "Tek ölçüler duruyor, çift ölçüler akıyor.",
+          "kurtarma": "Karışırsa iki ölçüyü sekiz kez ayrı ayrı çal.",
+          "ipucu": "Biri susar, biri akar.",
+          "en": {
+            "baslik": "A closed bar and an open one",
+            "anlatim": "Play one bar of umak and one of the interlocking pattern, then the pair again. Count four is empty in bars one and three, and a tak in bars two and four. This order was written for practice.",
+            "bak": "Do you know in which bar four is empty?",
+            "kurtarma": "If they blur, play each bar eight times by itself.",
+            "ipucu": "One rests, one flows."
+          },
+          "hedef": {
+            "desen": "DT-TD---DT-TD-T-DT-TD---DT-TD-T-",
+            "tempo": 58,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebana-5",
+      "enstruman": "rebana",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Karşı davulun cevabı",
+      "en": "The other drum's answer",
+      "alt": "Geçme müziğinin ikinci sesi",
+      "alt_en": "The second voice of the interlock",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üçlü tak grupları",
+          "anlatim": "Geçme müziğinde ikinci bir rebana başka bir kalıp çalar. İlk ölçüsü yalnız tak'tır: bir ve, iki; üç ve, dört. Her üç vuruştan sonra yarım sayı sus. Elini kenarda tut, bileğini gevşet.",
+          "bak": "Üçer üçer mi gruplanıyor?",
+          "kontrol": "İki grup arasında kısa bir nefes var.",
+          "kurtarma": "Dört vuruyorsan sayarken tak tak tak, sus de.",
+          "ipucu": "Üç tak, sus, üç tak, sus.",
+          "en": {
+            "baslik": "Groups of three taks",
+            "anlatim": "In the interlock a second rebana plays a different pattern. Its first bar is all taks: one and, two; three and, four. Rest half a count after each three. Keep the hand at the edge and the wrist loose.",
+            "bak": "Are they grouped in threes?",
+            "kurtarma": "If you play four, say tak tak tak, rest as you count.",
+            "ipucu": "Three taks, rest, three taks, rest."
+          },
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "tempo": 56,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç adım ve bir dung",
+          "anlatim": "İkinci ölçü daha sakindir: bir, iki ve üçte birer tak, dörtte dung. Bütün ölçüde tek dolgun ses vardır ve sona saklanır. Elini dördüncü sayıdan önce ortaya taşı.",
+          "bak": "Dung yalnız dörtte mi?",
+          "kontrol": "Üç ince ses bir dolgun sese varıyor.",
+          "kurtarma": "Dörtte tak çıkıyorsa parmaklarını birleştirmeyi unuttun.",
+          "ipucu": "Tak, tak, tak, dung.",
+          "en": {
+            "baslik": "Three steps and a dung",
+            "anlatim": "The second bar is calmer: a tak on one, two and three, then dung on four. The bar has a single full sound, saved for the end. Move your hand to the middle before count four.",
+            "bak": "Is dung only on four?",
+            "kurtarma": "If four comes out as tak, you forgot to join your fingers.",
+            "ipucu": "Tak, tak, tak, dung."
+          },
+          "hedef": {
+            "desen": "T-T-T-D-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki ölçüyü bağla",
+          "anlatim": "İki ölçüyü art arda çal: üçlü tak grupları, sonra üç tak ve bir dung. İki kişiyseniz biri bunu, öbürü dördüncü dersin geçme kalıbını çalsın. İki davul birbirinin boşluklarını doldurur.",
+          "bak": "Dung yalnız en sonda mı duyuluyor?",
+          "kontrol": "İlk ölçü kıpırtılı, ikincisi sakin.",
+          "kurtarma": "Birlikte dağılıyorsanız önce biri çalsın, öbürü el çırpsın.",
+          "ipucu": "Üçlüler, sonra adımlar.",
+          "en": {
+            "baslik": "Join the two bars",
+            "anlatim": "Play both bars in a row: the groups of three taks, then three taks and a dung. If there are two of you, one plays this and the other the interlocking pattern from lesson four. Each drum fills the other's gaps.",
+            "bak": "Does dung arrive only near the very end?",
+            "kurtarma": "If you fall apart together, one plays while the other claps.",
+            "ipucu": "Threes first, then steps."
+          },
+          "hedef": {
+            "desen": "TTT-TTT-T-T-T-D-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebana-6",
+      "enstruman": "rebana",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Bir ilahiye eşlik",
+      "en": "Accompany a song of praise",
+      "alt": "Dinle, başlat, geçme çal, bitir",
+      "alt_en": "Listen, start, interlock, finish",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Topluluğu dinle",
+          "anlatim": "Bir hadrah ya da kasidah kaydı aç. Rebana burada şarkının temposunu tutar ve bölümlerini belli eder. Sözler çoğu kez Hz. Muhammed'e övgüdür, o yüzden saygıyla dinle. Dung seslerini parmağınla dizine vurarak izle.",
+          "bak": "Bölüm değişince davullar da değişiyor mu?",
+          "kontrol": "Şarkının içinde dung ve tak'ı ayırdın.",
+          "kurtarma": "Kalabalık geliyorsa yalnız en dolgun sesi izle.",
+          "ipucu": "Sözü davul taşır.",
+          "en": {
+            "baslik": "Listen to a group",
+            "anlatim": "Open a hadrah or qasidah recording. Here the rebana keeps the tempo of the song and marks its sections. The words are often in praise of the Prophet Muhammad, so listen with respect. Follow the dungs by tapping your knee.",
+            "bak": "Do the drums change when the section changes?",
+            "kurtarma": "If it is crowded, follow only the fullest sound.",
+            "ipucu": "The drum carries the words."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç kalıp bir arada",
+          "anlatim": "Bir ölçü umak, bir ölçü geçme kalıbı, sonra karşı davulun iki ölçüsü. Dört ölçü eder. Üçüncü ölçüye tak ile girildiğine dikkat et. Kalıplar geleneksel, sıralama bizimdir.",
+          "bak": "Üçüncü ölçü tak ile mi başladı?",
+          "kontrol": "Her kalıbın yüzü ayrı duyuluyor.",
+          "kurtarma": "İkinci ölçüden üçüncüye geçişi tek başına yinele.",
+          "ipucu": "Umak, geçme, üçlüler, adımlar.",
+          "en": {
+            "baslik": "Three patterns together",
+            "anlatim": "One bar of umak, one bar of the interlocking pattern, then the other drum's two bars. Four bars in all. Notice that bar three starts with tak. The patterns are traditional, the order is ours.",
+            "bak": "Did bar three start with tak?",
+            "kurtarma": "Loop just the change from bar two to bar three.",
+            "ipucu": "Umak, interlock, threes, steps."
+          },
+          "hedef": {
+            "desen": "DT-TD---DT-TD-T-TTT-TTT-T-T-T-D-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük konser",
+          "anlatim": "İki ölçü geçme kalıbı, iki ölçü karşı davul, bir ölçü umak ve sonda birde tek dung. Altı ölçü eder. İçinden bildiğin bir ezgiyi söyleyerek çal. Elin yorulur ya da acırsa ara ver.",
+          "bak": "Son dung'dan sonra üç sayı bekledin mi?",
+          "kontrol": "Parça kalabalıktan sakine doğru gidiyor.",
+          "kurtarma": "Son iki ölçüyü önce ayrı çalış.",
+          "ipucu": "İki, iki, bir, son.",
+          "en": {
+            "baslik": "A small concert",
+            "anlatim": "Two bars of the interlocking pattern, two bars of the other drum, one bar of umak and a single dung on one to end. Six bars. Hum a tune you know inside while you play. Take a break if your hand tires or hurts.",
+            "bak": "Did you wait three counts after the last dung?",
+            "kurtarma": "Practise the last two bars separately first.",
+            "ipucu": "Two, two, one, end."
+          },
+          "hedef": {
+            "desen": "DT-TD-T-DT-TD-T-TTT-TTT-T-T-T-D-DT-TD---D-------",
+            "tempo": 64,
+            "bolum": 2
+          }
+        }
+      ]
+    }
+  ]
+}

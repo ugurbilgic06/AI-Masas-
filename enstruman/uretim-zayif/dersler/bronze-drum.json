@@ -1,0 +1,379 @@
+{
+ "dersler": [
+  {
+   "id": "bronze-drum-1",
+   "enstruman": "bronze-drum",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Güneşe vurulan davul",
+   "en": "The drum struck on its sun",
+   "alt": "Askı, tokmak ve ilk ses",
+   "alt_en": "Hanging, mallet and first sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kulpundan asılı durur",
+     "anlatim": "Bronz davulun derisi yoktur, tamamı metaldir. Kulplarından iple, yerden biraz yukarıda asılır. Yanında dur, yumuşak tokmağı sağ eline al. Çok ağırdır; asmayı yetişkine bırak. Eski ve müzelik davula asla vurma.",
+     "bak": "Davul sağlam asılı mı?",
+     "kontrol": "Davul asılı, tokmak sağ elinde, sen yandasın.",
+     "kurtarma": "Davul sallanıyorsa durmasını bekle.",
+     "ipucu": "Yeni yapım bir davulla çalış.",
+     "en": {
+      "baslik": "It hangs from its handles",
+      "anlatim": "A bronze drum has no skin; it is metal all through. It is hung by rope from its handles, a little above the ground. Stand at the side and take the soft mallet in your right hand. It is very heavy; leave the hanging to an adult. Never strike an old or museum drum.",
+      "bak": "Is the drum hanging safely?",
+      "kurtarma": "If it swings, wait until it stops.",
+      "ipucu": "Practise on a newly made drum."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Güneşin ortasına vur",
+     "anlatim": "Yüzün ortasında çoğu davulda ışınlı bir güneş vardır. D, tam ortaya bir vuruştur. Birde ve beşte yumuşakça vur, sesi dinle. Bu davul çok gürdür; kulağını yaklaştırma, hafif çal.",
+     "bak": "Tokmak güneşin üstüne mi değdi?",
+     "kontrol": "Uzayan iki kalın ses duydun.",
+     "kurtarma": "Ses tırmalıyorsa daha hafif vur.",
+     "ipucu": "Ortaya, yumuşakça.",
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Strike the middle of the sun",
+      "anlatim": "Most drums have a sun with rays in the middle of the face. D is a stroke right in the centre. Strike softly on one and five and listen. This drum is very loud; keep your ears away and play gently.",
+      "bak": "Did the mallet land on the sun?",
+      "kurtarma": "If it sounds harsh, strike more lightly.",
+      "ipucu": "In the centre, softly."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Karen usulü düzenli vuruş",
+     "anlatim": "Myanmar'daki Karen halkında çalan kişi yüze düzenli aralıklarla vurur. Sen de ortaya bir, üç, beş ve yedide vur. Her ses bir öncekinin üstüne biner; uğultu dolgunlaşır.",
+     "bak": "Vuruşların arası eşit mi?",
+     "kontrol": "Dört eşit vuruş tek bir uğultuya dönüştü.",
+     "kurtarma": "Uğultu fazlaysa vuruşu hafiflet.",
+     "ipucu": "Düzen, güçten önemlidir.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 70,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Steady strokes, Karen style",
+      "anlatim": "Among the Karen people of Myanmar the player strikes the face in a steady beat. Strike the centre on one, three, five and seven. Each sound lies on top of the last and the hum grows full.",
+      "bak": "Are your strokes evenly spaced?",
+      "kurtarma": "If the hum is too much, strike more lightly.",
+      "ipucu": "Steadiness matters more than strength."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bronze-drum-2",
+   "enstruman": "bronze-drum",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Orta ve kenar",
+   "en": "Centre and edge",
+   "alt": "Aynı davuldan ayrı sesler",
+   "alt_en": "Different sounds from one drum",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kenarın sesi",
+     "anlatim": "T, yüzün kenarına vuruş demektir. Tokmağın düştüğü yer ses yüksekliğini değiştirir. Birde ortaya (D), beşte kenara (T) vur. Kenardaki süslere, varsa kurbağalara değme.",
+     "bak": "İki yerin sesi farklı mı?",
+     "kontrol": "Aynı davuldan iki ayrı ses duydun.",
+     "kurtarma": "Fark azsa kenara biraz daha yaklaş.",
+     "ipucu": "Orta D, kenar T.",
+     "hedef": {
+      "desen": "D---T---",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The sound of the edge",
+      "anlatim": "T means a stroke at the edge of the face. Where the mallet falls changes the pitch. Strike the centre (D) on one and the edge (T) on five. Avoid the ornaments at the rim, such as frogs, if there are any.",
+      "bak": "Do the two places sound different?",
+      "kurtarma": "If there is little difference, move closer to the edge.",
+      "ipucu": "Centre D, edge T."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Orta, kenar, orta, kenar",
+     "anlatim": "Tek sayılarda ortaya, çift sayılarda kenara vur. Sekize kadar sür. Kolunu taşıma, tokmağı kısa yoldan götür. Hız düşük kalsın.",
+     "bak": "Orta hep tek sayıda mı?",
+     "kontrol": "İki ses şaşmadan sırayla geldi.",
+     "kurtarma": "Yetişemiyorsan yalnız dört sayı çal.",
+     "ipucu": "Tek orta, çift kenar.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Centre, edge, centre, edge",
+      "anlatim": "Strike the centre on odd counts and the edge on even counts. Go on to eight. Do not carry your arm around, take the short way. Keep the speed low.",
+      "bak": "Is the centre always on odd counts?",
+      "kurtarma": "If you cannot keep up, play four counts only.",
+      "ipucu": "Odd centre, even edge."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ağırlık ortada",
+     "anlatim": "Buyi halkının on iki bölümlü davul müziğinde ortaya vuruş çoğunlukla güçlü sayıya düşer. Bunu dene: birde orta, ikide ve üçte kenar, dörtte bekle. İki kez. Kalıbı biz yazdık.",
+     "bak": "En ağır ses birde mi?",
+     "kontrol": "Orta, kenar, kenar, boşluk iki kez döndü.",
+     "kurtarma": "Kenarlar baskınsa onları hafiflet.",
+     "ipucu": "Bir ağır, ötekiler hafif.",
+     "hedef": {
+      "desen": "DTT-DTT-",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Weight in the centre",
+      "anlatim": "In the twelve-part drum music of the Buyi people, the centre stroke mostly falls on the strong beat. Try it: centre on one, edge on two and three, wait on four. Twice. We wrote the pattern.",
+      "bak": "Is the heaviest sound on one?",
+      "kurtarma": "If the edges dominate, make them lighter.",
+      "ipucu": "One is heavy, the rest are light."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bronze-drum-3",
+   "enstruman": "bronze-drum",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Sol elde bambu",
+   "en": "Bamboo in the left hand",
+   "alt": "Gövdeden ince eşlik",
+   "alt_en": "A thin accompaniment on the body",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bambunun tıkırtısı",
+     "anlatim": "K, sol eldeki bambu çubuğun davulun yan gövdesine hafif vuruşudur. Birçok yerde sağ el tokmağı, sol el bambuyu tutar. Yalnız bambuyla bir, üç, beş ve yedide vur.",
+     "bak": "Bambu yüze değil, yana mı değiyor?",
+     "kontrol": "Dört ince tıkırtı duydun.",
+     "kurtarma": "Tok çıkıyorsa çubuğu daha gevşek tut.",
+     "ipucu": "Sağda tokmak, solda bambu.",
+     "hedef": {
+      "desen": "K-K-K-K-",
+      "tempo": 76,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The click of bamboo",
+      "anlatim": "K is a light tap of a bamboo stick, in the left hand, on the side of the drum's body. In many places the right hand holds the mallet and the left the bamboo. Tap with the bamboo alone on one, three, five and seven.",
+      "bak": "Does the bamboo touch the side, not the face?",
+      "kurtarma": "If it sounds dull, hold the stick more loosely.",
+      "ipucu": "Mallet right, bamboo left."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın ve ince sırayla",
+     "anlatim": "Tek sayılarda sağ elle ortaya (D), çift sayılarda sol elle bambuyla yana (K) vur. Kalın ses uzarken ince tıkırtı onun üstüne düşer.",
+     "bak": "Eller birbirini bekliyor mu?",
+     "kontrol": "Kalın ve ince sesler sırayla geldi.",
+     "kurtarma": "Karışırsa önce havada, vurmadan dene.",
+     "ipucu": "Sağ, sol, sağ, sol.",
+     "hedef": {
+      "desen": "DKDKDKDK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Low and thin in turn",
+      "anlatim": "On odd counts strike the centre with the right hand (D), on even counts tap the side with the bamboo in the left (K). The thin click falls on top of the long low sound.",
+      "bak": "Do your hands wait for each other?",
+      "kurtarma": "If they tangle, try it in the air first.",
+      "ipucu": "Right, left, right, left."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir kalın, üç ince",
+     "anlatim": "Birde ortaya vur; iki, üç ve dörtte bambuyla yana vur. İki kez çal. Bambu, büyük sesin içindeki zamanı küçük parçalara böler. Bu bizim alıştırmamız.",
+     "bak": "Üç bambu vuruşu eşit mi?",
+     "kontrol": "Bir kalın sesin üstünde üç tıkırtı var.",
+     "kurtarma": "Bambu geç kalıyorsa sol elini gövdeye yakın tut.",
+     "ipucu": "Kalın bir, ince üç.",
+     "hedef": {
+      "desen": "DKKKDKKK",
+      "tempo": 66,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One low, three thin",
+      "anlatim": "Strike the centre on one; tap the side with bamboo on two, three and four. Play it twice. The bamboo divides the time inside the big sound. This is our own exercise.",
+      "bak": "Are the three bamboo taps equal?",
+      "kurtarma": "If the bamboo is late, keep the left hand near the body.",
+      "ipucu": "One low, three thin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bronze-drum-4",
+   "enstruman": "bronze-drum",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yarım sayılar",
+   "en": "Half beats",
+   "alt": "Bambuyu hızlandır",
+   "alt_en": "Speed up the bamboo",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bambuyla bir ve iki ve",
+     "anlatim": "Her sayıyı ikiye böl ve \"ve\" diye say. Yalnız bambuyla dört sayı boyunca her yarıma vur; sekiz tıkırtı eder. Bileğin gevşek olsun, çubuk kendi kendine seksin.",
+     "bak": "Sekiz tıkırtı da eşit mi?",
+     "kontrol": "Kesintisiz, ince bir akış duydun.",
+     "kurtarma": "Takılıyorsa yarı hızda başla.",
+     "ipucu": "Bir ve iki ve üç ve dört ve.",
+     "hedef": {
+      "desen": "KKKKKKKK",
+      "tempo": 56,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Bamboo: one and two and",
+      "anlatim": "Split every beat in two and count \"and\". With the bamboo alone, tap on every half for four beats; that makes eight clicks. Keep the wrist loose and let the stick bounce.",
+      "bak": "Are all eight clicks equal?",
+      "kurtarma": "If you stumble, start at half speed.",
+      "ipucu": "One and two and three and four and."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Akışın altına kalın ses",
+     "anlatim": "Birinci ve üçüncü sayıda ortaya vur, geri kalan bütün yarımlarda bambu çalsın. Yani her kalın sesten sonra üç tıkırtı gelir. Dört sayı eder.",
+     "bak": "Kalın ses birde ve üçte mi?",
+     "kontrol": "Bir kalın, üç ince; iki kez duyuldu.",
+     "kurtarma": "Bambu duruyorsa kalın vuruşu hafiflet.",
+     "ipucu": "Kalın, tık, tık, tık.",
+     "hedef": {
+      "desen": "DKKKDKKK",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Low sound under the flow",
+      "anlatim": "Strike the centre on beats one and three; let the bamboo play all the other halves. So three clicks follow each low sound. It lasts four beats.",
+      "bak": "Is the low sound on one and three?",
+      "kurtarma": "If the bamboo stops, lighten the low stroke.",
+      "ipucu": "Low, click, click, click."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ses, sık tıkırtı",
+     "anlatim": "İlk iki sayıda ortaya bir kez vur ve sesin uzamasını dinle. Üçüncü ve dördüncü sayıda dört yarım tıkırtı çal. İki kez. Uzun ile sıkı yan yana duy.",
+     "bak": "İlk iki sayıda bambu sustu mu?",
+     "kontrol": "Uzun bir ses, sonra dört hızlı tıkırtı geldi.",
+     "kurtarma": "Erken giriyorsan ikiyi sesli söyle.",
+     "ipucu": "Dinle, sonra konuş.",
+     "hedef": {
+      "desen": "D---KKKKD---KKKK",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Long sound, close clicks",
+      "anlatim": "In the first two beats strike the centre once and hear it last. On beats three and four play four half-beat clicks. Do it twice. Hear long and close side by side.",
+      "bak": "Was the bamboo silent for the first two beats?",
+      "kurtarma": "If you come in early, say two aloud.",
+      "ipucu": "Listen, then speak."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bronze-drum-5",
+   "enstruman": "bronze-drum",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üç ses bir arada",
+   "en": "Three sounds together",
+   "alt": "Orta, kenar ve bambuyla parça",
+   "alt_en": "A piece with centre, edge and bamboo",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üç sesi sırala",
+     "anlatim": "Birde orta, ikide bambu, üçte kenar, dörtte bambu çal. İki kez dönsün. Sağ el orta ile kenar arasında gezer, sol el hep aynı yerde kalır.",
+     "bak": "Bambu hep çift sayıda mı?",
+     "kontrol": "Kalın, tık, kenar, tık sırası iki kez geldi.",
+     "kurtarma": "Sağ el şaşırırsa yalnız onun payını çal.",
+     "ipucu": "Sağ gezer, sol durur.",
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three sounds in order",
+      "anlatim": "Play centre on one, bamboo on two, edge on three, bamboo on four. Go round twice. The right hand travels between centre and edge, the left stays in one place.",
+      "bak": "Is the bamboo always on even counts?",
+      "kurtarma": "If the right hand gets lost, play its part alone.",
+      "ipucu": "Right travels, left stays."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sesli uzatma",
+     "anlatim": "Güneybatı Çin'de ikinci bir kişi davulun açık altında tahta kova sallayarak sesi dalgalandırır. Sen birde ve dokuzda ortaya vur, on altıya kadar dinle. Arkadaşın varsa kovayı davula değdirmeden yaklaştırıp uzaklaştırsın.",
+     "bak": "Kova yaklaşınca ses değişti mi?",
+     "kontrol": "Uzayan ses inip çıkarak dalgalandı.",
+     "kurtarma": "Kovan yoksa yalnız kendi sönüşünü dinle.",
+     "ipucu": "Hava da çalgının parçası.",
+     "hedef": {
+      "desen": "D-------D-------",
+      "tempo": 72,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Shaping the long sound",
+      "anlatim": "In southwest China a second person moves a wooden bucket at the open bottom of the drum to make the sound swell. Strike the centre on one and nine and listen until sixteen. If you have a friend, they can move a bucket nearer and farther without touching the drum.",
+      "bak": "Did the sound change as the bucket came near?",
+      "kurtarma": "If you have no bucket, just listen to the natural fading.",
+      "ipucu": "Air is part of the instrument too."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "İlk sekiz sayıda orta ve bambu sırayla, sonraki dörtte orta, kenar, kenar, boşluk; en sonda tek orta vuruş ve üç sayı dinleme var. Parçayı biz yazdık. Birçok halkta bu davul kutsaldır; saygıyla çal.",
+     "bak": "Son ses bitene kadar bekledin mi?",
+     "kontrol": "Üç bölüm duyuldu, parça uzun bir sesle kapandı.",
+     "kurtarma": "Zorsa bölümleri ayrı ayrı çal.",
+     "ipucu": "Sakin başla, sessiz bitir.",
+     "hedef": {
+      "desen": "DKDKDKDKDTT-D---",
+      "tempo": 63,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "In the first eight counts centre and bamboo take turns; in the next four play centre, edge, edge, rest; at the end one centre stroke and three counts of listening. We wrote the piece. Many peoples hold this drum sacred, so play with respect.",
+      "bak": "Did you wait until the last sound was gone?",
+      "kurtarma": "If it is hard, play the sections separately.",
+      "ipucu": "Begin calmly, end in silence."
+     }
+    }
+   ]
+  }
+ ]
+}

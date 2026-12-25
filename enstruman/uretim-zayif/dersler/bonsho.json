@@ -1,0 +1,86 @@
+{
+ "dersler": [
+  {
+   "id": "bonsho-1",
+   "enstruman": "bonsho",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dışarıdan vurulan tapınak çanı",
+   "en": "The temple bell struck from outside",
+   "alt": "Bonshō'yu ve uzun sönüşünü tanı",
+   "alt_en": "Meet the bonshō and its long fading sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Dilsiz büyük çan",
+     "anlatim": "Bonshō, Japon Budist tapınaklarında asılı duran büyük çandır. İçinde sallanan bir dil yoktur; dışından, iplerle asılmış bir tahta kirişle vurulur. Bir fotoğrafta çanı ve yatay asılı kirişi bul.",
+     "bak": "Kiriş çanın dışında mı?",
+     "kontrol": "Çanı ve ona vuran asılı kirişi gösterebiliyorsun.",
+     "kurtarma": "Kirişi göremiyorsan çanın yanında yatay duran kalın odunu ara.",
+     "ipucu": "Çoğu tunçtan dökülür.",
+     "en": {
+      "baslik": "A great bell without a clapper",
+      "anlatim": "The bonshō is the large bell that hangs in Japanese Buddhist temples. No clapper swings inside it. It is struck from outside with a wooden beam hung on ropes. In a photo, find the bell and the beam hanging level beside it.",
+      "bak": "Is the beam outside the bell?",
+      "kurtarma": "If you cannot see it, look for a thick log hanging level near the bell.",
+      "ipucu": "Most are cast in bronze."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Sırayı saygıyla öğren",
+     "anlatim": "Yılın son gecesi bazı tapınaklarda ziyaretçiler de çana vurabilir. Önce önceki sesin bitmesi beklenir, eller birleştirilir, ip geriye çekilip kiriş bırakılır. İzin verilmeden dokunma, sert vurma: çan çatlayabilir.",
+     "bak": "Beklemenin vuruştan önce geldiğini fark ettin mi?",
+     "kontrol": "Bekle, selamla, ipi çek, vur, yeniden selamla sırasını söyleyebiliyorsun.",
+     "kurtarma": "Sırayı unuttuysan önce sessizliğin beklendiğini hatırla.",
+     "ipucu": "Kiriş durana kadar ip bırakılmaz.",
+     "en": {
+      "baslik": "Learn the order with respect",
+      "anlatim": "On the last night of the year some temples let visitors strike the bell. They wait until the previous sound has ended, join their hands, draw the rope back and let the beam hit. Never touch it without permission and never strike hard, since the bell can crack.",
+      "bak": "Did you notice that waiting comes before striking?",
+      "kurtarma": "If you forgot the order, remember that silence comes first.",
+      "ipucu": "The rope is held until the beam stops moving."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Üç bölümü duy",
+     "anlatim": "Bir bonshō kaydı aç. İlk çarpma anına atari denir. Hemen ardından uğultulu oshi gelir. En sonda okuri, yani yavaş sönüş kalır; büyük çanlarda bir dakikaya yaklaşabilir. Ses bitene kadar bekle.",
+     "bak": "Çarpma ile uğultuyu ayırabiliyor musun?",
+     "kontrol": "Vuruşu, uğultuyu ve sönüşü sırayla fark ediyorsun.",
+     "kurtarma": "Son bölüm duyulmuyorsa sessiz bir odada yeniden dinle.",
+     "ipucu": "Sesi açarken kulağını koru.",
+     "en": {
+      "baslik": "Hear the three parts",
+      "anlatim": "Play a bonshō recording. The moment of impact is called atari. The rumbling oshi follows at once. Last comes okuri, the slow fading, which can last close to a minute. Wait until the sound has ended.",
+      "bak": "Can you tell the impact from the rumble?",
+      "kurtarma": "If you cannot hear the last part, listen again in a quiet room.",
+      "ipucu": "Protect your ears when you turn up the volume."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Vuruş ve bekleyiş",
+     "anlatim": "Boş elle bir kez alkışla ve sekize kadar sessizce say, sonra yinele. Yıl sonu gecesinde birçok tapınakta 108 vuruş yapılır ve her vuruş öncekinin sönmesini bekler. Gerçek bekleyiş senin sekiz sayından uzundur.",
+     "bak": "Alkıştan sonra kıpırdamadan sayabildin mi?",
+     "kontrol": "İki alkış arasında uzun bir sessizlik var.",
+     "kurtarma": "Erken alkışlıyorsan sayıları fısılda.",
+     "ipucu": "Az vuruş, uzun dinleyiş.",
+     "en": {
+      "baslik": "Stroke and waiting",
+      "anlatim": "Clap once with empty hands and count silently to eight, then repeat. On New Year's Eve many temples strike the bell 108 times, and each stroke waits for the last one to fade. The real wait is longer than your eight counts.",
+      "bak": "Could you count without moving after the clap?",
+      "kurtarma": "If you clap too early, whisper the numbers.",
+      "ipucu": "Few strokes, long listening."
+     },
+     "hedef": {
+      "vurus": "X - - - - - - - X - - - - - - -",
+      "tempo": 50,
+      "olcu": 4
+     }
+    }
+   ]
+  }
+ ]
+}

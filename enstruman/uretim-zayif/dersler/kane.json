@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "kane-1",
+   "enstruman": "kane",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Avuçta tut, ortaya vur",
+   "en": "Hold it in the palm, strike the centre",
+   "alt": "Elde tutulan kane ve açık chan sesi",
+   "alt_en": "The hand-held kane and the open chan sound",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tabağı sol avucuna al",
+     "anlatim": "Kane, atarigane ya da chanchiki de denen, tabak biçimli küçük bir metal gongdur. Çukur yüzü açıkta kalacak biçimde sol avucunda tut, ipi varsa parmağını ipe geçir. Çekici sağ eline al.",
+     "bak": "Çukur yüzü görebiliyor musun?",
+     "kontrol": "Kane sol elinde, çukur yüzü açıkta, çekiç sağ elinde.",
+     "kurtarma": "Çukur yüz avucuna dönükse çalgıyı çevir.",
+     "ipucu": "Sesi keskindir, kulağından uzak tut.",
+     "en": {
+      "baslik": "Hold the dish in your left palm",
+      "anlatim": "The kane, also called atarigane or chanchiki, is a small dish-shaped metal gong. Hold it in your left palm with the hollow side open and hook a finger through the cord if it has one. Take the mallet in your right hand.",
+      "bak": "Can you see the hollow side?",
+      "kurtarma": "If the hollow side faces your palm, turn the instrument over.",
+      "ipucu": "Its sound is sharp, so keep it away from your ears."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Açık ses: chan",
+     "anlatim": "D, çukurun ortasından gelen chan sesidir. Vururken sol elinin işaret ve orta parmağını metalden kaldır ki ses çınlasın. Birde ve beşte vur, aradaki sayılarda çınlamayı dinle.",
+     "bak": "İki parmağın metale değmiyor mu?",
+     "kontrol": "Ses vuruştan sonra biraz sürüyor.",
+     "kurtarma": "Ses hemen kesiliyorsa arkadaki parmaklarını kaldır.",
+     "ipucu": "Parmaklar açık, ses uzun.",
+     "en": {
+      "baslik": "The open sound: chan",
+      "anlatim": "D is chan, the sound from the middle of the hollow. As you strike, lift the index and middle fingers of the left hand off the metal so it rings. Strike on one and five and listen to the ringing in between.",
+      "bak": "Are those two fingers off the metal?",
+      "kurtarma": "If the sound stops at once, lift the fingers behind the dish.",
+      "ipucu": "Fingers off, long sound."
+     },
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çınlayan dört vuruş",
+     "anlatim": "Sekize kadar say. Birde, üçte, beşte ve yedide chan çal. Hafif vur; çekiç metale değer değmez geri dönsün, metalin üstünde kalmasın.",
+     "bak": "Çekiç vuruştan sonra geri çekiliyor mu?",
+     "kontrol": "Dört çınlayan ses eşit aralıkla geliyor.",
+     "kurtarma": "Ses boğuluyorsa çekici metalin üstünde bekletme.",
+     "ipucu": "Hafif vuruş yeter.",
+     "en": {
+      "baslik": "Four ringing strokes",
+      "anlatim": "Count to eight. Play chan on one, three, five and seven. Strike lightly and let the mallet come back as soon as it touches the metal.",
+      "bak": "Does the mallet move away after each strike?",
+      "kurtarma": "If the sound is choked, do not leave the mallet resting on the metal.",
+      "ipucu": "A light strike is enough."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "kane-2",
+   "enstruman": "kane",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kısa ses: chi",
+   "en": "The short sound: chi",
+   "alt": "Kenar vuruşu ve parmakla susturma",
+   "alt_en": "The rim stroke and damping with the fingers",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Parmaklarla bastır",
+     "anlatim": "T, çukurun kenarından gelen kısa chi sesidir. Sol elinin parmaklarını metalin dış yüzüne bastır ve çekiçle iç kenara vur. Birde ve beşte çal, diğer sayılarda bekle.",
+     "bak": "Parmakların dış yüze değiyor mu?",
+     "kontrol": "Chan sesinden daha kısa bir ses duyuluyor.",
+     "kurtarma": "Ses hâlâ çınlıyorsa parmaklarını dış yüze biraz daha yasla.",
+     "ipucu": "Parmaklar kapalı, ses kısa.",
+     "en": {
+      "baslik": "Press with the fingers",
+      "anlatim": "T is chi, the short sound from the edge of the hollow. Press the fingers of your left hand against the outer side of the metal and strike the inner edge with the mallet. Play on one and five and wait on the other counts.",
+      "bak": "Are your fingers touching the outside?",
+      "kurtarma": "If it still rings, press your fingers against the outside a little more.",
+      "ipucu": "Fingers on, short sound."
+     },
+     "hedef": {
+      "desen": "T---T---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aç ve kapat",
+     "anlatim": "Birde chan, üçte chi, beşte chan, yedide chi çal. Chan için parmaklarını kaldır, chi için bastır. Boş sayılar parmak değiştirmek içindir.",
+     "bak": "Parmakların her vuruştan önce yer değiştiriyor mu?",
+     "kontrol": "Bir uzun, bir kısa ses sırayla geliyor.",
+     "kurtarma": "Karışırsa çekici bırakıp yalnız parmakları aç ve kapat.",
+     "ipucu": "Orta açık, kenar kapalı.",
+     "en": {
+      "baslik": "Open and close",
+      "anlatim": "Play chan on one, chi on three, chan on five and chi on seven. Lift your fingers for chan and press them for chi. The empty counts are for changing the fingers.",
+      "bak": "Do your fingers change before each strike?",
+      "kurtarma": "If you get mixed up, put the mallet down and practise only lifting and pressing the fingers.",
+      "ipucu": "Centre open, edge closed."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir uzun iki kısa",
+     "anlatim": "Birde chan, üçte ve dörtte chi çal; beşte chan, yedide ve sekizde chi çal. İkiden üçe geçerken parmaklarını kapat ve iki chi boyunca kapalı tut.",
+     "bak": "İki kısa ses de aynı mı çıkıyor?",
+     "kontrol": "Uzun, kısa, kısa sırası iki kez duyuluyor.",
+     "kurtarma": "İkinci chi çınlıyorsa parmaklarını erken kaldırıyorsun; dördün sonuna kadar beklet.",
+     "ipucu": "Chan, sus, chi, chi.",
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "Play chan on one and chi on three and four, then chan on five and chi on seven and eight. Close your fingers between two and three and keep them closed for both chi strokes.",
+      "bak": "Do both short sounds match?",
+      "kurtarma": "If the second chi rings, you are lifting your fingers too early. Keep them down until the end of four.",
+      "ipucu": "Chan, rest, chi, chi."
+     },
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "kane-3",
+   "enstruman": "kane",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İki yana vuruş",
+   "en": "Strokes to both sides",
+   "alt": "Kenarın solu, sağı ve ortası",
+   "alt_en": "The left side, right side and centre",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sol kenar, sağ kenar",
+     "anlatim": "Bu derste T çukurun sol kenarı, K sağ kenarıdır. Çekici kenarlar arasında yana doğru götürüp getir. Birde ve beşte sola, üçte ve yedide sağa vur.",
+     "bak": "Çekiç iki kenara da değiyor mu?",
+     "kontrol": "Sol ve sağ vuruşlar eşit aralıkla duyuluyor.",
+     "kurtarma": "Yalnız bir kenara değiyorsa hareketi biraz genişlet.",
+     "ipucu": "Bilek yana sallanır.",
+     "en": {
+      "baslik": "Left edge, right edge",
+      "anlatim": "In this lesson T is the left edge of the hollow and K is the right edge. Move the mallet sideways from edge to edge. Strike left on one and five, right on three and seven.",
+      "bak": "Does the mallet touch both edges?",
+      "kurtarma": "If it touches only one edge, make the movement a little wider.",
+      "ipucu": "The wrist swings sideways."
+     },
+     "hedef": {
+      "desen": "T-K-T-K-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aralıksız gidip gel",
+     "anlatim": "Şimdi boş sayı yok. Tek sayılarda sola, çift sayılarda sağa vur. Bu gidip gelme sırasında çekiç çukurun içinde sürtünür; çalgının surigane, yani sürtme gongu adı da buradan gelir.",
+     "bak": "Sol ve sağ sırası bozulmuyor mu?",
+     "kontrol": "Sekiz vuruş kesintisiz sürüyor.",
+     "kurtarma": "Hızlanıyorsan sayıları sesli söyleyip vuruşu sayıya uydur.",
+     "ipucu": "Küçük ve gevşek hareket.",
+     "en": {
+      "baslik": "Back and forth without gaps",
+      "anlatim": "Now there are no empty counts. Strike left on odd counts and right on even counts. During this motion the mallet rubs inside the hollow, which is where the name surigane, or rubbing gong, comes from.",
+      "bak": "Does left and right stay in order?",
+      "kurtarma": "If you speed up, say the numbers aloud and match your strokes to them.",
+      "ipucu": "A small, loose movement."
+     },
+     "hedef": {
+      "desen": "TKTKTKTK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Orta, sol, sağ",
+     "anlatim": "D yine çukurun ortasıdır. Birde ortaya, üçte sola, dörtte sağa vur; sonra beş, yedi ve sekizde aynısını tekrarla. Ortadan gelen ses kenarlardakinden daha kalındır.",
+     "bak": "Orta vuruş kenarlardan kalın mı?",
+     "kontrol": "Bir kalın, iki ince ses iki kez duyuluyor.",
+     "kurtarma": "Yer şaşırıyorsa çekici önce yavaşça üç noktaya değdir.",
+     "ipucu": "Bir orta, iki kenar.",
+     "en": {
+      "baslik": "Centre, left, right",
+      "anlatim": "D is again the centre of the hollow. Strike the centre on one, left on three and right on four, then repeat on five, seven and eight. The centre sounds lower than the edges.",
+      "bak": "Is the centre stroke lower than the edges?",
+      "kurtarma": "If you miss the spots, first touch the three points slowly with the mallet.",
+      "ipucu": "One centre, two edges."
+     },
+     "hedef": {
+      "desen": "D-TKD-TK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "kane-4",
+   "enstruman": "kane",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Kon-chi-ki",
+   "en": "Kon-chi-ki",
+   "alt": "Bir sayıya üç vuruş sığdır",
+   "alt_en": "Fit three strokes into one count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kon-chi-ki de ve çal",
+     "anlatim": "Bu kez üç vuruş tek sayıya sığar. Her sayıyı dört küçük parçaya böl: birincide orta, üçüncüde sol, dördüncüde sağ. Ağzınla 'kon-chi-ki' de. Kalıp iki sayı sürer.",
+     "bak": "Kon, chi'den daha uzun mu?",
+     "kontrol": "İki kez uzun, kısa, kısa duyuluyor.",
+     "kurtarma": "Çekiç yetişmiyorsa önce yalnız ağızla söyle.",
+     "ipucu": "Kon uzun, chi ve ki kısa.",
+     "en": {
+      "baslik": "Say and play kon-chi-ki",
+      "anlatim": "This time three strokes fit into one count. Split each count into four small parts: centre on the first, left on the third, right on the fourth. Say 'kon-chi-ki'. The pattern lasts two counts.",
+      "bak": "Is kon longer than chi?",
+      "kurtarma": "If the mallet cannot keep up, first only say the words.",
+      "ipucu": "Kon is long, chi and ki are short."
+     },
+     "hedef": {
+      "desen": "D-TKD-TK",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Chit-chi-ki",
+     "anlatim": "Şimdi ortaya hiç vurma. Her sayının birinci parçasında sola, üçüncüde yine sola, dördüncüde sağa vur. Ağızla 'chit-chi-ki' denir. İki sayı boyunca çal.",
+     "bak": "İlk iki vuruş aynı kenarda mı?",
+     "kontrol": "Sol, sol, sağ sırası iki kez geliyor.",
+     "kurtarma": "İki sol vuruş birleşiyorsa aralarındaki boşluğu büyüt.",
+     "ipucu": "Sol, sol, sağ.",
+     "en": {
+      "baslik": "Chit-chi-ki",
+      "anlatim": "Now do not touch the centre. In each count strike left on the first part, left again on the third and right on the fourth. The spoken form is 'chit-chi-ki'. Play for two counts.",
+      "bak": "Are the first two strokes on the same edge?",
+      "kurtarma": "If the two left strokes run together, leave more space between them.",
+      "ipucu": "Left, left, right."
+     },
+     "hedef": {
+      "desen": "T-TKT-TK",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Chik-kon",
+     "anlatim": "Üçüncü parça: sayının birinci parçasında sola, üçüncü parçasında ortaya vur. İki vuruş eşit uzunluktadır. Ağızla 'chik-kon' de ve iki sayı boyunca çal.",
+     "bak": "İki vuruşun arası eşit mi?",
+     "kontrol": "İnce, kalın, ince, kalın sesler eşit aralıkla geliyor.",
+     "kurtarma": "İkinci vuruş erken geliyorsa sayıyı ikiye bölüp 've' de.",
+     "ipucu": "İnce, sonra kalın.",
+     "en": {
+      "baslik": "Chik-kon",
+      "anlatim": "The third piece: strike left on the first part of the count and the centre on the third part. Both strokes are equally long. Say 'chik-kon' and play for two counts.",
+      "bak": "Is the space between the strokes even?",
+      "kurtarma": "If the second stroke comes early, split the count and say 'and'.",
+      "ipucu": "High, then low."
+     },
+     "hedef": {
+      "desen": "T-D-T-D-",
+      "tempo": 50,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "kane-5",
+   "enstruman": "kane",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Danjiri ritmi",
+   "en": "The danjiri rhythm",
+   "alt": "Osaka'nın festival arabası müziğinden bir kalıp",
+   "alt_en": "A pattern from Osaka's festival float music",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kalıbın ilk yarısı",
+     "anlatim": "Danjiri, Osaka'da festivalde çekilen süslü arabadır. Onun müziğindeki kane kalıbı 'kon-chi-ki, chit-chi-ki' diye başlar. İlk sayı ortadan, ikinci sayı sol kenardan girsin.",
+     "bak": "Yalnız ilk vuruş mu ortada?",
+     "kontrol": "Bir kalın sesin ardından beş ince ses geliyor.",
+     "kurtarma": "İkinci sayıda da ortaya gidiyorsan 'chit' derken solu göster.",
+     "ipucu": "Orta yalnız başta.",
+     "en": {
+      "baslik": "First half of the pattern",
+      "anlatim": "A danjiri is a decorated float pulled at festivals in Osaka. The kane pattern in its music starts 'kon-chi-ki, chit-chi-ki'. Begin the first count in the centre and the second on the left edge.",
+      "bak": "Is only the first stroke in the centre?",
+      "kurtarma": "If you go to the centre on the second count too, point left while saying 'chit'.",
+      "ipucu": "The centre comes only at the start."
+     },
+     "hedef": {
+      "desen": "D-TKT-TK",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalıbın ikinci yarısı",
+     "anlatim": "Üçüncü ve dördüncü sayılar 'chit-chi-ki, chik-kon' diye söylenir. Sol, sol, sağ çal; sonra sol ve orta. Son vuruş yeniden kalın sestir.",
+     "bak": "Son vuruş ortada mı?",
+     "kontrol": "Dört ince sesten sonra bir kalın ses duyuluyor.",
+     "kurtarma": "Son iki vuruş karışırsa yalnız 'chik-kon' parçasını çalış.",
+     "ipucu": "Ortayla biter.",
+     "en": {
+      "baslik": "Second half of the pattern",
+      "anlatim": "The third and fourth counts are spoken 'chit-chi-ki, chik-kon'. Play left, left, right, then left and centre. The last stroke is the low sound again.",
+      "bak": "Is the last stroke in the centre?",
+      "kurtarma": "If the last two strokes get mixed up, practise only 'chik-kon'.",
+      "ipucu": "It ends in the centre."
+     },
+     "hedef": {
+      "desen": "T-TKT-D-",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört sayıyı birleştir",
+     "anlatim": "Hepsini birleştir: kon-chi-ki, chit-chi-ki, chit-chi-ki, chik-kon. Kalıp dört sayı sürer. Kane çalan bunu, büyük davul işaret verene kadar değiştirmeden tekrar eder.",
+     "bak": "Dört sayı aynı hızda mı geçiyor?",
+     "kontrol": "Kalıp kalın sesle başlıyor ve kalın sesle bitiyor.",
+     "kurtarma": "Takıldığın sayıyı ayrı çalış, sonra yerine koy.",
+     "ipucu": "Önce söyle, sonra çal.",
+     "en": {
+      "baslik": "Join all four counts",
+      "anlatim": "Put it all together: kon-chi-ki, chit-chi-ki, chit-chi-ki, chik-kon. The pattern lasts four counts. The kane player repeats it unchanged until the big drum gives a signal.",
+      "bak": "Do all four counts move at the same speed?",
+      "kurtarma": "Practise the count where you stumble, then put it back in place.",
+      "ipucu": "Say it first, then play it."
+     },
+     "hedef": {
+      "desen": "D-TKT-TKT-TKT-D-",
+      "tempo": 50,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "kane-6",
+   "enstruman": "kane",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Döndür ve bitir",
+   "en": "Repeat and finish",
+   "alt": "Kalıbı kesmeden sürdür ve kapat",
+   "alt_en": "Keep the pattern going and close it",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki kez dön",
+     "anlatim": "Danjiri kalıbını arada durmadan iki kez çal. Birinci dönüş ortada biter, ikinci dönüş yine ortada başlar. Bu yüzden dönüş yerinde iki kalın ses art arda gelir.",
+     "bak": "Dönüş yerinde iki orta vuruş duyuyor musun?",
+     "kontrol": "Kalıp iki kez, arada boşluk kalmadan geliyor.",
+     "kurtarma": "Dönüşte duraklıyorsan yalnız 'chik-kon, kon-chi-ki' geçişini çalış.",
+     "ipucu": "Kon ile bit, kon ile başla.",
+     "en": {
+      "baslik": "Go round twice",
+      "anlatim": "Play the danjiri pattern twice without stopping. The first round ends in the centre and the second begins there again, so two low sounds meet at the turn.",
+      "bak": "Do you hear two centre strokes at the turn?",
+      "kurtarma": "If you pause at the turn, practise only the change 'chik-kon, kon-chi-ki'.",
+      "ipucu": "End with kon, begin with kon."
+     },
+     "hedef": {
+      "desen": "D-TKT-TKT-TKT-D-D-TKT-TKT-TKT-D-",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yeni bir cümle",
+     "anlatim": "Bu kısa cümleyi alıştırma için biz yazdık. İlk iki sayıda orta ve solu sırayla çal, üçüncü sayıda kon-chi-ki çal, dördüncü sayının başında tek bir orta vuruşla dur.",
+     "bak": "Son vuruştan sonra sessiz kaldın mı?",
+     "kontrol": "Son kalın sesten sonra yeni vuruş gelmiyor.",
+     "kurtarma": "Üçüncü sayıda hızlanıyorsan ağzınla say.",
+     "ipucu": "Son sesi çınlamaya bırak.",
+     "en": {
+      "baslik": "A new phrase",
+      "anlatim": "We wrote this short phrase as an exercise. Alternate centre and left in the first two counts, play kon-chi-ki in the third, and stop with one centre stroke at the start of the fourth.",
+      "bak": "Were you silent after the last stroke?",
+      "kurtarma": "If you rush in the third count, count aloud.",
+      "ipucu": "Let the last sound ring."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-D-TKD---",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalıp ve kapanış",
+     "anlatim": "Önce danjiri kalıbını bir kez çal, ardından durmadan kapanış cümlesine geç. Toplam sekiz sayı sürer. Son vuruşta sol elinin parmaklarını kaldırıp sesi uzat.",
+     "bak": "İki bölüm aynı hızda mı?",
+     "kontrol": "Sekiz sayı sonunda tek bir çınlayan ses kalıyor.",
+     "kurtarma": "Bölümler ayrı hızdaysa ikisini de yavaş olana uydur.",
+     "ipucu": "Kulağın yorulursa ara ver.",
+     "en": {
+      "baslik": "Pattern and ending",
+      "anlatim": "Play the danjiri pattern once, then go straight into the closing phrase. The whole lasts eight counts. On the last stroke lift the fingers of the left hand and let the sound ring.",
+      "bak": "Are both parts at the same speed?",
+      "kurtarma": "If the speeds differ, match both to the slower one.",
+      "ipucu": "If your ears get tired, take a break."
+     },
+     "hedef": {
+      "desen": "D-TKT-TKT-TKT-D-D-T-D-T-D-TKD---",
+      "tempo": 50,
+      "bolum": 4
+     }
+    }
+   ]
+  }
+ ]
+}

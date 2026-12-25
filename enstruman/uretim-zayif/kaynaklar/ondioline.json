@@ -5,6 +5,7 @@
     "ust": "F#5",
     "dizi": null,
     "kaynak": [
+      "https://www.danacountryman.com/Jenny/Tuning.html",
       "https://static1.squarespace.com/static/5cc8f9540490791bd14ed95c/t/5f3c0e18c8d0a076cffd153f/1597771312606/2+-+The+Ondioline+-+The+Design+and+Development+of+an+Electronic+Musical+Instrument+-+For+Web+optim.pdf"
     ]
   },
@@ -32,12 +33,22 @@
       "neyi": "120 Years of Electronic Music. Yayların üstündeki klavye, yana basınçla ses eğme, diz kolu.",
       "alinti": "The overall volume of the machine was controlled by a knee lever",
       "dil": "en"
+    },
+    {
+      "url": "https://www.danacountryman.com/Jenny/Tuning.html",
+      "neyi": "Ondioline akort notları. Oktav düğmesinin dört konumunda klavyedeki kalın La'nın frekansı: 1. konum 55, 2. konum 110, 3. konum 220, 4. konum 440 Hz.",
+      "alinti": "Select Octave 2. Play low A and tune CV2 for 110 hz, play high A and tune RV2 for 440 hz",
+      "dil": "en"
     }
   ],
   "nota_kaynagi": [
     {
+      "url": "https://www.danacountryman.com/Jenny/Tuning.html",
+      "neyi": "Oktavlar: 2. konumda kalın La 110 Hz (A2), ince La 440 Hz (A4); buna göre ortadaki Do C4, 1. konumda C3"
+    },
+    {
       "url": "https://static1.squarespace.com/static/5cc8f9540490791bd14ed95c/t/5f3c0e18c8d0a076cffd153f/1597771312606/2+-+The+Ondioline+-+The+Design+and+Development+of+an+Electronic+Musical+Instrument+-+For+Web+optim.pdf",
-      "neyi": "36 tuşun en kalını Sol; ortadaki Do'nun düğme konumuna göre Do2, Do3 diye bir oktav bir oktav yükselmesi"
+      "neyi": "36 tuşun en kalını Sol; düğme her konumda bir oktav taşır"
     }
   ],
   "ezgiler": [
@@ -73,7 +84,8 @@
     }
   ],
   "emin_olunmayan": [
-    "Ses sınırları hesaplandı: 36 tuş Sol'den başlar, orta Do'nun üçüncü düğme konumunda Do4 verdiği varsayıldı. Oktavların adlandırılışı kaynağın çevirisine bağlıdır.",
+    "Ses sınırları düğmenin 2. konumu içindir: 110 Hz'lik kalın La'nın hemen altındaki Sol'den 36 tuş, G2-F#5. Derslerin çoğu bu konumdadır; 5. derste 1. konuma da geçilir.",
+    "Yapımcının kitabı ortadaki Do'yu 1. konumda C2, 2. konumda C3 diye yazar; akort sayfasındaki Hz değerleri bunun bir oktav düşük sayan eski Fransız yazımı olduğunu gösterir. Kitabın bir şekil yazısı ilk tuşa Fa der, metni ise Sol; Sol alındı.",
     "Tek bir standart model yoktur; metal tel ve düğme düzeni modele göre değişebilir."
   ],
   "karar": {

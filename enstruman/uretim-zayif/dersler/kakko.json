@@ -1,0 +1,461 @@
+{
+  "dersler": [
+    {
+      "id": "kakko-1",
+      "enstruman": "kakko",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Sağ elle tek vuruş",
+      "en": "One stroke with the right hand",
+      "alt": "Davulu yerleştir, sei vuruşunu öğren",
+      "alt_en": "Place the drum and learn the sei stroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davul önünde yatık",
+          "anlatim": "Kakko, Japon saray müziği gagakunun küçük, iki yüzlü davuludur. Onu ayaklığına, önüne yatık koy. Bir deri sağına, öteki soluna baksın.",
+          "bak": "İki yüze de elin rahat uzanıyor mu?",
+          "kontrol": "Davul ayaklıkta sabit, yüzler sağda ve solda.",
+          "kurtarma": "Davul oynuyorsa çalmadan önce ayaklığa yeniden oturt.",
+          "ipucu": "Bir yüz sağ ele, bir yüz sol ele.",
+          "en": {
+            "baslik": "Drum on its side",
+            "anlatim": "The kakko is the small two-headed drum of gagaku, Japanese court music. Set it on its stand in front of you, lying on its side. One head faces right, the other left.",
+            "bak": "Can you reach both heads comfortably?",
+            "kurtarma": "If the drum moves, seat it on the stand again before you play.",
+            "ipucu": "One head for each hand."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki ince çubuk",
+          "anlatim": "Her eline bir çubuk al. Çubuklar ince uzundur ve uçları palamut gibi yuvarlaktır. Vururken eller küçük bir daire çizer gibi dolanır. Önce havada, davula değmeden dene.",
+          "bak": "Eller dümdüz inmek yerine dolanıyor mu?",
+          "kontrol": "İki elinde birer çubuk var ve ikisi de rahat dönüyor.",
+          "kurtarma": "Omzun kasılırsa çubukları indir, kollarını gevşet, yeniden al.",
+          "ipucu": "Küçük bir daire düşün.",
+          "en": {
+            "baslik": "Two slim sticks",
+            "anlatim": "Take one stick in each hand. They are long and slim, with rounded, acorn-like tips. The hands move as if drawing a small circle. Try it in the air first, without touching the drum.",
+            "bak": "Do your hands circle instead of dropping straight down?",
+            "kurtarma": "If your shoulders tighten, lower the sticks, loosen your arms and start again.",
+            "ipucu": "Think of a small circle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sei: tek vuruş",
+          "anlatim": "Sağ çubukla sağ yüze bir kez vurmaya sei denir. D bu vuruştur, çizgi susmaktır. Sekize kadar say; birde ve beşte vur, öbür sayılarda sesi dinle.",
+          "bak": "Vuruş tam bire ve beşe mi geliyor?",
+          "kontrol": "Sekiz sayıda iki ayrı ses duyuyorsun.",
+          "kurtarma": "Erken vuruyorsan önce yalnız say, sonra vuruşu ekle.",
+          "ipucu": "Vur ve dinle.",
+          "en": {
+            "baslik": "Sei: a single stroke",
+            "anlatim": "One stroke with the right stick on the right head is called sei. D means this stroke and a dash means rest. Count to eight, strike on one and five, and listen on the other counts.",
+            "bak": "Does the stroke land exactly on one and five?",
+            "kurtarma": "If you strike early, count alone first, then add the stroke.",
+            "ipucu": "Strike and listen."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Araları kısalt",
+          "anlatim": "Şimdi sei vuruşları sıklaşıyor. Yine sekize kadar say. Bu kez bir, üç, beş ve yedide sağ çubukla vur. Çift sayılarda çubuk havada beklesin.",
+          "bak": "Vuruşların gücü birbirine benziyor mu?",
+          "kontrol": "Sekiz sayıda dört eşit ses duyuyorsun.",
+          "kurtarma": "Hızlanıyorsan çift sayıları yüksek sesle söyle.",
+          "ipucu": "Tek sayılarda vur.",
+          "en": {
+            "baslik": "Shorten the gaps",
+            "anlatim": "Now the sei strokes come closer together. Count to eight again. This time strike with the right stick on one, three, five and seven. Let the stick wait in the air on even counts.",
+            "bak": "Are the strokes alike in strength?",
+            "kurtarma": "If you rush, say the even numbers out loud.",
+            "ipucu": "Strike on the odd counts."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kakko-2",
+      "enstruman": "kakko",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sol el katılıyor",
+      "en": "The left hand joins",
+      "alt": "Sol yüzü çal, iki eli sırala",
+      "alt_en": "Play the left head and take turns",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol yüzde tek vuruş",
+          "anlatim": "T, sol çubukla sol yüze vuruştur. Sekize kadar say. Birde ve beşte yalnız sol elinle vur. Sağ çubuk beklesin.",
+          "bak": "Sağ el gerçekten bekliyor mu?",
+          "kontrol": "Soldan iki ayrı ses geliyor.",
+          "kurtarma": "Sol vuruş zayıfsa daha sert vurma; dairesel hareketi küçült ve yavaşla.",
+          "ipucu": "Sol el de sağ kadar sakin.",
+          "en": {
+            "baslik": "Single strokes on the left",
+            "anlatim": "T is a stroke with the left stick on the left head. Count to eight. Strike with the left hand alone on one and five. Let the right stick wait.",
+            "bak": "Is the right hand really waiting?",
+            "kurtarma": "If the left stroke is weak, do not hit harder; make the circle smaller and slow down.",
+            "ipucu": "Keep the left as calm as the right."
+          },
+          "hedef": {
+            "desen": "T---T---",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ ve sol sırayla",
+          "anlatim": "Sekiz sayının birinde sağ, üçünde sol, beşinde sağ, yedisinde sol çubukla vur. Çift sayılarda ikisi de susar. D sağ, T sol demektir.",
+          "bak": "Eller hiç karışmadan sırayla mı geliyor?",
+          "kontrol": "Sesler sağ, sol, sağ, sol diye dolaşıyor.",
+          "kurtarma": "Karışırsa vurmadan yalnız \"sağ, sol\" diye söyle, sonra çubukları ekle.",
+          "ipucu": "Sağla başla, solla bitir.",
+          "en": {
+            "baslik": "Right and left in turn",
+            "anlatim": "In eight counts, strike right on one, left on three, right on five and left on seven. Both hands rest on even counts. D means right and T means left.",
+            "bak": "Do the hands take turns without mixing up?",
+            "kurtarma": "If they mix up, just say \"right, left\" first, then add the sticks.",
+            "ipucu": "Start right, end left."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sağ, iki sol",
+          "anlatim": "Yeni sıra: birde sağ, üçte sol, dörtte yine sol. İkide sus. Bu dörtlüyü iki kez çal. Bu kısa kalıp ellerini ayırmak için bir alıştırmadır.",
+          "bak": "Dördüncü sayı da soldan mı geliyor?",
+          "kontrol": "Her dörtlükte bir sağ, iki sol ses sayıyorsun.",
+          "kurtarma": "Sol ikinci vuruşu kaçırıyorsa kalıbı iki kat yavaş dene.",
+          "ipucu": "Sağ, sus, sol, sol.",
+          "en": {
+            "baslik": "One right, two left",
+            "anlatim": "A new order: right on one, left on three, left again on four. Rest on two. Play this group of four twice. This short pattern is an exercise for separating the hands.",
+            "bak": "Does count four also come from the left?",
+            "kurtarma": "If the second left stroke goes missing, try it at half speed.",
+            "ipucu": "Right, rest, left, left."
+          },
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 63,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kakko-3",
+      "enstruman": "kakko",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Katarai: tek elle hızlan",
+      "en": "Katarai: speeding up with one hand",
+      "alt": "Sol çubukla yavaştan hızlıya",
+      "alt_en": "From slow to fast with the left stick",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Vuruş başına bir, sonra iki",
+          "anlatim": "Katarai, tek çubukla yavaş başlayıp hızlanan vuruştur. Önce hazırlık: dört vuruş say. İlk iki sayıda birer, son iki sayıda ikişer kez sol çubukla vur.",
+          "bak": "Son iki sayıda ikişer vuruş eşit mi?",
+          "kontrol": "Bir, bir, iki, iki diye toplam altı ses duyuyorsun.",
+          "kurtarma": "İkişerler sıkışıyorsa sayıyı yavaşlat.",
+          "ipucu": "Sayı aynı kalır, vuruş çoğalır.",
+          "en": {
+            "baslik": "One per beat, then two",
+            "anlatim": "Katarai is a one-stick stroke that starts slowly and speeds up. First, a warm-up: count four beats. With the left stick, strike once on each of the first two and twice on each of the last two.",
+            "bak": "Are the pairs on the last two beats even?",
+            "kurtarma": "If the pairs feel cramped, count more slowly.",
+            "ipucu": "The count stays, the strokes multiply."
+          },
+          "hedef": {
+            "desen": "T---T---T-T-T-T-",
+            "tempo": 50,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dörde kadar sıklaş",
+          "anlatim": "Üçüncü sayıda iki, dördüncü sayıda dört vuruş yap. İlk iki sayı yine birer vuruş. Toplam sekiz vuruş, hepsi sol çubukla. Bu, hızlanmayı sayıyla öğrenmek için bir alıştırmadır.",
+          "bak": "Hızlanırken ses de istemeden büyüyor mu?",
+          "kontrol": "Sesler gittikçe sıklaşıyor, sayı hızı aynı kalıyor.",
+          "kurtarma": "Son dörtlü dağılırsa hareketi küçült.",
+          "ipucu": "Bir, bir, iki, dört.",
+          "en": {
+            "baslik": "Closing up to four",
+            "anlatim": "Strike twice on beat three and four times on beat four. The first two beats still get one stroke each. That is eight strokes, all with the left stick. It is an exercise for learning the speed-up by counting.",
+            "bak": "Is the sound growing louder by accident as you speed up?",
+            "kurtarma": "If the last four fall apart, make the motion smaller.",
+            "ipucu": "One, one, two, four."
+          },
+          "hedef": {
+            "desen": "T---T---T-T-TTTT",
+            "tempo": 50,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sei ile katarai",
+          "anlatim": "Dört vuruşluk iki bölüm çal. Birinci bölümde yalnız başta sağ elle bir sei var. İkinci bölümde sol el bir, bir, iki, dört diye hızlanır.",
+          "bak": "İlk bölümün sessizliğini tam sayıyor musun?",
+          "kontrol": "Önce tek ses ve boşluk, sonra sıklaşan vuruşlar duyuluyor.",
+          "kurtarma": "Sol el erken girerse birinci bölümde dördü yüksek sesle say.",
+          "ipucu": "Önce bekle, sonra hızlan.",
+          "en": {
+            "baslik": "Sei, then katarai",
+            "anlatim": "Play two sections of four beats. The first has only one right-hand sei at its start. In the second, the left hand speeds up: one, one, two, four.",
+            "bak": "Are you counting the whole silence of the first section?",
+            "kurtarma": "If the left hand enters early, count the first four beats out loud.",
+            "ipucu": "Wait first, then speed up."
+          },
+          "hedef": {
+            "desen": "D---------------T---T---T-T-TTTT",
+            "tempo": 50,
+            "bolum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kakko-4",
+      "enstruman": "kakko",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Morarai: iki elle sıralı",
+      "en": "Morarai: both hands in turn",
+      "alt": "Sağ ve solu sık sık değiştir",
+      "alt_en": "Alternate right and left quickly",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Vuruş başına iki el",
+          "anlatim": "Morarai, iki çubuğun iki yüze sırayla ve sık vurmasıdır. Dört vuruş say. Her sayıda önce sağ, hemen ardından sol çubukla vur.",
+          "bak": "Sağ hep sayının üstünde mi?",
+          "kontrol": "Sekiz ses eşit aralıkla geliyor.",
+          "kurtarma": "Sol geç kalırsa yalnız ilk iki sayıyı çalıp dur.",
+          "ipucu": "Sağ, sol; sağ, sol.",
+          "en": {
+            "baslik": "Two hands per beat",
+            "anlatim": "Morarai means both sticks striking the two heads quickly in turn. Count four beats. On every beat, strike right and then left straight after.",
+            "bak": "Is the right always on the beat?",
+            "kurtarma": "If the left comes late, play only the first two beats and stop.",
+            "ipucu": "Right, left; right, left."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yarıda sıklaş",
+          "anlatim": "İlk iki sayıda ikişer vuruş çal: sağ, sol. Son iki sayıda dörder vuruşa çık: sağ, sol, sağ, sol. Sayma hızın hiç değişmesin.",
+          "bak": "Geçiş üçüncü sayının başında mı?",
+          "kontrol": "Vuruşlar yarıda iki kat sıklaşıyor.",
+          "kurtarma": "Geçişte duraklıyorsan baştan sona alçak sesle say.",
+          "ipucu": "Eller hızlanır, sayı hızlanmaz.",
+          "en": {
+            "baslik": "Faster halfway",
+            "anlatim": "On the first two beats play two strokes each: right, left. On the last two beats go up to four: right, left, right, left. Keep your counting speed the same.",
+            "bak": "Does the change fall at the start of beat three?",
+            "kurtarma": "If you hesitate at the change, count softly all the way through.",
+            "ipucu": "The hands speed up, the count does not."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-DTDTDTDT",
+            "tempo": 48,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kesintisiz sıra",
+          "anlatim": "Şimdi dört sayının hepsinde dörder vuruş çal, sağla başla. Hafif çal; amaç güç değil, pürüzsüz bir titreme gibi duyulan eşit seslerdir.",
+          "bak": "İki yüzün sesi aynı güçte mi?",
+          "kontrol": "Araları kopmayan, eşit bir ses akışı duyuyorsun.",
+          "kurtarma": "Kolun yorulursa bırak, dinlen, sonra yavaş başla.",
+          "ipucu": "Hafif vuruş daha uzun sürer.",
+          "en": {
+            "baslik": "An unbroken roll",
+            "anlatim": "Now play four strokes on every one of the four beats, starting on the right. Play lightly. The aim is not power but even sounds that blend like a smooth tremble.",
+            "bak": "Are both heads equally loud?",
+            "kurtarma": "If your arm tires, stop, rest, then start slowly.",
+            "ipucu": "Light strokes last longer."
+          },
+          "hedef": {
+            "desen": "DTDTDTDTDTDTDTDT",
+            "tempo": 46,
+            "bolum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kakko-5",
+      "enstruman": "kakko",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dört bölümlük döngü",
+      "en": "The four-section cycle",
+      "alt": "Sei, katarai, sei, morarai",
+      "alt_en": "Sei, katarai, sei, morarai",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci yarı",
+          "anlatim": "Döngünün ikinci yarısını öğren. Dört vuruşluk ilk bölümde yalnız bir sei var. Sonraki dört vuruşta iki el, önce ikişer ve ikişer, sonra dörder ve dörder çalar.",
+          "bak": "İki elli bölüm tam beşinci sayıda mı başlıyor?",
+          "kontrol": "Bir ses, uzun boşluk, sonra iki elin akışı duyuluyor.",
+          "kurtarma": "Boşlukta kayboluyorsan ayağınla hafifçe say.",
+          "ipucu": "Tek vuruş yalnız durur.",
+          "en": {
+            "baslik": "The second half",
+            "anlatim": "Learn the second half of the cycle. The first four beats hold a single sei. In the next four, both hands play two and two, then four and four.",
+            "bak": "Does the two-handed section begin exactly on beat five?",
+            "kurtarma": "If you get lost in the gap, tap your foot softly.",
+            "ipucu": "The single stroke stands alone."
+          },
+          "hedef": {
+            "desen": "D---------------D-T-D-T-DTDTDTDT",
+            "tempo": 50,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tüm döngü",
+          "anlatim": "Bir gagaku parçası Etenraku'nun başında görülen sıra budur: sei, katarai, sei, morarai. Her bölüm burada dört vuruş sürer. Hızlanmayı sayılara böldük; ustalar bunu esnek çalar.",
+          "bak": "Her bölümün ilk sesini biliyor musun?",
+          "kontrol": "Tek, hızlanan sol, tek, iki el sırasını duyuyorsun.",
+          "kurtarma": "Şaşırırsan ilk iki bölümü ayrı çalış, sonra birleştir.",
+          "ipucu": "Tek, sol, tek, iki el.",
+          "en": {
+            "baslik": "The whole cycle",
+            "anlatim": "This order opens Etenraku, a gagaku piece: sei, katarai, sei, morarai. Here each section lasts four beats. We split the speed-up into counts; experienced players shape it freely.",
+            "bak": "Do you know the first sound of each section?",
+            "kurtarma": "If you get lost, practise the first two sections alone, then join them.",
+            "ipucu": "Single, left, single, both."
+          },
+          "hedef": {
+            "desen": "D---------------T---T---T-T-TTTTD---------------D-T-D-T-DTDTDTDT",
+            "tempo": 50,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Hızlanmayı serbest bırak",
+          "anlatim": "Şimdi saymadan dene. Sol çubukla çok yavaş başla ve vuruşları azar azar sıklaştır. Ardından aynısını iki elle, daha hızlı yap. Ani sıçrama olmasın.",
+          "bak": "Sıklaşma yavaş yavaş mı oluyor?",
+          "kontrol": "İki hızlanma da düz bir yokuş gibi duyuluyor.",
+          "kurtarma": "Birden hızlanıyorsan ilk üç vuruşun arasını daha da aç.",
+          "ipucu": "Sekmesi yavaş yavaş sıklaşan bir top düşün.",
+          "en": {
+            "baslik": "Let the speed-up flow",
+            "anlatim": "Now try it without counting. Start very slowly with the left stick and bring the strokes closer little by little. Then do the same with both hands, a bit faster. Avoid sudden jumps.",
+            "bak": "Do the strokes close up gradually?",
+            "kurtarma": "If you speed up suddenly, leave more space between the first three strokes.",
+            "ipucu": "Think of a ball whose bounces slowly close up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kakko-6",
+      "enstruman": "kakko",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Topluluğa yol göster",
+      "en": "Lead the group",
+      "alt": "Başlangıç işareti ve hız seçimi",
+      "alt_en": "The starting signal and choosing the speed",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İşareti ver",
+          "anlatim": "Gagakuda kakko çalan, topluluğu yönetir. Çubukları ayaklıktan eline alması \"başlıyoruz\" demektir. Çubukları yavaşça al, dur, ilk vuruştan önce içinden dört say.",
+          "bak": "Çubukları almak ayrı ve belirgin bir hareket mi?",
+          "kontrol": "Seni izleyen biri başlayacağını anlıyor.",
+          "kurtarma": "Acele ettiysen çubukları bırak ve baştan al.",
+          "ipucu": "Hareketin de müziğin parçası.",
+          "en": {
+            "baslik": "Give the signal",
+            "anlatim": "In gagaku the kakko player leads the group. Lifting the sticks from the stand means \"we are about to begin\". Pick them up slowly, pause, and count four silently before the first stroke.",
+            "bak": "Is picking up the sticks a clear, separate movement?",
+            "kurtarma": "If you rushed, put the sticks down and pick them up again.",
+            "ipucu": "Your movement is part of the music."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yavaş yönet",
+          "anlatim": "Yavaş hızda iki bölüm çal: önce bir sei, sonra iki elin sıklaşan vuruşları. Yanında biri varsa her bölümün ilk sayısında el çırpsın ve seni izlesin.",
+          "bak": "Öteki kişi hızını rahatça buluyor mu?",
+          "kontrol": "İlk sesler ve el çırpmalar birlikte geliyor.",
+          "kurtarma": "Ayrılıyorsanız yüksek sesle birlikte sayın.",
+          "ipucu": "Açık çal ki izleyebilsinler.",
+          "en": {
+            "baslik": "Lead slowly",
+            "anlatim": "Play two sections at a slow speed: one sei, then the quickening strokes of both hands. If someone is with you, they clap on the first count of each section and follow you.",
+            "bak": "Does the other person find your speed easily?",
+            "kurtarma": "If you drift apart, count out loud together.",
+            "ipucu": "Play clearly so others can follow."
+          },
+          "hedef": {
+            "desen": "D---------------D-T-D-T-DTDTDTDT",
+            "tempo": 44,
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bütün döngüyle yönet",
+          "anlatim": "Bu kez hızı sen biraz artır ve dört bölümü çal: sei, katarai, sei, morarai. Kakko çalan, parçanın hızını taşır. Seçtiğin hızı döngünün sonuna kadar koru.",
+          "bak": "Son bölüm ilk bölümle aynı hızda mı?",
+          "kontrol": "Döngü bitince yeniden aynı hızda başlayabiliyorsun.",
+          "kurtarma": "Sonda koşuyorsan biraz daha yavaş bir hız seç.",
+          "ipucu": "Hızı seç, sonra koru.",
+          "en": {
+            "baslik": "Lead with the whole cycle",
+            "anlatim": "This time choose a slightly faster speed and play all four sections: sei, katarai, sei, morarai. The kakko carries the speed of the piece. Keep the speed you chose to the end.",
+            "bak": "Is the last section at the same speed as the first?",
+            "kurtarma": "If you run at the end, choose a slightly slower speed.",
+            "ipucu": "Choose the speed, then keep it."
+          },
+          "hedef": {
+            "desen": "D---------------T---T---T-T-TTTTD---------------D-T-D-T-DTDTDTDT",
+            "tempo": 56,
+            "bolum": 4
+          }
+        }
+      ]
+    }
+  ]
+}

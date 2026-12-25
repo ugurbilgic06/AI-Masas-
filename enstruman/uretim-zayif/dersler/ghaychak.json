@@ -1,0 +1,461 @@
+{
+  "dersler": [
+    {
+      "id": "ghaychak-1",
+      "enstruman": "ghaychak",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kucakta dik dur",
+      "en": "Upright on your lap",
+      "alt": "Tutuş ve ilk yay çekişi",
+      "alt_en": "Hold and first bow strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ters çapa gibi",
+          "anlatim": "Ghaychak, İran'ın güneydoğusunun yaylı çalgısıdır. Oyma gövdesi ters duran bir çapaya benzer. Otur ve gövdeyi kucağına dik yerleştir. Sol elinle sapı tut.",
+          "bak": "Sap yukarıya mı bakıyor?",
+          "kontrol": "Çalgı kucağında dik duruyor.",
+          "kurtarma": "Yana devriliyorsa kucağında gövdenin yerini değiştir.",
+          "ipucu": "Gövde kucakta, sap yukarıda.",
+          "en": {
+            "baslik": "Like an upside-down anchor",
+            "anlatim": "The ghaychak is a bowed instrument from the southeast of Iran. Its carved body looks like an upside-down anchor. Sit and place the body upright on your lap. Hold the neck with your left hand.",
+            "bak": "Does the neck point upward?",
+            "kurtarma": "If it tips sideways, shift the body on your lap.",
+            "ipucu": "Body on the lap, neck up."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yay yatay gider",
+          "anlatim": "Yayı sağ eline al. Kılları tellere yatay yerleştir; yay sağa sola gider, yukarı aşağı değil. Önce ses çıkarmadan, tellere çok hafif dokunarak yavaşça gezdir.",
+          "bak": "Yay yere paralel mi?",
+          "kontrol": "Yay iki yöne de düz bir çizgide kayıyor.",
+          "kurtarma": "Eğiliyorsa yarım yay boyu kullan.",
+          "ipucu": "Teller dik, yay yatay.",
+          "en": {
+            "baslik": "The bow runs level",
+            "anlatim": "Take the bow in your right hand. Lay the hair across the strings; the bow moves from side to side, not up and down. First glide it slowly and very lightly, without trying to make a sound.",
+            "bak": "Is the bow parallel to the floor?",
+            "kurtarma": "If it tilts, use only half the bow.",
+            "ipucu": "Strings upright, bow level."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk uzun sesler",
+          "anlatim": "A yayın bir yöne, Y öbür yöne çekilişidir. Birde bir yöne, beşte öbür yöne çek. Her çekiş dört sayı sürsün. Boş bir telde çal, sol elin tele basmasın.",
+          "bak": "Yay dört sayıya tam yetiyor mu?",
+          "kontrol": "İki uzun ses arka arkaya geliyor.",
+          "kurtarma": "Yay erken biterse daha yavaş çek.",
+          "ipucu": "Yavaş yay, uzun ses.",
+          "en": {
+            "baslik": "First long notes",
+            "anlatim": "A is a bow stroke in one direction and Y a stroke in the other. Pull one way on one and the other way on five. Each stroke lasts four counts. Play an open string without pressing it with the left hand.",
+            "bak": "Does the bow last all four counts?",
+            "kurtarma": "If the bow runs out early, pull more slowly.",
+            "ipucu": "Slow bow, long note."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki sayılık yaylar",
+          "anlatim": "Şimdi yön iki sayıda bir değişir: birde A, üçte Y, beşte A, yedide Y. Yön değişirken elin durmasın, ses mümkün olduğunca bağlı kalsın.",
+          "bak": "Dönüşte ses gıcırdıyor mu?",
+          "kontrol": "Dört eşit uzunlukta ses var.",
+          "kurtarma": "Gıcırdıyorsa dönüş anında baskıyı azalt.",
+          "ipucu": "Dönüşte hafifle.",
+          "en": {
+            "baslik": "Two-count bows",
+            "anlatim": "Now the direction changes every two counts: A on one, Y on three, A on five, Y on seven. Do not stop your hand at the turn; keep the sound as connected as you can.",
+            "bak": "Does the sound scratch at the turn?",
+            "kurtarma": "If it scratches, ease the pressure as you turn.",
+            "ipucu": "Lighten at the turn."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghaychak-2",
+      "enstruman": "ghaychak",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kısa yay ve sus",
+      "en": "Short bows and rests",
+      "alt": "Sesi başlat, durdur, beklet",
+      "alt_en": "Start, stop and wait",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Her sayıda bir yay",
+          "anlatim": "Sekize kadar say ve her sayıda yön değiştir: A, Y, A, Y. Yayın yalnız orta bölümünü kullan. Kısa yay, az yol demektir; daha çok baskı demek değildir.",
+          "bak": "Yay hep aynı küçük yolu mu gidiyor?",
+          "kontrol": "Sekiz kısa ve eşit ses var.",
+          "kurtarma": "Ses kısılıyorsa yolu biraz uzat.",
+          "ipucu": "Az yol, aynı baskı.",
+          "en": {
+            "baslik": "One bow per count",
+            "anlatim": "Count to eight and change direction on every count: A, Y, A, Y. Use only the middle of the bow. A short bow means less distance, not more pressure.",
+            "bak": "Does the bow travel the same small distance each time?",
+            "kurtarma": "If the sound chokes, lengthen the path a little.",
+            "ipucu": "Less distance, same pressure."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 76,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yayı durdur",
+          "anlatim": "Birde A, ikide Y çek, üçte ve dörtte yayı telin üstünde durdur. Aynısını beşten yinele. Susta yay telden ayrılmasın ama kıpırdamasın.",
+          "bak": "Susta gerçekten sessizlik var mı?",
+          "kontrol": "İki ses, sonra iki sayı sessizlik duyuluyor.",
+          "kurtarma": "Tel çınlamaya devam ediyorsa yayı üstünde sakince dinlendir.",
+          "ipucu": "Sus da müziktir.",
+          "en": {
+            "baslik": "Stop the bow",
+            "anlatim": "Pull A on one and Y on two, then stop the bow on the string for three and four. Repeat from five. During the rest the bow stays on the string but does not move.",
+            "bak": "Is there real silence in the rest?",
+            "kurtarma": "If the string keeps ringing, rest the bow calmly on it.",
+            "ipucu": "Silence is music too."
+          },
+          "hedef": {
+            "vurus": "A Y - - A Y - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun ve iki kısa",
+          "anlatim": "Birde A yönünde iki sayılık uzun bir ses çek. Üçte Y, dörtte A ile iki kısa ses çal. Beşten sonra yönler ters döner: uzun Y, kısa A, kısa Y.",
+          "bak": "İkinci yarıda yön kendiliğinden ters mi dönüyor?",
+          "kontrol": "Uzun, kısa, kısa sıralaması iki kez geliyor.",
+          "kurtarma": "Yön karışırsa kalıbı telsiz, havada çiz.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "en": {
+            "baslik": "Long and two short",
+            "anlatim": "Pull a long two-count note in direction A on one. Play two short notes, Y on three and A on four. From five the directions turn round: long Y, short A, short Y.",
+            "bak": "Does the direction reverse by itself in the second half?",
+            "kurtarma": "If the directions tangle, draw the pattern in the air.",
+            "ipucu": "Long, short, short."
+          },
+          "hedef": {
+            "vurus": "A - Y A Y - A Y",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghaychak-3",
+      "enstruman": "ghaychak",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Teller arasında",
+      "en": "Between the strings",
+      "alt": "Dört ana telde gezin",
+      "alt_en": "Travel over the four main strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dört boş tel",
+          "anlatim": "Şehir tipi ghaychakta dört ana tel vardır. En dıştaki telden başla ve her tele iki sayılık bir yay ver: A, Y, A, Y. Tel değiştirirken yayın eğimini azıcık çevir.",
+          "bak": "Her seferinde yalnız bir tel mi ötüyor?",
+          "kontrol": "Dört farklı ses sırayla duyuluyor.",
+          "kurtarma": "İki tel birden ötüyorsa yayın eğimini biraz daha değiştir.",
+          "ipucu": "Her tele bir yay.",
+          "en": {
+            "baslik": "Four open strings",
+            "anlatim": "The city type of ghaychak has four main strings. Start on the outermost and give each string one two-count bow: A, Y, A, Y. Tip the bow slightly to change strings.",
+            "bak": "Does only one string sound at a time?",
+            "kurtarma": "If two strings sound together, tip the bow a bit more.",
+            "ipucu": "One bow for each string."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki telde gidip gel",
+          "anlatim": "İki komşu tel seç. Birde ve ikide birinci telde, üçte ve dörtte ikinci telde çal: her tele bir A, bir Y. Beşten sekize kadar aynısını yinele.",
+          "bak": "Tel değişimi üçüncü sayıda tam mı?",
+          "kontrol": "İki alçak, iki yüksek ses sırayla duyuluyor.",
+          "kurtarma": "Geçişte duraklıyorsan iki teli ayrı ayrı çalış.",
+          "ipucu": "İki yay burada, iki yay orada.",
+          "en": {
+            "baslik": "Back and forth on two",
+            "anlatim": "Choose two neighbouring strings. Play the first on one and two, the second on three and four: one A and one Y on each. Repeat from five to eight.",
+            "bak": "Does the string change fall exactly on count three?",
+            "kurtarma": "If you pause at the change, practise each string alone.",
+            "ipucu": "Two bows here, two bows there."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 63,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yay ve parmakla çekme",
+          "anlatim": "Teller parmakla da çekilir; buna pizzicato denir. X parmakla çekiştir. Yayı elinde tutarken işaret parmağınla birde, üçte, dörtte teli çek ve bunu bir kez daha yap.",
+          "bak": "Çekilen ses yaylı sesten daha çabuk mu sönüyor?",
+          "kontrol": "Altı kısa, yuvarlak ses duyuyorsun.",
+          "kurtarma": "Tel takılıyorsa parmağını telin altına çok sokma.",
+          "ipucu": "Teli yana çek, bırak.",
+          "en": {
+            "baslik": "Plucking instead of bowing",
+            "anlatim": "The strings can also be plucked with a finger; this is called pizzicato. X is a pluck. Holding the bow, pluck with your index finger on one, three and four, then do it once more.",
+            "bak": "Does the plucked sound fade sooner than the bowed one?",
+            "kurtarma": "If the string catches, do not hook your finger far under it.",
+            "ipucu": "Pull sideways, let go."
+          },
+          "hedef": {
+            "vurus": "X - X X X - X X",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghaychak-4",
+      "enstruman": "ghaychak",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tele dokunan parmak",
+      "en": "The finger that only touches",
+      "alt": "Belucistan'ın hafif dokunuşu",
+      "alt_en": "The light touch of Baluchistan",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Basmadan dokun",
+          "anlatim": "Belucistan'da çalıcı çoğu kez teli sapa bastırmaz, ona yalnız dokunur. Yayı çekerken sol parmağını tele hafifçe değdir ve yavaşça gezdir. Islık gibi ince sesler ara.",
+          "bak": "Parmak teli sapa itmeden mi duruyor?",
+          "kontrol": "Bazı yerlerde ince, uçucu bir ses beliriyor.",
+          "kurtarma": "Ses boğuluyorsa parmağını daha da hafiflet.",
+          "ipucu": "Dokun, basma.",
+          "en": {
+            "baslik": "Touch without pressing",
+            "anlatim": "In Baluchistan players often do not press the string to the neck; they only touch it. While bowing, rest a left finger lightly on the string and move it slowly. Search for thin, whistling sounds.",
+            "bak": "Does the finger stay off the neck?",
+            "kurtarma": "If the sound is choked, make the finger even lighter.",
+            "ipucu": "Touch, do not press."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boş tel ve dokunuş",
+          "anlatim": "Aynı telde birde boş, üçte hafif dokunarak, beşte boş, yedide yine dokunarak çal. Yay her seferinde yön değiştirir: A, Y, A, Y. Parmağının bulduğu iyi yeri aklında tut.",
+          "bak": "Dokununca ses rengi değişiyor mu?",
+          "kontrol": "Dolgun ses ile ince ses sırayla geliyor.",
+          "kurtarma": "İnce ses çıkmıyorsa parmağını azıcık yukarı ya da aşağı kaydır.",
+          "ipucu": "Boş, dokun, boş, dokun.",
+          "en": {
+            "baslik": "Open and touched",
+            "anlatim": "On one string play open on one, lightly touched on three, open on five and touched on seven. The bow changes direction each time: A, Y, A, Y. Remember the good spot your finger found.",
+            "bak": "Does the colour change when you touch?",
+            "kurtarma": "If the thin sound does not come, slide the finger slightly up or down.",
+            "ipucu": "Open, touch, open, touch."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 58,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun seste titret",
+          "anlatim": "Birde A yönünde altı sayılık uzun bir ses çek, yedide Y yönünde kısa bir ses ekle. Uzun seste parmağın teldeyken elini küçük küçük salla; ses hafifçe dalgalanır. Yay titremesin.",
+          "bak": "Sağ kol düz gitmeye devam ediyor mu?",
+          "kontrol": "Uzun ses yumuşakça dalgalanıyor.",
+          "kurtarma": "Yay da sallanıyorsa önce titretmeden çek.",
+          "ipucu": "Sol el dalga, sağ el çizgi.",
+          "en": {
+            "baslik": "Shake a long note",
+            "anlatim": "Pull one long six-count note in direction A on one, then add a short note in direction Y on seven. During the long note, rock your left hand in small motions so it ripples. The bow itself does not shake.",
+            "bak": "Does the right arm keep going straight?",
+            "kurtarma": "If the bow shakes too, first play it without the ripple.",
+            "ipucu": "Left hand a wave, right hand a line."
+          },
+          "hedef": {
+            "vurus": "A - - - - - Y -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghaychak-5",
+      "enstruman": "ghaychak",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Şarkıcıya eşlik",
+      "en": "Accompany a singer",
+      "alt": "Dinle, cevap ver, geri çekil",
+      "alt_en": "Listen, answer, step back",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce sesi dinle",
+          "anlatim": "Belucistan'da zahirok adlı ezgiler söylenirken bu çalgı eşlik eder. Bildiğin bir halk ezgisini mırıldan. Sonra boş bir telde uzun yaylar çekerek aynı ezgiyi üstüne yeniden mırıldan.",
+          "bak": "Çalgı mırıltını örtüyor mu?",
+          "kontrol": "Hem sesini hem çalgıyı duyuyorsun.",
+          "kurtarma": "Örtüyorsa yayı daha hafif çek.",
+          "ipucu": "Şarkı önde, yay arkada.",
+          "en": {
+            "baslik": "Listen to the voice first",
+            "anlatim": "In Baluchistan this instrument accompanies the songs called zahirok. Hum a folk tune you know. Then draw long bows on an open string and hum the same tune over it.",
+            "bak": "Does the instrument cover your humming?",
+            "kurtarma": "If it does, bow more lightly.",
+            "ipucu": "The song in front, the bow behind."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boşluğa cevap",
+          "anlatim": "Birden dörde kadar mırıldan, yay sussun. Beşte A, altıda Y, yedide A yönünde kısa yaylarla cevap ver, sekizde sus. Yayını dörtte tele hazırla.",
+          "bak": "Cevabın mırıltı bitince mi başlıyor?",
+          "kontrol": "Önce sesin, sonra üç yay duyuluyor.",
+          "kurtarma": "Erken giriyorsan dörtte nefes al.",
+          "ipucu": "Şarkı sorar, yay cevaplar.",
+          "en": {
+            "baslik": "Answer in the gap",
+            "anlatim": "Hum from one to four while the bow is silent. Answer with short bows: A on five, Y on six, A on seven, rest on eight. Have the bow ready on the string at four.",
+            "bak": "Does your answer begin when the humming ends?",
+            "kurtarma": "If you come in early, breathe on four.",
+            "ipucu": "The song asks, the bow answers."
+          },
+          "hedef": {
+            "vurus": "- - - - A Y A -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun dem, kısa cevap",
+          "anlatim": "Birde A yönünde dört sayılık bir ses çek ve üstüne mırıldan. Beşte Y, altıda A, yedide Y ile kısa cevap ver, sekizde sus. Uzun ses hafif, cevap biraz daha belirgin olsun.",
+          "bak": "Uzun sesle cevap arasında güç farkı var mı?",
+          "kontrol": "Bir uzun ses ve üç kısa ses ayırt ediliyor.",
+          "kurtarma": "Cevap kayboluyorsa kısa yayı biraz daha uzun çek.",
+          "ipucu": "Altta uzun, üstte kısa.",
+          "en": {
+            "baslik": "Long note, short answer",
+            "anlatim": "Pull a four-count note in direction A on one and hum over it. Answer briefly with Y on five, A on six, Y on seven, and rest on eight. Keep the long note light and the answer a little clearer.",
+            "bak": "Is there a difference in strength between the two?",
+            "kurtarma": "If the answer gets lost, draw the short bows a little longer.",
+            "ipucu": "Long below, short above."
+          },
+          "hedef": {
+            "vurus": "A - - - Y A Y -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghaychak-6",
+      "enstruman": "ghaychak",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir parça",
+      "en": "A small piece",
+      "alt": "Yay, dokunuş ve çekme bir arada",
+      "alt_en": "Bow, touch and pluck together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Giriş",
+          "anlatim": "Parmakla çekerek başla: birde pes, üçte daha tiz bir boş teli çek. Beşte ve altıda pes tele dön, yedi ve sekizde bekle. Beklerken yayını tele yerleştir.",
+          "bak": "Bekleme iki tam sayı sürüyor mu?",
+          "kontrol": "Dört çekme ve bir sessizlik duyuluyor.",
+          "kurtarma": "Yayı yetiştiremiyorsan tempoyu düşür.",
+          "ipucu": "Çek, çek, sonra yayı hazırla.",
+          "en": {
+            "baslik": "Opening",
+            "anlatim": "Begin with plucks: a low open string on one, a higher one on three. Go back to the low string on five and six, and wait for seven and eight. Set the bow on the string while you wait.",
+            "bak": "Does the wait last two full counts?",
+            "kurtarma": "If you cannot get the bow ready, lower the tempo.",
+            "ipucu": "Pluck, pluck, then ready the bow."
+          },
+          "hedef": {
+            "vurus": "X - X - X X - -",
+            "tempo": 63,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Orta bölüm",
+          "anlatim": "Birde A ile uzun boş tel, üçte Y ile aynı telde hafif dokunuş çal. Beşte A, altıda Y kısa yaylarla boş telde yürü. Yedide A ile uzun bitir.",
+          "bak": "Dokunuşlu ses boş telden ayrılıyor mu?",
+          "kontrol": "İki uzun, iki kısa ve bir uzun ses geliyor.",
+          "kurtarma": "Dokunuş çıkmazsa o sesi boş telde çal.",
+          "ipucu": "Uzun, ince, kısa kısa, uzun.",
+          "en": {
+            "baslik": "Middle section",
+            "anlatim": "Play a long open string with A on one and a light touch on the same string with Y on three. Walk with short bows on the open string: A on five, Y on six. Finish long with A on seven.",
+            "bak": "Does the touched note stand apart from the open one?",
+            "kurtarma": "If the touch does not sound, play that note open.",
+            "ipucu": "Long, thin, short short, long."
+          },
+          "hedef": {
+            "vurus": "A - Y - A Y A -",
+            "tempo": 63,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Baştan sona",
+          "anlatim": "İki bölümü yayla birleştir. İlk sekiz sayıda uzun, uzun, kısa, kısa, uzun çal. İkinci sekiz sayıda yönler tersinden aynı ritmi daha hafif yinele. Kendi parçamız böyle biter.",
+          "bak": "İkinci yarı gerçekten daha hafif mi?",
+          "kontrol": "İki cümle, biri dolgun biri hafif, duyuluyor.",
+          "kurtarma": "Uzun gelirse yalnız ilk sekiz sayıyı çal.",
+          "ipucu": "Önce söyle, sonra fısılda.",
+          "en": {
+            "baslik": "From start to end",
+            "anlatim": "Join two phrases with the bow. For the first eight counts play long, long, short, short, long. For the next eight repeat the rhythm more softly with the directions reversed. That ends our own piece.",
+            "bak": "Is the second half really softer?",
+            "kurtarma": "If it is too long, play only the first eight counts.",
+            "ipucu": "Say it, then whisper it."
+          },
+          "hedef": {
+            "vurus": "A - Y - A Y A - Y - A - Y A Y -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    }
+  ]
+}

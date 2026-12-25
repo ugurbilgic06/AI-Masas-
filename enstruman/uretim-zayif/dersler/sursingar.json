@@ -1,0 +1,610 @@
+{
+ "dersler": [
+  {
+   "id": "sursingar-1",
+   "enstruman": "sursingar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Omza yasla, ilk Da",
+   "en": "Lean it on the shoulder, first Da",
+   "alt": "Eski tutuş ve aşağı vuruş",
+   "alt_en": "The older hold and the downward stroke",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Eğik ve omuzda",
+     "anlatim": "Otur. Sursingar'ı önüne eğik koy, üst ucu sol omzuna yaslansın. Bu eski tutuştur; bugün onu sarod gibi yere paralele yakın tutanlar da var. Çalgı büyüktür, omzun yorulursa bırak ve dinlen.",
+     "bak": "Üst uç sol omzunda mı?",
+     "kontrol": "Çalgı eğik duruyor, üst ucu sol omuzda, iki el de serbest.",
+     "kurtarma": "Kayıyorsa çalgıyı yere indir ve yeniden yerleştir.",
+     "ipucu": "Eğik, sol omuzda.",
+     "en": {
+      "baslik": "Slanted, on the shoulder",
+      "anlatim": "Sit down. Place the sursingar slanting in front of you, with its upper end resting on your left shoulder. This is the older hold; today some players hold it nearly parallel to the ground, like a sarod. It is a large instrument, so put it down and rest if your shoulder tires.",
+      "bak": "Is the upper end on your left shoulder?",
+      "kurtarma": "If it slips, lower it to the floor and place it again.",
+      "ipucu": "Slanted, on the left shoulder."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En ince melodi teli",
+     "anlatim": "Sağ elindeki mızrapla en ince melodi telini aşağı çek. Boş tel Sol (G3). Bu derslerde teller Sol, Re, Do, kalın Sol, kalın Do diye akortlu. Her ses dört sayı çınlasın.",
+     "bak": "Ses dört sayı boyunca sürüyor mu?",
+     "kontrol": "Tek bir tel uzun uzun çınlıyor.",
+     "kurtarma": "Ses kesiliyorsa çektikten sonra tele değme.",
+     "ipucu": "Çek ve bırak, tel konuşsun.",
+     "en": {
+      "baslik": "Highest melody string",
+      "anlatim": "With the plectrum in your right hand, pluck the highest melody string downward. The open string is G3. In these lessons the strings are tuned G, D, C, low G, low C. Let each note ring for four beats.",
+      "bak": "Does it ring for four beats?",
+      "kurtarma": "If it stops, do not touch the string after plucking.",
+      "ipucu": "Pluck, let go, let it speak.",
+      "yer": "Open G string"
+     },
+     "hedef": {
+      "notalar": "G3 G3",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Boş Sol teli"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Da: aşağı vuruş",
+     "anlatim": "Aşağı vuruşa Da denir; burada A ile yazılır. Aynı boş telde birde ve üçte Da çal, iki ve dörtte dinle. Çalarken \"da\" diye söyle.",
+     "bak": "İki vuruş aynı güçte mi?",
+     "kontrol": "Eşit aralıklı iki aşağı vuruş duyuluyor.",
+     "kurtarma": "Güç değişiyorsa hareketi küçült.",
+     "ipucu": "A yazar, Da söyler.",
+     "en": {
+      "baslik": "Da: the downward stroke",
+      "anlatim": "The downward stroke is called Da; here it is written A. On the same open string play Da on one and three, listen on two and four. Say \"da\" as you play.",
+      "bak": "Are both strokes equally strong?",
+      "kurtarma": "If they vary, make the movement smaller.",
+      "ipucu": "Written A, spoken Da."
+     },
+     "hedef": {
+      "vurus": "A - A -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın Do'nun sesi",
+     "anlatim": "Şimdi melodi tellerinin en kalınını bul: Do (C2). Birde çek, dört sayı dinle, yeniden çek. Sursingar sarod'dan büyük ve sesi daha derindir.",
+     "bak": "Bu ses ilk telden çok daha kalın mı?",
+     "kontrol": "Derin bir ses uzun uzun çınlıyor.",
+     "kurtarma": "Cızırtı varsa daha yumuşak çek.",
+     "ipucu": "En derin tel, en sakin vuruş.",
+     "en": {
+      "baslik": "The voice of low C",
+      "anlatim": "Now find the thickest melody string: C2. Pluck on one, listen for four beats, pluck again. The sursingar is larger than the sarod and its voice is deeper.",
+      "bak": "Is it much lower than the first string?",
+      "kurtarma": "If it buzzes, pluck more gently.",
+      "ipucu": "Deepest string, calmest stroke.",
+      "yer": "Open low C string"
+     },
+     "hedef": {
+      "notalar": "C2 C2",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Boş kalın Do teli"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sursingar-2",
+   "enstruman": "sursingar",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Beş melodi teli",
+   "en": "Five melody strings",
+   "alt": "Boş tellerle dolaş",
+   "alt_en": "Travel over the open strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Sol'den Re'ye",
+     "anlatim": "En ince tel Sol, bir sonraki ses Re (D3). Sırayla çal: Sol, Re, Sol, Re. Her birine iki sayı ver.",
+     "bak": "Re, Sol'den kalın mı?",
+     "kontrol": "İnce ve daha kalın iki ses sırayla geliyor.",
+     "kurtarma": "Teli kaçırırsan önce mızrabı tele değdir, sonra çek.",
+     "ipucu": "Sol, Re, iki uzun ses.",
+     "en": {
+      "baslik": "From G to D",
+      "anlatim": "The highest string is G, the next note down is D3. Play in turn: G, D, G, D. Give each two beats.",
+      "bak": "Is D lower than G?",
+      "kurtarma": "If you miss the string, touch it with the plectrum first, then pluck.",
+      "ipucu": "G, D, two long notes.",
+      "yer": "Open strings G, D, G, D"
+     },
+     "hedef": {
+      "notalar": "G3 D3 G3 D3",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş teller: Sol, Re, Sol, Re"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do: ev sesi",
+     "anlatim": "Do (C3) bu derslerde ev sesimiz: cümleler hep ona döner. Re ve Do birer sayı, sonra Do iki sayı daha.",
+     "bak": "Do'ya inince cümle dinleniyor mu?",
+     "kontrol": "Bir adım inen ve orada kalan bir cümle duyuluyor.",
+     "kurtarma": "Do yerine başka tel çalıyorsan sesleri tek tek mırıldan.",
+     "ipucu": "Re düşer, Do karşılar.",
+     "en": {
+      "baslik": "C: the home note",
+      "anlatim": "C3 is our home note in these lessons: phrases keep returning to it. D and C get one beat each, then C again for two.",
+      "bak": "Does the phrase rest when it reaches C?",
+      "kurtarma": "If you hit another string, hum the notes one by one.",
+      "ipucu": "D falls, C catches it.",
+      "yer": "Open strings D, C, C"
+     },
+     "hedef": {
+      "notalar": "D3 C3 C3",
+      "sureler": "1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller: Re, Do, Do"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Derine in",
+     "anlatim": "Kalın Sol (G2) ile Do arasında gidip gel: Do, kalın Sol, Do, kalın Sol. Birer sayı. Acele etme, her sesi duy.",
+     "bak": "Kalın Sol, Do'dan aşağıda mı?",
+     "kontrol": "Birbirine yakın iki kalın ses salınıyor.",
+     "kurtarma": "Sesler çamurlaşıyorsa tempoyu düşür.",
+     "ipucu": "Do, Sol, bir salıncak.",
+     "en": {
+      "baslik": "Go deeper",
+      "anlatim": "Swing between low G (G2) and C: C, low G, C, low G. One beat each. Do not hurry, hear every note.",
+      "bak": "Is low G below C?",
+      "kurtarma": "If the sound turns muddy, slow down.",
+      "ipucu": "C, G, like a swing.",
+      "yer": "Open strings C, low G, C, low G"
+     },
+     "hedef": {
+      "notalar": "C3 G2 C3 G2",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "Boş teller: Do, kalın Sol, Do, kalın Sol"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Beş telden aşağı",
+     "anlatim": "Beş melodi telini inceden kalına çal: Sol, Re, Do, kalın Sol birer sayı, kalın Do dört sayı.",
+     "bak": "Her ses bir öncekinden kalın mı?",
+     "kontrol": "Beş ses basamak basamak iniyor, sonuncusu uzuyor.",
+     "kurtarma": "Bir teli atlarsan o iki teli ayrıca çalış.",
+     "ipucu": "Beş basamak, dipte dinlen.",
+     "en": {
+      "baslik": "Down five strings",
+      "anlatim": "Play the five melody strings from high to low: G, D, C, low G for one beat each, low C for four.",
+      "bak": "Is every note lower than the last?",
+      "kurtarma": "If you skip a string, practise those two strings on their own.",
+      "ipucu": "Five steps, rest at the bottom.",
+      "yer": "Open strings G, D, C, low G, low C"
+     },
+     "hedef": {
+      "notalar": "G3 D3 C3 G2 C2",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60,
+      "yer": "Boş teller: Sol, Re, Do, kalın Sol, kalın Do"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sursingar-3",
+   "enstruman": "sursingar",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Da ve Ra",
+   "en": "Da and Ra",
+   "alt": "Yukarı vuruş ve ikiye bölme",
+   "alt_en": "The upward stroke and half beats",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Ra: yukarı vuruş",
+     "anlatim": "Yukarı vuruşa Ra denir, burada Y. Boş Do telinde bir Da, bir Ra: A Y A Y. Dört sayı boyunca durma.",
+     "bak": "Ra da Da kadar duyuluyor mu?",
+     "kontrol": "Dört eşit vuruş geliyor.",
+     "kurtarma": "Ra zayıfsa bir ölçü boyunca yalnız Y çal.",
+     "ipucu": "Da iner, Ra çıkar.",
+     "en": {
+      "baslik": "Ra: the upward stroke",
+      "anlatim": "The upward stroke is called Ra, written Y here. On the open C string play one Da, one Ra: A Y A Y. Keep going for four beats.",
+      "bak": "Is Ra as clear as Da?",
+      "kurtarma": "If Ra is weak, play only Y for one bar.",
+      "ipucu": "Da goes down, Ra comes up."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sus nerede",
+     "anlatim": "Da Ra Da dedikten sonra bir sayı sus: A Y A -. İkinci ölçüde susu ikinci sayıya al: A - A Y.",
+     "bak": "İki ölçüde sus yer değiştiriyor mu?",
+     "kontrol": "Aynı üç vuruş iki değişik yerde boşluk bırakıyor.",
+     "kurtarma": "Karışıyorsa önce yalnız heceleri söyle.",
+     "ipucu": "Boşluğu da çal.",
+     "en": {
+      "baslik": "Where is the rest",
+      "anlatim": "Say and play Da Ra Da, then rest for one beat: A Y A -. In the second bar the rest moves to beat two: A - A Y.",
+      "bak": "Does the rest move between the bars?",
+      "kurtarma": "If it tangles, speak the syllables first.",
+      "ipucu": "Play the silence too."
+     },
+     "hedef": {
+      "vurus": "A Y A - A - A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bir sayıya iki vuruş",
+     "anlatim": "Do telinde yarım sayılık sesler: birinci sayıda Da Ra, ikinci sayıda bir uzun Da. Kalıbı iki kez çal.",
+     "bak": "İki kısa ses bir uzuna eşit mi?",
+     "kontrol": "İki kısa, bir uzun ses iki kez duyuluyor.",
+     "kurtarma": "Kısalar sıkışıyorsa tempoyu düşür.",
+     "ipucu": "Da-ra daa.",
+     "en": {
+      "baslik": "Two strokes in a beat",
+      "anlatim": "Half-beat notes on the C string: Da Ra on beat one, one long Da on beat two. Play the pattern twice.",
+      "bak": "Do two short notes equal one long one?",
+      "kurtarma": "If the short ones crowd, slow down.",
+      "ipucu": "Da-ra daa.",
+      "yer": "Open C string: down, up, down"
+     },
+     "hedef": {
+      "notalar": "C3 C3 C3 C3 C3 C3",
+      "sureler": "0.5 0.5 1 0.5 0.5 1",
+      "tempo": 60,
+      "yer": "Boş Do teli: aşağı, yukarı, aşağı"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Vuruşlar yürüsün",
+     "anlatim": "Aynı da-ra daa ritmini tel değiştirerek çal: önce Sol telinde, sonra Re telinde, en son Do'da iki sayılık tek bir Da.",
+     "bak": "Tel değişirken ritim aynı kalıyor mu?",
+     "kontrol": "Kısa kısa uzun kalıbı aşağı iniyor ve uzun bir sesle duruyor.",
+     "kurtarma": "Tel değişimi geciktiriyorsa iki tel arasında bir sayı bekle.",
+     "ipucu": "Ritim aynı, tel başka.",
+     "en": {
+      "baslik": "Let the strokes walk",
+      "anlatim": "Play the same da-ra daa rhythm while changing strings: first on G, then on D, and finally one two-beat Da on C.",
+      "bak": "Does the rhythm stay the same across strings?",
+      "kurtarma": "If the change is late, wait one beat between strings.",
+      "ipucu": "Same rhythm, new string.",
+      "yer": "Open strings G, D, C"
+     },
+     "hedef": {
+      "notalar": "G3 G3 G3 D3 D3 D3 C3",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 2",
+      "tempo": 60,
+      "yer": "Boş teller: Sol, Re, Do"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sursingar-4",
+   "enstruman": "sursingar",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Çikari telleri",
+   "en": "The chikari strings",
+   "alt": "İnce ritim telleriyle eşlik",
+   "alt_en": "Accompany with the high rhythm strings",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İnce Do'lar",
+     "anlatim": "Çikari denen iki ritim teli aynı sese akortludur: ince Do (C4). Melodinin Do'su ile çikariyi sırayla çal, her biri iki sayı.",
+     "bak": "İki Do bir oktav ayrı mı?",
+     "kontrol": "Aynı sesin kalını ve incesi sırayla geliyor.",
+     "kurtarma": "İnce teli bulamıyorsan sekiz telin en tizini ara.",
+     "ipucu": "Kalın Do, ince Do.",
+     "en": {
+      "baslik": "The high C strings",
+      "anlatim": "Two rhythm strings called chikari are tuned to the same note: high C (C4). Alternate the melody C and the chikari, two beats each.",
+      "bak": "Are the two Cs an octave apart?",
+      "kurtarma": "If you cannot find them, look for the highest of the eight strings.",
+      "ipucu": "Low C, high C.",
+      "yer": "Open C string, chikari, C string, chikari"
+     },
+     "hedef": {
+      "notalar": "C3 C4 C3 C4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş Do teli, çikari, Do teli, çikari"
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir melodi, üç çikari",
+     "anlatim": "D melodi teli Do, T çikari demek. Birde D, iki, üç ve dörtte T çal. Çikari vuruşları hafif olsun.",
+     "bak": "Birinci sayı öne çıkıyor mu?",
+     "kontrol": "Bir kalın, üç ince ses dönüp duruyor.",
+     "kurtarma": "T'ler baskınsa onları daha küçük hareketle çal.",
+     "ipucu": "Ağır bir, hafif üç.",
+     "en": {
+      "baslik": "One melody, three chikari",
+      "anlatim": "D is the C melody string, T is the chikari. Play D on one and T on two, three and four. Keep the chikari strokes light.",
+      "bak": "Does beat one stand out?",
+      "kurtarma": "If the T notes dominate, use a smaller movement.",
+      "ipucu": "Heavy one, light three."
+     },
+     "hedef": {
+      "desen": "DTTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki kat çikari",
+     "anlatim": "Her sayı ikiye bölünür. Birinci ve üçüncü sayıda D ve sus, ikinci ve dördüncü sayıda T T.",
+     "bak": "T çiftleri eşit mi?",
+     "kontrol": "Kalın ses ve ardından iki hızlı ince ses iki kez geliyor.",
+     "kurtarma": "Çiftler sıkışıyorsa her sayıyı yüksek sesle ikiye böl.",
+     "ipucu": "Dum, ti-ti.",
+     "en": {
+      "baslik": "Double chikari",
+      "anlatim": "Each beat splits in two. Beats one and three have D and a rest, beats two and four have T T.",
+      "bak": "Are the T pairs even?",
+      "kurtarma": "If the pairs crowd, count each beat in halves aloud.",
+      "ipucu": "Dum, ti-ti."
+     },
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Melodi iner, çikari kalır",
+     "anlatim": "Melodi Sol, Re, Do diye insin; her sesten sonra bir çikari çal. Hepsi birer sayı, son Do iki sayı.",
+     "bak": "Çikari hep aynı seste mi?",
+     "kontrol": "İnen seslerin arasında aynı ince ses tekrarlanıyor.",
+     "kurtarma": "Zorlanıyorsan önce çikarisiz in, sonra onları ekle.",
+     "ipucu": "Melodi yürür, çikari yerinde sayar.",
+     "en": {
+      "baslik": "Melody falls, chikari stays",
+      "anlatim": "Let the melody go down G, D, C and play one chikari after each of the first two. All are one beat, the last C is two.",
+      "bak": "Does the chikari stay on one note?",
+      "kurtarma": "If it is hard, play the melody alone first, then add them.",
+      "ipucu": "The melody walks, the chikari marks time.",
+      "yer": "Open strings: G, chikari, D, chikari, C"
+     },
+     "hedef": {
+      "notalar": "G3 C4 D3 C4 C3",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller: Sol, çikari, Re, çikari, Do"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sursingar-5",
+   "enstruman": "sursingar",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Metal üstünde kay",
+   "en": "Glide on the metal",
+   "alt": "Perdesiz sapta meend",
+   "alt_en": "Meend on the fretless neck",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Kaymayı dinle",
+     "anlatim": "Sapın üstü cilalı metaldir ve perdesizdir. Sol elinin parmağıyla Re telini metale bastır, teli çek, parmağını kaldırmadan yavaşça gövdeye doğru kaydır. Buna meend denir. Parmağın acırsa ara ver.",
+     "bak": "Ses basamaksız mı yükseliyor?",
+     "kontrol": "Ses kesilmeden kayarak inceliyor.",
+     "kurtarma": "Ses ölüyorsa biraz daha sıkı bas ve daha yavaş kay.",
+     "ipucu": "Bas, çek, kay.",
+     "en": {
+      "baslik": "Listen to the glide",
+      "anlatim": "The neck is covered with polished metal and has no frets. Press the D string to the metal with a left-hand finger, pluck, then slide slowly towards the body without lifting. This is called meend. Take a break if your finger hurts.",
+      "bak": "Does the pitch rise without steps?",
+      "kurtarma": "If the note dies, press a little harder and slide more slowly.",
+      "ipucu": "Press, pluck, glide."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kulakla hedefe",
+     "anlatim": "Önce boş Sol telini çal ve sesini aklında tut. Sonra boş Re telini çal ve parmağını kaydırarak aynı Sol'e ulaş. Perde yok, yerini kulağın bulur.",
+     "bak": "Kayarak vardığın ses boş Sol'e benziyor mu?",
+     "kontrol": "Re'den yükselen ses Sol'de duruyor.",
+     "kurtarma": "Yukarıda ya da aşağıda kaldıysan parmağı çok az oynat.",
+     "ipucu": "Önce hedefi duy, sonra kay.",
+     "en": {
+      "baslik": "Aim with your ear",
+      "anlatim": "First play the open G string and remember its sound. Then play the open D string and slide up to the same G. There are no frets, your ear finds the place.",
+      "bak": "Does the note you slide to match open G?",
+      "kurtarma": "If you land high or low, move the finger a tiny bit.",
+      "ipucu": "Hear the target, then glide.",
+      "yer": "Open G, open D, then slide to G on the D string"
+     },
+     "hedef": {
+      "notalar": "G3 D3 G3",
+      "sureler": "2 2 2",
+      "tempo": 60,
+      "yer": "Boş Sol, boş Re, sonra Re telinde kayarak Sol"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın telde kay",
+     "anlatim": "Aynı oyunu kalın Sol telinde yap: hedef boş Do teli. Kalın Sol iki sayı, kayarak Do iki sayı, ardından boş Do ile karşılaştır.",
+     "bak": "Son iki Do birbirini tutuyor mu?",
+     "kontrol": "Kayarak bulunan ses ile boş telin sesi aynı.",
+     "kurtarma": "Tutmuyorsa boş Do'yu yeniden dinleyip dene.",
+     "ipucu": "Kay, sonra sına.",
+     "en": {
+      "baslik": "Glide on a thick string",
+      "anlatim": "Play the same game on the low G string: the target is the open C string. Low G for two beats, slide to C for two beats, then compare with open C.",
+      "bak": "Do the last two Cs agree?",
+      "kurtarma": "If not, listen to open C again and retry.",
+      "ipucu": "Glide, then check.",
+      "yer": "Open low G, slide to C on it, then open C string"
+     },
+     "hedef": {
+      "notalar": "G2 C3 C3",
+      "sureler": "2 2 2",
+      "tempo": 60,
+      "yer": "Boş kalın Sol, aynı telde kayarak Do, sonra boş Do teli"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kayarak cümle kur",
+     "anlatim": "Boş Re'den Sol'e kay, sonra boş Re ve boş Do ile in. İlk iki ses ikişer sayı, Re bir sayı, Do üç sayı.",
+     "bak": "Çıkış kayarak, iniş ayrı seslerle mi?",
+     "kontrol": "Kayan bir yükseliş ve iki ayrı sesle iniş duyuluyor.",
+     "kurtarma": "Kayış kısa kalıyorsa ona dört sayı ver.",
+     "ipucu": "Kayarak çık, adımla in.",
+     "en": {
+      "baslik": "Build a gliding phrase",
+      "anlatim": "Slide from open D to G, then come down with open D and open C. The first two notes last two beats each, D one, C three.",
+      "bak": "Is the rise a glide and the fall separate notes?",
+      "kurtarma": "If the glide is rushed, give it four beats.",
+      "ipucu": "Glide up, step down.",
+      "yer": "Open D, slide to G, open D, open C"
+     },
+     "hedef": {
+      "notalar": "D3 G3 D3 C3",
+      "sureler": "2 2 1 3",
+      "tempo": 60,
+      "yer": "Boş Re, kayarak Sol, boş Re, boş Do"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sursingar-6",
+   "enstruman": "sursingar",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Ağır bir açılış",
+   "en": "A slow opening",
+   "alt": "Alap duygusu ve küçük parça",
+   "alt_en": "The feel of alap and a small piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Derinden başla",
+     "anlatim": "Sursingar ağır alap için yapıldı; alap, raganın yavaş açılışıdır. Bu alıştırma dipten başlar: kalın Do dört sayı, kalın Sol iki sayı, Do iki sayı.",
+     "bak": "Sesler arasında sessizlikten korkmadan bekliyor musun?",
+     "kontrol": "Dipten yükselen üç sakin ses duyuluyor.",
+     "kurtarma": "Acele ediyorsan her sesten önce bir nefes al.",
+     "ipucu": "Yavaş, derin, sakin.",
+     "en": {
+      "baslik": "Start from the depths",
+      "anlatim": "The sursingar was made for slow alap, the unhurried opening of a raga. This practice piece starts at the bottom: low C for four beats, low G for two, C for two.",
+      "bak": "Can you wait without fearing the silence?",
+      "kurtarma": "If you rush, take a breath before each note.",
+      "ipucu": "Slow, deep, calm.",
+      "yer": "Open strings low C, low G, C"
+     },
+     "hedef": {
+      "notalar": "C2 G2 C3",
+      "sureler": "4 2 2",
+      "tempo": 60,
+      "yer": "Boş teller: kalın Do, kalın Sol, Do"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yukarı bak",
+     "anlatim": "İkinci cümle Do'dan açılır: Do iki, Re iki, Sol dört sayı. Sol'e istersen boş telle, istersen Re telinde kayarak var.",
+     "bak": "Sol'de uzun uzun kalabildin mi?",
+     "kontrol": "Üç ses yükseliyor, sonuncusu uzuyor.",
+     "kurtarma": "Kayış tutmazsa boş Sol telini kullan.",
+     "ipucu": "Sol'de bekle.",
+     "en": {
+      "baslik": "Look up",
+      "anlatim": "The second phrase opens from C: C for two beats, D for two, G for four. Reach G with the open string or by gliding on the D string.",
+      "bak": "Could you stay on G?",
+      "kurtarma": "If the glide fails, use the open G string.",
+      "ipucu": "Wait on G.",
+      "yer": "Open strings C, D, G"
+     },
+     "hedef": {
+      "notalar": "C3 D3 G3",
+      "sureler": "2 2 4",
+      "tempo": 60,
+      "yer": "Boş teller: Do, Re, Sol"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Eve dön",
+     "anlatim": "Üçüncü cümle iner: Sol iki, Re bir, Do bir, kalın Sol iki, Do iki sayı. Son Do ev sesidir.",
+     "bak": "Sonda dinlenme var mı?",
+     "kontrol": "Melodi kalın Sol'e kadar inip Do'da duruyor.",
+     "kurtarma": "Kalın Sol'ü kaçırıyorsan son iki sesi ayrıca çalış.",
+     "ipucu": "İn, dibe değ, eve gel.",
+     "en": {
+      "baslik": "Come home",
+      "anlatim": "The third phrase descends: G for two beats, D one, C one, low G two, C two. The last C is home.",
+      "bak": "Does the ending feel at rest?",
+      "kurtarma": "If you miss low G, practise the last two notes alone.",
+      "ipucu": "Fall, touch the bottom, come home.",
+      "yer": "Open strings G, D, C, low G, C"
+     },
+     "hedef": {
+      "notalar": "G3 D3 C3 G2 C3",
+      "sureler": "2 1 1 2 2",
+      "tempo": 60,
+      "yer": "Boş teller: Sol, Re, Do, kalın Sol, Do"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç cümle, bir çikari",
+     "anlatim": "Cümleleri kısaltıp bağla: kalın Do, kalın Sol, Do; sonra Do, Re, Sol; sonra Re, Do. En sonda iki çikari ve uzun bir Do çal.",
+     "bak": "Çikariler bitişi haber veriyor mu?",
+     "kontrol": "Derinden yükselen, geri dönen ve iki ince sesle kapanan bir parça duyuluyor.",
+     "kurtarma": "Uzun gelirse her üç seste bir durup nefes al.",
+     "ipucu": "Derin, yüksek, ev, tin tin, son.",
+     "en": {
+      "baslik": "Three phrases, two chikari",
+      "anlatim": "Shorten and join the phrases: low C, low G, C; then C, D, G; then D, C. At the end play two chikari and one long C.",
+      "bak": "Do the chikari announce the ending?",
+      "kurtarma": "If it feels long, stop and breathe after every three notes.",
+      "ipucu": "Deep, high, home, ting ting, end.",
+      "yer": "Open strings: low C, low G, C, C, D, G, D, C, chikari twice, C"
+     },
+     "hedef": {
+      "notalar": "C2 G2 C3 C3 D3 G3 D3 C3 C4 C4 C3",
+      "sureler": "2 1 1 1 1 2 1 1 1 1 4",
+      "tempo": 60,
+      "yer": "Boş teller: kalın Do, kalın Sol, Do, Do, Re, Sol, Re, Do, iki çikari, Do"
+     }
+    }
+   ]
+  }
+ ]
+}

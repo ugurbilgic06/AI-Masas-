@@ -1,0 +1,445 @@
+{
+ "dersler": [
+  {
+   "id": "reyong-1",
+   "enstruman": "reyong",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dört kişilik gong sırası",
+   "en": "A gong row for four players",
+   "alt": "Yerini bul, tokmakları tut",
+   "alt_en": "Find your place, hold the sticks",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sıraya otur",
+     "anlatim": "Reyong, Bali'nin on iki küçük gonglu sırasıdır ve gong kebyar topluluğunda dört kişi yan yana çalar. Sıranın arkasına bağdaş kur. Sırtın dik, yüzün öne dönük, ellerin omuz genişliğinde açık olsun.",
+     "bak": "Önünde birkaç çanak mı var?",
+     "kontrol": "Yalnız kendi önündeki çanaklara rahatça uzanıyorsun.",
+     "kurtarma": "Kolların açılıyorsa çanakların ortasına kay.",
+     "ipucu": "Biz pes uçtan ikinci yeri öğreneceğiz: ding, dong ve deng.",
+     "en": {
+      "baslik": "Sit at the row",
+      "anlatim": "The reyong is Bali's row of twelve small gongs, played side by side by four people in the gong kebyar ensemble. Sit cross-legged behind it. Keep your back straight, face forward, and hold your hands shoulder-width apart.",
+      "bak": "Do you have a few kettles in front of you?",
+      "kurtarma": "If your arms are stretched, slide to the middle of your kettles.",
+      "ipucu": "We will learn the second place from the low end: ding, dong and deng."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Şiş tutar gibi",
+     "anlatim": "Her eline bir tokmak al. Başparmak, orta, yüzük ve serçe parmaklarınla sapı kavra, işaret parmağını tokmak boyunca öne uzat. Balililer bunu şiş çeviren birinin eline benzetir.",
+     "bak": "İşaret parmağın tokmakla aynı yöne mi bakıyor?",
+     "kontrol": "İki tokmak da çanaklara dönük ve rahat duruyor.",
+     "kurtarma": "Parmağın bükülüyorsa eli biraz gevşetip yeniden uzat.",
+     "ipucu": "Tokmağın ucunda ip sargısı vardır.",
+     "en": {
+      "baslik": "As if holding a skewer",
+      "anlatim": "Take a stick in each hand. Grip it with your thumb, middle, ring and little fingers and stretch your index finger forward along the stick. The Balinese compare this to the hand of someone grilling satay.",
+      "bak": "Does your index finger point the same way as the stick?",
+      "kurtarma": "If the finger curls, loosen the hand a little and stretch it again.",
+      "ipucu": "The stick has a thread winding near its end."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç çanağı tanı",
+     "anlatim": "D ding, T dong, K deng adlı çanaktır: ding en pesi, deng en tizi. Birde D, üçte T, beşte K'ya vur. Sargının tam ortası çanağın tepesindeki tümseğe gelsin.",
+     "bak": "Sargının ortasıyla mı vuruyorsun?",
+     "kontrol": "Üç ses temiz ve basamak basamak yükseliyor.",
+     "kurtarma": "Ses sert çıkıyorsa tokmağın ucuyla vuruyorsun, biraz ileri uzat.",
+     "ipucu": "Ding, dong, deng Bali'nin ses adlarındandır.",
+     "en": {
+      "baslik": "Meet three kettles",
+      "anlatim": "D is the kettle called ding, T is dong, K is deng: ding is the lowest, deng the highest. Strike D on one, T on three, K on five. The middle of the winding should meet the boss on top of the kettle.",
+      "bak": "Are you striking with the middle of the winding?",
+      "kurtarma": "If the sound is harsh you are using the tip of the stick. Reach a little further.",
+      "ipucu": "Ding, dong and deng are Balinese note names."
+     },
+     "hedef": {
+      "desen": "D-T-K---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reyong-2",
+   "enstruman": "reyong",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Aç ve kapat: nekep",
+   "en": "Open and close: nekep",
+   "alt": "Çınlamayı yönetmek",
+   "alt_en": "Controlling the ring",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Vur ve yumuşakça kapat",
+     "anlatim": "D ding çanağıdır. Tek sayılarda vur, çift sayılarda tokmağı tümseğe yavaşça değdir. Tam bastırma: çınlama biraz kalsın. Bu aç kapat işine nekep denir.",
+     "bak": "Kapatırken ikinci bir vuruş sesi çıkıyor mu?",
+     "kontrol": "Ses kısalıyor ama birden kesilmiyor.",
+     "kurtarma": "Tak sesi çıkıyorsa tokmağı daha yavaş indir.",
+     "ipucu": "Reyong'un güzelliği büyük ölçüde bu kapatıştan gelir.",
+     "en": {
+      "baslik": "Strike and close softly",
+      "anlatim": "D is the ding kettle. Strike on odd counts and touch the stick gently to the boss on even counts. Do not press fully: let a little of the ring remain. This opening and closing is called nekep.",
+      "bak": "Does the closing make a second knock?",
+      "kurtarma": "If you hear a knock, lower the stick more slowly.",
+      "ipucu": "Much of the reyong's beauty comes from this closing."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Byong: iki çanak birden",
+     "anlatim": "X iki elin aynı anda vuruşudur: bir el ding'e, öbür el deng'e, ortadaki dong boş kalır. Birde ve beşte vur, sonraki sayılarda çınlat. Bu açık akora byong denir.",
+     "bak": "İki tokmak birlikte mi indi?",
+     "kontrol": "Geniş ve parlak bir çift ses uzayıp gidiyor.",
+     "kurtarma": "Dong'a çarpıyorsan elleri biraz daha aç.",
+     "ipucu": "Kulağını çanaklara yaklaştırma.",
+     "en": {
+      "baslik": "Byong: two kettles at once",
+      "anlatim": "X means both hands strike together: one on ding, the other on deng, leaving dong in the middle free. Strike on one and five and let it ring through the next counts. This open chord is called byong.",
+      "bak": "Did both sticks land together?",
+      "kurtarma": "If you bump dong, open your hands a little more.",
+      "ipucu": "Do not put your ear close to the kettles."
+     },
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Açık ve kapalı akor",
+     "anlatim": "İki el yine ding ve deng'de. D açık byong'dur: vur ve bırak. T kapalı akordur: vur ve tokmakları tümseklerde bırak, kaldırma. Birde açık, beşte ve yedide kapalı çal.",
+     "bak": "Kapalı vuruşta tokmaklar yerinde mi kaldı?",
+     "kontrol": "Bir uzun, iki kuru ses duyuluyor.",
+     "kurtarma": "Kapalı ses çınlıyorsa bilekleri gevşek ama sabit tut.",
+     "ipucu": "Kapalı vuruşun adı jet'tir.",
+     "en": {
+      "baslik": "Open and closed chord",
+      "anlatim": "Both hands are again on ding and deng. D is the open byong: strike and release. T is the closed chord: strike and leave the sticks on the bosses. Play open on one, closed on five and seven.",
+      "bak": "Did the sticks stay in place on the closed strokes?",
+      "kurtarma": "If the closed sound rings, keep the wrists loose but still.",
+      "ipucu": "The closed stroke is called jet."
+     },
+     "hedef": {
+      "desen": "D---T-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reyong-3",
+   "enstruman": "reyong",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Norot: iki sesin dansı",
+   "en": "Norot: a dance of two notes",
+   "alt": "Ana ses ding olunca",
+   "alt_en": "When the main note is ding",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ding ve dong",
+     "anlatim": "D ding, T dong. İki elini sırayla kullan ve her vuruştan sonra çanağı yumuşakça kapat: ding, dong, ding, dong. Norot, ana sesin iki çanakla süslenmesidir.",
+     "bak": "Bir el vururken öbürü kapatıyor mu?",
+     "kontrol": "İki ses birbirine karışmadan sırayla geliyor.",
+     "kurtarma": "Kapatma yetişmiyorsa çok yavaşla.",
+     "ipucu": "Norot, reyong'un temel çalışlarındandır.",
+     "en": {
+      "baslik": "Ding and dong",
+      "anlatim": "D is ding, T is dong. Use your hands in turn and close the kettle gently after every stroke: ding, dong, ding, dong. Norot means decorating the main note with two kettles.",
+      "bak": "Is one hand closing while the other strikes?",
+      "kurtarma": "If you cannot close in time, slow right down.",
+      "ipucu": "Norot is one of the basic ways of playing the reyong."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıya iki ses",
+     "anlatim": "Aynı iki çanakta her sayıya iki vuruş sığdır. Sayıların başında hep ding, aralarda hep dong olsun. Topluluğun ezgisi ding'de durduğunda ikinci yer tam bunu çalar.",
+     "bak": "Sayının başında ding mi var?",
+     "kontrol": "Dört sayı boyunca eşit bir titreşim duyuluyor.",
+     "kurtarma": "Sıra dönüyorsa ding'i biraz vurgulu çal.",
+     "ipucu": "D ding, T dong.",
+     "en": {
+      "baslik": "Two notes to a count",
+      "anlatim": "On the same two kettles fit two strokes into every count. Ding is always on the count and dong always between. When the melody of the group rests on ding, the second place plays exactly this.",
+      "bak": "Is ding at the start of each count?",
+      "kurtarma": "If the order flips, stress ding a little.",
+      "ipucu": "D is ding, T is dong."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızı katla",
+     "anlatim": "Şimdi her sayıya dört vuruş: ding dong ding dong. Eller küçük hareketlerle çalışsın. Dört sayı dayan, sonra ellerini dinlendir.",
+     "bak": "Son sayıda ilk sayıdaki kadar düzenli misin?",
+     "kontrol": "Dört sayı boyunca hiç boşluk duyulmuyor.",
+     "kurtarma": "Kolların kasılırsa dur, silkele, daha yavaş başla.",
+     "ipucu": "Kebyar müziği hızlıdır ama düzen hızdan önce gelir.",
+     "en": {
+      "baslik": "Double the speed",
+      "anlatim": "Now four strokes to a count: ding dong ding dong. Let the hands work in small motions. Hold for four counts, then rest your hands.",
+      "bak": "Are you as steady in the last count as in the first?",
+      "kurtarma": "If your arms tense up, stop, shake them out and start more slowly.",
+      "ipucu": "Kebyar music is fast, but evenness comes before speed."
+     },
+     "hedef": {
+      "desen": "DTDTDTDTDTDTDTDT",
+      "tempo": 40,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "reyong-4",
+   "enstruman": "reyong",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Ezgi yer değiştirince",
+   "en": "When the melody moves",
+   "alt": "Dong ve deng için norot",
+   "alt_en": "Norot for dong and deng",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ana ses dong",
+     "anlatim": "Ezgi dong'a geçerse çanakların da değişir: T dong, K deng. Her sayının başında dong, arada deng çal. Dört sayı sürdür.",
+     "bak": "Ding'e hiç dokunmadın mı?",
+     "kontrol": "Öncekinden bir basamak tiz bir titreşim duyuluyor.",
+     "kurtarma": "Yanlış çanağa kayıyorsan başlamadan iki tokmağı doğru tümseklerin üstünde tut.",
+     "ipucu": "Kural aynı: ana ses sayının başında.",
+     "en": {
+      "baslik": "The main note is dong",
+      "anlatim": "If the melody moves to dong, your kettles change too: T is dong, K is deng. Play dong at the start of each count and deng in between. Keep it up for four counts.",
+      "bak": "Did you leave ding alone?",
+      "kurtarma": "If you slide to the wrong kettle, hold both sticks over the right bosses before you start.",
+      "ipucu": "Same rule: the main note is on the count."
+     },
+     "hedef": {
+      "desen": "TKTKTKTK",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ana ses deng",
+     "anlatim": "Ezgi deng'e gelince ikinci yer deng ile ding arasında gider: K deng, D ding. Ortadaki dong'un üstünden atla. Sayının başında hep deng var.",
+     "bak": "Dong'un üstünden atladın mı?",
+     "kontrol": "Sesler arasındaki uzaklık öncekilerden geniş.",
+     "kurtarma": "Dong'a çarpıyorsan elleri biraz ayır.",
+     "ipucu": "İkinci yerin daha tiz çanağı olmadığı için pes ding'e döner.",
+     "en": {
+      "baslik": "The main note is deng",
+      "anlatim": "When the melody comes to deng, the second place moves between deng and ding: K is deng, D is ding. Skip over dong in the middle. Deng is always at the start of the count.",
+      "bak": "Did you skip dong?",
+      "kurtarma": "If you bump dong, spread your hands a little.",
+      "ipucu": "The second place has no higher kettle here, so it goes back to the low ding."
+     },
+     "hedef": {
+      "desen": "KDKDKDKD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ezgiyi izle",
+     "anlatim": "Ana ezgi dörder sayı ding, dong, deng'de dursun. Sen de sırayla ding dong, dong deng, deng ding norot'larını çal. D ding, T dong, K deng. Toplam on iki sayı.",
+     "bak": "Beşinci ve dokuzuncu sayılarda çanak değiştirdin mi?",
+     "kontrol": "Üç bölümün her biri yeni bir ana sesle başlıyor.",
+     "kurtarma": "Değişimi kaçırıyorsan ana sesin adını yüksek sesle söyle.",
+     "ipucu": "Gerçekte değişimlerden önce küçük bir geçiş kalıbı da çalınır.",
+     "en": {
+      "baslik": "Follow the melody",
+      "anlatim": "Let the main melody stay four counts each on ding, dong and deng. Play the matching norot in turn: ding dong, dong deng, deng ding. D is ding, T is dong, K is deng. Twelve counts in all.",
+      "bak": "Did you change kettles on counts five and nine?",
+      "kurtarma": "If you miss a change, say the name of the main note aloud.",
+      "ipucu": "In real playing a small transition pattern comes before each change."
+     },
+     "hedef": {
+      "desen": "DTDTDTDTTKTKTKTKKDKDKDKD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reyong-5",
+   "enstruman": "reyong",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Boşlukla başlayan norot",
+   "en": "Norot that starts with a gap",
+   "alt": "Ana ses senin çanaklarında değilse",
+   "alt_en": "When the main note is not on your kettles",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ana ses dung",
+     "anlatim": "Ezgi dung'a geçince ana ses senin üç çanağında yoktur. Her sayının başında susar, sonra deng dong deng çalarsın. K deng, T dong. İki sayı boyunca iki kez yap.",
+     "bak": "Sayının tam başında sessiz misin?",
+     "kontrol": "Bir boşluk ve ardından üç çabuk ses duyuluyor.",
+     "kurtarma": "Boşluğu yutuyorsan sayıyı ayağınla vur.",
+     "ipucu": "Boşluğu yanındaki çalgıcının sesi doldurur.",
+     "en": {
+      "baslik": "The main note is dung",
+      "anlatim": "When the melody moves to dung, the main note is not on your three kettles. You rest at the start of each count, then play deng dong deng. K is deng, T is dong. Do it twice over two counts.",
+      "bak": "Are you silent right on the count?",
+      "kurtarma": "If you swallow the gap, tap the count with your foot.",
+      "ipucu": "The player next to you fills the gap."
+     },
+     "hedef": {
+      "desen": "-KTK-KTK",
+      "tempo": 45,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ana ses dang",
+     "anlatim": "Aynı düşünce, başka çanaklar: sus, ding, dong, ding. D ding, T dong. Sayının başındaki susu koru, üç vuruşu eşit dağıt.",
+     "bak": "Üç vuruş arasında aralıklar eşit mi?",
+     "kontrol": "Pes, tiz, pes dalgası boşluklarla ayrılıyor.",
+     "kurtarma": "Üçü birbirine yapışıyorsa tempoyu düşür.",
+     "ipucu": "Bu biçim Ubud yöresine göre yazılmıştır.",
+     "en": {
+      "baslik": "The main note is dang",
+      "anlatim": "The same idea on other kettles: rest, ding, dong, ding. D is ding, T is dong. Keep the rest at the start of the count and spread the three strokes evenly.",
+      "bak": "Are the gaps between the three strokes equal?",
+      "kurtarma": "If the three stick together, lower the tempo.",
+      "ipucu": "This form follows the Ubud area."
+     },
+     "hedef": {
+      "desen": "-DTD-DTD",
+      "tempo": 45,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Daha seyrek biçim",
+     "anlatim": "Krambitan yöresinde aynı yer daha az vuruşla doldurulur: dung için sus deng sus deng, dang için sus ding sus ding. K deng, D ding. İkişer sayı çal.",
+     "bak": "Vuruşların hep aralara mı düşüyor?",
+     "kontrol": "Seyrek ama düzenli bir karşı ritim duyuluyor.",
+     "kurtarma": "Sayıya vuruyorsan önce ayak bir, el ve diye çalış.",
+     "ipucu": "İki yörenin aynı kalıbı farklı çalması olağandır.",
+     "en": {
+      "baslik": "A sparser form",
+      "anlatim": "In the Krambitan area the same place is filled with fewer strokes: rest deng rest deng for dung, rest ding rest ding for dang. K is deng, D is ding. Play two counts of each.",
+      "bak": "Do your strokes always fall in between?",
+      "kurtarma": "If you hit the beat, practise foot on the number, hand on the and.",
+      "ipucu": "It is normal for two areas to play the same pattern differently."
+     },
+     "hedef": {
+      "desen": "-K-K-K-K-D-D-D-D",
+      "tempo": 60,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "reyong-6",
+   "enstruman": "reyong",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Beş sesin hepsi",
+   "en": "All five notes",
+   "alt": "Kenar vuruşu ve küçük bir çevrim",
+   "alt_en": "The shoulder stroke and a short cycle",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Kecek: çanağın omzu",
+     "anlatim": "X bu kez tümseğe değil, çanağın alçak yuvarlak omzuna vuruştur. Birde, üçte ve dörtte vur. Ezgisi olmayan, zil gibi keskin bir ses çıkar. Hafif vur.",
+     "bak": "Tümseğe değmeden mi vuruyorsun?",
+     "kontrol": "Kuru, metalik bir tıkırtı duyuluyor.",
+     "kurtarma": "Çınlayan bir ses çıkıyorsa daha kenara in.",
+     "ipucu": "Bu vuruşun adı kecek'tir.",
+     "en": {
+      "baslik": "Kecek: the shoulder of the kettle",
+      "anlatim": "This time X is a stroke on the low rounded shoulder of the kettle, not on the boss. Strike on one, three and four. It gives a sharp, cymbal-like sound with no melody. Strike lightly.",
+      "bak": "Are you striking without touching the boss?",
+      "kurtarma": "If you get a ringing note, move further down to the edge.",
+      "ipucu": "This stroke is called kecek."
+     },
+     "hedef": {
+      "vurus": "X - X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çevrimi dolaş",
+     "anlatim": "Ana ezgi ikişer sayı ding, dang, dung, deng'de kalsın. Çal: ding dong dört kez; sus ding dong ding iki kez; sus deng dong deng iki kez; deng ding dört kez. D ding, T dong, K deng.",
+     "bak": "İkinci bölüme susla mı girdin?",
+     "kontrol": "Dolu, boşluklu, boşluklu, dolu dört bölüm duyuluyor.",
+     "kurtarma": "Önce her bölümü ayrı ayrı dörder kez çal.",
+     "ipucu": "Ezginin sırası ders için yazıldı, norot kalıpları gelenektendir.",
+     "en": {
+      "baslik": "Go round the cycle",
+      "anlatim": "Let the main melody stay two counts each on ding, dang, dung and deng. Play: ding dong four times; rest ding dong ding twice; rest deng dong deng twice; deng ding four times. D is ding, T is dong, K is deng.",
+      "bak": "Did you enter the second section with a rest?",
+      "kurtarma": "Play each section four times on its own first.",
+      "ipucu": "The order of the melody was written for this lesson, the norot patterns are traditional."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT-DTD-DTD-KTK-KTKKDKDKDKD",
+      "tempo": 50,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Komşunu dinle",
+     "anlatim": "Bir gong kebyar kaydı aç ve yalnız reyong'u izlemeye çalış. Hızlı akış tek kişiden değil, dört kişinin iç içe geçen vuruşlarından doğar. Bildiğin norot titreşimini ve kuru kecek seslerini ara.",
+     "bak": "Akışın içinde boşlukları kimin doldurduğunu duyuyor musun?",
+     "kontrol": "Çınlayan akorları ve kuru vuruşları ayırt ediyorsun.",
+     "kurtarma": "Kayıt çok hızlıysa yarı hızda dinle.",
+     "ipucu": "Çalgıcılar çalarken ara sıra birbirine bakar.",
+     "en": {
+      "baslik": "Listen to your neighbour",
+      "anlatim": "Play a gong kebyar recording and try to follow only the reyong. The fast flow comes not from one person but from the interlocking strokes of four. Look for the norot shimmer you know and the dry kecek sounds.",
+      "bak": "Can you hear who fills the gaps in the flow?",
+      "kurtarma": "If the recording is too fast, listen at half speed.",
+      "ipucu": "The players glance at one another now and then as they play."
+     }
+    }
+   ]
+  }
+ ]
+}

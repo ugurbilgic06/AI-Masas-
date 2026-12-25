@@ -16,12 +16,6 @@
    "dil": "en"
   },
   {
-   "url": "https://commons.wikimedia.org/wiki/File:Торбанист._(Бобыль).jpg",
-   "neyi": "1876 tarihli torbancı tablosunun künyesi (Belarus Ulusal Sanat Müzesi). Resim denetimde açılamadı; Almanca Vikipedi oradaki tutuşu yatık, zither gibi diye anlatır. Tutuş kanıtı sayılmadı.",
-   "alinti": "Торбанист. (Бобыль) Date 1876",
-   "dil": "ru"
-  },
-  {
    "url": "https://de.wikipedia.org/wiki/Torban",
    "neyi": "Almanca Vikipedi, 1912 tarihli müze kataloğuna dayanarak: sap tellerinin sesleri ve gövde üstündeki kısa tellerin basılmadan çekilmesi. Lavta gibi eğik, bandura gibi dik ya da zither gibi yatık tutuş.",
    "alinti": "Eine Anfang des 20. Jahrhunderts gebräuchliche Stimmung für fünf Doppelsaiten und zwei Chanterelle lautet",
@@ -32,6 +26,18 @@
    "neyi": "Torban repertuarı sayfası. 1892 tarihli bir yazıya göre kısa tellerde ön ve son ezgi, şarkının altında ölçü boyunca değişmeyen toplu akorlar.",
    "alinti": "the song itself was accompanied by block chords, with the harmony typically stable for the duration of the bar",
    "dil": "en"
+  },
+  {
+   "url": "https://museum.kh.ua/doslidzhennia/publikatsii/465/",
+   "neyi": "Harkiv Tarih Müzesi'nin torban üzerine yazısı: telli, çekmeli çalgı; eğik tutulurdu. Kucakta yatık ve iki elle çalmayı anlatan bilgiyi bir araştırmacı geç ve şüpheli bulur.",
+   "alinti": "На торбані грали, тримаючи у скісному положенні",
+   "dil": "uk"
+  },
+  {
+   "url": "https://libgonchar.org/images/stories/DocS/2016/NarInstr.pdf",
+   "neyi": "Bir Ukrayna halk kütüphanesinin çalgı kitapçığı: kucakta yatık tutuş, iki elin parmaklarıyla telleri çekme, bağırsak tel, yumuşak ses.",
+   "alinti": "При грі торбан тримають на колінах у горизонтальному положенні, пальцями обох рук перебирають струни",
+   "dil": "uk"
   }
  ],
  "nota_kaynagi": [
@@ -81,24 +87,25 @@
   "Aynı maddenin dipnotunda en ince iki telin g1 ve a1 değil, bir oktav pes g ve a olabileceği görüşü de vardır.",
   "Kısa tellerin ilk sesi maddenin bir yerinde h1, bir yerinde b1 yazılı; bu yüzden derste nota adı verilmedi.",
   "Hangi parmağın hangi teli çektiği kaynaklarda yok.",
-  "Tutuşun ikinci kaynağı Vikipedi maddesidir; o da kısmen torban sitesine dayanıyor olabilir.",
-  "Arama kotası dolduğu için kaynaklar Vikipedi maddelerinin bağlantılarından bulundu."
+  "Kaynaklar yaygın tutuşta ayrılır: müze eğik tutuşu, kütüphane kucakta yatık tutuşu anlatır. Ders eğik tutuşla başlar, ötekini de anar."
  ],
  "karar": {
   "sonuc": "YETERLİ",
   "tutus_ses": [
-   "http://torban.org/torban3.html",
-   "https://de.wikipedia.org/wiki/Torban"
+   "https://museum.kh.ua/doslidzhennia/publikatsii/465/",
+   "https://libgonchar.org/images/stories/DocS/2016/NarInstr.pdf",
+   "http://torban.org/torban3.html"
   ],
   "olcu": [
    "https://de.wikipedia.org/wiki/Torban",
    "http://torban.org/torban3.html"
   ],
-  "gerekce": "Lavta gibi, dik ve yatık tutuş ile parmakla çekiş torban sitesinde ve Almanca maddede yazılı; akort yazılı. Karar sınırdadır."
+  "gerekce": "Eğik tutuş bir müze yazısında ve torban sitesinde, kucakta tutuş ve iki elin parmaklarıyla çekiş bir kütüphane kitapçığında; hepsi torbanın kendisi için. Akort Almanca maddede oktavıyla yazılı."
  },
  "acilamayan": [
   "https://honchar.org.ua/pro-muzey/zbirka/muzychni-instrumenty-2/",
   "http://www.polyhymnion.org/torban/",
-  "http://torban.org/kompanichenko/index.html"
+  "http://torban.org/kompanichenko/index.html",
+  "https://commons.wikimedia.org/wiki/File:Торбанист._(Бобыль).jpg"
  ]
 }

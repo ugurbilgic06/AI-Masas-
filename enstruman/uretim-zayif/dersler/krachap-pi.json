@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "krachap-pi-1",
+      "enstruman": "krachap-pi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Uzun saplı bir misafir",
+      "en": "A long-necked guest",
+      "alt": "Oturuş, pena ve çift teller",
+      "alt_en": "Sitting, pick and paired strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövde sağ uylukta",
+          "anlatim": "Krachappi uzun saplı ve ağır bir Tay lavtasıdır. Yere otur, bacaklarını sağa katla, gövdeyi sağ uyluğuna yerleştir. Sol elin sapı tutsun, sap biraz yukarı eğik olsun. Ağır gelirse bırak ve dinlen.",
+          "bak": "Gövdenin ağırlığı uyluğunda mı?",
+          "kontrol": "Gövde uyluğunda duruyor, sap sol elinde yukarı bakıyor.",
+          "kurtarma": "Sol kolun yoruluyorsa sağ kolunu gövdeye hafifçe yasla, ağırlık dengelenir.",
+          "ipucu": "Ağırlık uylukta.",
+          "en": {
+            "baslik": "Body on the right thigh",
+            "anlatim": "The krachappi is a heavy Thai lute with a long neck. Sit on the floor with your legs folded to the right and set the body on your right thigh. The left hand holds the neck, tilted slightly upward. Put it down and rest if it feels heavy.",
+            "bak": "Is the weight of the body on your thigh?",
+            "kurtarma": "If your left arm tires, rest the right arm lightly on the body to balance it.",
+            "ipucu": "Weight on the thigh."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki teli bir say",
+          "anlatim": "Dört tel ikişer ikişer dizilidir. Penayı sağ başparmağınla işaret parmağının arasında tut. İçteki çiftin iki teline birden aşağı vur. Birde çal, ikiden dörde kadar dinle. İki kez yap.",
+          "bak": "Çiftin iki teli birlikte mi ses verdi?",
+          "kontrol": "Yumuşak, uzayan iki ses duyuyorsun.",
+          "kurtarma": "Tek tel çalıyorsa penayı biraz daha derin geçir.",
+          "ipucu": "Bir vuruş, iki tel.",
+          "en": {
+            "baslik": "Count two strings as one",
+            "anlatim": "The four strings lie in two pairs. Hold the pick between your right thumb and index finger. Strike down across both strings of the inner pair at once. Play on one and listen from two to four. Do it twice.",
+            "bak": "Did both strings of the pair sound together?",
+            "kurtarma": "If only one sounds, let the pick pass a little deeper.",
+            "ipucu": "One stroke, two strings."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Öbür çift",
+          "anlatim": "Şimdi dıştaki çifte geç ve iki teline birden vur. Birde ve üçte çal, ikide ve dörtte dinle. İki kez yap. Bu çalgının sesi hafiftir, zorlamana gerek yok.",
+          "bak": "Yalnız dış çift mi titreşiyor?",
+          "kontrol": "Dört sakin ses ve aralarında uzayan tını var.",
+          "kurtarma": "İç çifte çarpıyorsan hareketi küçült.",
+          "ipucu": "Hafif vur, uzun dinle.",
+          "en": {
+            "baslik": "The other pair",
+            "anlatim": "Now go to the outer pair and strike both strings at once. Play on one and three, listen on two and four. Do it twice. This instrument has a soft voice, so there is no need to force it.",
+            "bak": "Is only the outer pair vibrating?",
+            "kurtarma": "If you hit the inner pair, make the motion smaller.",
+            "ipucu": "Strike lightly, listen long."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 58,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "krachap-pi-2",
+      "enstruman": "krachap-pi",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Aşağı ve yukarı",
+      "en": "Down and up",
+      "alt": "Bir ölçüde dört vuruş, iki yön",
+      "alt_en": "Four strokes in a bar, two directions",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı vuruşu tanı",
+          "anlatim": "A aşağı, Y yukarı vuruştur. Aynı çiftte birde A, üçte Y çal. İkide ve dörtte dinle. İki kez yap. Tay çalgıcılar aşağıya “dışa”, yukarıya “içe” der.",
+          "bak": "Yukarı vuruş da iki tele birden değiyor mu?",
+          "kontrol": "Aşağı ve yukarı ses birbirine benziyor.",
+          "kurtarma": "Yukarı vuruş takılıyorsa penayı daha gevşek tut.",
+          "ipucu": "A aşağı, Y yukarı.",
+          "en": {
+            "baslik": "Meet the up stroke",
+            "anlatim": "A is a down stroke and Y an up stroke. On one pair play A on one and Y on three. Listen on two and four. Do it twice. Thai players call down “out” and up “in”.",
+            "bak": "Does the up stroke touch both strings too?",
+            "kurtarma": "If the up stroke catches, hold the pick more loosely.",
+            "ipucu": "A down, Y up."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dörtlü sıra",
+          "anlatim": "Bir ölçüye dört vuruş koy: aşağı, yukarı, aşağı, yukarı. Bunu iki ölçü çal. Hep aynı çiftte kal. Tay müziğinde bir ölçü çoğu kez böyle dört ses alır.",
+          "bak": "Her ölçü aşağı vuruşla mı başladı?",
+          "kontrol": "Sekiz eşit ses var, yön hiç şaşmıyor.",
+          "kurtarma": "Şaşarsan “aşağı, yukarı” diye say.",
+          "ipucu": "Bir aşağı, bir yukarı.",
+          "en": {
+            "baslik": "Four in a row",
+            "anlatim": "Put four strokes in a bar: down, up, down, up. Play two bars. Stay on the same pair. A bar of Thai music often holds four notes like this.",
+            "bak": "Did each bar begin with a down stroke?",
+            "kurtarma": "If you get mixed up, count “down, up”.",
+            "ipucu": "One down, one up."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 64,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çift değiştir",
+          "anlatim": "İlk ölçüyü iç çiftte, ikinci ölçüyü dış çiftte çal. Yön yine aşağı, yukarı, aşağı, yukarı. Sonra bir kez daha tekrarla. Toplam on altı vuruş.",
+          "bak": "Çift değişirken bir vuruş kayboldu mu?",
+          "kontrol": "Dörder dörder iki ayrı ses rengi duyuluyor.",
+          "kurtarma": "Geçişte takılırsan önce yavaş çal.",
+          "ipucu": "Dört iç, dört dış.",
+          "en": {
+            "baslik": "Change pairs",
+            "anlatim": "Play the first bar on the inner pair and the second on the outer pair. The direction is still down, up, down, up. Then repeat it all once. Sixteen strokes in total.",
+            "bak": "Did a stroke vanish at the change?",
+            "kurtarma": "If the change trips you, play slowly first.",
+            "ipucu": "Four inner, four outer."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y A Y A Y",
+            "tempo": 64,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "krachap-pi-3",
+      "enstruman": "krachap-pi",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kalın ve ince çift",
+      "en": "Thick and thin pairs",
+      "alt": "İki çiftle konuşma",
+      "alt_en": "A conversation of two pairs",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Do ve Sol",
+          "anlatim": "Tek bir akort kuralı yoktur, çalan kendi seçer. Sık kullanılan biri kalın çifti Do, ince çifti Sol yapar. D kalın çift, T ince çift demek. Birde D, üçte T çal, arada dinle. İki kez yap.",
+          "bak": "Kalın çift daha pes mi?",
+          "kontrol": "Bir pes, bir tiz ses sırayla geliyor.",
+          "kurtarma": "İkisi benziyorsa çalgının akordunu bir bilene sor.",
+          "ipucu": "D kalın, T ince.",
+          "en": {
+            "baslik": "Do and Sol",
+            "anlatim": "There is no single tuning, each player chooses. One common choice makes the thick pair Do and the thin pair Sol. D means the thick pair, T the thin pair. Play D on one, T on three and listen between. Do it twice.",
+            "bak": "Is the thick pair lower?",
+            "kurtarma": "If they sound alike, ask someone who knows to check the tuning.",
+            "ipucu": "D thick, T thin."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 58,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir kalın, üç ince",
+          "anlatim": "Alıştırma: birde D, sonra iki, üç ve dörtte T. İki ölçü çal. Kalın ses her ölçünün başını göstersin.",
+          "bak": "Kalın ses yalnız birde mi?",
+          "kontrol": "Her ölçü derin bir sesle açılıyor.",
+          "kurtarma": "Fazladan kalın ses kaçarsa ölçüyü yavaşlat.",
+          "ipucu": "Birde kök, sonra üç ince.",
+          "en": {
+            "baslik": "One thick, three thin",
+            "anlatim": "An exercise: D on one, then T on two, three and four. Play two bars. Let the low sound mark the start of each bar.",
+            "bak": "Is the low sound only on one?",
+            "kurtarma": "If an extra low note slips in, slow the bar down.",
+            "ipucu": "Root on one, then three thin."
+          },
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 62,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Dört sayıda soru: D, D, T, sus. Dört sayıda cevap: T, T, D, sus. Bu ders için yazılmış küçük bir konuşma bu. Boşluklarda telleri çınlamaya bırak.",
+          "bak": "Cevap kalın çiftte mi bitti?",
+          "kontrol": "Soru tizde asılı kalıyor, cevap peste oturuyor.",
+          "kurtarma": "Yarıları önce ayrı çal.",
+          "ipucu": "Soru ince, cevap kalın biter.",
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "A four-count question: D, D, T, rest. A four-count answer: T, T, D, rest. It is a little talk written for this lesson. Let the strings ring in the gaps.",
+            "bak": "Did the answer end on the thick pair?",
+            "kurtarma": "Play the halves apart first.",
+            "ipucu": "Question ends thin, answer ends thick."
+          },
+          "hedef": {
+            "desen": "DDT-TTD-",
+            "tempo": 58,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "krachap-pi-4",
+      "enstruman": "krachap-pi",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dört parmak, dört perde",
+      "en": "Four fingers, four frets",
+      "alt": "Sol el sapta yürüyor",
+      "alt_en": "The left hand walks on the neck",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol elin düzeni",
+          "anlatim": "Sapı başparmakla işaret parmağı arasındaki boşluğa gevşekçe oturt. İşaret, orta, yüzük ve serçe parmaklarını art arda dört perdeye yerleştir. Hangi ses gerekiyorsa o parmak basar.",
+          "bak": "Her parmağın kendi perdesi var mı?",
+          "kontrol": "Dört parmak yan yana dört perdenin üstünde.",
+          "kurtarma": "Açıklık zor gelirse önce iki parmakla dene. Elin ağrırsa dinlen.",
+          "ipucu": "Dört parmak, dört perde.",
+          "en": {
+            "baslik": "Setting the left hand",
+            "anlatim": "Let the neck sit loosely in the groove between thumb and index finger. Place the index, middle, ring and little fingers on four frets in a row. The finger that has the needed note presses.",
+            "bak": "Does every finger have its own fret?",
+            "kurtarma": "If the stretch is hard, try two fingers first. Rest if your hand aches.",
+            "ipucu": "Four fingers, four frets."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört basamak",
+          "anlatim": "İnce çiftte sırayla bas: işaret, orta, yüzük, serçe. Her basışta bir vuruş yap: aşağı, yukarı, aşağı, yukarı. Bunu iki kez çal.",
+          "bak": "Parmak basınca ses inceliyor mu?",
+          "kontrol": "Dört ses basamak basamak tizleşiyor.",
+          "kurtarma": "Boğuk çıkan parmağı perdeye biraz yaklaştır.",
+          "ipucu": "İşaretten serçeye.",
+          "en": {
+            "baslik": "Four steps",
+            "anlatim": "On the thin pair press in order: index, middle, ring, little. Make one stroke for each: down, up, down, up. Play this twice.",
+            "bak": "Does the pitch rise as each finger presses?",
+            "kurtarma": "If a note is dull, move that finger closer to the fret.",
+            "ipucu": "From index to little."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 52,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çık ve in",
+          "anlatim": "Dört sayıda işaretten serçeye çık, dört sayıda serçeden işarete in. Tepedeki ses iki kez arka arkaya gelir. Pena yönü baştan sona sırayla sürsün.",
+          "bak": "Tepede aynı ses iki kez geldi mi?",
+          "kontrol": "Ses bir merdiven gibi çıkıp iniyor.",
+          "kurtarma": "İnişte karışırsan yalnız inişi dört kez çal.",
+          "ipucu": "Çık dört, in dört.",
+          "en": {
+            "baslik": "Up and back",
+            "anlatim": "Climb from index to little finger in four counts, then come down from little to index in four. The top note comes twice in a row. Keep the pick alternating all the way.",
+            "bak": "Did the top note come twice?",
+            "kurtarma": "If the way down confuses you, play only that part four times.",
+            "ipucu": "Up four, down four."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 54,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "krachap-pi-5",
+      "enstruman": "krachap-pi",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Eksik vuruş kuralı",
+      "en": "The missing stroke rule",
+      "alt": "Boş yerde el yine sallanır",
+      "alt_en": "The hand keeps moving through the gap",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Birinci ses yoksa",
+          "anlatim": "Usta çalanların bir kuralı var: ölçünün ilk sesi yoksa ilk vuruş atlanır ama yönler değişmez. Birde sus, sonra yukarı, aşağı, yukarı çal. İki ölçü yap.",
+          "bak": "İlk duyulan vuruş yukarı mıydı?",
+          "kontrol": "Her ölçü bir boşlukla açılıyor, ardından üç ses geliyor.",
+          "kurtarma": "Birde elini tellere değmeden aşağı indir.",
+          "ipucu": "Sus, yukarı, aşağı, yukarı.",
+          "en": {
+            "baslik": "When the first note is missing",
+            "anlatim": "Experienced players have a rule: if the first note of a bar is missing, that stroke is skipped but the directions stay. Rest on one, then play up, down, up. Do two bars.",
+            "bak": "Was the first sound an up stroke?",
+            "kurtarma": "On one, move your hand down without touching the strings.",
+            "ipucu": "Rest, up, down, up."
+          },
+          "hedef": {
+            "vurus": "- Y A Y - Y A Y",
+            "tempo": 58,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçüncü ses yoksa",
+          "anlatim": "Aynı düşünceyi başka yere taşıyan bir alıştırma: aşağı, yukarı, sus, yukarı. İki ölçü çal. Üçte elin havada aşağı insin ki dörtte yukarı gelebilsin.",
+          "bak": "Dörtte yukarı mı vurdun?",
+          "kontrol": "Üçüncü sayıda küçük bir boşluk duyuluyor.",
+          "kurtarma": "Yön karışırsa susta “aşağı” diye fısılda.",
+          "ipucu": "Boşlukta da el iner.",
+          "en": {
+            "baslik": "When the third note is missing",
+            "anlatim": "An exercise that moves the same idea: down, up, rest, up. Play two bars. On three let the hand drop in the air so it can come up on four.",
+            "bak": "Did you strike up on four?",
+            "kurtarma": "If the direction slips, whisper “down” during the rest.",
+            "ipucu": "The hand drops even in the gap."
+          },
+          "hedef": {
+            "vurus": "A Y - Y A Y - Y",
+            "tempo": 58,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kalıp yan yana",
+          "anlatim": "Önce dolu ölçü: aşağı, yukarı, aşağı, yukarı. Sonra eksik ölçü: sus, yukarı, aşağı, yukarı. İkisini iki kez çal. İnce çiftte istediğin bir parmağı basılı tutabilirsin.",
+          "bak": "Boşluk yalnız ikinci ve dördüncü ölçüde mi?",
+          "kontrol": "Dolu ve eksik ölçüler düzenle yer değiştiriyor.",
+          "kurtarma": "Kaybolursan yalnız pena yönlerini söyle.",
+          "ipucu": "Dolu, eksik, dolu, eksik.",
+          "en": {
+            "baslik": "Two patterns side by side",
+            "anlatim": "First a full bar: down, up, down, up. Then a bar with a gap: rest, up, down, up. Play the two of them twice. You may hold any finger down on the thin pair.",
+            "bak": "Is the gap only in bars two and four?",
+            "kurtarma": "If you get lost, just say the pick directions.",
+            "ipucu": "Full, gap, full, gap."
+          },
+          "hedef": {
+            "vurus": "A Y A Y - Y A Y A Y A Y - Y A Y",
+            "tempo": 62,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "krachap-pi-6",
+      "enstruman": "krachap-pi",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Mahori için sakin ezgi",
+      "en": "A calm tune for mahori",
+      "alt": "Üçlü süs ve küçük parça",
+      "alt_en": "A triple ornament and a small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üçlü çırpış",
+          "anlatim": "Süs olarak bir sayıya üç hızlı vuruş sığdırılır: yukarı, aşağı, yukarı. İnce çiftte dene. Burada her D bir vuruştur. Bir sayı süs, bir sayı sus. Dört kez yap.",
+          "bak": "Üç vuruş ayrı ayrı duyuluyor mu?",
+          "kontrol": "Kısa bir çırpınış, sonra sessizlik var.",
+          "kurtarma": "Karışıyorsa daha yavaş çal, bilek kasılırsa dur.",
+          "ipucu": "Yukarı, aşağı, yukarı.",
+          "en": {
+            "baslik": "A triple flick",
+            "anlatim": "As an ornament three quick strokes are squeezed into one count: up, down, up. Try it on the thin pair. Here every D is one stroke. One count of ornament, one count of rest. Do it four times.",
+            "bak": "Can you hear three separate strokes?",
+            "kurtarma": "If they blur, play slower, and stop if the wrist tightens.",
+            "ipucu": "Up, down, up."
+          },
+          "hedef": {
+            "desen": "DDD---DDD---DDD---DDD---",
+            "tempo": 50,
+            "bolum": 3
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük mahori parçası",
+          "anlatim": "Bu ders için yazıldı. İnce çiftte işaret, orta, yüzük, orta; sonra yüzük, orta, işaret, işaret. Pena sırayla aşağı ve yukarı gitsin. Son sesi biraz dinle ve bir kez daha çal.",
+          "bak": "Ezgi başladığı parmakta mı bitti?",
+          "kontrol": "Sekiz ses küçük bir tepe çizip başa dönüyor.",
+          "kurtarma": "Parmaklar şaşarsa ilk dört sesi ayrı çalış.",
+          "ipucu": "Çık, dön, eve gel.",
+          "en": {
+            "baslik": "A small mahori piece",
+            "anlatim": "Written for this lesson. On the thin pair: index, middle, ring, middle; then ring, middle, index, index. Let the pick alternate down and up. Listen to the last note a little and play it once more.",
+            "bak": "Did the tune end on the finger it began with?",
+            "kurtarma": "If the fingers slip, practise the first four notes alone.",
+            "ipucu": "Climb, turn, come home."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y A Y A Y",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ezgiyi taşı",
+          "anlatim": "Eski “mahori” topluluğunda krachappi ana ezgiyi sade biçimde taşır, üç telli keman ile şarkıcı onun üstünde gezerdi. Bir arkadaşın mırıldansın, sen küçük parçayı sakince döndür.",
+          "bak": "Arkadaşının sesi seninkinin üstünde duyuluyor mu?",
+          "kontrol": "Çalgın alttan yürüyor, ses üstte dolaşıyor.",
+          "kurtarma": "Sesi bastırıyorsan daha hafif vur.",
+          "ipucu": "Sade ve sabit.",
+          "en": {
+            "baslik": "Carry the tune",
+            "anlatim": "In the old “mahori” ensemble the krachappi carried the main melody plainly while a three-string fiddle and a singer moved above it. Ask a friend to hum while you calmly repeat the small piece.",
+            "bak": "Can you hear your friend above you?",
+            "kurtarma": "If you cover the voice, strike more lightly.",
+            "ipucu": "Plain and steady."
+          }
+        }
+      ]
+    }
+  ]
+}

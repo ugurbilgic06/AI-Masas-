@@ -1,0 +1,102 @@
+{
+ "dersler": [
+  {
+   "id": "gamelan-1",
+   "enstruman": "gamelan",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Gamelan ile tanış",
+   "en": "Meet the gamelan",
+   "alt": "Tek çalgı değil, bütün bir topluluk",
+   "alt_en": "Not one instrument but a whole ensemble",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Bir orkestranın adı",
+     "anlatim": "Gamelan tek bir çalgı değildir. Endonezya'nın geleneksel vurmalı orkestrasına ve onun çalgı takımına bu ad verilir. Gonglar, madeni çubuklu çalgılar, davullar, telliler ve bambu flüt birlikte çalar.",
+     "bak": "Bir çalgı değil, bir topluluk düşündün mü?",
+     "kontrol": "Gamelandan en az üç çalgı sayabiliyorsun.",
+     "kurtarma": "Adlar karışıyorsa üç söz tut: gong, çubuk, davul.",
+     "ipucu": "Bonang, saron ve gambang gamelanın içindeki çalgılardır.",
+     "en": {
+      "baslik": "The name of an orchestra",
+      "anlatim": "Gamelan is not a single instrument. It is the name of the traditional percussion orchestra of Indonesia and of its set of instruments. Gongs, instruments with metal bars, drums, strings and a bamboo flute play together.",
+      "bak": "Did you think of an ensemble rather than one instrument?",
+      "kurtarma": "If the names get mixed up, keep three words: gong, bar, drum.",
+      "ipucu": "The bonang, the saron and the gambang are instruments inside the gamelan."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Büyük gongu bekle",
+     "anlatim": "Bir Java gamelanı kaydı aç. En büyük asılı gongun vuruşu, gongan denen uzun müzik döngüsünün bittiğini bildirir. Gözünü kapat, o derin sesi bekle ve duyunca elini kaldır. Küçük gonglar arayı böler.",
+     "bak": "İki derin gong arasında sabırla bekledin mi?",
+     "kontrol": "Derin gongu her duyduğunda elin kalkıyor.",
+     "kurtarma": "Gong uzun süre gelmezse bekle, bir döngü uzun sürebilir.",
+     "ipucu": "Ses düzeyini kulağını yormayacak kadar tut.",
+     "en": {
+      "baslik": "Wait for the great gong",
+      "anlatim": "Play a recording of a Javanese gamelan. The stroke of the largest hanging gong tells you that a long musical cycle, called a gongan, has ended. Close your eyes, wait for that deep sound and raise your hand when you hear it. Smaller gongs divide the time between.",
+      "bak": "Did you wait patiently between two deep gongs?",
+      "kurtarma": "If the gong does not come for a while, keep waiting, because a cycle can be long.",
+      "ipucu": "Keep the volume low enough not to tire your ears."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dörtlüleri çırp",
+     "anlatim": "Java gamelanında ezgiler gatra denen dört seslik kümelerle kurulur. İki kez dörde kadar say ve her sayıda hafifçe el çırp. Sekizinci çırpışta içinden derin bir gong sesi geçir.",
+     "bak": "Sekizinci çırpışa kadar eşit gittin mi?",
+     "kontrol": "Sekiz çırpış eşit aralıkla, iki dörtlü halinde duyuluyor.",
+     "kurtarma": "Sayı karışıyorsa birinci dörtlüden sonra dur, sonra ikinciyi ekle.",
+     "ipucu": "Bu bir sayma alıştırmasıdır, gerçek bir gamelan parçası değildir.",
+     "en": {
+      "baslik": "Clap the groups of four",
+      "anlatim": "In the Javanese gamelan melodies are built in groups of four notes called gatra. Count to four twice and clap softly on every number. On the eighth clap, imagine a deep gong sound in your head.",
+      "bak": "Did you stay even up to the eighth clap?",
+      "kurtarma": "If you lose count, stop after the first four, then add the second.",
+      "ipucu": "This is a counting exercise, not a real gamelan piece."
+     },
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Güçlü ve yumuşak sesler",
+     "anlatim": "Aynı kaydı yeniden dinle. Bonang, saron, davul ve gonglar güçlü sesli çalgılardır. Yaylı rebab, tahta çubuklu gambang, flüt ve şarkıcılar yumuşak yandadır. Hangi yan öne çıkıyor, dinleyerek bul.",
+     "bak": "Güçlü ve yumuşak sesleri ayırabildin mi?",
+     "kontrol": "Kaydın bir yerinde hangi yanın önde olduğunu söyleyebiliyorsun.",
+     "kurtarma": "Zorlanırsan önce yalnız insan sesini ya da flütü izle.",
+     "ipucu": "Bu ayrım, topluluğun nasıl çaldığını belirleyen önemli bir ölçüdür.",
+     "en": {
+      "baslik": "Loud and soft sounds",
+      "anlatim": "Listen to the same recording again. The bonang, saron, drums and gongs are the loud instruments. The bowed rebab, the gambang with its wooden bars, the flute and the singers are on the soft side. Listen for which side stands out.",
+      "bak": "Could you tell loud and soft sounds apart?",
+      "kurtarma": "If it is hard, follow only the voice or the flute first.",
+      "ipucu": "This division matters for the way the ensemble plays."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Çalgının yanına saygıyla otur",
+     "anlatim": "Bir gün gamelan görürsen ayakkabını çıkar, çalgıların üstünden atlama. Java'da çalanlar yerde bağdaş kurup oturur, tokmağı çoğunlukla sağ elde tutar. Takım, Kyai sanıyla ad verilen saygın bir miras sayılabilir.",
+     "bak": "Bağdaş kurunca rahat mısın?",
+     "kontrol": "Yerde bağdaş kurmuş, sakin oturuyorsun.",
+     "kurtarma": "Dizin ağrıyorsa zorlama, sandalyede otur.",
+     "ipucu": "Sormadan hiçbir gonga vurma, önce takımın sahibinden izin iste.",
+     "en": {
+      "baslik": "Sit by the instruments with respect",
+      "anlatim": "If you visit a gamelan one day, take off your shoes and never step over the instruments. In Java the players sit cross-legged on the floor and mostly hold the mallet in the right hand. A set may be a revered heirloom with a name and the title Kyai.",
+      "bak": "Are you comfortable sitting cross-legged?",
+      "kurtarma": "If your knees hurt, do not force it, sit on a chair.",
+      "ipucu": "Do not strike any gong without asking. Get permission from the owners of the set first."
+     }
+    }
+   ]
+  }
+ ]
+}

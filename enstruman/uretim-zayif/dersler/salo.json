@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "salo-1",
+      "enstruman": "salo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Yere dikilen küçük keman",
+      "en": "The little fiddle that stands on the floor",
+      "alt": "Oturuş, yay ve ilk çekiş",
+      "alt_en": "Sitting, the bow and the first stroke",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ayağını yere koy",
+          "anlatim": "Salo, Kuzey Tayland'ın hindistan cevizi gövdeli kemanıdır. Yere bağdaş kur. Çalgının alt ucunu önünde, biraz sol yanında yere daya. Alt uç sivri metal olabilir, ayağından uzak tut. Sol elin sapı başparmakla işaret parmağı arasında taşısın.",
+          "bak": "Sap dik ve sol elin gevşek mi?",
+          "kontrol": "Çalgı yerde duruyor, sol elin onu yalnız dengeliyor.",
+          "kurtarma": "Elin sıkıyorsa omzunu indir ve yeniden tut.",
+          "ipucu": "Yer taşır, el dengeler.",
+          "en": {
+            "baslik": "Stand its foot on the floor",
+            "anlatim": "The salo is a fiddle from northern Thailand with a coconut-shell body. Sit cross-legged. Rest its lower end on the floor in front of you, a little to your left. The end may be a sharp metal point, keep it away from your feet. Your left hand carries the neck between thumb and index finger.",
+            "bak": "Is the neck upright and your left hand loose?",
+            "kurtarma": "If your hand grips, lower your shoulder and hold again.",
+            "ipucu": "The floor carries, the hand balances."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yayı sağ eline al",
+          "anlatim": "Salonun yayı tellerin arasında değil, dışındadır. Yayı sağ elinde gevşek tut. Orta parmağın, yayın kıllarıyla çubuğu arasındaki boşluğa girsin. Kılları kabuğun hemen üstünde tellere değdir.",
+          "bak": "Yay tellerin önünde mi duruyor?",
+          "kontrol": "Yay elinde rahat ve kılları tele değiyor.",
+          "kurtarma": "Yay düşüyorsa başparmak ile işaret parmağını çubuğa daha iyi yerleştir.",
+          "ipucu": "Dışarıdan yay, gevşek el.",
+          "en": {
+            "baslik": "Take the bow in your right hand",
+            "anlatim": "The bow of the salo is not between the strings but outside them. Hold it loosely in your right hand. Let your middle finger slip into the space between the hair and the stick. Touch the hair to the strings just above the shell.",
+            "bak": "Is the bow in front of the strings?",
+            "kurtarma": "If the bow falls, settle thumb and index finger better on the stick.",
+            "ipucu": "Bow outside, loose hand."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çek ve it",
+          "anlatim": "A yayı dışa çekmek, Y yayı içe itmek demektir. Birde çek, ikide dur, üçte it, dörtte dur. Yay yatay bir çizgide kalsın, yukarı aşağı kaymasın. Şimdilik yalnız boş bir tele sürt.",
+          "bak": "Yayın yolu düz mü?",
+          "kontrol": "İki yönde de uzun bir ses çıkıyor.",
+          "kurtarma": "Ses gıcırdıyorsa yayı daha az bastır.",
+          "ipucu": "Çek, dur, it, dur.",
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Pull and push",
+            "anlatim": "A means pulling the bow outward, Y means pushing it inward. Pull on one, stop on two, push on three, stop on four. Keep the bow on a level line, not sliding up or down. For now bow only one open string.",
+            "bak": "Is the path of the bow straight?",
+            "kurtarma": "If it squeaks, press the bow less.",
+            "ipucu": "Pull, stop, push, stop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salo-2",
+      "enstruman": "salo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Çalgı döner, tel değişir",
+      "en": "The fiddle turns, the string changes",
+      "alt": "İki boş tel: Do ve Sol",
+      "alt_en": "Two open strings: Do and Sol",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yay durur, sap döner",
+          "anlatim": "İnce ya da kalın tele geçmek için yayı değil çalgıyı oynatırsın. Sol elinle sapı kendi çevresinde azıcık çevir. Bir yana dönünce kalın tel, öbür yana dönünce ince tel kıllara değer. Önce sessizce dene.",
+          "bak": "Yayın yerinde kalıyor mu?",
+          "kontrol": "Küçük bir dönüşle kıllar öteki tele geçiyor.",
+          "kurtarma": "İki tele birden değiyorsa biraz daha çevir.",
+          "ipucu": "Yay sabit, sap döner.",
+          "en": {
+            "baslik": "The bow stays, the neck turns",
+            "anlatim": "To reach the high or the low string you move the instrument, not the bow. Turn the neck slightly around itself with your left hand. Turned one way, the low string meets the hair, turned the other way, the high one does. Try it silently first.",
+            "bak": "Does your bow stay in place?",
+            "kurtarma": "If it touches both strings, turn a little more.",
+            "ipucu": "Bow still, neck turns."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Do ve Sol",
+          "anlatim": "Bu derslerde sık rastlanan akordu kullanıyoruz: kalın boş tel Do, ince boş tel Sol. D kalın tel, T ince tel olsun. D, sus, T, sus çal. Suslarda sapı çevir.",
+          "bak": "T, D'den açıkça ince mi?",
+          "kontrol": "İki boş tel sırayla ve temiz duyuluyor.",
+          "kurtarma": "Karışık ses çıkarsa sus sırasında daha erken çevir.",
+          "ipucu": "D kalın Do, T ince Sol.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Do and Sol",
+            "anlatim": "In these lessons we use a common tuning: the low open string is Do, the high open string is Sol. Let D be the low string and T the high string. Play D, rest, T, rest. Turn the neck during the rests.",
+            "bak": "Is T clearly higher than D?",
+            "kurtarma": "If the sounds mix, turn earlier in the rest.",
+            "ipucu": "D is low Do, T is high Sol."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kalın, bir ince",
+          "anlatim": "Şimdi D, D, T, sus çal. İlk D'de yayı çek, ikincide it, T'de yeniden çek. Sus sırasında hem sapı geri çevir hem yayı hazırla. İkinci ölçü itişle başlar.",
+          "bak": "Yay her seste yön değiştiriyor mu?",
+          "kontrol": "Üç sesin ardından düzenli bir boşluk geliyor.",
+          "kurtarma": "Yön karışırsa çek, it, çek diye sesli say.",
+          "ipucu": "Kalın, kalın, ince, sus.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two low, one high",
+            "anlatim": "Now play D, D, T, rest. Pull the bow on the first D, push on the second, pull again on T. During the rest turn the neck back and get the bow ready. The second bar starts with a push.",
+            "bak": "Does the bow change direction on every note?",
+            "kurtarma": "If the directions get mixed up, say pull, push, pull aloud.",
+            "ipucu": "Low, low, high, rest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salo-3",
+      "enstruman": "salo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kalın telde üç basamak",
+      "en": "Three steps on the low string",
+      "alt": "İşaret Re, orta parmak Mi",
+      "alt_en": "Index for Re, middle for Mi",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İşaret parmağı",
+          "anlatim": "Kalın tel boşken Do verir. Sol işaret parmağın bastırınca Re gelir. D boş Do, T işaret parmağıyla Re olsun. D, sus, T, sus çal. Salonun sapında perde yoktur, doğru yeri kulağınla ararsın.",
+          "bak": "Re, Do'dan bir basamak ince mi?",
+          "kontrol": "Boş ve basılı ses birbirinden ayrılıyor.",
+          "kurtarma": "Yanlış geliyorsa parmağını çok az kaydır ve dinle.",
+          "ipucu": "Boş Do, işaret Re.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The index finger",
+            "anlatim": "The low string gives Do when open. Pressing with the left index finger gives Re. Let D be open Do and T be Re with the index finger. Play D, rest, T, rest. The salo has no frets on its neck, you find the right spot by ear.",
+            "bak": "Is Re one step higher than Do?",
+            "kurtarma": "If it sounds wrong, move your finger very slightly and listen.",
+            "ipucu": "Open Do, index Re."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Orta parmak",
+          "anlatim": "Orta parmak Mi verir, ona K diyelim. Sırayla çık: D Do, T Re, K Mi, sonra sus. Orta parmağın inerken işaret parmağın yerinde kalabilir. İki kez çal.",
+          "bak": "K en ince ses mi?",
+          "kontrol": "Do, Re, Mi merdiveni duyuluyor.",
+          "kurtarma": "Parmakların gerginse ellerini açıp kapat ve yeniden başla.",
+          "ipucu": "Do, Re, Mi, sus.",
+          "hedef": {
+            "desen": "DTK-DTK-",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The middle finger",
+            "anlatim": "The middle finger gives Mi, let us call it K. Climb in order: D Do, T Re, K Mi, then rest. Your index finger may stay in place as the middle finger comes down. Play it twice.",
+            "bak": "Is K the highest sound?",
+            "kurtarma": "If your fingers are tense, open and close your hands and start again.",
+            "ipucu": "Do, Re, Mi, rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çık ve in",
+          "anlatim": "Şimdi geri dönüş de var: D, T, K, T, sonra D ve üç sus. Her seste yay yön değiştirsin. Son Do'dan sonra yayı telden kaldırmadan durdur.",
+          "bak": "İnerken Re aynı yerde mi?",
+          "kontrol": "Çıkışta ve inişte Re aynı yükseklikte.",
+          "kurtarma": "Re farklı çıkıyorsa yalnız T ile D arasında gidip gel.",
+          "ipucu": "Do Re Mi Re Do.",
+          "hedef": {
+            "desen": "DTKTD---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "Now there is a way back: D, T, K, T, then D and three rests. Change the bow direction on every note. After the last Do stop the bow without lifting it.",
+            "bak": "Is Re in the same place on the way down?",
+            "kurtarma": "If Re comes out different, go back and forth between T and D only.",
+            "ipucu": "Do Re Mi Re Do."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salo-4",
+      "enstruman": "salo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Aynı parmaklar, ince tel",
+      "en": "Same fingers, high string",
+      "alt": "Sol, La, Si",
+      "alt_en": "Sol, La, Ti",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol ve La",
+          "anlatim": "İnce telde aynı parmak düzeni yeni sesler verir. Boş tel Sol, işaret parmağı La. Bu derste D Sol, T La demektir. D, T, D, sus çal. Sapı ince tele dönük tut.",
+          "bak": "Yalnız ince tel mi ses veriyor?",
+          "kontrol": "Sol, La, Sol temiz duyuluyor.",
+          "kurtarma": "Kalın tel karışıyorsa sapı biraz daha çevir.",
+          "ipucu": "Boş Sol, işaret La.",
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 58,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Sol and La",
+            "anlatim": "On the high string the same fingering gives new notes. The open string is Sol, the index finger gives La. In this lesson D means Sol and T means La. Play D, T, D, rest. Keep the neck turned to the high string.",
+            "bak": "Is only the high string sounding?",
+            "kurtarma": "If the low string mixes in, turn the neck a little more.",
+            "ipucu": "Open Sol, index La."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Orta parmakla Si",
+          "anlatim": "Orta parmak ince telde Si verir, K o olsun. Çal: K, T, D, sus. Yukarıdan aşağı iniyorsun. İki kez yap ve son Sol'ü her seferinde boş telde bul.",
+          "bak": "İlk ses en ince olanı mı?",
+          "kontrol": "Si, La, Sol iniyor.",
+          "kurtarma": "Parmak kaldırınca ses kesiliyorsa yayı durdurma.",
+          "ipucu": "Orta, işaret, boş.",
+          "hedef": {
+            "desen": "KTD-KTD-",
+            "tempo": 58,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Ti with the middle finger",
+            "anlatim": "The middle finger on the high string gives Ti, let that be K. Play K, T, D, rest. You are coming down from the top. Do it twice and find the last Sol on the open string each time.",
+            "bak": "Is the first sound the highest?",
+            "kurtarma": "If the sound breaks when you lift a finger, do not stop the bow.",
+            "ipucu": "Middle, index, open."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa kısa uzun",
+          "anlatim": "D Sol, T La, K Si. Kalıp: D, D, K, sus, T, T, D, sus. Aynı sesi iki kez çalarken yay bir çeker bir iter. Bu ders için yazılmış bir alıştırmadır.",
+          "bak": "Çift sesler birbirinden ayrı duyuluyor mu?",
+          "kontrol": "İki cümle var, ikincisi boş telde bitiyor.",
+          "kurtarma": "Çiftler birleşiyorsa yön değişiminde yayı kısa bir an durdur.",
+          "ipucu": "Aynı ses, iki yön.",
+          "hedef": {
+            "desen": "DDK-TTD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Short, short, long",
+            "anlatim": "D is Sol, T is La, K is Ti. The pattern is D, D, K, rest, T, T, D, rest. When you play the same note twice the bow pulls once and pushes once. It is an exercise written for this lesson.",
+            "bak": "Do you hear the double notes as separate?",
+            "kurtarma": "If the pairs melt together, stop the bow briefly at each change.",
+            "ipucu": "Same note, two directions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salo-5",
+      "enstruman": "salo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yay hızlanır, parmak titrer",
+      "en": "The bow speeds up, the finger flutters",
+      "alt": "İkiye bölme ve süsler",
+      "alt_en": "Splitting the beat and ornaments",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dört yön",
+          "anlatim": "Hiç durmadan çek ve it: A, Y, A, Y. Önce boş ince telde, sonra boş kalın telde bir ölçü çal. Yayın ortasındaki kısa bir bölümü kullan. Çekiş ve itiş eşit güçte olsun.",
+          "bak": "İtiş çekiş kadar dolgun mu?",
+          "kontrol": "Sekiz eşit ses, iki ayrı tel duyuluyor.",
+          "kurtarma": "İtiş zayıfsa yalnız Y sesini dört kez çal.",
+          "ipucu": "Kısa yay, eşit güç.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Four directions",
+            "anlatim": "Pull and push without a stop: A, Y, A, Y. Play one bar on the open high string, then one bar on the open low string. Use a short part in the middle of the bow. Make the pull and the push equally strong.",
+            "bak": "Is the push as full as the pull?",
+            "kurtarma": "If the push is weak, play only the Y stroke four times.",
+            "ipucu": "Short bow, equal strength."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sayıya iki ses",
+          "anlatim": "Şimdi her sayıya iki ses sığacak. D boş Sol, T işaret parmağıyla La. Bir ve iki ve diye say. Birinci sayıda D D, ikinci sayıda T sus, üçüncüde D D, dördüncüde T sus çal.",
+          "bak": "İki kısa ses bir sayıya sığıyor mu?",
+          "kontrol": "Hızlı çift, ardından tek ses düzenle dönüyor.",
+          "kurtarma": "Yetişemiyorsan tempoyu yarıya indir.",
+          "ipucu": "Bir ve: iki kısa yay.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 48,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Two notes per beat",
+            "anlatim": "Now two notes fit into each count. D is open Sol, T is La with the index finger. Count one and two and. Play D D on count one, T rest on count two, D D on three, T rest on four.",
+            "bak": "Do the two short notes fit into one count?",
+            "kurtarma": "If you cannot keep up, halve the speed.",
+            "ipucu": "One and: two short bows."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çırpınan parmak",
+          "anlatim": "Uzun seste bir sonraki parmağı tele hızlı hızlı dokundurmak salonun ünlü süsüdür. Boş ince telde birde uzun bir çekişe başla, dörde dek sürdür. Çizgiler burada sesin sürdüğü sayılardır. Bu sırada orta parmağın tele hafifçe çırpsın. İkinci ölçüde it.",
+          "bak": "Parmağın bastırmadan mı dokunuyor?",
+          "kontrol": "Düz ses yerine titreyen bir ses duyuluyor.",
+          "kurtarma": "Yay titriyorsa önce süssüz uzun ses çal.",
+          "ipucu": "Yay sakin, parmak kelebek.",
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 50,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The fluttering finger",
+            "anlatim": "Quickly tapping the string with the next finger during a long note is the salo's famous ornament. On the open high string start a long pull on one and carry it to four. Here the dashes are counts where the sound goes on. Meanwhile let your middle finger tap the string lightly. Push in the second bar.",
+            "bak": "Does your finger touch without pressing?",
+            "kurtarma": "If the bow shakes, first play the long note without the ornament.",
+            "ipucu": "Calm bow, butterfly finger."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salo-6",
+      "enstruman": "salo",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Topluluğu başlatan ses",
+      "en": "The voice that starts the band",
+      "alt": "Dinle, sor, küçük parça",
+      "alt_en": "Listen, ask, a small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önde giden salo",
+          "anlatim": "Toplulukta ezgiye önce salo başlar, sueng ve flüt ona katılır. \"สะล้อ\" yazıp bir kayıt bul. Kuzey Tayland ezgilerinden Prasat Wai iyi bir seçimdir. Titreyen parmak süslerini ve yay dönüşlerini dinle.",
+          "bak": "İlk ses yaylı çalgıdan mı geliyor?",
+          "kontrol": "En az bir titreyen uzun ses yakaladın.",
+          "kurtarma": "Çok çalgı varsa salo solosu ara.",
+          "ipucu": "Salo başlar, ötekiler gelir.",
+          "en": {
+            "baslik": "The salo goes first",
+            "anlatim": "In the ensemble the salo starts the tune and the sueng and flute join in. Search for \"สะล้อ\" and find a recording. The northern Thai tune Prasat Wai is a good choice. Listen for the fluttering finger ornaments and the bow changes.",
+            "bak": "Does the first sound come from the fiddle?",
+            "kurtarma": "If there are many instruments, look for a salo solo.",
+            "ipucu": "The salo starts, the others come."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Kalın telde: D Do, T Re, K Mi. Soru: D, T, K, sus. Cevap: K, T, D, sus. Soru Mi'de asılı kalır, cevap boş telde dinlenir. Her susta yayı durdur ama kaldırma.",
+          "bak": "Cevap sorunun tersi gibi mi?",
+          "kontrol": "Soru yukarıda, cevap aşağıda bitiyor.",
+          "kurtarma": "Zorsa soruyu çal, cevabı önce söyle.",
+          "ipucu": "Çık ve sor, in ve cevapla.",
+          "hedef": {
+            "desen": "DTK-KTD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "On the low string: D Do, T Re, K Mi. Question: D, T, K, rest. Answer: K, T, D, rest. The question hangs on Mi, the answer rests on the open string. Stop the bow at each rest but do not lift it.",
+            "bak": "Does the answer mirror the question?",
+            "kurtarma": "If it is hard, play the question and sing the answer first.",
+            "ipucu": "Climb and ask, fall and answer."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük parça",
+          "anlatim": "Kalın telde dört ölçü: D D T sus, K T D sus, D T K T, D sus sus sus. Do, Re ve Mi yeter. Son Do'da uzun bir yay çek. Bu parça geleneksel değil, bu ders için yazıldı.",
+          "bak": "Parça boş telde mi bitiyor?",
+          "kontrol": "Dört ölçü aynı hızda ilerliyor.",
+          "kurtarma": "Üçüncü ölçü zorsa onu tek başına çalış.",
+          "ipucu": "Son Do uzun kalsın.",
+          "hedef": {
+            "desen": "DDT-KTD-DTKTD---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "Four bars on the low string: D D T rest, K T D rest, D T K T, D rest rest rest. Do, Re and Mi are enough. Draw a long bow on the last Do. This piece is not traditional, it was written for this lesson.",
+            "bak": "Does the piece end on the open string?",
+            "kurtarma": "If the third bar is hard, practise it alone.",
+            "ipucu": "Let the last Do stay long."
+          }
+        }
+      ]
+    }
+  ]
+}

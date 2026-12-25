@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "saung-1",
+      "enstruman": "saung",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kucaktaki kayık",
+      "en": "The boat in your lap",
+      "alt": "Oturuş, sağ el ve ilk tel",
+      "alt_en": "Sitting, the right hand and the first string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yere otur, gövdeyi yatır",
+          "anlatim": "Saung, Myanmar'ın kavisli arpıdır. Yere bağdaş kur. Kayık biçimli gövdeyi kucağına yatır, kavisli boyun solunda kalsın. Sağ elin tellere dışarıdan, sol elin iç yandan yaklaşsın.",
+          "bak": "Boyun sol yanında mı?",
+          "kontrol": "Gövde kucağında duruyor, teller iki elinin arasında.",
+          "kurtarma": "Gövde sallanıyorsa bacaklarını biraz yaklaştır.",
+          "ipucu": "Kucakta gövde, solda boyun.",
+          "en": {
+            "baslik": "Sit down, lay the body flat",
+            "anlatim": "The saung is the arched harp of Myanmar. Sit cross-legged on the floor. Lay the boat-shaped body in your lap with the curved neck on your left. Your right hand comes to the strings from the outside, your left hand from the inside.",
+            "bak": "Is the neck on your left side?",
+            "kurtarma": "If the body rocks, bring your legs a little closer.",
+            "ipucu": "Body in the lap, neck on the left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki parmaklı el",
+          "anlatim": "Sağ elde yalnız başparmak ve işaret parmağı çalar. Elini düz tut ve tellerin yönünü izlesin. Tele başparmağın iç köşesiyle dokun, sonra işaret parmağının ucuyla. Henüz çekme.",
+          "bak": "Öteki üç parmağın düz ve sakin mi?",
+          "kontrol": "İki parmağın tele ayrı ayrı dokunuyor.",
+          "kurtarma": "Elin yumruk oluyorsa parmaklarını bir kez uzat ve yeniden koy.",
+          "ipucu": "Düz el, iki parmak.",
+          "en": {
+            "baslik": "A two-finger hand",
+            "anlatim": "In the right hand only the thumb and index finger play. Keep the hand flat and let it follow the direction of the strings. Touch a string with the inner corner of your thumb, then with the tip of your index finger. Do not pluck yet.",
+            "bak": "Are the other three fingers straight and calm?",
+            "kurtarma": "If your hand turns into a fist, stretch the fingers once and place them again.",
+            "ipucu": "Flat hand, two fingers."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Altıncı telin sesi",
+          "anlatim": "Pale akordunda en ince tel bir numaradır, altıncı tel G4 yani Sol verir. O teli başparmağınla dört kez çek, her ses iki sayı sürsün. Çalgın başka akortluysa sesi yalnız kendi içinde dinle.",
+          "bak": "Ses iki sayı boyunca çınlıyor mu?",
+          "kontrol": "Dört uzun ve eşit ses duyuluyor.",
+          "kurtarma": "Ses kısaysa parmağını çektikten sonra telden uzaklaştır.",
+          "ipucu": "İnceden say: altıncı tel.",
+          "hedef": {
+            "notalar": "G4 G4 G4 G4",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The sixth string",
+            "anlatim": "In the pale tuning the highest string is number one and the sixth string gives G4, the note G. Pluck it four times with your thumb and let each sound last two counts. If your harp is tuned differently, just listen to its own sound.",
+            "bak": "Does the sound ring for two counts?",
+            "kurtarma": "If the sound is short, move the finger away after plucking.",
+            "ipucu": "Count from the high side: string six."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saung-2",
+      "enstruman": "saung",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki parmak konuşur",
+      "en": "Two fingers speak",
+      "alt": "Sırayla ve birlikte",
+      "alt_en": "In turn and together",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Başparmak, işaret",
+          "anlatim": "Yan yana iki tel seç ve her parmağa birini ver. D başparmak, T işaret parmağı demektir. D, sus, T, sus çal. İki parmağın sesi eşit güçte olsun.",
+          "bak": "Hangi parmak daha zayıf çalıyor?",
+          "kontrol": "İki ayrı tel sırayla duyuluyor.",
+          "kurtarma": "Biri zayıfsa yalnız onunla dört kez çal.",
+          "ipucu": "D başparmak, T işaret.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Thumb, index",
+            "anlatim": "Choose two neighbouring strings and give one to each finger. D means the thumb, T means the index finger. Play D, rest, T, rest. Make both fingers equally strong.",
+            "bak": "Which finger plays more weakly?",
+            "kurtarma": "If one is weak, play four times with that one alone.",
+            "ipucu": "D thumb, T index."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Beklemeden",
+          "anlatim": "Şimdi susu kaldır: D, T, D, sus. Sonra T, D, T, sus. İlk ölçü başparmakla, ikincisi işaret parmağıyla başlar. Bu bir alıştırmadır.",
+          "bak": "İkinci ölçü işaret parmağıyla mı başladı?",
+          "kontrol": "İki ölçü birbirinin tersi gibi geliyor.",
+          "kurtarma": "Karışırsa yalnız ilk ölçüyü dört kez çal.",
+          "ipucu": "Bir düz, bir ters.",
+          "hedef": {
+            "desen": "DTD-TDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "No waiting",
+            "anlatim": "Now remove the rest: D, T, D, rest. Then T, D, T, rest. The first bar starts with the thumb, the second with the index finger. This is an exercise.",
+            "bak": "Did the second bar start with the index finger?",
+            "kurtarma": "If they get mixed up, play only the first bar four times.",
+            "ipucu": "One way, then the other."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki tel birden",
+          "anlatim": "İki parmağını iki tele koy ve aynı anda çek. Birde çal, üçe kadar çınlat, dörtte iki teli sol elinle hafifçe sustur. İki ölçü yap.",
+          "bak": "İki ses tek anda mı başlıyor?",
+          "kontrol": "Birlikte başlayan ve dörtte kesilen bir çift ses duyuluyor.",
+          "kurtarma": "Sesler peş peşe geliyorsa çekmeden önce iki tele birlikte dokun.",
+          "ipucu": "Birlikte çek, dörtte sustur.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two strings together",
+            "anlatim": "Place both fingers on two strings and pluck them at the same moment. Play on one, let it ring until three and gently mute both strings with your left hand on four. Do two bars.",
+            "bak": "Do the two sounds start together?",
+            "kurtarma": "If they come one after the other, touch both strings before you pluck.",
+            "ipucu": "Pluck together, mute on four."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saung-3",
+      "enstruman": "saung",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Beş sesli merdiven",
+      "en": "The five-step ladder",
+      "alt": "Do, Re, Mi, Sol, La",
+      "alt_en": "C, D, E, G, A",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Üç kalın basamak",
+          "anlatim": "Pale akordunda dokuzuncu tel C4, sekizinci D4, yedinci E4 verir. Sırayla çık: C4, D4, E4, sonra D4 ve C4. Son ses dört sayı sürsün. Parmaklarını dönüşümlü kullanabilirsin.",
+          "bak": "Tel numarası küçüldükçe ses inceliyor mu?",
+          "kontrol": "Üç basamak çıkıp aynı yoldan iniyorsun.",
+          "kurtarma": "Yanlış tele değersen önce üç teli gözünle bul.",
+          "ipucu": "Dokuz, sekiz, yedi.",
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Three low steps",
+            "anlatim": "In the pale tuning the ninth string gives C4, the eighth D4 and the seventh E4. Climb C4, D4, E4, then D4 and C4. Let the last note last four counts. You may alternate your fingers.",
+            "bak": "Does the sound get higher as the string number gets smaller?",
+            "kurtarma": "If you hit the wrong string, first find the three strings with your eyes.",
+            "ipucu": "Nine, eight, seven."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol ve La",
+          "anlatim": "Altıncı tel G4, beşinci tel A4 verir. Bu akortta araya Fa girmez, teller Mi'den Sol'e atlar. Çal: E4, G4, A4, G4, sonra E4 dört sayı.",
+          "bak": "Mi ile Sol arasındaki aralık daha geniş mi?",
+          "kontrol": "La en ince ses, cümle Mi'de dinleniyor.",
+          "kurtarma": "Ses kesik kesikse parmağını telden daha geç kaldırma, hemen çek.",
+          "ipucu": "Yedi, altı, beş.",
+          "hedef": {
+            "notalar": "E4 G4 A4 G4 E4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "G and A",
+            "anlatim": "The sixth string gives G4, the fifth A4. There is no F here in this tuning, the strings jump from E to G. Play E4, G4, A4, G4, then E4 for four counts.",
+            "bak": "Is the gap between E and G wider?",
+            "kurtarma": "If the sound is choppy, do not linger on the string, pluck at once.",
+            "ipucu": "Seven, six, five."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beş ses bir arada",
+          "anlatim": "Merdivenin tümünü çık: C4 D4 E4 G4, her biri bir sayı, A4 dört sayı. Sonra aynı yoldan in: G4 E4 D4, birer sayı, C4 beş sayı. Tel sayıları dokuzdan beşe, sonra geri.",
+          "bak": "İnişte hiçbir teli atlamadın mı?",
+          "kontrol": "Yukarı ve aşağı aynı beş ses duyuluyor.",
+          "kurtarma": "Zorsa çıkışı ve inişi ayrı ayrı çalış.",
+          "ipucu": "Beş tel, tek yol.",
+          "hedef": {
+            "notalar": "C4 D4 E4 G4 A4 G4 E4 D4 C4",
+            "sureler": "1 1 1 1 4 1 1 1 5",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "All five notes",
+            "anlatim": "Climb the whole ladder: C4 D4 E4 G4, one count each, A4 for four counts. Then come down the same way: G4 E4 D4, one count each, C4 for five counts. The strings go from nine to five and back.",
+            "bak": "Did you skip no string on the way down?",
+            "kurtarma": "If it is hard, practise going up and coming down apart.",
+            "ipucu": "Five strings, one path."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saung-4",
+      "enstruman": "saung",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sol elin sessizliği",
+      "en": "The silence of the left hand",
+      "alt": "Teli susturmak",
+      "alt_en": "Damping the string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İçeriden dokun",
+          "anlatim": "Sağ el çalar, sol el ise teli iç yandan susturur. Böylece hızlı sesler birbirine karışmaz. Sağ elinle bir tel çek, sol parmağını aynı tele yavaşça değdir ve sesi kes.",
+          "bak": "Dokununca ses hemen bitiyor mu?",
+          "kontrol": "Sesin bittiği anı sen seçiyorsun.",
+          "kurtarma": "Tıkırtı geliyorsa daha yumuşak dokun.",
+          "ipucu": "Sağ başlatır, sol bitirir.",
+          "en": {
+            "baslik": "Touch from the inside",
+            "anlatim": "The right hand plays and the left hand mutes the string from the inside. This keeps fast notes from running together. Pluck a string with your right hand, touch the same string softly with a left finger and stop the sound.",
+            "bak": "Does the sound end as soon as you touch?",
+            "kurtarma": "If you hear a click, touch more softly.",
+            "ipucu": "Right starts, left ends."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa sesler",
+          "anlatim": "Bir teli birde ve üçte çek. Hemen ikide ve dörtte sol elinle sustur. X çekiş, çizgi susturma anıdır. Sessizlik de vuruş kadar düzenli olsun.",
+          "bak": "İkide ve dörtte tam sessizlik var mı?",
+          "kontrol": "Ses ve sessizlik eşit uzunlukta.",
+          "kurtarma": "Sol el geç kalıyorsa tempoyu düşür.",
+          "ipucu": "Çek, sustur, çek, sustur.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Short notes",
+            "anlatim": "Pluck one string on one and three. Mute it with your left hand right on two and four. X is a pluck, the dash is the moment of muting. Let the silence be as regular as the beat.",
+            "bak": "Is there full silence on two and four?",
+            "kurtarma": "If the left hand is late, slow down.",
+            "ipucu": "Pluck, mute, pluck, mute."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "C4 D4 E4 seslerini birer sayı çal ve her birini yenisi gelirken sustur. G4 iki sayı çınlasın. Sonra E4 bir sayı, C4 iki sayı. Susturulan sesler merdiven gibi ayrı dursun.",
+          "bak": "Eski ses yenisine karışıyor mu?",
+          "kontrol": "Kısa sesler temiz, G4 uzun duyuluyor.",
+          "kurtarma": "Karışıyorsa yalnız ilk iki sesle dene.",
+          "ipucu": "Yeni ses gelir, eskisi susar.",
+          "hedef": {
+            "notalar": "C4 D4 E4 G4 E4 C4",
+            "sureler": "1 1 1 2 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "Play C4 D4 E4 one count each and mute each one as the next arrives. Let G4 ring for two counts. Then E4 for one count and C4 for two. The muted notes should stand apart like steps.",
+            "bak": "Does the old note blur into the new one?",
+            "kurtarma": "If they blur, try with just the first two notes.",
+            "ipucu": "The new note comes, the old one stops."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saung-5",
+      "enstruman": "saung",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İnce teller ve esneyen ses",
+      "en": "High strings and a bending note",
+      "alt": "Oktav ve sol başparmak",
+      "alt_en": "The octave and the left thumb",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yukarıdaki kardeşler",
+          "anlatim": "Pale akordunda dördüncü tel C5, üçüncü D5, ikinci E5 verir. Kalın C4 ile ince C5 aynı adlı, farklı yükseklikte iki sestir. Çal: C4, C5, D4, D5, E4, E5, her biri bir sayı, sonra C5 iki sayı.",
+          "bak": "Her çiftte ikinci ses daha ince mi?",
+          "kontrol": "Aynı adlı sesleri çift olarak duyuyorsun.",
+          "kurtarma": "Uzak teli kaçırıyorsan önce yalnız C4 ve C5 çal.",
+          "ipucu": "Dokuz ile dört, sekiz ile üç, yedi ile iki.",
+          "hedef": {
+            "notalar": "C4 C5 D4 D5 E4 E5 C5",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "The siblings above",
+            "anlatim": "In the pale tuning the fourth string gives C5, the third D5 and the second E5. Low C4 and high C5 have the same name at different heights. Play C4, C5, D4, D5, E4, E5, one count each, then C5 for two counts.",
+            "bak": "Is the second sound higher in each pair?",
+            "kurtarma": "If you miss the far string, first play only C4 and C5.",
+            "ipucu": "Nine with four, eight with three, seven with two."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Başparmakla yükselt",
+          "anlatim": "Sol başparmağının tırnağını tele iç yandan bastırırsan tel gerilir ve ses yükselir. Bir teli birde boş çek. Üçte aynı teli başparmağınla hafifçe bastırıp yeniden çek. Zorlama, tel kopabilir.",
+          "bak": "Bastırınca ses inceliyor mu?",
+          "kontrol": "Birinci ses kalın, üçüncü sayıdaki ses biraz daha ince.",
+          "kurtarma": "Değişmiyorsa boyna yakın bastırmayı dene.",
+          "ipucu": "Boş, bekle, basılı, bekle.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 50,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Raise it with the thumb",
+            "anlatim": "If you press your left thumbnail against a string from the inside, the string tightens and the pitch rises. Pluck a string open on one. On three press the same string lightly with the thumb and pluck again. Do not force it, a string can break.",
+            "bak": "Does the sound get higher when you press?",
+            "kurtarma": "If nothing changes, try pressing close to the neck.",
+            "ipucu": "Open, wait, pressed, wait."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce tellerde cümle",
+          "anlatim": "Şimdi üstte kısa bir cümle: C5 D5 E5 birer sayı, G5 iki sayı. G5 en ince, birinci teldir. Sonra E5 D5 birer sayı, C5 iki sayı, A4 bir sayı, G4 iki sayı.",
+          "bak": "G5 cümlenin tepesi mi?",
+          "kontrol": "Cümle tepeye çıkıyor ve altıncı telde iniyor.",
+          "kurtarma": "Zorsa G5'ten sonra kısa bir ara ver.",
+          "ipucu": "Dört, üç, iki, bir ve geri.",
+          "hedef": {
+            "notalar": "C5 D5 E5 G5 E5 D5 C5 A4 G4",
+            "sureler": "1 1 1 2 1 1 2 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A phrase on the high strings",
+            "anlatim": "Now a short phrase above: C5 D5 E5 one count each, G5 for two counts. G5 is the highest, string one. Then E5 D5 one count each, C5 for two counts, A4 for one count, G4 for two counts.",
+            "bak": "Is G5 the top of the phrase?",
+            "kurtarma": "If it is hard, take a short break after G5.",
+            "ipucu": "Four, three, two, one and back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saung-6",
+      "enstruman": "saung",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Şarkıcının yanında",
+      "en": "Beside the singer",
+      "alt": "Zil, tahta ve küçük parça",
+      "alt_en": "Bell, clapper and a small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Zamanı kim tutar?",
+          "anlatim": "Saung çoğunlukla bir şarkıcıya eşlik eder. Şarkıcı elindeki küçük zille ve bambu şakşakla ölçüyü gösterir. \"saung gauk\" yazıp şarkılı bir kayıt bul. Zili, tahta sesini ve arpı ayrı ayrı dinle.",
+          "bak": "Zil ile tahta aynı anda mı geliyor?",
+          "kontrol": "Üç sesi de en az birer kez ayırt ettin.",
+          "kurtarma": "Yalnız arp varsa adına Mahagita ekleyip ara.",
+          "ipucu": "Şarkıcı sayar, arp sarar.",
+          "en": {
+            "baslik": "Who keeps the time?",
+            "anlatim": "The saung usually accompanies a singer. The singer marks the beat with a small bell and a bamboo clapper. Search for \"saung gauk\" and find a recording with singing. Listen for the bell, the wooden sound and the harp separately.",
+            "bak": "Do the bell and the clapper come together?",
+            "kurtarma": "If you find only harp, add the word Mahagita to your search.",
+            "ipucu": "The singer counts, the harp surrounds."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Soru: C4 E4 G4 birer sayı, A4 bir sayı. Cevap: G4 E4 D4 birer sayı, C4 bir sayı. Soru dört sayı, cevap dört sayıdır. Soru yukarıda, cevap aşağıda biter.",
+          "bak": "İki cümle eşit uzunlukta mı?",
+          "kontrol": "Soru La'da kalıyor, cevap Do'da kapanıyor.",
+          "kurtarma": "Araya kısa bir nefes koy, sonra sürdür.",
+          "ipucu": "Dört sayı sor, dört sayı cevapla.",
+          "hedef": {
+            "notalar": "C4 E4 G4 A4 G4 E4 D4 C4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "Question: C4 E4 G4 one count each, A4 one count. Answer: G4 E4 D4 one count each, C4 one count. The question has four counts and so does the answer. The question ends high, the answer ends low.",
+            "bak": "Are the two phrases equally long?",
+            "kurtarma": "Put a short breath between them, then go on.",
+            "ipucu": "Ask for four, answer for four."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük parça",
+          "anlatim": "Son parça: G4 A4 birer sayı, C5 iki sayı. A4 G4 birer sayı, E4 iki sayı. D4 E4 birer sayı, G4 iki sayı. E4 D4 birer sayı, C4 iki sayı. Bu ezgi geleneksel değil, bu ders için yazıldı.",
+          "bak": "Her cümlenin son sesi uzun mu?",
+          "kontrol": "Dört küçük cümle dokuzuncu telde kapanıyor.",
+          "kurtarma": "Cümleleri önce tek tek çal, sonra birleştir.",
+          "ipucu": "İki kısa, bir uzun, dört kez.",
+          "hedef": {
+            "notalar": "G4 A4 C5 A4 G4 E4 D4 E4 G4 E4 D4 C4",
+            "sureler": "1 1 2 1 1 2 1 1 2 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "The last piece: G4 A4 one count each, C5 two counts. A4 G4 one each, E4 two. D4 E4 one each, G4 two. E4 D4 one each, C4 two. This tune is not traditional, it was written for this lesson.",
+            "bak": "Is the last note of each phrase long?",
+            "kurtarma": "Play the phrases one by one first, then join them.",
+            "ipucu": "Two short, one long, four times."
+          }
+        }
+      ]
+    }
+  ]
+}

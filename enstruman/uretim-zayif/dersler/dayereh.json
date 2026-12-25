@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "dayereh-1",
+      "enstruman": "dayereh",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Elinde bir çember",
+      "en": "A circle in your hand",
+      "alt": "Tutuş, kalın ses ve ince ses",
+      "alt_en": "The hold, the low sound and the high sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kasnağı sol elinle tut",
+          "anlatim": "Dayereh, İran'dan Orta Asya'ya kadar çalınan tek derili çerçeve davuldur. Kasnağını sol elinle tut, deri sağ eline baksın. Sol parmakların kasnağın kenarında oynayabilecek kadar serbest kalsın.",
+          "bak": "Sol parmaklarını kıpırdatabiliyor musun?",
+          "kontrol": "Davul sol elinde duruyor, sağ elin deriye rahat ulaşıyor.",
+          "kurtarma": "Bileğin yorulursa davulu indir ve kısa bir ara ver.",
+          "ipucu": "Sol tutar, sağ konuşur.",
+          "en": {
+            "baslik": "Hold the frame in your left hand",
+            "anlatim": "The dayereh is a one-skin frame drum played from Iran to Central Asia. Hold the frame in your left hand with the skin facing your right hand. Keep the left fingers free enough to move on the edge of the frame.",
+            "bak": "Can you wiggle your left fingers?",
+            "kurtarma": "If your wrist gets tired, lower the drum and take a short break.",
+            "ipucu": "Left holds, right speaks."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bum: ortaya doğru",
+          "anlatim": "Özbek çalıcılar kalın sese bum der. Sağ parmaklarını uzat ve derinin ortasına yakın yere vur, sonra elini hemen çek. D bum demektir. Birde ve üçte vur, ikide ve dörtte dinle.",
+          "bak": "Parmakların uzun ve gevşek mi?",
+          "kontrol": "Kalın, yuvarlak bir ses iki kez duyuluyor.",
+          "kurtarma": "Ses boğuksa elini deride bırakmadan geri çek.",
+          "ipucu": "Uzun parmak, orta yer.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Bum: toward the middle",
+            "anlatim": "Uzbek players call the low sound bum. Stretch your right fingers and strike the skin near the middle, then lift the hand at once. D means bum. Strike on one and three, listen on two and four.",
+            "bak": "Are your fingers long and loose?",
+            "kurtarma": "If the sound is dull, lift your hand off the skin sooner.",
+            "ipucu": "Long fingers, middle area."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bak: kenara yakın",
+          "anlatim": "İnce sese bak denir. Onu kasnağa yakın yerde, parmaklarınla çal. T bak demektir. Şimdi D, sus, T, sus: önce ortaya yakın, sonra kenara yakın vur.",
+          "bak": "T, D'den açıkça ince mi?",
+          "kontrol": "Kalın ve ince ses sırayla geliyor.",
+          "kurtarma": "İki ses benziyorsa elini kasnağa biraz daha yaklaştır.",
+          "ipucu": "Orta kalın, kenar ince.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Bak: near the edge",
+            "anlatim": "The high sound is called bak. Play it with your fingers close to the frame. T means bak. Now D, rest, T, rest: strike first near the middle, then near the edge.",
+            "bak": "Is T clearly higher than D?",
+            "kurtarma": "If the two sounds are alike, move your hand closer to the frame.",
+            "ipucu": "Middle low, edge high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dayereh-2",
+      "enstruman": "dayereh",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Gup, ist, taq, ist",
+      "en": "Gup, ist, taq, ist",
+      "alt": "Söylenen ritim",
+      "alt_en": "Rhythm that is spoken",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Önce el çırp",
+          "anlatim": "Ritim ustaları vuruşları hecelerle söyler, susa ist derler. Davulu bırak ve söyle: gup, ist, taq, ist. Gup ve taq derken el çırp, ist derken ellerini açık tut. X çırpma, çizgi ist'tir.",
+          "bak": "Ist derken ellerin sessiz mi?",
+          "kontrol": "Birde ve üçte çırpıyor, arada ist diyorsun.",
+          "kurtarma": "Karışırsa önce yalnız heceleri söyle.",
+          "ipucu": "Ist de bir vuruş kadar uzundur.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Clap first",
+            "anlatim": "Rhythm masters speak the strokes as syllables and call the rest ist. Put the drum down and say: gup, ist, taq, ist. Clap on gup and taq, keep your hands open on ist. X is a clap, the dash is ist.",
+            "bak": "Are your hands silent on ist?",
+            "kurtarma": "If you get mixed up, just say the syllables first.",
+            "ipucu": "Ist is as long as a stroke."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Geleneksel kalıbı çal",
+          "anlatim": "Bu hece dizisi Harezm makamlarının Tani maqom bölümünde anılan yalın usuldür. Gup için D, taq için T çal: D, sus, T, sus. Vururken heceleri söylemeyi sürdür.",
+          "bak": "Söylediğin hece ile vuruşun aynı anda mı?",
+          "kontrol": "Gup kalın, taq ince, ist sessiz geliyor.",
+          "kurtarma": "Ağzın ve elin ayrılıyorsa daha yavaş söyle.",
+          "ipucu": "Söyle ve aynı anda çal.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play the traditional pattern",
+            "anlatim": "This row of syllables is the plain usul named for the Tani maqom section of the Khorezm maqoms. Play D for gup and T for taq: D, rest, T, rest. Keep saying the syllables while you strike.",
+            "bak": "Do your syllable and your stroke fall together?",
+            "kurtarma": "If mouth and hand drift apart, speak more slowly.",
+            "ipucu": "Say it and play it at once."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ist'i doldur",
+          "anlatim": "Şimdi ikinci ist'in yerine ince bir vuruş koy: D, sus, T, T. Bu değişiklik geleneksel bir kalıp değil, bu ders için yazılmış bir alıştırmadır. İki kez çal ve bire hazır dön.",
+          "bak": "İki T eşit uzunlukta mı?",
+          "kontrol": "Tek sus ikide duyuluyor.",
+          "kurtarma": "İkinci T bire çarpıyorsa tempoyu düşür.",
+          "ipucu": "Kalın, sus, ince, ince.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Fill the ist",
+            "anlatim": "Now put a high stroke in place of the second ist: D, rest, T, T. This change is not a traditional pattern, it is an exercise written for this lesson. Play it twice and be ready for one again.",
+            "bak": "Are the two Ts equally long?",
+            "kurtarma": "If the second T runs into one, slow down.",
+            "ipucu": "Low, rest, high, high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dayereh-3",
+      "enstruman": "dayereh",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Tutan el de çalar",
+      "en": "The holding hand plays too",
+      "alt": "Sol parmakla ara vuruş",
+      "alt_en": "In-between taps with the left fingers",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol parmağını dene",
+          "anlatim": "Davulu tutan elin parmakları kasnağın kenarına küçük fiskeler vurur. Davulu bırakmadan sol elinin serbest bir parmağıyla kasnağa hafifçe dokun. Ses çok ince ve kısa olmalı.",
+          "bak": "Davul fiske sırasında sallanmıyor mu?",
+          "kontrol": "Küçük bir tık sesi duyuyor, davulu sıkıca taşıyorsun.",
+          "kurtarma": "Davul kayıyorsa başparmağınla avucun arasına daha iyi yerleştir.",
+          "ipucu": "Tutarken küçük bir tık.",
+          "en": {
+            "baslik": "Try your left finger",
+            "anlatim": "The fingers of the holding hand add little flicks on the rim. Without letting go of the drum, tap the frame lightly with a free finger of your left hand. The sound should be very high and short.",
+            "bak": "Does the drum stay still as you flick?",
+            "kurtarma": "If the drum slips, settle it better between thumb and palm.",
+            "ipucu": "A small tick while you hold."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın ve tık",
+          "anlatim": "D sağ elin bumu, K sol parmağın fiskesi olsun. D, K, D, K çal: sağ, sol, sağ, sol. Fiske bumdan çok daha hafif kalsın.",
+          "bak": "İki elin sırayla mı çalıyor?",
+          "kontrol": "Kalın vuruşların arasında küçük tıklar var.",
+          "kurtarma": "Sol parmak geç kalıyorsa yavaşla.",
+          "ipucu": "Sağ kalın, sol tık.",
+          "hedef": {
+            "desen": "DKDKDKDK",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Low and tick",
+            "anlatim": "Let D be the bum of the right hand and K the flick of the left finger. Play D, K, D, K: right, left, right, left. Keep the flick much softer than the bum.",
+            "bak": "Do your hands take turns?",
+            "kurtarma": "If the left finger is late, slow down.",
+            "ipucu": "Right low, left tick."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç ses bir arada",
+          "anlatim": "D bum, T bak, K sol fiske. Kalıp: D, K, T, K. Fiskeler ikide ve dörtte, ana vuruşların arasında durur. Bu bir alıştırmadır, yavaş başla.",
+          "bak": "K hep hafif mi kalıyor?",
+          "kontrol": "Bum ve bak öne çıkıyor, fiskeler arayı dolduruyor.",
+          "kurtarma": "Karışırsa K'leri çıkar, D sus T sus çal.",
+          "ipucu": "Ana ses, tık, ana ses, tık.",
+          "hedef": {
+            "desen": "DKTKDKTK",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Three sounds together",
+            "anlatim": "D bum, T bak, K left flick. The pattern is D, K, T, K. The flicks stand on two and four, between the main strokes. This is an exercise, start slowly.",
+            "bak": "Does K always stay soft?",
+            "kurtarma": "If you get lost, leave out the Ks and play D rest T rest.",
+            "ipucu": "Main sound, tick, main sound, tick."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dayereh-4",
+      "enstruman": "dayereh",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bakka: çift ses",
+      "en": "Bakka: the double sound",
+      "alt": "Bir vuruşa iki ses sığdır",
+      "alt_en": "Two sounds in one beat",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki kısa ince ses",
+          "anlatim": "Art arda gelen iki kısa sese bakka denir. Bir sayıya iki T sığdır. Birde T T, ikide sus, üçte T T, dörtte sus. İçinden bak-ka, bekle diye say.",
+          "bak": "İki ses tek sayının içinde mi kalıyor?",
+          "kontrol": "Kısa çiftler ve eşit bekleyişler duyuluyor.",
+          "kurtarma": "Çift dağılıyorsa daha küçük vur.",
+          "ipucu": "Bak-ka, bekle.",
+          "hedef": {
+            "desen": "TT--TT--",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Two short high sounds",
+            "anlatim": "Two short sounds in a row are called bakka. Fit two Ts into one count. T T on one, rest on two, T T on three, rest on four. Count bak-ka, wait inside your head.",
+            "bak": "Do the two sounds stay within one count?",
+            "kurtarma": "If the pair falls apart, strike smaller.",
+            "ipucu": "Bak-ka, wait."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bum, bakka",
+          "anlatim": "Şimdi önüne bir bum koy. Birde D, ikide T T, üçte D, dörtte T T. D bir sayı, T'ler yarımşar sayı sürer. Sağ elin ortadan kenara çabuk geçsin.",
+          "bak": "Bum tam sayıda, bakka sayının içinde mi?",
+          "kontrol": "Uzun kalın, kısa kısa ince diye akıyor.",
+          "kurtarma": "Kenara geç kalıyorsan ortadan çok uzağa vurma.",
+          "ipucu": "Bum, bak-ka.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Bum, bakka",
+            "anlatim": "Now put a bum in front. D on one, T T on two, D on three, T T on four. D lasts one count, each T half a count. Let your right hand move quickly from the middle to the edge.",
+            "bak": "Is the bum on the count and the bakka inside it?",
+            "kurtarma": "If you reach the edge late, do not strike so far from it.",
+            "ipucu": "Bum, bak-ka."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bakka ile iki bum",
+          "anlatim": "Biraz daha uzun: birde D, ikide T T, üçte D, dörtte D. İkinci turda aynısını çal. Üç ve dörtteki iki bum cümleyi sakinleştirir. Alıştırma bu ders için yazıldı.",
+          "bak": "Son iki D eşit aralıklı mı?",
+          "kontrol": "Bakka yalnız ikide duyuluyor.",
+          "kurtarma": "Hızlanıyorsan ayağınla dört say.",
+          "ipucu": "Bum, bak-ka, bum, bum.",
+          "hedef": {
+            "desen": "D-TTD-D-D-TTD-D-",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Bakka and two bums",
+            "anlatim": "A little longer: D on one, T T on two, D on three, D on four. Play the same in the second round. The two bums on three and four calm the phrase. The exercise was written for this lesson.",
+            "bak": "Are the last two Ds evenly spaced?",
+            "kurtarma": "If you speed up, count four with your foot.",
+            "ipucu": "Bum, bak-ka, bum, bum."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dayereh-5",
+      "enstruman": "dayereh",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Buhara'dan bir usul",
+      "en": "An usul from Bukhara",
+      "alt": "Bak bak bum bum bak ist bum ist",
+      "alt_en": "Bak bak bum bum bak ist bum ist",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk yarı",
+          "anlatim": "Buhara makamlarının Tasnif bölümlerinde sık kullanılan bir usul iki bak ve iki bum ile başlar. T, T, D, D çal ve baştan al. T kenara yakın, D ortaya yakındır.",
+          "bak": "İnce ikili ile kalın ikili ayrılıyor mu?",
+          "kontrol": "İki ince, iki kalın ses eşit aralıkla dönüyor.",
+          "kurtarma": "Yer değiştirmek zorsa heceleri söyleyerek yavaşla.",
+          "ipucu": "Bak, bak, bum, bum.",
+          "hedef": {
+            "desen": "TTDDTTDD",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The first half",
+            "anlatim": "An usul often used in the Tasnif sections of the Bukhara maqoms begins with two baks and two bums. Play T, T, D, D and start again. T is near the edge, D near the middle.",
+            "bak": "Can you tell the high pair from the low pair?",
+            "kurtarma": "If changing place is hard, slow down and say the syllables.",
+            "ipucu": "Bak, bak, bum, bum."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci yarı",
+          "anlatim": "Usulün devamında susa yer açılır: bak, ist, bum, ist. T, sus, D, sus çal. İlk derslerdeki kalıbın tersidir, bu kez ince ses başlar. Dört kez değil, iki kez tekrarla.",
+          "bak": "Başlayan ses ince mi?",
+          "kontrol": "İnce, boş, kalın, boş duyuluyor.",
+          "kurtarma": "Alışkanlıkla D ile başlarsan dur ve bak diye söyle.",
+          "ipucu": "Bak, ist, bum, ist.",
+          "hedef": {
+            "desen": "T-D-T-D-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The second half",
+            "anlatim": "The usul goes on and makes room for rests: bak, ist, bum, ist. Play T, rest, D, rest. It is the reverse of the pattern from the earlier lesson, this time the high sound begins. Repeat it twice.",
+            "bak": "Is the first sound the high one?",
+            "kurtarma": "If habit makes you start with D, stop and say bak.",
+            "ipucu": "Bak, ist, bum, ist."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Usulün tamamı",
+          "anlatim": "İki yarıyı birleştir: T, T, D, D, T, sus, D, sus. Heceleriyle: bak, bak, bum, bum, bak, ist, bum, ist. Bu geleneksel bir kalıptır. İki kez, durmadan çal.",
+          "bak": "Suslar altıda ve sekizde mi?",
+          "kontrol": "Sekizlik kalıp ikinci kez aynı yerden başlıyor.",
+          "kurtarma": "Takılırsan iki yarıyı yeniden ayrı çal.",
+          "ipucu": "Dört dolu, sonra iki kez sus.",
+          "hedef": {
+            "desen": "TTDDT-D-TTDDT-D-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The whole usul",
+            "anlatim": "Join the two halves: T, T, D, D, T, rest, D, rest. In syllables: bak, bak, bum, bum, bak, ist, bum, ist. This is a traditional pattern. Play it twice without stopping.",
+            "bak": "Are the rests on six and on eight?",
+            "kurtarma": "If you get stuck, play the two halves apart again.",
+            "ipucu": "Four full, then two rests."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dayereh-6",
+      "enstruman": "dayereh",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Düğün alayı gibi",
+      "en": "Like a wedding procession",
+      "alt": "Zil, yanıt ve küçük parça",
+      "alt_en": "Jingles, answers and a small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Halkaları konuştur",
+          "anlatim": "Birçok dayerehin kasnağında küçük halkalar ya da ziller vardır. Çalıcılar onları şıngırdatmak için davulu yana sallar. Köy düğünlerinde alaya bu davul eşlik eder. Davulu yavaşça yana salla, çevrende kimseye çarpma.",
+          "bak": "Halkalar vurmadan da ses veriyor mu?",
+          "kontrol": "Sallayınca şıngırtı duyuyor ya da davulunda halka olmadığını biliyorsun.",
+          "kurtarma": "Halka yoksa bir kayıtta şıngırtıyı ara.",
+          "ipucu": "Deri vurur, halka şıngırdar.",
+          "en": {
+            "baslik": "Let the rings speak",
+            "anlatim": "Many dayerehs have small rings or jingles on the frame. Players move the drum sideways to make them jingle. In village weddings this drum accompanies the procession. Swing the drum gently sideways and keep clear of people around you.",
+            "bak": "Do the rings sound without a stroke?",
+            "kurtarma": "If there are no rings, listen for the jingling in a recording.",
+            "ipucu": "Skin beats, rings jingle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Soru: D, D, T, sus. Cevap: T, T, D, sus. Soru ince sesle, cevap kalın sesle biter. Bir arkadaşın varsa soruyu o, cevabı sen çal. Yoksa ikisini de sen çal.",
+          "bak": "Cevap sorunun tersi mi?",
+          "kontrol": "İki cümlenin son sesi birbirinden farklı.",
+          "kurtarma": "Karışırsa önce heceleriyle söyle: bum bum bak.",
+          "ipucu": "Kalın kalın ince, ince ince kalın.",
+          "hedef": {
+            "desen": "DDT-TTD-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "Question: D, D, T, rest. Answer: T, T, D, rest. The question ends high, the answer ends low. If a friend is with you, let them play the question and you the answer. If not, play both.",
+            "bak": "Is the answer the reverse of the question?",
+            "kurtarma": "If you get mixed up, say the syllables first: bum bum bak.",
+            "ipucu": "Low low high, high high low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük parça",
+          "anlatim": "Dört ölçü, K sol fiske: D K T K, D K T K, T T D D, T sus D sus. Son iki ölçü Buhara usulüdür, ilk ikisi bu ders için yazıldı. Son bumu bırak, kendi kendine sönsün.",
+          "bak": "Fiskeler ilk iki ölçüde kalıyor mu?",
+          "kontrol": "Parça fiskelerle başlıyor, usulle kapanıyor.",
+          "kurtarma": "Zorsa ilk iki ölçüyü D sus T sus çal.",
+          "ipucu": "İki ölçü akış, iki ölçü usul.",
+          "hedef": {
+            "desen": "DKTKDKTKTTDDT-D-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "Four bars, K is the left flick: D K T K, D K T K, T T D D, T rest D rest. The last two bars are the Bukhara usul, the first two were written for this lesson. Let the last bum fade by itself.",
+            "bak": "Do the flicks stay in the first two bars?",
+            "kurtarma": "If it is hard, play the first two bars as D rest T rest.",
+            "ipucu": "Two bars of flow, two bars of usul."
+          }
+        }
+      ]
+    }
+  ]
+}

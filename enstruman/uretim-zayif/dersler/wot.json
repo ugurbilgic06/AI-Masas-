@@ -1,0 +1,487 @@
+{
+  "dersler": [
+    {
+      "id": "wot-1",
+      "enstruman": "wot",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çenende dönen flüt",
+      "en": "A flute that turns on your chin",
+      "alt": "Tut, döndür, ilk sesi bul",
+      "alt_en": "Hold, turn, find the first note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Başparmak en uzun boruda",
+          "anlatim": "Wot, bir çubuğun çevresine dizilmiş bambu borulardır. Rahat eline al. Başparmağın yukarı baksın ve en uzun boruya, yani birinciye değsin. Öbür parmakların gövdeyi rahatça sarsın.",
+          "bak": "Başparmağın en uzun boruda mı?",
+          "kontrol": "Başparmağın birinci boruya dokunuyor.",
+          "kurtarma": "Uzun boruyu bulamazsan alt uçlarına bak.",
+          "ipucu": "En uzun boru: bir numara.",
+          "en": {
+            "baslik": "Thumb on the longest pipe",
+            "anlatim": "The wot is a ring of bamboo pipes around a stick. Take it in the hand you prefer. Let your thumb point up and touch the longest pipe, number one. Your other fingers hold the body comfortably.",
+            "bak": "Is your thumb on the longest pipe?",
+            "kurtarma": "If you cannot find it, look at the lower ends.",
+            "ipucu": "Longest pipe: number one."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çene çukuru ve bilek",
+          "anlatim": "Yuvarlak başı alt dudağının altındaki çukura yasla, çalgı yaklaşık 45 derece eğik dursun. Üflemeden sola ve sağa döndür. Yalnız bileğin dönsün, kolun dursun. Baş çenenden kaymasın.",
+          "bak": "Dönerken kolun sabit mi?",
+          "kontrol": "Çalgı çenenden kaymadan iki yana dönüyor.",
+          "kurtarma": "Kayıyorsa daha küçük dönüşler yap.",
+          "ipucu": "Kol durur, bilek döner.",
+          "en": {
+            "baslik": "Chin groove and wrist",
+            "anlatim": "Rest the rounded head in the groove below your lower lip, with the instrument at about 45 degrees. Turn it left and right without blowing. Only your wrist turns, your arm stays still. The head should not slip off your chin.",
+            "bak": "Does your arm stay still as it turns?",
+            "kurtarma": "If it slips, make smaller turns.",
+            "ipucu": "Arm still, wrist turning."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Şişe ağzına üfler gibi",
+          "anlatim": "Birinci boruyu dudağına getir. Islık çalar gibi küçük bir ağızla, şişe ağzına üfler gibi üfle. X başlangıç, çizgi süren sestir. Dörde kadar tut, soluk al, yinele. Başın dönerse bırak ve dinlen.",
+          "bak": "Hışırtı yerine ses duyuyor musun?",
+          "kontrol": "En pes borudan iki uzun ses çıktı.",
+          "kurtarma": "Ses yoksa bileğinle azıcık döndürerek yerini ara.",
+          "ipucu": "Küçük ağız, yumuşak hava.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Like blowing across a bottle",
+            "anlatim": "Bring pipe one to your lips. With a small mouth, as if whistling, blow as you would across a bottle. X is the start, a dash is the tone going on. Hold to four, breathe, repeat. If you feel dizzy, stop and rest.",
+            "bak": "Do you hear a tone, not just hiss?",
+            "kurtarma": "If not, turn a little with your wrist to find the spot.",
+            "ipucu": "Small mouth, soft air."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki uzun, iki kısa",
+          "anlatim": "Birinci boruda kal. Birde ve üçte ikişer vuruşluk sesler başlat, beşte ve altıda birer vuruşluk sesler çal, yedi ve sekizde sus. İlk dört vuruşta çizgi süren sestir; sekize kadar sayınca yeniden başlayabilirsin.",
+          "bak": "Kısa sesler de temiz mi?",
+          "kontrol": "İki uzun ve iki kısa ses ayrı duyuluyor.",
+          "kurtarma": "Zorsa her sesten önce küçük bir soluk al.",
+          "ipucu": "Uzun, uzun, kısa, kısa, sus.",
+          "hedef": {
+            "vurus": "X - X - X X - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two long, two short",
+            "anlatim": "Stay on pipe one. Start two-beat tones on one and three, play one-beat tones on five and six, and be silent on seven and eight. In the first four beats the dash is the tone going on; after eight you may start again.",
+            "bak": "Are the short tones clear too?",
+            "kurtarma": "If it is hard, take a small breath before each tone.",
+            "ipucu": "Long, long, short, short, rest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wot-2",
+      "enstruman": "wot",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Re borusunda ritim",
+      "en": "Rhythm on the D pipe",
+      "alt": "Beşinci boru ve suslar",
+      "alt_en": "Pipe five and rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Beşinci boruya dön",
+          "anlatim": "Beş sesli, 12 borulu wot'ta borular mi, sol, la, do, re, mi, sol, la, do, re, mi, sol diye dizilir. Bileğini çevirip beşinci boruyu, re'yi bul. Birde ve ikide üfle, üçte sus, dörtte yine üfle. Bunu iki kez yap.",
+          "bak": "Bütün sesler aynı borudan mı?",
+          "kontrol": "Altı ses de aynı yükseklikte.",
+          "kurtarma": "Şaşırırsan birinciden beşe kadar say.",
+          "ipucu": "Üfle, üfle, sus, üfle.",
+          "hedef": {
+            "vurus": "X X - X X X - X",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Turn to pipe five",
+            "anlatim": "On a five-tone wot with 12 pipes the order is E, G, A, C, D, E, G, A, C, D, E, G. Turn your wrist and find the fifth pipe, D. Blow on one and two, rest on three, blow again on four. Do it twice.",
+            "bak": "Do all the tones come from the same pipe?",
+            "kurtarma": "If unsure, count from the first to the fifth.",
+            "ipucu": "Blow, blow, rest, blow."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzakta kalan sesler",
+          "anlatim": "Aynı boruda birde ve dörtte, sonra altıda üfle. Öbür vuruşlarda sessizce say; burada çizgi sessizliktir. Susarken çalgının başı çenende, dudağın yerinde kalsın. Sekize gelince bir kez daha çal.",
+          "bak": "Suslarda dudağın yerinde mi?",
+          "kontrol": "Üç ses birde, dörtte ve altıda geliyor.",
+          "kurtarma": "Sayıyı kaçırıyorsan ayağını her vuruşta yere vur.",
+          "ipucu": "Bir, dört, altı.",
+          "hedef": {
+            "vurus": "X - - X - X - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Tones far apart",
+            "anlatim": "On the same pipe blow on one, on four and then on six. Count silently on the other beats; here the dash is silence. During rests keep the head on your chin and your lips in place. After eight, play it once more.",
+            "bak": "Do your lips stay in place during rests?",
+            "kurtarma": "If you lose count, tap your foot on every beat.",
+            "ipucu": "One, four, six."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçlü sayı",
+          "anlatim": "Şimdi üçe kadar say. Birde ve ikide üfle, üçte sus ve ağzından çabuk bir soluk al. Omuzların kalkmasın. Bunu dört kez yap. Havayı yanağından değil karnından ver.",
+          "bak": "Yanakların şişiyor mu?",
+          "kontrol": "Her iki sesten sonra kısa bir soluk var.",
+          "kurtarma": "Şişiyorsa elini karnına koyup orayı izle.",
+          "ipucu": "Üfle, üfle, soluk.",
+          "hedef": {
+            "vurus": "X X - X X - X X - X X -",
+            "tempo": 72,
+            "olcu": 3
+          },
+          "en": {
+            "baslik": "Counting in threes",
+            "anlatim": "Now count to three. Blow on one and two, rest on three and take a quick breath through your mouth. Keep your shoulders down. Do it four times. Send the air from your belly, not from your cheeks.",
+            "bak": "Are your cheeks puffing out?",
+            "kurtarma": "If so, put a hand on your belly and feel it there.",
+            "ipucu": "Blow, blow, breathe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wot-3",
+      "enstruman": "wot",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yan boruya geç",
+      "en": "Move to the next pipe",
+      "alt": "Do ve re arasında bilek",
+      "alt_en": "The wrist between C and D",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Do, re, do, re",
+          "anlatim": "Dördüncü boru do, beşinci boru re'dir. Birde dördüncü, üçte beşinci, beşte dördüncü, yedide beşinci boruda başla. Her ses iki vuruş sürer, çizgi süren sestir. Aralarda yalnız bileğini çevir.",
+          "bak": "Re, do'dan biraz daha tiz mi?",
+          "kontrol": "İki komşu ses sırayla duyuluyor.",
+          "kurtarma": "İki boru birden ötüyorsa az daha döndür.",
+          "ipucu": "Bilek küçük bir adım atar.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "C, D, C, D",
+            "anlatim": "Pipe four is C, pipe five is D. Start pipe four on one, pipe five on three, pipe four on five, pipe five on seven. Each tone lasts two beats; the dash is the tone going on. Turn only your wrist in between.",
+            "bak": "Is D a little higher than C?",
+            "kurtarma": "If two pipes sound at once, turn slightly further.",
+            "ipucu": "The wrist takes one small step."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Mi borusunu ekle",
+          "anlatim": "Altıncı boru mi'dir. Birde do, ikide re, üçte mi, dörtte yine re üfle. Boru sırası 4, 5, 6, 5 olur. Dört ses de birer vuruş sürsün.",
+          "bak": "Bileğin iki yöne de dönüyor mu?",
+          "kontrol": "Ses iki basamak çıkıp bir basamak iniyor.",
+          "kurtarma": "Takılırsan önce üflemeden döndür.",
+          "ipucu": "Dört, beş, altı, beş.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 54,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Add the E pipe",
+            "anlatim": "Pipe six is E. Blow C on one, D on two, E on three, D again on four. The pipe order is 4, 5, 6, 5. Each of the four tones lasts one beat.",
+            "bak": "Does your wrist turn both ways?",
+            "kurtarma": "If you get stuck, turn without blowing first.",
+            "ipucu": "Four, five, six, five."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Eve dön ve dur",
+          "anlatim": "Boru sırası 6, 5, 4 ve sonra sus. Yani birde mi, ikide re, üçte do, dörtte sessizlik. Aynısını bir kez daha çal. Dördüncü vuruşta soluk al.",
+          "bak": "Üçüncü ses do borusundan mı geliyor?",
+          "kontrol": "Üç ses iniyor, ardından bir sus var.",
+          "kurtarma": "Boruyu geçiyorsan daha yavaş çevir.",
+          "ipucu": "Altı, beş, dört, soluk.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 54,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Come home and stop",
+            "anlatim": "The pipe order is 6, 5, 4 and then a rest. That is E on one, D on two, C on three, silence on four. Play the same once more. Breathe on the fourth beat.",
+            "bak": "Does the third tone come from the C pipe?",
+            "kurtarma": "If you pass it, turn more slowly.",
+            "ipucu": "Six, five, four, breathe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wot-4",
+      "enstruman": "wot",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tek solukta iki ses",
+      "en": "Two notes in one breath",
+      "alt": "Soluğu paylaştır, boruya göre ayarla",
+      "alt_en": "Share the breath, fit it to the pipe",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Büyük boru çok, küçük boru az",
+          "anlatim": "Birinci boruda dört vuruşluk bir ses üfle. Sonra sekizinci boruya, la'ya dön ve daha az havayla dört vuruş üfle. Boru kısaldıkça gereken hava azalır. Çizgi süren sestir.",
+          "bak": "Kısa boruda daha az mı üfledin?",
+          "kontrol": "İki ses de aynı derecede temiz.",
+          "kurtarma": "Kısa boru cızırdıyorsa havayı azalt.",
+          "ipucu": "Uzun boru çok hava, kısa boru az.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Big pipe more, small pipe less",
+            "anlatim": "Blow a four-beat tone on pipe one. Then turn to pipe eight, A, and blow four beats with less air. The shorter the pipe, the less air it needs. The dash is the tone going on.",
+            "bak": "Did you blow less on the short pipe?",
+            "kurtarma": "If the short pipe hisses, use less air.",
+            "ipucu": "Long pipe more air, short pipe less."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üflerken döndür",
+          "anlatim": "Tek solukta iki boru çal: birde yedinci boru sol, üçte sekizinci boru la. Dönerken üflemeyi kesme. Beşte soluk alıp yeniden 7 ve 8 çal. Her ses iki vuruştur, çizgi süren sestir.",
+          "bak": "İki ses arasında boşluk var mı?",
+          "kontrol": "Sol'den la'ya soluk kesilmeden geçtin.",
+          "kurtarma": "Varsa daha küçük ve çabuk çevir.",
+          "ipucu": "Hava akar, bilek döner.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Turn while you blow",
+            "anlatim": "Play two pipes in one breath: pipe seven, G, on one and pipe eight, A, on three. Do not stop blowing as you turn. Take a breath before five and play 7 and 8 again. Each tone lasts two beats; the dash is the tone going on.",
+            "bak": "Is there a gap between the two tones?",
+            "kurtarma": "If so, make the turn smaller and quicker.",
+            "ipucu": "The air flows, the wrist turns."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört boru, iki soluk",
+          "anlatim": "Boru sırası 5, 6, 7, 8: re, mi, sol, la. İlk ikisini bir solukta, son ikisini öbür solukta çal. Sonra dört vuruş sus ve dinlen. Buradaki çizgiler sessizliktir.",
+          "bak": "Soluğu altı ile yedi arasında mı aldın?",
+          "kontrol": "Dört ses çıkıyor, ardından dört vuruş sus var.",
+          "kurtarma": "Yetmiyorsa her sese ayrı soluk ver.",
+          "ipucu": "İkişer ikişer çık.",
+          "hedef": {
+            "vurus": "X X X X - - - -",
+            "tempo": 54,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Four pipes, two breaths",
+            "anlatim": "The pipe order is 5, 6, 7, 8: D, E, G, A. Play the first two in one breath, the last two in another. Then rest for four beats. Here the dashes are silence.",
+            "bak": "Did you breathe between six and seven?",
+            "kurtarma": "If it is too much, give each tone its own breath.",
+            "ipucu": "Climb two by two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wot-5",
+      "enstruman": "wot",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kes ve dalgalandır",
+      "en": "Cut it and wave it",
+      "alt": "Kısa ses ile titreyen ses",
+      "alt_en": "Short tones and wavering tones",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dilinle kes",
+          "anlatim": "Sekizinci boruda üfle ve hemen dilinin ucuyla dudak aralığını kapat. Ses kısacık kesilir. Birde, ikide ve üçte böyle üç kısa ses çal, dörtte sus. Kalıbı iki kez yap.",
+          "bak": "Ses birden mi kesiliyor?",
+          "kontrol": "Üç kısa ses ve bir sus duyuluyor.",
+          "kurtarma": "Uzuyorsa dilini daha çabuk getir.",
+          "ipucu": "Üfle, kapat.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 63,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Cut with the tongue",
+            "anlatim": "Blow on pipe eight and at once close the opening of your lips with the tip of your tongue. The tone is cut short. Play three short tones like this on one, two and three, rest on four. Do the pattern twice.",
+            "bak": "Does the tone stop suddenly?",
+            "kurtarma": "If it lingers, bring your tongue faster.",
+            "ipucu": "Blow, close."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Elinle dalgalandır",
+          "anlatim": "Yedinci boruda uzun bir ses başlat. Çalgıyı tutan elini küçük küçük oynat ve havayı dalgalandır; ses titrer. Dört vuruş sürdür, soluk al, beşte yeniden başla. Çizgi süren sestir.",
+          "bak": "Titreme eşit mi?",
+          "kontrol": "Uzun ses yumuşakça titriyor.",
+          "kurtarma": "Ses kopuyorsa elini daha az oynat.",
+          "ipucu": "Küçük el, büyük dalga.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Wave it with your hand",
+            "anlatim": "Start a long tone on pipe seven. Move the hand that holds the instrument in small motions and let the air wave; the tone trembles. Keep it up for four beats, breathe, start again on five. The dash is the tone going on.",
+            "bak": "Is the trembling even?",
+            "kurtarma": "If the tone breaks, move your hand less.",
+            "ipucu": "Small hand, big wave."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa kısa uzun",
+          "anlatim": "Boru sırası 6, 6, 7. Birde ve ikide altıncı boruda iki kısa, dille kesilmiş ses; üçte yedinci boruda dörde kadar titreyen bir ses. Dörtteki çizgi süren sestir. Bunu iki kez çal.",
+          "bak": "Kısa ile uzun arasındaki fark belli mi?",
+          "kontrol": "İki kısa sesten sonra titreyen bir ses geliyor.",
+          "kurtarma": "Önce kısa sesleri tek başına çalış.",
+          "ipucu": "Tık, tık, dalga.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Short, short, long",
+            "anlatim": "The pipe order is 6, 6, 7. On one and two play two short tones cut with the tongue on pipe six; on three a trembling tone on pipe seven that lasts through four. The dash on four is the tone going on. Play it twice.",
+            "bak": "Is the difference between short and long clear?",
+            "kurtarma": "Practise the short tones alone first.",
+            "ipucu": "Tap, tap, wave."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wot-6",
+      "enstruman": "wot",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir wot ezgisi",
+      "en": "A small wot tune",
+      "alt": "Soru, cevap ve kendi bitişin",
+      "alt_en": "Question, answer and your own ending",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Soru",
+          "anlatim": "Boru sırası 6, 7, 8, 7: mi, sol, la, sol. Dört ses birer vuruş. Sonra altıncı boruda, beşte başlayıp sekize kadar süren bir mi çal. Son üç çizgi süren sestir. Bu ezgi alıştırma için yazıldı.",
+          "bak": "Uzun ses altıncı borudan mı?",
+          "kontrol": "Ezgi çıkıyor, iniyor ve mi'de bekliyor.",
+          "kurtarma": "Yönü şaşırırsan boru sayılarını söyle.",
+          "ipucu": "Altı, yedi, sekiz, yedi, altı.",
+          "hedef": {
+            "vurus": "X X X X X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Question",
+            "anlatim": "The pipe order is 6, 7, 8, 7: E, G, A, G. Four tones of one beat. Then play a long E on pipe six, starting on five and lasting to eight. The last three dashes are the tone going on. This tune was written for practice.",
+            "bak": "Is the long tone from pipe six?",
+            "kurtarma": "If you lose direction, say the pipe numbers.",
+            "ipucu": "Six, seven, eight, seven, six."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevap",
+          "anlatim": "Boru sırası 6, 5, 4, 5: mi, re, do, re. Dört ses birer vuruş. Beşte dördüncü boruda, do'da başla ve sekize kadar tut. Son üç çizgi süren sestir.",
+          "bak": "Cevap sorudan daha pes mi bitiyor?",
+          "kontrol": "Cevap iniyor ve do'da duruyor.",
+          "kurtarma": "Zorsa sesleri ikişer vuruşa uzat.",
+          "ipucu": "Altı, beş, dört, beş, dört.",
+          "hedef": {
+            "vurus": "X X X X X - - -",
+            "tempo": 50,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "The pipe order is 6, 5, 4, 5: E, D, C, D. Four tones of one beat. On five start pipe four, C, and hold it to eight. The last three dashes are the tone going on.",
+            "bak": "Does the answer end lower than the question?",
+            "kurtarma": "If it is hard, stretch each tone to two beats.",
+            "ipucu": "Six, five, four, five, four."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Soru ve cevap birleşsin",
+          "anlatim": "Sırayla 6, 7, 8, 7 ve uzun 6; ardından 6, 5, 4, 5 ve uzun 4. Uzun sesler dört vuruştur, çizgiler süren sestir. Uzun seslerin sonunda soluk al. İstersen uzun sesleri dalgalandır.",
+          "bak": "İki cümle arasında soluk aldın mı?",
+          "kontrol": "İki cümle tek ezgi gibi duyuluyor.",
+          "kurtarma": "Yorulursan bir cümleden sonra dinlen.",
+          "ipucu": "Sor, bekle, yanıtla, bekle.",
+          "hedef": {
+            "vurus": "X X X X X - - - X X X X X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Join question and answer",
+            "anlatim": "Play 6, 7, 8, 7 and a long 6; then 6, 5, 4, 5 and a long 4. The long tones last four beats; the dashes are the tone going on. Breathe at the end of the long tones. If you like, let the long tones wave.",
+            "bak": "Did you breathe between the two phrases?",
+            "kurtarma": "If you tire, rest after one phrase.",
+            "ipucu": "Ask, wait, answer, wait."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi bitişin",
+          "anlatim": "Dört, beş, altı, yedi ve sekizinci borularla kısa bir cümle uydur. Onu önce kısa kesilmiş, sonra uzun ve dalgalı seslerle çal. İki deneme arasında bir dakika dinlen.",
+          "bak": "Cümleni ikinci kez aynı çalabildin mi?",
+          "kontrol": "Aynı cümleyi iki ayrı biçimde çaldın.",
+          "kurtarma": "Unutuyorsan boru sayılarını yaz.",
+          "ipucu": "Kısa cümle, iki renk.",
+          "en": {
+            "baslik": "Your own ending",
+            "anlatim": "Make up a short phrase with pipes four, five, six, seven and eight. Play it first with short, cut tones, then with long, wavy ones. Rest for a minute between the two tries.",
+            "bak": "Could you play the phrase the same way twice?",
+            "kurtarma": "If you forget it, write down the pipe numbers.",
+            "ipucu": "A short phrase, two colours."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "dersler": [
+    {
+      "id": "dotara-1",
+      "enstruman": "dotara",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bacağının üstünde bir lavta",
+      "en": "A lute across your leg",
+      "alt": "Oturuş, dört tel ve ilk iki ses",
+      "alt_en": "Sitting, four strings and the first two sounds",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Bacağına yatır",
+          "anlatim": "Dotara, Bengal ve Assam'ın perdesiz lavtasıdır. Otur, gövdeyi bacağının üstüne koy, sapı sol elinle çaprazlama tut. Sağ eline 'koti' denen küçük penayı al. Ayakta çalanlar çalgıyı boyunlarına asar.",
+          "bak": "Gövde bacağında, sap sol elinde mi?",
+          "kontrol": "Sağ elin tellere rahatça uzanıyor.",
+          "kurtarma": "Gövde kayıyorsa bacağındaki yerini değiştir.",
+          "ipucu": "Gövde bacakta, sap solda.",
+          "en": {
+            "baslik": "Lay it on your leg",
+            "anlatim": "The dotara is the fretless lute of Bengal and Assam. Sit down, rest the body on your leg and hold the neck across you with your left hand. Take the small pick, called a 'koti', in your right hand. Players who stand hang it from the neck.",
+            "bak": "Is the body on your leg and the neck in your left hand?",
+            "kurtarma": "If the body slides, change its place on your leg.",
+            "ipucu": "Body on the leg, neck to the left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Pa, Sa, Sa, Ma",
+          "anlatim": "Dört telli dotarada en üstteki tel kalındır ve Pa'ya, ortadaki iki tel Sa'ya, son tel Ma'ya akortlanır. Sa, şarkının ana sesidir. Akort cihazından ya da bilen birinden yardım al. Teli fazla germe, kopabilir.",
+          "bak": "Ortadaki iki tel aynı sesi mi veriyor?",
+          "kontrol": "Kalın Pa'yı ve iki eş Sa'yı duyuyorsun.",
+          "kurtarma": "Ortadaki iki tel dalgalı duyuluyorsa akordu bilen birine düzelttir.",
+          "ipucu": "Yukarıdan aşağıya: Pa, Sa, Sa, Ma.",
+          "en": {
+            "baslik": "Pa, Sa, Sa, Ma",
+            "anlatim": "On a four-string dotara the top string is thick and tuned to Pa, the two middle strings to Sa and the last one to Ma. Sa is the home note of the song. Use a tuner or ask someone who knows. Do not overtighten a string, it can snap.",
+            "bak": "Do the two middle strings give the same note?",
+            "kurtarma": "If the middle pair sounds wavy, ask someone who knows to tune it.",
+            "ipucu": "From the top: Pa, Sa, Sa, Ma."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalın Pa",
+          "anlatim": "Sol elini tellere bastırma. Penayla en üstteki kalın teli çal. X bir vuruş, çizgi bekleyiş. Birde ve üçte çal, ikide ve dörtte sesi dinle.",
+          "bak": "Yalnız en üstteki tel mi çınlıyor?",
+          "kontrol": "Her dört sayıda iki kalın ses duyuyorsun.",
+          "kurtarma": "Öbür teller de ötüyorsa hareketini küçült.",
+          "ipucu": "Çal, dinle, çal, dinle.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The thick Pa",
+            "anlatim": "Do not press the strings with your left hand. Play the thick top string with the pick. X is a stroke, a dash is a wait. Play on one and three, listen on two and four.",
+            "bak": "Is only the top string ringing?",
+            "kurtarma": "If other strings ring too, make the movement smaller.",
+            "ipucu": "Play, listen, play, listen."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ortadaki Sa",
+          "anlatim": "Şimdi ortadaki iki Sa telini birlikte çal. Her sayıda bir vuruş: bir, iki, üç, dört. İki tel tek bir ses gibi duyulsun.",
+          "bak": "Pena iki telden de geçiyor mu?",
+          "kontrol": "Sayılarınla aynı anda dört eşit ses var.",
+          "kurtarma": "Pena takılıyorsa ucunu daha az göster.",
+          "ipucu": "İki tel, tek ses.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Sa in the middle",
+            "anlatim": "Now play the two middle Sa strings together. One stroke on every count: one, two, three, four. Let the two strings sound like one.",
+            "bak": "Does the pick cross both strings?",
+            "kurtarma": "If the pick catches, let less of it stick out.",
+            "ipucu": "Two strings, one sound."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dotara-2",
+      "enstruman": "dotara",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kalın ve ince",
+      "en": "Low and high",
+      "alt": "Pa ile Sa arasında gidip gel, sonra Ma'yı ekle",
+      "alt_en": "Move between Pa and Sa, then add Ma",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Pa sonra Sa",
+          "anlatim": "D kalın Pa teli, T ortadaki Sa telleri, çizgi sus demektir. Birde D, ikide sus, üçte T, dörtte sus. Sus sayılarında penayı öbür tellere taşı.",
+          "bak": "Pena sus sayısında yeni telin üstüne varıyor mu?",
+          "kontrol": "Sıra hep kalın, ince, kalın, ince.",
+          "kurtarma": "Teli kaçırıyorsan tempoyu yavaşlat.",
+          "ipucu": "Susta yol al.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Pa then Sa",
+            "anlatim": "D is the thick Pa string, T is the middle Sa pair, a dash is a rest. D on one, rest on two, T on three, rest on four. Use the rests to carry the pick to the other strings.",
+            "bak": "Does the pick reach the new string during the rest?",
+            "kurtarma": "If you miss the string, slow down.",
+            "ipucu": "Travel during the rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Susları kaldır",
+          "anlatim": "Şimdi bekleme yok: birde D, ikide T, üçte D, dörtte T. Pena küçük bir yol çizer, bileğin yumuşak kalsın.",
+          "bak": "Dört ses de eşit aralıkla mı geliyor?",
+          "kontrol": "Boşluk kalmadan dört ses duyuyorsun.",
+          "kurtarma": "Aceleye geliyorsa önce sesleri ağzınla say.",
+          "ipucu": "Pa, Sa, Pa, Sa.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Take out the rests",
+            "anlatim": "No waiting now: D on one, T on two, D on three, T on four. The pick makes a small path; keep your wrist soft.",
+            "bak": "Are the four sounds evenly spaced?",
+            "kurtarma": "If it rushes, first say the sounds aloud.",
+            "ipucu": "Pa, Sa, Pa, Sa."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçüncü ses: Ma",
+          "anlatim": "K, en alttaki Ma teli olsun. Birde D, ikide T, üçte K, dörtte sus. Ses her adımda inceliyor. Bu üç açık sesi tanımak için yazılmış bir alıştırmadır.",
+          "bak": "Her vuruşta bir sonraki tele iniyor musun?",
+          "kontrol": "Üç basamak çıkan bir ses, sonra sessizlik duyuyorsun.",
+          "kurtarma": "Karışırsa yalnız T ve K'yı dönüşümlü çal.",
+          "ipucu": "Pa, Sa, Ma, sus.",
+          "hedef": {
+            "desen": "DTK-DTK-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A third sound: Ma",
+            "anlatim": "Let K be the lowest-placed string, Ma. D on one, T on two, K on three, rest on four. The sound gets higher at each step. This is an exercise written to help you know the three open sounds.",
+            "bak": "Do you move down to the next string with each stroke?",
+            "kurtarma": "If you get lost, alternate only T and K.",
+            "ipucu": "Pa, Sa, Ma, rest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dotara-3",
+      "enstruman": "dotara",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dadra: altı vuruşluk salınım",
+      "en": "Dadra: a sway of six",
+      "alt": "Bengal şarkılarının üçlü nabzı",
+      "alt_en": "The pulse in threes of Bengali songs",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Altıyı say",
+          "anlatim": "Dadra, altı vuruşlu bir kalıptır: üç artı üç. Önce yalnız başları çal: birde ve dörtte D, öbür sayılarda sus. Altıya kadar yüksek sesle say.",
+          "bak": "Dörtte yeni bir üçlü başlıyor mu?",
+          "kontrol": "Her altı sayıda iki kalın ses duyuyorsun.",
+          "kurtarma": "Sayı kaçarsa ayağınla bir ve dörde vur.",
+          "ipucu": "Bir iki üç, dört beş altı.",
+          "hedef": {
+            "desen": "D--D--",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Count to six",
+            "anlatim": "Dadra is a pattern of six beats: three plus three. First play only the starts: D on one and four, rest on the other counts. Count to six out loud.",
+            "bak": "Does a new group of three begin on four?",
+            "kurtarma": "If you lose count, tap your foot on one and four.",
+            "ipucu": "One two three, four five six."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Pa Sa Sa",
+          "anlatim": "Şimdi boşlukları doldur: birde D, iki ve üçte T; dörtte D, beş ve altıda T. Dotaranın dadra kalıbı böyle söylenir: Pa Sa Sa, Pa Sa Sa.",
+          "bak": "Kalın ses yalnız birde ve dörtte mi?",
+          "kontrol": "Bir kalın, iki ince; hep aynı sıra.",
+          "kurtarma": "T'ler karışırsa daha yavaş çal.",
+          "ipucu": "Pa Sa Sa, Pa Sa Sa.",
+          "hedef": {
+            "desen": "DTTDTT",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Pa Sa Sa",
+            "anlatim": "Now fill the gaps: D on one, T on two and three; D on four, T on five and six. This is how the dotara's dadra pattern is spoken: Pa Sa Sa, Pa Sa Sa.",
+            "bak": "Is the low sound only on one and four?",
+            "kurtarma": "If the T strokes blur, play slower.",
+            "ipucu": "Pa Sa Sa, Pa Sa Sa."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki tur ve bitiş",
+          "anlatim": "Kalıbı iki tur çal, ama ikinci turun sonunu boşalt. Dört üçlü say: ilk üçünde D T T, dördüncüde yalnız D ve iki sus. Son Pa çınlayarak bitsin.",
+          "bak": "Son vuruştan sonra elin durdu mu?",
+          "kontrol": "Üç dolu üçlü ve uzun bir son ses duyuyorsun.",
+          "kurtarma": "Bitişi kaçırırsan üçlüleri parmağınla say.",
+          "ipucu": "Üç kez dolu, bir kez uzun.",
+          "hedef": {
+            "desen": "DTTDTTDTTD--",
+            "tempo": 88,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play and finish",
+            "anlatim": "Play the pattern twice, but empty the end of the second round. Count four groups of three: D T T in the first three, then only D and two rests in the fourth. Let the last Pa ring to the end.",
+            "bak": "Did your hand stop after the last stroke?",
+            "kurtarma": "If you miss the ending, count the groups on your fingers.",
+            "ipucu": "Three full, one long."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dotara-4",
+      "enstruman": "dotara",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Aşağı ve yukarı",
+      "en": "Down and up",
+      "alt": "Çift yönlü pena ve hızlı dadra",
+      "alt_en": "Two-way picking and the quick dadra",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı vuruşu dene",
+          "anlatim": "A penanın aşağı, Y yukarı gidişidir. Ortadaki Sa tellerinde birde A, üçte Y çal, ikide ve dörtte dinle.",
+          "bak": "Yukarı giderken de iki tele değiyor musun?",
+          "kontrol": "Aşağı ve yukarı vuruş aynı Sa'yı veriyor.",
+          "kurtarma": "Yukarı vuruş takılıyorsa penayı biraz yatır.",
+          "ipucu": "İnerken de çıkarken de çal.",
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Try the up-stroke",
+            "anlatim": "A is a down-stroke of the pick, Y is an up-stroke. On the middle Sa strings play A on one and Y on three, and listen on two and four.",
+            "bak": "Do you touch both strings on the way up too?",
+            "kurtarma": "If the up-stroke catches, tilt the pick a little.",
+            "ipucu": "Play going down and coming up."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Durmadan git gel",
+          "anlatim": "Bu kez ara yok: A Y A Y. Her sayıda bir vuruş, elin sallanan bir sarkaç gibi olsun. Yine yalnız Sa tellerini çal.",
+          "bak": "İki yön aynı güçte mi?",
+          "kontrol": "Kesintisiz, eşit dört ses duyuyorsun.",
+          "kurtarma": "Yukarı vuruş zayıfsa bir süre yalnız onu çal.",
+          "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Back and forth",
+            "anlatim": "No gaps this time: A Y A Y. One stroke per count, your hand like a swinging pendulum. Again play only the Sa strings.",
+            "bak": "Are both directions equally strong?",
+            "kurtarma": "If the up-stroke is weak, play only that for a while.",
+            "ipucu": "Down, up, down, up."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cumur kalıbı",
+          "anlatim": "Hızlı dadraya cumur da denir. Her sayı iki yarıma bölünür. T T: Sa'da aşağı yukarı. D: Pa'da tek aşağı. Sonra yine T T. Yani Sa-sa, Pa, Sa-sa; aynısını bir kez daha çal.",
+          "bak": "Tek Pa vuruşu tam bir sayı sürüyor mu?",
+          "kontrol": "İki kısa, bir uzun, iki kısa duyuyorsun.",
+          "kurtarma": "Zorsa önce ağzınla söyle: sasa pa sasa.",
+          "ipucu": "Aşağı yukarı, aşağı, aşağı yukarı.",
+          "hedef": {
+            "desen": "TTD-TTTTD-TT",
+            "tempo": 66,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The jhumur pattern",
+            "anlatim": "The quick dadra is also called jhumur. Each count splits into two halves. T T is down-up on Sa. D is one down-stroke on Pa. Then T T again. So: Sa-sa, Pa, Sa-sa; then play it once more.",
+            "bak": "Does the single Pa last a whole count?",
+            "kurtarma": "If it is hard, say it first: sasa pa sasa.",
+            "ipucu": "Down-up, down, down-up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dotara-5",
+      "enstruman": "dotara",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yedi ve on",
+      "en": "Seven and ten",
+      "alt": "Eşit olmayan gruplarla iki kalıp",
+      "alt_en": "Two patterns with uneven groups",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Teora: yedi vuruş",
+          "anlatim": "Teora yedi vuruştur: üç, iki, iki. Her grubun başında D var: birde, dörtte ve altıda. Öbür sayılar T. Pa Sa Sa, Pa Sa, Pa Sa.",
+          "bak": "Kalın sesler bir, dört ve altıda mı?",
+          "kontrol": "Bir uzun, iki kısa grup duyuyorsun.",
+          "kurtarma": "Şaşırırsan 'üç, iki, iki' diye mırıldan.",
+          "ipucu": "Üç, iki, iki.",
+          "hedef": {
+            "desen": "DTTDTDT",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Teora: seven beats",
+            "anlatim": "Teora has seven beats: three, two, two. Each group starts with D: on one, four and six. The other counts are T. Pa Sa Sa, Pa Sa, Pa Sa.",
+            "bak": "Are the low sounds on one, four and six?",
+            "kurtarma": "If you get lost, murmur 'three, two, two'.",
+            "ipucu": "Three, two, two."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Captal: on vuruş",
+          "anlatim": "Captal on vuruştur: iki, üç, iki, üç. D birde, üçte, altıda ve sekizde gelir; gerisi T. Pa Sa, Pa Sa Sa, Pa Sa, Pa Sa Sa.",
+          "bak": "İkili ve üçlü gruplar sırayla mı geliyor?",
+          "kontrol": "Kısa, uzun, kısa, uzun dört grup duyuyorsun.",
+          "kurtarma": "Önce yalnız D'leri çal, T'leri içinden say.",
+          "ipucu": "İki, üç, iki, üç.",
+          "hedef": {
+            "desen": "DTDTTDTDTT",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Jhaptal: ten beats",
+            "anlatim": "Jhaptal has ten beats: two, three, two, three. D comes on one, three, six and eight; the rest are T. Pa Sa, Pa Sa Sa, Pa Sa, Pa Sa Sa.",
+            "bak": "Do groups of two and three take turns?",
+            "kurtarma": "First play only the D strokes and count the T strokes silently.",
+            "ipucu": "Two, three, two, three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yediyi döndür",
+          "anlatim": "Teorayı ara vermeden iki kez çal: on dört sayı. Yedinci sayıdaki Sa'dan sonra hemen birinci sayıdaki Pa gelir. Dönüş yerinde yavaşlama.",
+          "bak": "Yediden bire geçerken boşluk var mı?",
+          "kontrol": "Kalıp ikinci kez aynı hızda başlıyor.",
+          "kurtarma": "Boşluk kalıyorsa yalnız 'altı, yedi, bir' kısmını çalış.",
+          "ipucu": "Yedi biter, bir başlar.",
+          "hedef": {
+            "desen": "DTTDTDTDTTDTDT",
+            "tempo": 88,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Turn the seven around",
+            "anlatim": "Play teora twice without a break: fourteen counts. Right after the Sa on seven comes the Pa on one. Do not slow down at the turn.",
+            "bak": "Is there a gap between seven and one?",
+            "kurtarma": "If there is a gap, practise only 'six, seven, one'.",
+            "ipucu": "Seven ends, one begins."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dotara-6",
+      "enstruman": "dotara",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sol el uyanıyor",
+      "en": "The left hand wakes up",
+      "alt": "Kayan ses, Re ve sekiz vuruşluk kaharba",
+      "alt_en": "A sliding note, Re and the eight-beat kaharba",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Perdesiz sapta kay",
+          "anlatim": "Sapta perde yoktur, ses basamaksız kayar. Sol işaret parmağınla bir Sa teline bas, birde çal ve ses sürerken parmağını gövdeye doğru yavaşça kaydır. Dört sayı sürsün, sonra bir kez daha.",
+          "bak": "Parmağın kayarken tele basılı kalıyor mu?",
+          "kontrol": "Ses kesilmeden inceliyor.",
+          "kurtarma": "Ses ölüyorsa daha kısa bir yol kay.",
+          "ipucu": "Çal, bas, kay.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Slide on a fretless neck",
+            "anlatim": "There are no frets, so the sound slides without steps. Press one Sa string with your left index finger, pluck on one and slowly slide the finger toward the body while it rings. Let it last four counts, then do it again.",
+            "bak": "Does the finger stay pressed while it slides?",
+            "kurtarma": "If the sound dies, slide a shorter way.",
+            "ipucu": "Pluck, press, slide."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Re'yi kulakla bul",
+          "anlatim": "T açık Sa, K ise Sa telinde basarak bulduğun Re olsun. Akort cihazıyla ya da sesinle 'sa, re' diyerek yeri ara. Birde T, üçte K çal, ikide ve dörtte sus.",
+          "bak": "Bastığın yerde ses tam bir basamak mı çıkıyor?",
+          "kontrol": "'Sa re' dediğin sesle tel birbirini tutuyor.",
+          "kurtarma": "Kalın kalıyorsa parmağını azıcık gövdeye doğru kaydır.",
+          "ipucu": "Önce söyle, sonra bas.",
+          "hedef": {
+            "desen": "T-K-T-K-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Find Re by ear",
+            "anlatim": "Let T be open Sa and K the Re you find by pressing a Sa string. Search for the spot with a tuner or by singing 'sa, re'. Play T on one and K on three, and rest on two and four.",
+            "bak": "Does the pressed note go up just one step?",
+            "kurtarma": "If it is too low, slide your finger slightly toward the body.",
+            "ipucu": "Sing it first, then press."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kaharba",
+          "anlatim": "Kaharba sekiz vuruştur. D Pa, T açık Sa, K Re. Sayılar: Sa, Sa, Sa, Pa, Sa, Sa-re, Sa, Pa. Yalnız altıncı sayı ikiye bölünür: önce T, hemen ardından K.",
+          "bak": "Altıncı sayıda iki kısa ses var mı?",
+          "kontrol": "Kalın Pa dörtte ve sekizde duyuluyor.",
+          "kurtarma": "Zorsa altıda yalnız T çal, K'yı sonra ekle.",
+          "ipucu": "Sa Sa Sa Pa, Sa Sa-re Sa Pa.",
+          "hedef": {
+            "desen": "T-T-T-D-T-TKT-D-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Kaharba",
+            "anlatim": "Kaharba has eight beats. D is Pa, T is open Sa, K is Re. The counts are: Sa, Sa, Sa, Pa, Sa, Sa-re, Sa, Pa. Only count six splits in two: first T, then K right after it.",
+            "bak": "Are there two short sounds on six?",
+            "kurtarma": "If it is hard, play only T on six and add K later.",
+            "ipucu": "Sa Sa Sa Pa, Sa Sa-re Sa Pa."
+          }
+        }
+      ]
+    }
+  ]
+}

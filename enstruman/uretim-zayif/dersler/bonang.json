@@ -1,0 +1,445 @@
+{
+ "dersler": [
+  {
+   "id": "bonang-1",
+   "enstruman": "bonang",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Çanakların önüne otur",
+   "en": "Sit at the kettles",
+   "alt": "İki sıra küçük gong ve iki tokmak",
+   "alt_en": "Two rows of small gongs and two beaters",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Otur ve tokmakları al",
+     "anlatim": "Bonang iki sıra küçük gongdan oluşan bir Cava çalgısıdır. Önüne bağdaş kur. İki eline birer tokmak al. Sırtın dik ve rahat olsun, ellerin çanakların biraz üstünde dursun.",
+     "bak": "Pes çanakların sırası sana yakın mı?",
+     "kontrol": "İki elinde birer tokmak var ve iki sırayı da görüyorsun.",
+     "kurtarma": "Pes sıra uzakta kaldıysa çalgının öbür yanına geç.",
+     "ipucu": "Tokmağın ip sarılı ucu çanağa bakar.",
+     "en": {
+      "baslik": "Sit down and take the beaters",
+      "anlatim": "The bonang is a Javanese instrument made of two rows of small gongs. Sit cross-legged in front of it. Take one beater in each hand. Keep your back straight and relaxed, with your hands a little above the kettles.",
+      "bak": "Is the row of low kettles nearer to you?",
+      "kurtarma": "If the low row is far away, move to the other side of the instrument.",
+      "ipucu": "The cord-wrapped end of the beater faces the kettle."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ortadaki tümseğe vur",
+     "anlatim": "D, sana yakın sıradaki 3 numaralı çanaktır. Dörde kadar say, her sayıda çanağın ortasındaki tümseğe vur. Kolunla değil bileğinle vur ve tokmağı hemen kaldır.",
+     "bak": "Tokmak tam tümseğe mi değiyor?",
+     "kontrol": "Dört eşit ses duyuyorsun ve sesler kendi kendine uzuyor.",
+     "kurtarma": "Ses boğuksa tokmağı çanağın üstünde bekletme, vurur vurmaz kaldır.",
+     "ipucu": "Kesin vur ama sert vurma.",
+     "en": {
+      "baslik": "Strike the boss in the middle",
+      "anlatim": "D is the kettle numbered 3 in the row near you. Count to four and strike the raised boss in the middle on every number. Use your wrist, not your arm, and lift the beater at once.",
+      "bak": "Does the beater land right on the boss?",
+      "kurtarma": "If the sound is choked, do not rest the beater on the kettle. Lift it as soon as you strike.",
+      "ipucu": "Be firm, not harsh."
+     },
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Vur, sonra sustur",
+     "anlatim": "Birde 3 numaralı çanağa vur, ikide tokmağı aynı tümseğe sessizce değdir. Üçte vur, dörtte yine değdir. D vuruş, çizgi susturmadır. Bunu iki kez yap.",
+     "bak": "İkinci ve dördüncü sayıda titreşim duruyor mu?",
+     "kontrol": "Ses her susturmada kesiliyor.",
+     "kurtarma": "Susturma da ses çıkarıyorsa tokmağı vurmadan, yavaşça koy.",
+     "ipucu": "Susturmak da çalmanın bir parçasıdır.",
+     "en": {
+      "baslik": "Strike, then damp",
+      "anlatim": "Strike kettle 3 on one, then touch the beater silently to the same boss on two. Strike on three, damp again on four. D is a stroke, a dash is damping. Do this twice.",
+      "bak": "Does the ringing stop on two and four?",
+      "kurtarma": "If damping makes a sound of its own, lay the beater down gently instead of striking.",
+      "ipucu": "Damping is part of playing."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bonang-2",
+   "enstruman": "bonang",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İki el sırayla: mipil",
+   "en": "Hands in turn: mipil",
+   "alt": "Komşu çanaklar arasında tek tek çalma",
+   "alt_en": "Single notes passed between two kettles",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "3 ve 5 arasında",
+     "anlatim": "D 3 numaralı, T onun yanındaki 5 numaralı çanaktır. İki elini sırayla kullan: 3, 5, 3, 5. Notaları böyle tek tek ve sırayla çalmaya mipil denir.",
+     "bak": "İki el sırayla mı iniyor?",
+     "kontrol": "İnce ses kalın sesin arkasından eşit aralıkla geliyor.",
+     "kurtarma": "Ellerin karışırsa sayıyı yüksek sesle söyleyerek yavaşla.",
+     "ipucu": "Numaralar gamelan yazısındaki ses adlarıdır.",
+     "en": {
+      "baslik": "Between 3 and 5",
+      "anlatim": "D is kettle 3 and T is its neighbour, kettle 5. Use your hands in turn: 3, 5, 3, 5. Playing notes one at a time in alternation like this is called mipil.",
+      "bak": "Do your hands come down in turn?",
+      "kurtarma": "If your hands get mixed up, slow down and say the numbers aloud.",
+      "ipucu": "The numbers are the note names of gamelan notation."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "3 ve 2 arasında",
+     "anlatim": "Şimdi 3 ile 2 arasında gidip gel. D yine 3, K ise 3'ün öbür yanındaki 2 numaralı çanaktır. Sırayla çal: 3, 2, 3, 2.",
+     "bak": "2 numaralı çanağı bakmadan önce yerinden tanıyor musun?",
+     "kontrol": "İkinci ve dördüncü sesler ötekilerden daha pes.",
+     "kurtarma": "2'yi bulamıyorsan 3'ten pes yöne bir çanak geç.",
+     "ipucu": "2, 3 ve 5 bu sırada yan yanadır.",
+     "en": {
+      "baslik": "Between 3 and 2",
+      "anlatim": "Now move between 3 and 2. D is 3 again, and K is kettle 2 on the other side of it. Play in turn: 3, 2, 3, 2.",
+      "bak": "Can you tell where kettle 2 is before you reach for it?",
+      "kurtarma": "If you cannot find 2, move one kettle from 3 toward the low side.",
+      "ipucu": "2, 3 and 5 sit next to each other in this row."
+     },
+     "hedef": {
+      "desen": "DKDK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "3 5 3 2 ezgisini süsle",
+     "anlatim": "Grubun ana ezgisi 3 5 3 2 iken bonang her ikiliyi iki kez çalar: 3 5 3 5, sonra 3 2 3 2. D 3, T 5, K 2 numaralı çanaktır. Her sayıya iki ses düşer.",
+     "bak": "İkinci yarıda 5 yerine 2'ye geçtin mi?",
+     "kontrol": "Son ses 2 numaralı çanaktan geliyor.",
+     "kurtarma": "Önce iki yarıyı ayrı ayrı çal, sonra birleştir.",
+     "ipucu": "Bu, kaynaklarda verilen geleneksel bir mipil örneğidir.",
+     "en": {
+      "baslik": "Decorate the melody 3 5 3 2",
+      "anlatim": "When the group's main melody is 3 5 3 2, the bonang plays each pair twice: 3 5 3 5, then 3 2 3 2. D is 3, T is 5, K is 2. There are two notes to each count.",
+      "bak": "Did you switch from 5 to 2 in the second half?",
+      "kurtarma": "Play the two halves separately first, then join them.",
+      "ipucu": "This is a traditional mipil example given in the sources."
+     },
+     "hedef": {
+      "desen": "DTDTDKDK",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bonang-3",
+   "enstruman": "bonang",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Aynı ses, iki oktav: gembyang",
+   "en": "One note, two octaves: gembyang",
+   "alt": "İki eli aynı anda indir",
+   "alt_en": "Bring both hands down together",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "2'nin eşini bul",
+     "anlatim": "Yakın sıradaki 2 numaralı çanağa vur. Sonra uzak sırada aynı numaralı çanağı ara. Tek tek vurup dinle: aynı sesin bir oktav tizini arıyorsun.",
+     "bak": "İki çanağın numarası aynı mı?",
+     "kontrol": "İki ses birbirine benziyor, yalnız biri daha tiz.",
+     "kurtarma": "Numara yazmıyorsa çanakları tek tek vurup en çok benzeyeni seç.",
+     "ipucu": "İki sıra aynı düzende dizilmez, eşi tam karşıda aramayabilirsin.",
+     "en": {
+      "baslik": "Find the partner of 2",
+      "anlatim": "Strike kettle 2 in the near row. Then look for the kettle with the same number in the far row. Tap and listen: you want the same note one octave higher.",
+      "bak": "Do the two kettles have the same number?",
+      "kurtarma": "If there are no numbers, tap the kettles one by one and choose the closest match.",
+      "ipucu": "The two rows are not laid out the same way, so the partner may not be straight across."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki sesi birlikte çal",
+     "anlatim": "X iki elin aynı anda vurması demektir: bir el pes 2'ye, öbür el tiz 2'ye. Birde vur, ikide sustur, üçte vur, dörtte sustur. Buna gembyang denir.",
+     "bak": "İki tokmak aynı anda mı iniyor?",
+     "kontrol": "İki çanak tek bir vuruş gibi duyuluyor.",
+     "kurtarma": "Sesler arka arkaya geliyorsa önce havada birlikte indirmeyi dene.",
+     "ipucu": "Susturmayı da iki elle birlikte yap.",
+     "en": {
+      "baslik": "Play both together",
+      "anlatim": "X means both hands strike at once: one on the low 2, the other on the high 2. Strike on one, damp on two, strike on three, damp on four. This is called gembyang.",
+      "bak": "Do both beaters land at the same moment?",
+      "kurtarma": "If the sounds come one after the other, practise the motion together in the air first.",
+      "ipucu": "Damp with both hands together too."
+     },
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Gangsaran eşliği",
+     "anlatim": "Gangsaran adlı parçada ana ezgi hep 2'de kalır, bonang barung da 2'yi gembyang olarak çalar: vuruş, sus, vuruş, sus. Kalıbı sekiz sayı boyunca sürdür.",
+     "bak": "Suslar vuruşlar kadar uzun mu?",
+     "kontrol": "Dört çift ses, dört eşit sus duyuyorsun.",
+     "kurtarma": "Hızlanıyorsan susları da sesli say.",
+     "ipucu": "Arka arkaya durmadan üç kez dolaş.",
+     "en": {
+      "baslik": "Accompany a Gangsaran",
+      "anlatim": "In the piece type called Gangsaran the main melody stays on 2, and the bonang barung plays 2 in gembyang: stroke, rest, stroke, rest. Keep it going for eight counts.",
+      "bak": "Are the rests as long as the strokes?",
+      "kurtarma": "If you rush, count the rests aloud too.",
+      "ipucu": "Go round three times without stopping."
+     },
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 80,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "bonang-4",
+   "enstruman": "bonang",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Mipil uzuyor",
+   "en": "A longer mipil",
+   "alt": "Dört tekrar, küçük bir boşluk",
+   "alt_en": "Four repeats and a small gap",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Her ikiliyi dört kez çal",
+     "anlatim": "Ana ezgi ağırlaştığında bonang boşluğu daha çok sesle doldurur. 3 5 ikilisini dört kez, 3 2 ikilisini dört kez çal. D 3, T 5, K 2. Her sayıya dört ses düşer.",
+     "bak": "Üçüncü sayıda 2'ye geçtin mi?",
+     "kontrol": "İlk iki sayıda 5, son iki sayıda 2 duyuluyor.",
+     "kurtarma": "Dört ses hızlı geliyorsa tempoyu yarıya indir.",
+     "ipucu": "Sayıların başında hep 3 vardır.",
+     "en": {
+      "baslik": "Play each pair four times",
+      "anlatim": "When the main melody slows down, the bonang fills the space with more notes. Play the pair 3 5 four times and the pair 3 2 four times. D is 3, T is 5, K is 2, four notes to each count.",
+      "bak": "Did you move to 2 on count three?",
+      "kurtarma": "If four notes feel fast, halve the tempo.",
+      "ipucu": "Every count begins on 3."
+     },
+     "hedef": {
+      "desen": "DTDTDTDTDKDKDKDK",
+      "tempo": 45,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sesi boş bırak",
+     "anlatim": "Birinci ve üçüncü sayının dördüncü sesini çalma: 3 5 3 sus, 3 5 3 5, 3 2 3 sus, 3 2 3 2. Kaynaklar bunu Surakarta çalış biçimi olarak verir.",
+     "bak": "Boşluklar dördüncü ve on ikinci seste mi?",
+     "kontrol": "Kalıp iki yerde kısa bir nefes alıyor.",
+     "kurtarma": "Boşluğu kaçırıyorsan orada içinden sus de.",
+     "ipucu": "Boş yerde el havada bekler.",
+     "en": {
+      "baslik": "Leave one note out",
+      "anlatim": "Leave out the fourth note of counts one and three: 3 5 3 rest, 3 5 3 5, 3 2 3 rest, 3 2 3 2. The sources give this as the Surakarta way of playing.",
+      "bak": "Are the gaps on the fourth and twelfth notes?",
+      "kurtarma": "If you miss the gap, say rest to yourself there.",
+      "ipucu": "The hand waits in the air during the gap."
+     },
+     "hedef": {
+      "desen": "DTD-DTDTDKD-DKDK",
+      "tempo": 45,
+      "bolum": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yogyakarta biçimi",
+     "anlatim": "Aynı ezginin Yogyakarta biçiminde boşluktan sonra yeni ses iki kez gelir: 3 5 3 sus, 5 5 3 5, 3 2 3 sus, 2 2 3 2. Farkı duymaya çalış.",
+     "bak": "Boşluktan hemen sonra 5 mi, ardından 2 mi geliyor?",
+     "kontrol": "Boşluğun ardından aynı ses iki kez duyuluyor.",
+     "kurtarma": "Önce yalnız 5 5 3 5 parçasını tekrar et.",
+     "ipucu": "İki şehrin çalışı küçük ayrıntılarla ayrılır.",
+     "en": {
+      "baslik": "The Yogyakarta way",
+      "anlatim": "In the Yogyakarta version of the same line, the new note comes twice after the gap: 3 5 3 rest, 5 5 3 5, 3 2 3 rest, 2 2 3 2. Try to hear the difference.",
+      "bak": "Does 5 come right after the first gap, and 2 after the second?",
+      "kurtarma": "First repeat only the part 5 5 3 5.",
+      "ipucu": "The styles of the two cities differ in small details."
+     },
+     "hedef": {
+      "desen": "DTD-TTDTDKD-KKDK",
+      "tempo": 45,
+      "bolum": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "bonang-5",
+   "enstruman": "bonang",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "İki ayrı ses birlikte: kempyung",
+   "en": "Two notes at once: kempyung",
+   "alt": "2 ile 5'i birlikte duy",
+   "alt_en": "Hear 2 and 5 together",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Önce ayrı ayrı",
+     "anlatim": "D 2 numaralı, T 5 numaralı çanaktır. İkisi de yakın sırada, aralarında 3 var. Sayarak çal: 2, sus, 5, sus. İki kez yinele ve her susta sesi sustur.",
+     "bak": "3'ün üstünden atlıyor musun?",
+     "kontrol": "Önce pes, sonra tiz ses, aralarında sessizlik var.",
+     "kurtarma": "Yanlışlıkla 3'e vuruyorsan iki eli baştan 2 ve 5'in üstüne koy.",
+     "ipucu": "Her çanağa bir el düşsün.",
+     "en": {
+      "baslik": "One at a time first",
+      "anlatim": "D is kettle 2 and T is kettle 5. Both are in the near row with 3 between them. Count and play: 2, rest, 5, rest. Repeat it and damp on every rest.",
+      "bak": "Are you skipping over 3?",
+      "kurtarma": "If you hit 3 by mistake, place your hands above 2 and 5 before you start.",
+      "ipucu": "Give each kettle its own hand."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Şimdi aynı anda",
+     "anlatim": "X, 2 ve 5'i iki elle aynı anda vurmak demektir. Birde vur, üç sayı boyunca çınlamasını dinle. Farklı iki sesi böyle birlikte çalmaya kempyung denir.",
+     "bak": "İki tokmak birlikte mi indi?",
+     "kontrol": "İki ayrı ses üst üste ve eşit güçte duyuluyor.",
+     "kurtarma": "Biri baskınsa o eli biraz hafiflet.",
+     "ipucu": "Gembyang ile farkını dinle: burada iki ses farklı.",
+     "en": {
+      "baslik": "Now together",
+      "anlatim": "X means striking 2 and 5 at the same time with both hands. Strike on one and listen to it ring for three counts. Playing two different notes together like this is called kempyung.",
+      "bak": "Did both beaters land together?",
+      "kurtarma": "If one note dominates, lighten that hand.",
+      "ipucu": "Compare it with gembyang: here the two notes are different."
+     },
+     "hedef": {
+      "vurus": "X - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Gembyang ve kempyung",
+     "anlatim": "Bu alıştırmada D gembyang, yani pes ve tiz 2 birlikte; T kempyung, yani 2 ve 5 birliktedir. Bir ve üçte gembyang, beşte kempyung çal, sekize kadar dinle.",
+     "bak": "Beşinci sayıda bir elin yer değiştirdi mi?",
+     "kontrol": "Son çift, ilk iki çiftten farklı duyuluyor.",
+     "kurtarma": "Geçiş zorsa dördüncü sayıda eli önceden taşı.",
+     "ipucu": "Bu kalıp ders için yazılmış bir alıştırmadır.",
+     "en": {
+      "baslik": "Gembyang and kempyung",
+      "anlatim": "In this exercise D is gembyang, low and high 2 together, and T is kempyung, 2 and 5 together. Play gembyang on one and three, kempyung on five, then listen until eight.",
+      "bak": "Did one hand change place for count five?",
+      "kurtarma": "If the change is hard, move your hand early, on count four.",
+      "ipucu": "This pattern is an exercise written for the lesson."
+     },
+     "hedef": {
+      "desen": "D-D-T---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bonang-6",
+   "enstruman": "bonang",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "İki bonang konuşuyor: imbal",
+   "en": "Two bonangs talk: imbal",
+   "alt": "Boşlukları arkadaşınla doldur",
+   "alt_en": "Fill the gaps with a partner",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Barung'un payı",
+     "anlatim": "Kaynaktaki imbal örneğinde barung ikinci seste başlar: sus, 6, sus, 2 ve yeniden. T 6 numaralı, D 2 numaralı çanaktır. Tek sayılarda sus, çift sayılarda çal.",
+     "bak": "Birinci sayıda sessiz misin?",
+     "kontrol": "Sesin yalnız iki, dört, altı ve sekizde duyuluyor.",
+     "kurtarma": "Birde vuruyorsan o sayıda ayağınla yere bas.",
+     "ipucu": "Barung, iki bonangın pes olanıdır.",
+     "en": {
+      "baslik": "The barung's share",
+      "anlatim": "In the imbal example from the source, the barung enters on the second note: rest, 6, rest, 2 and again. T is kettle 6 and D is kettle 2. Rest on odd counts and play on even counts.",
+      "bak": "Are you silent on count one?",
+      "kurtarma": "If you strike on one, tap your foot there instead.",
+      "ipucu": "The barung is the lower of the two bonangs."
+     },
+     "hedef": {
+      "desen": "-T-D-T-D",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Panerus'un payı",
+     "anlatim": "Öbür çalgıcı bir oktav tiz bonangda, yani panerus'ta 1 sus 3 sus çalar. D 1 numaralı, T 3 numaralı çanaktır. Bu payı da öğren ki eşini duyabilesin.",
+     "bak": "Bu kez tek sayılarda mı çalıyorsun?",
+     "kontrol": "Sesin bir, üç, beş ve yedide duyuluyor.",
+     "kurtarma": "İki payı karıştırıyorsan önce sayıları alkışla.",
+     "ipucu": "İki pay birleşince hiç boşluk kalmaz.",
+     "en": {
+      "baslik": "The panerus's share",
+      "anlatim": "The other player uses the bonang one octave higher, the panerus, and plays 1 rest 3 rest. D is kettle 1 and T is kettle 3. Learn this share too, so that you can hear your partner.",
+      "bak": "Are you playing on the odd counts this time?",
+      "kurtarma": "If you mix up the two shares, clap the counts first.",
+      "ipucu": "Once the shares meet there is no gap left."
+     },
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Birleştir ve dinle",
+     "anlatim": "Bir arkadaşın 1 sus 3 sus kalıbını, sen sus 6 sus 2 kalıbını sürdür. Eş yoksa birinin kaydını dinleyerek çal. Birleşince 1 6 3 2 diye akan tek bir çizgi duyulur.",
+     "bak": "Birbirinizin üstüne vurmadan çalabiliyor musunuz?",
+     "kontrol": "İki kişinin sesleri sırayla geliyor.",
+     "kurtarma": "Dağılırsanız durun, birlikte dörde kadar sayıp yeniden başlayın.",
+     "ipucu": "Boşluğun arkadaşının sesidir.",
+     "en": {
+      "baslik": "Join and listen",
+      "anlatim": "Let a friend keep 1 rest 3 rest while you keep rest 6 rest 2. With no partner, play along with a recording of one share. Together you hear a single line running 1 6 3 2.",
+      "bak": "Can you play without landing on top of each other?",
+      "kurtarma": "If you fall apart, stop, count to four together and start again.",
+      "ipucu": "Your gap is your partner's note."
+     }
+    }
+   ]
+  }
+ ]
+}

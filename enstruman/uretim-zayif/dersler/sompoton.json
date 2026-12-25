@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "sompoton-1",
+      "enstruman": "sompoton",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kabağı sol eline al",
+      "en": "Take the gourd in your left hand",
+      "alt": "Tutuş ve hiç susmayan boru",
+      "alt_en": "The hold and the pipe that never stops",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol el kabakta",
+          "anlatim": "Sompoton Sabah'ın kabak gövdeli ağız orgudur. Kabağı ve boruların alt kısmını sol elinle tut. Çalgıyı dik tut, borular sağına doğru uzansın. Sol başparmağın ve işaret parmağın alttaki küçük deliklere yakın dursun.",
+          "bak": "Sol elin gövdeyi rahatça taşıyor mu?",
+          "kontrol": "Kabak sol elinde, borular sağa bakıyor.",
+          "kurtarma": "Ağır gelirse otur ve dirseğini destekle.",
+          "ipucu": "Sol el taşır.",
+          "en": {
+            "baslik": "Left hand on the gourd",
+            "anlatim": "The sompoton is a gourd mouth organ from Sabah. Hold the gourd and the lower part of the pipes in your left hand. Keep it upright with the pipes pointing to your right. Let your left thumb and index finger stay near the small holes at the bottom.",
+            "bak": "Does your left hand carry the body easily?",
+            "kurtarma": "If it feels heavy, sit and support your elbow.",
+            "ipucu": "The left hand carries."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sağ üç parmak kapak olsun",
+          "anlatim": "Kısa borulardan üçünün üst ucunu sağ elinle ört: işaret parmağı tuntuduk, orta parmak randawi, yüzük parmağı baranat adlı boruda. Uç kapalıyken o borunun sesi susar.",
+          "bak": "Üç ucun üçü de kapalı mı?",
+          "kontrol": "Üç parmağın üç borunun ağzında duruyor.",
+          "kurtarma": "Boruları tanımıyorsan önce adlarını parmaklarınla say.",
+          "ipucu": "Üstü kapalı boru susar.",
+          "en": {
+            "baslik": "Three right fingers as lids",
+            "anlatim": "Cover the top ends of three of the short pipes with your right hand: index finger on the pipe called tuntuduk, middle finger on randawi, ring finger on baranat. While an end is covered, that pipe is silent.",
+            "bak": "Are all three ends covered?",
+            "kurtarma": "If you do not know the pipes, first count their names on your fingers.",
+            "ipucu": "Covered on top means silent."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dem borusu",
+          "anlatim": "Sağ üç parmağın kapalı, sol delikler açık kalsın. Kabağın ağzından dört vuruş üfle, dört vuruş hava çek. Geriye kalan pes ses G4 dem borusudur, hep öter. Başın dönerse bırak ve dinlen.",
+          "bak": "Tek bir pes ses mi duyuyorsun?",
+          "kontrol": "Pes ses iki soluk yönünde de sürüyor.",
+          "kurtarma": "Başka ses varsa üst uçları daha iyi ört.",
+          "ipucu": "Dem hep oradadır.",
+          "hedef": {
+            "notalar": "G4 G4",
+            "sureler": "4 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The drone pipe",
+            "anlatim": "Keep the three right fingers closed and the left holes open. Through the mouth of the gourd, blow for four beats and draw for four. The low note that remains, G4, is the drone pipe; it always sounds. If you feel dizzy, stop and rest.",
+            "bak": "Do you hear a single low note?",
+            "kurtarma": "If there is another sound, cover the top ends better.",
+            "ipucu": "The drone is always there."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sompoton-2",
+      "enstruman": "sompoton",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sol başparmakla ikinci ses",
+      "en": "A second note with the left thumb",
+      "alt": "Alttaki deliği kapatınca açılan boru",
+      "alt_en": "A pipe that opens when you close its lower hole",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Monongkol borusu",
+          "anlatim": "Sol başparmağın monongkol borusunun dibindeki deliğe bakar. Deliği kapat ve üfle: demin üstünde A4 duyulur. İki vuruş üfle, iki vuruş çek, bir kez daha yinele. Yazılan nota eklenen sestir, dem sürer.",
+          "bak": "Şimdi iki ses birden var mı?",
+          "kontrol": "Demin yanında ikinci bir ses duyuyorsun.",
+          "kurtarma": "Yalnız dem varsa deliği tam kapat.",
+          "ipucu": "Alttaki delik: kapat, ötsün.",
+          "hedef": {
+            "notalar": "A4 A4 A4 A4",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The monongkol pipe",
+            "anlatim": "Your left thumb looks after the hole at the base of the pipe called monongkol. Close it and blow: A4 is heard above the drone. Blow two beats, draw two, and repeat once. The written note is the added one; the drone goes on.",
+            "bak": "Are there two notes at once now?",
+            "kurtarma": "If you hear only the drone, close the hole fully.",
+            "ipucu": "Lower hole: close it to make it sing."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aç kapa",
+          "anlatim": "Üflemeyi sürdür. Sol başparmağınla birde kapat, ikide aç, üçte kapat, dörtte aç. Sonra soluk yönünü çevirip aynısını yap. X, A4'ün duyulduğu vuruştur; çizgide yalnız dem kalır.",
+          "bak": "Dem arada da sürüyor mu?",
+          "kontrol": "A4 gelip gidiyor, dem hiç susmuyor.",
+          "kurtarma": "Dem kesiliyorsa soluğunu düzgün tut.",
+          "ipucu": "Parmak oynar, soluk akar.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Close and open",
+            "anlatim": "Keep blowing. With your left thumb close on one, open on two, close on three, open on four. Then change breath direction and do the same. X is a beat where A4 sounds; on a dash only the drone is left.",
+            "bak": "Does the drone go on in between?",
+            "kurtarma": "If it breaks, keep your breath even.",
+            "ipucu": "The finger moves, the breath flows."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dem ve la",
+          "anlatim": "Şimdi en çok duyulan sesi yazıyoruz: G4 yalnız dem, A4 başparmak kapalı demektir. G4, A4, A4, G4 çal. İlk üçü birer vuruş, sonuncusu iki vuruş.",
+          "bak": "A4'ten deme dönüş temiz mi?",
+          "kontrol": "Çizgi demden çıkıp deme dönüyor.",
+          "kurtarma": "Başparmağını tek hareketle kaldır.",
+          "ipucu": "Boş, kapa, kapa, boş.",
+          "hedef": {
+            "notalar": "G4 A4 A4 G4",
+            "sureler": "1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Drone and A",
+            "anlatim": "Now we write the note that stands out: G4 means the drone alone, A4 means thumb closed. Play G4, A4, A4, G4. The first three last one beat, the last one two beats.",
+            "bak": "Is the return from A4 to the drone clean?",
+            "kurtarma": "Lift your thumb in one movement.",
+            "ipucu": "Free, close, close, free."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sompoton-3",
+      "enstruman": "sompoton",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Arkadaki suruk",
+      "en": "Suruk at the back",
+      "alt": "Sol işaret parmağını ekle",
+      "alt_en": "Add the left index finger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sol işaretle C#5",
+          "anlatim": "Suruk borusu arkadadır. Sol işaret parmağınla dibindeki deliği kapat: C#5 duyulur. İki vuruş üfle, iki vuruş çek ve bunu yinele. Başparmağın bu sırada açık kalsın.",
+          "bak": "Başparmağın açık mı?",
+          "kontrol": "Demin üstünde A4'ten ince bir ses var.",
+          "kurtarma": "Ses çıkmazsa parmak ucunu deliğin ortasına al.",
+          "ipucu": "İşaret arkada, ses daha ince.",
+          "hedef": {
+            "notalar": "C#5 C#5 C#5 C#5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "C#5 with the left index",
+            "anlatim": "The suruk pipe is at the back. Close the hole at its base with your left index finger: C#5 sounds. Blow two beats, draw two, and repeat. Keep your thumb open meanwhile.",
+            "bak": "Is your thumb open?",
+            "kurtarma": "If there is no sound, centre your fingertip on the hole.",
+            "ipucu": "Index at the back, a higher note."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Başparmak, işaret",
+          "anlatim": "A4 ile C#5'i sırayla çal. Başparmak kapanırken işaret açılsın, işaret kapanırken başparmak açılsın. Dört ses birer vuruş, bitişte A4 iki vuruş.",
+          "bak": "İki parmak yer değiştiriyor mu?",
+          "kontrol": "İki ses birbirine karışmadan değişiyor.",
+          "kurtarma": "İkisi birden ötüyorsa öbürünü daha erken kaldır.",
+          "ipucu": "Biri iner, öbürü kalkar.",
+          "hedef": {
+            "notalar": "A4 C#5 A4 C#5 A4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Thumb, index",
+            "anlatim": "Play A4 and C#5 in turn. As the thumb closes the index opens, as the index closes the thumb opens. Four notes last one beat each, and the final A4 two beats.",
+            "bak": "Do the two fingers swap places?",
+            "kurtarma": "If both sound together, lift the other one sooner.",
+            "ipucu": "One goes down, the other comes up."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç basamak",
+          "anlatim": "Dem, başparmak, işaret: G4, A4, C#5 diye çık; A4, G4 diye in. Tepedeki C#5 ve sondaki G4 ikişer vuruş, öbürleri birer vuruş. Bu bir alıştırmadır.",
+          "bak": "Her basamak ayrı duyuluyor mu?",
+          "kontrol": "Çizgi üç basamak çıkıp geri iniyor.",
+          "kurtarma": "Yavaşla ve parmağını önceden hazırla.",
+          "ipucu": "Boş, baş, işaret, baş, boş.",
+          "hedef": {
+            "notalar": "G4 A4 C#5 A4 G4",
+            "sureler": "1 1 2 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Three steps",
+            "anlatim": "Drone, thumb, index: go up G4, A4, C#5; come down A4, G4. The C#5 at the top and the last G4 last two beats, the others one. This is an exercise.",
+            "bak": "Can you hear each step?",
+            "kurtarma": "Slow down and prepare the finger early.",
+            "ipucu": "Free, thumb, index, thumb, free."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sompoton-4",
+      "enstruman": "sompoton",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sağ elde ters mantık",
+      "en": "The right hand works the other way",
+      "alt": "Kaldırınca öten borular",
+      "alt_en": "Pipes that sing when you lift",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İşareti kaldır",
+          "anlatim": "Sağ elde iş terstir: ucu açılan boru öter. Üç parmağın kapalıyken yalnız sağ işaret parmağını kaldır. Tuntuduk borusundan G5 duyulur; bu, demin bir oktav incesidir. İki vuruş üfle, iki vuruş çek, yinele.",
+          "bak": "Yeni ses demin incesi gibi mi?",
+          "kontrol": "Dem ile onun ince hali birlikte duyuluyor.",
+          "kurtarma": "Başka ses de varsa orta ve yüzük parmağını sıkıca ört.",
+          "ipucu": "Sağda kaldır, ötsün.",
+          "hedef": {
+            "notalar": "G5 G5 G5 G5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Lift the index finger",
+            "anlatim": "In the right hand it works the other way: a pipe sings when its end is open. With all three fingers closed, lift only your right index finger. The tuntuduk pipe gives G5, one octave above the drone. Blow two beats, draw two, repeat.",
+            "bak": "Does the new note sound like a higher drone?",
+            "kurtarma": "If another note sounds, cover firmly with the middle and ring fingers.",
+            "ipucu": "On the right, lift to sing."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kaldır, ört",
+          "anlatim": "Üflemeyi sürdür. Sağ işaret parmağını birde ve ikide kaldırıp hemen yeniden ört, üçte kapalı tut, dörtte yine kaldırıp ört. Bunu iki kez yap. X, G5'in duyulduğu vuruştur.",
+          "bak": "Üçüncü vuruşta yalnız dem mi var?",
+          "kontrol": "G5 üç kez çıkıyor, üçüncü vuruşta susuyor.",
+          "kurtarma": "Karışırsa G5 yerine hop de.",
+          "ipucu": "Hop, hop, sus, hop.",
+          "hedef": {
+            "vurus": "X X - X X X - X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Lift and cover",
+            "anlatim": "Keep blowing. Lift your right index finger and cover again at once on one and two, keep it closed on three, lift and cover again on four. Do it twice. X is a beat where G5 sounds.",
+            "bak": "Is there only the drone on the third beat?",
+            "kurtarma": "If you get mixed up, say hop for each G5.",
+            "ipucu": "Hop, hop, rest, hop."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın sol, ince sol",
+          "anlatim": "G4 yalnız dem, G5 sağ işaret kalkık demektir. G4, G5, G4, G5 çal, her biri iki vuruş. İkinci çiftte soluk yönünü değiştir.",
+          "bak": "Soluk değişince ses bozuluyor mu?",
+          "kontrol": "Pes ve tiz sol eşit sürelerle geliyor.",
+          "kurtarma": "Soluğu ses arasında çevir.",
+          "ipucu": "Pes, tiz, pes, tiz.",
+          "hedef": {
+            "notalar": "G4 G5 G4 G5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Low G, high G",
+            "anlatim": "G4 means the drone alone, G5 means the right index lifted. Play G4, G5, G4, G5, two beats each. Change breath direction for the second pair.",
+            "bak": "Does the sound suffer when the breath turns?",
+            "kurtarma": "Turn your breath between two notes.",
+            "ipucu": "Low, high, low, high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sompoton-5",
+      "enstruman": "sompoton",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Orta ve yüzük parmak",
+      "en": "Middle and ring fingers",
+      "alt": "İki ses daha",
+      "alt_en": "Two more notes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Orta parmakla E5",
+          "anlatim": "Üç sağ parmak kapalı başla. Yalnız orta parmağını kaldır: randawi borusundan E5 duyulur. Sonra ört ve işareti kaldır: G5. E5, G5, E5, G5 çal, her biri iki vuruş.",
+          "bak": "Biri kalkarken öbürü iniyor mu?",
+          "kontrol": "İki ince ses sırayla duyuluyor.",
+          "kurtarma": "İki ses birden çıkıyorsa daha yavaş değiştir.",
+          "ipucu": "Orta mi, işaret sol.",
+          "hedef": {
+            "notalar": "E5 G5 E5 G5",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "E5 with the middle finger",
+            "anlatim": "Begin with three right fingers closed. Lift only the middle finger: the randawi pipe gives E5. Then cover it and lift the index: G5. Play E5, G5, E5, G5, two beats each.",
+            "bak": "Does one go down as the other lifts?",
+            "kurtarma": "If two notes sound at once, change more slowly.",
+            "ipucu": "Middle E, index G."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yüzük parmakla D#5",
+          "anlatim": "Şimdi yalnız yüzük parmağını kaldır: baranat borusundan D#5 duyulur. E5'e çok yakındır. D#5, E5, D#5 çal; ilk ikisi ikişer, sonuncu dört vuruş.",
+          "bak": "İki sesin yakınlığını duyuyor musun?",
+          "kontrol": "D#5 ile E5 arasındaki küçük farkı duydun.",
+          "kurtarma": "Yüzük parmağın yavaşsa önce sessiz çalıştır.",
+          "ipucu": "Yüzük ile orta komşudur.",
+          "hedef": {
+            "notalar": "D#5 E5 D#5",
+            "sureler": "2 2 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "D#5 with the ring finger",
+            "anlatim": "Now lift only the ring finger: the baranat pipe gives D#5. It is very close to E5. Play D#5, E5, D#5; the first two last two beats, the last one four.",
+            "bak": "Can you hear how close they are?",
+            "kurtarma": "If your ring finger is slow, exercise it silently first.",
+            "ipucu": "Ring and middle are neighbours."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sağ elin üç sesi",
+          "anlatim": "Yüzük, orta, işaret: D#5, E5, G5 diye çık; E5, D#5 diye in. Tepedeki G5 ve sondaki D#5 ikişer vuruş, öbürleri birer vuruş.",
+          "bak": "Her an yalnız bir parmak mı kalkık?",
+          "kontrol": "Üç ses çıkıp geri iniyor.",
+          "kurtarma": "Parmak sırasını önce masada dene.",
+          "ipucu": "Yüzük, orta, işaret, orta, yüzük.",
+          "hedef": {
+            "notalar": "D#5 E5 G5 E5 D#5",
+            "sureler": "1 1 2 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Three notes of the right hand",
+            "anlatim": "Ring, middle, index: go up D#5, E5, G5; come down E5, D#5. The G5 at the top and the last D#5 last two beats, the others one.",
+            "bak": "Is only one finger lifted at a time?",
+            "kurtarma": "Try the finger order on a table first.",
+            "ipucu": "Ring, middle, index, middle, ring."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sompoton-6",
+      "enstruman": "sompoton",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Altı sesle bir parça",
+      "en": "A piece on six notes",
+      "alt": "İki eli birleştir",
+      "alt_en": "Join both hands",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soldan sağa",
+          "anlatim": "Sol elle A4 ve C#5, sonra sol delikleri aç ve sağ elle D#5, E5 çal. Parmaklar: sol baş, sol işaret, sağ yüzük, sağ orta. İlk üçü birer vuruş, E5 iki vuruş.",
+          "bak": "Sol delikler açılınca sesleri susuyor mu?",
+          "kontrol": "Dört ses aralıksız çıkıyor.",
+          "kurtarma": "İki eli önce ayrı çalıştır.",
+          "ipucu": "Solda kapat, sağda kaldır.",
+          "hedef": {
+            "notalar": "A4 C#5 D#5 E5",
+            "sureler": "1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "From left to right",
+            "anlatim": "Play A4 and C#5 with the left hand, then open the left holes and play D#5, E5 with the right. Fingers: left thumb, left index, right ring, right middle. The first three last one beat, E5 two beats.",
+            "bak": "Do the left notes stop when you open the holes?",
+            "kurtarma": "Practise each hand alone first.",
+            "ipucu": "Close on the left, lift on the right."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün merdiven",
+          "anlatim": "G4, A4, C#5, D#5, E5, G5 sırasıyla çık. G4 için hiçbir şey yapma, dem yeter. İlk beş ses birer vuruş, G5 iki vuruş sürsün. Çizgi boyunca dem altta kalır.",
+          "bak": "Altı ayrı basamak sayabiliyor musun?",
+          "kontrol": "Pes solden tiz sole altı basamak çıktın.",
+          "kurtarma": "Takıldığın iki sesi ayrıca yinele.",
+          "ipucu": "Demle başla, işaretle bitir.",
+          "hedef": {
+            "notalar": "G4 A4 C#5 D#5 E5 G5",
+            "sureler": "1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The whole ladder",
+            "anlatim": "Go up G4, A4, C#5, D#5, E5, G5. For G4 do nothing; the drone is enough. The first five notes last one beat, G5 two beats. The drone stays underneath all the way.",
+            "bak": "Can you count six separate steps?",
+            "kurtarma": "Repeat the two notes where you get stuck.",
+            "ipucu": "Start with the drone, end with the index."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük parça",
+          "anlatim": "Bu alıştırma parçasında ilk cümle E5, D#5, C#5 iner ve A4'te iki vuruş bekler. İkinci cümle C#5, A4 deyip G4'te dört vuruş dinlenir. Öbür sesler birer vuruştur.",
+          "bak": "İkinci cümle demde mi bitiyor?",
+          "kontrol": "İki cümle duyuluyor, parça demde kapanıyor.",
+          "kurtarma": "Cümleleri ayrı öğren, sonra birleştir.",
+          "ipucu": "İn, bekle, in, dinlen.",
+          "hedef": {
+            "notalar": "E5 D#5 C#5 A4 C#5 A4 G4",
+            "sureler": "1 1 1 2 1 1 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "In this practice piece the first phrase falls E5, D#5, C#5 and waits two beats on A4. The second says C#5, A4 and rests four beats on G4. The other notes last one beat.",
+            "bak": "Does the second phrase end on the drone?",
+            "kurtarma": "Learn the phrases apart, then join them.",
+            "ipucu": "Fall, wait, fall, rest."
+          }
+        }
+      ]
+    }
+  ]
+}

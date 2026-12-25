@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "sueng-1",
+      "enstruman": "sueng",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dizinde bir Lanna lavtası",
+      "en": "A Lanna lute on your thigh",
+      "alt": "Oturuş, mızrap ve ilk çift tel",
+      "alt_en": "Sitting, the pick and the first pair",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövde sağ uyluğunda",
+          "anlatim": "Sueng, Kuzey Tayland'ın Lanna bölgesinden perdeli bir lavtadır. Yere bağdaş kur. Gövdeyi sağ uyluğunun üstüne koy, sapın ucu soluna baksın. Sol elin sapı tutsun.",
+          "bak": "Sap sol yanına mı uzanıyor?",
+          "kontrol": "Gövde uyluğunda duruyor, iki elin de tellere ulaşıyor.",
+          "kurtarma": "Gövde kayıyorsa sağ kolunu hafifçe üstüne koy.",
+          "ipucu": "Sağ uylukta gövde, solda sap.",
+          "en": {
+            "baslik": "The body on your right thigh",
+            "anlatim": "The sueng is a fretted lute from the Lanna region of northern Thailand. Sit cross-legged on the floor. Put the body on your right thigh with the end of the neck pointing to your left. Your left hand holds the neck.",
+            "bak": "Does the neck point to your left?",
+            "kurtarma": "If the body slides, rest your right arm lightly on it.",
+            "ipucu": "Body on the right thigh, neck to the left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Mızrabı kıstır",
+          "anlatim": "Sueng mızrabı eskiden boynuzdan, bugün plastikten de yapılan ince uzun bir parçadır. Onu sağ işaret parmağın boyunca yatır, ucu biraz dışarı çıksın. Başparmağınla üstünden kıstır.",
+          "bak": "Mızrabın ucu işaret parmağından biraz çıkıyor mu?",
+          "kontrol": "Mızrap parmağın boyunca duruyor ve dönmüyor.",
+          "kurtarma": "Mızrap dönüyorsa başparmağını uca biraz yaklaştır.",
+          "ipucu": "İşaret yatak, başparmak kapak.",
+          "en": {
+            "baslik": "Hold the pick",
+            "anlatim": "The sueng pick is a thin long piece once made of horn, today also of plastic. Lay it along your right index finger with the tip showing a little. Pinch it from above with your thumb.",
+            "bak": "Does the tip show a little beyond your index finger?",
+            "kurtarma": "If the pick turns, move your thumb a bit closer to the tip.",
+            "ipucu": "Index finger the bed, thumb the lid."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki teli tek ses say",
+          "anlatim": "Dört tel, ikişerli iki çift olarak durur. Bir çifte tek vuruşla, birlikte çalınır. Sapın gövdeyle buluştuğu son perdenin yakınından ince çifte aşağı doğru vur: birde ve üçte çal, ikide ve dörtte sus.",
+          "bak": "İki tel birlikte mi ses veriyor?",
+          "kontrol": "Çift tel tek ses gibi duyuluyor.",
+          "kurtarma": "Yalnız bir tel duyuluyorsa mızrabı biraz daha derin geçir.",
+          "ipucu": "Bir vuruş, iki tel.",
+          "hedef": {
+            "vurus": "A - A - A - A -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Count two strings as one",
+            "anlatim": "The four strings lie in two pairs. A pair is played together with one stroke. Near the last fret, where the neck meets the body, strike the high pair downward: play on one and three, rest on two and four.",
+            "bak": "Do both strings sound together?",
+            "kurtarma": "If you hear only one string, let the pick pass a little deeper.",
+            "ipucu": "One stroke, two strings."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sueng-2",
+      "enstruman": "sueng",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki çift, iki ses",
+      "en": "Two pairs, two notes",
+      "alt": "Boş tellerde aşağı vuruş",
+      "alt_en": "Down strokes on open strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İnce çift: La",
+          "anlatim": "Ölçülmüş bir suengde ince çift A4, yani La verir. Aşağı vuruşlarla dört kez çal, her ses iki sayı sürsün. Yalnız aşağı vurmak bu çalgının eski çalış biçimidir.",
+          "bak": "Dört vuruş da aşağı mı?",
+          "kontrol": "Dört uzun La duyuluyor.",
+          "kurtarma": "Ses boğuksa sol elinin tele değmediğine bak.",
+          "ipucu": "Hep aşağı, hep iki sayı.",
+          "hedef": {
+            "notalar": "A4 A4 A4 A4",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The high pair: A",
+            "anlatim": "On a sueng that was measured the high pair gives A4, the note A. Play it four times with down strokes and let each last two counts. Striking only downward is the older way to play this instrument.",
+            "bak": "Are all four strokes downward?",
+            "kurtarma": "If the sound is dull, check that your left hand is not touching the strings.",
+            "ipucu": "Always down, always two counts."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın çift: Re",
+          "anlatim": "Kalın çift D4, yani Re verir ve La'nın beş ses altındadır. Çal: D4 iki sayı, A4 iki sayı, sonra bir kez daha aynısı. Sueng başka yükseklikte de akortlanır, önemli olan bu aralıktır.",
+          "bak": "Kalın çift açıkça daha pes mi?",
+          "kontrol": "Kalın ve ince ses sırayla geliyor.",
+          "kurtarma": "Mızrap iki çifte birden değerse vuruşu küçült.",
+          "ipucu": "Kalın, ince, kalın, ince.",
+          "hedef": {
+            "notalar": "D4 A4 D4 A4",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The low pair: D",
+            "anlatim": "The low pair gives D4, the note D, a fifth below the A. Play D4 for two counts, A4 for two counts, then the same again. A sueng may be tuned to other pitches, what matters is this distance.",
+            "bak": "Is the low pair clearly deeper?",
+            "kurtarma": "If the pick hits both pairs at once, make the stroke smaller.",
+            "ipucu": "Low, high, low, high."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki ses, yeni ritim",
+          "anlatim": "D4 bir sayı, D4 bir sayı, A4 iki sayı. Sonra A4 bir sayı, A4 bir sayı, D4 iki sayı. Kısa kısa uzun kalıbı iki kez gelir. Bu bir alıştırmadır.",
+          "bak": "Uzun sesler iki sayı sürüyor mu?",
+          "kontrol": "Önce incede, sonra kalında duruyorsun.",
+          "kurtarma": "Karışırsa tel çalmadan kısa kısa uzun diye söyle.",
+          "ipucu": "Kısa, kısa, uzun.",
+          "hedef": {
+            "notalar": "D4 D4 A4 A4 A4 D4",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Two notes, a new rhythm",
+            "anlatim": "D4 one count, D4 one count, A4 two counts. Then A4 one count, A4 one count, D4 two counts. The pattern short short long comes twice. This is an exercise.",
+            "bak": "Do the long notes last two counts?",
+            "kurtarma": "If you get lost, say short short long without playing.",
+            "ipucu": "Short, short, long."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sueng-3",
+      "enstruman": "sueng",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Perdelere bas",
+      "en": "Press the frets",
+      "alt": "İnce çiftte üç yeni ses",
+      "alt_en": "Three new notes on the high pair",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci ve ikinci perde",
+          "anlatim": "Sapta dokuz perde vardır. İnce çiftte birinci perde B4, yani Si, ikinci perde C5, yani Do verir. Sol parmağınla iki teli birden bastır. Çal: A4 B4 C5 B4 birer sayı, sonra A4 dört sayı.",
+          "bak": "Parmağın çiftin iki teline de basıyor mu?",
+          "kontrol": "Ses iki basamak çıkıp boş tele dönüyor.",
+          "kurtarma": "Cızırtı varsa parmağını perdeye biraz yaklaştır.",
+          "ipucu": "Boş, bir, iki, bir, boş.",
+          "hedef": {
+            "notalar": "A4 B4 C5 B4 A4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "First and second fret",
+            "anlatim": "There are nine frets on the neck. On the high pair the first fret gives B4 and the second C5. Press both strings with one left finger. Play A4 B4 C5 B4 one count each, then A4 for four counts.",
+            "bak": "Does your finger press both strings of the pair?",
+            "kurtarma": "If it buzzes, move your finger a little closer to the fret.",
+            "ipucu": "Open, one, two, one, open."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üçüncü perde: Re",
+          "anlatim": "Üçüncü perde D5, yani Re verir. Bu, boş kalın çiftin aynı adlı ince kardeşidir. Çal: C5 D5 birer sayı, C5 iki sayı, B4 bir sayı, A4 üç sayı. Sol elin gevşek kalsın.",
+          "bak": "D5 dizinin en ince sesi mi?",
+          "kontrol": "Cümle tepeye çıkıp boş telde dinleniyor.",
+          "kurtarma": "Elin yoruluyorsa sapı sıkmayı bırak ve dinlen.",
+          "ipucu": "İki, üç, iki, bir, boş.",
+          "hedef": {
+            "notalar": "C5 D5 C5 B4 A4",
+            "sureler": "1 1 2 1 3",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Third fret: D",
+            "anlatim": "The third fret gives D5, the note D. It is the high sibling of the open low pair. Play C5 D5 one count each, C5 two counts, B4 one count, A4 three counts. Keep your left hand loose.",
+            "bak": "Is D5 the highest note here?",
+            "kurtarma": "If your hand gets tired, stop squeezing the neck and rest.",
+            "ipucu": "Two, three, two, one, open."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın teli araya kat",
+          "anlatim": "D4 kalın çifti boş çalınır ve ezginin altında zemin olur. Çal: D4 A4 C5 A4, sonra D4 A4 B4 A4. Sekiz ses de birer sayıdır. Mızrabın çiftler arasında küçük hareketle gitsin.",
+          "bak": "Her dörtlü kalın sesle mi başlıyor?",
+          "kontrol": "Kalın ses birde, ince sesler ardından geliyor.",
+          "kurtarma": "Tel değişimi zorsa yalnız ilk dört sesi tekrarla.",
+          "ipucu": "Kalınla başla, incede yürü.",
+          "hedef": {
+            "notalar": "D4 A4 C5 A4 D4 A4 B4 A4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Mix in the low string",
+            "anlatim": "The low pair D4 is played open and becomes the ground under the tune. Play D4 A4 C5 A4, then D4 A4 B4 A4. All eight notes last one count. Let the pick move between the pairs with a small motion.",
+            "bak": "Does each group of four start with the low note?",
+            "kurtarma": "If changing pairs is hard, repeat only the first four notes.",
+            "ipucu": "Start low, walk high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sueng-4",
+      "enstruman": "sueng",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Mızrap gider gelir",
+      "en": "The pick goes back and forth",
+      "alt": "Aşağı, yukarı ve ikiye bölme",
+      "alt_en": "Down, up and splitting the beat",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı vuruş",
+          "anlatim": "Suengin ikinci çalış biçiminde mızrap iner ve çıkar. A aşağı, Y yukarı demektir. Boş ince çifte sırayla vur: A, Y, A, Y. Mızrap iki yönde de çiftin iki teline değsin.",
+          "bak": "Yukarı vuruşta da iki tel duyuluyor mu?",
+          "kontrol": "Dört eşit ses, iki ayrı yön var.",
+          "kurtarma": "Yukarı vuruş takılıyorsa mızrabı daha gevşek tut.",
+          "ipucu": "İn, çık, in, çık.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The up stroke",
+            "anlatim": "In the second way of playing the sueng the pick goes down and up. A means down, Y means up. Strike the open high pair in turn: A, Y, A, Y. The pick should touch both strings of the pair in both directions.",
+            "bak": "Do you hear both strings on the up stroke too?",
+            "kurtarma": "If the up stroke catches, hold the pick more loosely.",
+            "ipucu": "Down, up, down, up."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sayıyı ikiye böl",
+          "anlatim": "Bir sayıya iki ses sığdır. A4 A4 yarımşar sayı, B4 bir sayı, C5 C5 yarımşar sayı, B4 bir sayı, sonra A4 dört sayı. Yarım seslerde mızrap in ve çık yapsın.",
+          "bak": "Yarım sesler eşit mi?",
+          "kontrol": "Hızlı çiftler sayının içine tam oturuyor.",
+          "kurtarma": "Hızlanıyorsan önce yavaşça bir ve, iki ve diye say.",
+          "ipucu": "Bir ve: in, çık.",
+          "hedef": {
+            "notalar": "A4 A4 B4 C5 C5 B4 A4",
+            "sureler": "0.5 0.5 1 0.5 0.5 1 4",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "Split the beat",
+            "anlatim": "Fit two notes into one count. A4 A4 half a count each, B4 one count, C5 C5 half a count each, B4 one count, then A4 for four counts. On the half notes let the pick go down and up.",
+            "bak": "Are the half counts even?",
+            "kurtarma": "If you rush, first count slowly: one and, two and.",
+            "ipucu": "One and: down, up."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Titreyen tel",
+          "anlatim": "Sueng çalanlar uzun sesi canlı tutmak için mızrabı hızla indirip çıkarır. Yavaş başla: üç sayı boyunca A Y A, dörtte sus. İkinci ölçüde de aynısını yap. Rahatsan aynı kalıbı her gün biraz hızlandır.",
+          "bak": "Hızlanınca vuruşlar hâlâ eşit mi?",
+          "kontrol": "Üç eşit vuruş ve bir sus duyuluyor.",
+          "kurtarma": "Kolun kasılıyorsa hemen yavaşla.",
+          "ipucu": "Küçük hareket, gevşek bilek.",
+          "hedef": {
+            "vurus": "A Y A - A Y A -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The trembling string",
+            "anlatim": "To keep a long note alive sueng players move the pick quickly down and up. Start slowly: A Y A over three counts, rest on four. Do the same in the second bar. If it feels easy, play the pattern a little faster each day.",
+            "bak": "Are the strokes still even when you speed up?",
+            "kurtarma": "If your arm tightens, slow down at once.",
+            "ipucu": "Small movement, loose wrist."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sueng-5",
+      "enstruman": "sueng",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kalın çiftte yürü",
+      "en": "Walking on the low pair",
+      "alt": "Re'den La'ya beş ses",
+      "alt_en": "Five notes from D to A",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi ve Fa",
+          "anlatim": "Kalın çiftte birinci perde E4, yani Mi, ikinci perde F4, yani Fa verir. Çal: D4 E4 F4 E4 birer sayı, sonra D4 dört sayı. İnce çift bu sırada sussun.",
+          "bak": "Yalnız kalın çift mi çınlıyor?",
+          "kontrol": "Ses boş telden iki basamak çıkıp dönüyor.",
+          "kurtarma": "İnce çift de ses veriyorsa vuruşu daha kısa kes.",
+          "ipucu": "Boş, bir, iki, bir, boş.",
+          "hedef": {
+            "notalar": "D4 E4 F4 E4 D4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "E and F",
+            "anlatim": "On the low pair the first fret gives E4 and the second F4. Play D4 E4 F4 E4 one count each, then D4 for four counts. Keep the high pair silent meanwhile.",
+            "bak": "Is only the low pair ringing?",
+            "kurtarma": "If the high pair sounds too, make the stroke shorter.",
+            "ipucu": "Open, one, two, one, open."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Köprüyü geç",
+          "anlatim": "Üçüncü perde G4, yani Sol verir. Ondan sonra yeni perde aramadan ince çiftin boş A4 sesine geç. Çal: D4 E4 F4 G4 birer sayı, A4 dört sayı. Beş ses tek merdiven gibi duyulsun.",
+          "bak": "G4'ten A4'e geçiş duraksız mı?",
+          "kontrol": "Merdiven kesilmeden yukarı çıkıyor.",
+          "kurtarma": "Geçiş aksıyorsa yalnız G4 ve A4 arasında gidip gel.",
+          "ipucu": "Üç perde, sonra boş ince çift.",
+          "hedef": {
+            "notalar": "D4 E4 F4 G4 A4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Cross the bridge",
+            "anlatim": "The third fret gives G4. After it, do not look for a new fret, move to the open high pair A4. Play D4 E4 F4 G4 one count each, A4 for four counts. Let the five notes sound like one ladder.",
+            "bak": "Is the change from G4 to A4 free of a stop?",
+            "kurtarma": "If the change stumbles, go back and forth between G4 and A4 only.",
+            "ipucu": "Three frets, then the open high pair."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tüm merdiven",
+          "anlatim": "Şimdi iki çifti birleştir ve in: D5 C5 B4 A4 G4 F4 E4 birer sayı, D4 beş sayı. İnce çiftte üç, iki, bir, boş, kalın çiftte üç, iki, bir, boş çalarsın.",
+          "bak": "İki çiftte de aynı perde sırası mı var?",
+          "kontrol": "Sekiz ses inceden kalına düzgün iniyor.",
+          "kurtarma": "Takılırsan önce yalnız ince çiftin dört sesini çal.",
+          "ipucu": "Üç, iki, bir, boş, iki kez.",
+          "hedef": {
+            "notalar": "D5 C5 B4 A4 G4 F4 E4 D4",
+            "sureler": "1 1 1 1 1 1 1 5",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The whole ladder",
+            "anlatim": "Now join both pairs and go down: D5 C5 B4 A4 G4 F4 E4 one count each, D4 five counts. On the high pair you play three, two, one, open, and on the low pair three, two, one, open.",
+            "bak": "Is the fret order the same on both pairs?",
+            "kurtarma": "If you get stuck, play only the four notes of the high pair first.",
+            "ipucu": "Three, two, one, open, twice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sueng-6",
+      "enstruman": "sueng",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Salo ve sueng yan yana",
+      "en": "Salo and sueng side by side",
+      "alt": "Topluluğu dinle, parçanı çal",
+      "alt_en": "Hear the ensemble, play your piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üç boy, üç kişilik",
+          "anlatim": "Sueng büyük, orta ve küçük boyda yapılır ve yaylı salo ile birlikte çalar. Büyük olan ağırbaşlı kalın sesi, küçük olan oyuncu ince sesi taşır. \"สะล้อ ซึง\" yazıp bir kayıt bul ve ikisini dinle.",
+          "bak": "Kalın ve ince suengi ayırabiliyor musun?",
+          "kontrol": "Yaylı ses ile mızraplı sesi birbirinden ayırdın.",
+          "kurtarma": "Ayıramıyorsan yalnız sueng solosu ara.",
+          "ipucu": "Büyük ağır, küçük şakacı.",
+          "en": {
+            "baslik": "Three sizes, three characters",
+            "anlatim": "The sueng is made in large, medium and small sizes and plays together with the bowed salo. The large one carries the calm low voice, the small one the playful high voice. Search for \"สะล้อ ซึง\", find a recording and listen for both.",
+            "bak": "Can you tell the low sueng from the high one?",
+            "kurtarma": "If you cannot, look for a solo sueng recording.",
+            "ipucu": "The big one calm, the small one playful."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Soru ince çiftte: A4 C5 D5 birer sayı, C5 bir sayı. Cevap: A4 G4 E4 birer sayı, D4 bir sayı. İki cümle de dört sayıdır. Aralarında durmadan geç.",
+          "bak": "Cevap kalın çiftte mi bitiyor?",
+          "kontrol": "Soru yukarıda, cevap aşağıda bitiyor.",
+          "kurtarma": "Zorsa soruyu çal, cevabı önce söyle.",
+          "ipucu": "Yukarı sor, aşağı cevapla.",
+          "hedef": {
+            "notalar": "A4 C5 D5 C5 A4 G4 E4 D4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "The question is on the high pair: A4 C5 D5 one count each, C5 one count. The answer: A4 G4 E4 one count each, D4 one count. Both phrases last four counts. Go from one to the other without stopping.",
+            "bak": "Does the answer end on the low pair?",
+            "kurtarma": "If it is hard, play the question and sing the answer first.",
+            "ipucu": "Ask high, answer low."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük parça",
+          "anlatim": "Dört cümle: A4 A4 C5, son ses iki sayı. D5 C5 A4, son ses iki sayı. G4 A4 G4, son ses iki sayı. E4 G4 D4, son ses iki sayı. Bu ezgi geleneksel değil, bu ders için yazıldı.",
+          "bak": "Her cümle kısa, kısa, uzun mu?",
+          "kontrol": "Dört cümle boş kalın çiftte kapanıyor.",
+          "kurtarma": "Önce son iki cümleyi ayrı çalış.",
+          "ipucu": "Kısa, kısa, uzun, dört kez.",
+          "hedef": {
+            "notalar": "A4 A4 C5 D5 C5 A4 G4 A4 G4 E4 G4 D4",
+            "sureler": "1 1 2 1 1 2 1 1 2 1 1 2",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "Four phrases: A4 A4 C5, the last note two counts. D5 C5 A4, the last two counts. G4 A4 G4, the last two counts. E4 G4 D4, the last two counts. This tune is not traditional, it was written for this lesson.",
+            "bak": "Is each phrase short, short, long?",
+            "kurtarma": "Practise the last two phrases on their own first.",
+            "ipucu": "Short, short, long, four times."
+          }
+        }
+      ]
+    }
+  ]
+}

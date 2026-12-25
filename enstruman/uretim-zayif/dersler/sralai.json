@@ -1,0 +1,238 @@
+{
+  "dersler": [
+    {
+      "id": "sralai-1",
+      "enstruman": "sralai",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dört dilli kamış",
+      "en": "A reed with four tongues",
+      "alt": "Ağız, parmaklar ve ilk ses",
+      "alt_en": "Mouth, fingers and first sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kamış ağzının içinde",
+          "anlatim": "Sralai Kamboçya'nın pin peat topluluğundaki üflemelidir. Sesini palmiye yaprağından dört küçük dil verir. Kamışın tamamını ağzına al, dudakların gövdeye dayansın. Dilin kamışın hemen altında dursun.",
+          "bak": "Dudakların gövdeye değiyor mu?",
+          "kontrol": "Kamış görünmüyor, dudakların gövdeye dayalı.",
+          "kurtarma": "Kamışın yarısı dışarıdaysa biraz daha içeri al.",
+          "ipucu": "Kamış içeride, dudak gövdede.",
+          "en": {
+            "baslik": "The reed is inside your mouth",
+            "anlatim": "The sralai is the wind instrument of Cambodia's pin peat ensemble. Four small tongues of palm leaf make its sound. Take the whole reed into your mouth and rest your lips against the body. Let your tongue lie right under the reed.",
+            "bak": "Do your lips touch the body?",
+            "kurtarma": "If half the reed is outside, take it in a little more.",
+            "ipucu": "Reed inside, lips on the body."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Her elde üç parmak",
+          "anlatim": "Gövdedeki altı deliği iki elin orta üç parmağıyla ört: işaret, orta, yüzük. Üstteki dört delik eşit aralıklıdır, alttaki iki delik biraz daha açıktır. Bu yüzden alttaki elin parmaklarını biraz daha ayır.",
+          "bak": "Altı delik de kapalı mı?",
+          "kontrol": "Altı deliğin üstünde altı parmak var.",
+          "kurtarma": "Hava kaçıyorsa önce alttaki eli düzelt.",
+          "ipucu": "Üç parmak, üç parmak.",
+          "en": {
+            "baslik": "Three fingers of each hand",
+            "anlatim": "Cover the six holes with the three middle fingers of both hands: index, middle, ring. The four upper holes are evenly spaced, the two lower ones a little further apart. So spread the fingers of the lower hand a bit more.",
+            "bak": "Are all six holes closed?",
+            "kurtarma": "If air leaks, correct the lower hand first.",
+            "ipucu": "Three fingers and three fingers."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk uzun ses",
+          "anlatim": "Delikler kapalıyken üfle. X sesin başladığı vuruş, çizgi süren sestir. Birde başla, dörde kadar tut, soluk al, beşte yeniden başla. Ses kesilirse yeniden dene. Başın dönerse bırak ve dinlen.",
+          "bak": "Ses dört vuruş boyunca sürüyor mu?",
+          "kontrol": "İki uzun ses duyuluyor.",
+          "kurtarma": "Ses çıkmazsa kamışın yerini yeniden bul.",
+          "ipucu": "Başla ve sürdür.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "First long tone",
+            "anlatim": "Blow with the holes closed. X is the beat where the tone starts, a dash is the tone going on. Start on one, hold to four, breathe, start again on five. If the tone stops, try again. If you feel dizzy, stop and rest.",
+            "bak": "Does the tone last four beats?",
+            "kurtarma": "If there is no sound, find the reed position again.",
+            "ipucu": "Start it and hold it."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun, uzun, kısa kısa",
+          "anlatim": "Delikler kapalı kalsın. Birde ve üçte ikişer vuruşluk ses başlat, beşte ve altıda birer vuruşluk ses çal, yedide başlayanı sekize kadar tut. Çizgi yine süren sestir.",
+          "bak": "Kısa sesler uzunların yarısı kadar mı?",
+          "kontrol": "Beş ses var, üçü uzun, ikisi kısa.",
+          "kurtarma": "Kaybolursan önce ellerini çırparak say.",
+          "ipucu": "Uzun, uzun, kısa, kısa, uzun.",
+          "hedef": {
+            "vurus": "X - X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Long, long, short short",
+            "anlatim": "Keep the holes closed. Start two-beat tones on one and three, play one-beat tones on five and six, and hold the one that starts on seven through eight. The dash is again the tone going on.",
+            "bak": "Are the short tones half as long as the long ones?",
+            "kurtarma": "If you get lost, clap the count first.",
+            "ipucu": "Long, long, short, short, long."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sralai-2",
+      "enstruman": "sralai",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dilinle sesi yükselt",
+      "en": "Raise the note with your tongue",
+      "alt": "Kamışın altındaki küçük hareket",
+      "alt_en": "The small movement under the reed",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Düz ses",
+          "anlatim": "Önce ölçü olsun diye sesi hiç değiştirme. Birde başla ve dörde kadar tut, beşte yeniden başla ve sekize kadar tut. Dilin kamışın altında gevşek dursun. Çizgi süren sestir.",
+          "bak": "Ses baştan sona aynı yükseklikte mi?",
+          "kontrol": "İki uzun ses de aynı yükseklikte.",
+          "kurtarma": "Dalgalanıyorsa daha az üfle.",
+          "ipucu": "Dil gevşek, ses düz.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The plain tone",
+            "anlatim": "First, as a reference, do not change the note at all. Start on one and hold to four, start again on five and hold to eight. Let your tongue lie loosely under the reed. The dash is the tone going on.",
+            "bak": "Is the note equally high from start to end?",
+            "kurtarma": "If it wavers, blow less.",
+            "ipucu": "Loose tongue, plain tone."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dili yaklaştır",
+          "anlatim": "Birde düz sesle başla. Beşte başlayan seste dilini kamışın altına biraz daha yasla ve havayı azıcık artır. Ses yükselir. Zorlama; dudağın acırsa dur.",
+          "bak": "İkinci ses birinciden daha tiz mi?",
+          "kontrol": "İkinci uzun ses ilkinden tiz duyuluyor.",
+          "kurtarma": "Fark yoksa dilinin daha büyük bölümünü değdir.",
+          "ipucu": "Daha çok dil, daha tiz ses.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 50,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Bring the tongue closer",
+            "anlatim": "Start with the plain tone on one. On the tone that starts on five, press a little more of your tongue under the reed and add a touch of air. The note rises. Do not force it; stop if your lips hurt.",
+            "bak": "Is the second tone higher than the first?",
+            "kurtarma": "If not, let more of your tongue touch the reed.",
+            "ipucu": "More tongue, higher note."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Düz, tiz, düz, tiz",
+          "anlatim": "İkişer vuruşluk dört ses çal. Birinci ve üçüncü seste dilin gevşek, ikinci ve dördüncü seste kamışa daha yakın olsun. Parmakların hiç kımıldamasın, değişen yalnız dilin ve soluğun.",
+          "bak": "Parmakların yerinde mi?",
+          "kontrol": "Dört ses bir düz, bir tiz diye sıralanıyor.",
+          "kurtarma": "Geçişler belirsizse sesleri dört vuruşa uzat.",
+          "ipucu": "Aynı parmak, iki yükseklik.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Plain, high, plain, high",
+            "anlatim": "Play four tones of two beats each. Let your tongue be loose on the first and third, and closer to the reed on the second and fourth. Do not move your fingers at all; only tongue and breath change.",
+            "bak": "Are your fingers in place?",
+            "kurtarma": "If the changes are unclear, stretch each tone to four beats.",
+            "ipucu": "Same fingers, two heights."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sralai-3",
+      "enstruman": "sralai",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kesilmeyen soluk",
+      "en": "Breath without a break",
+      "alt": "Pipetle dairesel nefes hazırlığı",
+      "alt_en": "Preparing circular breathing with a straw",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bardakta kabarcık",
+          "anlatim": "Kamboçya'da öğrenciler bu işi nilüfer sapıyla çalışır; sen ince bir pipet kullan. Yarısı su dolu bardağa yavaşça üfle ve kabarcıkları eşit tut. Soluğun bitince dur. Başın dönerse bırak ve dinlen.",
+          "bak": "Kabarcıklar düzenli mi?",
+          "kontrol": "Kabarcıklar bir soluk boyunca kesilmiyor.",
+          "kurtarma": "Su taşıyorsa daha hafif üfle.",
+          "ipucu": "İnce pipet, küçük kabarcık.",
+          "en": {
+            "baslik": "Bubbles in a glass",
+            "anlatim": "In Cambodia students practise this with a water lily stalk; use a thin straw. Blow gently into a half-full glass of water and keep the bubbles even. Stop when your breath ends. If you feel dizzy, stop and rest.",
+            "bak": "Are the bubbles steady?",
+            "kurtarma": "If the water spills, blow more gently.",
+            "ipucu": "Thin straw, small bubbles."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yanağını depo yap",
+          "anlatim": "Pipetle üflerken üç vuruş ciğerinden üfle, dördüncüde yanaklarını havayla doldur. Sonra yalnız yanağındaki havayı iterken burnundan kısa bir soluk al. X, burundan alınan soluktur; öbür vuruşlarda üfle.",
+          "bak": "Soluk alırken kabarcık sürüyor mu?",
+          "kontrol": "Beşinci vuruşta burnundan soluk alıyorsun.",
+          "kurtarma": "Kesiliyorsa yanağını daha erken doldur.",
+          "ipucu": "Üfle, doldur, it, burnundan al.",
+          "hedef": {
+            "vurus": "- - - - X - - -",
+            "tempo": 50,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Make your cheeks a store",
+            "anlatim": "Blowing through the straw, use your lungs for three beats and fill your cheeks with air on the fourth. Then push out only the air in your cheeks while taking a quick breath through your nose. X is the nose breath; blow on the other beats.",
+            "bak": "Do the bubbles go on while you breathe in?",
+            "kurtarma": "If they stop, fill your cheeks earlier.",
+            "ipucu": "Blow, fill, push, sniff."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa süreyle çalgıda dene",
+          "anlatim": "Altı deliği kapat ve birde uzun bir ses başlat. Beşte burnundan çabuk bir soluk almayı dene. Çizgiler üflemenin sürdüğü vuruşlardır. Ses kesilirse sorun değil; iki denemeden sonra dinlen.",
+          "bak": "Ses beşte tümüyle mi kesildi?",
+          "kontrol": "Kısa bir denemeyi başın dönmeden bitirdin.",
+          "kurtarma": "Kesiliyorsa pipete dön ve orada çalış.",
+          "ipucu": "Önce su, sonra kamış.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 50,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Try it briefly on the instrument",
+            "anlatim": "Close the six holes and start a long tone on one. On five, try a quick breath through your nose. The dashes are beats where you keep blowing. It is fine if the sound breaks; rest after two tries.",
+            "bak": "Did the sound break completely on five?",
+            "kurtarma": "If so, go back to the straw and practise there.",
+            "ipucu": "Water first, then the reed."
+          }
+        }
+      ]
+    }
+  ]
+}

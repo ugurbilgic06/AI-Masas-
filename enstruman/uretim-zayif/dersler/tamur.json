@@ -5,403 +5,79 @@
    "enstruman": "tamur",
    "seviye": "Çırak",
    "sira": 1,
-   "baslik": "Tamurla tanış",
-   "en": "Meet the tamur",
-   "alt": "Oturarak tutuş ve iki açık tel",
-   "alt_en": "Holding it seated and the two open strings",
-   "dk": 5,
-   "adimlar": [
-    {
-     "tur": "durus",
-     "baslik": "Göğsüne yasla",
-     "anlatim": "Otur. İnce uzun gövdeyi göğsünün alt kısmına hafifçe yasla. Sapı biraz yukarı kaldırıp sol elinle tut. Sağ elini gövdenin üstünden iki tele getir.",
-     "bak": "Sap gövdeden biraz yukarıda mı?",
-     "kontrol": "Çalgı göğsünde durdu, sağ elin tellere rahat ulaşıyor.",
-     "kurtarma": "Çalgı kayıyorsa gövdeyi yeniden göğsüne yasla.",
-     "ipucu": "Gövde göğüste, sap biraz yukarıda.",
-     "en": {
-      "baslik": "Rest it on your chest",
-      "anlatim": "Sit down. Rest the long narrow body lightly against the lower part of your chest. Raise the neck a little and hold it with your left hand. Bring your right hand over the body to the two strings.",
-      "bak": "Is the neck slightly higher than the body?",
-      "kurtarma": "If it slips, rest the body against your chest again.",
-      "ipucu": "Body on the chest, neck slightly up."
-     }
-    },
-    {
-     "tur": "nota",
-     "baslik": "Alt tel: La",
-     "anlatim": "Sık anılan akortta kalın tel A3, ince tel D4 sesidir. Sol elini tellere değdirme. Parmak ucunla yalnız kalın teli çek ve iki sayı dinle.",
-     "bak": "Akort cihazı A3 gösteriyor mu?",
-     "kontrol": "Dört kez aynı kalın ses çınlıyor.",
-     "kurtarma": "İnce tel karışıyorsa elini kalın tele yaklaştır. Tel çok gerginse zorlama, kopabilir.",
-     "ipucu": "Yalnız kalın tel.",
-     "en": {
-      "baslik": "Low string: A",
-      "anlatim": "In a commonly listed tuning the thick string is A3 and the thin one D4. Keep your left hand off the strings. Pluck only the thick string with a fingertip and listen for two beats.",
-      "bak": "Does the tuner show A3?",
-      "kurtarma": "If the thin string joins in, move closer to the thick one. Do not force a very tight string, it can snap.",
-      "ipucu": "Only the thick string.",
-      "yer": "Thick string, open"
-     },
-     "hedef": {
-      "notalar": "A3 A3 A3 A3",
-      "sureler": "2 2 2 2",
-      "tempo": 60,
-      "yer": "Kalın tel, boş"
-     }
-    },
-    {
-     "tur": "nota",
-     "baslik": "Üst tel: Re",
-     "anlatim": "Şimdi ince teli bul: D4. İki tel arasında dört ses uzaklığı vardır: la, si, do, re. Önce A3, sonra D4 çek ve bunu tekrarla.",
-     "bak": "İkinci ses daha ince mi?",
-     "kontrol": "Kalın ve ince ses sırayla duyuluyor.",
-     "kurtarma": "Karıştırırsan yüksek sesle \"kalın, ince\" diyerek çal.",
-     "ipucu": "Kalın, ince.",
-     "en": {
-      "baslik": "High string: D",
-      "anlatim": "Now find the thin string, D4. The two strings are four note names apart: A, B, C, D. Pluck A3, then D4, and repeat.",
-      "bak": "Is the second note higher?",
-      "kurtarma": "If you mix them up, say \"thick, thin\" aloud as you play.",
-      "ipucu": "Thick, thin.",
-      "yer": "Thick, thin, thick, thin; all open"
-     },
-     "hedef": {
-      "notalar": "A3 D4 A3 D4",
-      "sureler": "2 2 2 2",
-      "tempo": 60,
-      "yer": "Kalın, ince, kalın, ince; hepsi boş"
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "İki tel birden",
-     "anlatim": "Sağ elini bilekten kısa ve çabuk oynatıp parmak uçlarınla iki teli birlikte tara. X bir taramadır. Dört sayıda dört tarama yap, iki kez.",
-     "bak": "Hareket koldan değil bilekten mi geliyor?",
-     "kontrol": "İki tel tek bir ses gibi birlikte çınlıyor.",
-     "kurtarma": "Tek tel duyuluyorsa taramayı biraz genişlet.",
-     "ipucu": "Bilekten, kısa ve çabuk.",
-     "en": {
-      "baslik": "Both strings together",
-      "anlatim": "Make a short, quick movement from the right wrist and strum both strings with your fingertips. X is one strum. Strum four times in four beats, twice.",
-      "bak": "Does the motion come from the wrist, not the arm?",
-      "kurtarma": "If only one string sounds, widen the strum a little.",
-      "ipucu": "From the wrist, short and quick."
-     },
-     "hedef": {
-      "vurus": "X X X X X X X X",
-      "tempo": 72,
-      "olcu": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "tamur-2",
-   "enstruman": "tamur",
-   "seviye": "Çırak",
-   "sira": 2,
-   "baslik": "Taramada boşluk ve vurgu",
-   "en": "Space and accent in strumming",
-   "alt": "Sus, uzun bekleyiş ve öne çıkan ilk vuruş",
-   "alt_en": "Rests, longer waits and a leading first beat",
+   "baslik": "Dağların iki telli sesi",
+   "en": "A two-string voice from the mountains",
+   "alt": "Tamur nedir, kim çalar, iki teli ne iş yapar",
+   "alt_en": "What a tamur is, who plays it and what its two strings do",
    "dk": 4,
    "adimlar": [
     {
-     "tur": "ritim",
-     "baslik": "Bir tara, bir bekle",
-     "anlatim": "Birde ve üçte iki teli tara, ikide ve dörtte bekle. Beklerken teller çınlamaya devam etsin. X tarama, çizgi bekleyiştir.",
-     "bak": "Bekleyişte de sayıyor musun?",
-     "kontrol": "Taramaların arası eşit.",
-     "kurtarma": "Erken giriyorsan boş sayıları yüksek sesle söyle.",
-     "ipucu": "Tara, bekle.",
+     "tur": "serbest",
+     "baslik": "Çatal uçlu gövde",
+     "anlatim": "Tamur, Dağıstan'ın iki telli çalgısıdır; Avarlar, Darginler ve Kumuklar çalar. Pandur da denir. Dar gövdesi ile sapı tek parça ıhlamurdan oyulur, alt ucu iki ya da üç dişle biter. Bir fotoğrafını bul ve dişlerini say.",
+     "bak": "Gövdenin alt ucundaki dişleri gördün mü?",
+     "kontrol": "Dişlerin sayısını ve tellerin sayısını söyleyebiliyorsun.",
+     "kurtarma": "Fotoğraf bulamazsan \"avar pandur\" diye ara.",
+     "ipucu": "İki tel, çatallı uç.",
      "en": {
-      "baslik": "Strum one, wait one",
-      "anlatim": "Strum both strings on one and three, wait on two and four. Let the strings ring while you wait. X is a strum, a dash is a wait.",
-      "bak": "Are you counting during the waits?",
-      "kurtarma": "If you come in early, say the empty beats aloud.",
-      "ipucu": "Strum, wait."
-     },
+      "baslik": "A forked body",
+      "anlatim": "The tamur is a two-string instrument of Dagestan, played by Avars, Dargins and Kumyks. It is also called pandur. Its narrow body and neck are carved from one piece of linden, and the lower end has two or three prongs. Find a photo and count the prongs.",
+      "bak": "Can you see the prongs at the lower end?",
+      "kurtarma": "If you find no photo, search for \"avar pandur\".",
+      "ipucu": "Two strings, forked end."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bilekten tarama",
+     "anlatim": "Ses, sağ elin bilekten hızlı hareketiyle tellerin taranmasından çıkar. Çalgısız dene: elini masanın üstünde bilekten oynat, parmak uçların masaya hafifçe sürtünsün. X bir harekettir. Birde ve üçte yap, ikide ve dörtte bekle.",
+     "bak": "Kolun değil, bileğin mi oynuyor?",
+     "kontrol": "Masadan dört kısa sürtme sesi duyuyorsun, araları boş.",
+     "kurtarma": "Kolun oynuyorsa dirseğini masaya dayayıp küçük hareket yap.",
+     "ipucu": "Küçük ve çabuk.",
      "hedef": {
       "vurus": "X - X - X - X -",
-      "tempo": 72,
-      "olcu": 4
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Üç tara, bir bekle",
-     "anlatim": "Bir, iki, üçte tara, dörtte bekle. İlk taramayı biraz kuvvetli yap, öbürlerini hafif tut. İki ölçü çal.",
-     "bak": "Birinci tarama öne çıkıyor mu?",
-     "kontrol": "Her ölçünün başı kolayca seçiliyor.",
-     "kurtarma": "Hepsi eşit çıkıyorsa iki ve üçü daha hafif tara.",
-     "ipucu": "BİR iki üç, bekle.",
-     "en": {
-      "baslik": "Strum three, wait one",
-      "anlatim": "Strum on one, two, three and wait on four. Make the first strum a little stronger and keep the others light. Play two bars.",
-      "bak": "Does the first strum stand out?",
-      "kurtarma": "If all sound the same, strum two and three more lightly.",
-      "ipucu": "ONE two three, wait."
-     },
-     "hedef": {
-      "vurus": "X X X - X X X -",
-      "tempo": 80,
-      "olcu": 4
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Sayıyı ikiye böl",
-     "anlatim": "Her sayıyı \"bir ve\" diye ikiye böl. D iki teli birlikte taramaktır, çizgi bekleyiştir. \"Bir, iki ve, üç, dört ve\" sayılarında tara. İki ölçü.",
-     "bak": "\"Ve\" taramaları iki sayının tam ortasında mı?",
-     "kontrol": "Uzun, kısa kısa, uzun, kısa kısa kalıbı duyuluyor.",
-     "kurtarma": "Sıkışıyorsan önce kalıbı ağzınla söyle.",
-     "ipucu": "Uzun, kısa kısa.",
-     "en": {
-      "baslik": "Split the beat",
-      "anlatim": "Split each beat into \"one and\". D is a strum of both strings, a dash is a wait. Strum on \"one, two and, three, four and\". Two bars.",
-      "bak": "Do the \"and\" strums fall halfway between beats?",
-      "kurtarma": "If it feels cramped, say the pattern aloud first.",
-      "ipucu": "Long, short short."
-     },
-     "hedef": {
-      "desen": "D-DDD-DDD-DDD-DD",
       "tempo": 66,
-      "bolum": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "tamur-3",
-   "enstruman": "tamur",
-   "seviye": "Çırak",
-   "sira": 3,
-   "baslik": "Dem teli ve ezgi teli",
-   "en": "Drone string and melody string",
-   "alt": "Kalın tel altta kalır, ince tel öne çıkar",
-   "alt_en": "The thick string stays below, the thin one leads",
-   "dk": 5,
-   "adimlar": [
-    {
-     "tur": "nota",
-     "baslik": "Dem sesini tut",
-     "anlatim": "Şarkıya eşlikte alt tel sürekli kalan dem sesini verir, üst tel şarkının ezgisini izler. Dem için A3 telini dört eşit sayıda çek, iki ölçü.",
-     "bak": "Ses hep aynı güçte mi?",
-     "kontrol": "Sekiz eşit kalın ses duyuluyor.",
-     "kurtarma": "Güç değişiyorsa hareketini küçült.",
-     "ipucu": "Değişmeyen alt ses.",
-     "en": {
-      "baslik": "Hold the drone",
-      "anlatim": "When accompanying a song, the lower string gives a steady drone and the upper string follows the tune. For the drone, pluck the A3 string on four even beats for two bars.",
-      "bak": "Is every note equally strong?",
-      "kurtarma": "If the strength varies, make the motion smaller.",
-      "ipucu": "A low note that never changes.",
-      "yer": "Thick string, open"
-     },
-     "hedef": {
-      "notalar": "A3 A3 A3 A3 A3 A3 A3 A3",
-      "sureler": "1 1 1 1 1 1 1 1",
-      "tempo": 72,
-      "yer": "Kalın tel, boş"
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Dem ve cevap",
-     "anlatim": "D kalın tel, T ince teldir. Birde ve üçte kalın teli, ikide ve dörtte ince teli çek. İki ölçü çal.",
-     "bak": "İnce tel ikide ve dörtte mi?",
-     "kontrol": "Kalın ve ince ses düzenli olarak yer değiştiriyor.",
-     "kurtarma": "Yer karışırsa D ve T harflerini söyleyerek yavaşla.",
-     "ipucu": "Kalın, ince, kalın, ince.",
-     "en": {
-      "baslik": "Drone and reply",
-      "anlatim": "D is the thick string, T the thin one. Pluck the thick string on one and three, the thin one on two and four. Play two bars.",
-      "bak": "Is the thin string on two and four?",
-      "kurtarma": "If you mix them up, slow down and say the letters D and T.",
-      "ipucu": "Thick, thin, thick, thin."
-     },
-     "hedef": {
-      "desen": "DTDTDTDT",
-      "tempo": 72,
-      "bolum": 1
-     }
-    },
-    {
-     "tur": "nota",
-     "baslik": "İnce tel iki kez",
-     "anlatim": "Dem bir sayı, ince tel yarımşar sayıdan iki kez: A3, D4 D4. Bunu dört kez tekrarla. İki kısa ses bir kalın ses kadar sürer.",
-     "bak": "İki kısa ses birbirine eşit mi?",
-     "kontrol": "Bir uzun, iki kısa ses akıyor.",
-     "kurtarma": "Kısa sesler sıkışıyorsa tempoyu düşür.",
-     "ipucu": "Uzun, kısa kısa.",
-     "en": {
-      "baslik": "Thin string twice",
-      "anlatim": "The drone lasts one beat, then the thin string twice for half a beat each: A3, D4 D4. Repeat four times. Two short notes take as long as one low note.",
-      "bak": "Are the two short notes equal?",
-      "kurtarma": "If the short notes feel cramped, lower the tempo.",
-      "ipucu": "Long, short short.",
-      "yer": "Thick string once, thin string twice"
-     },
-     "hedef": {
-      "notalar": "A3 D4 D4 A3 D4 D4 A3 D4 D4 A3 D4 D4",
-      "sureler": "1 0.5 0.5 1 0.5 0.5 1 0.5 0.5 1 0.5 0.5",
-      "tempo": 66,
-      "yer": "Kalın tel bir, ince tel iki kez"
-     }
-    }
-   ]
-  },
-  {
-   "id": "tamur-4",
-   "enstruman": "tamur",
-   "seviye": "Çırak",
-   "sira": 4,
-   "baslik": "Altı sekizlik ve üç dörtlük",
-   "en": "Six-eight and three-four",
-   "alt": "Dağıstan şarkılarındaki ölçü değişimini duy",
-   "alt_en": "Hear the change of metre found in Dagestani songs",
-   "dk": 5,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "İkiye bölünen altı",
-     "anlatim": "Altıya kadar eşit say. D kalın tel, T ince tel. Kalın teli birde, ince teli dörtte çek. Bu 6/8 hissidir: iki büyük adım. Dört ölçü çal.",
-     "bak": "Bir ve dört mü vuruyorsun?",
-     "kontrol": "Her altı sayıda iki ses, araları eşit.",
-     "kurtarma": "Şaşırırsan yalnız \"BİR iki üç DÖRT beş altı\" de.",
-     "ipucu": "BİR iki üç DÖRT beş altı.",
-     "en": {
-      "baslik": "Six in two halves",
-      "anlatim": "Count evenly to six. D is the thick string, T the thin one. Pluck the thick string on one and the thin one on four. This is the feel of 6/8: two big steps. Play four bars.",
-      "bak": "Are you playing on one and four?",
-      "kurtarma": "If you get lost, just say \"ONE two three FOUR five six\".",
-      "ipucu": "ONE two three FOUR five six."
-     },
-     "hedef": {
-      "desen": "D--T--D--T--D--T--D--T--",
-      "tempo": 60,
-      "bolum": 3
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Üçe bölünen altı",
-     "anlatim": "Yine altıya kadar say. Bu kez kalın teli birde, ince teli üçte ve beşte çek. Bu 3/4 hissidir: üç adım. Dört ölçü çal.",
-     "bak": "Bir, üç, beş mi vuruyorsun?",
-     "kontrol": "Her altı sayıda üç ses var, ilki kalın.",
-     "kurtarma": "Zorlanırsan önce yalnız kalın teli birde çal.",
-     "ipucu": "BİR iki ÜÇ dört BEŞ altı.",
-     "en": {
-      "baslik": "Six in three pairs",
-      "anlatim": "Count to six again. This time pluck the thick string on one and the thin one on three and five. This is the feel of 3/4: three steps. Play four bars.",
-      "bak": "Are you playing on one, three and five?",
-      "kurtarma": "If it is hard, first play only the thick string on one.",
-      "ipucu": "ONE two THREE four FIVE six."
-     },
-     "hedef": {
-      "desen": "D-T-T-D-T-T-D-T-T-D-T-T-",
-      "tempo": 90,
-      "bolum": 2
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "İkisini değiştir",
-     "anlatim": "Dağıstan müziğinde 6/8 ile 3/4 ölçülerin değişmesi yaygındır. Bir ölçü iki adımlı, bir ölçü üç adımlı çal: önce bir ve dört, sonra bir, üç, beş. İki kez dön.",
-     "bak": "Altı sayının hızı hep aynı mı?",
-     "kontrol": "Bir iki sesli, bir üç sesli ölçü sırayla geliyor.",
-     "kurtarma": "Hız oynuyorsa altıya kadar yüksek sesle saymayı bırakma.",
-     "ipucu": "İki adım, üç adım.",
-     "en": {
-      "baslik": "Alternate the two",
-      "anlatim": "Alternating 6/8 and 3/4 bars is common in Dagestani music. Play one bar with two steps and one with three: first one and four, then one, three, five. Go round twice.",
-      "bak": "Does the count of six keep the same speed?",
-      "kurtarma": "If the speed wobbles, keep counting to six aloud.",
-      "ipucu": "Two steps, three steps."
-     },
-     "hedef": {
-      "desen": "D--T--D-T-T-D--T--D-T-T-",
-      "tempo": 180,
-      "bolum": 1
-     }
-    }
-   ]
-  },
-  {
-   "id": "tamur-5",
-   "enstruman": "tamur",
-   "seviye": "Çırak",
-   "sira": 5,
-   "baslik": "Şarkıya eşlik et",
-   "en": "Accompany a song",
-   "alt": "Giriş, anlatı ve kapanış",
-   "alt_en": "Introduction, story and closing",
-   "dk": 5,
-   "adimlar": [
-    {
-     "tur": "nota",
-     "baslik": "Giriş cümlesi",
-     "anlatim": "Avar kahramanlık şarkılarında bir ezgi cümlesi anlatının başını ve sonunu çerçeveler. Kendi kısa çerçeveni çal: A3, D4, D4, A3. Son A3 iki sayı sürsün.",
-     "bak": "Son ses uzun mu?",
-     "kontrol": "Cümle kalın telde başlayıp kalın telde bitiyor.",
-     "kurtarma": "Son sesi kısa kesiyorsan o ses sürerken \"dört, beş\" diye say.",
-     "ipucu": "Kalın, ince, ince, kalın.",
-     "en": {
-      "baslik": "Opening phrase",
-      "anlatim": "In Avar heroic songs a melodic phrase frames the story at the start and the end. Play a short frame of your own: A3, D4, D4, A3. Let the last A3 last two beats.",
-      "bak": "Is the last note long?",
-      "kurtarma": "If you cut the last note short, count \"four, five\" while it rings.",
-      "ipucu": "Thick, thin, thin, thick.",
-      "yer": "Thick, thin, thin, thick; all open"
-     },
-     "hedef": {
-      "notalar": "A3 D4 D4 A3",
-      "sureler": "1 1 1 2",
-      "tempo": 72,
-      "yer": "Kalın, ince, ince, kalın; hepsi boş"
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Anlatının altı",
-     "anlatim": "Bildiğin kısa bir metni konuşur gibi söylerken iki teli tara. Birde, ikide ve üçte X, dörtte sus. Taramalar sözünden daha hafif kalsın.",
-     "bak": "Sözler taramanın üstünde duyuluyor mu?",
-     "kontrol": "Sözün akarken taramalar aynı hızda sürüyor.",
-     "kurtarma": "İkisi birden zorsa önce yalnız tara, sonra yalnız konuş.",
-     "ipucu": "Söz önde, tel arkada.",
-     "en": {
-      "baslik": "Under the story",
-      "anlatim": "Strum both strings while you speak a short text you know. X on one, two and three, rest on four. Keep the strums softer than your words.",
-      "bak": "Can your words be heard above the strumming?",
-      "kurtarma": "If both together are hard, strum alone first, then speak alone.",
-      "ipucu": "Words in front, strings behind."
-     },
-     "hedef": {
-      "vurus": "X X X - X X X - X X X - X X X -",
-      "tempo": 76,
       "olcu": 4
+     },
+     "en": {
+      "baslik": "Strumming from the wrist",
+      "anlatim": "The sound comes from strumming the strings with a quick movement of the right wrist. Try it without the instrument: move your hand from the wrist over a table, fingertips brushing lightly. X is one movement. Do it on one and three, wait on two and four.",
+      "bak": "Is it your wrist that moves, not your arm?",
+      "kurtarma": "If your arm moves, rest your elbow on the table and make a smaller motion.",
+      "ipucu": "Small and quick."
      }
     },
     {
-     "tur": "vurmali",
-     "baslik": "Küçük bütün",
-     "anlatim": "D kalın tel, T ince tel. Dört ölçü çal: ilk ölçü D T T D, iki orta ölçü D T D T, son ölçü yine D T T D. Baş ile son aynıdır.",
-     "bak": "Son ölçü ilk ölçüyle aynı mı?",
-     "kontrol": "Parça başladığı gibi kapanıyor.",
-     "kurtarma": "Yol şaşarsa yalnız ilk ve son ölçüyü çalış.",
-     "ipucu": "Çerçeve, orta, orta, çerçeve.",
+     "tur": "serbest",
+     "baslik": "İki telin iki işi",
+     "anlatim": "Tamur en çok şarkıya eşlik eder. Üst tel söylenen ezgiyi izler, alt tel ise hep süren kalın bir ses verir; buna dem denir. Bir tamur kaydı aç ve önce yalnız altta kalan sesi izle.",
+     "bak": "Alttaki ses ezgi değişirken sürüyor mu?",
+     "kontrol": "Ezgi ile altta süren sesi ayrı ayrı gösterebiliyorsun.",
+     "kurtarma": "Ayıramıyorsan şarkıcının sesini izle; ona uyan üst teldir.",
+     "ipucu": "Biri gezer, biri kalır.",
      "en": {
-      "baslik": "A small whole",
-      "anlatim": "D is the thick string, T the thin one. Play four bars: the first is D T T D, the two middle bars D T D T, the last again D T T D. Start and end match.",
-      "bak": "Is the last bar the same as the first?",
-      "kurtarma": "If you lose the way, practise only the first and last bars.",
-      "ipucu": "Frame, middle, middle, frame."
-     },
-     "hedef": {
-      "desen": "DTTDDTDTDTDTDTTD",
-      "tempo": 80,
-      "bolum": 1
+      "baslik": "Two strings, two jobs",
+      "anlatim": "The tamur mostly accompanies singing. The upper string follows the sung melody, while the lower one gives a low sound that keeps going, called a drone. Play a tamur recording and first follow only the sound that stays below.",
+      "bak": "Does the low sound go on while the melody changes?",
+      "kurtarma": "If you cannot tell them apart, follow the singer; the upper string moves with the voice.",
+      "ipucu": "One moves, one stays."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kısık sesi dinle",
+     "anlatim": "Tamurun sesi kısıktır; ansiklopedi tınısını Gürcü çonguriye benzetir. Daha gür sesli ağaç kumuz onun yerini almaya başlamıştır. İki çalgının birer kaydını aynı ses ayarında dinle ve farkı bir sözcükle anlat.",
+     "bak": "İki kaydı aynı ses ayarında mı dinledin?",
+     "kontrol": "İki çalgının tınısı için ayrı birer sözcük buldun.",
+     "kurtarma": "Kumuz kaydı bulamazsan tamuru bir gitar kaydıyla karşılaştır.",
+     "ipucu": "Yakından dinlenen çalgı.",
+     "en": {
+      "baslik": "Listen to a quiet voice",
+      "anlatim": "The tamur is quiet; an encyclopedia compares its tone to the Georgian chonguri. The louder agach kumuz has been taking its place. Listen to a recording of each at the same volume and describe the difference in one word.",
+      "bak": "Did you play both at the same volume setting?",
+      "kurtarma": "If you find no kumuz recording, compare the tamur with a guitar.",
+      "ipucu": "An instrument to hear up close."
      }
     }
    ]

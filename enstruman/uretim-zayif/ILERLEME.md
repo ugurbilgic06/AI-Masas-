@@ -16,7 +16,8 @@ Ağ: getir.py (curl) çalışıyor; onu reddeden sitelerde WebFetch (saatte 100 
 | 7 | bitti | 10 çalgı, 226 iddia, 8 hatalı, yüzde 3,5 |
 | 8 | bitti | 10 çalgı, 341 iddia, 9 hatalı, yüzde 2,6; string-ensemble-keyboard YETERSİZ oldu |
 | 6-8 ve paket 41-42 notalı dersler | | nota-d, e, f yapıldı; pungi YETERSİZ oldu |
-| 9 | paket 41, 42 bitti | bekliyor |
+| 9, 10 | bitti | sürüyor |
+| 11 | paket 51, 52 bitti | bekliyor |
 
 WebSearch tur başına 1000 aramayla sınırlı (yaklaşık 10-12 paket). Paket 29-35 bu yüzden aramasız ya da eksik yazıldı: eksikleri ve YETERSİZ kararları aramayla yeniden bak.
 

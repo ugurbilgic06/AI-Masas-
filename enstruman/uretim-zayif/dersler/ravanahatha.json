@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "ravanahatha-1",
+      "enstruman": "ravanahatha",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Göğsüne dayalı keman",
+      "en": "A fiddle against your chest",
+      "alt": "Tutuş ve ilk uzun yaylar",
+      "alt_en": "The hold and the first long bows",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Hindistan cevizi göğsünde",
+          "anlatim": "Ravanahatha, Rajasthan'da destan söyleyenlerin yaylı çalgısıdır. Hindistan cevizinden gövdesini göğsüne daya; bambu sap öne, yatay ya da biraz yukarı uzansın, teller sana baksın. Sapı sol elinle kavra. Oturabilir ya da ayakta durabilirsin.",
+          "bak": "Teller sana dönük mü?",
+          "kontrol": "Gövde göğsünde duruyor, sap sol elinde.",
+          "kurtarma": "Sap düşüyorsa gövdeyi göğsüne biraz daha yasla.",
+          "ipucu": "Gövde göğüste, sap ileride.",
+          "en": {
+            "baslik": "A coconut on your chest",
+            "anlatim": "The ravanahatha is the bowed instrument of epic singers in Rajasthan. Rest its coconut body against your chest; let the bamboo neck reach forward, level or a little upward, with the strings facing you. Hold the neck with your left hand. You may sit or stand.",
+            "bak": "Do the strings face you?",
+            "kurtarma": "If the neck drops, press the body a little closer to your chest.",
+            "ipucu": "Body at the chest, neck ahead."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki yönde uzun yay",
+          "anlatim": "A, yayı bir yöne çekmek, Y öbür yöne geri getirmektir. At kılından ana tele yayı koy. Birde A başlat ve dörde kadar sürdür; sonraki dört sayıda Y ile geri dön. Tele hiç parmak koyma.",
+          "bak": "Yay dört sayıya yetiyor mu?",
+          "kontrol": "Ses kesilmeden iki yöne de gidiyor.",
+          "kurtarma": "Yay erken bitiyorsa daha yavaş çek.",
+          "ipucu": "Dört sayı git, dört sayı dön.",
+          "en": {
+            "baslik": "Long bows both ways",
+            "anlatim": "A means drawing the bow one way, Y bringing it back the other way. Set the bow on the main string of horsehair. Start A on one and keep it going to four; return with Y over the next four counts. Put no finger on the string.",
+            "bak": "Does the bow last four counts?",
+            "kurtarma": "If the bow runs out, draw more slowly.",
+            "ipucu": "Four counts out, four counts back."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yarı boyda yaylar",
+          "anlatim": "Şimdi yön iki sayıda bir değişsin: birde A, üçte Y. Aynı düzeni ikinci ölçüde yinele. Yön değişirken yayı telden kaldırma ve bastırma; dönüş yumuşak olsun.",
+          "bak": "Dönüşte yay telde kalıyor mu?",
+          "kontrol": "Dört yay eşit uzunlukta.",
+          "kurtarma": "Dönüşte cızırtı varsa baskıyı azalt.",
+          "ipucu": "Birde git, üçte dön.",
+          "en": {
+            "baslik": "Bows of half the length",
+            "anlatim": "Now let the direction change every two counts: A on one, Y on three. Repeat the same in the second bar. Do not lift the bow or press at the change; let the turn be soft.",
+            "bak": "Does the bow stay on the string as it turns?",
+            "kurtarma": "If the turn scratches, press less.",
+            "ipucu": "Out on one, back on three."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ravanahatha-2",
+      "enstruman": "ravanahatha",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Baş parmakla gerilen yay",
+      "en": "A bow tightened by the thumb",
+      "alt": "Kıl gerginliği ve vurgulu çekiş",
+      "alt_en": "Hair tension and the accented stroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Kılı parmağınla ger",
+          "anlatim": "Bu yayın kılı vidayla değil, tutan elin baş parmağıyla bastırılarak gerilir. Kılı hafifçe ger ve birde başlayan tek bir A yayını sekiz sayı sürdür. Parmağın yorulursa ya da ağrırsa hemen gevşet.",
+          "bak": "Kıl bütün yay boyunca gergin mi?",
+          "kontrol": "Tek ve kesintisiz bir ses duyuluyor.",
+          "kurtarma": "Ses titriyorsa kılı biraz daha ger.",
+          "ipucu": "Baş parmak: yayın vidası.",
+          "en": {
+            "baslik": "Tighten the hair with a finger",
+            "anlatim": "The hair of this bow is tightened not by a screw but by pressing with the thumb of the holding hand. Tighten it gently and keep one A stroke, begun on one, going for eight counts. Loosen at once if your thumb tires or hurts.",
+            "bak": "Is the hair taut for the whole bow?",
+            "kurtarma": "If the sound trembles, tighten the hair a little more.",
+            "ipucu": "The thumb is the bow's screw."
+          },
+          "hedef": {
+            "vurus": "A - - - - - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa ve kararlı",
+          "anlatim": "Birde A, ikide Y çek, üç ve dörtte yayı durdur. Yay ötekilerden kısa ve daha kararlı olsun. Destancılar böyle vurgulu çekişleri en çok iki kıta arasında kullanır. Dizinin kendisi alıştırmadır.",
+          "bak": "Üçte yay gerçekten durdu mu?",
+          "kontrol": "İki net ses, sonra iki sayı sessizlik.",
+          "kurtarma": "Ses eziliyorsa vurguyu baskıyla değil hızla ver.",
+          "ipucu": "İki çek, iki sus.",
+          "en": {
+            "baslik": "Short and decided",
+            "anlatim": "Draw A on one and Y on two, then stop the bow on three and four. Make these bows shorter and more decided than before. Epic singers use such accented strokes mostly between two stanzas. The pattern itself is an exercise.",
+            "bak": "Did the bow really stop on three?",
+            "kurtarma": "If the sound is crushed, accent with speed and not with weight.",
+            "ipucu": "Two strokes, two rests."
+          },
+          "hedef": {
+            "vurus": "A Y - - A Y - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Vurgunun yönü değişsin",
+          "anlatim": "İlk ölçü A, Y, A ve sus; ikinci ölçü Y, A, Y ve sus. Böylece ölçünün başı bir kez A, bir kez Y olur. İki yönde de aynı kararlı sesi ara.",
+          "bak": "İkinci ölçüye Y ile mi girdin?",
+          "kontrol": "İki ölçünün başı da aynı güçte.",
+          "kurtarma": "Y zayıfsa onu dört kez tek başına çal.",
+          "ipucu": "Üç yay, bir sus.",
+          "en": {
+            "baslik": "Let the accent change sides",
+            "anlatim": "The first bar is A, Y, A and rest; the second is Y, A, Y and rest. So the bar begins once with A and once with Y. Look for the same decided sound both ways.",
+            "bak": "Did you enter bar two with Y?",
+            "kurtarma": "If Y is weak, play it four times alone.",
+            "ipucu": "Three bows, one rest."
+          },
+          "hedef": {
+            "vurus": "A Y A - Y A Y -",
+            "tempo": 76,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ravanahatha-3",
+      "enstruman": "ravanahatha",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yayın çıngırakları",
+      "en": "The bells on the bow",
+      "alt": "Yay hem çalar hem ritim tutar",
+      "alt_en": "The bow sings and keeps the beat",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Hep aynı yönden başla",
+          "anlatim": "Yayın ucunda küçük çıngıraklar vardır ve yay oynadıkça öterler. Bir ve üçte A çek; iki ve dörtte yayı telden kaldırıp sessizce geri taşı. Çıngıraklar dönüşte de duyulabilir, bırak duyulsun.",
+          "bak": "Dönüşte tel sustu mu?",
+          "kontrol": "Tel iki sayıda bir ses veriyor.",
+          "kurtarma": "Dönüşte tele sürtüyorsan yayı biraz daha kaldır.",
+          "ipucu": "Çek, taşı, çek, taşı.",
+          "en": {
+            "baslik": "Always start from the same side",
+            "anlatim": "Small bells hang at the end of the bow and ring as it moves. Draw A on one and three; on two and four lift the bow and carry it back silently. The bells may sound on the way back too; let them.",
+            "bak": "Was the string silent on the way back?",
+            "kurtarma": "If the bow brushes the string, lift it a little higher.",
+            "ipucu": "Draw, carry, draw, carry."
+          },
+          "hedef": {
+            "vurus": "A - A - A - A -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çıngırak yürüyüşü",
+          "anlatim": "Her sayıya bir yay koy: A, Y, A, Y, sekiz sayı boyunca. Çıngıraklar yönün değiştiği anda belirginleşir; onları ayak sesi gibi dinle. Destancı ayak bileklerine de çıngırak takar ve dans eder.",
+          "bak": "Her sayıda yön değişiyor mu?",
+          "kontrol": "Çıngıraklar düzenli bir yürüyüş tutuyor.",
+          "kurtarma": "Dağılırsa yayın yalnız ortasını kullan.",
+          "ipucu": "Her sayıda bir yön.",
+          "en": {
+            "baslik": "A walk of bells",
+            "anlatim": "Put one bow on each count: A, Y, A, Y for eight counts. The bells stand out when the direction changes; hear them like footsteps. The epic singer also ties bells round his ankles and dances.",
+            "bak": "Does the direction change on each count?",
+            "kurtarma": "If it falls apart, use only the middle of the bow.",
+            "ipucu": "One direction per count."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 80,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir uzun, iki kısa",
+          "anlatim": "Birde iki sayılık A, üçte Y, dörtte A. İkinci ölçü ters başlar: iki sayılık Y, sonra A ve Y. Uzun yayda çıngıraklar durulur, kısalarda canlanır.",
+          "bak": "Uzun yay iki sayı sürüyor mu?",
+          "kontrol": "Durgun ve canlı bölümler sırayla geliyor.",
+          "kurtarma": "Yönler karışırsa A ve Y'yi söyleyerek çal.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "en": {
+            "baslik": "One long, two short",
+            "anlatim": "A for two counts from one, Y on three, A on four. The second bar starts the other way: Y for two counts, then A and Y. The bells calm down on the long bow and wake up on the short ones.",
+            "bak": "Does the long bow last two counts?",
+            "kurtarma": "If directions blur, say A and Y as you play.",
+            "ipucu": "Long, short, short."
+          },
+          "hedef": {
+            "vurus": "A - Y A Y - A Y",
+            "tempo": 76,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ravanahatha-4",
+      "enstruman": "ravanahatha",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tele yandan dokun",
+      "en": "Touch the string from the side",
+      "alt": "Sol elin basmadan ses değiştirmesi",
+      "alt_en": "Changing the note without pressing",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Boş ve dokunulmuş",
+          "anlatim": "A yayını boş telde çek. Y yayında sol parmağının etli yanıyla at kılı tele hafifçe yandan dokun; teli bambuya kadar bastırma. Perde yoktur ve kaynaklar yer vermez, sesi kulağınla bul.",
+          "bak": "Tel bambuya değmeden mi ses değişti?",
+          "kontrol": "Önce boş ses, sonra daha ince bir ses var.",
+          "kurtarma": "Ses boğuluyorsa parmağını biraz oynat.",
+          "ipucu": "Bas değil, dokun.",
+          "en": {
+            "baslik": "Open and touched",
+            "anlatim": "Draw A on the open string. During Y touch the horsehair string lightly from the side with the fleshy part of a left finger; do not press it down to the bamboo. There are no frets and the sources give no positions, so find the sound by ear.",
+            "bak": "Did the note change without the string touching bamboo?",
+            "kurtarma": "If the sound chokes, shift the finger slightly.",
+            "ipucu": "Do not press, touch."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç sayı dokun, bir sayı bırak",
+          "anlatim": "Birde A ile başlayıp üçe kadar tele yandan dokun; dörtte Y gelirken parmağını kaldır. İkinci ölçüde aynısını yap. Parmağın kalkışı ile yayın dönüşü aynı ana düşsün.",
+          "bak": "Parmak ve yay birlikte mi değişiyor?",
+          "kontrol": "Uzun ince ses, ardından kısa boş ses geliyor.",
+          "kurtarma": "İkisi ayrı düşüyorsa çok yavaş dene.",
+          "ipucu": "Dön ve bırak.",
+          "en": {
+            "baslik": "Touch for three, release for one",
+            "anlatim": "Start A on one and touch the string from the side until three; as Y comes on four, lift the finger. Do the same in bar two. The lift and the turn of the bow should fall together.",
+            "bak": "Do finger and bow change together?",
+            "kurtarma": "If they split, try it very slowly.",
+            "ipucu": "Turn and release."
+          },
+          "hedef": {
+            "vurus": "A - - Y A - - Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek yayda kaydır",
+          "anlatim": "Sekiz sayılık tek bir A yayı çek. Bu sürede parmağını telin yanında yavaşça ileri ve geri kaydır; ses kesilmeden incelip kalınlaşsın. Çelik ikinci teli ve alttaki tınlayan telleri rahat bırak.",
+          "bak": "Yay kaydırma boyunca aynı hızda mı?",
+          "kontrol": "Basamaksız, kayan bir ses duyuyorsun.",
+          "kurtarma": "Ses kopuyorsa daha kısa bir yol kaydır.",
+          "ipucu": "Yay sakin, parmak gezgin.",
+          "en": {
+            "baslik": "Slide inside one bow",
+            "anlatim": "Draw a single A bow of eight counts. Meanwhile slide your finger slowly forward and back along the side of the string; let the sound rise and fall without a break. Leave the steel second string and the ringing strings below alone.",
+            "bak": "Does the bow keep one speed during the slide?",
+            "kurtarma": "If the sound breaks, slide a shorter way.",
+            "ipucu": "Calm bow, travelling finger."
+          },
+          "hedef": {
+            "vurus": "A - - - - - - -",
+            "tempo": 52,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ravanahatha-5",
+      "enstruman": "ravanahatha",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İkilik ve yedilik",
+      "en": "In two and in seven",
+      "alt": "Pabuji ezgilerinin iki ölçüsü",
+      "alt_en": "The two metres of the Pabuji tunes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "İki sayılık ölçü",
+          "anlatim": "Halk kahramanı Pabuji'nin destan ezgilerinin çoğu 2/4 ölçüdedir. Her ölçüde A ve Y olmak üzere iki yay çek, dört ölçü çal. Birinciyi biraz belirgin yap ki ölçü duyulsun.",
+          "bak": "Her ölçü A ile mi başlıyor?",
+          "kontrol": "Bir iki, bir iki diye yürüyorsun.",
+          "kurtarma": "Vurgu kayıyorsa yüksek sesle bir iki de.",
+          "ipucu": "Bir güçlü, iki hafif.",
+          "en": {
+            "baslik": "A bar of two",
+            "anlatim": "Most tunes in the epic of Pabuji, a folk hero, are in 2/4. Draw two bows per bar, A and Y, for four bars. Make the first a little stronger so the bar can be heard.",
+            "bak": "Does every bar begin with A?",
+            "kurtarma": "If the accent drifts, say one two out loud.",
+            "ipucu": "One strong, two light."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 92,
+            "olcu": 2
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört artı üç",
+          "anlatim": "Destanın birkaç ezgisi 7/8'dir ve hep dört artı üç diye bölünür. Yayı bırak, el çırp: birde ve beşte çırp, ötekileri say. Bir iki üç dört, beş altı yedi, sonra duraksamadan yine bir.",
+          "bak": "İkinci bölüm bir sayı kısa mı?",
+          "kontrol": "Uzun ve kısa adım sırayla geliyor.",
+          "kurtarma": "Sekize çıkıyorsan yediden sonra hemen bir de.",
+          "ipucu": "Dört, sonra üç.",
+          "en": {
+            "baslik": "Four plus three",
+            "anlatim": "A few tunes of the epic are in 7/8, always divided four plus three. Leave the bow and clap: clap on one and five, count the rest. One two three four, five six seven, then one again without a pause.",
+            "bak": "Is the second part one count shorter?",
+            "kurtarma": "If you reach eight, say one right after seven.",
+            "ipucu": "Four, then three."
+          },
+          "hedef": {
+            "vurus": "X - - - X - -",
+            "tempo": 116,
+            "olcu": 7
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yedilik yay",
+          "anlatim": "Alkışı yaya taşı: A dört sayı, Y üç sayı sürsün ve iki ölçü çal. Y daha kısa olduğu için onu biraz daha çabuk çekmen gerekir; yoksa yay başladığı yere dönmez.",
+          "bak": "İkinci ölçü yine A ile mi başladı?",
+          "kontrol": "Uzun ve kısa yay topallamadan sürüyor.",
+          "kurtarma": "Yay kayıyorsa her ölçüyü ayrı çal.",
+          "ipucu": "A dört, Y üç.",
+          "en": {
+            "baslik": "Bowing in seven",
+            "anlatim": "Move the claps to the bow: A lasts four counts, Y three; play two bars. Since Y is shorter you must draw it a little faster, or the bow will not get back to where it started.",
+            "bak": "Did bar two start with A again?",
+            "kurtarma": "If the bow drifts, play each bar alone.",
+            "ipucu": "A four, Y three."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - A - - - Y - -",
+            "tempo": 116,
+            "olcu": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "ravanahatha-6",
+      "enstruman": "ravanahatha",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıta ve cevap",
+      "en": "Verse and answer",
+      "alt": "Dinle, söyle, arada çal",
+      "alt_en": "Listen, sing, play in between",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bhopa'yı dinle",
+          "anlatim": "Pabuji destanını Rajasthan'da bhopa denen ozan ve eşi, resimli bir bezin önünde birlikte söyler. Bu bir ibadettir, saygıyla dinle. Bir kayıt aç: sözler sürerken ve kıta bitince yay nasıl değişiyor?",
+          "bak": "Kıta arasını fark ettin mi?",
+          "kontrol": "Çıngıraklı vurgulu yayları seçebildin.",
+          "kurtarma": "Seçemiyorsan yalnız çıngırakları izle.",
+          "ipucu": "Söz biter, yay konuşur.",
+          "en": {
+            "baslik": "Listen to the bhopa",
+            "anlatim": "In Rajasthan the epic of Pabuji is sung before a painted cloth by a bard called a bhopa together with his wife. It is an act of worship, so listen with respect. Open a recording: how does the bow change during the words and when a stanza ends?",
+            "bak": "Did you notice the gap between stanzas?",
+            "kurtarma": "If you cannot pick it out, follow only the bells.",
+            "ipucu": "Words end, the bow speaks."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Söyle, sonra çal",
+          "anlatim": "İlk sekiz sayıda yay dursun ve kendi uydurduğun bir cümleyi söyle. Sonraki sekiz sayıda yedi vurgulu yay çek, son sayıda sus. Aradaki yay cümleleri şarkıcıya nefes aldırır.",
+          "bak": "Dokuzuncu sayıda hemen girdin mi?",
+          "kontrol": "Söz ve yay birbirini bekliyor.",
+          "kurtarma": "Söylerken sayamıyorsan sözü yalnız sayı yap.",
+          "ipucu": "Sekiz söz, sekiz yay.",
+          "en": {
+            "baslik": "Sing, then play",
+            "anlatim": "For the first eight counts let the bow rest and sing a line you make up. In the next eight draw seven accented bows and rest on the last count. Bow phrases in between give a singer time to breathe.",
+            "bak": "Did you enter right on count nine?",
+            "kurtarma": "If you cannot count while singing, just sing the numbers.",
+            "ipucu": "Eight of words, eight of bow."
+          },
+          "hedef": {
+            "vurus": "- - - - - - - - A Y A Y A Y A -",
+            "tempo": 84,
+            "olcu": 2
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük destan sahnesi",
+          "anlatim": "Önce iki uzun yay ile ortamı kur, sonra yedi vurgulu yay ve bir sus, en sonda sekiz sayılık bir A ile sönerek bitir. Uzun yaylarda istersen tele yandan dokun. Sıra bu ders için yazıldı.",
+          "bak": "Son yay sekiz sayıya yetti mi?",
+          "kontrol": "Sakin, canlı, yine sakin üç bölüm var.",
+          "kurtarma": "Son yayı ayrıca çalış, yavaş başlat.",
+          "ipucu": "İki uzun, yedi kısa, bir çok uzun.",
+          "en": {
+            "baslik": "A small epic scene",
+            "anlatim": "Set the mood with two long bows, then seven accented bows and a rest, and end with one fading A of eight counts. In the long bows touch the string from the side if you like. The order was written for this lesson.",
+            "bak": "Did the last bow last eight counts?",
+            "kurtarma": "Practise the last bow alone and start it slowly.",
+            "ipucu": "Two long, seven short, one very long."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - - A Y A Y A Y A - A - - - - - - -",
+            "tempo": 80,
+            "olcu": 2
+          }
+        }
+      ]
+    }
+  ]
+}
