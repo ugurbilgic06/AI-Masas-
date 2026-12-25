@@ -66,7 +66,7 @@ async function olc(kamera, esik) {
   await page.getByRole("button", { name: /Derse devam et/ }).click();
   await page.getByRole("button", { name: /Hocayı çağır/ }).click();
   await page.locator(".kontroller").waitFor({ timeout: 15000 });
-  // Kameradaki görüntü değişimlerini sayfada ölç (100 ms'de bir 32×18 ortalama parlaklık)
+  // Kameradaki görüntü değişimlerini sayfada ölç (25 ms'de bir 32×18 ortalama parlaklık)
   await page.evaluate(() => {
     const v = document.querySelector("video");
     const c = document.createElement("canvas");
@@ -84,7 +84,7 @@ async function olc(kamera, esik) {
       const m = t / (d.length / 4);
       if (son != null && Math.abs(m - son) >= 4) window.__degisim.push(Date.now());
       son = m;
-    }, 100);
+    }, 25);
   });
   const bas = Date.now();
   await new Promise((c) => setTimeout(c, SURE));
@@ -95,12 +95,13 @@ async function olc(kamera, esik) {
   const hepsi = [...say, ...yakin.filter((t) => t >= bas)].sort((x, y) => x - y);
   const araliklar = hepsi.slice(1).map((t, i) => t - hepsi[i]);
   // Her görüntü değişiminden sonra en geç bir turda (2 sn + pay) kare gitmeli; yakın çekim geri sayımı (2,4 sn) hariç.
+  // Değişim en çok bir ölçüm (25 ms) geç görülür: tam o anda giden kare yeni görüntüyü taşır, o da sayılır (60 ms pay).
   let denenen = 0;
   const kacan = [];
   for (const c of degisim) {
     if (yakin.some((y) => c >= y - 2700 && c <= y)) continue;
     denenen++;
-    if (!say.some((t) => t > c && t <= c + 2300)) kacan.push(+((c - bas) / 1000).toFixed(1));
+    if (!say.some((t) => t > c - 60 && t <= c + 2300)) kacan.push(+((c - bas) / 1000).toFixed(1));
   }
   await page.getByRole("button", { name: "Dersi bitir" }).click();
   await page.getByText(/Ders bitti/i).first().waitFor();

@@ -10,7 +10,7 @@
   const p = $derived(semaPencere(sema, ilmek));
 </script>
 
-<div class="sema" aria-label={t("Şema: {okunus}", { okunus: sema.okunus }) + (sema.tekrar ? t(", {n} kez", { n: sema.tekrar }) : "")}>
+<div class="sema" role="img" aria-label={t("Şema: {okunus}", { okunus: sema.okunus }) + (sema.tekrar ? t(", {n} kez", { n: sema.tekrar }) : "")}>
   <div class="isaretler" aria-hidden="true">
     {#each p.isaretler as is, i}
       {#if i === p.simdi}

@@ -4,6 +4,7 @@
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/arayuz2.mjs [çıktı klasörü]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
 
@@ -14,6 +15,9 @@ const ADRES = "http://127.0.0.1:5173/";
 const S = "http://127.0.0.1:8787";
 const KOD = "yerel-test-kodu-1234";
 const MODEL = "http://127.0.0.1:8790/gunluk";
+// 40×40 düz renk: sahte model bunu "fotoğrafta el işi yok" diye yanıtlar (küçük görsel).
+const KUCUK = `${CIKTI}/kucuk.png`;
+execFileSync("python3", ["-c", `from PIL import Image; Image.new("RGB", (40, 40), (200, 180, 160)).save(${JSON.stringify(KUCUK)})`]);
 const FOTO = `${new URL("../web/projeler/kil-mantar.jpg", import.meta.url).pathname}`;
 const KEDI = `${new URL("../web/projeler/amigurumi-cilek.jpg", import.meta.url).pathname}`;
 
@@ -127,7 +131,7 @@ try {
 
   // Fotoğraftan yap: okunamayan fotoğraf → benzer projeler
   await sekme(page, 2);
-  await page.locator('input[type=file]:not([capture])').setInputFiles(`${D}/kucuk.png`);
+  await page.locator('input[type=file]:not([capture])').setInputFiles(KUCUK);
   await page.getByText("Bunu tam okuyamadım").waitFor({ timeout: 20000 });
   const benzer = await page.locator(".psatir").count();
   sonuc("okunamayınca benzer projeler", benzer >= 1, `${benzer} benzer`);
