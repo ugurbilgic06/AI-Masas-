@@ -83,11 +83,11 @@
     <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer kimin="onun" />
     {#if tarihHatasi}<p class="hata">{tarihHatasi}</p>{/if}
 
-    <p class="alan-notu gizlilik"><Simge ad="kilit" boyut={15} />{t("Only stored on this phone. Ask before adding someone's details.")}</p>
+    <p class="alan-notu gizlilik">{t("Only stored on this phone. Ask before adding someone's details.")}</p>
 
     {#if eski}
       <div class="eylemler">
-        <button class={["bag", "sil", { onay: silOnay }]} onclick={sil}><Simge ad="sil" boyut={17} />{silOnay ? t("Tap again to delete") : t("Delete {0}", eski.ad)}</button>
+        <button class={["bag", "sil", { onay: silOnay }]} onclick={sil}>{silOnay ? t("Tap again to delete") : t("Delete {0}", eski.ad)}</button>
       </div>
     {/if}
   </div>
@@ -123,22 +123,13 @@
 }
 
 .iliskiler {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .cip {
-  justify-content: center;
-  padding-inline: 0.5rem;
-}
-
-.cip.sec {
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu-zemin);
-  box-shadow: var(--secim-golge);
-  color: var(--vurgu-yazi);
-  font-weight: 710;
+  padding-inline: 0.875rem;
 }
 
 .hata {
@@ -149,20 +140,15 @@
 }
 
 .gizlilik {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  margin-top: 1.375rem;
-  padding: 0.875rem;
-  border-radius: var(--kucuk-yaricap);
-  background: var(--keten);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--serit);
 }
 
 .eylemler {
   display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  justify-items: start;
+  margin-top: 0.75rem;
 }
 
 .sil {

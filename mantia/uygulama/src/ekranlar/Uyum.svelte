@@ -1,4 +1,5 @@
 <script lang="ts">
+  // Masada iki tabak yan yana: her birinin ortasında o kişinin Güneş burcu.
   // Uyum: kişinin eklediği insanlar (sevgili, arkadaş, aile) ve seçilen kişiyle uyum özeti. Hesaplar telefonda
   // (iki haritanın açıları, burç elementleri, Çin burcu ilişkisi, yaşam yolu); uzun yorum abonelerde sunucudan.
   import { kucuk, t } from "../dil/dil";
@@ -11,6 +12,7 @@
   import { aciAdi, cisimAdi } from "../icerik/anlamlar";
   import { sayiTipi } from "../icerik/harita-anlamlari";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Tabak from "../tasarim/bilesenler/Tabak.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import { sigdir } from "../tasarim/sigdir";
   import { uyumPaylasimi } from "../paylasim/icerik";
@@ -148,8 +150,8 @@
   <div class="icerik">
     {#if !ben}
       <section class="bos">
-        <Simge ad="uyum" boyut={36} kalinlik={1.4} />
-        <h1 class="h3">{t("Start with your own chart")}</h1>
+        <div class="iki" aria-hidden="true"><Tabak boyut="58%">{""}</Tabak><Tabak boyut="58%" kirmizi>{""}</Tabak></div>
+        <h1 class="h2">{t("Start with your own chart")}</h1>
         <p>{t("Add your birth details first, then add the people in your life to compare charts.")}</p>
         <button class="dugme" onclick={() => git("kurulum")}>{t("Add birth details")}</button>
       </section>
@@ -157,43 +159,46 @@
       {const a = $derived(ozet(ben)!)}
       {const b = $derived(ozet(o)!)}
       <section class="cift">
-        <div class="kisi-sutun">
-          <span class="ust-yazi">{kayit.profil?.ad || t("You")}</span>
-          <span class="isaret buyuk">{ISARET_SEMBOL[a.gunes]}</span>
-          <small>{isaretAdi(a.gunes)} · {t("Moon in {0}", isaretAdi(a.ay))}</small>
+        <div class="iki">
+          <Tabak boyut="54%"><span class="isaret buyuk">{ISARET_SEMBOL[a.gunes]}</span></Tabak>
+          <Tabak boyut="54%" kirmizi><span class="isaret buyuk">{ISARET_SEMBOL[b.gunes]}</span></Tabak>
         </div>
-        <Simge ad="kalp" boyut={22} />
         <div class="kisi-sutun">
-          <span class="ust-yazi">{secili.ad}</span>
-          <span class="isaret buyuk">{ISARET_SEMBOL[b.gunes]}</span>
-          <small>{isaretAdi(b.gunes)} · {t("Moon in {0}", isaretAdi(b.ay))}</small>
+          <h2>{kayit.profil?.ad || t("You")}</h2>
+          <p>{isaretAdi(a.gunes)}</p>
+          <p>{t("Moon in {0}", isaretAdi(a.ay))}</p>
+        </div>
+        <div class="kisi-sutun">
+          <h2>{secili.ad}</h2>
+          {#if secili.iliski}<p>{ILISKI[secili.iliski]}</p>{/if}
+          <p>{isaretAdi(b.gunes)}</p>
+          <p>{t("Moon in {0}", isaretAdi(b.ay))}</p>
         </div>
       </section>
-      {#if secili.iliski}<p class="iliski"><span class="cip altin">{ILISKI[secili.iliski]}</span></p>{/if}
 
       <section class="yuzey ton">
-        <h2 class="h3">{tonYazisi.baslik}</h2>
+        <h2 class="h2">{tonYazisi.baslik}</h2>
         <p>{tonYazisi.metin}</p>
       </section>
 
       <section class="bolum">
         <div class="bolum-baslik"><h2>{t("Signs")}</h2></div>
-        <ul class="satirlar yuzey">
+        <ul class="cizgili">
           <li>
-            <span class="glif isaret" aria-hidden="true">☉</span>
+            <span class="im isaret" aria-hidden="true">☉</span>
             <span class="dolgu"><b>{t("Suns: {0} and {1}", isaretAdi(a.gunes), isaretAdi(b.gunes))}</b><small>{elementCumlesi(a.gunes, b.gunes)}</small></span>
           </li>
           <li>
-            <span class="glif isaret" aria-hidden="true">☽</span>
+            <span class="im isaret" aria-hidden="true">☽</span>
             <span class="dolgu"><b>{t("Moons: {0} and {1}", isaretAdi(a.ay), isaretAdi(b.ay))}</b><small>{elementCumlesi(a.ay, b.ay)}</small></span>
           </li>
           <li>
-            <span class="glif" aria-hidden="true">{ben.cin.sutun.hanzi[1]}</span>
+            <span class="im" aria-hidden="true">{ben.cin.sutun.hanzi[1]}</span>
             <span class="dolgu"><b>{t("Chinese zodiac: {0} and {1}", t(bas(ben.cin.sutun.hayvan)), t(bas(o.cin.sutun.hayvan)))}</b><small>{cinCumlesi}</small></span>
           </li>
           <li>
-            <span class="glif kucuk-yazi" aria-hidden="true">{ben.sayilar.yasamYolu}·{o.sayilar.yasamYolu}</span>
-            <span class="dolgu"><b>{t("Life Paths {0} and {1}", ben.sayilar.yasamYolu, o.sayilar.yasamYolu)}</b><small>{sayiTipi(ben.sayilar.yasamYolu)} · {sayiTipi(o.sayilar.yasamYolu)}</small></span>
+            <span class="im rakam" aria-hidden="true">{ben.sayilar.yasamYolu}</span>
+            <span class="dolgu"><b>{t("Life Paths {0} and {1}", ben.sayilar.yasamYolu, o.sayilar.yasamYolu)}</b><small class="ayrik"><span>{sayiTipi(ben.sayilar.yasamYolu)}</span><span>{sayiTipi(o.sayilar.yasamYolu)}</span></small></span>
           </li>
         </ul>
       </section>
@@ -201,11 +206,11 @@
       {#if capraz.length}
         <section class="bolum">
           <div class="bolum-baslik"><h2>{t("Where your charts meet")}</h2></div>
-          <ul class="satirlar yuzey">
+          <ul class="cizgili">
             {#each capraz.slice(0, 7) as x, i (i)}
               {const uyumlu = $derived(x.tur === "trine" || x.tur === "sextile")}
               <li>
-                <span class={["glif", "isaret", { uyumlu, gergin: !uyumlu && x.tur !== "conjunction" }]} aria-hidden="true">{x.tur === "conjunction" ? "☌" : x.tur === "trine" ? "△" : x.tur === "sextile" ? "⚹" : x.tur === "square" ? "□" : "☍"}</span>
+                <span class={["im", "isaret", { uyumlu, gergin: !uyumlu && x.tur !== "conjunction" }]} aria-hidden="true">{x.tur === "conjunction" ? "☌" : x.tur === "trine" ? "△" : x.tur === "sextile" ? "⚹" : x.tur === "square" ? "□" : "☍"}</span>
                 <span class="dolgu"><b>{aciSatiri(x)}</b><small>{ilkBuyuk(ciftTemasi(x.ben, x.o))}</small></span>
               </li>
             {/each}
@@ -219,18 +224,17 @@
       <section class="bolum">
         {#if yorum}
           <article class="yuzey derin">
-            <span class="cip altin">{t("Your reading")}</span>
-            {#if yorum.baslik}<h2 class="h3">{yorum.baslik}</h2>{/if}
-            <p>{yorum.metin}</p>
+            <p class="ust-yazi">{t("Your reading")}</p>
+            {#if yorum.baslik}<h2 class="h2">{yorum.baslik}</h2>{/if}
+            <p class="metin">{yorum.metin}</p>
           </article>
         {:else if aboneMi()}
           <button class="dugme genis" onclick={derinYorum} disabled={yorumYukleniyor}>
-            <Simge ad="yildiz" boyut={18} />{yorumYukleniyor ? t("Writing your reading…") : t("Write our compatibility reading")}
+            {yorumYukleniyor ? t("Writing your reading…") : t("Write our compatibility reading")}
           </button>
           {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
         {:else}
-          <button class="cagri yuzey" onclick={() => git("abonelik")}>
-            <Simge ad="yildiz" boyut={22} />
+          <button class="gecis" onclick={() => git("abonelik")}>
             <span class="dolgu"><b>{t("Your full compatibility reading")}</b><small>{t("A personal write-up of your two charts: love, friction and what makes you click. Included with Mantia Plus.")}</small></span>
             <Simge ad="sag" boyut={18} />
           </button>
@@ -242,15 +246,18 @@
       <h1 class="h1 baslik" {@attach sigdir()}>{t("Compatibility")}</h1>
       <p class="tanitim">{t("Add your partner, a crush, friends or family to see how your charts meet.")}</p>
       {#if liste.length}
-        <ul class="kisiler">
+        <ul class="cizgili kisiler">
           {#each liste as k (k.id)}
             {const kh = $derived(kisiHaritasi(k))}
             <li>
-              <button class="kisi yuzey" onclick={() => kisiAc(k)}>
-                <span class="glif isaret buyuk-glif" aria-hidden="true">{kh ? ISARET_SEMBOL[kh.harita.cisimler.sun.isaret] : "?"}</span>
+              <button class="kisi" onclick={() => kisiAc(k)}>
+                <Tabak boyut="4.5rem" kirmizi><span class="isaret kucuk">{kh ? ISARET_SEMBOL[kh.harita.cisimler.sun.isaret] : "?"}</span></Tabak>
                 <span class="dolgu">
                   <b>{k.ad}</b>
-                  <small>{k.iliski ? ILISKI[k.iliski] : ""}{kh ? `${k.iliski ? " · " : ""}${isaretAdi(kh.harita.cisimler.sun.isaret)} · ${t(bas(kh.cin.sutun.hayvan))}` : ""}</small>
+                  <small class="ayrik">
+                    {#if k.iliski}<span>{ILISKI[k.iliski]}</span>{/if}
+                    {#if kh}<span>{isaretAdi(kh.harita.cisimler.sun.isaret)}</span><span>{t(bas(kh.cin.sutun.hayvan))}</span>{/if}
+                  </small>
                 </span>
                 <Simge ad="sag" boyut={18} />
               </button>
@@ -258,8 +265,8 @@
           {/each}
         </ul>
       {/if}
-      <button class="dugme genis ekle" onclick={yeniKisi}><Simge ad="arti" boyut={18} />{t("Add someone")}</button>
-      <p class="kucuk-not orta">{t("Their birth details stay on this phone. A compatibility reading sends only a summary of both charts.")}</p>
+      <button class="dugme genis ekle" onclick={yeniKisi}>{t("Add someone")}</button>
+      <p class="kucuk-not">{t("Their birth details stay on this phone. A compatibility reading sends only a summary of both charts.")}</p>
     {/if}
   </div>
 </div>
@@ -270,141 +277,125 @@
 }
 
 .bos {
-  display: grid;
-  justify-items: center;
-  gap: 0.875rem;
-  margin-top: 2rem;
-  padding: 2.625rem 1.25rem 1.75rem;
-  border: 1px solid var(--cizgi);
-  border-radius: 1.625rem;
-  background: var(--bos-isik), var(--beyaz);
-  box-shadow: var(--kart-golge);
-  text-align: center;
+  margin-top: 1rem;
 }
 
-.bos :global(svg) {
-  margin-bottom: 0.375rem;
-  color: var(--vurgu-yazi);
+.bos .iki {
+  width: min(20rem, 92%);
+  margin-bottom: 1.5rem;
 }
 
 .bos p,
 .tanitim {
   max-width: 44ch;
-  color: var(--ikincil);
-  font-size: 1rem;
-  line-height: 1.55;
+  margin-top: 0.625rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .bos .dugme {
-  max-width: 22rem;
-  margin-top: 0.625rem;
+  margin-top: 1.375rem;
 }
 
 .baslik {
-  margin-top: 0.875rem;
+  margin-top: 0.25rem;
 }
 
-.tanitim {
-  margin-top: 0.75rem;
+/* İki tabak birbirine değer. */
+.iki {
+  display: flex;
+  justify-content: space-between;
+}
+
+.iki > :global(:last-child) {
+  margin-inline-start: -8%;
 }
 
 .cift {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding: 1.625rem 0.75rem;
-  border: 1px solid var(--gok-ince);
-  border-radius: 1.5rem;
-  background: var(--ay-sahne);
-  box-shadow: var(--gok-golge);
-  color: var(--gok-yazi);
-  text-align: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem 1rem;
+  max-width: 28rem;
+  margin: 0.25rem auto 0;
 }
 
-.cift > :global(svg) {
-  color: var(--gok-altin);
-}
-
-.kisi-sutun {
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 0.625rem;
-  min-width: 0;
-}
-
-.kisi-sutun .ust-yazi {
-  max-width: 100%;
-  color: var(--gok-altin);
-  overflow-wrap: anywhere;
+.cift .iki {
+  grid-column: 1 / -1;
+  margin-inline: -0.5rem;
 }
 
 .isaret.buyuk {
-  display: grid;
-  place-items: center;
-  width: 4.375rem;
-  height: 4.375rem;
-  border: 1px solid var(--gok-parlak);
-  border-radius: 50%;
-  background: var(--gok-yuzey);
-  color: var(--gok-altin);
-  font-size: 2.5rem;
+  font-size: clamp(3.25rem, 17vw, 4.75rem);
   line-height: 1;
 }
 
-.kisi-sutun small {
-  color: var(--gok-ikincil);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  text-wrap: balance;
+.isaret.kucuk {
+  font-size: 1.625rem;
+  line-height: 1;
 }
 
-.iliski {
-  margin-top: 0.875rem;
+.kisi-sutun {
+  min-width: 0;
+  color: var(--ikincil);
+  line-height: 1.4;
   text-align: center;
 }
 
+.kisi-sutun h2 {
+  color: var(--murekkep);
+  font-size: 1.5rem;
+  font-weight: 680;
+  font-stretch: 90%;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+
 .ton {
-  margin-top: 1.25rem;
-  padding: 1.1875rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.125rem 1.375rem;
 }
 
 .ton p {
-  margin-top: 0.625rem;
-  color: var(--ikincil);
+  margin-top: 0.5rem;
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-.glif.kucuk-yazi {
-  flex-basis: 2.75rem;
-  border-radius: 0.875rem;
-  font-size: 0.875rem;
-  font-weight: 710;
+.im.uyumlu {
+  color: var(--uyumlu);
+}
+
+.im.gergin {
+  color: var(--gergin);
+}
+
+.im.rakam {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-stretch: 85%;
 }
 
 .derin {
   display: grid;
-  justify-items: start;
-  gap: 0.875rem;
-  padding: 1.25rem;
+  gap: 0.375rem;
+  padding: 1.25rem 1.125rem 1.5rem;
 }
 
-.derin p {
+.derin .metin {
+  margin-top: 0.375rem;
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.55;
   white-space: pre-line;
   text-wrap: pretty;
 }
 
 .kisiler {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.kisiler > li {
+  padding: 0;
 }
 
 .kisi {
@@ -412,29 +403,18 @@
   align-items: center;
   gap: 0.875rem;
   width: 100%;
-  padding: 1.0625rem 1rem;
-  color: var(--murekkep);
+  padding-block: 0.625rem;
   text-align: start;
 }
 
 .kisi b {
-  font-family: var(--baslik);
-  font-size: 1.3125rem;
-  font-weight: 520;
-  letter-spacing: -0.015em;
-}
-
-.buyuk-glif {
-  flex-basis: 3rem;
-  height: 3rem;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
+  font-weight: 660;
+  font-stretch: 92%;
+  line-height: 1.2;
 }
 
 .ekle {
   margin-top: 1.25rem;
-}
-
-.orta {
-  text-align: center;
 }
 </style>
