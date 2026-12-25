@@ -1,6 +1,6 @@
 <script lang="ts">
   // Önündeki yıl (Harita'dan açılır): yavaş transitler, Jüpiter ve Satürn'ün evleri ve tutulmalar ay ay, kesin günleriyle.
-  // Yıl porselen bir tabaktır: aylar kenarında, olaylar kendi günlerinin açısında. Dokunulan ayın olayları altta yazar,
+  // Yıl porselen bir tabaktır: aylar kenarında, her ayın en ağır olayı kendi diliminde. Dokunulan ayın olayları altta yazar,
   // satıra dokununca kısa açıklaması açılır. Ne olacağını değil, hangi temanın öne çıktığını yazar. Hesap telefonda belirgin
   // sürer: ekran önce çizilir.
   import { onMount } from "svelte";
@@ -9,7 +9,7 @@
   import { tarihYaz } from "../cekirdek/yardimci";
   import { benimHaritam, geri, git } from "../cekirdek/uygulama.svelte";
   import { CISIM_SEMBOL } from "../gok/temel";
-  import { hazirYil, yilTakvimim, type YilOlayi, type YilTakvimi } from "../gok/yil";
+  import { hazirYil, olayAgirligi, yilTakvimim, type YilOlayi, type YilTakvimi } from "../gok/yil";
   import { cisimAdi, transitCumlesi } from "../icerik/anlamlar";
   import { evAlani, gezegenAlani } from "../icerik/harita-anlamlari";
   import { tutulmaAdi } from "../icerik/gok-olaylari";
@@ -23,8 +23,15 @@
 
   onMount(() => {
     if (!k || takvim) return;
-    const z = window.setTimeout(() => (takvim = yilTakvimim(k.harita)), 60);
-    return () => clearTimeout(z);
+    let acik = true;
+    const z = window.setTimeout(async () => {
+      const y = await yilTakvimim(k.harita);
+      if (acik) takvim = y;
+    }, 60);
+    return () => {
+      acik = false;
+      clearTimeout(z);
+    };
   });
 
   /** Seçili ay; başta içinde olay olan ilk ay. */
@@ -39,19 +46,10 @@
     const n = yer(derece, r);
     return `left: ${(50 + n.x / 2).toFixed(2)}%; top: ${(50 + n.y / 2).toFixed(2)}%`;
   };
-  /** Olay kendi gününün açısında durur; yakın günler üç halkaya dağılır, üst üste binmez. */
-  const isaretler = $derived.by(() => {
-    const son = [-99, -99, -99];
-    return (takvim?.aylar ?? []).flatMap((a, i) =>
-      a.olaylar.map((o) => {
-        const gun = new Date(a.bas.getFullYear(), a.bas.getMonth() + 1, 0).getDate();
-        const derece = (i - 0.5 + (o.an.getDate() - 0.5) / gun) * dilim;
-        const h = Math.max(0, son.findIndex((s) => derece - s > 13));
-        son[h] = derece;
-        return { o, i, derece, r: [57.5, 47.5, 37.5][h] };
-      }),
-    );
-  });
+  /** Her dilimin ortasında ayın en ağır olayı durur; kalanların sayısı içerisinde yazar. */
+  const isaretler = $derived(
+    (takvim?.aylar ?? []).flatMap((a, i) => (a.olaylar.length ? [{ o: a.olaylar.reduce((x, y) => (olayAgirligi(y) > olayAgirligi(x) ? y : x)), i, kalan: a.olaylar.length - 1 }] : [])),
+  );
   const bugun = new Date();
   const bugunDerece = $derived(((bugun.getDate() - 0.5) / new Date(bugun.getFullYear(), bugun.getMonth() + 1, 0).getDate() - 0.5) * dilim);
   const YAPRAK = Array.from({ length: 36 }, (_, i) => i * 10);
@@ -127,10 +125,11 @@
               })()} />
             </g>
           </svg>
-          {#each isaretler as n, i (i)}
-            <span class={["olay-im", "isaret", { sec: n.i === no }]} style={konum(n.derece, n.r)} aria-hidden="true">
+          {#each isaretler as n (n.i)}
+            <span class={["olay-im", "isaret", { sec: n.i === no }]} style={konum(n.i * dilim, 53)} aria-hidden="true">
               {#if n.o.tur === "tutulma"}<TutulmaCizimi x={n.o.tutulma} />{:else}{CISIM_SEMBOL[n.o.tur === "ev" ? n.o.cisim : n.o.yt.transit]}{/if}
             </span>
+            {#if n.kalan}<span class="kalan" style={konum(n.i * dilim, 37.5)} aria-hidden="true">+{n.kalan}</span>{/if}
           {/each}
           {#each takvim.aylar as a, i (a.bas.getTime())}
             <button role="radio" aria-checked={i === no} aria-label={tarih(a.bas, { month: "long", year: "numeric" })} class={["ay-dugme", { sec: i === no, dolu: a.olaylar.length }]} style={konum(i * dilim, 75)} onclick={() => (secilen = i)}>
@@ -147,7 +146,7 @@
         <section class="ayin" aria-live="polite">
           {#key no}
             <div class="giris">
-              <h2 class="h2">{tarih(ay.bas, { month: "long", year: "numeric" })}</h2>
+              <h2 class="yalniz-okuyucu">{tarih(ay.bas, { month: "long", year: "numeric" })}</h2>
               {#if ay.olaylar.length}
                 <div class="olaylar yuzey">
                   {#each ay.olaylar as o, i (i)}
@@ -256,6 +255,7 @@ svg {
 }
 
 .ay-dugme,
+.kalan,
 .olay-im {
   position: absolute;
   translate: -50% -50%;
@@ -296,8 +296,8 @@ svg {
 .olay-im {
   display: grid;
   place-items: center;
-  width: 1.125rem;
-  font-size: 1.125rem;
+  width: 1.5rem;
+  font-size: 1.625rem;
   line-height: 1;
   color: var(--levha-cizgi);
   transition: transform 320ms var(--egri);
@@ -307,7 +307,15 @@ svg {
 
 .olay-im.sec {
   color: var(--levha-iz);
-  transform: scale(1.28);
+  transform: scale(1.16);
+}
+
+.kalan {
+  font-size: 0.8125rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
 }
 
 @keyframes kon {
@@ -360,8 +368,8 @@ svg {
 .ayin {
   /* Tabağın gölgesi yazının altında kalır. */
   position: relative;
-  /* Aylar arasında gezerken sayfa zıplamasın. */
-  min-height: 12rem;
+  /* Olaysız ay da tek olaylı ay kadar yer tutar: aylar arasında gezerken sayfa az oynar. */
+  min-height: 5.5rem;
   margin-top: 1.5rem;
 }
 
@@ -377,7 +385,6 @@ svg {
 }
 
 .olaylar {
-  margin-top: 0.875rem;
   padding: 0.25rem 1.125rem;
 }
 
@@ -416,7 +423,8 @@ svg {
 }
 
 .bos-ay {
-  margin-top: 0.5rem;
+  padding-block: 1.75rem;
+  text-align: center;
   font-size: 1.0625rem;
 }
 
@@ -435,8 +443,8 @@ svg {
   }
 
   .olay-im {
-    width: 0.9375rem;
-    font-size: 0.9375rem;
+    width: 1.25rem;
+    font-size: 1.375rem;
   }
 
   .orta b {

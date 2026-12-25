@@ -117,11 +117,21 @@ export function bostaAy(an: Date): { bas: Date; bit: Date; simdi: boolean } {
   const no = isaretNo(boylam("moon", an));
   const oncekiGiris = kokBul((x) => norm180(boylam("moon", x) - no * 30), saatEkle(an, -72), an);
   let son = oncekiGiris;
+  // Ay ile gezegen arasındaki fark iki saatte bir, bir kez örneklenir; her açının kökü aynı örneklerden aranır.
+  const anlar: Date[] = [];
+  for (let x = oncekiGiris.getTime(); x < giris.an.getTime(); x += 2 * 3600e3) anlar.push(new Date(x));
+  anlar.push(giris.an);
+  const ayYolu = anlar.map((x) => boylam("moon", x));
   for (const c of AY_HEDEFLERI) {
+    const fark = anlar.map((x, i) => ayYolu[i] - boylam(c, x));
     for (const a of ANA_ACILAR) {
       for (const yon of a === 0 || a === 180 ? [1] : [1, -1]) {
-        const f = (x: Date) => norm180(boylam("moon", x) - boylam(c, x) - yon * a);
-        for (const k of kokler(f, oncekiGiris, giris.an, 2)) if (k.getTime() > son.getTime()) son = k;
+        for (let i = 1; i < anlar.length; i++) {
+          const fa = norm180(fark[i - 1] - yon * a), fb = norm180(fark[i] - yon * a);
+          if (fa === 0 || Math.sign(fb) === Math.sign(fa) || Math.abs(fb - fa) >= 90) continue;
+          const k = kokBul((x) => norm180(boylam("moon", x) - boylam(c, x) - yon * a), anlar[i - 1], anlar[i]);
+          if (k.getTime() > son.getTime()) son = k;
+        }
       }
     }
   }
@@ -258,7 +268,11 @@ export function saturnDonusu(natal: Harita, an: Date): SaturnDonusu | null {
   const yas = (an.getTime() - dogum) / yil;
   for (const [k, merkez] of [[1, 29.4], [2, 58.9], [3, 88.3]] as const) {
     if (Math.abs(yas - merkez) > 4) continue;
-    const gecisler = donusAnlari(natal, "saturn", new Date(dogum + (merkez - 3) * yil), Math.round(6 * 365.2422));
+    // Altı yılın her günü hesaplanmaz: Satürn on günde en çok 1,3° gider, uzaktaysa o on gün atlanır.
+    const bas = dogum + (merkez - 3) * yil;
+    const uzak = (i: number) => Math.abs(norm180(boylam("saturn", new Date(bas + i * GUN)) - natal.cisimler.saturn.boylam)) > 3;
+    const gecisler: Date[] = [];
+    for (let i = 0; i < 2191; i += 10) if (!uzak(i)) gecisler.push(...donusAnlari(natal, "saturn", new Date(bas + i * GUN), Math.min(10, 2191 - i)));
     if (!gecisler.length) return null;
     const ilk = gecisler[0].getTime(), son = gecisler[gecisler.length - 1].getTime(), simdi = an.getTime();
     const ay = 30.44 * GUN;
@@ -274,18 +288,18 @@ export function saturnDonusu(natal: Harita, an: Date): SaturnDonusu | null {
 
 export type YilTransiti = { transit: Cisim; natal: Cisim | "asc" | "mc"; tur: AciTuru; anlar: Date[]; agirlik: number };
 
-const YIL_CISIMLERI: Cisim[] = ["jupiter", "saturn", "uranus", "neptune", "pluto"];
+export const YIL_CISIMLERI: Cisim[] = ["jupiter", "saturn", "uranus", "neptune", "pluto"];
 const YIL_AGIRLIK: Partial<Record<Cisim, number>> = { jupiter: 2.4, saturn: 4, uranus: 4, neptune: 3.4, pluto: 4 };
 const NATAL_AGIRLIK: Partial<Record<Cisim | "asc" | "mc", number>> = { sun: 5, moon: 5, asc: 4.5, mc: 4, venus: 3.4, mars: 3, mercury: 2.6, saturn: 1.6, jupiter: 1.4 };
 const ACI_AGIRLIK: Record<AciTuru, number> = { conjunction: 1.35, opposition: 1.1, square: 1.1, trine: 0.8, sextile: 0.5 };
 
 /** Yavaş gezegenlerin kişinin noktalarına önümüzdeki bir yılda yaptığı tam açılar (geri gitmeyle 1-3 geçiş), en ağırdan
  *  hafife. Konumlar üç günde bir örneklenir, kesin gün kök aramayla bulunur. */
-export function yilTransitleri(natal: Harita, bas: Date, gun = 365): YilTransiti[] {
+export function yilTransitleri(natal: Harita, bas: Date, gun = 365, cisimler = YIL_CISIMLERI): YilTransiti[] {
   const adim = 3;
   const anlar = Array.from({ length: Math.ceil(gun / adim) + 1 }, (_, i) => new Date(bas.getTime() + Math.min(i * adim, gun) * GUN));
   const sonuc: YilTransiti[] = [];
-  for (const c of YIL_CISIMLERI) {
+  for (const c of cisimler) {
     const yol = anlar.map((d) => boylam(c, d));
     for (const n of Object.keys(NATAL_AGIRLIK) as (Cisim | "asc" | "mc")[]) {
       const nl = n === "asc" ? natal.asc : n === "mc" ? natal.mc : natal.cisimler[n].boylam;

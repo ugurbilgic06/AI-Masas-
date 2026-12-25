@@ -56,12 +56,12 @@ describe("önündeki yıl", () => {
     expect(o.some((x) => x.tur === "transit" && ["asc", "mc", "moon"].includes(x.yt.natal))).toBe(false);
   });
 
-  it("gün ve harita başına bir kez hesaplanır", () => {
+  it("gün ve harita başına bir kez hesaplanır", async () => {
     expect(hazirYil(h, new Date(2026, 11, 25, 9))).toBeNull();
-    const a = yilTakvimim(h, new Date(2026, 11, 25, 9));
-    expect(yilTakvimim(h, new Date(2026, 11, 25, 22))).toBe(a);
+    const a = await yilTakvimim(h, new Date(2026, 11, 25, 9));
+    expect(await yilTakvimim(h, new Date(2026, 11, 25, 22))).toBe(a);
     expect(hazirYil(h, new Date(2026, 11, 25, 23))).toBe(a);
     expect(hazirYil(h, new Date(2026, 11, 26))).toBeNull();
-    expect(yilTakvimim(harita(), new Date(2026, 11, 25))).not.toBe(a);
+    expect(await yilTakvimim(harita(), new Date(2026, 11, 25))).not.toBe(a);
   });
 });

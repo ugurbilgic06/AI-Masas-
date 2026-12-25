@@ -1,6 +1,6 @@
 // Gökyüzü haritasında ad etiketlerinin çakışmadan yerleştirilmesi. Koordinatlar birim çemberde (ufuk = 1, y aşağı).
-// Önce gezegenler ve Ay, sonra parlak yıldızlar (verildiği sırayla), en son takımyıldız adları yerleşir. Sığmayan ya da
-// ufuk çizgisinden taşan etiket çizilmez; böylece "Procyon" ile "CANIS MINOR" üst üste binmez, kenarda yarım ad kalmaz.
+// Önce gezegenler ve Ay, sonra parlak yıldızlar (verildiği sırayla), en son takımyıldız adları yerleşir. Gezegenin adı hiç
+// düşmez: yanlarına sığmazsa göğün içine kaydırılır. Sığmayan yıldız ve takımyıldız adı çizilmez; böylece "Procyon" ile "CANIS MINOR" üst üste binmez, kenarda yarım ad kalmaz.
 
 import type { Cisim } from "./temel";
 import type { Gokyuzu } from "./gokyuzu";
@@ -17,16 +17,32 @@ export type Kutu = { x0: number; y0: number; x1: number; y1: number };
 const kesisir = (a: Kutu, b: Kutu) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 const SIRA: Record<EtiketTuru, number> = { gezegen: 0, yildiz: 1, takim: 2 };
 
+/** Çin, Japon ve Kore harfleri yazı boyu kadar geniştir. */
+const TAM_EN = /[\u3000-\u9fff\uac00-\ud7ff\uf900-\ufaff]/;
+
 /** Taban çizgisi (tx, ty) ve hizasıyla yazının kapladığı kutu. */
 export function etiketKutusu(e: Pick<Etiket, "metin" | "tx" | "ty" | "hiza">, boy: number, genislik: number): Kutu {
-  const w = e.metin.length * boy * genislik;
+  const w = [...e.metin].reduce((n, h) => n + (TAM_EN.test(h) ? 1.02 : genislik), 0) * boy;
   const x0 = e.hiza === "start" ? e.tx : e.hiza === "end" ? e.tx - w : e.tx - w / 2;
   return { x0, y0: e.ty - boy * 0.78, x1: x0 + w, y1: e.ty + boy * 0.24 };
 }
 
 function yerler(a: EtiketAdayi, boy: number): [number, number, Hiza][] {
   const r = a.r ?? 0;
-  if (a.tur === "gezegen") return [[a.x, a.y - r - boy * 0.75, "middle"], [a.x, a.y + r + boy * 0.95, "middle"]];
+  if (a.tur === "gezegen") {
+    const yakin: [number, number, Hiza][] = [
+      [a.x, a.y - r - boy * 0.75, "middle"],
+      [a.x, a.y + r + boy * 0.95, "middle"],
+      [a.x + r + boy * 0.4, a.y + boy * 0.33, "start"],
+      [a.x - r - boy * 0.4, a.y + boy * 0.33, "end"],
+    ];
+    // Hiçbiri olmazsa gittikçe uzaklaşan halkalarda, önce göğün ortasına doğru aranır.
+    const ic = Math.atan2(-a.y, -a.x);
+    for (let k = 1; k <= 14; k++)
+      for (const s of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6])
+        yakin.push([a.x + Math.cos(ic + (s * Math.PI) / 6) * (r + boy * k * 0.7), a.y + boy * 0.27 + Math.sin(ic + (s * Math.PI) / 6) * (r + boy * k * 0.7), "middle"]);
+    return yakin;
+  }
   if (a.tur === "yildiz")
     return [
       [a.x + boy * 0.6, a.y + boy * 0.33, "start"],
