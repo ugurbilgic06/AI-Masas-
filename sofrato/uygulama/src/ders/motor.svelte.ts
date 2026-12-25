@@ -85,9 +85,9 @@ const MOLA_ZAMAN_MS = 120 * 60_000;
 const SES_BEKLE_MS = 20_000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
-const KOPUK_MS = 20_000;
+export const KOPUK_MS = 20_000;
 /** Ağ yeni dönerken başlayan deneme takılı kalabiliyor: henüz açılmamış bağlantı bu kadar beklenir, sonra yenisi denenir. */
-const ACILMA_MS = 10_000;
+export const ACILMA_MS = 10_000;
 /** Kopan bağlantı bu aralıklarla (sn) yeniden denenir. Şef hiç bağlanmadıysa yalnız ilk üçü: hata çabuk görünsün. */
 const TEKRAR_SN = [1.2, 2.4, 3.6, 5, 6, 7, 8, 8];
 /** Şef zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */

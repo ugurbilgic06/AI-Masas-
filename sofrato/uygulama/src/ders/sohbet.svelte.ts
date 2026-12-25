@@ -10,7 +10,7 @@ import { profilGonder, type Profil } from "../icerik/profil";
 import { dil, t } from "../dil/dil";
 import { olcuSistemi } from "../icerik/olcu";
 import { sefBul } from "../icerik/sefler";
-import { altyaziKirp } from "./motor.svelte";
+import { ACILMA_MS, altyaziKirp, KOPUK_MS } from "./motor.svelte";
 import { Ses } from "./ses";
 
 export type SohbetHal = "baglaniyor" | "canli" | "bitti";
@@ -69,6 +69,7 @@ export class Sohbet {
   private kuyrukZ = 0;
   private vedaZ = 0;
   private sessizZ = 0;
+  private kanalZ = 0;
   private readonly uyanik = new Uyanik();
 
   constructor(b: SohbetBaglami) {
@@ -145,17 +146,28 @@ export class Sohbet {
     ws.onmessage = (e) => {
       if (this.ws === ws) this.mesaj(e.data);
     };
-    ws.onclose = () => {
-      if (this.ws !== ws || this.bitirildi) return;
-      this.ws = null;
-      this.hazir = false;
-      if (this.kapanis) return this.bitir(this.kapanis);
-      if (this.deneme++ < EN_COK_DENEME) window.setTimeout(() => this.baglan(true), 600);
-      else this.bitir({ tur: "kapat", kod: "baglanti", neden: t("Bağlantı koptu. İnternetini kontrol edip yeniden sorabilirsin.") });
+    ws.onclose = () => this.kanalKapandi(ws);
+    // Açılmayan ya da açılıp susan bağlantı sonsuza dek beklenmez (süreler pişirmedekiyle aynı).
+    this.kanalZ = window.setTimeout(() => this.kanalKapandi(ws), ACILMA_MS);
+    ws.onopen = () => {
+      if (this.ws !== ws) return;
+      clearTimeout(this.kanalZ);
+      this.kanalZ = window.setTimeout(() => this.kanalKapandi(ws), KOPUK_MS);
     };
   }
 
+  /** Bağlantı koptu ya da süresinde kurulamadı: birkaç kez yeniden denenir, olmazsa sohbet biter. */
+  private kanalKapandi(ws: WebSocket) {
+    if (this.ws !== ws || this.bitirildi) return;
+    this.kanaliKapat();
+    this.hazir = false;
+    if (this.kapanis) return this.bitir(this.kapanis);
+    if (this.deneme++ < EN_COK_DENEME) window.setTimeout(() => this.baglan(true), 600);
+    else this.bitir({ tur: "kapat", kod: "baglanti", neden: t("Bağlantı koptu. İnternetini kontrol edip yeniden sorabilirsin.") });
+  }
+
   private kanaliKapat() {
+    clearTimeout(this.kanalZ);
     const ws = this.ws;
     this.ws = null;
     if (ws && ws.readyState <= 1) {
@@ -184,6 +196,7 @@ export class Sohbet {
         if (!this.susturuldu && x.delta) this.ses?.cal(x.delta);
         break;
       case "sofrato.hazir":
+        clearTimeout(this.kanalZ);
         this.hazir = true;
         this.deneme = 0;
         this.baslaT ||= Date.now();
