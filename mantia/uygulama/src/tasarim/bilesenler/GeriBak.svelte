@@ -44,7 +44,7 @@
       <Simge ad="zil" boyut={19} />
       <p>
         <b>{izin === "kapali" || izin === "yok" ? t("On {0} this reading will be at the top of your journal.", tarihYaz(kurulu.t)) : t("We'll remind you on {0}.", tarihYaz(kurulu.t))}</b>
-        {#if izin === "kapali"}<small>{t("Notifications are off for Mantia. You can turn them on in your phone's settings.")}</small>{/if}
+        {#if izin === "kapali"}<small>{t("Notifications are off for Mantia. You can allow them in your phone's settings.")}</small>{/if}
       </p>
     </div>
     <div class="secim">

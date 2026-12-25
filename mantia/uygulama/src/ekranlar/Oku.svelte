@@ -52,16 +52,19 @@
         <p class="ust-yazi">{tarihYaz(simdi.getTime())}</p>
         <h1 class="h1">{ad ? t("{0}, {1}", selam, ad) : selam}</h1>
       </div>
-      <button class={["cip", "dakika", { altin: aboneMi() }]} onclick={() => git("abonelik")} disabled={ucretliKapali()}>
-        <Simge ad="saat" boyut={16} kalinlik={2} />
-        {#if aboneMi()}
-          {t("{0} · {1} min", planAdi(durum.plan), kalanDk ?? 0)}
-        {:else if kalanDk != null && kalanDk > 0}
-          {t("{0} free min", kalanDk)}
-        {:else}
-          {t("Get minutes")}
-        {/if}
-      </button>
+      <!-- Kalan süre bilinmiyorsa (açılış, bağlantı yok) düğme dakika sattırmaz. -->
+      {#if aboneMi() || kalanDk != null}
+        <button class={["cip", "dakika", { altin: aboneMi() }]} onclick={() => git("abonelik")} disabled={ucretliKapali()}>
+          <Simge ad="saat" boyut={16} kalinlik={2} />
+          {#if aboneMi()}
+            {t("{0} · {1} min", planAdi(durum.plan), kalanDk ?? 0)}
+          {:else if kalanDk != null && kalanDk > 0}
+            {t("{0} free min", kalanDk)}
+          {:else}
+            {t("Get minutes")}
+          {/if}
+        </button>
+      {/if}
     </header>
 
     <button class="gok-seridi" onclick={() => git("bugun")}>

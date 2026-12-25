@@ -69,7 +69,7 @@ export const durumGetir = (cihaz: string, yokla = false) =>
 
 /** Herkese açık günlük burç yorumu (Güneş burcuna göre). */
 export const gunlukGetir = (isaret: string, tarih: string) =>
-  al<{ baslik?: string; metin: string; tarih: string }>(`/api/gunluk?isaret=${isaret}&tarih=${tarih}&dil=${dil()}`);
+  al<{ baslik?: string; metin: string; tarih: string }>(`/api/gunluk?isaret=${isaret}&tarih=${tarih}&dil=${dil()}`, 60_000); // günün ilk isteğinde yorum o an yazılır
 
 export type YorumSonucu = { ok: boolean; kod?: string; neden?: string; baslik?: string; metin?: string };
 
