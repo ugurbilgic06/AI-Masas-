@@ -30,13 +30,18 @@ export type Durum = {
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 180, servis: true });
 
-async function al<T>(yol: string): Promise<T | null> {
+async function al<T>(yol: string, ms = 20_000): Promise<T | null> {
+  // Zayıf ağda yanıt hiç gelmeyebilir: ekran sonsuza dek beklemesin.
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), ms);
   try {
-    const r = await fetch(`${API}${yol}`, { cache: "no-store" });
+    const r = await fetch(`${API}${yol}`, { cache: "no-store", signal: iptal.signal });
     const j = jsonCoz(await r.text()) as T & { ok?: boolean };
     return j && j.ok ? j : null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(z);
   }
 }
 
@@ -60,7 +65,7 @@ export async function acilisBildir(yeni: boolean): Promise<boolean> {
 }
 
 export const durumGetir = (cihaz: string, yokla = false) =>
-  al<Durum>(`/api/durum?cihaz=${encodeURIComponent(cihaz)}&platform=${PLATFORM}&surum=${SURUM}${yokla ? "&yokla=1" : ""}`);
+  al<Durum>(`/api/durum?cihaz=${encodeURIComponent(cihaz)}&platform=${PLATFORM}&surum=${SURUM}${yokla ? "&yokla=1" : ""}`, 12_000);
 
 /** Herkese açık günlük burç yorumu (Güneş burcuna göre). */
 export const gunlukGetir = (isaret: string, tarih: string) =>

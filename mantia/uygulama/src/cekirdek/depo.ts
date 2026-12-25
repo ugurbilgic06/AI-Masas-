@@ -104,6 +104,8 @@ export type Kayit = {
   /** Sabah yorumu bildirimi: açık mı, saat (gece yarısından dakika). */
   bildirim?: { acik: boolean; dk: number };
   davet_odul?: number;
+  /** İlk açılışta doğum bilgisi "Şimdi değil" ile geçildi: uygulama her açılışta yeniden sormaz. */
+  dogumSonra?: boolean;
   /** Son yapılan okuma türü (Oku ekranında öne çıkar). */
   son_tur?: OkumaTuru;
   /** Yarıda kalan okuma: 30 dk içinde kaldığı yerden sürdürülebilir. */

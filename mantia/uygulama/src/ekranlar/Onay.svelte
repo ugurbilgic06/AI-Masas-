@@ -9,20 +9,20 @@
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
 
-  let adim = $state<1 | 2>(1);
   // İlk adım gök sahnesiyle başlar: durum çubuğu gece renginde (App.svelte).
   $effect(() => {
-    ui.koyuUst = adim === 1 ? "onay" : null;
+    ui.koyuUst = ui.onayAdim === 1 ? "onay" : null;
   });
   let yas = $state(false);
   let anladim = $state(false);
+  let riza = $state<HTMLElement>();
   const ucretsizDk = $derived(Math.max(1, Math.round((durum.hak_sn || 180) / 60)));
   // Dil seçimi ilk ekranda (Mirac 21 Ara 12.34): cihaz dili kendiliğinden seçilir, o ülkede başka dil konuşan buradan değiştirir.
   const diller = dilSecenekleri();
   const dilAdi = diller.find((d) => d.kod === dil())?.ad ?? "English";
 </script>
 
-{#if adim === 1}
+{#if ui.onayAdim === 1}
   <div class="ekran giris">
     <div class="akis">
       <div class={["sahne", { dilli: diller.length > 1 }]}>
@@ -68,14 +68,14 @@
     </div>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={() => (adim = 2)}>{t("Begin")}<Simge ad="ileri" boyut={22} /></button>
+      <button class="dugme" onclick={() => (ui.onayAdim = 2)}>{t("Begin")}<Simge ad="ileri" boyut={22} /></button>
       <small>{t("Your first {0} live minutes are free. No account needed.", ucretsizDk)}</small>
     </div>
   </div>
 {:else}
   <div class="ekran izin">
     <header class="ust-cubuk">
-      <button class="ikon-dugme geri" onclick={() => (adim = 1)} aria-label={t("Back")}>
+      <button class="ikon-dugme geri" onclick={() => (ui.onayAdim = 1)} aria-label={t("Back")}>
         <Simge ad="geri" />
       </button>
       <span class="etiket">{t("Before you start")}</span>
@@ -104,7 +104,7 @@
           </li>
         </ul>
 
-        <div class="riza">
+        <div class="riza" bind:this={riza}>
           <OnayKutusu bind:checked={yas}>{t("I'm 18 or older.")}</OnayKutusu>
           <div class="ayrac"></div>
           <OnayKutusu bind:checked={anladim}>
@@ -134,7 +134,8 @@
     <div class="alt-alan">
       <button class="dugme" disabled={!(yas && anladim)} onclick={onayVer}>{t("Agree and continue")}</button>
       {#if !(yas && anladim)}
-        <small>{t("Tick both boxes to continue.")}</small>
+        <!-- Kutular uzun yazının altında: ilk görünümde yoklar, dokununca oraya iner. -->
+        <button class="bag" onclick={() => riza?.scrollIntoView({ block: "end", behavior: "smooth" })}>{t("Tick both boxes to continue.")}</button>
       {/if}
     </div>
   </div>

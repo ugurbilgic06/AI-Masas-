@@ -1,8 +1,14 @@
+<script module lang="ts">
+  /** Dakika almaya ya da doğum bilgisi girmeye gidip dönen kişinin yazdığı soru kaybolmasın. */
+  let taslak: { tur: string; niyet: string } | null = null;
+</script>
+
 <script lang="ts">
   // Okuma öncesi hazırlık: adımlar, fincan hazır mı, niyet (soru), tarot açılımı ya da "benim için çek", I Ching "benim
   // için at", rehber seçimi. "Başla" dokunuşun içinde okumayı açar (iOS sesi ancak böyle açılır).
+  import { untrack } from "svelte";
   import { t } from "../dil/dil";
-  import { durum, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, servisMesaji, ucretsizDolu, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, durum, durumYenile, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, satisMumkun, servisMesaji, ucretsizDolu, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
   import { geceMi } from "../cekirdek/uygulama.svelte";
   import { vurguRenkleri } from "../cekirdek/yardimci";
@@ -20,15 +26,35 @@
   const renk = $derived(vurguRenkleri(tur.renk, geceMi()));
   const mesaj = $derived(servisMesaji());
   const kalanDk = $derived(durum.kalan_sn == null ? null : Math.floor(durum.kalan_sn / 60));
-  // Numeroloji doğum tarihinden hesaplanır: profil yoksa önce doğum bilgisi istenir.
-  const profilGerek = $derived(tur.id === "sayi" && !profilVar());
+  // Numeroloji ve harita sohbeti doğum bilgisinden okunur: profil yoksa önce o istenir (dakikalar boşa gitmesin).
+  const profilGerek = $derived((tur.id === "sayi" || tur.id === "harita") && !profilVar());
 
   // El falı: ayrı onay (bir kez; geri alınabilir) ve bölge kapısı.
   const elMi = $derived(tur.id === "el");
   let elKabul = $state(false);
   const elHazir = $derived(!elMi || (!elKapali() && (!!kayit.elOnay || elKabul)));
 
-  let niyet = $state("");
+  // Süre bittiyse ya da günün ücretsiz okumaları dolduysa "Başla" yerine dakika alma düğmesi çıkar (satış açıksa).
+  const sureBitti = $derived(durum.kalan_sn != null && durum.kalan_sn < 15);
+  const sureYazisi = $derived(!sureBitti || ucretliKapali() ? null : durum.inceleme ? t("Today's review minutes are used up. They renew tomorrow.") : aboneMi() ? t("This month's live minutes are used up.") : t("Your free minutes are used up."));
+  const dakikaAl = $derived((sureBitti || ucretsizDolu()) && !durum.inceleme && satisMumkun());
+  const kapali = $derived(ucretliKapali() || !durum.servis || sureBitti);
+
+  let yenileniyor = $state(false);
+  async function yenidenBaglan() {
+    yenileniyor = true;
+    await durumYenile();
+    yenileniyor = false;
+  }
+
+  function ayril(ekran: "kurulum" | "abonelik") {
+    taslak = { tur: tur.id, niyet };
+    git(ekran);
+  }
+
+  let elBolumu = $state<HTMLElement>();
+  let niyet = $state(untrack(() => (taslak?.tur === tur.id ? taslak.niyet : "")));
+  taslak = null;
   let acilim = $state<"tek" | "uclu">("uclu");
   let benimIcin = $state(false);
   let fincanHazir = $state(true);
@@ -107,7 +133,7 @@
           </div>
         </section>
       {:else if elMi}
-        <section class="bolum el-onay yuzey" aria-labelledby="hz-el">
+        <section class="bolum el-onay yuzey" bind:this={elBolumu} aria-labelledby="hz-el">
           <h2 id="hz-el" class="h3"><Simge ad="kilit" boyut={19} />{t("Your hand, your choice")}</h2>
           {#if elKapali()}
             <p>{t("Palm reading isn't available in your state. Your other readings work as usual.")}</p>
@@ -153,30 +179,43 @@
   </div>
 
   <div class="alt-alan">
-    {#if mesaj}
-      <p class="servis" role="status">{mesaj}</p>
+    {#if mesaj || sureYazisi}
+      <p class="servis" role="status">{sureYazisi ?? mesaj}</p>
     {/if}
     {#if profilGerek}
-      <button class="dugme" onclick={() => git("kurulum")}>
+      <button class="dugme" onclick={() => ayril("kurulum")}>
         <Simge ad="harita" boyut={22} />
         {t("Add your birth details")}
       </button>
-      <small>{t("Your numbers come from your birth date and full birth name.")}</small>
+      <small>{tur.id === "sayi" ? t("Your numbers come from your birth date and full birth name.") : t("Your guide reads with your chart, and Today becomes about you.")}</small>
+    {:else if ui.cevrimdisi}
+      <button class="dugme" disabled={yenileniyor} aria-busy={yenileniyor} onclick={yenidenBaglan}>{t("Try again")}</button>
+    {:else if dakikaAl}
+      <button class="dugme" onclick={() => ayril("abonelik")}>{t("Get minutes")}</button>
     {:else}
-    <button class="dugme" disabled={(!!mesaj && (ucretliKapali() || !durum.servis)) || !elHazir} onclick={basla}>
-      <Simge ad={sesli ? "mik" : "kamera"} boyut={22} />
-      {tur.kamera ? t("Start live reading") : t("Start conversation")}
-    </button>
-    <small>
-      {#if kalanDk != null}
-        {t("Your minutes start when {0} joins. {1} min left.", rehber.ad, kalanDk)}
-      {:else}
-        {t("Your minutes start when {0} joins.", rehber.ad)}
+      <button class="dugme" disabled={kapali || !elHazir} onclick={basla}>
+        <Simge ad={sesli ? "mik" : "kamera"} boyut={22} />
+        {tur.kamera ? t("Start live reading") : t("Start conversation")}
+      </button>
+      {#if elMi && elKapali()}
+        <small>{t("Palm reading isn't available in your state. Your other readings work as usual.")}</small>
+      {:else if !kapali && !elHazir}
+        <button class="bag" onclick={() => elBolumu?.scrollIntoView({ block: "end", behavior: "smooth" })}>{t("Palm reading needs your consent in the app first.")}</button>
+      {:else if !kapali}
+        <small>
+          {#if !kayit.son_tur}
+            {sesli ? t("Your phone will ask for the microphone so your guide can hear you.") : t("Your phone will ask for the camera and microphone so your guide can see and hear you.")}
+          {/if}
+          {#if kalanDk}
+            {t("Your minutes start when {0} joins. {1} min left.", rehber.ad, kalanDk)}
+          {:else}
+            {t("Your minutes start when {0} joins.", rehber.ad)}
+          {/if}
+          {#if kalanDk === 0 && satisMumkun()}
+            <button class="bag" onclick={() => ayril("abonelik")}>{t("Get minutes")}</button>
+          {/if}
+        </small>
       {/if}
-      {#if (kalanDk != null && kalanDk < 1) || ucretsizDolu()}
-        <button class="bag" onclick={() => git("abonelik")}>{t("Get minutes")}</button>
-      {/if}
-    </small>
     {/if}
   </div>
 </div>
@@ -376,7 +415,7 @@
   text-align: center;
 }
 
-.alt-alan .bag {
+.alt-alan small .bag {
   margin-inline-start: 0.375rem;
 }
 

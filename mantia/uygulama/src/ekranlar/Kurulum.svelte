@@ -3,7 +3,7 @@
   import { cinYilAdi, kutupluElement } from "../dil/cin-adi";
   import { t } from "../dil/dil";
   import type { Yer } from "../cekirdek/depo";
-  import { benimHaritam, geri, git, isaretAdi, kayit, profilKaydet, profilVar, ui } from "../cekirdek/uygulama.svelte";
+  import { benimHaritam, dogumSonra, donusYap, geri, isaretAdi, kayit, profilKaydet, profilVar, ui } from "../cekirdek/uygulama.svelte";
   import { buyukUclu } from "../gok/kisi";
   import { ISARET_SEMBOL } from "../gok/temel";
   import { tarihCoz } from "../gok/zaman";
@@ -34,7 +34,13 @@
     return null;
   });
   const hazir = $derived(!!tarih && !tarihHatasi && (saatYok || /^\d{2}:\d{2}$/.test(saat)) && !!yer && tzGecerli(yer.tz));
-  const eksik = $derived(!tarih ? t("Add your date of birth.") : !(saatYok || saat) ? t("Add your birth time, or tick “I don't know”.") : !yer ? t("Choose the city you were born in.") : null);
+  const eksik = $derived(hazir ? null : !tarih ? t("Add your date of birth.") : tarihHatasi ? tarihHatasi : !(saatYok || saat) ? t("Add your birth time, or tick “I don't know”.") : t("Choose the city you were born in."));
+  /** Eksik alana iner; yazılan alansa klavyeyi de açar. */
+  function eksigeGit() {
+    const alan = document.querySelector<HTMLInputElement>(!tarih || tarihHatasi ? ".form input[type=date]" : !(saatYok || saat) ? ".form input[type=time]" : ".form input[type=search], .form .secili button");
+    alan?.scrollIntoView({ block: "center", behavior: "smooth" });
+    alan?.focus({ preventScroll: true });
+  }
 
   function kaydetVeGoster() {
     if (!hazir || !yer) return;
@@ -110,19 +116,23 @@
     </div>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={() => git(duzenleme ? "sen" : "oku")}>{duzenleme ? t("Done") : t("Enter Mantia")}<Simge ad="ileri" boyut={22} /></button>
+      <button class="dugme" onclick={donusYap}>{duzenleme ? t("Done") : ui.donus === "oku" || !ui.donus ? t("Enter Mantia") : t("Continue")}<Simge ad="ileri" boyut={22} /></button>
     </div>
   </div>
 {:else}
   <div class="ekran form-ekrani">
     <header class="ust-cubuk">
-      {#if duzenleme}
+      {#if duzenleme || kayit.dogumSonra}
         <button class="ikon-dugme geri" onclick={geri} aria-label={t("Back")}><Simge ad="geri" /></button>
       {:else}
         <span></span>
       {/if}
       <span class="etiket">{duzenleme ? t("Birth details") : t("Your chart")}</span>
-      <span class="bos"></span>
+      {#if duzenleme || kayit.dogumSonra}
+        <span class="bos"></span>
+      {:else}
+        <button class="bag" onclick={dogumSonra}>{t("Not now")}</button>
+      {/if}
     </header>
 
     <div class="akis icerik">
@@ -150,7 +160,7 @@
 
     <div class="alt-alan">
       <button class="dugme" disabled={!hazir} onclick={kaydetVeGoster}>{duzenleme ? t("Save") : t("See my chart")}</button>
-      {#if eksik}<small>{eksik}</small>{/if}
+      {#if eksik}<button class="bag" onclick={eksigeGit}>{eksik}</button>{/if}
     </div>
   </div>
 {/if}

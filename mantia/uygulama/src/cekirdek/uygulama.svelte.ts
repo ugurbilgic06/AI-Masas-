@@ -37,6 +37,12 @@ export const ui = $state({
   panel: null as Panel,
   bildirim: "",
   yuklendi: false,
+  /** Son durum isteği yanıtsız kaldı: canlı okuma başlatılmaz, bağlantı gelince kendiliğinden yenilenir. */
+  cevrimdisi: false,
+  /** Karşılamanın adımı (Onay.svelte): Android geri tuşu ikinci adımdan ilkine döner. */
+  onayAdim: 1 as 1 | 2,
+  /** Doğum bilgisi ya da abonelik ekranının açıldığı ekran: oradan çıkınca buraya dönülür. */
+  donus: null as Ekran | null,
   sekme: "oku" as Sekme,
   /** Hazırlık ve okuma ekranının türü. */
   tur: null as TurBilgisi | null,
@@ -99,6 +105,7 @@ export const ucretsizDolu = () => !durum.servis && durum.servis_neden === "yogun
 /** Canlı okuma kapalıysa kullanıcıya gösterilecek cümle; açıksa null. */
 export function servisMesaji(): string | null {
   if (ucretliKapali()) return t("Live readings aren't available in your area.");
+  if (ui.cevrimdisi) return t("Couldn't connect. Check your internet and try again.");
   if (!ui.yuklendi || durum.servis) return null;
   if (ucretsizDolu()) return t("Today's free live readings are all taken. New ones open tomorrow.");
   if (durum.servis_neden === "yogun") return t("Live readings are very busy today. Please try again tomorrow.");
@@ -123,6 +130,7 @@ export function gorunumSec(g: "sistem" | "acik" | "koyu") {
 // ---------- gezinti ----------
 export function git(ekran: Ekran) {
   ui.panel = null;
+  if ((ekran === "abonelik" || ekran === "kurulum") && ui.ekran !== ekran) ui.donus = ui.ekran;
   ui.ekran = ekran;
   if (sekmeMi(ekran)) ui.sekme = ekran;
 }
@@ -147,16 +155,24 @@ export function basaKaydir(ad: string) {
   document.querySelector<HTMLElement>(".ekran")?.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/** Doğum bilgisi ya da abonelik ekranından, açıldığı ekrana döner. */
+export function donusYap() {
+  const d = ui.donus;
+  ui.donus = null;
+  git(!d || d === "kurulum" || d === "abonelik" || d === "okuma" ? ui.sekme : d);
+}
+
 /** Android geri tuşu ve ekranlardaki geri düğmesi. */
 export function geri() {
   if (ui.panel) return void (ui.panel = null);
+  if (!kayit.onay || kayit.onay.surum < ONAY_SURUM) return ui.onayAdim === 2 ? void (ui.onayAdim = 1) : kucult();
   if (ui.ekran === "okuma" && okuma.etkin) return okuma.etkin.bitir(null, "kullanici");
-  if (ui.ekran === "abonelik") return git(okuma.sonuc ? "son" : ui.sekme);
+  if (ui.ekran === "abonelik") return donusYap();
   if (ui.ekran === "hazirlik" || ui.ekran === "son") return git("oku");
   if (ui.ekran === "gokyuzu") return git("harita");
   if (ui.ekran === "uyum" || ui.ekran === "kisi") return git("sen");
   if (ui.ekran === "kayit") return git("defter");
-  if (ui.ekran === "kurulum") return profilVar() ? git("sen") : kucult();
+  if (ui.ekran === "kurulum") return profilVar() || kayit.dogumSonra ? donusYap() : kucult();
   if (ui.ekran !== "oku") return git("oku");
   kucult();
 }
@@ -315,6 +331,11 @@ export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
 export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   if (okuma.etkin) return;
+  // Bağlantı yokken kamera ve mikrofon boşuna açılmasın.
+  if (ui.cevrimdisi) {
+    void durumYenile();
+    return bildir(t("Couldn't connect. Check your internet and try again."), 4500);
+  }
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     okuma.sonuc = { kod: "kota", neden: null, sureDk: 0, kare: null, sonNot: null, ozet: null, semboller: [], kartlar: [], cizgiler: [], bolumler: [], iz: [] };
     // Devam denemesiyse dakika alınınca aynı okuma sürdürülebilsin.
@@ -729,18 +750,23 @@ export async function baslat() {
     if (document.hidden) return;
     void acilisSay();
     // Bölge kapısı bellekte kalmış uygulamada takılı kalmasın: açık bir ülkeye dönen yeniden sorar.
-    if (bolgeKapali()) void durumYenile();
+    // Bağlantı kopmuştu ya da bilgi eskidi (yenilenen dakikalar, açılan servis) ise de sorulur.
+    if (bolgeKapali() || ui.cevrimdisi || Date.now() - durumT > DURUM_ESKI_MS) void durumYenile();
     void yasBak();
   });
+  const agDegisti = () => {
+    if (!okuma.etkin) void durumYenile();
+  };
+  window.addEventListener("online", agDegisti);
+  window.addEventListener("offline", agDegisti);
   void acilisSay();
   // Süresi geçen yarım okuma kaydı silinir.
   if (kayit.devam && Date.now() - kayit.devam.t > DEVAM_MS) devamiBirak();
-  if (kayit.onay && !profilVar()) ui.ekran = "kurulum";
+  if (kayit.onay && !profilVar() && !kayit.dogumSonra) ui.ekran = "kurulum";
   await durumYenile();
   ui.yuklendi = true;
   void yasBak();
   if (kayit.bildirim?.acik) void gunlukBildirimKur();
-  void abonelikTazele();
 }
 
 // ---------- günlük açılış sayacı ----------
@@ -762,9 +788,37 @@ export async function acilisSay() {
   }
 }
 
+const DURUM_ESKI_MS = 5 * 60_000;
+let durumT = 0;
+let durumZ = 0;
+let yanitsiz = 0;
+let abonelikBakildi = false;
+
+/** Sunucudaki durumu okur. Yanıt gelmezse uygulama öndeyken aralıklarla kendiliğinden yeniden dener. */
 export async function durumYenile(yokla = false) {
   const d = await durumGetir(kayit.cihaz, yokla);
-  if (d) Object.assign(durum, d);
+  clearTimeout(durumZ);
+  ui.cevrimdisi = !d;
+  if (!d) {
+    durumZ = window.setTimeout(() => {
+      if (!document.hidden && !okuma.etkin) void durumYenile();
+    }, yanitsiz++ ? 30_000 : 3000);
+    return;
+  }
+  yanitsiz = 0;
+  durumT = Date.now();
+  Object.assign(durum, d);
+  if (!abonelikBakildi) {
+    abonelikBakildi = true;
+    void abonelikTazele();
+  }
+}
+
+/** İlk açılışta doğum bilgisi sonraya bırakıldı: kahve, tarot ve öteki okumalar onsuz da yapılır. */
+export function dogumSonra() {
+  kayit.dogumSonra = true;
+  kaydet();
+  donusYap();
 }
 
 /** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. */
@@ -782,7 +836,9 @@ export async function planBekle(durumYaz: (m: string) => void, dakikaMi = false)
     await durumYenile(true);
     if (dakikaMi ? (durum.kalan_sn ?? 0) > once : aboneMi()) {
       bildir(dakikaMi ? t("Minutes added. Enjoy your reading!") : t("{0} is active. Welcome!", planAdi(durum.plan)));
-      git(okuma.sonuc ? "son" : ui.sekme);
+      // Kişi beklerken başka ekrana (ya da bir okumaya) geçtiyse yerinde kalır.
+      if (ui.ekran === "abonelik") donusYap();
+      else if (ui.panel === "dakika") ui.panel = null;
       return true;
     }
     await bekle(2500);
@@ -827,7 +883,10 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   okuma.sonuc = null;
   onbellek = null;
+  ui.sekme = "oku";
+  ui.onayAdim = 1;
   git("kurulum");
+  ui.donus = null;
   bildir(t("Your birth details, people, journal and photos were deleted."));
 }
 
@@ -845,4 +904,4 @@ export const isaretAdi = (i: string) => t(i.charAt(0).toUpperCase() + i.slice(1)
 export { ISARETLER };
 
 // Yerel denemede (vite dev) ekran betikleri durumu buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV && typeof window !== "undefined") (window as unknown as { __mantia: unknown }).__mantia = { okuma, ui, kayit, durum, git, geri, hazirlikAc, okumaBaslat, profilKaydet };
+if (import.meta.env.DEV && typeof window !== "undefined") (window as unknown as { __mantia: unknown }).__mantia = { okuma, ui, kayit, durum, git, geri, hazirlikAc, okumaBaslat, profilKaydet, durumYenile };
