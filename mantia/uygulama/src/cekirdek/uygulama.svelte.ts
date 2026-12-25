@@ -720,11 +720,12 @@ export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: st
   return k.id;
 }
 
-export function notEkle(metin: string) {
+/** zaman: geçmiş bir güne yazılan not (bakılmadan geçen niyet) defterde kendi gününde durur. */
+export function notEkle(metin: string, zaman = Date.now()) {
   const m = metin.trim().slice(0, 2000);
   if (!m) return;
   tasanHatirlatmalariIptal();
-  kayit.defter = [{ id: rastgeleId(), tur: "not", zaman: Date.now(), ozet: m } as DefterKaydi, ...defter()].slice(0, EN_COK_KAYIT);
+  kayit.defter = [{ id: rastgeleId(), tur: "not", zaman, ozet: m } as DefterKaydi, ...defter()].sort((a, b) => b.zaman - a.zaman).slice(0, EN_COK_KAYIT);
   kaydet();
 }
 

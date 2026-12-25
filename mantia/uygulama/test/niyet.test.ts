@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buAyinMi, niyetZamani } from "../src/gok/niyet";
+import { bakilmadanGecen, buAyinMi, niyetZamani } from "../src/gok/niyet";
 
 // Yayımlanmış takvim: yeni ay 9 Ara 2026 00:52 UTC, dolunay 24 Ara 01:28 UTC; sonraki yeni ay 7 Oca 2027 20:24, dolunay 22 Oca 12:17.
 // Yerel öğle saatleri kullanılır: gün farkı telefonun saat diliminden bağımsız kalsın.
@@ -34,5 +34,13 @@ describe("yeni ay niyetinin günleri", () => {
     expect(buAyinMi(ay + 4000, niyetZamani(an(z.dolunay, 0)))).toBe(true);
     expect(buAyinMi(ay, niyetZamani(new Date("2027-01-08T12:00:00Z")))).toBe(false);
     expect(buAyinMi(undefined, z)).toBe(false);
+  });
+  it("dolunayında bakılmayan niyet sonraki ayda deftere geçer; bakılan ve bu ayın niyeti geçmez", () => {
+    const n = { ay: z.yeniAy.getTime() };
+    const sonraki = niyetZamani(new Date("2027-01-08T12:00:00Z"));
+    expect(bakilmadanGecen(n, sonraki)).toBe(n);
+    expect(bakilmadanGecen({ ...n, bakildi: true }, sonraki)).toBe(null);
+    expect(bakilmadanGecen(n, z)).toBe(null);
+    expect(bakilmadanGecen(undefined, sonraki)).toBe(null);
   });
 });

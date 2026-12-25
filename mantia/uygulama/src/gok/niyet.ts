@@ -20,3 +20,6 @@ export function niyetZamani(simdi: Date): NiyetZamani {
 
 /** Saklanan niyet bu ayın mı (yeni ay anı hesapta birkaç saniye oynayabilir). */
 export const buAyinMi = (ay: number | undefined, z: NiyetZamani) => ay != null && Math.abs(ay - z.yeniAy.getTime()) < 5 * GUN;
+
+/** Ayı geçmiş ama dolunayında bakılmamış niyet: yenisi yazılırken silinmez, deftere geçer. */
+export const bakilmadanGecen = <T extends { ay: number; bakildi?: boolean }>(n: T | undefined, z: NiyetZamani): T | null => (n && !n.bakildi && !buAyinMi(n.ay, z) ? n : null);

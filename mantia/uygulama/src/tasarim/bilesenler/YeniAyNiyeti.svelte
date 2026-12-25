@@ -1,9 +1,9 @@
 <script lang="ts">
   // Yeni ay niyeti: yeni aydan sonraki üç günde bir satır yazılır, telefonda durur. Dolunayda geri gelir, "nasıl gidiyor"
-  // notu niyetle birlikte deftere yazılır. Arada yalnız küçük bir satırdır; niyet yoksa hiç görünmez.
+  // notu niyetle birlikte deftere yazılır; bakılmadan geçen niyet sonraki ay yenisi yazılırken deftere geçer. Arada yalnız küçük bir satırdır; niyet yoksa hiç görünmez.
   import { t } from "../../dil/dil";
   import { bildir, kaydet, kayit, notEkle } from "../../cekirdek/uygulama.svelte";
-  import { buAyinMi, niyetZamani } from "../../gok/niyet";
+  import { bakilmadanGecen, buAyinMi, niyetZamani } from "../../gok/niyet";
   import AyEvresi from "./AyEvresi.svelte";
 
   let { an }: { an: Date } = $props();
@@ -20,6 +20,8 @@
     e.preventDefault();
     const m = metin.trim().slice(0, 120);
     if (!m) return;
+    const eski = bakilmadanGecen(kayit.niyet, zaman);
+    if (eski) notEkle(`${t("New moon intention")}\n\n${eski.metin}`, eski.ay);
     kayit.niyet = { ay: zaman.yeniAy.getTime(), metin: m };
     kaydet();
     duzenle = false;
