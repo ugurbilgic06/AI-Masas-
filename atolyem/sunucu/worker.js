@@ -1589,6 +1589,9 @@ async function ipKimligi(req, env) {
   return hex16((env.YONETIM_KODU || "atolyem") + "|" + ip + "|" + gun());
 }
 
+/** Bu ağın bugünkü ücretsiz canlı süresi (sn). */
+const agSuresi = async (env, ip) => (await env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first())?.sn || 0;
+
 const ADIM_BIT = { basla: 8, onay: 16, proje: 32, hazirlik: 64, izin: 128, izin_yok: 256, cagir: 512, ders: 1024 };
 
 function adimIstek(req, env, url, ctx) {
@@ -1618,6 +1621,9 @@ async function durum(req, env, url, ctx) {
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   const ayar = await merkez(env).ayarlar();
+  // Ağın bugünkü ücretsiz süresi dolduysa uygulama bunu derse girmeden söyler. Abone ve ek dakikası olan etkilenmez.
+  d.ag_dolu = d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15 && (await agSuresi(env, await ipKimligi(req, env))) >= ayar.ip_gunluk_sn;
+  if (d.ag_dolu) d.satin_alinca = await merkez(env).odeyeneAcik();
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   // 2.0: satış sürüme bağlı açılabilir; uygulama sürümünü göndermeyen (1.0, 1.1) ya da eski sürüm abonelik ekranını görmez.
   if (ayar.satis_surum && surumKucuk(url.searchParams.get("surum") || "0", ayar.satis_surum)) Object.assign(d, { satis: false, rc: null, paketler: null });
@@ -2891,7 +2897,20 @@ export class Merkez extends DurableObject {
       ...ortak,
     };
   }
+  /** Abone ya da ek dakikası olan bugün derse girebilir mi: güvenlik tavanı dolmadıysa ve anahtarda para duruyorsa. Kalan
+   *  on dakikada bir ölçülür; bir doların altında ona da söz verilmez. */
+  async odeyeneAcik() {
+    const a = await this.ayarlar();
+    return !!(await this.anahtar()) && !this.tavanDoldu(a, await this.gunSuresi(), true) && !(await this.butceAz({ butce_pay_usd: 1 }));
+  }
+  /** Ücretsiz dersler bugünlük kapalıysa (günlük tavan, ağ tavanı, bütçe) nedenle birlikte satin_alinca da gider: uygulama
+   *  planları yalnız ödeyen gerçekten derse girebiliyorsa gösterir. */
   async oturumBasla(cihaz, ip, oturum) {
+    const izin = await this.oturumDene(cihaz, ip, oturum);
+    if ((izin.kod === "gunluk_tavan" && !izin.odemeli) || izin.kod === "ip_tavan") izin.neden = { metin: izin.neden, satin_alinca: await this.odeyeneAcik() };
+    return izin;
+  }
+  async oturumDene(cihaz, ip, oturum) {
     const a = await this.ayarlar();
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene." };
@@ -2905,7 +2924,7 @@ export class Merkez extends DurableObject {
     const d = await this.cihazDurumu(cihaz);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı ders süren doldu." : "Bu ayki canlı ders süren doldu." };
     const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
-    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && (await this.butceAz(a)))) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
+    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && (await this.butceAz(a)))) return { ok: false, kod: "gunluk_tavan", odemeli, neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da derse girer.
     if (!odemeli) {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
@@ -2992,6 +3011,8 @@ export class Oturum extends DurableObject {
     const en = ingilizceMi(o.dil);
     const gonder = (x) => {
       try {
+        // Merkez'in { metin, satin_alinca } nedeni telefona düz alanlarla gider: eski sürümler nedeni eskisi gibi okur.
+        if (x?.neden?.metin) x = { ...x, neden: x.neden.metin, satin_alinca: x.neden.satin_alinca };
         // İngilizce derste durma nedeni İngilizce gider (Türkçede değişmez).
         if (en && x && typeof x === "object" && x.type === "atolyem.durdu" && x.neden) x = { ...x, neden: dilde(x.neden, o.dil) };
         sunucu.send(typeof x === "string" ? x : JSON.stringify(x));

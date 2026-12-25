@@ -35,6 +35,8 @@ export type Sonuc = {
   /** Son karenin JPEG'i (data: adresi); yalnız telefonda saklanır. */
   kare: string | null;
   sonNot: string | null;
+  /** Ücretsiz dersler bugünlük kapalı, abone ve ek dakikası olan girebiliyor (sunucu söyler). */
+  satinAlinca?: boolean;
 };
 
 export type DersBaglami = {
@@ -94,6 +96,7 @@ type Olay = {
   nabiz?: number;
   kod?: string;
   neden?: string;
+  satin_alinca?: boolean;
   ad?: string;
   n?: number;
   metin?: string;
@@ -193,6 +196,7 @@ export class Ders {
   /** Hoca bu dersteki ilk sözünü bitirdi mi; ondan önce kopan bağlantı dersi baştan açar, hoca yine selamlar. */
   private hocaKonustu = false;
   private bitirildi = false;
+  private satinAlinca = false;
   private readonly uyanik = new Uyanik();
   // Hoca hafızası (2.0): önceki dersin ve bu dersin son sözleri, son not, ders sayısı. Bağlanırken sunucuya gider.
   private satirlar: string[] = [];
@@ -780,6 +784,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
+    this.satinAlinca = x.satin_alinca === true;
     this.bitir(x.neden || t("Ders bitti."), kod);
   }
 
@@ -867,6 +872,7 @@ export class Ders {
       projeBitti,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: projeBitti ? this.sonHocaNotu ?? this.sonNot : this.sonNot,
+      satinAlinca: this.satinAlinca,
     });
   }
 }

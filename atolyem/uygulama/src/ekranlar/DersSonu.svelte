@@ -5,7 +5,7 @@
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import Kutlama from "../tasarim/bilesenler/Kutlama.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, anaSayfa, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, anaSayfa, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekDkKalan, ekSatisMumkun, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, projeBasladi, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -21,15 +21,17 @@
   const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "yas_kucuk", "yas_dogrulama"];
   const engel = ENGEL.includes(s.kod);
   const kota = s.kod === "kota";
+  // Ücretsiz dersler bugünlük kapalı ama abone ve ek dakikası olan girebiliyor.
+  const tavan = !!s.satinAlinca;
   // Telefonun interneti var ama hoca bağlanamadı (model yoğun ya da kapalı).
   const hocaYok = s.kod === "yogun" || s.kod === "hoca_yok";
   const duraklatildi = s.kod === "arka_plan" || s.kod === "mola";
   let ekAlindi = $state(false);
   // Süresi biten kişiye bu ekrandayken süre geldiyse (abonelik, ek dakika, davet) derse dönülür. Biten dersin son yarım
   // dakikası sunucuya geç yazılabilir: bir dakikadan azı sayılmaz.
-  const hakVar = $derived(kota && (durum.kalan_sn ?? 0) >= 60);
+  const hakVar = $derived((kota || (tavan && (aboneMi() || ekDkKalan() > 0))) && (durum.kalan_sn ?? 0) >= 60);
   const engelVar = $derived(engel && !hakVar);
-  const teklif = $derived(kota && !hakVar && !aboneMi() && satisMumkun());
+  const teklif = $derived((kota || tavan) && !hakVar && !aboneMi() && satisMumkun());
   // Abonenin aylık süresi bitince ek dakika ana teklif olur; abone olmayana planların altında ikinci yol.
   const ekTeklif = $derived(kota && !hakVar && aboneMi() && ekSatisMumkun());
   const ekIkincil = $derived(teklif && ekSatisMumkun());
@@ -46,6 +48,7 @@
     if (duraklatildi) return t("Ders duraklatıldı.");
     if (s.kod === "yas_kucuk") return t("Canlı ders 18 yaş ve üzeri için.");
     if (s.kod === "yas_dogrulama") return t("Yaş aralığın gerekli.");
+    if (teklif) return t("Ücretsiz dersler bugün doldu.");
     if (engel) return t("Ders durdu.");
     if (s.projeBitti) return t("Proje bitti!");
     if (s.ilerlenen > 0) return tn(s.ilerlenen, "{n} adım ilerledin.");
@@ -56,7 +59,7 @@
   const kutlama = s.projeBitti && !serbest && !engel && !hocaYok && !duraklatildi && s.kod !== "izin" && s.kod !== "baglanti";
 
   const aciklama = $derived.by(() => {
-    if (hakVar) return `${t("Kaldığın yerden devam edebilirsin.")} ${t("Kalan ders süresi")}: ${t("{n} dk", { n: Math.floor((durum.kalan_sn ?? 0) / 60) })}.`;
+    if (hakVar) return `${baslamadi ? "" : `${t("Kaldığın yerden devam edebilirsin.")} `}${t("Kalan ders süresi")}: ${t("{n} dk", { n: Math.floor((durum.kalan_sn ?? 0) / 60) })}.`;
     if (kota) {
       if (aboneMi()) return `${t("Bu ayki canlı ders süren bitti.")}${durum.yenilenme ? ` ${t("{tarih} günü yenilenir.", { tarih: tarihYaz(durum.yenilenme) })}` : ""}`;
       if (durum.donem === "ay") return t("Bu ayki ücretsiz süren bitti. Yeni ayda yenilenir.");
@@ -81,8 +84,10 @@
   // Dersin son karesi varsa ilerleme kartı paylaşılabilir; proje bittiyse ana düğme paylaşım olur.
   const paylasilir = !!(p && s.kare && !engel && !s.projeBitti);
 
+  // Tavan ilk dersten önce dolduysa dönülecek ders yoktur.
+  const baslamadi = tavan && !!p && !projeBasladi(p);
   // 2.0: hoca hafızası; yarım kalan derse dönüşte hoca kaldığı yerden başlar.
-  const donusYazi = $derived(s.kod === "izin" || hocaYok ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : duraklatildi ? t("Kaldığın yerden devam et") : t("Derse dön"));
+  const donusYazi = $derived(s.kod === "izin" || hocaYok ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : duraklatildi ? t("Kaldığın yerden devam et") : baslamadi ? t("Canlı derse başla") : t("Derse dön"));
 
   // Yarım kalan proje: hatırlatma bir kez sorulur (yalnız mağaza uygulamasında, bildirim telefonda kurulur).
   const hatirlatSor = !engel && !s.projeBitti && s.sureDk > 0 && hatirlatmaSor(p);
@@ -163,12 +168,14 @@
   {#if teklif && p}
     <div class="teklif-yer">
       <Teklif
-        baslik={serbest
+        baslik={tavan
+          ? t("Abonelikle şimdi başlayabilirsin.")
+          : serbest
           ? t("Hocanla çalışmaya devam et.")
           : p.sure_dk
             ? tn(kalanDk(p), "Bu projeyi bitirmene yaklaşık {n} dakika kaldı.")
             : tn(Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length), "Bu projede {n} adım kaldı.")}
-        aciklama={t("Abonelikle her ay canlı ders süren olur.")}
+        aciklama={tavan ? "" : t("Abonelikle her ay canlı ders süren olur.")}
         vazgec={() => anaSayfa()}
       />
       {#if davetEt}
