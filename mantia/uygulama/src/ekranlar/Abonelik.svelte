@@ -7,7 +7,7 @@
   import { tarihYaz } from "../cekirdek/yardimci";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
+  import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   const plusDk = $derived(durum.planlar?.plus_dk ?? 20);
@@ -32,12 +32,12 @@
     <span class="ikon-dugme" aria-hidden="true"></span>
   </header>
 
-  <div class="sahne">
-    <Yildizlar adet={70} tohum={7} />
-    <div class="sahne-icerik icerik">
+  <div class="tepe icerik">
+    <div class="dolgu">
       <p class="ust-yazi">{t("Your guide, every month")}</p>
       <h1 class="h1">{aboneMi() ? t("Thanks for being here.") : t("See more of your sky.")}</h1>
     </div>
+    <span class="tabak"><Nesne tur="harita" /></span>
   </div>
 
   <div class="icerik govde">
@@ -57,10 +57,10 @@
       </section>
     {:else}
       <ul class="faydalar">
-        <li><span class="glif" aria-hidden="true"><Simge ad="kamera" boyut={18} /></span><b>{t("Live readings by camera and voice")}</b></li>
-        <li><span class="glif" aria-hidden="true"><Simge ad="kalem" boyut={18} /></span><b>{t("Your chart in words")}</b></li>
-        <li><span class="glif" aria-hidden="true"><Simge ad="bugun" boyut={18} /></span><b>{t("A daily reading written for you")}</b></li>
-        <li><span class="glif" aria-hidden="true"><Simge ad="uyum" boyut={18} /></span><b>{t("Full compatibility readings")}</b></li>
+        <li><b>{t("Live readings by camera and voice")}</b></li>
+        <li><b>{t("Your chart in words")}</b></li>
+        <li><b>{t("A daily reading written for you")}</b></li>
+        <li><b>{t("Full compatibility readings")}</b></li>
       </ul>
     {/if}
 
@@ -80,7 +80,7 @@
     {/if}
 
     <section class="bolum" aria-labelledby="karsilastir-baslik">
-      <h2 class="ust-yazi karsilastir-baslik" id="karsilastir-baslik">{t("What each plan includes")}</h2>
+      <h2 class="h3 karsilastir-baslik" id="karsilastir-baslik">{t("What each plan includes")}</h2>
       <table class="karsilastir" {@attach sigdir("td", "thead th")}>
         <thead>
           <tr><th scope="col">{t("Free")}</th><th scope="col">{t("Plus")}</th><th scope="col">{t("Pro")}</th></tr>
@@ -99,43 +99,30 @@
 </div>
 
 <style>
-/* Zemin ince kenar payının altına uzar, iPhone Duo'nun 84 pt'lik saat ve pil şeridine girmez: oradaki yazı koyudur. */
-.sahne {
-  --tasma-sag: min(var(--sag), max(0px, (70px - var(--sag)) * 100));
-  --tasma-sol: min(var(--sol), max(0px, (70px - var(--sol)) * 100));
-  position: relative;
-  isolation: isolate;
-  margin: 0 calc(-1 * var(--tasma-sag)) 0 calc(-1 * var(--tasma-sol));
-  overflow: hidden;
-  padding: 0.875rem var(--tasma-sag) 1rem var(--tasma-sol);
-  background: var(--gok-sahne);
-  color: var(--gok-yazi);
+.tepe {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-.sahne::after {
-  position: absolute;
-  z-index: -1;
-  inset-block-start: 30%;
-  inset-inline-end: -4rem;
-  width: 13rem;
-  height: 13rem;
-  border: 1px solid var(--gok-ince);
-  border-radius: 50%;
-  content: "";
+.tepe .h1 {
+  max-width: 14ch;
+  margin-top: 0.125rem;
+  font-size: clamp(1.875rem, 8.2vw, 2.625rem);
 }
 
-.sahne-icerik {
-  position: relative;
+.tabak {
+  flex: 0 0 5.75rem;
 }
 
-.sahne .ust-yazi {
-  color: var(--gok-altin);
-}
+@media (max-width: 359px) {
+  .tabak {
+    display: none;
+  }
 
-.sahne .h1 {
-  max-width: 17ch;
-  margin-top: 0.375rem;
-  color: var(--gok-yazi);
+  .tepe .h1 {
+    max-width: none;
+  }
 }
 
 .govde {
@@ -145,24 +132,13 @@
 /* Kısa liste: planlar ve satın alma düğmesi ilk görünümde kalsın. Açıklamaları karşılaştırma tablosunda. */
 .faydalar {
   display: grid;
-  gap: 0.375rem;
-  margin-top: 1rem;
-}
-
-.faydalar li {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-}
-
-.faydalar .glif {
-  flex-basis: 1.625rem;
-  height: 1.625rem;
+  gap: 0.1875rem;
+  margin-top: 0.75rem;
 }
 
 .faydalar b {
-  font-size: 1rem;
-  font-weight: 620;
+  display: block;
+  font-weight: 580;
   line-height: 1.35;
 }
 
@@ -183,8 +159,9 @@
 
 .kalan {
   font-family: var(--baslik);
-  font-size: 3.25rem;
-  font-weight: 460;
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-stretch: 86%;
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
@@ -221,7 +198,7 @@
 /* Özellik adı kendi satırında: üç değer sütunu ekranın üçte birini alır, uzun dillerde sözcük ortasından bölünmez. */
 .karsilastir th,
 .karsilastir td {
-  padding: 0.5rem 0.25rem;
+  padding: 0.25rem 0.25rem 0.875rem;
   line-height: 1.35;
   text-align: center;
   vertical-align: middle;
@@ -230,14 +207,14 @@
 
 .karsilastir thead th {
   padding-block: 0.625rem 0.75rem;
-  color: var(--ikincil);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .karsilastir .ozellik th {
-  padding: 1.125rem 0 0.5rem;
-  font-weight: 640;
+  padding: 0.875rem 0 0.25rem;
+  border-top: 1px solid var(--serit);
+  font-weight: 680;
   text-align: start;
 }
 
@@ -249,24 +226,14 @@
   font-weight: 450;
 }
 
-.karsilastir tbody:first-of-type .ozellik th {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--cizgi);
-}
-
 .karsilastir td {
   color: var(--ikincil);
 }
 
 .karsilastir td:nth-child(2),
-.karsilastir thead th:nth-child(2) {
-  color: var(--vurgu-yazi);
-  font-weight: 680;
-}
-
-.karsilastir td:nth-child(2) {
-  border-radius: 0.75rem;
-  background-color: var(--vurgu-zemin);
+.karsilastir td:nth-child(3) {
+  color: var(--murekkep);
+  font-weight: 650;
 }
 
 .tekrar {
@@ -275,16 +242,7 @@
 }
 
 .teklif-yer {
-  margin-top: 0.875rem;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--cizgi);
-}
-
-@media (max-height: 700px) {
-  .teklif-yer {
-    padding-top: 0;
-    border-top: 0;
-  }
+  margin-top: 1rem;
 }
 
 .karsilastir-baslik {
@@ -300,10 +258,6 @@
   color: var(--ikincil);
   font-size: 1rem;
   line-height: 1.55;
-}
-
-.bilgi :global(svg) {
-  color: var(--vurgu-yazi);
 }
 
 </style>

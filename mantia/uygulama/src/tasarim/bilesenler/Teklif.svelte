@@ -88,7 +88,7 @@
 {/snippet}
 
 <section class="teklif" aria-labelledby={`${grup}-baslik`}>
-  <h3 class="h2" id={`${grup}-baslik`}>{baslik}</h3>
+  <h3 class="h3" id={`${grup}-baslik`}>{baslik}</h3>
   {#if aciklama}
     <p class="aciklama">{aciklama}</p>
   {/if}
@@ -111,14 +111,14 @@
       </div>
     {/if}
 
-    <div class="planlar" role="radiogroup" aria-label={dakikaMi ? t("Minute packs") : t("Plans")}>
+    <div class="planlar" role="radiogroup" aria-label={dakikaMi ? t("Minute packs") : t("Plans")} {@attach sigdir(".fiyat > span")}>
       {#each gorunen as p (p.identifier)}
         {const b = $derived(bilgi(p))}
         <label class={["plan", { sec: secili === p.identifier }]}>
           <input type="radio" name={`${grup}-plan`} value={p.identifier} checked={secili === p.identifier} onchange={() => (secili = p.identifier)} />
           <span class="yuv" aria-hidden="true"></span>
           <b class="ad">{kartAdi(b)}</b>
-          <span class="fiyat"><span>{p.product.priceString}</span><small>/{donem(b)}</small></span>
+          <span class="fiyat"><span>{p.product.priceString}</span><wbr /><small>/{donem(b)}</small></span>
           <span class="ayrinti">
             {#if b.tur === "dakika"}
               <small>{t("{0} live minutes that never expire", b.dk)}</small>
@@ -188,25 +188,19 @@
 .donem {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem;
-  margin-top: 0.75rem;
-  padding: 0.25rem;
-  border: 1px solid var(--sinir);
-  border-radius: 999px;
-  background: var(--beyaz);
+  margin-top: 0.625rem;
+  border: 2px solid var(--murekkep);
+  border-radius: var(--kucuk-yaricap);
 }
 
 .donem label {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 2.75rem;
+  min-height: 44px;
   padding: 0.25rem 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: var(--ikincil);
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 660;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
@@ -214,9 +208,8 @@
 }
 
 .donem label.sec {
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu-zemin);
-  color: var(--vurgu-yazi);
+  background: var(--eylem);
+  color: var(--eylem-yazi);
 }
 
 .donem input {
@@ -233,24 +226,26 @@
   outline-offset: 2px;
 }
 
+/* Yan yana iki kâğıt; seçilen mürekkep çerçeveli. */
 .planlar {
   display: grid;
-  gap: 0.625rem;
+  grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));
+  gap: 0.75rem;
   margin: 0.75rem 0 0.875rem;
 }
 
 .plan {
   position: relative;
   display: grid;
-  grid-template-columns: 1.375rem minmax(0, 1fr) auto;
-  grid-template-areas: "yuv ad fiyat" ". ayrinti ayrinti";
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-  min-height: 4.5rem;
-  padding: 0.875rem 1rem;
-  border: 2px solid var(--sinir);
+  grid-template-columns: minmax(0, 1fr) 1.375rem;
+  grid-template-areas: "ad yuv" "fiyat fiyat" "ayrinti ayrinti";
+  grid-template-rows: auto auto 1fr;
+  gap: 0.375rem 0.5rem;
+  min-width: 0;
+  padding: 0.75rem 0.8125rem 0.875rem;
+  border: 2px solid transparent;
   border-radius: var(--yaricap);
-  background: var(--kart-isik);
+  background: var(--beyaz);
   box-shadow: var(--kart-golge);
   color: var(--murekkep);
   cursor: pointer;
@@ -259,8 +254,7 @@
 }
 
 .plan.sec {
-  border-color: var(--vurgu-sinir);
-  background: var(--sicak-kart);
+  border-color: var(--murekkep);
 }
 
 .plan:active {
@@ -269,8 +263,8 @@
 
 .plan input {
   position: absolute;
-  top: 50%;
-  inset-inline-start: 1rem;
+  top: 1rem;
+  inset-inline-end: 1rem;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -293,14 +287,14 @@
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
-  background: var(--vurgu-sinir);
+  background: var(--murekkep);
   content: "";
   transform: scale(0);
   transition: transform var(--hizli) var(--egri);
 }
 
 .sec .yuv {
-  border-color: var(--vurgu-sinir);
+  border-color: var(--murekkep);
 }
 
 .sec .yuv::after {
@@ -315,63 +309,46 @@ input:focus-visible + .yuv {
 .ad {
   grid-area: ad;
   min-width: 0;
-  font-family: var(--baslik);
-  font-size: 1.3125rem;
-  font-weight: 530;
-  line-height: 1.2;
-  letter-spacing: -0.022em;
+  font-size: 1.0625rem;
+  font-weight: 690;
+  line-height: 1.25;
 }
 
 .ayrinti {
   grid-area: ayrinti;
-  display: grid;
-  gap: 0.125rem;
   min-width: 0;
 }
 
 .ayrinti small {
+  display: block;
   color: var(--ikincil);
-  font-size: 1rem;
-  font-weight: 470;
-  line-height: 1.45;
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
 .ayrinti .aylik {
-  color: var(--ikincil);
-  font-weight: 560;
+  margin-top: 0.25rem;
   font-variant-numeric: tabular-nums;
 }
 
 .fiyat {
   grid-area: fiyat;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: 0.1875rem;
   min-width: 0;
-  max-width: 10rem;
-  color: var(--murekkep);
-  font-family: var(--mono);
-  font-size: 1.25rem;
-  font-weight: 720;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-  text-align: end;
 }
 
+/* Uzun fiyat bölünmez, iki kâğıtta birlikte küçülür. */
 .fiyat span {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  font-size: 1.75rem;
+  font-weight: 720;
+  font-stretch: 88%;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
 }
 
 .fiyat small {
-  color: var(--murekkep);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0;
+  line-height: 1.3;
 }
 
 .satin-al,
@@ -382,13 +359,6 @@ input:focus-visible + .yuv {
   padding: 1rem;
   line-height: 1.35;
   white-space: normal;
-}
-
-.satin-al:disabled {
-  border-color: var(--cizgi);
-  background: var(--pasif);
-  box-shadow: none;
-  color: var(--pasif-yazi);
 }
 
 .iptal {
@@ -404,10 +374,9 @@ input:focus-visible + .yuv {
 .durum {
   margin: 1.125rem 0;
   padding: 1rem;
-  border: 1px solid var(--cizgi);
   border-radius: var(--kucuk-yaricap);
-  background: var(--beyaz);
-  color: var(--ikincil);
+  background: var(--keten);
+  color: var(--murekkep);
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -456,19 +425,6 @@ p.yasal {
 @container (max-width: 26rem) {
   .ince-satir {
     column-gap: 0.5rem;
-  }
-}
-
-@container (max-width: 18rem) {
-  .plan {
-    grid-template-columns: 1.375rem minmax(0, 1fr);
-    grid-template-areas: "yuv ad" ". fiyat" ". ayrinti";
-  }
-
-  .fiyat {
-    justify-content: flex-start;
-    max-width: none;
-    text-align: start;
   }
 }
 
