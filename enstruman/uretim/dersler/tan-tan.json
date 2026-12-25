@@ -1,0 +1,418 @@
+{
+  "dersler": [
+    {
+      "id": "tan-tan-1",
+      "enstruman": "tan-tan",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tan-tan ile ilk ses",
+      "en": "Your first tan-tan sound",
+      "alt": "Davulu yerleştir ve açık bası dinle.",
+      "alt_en": "Position the drum and listen for an open bass tone.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Deriyi sağına al",
+          "anlatim": "Pagode sambasında elle çalınan tek derili, silindir gövdeli tan-tanla başlayacağız. Otur ve davulu bacaklarının üzerine yatay yerleştir. Derili uç sağına baksın.",
+          "bak": "Davul yatay mı?",
+          "kontrol": "Derili uç sağda, gövde dengede.",
+          "kurtarma": "Kayarsa iki elinle tutup bacaklarının üzerinde yeniden dengele.",
+          "ipucu": "Sağda deri, solda gövde.",
+          "en": {
+            "baslik": "Head to your right",
+            "anlatim": "We’ll use the cylindrical, single-headed tan-tan played by hand in pagode samba. Sit with the drum resting horizontally across your legs. The drumhead should face your right.",
+            "bak": "Is the drum horizontal?",
+            "kurtarma": "If it slips, use both hands to balance it across your legs again.",
+            "ipucu": "Head on the right, shell on the left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ses kontrolü",
+          "anlatim": "Ritme başlamadan akordu kulağınla kontrol et. Sabit bir nota aramıyoruz. Sağ elinin parmak uçlarıyla deriye kenara yakın bir yerde hafifçe vur ve elini hemen kaldır. Aynı yerde tekrarla.",
+          "bak": "Parmak uçların deriye mi değiyor?",
+          "kontrol": "İki denemede de benzer bir bas sesi duyuluyor.",
+          "kurtarma": "Metalik bir tık duyarsan çemberden biraz içeri, deriye doğru geç.",
+          "ipucu": "Çembere dikkat et. Elin ağrırsa dur.",
+          "en": {
+            "baslik": "Sound check",
+            "anlatim": "Check the tuning by ear before playing a rhythm. There’s no fixed note to match. Tap the head lightly near its edge with your right fingertips and lift away immediately. Repeat in the same spot.",
+            "bak": "Do your fingertips touch the head?",
+            "kurtarma": "If you hear a metallic click, move slightly inward from the rim onto the head.",
+            "ipucu": "Watch out for the rim. Stop if your hand hurts."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Basın uzamasını dinle",
+          "anlatim": "Sağ parmak uçlarınla aynı yere vur. Elin deriden hemen geri sıçrasın. Ses sönünce yeniden vur. Bu açık bası ekranda D ile göstereceğiz.",
+          "bak": "Elin vuruştan sonra deriden ayrılıyor mu?",
+          "kontrol": "El kalkınca ses bir süre daha duyuluyor.",
+          "kurtarma": "Ses hemen kesilirse elini deride bekletmeden tekrar dene.",
+          "ipucu": "D deyince açık bas.",
+          "en": {
+            "baslik": "Listen to the bass ring",
+            "anlatim": "Strike the same spot with your right fingertips. Let your hand bounce straight off the head. Play again once the sound fades. D on the screen means this open bass tone.",
+            "bak": "Does your hand leave the head after the stroke?",
+            "kurtarma": "If the sound cuts off, try again without leaving your hand on the head.",
+            "ipucu": "D means open bass."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tan-tan-2",
+      "enstruman": "tan-tan",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Boşlukta saymaya devam",
+      "en": "Count through the gaps",
+      "alt": "Açık basla düzenli bir nabız kur.",
+      "alt_en": "Keep a steady pulse with open bass strokes.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dört eşit hece",
+          "anlatim": "Çalmadan iki kez “bir ve iki ve” say. Her heceye eşit süre ver. Bir ve iki ana vuruşlar, “ve”ler tam ortada.",
+          "bak": "Sondaki “ve” de aynı uzunlukta mı?",
+          "kontrol": "Sayım ikinci turda da eşit aralıklarla sürüyor.",
+          "kurtarma": "Hızlanırsan heceleri daha yavaş söyle.",
+          "ipucu": "Her hece bir kutu.",
+          "en": {
+            "baslik": "Four even syllables",
+            "anlatim": "Without playing, count “one and two and” twice. Give each syllable equal time. One and two are the beats, with each “and” halfway between beats.",
+            "bak": "Is the last “and” just as long?",
+            "kurtarma": "If you speed up, say the syllables more slowly.",
+            "ipucu": "One box per syllable."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birde çal",
+          "anlatim": "“Bir ve iki ve” say. Birde sağ elle açık bas çal. Çizgi gördüğünde yeni vuruş yapma. Basın sesi uzayabilir.",
+          "bak": "İkide elin bekliyor mu?",
+          "kontrol": "Birden sonra yalnızca basın sönüşü duyuluyor.",
+          "kurtarma": "İkide de vuruyorsan o heceyi yüksek sesle söyle ve elini beklet.",
+          "ipucu": "Çizgide saymaya devam.",
+          "en": {
+            "baslik": "Play on one",
+            "anlatim": "Count “one and two and”. Play an open bass with your right hand on one. A dash means no new stroke. The bass can keep ringing.",
+            "bak": "Does your hand wait on two?",
+            "kurtarma": "If you play on two as well, say it out loud and hold your hand still.",
+            "ipucu": "Keep counting through each dash."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki tur bas",
+          "anlatim": "İki tur “bir ve iki ve” say. Her turda birde ve ikide sağ elle açık bas çal. “Ve”lerde elin deriden ayrı kalsın.",
+          "bak": "Turlar arasında fazladan bekliyor musun?",
+          "kontrol": "Bas sesleri eşit aralıklarla geliyor.",
+          "kurtarma": "İkinci tura geçerken duruyorsan “iki ve bir” bölümünü tek başına dene.",
+          "ipucu": "Sayıda vur, “ve”de bekle.",
+          "en": {
+            "baslik": "Two rounds of bass",
+            "anlatim": "Count “one and two and” twice. In each round, play right-hand open bass on one and two. Keep your hand off the head on each “and”.",
+            "bak": "Do you pause between rounds?",
+            "kurtarma": "If you stall at the change, practise “two and one” by itself.",
+            "ipucu": "Play on numbers, wait on “and”."
+          },
+          "hedef": {
+            "desen": "D-D- D-D-",
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tan-tan-3",
+      "enstruman": "tan-tan",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Gövdenin cevabı",
+      "en": "The shell answers",
+      "alt": "Sol elinle basların arasına kısa sesler ekle.",
+      "alt_en": "Add short left-hand taps between bass strokes.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Gövdeyi dinle",
+          "anlatim": "Sağ elini beklet. Sol elinle davulun sert yan yüzüne hafifçe vur. Şimdi sağ elle bir açık bas çal. Gövdeden gelen kısa sese T diyeceğiz.",
+          "bak": "Sol elin gövdeye mi vuruyor?",
+          "kontrol": "Kısa gövde sesiyle uzayan bas ayırt ediliyor.",
+          "kurtarma": "Sol elin çembere ya da germe vidalarına değiyorsa gövdenin boş bir yerine vur. Metal gövdeden metalik bir ses gelebilir.",
+          "ipucu": "Sol el gövdede, sağ el deride.",
+          "en": {
+            "baslik": "Listen to the shell",
+            "anlatim": "Keep your right hand still. Tap the hard side of the drum lightly with your left hand. Now play an open bass with your right. T means the short shell tap.",
+            "bak": "Does your left hand tap the shell?",
+            "kurtarma": "If your left hand hits the rim or tuning hardware, tap a clear spot on the shell. A metal shell can sound metallic.",
+            "ipucu": "Left on the shell, right on the head."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir bas, bir cevap",
+          "anlatim": "“Bir ve iki ve” say. Birde sağ elle açık bas, hemen sonraki “ve”de sol elle gövdeyi çal. “İki ve” boyunca bekle.",
+          "bak": "Eller sırayla mı vuruyor?",
+          "kontrol": "Önce bas, ardından tek bir kısa tık duyuluyor.",
+          "kurtarma": "Eller birlikte vuruyorsa önce “sağ, sol, bekle, bekle” diye say.",
+          "ipucu": "T ilk “ve”de.",
+          "en": {
+            "baslik": "One bass, one answer",
+            "anlatim": "Count “one and two and”. Play right-hand open bass on one and tap the shell with your left on the next “and”. Rest for “two and”.",
+            "bak": "Do your hands play in turn?",
+            "kurtarma": "If both hands play together, first say “right, left, wait, wait”.",
+            "ipucu": "T on the first “and”."
+          },
+          "hedef": {
+            "desen": "DT--",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her basa cevap ver",
+          "anlatim": "İki tur “bir ve iki ve” say. Sayılarda sağ elle açık bas çal. Her “ve”de sol elle gövdeye hafifçe vur.",
+          "bak": "Sol el iki basın tam arasına geliyor mu?",
+          "kontrol": "Bas ve gövde sesleri düzenli olarak birbirini izliyor.",
+          "kurtarma": "Baslar sıklaşırsa bir tur yalnız sağ eli çal, sonra sol eli ekle.",
+          "ipucu": "Sağ, sol, sağ, sol.",
+          "en": {
+            "baslik": "Answer every bass stroke",
+            "anlatim": "Count “one and two and” twice. Play right-hand open bass on the numbers. Tap the shell lightly with your left on every “and”.",
+            "bak": "Does the left tap fall halfway between bass strokes?",
+            "kurtarma": "If the bass speeds up, play one round with the right hand alone, then add the left.",
+            "ipucu": "Right, left, right, left."
+          },
+          "hedef": {
+            "desen": "DTDT DTDT",
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tan-tan-4",
+      "enstruman": "tan-tan",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Açık ve kapalı ses",
+      "en": "Open and muted tones",
+      "alt": "Sağ elle iki farklı ses çıkar.",
+      "alt_en": "Make two different sounds with your right hand.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Derinin ortasını bul",
+          "anlatim": "Sağ elini aç. Derinin tam ortasına kararlı ama zorlamadan vur. Bu kısa, kapalı sesi K ile göstereceğiz. Elin yorulursa ara ver.",
+          "bak": "Sağ elin derinin ortasına geliyor mu?",
+          "kontrol": "Ses açık basa göre daha kısa sürüyor.",
+          "kurtarma": "Ses hâlâ uzuyorsa vuruşu sertleştirmeden ortayı yeniden bul.",
+          "ipucu": "K için açık elle ortaya vur.",
+          "en": {
+            "baslik": "Find the centre of the head",
+            "anlatim": "Open your right hand. Strike the centre of the head firmly without straining. K stands for this short, muted tone. Rest if your hand gets tired.",
+            "bak": "Does your right hand land in the centre of the head?",
+            "kurtarma": "If it still rings, check the centre again without hitting harder.",
+            "ipucu": "For K, strike the centre with an open hand."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısadan uzuna",
+          "anlatim": "“Bir ve iki ve” say. Birde sağ elinle ortada kapalı ses çıkar. İkide sağ parmak uçlarınla kenara yakın vurup hemen geri çekil.",
+          "bak": "Sağ elin ortadan kenara geçiyor mu?",
+          "kontrol": "Birde kısa, ikide uzayan bir ses duyuluyor.",
+          "kurtarma": "İki ses de kısaysa ikide elinin deriden sıçramasına izin ver.",
+          "ipucu": "Ortada kısa, kenara yakın uzun.",
+          "en": {
+            "baslik": "Short to long",
+            "anlatim": "Count “one and two and”. Play a muted centre stroke with your right hand on one. On two, strike near the edge with your right fingertips and rebound immediately.",
+            "bak": "Does your right hand move from centre to edge?",
+            "kurtarma": "If both sounds are short, let your hand bounce off the head on two.",
+            "ipucu": "Short in the centre, long near the edge."
+          },
+          "hedef": {
+            "desen": "K-D-",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayı ters çevir",
+          "anlatim": "İki tur say. Her birde sağ elle kenara yakın açık bas, her ikide yine sağ elle ortada kapalı ses çal. “Ve”lerde vurma.",
+          "bak": "İkinci tur açık basla mı başlıyor?",
+          "kontrol": "Uzun ve kısa sesler aynı sırayla tekrarlanıyor.",
+          "kurtarma": "Yerleri karıştırırsan çalmadan “kenar, bekle, orta, bekle” de.",
+          "ipucu": "İki sesi de sağ el çalar.",
+          "en": {
+            "baslik": "Reverse the order",
+            "anlatim": "Count two rounds. Play a right-hand open bass near the edge on each one and a right-hand muted centre stroke on each two. Rest on the “ands”.",
+            "bak": "Does the second round start with open bass?",
+            "kurtarma": "If you mix up the positions, say “edge, wait, centre, wait” without playing.",
+            "ipucu": "The right hand plays both tones."
+          },
+          "hedef": {
+            "desen": "D-K- D-K-",
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tan-tan-5",
+      "enstruman": "tan-tan",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Cevabın yerini değiştir",
+      "en": "Move the answer",
+      "alt": "Bası sabit tutup gövde vuruşunu kaydır.",
+      "alt_en": "Keep the bass steady and shift the shell tap.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Erken cevap",
+          "anlatim": "“Bir ve iki ve” say. Sağ elle birde ve ikide açık bas çal. Sol elle yalnız birden sonraki “ve”de gövdeye vur. Buna A diyelim.",
+          "bak": "İkiden sonra sol el bekliyor mu?",
+          "kontrol": "Gövde sesi iki basın arasında duyuluyor.",
+          "kurtarma": "Sona bir tık ekliyorsan “iki ve” kısmını yalnız sağ elle çalış.",
+          "ipucu": "A turunda tık iki basın arasında.",
+          "en": {
+            "baslik": "Early answer",
+            "anlatim": "Count “one and two and”. Play right-hand open bass on one and two. Tap the shell with your left only on the “and” after one. Call this A.",
+            "bak": "Does your left hand wait after two?",
+            "kurtarma": "If you add a final tap, practise “two and” with the right hand alone.",
+            "ipucu": "In A the tap comes between the bass strokes."
+          },
+          "hedef": {
+            "desen": "DTD-",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Geç cevap",
+          "anlatim": "Şimdi B turunu çal. Sağ elle yine birde ve ikide açık bas çal. Sol elle yalnız ikiden sonraki “ve”de gövdeye vur.",
+          "bak": "Birden sonraki “ve” boş mu?",
+          "kontrol": "İki basın ardından kısa bir tık geliyor.",
+          "kurtarma": "Sol el erken girerse önce “bir, bekle, iki, tık” diye söyle.",
+          "ipucu": "B turunda tık en sonda.",
+          "en": {
+            "baslik": "Late answer",
+            "anlatim": "Now play B. Keep the right-hand open bass on one and two. Tap the shell with your left only on the “and” after two.",
+            "bak": "Is the “and” after one empty?",
+            "kurtarma": "If the left hand comes in early, say “one, wait, two, tap” first.",
+            "ipucu": "In B the tap comes last."
+          },
+          "hedef": {
+            "desen": "D-DT",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "A ve B peş peşe",
+          "anlatim": "İki tur boyunca sağ elle sayılarda açık bas çal. Sol elle A turunda birden sonraki “ve”de, B turunda ikiden sonraki “ve”de gövdeye vur.",
+          "bak": "Sağ elin aralıkları aynı kalıyor mu?",
+          "kontrol": "Bas düzeni sürerken tık önce arada, sonra sonda duyuluyor.",
+          "kurtarma": "Geçişte durursan iki turu sesli sayıp yalnız sol elin yerlerini çal.",
+          "ipucu": "Sağ el sabit, sol el yer değiştirir.",
+          "en": {
+            "baslik": "A followed by B",
+            "anlatim": "Play right-hand open bass on the numbers for two rounds. With your left hand, tap the shell on the “and” after one in A and the “and” after two in B.",
+            "bak": "Does your right hand keep the same spacing?",
+            "kurtarma": "If you pause at the change, count both rounds aloud and play only the left-hand taps.",
+            "ipucu": "Keep the right steady and shift the left tap."
+          },
+          "hedef": {
+            "desen": "DTD- D-DT",
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tan-tan-6",
+      "enstruman": "tan-tan",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Üç sesle kısa eşlik",
+      "en": "A short three-sound accompaniment",
+      "alt": "İki turu birleştir ve açık basla bitir.",
+      "alt_en": "Join two rounds and finish on open bass.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk turu kur",
+          "anlatim": "“Bir ve iki ve” say. Birde sağ elle ortaya kapalı vur. İlk “ve”de sol elle gövdeye hafifçe vur. İkide sağ elle açık bas çal. Son “ve”yi boş bırak.",
+          "bak": "Sağ el ikide kenara yakın mı?",
+          "kontrol": "Kısa kapalı ses ve gövde vuruşundan sonra bas uzuyor.",
+          "kurtarma": "İkide yine ortaya vuruyorsan önce sol eli çıkarıp kapalı ve açık sesi sırayla çal.",
+          "ipucu": "Kapalı, tık, açık, bekle.",
+          "en": {
+            "baslik": "Build the first round",
+            "anlatim": "Count “one and two and”. Play a muted right-hand centre stroke on one. Tap the shell with your left on the first “and”. Play right-hand open bass on two. Leave the last “and” empty.",
+            "bak": "Is your right hand near the edge on two?",
+            "kurtarma": "If you hit the centre again on two, leave out the left hand and alternate muted and open tones first.",
+            "ipucu": "Muted, tap, open, wait."
+          },
+          "hedef": {
+            "desen": "KTD-",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci turu kur",
+          "anlatim": "Birde sağ elle ortada kapalı ses çal. İlk “ve”de bekle. İkide sağ elle açık bas çal ve son “ve”de sol elle gövdeye vur.",
+          "bak": "Sol el açık bası bekliyor mu?",
+          "kontrol": "Gövde sesi açık bastan sonra geliyor.",
+          "kurtarma": "Son iki ses birleşirse “iki ve”yi yavaşça sayıp sağ ve sol eli sırayla çal.",
+          "ipucu": "Kapalı, bekle, açık, tık.",
+          "en": {
+            "baslik": "Build the second round",
+            "anlatim": "Play a muted right-hand centre stroke on one. Wait on the first “and”. Play right-hand open bass on two and tap the shell with your left on the last “and”.",
+            "bak": "Does the left hand wait for the open bass?",
+            "kurtarma": "If the last two sounds merge, count “two and” slowly and play right then left.",
+            "ipucu": "Muted, wait, open, tap."
+          },
+          "hedef": {
+            "desen": "K-DT",
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birlikte çal ve bitir",
+          "anlatim": "Üç tur “bir ve iki ve” say. İlk iki turda sağ elle birde kapalı, ikide açık çal. Sol elle gövdeye ilk turda ilk “ve”de, ikinci turda son “ve”de vur. Üçüncü turda yalnız birde sağ elle açık bas çal ve sesi dinle.",
+          "bak": "Son tıktan sonra sağ elin kenara yakın mı?",
+          "kontrol": "Son tık sesini tek bir açık bas izliyor ve ses kendiliğinden sönüyor.",
+          "kurtarma": "Bitişte kapalı ses çıkarsa ikinci turun son gövde vuruşundan üçüncü turun açık basına geçişi tek başına çalış.",
+          "ipucu": "Son bası çal ve bırak uzasın.",
+          "en": {
+            "baslik": "Put it together and finish",
+            "anlatim": "Count “one and two and” three times. In the first two rounds, play right-hand muted on one and open on two. Tap the shell with your left on the first “and” of round one and the last “and” of round two. In round three, play only a right-hand open bass on one and listen to it ring.",
+            "bak": "Is your right hand near the edge after the last tap?",
+            "kurtarma": "If you end on a muted sound, isolate the change from the last tap of round two to the open bass of round three.",
+            "ipucu": "Play the final bass and let it ring."
+          },
+          "hedef": {
+            "desen": "KTD- K-DT D---",
+            "bolum": 2
+          }
+        }
+      ]
+    }
+  ]
+}

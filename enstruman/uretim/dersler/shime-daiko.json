@@ -1,0 +1,414 @@
+{
+  "dersler": [
+    {
+      "id": "shime-daiko-1",
+      "enstruman": "shime-daiko",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk ses",
+      "en": "Your first sound",
+      "alt": "Davulu hazırla ve derinin ortasını bul",
+      "alt_en": "Prepare the drum and find the center of the head",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çalmadan önce",
+          "anlatim": "Modern taiko gruplarında yaygın olan tsuke-shime ile başlayacağız. Burada cıvatalı modeli kullanıyoruz. Standın sağlam durduğuna bak. Deride yırtık ya da gevşek cıvata var mı kontrol et. İlk çalışmadan önce akordu öğretmenine kontrol ettir.",
+          "bak": "Davul oynuyor mu?",
+          "kontrol": "Davul sabit, deride görünür yırtık yok.",
+          "kurtarma": "Sorun varsa çalmayı beklet. Cıvataları kendin çevirme.",
+          "ipucu": "Önce akordu kontrol ettir.",
+          "en": {
+            "baslik": "Before you play",
+            "anlatim": "We’ll start with the tsuke-shime, common in modern taiko groups. We’re using the bolt-tensioned model. Check that the stand is stable. Look for tears in the head or loose bolts. Have your teacher check the tuning before your first practice.",
+            "ipucu": "Have the tuning checked first.",
+            "bak": "Does the drum wobble?",
+            "kurtarma": "If anything looks wrong, wait to play. Leave the bolts alone."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Bagetleri tut",
+          "anlatim": "Her eline bir ince taiko bageti al. Bu bagetlere bachi denir. Her birini başparmağının ve işaret parmağının uçlarıyla tut. Diğer parmaklarınla küçük hareketlere yön ver.",
+          "bak": "Omuzların aşağıda mı? Dirseklerin hafifçe dışarıda mı?",
+          "kontrol": "İki el de bageti sıkmadan tutuyor.",
+          "kurtarma": "Bileğin kasılırsa bagetleri bırak. Dinlenip daha hafif tut.",
+          "ipucu": "Dirseklerini kilitleme.",
+          "en": {
+            "baslik": "Hold the sticks",
+            "anlatim": "Take a thin taiko stick in each hand. These sticks are called bachi. Hold each one with the tips of your thumb and index finger. Use your other fingers to guide small movements.",
+            "ipucu": "Keep your elbows unlocked.",
+            "bak": "Are your shoulders down and elbows slightly out?",
+            "kurtarma": "If your wrist tightens, put the sticks down. Rest and try a lighter grip."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek sesi dinle",
+          "anlatim": "Kulaklarını korumak için uygun kulak tıkacı tak. Sağ bagetin ucunu derinin ortasına getir. Hafifçe vur ve bageti kaldır. Sesin sönmesini bekle.",
+          "bak": "Uç deriden ayrılıyor mu?",
+          "kontrol": "Tek bir vuruş duyuluyor.",
+          "kurtarma": "Ortaya uzanmak zor geliyorsa davula biraz yaklaş. Vurmadan önce ucu tekrar hizala.",
+          "ipucu": "Vur, kaldır, dinle.",
+          "en": {
+            "baslik": "Listen to one stroke",
+            "anlatim": "Wear well-fitting earplugs to protect your hearing. Bring the tip of your right stick to the center of the head. Tap lightly and lift the stick. Wait for the sound to fade.",
+            "ipucu": "Tap, lift, listen.",
+            "bak": "Does the tip leave the head?",
+            "kurtarma": "If the center is hard to reach, move a little closer. Line up the tip again before striking."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shime-daiko-2",
+      "enstruman": "shime-daiko",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki elde aynı ses",
+      "en": "Matching your hands",
+      "alt": "Sağ ve sol vuruşları eşitle",
+      "alt_en": "Balance right and left strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sol eli ekle",
+          "anlatim": "Sağ elinle ortaya hafifçe vur. Sağ bageti kaldırınca sol elinle aynı noktaya vur. Sesleri karşılaştır.",
+          "bak": "Sol uç da ortaya geliyor mu?",
+          "kontrol": "İki ses birbirine yakın gürlükte.",
+          "kurtarma": "Sol ses zayıfsa sol ucun ortaya gelip gelmediğine bak.",
+          "ipucu": "İki el, aynı nokta.",
+          "en": {
+            "baslik": "Bring in the left hand",
+            "anlatim": "Tap the center lightly with your right hand. Once the right stick lifts, hit the same spot with your left. Compare the sounds.",
+            "ipucu": "Two hands, one spot.",
+            "bak": "Does the left tip also reach the center?",
+            "kurtarma": "If the left sounds weak, check whether the left tip reaches the center."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 4
+          },
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "Bu derslerde D deriye bir vuruş demek. Yavaşça bir, iki, üç, dört say. Her sayıda ortaya vur. Sıra sağ, sol, sağ, sol.",
+          "bak": "Bagetler aynı yüksekliğe kalkıyor mu?",
+          "kontrol": "Vuruşların arası eşit duyuluyor.",
+          "kurtarma": "Bir el daha sert vuruyorsa iki bagetin kalkış yüksekliğini eşitle.",
+          "ipucu": "Bir sayı, bir vuruş.",
+          "en": {
+            "baslik": "Four even strokes",
+            "anlatim": "In these lessons D means one stroke on the head. Slowly count one, two, three, four. Hit the center on each count. Play right, left, right, left.",
+            "ipucu": "One count, one stroke.",
+            "bak": "Do the sticks rise to the same height?",
+            "kurtarma": "If one hand hits harder, match the height of the two lifts."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "bolum": 4
+          },
+          "baslik": "İki turu bağla",
+          "anlatim": "Sağ, sol, sağ, sol çal. Durmadan aynı sırayı bir kez daha çal. İkinci turda da dörde kadar say.",
+          "bak": "Dörtten bire geçerken boşluk oluyor mu?",
+          "kontrol": "İkinci tur aynı hızda başlıyor.",
+          "kurtarma": "Önce çalmadan iki tur say. Sonra ellerini ekle.",
+          "ipucu": "Dörtten sonra hemen bir.",
+          "en": {
+            "baslik": "Join two rounds",
+            "anlatim": "Play right, left, right, left. Repeat that sequence once without stopping. Count to four again in the second round.",
+            "ipucu": "Go straight from four to one.",
+            "bak": "Is there a gap from four to one?",
+            "kurtarma": "Count two rounds without playing first. Then add your hands."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shime-daiko-3",
+      "enstruman": "shime-daiko",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sessiz sayılar",
+      "en": "Silent counts",
+      "alt": "Susarken tempoyu koru",
+      "alt_en": "Keep time through rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Susu söyle",
+          "anlatim": "Bagetleri bırak. Bir, iki, üç, dört diye eşit aralıklarla say. Sonra aynı hızda vur, sus, vur, sus de.",
+          "bak": "Sus sözcüğü tam bir sayı sürüyor mu?",
+          "kontrol": "Sözcükler eşit aralıklarla duyuluyor.",
+          "kurtarma": "Acele edersen her sözcüğü bir sayıyla eşleştirerek yavaşla.",
+          "ipucu": "Susarken de say.",
+          "en": {
+            "baslik": "Speak the rest",
+            "anlatim": "Put the sticks down. Count one, two, three, four evenly. Then say hit, rest, hit, rest at the same pace.",
+            "ipucu": "Keep counting through rests.",
+            "bak": "Does each rest take a full count?",
+            "kurtarma": "If you rush, slow down and pair each word with one count."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 4
+          },
+          "baslik": "Bir ve üç",
+          "anlatim": "Çizgi bir sayı sus demek. Birde sağ elle, üçte sol elle ortaya vur. İki ve dörtte saymayı sürdür ama vurma.",
+          "bak": "İki ve dörtte bagetler deriden uzak mı?",
+          "kontrol": "Yalnız bir ve üçte vuruş duyuluyor.",
+          "kurtarma": "Üçe erken girersen ikiyi sesli söyle.",
+          "ipucu": "Sağ, sus, sol, sus.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "A dash means one count of rest. Hit the center with your right hand on one and your left on three. Keep counting on two and four without striking.",
+            "ipucu": "Right, rest, left, rest.",
+            "bak": "Do the sticks stay off the head on two and four?",
+            "kurtarma": "If you come in early on three, say two aloud."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DD-D",
+            "bolum": 4
+          },
+          "baslik": "Dördü bekle",
+          "anlatim": "Birde sağ, ikide sol elle vur. Üçte sus. Dörtte sağ elle vur ve dur.",
+          "bak": "Sağ el üçüncü sayıda havada mı?",
+          "kontrol": "İkinci vuruşla son vuruş arasında bir sayılık sus var.",
+          "kurtarma": "Son ses erken gelirse üçte sağ bageti havada tut.",
+          "ipucu": "Üç sessiz, dört sağ.",
+          "en": {
+            "baslik": "Wait for four",
+            "anlatim": "Strike right on one and left on two. Rest on three. Strike right on four and stop.",
+            "ipucu": "Rest on three, right on four.",
+            "bak": "Does the right hand wait through three?",
+            "kurtarma": "If the last stroke comes early, hold the right stick up on three."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shime-daiko-4",
+      "enstruman": "shime-daiko",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Merkezin sesi",
+      "en": "The sound of the center",
+      "alt": "Vurduğun yer sesi nasıl değiştiriyor?",
+      "alt_en": "How does the striking point affect the sound?",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki noktayı karşılaştır",
+          "anlatim": "Sağ elle ortaya hafifçe vur. Sonra merkezle çemberin tam ortasındaki bir noktaya aynı kuvvetle vur. İki sesi dinle.",
+          "bak": "İkinci vuruş da deriye mi geliyor?",
+          "kontrol": "İkinci ses biraz daha hafif gelebilir.",
+          "kurtarma": "Fark küçükse aynı iki noktayı yeniden dene. Daha sert vurma.",
+          "ipucu": "Yalnız vuruş yerini değiştir.",
+          "en": {
+            "baslik": "Compare two spots",
+            "anlatim": "Tap the center lightly with your right hand. Then use the same force halfway between the center and the rim. Listen to both sounds.",
+            "ipucu": "Change only the striking point.",
+            "bak": "Does the second stroke also land on the head?",
+            "kurtarma": "If the difference is small, try the same two spots again. Keep the force light."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 4
+          },
+          "baslik": "Ortaya doğru",
+          "anlatim": "Sağ elle dört eşit vuruş çal. Merkezle çemberin yarı yolundan başla. Her seferinde eşit bir adım içeri gel. Dördüncü vuruş tam ortada olsun.",
+          "bak": "Uç her vuruşta merkeze yaklaşıyor mu?",
+          "kontrol": "Dört temas noktası merkeze doğru sıralanıyor.",
+          "kurtarma": "Ortaya erken varırsan daha küçük adımlar at.",
+          "ipucu": "Dörtte ortaya var.",
+          "en": {
+            "baslik": "Toward the center",
+            "anlatim": "Play four evenly spaced right-hand strokes. Start halfway between center and rim. Move inward in equal steps. Land at the center on the fourth stroke.",
+            "ipucu": "Reach the center on four.",
+            "bak": "Does the tip get closer to the center each time?",
+            "kurtarma": "If you reach the center early, take smaller steps."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 4
+          },
+          "baslik": "Sol elle geri dön",
+          "anlatim": "Şimdi sol elle ortadan başla. Dört eşit vuruşta dışarı doğru ilerle. Dördüncü vuruşta merkezle çemberin tam ortasında dur.",
+          "bak": "Dışarı ilerlerken ses hafifliyor mu?",
+          "kontrol": "Sol baget deriye vuruyor ve çembere değmiyor.",
+          "kurtarma": "Çembere yaklaşırsan dur. Bitiş noktanı önce gözünle seç.",
+          "ipucu": "Yarı yolda bitir.",
+          "en": {
+            "baslik": "Go back with the left hand",
+            "anlatim": "Now start at the center with your left hand. Move outward over four even strokes. Stop halfway to the rim on four.",
+            "ipucu": "Finish halfway out.",
+            "bak": "Does the sound soften as you move out?",
+            "kurtarma": "If you get close to the rim, stop. Pick your endpoint by eye first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shime-daiko-5",
+      "enstruman": "shime-daiko",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Eşlik tut",
+      "en": "Keep a backing beat",
+      "alt": "Ji-uchi ile düzenli tempo",
+      "alt_en": "Steady time with ji-uchi",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce sesinle",
+          "anlatim": "Taikoda temel eşlik ritmine ji-uchi denir. Bir arkadaşın sana eşlik edecekmiş gibi iki kez dörde kadar say. Aynı hızda kal.",
+          "bak": "İkinci tur hızlanıyor mu?",
+          "kontrol": "Sayılar düzenli aralıklarla duyuluyor.",
+          "kurtarma": "Nefesin yetmiyorsa rahatça nefes alıp daha sakin say.",
+          "ipucu": "Arkadaşın ritmi takip edebilsin.",
+          "en": {
+            "baslik": "Start with your voice",
+            "anlatim": "In taiko, the basic backing rhythm is called ji-uchi. Count to four twice as if a friend were about to join you. Keep the same pace.",
+            "ipucu": "Make it easy for a friend to follow.",
+            "bak": "Does the second round speed up?",
+            "kurtarma": "If you run short of breath, breathe comfortably and count more calmly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "bolum": 4
+          },
+          "baslik": "Sayımı davula taşı",
+          "anlatim": "Dörde kadar sayarak hızını belirle. Sonraki birde sağ elle başla. İki tur boyunca her sayıda ortaya vur ve ellerini sırayla değiştir.",
+          "bak": "İlk vuruş sayımın hızına uyuyor mu?",
+          "kontrol": "Sayım ve vuruşlar aynı hızda ilerliyor.",
+          "kurtarma": "Başlarken hızlanırsan çalarken de sesli say.",
+          "ipucu": "Saydığın hızda çal.",
+          "en": {
+            "baslik": "Take the count to the drum",
+            "anlatim": "Count to four to set the pace. Start with your right hand on the next one. For two rounds, hit the center on every count, alternating hands.",
+            "ipucu": "Play at the pace you counted.",
+            "bak": "Does the first stroke match your count-in?",
+            "kurtarma": "If you speed up at the start, keep counting aloud as you play."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "bolum": 4
+          },
+          "baslik": "Sayımı içinden sürdür",
+          "anlatim": "İlk dört vuruşta sesli say. Sonraki dörtte içinden say. Her iki turda da sağ, sol, sağ, sol çal.",
+          "bak": "Sesin kesilince ellerin hızlanıyor mu?",
+          "kontrol": "İki tur arasında tempo değişmiyor.",
+          "kurtarma": "Tempo kayarsa ikinci turu fısıldayarak dene.",
+          "ipucu": "İçinden say, çalmayı sürdür.",
+          "en": {
+            "baslik": "Keep counting silently",
+            "anlatim": "Count aloud for the first four strokes. Count silently for the next four. Play right, left, right, left in both rounds.",
+            "ipucu": "Count silently and keep playing.",
+            "bak": "Do your hands speed up when your voice stops?",
+            "kurtarma": "If the pace drifts, whisper the second round."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shime-daiko-6",
+      "enstruman": "shime-daiko",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Dört turda küçük parça",
+      "en": "A four-round piece",
+      "alt": "Eşlik, boşluk ve bitiş",
+      "alt_en": "Backing beat, space and an ending",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDDD-D-",
+            "bolum": 4
+          },
+          "baslik": "İlk iki tur",
+          "anlatim": "Her turda dörde kadar say. İlk turda sağ, sol, sağ, sol çal. İkinci turda yalnız birde sağ ve üçte sol elle vur. Dörtte sus.",
+          "bak": "İkinci turda sayılar aynı hızda mı?",
+          "kontrol": "Düzenli dört sesi iki aralıklı ses izliyor.",
+          "kurtarma": "İkinci tur uzarsa iki ve dördü sesli say.",
+          "ipucu": "Önce dört ses, sonra iki.",
+          "en": {
+            "baslik": "The opening two rounds",
+            "anlatim": "Count to four each round. Play right, left, right, left in the first round. In the second, play only right on one and left on three. Rest on four.",
+            "ipucu": "Four sounds, then two.",
+            "bak": "Do the counts stay steady in the second round?",
+            "kurtarma": "If the second round stretches out, say two and four aloud."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDDDD-D",
+            "bolum": 4
+          },
+          "baslik": "Son iki tur",
+          "anlatim": "Üçüncü turda sağ, sol, sağ, sol çal. Son turda birde sağ, ikide sol elle vur. Üçte sus. Dörtte sağ elle ortaya vur ve dinle.",
+          "bak": "Son turda üç sessiz mi?",
+          "kontrol": "Son ses boşluktan sonra tek başına duyuluyor.",
+          "kurtarma": "Bitiş karışırsa yalnız son turu yavaşça çal.",
+          "ipucu": "Sağ, sol, sus, sağ.",
+          "en": {
+            "baslik": "The closing two rounds",
+            "anlatim": "Play right, left, right, left in round three. In the final round, play right on one and left on two. Rest on three. Hit the center with your right hand on four and listen.",
+            "ipucu": "Right, left, rest, right.",
+            "bak": "Is three silent in the last round?",
+            "kurtarma": "If the ending gets tangled, play just the last round slowly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDDD-D-DDDDDD-D",
+            "bolum": 4
+          },
+          "baslik": "Hepsini bağla",
+          "anlatim": "Dörde kadar say ve başla. Her tur sağ elle başlasın. İlk ve üçüncü turda sağ, sol, sağ, sol çal. İkinci tur sağ, sus, sol, sus. Son tur sağ, sol, sus, sağ. Son sesi dinleyip bagetleri bırak.",
+          "bak": "İkinci turun sonundaki sustan sonra üçüncü tura zamanında giriyor musun?",
+          "kontrol": "Üçüncü tur düzenli başlıyor ve parça tek sağ vuruşla bitiyor.",
+          "kurtarma": "Geçişte takılırsan ikinci ve üçüncü turu art arda çalış.",
+          "ipucu": "Her turda yeniden birden say.",
+          "en": {
+            "baslik": "Put it together",
+            "anlatim": "Count to four and begin. Start each round with your right hand. Play right, left, right, left in rounds one and three. Round two goes right, rest, left, rest. Finish with right, left, rest, right. Listen to the last sound and put the sticks down.",
+            "ipucu": "Start counting from one each round.",
+            "bak": "Do you start round three on time after the rest in round two?",
+            "kurtarma": "If the transition trips you up, practice rounds two and three back to back."
+          }
+        }
+      ]
+    }
+  ]
+}

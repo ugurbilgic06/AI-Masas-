@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "guiro-1",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk güiro sesi",
+      "en": "Your first güiro sound",
+      "alt": "Gövdeyi tut ve çentikleri duy",
+      "alt_en": "Hold the body and hear the ridges",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövdeyi tanı",
+          "anlatim": "Bu derslerde su kabağından yapılan, arkası tek delikli güiroyu kullanıyoruz. Öndeki çentikleri ve arkadaki deliği bul. Güironun sabit perdesi yok, akort gerekmez.",
+          "bak": "Çentikler hangi yüzde?",
+          "kontrol": "Önde çentikler, arkada bir delik var.",
+          "kurtarma": "Deliği göremiyorsan çentikli yüzü kendinden uzağa çevir.",
+          "ipucu": "Önü çentikli, arkası delikli.",
+          "en": {
+            "baslik": "Meet the body",
+            "anlatim": "We’ll use a gourd güiro with one hole in the back. Find the ridges on the front and the hole on the back. The güiro has no fixed pitch and needs no tuning.",
+            "ipucu": "Ridges in front, hole in back.",
+            "bak": "Which side has the ridges?",
+            "kurtarma": "If you can’t see the hole, turn the ridges away from you."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki elin görevi",
+          "anlatim": "Sol başparmağını arkadaki deliğe yerleştir. Güiroyu sol elinde, ince çubuğu sağ elinde tut. Elin yorulursa ara ver.",
+          "bak": "Sağ elindeki çubuk çentiklere ulaşabiliyor mu?",
+          "kontrol": "Sol başparmak delikte, çentiklerin önü açık.",
+          "kurtarma": "Parmakların çentikleri kapatıyorsa sol başparmağını yeniden deliğe yerleştirip ön yüzü aç.",
+          "ipucu": "Gövde solda, çubuk sağda.",
+          "en": {
+            "baslik": "Give each hand a job",
+            "anlatim": "Put your left thumb in the back hole. Hold the güiro in your left hand and the thin stick in your right. Rest if your hand gets tired.",
+            "ipucu": "Body on the left, stick on the right.",
+            "bak": "Can the stick in your right hand reach the ridges?",
+            "kurtarma": "If your fingers cover the ridges, reset your left thumb in the hole and clear the front."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İlk kısa ses",
+          "anlatim": "D-D- desenini çal. D kısa aşağı sıyırmadır. Üst uçtan başla. Bir ve üçte sağ elinle birkaç çentik aşağı sıyır. Her çizgide bir sayım sus ve çubuğu yüzeyden kaldırıp başa dön.",
+          "bak": "Çubuk birkaç çentiği geçiyor mu?",
+          "kontrol": "Bir ve üçte kısa birer sıyırma duyuluyor. Dönüşler sessiz.",
+          "kurtarma": "Tek tık duyarsan çubuğu yüzeyde biraz daha aşağı kaydır.",
+          "ipucu": "Üstten başla, kısa sıyır.",
+          "en": {
+            "baslik": "First short sound",
+            "anlatim": "Play D-D-. D is a short downward scrape. Start at the top. On one and three, scrape down a few ridges with your right hand. Rest for one count on each dash, lifting the stick clear to reset.",
+            "ipucu": "Start at the top and keep it short.",
+            "bak": "Does the stick cross a few ridges?",
+            "kurtarma": "If you hear a single click, slide the stick a little farther down the surface."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-2",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Gidiş ve dönüş",
+      "en": "Down and back",
+      "alt": "Üst bölümde iki kısa ses",
+      "alt_en": "Two short sounds near the top",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Yukarı dön",
+          "anlatim": "D-T- desenini çal. D kısa aşağı, T kısa yukarı sıyırmadır. Birde üstten birkaç çentik in. İkide bekle. Üçte aynı çentiklerden yukarı dön. Dörtte bekle.",
+          "bak": "Çubuk başladığı yere dönüyor mu?",
+          "kontrol": "Arada sessizlik olan iki kısa ses duyuluyor.",
+          "kurtarma": "Dönüş sessizse yukarı çıkarken çubuğu çentiklere değdir.",
+          "ipucu": "Aşağı, bekle, yukarı.",
+          "en": {
+            "baslik": "Come back up",
+            "anlatim": "Play D-T-. D is a short downward scrape and T is a short upward scrape. On one, go down a few ridges from the top. Wait on two. On three, come back up over the same ridges. Wait on four.",
+            "ipucu": "Down, wait, up.",
+            "bak": "Does the stick return to its starting point?",
+            "kurtarma": "If the return is silent, keep the stick touching the ridges on the way up."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Arayı kapat",
+          "anlatim": "DT desenini çal. D kısa aşağı, T kısa yukarı sıyırmadır. Üst bölümde kısa aşağı sıyırmanın hemen ardından kısa yukarı sıyır. İkinci sesten sonra dur.",
+          "bak": "Yön değişirken bekliyor musun?",
+          "kontrol": "Peş peşe iki kısa ses duyuluyor.",
+          "kurtarma": "Tek uzun ses gibi gelirse yön değişimini daha yavaş dene.",
+          "ipucu": "Aşağı ve hemen yukarı.",
+          "en": {
+            "baslik": "Close the gap",
+            "anlatim": "Play DT. D is a short downward scrape and T is a short upward scrape. Near the top, follow a short downward scrape immediately with a short upward scrape. Stop after the second sound.",
+            "ipucu": "Down and straight back up.",
+            "bak": "Do you pause as you change direction?",
+            "kurtarma": "If it sounds like one long scrape, try changing direction more slowly."
+          },
+          "hedef": {
+            "desen": "DT",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört eşit sayım",
+          "anlatim": "DTDT desenini çal. D kısa aşağı, T kısa yukarı sıyırmadır. Yavaşça bir, iki, üç, dört say. Üstte her sayıda bir kısa sıyırma yap. Yönler aşağı, yukarı, aşağı, yukarı.",
+          "bak": "Her ses bir sayıyla mı başlıyor?",
+          "kontrol": "Seslerin arası eşit, çubuk üst uçta bitiyor.",
+          "kurtarma": "Hızlanırsan önce çalmadan say, sonra aynı hızda çal.",
+          "ipucu": "Bir ve üç aşağı, iki ve dört yukarı.",
+          "en": {
+            "baslik": "Four even counts",
+            "anlatim": "Play DTDT. D is a short downward scrape and T is a short upward scrape. Slowly count one, two, three, four. Make one short scrape near the top on each count. Go down, up, down, up.",
+            "ipucu": "Down on one and three, up on two and four.",
+            "bak": "Does each sound start on a count?",
+            "kurtarma": "If you speed up, count without playing first, then play at that pace."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-3",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Uzun sıyırma",
+      "en": "The long scrape",
+      "alt": "Alt uçtan üste kadar kesintisiz ses",
+      "alt_en": "A continuous sound from bottom to top",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki ucu bul",
+          "anlatim": "Çentiklerin en alt ve en üst sırasını bul. Sağ elindeki çubuğu alt ucun birkaç çentik yukarısında hazır tut.",
+          "bak": "Çubuğun altında birkaç çentik kaldı mı?",
+          "kontrol": "Çubuk alt uca yakın, altında kısa bir yol var.",
+          "kurtarma": "Çubuk en alttaysa birkaç çentik yukarı taşı.",
+          "ipucu": "Altta kısa bir pay bırak.",
+          "en": {
+            "baslik": "Find both ends",
+            "anlatim": "Find the lowest and highest ridges. Get the stick in your right hand ready a few ridges above the bottom.",
+            "ipucu": "Leave a little room below.",
+            "bak": "Are there a few ridges below the stick?",
+            "kurtarma": "If the stick is at the very bottom, move it up a few ridges."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa iniş, uzun çıkış",
+          "anlatim": "DK desenini çal. D kısa aşağı, K alt uçtan en üste kadar uzun yukarı sıyırmadır. Birde birkaç çentik inerek alt uca var. İkide yön değiştir ve sayım bitene kadar tek hareketle yukarı çık.",
+          "bak": "Yukarı çıkarken ses yarıda kesiliyor mu?",
+          "kontrol": "Kısa girişin ardından üst uca kadar süren bir ses geliyor.",
+          "kurtarma": "Ses kesilirse yavaşla ve çubuğun çentiklere değdiğini izle.",
+          "ipucu": "Kısaca in, sonuna kadar çık.",
+          "en": {
+            "baslik": "Short downstroke, long upstroke",
+            "anlatim": "Play DK. D is a short downward scrape and K is a long upward scrape from bottom to top. On one, go down a few ridges to the bottom. On two, reverse direction and glide to the top in one motion by the end of the count.",
+            "ipucu": "Go down briefly, then all the way up.",
+            "bak": "Does the sound cut out halfway up?",
+            "kurtarma": "If the sound cuts out, slow down and watch the stick stay in contact with the ridges."
+          },
+          "hedef": {
+            "desen": "DK",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Süreyi uzat",
+          "anlatim": "DK--DK-- desenini çal. D kısa aşağı, K alt uçtan en üste kadar uzun yukarı sıyırmadır. İki kez dörde kadar say. Her turda birde alt uca in, ikide “uzun” diyerek üste çık. Üç ve dörtte çubuğu yüzeyden ayırıp sessizce başlangıç yerine dön.",
+          "bak": "Başa dönerken ses geliyor mu?",
+          "kontrol": "Her uzun çıkıştan sonra iki sayım boyunca güiro susuyor.",
+          "kurtarma": "Dönüşte ses duyarsan aşağı inmeden önce çubuğu çentiklerden ayır.",
+          "ipucu": "Çıkış sesli, dönüş sessiz.",
+          "en": {
+            "baslik": "Stretch the sound",
+            "anlatim": "Play DK--DK--. D is a short downward scrape and K is a long upward scrape from bottom to top. Count to four twice. Each time, reach the bottom on one and scrape to the top on two as you say “long”. On three and four, lift the stick clear and return silently to the start.",
+            "ipucu": "Sound on the way up, silence on the reset.",
+            "bak": "Do you hear anything as you reset?",
+            "kurtarma": "If the reset makes a sound, lift the stick off the ridges before moving down."
+          },
+          "hedef": {
+            "desen": "DK--DK--",
+            "bolum": 2,
+            "tempo": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-4",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Susları say",
+      "en": "Count the rests",
+      "alt": "Çalmadan da tempoyu koru",
+      "alt_en": "Keep time through silence",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki ses, iki sus",
+          "anlatim": "DT-- desenini çal. D kısa aşağı, T kısa yukarı sıyırmadır. Dörde kadar eşit say. Üstte birde kısa aşağı, ikide kısa yukarı sıyır. Üç ve dörtte çubuğu beklet, saymayı sürdür.",
+          "bak": "Üç ve dörtte çubuk duruyor mu?",
+          "kontrol": "Son iki sayıda yalnız sayma sesi duyuluyor.",
+          "kurtarma": "Erken başlıyorsan üç ve dördü sesli söyle.",
+          "ipucu": "Çal, çal, sus, sus.",
+          "en": {
+            "baslik": "Two sounds, two rests",
+            "anlatim": "Play DT--. D is a short downward scrape and T is a short upward scrape. Count evenly to four. Near the top, scrape briefly down on one and up on two. Hold the stick still on three and four and keep counting.",
+            "ipucu": "Play, play, rest, rest.",
+            "bak": "Is the stick still on three and four?",
+            "kurtarma": "If you start early, say three and four aloud."
+          },
+          "hedef": {
+            "desen": "DT--",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Seslerin arasına sus koy",
+          "anlatim": "D-T- desenini çal. D kısa aşağı, T kısa yukarı sıyırmadır. Üstte birde kısa aşağı sıyır. İkide bekle. Üçte kısa yukarı dön. Dörtte bekle.",
+          "bak": "Yukarı dönüş üçe denk geliyor mu?",
+          "kontrol": "Bir ve üçte güiro duyuluyor, iki ve dörtte susuyor.",
+          "kurtarma": "İkide dönüyorsan iki derken çubuğu hareketsiz tut.",
+          "ipucu": "Bir aşağı, üç yukarı.",
+          "en": {
+            "baslik": "Put a rest between sounds",
+            "anlatim": "Play D-T-. D is a short downward scrape and T is a short upward scrape. Near the top, make a short downward scrape on one. Wait on two. Scrape briefly back up on three. Wait on four.",
+            "ipucu": "Down on one, up on three.",
+            "bak": "Does the upstroke land on three?",
+            "kurtarma": "If you come back on two, keep the stick still as you say two."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Susun yerini değiştir",
+          "anlatim": "DT--D-T- desenini çal. D kısa aşağı, T kısa yukarı sıyırmadır. İki kez dörde kadar say. İlk turda bir ve ikide, sonraki turda bir ve üçte çal. Her turda üstte kısa aşağı ve kısa yukarı sıyır.",
+          "bak": "İkinci turda dönüşü bekletebildin mi?",
+          "kontrol": "Önce bitişik, sonra aralıklı iki ses duyuluyor.",
+          "kurtarma": "Karışırsa yalnız yukarı dönüşleri düşün. Önce ikide, sonra üçte.",
+          "ipucu": "İlk çift yakın, ikinci çift aralıklı.",
+          "en": {
+            "baslik": "Move the rest",
+            "anlatim": "Play DT--D-T-. D is a short downward scrape and T is a short upward scrape. Count to four twice. Play on one and two the first time, then on one and three. Each time, use a short downstroke and a short upstroke near the top.",
+            "ipucu": "First pair close, second pair spaced out.",
+            "bak": "Did you delay the return in the second round?",
+            "kurtarma": "If you get lost, focus on the upstrokes. First on two, then on three."
+          },
+          "hedef": {
+            "desen": "DT--D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-5",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Uzun ve kısa sesleri bağla",
+      "en": "Connect long and short sounds",
+      "alt": "Bir uzun çıkıştan iki kısa sese geç",
+      "alt_en": "Follow a long upstroke with two short sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üstte buluşma",
+          "anlatim": "DK--DT-- desenini çal. D kısa aşağı, K en alttan en üste uzun yukarı, T kısa yukarı sıyırmadır. İki kez dörde kadar say. İlk turda birde alt uca in, ikide en üste çık. İkinci turda üstte birde in, ikide geri çık. Her turda üç ve dörtte üstte sessizce bekle.",
+          "bak": "Kısa çift nerede başlıyor?",
+          "kontrol": "Uzun çıkışın bittiği yerde kısa çift başlıyor.",
+          "kurtarma": "Elin alta dönüyorsa çıkış sonunda çubuğu üst uçta beklet.",
+          "ipucu": "Üste var, orada kal.",
+          "en": {
+            "baslik": "Meet at the top",
+            "anlatim": "Play DK--DT--. D is a short downward scrape, K a long upward scrape from bottom to top and T a short upward scrape. Count to four twice. In the first round, reach the bottom on one and scrape all the way up on two. In the second, stay near the top and go down on one and back up on two. Rest at the top on three and four each time.",
+            "ipucu": "Reach the top and stay there.",
+            "bak": "Where does the short pair begin?",
+            "kurtarma": "If your hand goes back down, pause with the stick at the top after the long scrape."
+          },
+          "hedef": {
+            "desen": "DK--DT--",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çıkışı iki sayıya yay",
+          "anlatim": "Altta kısa inişi hazırlık olarak çal. Birde yukarı sıyırmaya başla, ikide sürdür. Üçe gelmeden üst uca varıp dur.",
+          "bak": "İki derken çubuk hâlâ yukarı gidiyor mu?",
+          "kontrol": "Birden üçün hemen öncesine kadar tek bir sıyırma duyuluyor.",
+          "kurtarma": "İkide tepeye vardıysan yukarı daha yavaş çık.",
+          "ipucu": "Bir ve iki boyunca yukarı.",
+          "en": {
+            "baslik": "Spread the upstroke over two counts",
+            "anlatim": "Play the brief downstroke at the bottom as a pickup. Start scraping up on one and keep going through two. Reach the top and stop just before three.",
+            "ipucu": "Up through one and two.",
+            "bak": "Is the stick still moving up as you say two?",
+            "kurtarma": "If you reach the top on two, move up more slowly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç ve dörtte cevap ver",
+          "anlatim": "DKDT desenini çal. D kısa aşağı, K en alttan en üste uzun yukarı, T kısa yukarı sıyırmadır. Bu kez hazırlık inişini birde çal. İkide tek sayımda en üste çık. Üçte üstten kısa in, dörtte kısa çık.",
+          "bak": "Üçte yön değişiyor mu?",
+          "kontrol": "Uzun sesin ardından iki kısa ses ayrı ayrı duyuluyor.",
+          "kurtarma": "Üçe yetişemiyorsan önce daha yavaş sayarak dene.",
+          "ipucu": "Uzun çık, kısa in, kısa çık.",
+          "en": {
+            "baslik": "Answer on three and four",
+            "anlatim": "Play DKDT. D is a short downward scrape, K a long upward scrape from bottom to top and T a short upward scrape. This time, play the opening downstroke on one. Reach the top in a single count on two. Near the top, go briefly down on three and back up on four.",
+            "ipucu": "Long up, short down, short up.",
+            "bak": "Do you reverse direction on three?",
+            "kurtarma": "If you miss three, try counting more slowly."
+          },
+          "hedef": {
+            "desen": "DKDT",
+            "bolum": 2,
+            "tempo": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "guiro-6",
+      "enstruman": "guiro",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Güiro ile soru ve cevap",
+      "en": "Call and response on güiro",
+      "alt": "Dörder sayılık iki cümleyi birleştir",
+      "alt_en": "Join two four-count phrases",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "DKDT desenini çal. D kısa aşağı, K en alttan en üste uzun yukarı, T kısa yukarı sıyırmadır. Birde alt uca in, ikide en üste çık. Üçte kısa in, dörtte kısa çık ve üstte kal.",
+          "bak": "Dörtte çubuk nerede bitiyor?",
+          "kontrol": "Çubuk cevaba hazır, üst uçta duruyor.",
+          "kurtarma": "Çubuk aşağıda kaldıysa üçte aşağı, dörtte yukarı yönünü tek başına çalış.",
+          "ipucu": "Soruyu yukarıda bitir.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Play DKDT. D is a short downward scrape, K a long upward scrape from bottom to top and T a short upward scrape. Reach the bottom on one and the top on two. Go briefly down on three and back up on four. Stay at the top.",
+            "ipucu": "End the call at the top.",
+            "bak": "Where does the stick finish on four?",
+            "kurtarma": "If the stick ends up low, practise just the downstroke on three and the upstroke on four."
+          },
+          "hedef": {
+            "desen": "DKDT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "D-T- desenini çal. D kısa aşağı, T kısa yukarı sıyırmadır. Üstte birde kısa aşağı sıyır, ikide sus. Üçte kısa yukarı sıyır, dörtte sus. Sorudaki sayma hızını koru.",
+          "bak": "Suslarda sayma hızın değişiyor mu?",
+          "kontrol": "Kısa seslerin arasında bir sayılık boşluk var.",
+          "kurtarma": "Sus kısalıyorsa dört sayıyı da aynı sesle söyle.",
+          "ipucu": "Bir ve üçte cevap ver.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Play D-T-. D is a short downward scrape and T is a short upward scrape. Near the top, scrape briefly down on one and rest on two. Scrape briefly up on three and rest on four. Keep the same counting pace as in the call.",
+            "ipucu": "Answer on one and three.",
+            "bak": "Does your counting speed change during the rests?",
+            "kurtarma": "If the rest gets shorter, say all four counts at the same volume."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkisini ara vermeden çal",
+          "anlatim": "DKDTD-T- desenini çal. D kısa aşağı, K en alttan en üste uzun yukarı, T kısa yukarı sıyırmadır. Ara vermeden iki kez dörde kadar say. Soruda birde alt uca in, ikide en üste çık, üçte kısa in, dörtte kısa çık. Cevapta üstte kal. Birde kısa in, ikide sus, üçte kısa çık, dörtte sus.",
+          "bak": "İlk turun dördüyle sonraki bir arasında fazladan bekledin mi?",
+          "kontrol": "Sorunun son iki sesiyle cevabın ilk sesi eşit aralıklarla duyuluyor.",
+          "kurtarma": "Geçişte duruyorsan sadece üç, dört, bir sayarak üstte kısa aşağı, yukarı, aşağı çal. Sonra baştan dene.",
+          "ipucu": "Dörtten bire geçerken üstte kal.",
+          "en": {
+            "baslik": "Join the phrases without a break",
+            "anlatim": "Play DKDTD-T-. D is a short downward scrape, K a long upward scrape from bottom to top and T a short upward scrape. Count to four twice without a break. For the call, reach the bottom on one, sweep to the top on two, then go briefly down on three and up on four. Stay near the top for the response. Go briefly down on one, rest on two, go briefly up on three and rest on four.",
+            "ipucu": "Stay near the top from four to one.",
+            "bak": "Was there an extra pause between the first four and the next one?",
+            "kurtarma": "If you pause at the join, count just three, four, one and play short strokes down, up, down near the top. Then try again from the start."
+          },
+          "hedef": {
+            "desen": "DKDTD-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "dersler": [
+    {
+      "id": "mizika-1",
+      "enstruman": "mizika",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Mızıkayı tut ve ilk sesi çıkar",
+      "en": "Hold the harmonica and play your first note",
+      "alt": "Do mızıkasında tutuş ve tek ses",
+      "alt_en": "Grip and single notes on a C harmonica",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Mızıkanı tanı",
+          "anlatim": "Bu derslerde standart Richter düzeninde, 10 delikli Do (C) diyatonik mızıka kullanıyoruz. C işaretini bul. Delikleri kendine, sayıları yukarı çevir.",
+          "bak": "1 solda mı?",
+          "kontrol": "Solda 1, sağda 10 görünüyor.",
+          "kurtarma": "Sayılar alttaysa mızıkayı ters çevir.",
+          "ipucu": "Küçük sayılar solda.",
+          "en": {
+            "baslik": "Check your harmonica",
+            "anlatim": "We’ll use a 10-hole diatonic harmonica in C with standard Richter tuning. Find the C marking. Face the holes toward you with the numbers on top.",
+            "ipucu": "Low numbers on the left.",
+            "bak": "Is 1 on your left?",
+            "kurtarma": "If the numbers are underneath, turn the harmonica over."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Dudaklarına yer bırak",
+          "anlatim": "Sol işaret parmağını üst kapağa, başparmağını alt kapağa yerleştir. İkisini de arka kenara yakın tut. Sağ elinle mızıkanın arkasını avuçla.",
+          "bak": "Parmakların ön kenara taşıyor mu?",
+          "kontrol": "Deliklerin önünde parmak yok.",
+          "kurtarma": "Elin yorulursa ara ver. Yeniden tutarken parmaklarını gevşet.",
+          "ipucu": "Ön kenar boş kalsın.",
+          "en": {
+            "baslik": "Leave room for your lips",
+            "anlatim": "Place your left index finger on the top cover and your thumb underneath. Keep both near the back edge. Cup your right hand around the back.",
+            "ipucu": "Keep the front edge clear.",
+            "bak": "Do your fingers crowd the front edge?",
+            "kurtarma": "If your hand tires, take a break. Relax your fingers when you start again."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "4. delikte Do",
+          "anlatim": "4. deliği dudaklarının ortasına getir. Ağız köşelerini hafifçe içeri topla, dudaklarını biraz öne uzat. İki vuruş boyunca yumuşakça üfle.",
+          "bak": "Do tek başına duyuluyor mu?",
+          "kontrol": "Tek ve kesintisiz bir ses duyuluyor.",
+          "kurtarma": "İki ses duyarsan mızıkayı çok az sağa ya da sola kaydır.",
+          "ipucu": "Dudaklarını sıkmadan açıklığı küçült.",
+          "en": {
+            "baslik": "C on hole 4",
+            "anlatim": "Center hole 4 between your lips. Bring the corners of your mouth in slightly and push your lips forward a little. Blow gently for two beats.",
+            "ipucu": "Narrow the opening without clamping down.",
+            "bak": "Can you hear C on its own?",
+            "kurtarma": "If you hear two notes, slide the harmonica a tiny bit either way.",
+            "yer": "Blow on hole 4 for C."
+          },
+          "hedef": {
+            "notalar": "C5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle.",
+            "sureler": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizika-2",
+      "enstruman": "mizika",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Aynı delikte iki ses",
+      "en": "Two notes in one hole",
+      "alt": "Nefes yönüyle Do ve Re arasında geçiş",
+      "alt_en": "Switch between C and D by changing breath direction",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Nefes alırken Re",
+          "anlatim": "4. delikten iki vuruş boyunca usulca nefes al. Buna çekmek diyoruz. Başın dönerse dur ve dinlen.",
+          "bak": "Ses rahatça başlıyor mu?",
+          "kontrol": "Re, hava uğultusu olmadan duyuluyor.",
+          "kurtarma": "Ses zor çıkıyorsa çeneni gevşet ve normal nefes alır gibi dene.",
+          "ipucu": "Havayı emme, nefes al.",
+          "en": {
+            "baslik": "Breathe in for D",
+            "anlatim": "Breathe in gently through hole 4 for two beats. This is called a draw. If you feel dizzy, stop and rest.",
+            "ipucu": "Breathe in without sucking.",
+            "bak": "Does the note start easily?",
+            "kurtarma": "If the note feels forced, relax your jaw and try a normal inward breath.",
+            "yer": "Draw on hole 4 for D."
+          },
+          "hedef": {
+            "notalar": "D5",
+            "tempo": 60,
+            "yer": "Re için 4. delikte çek.",
+            "sureler": "2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’dan Re’ye",
+          "anlatim": "4. delikte iki vuruş üfle, iki vuruş çek. Re’ye geçerken mızıkayı yerinde tut.",
+          "bak": "Nefes alırken ses inceliyor mu?",
+          "kontrol": "Re, Do’dan daha ince duyuluyor.",
+          "kurtarma": "Delik kaydıysa 4’ü yeniden ortala ve Do ile başla.",
+          "ipucu": "Yalnız nefes yönünü değiştir.",
+          "en": {
+            "baslik": "From C to D",
+            "anlatim": "Blow on hole 4 for two beats, then draw for two. Keep the harmonica still as you switch to D.",
+            "ipucu": "Change only the breath direction.",
+            "bak": "Does the pitch rise as you breathe in?",
+            "kurtarma": "If you slip off the hole, center hole 4 again and start on C.",
+            "yer": "Blow on hole 4 for C. Draw on hole 4 for D."
+          },
+          "hedef": {
+            "notalar": "C5 D5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Re için 4. delikte çek.",
+            "sureler": "2 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’ya dön",
+          "anlatim": "4. delikte bir vuruş üfle, bir vuruş çek. Yeniden üfle ve Do’yu iki vuruş tut.",
+          "bak": "İlk ve son ses aynı mı?",
+          "kontrol": "Ses yükselip başladığı yere dönüyor.",
+          "kurtarma": "Son ses kesiliyorsa ilk Do’yu daha hafif üfle.",
+          "ipucu": "Kısa, kısa, uzun.",
+          "en": {
+            "baslik": "Return to C",
+            "anlatim": "On hole 4, blow for one beat and draw for one. Blow again and hold C for two beats.",
+            "ipucu": "Short, short, long.",
+            "bak": "Do the first and last notes match?",
+            "kurtarma": "If the last note cuts out, blow more softly on the first C.",
+            "yer": "Blow on hole 4 for C. Draw on hole 4 for D."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Re için 4. delikte çek.",
+            "sureler": "1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizika-3",
+      "enstruman": "mizika",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yan deliğe geç",
+      "en": "Move to the next hole",
+      "alt": "4 ve 5. deliklerde Do, Re ve Mi",
+      "alt_en": "C, D and E on holes 4 and 5",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "5. deliği bul",
+          "anlatim": "4’ün hemen sağındaki 5. deliği bul. Dudaklarının ortasına getir ve iki vuruş üfle. Bu ses Mi.",
+          "bak": "Mi’ye başka ses karışıyor mu?",
+          "kontrol": "Tek bir Mi duyuluyor.",
+          "kurtarma": "Komşu ses duyarsan ağız köşelerini biraz içeri topla.",
+          "ipucu": "5. delikte üfle.",
+          "en": {
+            "baslik": "Find hole 5",
+            "anlatim": "Find hole 5 just to the right of hole 4. Center it between your lips and blow for two beats. This is E.",
+            "ipucu": "Blow on hole 5.",
+            "bak": "Can you hear another note alongside E?",
+            "kurtarma": "If a neighboring note slips in, bring the corners of your mouth in slightly.",
+            "yer": "Blow on hole 5 for E."
+          },
+          "hedef": {
+            "notalar": "E5",
+            "tempo": 60,
+            "yer": "Mi için 5. delikte üfle.",
+            "sureler": "2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üflerken kaydır",
+          "anlatim": "4. delikte Do ile başla. Üflemeyi sürdürürken mızıkayı sola kaydırıp 5. deliği dudaklarına getir. Her sese bir vuruş ayır.",
+          "bak": "Dudakların yerinde kalıyor mu?",
+          "kontrol": "Mızıka yana kayarken ses Do’dan Mi’ye yükseliyor.",
+          "kurtarma": "Ses fazla yükselirse hareketi küçültüp 5’te dur.",
+          "ipucu": "Dudakların sabit, mızıka hareketli.",
+          "en": {
+            "baslik": "Slide as you blow",
+            "anlatim": "Start on hole 4 with C. Keep blowing as you slide the harmonica left to bring hole 5 to your lips. Give each note one beat.",
+            "ipucu": "Keep your lips still and move the harmonica.",
+            "bak": "Do your lips stay in place?",
+            "kurtarma": "If the pitch jumps too far, shorten the slide and stop on 5.",
+            "yer": "Blow on hole 4 for C. Blow on hole 5 for E."
+          },
+          "hedef": {
+            "notalar": "C5 E5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Mi için 5. delikte üfle.",
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Araya Re ekle",
+          "anlatim": "4’te üfle ve çek. Sonra 5’e geçip üfle. Do ve Re birer vuruş, Mi iki vuruş sürsün.",
+          "bak": "Delik değişimi Re’den sonra mı?",
+          "kontrol": "Do, Re ve Mi basamak basamak yükseliyor.",
+          "kurtarma": "Re kayboluyorsa önce 4’te üfle ve çek. Sonra Mi’yi ekle.",
+          "ipucu": "Re bitene kadar 4’te kal.",
+          "en": {
+            "baslik": "Add D in the middle",
+            "anlatim": "Blow and draw on 4. Then move to 5 and blow. Give C and D one beat each and E two beats.",
+            "ipucu": "Stay on 4 until D ends.",
+            "bak": "Do you change holes after D?",
+            "kurtarma": "If D goes missing, practice blowing and drawing on 4 before adding E.",
+            "yer": "Blow on hole 4 for C. Draw on hole 4 for D. Blow on hole 5 for E."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Re için 4. delikte çek. Mi için 5. delikte üfle.",
+            "sureler": "1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizika-4",
+      "enstruman": "mizika",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Fa’yı ekle",
+      "en": "Add F",
+      "alt": "5. delikte nefes değişimi ve dört sesle iniş",
+      "alt_en": "Change breath on hole 5 and descend through four notes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi’den Fa’ya",
+          "anlatim": "5. delikte bir vuruş üfle, bir vuruş çek. Nefes alırken çıkan ses Fa.",
+          "bak": "Fa’ya geçerken mızıka sabit mi?",
+          "kontrol": "Fa, Mi’den biraz daha ince duyuluyor.",
+          "kurtarma": "Fa yerine birden çok ses gelirse 5’i yeniden ortala.",
+          "ipucu": "Mi dışarı, Fa içeri.",
+          "en": {
+            "baslik": "From E to F",
+            "anlatim": "Blow on hole 5 for one beat, then draw for one. The draw note is F.",
+            "ipucu": "E out, F in.",
+            "bak": "Does the harmonica stay still as you switch to F?",
+            "kurtarma": "If several notes sound instead of F, center hole 5 again.",
+            "yer": "Blow on hole 5 for E. Draw on hole 5 for F."
+          },
+          "hedef": {
+            "notalar": "E5 F5",
+            "tempo": 60,
+            "yer": "Mi için 5. delikte üfle. Fa için 5. delikte çek.",
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört vuruşta çık",
+          "anlatim": "Her vuruşta bir nota çal. 4’te üfle ve çek, sonra 5’te üfle ve çek. Do, Re, Mi, Fa diye içinden say.",
+          "bak": "5’e geçerken vuruş uzuyor mu?",
+          "kontrol": "Her vuruşta daha ince bir ses duyuluyor.",
+          "kurtarma": "Geçişte takılırsan yalnız Re’den Mi’ye geçmeyi dene.",
+          "ipucu": "Her delikte önce üfle.",
+          "en": {
+            "baslik": "Climb in four beats",
+            "anlatim": "Play one note per beat. Blow and draw on 4, then blow and draw on 5. Count silently using C, D, E, F.",
+            "ipucu": "Blow first on each hole.",
+            "bak": "Does the beat stretch as you move to 5?",
+            "kurtarma": "If the move is tricky, practice just D to E.",
+            "yer": "Blow on hole 4 for C. Draw on hole 4 for D. Blow on hole 5 for E. Draw on hole 5 for F."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 F5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Re için 4. delikte çek. Mi için 5. delikte üfle. Fa için 5. delikte çek.",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa’dan Do’ya in",
+          "anlatim": "Şimdi 5’te çek ve üfle. 4’e dön, çek ve üfle. Fa, Mi, Re, Do için birer vuruş say.",
+          "bak": "İniş çekerek mi başlıyor?",
+          "kontrol": "Her ses bir öncekinden daha kalın geliyor.",
+          "kurtarma": "Mi’den sonra ses yükselirse 4’e dönüp Re için nefes al.",
+          "ipucu": "İnerken önce çek.",
+          "en": {
+            "baslik": "Come down from F to C",
+            "anlatim": "Now draw and blow on 5. Return to 4, draw and blow. Count one beat each for F, E, D, C.",
+            "ipucu": "Draw first on the way down.",
+            "bak": "Does the descent start with a draw?",
+            "kurtarma": "If the pitch rises after E, return to 4 and breathe in for D.",
+            "yer": "Draw on hole 5 for F. Blow on hole 5 for E. Draw on hole 4 for D. Blow on hole 4 for C."
+          },
+          "hedef": {
+            "notalar": "F5 E5 D5 C5",
+            "tempo": 60,
+            "yer": "Fa için 5. delikte çek. Mi için 5. delikte üfle. Re için 4. delikte çek. Do için 4. delikte üfle.",
+            "sureler": "1 1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizika-5",
+      "enstruman": "mizika",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol’a ulaş",
+      "en": "Reach G",
+      "alt": "6. deliği bul ve Mi üzerinden geri dön",
+      "alt_en": "Find hole 6 and return via E",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi’den Sol’a kay",
+          "anlatim": "5. delikte Mi üfle. Nefesi kesmeden 6. deliğe kayıp Sol çal. İki sese de birer vuruş ver.",
+          "bak": "Sol’a geçerken dudakların sıkışıyor mu?",
+          "kontrol": "Mi’den Sol’a geçerken ses kesilmiyor.",
+          "kurtarma": "Mızıka takılırsa dudaklarını gevşet ve daha yavaş kaydır.",
+          "ipucu": "Bir delik ilerle.",
+          "en": {
+            "baslik": "Slide from E to G",
+            "anlatim": "Blow E on hole 5. Keep the air flowing and slide to hole 6 for G. Give each note one beat.",
+            "ipucu": "Move one hole over.",
+            "bak": "Do your lips tighten as you move to G?",
+            "kurtarma": "If the harmonica sticks, relax your lips and slide more slowly.",
+            "yer": "Blow on hole 5 for E. Blow on hole 6 for G."
+          },
+          "hedef": {
+            "notalar": "E5 G5",
+            "tempo": 60,
+            "yer": "Mi için 5. delikte üfle. Sol için 6. delikte üfle.",
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üfleyerek çık ve dön",
+          "anlatim": "4, 5, 6 ve tekrar 5. delikte üfle. Her vuruşta bir delik değiştir. Do, Mi, Sol, Mi seslerini dinle.",
+          "bak": "6’dan sonra yön değişiyor mu?",
+          "kontrol": "En ince ses Sol, son ses Mi.",
+          "kurtarma": "Nefesin yetmezse durup dinlen. Yeniden başlarken daha az hava kullan.",
+          "ipucu": "6’ya gelince 5’e dön.",
+          "en": {
+            "baslik": "Go up and back on one blow",
+            "anlatim": "Blow on holes 4, 5, 6 and back on 5. Change holes on each beat. Listen for C, E, G, E.",
+            "ipucu": "When you reach 6, return to 5.",
+            "bak": "Do you reverse direction after 6?",
+            "kurtarma": "If you run short of breath, stop and rest. Use less air when you start again.",
+            "yer": "Blow on hole 4 for C. Blow on hole 5 for E. Blow on hole 6 for G."
+          },
+          "hedef": {
+            "notalar": "C5 E5 G5 E5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Mi için 5. delikte üfle. Sol için 6. delikte üfle.",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa üzerinden Sol’a",
+          "anlatim": "5’te üfle ve çek. 6’da üfle, sonra üflerken 5’e dön. Mi, Fa, Sol, Mi seslerini birer vuruş çal.",
+          "bak": "Fa’dan Sol’a geçerken nefes yönü değişiyor mu?",
+          "kontrol": "Ses iki kez yükselip Mi’ye dönüyor.",
+          "kurtarma": "Sol farklı geliyorsa 6’da üflediğinden emin ol.",
+          "ipucu": "Fa’da çek, Sol’da üfle.",
+          "en": {
+            "baslik": "Reach G via F",
+            "anlatim": "Blow and draw on 5. Blow on 6, then slide back to 5 while blowing. Play E, F, G, E for one beat each.",
+            "ipucu": "Draw for F, blow for G.",
+            "bak": "Does the breath direction change from F to G?",
+            "kurtarma": "If G sounds different, check that you’re blowing on 6.",
+            "yer": "Blow on hole 5 for E. Draw on hole 5 for F. Blow on hole 6 for G."
+          },
+          "hedef": {
+            "notalar": "E5 F5 G5 E5",
+            "tempo": 60,
+            "yer": "Mi için 5. delikte üfle. Fa için 5. delikte çek. Sol için 6. delikte üfle.",
+            "sureler": "1 1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizika-6",
+      "enstruman": "mizika",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki cümleyi birleştir",
+      "en": "Join two phrases",
+      "alt": "Beş sesle özgün bir ezgi alıştırması",
+      "alt_en": "An original melody exercise using five notes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İlk cümleyi çal",
+          "anlatim": "Do, Re, Mi, Sol çal. 4’te üfle ve çek, sonra 5 ve 6’da üfle. Her notaya bir vuruş ver.",
+          "bak": "Mi’den sonra doğrudan Sol geliyor mu?",
+          "kontrol": "Cümlenin sonunda Mi’den Sol’a bir sıçrama duyuluyor.",
+          "kurtarma": "Araya Fa girerse 5’ten 6’ya üfleyerek geçmeyi dene.",
+          "ipucu": "Son iki sesi üfle.",
+          "en": {
+            "baslik": "Play the first phrase",
+            "anlatim": "Play C, D, E, G. Blow and draw on 4, then blow on 5 and 6. Give each note one beat.",
+            "ipucu": "Blow the last two notes.",
+            "bak": "Does G come straight after E?",
+            "kurtarma": "If F slips in, practice blowing as you move from 5 to 6.",
+            "yer": "Blow on hole 4 for C. Draw on hole 4 for D. Blow on hole 5 for E. Blow on hole 6 for G."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 G5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Re için 4. delikte çek. Mi için 5. delikte üfle. Sol için 6. delikte üfle.",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıtı uzatarak bitir",
+          "anlatim": "5’te çek ve üfle, 4’te çek ve üfle. Fa, Mi, Re birer vuruş sürsün. Son Do’yu iki vuruş tut.",
+          "bak": "Son Do uzuyor mu?",
+          "kontrol": "İniş uzun bir Do ile bitiyor.",
+          "kurtarma": "Sonu aceleye gelirse yalnız Re ve Do’yu çal. Do’da içinden ikiye kadar say.",
+          "ipucu": "Kısa, kısa, kısa, uzun.",
+          "en": {
+            "baslik": "Hold the end of the answer",
+            "anlatim": "Draw and blow on 5, then draw and blow on 4. Give F, E and D one beat each. Hold the final C for two beats.",
+            "ipucu": "Short, short, short, long.",
+            "bak": "Is the final C longer?",
+            "kurtarma": "If you rush the ending, play just D and C. Count to two silently on C.",
+            "yer": "Draw on hole 5 for F. Blow on hole 5 for E. Draw on hole 4 for D. Blow on hole 4 for C."
+          },
+          "hedef": {
+            "notalar": "F5 E5 D5 C5",
+            "tempo": 60,
+            "yer": "Fa için 5. delikte çek. Mi için 5. delikte üfle. Re için 4. delikte çek. Do için 4. delikte üfle.",
+            "sureler": "1 1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona çal",
+          "anlatim": "Do, Re, Mi, Sol ile çık. Sol’dan sonra 5’e dönüp çekerek Fa’ya geç. Mi, Re, Do ile bitir. Her nota bir vuruş, son Do iki vuruş.",
+          "bak": "Sol’dan Fa’ya geçişte fazladan ses var mı?",
+          "kontrol": "Ezgi Sol’a yükselip uzun bir Do’ya iniyor.",
+          "kurtarma": "Geçiş karışırsa 6’da üfle, 5’te çek. Sonra iki cümleyi yeniden birleştir.",
+          "ipucu": "6’da üfle, 5’te çek.",
+          "en": {
+            "baslik": "Play it through",
+            "anlatim": "Go up through C, D, E, G. After G, return to 5 and draw for F. Finish with E, D, C. Play one beat per note and two for the final C.",
+            "ipucu": "Blow on 6, draw on 5.",
+            "bak": "Is there an extra note between G and F?",
+            "kurtarma": "If you lose the transition, blow on 6 and draw on 5. Then join the phrases again.",
+            "yer": "Blow on hole 4 for C. Draw on hole 4 for D. Blow on hole 5 for E. Blow on hole 6 for G. Draw on hole 5 for F."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 G5 F5 E5 D5 C5",
+            "tempo": 60,
+            "yer": "Do için 4. delikte üfle. Re için 4. delikte çek. Mi için 5. delikte üfle. Sol için 6. delikte üfle. Fa için 5. delikte çek.",
+            "sureler": "1 1 1 1 1 1 1 2"
+          }
+        }
+      ]
+    }
+  ]
+}

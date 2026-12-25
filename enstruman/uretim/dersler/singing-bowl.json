@@ -1,0 +1,520 @@
+{
+  "dersler": [
+    {
+      "id": "singing-bowl-1",
+      "enstruman": "singing-bowl",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çanakla tanış",
+      "en": "Meet your bowl",
+      "alt": "Minderde denge, ilk ses ve aralıklı vuruşlar",
+      "alt_en": "Balance on a cushion, your first sound and spaced taps",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Minderi hazırla",
+          "anlatim": "Bu derslerde tek bir bronz Tibet ses çanağı ve bir ucu kaplı ahşap tokmak kullanacağız. Minderi düz bir masaya koy. Çanağı minderin ortasına oturt.",
+          "bak": "Çanağın ağzı düz duruyor mu?",
+          "kontrol": "Çanak minderin ortasında dengede duruyor.",
+          "kurtarma": "Eğikse çanağı kaldırıp tabanını yeniden ortala.",
+          "ipucu": "Yanları serbest bırak.",
+          "en": {
+            "baslik": "Set up the cushion",
+            "anlatim": "We'll use one bronze Tibetan singing bowl and a wooden mallet with one padded end. Put the cushion on a flat table. Center the bowl on it.",
+            "ipucu": "Keep the sides clear.",
+            "bak": "Is the rim level?",
+            "kurtarma": "If it tilts, lift the bowl and center its base again."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Vuruş yerini bul",
+          "anlatim": "Çanağın sesi kendine özgü. Başlamadan önce belirli bir notaya akort etmen gerekmiyor. Tokmağı rahat kullandığın eline al. Kaplı kısmı dış duvarda ağızdan yaklaşık 2,5 cm aşağıya hizala. Henüz vurma.",
+          "bak": "Tokmağın kaplı yanı dış duvara mı bakıyor?",
+          "kontrol": "Tokmağın kaplı kısmı ağız çizgisinin altında duruyor.",
+          "kurtarma": "Tokmak ağzın üstüne geliyorsa elini biraz indir.",
+          "ipucu": "Yandan yaklaş.",
+          "en": {
+            "baslik": "Find the striking point",
+            "anlatim": "Each bowl has its own pitch. You don't need to tune it to a specific note before playing. Take the mallet in your dominant hand. Line up the padded part with the outside wall about 2.5 cm below the rim. Wait before striking.",
+            "ipucu": "Approach from the side.",
+            "bak": "Does the padded side face the outer wall?",
+            "kurtarma": "If the mallet is over the rim, lower your hand a little."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İlk sesi dinle",
+          "anlatim": "D------- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Az önce bulduğun yere yandan vur. Desen bitince ses tamamen sönene kadar dinle. Ses kulağını rahatsız ederse dur.",
+          "bak": "Vuruştan sonra çınlama sürüyor mu?",
+          "kurtarma": "Ses hemen kesilirse tokmağı duvarda bekletme.",
+          "ipucu": "Yanları boş bırak.",
+          "kontrol": "Tokmak ayrılınca çanak serbestçe çınlıyor.",
+          "en": {
+            "baslik": "Listen to the first sound",
+            "anlatim": "Play D-------. For D, tap the outer wall lightly with the padded side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Strike the spot you found from the side. After the pattern, listen until the sound fades completely. Stop if the sound feels uncomfortable.",
+            "bak": "Does the ring continue after the tap?",
+            "kurtarma": "If the sound cuts off, take the mallet off the wall sooner.",
+            "ipucu": "Keep the sides clear."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört sayıda iki ses",
+          "anlatim": "D---D--- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Bir, iki, üç, dört diye say. Bir ve üçte aynı noktaya vur. Son sesi sonuna kadar dinle.",
+          "bak": "İkinci vuruş üçe denk geldi mi?",
+          "kurtarma": "Erken vurursan ikiyi sesli say.",
+          "ipucu": "İkide ve dörtte dinle.",
+          "kontrol": "İki vuruşun arasında “iki” sayısı boş kalıyor.",
+          "en": {
+            "baslik": "Two sounds in four beats",
+            "anlatim": "Play D---D---. For D, tap the outer wall lightly with the padded side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Count one, two, three, four. Tap the same spot on one and three. Listen to the last ring until it fades.",
+            "bak": "Did the second tap land on three?",
+            "kurtarma": "If you come in early, say two aloud.",
+            "ipucu": "Listen on two and four."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "singing-bowl-2",
+      "enstruman": "singing-bowl",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Vuruş yerini seç",
+      "en": "Choose a striking spot",
+      "alt": "Aynı ritmi çanağın üç noktasında dene",
+      "alt_en": "Try the same rhythm at three spots on the bowl",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Ön yüzü dinle",
+          "anlatim": "D-----D----- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Sana bakan yüzde ağızdan yaklaşık 2,5 cm aşağıya vur. İki kez üçe kadar say. Her “bir” deyişinde vur.",
+          "bak": "Çınlama düz mü, dalgalı mı?",
+          "kurtarma": "Tık baskınsa daha hafif vur.",
+          "ipucu": "İki ve üçte çınlamayı dinle.",
+          "kontrol": "İki vuruş da aynı noktadan geliyor.",
+          "en": {
+            "baslik": "Listen to the front",
+            "anlatim": "Play D-----D-----. For D, tap the outer wall lightly with the padded side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Play the side facing you about 2.5 cm below the rim. Count to three twice and tap on each one.",
+            "bak": "Is the ring steady or pulsing?",
+            "kurtarma": "If the click dominates, tap more softly.",
+            "ipucu": "Listen to the ring on two and three."
+          },
+          "hedef": {
+            "desen": "D-----D-----",
+            "bolum": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yeni noktayı dene",
+          "anlatim": "D-----D----- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Başlamadan önce sesin sönmesini bekle. Çanağı minderde yaklaşık 30 derece çevirip ellerini çek. Yeni ön yüzde aynı yükseklikte ve aynı hafiflikle çal.",
+          "bak": "Çınlama öncekinden daha mı uzun?",
+          "kurtarma": "Ses kısaldıysa elinin çanağa değmediğine bak.",
+          "ipucu": "Her “bir” deyişinde vur.",
+          "kontrol": "Vuruş yeri değişirken üç sayılık aralık korunuyor.",
+          "en": {
+            "baslik": "Try a new spot",
+            "anlatim": "Play D-----D-----. For D, tap the outer wall lightly with the padded side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Before starting, wait for silence. Rotate the bowl about 30 degrees on its cushion and take your hands away. Play the new front at the same height and with the same light touch.",
+            "bak": "Does the ring last longer than before?",
+            "kurtarma": "If the ring is shorter, check that your hand is clear of the bowl.",
+            "ipucu": "Tap on each one."
+          },
+          "hedef": {
+            "desen": "D-----D-----",
+            "bolum": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yerini seç",
+          "anlatim": "D-----D----- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Ses sönünce çanağı aynı yönde yaklaşık 30 derece daha çevir. Deseni yeni noktada çal. Ses bitince en düzgün çınlayan noktayı kendine döndürüp deseni tekrarla.",
+          "bak": "Hangi noktada ses daha düzgün sönüyor?",
+          "kurtarma": "Yerleri karıştırırsan önündeki noktadan yeniden başla.",
+          "ipucu": "Fark duymuyorsan son konumda kal.",
+          "kontrol": "Seçilen yerde iki vuruşun tınısı birbirine benziyor.",
+          "en": {
+            "baslik": "Choose your spot",
+            "anlatim": "Play D-----D-----. For D, tap the outer wall lightly with the padded side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Once the sound fades, turn the bowl about 30 degrees farther in the same direction. Play the pattern at the new spot. After the ring fades, turn the steadiest sounding spot toward you and repeat the pattern.",
+            "bak": "Where does the sound fade most evenly?",
+            "kurtarma": "If you lose track, start again at the spot facing you.",
+            "ipucu": "If you hear no difference, keep the last position."
+          },
+          "hedef": {
+            "desen": "D-----D-----",
+            "bolum": 2,
+            "tempo": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "singing-bowl-3",
+      "enstruman": "singing-bowl",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Hafif ve dolgun",
+      "en": "Soft and full",
+      "alt": "Vuruş gücünü küçük adımlarla değiştir",
+      "alt_en": "Change the strength of your tap in small steps",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Hafiften dolguna",
+          "anlatim": "D---T--- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. T için aynı yere kaplı yanla biraz daha dolgun vur. Her çizgide yarım vuruş bekle, sesi kesme. Seçtiğin noktada birde hafif, üçte biraz daha dolgun çal. Ses sertleşirse hemen hafifle.",
+          "bak": "İkinci ses daha dolgun mu?",
+          "kurtarma": "Yalnızca tık duyarsan tokmağın ucunu dışarı eğmeden dene.",
+          "ipucu": "Küçük bir artış yeter.",
+          "kontrol": "İkinci ses sertleşmeden güçleniyor.",
+          "en": {
+            "baslik": "From light to fuller",
+            "anlatim": "Play D---T---. For D, tap the outer wall lightly with the padded side of the mallet and pull away. For T, use the padded side at the same spot with a little more force. On each dash, wait half a beat and let the sound ring. At your chosen spot, play lightly on one and a little more fully on three. Ease off immediately if the sound gets harsh.",
+            "bak": "Is the second sound fuller?",
+            "kurtarma": "If you hear only a click, try again without tilting the tip out.",
+            "ipucu": "A small increase is enough."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 2,
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vurguyu başa al",
+          "anlatim": "T---D--- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. T için aynı yere kaplı yanla biraz daha dolgun vur. Her çizgide yarım vuruş bekle, sesi kesme. Birde dolgun başla. Üçte elini gevşetip hafif vur.",
+          "bak": "İkinci vuruş daha hafif mi?",
+          "kurtarma": "Fark belirsizse ikinci vuruşa duvara daha yakın başla.",
+          "ipucu": "Aynı noktada kal.",
+          "kontrol": "Vurgu ilk seste duyuluyor.",
+          "en": {
+            "baslik": "Accent the first beat",
+            "anlatim": "Play T---D---. For D, tap the outer wall lightly with the padded side of the mallet and pull away. For T, use the padded side at the same spot with a little more force. On each dash, wait half a beat and let the sound ring. Start with a fuller tap on one. Relax your hand for a light tap on three.",
+            "bak": "Is the second tap lighter?",
+            "kurtarma": "If the contrast is unclear, start the second tap closer to the wall.",
+            "ipucu": "Stay on the same spot."
+          },
+          "hedef": {
+            "desen": "T---D---",
+            "bolum": 2,
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ortadaki sesi vurgula",
+          "anlatim": "D-T-D--- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. T için aynı yere kaplı yanla biraz daha dolgun vur. Her çizgide yarım vuruş bekle, sesi kesme. Bir, iki, üçte sırasıyla hafif, dolgun, hafif çal. Dörtte dinle.",
+          "bak": "İlk ve son vuruşlar birbirine benziyor mu?",
+          "kurtarma": "Vurgu kaybolursa dıştaki iki vuruşu hafiflet.",
+          "ipucu": "İkiyi içinden vurgula.",
+          "kontrol": "Ortadaki ses öne çıkıyor.",
+          "en": {
+            "baslik": "Accent the middle sound",
+            "anlatim": "Play D-T-D---. For D, tap the outer wall lightly with the padded side of the mallet and pull away. For T, use the padded side at the same spot with a little more force. On each dash, wait half a beat and let the sound ring. Play light, fuller, light on one, two and three. Listen on four.",
+            "bak": "Do the first and last taps sound alike?",
+            "kurtarma": "If the accent disappears, soften the first and last taps.",
+            "ipucu": "Stress two silently."
+          },
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 52
+          }
+        }
+      ]
+    },
+    {
+      "id": "singing-bowl-4",
+      "enstruman": "singing-bowl",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Kenar boyunca ilk tur",
+      "en": "First trip around the rim",
+      "alt": "Ahşap yanla hafifçe vur, sonra kolunla daire çiz",
+      "alt_en": "Tap gently with the wooden side, then circle with your arm",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kalem gibi tut",
+          "anlatim": "Tokmağı ortasından başparmağınla işaret parmağın arasına al. Kaplı uç yukarıda, bu iki parmağın arasındaki kıvrıma dayansın. Çıplak ahşap uç aşağı baksın.",
+          "bak": "Ahşap uç aşağıda mı?",
+          "kontrol": "Kaplı uç yukarıda, tokmak dik duruyor.",
+          "kurtarma": "Kaplı uç aşağıdaysa tokmağı ters çevir.",
+          "ipucu": "Kalem tutuşunu hatırla.",
+          "en": {
+            "baslik": "Hold it like a pen",
+            "anlatim": "Hold the middle of the mallet between your thumb and index finger. Rest the padded end in the web between those fingers, pointing up. Point the bare wood down.",
+            "ipucu": "Think of holding a pen.",
+            "bak": "Is the wooden end down?",
+            "kurtarma": "If the padded end points down, flip the mallet over."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ahşap yanla tek ses",
+          "anlatim": "D------- desenini çal. D için tokmağın ahşap yanıyla dış duvara çok hafif vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Kalem tutuşuyla tokmağı dik tut. Ağızdan yaklaşık 2,5 cm aşağıya yandan vur. Ses rahatsız ederse dur.",
+          "bak": "Ahşabın yan yüzü mü değdi?",
+          "kurtarma": "Ses sertse duvara daha yakın başla.",
+          "ipucu": "Ahşap uç aşağıda kalsın.",
+          "kontrol": "Tek bir hafif vuruş duyuluyor.",
+          "en": {
+            "baslik": "One tap with the wooden side",
+            "anlatim": "Play D-------. For D, tap the outer wall very lightly with the wooden side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Keep the mallet upright in your pen grip. Tap from the side about 2.5 cm below the rim. Stop if the sound is uncomfortable.",
+            "bak": "Did the side of the wood make contact?",
+            "kurtarma": "If it sounds harsh, start closer to the wall.",
+            "ipucu": "Keep the wooden end down."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dik tutuşu koru",
+          "anlatim": "D-----D- desenini çal. D için tokmağın ahşap yanıyla dış duvara çok hafif vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Birde vur, iki ve üçte tokmağı dik tutarak bekle. Dörtte aynı yere vur. Çınlama bitince kenar çalışmasına geç.",
+          "bak": "Beklerken tokmak eğiliyor mu?",
+          "kurtarma": "Uç değerse kalem tutuşunu yeniden kur.",
+          "ipucu": "Bileğini sabit tut.",
+          "kontrol": "İki vuruşta da ahşap yan aynı yüksekliğe değiyor.",
+          "en": {
+            "baslik": "Keep the mallet upright",
+            "anlatim": "Play D-----D-. For D, tap the outer wall very lightly with the wooden side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Tap on one, hold the mallet upright through two and three, then tap the same spot on four. Let the ring fade before working on the rim.",
+            "bak": "Does the mallet tilt as you wait?",
+            "kurtarma": "If the tip hits, reset your pen grip.",
+            "ipucu": "Keep your wrist steady."
+          },
+          "hedef": {
+            "desen": "D-----D-",
+            "bolum": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Teması bul",
+          "anlatim": "Tokmağın ahşap yanını sana yakın ağız kenarına dışarıdan daya. Ahşap hem kenara hem de hemen altındaki dış duvara değsin.",
+          "bak": "Tokmak çanağın içine eğiliyor mu?",
+          "kontrol": "Dik tokmağın ahşap yanı dışarıdan kenara değiyor.",
+          "kurtarma": "Yalnızca üst kenara değiyorsa tokmağı dikleştir.",
+          "ipucu": "Temas dışarıda kalsın.",
+          "en": {
+            "baslik": "Find the contact point",
+            "anlatim": "Rest the wooden side against the outside of the rim nearest you. Let the wood touch both the rim and the wall just below it.",
+            "ipucu": "Keep contact on the outside.",
+            "bak": "Is the mallet leaning into the bowl?",
+            "kurtarma": "If only the top edge touches, straighten the mallet."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir tur çiz",
+          "anlatim": "Yukarıdan bakınca saat yönünde yavaşça bir tur çiz. Sana en yakın noktadan sola doğru başla. Bileğini sabit tutup bütün kolunu hareket ettir. Başladığın yere dönünce tokmağı ayır.",
+          "bak": "Uzak kenarda da temas sürüyor mu?",
+          "kontrol": "Tokmak çanağın dışını izleyip başlangıca dönüyor.",
+          "kurtarma": "Uzak tarafta kopuyorsa yavaşla ve kolunla o kısmı tekrar geç.",
+          "ipucu": "Bu turda hareketi izle.",
+          "en": {
+            "baslik": "Make one circle",
+            "anlatim": "Make one slow clockwise circle as seen from above. Start at the nearest point and move left. Keep your wrist steady and move your whole arm. Lift away when you get back to the start.",
+            "ipucu": "Focus on the movement this time.",
+            "bak": "Does contact continue along the far side?",
+            "kurtarma": "If you lose contact on the far side, slow down and guide your arm over that section again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "singing-bowl-5",
+      "enstruman": "singing-bowl",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Çınlamayı uzat",
+      "en": "Sustain the ring",
+      "alt": "Vuruş aralarını değiştir, sonra çınlamayı sürterek uzat",
+      "alt_en": "Vary the spacing of taps, then sustain the ring by rubbing the rim",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki eşit aralık",
+          "anlatim": "D---D--- desenini çal. D için tokmağın ahşap yanıyla dış duvara çok hafif vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Kalem tutuşuyla ağızdan yaklaşık 2,5 cm aşağıda bir ve üçte çal. İki ve dörtte çınlamayı dinle.",
+          "bak": "İkinci vuruşta ses sertleşti mi?",
+          "kurtarma": "İkinci ses sertse tokmağı daha az geri çek.",
+          "ipucu": "Tokmağı dik tut.",
+          "kontrol": "İki ses de yumuşak başlıyor.",
+          "en": {
+            "baslik": "Two equal intervals",
+            "anlatim": "Play D---D---. For D, tap the outer wall very lightly with the wooden side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. Use a pen grip and play about 2.5 cm below the rim on one and three. Listen to the ring on two and four.",
+            "bak": "Did the second tap sound harsh?",
+            "kurtarma": "If the second sound is harsh, pull back less.",
+            "ipucu": "Keep the mallet upright."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vuruşları yaklaştır",
+          "anlatim": "D-D----- desenini çal. D için tokmağın ahşap yanıyla dış duvara çok hafif vurup geri çek. Her çizgide yarım vuruş bekle, sesi kesme. Bu kez bir ve ikide vur. Üç ve dörtte ahşap yanı dış kenara yaklaştır ama henüz değdirme.",
+          "bak": "Yaklaşırken çınlama sürüyor mu?",
+          "kurtarma": "Takırtı varsa kenarla arada biraz boşluk bırak.",
+          "ipucu": "Son iki sayıda acele etme.",
+          "kontrol": "İki yakın vuruştan sonra yeni bir temas sesi gelmiyor.",
+          "en": {
+            "baslik": "Bring the taps closer",
+            "anlatim": "Play D-D-----. For D, tap the outer wall very lightly with the wooden side of the mallet and pull away. On each dash, wait half a beat and let the sound ring. This time tap on one and two. On three and four, bring the wooden side close to the outer rim without touching it yet.",
+            "bak": "Does the ring continue as you approach?",
+            "kurtarma": "If you hear a rattle, leave a little space at the rim.",
+            "ipucu": "Take your time over the last two beats."
+          },
+          "hedef": {
+            "desen": "D-D-----",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sesi büyüt",
+          "anlatim": "Kalem tutuşunu koru. Tokmağın ahşap yanıyla dış duvara çok hafif vur. Ses sürerken ahşabı dış kenara getir ve değer değmez saat yönünde dönmeye başla. Dış kenarda saat yönünde beş yavaş tur çiz. Baskıyı eşit tut. Sürtünme sesinin içinden yavaşça büyüyen, uzayan çınlamayı dinle.",
+          "bak": "Sürtünmenin üstünde uzayan bir ses var mı?",
+          "kontrol": "Tur devam ederken belirgin bir çınlama duyuluyor.",
+          "kurtarma": "Yalnız sürtünme duyarsan ahşabın kenarın hemen altına da değmesini sağla.",
+          "ipucu": "Her turda aynı baskı.",
+          "en": {
+            "baslik": "Let the sound grow",
+            "anlatim": "With a pen grip, tap the outer wall very lightly with the wooden side. While the bowl rings, bring the wood to the outer rim and start circling clockwise as soon as it touches. Make five slow clockwise circles along the outer rim. Keep the pressure even. Listen for a sustained tone that gradually grows louder over the rubbing sound.",
+            "ipucu": "Use even pressure throughout.",
+            "bak": "Is there a sustained tone above the rubbing sound?",
+            "kurtarma": "If you hear only rubbing, make sure the wood also touches just below the rim."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Takırtıyı dinle",
+          "anlatim": "Bir kez daha hafif vurup dış kenarda dön. Çınlama belirginleşince biraz yavaşla. Takırtı duyarsan biraz daha yavaşla ve baskıyı sabit tut.",
+          "bak": "Ahşap kenarda sıçrıyor mu?",
+          "kontrol": "Çınlama art arda gelen tıklarla bölünmeden sürüyor.",
+          "kurtarma": "Temas koparsa tokmağı dikleştir ve kolunla daha yavaş dön.",
+          "ipucu": "Ses yükselirken hızlanma.",
+          "en": {
+            "baslik": "Listen for chatter",
+            "anlatim": "Tap lightly again and circle the outer rim. Slow down a little as the ring becomes clear. If you hear chatter, slow down a little more and keep the pressure steady.",
+            "ipucu": "Resist speeding up as the sound grows.",
+            "bak": "Is the wood bouncing against the rim?",
+            "kurtarma": "If contact breaks, straighten the mallet and circle more slowly with your arm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "singing-bowl-6",
+      "enstruman": "singing-bowl",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Vuruş ve cevap",
+      "en": "Tap and response",
+      "alt": "Kısa vuruşlara kenarda uzayan bir sesle cevap ver",
+      "alt_en": "Answer short taps with a sustained rim tone",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki sesle sor",
+          "anlatim": "D-T----- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. T için aynı yere kaplı yanla biraz daha dolgun vur. Her çizgide yarım vuruş bekle, sesi kesme. Seçtiğin noktada birde hafif, ikide biraz daha dolgun çal. Üç ve dörtte dinle.",
+          "bak": "İkinci ses öne çıkıyor mu?",
+          "kurtarma": "Ses sertleşirse iki vuruşu da hafiflet.",
+          "ipucu": "İkiden sonra tokmağı çek.",
+          "kontrol": "İki vuruşu uzun bir çınlama izliyor.",
+          "en": {
+            "baslik": "Ask with two taps",
+            "anlatim": "Play D-T-----. For D, tap the outer wall lightly with the padded side of the mallet and pull away. For T, use the padded side at the same spot with a little more force. On each dash, wait half a beat and let the sound ring. At your chosen spot, play lightly on one and a little more fully on two. Listen on three and four.",
+            "bak": "Does the second sound stand out?",
+            "kurtarma": "If it sounds harsh, soften both taps.",
+            "ipucu": "Pull away after two."
+          },
+          "hedef": {
+            "desen": "D-T-----",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Arayı açarak cevapla",
+          "anlatim": "T---D--- desenini çal. D için tokmağın kaplı yanıyla dış duvara hafifçe vurup geri çek. T için aynı yere kaplı yanla biraz daha dolgun vur. Her çizgide yarım vuruş bekle, sesi kesme. Birde dolgun, üçte hafif çal. Son çınlama tamamen sönünce içinden yavaşça bir, iki diye say.",
+          "bak": "İki sayıya başlamadan ses bitti mi?",
+          "kurtarma": "Hâlâ ses duyuyorsan ses bitince yeniden say.",
+          "ipucu": "Sessizliğe de yer ver.",
+          "kontrol": "Son hafif vuruşu çınlama ve ardından kısa bir sessizlik izliyor.",
+          "en": {
+            "baslik": "Answer with wider spacing",
+            "anlatim": "Play T---D---. For D, tap the outer wall lightly with the padded side of the mallet and pull away. For T, use the padded side at the same spot with a little more force. On each dash, wait half a beat and let the sound ring. Play a fuller tap on one and a light tap on three. After the last ring fades completely, slowly count one, two to yourself.",
+            "bak": "Was the bowl silent before you counted to two?",
+            "kurtarma": "If you still hear the ring, count again once it fades.",
+            "ipucu": "Leave room for silence."
+          },
+          "hedef": {
+            "desen": "T---D---",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Vurmadan cevap ver",
+          "anlatim": "Kaplı ucu yukarı çevir. Bu kez doğrudan ahşap yanla dış kenarda saat yönünde yavaşça dön. Ses belirginleşince bir tur daha çiz ve tokmağı ayır.",
+          "bak": "Ses bir vuruş olmadan yavaşça yükseliyor mu?",
+          "kontrol": "Sürtünmeden doğan ses yavaşça belirginleşiyor.",
+          "kurtarma": "Ses başlamazsa önceki dersteki gibi çok hafif vurup hemen dön.",
+          "ipucu": "İlk birkaç tur sessiz geçebilir.",
+          "en": {
+            "baslik": "Answer without tapping",
+            "anlatim": "Turn the padded end up. This time start circling slowly clockwise on the outer rim with the wooden side alone. Once the tone is clear, make one more circle and lift away.",
+            "ipucu": "The first few circles may be quiet.",
+            "bak": "Does the sound swell gradually without a tap?",
+            "kurtarma": "If the tone won't start, tap very lightly and circle immediately as in the previous lesson."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkisini birleştir",
+          "anlatim": "Ses bitince baştan çal. Kaplı yanla bir kez vur. Çınlama sönünce iki sayı bekle. Ahşap yanla dış kenarda saat yönünde dön. Ses yükselince bir tur daha yap, tokmağı çek ve son çınlamayı dinle.",
+          "bak": "İki sesin başlangıcı nasıl farklılaşıyor?",
+          "kontrol": "Önce belirgin bir vuruş, kısa bir sessizlik ve ardından büyüyen bir ses duyuluyor.",
+          "kurtarma": "Geçişte acele ediyorsan sessizliği uzatıp kalem tutuşunu yeniden kur.",
+          "ipucu": "Vur, bekle, daire çiz, dinle.",
+          "en": {
+            "baslik": "Put both parts together",
+            "anlatim": "Once the sound fades, start again. Tap once with the padded side. Wait two counts after the ring fades. Circle clockwise along the outer rim with the wooden side. When the tone swells, make one more circle, pull away and listen to the final ring.",
+            "ipucu": "Tap, pause, circle, listen.",
+            "bak": "How do the two sounds begin differently?",
+            "kurtarma": "If the transition feels rushed, extend the silence and reset your pen grip."
+          }
+        }
+      ]
+    }
+  ]
+}

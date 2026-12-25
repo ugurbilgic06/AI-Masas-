@@ -1,0 +1,430 @@
+{
+  "dersler": [
+    {
+      "id": "madal-1",
+      "enstruman": "madal",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Madal’ın iki sesi",
+      "en": "Two sounds of the Madal",
+      "alt": "Davulu yerleştir ve iki deriyi dinle",
+      "alt_en": "Position the drum and listen to both heads",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Küçük deri sağda",
+          "anlatim": "İki derili geleneksel Nepal Madalıyla başlayalım. Askıyı belinden geçir. Davulu önünde yatay tut. Küçük deri sağında, büyük deri solunda olsun.",
+          "bak": "Küçük deri sağ elin yanında mı?",
+          "kontrol": "Gövde yatay, geniş uç solda.",
+          "kurtarma": "Uçlar tersse davulu yatay düzlemde yarım tur çevir.",
+          "ipucu": "Kendi sağına bak.",
+          "en": {
+            "baslik": "Small head on the right",
+            "anlatim": "Start with a traditional two-headed Nepali Madal. Put the strap around your waist. Hold the drum horizontally in front of you, small head on your right and large head on your left.",
+            "ipucu": "Look to your own right.",
+            "bak": "Is the small head next to your right hand?",
+            "kurtarma": "If the ends are reversed, turn the drum halfway around horizontally."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Siyah merkezleri bul",
+          "anlatim": "Her derinin ortasındaki siyah bölüme khari denir. Vurmadan sağ işaret parmağınla küçük derinin kharisini göster. Solda başparmak dışındaki dört parmağını birleştirip büyük derinin merkezine yönelt.",
+          "bak": "Sol başparmak ayrı mı?",
+          "kontrol": "Sağ işaret parmağı ve soldaki dört parmak siyah alanlara dönük.",
+          "kurtarma": "Açık renkli deriyi gösteriyorsan parmaklarını siyah dairenin ortasına kaydır.",
+          "ipucu": "Sağda tek parmak, solda dört.",
+          "en": {
+            "baslik": "Find the black centres",
+            "anlatim": "The black patch on each head is called khari. Without striking, point your right index finger at the small head’s khari. On the left, bring all four fingers together, excluding the thumb, and aim at the large head’s centre.",
+            "ipucu": "One finger on the right, four on the left.",
+            "bak": "Is the left thumb separate?",
+            "kurtarma": "If you are pointing at pale skin, move your fingers to the middle of the black circle."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kulakla kontrol et",
+          "anlatim": "Ritme geçmeden önce küçük derinin siyah merkezine sağ işaret parmağınla hafifçe vurup hemen çek. Büyük deride sol elinin dört parmağıyla aynısını yap. Sağdaki ses daha ince mi? Elin ağrırsa dur.",
+          "bak": "Parmaklar vuruştan hemen sonra ayrılıyor mu?",
+          "kontrol": "Sağdan ince, soldan kalın bir ses duyuluyor.",
+          "kurtarma": "Sesler ayırt edilmiyorsa parmaklarını hemen çekerek tekrar dene. Fark hâlâ yoksa devam etmeden akordu bir Madal öğretmenine kontrol ettir.",
+          "ipucu": "Önce sağı, sonra solu dinle.",
+          "en": {
+            "baslik": "Check tuning by ear",
+            "anlatim": "Before playing a rhythm, lightly tap the black centre of the small head with your right index finger and lift it immediately. Do the same with your four left fingers on the large head. Is the right sound higher? Stop if your hand hurts.",
+            "ipucu": "Listen to the right, then the left.",
+            "bak": "Do the fingers lift immediately after contact?",
+            "kurtarma": "If the sounds are hard to distinguish, try lifting your fingers immediately. If there is still no difference, have a Madal teacher check the tuning before continuing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "madal-2",
+      "enstruman": "madal",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sağ elde Tang ve Tak",
+      "en": "Tang and Tak in the right hand",
+      "alt": "Aynı deride çınlayan ve kısa sesler çıkar",
+      "alt_en": "Make ringing and short sounds on one head",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tang sesini uzat",
+          "anlatim": "T, açık Tang vuruşu. Dörde kadar eşit aralıklarla say. Bir ve üçte sağ işaret parmağınla küçük derinin siyah merkezine vurup hemen çek. İki ve dörtte sesi dinle.",
+          "bak": "İşaret parmağı deriden ayrılıyor mu?",
+          "kontrol": "Tang, parmak kalkınca çınlıyor.",
+          "kurtarma": "Ses kesiliyorsa parmağını deride bekletme.",
+          "ipucu": "Çizgide yeni vuruş yok.",
+          "en": {
+            "baslik": "Let Tang ring",
+            "anlatim": "T means an open Tang. Count evenly to four. On one and three, strike the small head’s black centre with your right index finger and lift immediately. Listen on two and four.",
+            "ipucu": "A dash means no new stroke.",
+            "bak": "Does the index finger leave the head?",
+            "kurtarma": "If the sound cuts off, lift your finger sooner."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tak sesini kes",
+          "anlatim": "K, kapalı Tak vuruşu. Sağ orta, yüzük ve serçe parmaklarını birleştir. Bir ve üçte küçük derinin siyah merkezine birlikte vur. Parmakların sesi kesene kadar deride kalsın. İki ve dörtte kaldır.",
+          "bak": "Üç parmak deriye aynı anda değiyor mu?",
+          "kontrol": "Tak, Tang’dan kısa duyuluyor.",
+          "kurtarma": "Ses uzuyorsa üç parmağı vuruştan hemen sonra kaldırma.",
+          "ipucu": "Üç parmak birlikte kalsın.",
+          "en": {
+            "baslik": "Cut Tak short",
+            "anlatim": "K means a closed Tak. Bring your right middle, ring and little fingers together. On one and three, strike the small head’s black centre with them together. Keep contact until the sound stops. Lift on two and four.",
+            "ipucu": "Keep the three fingers together.",
+            "bak": "Do all three fingers touch together?",
+            "kurtarma": "If the sound rings, keep the three fingers down after striking."
+          },
+          "hedef": {
+            "desen": "K-K-",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık ve kapalıyı sırala",
+          "anlatim": "Yavaşça Tang, Tak, Tang, Tak de. Şimdi her heceye bir vuruş koy. Tang için işaret parmağını çek, Tak için diğer üç parmağı deride tut.",
+          "bak": "Tak’tan sonra üç parmak yeni Tang’a yer açıyor mu?",
+          "kontrol": "Uzun ve kısa sesler sırayla duyuluyor.",
+          "kurtarma": "İkisi de kısa çıkarsa Tak’tan kalan parmaklarını Tang’dan önce kaldır.",
+          "ipucu": "Çınlat, kes, çınlat, kes.",
+          "en": {
+            "baslik": "Alternate open and closed",
+            "anlatim": "Slowly say Tang, Tak, Tang, Tak. Now play one stroke per syllable. Lift the index finger for Tang and leave the other three fingers on the head for Tak.",
+            "ipucu": "Ring, stop, ring, stop.",
+            "bak": "Do the three fingers lift to make room for the next Tang?",
+            "kurtarma": "If both sound short, lift the fingers from Tak before playing Tang."
+          },
+          "hedef": {
+            "desen": "TKTK",
+            "bolum": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "madal-3",
+      "enstruman": "madal",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol elde Ghin ve Kha",
+      "en": "Ghin and Kha in the left hand",
+      "alt": "Dört parmakla kalın sesin süresini değiştir",
+      "alt_en": "Use four fingers to vary the length of the low sound",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Ghin sesini dinle",
+          "anlatim": "D, açık Ghin vuruşu. Sol işaret, orta, yüzük ve serçe parmaklarını birleştir. Bir ve üçte büyük derinin siyah merkezine vurup hemen çek. İki ve dörtte dinle.",
+          "bak": "Dört parmak birlikte kalkıyor mu?",
+          "kontrol": "Kalın ses vuruştan sonra sürüyor.",
+          "kurtarma": "Ses boğuksa serçe parmağının da kalktığını kontrol et.",
+          "ipucu": "Başparmağı dışarıda tut.",
+          "en": {
+            "baslik": "Listen to Ghin",
+            "anlatim": "D means an open Ghin. Bring your left index, middle, ring and little fingers together. Strike the large head’s black centre on one and three and lift immediately. Listen on two and four.",
+            "ipucu": "Leave the thumb out.",
+            "bak": "Do all four fingers lift together?",
+            "kurtarma": "If it sounds muffled, check that your little finger lifts too."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kha ile sesi durdur",
+          "anlatim": "H, kapalı Kha vuruşu. Bir ve üçte aynı dört sol parmakla büyük derinin siyah merkezine vur. Bu kez parmakları deride bırak. İki ve dörtte kaldır.",
+          "bak": "Sol parmaklar vuruştan sonra deride mi?",
+          "kontrol": "Kalın ses kısa kesiliyor.",
+          "kurtarma": "Çınlama sürerse dört parmağın da siyah alana değdiğine bak.",
+          "ipucu": "Sesi temasla kes.",
+          "en": {
+            "baslik": "Stop the sound with Kha",
+            "anlatim": "H means a closed Kha. On one and three, strike the large head’s black centre with the same four left fingers. This time leave them on the head. Lift on two and four.",
+            "ipucu": "Use contact to stop the sound.",
+            "bak": "Do the left fingers stay on the head after impact?",
+            "kurtarma": "If ringing continues, check that all four fingers touch the black patch."
+          },
+          "hedef": {
+            "desen": "H-H-",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kısa sesin arasından geç",
+          "anlatim": "Dörde sayarak solda Ghin, Kha, Kha, Ghin çal. İki ve üçteki Kha vuruşlarının arasında parmaklarını kaldırıp yeniden vur.",
+          "bak": "İki Kha ayrı ayrı duyuluyor mu?",
+          "kontrol": "Baştaki ve sondaki Ghin çınlıyor, ortada iki kısa ses var.",
+          "kurtarma": "Ortada tek ses duyarsan sadece iki ve üçü yavaşça çalış.",
+          "ipucu": "Ortada iki kısa ses var.",
+          "en": {
+            "baslik": "Play two short sounds in a row",
+            "anlatim": "Count to four and play Ghin, Kha, Kha, Ghin on the left. Lift your fingers between the Kha strokes on two and three and strike again.",
+            "ipucu": "Two short sounds in the middle.",
+            "bak": "Can you hear two distinct Kha strokes?",
+            "kurtarma": "If you hear only one middle sound, practise just beats two and three slowly."
+          },
+          "hedef": {
+            "desen": "DHHD",
+            "bolum": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "madal-4",
+      "enstruman": "madal",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Elden ele ritim",
+      "en": "Pass the beat between hands",
+      "alt": "Dört sayıda el değiştir ve boşluk bırak",
+      "alt_en": "Switch hands and leave space over four beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soldan sağa",
+          "anlatim": "Bir ve üçte solda Ghin, iki ve dörtte sağda Tang çal. İki el de vurunca hemen kalksın. Aynı hızda bir tur daha çal.",
+          "bak": "Eller sırayla mı vuruyor?",
+          "kontrol": "Kalın ve ince sesler eşit aralıklarla değişiyor.",
+          "kurtarma": "Eller birlikte vuruyorsa önce sol, sağ diye sayarak çal.",
+          "ipucu": "Kalın, ince, kalın, ince.",
+          "en": {
+            "baslik": "Left to right",
+            "anlatim": "Play Ghin on the left on one and three, Tang on the right on two and four. Lift each hand immediately after striking. Repeat at the same speed.",
+            "ipucu": "Low, high, low, high.",
+            "bak": "Are the hands taking turns?",
+            "kurtarma": "If the hands land together, say left, right as you play."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte bekle",
+          "anlatim": "Birde sol Ghin, ikide sağ Tang çal. Üçü sesli say ama vurma. Dörtte yine sağ Tang çal.",
+          "bak": "Üçte eller deriden uzak mı?",
+          "kontrol": "İki Tang arasında bir sayılık boşluk var.",
+          "kurtarma": "Son Tang erken gelirse önce Tang, bekle, Tang diyerek iki, üç ve dördü çalış.",
+          "ipucu": "Üçü de say.",
+          "en": {
+            "baslik": "Wait on three",
+            "anlatim": "Play left Ghin on one and right Tang on two. Say three aloud without striking. Play right Tang again on four.",
+            "ipucu": "Count three too.",
+            "bak": "Are both hands off the heads on three?",
+            "kurtarma": "If the last Tang comes early, practise beats two, three and four by saying Tang, wait, Tang."
+          },
+          "hedef": {
+            "desen": "DT-T",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluktan sonra Tak",
+          "anlatim": "Birde sol Ghin, ikide sağ Tang çal. Üçte bekle, dörtte sağ Tak ile sesi kes. Ara vermeden aynı dört sayıyı tekrarla.",
+          "bak": "Dörtte sağdaki üç parmak deride kalıyor mu?",
+          "kontrol": "Boşluğun ardından kısa Tak ve hemen sonraki sayıda kalın Ghin duyuluyor.",
+          "kurtarma": "Dönüşte duraksarsan dört, bir diyerek Tak ve Ghin’i bağla.",
+          "ipucu": "Dörtten sonra sol el hazır.",
+          "en": {
+            "baslik": "Play Tak after the gap",
+            "anlatim": "Play left Ghin on one and right Tang on two. Wait on three and cut the sound short with right Tak on four. Repeat the four beats without pausing.",
+            "ipucu": "Have the left hand ready after four.",
+            "bak": "Do the three right fingers stay down on four?",
+            "kurtarma": "If you hesitate at the turn, count four, one and link Tak to Ghin."
+          },
+          "hedef": {
+            "desen": "DT-KDT-K",
+            "bolum": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "madal-5",
+      "enstruman": "madal",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki el aynı anda",
+      "en": "Both hands together",
+      "alt": "Tang ile Ghin’i birleştirip Dhang çal",
+      "alt_en": "Combine Tang and Ghin to play Dhang",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi ayrı hazırla",
+          "anlatim": "Solda dört parmakla açık Ghin çal. Ses azalınca sağ işaret parmağınla açık Tang çal. İki elini de kendi siyah merkezine doğru yeniden hazırla.",
+          "bak": "Sağda yalnız işaret parmağı mı vuruyor?",
+          "kontrol": "Önce kalın, sonra ince bir çınlama duyuluyor.",
+          "kurtarma": "Kısa çıkan sesi tek başına dene ve vurunca hemen çek.",
+          "ipucu": "İki ses de çınlasın.",
+          "en": {
+            "baslik": "Prepare the sounds separately",
+            "anlatim": "Play an open Ghin with four left fingers. As it fades, play an open Tang with your right index finger. Get both hands ready over their own black centres again.",
+            "ipucu": "Let both sounds ring.",
+            "bak": "Is only the index finger striking on the right?",
+            "kurtarma": "Try the shorter sound on its own and lift immediately after striking."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dhang vuruşunu bul",
+          "anlatim": "Birde sol Ghin ve sağ Tang’ı aynı anda çal. Parmaklarını iki deriden de hemen çek. Bu birleşik sesin adı Dhang. İkide dinle, üçte yeniden Dhang çal, dörtte dinle.",
+          "bak": "Eller aynı anda değip kalkıyor mu?",
+          "kontrol": "İnce ve kalın ses birlikte başlıyor.",
+          "kurtarma": "Peş peşe iki ses duyarsan ellerini hazırla ve bir derken ikisini birlikte indir.",
+          "ipucu": "İki el, tek başlangıç.",
+          "en": {
+            "baslik": "Find the Dhang stroke",
+            "anlatim": "On one, play left Ghin and right Tang together. Lift your fingers off both heads immediately. This combined sound is called Dhang. Listen on two, play Dhang again on three and listen on four.",
+            "ipucu": "Two hands, one onset.",
+            "bak": "Do the hands land and lift together?",
+            "kurtarma": "If you hear two successive attacks, get both hands ready and bring them down together as you say one."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek elle yanıt ver",
+          "anlatim": "Birde iki elle Dhang, ikide yalnız sağ elle Tak çal. Üçte iki elle Dhang, dörtte yalnız sol elle Kha çal.",
+          "bak": "Tek elle çalarken öbür el yeni bir vuruş yapıyor mu?",
+          "kontrol": "Her Dhang’dan sonra bir kısa vuruş duyuluyor.",
+          "kurtarma": "Eller karışırsa önce Dhang ve Tak’ı, sonra Dhang ve Kha’yı ayrı çalış.",
+          "ipucu": "Birlikte, sağ, birlikte, sol.",
+          "en": {
+            "baslik": "Answer with one hand",
+            "anlatim": "Play Dhang with both hands on one, then Tak with the right alone on two. Play Dhang with both on three, then Kha with the left alone on four.",
+            "ipucu": "Together, right, together, left.",
+            "bak": "Does the other hand add a stroke during a one-handed beat?",
+            "kurtarma": "If the hands get mixed up, practise Dhang and Tak first, then Dhang and Kha separately."
+          }
+        }
+      ]
+    },
+    {
+      "id": "madal-6",
+      "enstruman": "madal",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sekiz sayılık soru ve cevap",
+      "en": "An eight-beat question and answer",
+      "alt": "İki kısa ritmi birleştir ve başa dön",
+      "alt_en": "Link two short rhythms and loop back",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "Birden dörde say. Solda Ghin, sağda Tang çal. Üçte bekle, dörtte sağda Tak çal. Bu kez saymayı içinden dene.",
+          "bak": "Boşluk üçüncü sayıda mı?",
+          "kontrol": "İnce çınlamadan sonra boşluk, ardından kısa Tak duyuluyor.",
+          "kurtarma": "Boşluk kaybolursa üçü yeniden sesli say.",
+          "ipucu": "Ghin, Tang, bekle, Tak.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Count from one to four. Play left Ghin, then right Tang. Wait on three and play right Tak on four. Try counting silently this time.",
+            "ipucu": "Ghin, Tang, wait, Tak.",
+            "bak": "Is the gap on beat three?",
+            "kurtarma": "If the gap disappears, say three aloud again."
+          },
+          "hedef": {
+            "desen": "DT-K",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Beşten sekize say. Beşte solda kapalı Kha, altıda sağda açık Tang, yedide solda açık Ghin çal. Sekizde Ghin’in çınlamasını dinle.",
+          "bak": "Yedide sol parmaklar hemen kalkıyor mu?",
+          "kontrol": "Beşteki sol ses kısa, yedideki sol ses uzun.",
+          "kurtarma": "İki sol ses aynıysa beşte parmaklarını bırak, yedide hemen çek.",
+          "ipucu": "Kha, Tang, Ghin, bekle.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Count from five to eight. Play closed left Kha on five, open right Tang on six and open left Ghin on seven. Listen to Ghin ring on eight.",
+            "ipucu": "Kha, Tang, Ghin, wait.",
+            "bak": "Do the left fingers lift immediately on seven?",
+            "kurtarma": "If the left sounds match, leave your fingers down on five and lift immediately on seven."
+          },
+          "hedef": {
+            "desen": "HTD-",
+            "bolum": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sekizden bire dön",
+          "anlatim": "Birden sekize sayarak çal. Ghin, Tang, bekle, Tak, Kha, Tang, Ghin, bekle. Sekiz biter bitmez solda Ghin ile başa dön. İkinci turun sekizinde bitir.",
+          "bak": "Dörtte sağ Tak’tan beşte sol Kha’ya geçiliyor mu?",
+          "kontrol": "Ortada art arda iki kısa vuruş var. Yeni turdan önce bir sayı boş kalıyor.",
+          "kurtarma": "Başa erken dönüyorsan yedi, sekiz, bir say. Solda Ghin çal, bekle, yine Ghin çal.",
+          "ipucu": "Üç ve sekizde vurma.",
+          "en": {
+            "baslik": "Return from eight to one",
+            "anlatim": "Count from one to eight as you play. Ghin, Tang, wait, Tak, Kha, Tang, Ghin, wait. As soon as eight ends, start again with left Ghin. Finish on eight of the second round.",
+            "ipucu": "Skip the strokes on three and eight.",
+            "bak": "Does right Tak on four lead into left Kha on five?",
+            "kurtarma": "If you restart early, count seven, eight, one. Play left Ghin, wait, then play left Ghin again."
+          },
+          "hedef": {
+            "desen": "DT-KHTD-",
+            "bolum": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

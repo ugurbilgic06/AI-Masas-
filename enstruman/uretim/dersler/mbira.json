@@ -1,0 +1,430 @@
+{
+  "dersler": [
+    {
+      "id": "mbira-1",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Mbira elde nasıl durur?",
+      "en": "Holding the mbira",
+      "alt": "Üç dil sırasını tanı ve akordu kontrol et.",
+      "alt_en": "Identify the three rows and check the tuning.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dilleri kendine çevir",
+          "anlatim": "Zimbabve’nin Shona çalgısı mbira dzavadzimu ile başlayacağız. Otur, metal diller sana baksın. Tahtanın alt kenarını dizine dayayıp tahtayı dik tut. Solda iki sıra, sağda tek sıra bul.",
+          "bak": "Tahta dik mi?",
+          "kontrol": "Öğrenci soldaki iki sırayı ve sağdaki tek sırayı gösteriyor.",
+          "kurtarma": "Sıralar ters görünüyorsa parmak deliğini sağ alta getir.",
+          "ipucu": "Solda çift, sağda tek.",
+          "en": {
+            "baslik": "Face the keys toward you",
+            "anlatim": "We’ll start with the mbira dzavadzimu of the Shona people of Zimbabwe. Sit with the metal keys facing you. Rest the bottom edge on your knee and hold the board upright. Find two rows on your left and one on your right.",
+            "bak": "Is the board upright?",
+            "kurtarma": "If the rows look reversed, turn the board so the finger hole is at the bottom right.",
+            "ipucu": "Two rows on the left, one on the right."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ellerini yerleştir",
+          "anlatim": "Sağ serçe parmağını sana bakan yüzden arkaya doğru delikten geçir. Sağ orta ve yüzük parmaklarınla tahtayı arkadan destekle. Sol kenarı sol elinin parmak uçlarıyla tut. Başparmaklarını serbestçe oynat.",
+          "bak": "Sağ bilek geriye bükülüyor mu?",
+          "kontrol": "Başparmaklar hareket ederken tahta yerinde kalıyor.",
+          "kurtarma": "Bileğin bükülüyorsa ağırlığı dizine ver. Elin ağrırsa ara ver.",
+          "ipucu": "Tahtayı sıkmadan destekle.",
+          "en": {
+            "baslik": "Place your hands",
+            "anlatim": "Slip your right little finger through the hole from the side facing you toward the back. Support the back with your right middle and ring fingers. Hold the left edge with your left fingertips. Wiggle both thumbs freely.",
+            "bak": "Is the right wrist bent back?",
+            "kurtarma": "If your wrist bends back, let your knee take the weight. Rest if your hand hurts.",
+            "ipucu": "Support the board with a light grip."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kulaktan kontrol et",
+          "anlatim": "Alıştırmadan önce çalgının akorduna ve ses yüksekliğine uygun bir kayıt aç. Sol alt sıranın en sağındaki dili kayıtta dinle. Sol başparmağının eti ve tırnağı dilin ucuna değsin. Aşağı kaydırıp bırak. İki sesi karşılaştır.",
+          "bak": "Aynı konumdaki dil mi dinleniyor?",
+          "kontrol": "Öğrenci çaldığı sesin örneğe yakın mı, daha ince mi, daha kalın mı duyulduğunu söylüyor.",
+          "kurtarma": "Uygun kayıt yoksa veya ses belirgin biçimde farklıysa dilleri oynatmadan yapımcıdan akordu doğrulamasını iste.",
+          "ipucu": "Önce kayıt, sonra aynı dil.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Before you practice, play a reference recording that matches your instrument’s tuning and pitch level. Listen for the rightmost key of the lower left row. Touch the tip with the pad and nail of your left thumb. Slide down off the key. Compare the two sounds.",
+            "bak": "Are you comparing the same key position?",
+            "kurtarma": "If you lack a matching recording or hear a clear difference, leave the keys in place and ask the maker to check the tuning.",
+            "ipucu": "Reference first, then the same key."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-2",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sol başparmakla iki ses",
+      "en": "Two sounds with the left thumb",
+      "alt": "Dizinde ritmi tut, sonra iki komşu dilde başlangıç sesine dön.",
+      "alt_en": "Tap the rhythm on your thigh, then play two neighboring keys and return to the first.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İçteki dili çal",
+          "anlatim": "Sol alt sıranın en sağındaki dile bu derslerde iç dil diyelim. Sol başparmağının hem eti hem tırnağı ucuna değsin. Aşağı kayıp dili bırak. Sesin sönüşünü dinle.",
+          "bak": "Başparmak dili bıraktı mı?",
+          "kontrol": "Tek bir ses başlıyor ve giderek hafifliyor.",
+          "kurtarma": "Ses hemen kesiliyorsa başparmağını dilin üstüne geri koymadan bekle.",
+          "ipucu": "Çal ve dinle.",
+          "en": {
+            "baslik": "Play the inner key",
+            "anlatim": "We’ll call the rightmost key in the lower left row the inner key. Touch its tip with both the pad and nail of your left thumb. Slide down off the key. Listen as the sound fades.",
+            "bak": "Does the thumb clear the key?",
+            "kurtarma": "If the sound cuts off, wait before putting your thumb back on the key.",
+            "ipucu": "Play and listen."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir dil sola geç",
+          "anlatim": "Mbirayı kenara koy. D-K- desenini dizlerine hafifçe vur (D = sol avuç, K = sol parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. İç dili, sonra aynı sırada hemen solundaki komşusunu sol başparmağınla aşağı çal. Hangisi daha ince geliyor?",
+          "bak": "Başparmak alt sırada mı kalıyor?",
+          "kontrol": "İki ayrı ses duyuluyor.",
+          "kurtarma": "Bir dil atladıysan iç dile dönüp hemen solundaki ucu göster.",
+          "ipucu": "Komşu dil hemen solda.",
+          "en": {
+            "baslik": "Move one key left",
+            "anlatim": "Set the mbira aside. Tap D-K- lightly on your thighs (D = left palm, K = left fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Play the inner key, then its neighbor to the left, sliding your left thumb down on each. Which sounds higher?",
+            "bak": "Does the thumb stay in the lower row?",
+            "kurtarma": "If you skipped a key, return to the inner key and point to the tip just to its left.",
+            "ipucu": "The neighbor is just to the left."
+          },
+          "hedef": {
+            "desen": "D-K-",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Eve dön",
+          "anlatim": "Mbirayı kenara koy. D-K-D--- desenini dizlerine hafifçe vur (D = sol avuç, K = sol parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. Sol başparmağınla birde iç dili, ikide komşuyu, üçte yine iç dili aşağı çal. Dörtte sesi dinle. Baştan al.",
+          "bak": "Dörtte başparmak bekliyor mu?",
+          "kontrol": "Başlangıçtaki ses üçte geri geliyor ve dörtte uzuyor.",
+          "kurtarma": "Dörtte de çalıyorsan o sayıda sesli olarak “bekle” de.",
+          "ipucu": "İç, komşu, iç, bekle.",
+          "en": {
+            "baslik": "Come home",
+            "anlatim": "Set the mbira aside. Tap D-K-D--- lightly on your thighs (D = left palm, K = left fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. With your left thumb, pluck down on the inner key on one, its neighbor on two and the inner key again on three. Let it ring on four. Repeat.",
+            "bak": "Does the thumb pause on four?",
+            "kurtarma": "If you play on four, say “wait” aloud on that beat.",
+            "ipucu": "Inner, neighbor, inner, wait."
+          },
+          "hedef": {
+            "desen": "D-K-D---",
+            "bolum": 2,
+            "tempo": 58
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-3",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki başparmak sırayla",
+      "en": "Taking turns with both thumbs",
+      "alt": "İki elinle önce aralıklı, sonra her vuruşta sırayla çal.",
+      "alt_en": "Alternate hands with pauses, then play on every beat.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sağ elin başlangıç dili",
+          "anlatim": "Sağdaki tek sıranın sol ucundan sağa doğru üç dil say. Bunları sağ başparmak çalar. Bu sıranın en solundaki dile sağ bir diyelim. Sağ birin ucundan sağ başparmağını aşağı kaydır.",
+          "bak": "Sağ başparmak tek sıranın sol ucunda mı?",
+          "kontrol": "Sağ başparmak sağ biri tek başına çalıyor.",
+          "kurtarma": "Çift sıraya geçtiysen tek sırayı sağ kenardan ortaya doğru izle.",
+          "ipucu": "Sağ bir, sağ sıranın en solunda.",
+          "en": {
+            "baslik": "Starting key for the right hand",
+            "anlatim": "Count three keys from the left end of the single row on your right, moving right. The right thumb plays these keys. We’ll call the leftmost key of this row right one. Slide your right thumb down off its tip.",
+            "bak": "Is the right thumb at the left end of the single row?",
+            "kurtarma": "If you reached the double row, trace the single row from the right edge toward the center.",
+            "ipucu": "Right one is the leftmost key of the right row."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol sorar, sağ yanıtlar",
+          "anlatim": "Mbirayı kenara koy. D---T--- desenini dizlerine hafifçe vur (D = sol avuç, T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. Birde sol başparmağınla iç dili, üçte sağ başparmağınla sağ biri aşağı çal. İki ve dörtte dinle.",
+          "bak": "Başparmaklar sırayla mı hareket ediyor?",
+          "kontrol": "Sol sesin ardından sağ ses ayrı duyuluyor.",
+          "kurtarma": "Birlikte çalıyorsan araya bir sayılık bekleme koy.",
+          "ipucu": "Önce sol, sonra sağ.",
+          "en": {
+            "baslik": "Left calls, right answers",
+            "anlatim": "Set the mbira aside. Tap D---T--- lightly on your thighs (D = left palm, T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Pluck the inner key down with your left thumb on one and right one down with your right thumb on three. Listen on two and four.",
+            "bak": "Do the thumbs move in turn?",
+            "kurtarma": "If both sound together, leave a beat between them.",
+            "ipucu": "Left first, then right."
+          },
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört eşit adım",
+          "anlatim": "Mbirayı kenara koy. D-T-D-T- desenini dizlerine hafifçe vur (D = sol avuç, T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. Bir ve üçte sol başparmağınla iç dili, iki ve dörtte sağ başparmağınla sağ biri aşağı çal. Aynı sırayı tekrarla.",
+          "bak": "Her sayıda el değişiyor mu?",
+          "kontrol": "Sol ve sağ sesler eşit aralıklarla birbirini izliyor.",
+          "kurtarma": "Sağ el acele ediyorsa önce çalmadan “sol, sağ, sol, sağ” de.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "en": {
+            "baslik": "Four even beats",
+            "anlatim": "Set the mbira aside. Tap D-T-D-T- lightly on your thighs (D = left palm, T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Pluck down on the inner key with your left thumb on one and three and on right one with your right thumb on two and four. Repeat.",
+            "bak": "Do you change hands on every count?",
+            "kurtarma": "If your right hand rushes, say “left, right, left, right” before playing.",
+            "ipucu": "Left, right, left, right."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-4",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sağ işaret parmağı",
+      "en": "The right index finger",
+      "alt": "Sağ elinle ritmi dizinde dene, sonra sağ üçü aşağı, sağ dördü yukarı çal.",
+      "alt_en": "Tap the rhythm on your right thigh, then pluck right three down and right four up.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üç ile dördü ayır",
+          "anlatim": "Sağdaki tek sırayı soldan sağa say. Üçüncü dil sağ başparmağın çaldığı son dil. Hemen sağındaki dördüncü dili sağ işaret parmağınla göster. Henüz çalma.",
+          "bak": "İki parmak komşu dilleri mi gösteriyor?",
+          "kontrol": "Sağ başparmak üçüncü, sağ işaret parmağı dördüncü dilde.",
+          "kurtarma": "Karışırsa sağ sıranın en solundan yeniden say.",
+          "ipucu": "Sağ üç başparmak, sağ dört işaret.",
+          "en": {
+            "baslik": "Tell three and four apart",
+            "anlatim": "Count the single right row from left to right. The third key is the last one the right thumb plays. Point to the fourth key immediately to its right with your right index finger. Hold off on playing.",
+            "bak": "Are the fingers pointing to neighboring keys?",
+            "kurtarma": "If unsure, count again from the far left of the right row.",
+            "ipucu": "Right three for the thumb, right four for the index."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aşağıdan yukarı çek",
+          "anlatim": "Mbirayı kenara koy. T---T--- desenini dizlerine hafifçe vur (T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. Sağ işaret parmağını sağ dördün serbest ucunun altına getir. Bir ve üçte yukarı çekip bırak. İki ve dörtte dinle.",
+          "bak": "İşaret parmağı yukarı mı hareket ediyor?",
+          "kontrol": "Sağ dörtten tek bir ses duyuluyor.",
+          "kurtarma": "Komşu dil de çalıyorsa parmağını sağ dördün ucunda ortala.",
+          "ipucu": "İşaret parmağı yukarı.",
+          "en": {
+            "baslik": "Pluck upward",
+            "anlatim": "Set the mbira aside. Tap T---T--- lightly on your thighs (T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Place your right index finger under the free tip of right four. Pluck up on one and three. Listen on two and four.",
+            "bak": "Does the index finger move upward?",
+            "kurtarma": "If another key sounds, center your finger under the tip of right four.",
+            "ipucu": "Index finger up."
+          },
+          "hedef": {
+            "desen": "T---T---",
+            "bolum": 2,
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki yönü birleştir",
+          "anlatim": "Mbirayı kenara koy. D-T-D-T- desenini dizlerine hafifçe vur (D = sağ avuç, T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. Sağ üçü sağ başparmakla aşağı, sağ dördü sağ işaret parmağıyla yukarı çal. İkiliyi aynı hızda tekrarla.",
+          "bak": "Sağ başparmak üçüncü dilde kalıyor mu?",
+          "kontrol": "İki ayrı ses duyuluyor ve parmaklar zıt yönlerde hareket ediyor.",
+          "kurtarma": "Takılırsan hareketlerin arasına bir vuruş koy.",
+          "ipucu": "Üç aşağı, dört yukarı.",
+          "en": {
+            "baslik": "Combine the directions",
+            "anlatim": "Set the mbira aside. Tap D-T-D-T- lightly on your thighs (D = right palm, T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Pluck right three down with your right thumb and right four up with your right index finger. Repeat the pair at the same pace.",
+            "bak": "Does the right thumb stay on the third key?",
+            "kurtarma": "If you stumble, leave a beat between strokes.",
+            "ipucu": "Three down, four up."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 54
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-5",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aralara sol eli yerleştir",
+      "en": "Weave in the left hand",
+      "alt": "Sol elin aynı sesi çalsın, sağ elin iki farklı yanıt versin.",
+      "alt_en": "Keep the left key the same and play two different answers with the right hand.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol elle başla",
+          "anlatim": "Mbirayı kenara koy. K-D- desenini dizlerine hafifçe vur (K = sol parmak uçları, D = sağ avuç). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. Sol alt sıranın en sağındaki iç dili sol başparmağınla aşağı çal. Sonraki vuruşta sağ sırada soldan üçüncü dili sağ başparmağınla aşağı çal.",
+          "bak": "Sağ başparmak sağ üçe mi gidiyor?",
+          "kontrol": "Önce sol, ardından sağ başparmak çalıyor.",
+          "kurtarma": "Sağ biri çaldıysan aynı sırada iki dil sağa geç.",
+          "ipucu": "İç, sağ üç.",
+          "en": {
+            "baslik": "Start with the left hand",
+            "anlatim": "Set the mbira aside. Tap K-D- lightly on your thighs (K = left fingertips, D = right palm). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Pluck the rightmost key of the lower left row, the inner key, down with your left thumb. On the next beat pluck the third key from the left in the right row down with your right thumb.",
+            "bak": "Does the right thumb go to right three?",
+            "kurtarma": "If you played right one, move two keys to the right in that row.",
+            "ipucu": "Inner, right three."
+          },
+          "hedef": {
+            "desen": "K-D-",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yanıtı değiştir",
+          "anlatim": "Mbirayı kenara koy. K-T- desenini dizlerine hafifçe vur (K = sol parmak uçları, T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. Sol başparmağınla iç dili aşağı çal. Sonraki vuruşta sağ üçün hemen yanındaki sağ dördü sağ işaret parmağınla yukarı çek.",
+          "bak": "Sağ işaret parmağı dilin altından mı başlıyor?",
+          "kontrol": "İlk ses aynı kalıyor, yanıt değişiyor.",
+          "kurtarma": "Başparmağın da çalıyorsa yalnız sağ dördü dene, sonra iç dili başa ekle.",
+          "ipucu": "İç, sağ dört.",
+          "en": {
+            "baslik": "Change the answer",
+            "anlatim": "Set the mbira aside. Tap K-T- lightly on your thighs (K = left fingertips, T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Pluck the inner key down with your left thumb. On the next beat pluck right four, just to the right of right three, up with your right index finger.",
+            "bak": "Does the right index finger start under the key?",
+            "kurtarma": "If your thumb joins in, try right four alone, then add the inner key at the start.",
+            "ipucu": "Inner, right four."
+          },
+          "hedef": {
+            "desen": "K-T-",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki yanıtı bağla",
+          "anlatim": "Mbirayı kenara koy. K-D-K-T- desenini dizlerine hafifçe vur (K = sol parmak uçları, D = sağ avuç, T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. İç, sağ üç, iç, sağ dört çal. İç dili sol başparmakla, sağ üçü sağ başparmakla aşağı çal. Sağ dördü sağ işaret parmağınla yukarı çek.",
+          "bak": "Bir ve üçte sol başparmak mı çalıyor?",
+          "kontrol": "Aynı sol sesin ardından sırayla iki farklı yanıt duyuluyor.",
+          "kurtarma": "Sıra karışırsa iki çifti ayrı ayrı çal, sonra aradaki beklemeyi kaldır.",
+          "ipucu": "Sol, başparmak, sol, işaret.",
+          "en": {
+            "baslik": "Link the two answers",
+            "anlatim": "Set the mbira aside. Tap K-D-K-T- lightly on your thighs (K = left fingertips, D = right palm, T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Play inner, right three, inner, right four. Pluck the inner key down with your left thumb and right three down with your right thumb. Pluck right four up with your right index finger.",
+            "bak": "Does the left thumb play on one and three?",
+            "kurtarma": "If you lose the order, play each pair separately, then close the gap.",
+            "ipucu": "Left, thumb, left, index."
+          },
+          "hedef": {
+            "desen": "K-D-K-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-6",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Döngüye bir renk kat",
+      "en": "Add a twist to the loop",
+      "alt": "İki turu kesintisiz bağla. İkinci turda yalnız üçüncü sesi değiştir.",
+      "alt_en": "Join two rounds without pausing. Change only the third sound in round two.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dönüşü çalış",
+          "anlatim": "Mbirayı kenara koy. T-K- desenini dizlerine hafifçe vur (T = sağ parmak uçları, K = sol parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. “Dört, bir” diye say. Dörtte sağ dördü sağ işaret parmağınla yukarı çek. Hemen ardından yeni turun ilk vuruşunda iç dili sol başparmağınla aşağı çal.",
+          "bak": "Sağ dörtten sonra sol el hazır mı?",
+          "kontrol": "Sağ dörtten iç dile geçerken fazladan bekleme duyulmuyor.",
+          "kurtarma": "Duraklıyorsan yavaşça “dört, bir” sayarak çal.",
+          "ipucu": "Dörtte işaret, birde sol.",
+          "en": {
+            "baslik": "Practice the turn",
+            "anlatim": "Set the mbira aside. Tap T-K- lightly on your thighs (T = right fingertips, K = left fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Count “four, one”. On four pluck right four up with your right index finger. Go straight into beat one of the next round by plucking the inner key down with your left thumb.",
+            "bak": "Is the left hand ready after right four?",
+            "kurtarma": "If you hesitate, play while counting “four, one” slowly.",
+            "ipucu": "Index on four, left on one."
+          },
+          "hedef": {
+            "desen": "T-K-",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçüncü vuruşu değiştir",
+          "anlatim": "Mbirayı kenara koy. K-D-K-T- desenini dizlerine hafifçe vur (K = sol parmak uçları, D = sağ avuç, T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. İç, sağ üç, komşu, sağ dört çal. Sol başparmağınla birde iç dili, üçte hemen solundaki komşuyu aşağı çal. İkide sağ başparmağınla sağ üçü aşağı, dörtte sağ işaret parmağınla sağ dördü yukarı çal.",
+          "bak": "Sol başparmak üçüncü vuruşta bir dil sola geçiyor mu?",
+          "kontrol": "Birinci ve üçüncü vuruşlarda farklı sol sesler duyuluyor.",
+          "kurtarma": "Sağ elin de değişiyorsa önce sağ üç ve sağ dördü sırayla çal, sonra sol eli ekle.",
+          "ipucu": "İç, sağ üç, komşu, sağ dört.",
+          "en": {
+            "baslik": "Change beat three",
+            "anlatim": "Set the mbira aside. Tap K-D-K-T- lightly on your thighs (K = left fingertips, D = right palm, T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Play inner, right three, neighbor, right four. Pluck down with your left thumb on the inner key on one and its left neighbor on three. On two pluck right three down with your right thumb. On four pluck right four up with your right index finger.",
+            "bak": "Does the left thumb move one key left on beat three?",
+            "kurtarma": "If your right hand changes too, review right three and right four in order, then add the left hand.",
+            "ipucu": "Inner, right three, neighbor, right four."
+          },
+          "hedef": {
+            "desen": "K-D-K-T-",
+            "bolum": 2,
+            "tempo": 58
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki turu döndür",
+          "anlatim": "Mbirayı kenara koy. K-D-K-T-K-D-K-T- desenini dizlerine hafifçe vur (K = sol parmak uçları, D = sağ avuç, T = sağ parmak uçları). Her harf yarım vuruş sürer. “-” işaretinde yarım vuruş boyunca yeni ses çalma. Aynı ritmi mbirada çal. İlk turda iç, sağ üç, iç, sağ dört çal. Durmadan iç, sağ üç, komşu, sağ dört diye devam et. İki turu tekrarla ve son sesi dinle. Sol başparmak iç dili ve komşuyu, sağ başparmak sağ üçü aşağı çalar. Sağ işaret parmağı sağ dördü yukarı çeker.",
+          "bak": "İkinci turdan sonra sol başparmak iç dile dönüyor mu?",
+          "kontrol": "Sağ elin yanıtları aynı kalıyor. Sol elde komşu dil yalnız ikinci turda duyuluyor.",
+          "kurtarma": "Tur değişiminde duruyorsan önce dil adlarını eşit aralıklarla söyle, sonra aynı hızda çal.",
+          "ipucu": "Üçüncü vuruşta ilk turda iç dili, ikinci turda komşuyu çal.",
+          "en": {
+            "baslik": "Loop both rounds",
+            "anlatim": "Set the mbira aside. Tap K-D-K-T-K-D-K-T- lightly on your thighs (K = left fingertips, D = right palm, T = right fingertips). Each letter lasts half a beat. For “-”, let half a beat pass without a new sound. Play the same rhythm on the mbira. Play inner, right three, inner, right four. Go straight into inner, right three, neighbor, right four. Repeat both rounds and listen to the last sound. Pluck down with your left thumb on the inner key and its neighbor and with your right thumb on right three. Pluck right four up with your right index finger.",
+            "bak": "Does the left thumb return to the inner key after round two?",
+            "kurtarma": "If you pause between rounds, say the key names evenly first, then play at that pace.",
+            "ipucu": "On beat three play inner in round one and neighbor in round two."
+          },
+          "hedef": {
+            "desen": "K-D-K-T-K-D-K-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

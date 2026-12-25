@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "tambouras-1",
+      "enstruman": "tambouras",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tamburası tanı",
+      "en": "Meet the tambouras",
+      "alt": "Üç tel grubunu bul, akordu kontrol et ve ilk aşağı vuruşunu çal.",
+      "alt_en": "Find the three courses, check the tuning and play your first downstroke.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üç grubu bul",
+          "anlatim": "Küçük boy Yunan okul Tamburasıyla çalışıyoruz. Birbirine yakın teller bir grup oluşturur. Çalgıyı çalacağın konumda tut. Yere en yakın gruptan başlayıp alt, orta ve üst grubu göster.",
+          "bak": "Grupların arasındaki geniş boşluklar görünüyor mu?",
+          "kontrol": "Parmak alttan üste üç ayrı grubu gösteriyor.",
+          "kurtarma": "Telleri tek tek saydıysan geniş boşlukları sınır al.",
+          "ipucu": "En alttaki grup yere en yakın.",
+          "en": {
+            "baslik": "Find the three courses",
+            "anlatim": "We use a small Greek school tambouras. Closely spaced strings form a course. Hold the instrument in playing position. Starting nearest the floor, point to the bottom, middle and top courses.",
+            "ipucu": "The bottom course is nearest the floor.",
+            "bak": "Can you see the wider gaps between courses?",
+            "kurtarma": "If you counted individual strings, use the wide gaps as boundaries."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "İlk çalışmadan önce öğretmeninle çalgının boyuna uygun akordu doğrula. Perdeye basmadan her teli ayrı ayrı tınlatıp akort cihazına bak. Alt grupta Re, ortada Sol, üstte Do ara. Alt ve üst grupta varsa sarımlı tel aynı gruptaki ince telden bir oktav kalın duyulur.",
+          "bak": "Cihaz alttan üste D, G, C gösteriyor mu?",
+          "kontrol": "Cihazda her grubun harfi görünüyor ve sarımlı tel kendi grubunda daha kalın duyuluyor.",
+          "kurtarma": "Harf ya da oktavdan emin değilsen burguları çevirme. Devam etmeden öğretmenine akordu düzelttir.",
+          "ipucu": "Her çalışmanın başında bu kontrolü yap.",
+          "en": {
+            "baslik": "Listen and check the tuning",
+            "anlatim": "Before your first practice, confirm the tuning for this size with your teacher. Sound each string separately without pressing a fret and check a tuner. Look for D on the bottom course, G in the middle and C on top. On the bottom and top courses, a wound string, if present, sounds an octave below the thin string in its course.",
+            "ipucu": "Repeat this check before each practice.",
+            "bak": "Does the tuner show D, G, C from bottom to top?",
+            "kurtarma": "If unsure of a letter or octave, leave the pegs alone. Have your teacher correct the tuning before continuing."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk pena vuruşu",
+          "anlatim": "“A - - -” desenini çal. İlk vuruştan önce öğretmeninden penayı nasıl tutacağını ve tellere nereden vuracağını göstermesini iste. Sol elinle perdeye basma. Dörde kadar eşit aralıklarla say. Birde sağ elindeki penayı yalnız alt gruptan aşağı geçir (A). Her kısa çizgide yeni bir vuruş yapmadan sesin sönmesini dinle.",
+          "bak": "Pena orta gruba değiyor mu?",
+          "kontrol": "Tek bir vuruş duyuluyor ve pena alt grubun altında duruyor.",
+          "kurtarma": "İki grup duyuyorsan penayı alt gruba daha yakın başlat.",
+          "ipucu": "Kısa bir hareket yeter.",
+          "en": {
+            "baslik": "Your first downstroke",
+            "anlatim": "Play the pattern “A - - -”. Before your first stroke, ask your teacher to show you how to hold the pick and where to strike the strings. Leave the strings open with your left hand. Count evenly to four. On one, move the pick in your right hand down across the bottom course only (A). On each dash, listen to the sound fade without striking again.",
+            "ipucu": "A short stroke is enough.",
+            "bak": "Does the pick touch the middle course?",
+            "kurtarma": "If you hear two courses, start closer to the bottom course."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambouras-2",
+      "enstruman": "tambouras",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Pena geri dönüyor",
+      "en": "The return stroke",
+      "alt": "Alt grupta aşağı ve yukarı vuruşları birleştir.",
+      "alt_en": "Join downstrokes and upstrokes on the bottom course.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Dönüşü duy",
+          "anlatim": "“A - Y -” desenini çal. Akordu kontrol et. Açık alt gruba birde aşağı (A), üçte yukarı (Y) vur. İkide ve dörtte penayı beklet.",
+          "bak": "Pena dönüşte alt grubu geçince duruyor mu?",
+          "kontrol": "Dönüşte de alt grubun sesi duyuluyor.",
+          "kurtarma": "Orta grup da çalıyorsa yukarı hareketi kısalt.",
+          "ipucu": "Yukarı vuruş da ses versin.",
+          "en": {
+            "baslik": "Hear the return",
+            "anlatim": "Play the pattern “A - Y -”. Check the tuning. On the open bottom course, play down on one (A) and up on three (Y). Hold the pick still on two and four.",
+            "ipucu": "Let the upstroke sound too.",
+            "bak": "Does the pick stop just after crossing the bottom course on the way back?",
+            "kurtarma": "If the middle course sounds too, shorten the upstroke."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir çift vuruş",
+          "anlatim": "“A Y - -” desenini çal. Açık alt gruba birde aşağı, ikide yukarı vur. Üç ve dört diye sayarken yeniden vurmadan sesi dinle.",
+          "bak": "İki ses de ilk iki sayıyla birlikte mi başlıyor?",
+          "kontrol": "Birde ve ikide ayrı birer ses duyuluyor. Üçte ve dörtte yeni ses başlamıyor.",
+          "kurtarma": "Dönüş gecikiyorsa daha yavaş say.",
+          "ipucu": "Bir aşağı, iki yukarı.",
+          "en": {
+            "baslik": "A pair of strokes",
+            "anlatim": "Play the pattern “A Y - -”. On the open bottom course, play down on one and up on two. Count three and four and listen without striking again.",
+            "ipucu": "One down, two up.",
+            "bak": "Do the two sounds start on counts one and two?",
+            "kurtarma": "If the return comes late, count more slowly."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki çifti bağla",
+          "anlatim": "“A Y A Y” desenini çal. Bir, iki, bir, iki diye eşit aralıklarla say. Alt grupta aşağı, yukarı, aşağı, yukarı çal. Elin yorulursa ara ver.",
+          "bak": "Yeniden bir demeden önce fazladan bekliyor musun?",
+          "kontrol": "Çiftler arasında ritim kesilmiyor.",
+          "kurtarma": "Arada duruyorsan önce sayarak hareketi tellerin önünde sessizce dene.",
+          "ipucu": "Dönüşten sonra aynı hızla devam et.",
+          "en": {
+            "baslik": "Join two pairs",
+            "anlatim": "Play the pattern “A Y A Y”. Count one, two, one, two evenly. Play down, up, down, up on the bottom course. Take a break if your hand tires.",
+            "ipucu": "Keep the same pace after the upstroke.",
+            "bak": "Is there an extra pause before the second one?",
+            "kurtarma": "If you pause between pairs, count and rehearse the motion silently in front of the strings first."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambouras-3",
+      "enstruman": "tambouras",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Orta grubu ayır",
+      "en": "Isolate the middle course",
+      "alt": "Orta grubu tek başına çal ve sesini alt grupla karşılaştır.",
+      "alt_en": "Play the middle course on its own and compare its sound with the bottom course.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Ortayı hedefle",
+          "anlatim": "“A - A -” desenini çal. Akordu kontrol et. İki geniş boşluk arasındaki açık orta gruba birde ve üçte aşağı vur. İkide ve dörtte penayı tellere değdirmeden başlangıç yerine getir.",
+          "bak": "Pena alt gruba varmadan duruyor mu?",
+          "kontrol": "Pena orta grupla alt grup arasındaki boşlukta duruyor.",
+          "kurtarma": "Alt gruba değdiysen aşağı hareketi küçült.",
+          "ipucu": "Ortadan geç, boşlukta dur.",
+          "en": {
+            "baslik": "Aim for the middle",
+            "anlatim": "Play the pattern “A - A -”. Check the tuning. Play down on the open middle course between the two wide gaps on one and three. On two and four, return the pick to its starting position clear of the strings.",
+            "ipucu": "Cross the middle and stop in the gap.",
+            "bak": "Does the pick stop before reaching the bottom course?",
+            "kurtarma": "If you touched the bottom course, shorten the downstroke."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı çık",
+          "anlatim": "“Y - Y -” desenini çal. Orta grubun hemen altındaki boşluktan başla. Birde ve üçte yalnız açık orta gruba yukarı vur. İkide ve dörtte penayı tellere değdirmeden aynı boşluğa indir.",
+          "bak": "Üst gruba kadar gidiyor musun?",
+          "kontrol": "Yukarı vuruşta yalnız orta grup duyuluyor.",
+          "kurtarma": "Üst grup da duyulursa penayı orta grubun hemen üstünde durdur.",
+          "ipucu": "İki boşluk arasında kal.",
+          "en": {
+            "baslik": "Play upwards",
+            "anlatim": "Play the pattern “Y - Y -”. Start in the gap just below the middle course. On one and three, play up across the open middle course alone. On two and four, lower the pick into the same gap without touching the strings.",
+            "ipucu": "Stay between the two gaps.",
+            "bak": "Are you reaching the top course?",
+            "kurtarma": "If you hear the top course too, stop just above the middle course."
+          },
+          "hedef": {
+            "vurus": "Y - Y -",
+            "olcu": 4,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sesi karşılaştır",
+          "anlatim": "“A Y - - A Y - -” desenini çal. İki kez dörde kadar say. İlk sayımda alt gruba birde aşağı, ikide yukarı vur. Üçte ve dörtte vurmadan orta gruba geç. İkinci sayımda aynı çifti orta grupta çal, üçte ve dörtte dinle. İki grubun sesini karşılaştır.",
+          "bak": "Grup değişince sesin yüksekliği (inceliği ya da kalınlığı) değişiyor mu?",
+          "kontrol": "İki çiftin sesi birbirinden ayırt ediliyor.",
+          "kurtarma": "Farkı duyamıyorsan her gruba birer kez aşağı vurup ayrı ayrı dinle.",
+          "ipucu": "Önce alt, sonra orta.",
+          "en": {
+            "baslik": "Compare the sounds",
+            "anlatim": "Play the pattern “A Y - - A Y - -”. Count to four twice. The first time, play down on one and up on two on the bottom course. Move to the middle course on three and four without striking. The second time, play the same pair in the middle and listen on three and four. Compare the two sounds.",
+            "ipucu": "Bottom first, then middle.",
+            "bak": "Does the pitch change when you switch courses?",
+            "kurtarma": "If the difference is hard to hear, play one downstroke on each course and listen separately."
+          },
+          "hedef": {
+            "vurus": "A Y - - A Y - -",
+            "olcu": 8,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambouras-4",
+      "enstruman": "tambouras",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üst gruba geç",
+      "en": "Reach the top course",
+      "alt": "Üç açık grubu sırayla çal.",
+      "alt_en": "Play all three open courses in order.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Üst grubu dinle",
+          "anlatim": "“A - - -” desenini çal. Akordu kontrol et. Yerden en uzak tel grubunu bul. Perdeye basmadan birde bu gruba aşağı vur. İki, üç, dört diye sayarken yeniden vurmadan sesi dinle.",
+          "bak": "Pena üst gruptan sonra nerede duruyor?",
+          "kontrol": "Pena orta gruba değmeden duruyor.",
+          "kurtarma": "Orta grup da duyuluyorsa penayı üst grubun hemen altındaki boşlukta durdur.",
+          "ipucu": "Üst grup yerden en uzak olan.",
+          "en": {
+            "baslik": "Listen to the top course",
+            "anlatim": "Play the pattern “A - - -”. Check the tuning. Find the course farthest from the floor. Play a downstroke on this open course on one. Count two, three, four and listen without striking again.",
+            "ipucu": "The top course is farthest from the floor.",
+            "bak": "Where does the pick stop after crossing the top course?",
+            "kurtarma": "If the middle course sounds too, stop in the gap just below the top course."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Orta gruptan üst gruba geç",
+          "anlatim": "“A Y - A Y -” desenini çal. Bir, iki, üç diye iki kez say. Önce orta grupta birde aşağı, ikide yukarı vur. Üçte vurmadan üst gruba geç. Aynı çifti üst grupta çal ve üçte bekle.",
+          "bak": "Geçişte fazladan bir ses geliyor mu?",
+          "kontrol": "Grup değiştirirken yeni bir vuruş duyulmuyor.",
+          "kurtarma": "Arada tel sesi geliyorsa yer değiştirirken penayı tellerden uzaklaştır.",
+          "ipucu": "Her çifte aşağı başla.",
+          "en": {
+            "baslik": "Move from the middle course to the top course",
+            "anlatim": "Play the pattern “A Y - A Y -”. Count one, two, three twice. In the middle, play down on one and up on two. Move to the top course on three without striking. Play the same pair on top and wait on three.",
+            "ipucu": "Start each pair with a downstroke.",
+            "bak": "Do you hear an extra sound as you move?",
+            "kurtarma": "If a string sounds in between, lift the pick clear of the strings as you move."
+          },
+          "hedef": {
+            "vurus": "A Y - A Y -",
+            "olcu": 6,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç durak",
+          "anlatim": "“A Y - A Y - A Y -” desenini çal. Alt, orta, üst sırasıyla ilerle. Her grupta birde aşağı, ikide yukarı vur. Üçte vurmadan sıradaki gruba bak. Son üçte sesi dinle.",
+          "bak": "Her çift aynı grupta mı bitiyor?",
+          "kontrol": "Üç ayrı gruptan sırayla birer çift duyuluyor.",
+          "kurtarma": "Bir grubu atlıyorsan çalmadan önce sırasıyla üçünü göster.",
+          "ipucu": "Çifti bitir, sonra yer değiştir.",
+          "en": {
+            "baslik": "Three stops",
+            "anlatim": "Play the pattern “A Y - A Y - A Y -”. Go from bottom to middle to top. On each course, play down on one and up on two. On three, look at the next course without striking. On the final count of three, listen to the sound.",
+            "ipucu": "Finish the pair before moving.",
+            "bak": "Does each pair end on the course where it began?",
+            "kurtarma": "If you skip a course, point to all three in order before playing."
+          },
+          "hedef": {
+            "vurus": "A Y - A Y - A Y -",
+            "olcu": 9,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambouras-5",
+      "enstruman": "tambouras",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Vurguyu taşı",
+      "en": "Carry the accent",
+      "alt": "Aşağı vuruşu belirginleştir ve saymayı sürdür.",
+      "alt_en": "Bring out the downstroke and keep counting.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Güçlü ve hafif",
+          "anlatim": "“A Y” desenini çal. Akordu kontrol et. Açık alt grupta birde aşağı, ikide yukarı vur. Aşağı vuruş biraz daha belirgin, yukarı vuruş hafif olsun.",
+          "bak": "Hafif vuruş hâlâ duyuluyor mu?",
+          "kontrol": "İlk ses daha belirgin ve dönüş sesi duyuluyor.",
+          "kurtarma": "Fark yoksa aşağı vuruşu zorlamadan yukarı vuruşu hafiflet.",
+          "ipucu": "Bir güçlü, iki hafif.",
+          "en": {
+            "baslik": "Strong and light",
+            "anlatim": "Play the pattern “A Y”. Check the tuning. On the open bottom course, play down on one and up on two. Give the downstroke a little more emphasis and keep the upstroke light.",
+            "ipucu": "One strong, two light.",
+            "bak": "Can you still hear the lighter stroke?",
+            "kurtarma": "If they sound alike, lighten the upstroke without forcing the downstroke."
+          },
+          "hedef": {
+            "vurus": "A Y",
+            "olcu": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sayarken geç",
+          "anlatim": "“A Y A Y” desenini çal. Bir, iki, bir, iki say. İlk çifti alt, sonraki çifti orta grupta çal. Her çiftte birde aşağı vurup hafifçe vurgula. İkide yukarı dön.",
+          "bak": "Yeni grubun ilk vuruşu gecikiyor mu?",
+          "kontrol": "İki belirgin vuruşun arasında hafif bir vuruş duyuluyor.",
+          "kurtarma": "Geçiş uzuyorsa baştan daha yavaş say.",
+          "ipucu": "Saymayı kesme.",
+          "en": {
+            "baslik": "Change as you count",
+            "anlatim": "Play the pattern “A Y A Y”. Count one, two, one, two. Play the first pair on the bottom course and the next in the middle. Play a slightly accented downstroke on each one. Play up on each two.",
+            "ipucu": "Keep counting.",
+            "bak": "Does one come late when you switch courses?",
+            "kurtarma": "If the change takes too long, start counting more slowly from the beginning."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç çift, tek tempo",
+          "anlatim": "“A Y A Y A Y” desenini çal. Alt, orta, üst gruplarda birer çift çal. Her grupta birde aşağı vurgula, ikide hafifçe yukarı vur. Arada durma.",
+          "bak": "Üst gruba geçerken sayışın değişiyor mu?",
+          "kontrol": "Vurgular eşit aralıklarla duyuluyor.",
+          "kurtarma": "Üst gruba geçiş aksıyorsa yalnız orta ve üst grubu bağla.",
+          "ipucu": "Her yeni grup birde başlar.",
+          "en": {
+            "baslik": "Three pairs at one tempo",
+            "anlatim": "Play the pattern “A Y A Y A Y”. Play one pair each on the bottom, middle and top courses. Accent the downstroke on one and play a light upstroke on two. Keep going without a pause.",
+            "ipucu": "Each new course starts on one.",
+            "bak": "Does your count change as you reach the top course?",
+            "kurtarma": "If the change to the top breaks the pulse, practise just the middle and top together."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y",
+            "olcu": 6,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambouras-6",
+      "enstruman": "tambouras",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa ezgi",
+      "en": "A short tune",
+      "alt": "Üç açık tel grubuyla “Gidiş dönüş” ezgisini çal.",
+      "alt_en": "Play “Round Trip” on three open courses.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Gidiş",
+          "anlatim": "“A Y A Y A Y A Y” desenini çal. Akordu kontrol et. Her grup adı bir çift demek. Alt, orta, üst, orta çal. Her çiftte birde aşağı, ikide yukarı vur.",
+          "bak": "Üstten sonra ortaya dönüyor musun?",
+          "kontrol": "Dördüncü çift orta grupta duyuluyor.",
+          "kurtarma": "Sırayı karıştırırsan önce grup adlarını sesli söyle.",
+          "ipucu": "Alt, orta, üst, orta.",
+          "en": {
+            "baslik": "Outward",
+            "anlatim": "Play the pattern “A Y A Y A Y A Y”. Check the tuning. Each course name means one pair. Play bottom, middle, top, middle. In each pair play down on one and up on two.",
+            "ipucu": "Bottom, middle, top, middle.",
+            "bak": "Do you return to the middle after the top?",
+            "kurtarma": "If you lose the order, say the course names aloud first."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "olcu": 8,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dönüş",
+          "anlatim": "“A Y A Y A Y A Y” desenini çal. Şimdi alt, üst, orta, alt sırasını çal. Her grupta yine bir çift aşağı, yukarı vur. Alttan üste geçerken orta grubu sessizce geç.",
+          "bak": "İkinci çift doğrudan üst grupta mı başlıyor?",
+          "kontrol": "Alt gruptan üste geçerken arada başka bir vuruş duyulmuyor.",
+          "kurtarma": "Arada ses çıkarsa ilk iki çifti yavaşça tekrarla ve geçerken penayı tellerden uzaklaştır.",
+          "ipucu": "Alt, üst, orta, alt.",
+          "en": {
+            "baslik": "Return",
+            "anlatim": "Play the pattern “A Y A Y A Y A Y”. Now play bottom, top, middle, bottom. Again play one down-up pair per course. Skip the middle course silently on the way from bottom to top.",
+            "ipucu": "Bottom, top, middle, bottom.",
+            "bak": "Does the second pair start directly on the top course?",
+            "kurtarma": "If you hear an extra sound, repeat the first two pairs slowly and lift the pick clear as you move."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "olcu": 8,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Gidiş dönüş",
+          "anlatim": "“A Y A Y A Y A Y A Y A Y A Y A Y” desenini çal. Her grupta aşağı, yukarı çal. Önce alt, orta, üst, orta. Durmadan alt, üst, orta, alt diye devam et. Aşağı vuruşları hafifçe vurgula. Son çiftin yukarı vuruşundan sonra sesi dinle.",
+          "bak": "İki bölümü bağlarken tempo korunuyor mu?",
+          "kontrol": "Sayış kesilmiyor ve ezgi başladığı grupta bitiyor.",
+          "kurtarma": "Bağlantıda duruyorsan ilk bölümün son çiftiyle ikinci bölümün ilk çiftini art arda çal. Sıra orta, alt.",
+          "ipucu": "Ortadan alta geçerken saymayı sürdür.",
+          "en": {
+            "baslik": "Round Trip",
+            "anlatim": "Play the pattern “A Y A Y A Y A Y A Y A Y A Y A Y”. Play down, up on each course. Start with bottom, middle, top, middle. Continue without stopping on bottom, top, middle, bottom. Give each downstroke a slight accent. Listen after the upstroke of the final pair.",
+            "ipucu": "Keep counting from middle to bottom.",
+            "bak": "Does the tempo hold as you join the two parts?",
+            "kurtarma": "If you pause at the join, play the last pair of the first part and the first pair of the second part together. Go from middle to bottom."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y A Y A Y",
+            "olcu": 16,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

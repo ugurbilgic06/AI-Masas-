@@ -1,0 +1,451 @@
+{
+  "dersler": [
+    {
+      "id": "cimbalom-1",
+      "enstruman": "cimbalom",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Simbalomla tanış",
+      "en": "Meet the cimbalom",
+      "alt": "Üç parmakla tutuş ve ilk bas sesi",
+      "alt_en": "A three-finger grip and your first bass note",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "kontrol": "Öğrenci sağa eğilmeden kalın tellere uzanıyor.",
+          "en": {
+            "baslik": "Get in position",
+            "anlatim": "We’ll use a concert cimbalom with a pedal and the standard Hungarian layout. It’s heavy, so don’t move it alone. Sit with the pedal in front of you. Try reaching the thick strings on your right comfortably.",
+            "bak": "Can you reach the pedal and the strings on the right comfortably?",
+            "kurtarma": "If you lean sideways, move your chair a little closer.",
+            "ipucu": "Pedal in front, bass strings within reach."
+          },
+          "baslik": "Yerini al",
+          "anlatim": "Standart Macar düzeninde, pedallı konser simbalomuyla başlayacağız. Çalgı ağır, tek başına taşıma. Pedal önünde kalacak şekilde otur. Sağdaki kalın tellere rahatça uzanmayı dene.",
+          "bak": "Pedala ve sağdaki tellere rahatça erişiyor musun?",
+          "kurtarma": "Uzanırken yana yatıyorsan sandalyeni biraz yaklaştır.",
+          "ipucu": "Pedal önünde, bas telleri elinin altında."
+        },
+        {
+          "tur": "durus",
+          "kontrol": "Saplar işaret ve orta parmak arasında, başparmaklar üstte.",
+          "en": {
+            "baslik": "Pick up the mallets",
+            "anlatim": "Take a cotton-wrapped mallet in each hand. Fit the handle between your slightly bent index and middle fingers. Support it from above with your thumb. Rest the handle end in your palm.",
+            "bak": "Are both thumbs on top of the handles?",
+            "kurtarma": "If your hand tenses up, put the mallets down and rest. Then try a loose grip with one hand.",
+            "ipucu": "Between two fingers, thumb on top."
+          },
+          "baslik": "Tokmakları al",
+          "anlatim": "Her eline bir pamuk sarılı tokmak al. Sapı hafifçe büktüğün işaret ve orta parmağının arasına yerleştir. Başparmağın üstten destek olsun. Sapın ucu avucuna otursun.",
+          "bak": "İki başparmak da sapların üstünde mi?",
+          "kurtarma": "Elin kasılırsa tokmakları bırakıp dinlen. Sonra tek elle gevşekçe tutmayı dene.",
+          "ipucu": "İki parmak arasında, başparmak üstte."
+        },
+        {
+          "tur": "serbest",
+          "kontrol": "Tek bir pes ses duyuluyor ve akort cihazında Do görünüyor.",
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "Check tuning before each practice. In the bass area on your right, find the thickest single wound string. This is the lowest C (C2). Turn on a chromatic tuner. Hold the pedal down and gently pluck the string with your finger. Look for C2.",
+            "bak": "Is just one string vibrating? Does the tuner show C?",
+            "kurtarma": "If the reading jumps, try again in a quiet room. If the pitch is off, leave the pins alone and ask a tuning professional for help.",
+            "ipucu": "Listen to the single string first."
+          },
+          "baslik": "Önce akordu kontrol et",
+          "anlatim": "Her çalışmadan önce akordu kontrol et. Sağdaki bas bölgesinde en kalın tek sarımlı teli bul. Bu, en pes Do (C2). Kromatik akort cihazını aç. Pedalı basılı tutarak teli parmağınla hafifçe çekip bırak. Ekranda C2 ara.",
+          "bak": "Tek tel mi titreşiyor? Cihaz Do gösteriyor mu?",
+          "kurtarma": "Gösterge kararsızsa sessiz bir yerde tekrar dene. Ses uyuşmuyorsa burguları çevirme, akort uzmanından yardım al.",
+          "ipucu": "Önce tek teli dinle."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Tek bir tokmak vuruşu ve pes bir Do duyuluyor.",
+          "en": {
+            "baslik": "Sound the low C",
+            "anlatim": "The raised support on the right under the C2 string is a bridge. Go about 4 cm from it toward the middle of the instrument. Tap there once with the cotton head of your right mallet. Lift it immediately and listen to C2 for one beat.",
+            "bak": "Does the head leave the string right after contact?",
+            "kurtarma": "If you hear a wooden knock, measure 4 cm inward from the bridge and aim again.",
+            "ipucu": "Tap lightly and lift."
+          },
+          "baslik": "Do sesini çıkar",
+          "anlatim": "Do2 (C2) telinin sağda dayandığı yükseltiye eşik denir. Eşikten çalgının ortasına doğru yaklaşık 4 cm ilerle. Sağ tokmağın pamuklu başıyla buraya bir kez hafifçe vur. Tokmağı hemen kaldırıp bir vuruş boyunca Do2’yi dinle.",
+          "bak": "Baş tele değip hemen ayrılıyor mu?",
+          "kurtarma": "Tahta sesi gelirse eşikten içeri doğru 4 cm ölçüp yeniden hedef al.",
+          "ipucu": "Hafifçe vur ve kaldır.",
+          "hedef": {
+            "notalar": "C2",
+            "sureler": "1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cimbalom-2",
+      "enstruman": "cimbalom",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Do sesinin kuyruğu",
+      "en": "The tail of low C",
+      "alt": "Pedalla kısa ve uzun sesleri ayır",
+      "alt_en": "Use the pedal to distinguish short and long sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "kontrol": "Bir konumda Do daha uzun çınlıyor.",
+          "en": {
+            "baslik": "Compare both positions",
+            "anlatim": "With the pedal released, tap C2 once with your right mallet. When the sound fades, hold the pedal down and tap the same spot just as lightly. Which position gives a longer ring?",
+            "bak": "Does the sound fade at the same rate after both taps?",
+            "kurtarma": "If you hear no difference, lift the mallet immediately and retry. Never force a stuck pedal.",
+            "ipucu": "Change only the pedal position."
+          },
+          "baslik": "İki konumu dinle",
+          "anlatim": "Pedal serbestken sağ tokmakla Do2 teline bir kez vur. Ses bitince pedala basılı tutarak aynı yere aynı hafiflikte vur. Hangi konumda ses daha uzun sürüyor?",
+          "bak": "İki vuruşun ardından ses aynı sürede mi sönüyor?",
+          "kurtarma": "Fark duymuyorsan tokmağı telden hemen kaldırıp dene. Pedal sıkışırsa zorlama.",
+          "ipucu": "Yalnız pedalın konumu değişsin."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İkide yeni bir vuruş duyulmadan çınlama azalıyor.",
+          "en": {
+            "baslik": "Cut off on two",
+            "anlatim": "Set the pedal for a long ring. Play C2 with your right hand on one. On two, damp the sound with the pedal and rest for one beat (C2 -).",
+            "bak": "Does the ring die away on two?",
+            "kurtarma": "If the sound stops immediately, start in the other pedal position.",
+            "ipucu": "Mallet on one, pedal on two."
+          },
+          "baslik": "İkide sesi kes",
+          "anlatim": "Pedalı sesi uzatan konuma getir. Birde sağ elle Do2 çal. İkide pedalla sesi kes ve bir vuruş sus (C2 -).",
+          "bak": "İkide çınlama azalıyor mu?",
+          "kurtarma": "Ses hemen kesiliyorsa başlangıçta öteki pedal konumunu dene.",
+          "ipucu": "Birde tokmak, ikide pedal.",
+          "hedef": {
+            "notalar": "C2 -",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Do önceki denemeden daha uzun sürüyor.",
+          "en": {
+            "baslik": "Let it ring longer",
+            "anlatim": "Set the pedal for a long ring. Play C2 with your right hand on one. Listen through two and three. On four, damp the sound with the pedal and rest for one beat (C2 -).",
+            "bak": "Is the mallet clear of the string on two and three?",
+            "kurtarma": "If you lose count, practise counting without playing and change the pedal on four.",
+            "ipucu": "Wait until four."
+          },
+          "baslik": "Çınlamayı uzat",
+          "anlatim": "Pedalı uzun ses konumuna getir. Birde sağ elle Do2 çal. İki ve üç boyunca sesi dinle. Dörtte pedalla sesi kes ve bir vuruş sus (C2 -).",
+          "bak": "İki ve üçte tokmak telden uzakta mı?",
+          "kurtarma": "Sayıları karıştırırsan önce vurmadan say ve dörtte pedalı değiştir.",
+          "ipucu": "Dörde kadar bekle.",
+          "hedef": {
+            "notalar": "C2 -",
+            "sureler": "3 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cimbalom-3",
+      "enstruman": "cimbalom",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Vuruş ve boşluk",
+      "en": "Beats and spaces",
+      "alt": "Tek telde düzenli say, aralara sus koy",
+      "alt_en": "Count evenly on one string and add rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "kontrol": "Do sesleri düzenli aralıklarla duyuluyor.",
+          "en": {
+            "baslik": "Four even taps",
+            "anlatim": "Keep the pedal in the short position. Count evenly to four and tap lightly with your right mallet on each count. Play this sequence on the C2 string (C2 C2 C2 C2).",
+            "bak": "Are the taps evenly spaced?",
+            "kurtarma": "If you speed up, count through once without playing.",
+            "ipucu": "One C per count."
+          },
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "Pedalı kısa ses konumunda tut. Dörde kadar eşit sayarken sağ tokmakla her sayıda bir kez hafifçe vur. Do2 telinde şu diziyi çal (C2 C2 C2 C2).",
+          "bak": "Vuruş araları eşit mi?",
+          "kurtarma": "Hızlanırsan önce bir tur yalnızca say.",
+          "ipucu": "Her sayıda bir Do.",
+          "hedef": {
+            "notalar": "C2 C2 C2 C2",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İki Do arasında bir vuruşluk boşluk duyuluyor.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "Use the short pedal position and play two rounds with your right hand (C2 - C2 - C2 - C2 -). Tap C2 on one and three in each round. Each dash is a one-beat rest. Count silently on two and four.",
+            "bak": "Does the mallet stay up on the rests?",
+            "kurtarma": "If you cut the gap short, say one, wait, three, wait aloud.",
+            "ipucu": "Tap, wait, tap, wait."
+          },
+          "baslik": "Bir ve üç",
+          "anlatim": "Kısa ses konumunda sağ elle iki tur çal (C2 - C2 - C2 - C2 -). Her turda birde ve üçte Do2’ye vur. Çizgiler birer vuruşluk sus. İki ve dörtte içinden say.",
+          "bak": "Boş sayılarda tokmak yukarıda mı?",
+          "kurtarma": "Boşluğu erken bitiriyorsan yüksek sesle bir, bekle, üç, bekle de.",
+          "ipucu": "Vur, bekle, vur, bekle.",
+          "hedef": {
+            "notalar": "C2 - C2 - C2 - C2 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Üçte boşluk var, dört ve yeni bir peş peşe duyuluyor.",
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "Keep the pedal in the short position. Play two rounds on the C2 string with your right hand without pausing between rounds (C2 C2 - C2 C2 C2 - C2). In each round tap on one and two, rest on three and tap on four.",
+            "bak": "Do you reach the next one on time after four?",
+            "kurtarma": "If you stop at four, count just four, one and tap on both.",
+            "ipucu": "Rest only on three."
+          },
+          "baslik": "Üçte bekle",
+          "anlatim": "Pedalı kısa ses konumunda tut. Sağ elle Do2 telinde iki tur ara vermeden çal (C2 C2 - C2 C2 C2 - C2). Her turda bir ve ikide vur, üçte sus, dörtte vur.",
+          "bak": "Dörtten sonra yeni bire zamanında geçiyor musun?",
+          "kurtarma": "Dörtte duruyorsan önce yalnız dört, bir diye sayıp ikisinde de vur.",
+          "ipucu": "Boşluk yalnız üçte.",
+          "hedef": {
+            "notalar": "C2 C2 - C2 C2 C2 - C2",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cimbalom-4",
+      "enstruman": "cimbalom",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tek telden tel çiftine",
+      "en": "From one string to a pair",
+      "alt": "Do ve Re arasında gidip gel",
+      "alt_en": "Move between C and D",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "kontrol": "İki tel ayrı ayrı çekildiğinde aynı yükseklikte ses veriyor.",
+          "en": {
+            "baslik": "Find the D pair",
+            "anlatim": "Follow the bass strings on the right from C2 toward higher pitches. The next group played on the right has two wound strings. Hold the pedal down and gently pluck each string separately with your finger. Look for D2 on the tuner each time. Release the pedal to stop the sound before moving to the next string.",
+            "bak": "Do both strings sound the same D?",
+            "kurtarma": "If you hear C sharp, you may have picked the pair played on the left. Check the right pair. Get expert help if it’s out of tune.",
+            "ipucu": "On the right, single C, paired D."
+          },
+          "baslik": "Re çiftini bul",
+          "anlatim": "Sağdaki bas tellerinde Do2’den daha tiz seslere doğru ilerle. Sağdan çalınan bir sonraki grup iki sarımlı telden oluşur. Pedalı basılı tutarak her teli parmağınla ayrı ayrı hafifçe çekip bırak. Her seferinde akort cihazında Re2 (D2) ara. Bir sonraki tele geçmeden önce pedalı bırakıp sesi sustur.",
+          "bak": "Her iki telde de aynı Re duyuluyor mu?",
+          "kurtarma": "Do diyez duyarsan soldan çalınan çifti seçmiş olabilirsin. Sağdaki çifti kontrol et. Akort bozuksa uzman yardımı al.",
+          "ipucu": "Sağda tek Do, çift Re."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Tellerden tek bir Re sesi geliyor.",
+          "en": {
+            "baslik": "Play the pair together",
+            "anlatim": "Set the pedal for short notes. About 4 cm inward from the right bridge, strike the D2 pair in one motion with the right mallet. Listen to the two strings sounding together.",
+            "bak": "Does the cotton head touch both strings together?",
+            "kurtarma": "If another string sounds, centre the mallet head over the pair.",
+            "ipucu": "Two strings, one note."
+          },
+          "baslik": "Çifti birlikte çal",
+          "anlatim": "Pedalı kısa ses konumuna getir. Sağ eşikten yaklaşık 4 cm içeride sağ tokmakla Re2 (D2) çiftine tek harekette vur. İki telin birlikte verdiği sesi dinle.",
+          "bak": "Pamuklu baş iki tele birlikte değiyor mu?",
+          "kurtarma": "Komşu tel de çalıyorsa tokmak başını çiftin ortasına hizala.",
+          "ipucu": "İki tel, tek ses.",
+          "hedef": {
+            "notalar": "D2",
+            "sureler": "1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Önce yükselen, sonra alçalan iki sesli gruplar duyuluyor.",
+          "en": {
+            "baslik": "Compare C and D",
+            "anlatim": "Use your right mallet and give each note or rest one beat (C2 D2 - D2 C2). Strike the single C2 string, then the D2 pair. Rest for one beat. Play the D2 pair and return to C2.",
+            "bak": "Does the pitch rise going out and fall coming back?",
+            "kurtarma": "If you repeat the same pitch, point to the single string and the pair in turn before playing.",
+            "ipucu": "C is lower, D is higher."
+          },
+          "baslik": "Do ile Re’yi karşılaştır",
+          "anlatim": "Sağ tokmakla her sayıya bir ses ya da sus koy (C2 D2 - D2 C2). Tek Do2 teline, sonra Re2 çiftine vur. Bir vuruş sus. Re2 çiftinden Do2’ye dön.",
+          "bak": "Gidişte ses yükselip dönüşte alçalıyor mu?",
+          "kurtarma": "Aynı sesi tekrarlıyorsan vurmadan önce tek teli ve çifti sırayla göster.",
+          "ipucu": "Do daha pes, Re daha tiz.",
+          "hedef": {
+            "notalar": "C2 D2 - D2 C2",
+            "sureler": "1 1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cimbalom-5",
+      "enstruman": "cimbalom",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç telde bir Mi",
+      "en": "One E on three strings",
+      "alt": "Mi grubunu bul ve üç sesle bir tepe çiz",
+      "alt_en": "Find the E group and play a rising and falling line",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "kontrol": "Teller ayrı ayrı aynı Mi sesini veriyor.",
+          "en": {
+            "baslik": "Check the E group",
+            "anlatim": "Among the bass groups played on the right, the next higher group after the D2 pair has three wound strings. Hold the pedal down and gently pluck each string separately with your finger. Look for E2 on the tuner each time. Release the pedal to stop the sound before moving to the next string.",
+            "bak": "Do all three strings sound the same E?",
+            "kurtarma": "If you hear another pitch, start at the D pair and return to the first triple group on the right. Consult a tuner if the strings disagree.",
+            "ipucu": "The triple group after the right-hand D pair."
+          },
+          "baslik": "Mi grubunu doğrula",
+          "anlatim": "Sağdan çalınan bas gruplarında Re2 çiftinden sonraki daha tiz grup üç sarımlı teldir. Pedalı basılı tutarak her teli parmağınla ayrı ayrı hafifçe çekip bırak. Akort cihazında her biri için Mi2 (E2) ara. Bir sonraki tele geçmeden önce pedalı bırakıp sesi sustur.",
+          "bak": "Üç tel de aynı Mi sesini veriyor mu?",
+          "kurtarma": "Başka ses çıkarsa Re çiftinden başlayıp sağdaki ilk üçlüye dön. Teller uyuşmuyorsa akort uzmanına danış.",
+          "ipucu": "Sağdaki Re çiftinden sonraki üçlü."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Her vuruşta ses biraz yükseliyor.",
+          "en": {
+            "baslik": "Climb three steps",
+            "anlatim": "Keep the pedal in the short position. About 4 cm inward from the right bridge, play C2 D2 E2 with the right mallet. Strike one group per beat in order.",
+            "bak": "Does the mallet move from the single string to the pair and then the triple group?",
+            "kurtarma": "If you skip D, pause over the pair and check your aim.",
+            "ipucu": "Single, pair, triple."
+          },
+          "baslik": "Üç basamağı çık",
+          "anlatim": "Pedalı kısa ses konumunda tut. Sağ eşikten yaklaşık 4 cm içeride sağ tokmakla Do2, Re2, Mi2 çal (C2 D2 E2). Her sayıda bir sonraki gruba bir kez vur.",
+          "bak": "Tokmak tek telden çifte, sonra üçlüye gidiyor mu?",
+          "kurtarma": "Re atlanıyorsa çiftin üzerinde durup hedefini kontrol et.",
+          "ipucu": "Tek, çift, üçlü.",
+          "hedef": {
+            "notalar": "C2 D2 E2",
+            "sureler": "1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Ses tek bir zirve yapıp başladığı Do’ya dönüyor.",
+          "en": {
+            "baslik": "Turn at the top",
+            "anlatim": "With your right hand, play C2 D2 E2 D2 C2 at even intervals. Strike the E at the top just once.",
+            "bak": "Do you return to D right after E?",
+            "kurtarma": "If you repeat E, slowly play just D, E, D.",
+            "ipucu": "Return to the pair after E."
+          },
+          "baslik": "Tepeden dön",
+          "anlatim": "Sağ elle eşit aralıklarla Do2, Re2, Mi2, Re2, Do2 çal (C2 D2 E2 D2 C2). Tepedeki Mi’ye yalnız bir kez vur.",
+          "bak": "Mi’den hemen sonra Re’ye dönüyor musun?",
+          "kurtarma": "Mi’yi yineliyorsan yalnız Re, Mi, Re geçişini yavaşça çal.",
+          "ipucu": "Mi’den sonra çift tele dön.",
+          "hedef": {
+            "notalar": "C2 D2 E2 D2 C2",
+            "sureler": "1 1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cimbalom-6",
+      "enstruman": "cimbalom",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Avluda yankı",
+      "en": "Echo in the courtyard",
+      "alt": "İki kısa cümleyi tek ezgide birleştir",
+      "alt_en": "Join two short phrases into one tune",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "kontrol": "Cümle yükselip Re’de duruyor.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play this sequence (C2 D2 E2 D2). Use the right mallet and the short pedal position. Count evenly to four, playing one note per count. Play C2, D2, E2, D2.",
+            "bak": "Do you reach the D pair on four?",
+            "kurtarma": "If you go all the way down to C, say D on four and lift the mallet.",
+            "ipucu": "The question ends on D."
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "Çalacağın dizi (C2 D2 E2 D2). Sağ tokmağı ve kısa ses konumunu kullan. Dörde kadar eşit sayarken her sayıya bir ses koy. Do2, Re2, Mi2, Re2 çal.",
+          "bak": "Dörtte Re çiftine geliyor musun?",
+          "kurtarma": "Do’ya kadar iniyorsan dörtte Re deyip tokmağı kaldır.",
+          "ipucu": "Soru Re’de kalır.",
+          "hedef": {
+            "notalar": "C2 D2 E2 D2",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İnen cümle uzun bir Do ile bitiyor.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play this sequence (E2 D2 C2). With your right hand, play E2 on one and D2 on two. Just before three, set the pedal for a long ring. Play C2 on three and let it ring through four. Then cut it off with the pedal.",
+            "bak": "Does C continue through four without another strike?",
+            "kurtarma": "If the pedal change feels rushed, practise just three and four. Let one C last both counts.",
+            "ipucu": "C on three, listen on four."
+          },
+          "baslik": "Yanıtı çal",
+          "anlatim": "Çalacağın dizi (E2 D2 C2). Sağ elle birde Mi2, ikide Re2 çal. Üçten hemen önce pedalı uzun ses konumuna al. Üçte Do2 çal ve dört boyunca çınlat. Sonra pedalla sesi kes.",
+          "bak": "Dörtte Do yeniden vurulmadan sürüyor mu?",
+          "kurtarma": "Pedala yetişemiyorsan yalnız üç ve dördü çalış. Tek Do vuruşuyla iki sayı geçir.",
+          "ipucu": "Üçte Do, dörtte dinle.",
+          "hedef": {
+            "notalar": "E2 D2 C2",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Soru ve yanıt kesintisiz duyuluyor. Bitişte tek Do uzuyor.",
+          "en": {
+            "baslik": "Echo in the courtyard",
+            "anlatim": "Play this sequence (C2 D2 E2 D2 E2 D2 C2). Play with your right hand and count to four twice. Play short C2, D2, E2, D2 on the first four counts. Answer immediately with E2, D2, C2. Change the pedal just before beat three of the answer. Let C ring through the end of four, then cut it off.",
+            "bak": "Is there an extra beat between phrases?",
+            "kurtarma": "If you pause at the join, play the D ending the question and the E starting the answer while counting four, one.",
+            "ipucu": "D on four, E on the next one."
+          },
+          "baslik": "Avluda yankı",
+          "anlatim": "Çalacağın dizi (C2 D2 E2 D2 E2 D2 C2). Sağ elle iki kez dörde sayarak çal. İlk dört sayıda kısa Do2, Re2, Mi2, Re2 çal. Ara vermeden Mi2, Re2, Do2 ile yanıtla. Yanıtın üçüncü sayısından hemen önce pedalı değiştir. Do’yu dördün sonuna kadar uzatıp kes.",
+          "bak": "İki cümle arasında fazladan bir sayım var mı?",
+          "kurtarma": "Birleşme yerinde duruyorsan sorunun sonundaki Re ile yanıtın başındaki Mi’yi dört, bir diye sayarak çal.",
+          "ipucu": "Dörtte Re, yeni birde Mi.",
+          "hedef": {
+            "notalar": "C2 D2 E2 D2 E2 D2 C2",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

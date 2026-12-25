@@ -1,0 +1,451 @@
+{
+  "dersler": [
+    {
+      "id": "ngoni-1",
+      "enstruman": "ngoni",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Ngoni ile ilk ses",
+      "en": "Your first sound on the ngoni",
+      "alt": "Dört teli tanı, akordu kontrol et ve dem telini çal.",
+      "alt_en": "Identify the four strings, check tuning and play the drone.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dört teli ayır",
+          "anlatim": "Mali’nin deri kaplı, kayık gövdeli lavtasıyla başlayalım. Yaygın dört telli düzeni, Bamana ngòniba’sını kullanacağız. Telleri gövdeden sap boyunca gözünle izle. İki uzun ve iki kısa teli göster.",
+          "bak": "Hangi teller sapta daha uzağa gidiyor?",
+          "kontrol": "İki uzun tel ile iki kısa tel ayrı ayrı gösteriliyor.",
+          "kurtarma": "Karışırsa her teli sapta bağlandığı yere kadar tek tek izle.",
+          "ipucu": "Telleri boylarına göre ayır.",
+          "en": {
+            "baslik": "Sort the four strings",
+            "anlatim": "Start with the skin-covered, boat-shaped lute from Mali. We’ll use the common four-string layout of the Bamana ngòniba. Follow the strings from the body along the neck with your eyes. Point out the two long and two short strings.",
+            "bak": "Which strings reach farther along the neck?",
+            "kurtarma": "If unsure, trace each string to its attachment point on the neck.",
+            "ipucu": "Sort the strings by length."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Dem telini bul",
+          "anlatim": "Sapı sol elinle tut. Sağ elin tellerin üzerinde olsun. Başına en yakın kenardaki en kısa teli sağ başparmağınla göster. Bu tele dem teli diyeceğiz. Tekrarlanan sesi ezgiye eşlik eder.",
+          "bak": "Başına en yakın tel aynı zamanda en kısa tel mi?",
+          "kontrol": "Sağ başparmak en kısa teli gösteriyor.",
+          "kurtarma": "Düzen farklı görünüyorsa devam etmeden önce yapımcıya dem telini sor.",
+          "ipucu": "Başına en yakın kısa teli bul.",
+          "en": {
+            "baslik": "Find the drone",
+            "anlatim": "Hold the neck in your left hand with your right hand over the strings. Point with your right thumb to the shortest string on the edge nearest your head. We’ll call it the drone. Its repeated sound accompanies the melody.",
+            "bak": "Is the string nearest your head also the shortest?",
+            "kurtarma": "If the layout looks different, ask the maker to identify the drone before continuing.",
+            "ipucu": "Find the short string nearest your head."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Her çalışmadan önce akordu kontrol et. Öğretmeninin ya da yapımcının bu saz için verdiği açık tel kaydını kullan. Sol elinle tellere basmadan sağ elinle her teli aşağı doğru tek tek çal ve kayıttaki aynı telle karşılaştır.",
+          "bak": "Her tel kendi örneğiyle sırayla dinleniyor mu?",
+          "kontrol": "Her açık telin sesi kendi örneğiyle aynı yükseklikte duyuluyor.",
+          "kurtarma": "Kayıt yoksa veya sesler farklıysa çalmaya geçmeden akordu öğretmenine ya da yapımcıya kontrol ettir.",
+          "ipucu": "Her teli kendi örneğiyle dinle.",
+          "en": {
+            "baslik": "Listen for tuning",
+            "anlatim": "Check tuning before each session. Use an open-string recording from your teacher or maker for this instrument. Without pressing the strings with your left hand, pluck each string downward with your right hand and compare it with the matching recorded string.",
+            "bak": "Do you listen to each string and its example in turn?",
+            "kurtarma": "If you have no recording or the pitches differ, have your teacher or maker check the tuning before playing on.",
+            "ipucu": "Compare each string with its own example."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Demi tek başına duy",
+          "anlatim": "Dörde kadar say ve A - - - desenini çal. A için sağ başparmağınla açık dem telini aşağı doğru çal. Her çizgide bir sayı bekle ve sesin azalmasını dinle. Sol elinle tele basma. Elin yorulursa ara ver.",
+          "bak": "Başparmak komşu tele de değiyor mu?",
+          "kontrol": "Tek bir telin sesi duyulup giderek azalıyor.",
+          "kurtarma": "İki tel duyarsan başparmağın hareketini küçült.",
+          "ipucu": "Bir kez çal ve dinle.",
+          "en": {
+            "baslik": "Hear the drone alone",
+            "anlatim": "Count to four and play A - - -. On A, pluck the open drone downward with your right thumb. Wait one count per dash and listen to the sound fade. Keep your left hand off the string. Rest if your hand gets tired.",
+            "bak": "Does your thumb touch the next string too?",
+            "kurtarma": "If you hear two strings, make the thumb movement smaller.",
+            "ipucu": "Play once and listen."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ngoni-2",
+      "enstruman": "ngoni",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Demin nabzı",
+      "en": "A steady drone",
+      "alt": "Dört eşit vuruş say ve aralarda sesi dinle.",
+      "alt_en": "Count four steady beats and listen between strokes.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sayarak başla",
+          "anlatim": "Yavaşça bir, iki, üç, dört de. Aynı hızda başa dön. Henüz çalma.",
+          "bak": "Dörtten bire geçerken fazladan bekliyor musun?",
+          "kontrol": "Sayılar eşit aralıklarla duyuluyor.",
+          "kurtarma": "Dörtte duruyorsan sayıları peş peşe fısılda.",
+          "ipucu": "Dörtten sonra hemen bir.",
+          "en": {
+            "baslik": "Count in",
+            "anlatim": "Slowly say one, two, three, four. Start again at the same pace. Don’t play yet.",
+            "bak": "Is there an extra pause between four and one?",
+            "kurtarma": "If you stop at four, whisper the numbers in a continuous stream.",
+            "ipucu": "Go straight from four to one."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Her sayıda dem",
+          "anlatim": "A A A A desenini çal. Her A için sağ başparmağınla açık dem telini aşağı doğru çal. Dörde kadar sayıp ara vermeden başa dön.",
+          "bak": "Her sayı ile telin sesi birlikte mi başlıyor?",
+          "kontrol": "Her sayının başında bir tel sesi duyuluyor.",
+          "kurtarma": "Elin önden gidiyorsa saymayı yavaşlat ve bir tur yalnızca say.",
+          "ipucu": "Sayıyla birlikte çal.",
+          "en": {
+            "baslik": "Play on every beat",
+            "anlatim": "Play A A A A. On each A, pluck the open drone downward with your right thumb. Count to four and start again without a pause.",
+            "bak": "Do the count and the string sound start together?",
+            "kurtarma": "If your hand rushes ahead, slow down and count one round without playing.",
+            "ipucu": "Play with the count."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Araya boşluk koy",
+          "anlatim": "A - A - deseninde bir ve üçte A için sağ başparmağınla açık dem telini aşağı doğru çal. Çizgilerde, yani iki ve dörtte, yeniden vurma. Ses uzasın.",
+          "bak": "İki ve dörtte başparmak bekliyor mu?",
+          "kontrol": "İki ve dörtte yeni bir ses başlamıyor.",
+          "kurtarma": "Boşluklarda acele ediyorsan iki ve dördü sesli söyle.",
+          "ipucu": "Çal, bekle, çal, bekle.",
+          "en": {
+            "baslik": "Leave space",
+            "anlatim": "Play A - A -. On A, pluck the open drone downward with your right thumb on one and three. On the dashes, counts two and four, let the string ring without another stroke.",
+            "bak": "Does your thumb wait on two and four?",
+            "kurtarma": "If you rush through the gaps, say two and four aloud.",
+            "ipucu": "Play, wait, play, wait."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ngoni-3",
+      "enstruman": "ngoni",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki kısa tel",
+      "en": "Two short strings",
+      "alt": "Dem ve ezgi telini sırayla duy.",
+      "alt_en": "Hear the drone and melody strings in turn.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ezgi telini seç",
+          "anlatim": "En kısa tel dem teliydi. İki uzun teli gözünle ayır. Geriye kalan kısa tel bu derste ezgi telin. Sağ elinle önce dem telini, sonra ezgi telini göster.",
+          "bak": "Gösterdiğin kısa tel dem telinden farklı mı?",
+          "kontrol": "Sağ el iki kısa teli sırayla gösteriyor.",
+          "kurtarma": "Emin değilsen önce dem telini bul, sonra diğer kısa teli izle.",
+          "ipucu": "Diğer kısa tel ezgiyi çalar.",
+          "en": {
+            "baslik": "Pick out the melody string",
+            "anlatim": "The shortest string was the drone. Identify the two long strings by sight. The remaining short string is your melody string for this lesson. With your right hand, point to the drone string first, then to the melody string.",
+            "bak": "Is the short string you picked different from the drone?",
+            "kurtarma": "If unsure, find the drone first and then trace the other short string.",
+            "ipucu": "The other short string carries the melody."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ezgi telini dinle",
+          "anlatim": "Açık ezgi telinde A - A - çal. Her A için sağ işaret ya da orta parmağınla aşağı doğru vur. Sol elinle tele basma. Her çizgide bir sayı bekleyip sesi dinle.",
+          "bak": "Parmağın aynı kısa tele dönüyor mu?",
+          "kontrol": "Her iki seferde de aynı açık tel sesi duyuluyor.",
+          "kurtarma": "Başka bir ses karışırsa hareketi küçült ve teli gözünle takip et.",
+          "ipucu": "Ezgi telini açık bırak.",
+          "en": {
+            "baslik": "Listen to the melody string",
+            "anlatim": "Play A - A - on the open melody string. On each A, pluck downward with your right index or middle finger. Leave the string open with your left hand. Wait one count on each dash and listen.",
+            "bak": "Does your finger return to the same short string?",
+            "kurtarma": "If you hear another sound mixed in, use a smaller movement and watch the string.",
+            "ipucu": "Leave the melody string open."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sırayla çal",
+          "anlatim": "A A A A deseninde her A bir açık tele aşağı vuruştur. Bir ve üçte sağ başparmağınla dem telini, iki ve dörtte sağ işaret ya da orta parmağınla ezgi telini çal.",
+          "bak": "Başparmak her dönüşte dem telini buluyor mu?",
+          "kontrol": "İki farklı ses düzenli olarak yer değiştiriyor.",
+          "kurtarma": "Teller karışırsa her sesten önce telin adını söyle.",
+          "ipucu": "Dem, ezgi, dem, ezgi.",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Play A A A A. Each A is a downward stroke on one open string. Play the drone with your right thumb on one and three and the melody string with your right index or middle finger on two and four.",
+            "bak": "Does your thumb find the drone each time it comes back?",
+            "kurtarma": "If you mix up the strings, name each one before playing it.",
+            "ipucu": "Drone, melody, drone, melody."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 54
+          }
+        }
+      ]
+    },
+    {
+      "id": "ngoni-4",
+      "enstruman": "ngoni",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "Boşluğu kaydırarak iki kısa cümle çal.",
+      "alt_en": "Move the gap to make two short phrases.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Soruyu çal",
+          "anlatim": "A A A - deseninde her A için açık tele aşağı vur. Birde başparmağınla dem, iki ve üçte işaret ya da orta parmağınla ezgi çal. Çizgide dördü sayıp bekle.",
+          "bak": "Ezgi telinde peş peşe iki hareket görüyor musun?",
+          "kontrol": "Ezgi teli iki kez duyuluyor, ardından bir vuruş boş kalıyor.",
+          "kurtarma": "Ezgi telinden erken dönüyorsan önce yalnız iki ve üçte ezgi çal.",
+          "ipucu": "Dem, ezgi, ezgi, bekle.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Play A A A -. On each A, pluck an open string downward. Play the drone with your thumb on one and the melody string with your index or middle finger on two and three. Wait on the dash as you count four.",
+            "bak": "Can you see two consecutive strokes on the melody string?",
+            "kurtarma": "If you switch back too soon, start by playing just the melody string on two and three.",
+            "ipucu": "Drone, melody, melody, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevabı çal",
+          "anlatim": "A - A A deseninde her A için açık tele aşağı vur. Birde başparmağınla dem çal. İkide çizgide bekle. Üçte işaret ya da orta parmağınla ezgi çal, dörtte başparmağınla deme dön.",
+          "bak": "İkide elin bekliyor mu?",
+          "kontrol": "Boşluktan sonra ezgi ve dem art arda duyuluyor.",
+          "kurtarma": "Boşluğu kaçırırsan ikinci vuruşta yüksek sesle “bekle” de.",
+          "ipucu": "Dem, bekle, ezgi, dem.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Play A - A A. On each A, pluck an open string downward. Play the drone with your thumb on one. Wait on the dash on two. Play the melody string with your index or middle finger on three and return to the drone with your thumb on four.",
+            "bak": "Does your hand wait on two?",
+            "kurtarma": "If you miss the gap, say wait aloud on beat two.",
+            "ipucu": "Drone, wait, melody, drone."
+          },
+          "hedef": {
+            "vurus": "A - A A",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki cümleyi birleştir",
+          "anlatim": "A A A - A - A A desenini iki grup halinde dörde kadar sayarak çal. Her A için açık tele aşağı vur, her çizgide bir sayı bekle. Önce dem, ezgi, ezgi, bekle. Hızı koruyarak dem, bekle, ezgi, dem diye cevap ver.",
+          "bak": "Sorunun dördünden cevabın birine geçiş düzenli mi?",
+          "kontrol": "Boşluk soruda sonda, cevapta dem sesinin hemen ardından duyuluyor.",
+          "kurtarma": "Geçiş uzarsa sekiz vuruşu önce tel adlarıyla söyle. Boşluklarda “bekle” de.",
+          "ipucu": "Boşluk önce dörtte, sonra ikide.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Play A A A - A - A A in two groups of four counts. Pluck an open string downward on each A and wait one count on each dash. Start with drone, melody, melody, wait. Keep the pace and answer with drone, wait, melody, drone.",
+            "bak": "Is the move from four in the call to one in the response steady?",
+            "kurtarma": "If the transition drags, speak the string names over eight beats first. Say wait in each gap.",
+            "ipucu": "The gap falls on four, then on two."
+          },
+          "hedef": {
+            "vurus": "A A A - A - A A",
+            "olcu": 8,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ngoni-5",
+      "enstruman": "ngoni",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Deriden gelen tık",
+      "en": "A tap on the skin",
+      "alt": "Tel sesiyle hafif bir gövde vuruşunu eşleştir.",
+      "alt_en": "Pair a plucked sound with a light body tap.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Deriyi tanı",
+          "anlatim": "Gövdenin teller altında kalan deri yüzeyini bul. Sağ elinin yanında tellerden uzak, açıkta kalan deriyi göster.",
+          "bak": "Gösterdiğin yerde tel var mı?",
+          "kontrol": "Sağ el derinin açıkta kalan bölümünü gösteriyor.",
+          "kurtarma": "Yer dar gelirse tık eklemeden önce hareketi havada dene.",
+          "ipucu": "Derinin boş kısmını bul.",
+          "en": {
+            "baslik": "Find the skin",
+            "anlatim": "Find the skin covering the body beneath the strings. Point to an exposed patch near your right hand, clear of the strings.",
+            "bak": "Are there any strings where you’re pointing?",
+            "kurtarma": "If space feels tight, rehearse in the air before adding a tap.",
+            "ipucu": "Find a clear patch of skin."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dönüşte tıkla",
+          "anlatim": "K-T----- desenini çal. K için sağ işaret ya da orta parmağınla açık ezgi telini aşağı çal. T için elin dönerken deriye hafifçe vur. Her işaret yarım vuruş sürer. Çizgide yeni ses çıkarma. Birde teli çal, ikide tıkla. Üç ve dörtte beklerken iki sesin farkını dinle.",
+          "bak": "Tık, tel sesinden sonra mı geliyor?",
+          "kontrol": "Önce tel sesi, ardından kısa bir tık duyuluyor.",
+          "kurtarma": "Tık tel sesini örtüyorsa deriye daha hafif dokun.",
+          "ipucu": "Aşağı çal, dönüşte tıkla.",
+          "en": {
+            "baslik": "Tap on the return",
+            "anlatim": "Play K-T-----. On K, pluck the open melody string downward with your right index or middle finger. On T, tap the skin lightly as your hand returns. Each symbol lasts half a beat. Make no new sound on a dash. Pluck on one and tap on two. Listen for the difference between the sounds as you wait on three and four.",
+            "bak": "Does the tap follow the pluck?",
+            "kurtarma": "If the tap covers the string sound, touch the skin more lightly.",
+            "ipucu": "Pluck down, tap on the return."
+          },
+          "hedef": {
+            "desen": "K-T-----",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört vuruşa yay",
+          "anlatim": "K-T-K-T- desenini çal. K için sağ işaret ya da orta parmağınla açık ezgi telini aşağı çal. T için elin dönerken deriye hafifçe vur. Her işaret yarım vuruş sürer. Çizgide yeni ses çıkarma. Bir ve üçte teli çal, iki ve dörtte tıkla.",
+          "bak": "Tıklar iki ve dörtle aynı ana geliyor mu?",
+          "kontrol": "Tel sesiyle tık eşit aralıklarla birbirini izliyor.",
+          "kurtarma": "Tık erken gelirse önce “çal, tık, çal, tık” diye eşit aralıklarla söyle.",
+          "ipucu": "Tel, tık, tel, tık.",
+          "en": {
+            "baslik": "Spread it over four beats",
+            "anlatim": "Play K-T-K-T-. On K, pluck the open melody string downward with your right index or middle finger. On T, tap the skin lightly as your hand returns. Each symbol lasts half a beat. Make no new sound on a dash. Pluck on one and three and tap on two and four.",
+            "bak": "Do the taps land on two and four?",
+            "kurtarma": "If the tap comes early, say play, tap, play, tap evenly first.",
+            "ipucu": "String, tap, string, tap."
+          },
+          "hedef": {
+            "desen": "K-T-K-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "ngoni-6",
+      "enstruman": "ngoni",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir parça",
+      "en": "A little piece",
+      "alt": "Dem, ezgi ve tıkla sekiz vuruşluk bir parça çal.",
+      "alt_en": "Play an eight-beat piece with drone, melody and taps.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Açılışı kur",
+          "anlatim": "D-K-T--- desenini çal. D için sağ başparmağınla açık dem telini aşağı çal. K için sağ işaret ya da orta parmağınla açık ezgi telini aşağı çal. T için elin dönerken deriye hafifçe vur. Her işaret yarım vuruş sürer. Çizgide yeni ses çıkarma. Birde dem, ikide ezgi çal. Üçte tıkla, dörtte bekle.",
+          "bak": "Tıktan sonra bir vuruş bekliyor musun?",
+          "kontrol": "İki tel sesini bir tık ve bir boşluk izliyor.",
+          "kurtarma": "Boşlukta tekrar tıklıyorsan dört sayısını sesli söyle.",
+          "ipucu": "Dem, ezgi, tık, bekle.",
+          "en": {
+            "baslik": "Build the opening",
+            "anlatim": "Play D-K-T---. On D, pluck the open drone downward with your right thumb. On K, pluck the open melody string downward with your right index or middle finger. On T, tap the skin lightly as your hand returns. Each symbol lasts half a beat. Make no new sound on a dash. Play the drone on one and the melody string on two. Tap on three and wait on four.",
+            "bak": "Do you wait one beat after the tap?",
+            "kurtarma": "If you tap again in the gap, say four aloud.",
+            "ipucu": "Drone, melody, tap, wait."
+          },
+          "hedef": {
+            "desen": "D-K-T---",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapanışı hazırla",
+          "anlatim": "D-D-K-T- desenini çal. D için sağ başparmağınla açık dem telini aşağı çal. K için sağ işaret ya da orta parmağınla açık ezgi telini aşağı çal. T için elin dönerken deriye hafifçe vur. Her işaret yarım vuruş sürer. Çizgide yeni ses çıkarma. Bir ve ikide dem, üçte ezgi çal. Dörtte tıkla.",
+          "bak": "Sağ başparmağın dem telinde iki kez hareket ediyor mu?",
+          "kontrol": "İki dem sesinden sonra ezgi ve tık duyuluyor.",
+          "kurtarma": "Ezgiye erken geçersen bir ve ikiyi yalnız başparmakla çalış.",
+          "ipucu": "Dem, dem, ezgi, tık.",
+          "en": {
+            "baslik": "Prepare the ending",
+            "anlatim": "Play D-D-K-T-. On D, pluck the open drone downward with your right thumb. On K, pluck the open melody string downward with your right index or middle finger. On T, tap the skin lightly as your hand returns. Each symbol lasts half a beat. Make no new sound on a dash. Play the drone on one and two and the melody string on three. Tap on four.",
+            "bak": "Does your right thumb move twice on the drone?",
+            "kurtarma": "If you switch to melody early, practise one and two with your thumb alone.",
+            "ipucu": "Drone, drone, melody, tap."
+          },
+          "hedef": {
+            "desen": "D-D-K-T-",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Baştan sona çal",
+          "anlatim": "D-K-T---D-D-K-T- desenini çal. D için sağ başparmağınla açık dem telini aşağı çal. K için sağ işaret ya da orta parmağınla açık ezgi telini aşağı çal. T için elin dönerken deriye hafifçe vur. Her işaret yarım vuruş sürer. Çizgide yeni ses çıkarma. Dem, ezgi, tık, bekle. Hemen ardından dem, dem, ezgi, tık çal. Parçayı aynı hızda tekrarla ve son tıkta bitir.",
+          "bak": "İki bölümde de aynı hızda sayıyor musun?",
+          "kontrol": "Açılıştaki tıktan sonra boşluk duyuluyor. Parça tek tıkla bitiyor.",
+          "kurtarma": "Sıra karışırsa önce parçayı yüksek sesle söyle, sonra yavaşça çal.",
+          "ipucu": "Açılışta bekle, kapanışta tıkla.",
+          "en": {
+            "baslik": "Play it through",
+            "anlatim": "Play D-K-T---D-D-K-T-. On D, pluck the open drone downward with your right thumb. On K, pluck the open melody string downward with your right index or middle finger. On T, tap the skin lightly as your hand returns. Each symbol lasts half a beat. Make no new sound on a dash. Play drone, melody, tap, wait. Go straight into drone, drone, melody, tap. Repeat at the same pace and finish on the final tap.",
+            "bak": "Are you counting at the same pace in both parts?",
+            "kurtarma": "If you lose your place, speak the whole piece aloud first, then play slowly.",
+            "ipucu": "Leave space at the end of the opening and finish the piece with a tap."
+          },
+          "hedef": {
+            "desen": "D-K-T---D-D-K-T-",
+            "bolum": 2,
+            "tempo": 56
+          }
+        }
+      ]
+    }
+  ]
+}

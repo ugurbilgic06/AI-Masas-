@@ -1,0 +1,456 @@
+{
+  "dersler": [
+    {
+      "id": "theorbo-1",
+      "enstruman": "theorbo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Teorboyla tanış",
+      "en": "Meet the theorbo",
+      "alt": "Oturuş, tel grupları ve ilk bas sesi",
+      "alt_en": "Posture, string groups and your first bass note",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "kontrol": "Gövde kaymıyor, sap sola doğru yükseliyor.",
+          "en": {
+            "baslik": "Make room for the long neck",
+            "anlatim": "We use a theorbo in A with 14 single strings. Sit upright. Rest the body on your right thigh and angle the neck up to your left. Leave room for the tip.",
+            "bak": "Is the body balanced on your right thigh?",
+            "kurtarma": "If the body slips, place a non-slip mat on your thigh.",
+            "ipucu": "Let your right thigh take the weight."
+          },
+          "baslik": "Uzun sapa yer aç",
+          "anlatim": "La akortlu, 14 tek telli bir teorbo kullanıyoruz. Dik otur. Gövdeyi sağ uyluğuna yerleştir, sapı sola ve yukarı yönelt. Sapın ucuna yer aç.",
+          "bak": "Gövde sağ uylukta dengede mi?",
+          "kurtarma": "Gövde kayarsa uyluğuna kaydırmaz örtü koy.",
+          "ipucu": "Sağ uyluk destek olsun."
+        },
+        {
+          "tur": "durus",
+          "kontrol": "Öğrenci her iki burguluğu da gösterebiliyor.",
+          "en": {
+            "baslik": "Find both pegboxes",
+            "anlatim": "Our model has seven short and seven long strings. Look without playing. Short strings end at the nearer pegbox and long basses at the far end of the neck.",
+            "bak": "Where do the groups separate?",
+            "kurtarma": "If you lose track, follow the strings from the far pegbox back to the body with your eyes.",
+            "ipucu": "Long strings run to the far pegbox."
+          },
+          "baslik": "İki burguluğu bul",
+          "anlatim": "Bizim modelde yedi kısa, yedi uzun tel var. Çalmadan bak. Kısa teller yakındaki burgulukta, uzun baslar sapın ucundaki burgulukta biter.",
+          "bak": "İki grubu nerede ayırıyorsun?",
+          "kurtarma": "Teller karışırsa en uzaktaki burguluktan gövdeye doğru gözünle izle.",
+          "ipucu": "Uzun teller uzak burguluğa gider."
+        },
+        {
+          "tur": "durus",
+          "kontrol": "Cihazda doğrulanan frekans görünüyor. Öğrenci kısa tellere komşu uzun teli gösteriyor.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Confirm the A tuning and reference pitch with your teacher or the person who set up the instrument. Set the tuner to the same reference. The long bass nearest the short strings, string 8, should be F. For phone practice, have them check that the open strings match equal temperament at A4 = 440 Hz. If the tuning differs, do not tighten the strings yourself.",
+            "bak": "Do the tuner and instrument use the same reference?",
+            "kurtarma": "If unsure, leave the pegs alone. Ask an experienced player to check the tuning.",
+            "ipucu": "Check tuning before each practice."
+          },
+          "baslik": "Akordu doğrula",
+          "anlatim": "Öğretmeninle ya da çalgıyı hazırlayan kişiyle La akordunu ve referans frekansını doğrula. Akort cihazını aynı frekansa ayarla. Kısa tellere en yakın uzun bas, 8. tel, Fa olmalı. Telefonla çalışırken açık tellerin La4 = 440 Hz eşit tampere düzene uygun olduğunu doğrulat. Farklı bir akortta telleri kendin germe.",
+          "bak": "Akort cihazıyla çalgının referansı aynı mı?",
+          "kurtarma": "Emin değilsen burguları çevirme. Akordu bilen birine kontrol ettir.",
+          "ipucu": "Her çalışmadan önce akordu kontrol et."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Tek bir bas sesi duyuluyor ve giderek hafifliyor.",
+          "en": {
+            "baslik": "A single F",
+            "anlatim": "Keep your right thumb outside the other fingers. Gently pluck open string 8 with the pad of your thumb. Check F2 on the tuner. Listen to it fade over four beats.",
+            "bak": "Is just one string vibrating?",
+            "kurtarma": "If you hear two strings, first touch only string 8 with your thumb. If it isn't F, have the tuning checked again.",
+            "ipucu": "Pluck, release, listen."
+          },
+          "baslik": "Tek bir Fa",
+          "anlatim": "Sağ başparmağını diğer parmakların dışında tut. Boş 8. teli başparmağının etli kısmıyla hafifçe çekip bırak. Fa (F2) sesini cihazda kontrol et. Dört vuruş boyunca sesin sönüşünü dinle.",
+          "bak": "Yalnız bir tel mi titreşiyor?",
+          "kurtarma": "İki tel duyarsan önce başparmağını yalnız 8. tele değdir. Fa çıkmıyorsa akordu yeniden kontrol ettir.",
+          "ipucu": "Çek, bırak, dinle.",
+          "hedef": {
+            "notalar": "F2",
+            "sureler": "4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "theorbo-2",
+      "enstruman": "theorbo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Komşu baslar",
+      "en": "Neighboring basses",
+      "alt": "Başparmakla Fa ile Mi arasında geçiş",
+      "alt_en": "Move between F and E with your thumb",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "kontrol": "Başparmak ikinci uzun telde duruyor.",
+          "en": {
+            "baslik": "Find the E string",
+            "anlatim": "Start at string 8, F. Move one long string farther away from the short strings. This is string 9, E. Rest your right thumb on it without playing.",
+            "bak": "Are F and E side by side?",
+            "kurtarma": "If you lose your place, count two long strings from the edge of the short group.",
+            "ipucu": "The second long string is E."
+          },
+          "baslik": "Mi telini bul",
+          "anlatim": "8. tel Fa'dan başla. Kısa tellerden uzaklaşarak hemen yanındaki uzun tele geç. Bu, 9. tel Mi. Sağ başparmağını çalmadan üzerine koy.",
+          "bak": "Fa ile Mi yan yana mı?",
+          "kurtarma": "Sırayı kaybedersen kısa tellerin bittiği yerden iki uzun tel say.",
+          "ipucu": "İkinci uzun tel Mi."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Fa'dan sonra daha kalın bir ses duyuluyor.",
+          "en": {
+            "baslik": "One step down",
+            "anlatim": "Use your right thumb to play open strings 8 and 9 in order. Give each note two beats as you descend from F to E (F2 E2).",
+            "bak": "Is E slightly lower than F?",
+            "kurtarma": "If the change is hard to hear, let F fade before playing E.",
+            "ipucu": "Step down from F to E."
+          },
+          "baslik": "İnen adım",
+          "anlatim": "Sağ başparmağınla boş 8. ve 9. telleri sırayla çal. Fa, Mi (F2 E2) inişinde her sese iki vuruş ver.",
+          "bak": "Mi, Fa'dan biraz daha kalın mı?",
+          "kurtarma": "Farkı seçemiyorsan Fa iyice hafifleyince Mi'yi çal.",
+          "ipucu": "Fa'dan Mi'ye in.",
+          "hedef": {
+            "notalar": "F2 E2",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Ses önce kalınlaşıyor, sonra başlangıç sesine dönüyor.",
+          "en": {
+            "baslik": "Come back",
+            "anlatim": "Play F, E, F (F2 E2 F2) on open strings with your right thumb. Give the first two notes one beat each and let the final F ring for two beats.",
+            "bak": "Do you hear the same F on your return?",
+            "kurtarma": "If the return is late, look at string 8 as soon as you play E.",
+            "ipucu": "Eight, nine, eight."
+          },
+          "baslik": "Geri dön",
+          "anlatim": "Sağ başparmağınla boş tellerde Fa, Mi, Fa (F2 E2 F2) çal. İlk iki sese birer vuruş ver, son Fa’yı iki vuruş çınlat.",
+          "bak": "Dönüşte aynı Fa'yı duyuyor musun?",
+          "kurtarma": "Dönüş gecikirse Mi'yi çaldıktan hemen sonra gözünü 8. tele çevir.",
+          "ipucu": "Sekiz, dokuz, sekiz.",
+          "hedef": {
+            "notalar": "F2 E2 F2",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "theorbo-3",
+      "enstruman": "theorbo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Basla nabız tut",
+      "en": "Keep a bass pulse",
+      "alt": "Dört vuruş içinde sesi uzat",
+      "alt_en": "Let notes ring across four beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "kontrol": "Fa sesleri eşit aralıklarla duyuluyor.",
+          "en": {
+            "baslik": "Count to four",
+            "anlatim": "Count one, two, three, four. Pluck open string 8 with your right thumb on each count. Space the four Fs (F2 F2 F2 F2) evenly.",
+            "bak": "Does each F start with the count?",
+            "kurtarma": "If you speed up, count without playing first, then add the string.",
+            "ipucu": "One F per beat."
+          },
+          "baslik": "Dördü say",
+          "anlatim": "Bir, iki, üç, dört say. Her sayıda sağ başparmağınla boş 8. teli çek. Dört Fa’yı (F2 F2 F2 F2) eşit aralıklarla çal.",
+          "bak": "Sayışınla Fa aynı anda mı başlıyor?",
+          "kurtarma": "Hızlanırsan önce çalmadan say, sonra teli ekle.",
+          "ipucu": "Her sayıda bir Fa.",
+          "hedef": {
+            "notalar": "F2 F2 F2 F2",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Aradaki sayılarda yeni bir ses başlamıyor.",
+          "en": {
+            "baslik": "Let it ring",
+            "anlatim": "Play two Fs (F2 F2) on open string 8. Pluck with your right thumb on one and three. Let the notes ring on two and four.",
+            "bak": "Does the string vibrate freely on two and four?",
+            "kurtarma": "If the sound cuts off early, wait before touching the string again.",
+            "ipucu": "Play on one and three."
+          },
+          "baslik": "Sesi taşı",
+          "anlatim": "Boş 8. telde iki Fa (F2 F2) çal. Sağ başparmağınla birde ve üçte teli çek. İkide ve dörtte ses sürsün.",
+          "bak": "İki ve dörtte tel serbestçe titriyor mu?",
+          "kurtarma": "Ses erken kesilirse başparmağını tele hemen geri koyma.",
+          "ipucu": "Bir ve üçte çal.",
+          "hedef": {
+            "notalar": "F2 F2",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Fa ve Mi sırayla, iki vuruş arayla başlıyor.",
+          "en": {
+            "baslik": "Change the bass",
+            "anlatim": "Count to four twice. In each bar use your right thumb to play open string 8 on beat one and open string 9 on beat three. Give each note in F, E, F, E (F2 E2 F2 E2) two beats.",
+            "bak": "Does the pulse continue as you return from E to F?",
+            "kurtarma": "If you pause on the return, look at string 8 as you say four.",
+            "ipucu": "F, wait, E, wait."
+          },
+          "baslik": "Bas değişsin",
+          "anlatim": "İki kez dörde say. Sağ başparmağınla her ölçünün birinde boş 8. teli, üçünde boş 9. teli çal. Fa, Mi, Fa, Mi (F2 E2 F2 E2) dizisinde her ses iki vuruş sürsün.",
+          "bak": "Mi'den Fa'ya dönerken nabız sürüyor mu?",
+          "kurtarma": "Dönüşte duruyorsan dört derken 8. tele bak.",
+          "ipucu": "Fa, bekle, Mi, bekle.",
+          "hedef": {
+            "notalar": "F2 E2 F2 E2",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "theorbo-4",
+      "enstruman": "theorbo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "En ince ses nerede?",
+      "en": "Where is the highest note?",
+      "alt": "Üç kısa teli kulakla ayır",
+      "alt_en": "Tell three short strings apart by ear",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "kontrol": "Öğrenci basların karşısındaki kenardan üç tel gösteriyor.",
+          "en": {
+            "baslik": "Count from the outer edge",
+            "anlatim": "The short string farthest from the long basses is string 1, A. Count toward the basses. String 2 is E and string 3 is B. Point to each in turn without playing.",
+            "bak": "Which edge did you start from?",
+            "kurtarma": "If you confuse the E strings, find the short string between A and B.",
+            "ipucu": "From the edge inward, A, E, B."
+          },
+          "baslik": "Dış kenardan say",
+          "anlatim": "Uzun baslardan en uzak kısa tel 1. tel, La. Oradan baslara doğru say. 2. tel Mi, 3. tel Si. Çalmadan sırayla göster.",
+          "bak": "Saymaya hangi kenardan başladın?",
+          "kurtarma": "Mi'yi karıştırırsan La ile Si arasındaki kısa teli bul.",
+          "ipucu": "Dıştan içe La, Mi, Si."
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İkinci ses daha kalın duyuluyor.",
+          "en": {
+            "baslik": "A and E",
+            "anlatim": "Play A, E (A3 E3) on open strings. Pluck string 1 with the pad of your right middle finger, then string 2 with your right index finger two beats later. Listen to E for two beats.",
+            "bak": "Does E sound lower than A?",
+            "kurtarma": "If you catch a neighboring string, place each finger on its own string before playing.",
+            "ipucu": "Middle finger on A, index on E."
+          },
+          "baslik": "La ile Mi",
+          "anlatim": "Boş tellerde La, Mi (A3 E3) çal. Sağ orta parmağının etli kısmıyla 1. teli, iki vuruş sonra sağ işaret parmağınla 2. teli çek. Mi’yi iki vuruş dinle.",
+          "bak": "Mi, La'dan kalın mı geliyor?",
+          "kurtarma": "Komşu tele takılırsan her parmağı çalmadan önce kendi teline yerleştir.",
+          "ipucu": "Orta parmak La, işaret parmağı Mi.",
+          "hedef": {
+            "notalar": "A3 E3",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Üçüncü telin sesi birinci telinkinden daha ince duyuluyor.",
+          "en": {
+            "baslik": "Compare B",
+            "anlatim": "Play A, B (A3 B3) on open strings. Pluck string 1 with your right middle finger and string 3 with your right index finger. Give each note two beats. On this theorbo the first two strings are tuned an octave lower than expected.",
+            "bak": "Is B higher than A?",
+            "kurtarma": "If the sound drops, check that you skipped string 2, E.",
+            "ipucu": "Skip one string between A and B."
+          },
+          "baslik": "Si'yi karşılaştır",
+          "anlatim": "Boş tellerde La, Si (A3 B3) çal. Sağ orta parmakla 1. teli, sağ işaret parmağıyla 3. teli çek. Her sese iki vuruş ver. Bu teorboda ilk iki tel beklenenden bir oktav aşağı akort edilir.",
+          "bak": "Si, La'dan ince mi?",
+          "kurtarma": "Ses kalınlaşırsa 2. tel Mi'yi atladığından emin ol.",
+          "ipucu": "La ile Si arasında bir tel bırak.",
+          "hedef": {
+            "notalar": "A3 B3",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "theorbo-5",
+      "enstruman": "theorbo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bas ve cevap",
+      "en": "Bass and answer",
+      "alt": "Uzun ve kısa Mi'yi birleştir",
+      "alt_en": "Pair the long and short E strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "kontrol": "Kısa teldeki Mi daha ince duyuluyor.",
+          "en": {
+            "baslik": "Listen to both E strings",
+            "anlatim": "Play the two open E strings (E2 E3) in order. Pluck string 9 with your right thumb and string 2 with your right index finger. Listen to each for four beats. The two Es are an octave apart.",
+            "bak": "Which of the two E notes is higher?",
+            "kurtarma": "If they blend together, let the long E fade before playing the short E.",
+            "ipucu": "Nine is lower, two is higher."
+          },
+          "baslik": "İki Mi'yi dinle",
+          "anlatim": "İki boş Mi telini (E2 E3) sırayla çal. Sağ başparmağınla 9. teli, sağ işaret parmağınla 2. teli çek. Her sesi dört vuruş dinle. İki Mi arasında bir oktav var.",
+          "bak": "Aynı adı taşıyan iki sesin hangisi daha ince?",
+          "kurtarma": "İkisini ayırmak güçse uzun Mi söndükten sonra kısa Mi'yi çal.",
+          "ipucu": "Dokuz kalın, iki ince.",
+          "hedef": {
+            "notalar": "E2 E3",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "İki sesin başlangıcı arasında iki vuruş duyuluyor.",
+          "en": {
+            "baslik": "Time the answer",
+            "anlatim": "This time play both Es (E2 E3) in one bar. Pluck open string 9 with your right thumb on one and open string 2 with your right index finger on three. Let the strings ring on two and four.",
+            "bak": "Does the short E come in on three?",
+            "kurtarma": "If you rush, say two out loud.",
+            "ipucu": "Bass on one, answer on three."
+          },
+          "baslik": "Cevabı zamanla",
+          "anlatim": "Bu kez iki Mi’yi (E2 E3) tek ölçüde çal. Birde sağ başparmakla boş 9. teli, üçte sağ işaret parmağıyla boş 2. teli çek. İkide ve dörtte teller çınlasın.",
+          "bak": "Kısa Mi üçte mi giriyor?",
+          "kurtarma": "Acele edersen “iki”yi sesli söyle.",
+          "ipucu": "Birde bas, üçte cevap.",
+          "hedef": {
+            "notalar": "E2 E3",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Uzun basın ardından iki kısa tel art arda duyuluyor.",
+          "en": {
+            "baslik": "Add A to the answer",
+            "anlatim": "Play long E, short E, A (E2 E3 A3) on open strings. Pluck string 9 with your right thumb on one and let the bass ring on two. Play string 2 with your index finger on three and string 1 with your middle finger on four. Stop and rest if your hand tenses up.",
+            "bak": "Do short E and A fall on consecutive beats?",
+            "kurtarma": "If A comes late, practice just three and four, then add the bass.",
+            "ipucu": "E, wait, E, A."
+          },
+          "baslik": "Cevaba La ekle",
+          "anlatim": "Boş tellerde uzun Mi, kısa Mi, La (E2 E3 A3) çal. Birde sağ başparmakla 9. teli çek, ikide bas çınlasın. Üçte işaret parmağınla 2. teli, dörtte orta parmağınla 1. teli çal. Elin gerilirse durup dinlen.",
+          "bak": "Kısa Mi ile La peş peşe mi geliyor?",
+          "kurtarma": "La gecikirse yalnız üç ve dördü çalış, sonra bası ekle.",
+          "ipucu": "Mi, bekle, Mi, La.",
+          "hedef": {
+            "notalar": "E2 E3 A3",
+            "sureler": "2 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "theorbo-6",
+      "enstruman": "theorbo",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Akşam çanı",
+      "en": "Evening bell",
+      "alt": "İki ölçülük özgün bir ezgi çal",
+      "alt_en": "Play an original two-bar tune",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "kontrol": "Üç ses yükselerek geliyor, La uzuyor.",
+          "en": {
+            "baslik": "First bar",
+            "anlatim": "Play bass F, short E, A (F2 E3 A3) on open strings. Pluck string 8 with your right thumb on one, string 2 with your index finger on two and string 1 with your middle finger on three. Let A ring through four.",
+            "bak": "Can you still hear A on four?",
+            "kurtarma": "If you mix up the basses, start on the long string nearest the short ones.",
+            "ipucu": "F, E, A, hold."
+          },
+          "baslik": "İlk ölçü",
+          "anlatim": "Boş tellerde bas Fa, kısa Mi, La (F2 E3 A3) çal. Birde sağ başparmakla 8. teli, ikide işaret parmağıyla 2. teli, üçte orta parmakla 1. teli çek. Dörtte La uzasın.",
+          "bak": "La dörtte de duyuluyor mu?",
+          "kurtarma": "Bas karışırsa kısa tellere en yakın uzun telden başla.",
+          "ipucu": "Fa, Mi, La, uzat.",
+          "hedef": {
+            "notalar": "F2 E3 A3",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Kalın Mi'den La'ya sıçrayıp kısa Mi'ye inen bir ezgi duyuluyor.",
+          "en": {
+            "baslik": "Second bar",
+            "anlatim": "Play long E, A, short E (E2 A3 E3) on open strings. Pluck string 9 with your right thumb on one, string 1 with your middle finger on two and string 2 with your index finger on three. Let short E ring through four.",
+            "bak": "Does the pitch drop after A?",
+            "kurtarma": "If you confuse the E strings, use string 9 on one and string 2 on three.",
+            "ipucu": "E, A, E, hold."
+          },
+          "baslik": "İkinci ölçü",
+          "anlatim": "Boş tellerde uzun Mi, La, kısa Mi (E2 A3 E3) çal. Birde sağ başparmakla 9. teli, ikide orta parmakla 1. teli, üçte işaret parmağıyla 2. teli çek. Dörtte kısa Mi çınlasın.",
+          "bak": "La'dan sonra ses aşağı iniyor mu?",
+          "kurtarma": "İki Mi'yi karıştırırsan birde 9. teli, üçte 2. teli kullan.",
+          "ipucu": "Mi, La, Mi, uzat.",
+          "hedef": {
+            "notalar": "E2 A3 E3",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "kontrol": "Her ölçü bir basla başlıyor ve dördüncü vuruşta ses uzuyor.",
+          "en": {
+            "baslik": "Join the bars",
+            "anlatim": "Join the two bars on open strings without pausing. Play bass F, short E, A, then long E, A, short E (F2 E3 A3 E2 A3 E3). In each bar play on one, two and three and let the last note ring through four. Listen to the strings fade at the end.",
+            "bak": "Is your count steady across both bars?",
+            "kurtarma": "If you hesitate, look at string 9 on beat four of the first bar. Repeat more slowly.",
+            "ipucu": "Keep a steady pace for eight beats."
+          },
+          "baslik": "İki ölçüyü bağla",
+          "anlatim": "Boş tellerde iki ölçüyü durmadan bağla. Bas Fa, kısa Mi, La, ardından uzun Mi, La, kısa Mi çal (F2 E3 A3 E2 A3 E3). Her ölçüde bir, iki ve üçte çal, dörtte son sesi uzat. Bitince tellerin sönüşünü dinle.",
+          "bak": "İki ölçüde de sayışın aynı hızda mı?",
+          "kurtarma": "Geçiş aksarsa ilk ölçünün dördünde gözünü 9. tele çevir. Daha yavaş tekrarla.",
+          "ipucu": "Sekiz vuruş boyunca aynı hızda kal.",
+          "hedef": {
+            "notalar": "F2 E3 A3 E2 A3 E3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}
