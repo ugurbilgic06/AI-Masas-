@@ -236,7 +236,8 @@ export class Sohbet {
         if (x.kod === "yenile" && !this.kapanis) {
           this.deneme = 0;
           window.setTimeout(() => this.baglan(true), 300);
-        } else if (this.kapanis) this.bitir(this.kapanis);
+        } else if (this.ws && /^(yukari|sunucu$|acik_oturum$|kopuk$)/.test(x.kod || "")) this.kanalKapandi(this.ws); // pişirmedeki gibi: şefle bağlantı koptu
+        else if (this.kapanis) this.bitir(this.kapanis);
         else this.bitir({ tur: "kapat", kod: x.kod || "durdu", neden: x.neden ? t(x.neden) : null, odemeli: x.odemeli });
         break;
     }
