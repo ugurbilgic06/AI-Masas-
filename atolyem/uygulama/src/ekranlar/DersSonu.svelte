@@ -24,19 +24,21 @@
   // Telefonun interneti var ama hoca bağlanamadı (model yoğun ya da kapalı).
   const hocaYok = s.kod === "yogun" || s.kod === "hoca_yok";
   const duraklatildi = s.kod === "arka_plan" || s.kod === "mola";
-  // Süre bitince ek dakika alınırsa derse dönülebilir.
   let ekAlindi = $state(false);
-  const engelVar = $derived(engel && !(kota && ekAlindi));
-  const teklif = $derived(kota && !ekAlindi && !aboneMi() && satisMumkun());
+  // Süresi biten kişiye bu ekrandayken süre geldiyse (abonelik, ek dakika, davet) derse dönülür. Biten dersin son yarım
+  // dakikası sunucuya geç yazılabilir: bir dakikadan azı sayılmaz.
+  const hakVar = $derived(kota && (durum.kalan_sn ?? 0) >= 60);
+  const engelVar = $derived(engel && !hakVar);
+  const teklif = $derived(kota && !hakVar && !aboneMi() && satisMumkun());
   // Abonenin aylık süresi bitince ek dakika ana teklif olur; abone olmayana planların altında ikinci yol.
-  const ekTeklif = $derived(kota && !ekAlindi && aboneMi() && ekSatisMumkun());
+  const ekTeklif = $derived(kota && !hakVar && aboneMi() && ekSatisMumkun());
   const ekIkincil = $derived(teklif && ekSatisMumkun());
   let ekAcik = $state(false);
   // Ücretsiz süre bitince arkadaş daveti de bir yol (davet edenin ödül hakkı sürüyorsa).
-  const davetEt = $derived(kota && !ekAlindi && !aboneMi() && davetHakkiVar());
+  const davetEt = $derived(kota && !hakVar && !aboneMi() && davetHakkiVar());
 
   const baslik = $derived.by(() => {
-    if (kota && ekAlindi) return t("Dakikaların eklendi.");
+    if (hakVar) return ekAlindi ? t("Dakikaların eklendi.") : t("Canlı ders süren hazır.");
     if (kota) return aboneMi() ? t("Bu ayki süren doldu.") : t("Deneme süren bitti.");
     if (s.kod === "izin") return t("Kamera izni gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
@@ -54,7 +56,7 @@
   const kutlama = s.projeBitti && !serbest && !engel && !hocaYok && !duraklatildi && s.kod !== "izin" && s.kod !== "baglanti";
 
   const aciklama = $derived.by(() => {
-    if (kota && ekAlindi) return t("Kaldığın yerden devam edebilirsin.");
+    if (hakVar) return `${t("Kaldığın yerden devam edebilirsin.")} ${t("Kalan ders süresi")}: ${t("{n} dk", { n: Math.floor((durum.kalan_sn ?? 0) / 60) })}.`;
     if (kota) {
       if (aboneMi()) return `${t("Bu ayki canlı ders süren bitti.")}${durum.yenilenme ? ` ${t("{tarih} günü yenilenir.", { tarih: tarihYaz(durum.yenilenme) })}` : ""}`;
       if (durum.donem === "ay") return t("Bu ayki ücretsiz süren bitti. Yeni ayda yenilenir.");

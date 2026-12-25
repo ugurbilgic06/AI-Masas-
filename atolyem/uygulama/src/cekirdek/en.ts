@@ -277,6 +277,7 @@ export const EN: Record<string, Karsilik> = {
   "Yakından bak": "Close-up",
   // ders sonu
   "Dakikaların eklendi.": "Your minutes have been added.",
+  "Canlı ders süren hazır.": "Your live lesson time is ready.",
   "Bu ayki süren doldu.": "You've used this month's time.",
   "Deneme süren bitti.": "Your trial time is over.",
   "Kamera izni gerekli.": "Camera access needed.",
