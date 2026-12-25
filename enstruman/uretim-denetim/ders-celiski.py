@@ -8,6 +8,10 @@ import copy, json, pathlib, re, sys
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 ENST = {e["id"]: e for e in json.loads((KOK / "web" / "enstrumanlar.json").read_text(encoding="utf-8"))["enstrumanlar"]}
+# uretim/ altındaki dersler yeni çalgıları da kullanır.
+EK = KOK / "uretim" / "enstrumanlar-ek.json"
+if EK.exists():
+    ENST.update({e["id"]: e for e in json.loads(EK.read_text(encoding="utf-8"))["enstrumanlar"]})
 HARF = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 TR = {"Do": 0, "Re": 2, "Mi": 4, "Fa": 5, "Sol": 7, "La": 9, "Si": 11}
 AD = r"(?:Do|Re|Mi|Fa|Sol|La|Si)(?:(?: bemol| ?♭)| diyez)?"
