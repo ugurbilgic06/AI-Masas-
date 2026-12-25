@@ -42,3 +42,24 @@ En güçlü 10 yeni atölye adayı (sayılar açılan sayfada yazan sayılardır
 
 Listeye girmeyenler: ahşap yakma ve yontma, epoksi, beton (güvenlik), kart dokuma (kamera zayıf), bebek dönencesi (beşik üstü ip ve küçük parça).
 Ders yazılanlar: 1-6, 9 ve 10. 7 ve 8 için atölye tanımı henüz yok.
+
+
+### Aşama 2 · dersler (bitti)
+467 ders, her biri TR ve EN. Var olan atölyeler: boya 37, dikiş 37, nakış 37, örgü 37, kâğıt 36, kil 36, boncuk 25, deri 25, mum-sabun 25. Yeni atölyeler: çiçek 25, çizim 25, makrome 25, dokuma 24, kaligrafi 24, keçe 24, mozaik 13, sepet 12.
+1.000'e gidilmedi: ikinci okumada hâlâ hata çıktığı için yeni ders yerine var olanların hepsi yeniden okundu.
+
+### Aşama 3 · denetim (bitti)
+- `denetle.py`: 467 derste 0 hata, 0 uyarı. Betik biçimi, sayıları ve listeleri denetler; dersin gerçekten yapılabildiğini kanıtlamaz.
+- Okumaları, dersi yazmamış alt ajanlar yaptı. Kararlar düzeltmeden önceki hâle göredir; bulunan hatalar iki dilde düzeltildi.
+- İlk okuma: 467 dersin hepsi. İlk 359 derste 110 bitirir, 216 takılır, 33 bitiremez; kalan 108 derste 7 bitiremez.
+- İkinci okuma: 467 dersin hepsi. 250 bitirir, 210 takılır, 7 bitiremez.
+- Üçüncü yoklama: 33 ders (o 7 ders ve rastgele 26). 7 dersin hepsi bitirir. Rastgele 26'da 22 bitirir, 4 takılır, 0 bitiremez. Okunmayan derslerde de benzer oranda küçük eksik kalmış olabilir.
+
+### Denenmemiş ve zayıf yerler
+- **Hiçbir ders gerçek malzemeyle denenmedi.** Denetim yalnız okuma ve hesapla yapıldı.
+- Tahmin olanlar: ip, iplik ve tel tüketimi, süreler, kuruma ve donma süreleri, taşıma sınırları (raf, file, çanta askısı 1 kg; ayna 500 g), renk karışımları, keçede çekme oranı.
+- Önce gerçek malzemeyle denenmesi iyi olanlar: `tig-granny-sapka` (57 cm başa dar gelebilir), `makrome-kitap-ayraci` ve makrome servis altlığı (ip payı çok az), sepet gazete rulosu (örgü boyu payı az), kille kaplı kavanoz (kururken çatlama), deri perçin ve çıtçıtları (boy markaya göre değişir), `dikis-pijama-sortu`, `dikis-acik-hirka`, `tig-buzgulu-kova-canta`.
+- Mozaikte derz tozu ve suyu gramla yazıyor, listede tartı yok. Yakma adımı olan mum derslerinde çakmak ya da kibrit listede yok; var olan mum dersleri de yazmıyor.
+- Talep puanları bizim yargımızdır ve çoğu tek sayfaya dayanır.
+- Boncuk atölyesinde küpe, yüzük, kolye kategorisi yok; bu dersler en yakın kategoride duruyor.
+- 7. ve 8. adayın (minyatür boyama, yenileme ve dekupaj) atölye tanımı yok.
