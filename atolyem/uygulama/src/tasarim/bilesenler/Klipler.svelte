@@ -238,7 +238,7 @@
     margin: 0 0 -22px auto;
   }
 
-  .noktalar button { display: grid; place-items: center; min-width: 0; padding: 0 3px; }
+  .noktalar button { display: grid; place-items: center; min-width: clamp(18px, 15vw - 30px, 24px); padding: 0; }
   i {
     width: 8px;
     height: 8px;

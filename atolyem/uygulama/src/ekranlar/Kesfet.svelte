@@ -133,7 +133,7 @@
           {const p = $derived(projeBul(k.proje))}
           {#if p}
             <article class="kart" data-proje={p.id} style:--ip={p.renk}>
-              <button class="kart-foto" onclick={() => git("proje", p)} aria-label={p.baslik}>
+              <button class="kart-foto" onclick={() => git("proje", p)} aria-label={[p.baslik, etiketi(k), t("Örnek çalışma")].join(", ")}>
                 <ProjeGorsel proje={p} />
                 <span class="kaynak-etiket mono" lang={k.tur === "kultur" ? undefined : "en"}>{etiketi(k)}</span>
                 <span class="ornek mono">{t("Örnek çalışma")}</span>
@@ -143,7 +143,7 @@
               {#if k.kaynak}<p class="kaynak mono">{t("Kaynak: {kaynak}", { kaynak: k.kaynak })}</p>{/if}
               <p class="proje-meta mono" style:--kare={atolyeBilgi(atolyesi(p))?.renk ?? "var(--cizgi-guclu)"}><i class="renk-kare"></i>{meta(p)}</p>
               <div class="eylem">
-                <button class="dugme" onclick={() => git("proje", p)}>{t("Hocayla yap")}<Simge ad="ileri" boyut={22} /></button>
+                <button class="dugme" onclick={() => git("proje", p)} aria-label={t("Hocayla yap") + ": " + p.baslik}>{t("Hocayla yap")}<Simge ad="ileri" boyut={22} /></button>
                 <button class={["ikon-dugme kutu", { dolu: kaydedildiMi(p.id) }]} onclick={() => kaydetDegistir(p)} aria-pressed={kaydedildiMi(p.id)} aria-label={kaydedildiMi(p.id) ? t("Kaydedildi") : t("Kaydet")}>
                   <Simge ad={kaydedildiMi(p.id) ? "kaydedildi" : "kaydet"} />
                 </button>

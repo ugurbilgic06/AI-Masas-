@@ -36,7 +36,7 @@
   const sekmeli = $derived(["kesfet", "atolyeler", "projelerim", "masa", "katalog", "proje"].includes(ekran));
 </script>
 
-<div class="kok" data-proje={vurguProje?.id ?? ""} style:--ip={vurguProje?.renk}>
+<main class="kok" data-proje={vurguProje?.id ?? ""} style:--ip={vurguProje?.renk}>
   {#if ekran === "onay"}
     <Onay />
   {:else if ekran === "kesfet"}
@@ -84,7 +84,7 @@
   {#if ui.bildirim}
     <p class="bildirim" role="status" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 160 }}>{ui.bildirim}</p>
   {/if}
-</div>
+</main>
 
 <style>
   .kok {
