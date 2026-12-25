@@ -1,0 +1,308 @@
+{
+ "dersler": [
+  {
+   "id": "stroh-violin-1",
+   "enstruman": "stroh-violin",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Borulu keman",
+   "en": "The violin with a horn",
+   "alt": "Öne ağır bir tutuş",
+   "alt_en": "A front-heavy hold",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Ağırlık önde",
+     "anlatim": "Stroh kemanında tahta gövde yerine metal bir boru vardır. Keman gibi çenenin altına, omzuna al. Boru yüzünden ağırlık öndedir. İlk denemede sapı sol elinle iyice destekle, boruyu bir yere çarpma.",
+     "bak": "Çalgı öne doğru düşmek istiyor mu?",
+     "kontrol": "Çalgı çenenin altında, sapı sol elinde dengeli duruyor.",
+     "kurtarma": "Boynun ya da omzun ağrırsa hemen indir ve dinlen.",
+     "ipucu": "Sapı destekle, boru öne çeker.",
+     "en": {
+      "baslik": "The weight is in front",
+      "anlatim": "The Stroh violin has a metal horn instead of a wooden body. Take it under your chin, on your shoulder, like a violin. Because of the horn the weight sits in front. On your first tries support the neck well with your left hand, and do not knock the horn on anything.",
+      "bak": "Does it want to fall forward?",
+      "kurtarma": "If your neck or shoulder hurts, put it down at once and rest.",
+      "ipucu": "Support the neck, the horn pulls forward."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Gramofon gibi La",
+     "anlatim": "Teller kemanınki gibidir: kalından inceye Sol, Re, La, Mi. Akordu yavaş yap ve yüzünü uzak tut. La telinde (A4) iki uzun yay çek, her biri dört vuruş. Ses gövdeden değil borudan çıkar.",
+     "bak": "Sesin önden geldiğini fark ettin mi?",
+     "kontrol": "İnce, eski plaklara benzeyen bir La duyuyorsun.",
+     "kurtarma": "Ses çok sertse yayı hafiflet.",
+     "ipucu": "Hafif yay, uzun ses.",
+     "hedef": {
+      "notalar": "A4 A4",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "2. tel, boş"
+     },
+     "en": {
+      "baslik": "An A like a gramophone",
+      "anlatim": "The strings are like a violin's: from low to high G, D, A, E. Tune slowly and keep your face away. Draw two long bows on the A string (A4), four beats each. The sound comes out of the horn, not a body.",
+      "bak": "Did you notice the sound coming from the front?",
+      "kurtarma": "If it is too harsh, lighten the bow.",
+      "ipucu": "Light bow, long note.",
+      "yer": "2nd string, open"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dengeyi bozmadan geç",
+     "anlatim": "Re ve La tellerini sırayla çal, her ses iki vuruş. Tel değiştirirken yalnız yay kolun oynasın. Çalgıyı döndürürsen ağır boru seni yana çeker.",
+     "bak": "Boru yerinde duruyor mu?",
+     "kontrol": "İki ses temiz ayrılıyor, çalgı sallanmıyor.",
+     "kurtarma": "Sallanırsa daha yavaş geç.",
+     "ipucu": "Kol gezer, boru durur.",
+     "hedef": {
+      "notalar": "D4 A4 D4 A4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "3. ve 2. tel, boş"
+     },
+     "en": {
+      "baslik": "Cross without losing balance",
+      "anlatim": "Play the D and A strings in turn, two beats each. When you change string, move only your bow arm. If you turn the instrument, the heavy horn pulls you sideways.",
+      "bak": "Does the horn stay in place?",
+      "kurtarma": "If it wobbles, cross more slowly.",
+      "ipucu": "The arm travels, the horn stays.",
+      "yer": "3rd and 2nd strings, open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stroh-violin-2",
+   "enstruman": "stroh-violin",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Tel, zar, boru",
+   "en": "String, diaphragm, horn",
+   "alt": "Sesin yolunu dinle",
+   "alt_en": "Follow the path of the sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Sesin yolculuğu",
+     "anlatim": "Yay teli titretir, köprü titreşimi ince bir metal zara taşır. Zar, sesi borunun ağzına iter. Bazı çalgılarda çalana dönük küçük ikinci bir boru da bulunur. Bir teli çek ve boruların yerini bul.",
+     "bak": "Büyük boru senden uzağa mı bakıyor?",
+     "kontrol": "Sesin hangi borudan çıktığını gösterebiliyorsun.",
+     "kurtarma": "Küçük boru yoksa şaşırma, her çalgıda olmaz.",
+     "ipucu": "Tel, köprü, zar, boru.",
+     "en": {
+      "baslik": "The journey of the sound",
+      "anlatim": "The bow shakes the string, and the bridge carries the shaking to a thin metal diaphragm. The diaphragm pushes the sound out through the horn. Some instruments also have a small second horn facing the player. Pluck a string and find the horns.",
+      "bak": "Does the big horn face away from you?",
+      "kurtarma": "Do not worry if there is no small horn, not every instrument has one.",
+      "ipucu": "String, bridge, diaphragm, horn."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çekerek dene",
+     "anlatim": "Yayı bırak ve La telini parmağınla çek. X bir çekiştir: birde, üçte, beşte, altıda, yedide. Boru sesi öne yollar. Yanında biri varsa borunun ağzı kulağına dönük olmasın.",
+     "bak": "Boru kimsenin kulağına bakmıyor mu?",
+     "kontrol": "İki seyrek, üç sık ses borudan çıkıyor.",
+     "kurtarma": "Ritim kayarsa sayıyı yüksek sesle söyle.",
+     "ipucu": "Çek, borudan dinle.",
+     "hedef": {
+      "vurus": "X - X - X X X -",
+      "tempo": 76,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Try it by plucking",
+      "anlatim": "Put the bow down and pluck the A string with a finger. X is one pluck: on one, three, five, six and seven. The horn sends the sound forward. If someone is near, do not point the horn at their ear.",
+      "bak": "Is the horn pointing at nobody's ear?",
+      "kurtarma": "If the rhythm drifts, count out loud.",
+      "ipucu": "Pluck, and listen at the horn."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört tel, bir boru",
+     "anlatim": "Sol, Re, La, Mi çal. Hepsi boş telde ve her biri iki vuruş. Tahta gövde olmadığı için ses kemandan daha ince ve daha gürdür. Hangi telin borudan en çok hoşuna gittiğini seç.",
+     "bak": "Dört telin rengi farklı mı?",
+     "kontrol": "Kalından inceye dört ses, borudan net çıkıyor.",
+     "kurtarma": "Kalın tel cızırdarsa yayı biraz yavaşlat.",
+     "ipucu": "Kalından inceye: Sol, Re, La, Mi.",
+     "hedef": {
+      "notalar": "G3 D4 A4 E5",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "4, 3, 2, 1. tel, boş"
+     },
+     "en": {
+      "baslik": "Four strings, one horn",
+      "anlatim": "Play G, D, A, E. All on open strings, two beats each. Without a wooden body the sound is thinner and louder than a violin's. Choose the string you like best through the horn.",
+      "bak": "Do the four strings differ in colour?",
+      "kurtarma": "If the low string rasps, slow the bow a little.",
+      "ipucu": "From low to high: G, D, A, E.",
+      "yer": "4th, 3rd, 2nd, 1st strings, open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stroh-violin-3",
+   "enstruman": "stroh-violin",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Eski kayıt odası",
+   "en": "The old recording room",
+   "alt": "Boruyu yönlendir, sesi ayarla",
+   "alt_en": "Aim the horn, control the sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Boruyu çevir",
+     "anlatim": "İlk ses kayıtlarında bu keman seçilirdi, çünkü borusu sesi kayıt aygıtına doğru yollardı. La telinde iki uzun yay çek. Birincide bir duvara dön, ikincide odanın ortasına. A çekmek, Y itmektir.",
+     "bak": "Dönerken yalnız gövdenle mi dönüyorsun?",
+     "kontrol": "Yön değişince sesin sana gelişi de değişiyor.",
+     "kurtarma": "Fark duymuyorsan duvara biraz yaklaş.",
+     "ipucu": "Boru nereye, ses oraya.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Turn the horn",
+      "anlatim": "This violin was chosen for early sound recordings because its horn sent the sound towards the recording machine. Draw two long bows on the A string. Face a wall on the first, the middle of the room on the second. A means pull, Y means push.",
+      "bak": "Are you turning with your whole body?",
+      "kurtarma": "If you hear no difference, step nearer the wall.",
+      "ipucu": "Where the horn points, the sound goes."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yakın ve uzak",
+     "anlatim": "Çalgı gürdür, bu yüzden hafif çalmayı öğrenmek gerekir. İlk iki sürüşü geniş yap, son iki sürüşte yayı daha az bastır ve daha az yol yürüt. Tel hep Re olsun.",
+     "bak": "Hafif seste bile ses temiz mi?",
+     "kontrol": "Önce yakın, sonra uzaktan gelir gibi iki ses var.",
+     "kurtarma": "Hafif ses kesiliyorsa yayı biraz daha bastır.",
+     "ipucu": "Gür çalgı, nazik el.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Near and far",
+      "anlatim": "The instrument is loud, so it helps to learn to play softly. Make the first two strokes broad. On the last two press less and use less bow. Stay on the D string all the time.",
+      "bak": "Is the soft sound still clean?",
+      "kurtarma": "If the soft sound breaks, press slightly more.",
+      "ipucu": "Loud instrument, gentle hand."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Plağa küçük bir hava",
+     "anlatim": "Re, Re, La, La birer vuruş. Uzun Mi ve uzun La ikişer vuruş. Son Re dört vuruş. Telefonla kaydet ve kulaklıkla dinle. Bu hava bizim alıştırmamız.",
+     "bak": "Son Re dört vuruş sürüyor mu?",
+     "kontrol": "Kayıtta çıkan ve eve dönen bir ezgi duyuyorsun.",
+     "kurtarma": "Kayıt patlıyorsa telefonu borudan uzağa koy.",
+     "ipucu": "Çık, uzat, Re'ye dön.",
+     "hedef": {
+      "notalar": "D4 D4 A4 A4 E5 A4 D4",
+      "sureler": "1 1 1 1 2 2 4",
+      "tempo": 76,
+      "yer": "3, 3, 2, 2, 1, 2, 3. tel, boş"
+     },
+     "en": {
+      "baslik": "A little tune for the record",
+      "anlatim": "D, D, A, A last one beat each. A long E and a long A last two beats each. The final D lasts four. Record it with a phone and listen. This tune is our own exercise.",
+      "bak": "Does the final D last four beats?",
+      "kurtarma": "If the recording distorts, move the phone away from the horn.",
+      "ipucu": "Climb, stretch, return to D.",
+      "yer": "3rd, 3rd, 2nd, 2nd, 1st, 2nd, 3rd strings, open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stroh-violin-4",
+   "enstruman": "stroh-violin",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Açık havada",
+   "en": "Out in the open",
+   "alt": "Gür sesle dans ritmi",
+   "alt_en": "Dance rhythm with a loud voice",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Uzaktan duyulan ritim",
+     "anlatim": "Borulu keman gür olduğu için açık havada dans topluluklarıyla da çalınır. Re telinde dört kısa, iki uzun ses çal: çek, it, çek, it, sonra uzun çek ve uzun it.",
+     "bak": "Kısa sesler birbirine eşit mi?",
+     "kontrol": "Dört çabuk adım ve iki geniş adım duyuyorsun.",
+     "kurtarma": "Kısalar dağılıyorsa yayın ortasında kal.",
+     "ipucu": "Dört kısa, iki uzun.",
+     "hedef": {
+      "vurus": "A Y A Y A - Y -",
+      "tempo": 96,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A rhythm heard from afar",
+      "anlatim": "Because it is loud, the horned violin is also played outdoors with dance teams. On the D string play four short and two long notes: pull, push, pull, push, then a long pull and a long push.",
+      "bak": "Are the short notes even?",
+      "kurtarma": "If the short ones scatter, stay in the middle of the bow.",
+      "ipucu": "Four short, two long."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki teli birden",
+     "anlatim": "La ve Re tellerini birlikte sür. İki ses borunun içinde karışır ve genişler. Her sürüş iki sayı. Çalgı öne ağır olduğu için yayı değiştirirken sapı sol elinle desteklemeyi unutma.",
+     "bak": "İki tel de sürekli mi?",
+     "kontrol": "Tek boru içinden iki ses birden geliyor.",
+     "kurtarma": "Biri susuyorsa yayı iki telin arasına indir.",
+     "ipucu": "İki tel, bir boru.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two strings together",
+      "anlatim": "Bow the A and D strings together. The two notes blend inside the horn and grow wider. Each stroke lasts two counts. The instrument is front-heavy, so remember to support the neck with your left hand as the bow turns.",
+      "bak": "Do both strings keep sounding?",
+      "kurtarma": "If one falls silent, bring the bow down between the two.",
+      "ipucu": "Two strings, one horn."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üçlü çıkış",
+     "anlatim": "Üçer üçer say: Sol Re Re, Sol Re Re, La Re Sol. Dokuz sesin hepsi bir vuruş. Her üçlünün ilk sesini biraz vurgula. Uzun çalma, kulağını ve omzunu dinlendir.",
+     "bak": "Üç kümenin başı belli mi?",
+     "kontrol": "Sallanan iki küme ve inen bir küme duyuyorsun.",
+     "kurtarma": "Teller karışıyorsa her üçlüyü ayrı çal.",
+     "ipucu": "Üç kere üç.",
+     "hedef": {
+      "notalar": "G3 D4 D4 G3 D4 D4 A4 D4 G3",
+      "sureler": "1 1 1 1 1 1 1 1 1",
+      "tempo": 108,
+      "yer": "4, 3, 3, 4, 3, 3, 2, 3, 4. tel, boş"
+     },
+     "en": {
+      "baslik": "Out in threes",
+      "anlatim": "Count in groups of three: G D D, G D D, A D G. All nine notes last one beat. Accent the first note of each group a little. Do not play for long, rest your ears and shoulder.",
+      "bak": "Can you hear where each group starts?",
+      "kurtarma": "If the strings get mixed up, play each group on its own.",
+      "ipucu": "Three times three.",
+      "yer": "4th, 3rd, 3rd, 4th, 3rd, 3rd, 2nd, 3rd, 4th strings, open"
+     }
+    }
+   ]
+  }
+ ]
+}

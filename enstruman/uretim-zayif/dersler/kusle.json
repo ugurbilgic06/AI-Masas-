@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "kusle-1",
+      "enstruman": "kusle",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kusle ile tanış",
+      "en": "Meet the kusle",
+      "alt": "Mari guslisini tut, ilk teli çek",
+      "alt_en": "Hold the Mari gusli, pluck a string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dizde ve göğüste",
+          "anlatim": "Kusle, Volga boyundaki Mari halkının guslisidir. Otur, düz kenarı kucağına yatır. Kavisli kenarın tepesi göğsüne hafifçe yaslansın.",
+          "bak": "Çalgı hem kucağına hem göğsüne dayanıyor mu?",
+          "kontrol": "İki elini tellere götürdüğünde çalgı yerinden oynamıyor.",
+          "kurtarma": "Göğsüne batıyorsa biraz öne eğ. Çalgı 4 kilo kadar gelebilir, yorulursan yere bırakıp dinlen.",
+          "ipucu": "Kucak ve göğüs taşır, eller serbest kalır.",
+          "en": {
+            "baslik": "On the knees, against the chest",
+            "anlatim": "The kusle is the gusli of the Mari people of the Volga region. Sit down and lay the straight side across your lap. Let the top of the curved side rest lightly against your chest.",
+            "bak": "Does it rest on both your lap and your chest?",
+            "kurtarma": "If it digs in, tip it forward a little. It can weigh about 4 kilos, so put it down and rest when tired.",
+            "ipucu": "Lap and chest carry it, the hands stay free."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tellerin merdiveni",
+          "anlatim": "Kuslede 11 ile 36 arasında tel olur. Bir uçtan öbür uca her teli bir kez çek. Sesler bir dizinin basamakları gibi sıralanır; buna diyatonik akort denir.",
+          "bak": "Ses basamak basamak değişiyor mu?",
+          "kontrol": "Uçtaki iki telden biri belirgin biçimde kalın, öbürü ince.",
+          "kurtarma": "Bir teli atladıysan geri dön ve yeniden çek.",
+          "ipucu": "Teller bir merdiven gibi.",
+          "en": {
+            "baslik": "A ladder of strings",
+            "anlatim": "A kusle has between 11 and 36 strings. Pluck each one once from end to end. The notes follow each other like steps of a scale; this is called diatonic tuning.",
+            "bak": "Does the sound change step by step?",
+            "kurtarma": "If you skipped a string, go back and pluck it again.",
+            "ipucu": "The strings are like a ladder."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sağ elin ilk adımı",
+          "anlatim": "Kuslede ezgi sağ eldedir. Sağ elinle ince sesli bir teli çek. X çek, çizgi (-) sus demek. İlk üç sayıda bekle, dörtte çek; sonra birde çek ve bekle.",
+          "bak": "Çekişlerin dörtte ve hemen ardından gelen birde mi?",
+          "kontrol": "İki ses yan yana, çevresi sessiz.",
+          "kurtarma": "Erken çalıyorsan bekleme sayılarını parmağınla dizine vur.",
+          "ipucu": "Üç bekle, çek, çek.",
+          "hedef": {
+            "vurus": "- - - X X - - -",
+            "tempo": 63,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The right hand's first step",
+            "anlatim": "On the kusle the melody is in the right hand. Pluck one high string with it. X means pluck, a dash (-) means rest. Wait for three counts, pluck on four, then pluck on one and wait.",
+            "bak": "Do your plucks fall on four and on the one right after it?",
+            "kurtarma": "If you come in early, tap the waiting counts on your knee.",
+            "ipucu": "Wait three, pluck, pluck."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kusle-2",
+      "enstruman": "kusle",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Eski ezgiler dar gezer",
+      "en": "Old tunes stay close",
+      "alt": "İki ezgi teli arasında gidip gel",
+      "alt_en": "Move between two melody strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Komşu iki ses",
+          "anlatim": "Eski Mari ezgileri çok az sesle kurulur. Sağ elinle ince tellerden ikisini seç: T birinci ezgi teli, K onun yanındaki tel. T, K, T çal, dörtte sus.",
+          "bak": "Ortadaki ses öbür ikisinden farklı mı?",
+          "kontrol": "Git gel hareketi duyuluyor, ilk ve üçüncü ses aynı.",
+          "kurtarma": "Yanlış tele değiyorsan önce iki teli sırayla dokunarak bul.",
+          "ipucu": "Git, dön, sus.",
+          "hedef": {
+            "desen": "TKT-TKT-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two neighbours",
+            "anlatim": "Old Mari tunes are built from very few notes. Choose two high strings for your right hand: T is the first melody string, K the string next to it. Play T, K, T and rest on four.",
+            "bak": "Is the middle note different from the other two?",
+            "kurtarma": "If you hit the wrong string, first find both by touch.",
+            "ipucu": "Go, return, rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük parça döner",
+          "anlatim": "Eski ezgilerde kısa parçalar dönüp tekrarlanır. T, T, K, K dört sayılık parçadır. Onu üç kez hiç durmadan çal.",
+          "bak": "Üç tekrar birbirine bağlandı mı?",
+          "kontrol": "Son K'dan sonra T tam zamanında geliyor.",
+          "kurtarma": "Tekrar başında duraklıyorsan K çalarken T telini düşün.",
+          "ipucu": "İki T, iki K, üç tur.",
+          "hedef": {
+            "desen": "TTKKTTKKTTKK",
+            "tempo": 69,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The small piece goes round",
+            "anlatim": "In the old tunes short pieces come round again and again. T, T, K, K is a four-count piece. Play it three times without stopping.",
+            "bak": "Did the three rounds join up?",
+            "kurtarma": "If you hesitate at each new round, think of the T string while playing K.",
+            "ipucu": "Two Ts, two Ks, three rounds."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birini uzat",
+          "anlatim": "Parçayı değiştir: birde T, ikide sus, üçte K, dörtte T. Sonraki dört sayıda yerler değişir: birde K, ikide sus, üçte T, dörtte K.",
+          "bak": "İkinci dörtlü K ile mi başlıyor?",
+          "kontrol": "İki dörtlü ayna gibi: biri T'yle, öteki K'yle başlıyor.",
+          "kurtarma": "Karışıyorsa T ve K harflerini çalmadan önce söyle.",
+          "ipucu": "T bekle K T, K bekle T K.",
+          "hedef": {
+            "desen": "T-KTK-TK",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Stretch one note",
+            "anlatim": "Change the piece: T on one, rest on two, K on three, T on four. In the next four counts they swap: K on one, rest on two, T on three, K on four.",
+            "bak": "Does the second group begin with K?",
+            "kurtarma": "If you mix them up, say the letters T and K before you play.",
+            "ipucu": "T wait K T, K wait T K."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kusle-3",
+      "enstruman": "kusle",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol el eşliği",
+      "en": "Left-hand accompaniment",
+      "alt": "Kalın telleri tanı",
+      "alt_en": "Get to know the low strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın telin sesi",
+          "anlatim": "Eşlik sol elindedir. D, sol elle çekilen kalın bir teldir. İkide ve dörtte D çal, birde ve üçte sus.",
+          "bak": "Kalın ses senin saydığın iki ve dörtte mi?",
+          "kontrol": "Her susun ardından tek bir kalın ses geliyor.",
+          "kurtarma": "Birde çalıyorsan bir derken elini havada tut.",
+          "ipucu": "Sus, bas, sus, bas.",
+          "hedef": {
+            "desen": "-D-D-D-D",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The voice of the low string",
+            "anlatim": "The accompaniment is in your left hand. D is a low string plucked with the left hand. Play D on two and four, rest on one and three.",
+            "bak": "Is the low note on your two and four?",
+            "kurtarma": "If you play on one, keep your hand in the air as you say one.",
+            "ipucu": "Rest, bass, rest, bass."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Hangi bas uyuyor",
+          "anlatim": "İnce bir teli sağ elinle çek, hemen ardından sol elinle kalın bir tel çek. Bu tür guslide kalın teller dörtlü ve beşli aralıklarla akortlanır. Üç ayrı kalın tel dene.",
+          "bak": "Hangi kalın tel ince telle en rahat kaynaştı?",
+          "kontrol": "Kulağına en sakin gelen teli seçtin.",
+          "kurtarma": "Karar veremiyorsan yalnız iki kalın teli karşılaştır.",
+          "ipucu": "Kulağın seçsin.",
+          "en": {
+            "baslik": "Which bass fits",
+            "anlatim": "Pluck a high string with your right hand, then right away a low string with your left. On this type of gusli the low strings are tuned in fourths and fifths. Try three different low strings.",
+            "bak": "Which low string blended best with the high one?",
+            "kurtarma": "If you cannot decide, compare just two low strings.",
+            "ipucu": "Let your ear choose."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bas kapıyı açar",
+          "anlatim": "Birde sol elle D, ikide T, üçte K, dörtte T çal. Son üç ses sağ elindedir. Kalıp iki kez gelir.",
+          "bak": "Her dörtlü kalın sesle mi açılıyor?",
+          "kontrol": "Bir kalın, üç ince ses duyuluyor, sonra baştan başlıyor.",
+          "kurtarma": "Sağ el yetişmiyorsa daha yavaş say.",
+          "ipucu": "D T K T.",
+          "hedef": {
+            "desen": "DTKTDTKT",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The bass opens the door",
+            "anlatim": "Play D with the left hand on one, T on two, K on three and T on four. The last three are in your right hand. The pattern comes twice.",
+            "bak": "Does each group open with the low note?",
+            "kurtarma": "If the right hand falls behind, count more slowly.",
+            "ipucu": "D T K T."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kusle-4",
+      "enstruman": "kusle",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İkiye bölünen sayılar",
+      "en": "Counts split in two",
+      "alt": "Bas yürürken ezgi koşar",
+      "alt_en": "The melody runs while the bass walks",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el hızlanır",
+          "anlatim": "Her sayı iki eşit parça: bir-ve. Sağ elle birde T, ve'de K, ikide T çal; ikinin ve'sinde sus. Üç ve dörtte bunu tersine çevir: K, T, K, sus.",
+          "bak": "Kısa sesler eşit uzunlukta mı?",
+          "kontrol": "İki küçük dalga duyuluyor: T K T, sonra K T K.",
+          "kurtarma": "Sıkışırsan iki dalgayı ayrı ayrı çalış.",
+          "ipucu": "T K T, K T K.",
+          "hedef": {
+            "desen": "TKT-KTK-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The right hand speeds up",
+            "anlatim": "Each count has two equal halves: one-and. With the right hand play T on one, K on the and, T on two; rest on the and of two. On three and four turn it round: K, T, K, rest.",
+            "bak": "Are the short notes equal?",
+            "kurtarma": "If it is too tight, practise the two waves separately.",
+            "ipucu": "T K T, K T K."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bas başlar, ezgi uzar",
+          "anlatim": "Birde D, birin ve'sinde T, ikide K, ikinin ve'sinde sus. Bunu üç ve dörtte aynen yinele.",
+          "bak": "K sesi biraz daha uzun kalıyor mu?",
+          "kontrol": "Kalın, ince ve uzayan ince ses art arda duyuluyor.",
+          "kurtarma": "K'dan sonra acele ediyorsan ve sözcüğünü yüksek sesle söyle.",
+          "ipucu": "D T uzun K.",
+          "hedef": {
+            "desen": "DTK-DTK-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Bass starts, melody lingers",
+            "anlatim": "D on one, T on the and of one, K on two, rest on the and of two. Repeat the same on three and four.",
+            "bak": "Does K last a little longer?",
+            "kurtarma": "If you rush after K, say the word and out loud.",
+            "ipucu": "D T long K."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Oyun havası yürüyüşü",
+          "anlatim": "Kusle çoğunlukla oyun havası çalar. D her sayının başında, T ya da K arasında gelir: D T D K, sonra D T D sus. Kalıp bizim alıştırmamızdır.",
+          "bak": "Bas dört sayının hepsinde var mı?",
+          "kontrol": "Sayının başındaki kalın sesler ayağını oynatacak kadar düzenli.",
+          "kurtarma": "Bas aksıyorsa önce yalnız D'leri çal.",
+          "ipucu": "Bas hep sayının başında.",
+          "hedef": {
+            "desen": "DTDKDTD-",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "A dance-tune walk",
+            "anlatim": "The kusle mostly plays dance tunes. D comes at the start of each count, T or K in between: D T D K, then D T D rest. The pattern is our own exercise.",
+            "bak": "Is the bass there on all four counts?",
+            "kurtarma": "If the bass limps, play only the Ds first.",
+            "ipucu": "The bass is always at the start of the count."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kusle-5",
+      "enstruman": "kusle",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir çalgı, iki kişi",
+      "en": "One instrument, two people",
+      "alt": "Dağ Marilerinin üç elli çalışı",
+      "alt_en": "The three-hand style of the Mountain Mari",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Arkada duran arkadaş",
+          "anlatim": "Dağ Marileri tek kusleyi iki kişi çalar. Oturan kişi ezgiyi ve eşliği çalar. Arkasında ayakta duran, tiz tellerde ezgiyi ya da ona karşılık veren ikinci sesi çalar.",
+          "bak": "Kimin oturacağına karar verdiniz mi?",
+          "kontrol": "Ayaktaki kişi, oturanın ellerine çarpmadan tiz tellere uzanıyor.",
+          "kurtarma": "Eller çarpışıyorsa oturan orta ve kalın tellerde kalsın. Yalnızsan iki rolü sırayla çal.",
+          "ipucu": "Oturan altta, ayaktaki üstte.",
+          "en": {
+            "baslik": "The friend behind",
+            "anlatim": "Mountain Mari players share one kusle between two people. The seated one plays melody and accompaniment. The other stands behind and plays the melody or an answering second voice on the high strings.",
+            "bak": "Have you decided who will sit?",
+            "kurtarma": "If your hands collide, the seated player stays on the middle and low strings. If you are alone, play the two parts in turn.",
+            "ipucu": "Seated below, standing above."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Oturanın bölümü",
+          "anlatim": "Bu bölümde iki el çalışır. D sol elin kalın teli, T sağ elin orta teli. Birde D, ikide T, üçte D çal, dörtte arkadaşına yer bırak.",
+          "bak": "Dört sayısında boşluk var mı?",
+          "kontrol": "Dördüncü sayıda senden ses çıkmıyor.",
+          "kurtarma": "Boşluğu dolduruyorsan dörtte ellerini tellerden kaldır.",
+          "ipucu": "D T D, yer bırak.",
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The seated part",
+            "anlatim": "This part uses two hands. D is the left hand's low string, T a middle string for the right hand. Play D on one, T on two, D on three, and leave room for your friend on four.",
+            "bak": "Is there a gap on four?",
+            "kurtarma": "If you fill the gap, lift your hands off the strings on four.",
+            "ipucu": "D T D, leave room."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ayaktakinin bölümü",
+          "anlatim": "Ayaktaki kişi tek eliyle ince bir teli çeker. X yalnız dörtte gelir, bir, iki ve üçte beklenir. Önce tek başına, sonra oturanın bölümüyle birlikte çalın.",
+          "bak": "İnce ses tam boşluğa mı düşüyor?",
+          "kontrol": "İki bölüm birleşince hiçbir sayı sessiz kalmıyor.",
+          "kurtarma": "Kaçırıyorsan oturan kişi sayıları yüksek sesle söylesin.",
+          "ipucu": "Bekle, bekle, bekle, çek.",
+          "hedef": {
+            "vurus": "- - - X - - - X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The standing part",
+            "anlatim": "The standing player plucks one high string with one hand. X comes only on four; wait on one, two and three. Play it alone first, then with the seated part.",
+            "bak": "Does the high note fall right into the gap?",
+            "kurtarma": "If you miss it, let the seated player count out loud.",
+            "ipucu": "Wait, wait, wait, pluck."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kusle-6",
+      "enstruman": "kusle",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir kusle parçası",
+      "en": "A small kusle piece",
+      "alt": "Dar ezgi, yürüyen bas, tekrar",
+      "alt_en": "Narrow tune, walking bass, repeats",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Birinci bölüm",
+          "anlatim": "Sekiz sesli, sayılar bölünmeden: D T K T, sonra D K T sus. D sol elde, T ve K sağ elde. Son sus, bölümün nefesidir.",
+          "bak": "İkinci dörtlüde K, T'den önce mi geliyor?",
+          "kontrol": "İki dörtlü aynı basla açılıyor, ezgi yön değiştiriyor.",
+          "kurtarma": "Yön şaşarsa ikinci dörtlüyü üç kez ayrıca çal.",
+          "ipucu": "D T K T, D K T sus.",
+          "hedef": {
+            "desen": "DTKTDKT-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "First part",
+            "anlatim": "The counts are not split: D T K T, then D K T rest. D is in the left hand, T and K in the right. The last rest is the breath of the section.",
+            "bak": "Does K come before T in the second group?",
+            "kurtarma": "If the direction slips, play the second group three times on its own.",
+            "ipucu": "D T K T, D K T rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci bölüm",
+          "anlatim": "Bas seyrelir: birde D, ikide sus, üçte T, dörtte K; sonra birde D, ikide sus, üçte T, dörtte sus.",
+          "bak": "İkilerde ses başlamıyor, değil mi?",
+          "kontrol": "Bölüm birinciden daha sakin geliyor, basın çınlaması duyuluyor.",
+          "kurtarma": "İki sayısını dolduruyorsan iki derken yalnız dinle.",
+          "ipucu": "Bas, dinle, T, K.",
+          "hedef": {
+            "desen": "D-TKD-T-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Second part",
+            "anlatim": "The bass thins out: D on one, rest on two, T on three, K on four; then D on one, rest on two, T on three, rest on four.",
+            "bak": "No note begins on two, right?",
+            "kurtarma": "If you fill count two, just listen as you say it.",
+            "ipucu": "Bass, listen, T, K."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Baştan sona",
+          "anlatim": "Birinci bölümü, ikinci bölümü ve yine birinci bölümü ara vermeden çal. Toplam 24 sayı. Bu geleneksel bir ezgi değil, bizim alıştırmamız.",
+          "bak": "Birinci bölüm sonda geri geldi mi?",
+          "kontrol": "Hareketli, sakin, hareketli diye üç bölüm ayırt ediliyor.",
+          "kurtarma": "Bir yerde durursan o bölümün başındaki D'den sürdür.",
+          "ipucu": "Birinci, ikinci, yine birinci.",
+          "hedef": {
+            "desen": "DTKTDKT-D-TKD-T-DTKTDKT-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "From start to finish",
+            "anlatim": "Play the first part, the second part and the first part again without a break. That makes 24 counts. This is not a traditional tune but our own exercise.",
+            "bak": "Did the first part come back at the end?",
+            "kurtarma": "If you stop somewhere, go on from the D that opens that part.",
+            "ipucu": "First, second, first again."
+          }
+        }
+      ]
+    }
+  ]
+}

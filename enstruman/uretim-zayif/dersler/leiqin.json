@@ -1,0 +1,529 @@
+{
+ "dersler": [
+  {
+   "id": "leiqin-1",
+   "enstruman": "leiqin",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Leiqini kucağına al",
+   "en": "Settle the leiqin",
+   "alt": "Oturuş, yay ve iki boş tel",
+   "alt_en": "Seat, bow and two open strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol bacağın üstüne koy",
+     "anlatim": "Sandalyeye otur. Pirinç gövdeyi sol bacağının üstüne koy. Uzun sapı dik tut. Sol elin sapı taşır ve tele basar. Çalgı büyüktür, düşmemesi için ilk denemede biri yanında dursun.",
+     "bak": "Sap dik mi, gövde bacağında oturuyor mu?",
+     "kontrol": "Gövde kaymadan duruyor ve sapı rahatça tutuyorsun.",
+     "kurtarma": "Kayıyorsa yayı bırak, önce yalnız gövdeyi yerleştir.",
+     "ipucu": "Gövde sol bacakta, sap dik.",
+     "en": {
+      "baslik": "Rest it on your left leg",
+      "anlatim": "Sit on a chair. Rest the brass body on your left leg. Hold the long neck upright. Your left hand supports the neck and stops the strings. It is a large instrument, so have someone beside you the first time.",
+      "bak": "Is the neck upright and the body resting on your leg?",
+      "kurtarma": "If it slips, put the bow down and settle the body first.",
+      "ipucu": "Body on the left leg, neck upright."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Yay iki telin arasında",
+     "anlatim": "Yayı sağ eline al. Yayın kılları iki telin arasından geçer, bu yüzden yay çalgıdan ayrılmaz. Kılların bir yüzü iç teli, öbür yüzü dış teli sürter. Yay çok uzundur, çevrende boş yer bırak.",
+     "bak": "Kıllar iki telin arasında mı?",
+     "kontrol": "Yayı iki yana sessizce götürebiliyorsun.",
+     "kurtarma": "Yay bir yere çarpıyorsa sandalyeni açık bir alana çek.",
+     "ipucu": "Bir yay, iki yüz, iki tel.",
+     "en": {
+      "baslik": "The bow lives between the strings",
+      "anlatim": "Take the bow in your right hand. Its hair runs between the two strings, so it stays with the instrument. One face of the hair rubs the inner string and the other face the outer one. The bow is very long, so leave space around you.",
+      "bak": "Is the hair between the two strings?",
+      "kurtarma": "If the bow hits something, move your chair to an open spot.",
+      "ipucu": "One bow, two faces, two strings."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dış teli konuştur",
+     "anlatim": "Yayın dış yüzünü dış tele yasla ve yavaşça çek. Bu tel La sesine akortlu. Dört sayı çek, sonra dört sayı it. Sol elinin parmakları tele değmesin.",
+     "bak": "Ses baştan sona aynı mı kalıyor?",
+     "kontrol": "Uzun ve kesilmeyen iki La duyuyorsun.",
+     "kurtarma": "Ses cızırdarsa yayı biraz daha hafif bastır.",
+     "ipucu": "Yavaş ve eşit bir yay.",
+     "en": {
+      "baslik": "Let the outer string speak",
+      "anlatim": "Lean the outer face of the hair on the outer string and draw slowly. This string is tuned to A. Draw for four counts, then push for four. Keep your left fingers off the string.",
+      "bak": "Does the sound stay the same from start to end?",
+      "kurtarma": "If it scratches, press the bow a little less.",
+      "ipucu": "A slow, even bow.",
+      "yer": "Open outer string, two bows"
+     },
+     "hedef": {
+      "notalar": "A3 A3",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Boş dış tel, iki yay"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Şimdi iç tel",
+     "anlatim": "Yayın öbür yüzünü iç tele yasla. Bu tel Re sesine akortlu ve daha kalın ses verir. Yine dört sayı çek, dört sayı it.",
+     "bak": "Re, La sesinden daha kalın mı?",
+     "kontrol": "Az öncekinden kalın iki uzun ses duyuyorsun.",
+     "kurtarma": "İki tel birden çalıyorsa kılları tek yöne yasla.",
+     "ipucu": "İçe yasla, kalın ses gelsin.",
+     "en": {
+      "baslik": "Now the inner string",
+      "anlatim": "Lean the other face of the hair on the inner string. This string is tuned to D and sounds lower. Again draw for four counts and push for four.",
+      "bak": "Is D lower than A?",
+      "kurtarma": "If both strings sound, lean the hair in one direction only.",
+      "ipucu": "Lean inward for the lower sound.",
+      "yer": "Open inner string, two bows"
+     },
+     "hedef": {
+      "notalar": "D3 D3",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Boş iç tel, iki yay"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leiqin-2",
+   "enstruman": "leiqin",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Bir telden ötekine",
+   "en": "From string to string",
+   "alt": "Tel değiştirme ve sayarak yay çekme",
+   "alt_en": "Changing strings and counting the bow",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Çek ve it",
+     "anlatim": "Dış boş telde her sayıya bir yay ver. A yayı çekmek, Y yayı itmek demek. Sıra: çek, it, çek, it. Bir metreye yakın yayın yalnız ortasındaki kısa bir bölümü kullan.",
+     "bak": "Çekiş ile itiş eşit uzunlukta mı?",
+     "kontrol": "Dört eşit ses duyuyorsun, araları aynı.",
+     "kurtarma": "Yetişemezsen yayın daha kısa bir parçasını kullan.",
+     "ipucu": "Kısa yay, eşit sayı.",
+     "en": {
+      "baslik": "Draw and push",
+      "anlatim": "On the open outer string give each count one bow. A means draw the bow, Y means push it. Order: draw, push, draw, push. The bow is about a metre long, so use only a short part in the middle.",
+      "bak": "Are the draws and pushes equally long?",
+      "kurtarma": "If you cannot keep up, use an even shorter part of the bow.",
+      "ipucu": "Short bow, even counts."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki sayı kalın, iki sayı ince",
+     "anlatim": "Önce iç telde iki sayılık Re, sonra dış telde iki sayılık La çal. Aynısını bir kez daha yap. Geçişte bilek kılları öbür tele yaslar, kol durmaz.",
+     "bak": "Tel değişirken arada boşluk kalıyor mu?",
+     "kontrol": "Re ile La art arda, karışmadan geliyor.",
+     "kurtarma": "Karışıyorsa iki ses arasında yayı bir an durdur.",
+     "ipucu": "Yay sürer, yalnız yaslanan yüz değişir.",
+     "en": {
+      "baslik": "Two counts low, two counts high",
+      "anlatim": "Play D for two counts on the inner string, then A for two counts on the outer string. Do the same once more. At the change the wrist leans the hair on the other string while the arm keeps going.",
+      "bak": "Is there a gap when you change strings?",
+      "kurtarma": "If they blur together, stop the bow for a moment between them.",
+      "ipucu": "The bow goes on, only the leaning face changes.",
+      "yer": "Open inner, outer, inner, outer"
+     },
+     "hedef": {
+      "notalar": "D3 A3 D3 A3",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş iç, dış, iç, dış"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Her sayıda bir ses",
+     "anlatim": "Sıra şu: Re, Re, La, La, Re, La, Re. Son Re iki sayı uzar. Önce sırayı ağzından söyle, sonra çal.",
+     "bak": "Son sesi iki sayı tuttun mu?",
+     "kontrol": "Altı kısa sesten sonra uzun bir Re duyuyorsun.",
+     "kurtarma": "Şaşırırsan yalnız ilk dört sesi çal.",
+     "ipucu": "Önce söyle, sonra çal.",
+     "en": {
+      "baslik": "One sound per count",
+      "anlatim": "The order is D, D, A, A, D, A, D. The last D lasts two counts. Say the order aloud first, then play it.",
+      "bak": "Did you hold the last sound for two counts?",
+      "kurtarma": "If you get lost, play only the first four sounds.",
+      "ipucu": "Say it first, then play.",
+      "yer": "Open strings: inner, inner, outer, outer, inner, outer, inner"
+     },
+     "hedef": {
+      "notalar": "D3 D3 A3 A3 D3 A3 D3",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 60,
+      "yer": "Boş teller: iç, iç, dış, dış, iç, dış, iç"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leiqin-3",
+   "enstruman": "leiqin",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Tek parmakla ezgi",
+   "en": "Melody with one finger",
+   "alt": "Leiqine özgü işaret parmağı yolu",
+   "alt_en": "The leiqin way with the index finger",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Neden tek parmak?",
+     "anlatim": "İnsan sesini taklit ederken leiqinde çoğunlukla yalnız işaret parmağı kullanılır. Parmak sap boyunca kayar, sesler şarkıdaki gibi birbirine bağlanır. İşaret parmağını iç telde yavaşça yukarı aşağı kaydır, yay çekme.",
+     "bak": "Parmağın telden ayrılmadan kayıyor mu?",
+     "kontrol": "Parmağın durmadan, tele yapışık gidip geliyor.",
+     "kurtarma": "Takılıyorsa daha hafif bastır.",
+     "ipucu": "Bir parmak bütün sesleri dolaşır.",
+     "en": {
+      "baslik": "Why one finger?",
+      "anlatim": "When the leiqin imitates a human voice, usually only the index finger is used. It slides along the neck, so notes join as in singing. Slide your index finger slowly up and down the inner string without bowing.",
+      "bak": "Does your finger slide without leaving the string?",
+      "kurtarma": "If it sticks, press more lightly.",
+      "ipucu": "One finger visits every note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Re, Mi, Re",
+     "anlatim": "İç telde boş Re çal. Sonra işaret parmağınla teli sapa bastır ve Mi sesini bul. Sapta perde yoktur, yeri kulağın bulur. Sonra parmağı kaldır, boş Re ile bitir.",
+     "bak": "Mi, \"Re Mi\" diye söylediğin aralığa benziyor mu?",
+     "kontrol": "Ortadaki ses öbür ikisinden biraz ince.",
+     "kurtarma": "Ses kaba kalırsa teli sapa daha sıkı bastır.",
+     "ipucu": "Söyle, sonra kulağınla ara.",
+     "en": {
+      "baslik": "D, E, D",
+      "anlatim": "Play open D on the inner string. Then press the string to the neck with your index finger and find E. There are no frets, so your ear finds the place. Then lift the finger and end on open D.",
+      "bak": "Does E match the step you sing as \"re mi\"?",
+      "kurtarma": "If it sounds dull, press the string more firmly to the neck.",
+      "ipucu": "Sing it, then search by ear.",
+      "yer": "Inner string: open, index, open"
+     },
+     "hedef": {
+      "notalar": "D3 E3 D3",
+      "sureler": "2 2 4",
+      "tempo": 60,
+      "yer": "İç tel: boş, işaret, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kayarak çık",
+     "anlatim": "Mi sesinden Fa diyeze aynı parmakla kay, sonra Mi sesine geri kay. Yay hiç durmasın, aradaki kayma duyulsun. Boş Re ile bitir.",
+     "bak": "Kayma bir insan sesi gibi mi?",
+     "kontrol": "İki ses arasında kopma yok, yumuşak bir geçiş var.",
+     "kurtarma": "Geçiş kopuksa yayı yavaşlat ve parmağı kaldırma.",
+     "ipucu": "Yay sürerken parmak kayar.",
+     "en": {
+      "baslik": "Slide upward",
+      "anlatim": "Slide from E up to F sharp with the same finger, then slide back to E. Keep the bow moving so the slide is heard. End on open D.",
+      "bak": "Does the slide sound like a voice?",
+      "kurtarma": "If it breaks, slow the bow and do not lift the finger.",
+      "ipucu": "The finger slides while the bow moves.",
+      "yer": "Inner string: index, index slides, index slides, open"
+     },
+     "hedef": {
+      "notalar": "E3 F#3 E3 D3",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "İç tel: işaret, işaret kayar, işaret kayar, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dış telde aynı yol",
+     "anlatim": "Leiqinde iki tel birbirinden ayrı durur, her tele ayrı basarsın. Dış telde boş La, işaret parmağıyla Si, yine La çal.",
+     "bak": "Parmağın yalnız dış tele mi basıyor?",
+     "kontrol": "La, biraz ince Si, yine La duyuyorsun.",
+     "kurtarma": "İç tele değiyorsan parmağını dış tele doğru çek.",
+     "ipucu": "İki tel, iki ayrı basış.",
+     "en": {
+      "baslik": "Same path on the outer string",
+      "anlatim": "On the leiqin the two strings sit apart, so you stop each one separately. On the outer string play open A, then B with the index finger, then A again.",
+      "bak": "Is your finger pressing only the outer string?",
+      "kurtarma": "If you touch the inner string, move the finger toward the outer one.",
+      "ipucu": "Two strings, two separate stops.",
+      "yer": "Outer string: open, index, open"
+     },
+     "hedef": {
+      "notalar": "A3 B3 A3",
+      "sureler": "2 2 4",
+      "tempo": 60,
+      "yer": "Dış tel: boş, işaret, boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leiqin-4",
+   "enstruman": "leiqin",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Telin ortasını bul",
+   "en": "Find the middle of the string",
+   "alt": "Boş telin aynısı, daha ince",
+   "alt_en": "The open note again, higher up",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İç telde ince Re",
+     "anlatim": "Boş Re çal. Sonra işaret parmağını iç telin tam ortasına kaydır ve bas. Aynı adlı ama daha ince Re gelir. Tel ortasından aşağısı küçük bir huqin gibidir.",
+     "bak": "İnce Re, boş Re ile aynı ses gibi mi?",
+     "kontrol": "İki ses kaynaşıyor, biri kalın biri ince.",
+     "kurtarma": "Uymuyorsa parmağı milim milim aşağı yukarı oynat.",
+     "ipucu": "Telin yarısı, aynı adın ince sesi.",
+     "en": {
+      "baslik": "High D on the inner string",
+      "anlatim": "Play open D. Then slide your index finger to the exact middle of the inner string and press. You get the same note name, but higher. Below the middle the string behaves like a small huqin.",
+      "bak": "Does high D sound like the same note as open D?",
+      "kurtarma": "If they do not agree, move the finger a hair up or down.",
+      "ipucu": "Half the string gives the same name, higher.",
+      "yer": "Inner string: open, middle point, open"
+     },
+     "hedef": {
+      "notalar": "D3 D4 D3",
+      "sureler": "2 2 4",
+      "tempo": 60,
+      "yer": "İç tel: boş, orta nokta, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dış telde ince La",
+     "anlatim": "Aynı işi dış telde yap. Boş La, telin ortasında ince La, yine boş La. Elin iki telde de aynı yükseklikte durmalı.",
+     "bak": "Elin iki telde de aynı yerde mi?",
+     "kontrol": "İnce La, boş La ile kaynaşıyor.",
+     "kurtarma": "Yeri kaçırırsan önce iç telde bul, sonra yana geç.",
+     "ipucu": "İki telin ortası yan yana.",
+     "en": {
+      "baslik": "High A on the outer string",
+      "anlatim": "Do the same on the outer string. Open A, high A at the middle of the string, then open A. Your hand should be at the same height on both strings.",
+      "bak": "Is your hand at the same place on both strings?",
+      "kurtarma": "If you lose it, find it on the inner string and move across.",
+      "ipucu": "The two middles sit side by side.",
+      "yer": "Outer string: open, middle point, open"
+     },
+     "hedef": {
+      "notalar": "A3 A4 A3",
+      "sureler": "2 2 4",
+      "tempo": 60,
+      "yer": "Dış tel: boş, orta nokta, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun yol",
+     "anlatim": "Dört ses çal: boş Re, ince Re, boş La, ince La. Her biri iki sayı. Parmak yolu uzundur, sese geçmeden önce yerine var.",
+     "bak": "İnce seslere geç mi kalıyorsun?",
+     "kontrol": "Kalın, ince, kalın, ince diye dört ses ayrılıyor.",
+     "kurtarma": "Yetişemezsen her sesi dört sayı say.",
+     "ipucu": "Önce parmak varır, sonra yay döner.",
+     "en": {
+      "baslik": "The long journey",
+      "anlatim": "Play four sounds: open D, high D, open A, high A. Each lasts two counts. The finger has far to go, so arrive before the sound starts.",
+      "bak": "Are you late for the high notes?",
+      "kurtarma": "If you cannot make it, count four for each sound.",
+      "ipucu": "The finger arrives first, then the bow turns.",
+      "yer": "Inner open, inner middle, outer open, outer middle"
+     },
+     "hedef": {
+      "notalar": "D3 D4 A3 A4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "İç boş, iç orta, dış boş, dış orta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leiqin-5",
+   "enstruman": "leiqin",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yay konuşsun",
+   "en": "Let the bow talk",
+   "alt": "Büyüyen, küçülen ve patlayan ses",
+   "alt_en": "Swelling, fading and bursting sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Kısıktan güçlüye",
+     "anlatim": "Dış boş telde dört yay: çek, it, çek, it. İlkini çok kısık başlat, her yayda biraz büyüt. Leiqin yüksek sesli bir çalgıdır, küçük odada fazla zorlama ve kulağını koru.",
+     "bak": "Son yay ilkinden belirgin biçimde güçlü mü?",
+     "kontrol": "Ses adım adım büyüyor.",
+     "kurtarma": "Büyümüyorsa ilk yayı daha da kısık çal.",
+     "ipucu": "Büyümek için kısık başla.",
+     "en": {
+      "baslik": "From soft to strong",
+      "anlatim": "Four bows on the open outer string: draw, push, draw, push. Start very softly and grow a little with each bow. The leiqin is loud, so do not force it in a small room and protect your ears.",
+      "bak": "Is the last bow clearly stronger than the first?",
+      "kurtarma": "If it does not grow, start even softer.",
+      "ipucu": "Start soft so you can grow."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yavaş kısık, birden güçlü",
+     "anlatim": "Her yay bir sayı. İlk iki yayı kısık çal, üçüncüde birden güçlü çek, dördüncü sayıda sus. Bu ani parlama leiqin yayının bilinen renklerindendir.",
+     "bak": "Üçüncü ses seni şaşırtıyor mu?",
+     "kontrol": "İki kısık ses, bir güçlü ses, sonra sessizlik.",
+     "kurtarma": "Hepsi aynıysa ilk ikisinde yaya neredeyse hiç bastırma.",
+     "ipucu": "Kısık, kısık, güçlü, sus.",
+     "en": {
+      "baslik": "Slow and soft, suddenly strong",
+      "anlatim": "Each bow is one count. Play the first two softly, burst into a strong third, and rest on four. This sudden flare is one of the known colours of leiqin bowing.",
+      "bak": "Does the third sound surprise you?",
+      "kurtarma": "If all are equal, barely press the bow on the first two.",
+      "ipucu": "Soft, soft, strong, rest."
+     },
+     "hedef": {
+      "vurus": "A Y A -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Bir yayda büyüt ve küçült",
+     "anlatim": "Boş Re sesini tek yayda dört sayı çal. İlk iki sayıda büyüt, son iki sayıda küçült. Sonra aynısını boş La ile yap.",
+     "bak": "Ses bir dalga gibi mi?",
+     "kontrol": "Her sesin ortası en güçlü yeri.",
+     "kurtarma": "Yay yetmiyorsa daha yavaş çek.",
+     "ipucu": "Tek yay, tek dalga.",
+     "en": {
+      "baslik": "Swell and fade in one bow",
+      "anlatim": "Play open D in one bow for four counts. Grow for the first two and fade for the last two. Then do the same with open A.",
+      "bak": "Does the sound rise and fall like a wave?",
+      "kurtarma": "If you run out of bow, draw more slowly.",
+      "ipucu": "One bow, one wave.",
+      "yer": "Open inner, open outer"
+     },
+     "hedef": {
+      "notalar": "D3 A3",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "Boş iç, boş dış"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leiqin-6",
+   "enstruman": "leiqin",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Hece gibi çal",
+   "en": "Play like syllables",
+   "alt": "Sözden küçük bir ezgiye",
+   "alt_en": "From speech to a small melody",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Bir selam söyle",
+     "anlatim": "\"Mer-ha-ba\" de ve son heceyi uzat. Leiqin şarkı taklit ederken yeni hecede yay değişir, uzayan hece aynı yayda sürer. Elini havada yay gibi oynatarak dene.",
+     "bak": "Her hecede elin yön değiştiriyor mu?",
+     "kontrol": "Üç hecede üç hareket yapıyorsun, sonuncusu uzun.",
+     "kurtarma": "Karışırsa heceleri tek tek söyle.",
+     "ipucu": "Yeni hece, yeni yay.",
+     "en": {
+      "baslik": "Say a greeting",
+      "anlatim": "Say \"Mer-ha-ba\" (hello) and stretch the last syllable. When the leiqin imitates singing, the bow changes on a new syllable and a stretched syllable stays in one bow. Try it with your hand in the air as if bowing.",
+      "bak": "Does your hand change direction on each syllable?",
+      "kurtarma": "If it gets mixed up, say the syllables one by one.",
+      "ipucu": "New syllable, new bow."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç hecelik yay",
+     "anlatim": "Selamı boş dış telde çal: çek \"Mer\", it \"ha\", çek \"ba\". Dördüncü sayıda sus. Her yayın başı bir ünsüz gibi belli olsun.",
+     "bak": "Üç heceyi seçebiliyor musun?",
+     "kontrol": "Üç ayrı başlangıç ve bir sessizlik duyuyorsun.",
+     "kurtarma": "Başlangıçlar silikse her yaydan önce bir an dur.",
+     "ipucu": "Çek, it, çek, sus.",
+     "en": {
+      "baslik": "A three-syllable bow",
+      "anlatim": "Play the greeting on the open outer string: draw \"Mer\", push \"ha\", draw \"ba\". Rest on the fourth count. Let each bow begin clearly, like a consonant.",
+      "bak": "Can you pick out three syllables?",
+      "kurtarma": "If the starts are blurry, stop for a moment before each bow.",
+      "ipucu": "Draw, push, draw, rest."
+     },
+     "hedef": {
+      "vurus": "A Y A -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Soru ezgisi: Re, Mi, Fa diyez, sonra dış boş telde iki sayılık La, bir sayı daha Fa diyez, iki sayı Mi. Parmak hep işaret. Bu ezgi bu ders için yazıldı.",
+     "bak": "Ezgi bitmemiş gibi mi duruyor?",
+     "kontrol": "Son ses Mi, devam isteyen bir his bırakıyor.",
+     "kurtarma": "Zorsa yalnız ilk üç sesi kayarak çal.",
+     "ipucu": "Soru havada kalır.",
+     "en": {
+      "baslik": "The question",
+      "anlatim": "The question tune: D, E, F sharp, then two counts of A on the open outer string, one more count of F sharp and two counts of E. Always the index finger. This tune was written for this lesson.",
+      "bak": "Does the tune feel unfinished?",
+      "kurtarma": "If it is hard, slide through only the first three notes.",
+      "ipucu": "A question stays in the air.",
+      "yer": "Inner open, index, index, outer open, inner index, inner index"
+     },
+     "hedef": {
+      "notalar": "D3 E3 F#3 A3 F#3 E3",
+      "sureler": "1 1 1 2 1 2",
+      "tempo": 60,
+      "yer": "İç boş, işaret, işaret, dış boş, iç işaret, iç işaret"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap: iki sayılık La, sonra Fa diyez, Mi, ve dört sayılık Re. Son Re sesini büyüt ve küçült. Soruyla cevabı art arda çal.",
+     "bak": "Cevap eve dönmüş gibi mi?",
+     "kontrol": "Ezgi uzun Re üstünde dinleniyor.",
+     "kurtarma": "Son ses kısa kalırsa yayı yavaşlat.",
+     "ipucu": "Cevap Re evine döner.",
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The answer: two counts of A, then F sharp, E, and four counts of D. Let the last D swell and fade. Play question and answer in a row.",
+      "bak": "Does the answer feel like coming home?",
+      "kurtarma": "If the last note is cut short, slow the bow.",
+      "ipucu": "The answer returns home to D.",
+      "yer": "Outer open, inner index, inner index, inner open"
+     },
+     "hedef": {
+      "notalar": "A3 F#3 E3 D3",
+      "sureler": "2 1 1 4",
+      "tempo": 60,
+      "yer": "Dış boş, iç işaret, iç işaret, iç boş"
+     }
+    }
+   ]
+  }
+ ]
+}

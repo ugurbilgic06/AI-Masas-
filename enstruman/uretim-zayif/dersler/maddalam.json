@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "maddalam-1",
+      "enstruman": "maddalam",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Beldeki ağır davul",
+      "en": "The heavy drum at the waist",
+      "alt": "Duruş, iki yüz ve öğrencinin tahtası",
+      "alt_en": "Stance, two faces and the student's board",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Belde taşınır",
+          "anlatim": "Maddalam, Kerala'nın iki yüzlü tahta davuludur ve oradaki vurmalıların en ağırı sayılır. Bele bağlanır, ayakta ve iki elle çalınır. Yaklaşık yirmi kilodur: tek başına kaldırma. Yeni öğrenciler önce tahta bir düzenekte çalışır.",
+          "bak": "Çalışacağın sağlam bir tahta ya da masa hazır mı?",
+          "kontrol": "Davulu kaldırmadan, tahtanın önünde ayakta duruyorsun.",
+          "kurtarma": "Belin ağrıyorsa bırak ve otur.",
+          "ipucu": "Önce tahta, sonra davul.",
+          "en": {
+            "baslik": "Carried at the waist",
+            "anlatim": "The maddalam is a two-faced wooden drum from Kerala, called the heaviest percussion instrument there. It is tied at the waist and played standing, with both hands. It weighs around twenty kilos, so never lift it alone. New students first practise on a wooden set.",
+            "bak": "Is a firm board or table ready for practice?",
+            "kurtarma": "If your back hurts, stop and sit down.",
+            "ipucu": "First the board, then the drum."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Hangi el, hangi yüz",
+          "anlatim": "İki yüzün adı ve sesi ayrıdır. Sağ el idantala denen yüze vurur ve parmaklarına çuttu denen halkalar takılır. Sol el valantala denen yüzü çalar. Tahtada solda bir, sağda bir yer seç.",
+          "bak": "Halkasız çalışırken parmaklarını koruyor musun?",
+          "kontrol": "Sol ve sağ elin kendi yerinin üstünde.",
+          "kurtarma": "Yerler karışıyorsa birine küçük bir kâğıt koy.",
+          "ipucu": "Halkalı el sağda.",
+          "en": {
+            "baslik": "Which hand, which face",
+            "anlatim": "The two faces have their own names and sounds. The right hand plays the face called idanthala and wears finger rings called chuttu. The left hand plays the face called valanthala. On your board choose one spot on the left and one on the right.",
+            "bak": "Without rings, are you being kind to your fingers?",
+            "kurtarma": "If you mix up the spots, mark one with a bit of paper.",
+            "ipucu": "The ringed hand is the right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol elle dört",
+          "anlatim": "D, sol elinin vuruşudur. Dörde kadar say, her sayıda sol yerine bir D çal. Avucunu yumuşak bırak, tahtaya bastırıp kalma.",
+          "bak": "Elin vuruştan sonra kalkıyor mu?",
+          "kontrol": "Dört eşit sol vuruş saydın.",
+          "kurtarma": "Elin kızarıyorsa daha hafif vur ve ara ver.",
+          "ipucu": "Vur ve kalk.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 69,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four with the left hand",
+            "anlatim": "D is the stroke of your left hand. Count to four and play a D on the left spot on each count. Keep your palm soft and do not stay pressed on the board.",
+            "bak": "Does your hand lift after the stroke?",
+            "kurtarma": "If your hand turns red, play lighter and take a break.",
+            "ipucu": "Strike and lift."
+          }
+        }
+      ]
+    },
+    {
+      "id": "maddalam-2",
+      "enstruman": "maddalam",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki el, iki yüz",
+      "en": "Two hands, two faces",
+      "alt": "Sağ eli ekle ve sırayı değiştir",
+      "alt_en": "Add the right hand and change the order",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Halkalı elin sesi",
+          "anlatim": "T, sağ elinin vuruşudur. Parmaklarınla sağ yerine hafifçe vur. İki T çal, iki sayı sus, sonra bunu bir daha yap.",
+          "bak": "Sessiz iki sayıyı tam bekliyor musun?",
+          "kontrol": "İkişer vuruşluk iki öbek arasında boşluk var.",
+          "kurtarma": "Boşluk kısalıyorsa üç ve dördü yüksek sesle say.",
+          "ipucu": "İki vur, iki bekle.",
+          "hedef": {
+            "desen": "TT--TT--",
+            "tempo": 69,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The voice of the ringed hand",
+            "anlatim": "T is the stroke of your right hand. Strike the right spot lightly with your fingers. Play two Ts, rest for two counts, then do it again.",
+            "bak": "Do you wait the full two silent counts?",
+            "kurtarma": "If the gap shrinks, count three and four aloud.",
+            "ipucu": "Two strokes, two rests."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Eller yer değiştirir",
+          "anlatim": "Sol ve sağ sırayla çalsın: tek sayılarda D, çift sayılarda T. Davulda eller birbirine karşı iki yüzde olur, tahtada yan yanadır. İki el aynı güçte vursun.",
+          "bak": "Bir el ötekinden daha mı güçlü?",
+          "kontrol": "Sekiz vuruş dengeli ve aralıksız geldi.",
+          "kurtarma": "Zayıf eli dört kez tek başına çalıştır.",
+          "ipucu": "Sol sağ, sol sağ.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 69,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Hands take turns",
+            "anlatim": "Let left and right alternate: D on odd counts, T on even counts. On the drum the hands sit on opposite faces, on the board they are side by side. Give both hands the same strength.",
+            "bak": "Is one hand stronger than the other?",
+            "kurtarma": "Work the weaker hand alone four times.",
+            "ipucu": "Left right, left right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sıra tersine döner",
+          "anlatim": "İlk dörtlük D, T, T, D. İkinci dörtlük tam tersi: T, D, D, T. Aynı el bazen iki kez art arda gelir, orada acele etme.",
+          "bak": "İkinci dörtlüğe sağ elle mi giriyorsun?",
+          "kontrol": "İki dörtlük birbirinin aynadaki hali.",
+          "kurtarma": "Şaşırıyorsan el adını söyleyerek çal.",
+          "ipucu": "Sol sağ sağ sol, sonra tersi.",
+          "hedef": {
+            "desen": "DTTDTDDT",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The order turns around",
+            "anlatim": "The first four is D, T, T, D. The second is the exact reverse: T, D, D, T. Sometimes one hand plays twice in a row, so do not hurry there.",
+            "bak": "Do you enter the second four with the right hand?",
+            "kurtarma": "If you get lost, say the name of each hand.",
+            "ipucu": "Left right right left, then the mirror."
+          }
+        }
+      ]
+    },
+    {
+      "id": "maddalam-3",
+      "enstruman": "maddalam",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sekizli çembada",
+      "en": "Chembada, a cycle of eight",
+      "alt": "Maddalam topluluğunun temel döngüsünde say",
+      "alt_en": "Count in the main cycle of the maddalam ensemble",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sekizin iskeleti",
+          "anlatim": "Yalnız maddalamların öne çıktığı maddala keli, çoğunlukla çembada denen sekiz vuruşluk döngüde ilerler. Sekize kadar say: birde D, beşte T çal, kalanını içinden say.",
+          "bak": "Sekizden sonra bire duraklamadan dönebiliyor musun?",
+          "kontrol": "Bir ve beşte birer vuruş duydun.",
+          "kurtarma": "Kayıyorsan ayağınla her sayıya bas.",
+          "ipucu": "Sol açar, sağ böler.",
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The skeleton of eight",
+            "anlatim": "In maddala keli, where the maddalams lead, the music mostly runs in an eight-beat cycle called chembada. Count to eight: D on one, T on five, and count the rest silently.",
+            "bak": "Can you go from eight to one without a pause?",
+            "kurtarma": "If you drift, tap your foot on every count.",
+            "ipucu": "Left opens, right divides."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İskelete et ekle",
+          "anlatim": "Birde D, üçte T çal. Beşte ve altıda D, yedide yine T olsun. İki, dört ve sekiz sessiz kalır. Bu dizilişi alıştırma için biz kurduk.",
+          "bak": "Beşle altı yan yana mı geliyor?",
+          "kontrol": "Sağ el üçte ve yedide, sol el ötekilerde vurdu.",
+          "kurtarma": "Önce yalnız sol eli çal, sonra sağı ekle.",
+          "ipucu": "Sağ el üç ve yedide.",
+          "hedef": {
+            "desen": "D-T-DDT-",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Put flesh on the skeleton",
+            "anlatim": "Play D on one and T on three. Then D on five and six, and T again on seven. Two, four and eight stay silent. We built this order for practice.",
+            "bak": "Do five and six come side by side?",
+            "kurtarma": "Play the left hand alone first, then add the right.",
+            "ipucu": "Right hand on three and seven."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dolu başla, seyrek bitir",
+          "anlatim": "İlk beş sayıyı sırayla doldur: D, T, D, T, D. Altıda sus, yedide T çal, sekizde sus. Kalabalık başlangıç sakin bir sonla dengelenir.",
+          "bak": "Altıda iki elin de duruyor mu?",
+          "kontrol": "Beş bağlı vuruş, sonra tek başına bir sağ vuruş var.",
+          "kurtarma": "Beşte duramıyorsan yavaş sayıya in.",
+          "ipucu": "Beş dolu, bir yalnız.",
+          "hedef": {
+            "desen": "DTDTD-T-",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Start full, end sparse",
+            "anlatim": "Fill the first five counts in turn: D, T, D, T, D. Rest on six, play T on seven, rest on eight. A busy start is balanced by a calm end.",
+            "bak": "Do both hands stop on six?",
+            "kurtarma": "If you cannot stop at five, slow the count.",
+            "ipucu": "Five full, one alone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "maddalam-4",
+      "enstruman": "maddalam",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sağ el koşar",
+      "en": "The right hand runs",
+      "alt": "Bir sayıya iki sağ vuruş koy",
+      "alt_en": "Put two right strokes into one count",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sekiz küçük vuruş",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Sağ elin her sayıda ve her ve sözünde bir T çalsın. Vuruşlar küçük kalsın, ses değil hız arıyoruz.",
+          "bak": "Parmakların gevşek mi?",
+          "kontrol": "Sekiz sağ vuruş eşit sıralandı.",
+          "kurtarma": "Kasılıyorsa hemen dur, parmaklarını açıp kapat.",
+          "ipucu": "Küçük ve eşit.",
+          "hedef": {
+            "desen": "TTTTTTTT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Eight small strokes",
+            "anlatim": "Count one and two and three and four and. Let the right hand play a T on every number and every and. Keep the strokes small: we want speed, not volume.",
+            "bak": "Are your fingers loose?",
+            "kurtarma": "If you tense up, stop at once and open and close your hand.",
+            "ipucu": "Small and even."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol durak, sağ koşu",
+          "anlatim": "Birde D çal ve ardını boş bırak. İkide iki hızlı T gelsin. Üçte ve dörtte aynısını yinele: D ve boşluk, sonra iki T.",
+          "bak": "Sol vuruşun ardı gerçekten boş mu?",
+          "kontrol": "Tek sol, çift sağ kalıbı iki kez duyuldu.",
+          "kurtarma": "Çift T geç geliyorsa ikiyi içinden önceden söyle.",
+          "ipucu": "Dur, koş koş.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Left stops, right runs",
+            "anlatim": "Play D on one and leave the space after it empty. On two come two quick Ts. Do the same on three and four: D and a gap, then two Ts.",
+            "bak": "Is the space after the left stroke really empty?",
+            "kurtarma": "If the double T is late, say two silently just before it.",
+            "ipucu": "Stop, run run."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluk kalmasın",
+          "anlatim": "Bu kez birde ve üçte D var. Sayıların ve sözlerin geri kalan her yerinde T çal: bir D'ye üç T düşer. Sol el işaret koyar, sağ el akar.",
+          "bak": "Sol el yalnız bir ve üçte mi?",
+          "kontrol": "Kesintisiz akışta iki sol vuruşu seçiyorsun.",
+          "kurtarma": "Üç T dağılıyorsa D'yi çıkarıp yalnız sağ eli çal.",
+          "ipucu": "Bir sol, üç sağ.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Leave no gap",
+            "anlatim": "This time D is on one and three. Play T in every other place, on numbers and ands alike: three Ts for each D. The left hand marks, the right hand flows.",
+            "bak": "Is the left hand only on one and three?",
+            "kurtarma": "If the three Ts scatter, drop the D and play the right hand alone.",
+            "ipucu": "One left, three right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "maddalam-5",
+      "enstruman": "maddalam",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Altılı ve onlu",
+      "en": "Sixes and tens",
+      "alt": "Keli'nin iki başka döngü uzunluğunu dene",
+      "alt_en": "Try two other cycle lengths from keli",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Altı vuruşluk pançari",
+          "anlatim": "Maddala keli'nin kuru denen bölümünde döngü altı vuruşlu pançari olabilir. Altıya kadar say: birde D, üçte ve beşte T çal. Tek sayılar dolu, çift sayılar boş.",
+          "bak": "Altıdan sonra bire mi dönüyorsun?",
+          "kontrol": "Her turda bir sol ve iki sağ vuruş var.",
+          "kurtarma": "Sekize kaçıyorsan altıda dur de.",
+          "ipucu": "Bir, üç, beş.",
+          "hedef": {
+            "desen": "D-T-T-D-T-T-",
+            "tempo": 92,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Panchari, six beats",
+            "anlatim": "In a section of maddala keli called kooru, the cycle can be the six-beat panchari. Count to six: D on one, T on three and five. Odd counts are full, even counts are empty.",
+            "bak": "Do you go back to one after six?",
+            "kurtarma": "If you slip into eight, say stop on six.",
+            "ipucu": "One, three, five."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aynı altı, başka bölünüş",
+          "anlatim": "Altı sayı aynı, ama bu kez üç ve üç diye böl: D, D, T ve yine D, D, T. İkili yürüyüş üçlü salınıma döner. İki tur yap.",
+          "bak": "Ağırlık artık birde ve dörtte mi?",
+          "kontrol": "İki sol, bir sağ sırası dört kez geldi.",
+          "kurtarma": "Önceki bölünüşe kayıyorsan üçte dur, sonra sürdür.",
+          "ipucu": "Üç ve üç.",
+          "hedef": {
+            "desen": "DDTDDTDDTDDT",
+            "tempo": 92,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Same six, new split",
+            "anlatim": "The six counts are the same, but now split them three and three: D, D, T and again D, D, T. A walk in twos becomes a sway in threes. Do two rounds.",
+            "bak": "Is the weight now on one and four?",
+            "kurtarma": "If you fall back to the old split, stop on three, then go on.",
+            "ipucu": "Three and three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "On vuruşluk çampa",
+          "anlatim": "Kuruda kullanılan bir başka döngü on vuruşluk çampadır. Onu bu alıştırmada üç, üç, iki, iki diye böl: her öbek D ile başlar, kalanı T olur.",
+          "bak": "On sayıda dört D var mı?",
+          "kontrol": "İki uzun, iki kısa öbek duydun.",
+          "kurtarma": "Öbekleri ayrı ayrı söyle: üç, üç, iki, iki.",
+          "ipucu": "Üç üç iki iki.",
+          "hedef": {
+            "desen": "DTTDTTDTDT",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Champa, ten beats",
+            "anlatim": "Another cycle used in kooru is the ten-beat champa. In this exercise split it three, three, two, two: each group starts with D and the rest are T.",
+            "bak": "Are there four Ds in ten counts?",
+            "kurtarma": "Say the groups one by one: three, three, two, two.",
+            "ipucu": "Three three two two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "maddalam-6",
+      "enstruman": "maddalam",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Beş maddalamlık hayal",
+      "en": "Imagine five maddalams",
+      "alt": "Soru, cevap, küçük parça ve dinleme",
+      "alt_en": "Question, answer, a short piece and listening",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Biri çalar, öteki yanıtlar",
+          "anlatim": "Keli'de birkaç maddalam birlikte çalar. Sen iki kişi ol. Birinci kişi bir, üç, beş ve altıda D çalar. İkinci kişi aynı yerlerde T ile yanıtlar.",
+          "bak": "İki kişi de aynı ritmi mi çalıyor?",
+          "kontrol": "Aynı cümle önce soldan, sonra sağdan geldi.",
+          "kurtarma": "Yanıt değişiyorsa cümleyi önce elinle masada say.",
+          "ipucu": "Sol söyler, sağ yineler.",
+          "hedef": {
+            "desen": "D-D-DD--T-T-TT--",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One plays, another answers",
+            "anlatim": "In keli several maddalams play together. Be two players yourself. Player one plays D on one, three, five and six. Player two answers with T in the same places.",
+            "bak": "Do both players use the same rhythm?",
+            "kurtarma": "If the answer changes, count the phrase on the table first.",
+            "ipucu": "Left speaks, right repeats."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört çembadalık parça",
+          "anlatim": "İlk iki sekizlide D, sus, T, sus, D, D, T, sus çal. Üçüncüde dolu başlayan sekizliyi kullan. Dördüncüde yalnız birde D vur ve bitir. Parça bu ders için yazıldı.",
+          "bak": "İlk iki sekizli birbirinin aynısı mı?",
+          "kontrol": "Yinelenen söz, dolu cevap ve tek vuruşluk son duydun.",
+          "kurtarma": "Üçüncü sekizliyi ayrıca çalış.",
+          "ipucu": "Söz, söz, dolu, son.",
+          "hedef": {
+            "desen": "D-T-DDT-D-T-DDT-DTDTD-T-D-------",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A piece of four chembadas",
+            "anlatim": "In the first two eights play D, rest, T, rest, D, D, T, rest. In the third use the eight that starts full. In the fourth strike only D on one and finish. The piece was written for this lesson.",
+            "bak": "Are the first two eights identical?",
+            "kurtarma": "Practise the third eight separately.",
+            "ipucu": "Phrase, phrase, full, end."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kathakali'de kulak ver",
+          "anlatim": "Kathakali dans tiyatrosunda maddalam, çenda davulundan daha yumuşak sesiyle bilinir. Kadın karakterler sahnedeyken öne çıkar. Böyle bir sahne bul, sesi kısık tut ve yumuşak davulu izle.",
+          "bak": "Çubukla çalınan sert davulu ayırabildin mi?",
+          "kontrol": "Yumuşak sesli davulun öne çıktığı bir an buldun.",
+          "kurtarma": "Ayıramıyorsan çalgıcıların ellerine bak.",
+          "ipucu": "Yumuşak olan maddalam.",
+          "en": {
+            "baslik": "Listen in Kathakali",
+            "anlatim": "In Kathakali dance theatre the maddalam is known for a softer sound than the chenda drum. It leads when female characters are on stage. Find such a scene, keep the volume low and follow the softer drum.",
+            "bak": "Could you tell apart the harder drum played with sticks?",
+            "kurtarma": "If not, watch the players' hands.",
+            "ipucu": "The softer one is the maddalam."
+          }
+        }
+      ]
+    }
+  ]
+}

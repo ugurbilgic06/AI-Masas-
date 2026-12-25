@@ -1,0 +1,364 @@
+{
+ "dersler": [
+  {
+   "id": "langspil-1",
+   "enstruman": "langspil",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Kucakta İzlanda sesi",
+   "en": "An Icelandic sound in your lap",
+   "alt": "Yerleştir ve parmakla çek",
+   "alt_en": "Set it down and pluck",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Düz bir yere koy",
+     "anlatim": "Langspil, İzlanda'nın uzun ve ince tahta kutulu çalgısıdır. Kucağına enlemesine yatır ya da masaya koy. Teller yukarı baksın. Çoğunda bir ezgi teli ve iki dem teli vardır. Dem teli, hep aynı sesi veren teldir.",
+     "bak": "Kutu sallanmadan duruyor mu?",
+     "kontrol": "Çalgı düz yatıyor, teller yukarı bakıyor.",
+     "kurtarma": "Kucağında kayarsa masaya al.",
+     "ipucu": "Kucak ya da masa, ikisi de olur.",
+     "en": {
+      "baslik": "Lay it flat",
+      "anlatim": "The langspil is a long, narrow wooden box instrument from Iceland. Lay it across your lap or put it on a table, strings facing up. Most have one melody string and two drone strings. A drone string always gives the same note.",
+      "bak": "Is the box lying still?",
+      "kurtarma": "If it slides on your lap, move it to a table.",
+      "ipucu": "Lap or table, both are fine."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç tele dokun",
+     "anlatim": "Langspil parmakla da çalınır. Sağ elinle tellerin hepsini gitar gibi çek. X bir çekiş, - susup dinlemek demektir. Birde ve üçte çek, ikide ve dörtte dinle.",
+     "bak": "Çekişten sonra teller serbest mi?",
+     "kontrol": "İki kez birkaç telin birlikte çınladığını duyuyorsun.",
+     "kurtarma": "Ses boğuksa sol elini tellerden kaldır.",
+     "ipucu": "Çek, sonra bırak çınlasın.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Touch the strings",
+      "anlatim": "The langspil can also be played with the fingers. Pluck all the strings with your right hand, like a guitar. X is one pluck, - means stay still and listen. Pluck on one and three, listen on two and four.",
+      "bak": "Are the strings free after the pluck?",
+      "kurtarma": "If it sounds dull, lift your left hand off the strings.",
+      "ipucu": "Pluck, then let it ring."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç çekiş, bir nefes",
+     "anlatim": "Şimdi üç çekişi art arda yap: birde, ikide, üçte. Dörtte dur ve çınlamayı dinle. Kalın ses altta uğuldar. Bu ses dem telinden gelir ve ezgi değişse de yerinde kalır.",
+     "bak": "Dörtte elin bekliyor mu?",
+     "kontrol": "Üç eşit çekiş ve ardından sönen bir uğultu var.",
+     "kurtarma": "Acele ediyorsan sayıyı yüksek sesle söyle.",
+     "ipucu": "Üç çek, bir dinle.",
+     "hedef": {
+      "vurus": "X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three plucks, one breath",
+      "anlatim": "Now play three plucks in a row: on one, two and three. On four, stop and listen to the ringing. A low sound hums underneath. It comes from a drone string and stays put even when the tune moves.",
+      "bak": "Is your hand waiting on four?",
+      "kurtarma": "If you rush, count out loud.",
+      "ipucu": "Three plucks, one listen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "langspil-2",
+   "enstruman": "langspil",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kalem gibi yay",
+   "en": "A bow like a pencil",
+   "alt": "İleri ve geri sürüş",
+   "alt_en": "Forward and back",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yayı kalem gibi tut",
+     "anlatim": "Langspil yayı kısadır ve dışa doğru kavislidir. Sağ elinle kalem tutar gibi kavra. Çünkü yay burada sağa sola değil, senden ileriye ve geriye yürür.",
+     "bak": "Yayı kalem gibi mi tutuyorsun?",
+     "kontrol": "Yay elinde, ileri geri rahatça gidip geliyor.",
+     "kurtarma": "Sıkıyorsan yayı bırak, bir kalem al, sonra yaya dön.",
+     "ipucu": "Kalem tutar gibi, gevşek.",
+     "en": {
+      "baslik": "Hold the bow like a pencil",
+      "anlatim": "The langspil bow is short and curves outwards. Take it in your right hand the way you hold a pencil. That is because the bow does not travel left and right here, it goes forward and back.",
+      "bak": "Are you holding it like a pencil?",
+      "kurtarma": "If you squeeze, put it down, pick up a pencil, then return to the bow.",
+      "ipucu": "Like a pencil, loosely."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört sayılık sürüş",
+     "anlatim": "A yayı ileri sürmek, Y geri getirmek demektir. İleri giderken dört say, geri gelirken dört say. Köprü düz olduğu için yay tellerin hepsine birden değer. Köprü, telleri taşıyan küçük tahtadır.",
+     "bak": "Yay tellerin hepsine değiyor mu?",
+     "kontrol": "İki uzun ve dolgun ses duyuyorsun.",
+     "kurtarma": "Bir tel susuyorsa yayı düzleştir.",
+     "ipucu": "Yavaş git, dörde kadar say.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A four-count stroke",
+      "anlatim": "A means push the bow forward, Y means bring it back. Count four going forward and four coming back. The bridge is flat, so the bow touches all the strings at once. The bridge is the small piece of wood that carries the strings.",
+      "bak": "Is the bow touching every string?",
+      "kurtarma": "If one string is silent, level the bow.",
+      "ipucu": "Go slowly, count to four."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki sayıda bir dön",
+     "anlatim": "Şimdi yolu kısalt. Her sürüş iki sayı sürsün: ileri, geri, ileri, geri. Yön değiştirirken yayı telden kaldırma. Toplam dört sürüş yap.",
+     "bak": "Dönüşlerde yay telde kalıyor mu?",
+     "kontrol": "Dört ses, arada boşluk olmadan bağlanıyor.",
+     "kurtarma": "Dönüşte gıcırtı varsa yayı biraz hafiflet.",
+     "ipucu": "Dönüşte acele etme.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Turn every two counts",
+      "anlatim": "Now shorten the path. Each stroke lasts two counts: forward, back, forward, back. Do not lift the bow when you turn. Make four strokes in all.",
+      "bak": "Does the bow stay on the string at the turns?",
+      "kurtarma": "If the turn squeaks, lighten the bow a little.",
+      "ipucu": "No hurry at the turn."
+     }
+    }
+   ]
+  },
+  {
+   "id": "langspil-3",
+   "enstruman": "langspil",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Tek başparmak",
+   "en": "Just one thumb",
+   "alt": "Sol elin işi",
+   "alt_en": "The left hand's job",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Basan parmak, tutan parmaklar",
+     "anlatim": "Langspilde ezgi teline yalnız sol başparmak basar. Eski anlatımlar tırnağın kullanıldığını söyler. Öbür parmaklar birlikte durur ve çalgının kaymasını önler. Başparmağını işaretli perdelerden birine hafifçe koy.",
+     "bak": "Yalnız başparmağın mı basıyor?",
+     "kontrol": "Başparmak ezgi telinde, öbür parmaklar çalgının yanında.",
+     "kurtarma": "Hangi tel ezgi teli bilmiyorsan altında işaretli perdeler olan teli bul.",
+     "ipucu": "Bir parmak basar, öbürleri tutar.",
+     "en": {
+      "baslik": "One finger presses, the rest hold",
+      "anlatim": "On the langspil only the left thumb presses the melody string. Old accounts say the nail was used. The other fingers stay together and keep the instrument from sliding. Rest your thumb lightly at one of the marked frets.",
+      "bak": "Is only your thumb pressing?",
+      "kurtarma": "If you cannot tell which string is the melody, find the one with marked frets under it.",
+      "ipucu": "One presses, the others hold."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Açık, basılı",
+     "anlatim": "İlk iki sürüşte ezgi teli boş kalsın. Son iki sürüşte başparmağınla bir perdeye bas. Dem telleri değişmez, yalnız ezgi telinin sesi incelir. Yay ileri, geri, ileri, geri gider.",
+     "bak": "Basınca ses değişti mi?",
+     "kontrol": "Üstteki ses inceliyor, alttaki uğultu aynı kalıyor.",
+     "kurtarma": "Ses cızırdarsa başparmağını biraz daha sıkı bas.",
+     "ipucu": "Alt durur, üst değişir.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Open, pressed",
+      "anlatim": "Leave the melody string open for the first two strokes. For the last two, press a fret with your thumb. The drones do not change, only the melody string goes higher. The bow moves forward, back, forward, back.",
+      "bak": "Did the sound change when you pressed?",
+      "kurtarma": "If it buzzes, press a little more firmly.",
+      "ipucu": "The bottom stays, the top moves."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yay durmadan parmak iner",
+     "anlatim": "Bu kez değişim sürüşün içinde olsun. İleri giderken bir ve ikide tel boş, üç ve dörtte basılı. Geri gelirken aynısını yap. Yay hiç durmaz, yalnız başparmak iner ve kalkar.",
+     "bak": "Parmak inerken yay yürüyor mu?",
+     "kontrol": "Her sürüşte iki ayrı ses duyuluyor.",
+     "kurtarma": "Yay takılıyorsa önce parmağı yaysız çalış.",
+     "ipucu": "Yay akar, parmak iner.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The finger lands while the bow moves",
+      "anlatim": "This time the change happens inside the stroke. Going forward, the string is open on one and two, pressed on three and four. Do the same coming back. The bow never stops, only the thumb lands and lifts.",
+      "bak": "Does the bow keep moving as the thumb lands?",
+      "kurtarma": "If the bow catches, practise the thumb without it first.",
+      "ipucu": "The bow flows, the thumb lands."
+     }
+    }
+   ]
+  },
+  {
+   "id": "langspil-4",
+   "enstruman": "langspil",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Perde perde yürü",
+   "en": "Walk from fret to fret",
+   "alt": "Başparmakla küçük bir yol",
+   "alt_en": "A short path for the thumb",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Yaysız yürüyüş",
+     "anlatim": "Yayı bırak. Başparmağını yan yana dört perdede sırayla gezdir. Her X'te bir perde ilerle ve sağ elinle ezgi telini çek. Eski perdeli langspilde her yarım ses bulunmaz, perdeler diyatoniktir. Yani bir gam gibi dizilir.",
+     "bak": "Her çekişte yeni bir perdede misin?",
+     "kontrol": "Dört ses basamak basamak ilerliyor.",
+     "kurtarma": "Atladığın perde varsa daha yavaş yürü.",
+     "ipucu": "Bir vuruş, bir perde.",
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Walking without the bow",
+      "anlatim": "Put the bow down. Move your thumb across four neighbouring frets in order. On every X go one fret on and pluck the melody string with your right hand. A traditional langspil does not have every half step, its frets are diatonic. That means they are laid out like a scale.",
+      "bak": "Are you on a new fret for each pluck?",
+      "kurtarma": "If you skip a fret, walk more slowly.",
+      "ipucu": "One beat, one fret."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yayla yürüyüş",
+     "anlatim": "Aynı dört perdeyi yayla çal. Her perdede bir sürüş var ve her sürüş iki sayı sürer. Başparmak tam yay dönerken kayar. Dem telleri altta uğuldamayı sürdürür.",
+     "bak": "Parmak ile yay aynı anda mı değişiyor?",
+     "kontrol": "Dört basamaklı ezgi ve altında hiç susmayan bir uğultu var.",
+     "kurtarma": "İki el ayrı düşüyorsa iki perdeyle başla.",
+     "ipucu": "Yay döner, parmak kayar.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Walking with the bow",
+      "anlatim": "Play the same four frets with the bow. There is one stroke per fret and each stroke lasts two counts. The thumb slides exactly as the bow turns. The drones keep humming underneath.",
+      "bak": "Do thumb and bow change together?",
+      "kurtarma": "If the hands fall apart, start with two frets.",
+      "ipucu": "The bow turns, the thumb slides."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa, kısa, uzun",
+     "anlatim": "İleri yarıda perdeleri çıkarken iki kısa, bir uzun çal: ileri, geri, ileri ve bekle. Geri yarıda perdeleri inerken geri, ileri, geri ve bekle. Bekleme sayısında son yayı sürdür.",
+     "bak": "Uzun ses iki sayı mı?",
+     "kontrol": "Çıkan bir cümle ve inen bir cevap duyuyorsun.",
+     "kurtarma": "Yönler karışırsa önce tek perdede çal.",
+     "ipucu": "Kısa, kısa, uzun.",
+     "hedef": {
+      "vurus": "A Y A - Y A Y -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Short, short, long",
+      "anlatim": "Going up the frets, play two short notes and a long one: forward, back, forward and hold. Going down the frets, play back, forward, back and hold. Keep the last stroke moving through the hold.",
+      "bak": "Does the long note last two counts?",
+      "kurtarma": "If the directions get mixed up, use a single fret first.",
+      "ipucu": "Short, short, long."
+     }
+    }
+   ]
+  },
+  {
+   "id": "langspil-5",
+   "enstruman": "langspil",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sesi titret",
+   "en": "Make the note waver",
+   "alt": "Eski bir langspil süsü",
+   "alt_en": "An old langspil ornament",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Çalarken mırıldan",
+     "anlatim": "Langspil evlerde aileyi ve konukları eğlendirmek için, şarkılarla birlikte çalınırdı. Dem tellerini çek ve onlarla aynı sesi mırıldan. Sonra sesini yavaşça yukarı ve aşağı gezdir.",
+     "bak": "Kendi sesin uğultuya karışıyor mu?",
+     "kontrol": "Bir an sesinle telin sesi tek ses gibi oluyor.",
+     "kurtarma": "Bulamazsan telin sesini önce dinle, sonra mırıldan.",
+     "ipucu": "Uğultu ev, sesin gezgin.",
+     "en": {
+      "baslik": "Hum while you play",
+      "anlatim": "The langspil was played in homes, to entertain family and guests, together with songs. Pluck the drone strings and hum the same note. Then let your voice wander slowly up and down.",
+      "bak": "Does your voice blend into the drone?",
+      "kurtarma": "If you cannot find it, listen to the string first, then hum.",
+      "ipucu": "The drone is home, your voice wanders."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Oynayan parmak",
+     "anlatim": "Yazılı bir 19. yüzyıl anısı bazı çalıcıları anlatır: bastıkları her seste parmağı biraz ileri geri oynatırlardı. İki uzun yay çek. Her birinde başparmağını perdede hafifçe oynat.",
+     "bak": "Parmak yerinden kaçmadan mı oynuyor?",
+     "kontrol": "Uzun ses dümdüz kalmıyor, hafifçe dalgalanıyor.",
+     "kurtarma": "Dalga gelmiyorsa hareketi biraz büyüt.",
+     "ipucu": "Küçük oynat, sesi sallansın.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 54,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The moving finger",
+      "anlatim": "A written memory from the 1800s describes some players: on every note they pressed, they let the finger play a little back and forth. Draw two long bows. In each one, rock your thumb gently on the fret.",
+      "bak": "Does the thumb rock without leaving its place?",
+      "kurtarma": "If there is no wave, make the movement a bit larger.",
+      "ipucu": "A small rock, a gentle wave."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Düz, düz, titrek",
+     "anlatim": "Üç ses çal. İlk ikisi ikişer sayı ve düz olsun. Üçüncüsü dört sayı sürsün ve parmağın oynasın. Süsü yalnız uzun sese koymak onu daha belirgin yapar.",
+     "bak": "Süs yalnız son seste mi?",
+     "kontrol": "İki düz ses ve ardından dalgalanan uzun bir ses var.",
+     "kurtarma": "Yay yetmezse son sürüşü daha yavaş çek.",
+     "ipucu": "Süsü sona sakla.",
+     "hedef": {
+      "vurus": "A - Y - A - - -",
+      "tempo": 54,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Plain, plain, wavy",
+      "anlatim": "Play three notes. The first two last two counts each and stay plain. The third lasts four counts, with your finger rocking. Keeping the ornament for the long note makes it stand out.",
+      "bak": "Is the ornament only on the last note?",
+      "kurtarma": "If you run out of bow, draw the last stroke more slowly.",
+      "ipucu": "Save the ornament for the end."
+     }
+    }
+   ]
+  }
+ ]
+}

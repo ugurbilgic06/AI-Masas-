@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "ghumot-1",
+      "enstruman": "ghumot",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki ağızlı çömlek",
+      "en": "A pot with two mouths",
+      "alt": "Ghumotu as, ellerini yerleştir, ilk vuruşu yap",
+      "alt_en": "Sling the ghumot, place your hands, play the first stroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Büyük ağız, küçük ağız",
+          "anlatim": "Ghumot, Goa'nın pişmiş topraktan davuludur. İki ağzı vardır: büyüğü deriyle kaplı, küçüğü açıktır. Eskiden varan derisi kullanılırdı, bu hayvan artık koruma altında. Keçi derili ya da sentetik derili bir ghumot seç.",
+          "bak": "Derili ve açık ağzı ayırt edebiliyor musun?",
+          "kontrol": "İki ağzı da parmağınla gösterdin.",
+          "kurtarma": "Çalgın yoksa kucağında bir yastıkla el yerlerini çalış.",
+          "ipucu": "Biri derili, biri açık.",
+          "en": {
+            "baslik": "Large mouth, small mouth",
+            "anlatim": "The ghumot is a baked clay drum from Goa. It has two mouths: the large one is covered with skin, the small one is open. Monitor lizard skin was used in the past, but that animal is now protected. Choose a ghumot with goat or synthetic skin.",
+            "bak": "Can you tell the skin end from the open end?",
+            "kurtarma": "With no instrument, practise the hand places on a cushion in your lap.",
+            "ipucu": "One has skin, one is open."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Asma ve el yerleri",
+          "anlatim": "İki ağza bağlı ipi omzundan ya da boynundan geçir. Sağ elin derinin üstünde dursun. Sol avucun küçük ağzın önünde beklesin, havayı o yönetecek. Toprak kırılır: çalgıyı çarpma, yumuşak bir yere bırak.",
+          "bak": "Sol avucun küçük ağza kolayca kapanıyor mu?",
+          "kontrol": "Sağ el deride, sol el küçük ağızda.",
+          "kurtarma": "İp boynunu acıtıyorsa omzuna al ya da oturarak kucağında tut.",
+          "ipucu": "Sağ deri, sol hava.",
+          "en": {
+            "baslik": "Sling and hand places",
+            "anlatim": "Put the cord tied to both mouths over your shoulder or neck. Let your right hand rest above the skin. Your left palm waits at the small mouth, where it will control the air. Clay breaks: do not knock it, and set it down on something soft.",
+            "bak": "Can your left palm close the small mouth easily?",
+            "kurtarma": "If the cord hurts your neck, use the shoulder or sit and hold it in your lap.",
+            "ipucu": "Right on skin, left on air."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ elle dört",
+          "anlatim": "D, küçük ağız açıkken sağ elinin parmaklarıyla deriye vuruşudur. Sol avucunu ağızdan biraz uzak tut. Dörde kadar say ve her sayıda bir D çal.",
+          "bak": "Sol avucun ağzı açık bırakıyor mu?",
+          "kontrol": "Dört vuruş eşit aralıklarla geldi.",
+          "kurtarma": "Parmakların acıyorsa daha hafif vur ve ara ver.",
+          "ipucu": "Parmaklar vurur, sol el bekler.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four with the right hand",
+            "anlatim": "D is a stroke of your right-hand fingers on the skin while the small mouth is open. Keep the left palm a little away from it. Count to four and play a D on each count.",
+            "bak": "Is your left palm leaving the mouth open?",
+            "kurtarma": "If your fingers hurt, play more softly and take a break.",
+            "ipucu": "Fingers strike, left hand waits."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghumot-2",
+      "enstruman": "ghumot",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Havayı yöneten avuç",
+      "en": "The palm that rules the air",
+      "alt": "Sol avuçla sesi değiştir",
+      "alt_en": "Change the sound with the left palm",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Aç ve kapat",
+          "anlatim": "Sağ elinle aynı yere, aynı güçte vur. Bir kez sol avucun küçük ağzı kapatsın, bir kez açık bıraksın. Avuç içerideki hava basıncını ve tınlamayı değiştirir. Farkı kulağınla ara.",
+          "bak": "Fark avuçtan mı geliyor, sert vurmandan mı?",
+          "kontrol": "Gözün kapalıyken açık ve kapalı vuruşu ayırdın.",
+          "kurtarma": "Fark duymuyorsan avucunla ağzı daha tam kapat.",
+          "ipucu": "Güç aynı, avuç farklı.",
+          "en": {
+            "baslik": "Open and close",
+            "anlatim": "Strike the same spot with the same force. Once let the left palm close the small mouth, once leave it open. The palm changes the air pressure and the resonance inside. Look for the difference with your ear.",
+            "bak": "Does the difference come from the palm, not from hitting harder?",
+            "kurtarma": "If you hear no change, close the mouth more fully.",
+            "ipucu": "Same force, different palm."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört açık, dört kapalı",
+          "anlatim": "T, sol avuç küçük ağzı kapatmışken yapılan vuruştur. Önce dört D çal, sonra avucunu kapat ve dört T çal. Sağ elin hiç değişmesin.",
+          "bak": "Avuç tam beşinci vuruşta mı kapandı?",
+          "kontrol": "Sesin rengi beşinci vuruşta değişti.",
+          "kurtarma": "Geç kalıyorsan dördüncü vuruştan hemen sonra kapat.",
+          "ipucu": "Dört açık, dört kapalı.",
+          "hedef": {
+            "desen": "DDDDTTTT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four open, four closed",
+            "anlatim": "T is a stroke made while the left palm closes the small mouth. Play four Ds, then close your palm and play four Ts. Your right hand should not change at all.",
+            "bak": "Did the palm close exactly on the fifth stroke?",
+            "kurtarma": "If you are late, close right after the fourth stroke.",
+            "ipucu": "Four open, four closed."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sessizken hazırlan",
+          "anlatim": "Birde D, üçte T çal, ikide ve dörtte sus. Avucunu sessiz sayılarda aç ya da kapat. Böylece vuruş geldiğinde sol elin çoktan yerindedir.",
+          "bak": "Avuç vuruştan önce yerine varıyor mu?",
+          "kontrol": "Açık ve kapalı ses arasında temiz bir boşluk var.",
+          "kurtarma": "Karışıyorsa sayıyı yavaşlat.",
+          "ipucu": "Sus derken avuç çalışır.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Get ready in the silence",
+            "anlatim": "Play D on one and T on three, rest on two and four. Open or close your palm on the silent counts. Then the left hand is already in place when the stroke comes.",
+            "bak": "Does the palm arrive before the stroke?",
+            "kurtarma": "If it gets muddled, slow the count.",
+            "ipucu": "While you rest, the palm works."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghumot-3",
+      "enstruman": "ghumot",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sekiz vuruşluk çerçeve",
+      "en": "An eight-beat frame",
+      "alt": "Shigmo bayramının sekizli ölçüsünde yürü",
+      "alt_en": "Walk inside the eight beats of the Shigmo festival",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sekizi iki direğe as",
+          "anlatim": "Goa'nın bahar şenliği Shigmo'nun açılış şarkısı sekiz vuruşludur ve ghumotla söylenir. Sekize kadar say: birde D, beşte T çal. Öteki sayılar şimdilik boş.",
+          "bak": "Beşte avucun kapalı mı?",
+          "kontrol": "Sekiz sayıda biri açık, biri kapalı iki ses var.",
+          "kurtarma": "Sayı kayıyorsa dörder dörder say.",
+          "ipucu": "Bir ve beş, iki direk.",
+          "hedef": {
+            "desen": "D---T---",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Hang eight on two posts",
+            "anlatim": "The opening song of Shigmo, a spring festival in Goa, has eight beats and is sung with the ghumot. Count to eight: play D on one and T on five. The other counts stay empty for now.",
+            "bak": "Is your palm closed on five?",
+            "kurtarma": "If you lose count, count four and four.",
+            "ipucu": "One and five, two posts."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Araları süsle",
+          "anlatim": "İki direk yerinde kalsın. Üçe ve dörde birer D, yediye ve sekize birer T ekle. İki ve altı sessizdir. Bu bir alıştırma kalıbıdır.",
+          "bak": "İkinci ve altıncı sayı sessiz mi?",
+          "kontrol": "İlk yarı açık, ikinci yarı kapalı, düzenleri aynı.",
+          "kurtarma": "Önce ilk dört sayıyı, sonra son dördü çalış.",
+          "ipucu": "İkinci yarı ilk yarının gölgesi.",
+          "hedef": {
+            "desen": "D-DDT-TT",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Decorate the gaps",
+            "anlatim": "Keep the two posts. Add a D on three and on four, and a T on seven and on eight. Two and six are silent. This is a practice pattern.",
+            "bak": "Are the second and sixth counts silent?",
+            "kurtarma": "Practise the first four counts, then the last four.",
+            "ipucu": "The second half shadows the first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık, açık, kapalı",
+          "anlatim": "Sekizi iki dörtlü gibi düşün. Her dörtlükte D, D, T çal ve sonuncu sayıda sus. Sol avucun artık her turda kapanıp açılıyor.",
+          "bak": "Sustuğun sayıda avucun yeniden açılıyor mu?",
+          "kontrol": "Aynı üçlü iki kez, aralarında birer sessizlikle duyuldu.",
+          "kurtarma": "Avuç geç açılıyorsa sessiz sayıda aç de.",
+          "ipucu": "İki açık, bir kapalı, bir sus.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Open, open, closed",
+            "anlatim": "Think of eight as two fours. In each, play D, D, T and rest on the last count. Now your left palm closes and opens in every round.",
+            "bak": "Does your palm open again on the silent count?",
+            "kurtarma": "If it opens late, say open on the silent count.",
+            "ipucu": "Two open, one closed, one rest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghumot-4",
+      "enstruman": "ghumot",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Parmaklar hızlanıyor",
+      "en": "Quicker fingers",
+      "alt": "Her sayıya iki vuruş sığdır",
+      "alt_en": "Fit two strokes into each count",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sayı ve ve",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Sayılara da ve sözlerine de birer D çal: toplam sekiz vuruş. Parmakların deriden az uzaklaşsın.",
+          "bak": "Ve vuruşları sayılar kadar açık mı?",
+          "kontrol": "Sekiz vuruş eşit aralıklarla aktı.",
+          "kurtarma": "Parmaklar yoruluyorsa bırak, elini salla.",
+          "ipucu": "Küçük hareket, çok vuruş.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Number and and",
+            "anlatim": "Count one and two and three and four and. Play a D on the numbers and on the ands: eight strokes in all. Keep your fingers close to the skin.",
+            "bak": "Are the strokes on and as clear as the numbers?",
+            "kurtarma": "If your fingers tire, stop and shake your hand.",
+            "ipucu": "Small motion, many strokes."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluklu hızlı",
+          "anlatim": "Dört sayının hepsinde D var. İkinin ve dördün ardındaki ve sözüne de birer D ekle. Birin ve üçün ardı boş kalsın.",
+          "bak": "Yanlışlıkla birin ardını da çalıyor musun?",
+          "kontrol": "Bir uzun, iki kısa vuruş iki kez geldi.",
+          "kurtarma": "Karışırsa tak, taka diye söyle.",
+          "ipucu": "Tak, taka.",
+          "hedef": {
+            "desen": "D-DDD-DD",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Fast with gaps",
+            "anlatim": "There is a D on all four counts. Add one more on the and after two and after four. Leave the space after one and three empty.",
+            "bak": "Are you playing after one by mistake?",
+            "kurtarma": "If it tangles, say tak, taka.",
+            "ipucu": "Tak, taka."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapalı ses araya girsin",
+          "anlatim": "Bu kez üçüncü sayı T olsun: avuç yalnız orada kapanır. Bir, iki ve dört D ile çalınır, ikinin ardındaki ve sözüne de bir D koy.",
+          "bak": "Avuç üçten hemen sonra açılıyor mu?",
+          "kontrol": "Hızlı ikiliden sonra tek kapalı ses duyuluyor.",
+          "kurtarma": "Avuç yetişmiyorsa T yerine önce sus koy.",
+          "ipucu": "Kapa, hemen aç.",
+          "hedef": {
+            "desen": "D-DDT-D-",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Let the closed sound in",
+            "anlatim": "This time make count three a T: the palm closes only there. One, two and four are D, and put one more D on the and after two.",
+            "bak": "Does the palm open right after three?",
+            "kurtarma": "If the palm is late, rest instead of the T at first.",
+            "ipucu": "Close, then open at once."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghumot-5",
+      "enstruman": "ghumot",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dulpodun altılısı",
+      "en": "The six of the dulpod",
+      "alt": "Goa dans şarkısının altı sekizlik ölçüsü",
+      "alt_en": "The six-eight measure of a Goan dance song",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üçer üçer sallan",
+          "anlatim": "Ghumot, Goa'nın dans şarkısı dulpoda da eşlik eder. Dulpod ezgileri çoğunlukla altı sekizliktir. Altıya kadar say, birde ve dörtte D çal, bedenin iki yana sallansın.",
+          "bak": "Sallanman vuruşla aynı anda mı?",
+          "kontrol": "Her turda iki vuruş, aralarında ikişer boş sayı var.",
+          "kurtarma": "Sallanma şaşarsa önce yalnız say.",
+          "ipucu": "Bir iki üç, dört beş altı.",
+          "hedef": {
+            "desen": "D--D--D--D--",
+            "tempo": 104,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Sway in threes",
+            "anlatim": "The ghumot also joins the dulpod, a Goan dance song. Dulpod tunes are mostly in six-eight. Count to six, play D on one and four, and let your body sway from side to side.",
+            "bak": "Does your sway match the strokes?",
+            "kurtarma": "If the sway slips, just count first.",
+            "ipucu": "One two three, four five six."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci yan kapalı",
+          "anlatim": "Birinci üçlünün başı açık, ikincinin başı kapalı olsun: birde D, dörtte T. Sallanırken bir yanın D, öbür yanın T olsun. İki tur çal.",
+          "bak": "Avuç üçüncü sayıda kapanmaya hazır mı?",
+          "kontrol": "Açık ve kapalı ses birbirine cevap veriyor.",
+          "kurtarma": "Dörtte geç kalıyorsan üçte avucunu kapat.",
+          "ipucu": "Bir yan açık, bir yan kapalı.",
+          "hedef": {
+            "desen": "D--T--D--T--",
+            "tempo": 104,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The other side closed",
+            "anlatim": "Open the first three with an open stroke and the second with a closed one: D on one, T on four. As you sway, one side is D and the other is T. Play two rounds.",
+            "bak": "Is the palm ready to close on count three?",
+            "kurtarma": "If you are late on four, close your palm on three.",
+            "ipucu": "One side open, one side closed."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçe bir sıçrama",
+          "anlatim": "Üçüncü sayıya bir D daha ekle, dörtteki T'ye doğru sıçrasın. Turun tamamı: birde D, üçte D, dörtte T. İki, beş ve altı boş.",
+          "bak": "Üç ile dört yan yana mı duyuluyor?",
+          "kontrol": "Bir vuruş, boşluk, sonra yan yana iki vuruş var.",
+          "kurtarma": "Sıçrama gecikirse üç dört diye sesli say.",
+          "ipucu": "Tek, sonra sıçra.",
+          "hedef": {
+            "desen": "D-DT--D-DT--",
+            "tempo": 100,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A hop on three",
+            "anlatim": "Add one more D on three, so that it hops towards the T on four. The whole round is D on one, D on three, T on four. Two, five and six are empty.",
+            "bak": "Do three and four sound side by side?",
+            "kurtarma": "If the hop is late, say three four aloud.",
+            "ipucu": "One, then hop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghumot-6",
+      "enstruman": "ghumot",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Mahalle alayı",
+      "en": "The street parade",
+      "alt": "Soru, cevap ve sekizlilerden bir parça",
+      "alt_en": "Question, answer and a piece built from eights",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Açık sorar, kapalı yanıtlar",
+          "anlatim": "Aynı cümleyi iki kez çal: bir, üç, beş, altı ve yedide vur, ötekilerde sus. İlk sekizlide hepsi D, ikinci sekizlide hepsi T olsun.",
+          "bak": "Yanıt aynı ritimde mi, yalnız rengi mi değişti?",
+          "kontrol": "Aynı beş vuruşu iki ayrı sesle duydun.",
+          "kurtarma": "Ritim değişiyorsa önce iki kez D ile çal.",
+          "ipucu": "Aynı söz, başka ses.",
+          "hedef": {
+            "desen": "D-D-DDD-T-T-TTT-",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Open asks, closed answers",
+            "anlatim": "Play the same phrase twice: strike on one, three, five, six and seven, rest on the others. In the first eight every stroke is D, in the second every stroke is T.",
+            "bak": "Is the answer in the same rhythm, with only the colour changed?",
+            "kurtarma": "If the rhythm shifts, play it twice with D first.",
+            "ipucu": "Same words, another voice."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört sekizlik alay",
+          "anlatim": "Bildiğin sekizlileri sırala: önce iki direk, sonra süslü olan, sonra açık açık kapalı olan. Dördüncü sekizlide yalnız birde D çal ve bitir. Bu parça bu ders için yazıldı.",
+          "bak": "Sekizliler arasında duraklıyor musun?",
+          "kontrol": "Seyrek başladı, doldu ve tek açık vuruşla bitti.",
+          "kurtarma": "Takıldığın sekizliyi tek başına dört kez çal.",
+          "ipucu": "Direk, süs, dönüş, son.",
+          "hedef": {
+            "desen": "D---T---D-DDT-TTDDT-DDT-D-------",
+            "tempo": 84,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A parade of four eights",
+            "anlatim": "Line up the eights you know: first the two posts, then the decorated one, then open open closed. In the fourth eight play only D on one and finish. The piece was written for this lesson.",
+            "bak": "Do you pause between the eights?",
+            "kurtarma": "Play the eight that trips you four times on its own.",
+            "ipucu": "Posts, decoration, turn, end."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Toplulukta dinle",
+          "anlatim": "Ghumot çoğu zaman yalnız çalmaz: shamel adlı çubuklu davul ve kasale zilleri ona katılır. Bir Goa kaydı bul, sesi kısık tut. Zilleri, çubuklu davulu ve elle çalınan çömleği sırayla ayır.",
+          "bak": "Çömleğin sesini ötekilerden ayırabildin mi?",
+          "kontrol": "Üç sesten en az ikisini ayrı ayrı gösterdin.",
+          "kurtarma": "Zor geliyorsa önce yalnız zilleri izle.",
+          "ipucu": "Zil, çubuk, el.",
+          "en": {
+            "baslik": "Listen inside the group",
+            "anlatim": "The ghumot mostly does not play alone: the shamel, a drum played with sticks, and the kasale cymbals join it. Find a recording from Goa and keep the volume low. Pick out cymbals, stick drum and hand-played pot in turn.",
+            "bak": "Could you tell the pot from the others?",
+            "kurtarma": "If it is hard, follow just the cymbals first.",
+            "ipucu": "Cymbal, stick, hand."
+          }
+        }
+      ]
+    }
+  ]
+}

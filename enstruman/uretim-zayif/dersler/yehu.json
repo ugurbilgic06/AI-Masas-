@@ -1,0 +1,517 @@
+{
+  "dersler": [
+    {
+      "id": "yehu-1",
+      "enstruman": "yehu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Hindistan cevizi kucakta",
+      "en": "A coconut in your lap",
+      "alt": "Oturuş, yay ve boş iki tel",
+      "alt_en": "Posture, bow and the two open strings",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kabuğu uyluğa yerleştir",
+          "anlatim": "İki ayağın yerde otur. Hindistan cevizi kabuğundan gövdeyi sol uyluğunun köküne, karnının soluna koy. Sap neredeyse dik dursun. Sol elinin başparmak ile işaret parmağı arasındaki boşluk sapı gevşekçe tutsun.",
+          "bak": "İki ayağın da yere basıyor mu?",
+          "kontrol": "Gövde kaymıyor, sol elin sapı sıkmıyor.",
+          "kurtarma": "Çalgı sallanıyorsa kabuğu karnına biraz daha yaklaştır.",
+          "ipucu": "İki ayak yerde, kabuk solda.",
+          "en": {
+            "baslik": "Seat the shell on your thigh",
+            "anlatim": "Sit with both feet on the floor. Place the coconut-shell body at the root of your left thigh, by the left side of your belly. Keep the neck nearly upright. Let the gap between your left thumb and index finger hold the neck loosely.",
+            "bak": "Are both feet on the floor?",
+            "kurtarma": "If the instrument wobbles, bring the shell a little closer to your belly.",
+            "ipucu": "Both feet down, shell on the left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yay iki telin arasında",
+          "anlatim": "Yayın kılı iki telin arasından geçer, bu yüzden yay çalgıdan ayrılmaz. İç teli çalarken orta ve yüzük parmağın kılı iç tele yaslar. Dış telde başparmağın sopayı dışa ve aşağı iter. İkisini ses çıkarmadan dene.",
+          "bak": "Kıl önce iç tele, sonra dış tele değiyor mu?",
+          "kontrol": "Yayı çekmeden kılı bir telden öbürüne geçirebiliyorsun.",
+          "kurtarma": "Olmuyorsa elini gevşet, yalnız parmaklarını kullan.",
+          "ipucu": "İçte parmaklar, dışta başparmak.",
+          "en": {
+            "baslik": "The bow lives between the strings",
+            "anlatim": "The bow hair runs between the two strings, so the bow never leaves the instrument. For the inner string your middle and ring fingers press the hair against it. For the outer string your thumb pushes the stick outward and down. Try both without making a sound.",
+            "bak": "Does the hair touch the inner string first, then the outer?",
+            "kurtarma": "If not, relax your hand and use only the fingers.",
+            "ipucu": "Fingers for inside, thumb for outside."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İç tel: Sol",
+          "anlatim": "Bu derslerde iç tel Sol (G3), dış tel Re (D4) akortludur. Akort cihazıyla bak, teli zorlayarak germe. Kılı iç tele yasla, yayı sağa çekerken iki, sola iterken iki say.",
+          "bak": "Sol, çekişte de itişte de sürüyor mu?",
+          "kontrol": "Aynı kalın ses dört kez, ikişer sayı duyuluyor.",
+          "kurtarma": "Ses kesikse yayı düz bir çizgide götür, daire çizme.",
+          "ipucu": "Düz çizgi, eşit ses.",
+          "en": {
+            "baslik": "Inner string: G",
+            "anlatim": "In these lessons the inner string is G (G3) and the outer D (D4). Check with a tuner and don't force a string tighter. Press the hair to the inner string and count two while pulling right, two while pushing left.",
+            "bak": "Does the G last through both pull and push?",
+            "kurtarma": "If it breaks up, move the bow in a straight line, not a curve.",
+            "ipucu": "Straight line, even sound."
+          },
+          "hedef": {
+            "notalar": "G3 G3 G3 G3",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dış tel: Re",
+          "anlatim": "Başparmağınla sopayı dışa it ve dış tele geç. İki uzun Re çal, sonra iki sayı sus ve bir kez daha çal. Kabuktan çıkan sesin yumuşak ve yuvarlak olmasını bekle.",
+          "bak": "Sus sırasında tel hemen susuyor mu?",
+          "kontrol": "Re, iç teldeki Sol'den açıkça ince.",
+          "kurtarma": "İç tel de ötüyorsa başparmağının baskısını artır.",
+          "ipucu": "Başparmak iter, Re gelir.",
+          "en": {
+            "baslik": "Outer string: D",
+            "anlatim": "Push the stick outward with your thumb and move to the outer string. Play two long Ds, rest for two counts, then play once more. Expect a soft, round tone from the shell.",
+            "bak": "Does the string go quiet during the rest?",
+            "kurtarma": "If the inner string sounds too, press a little more with the thumb.",
+            "ipucu": "Thumb pushes, D sounds."
+          },
+          "hedef": {
+            "notalar": "D4 D4 - D4",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "yehu-2",
+      "enstruman": "yehu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Bir yay, bir ses",
+      "en": "One bow, one note",
+      "alt": "Chaozhou tarzında her sese ayrı yay",
+      "alt_en": "A separate bow for every note, Chaozhou style",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Her sese yeni yön",
+          "anlatim": "Geleneksel Chaozhou yaylı müziğinde yehu bir yayda tek ses çalar; sesleri bağlamak hoş görülmez. Dış telde dene: A yayı sağa çek, Y sola it. Dört vuruşta dört ayrı yay.",
+          "bak": "Her vuruşta yayın yönü değişiyor mu?",
+          "kontrol": "Dört ses birbirinden ayrı duyuluyor.",
+          "kurtarma": "Sesler yapışıyorsa her yayın sonunda azıcık dur.",
+          "ipucu": "Yön değişmeden yeni ses yok.",
+          "en": {
+            "baslik": "A new direction for each note",
+            "anlatim": "In traditional Chaozhou string music the yehu plays one note per bow; slurring is not allowed. Try it on the outer string: A pull right, Y push left. Four separate bows in four beats.",
+            "bak": "Does the bow change direction on every beat?",
+            "kurtarma": "If the notes stick together, stop very briefly at the end of each bow.",
+            "ipucu": "No new note without a new bow."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki tel, dört yay",
+          "anlatim": "Kuralı koru, telleri değiştir: Sol, Sol, Re, Re. Her ses bir vuruş ve ayrı bir yaydır. Üçüncü seste parmak baskısını bırak, başparmağa geç.",
+          "bak": "Tel değişiminde yayın yönü şaşıyor mu?",
+          "kontrol": "İki kalın, iki ince ses; hiçbiri bağlı değil.",
+          "kurtarma": "Zorsa ikinci Sol'den sonra dur, başparmağını hazırla.",
+          "ipucu": "Parmak, parmak, başparmak, başparmak.",
+          "en": {
+            "baslik": "Two strings, four bows",
+            "anlatim": "Keep the rule, change strings: G, G, D, D. Each note is one beat and one separate bow. On the third note release the finger pressure and hand over to the thumb.",
+            "bak": "Does the string change upset your bow direction?",
+            "kurtarma": "If it's hard, stop after the second G and get your thumb ready.",
+            "ipucu": "Finger, finger, thumb, thumb."
+          },
+          "hedef": {
+            "notalar": "G3 G3 D4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ve kısa yaylar",
+          "anlatim": "Uzun seste yayın çoğunu, kısa seste yaklaşık üçte birini kullan. Re iki vuruş, sonra iki kısa Sol. Bunu iki kez çal; her ses yine ayrı yayda.",
+          "bak": "Kısa Sol'lerde yay az mı gidiyor?",
+          "kontrol": "Uzun ses rahat, kısa sesler toplu duyuluyor.",
+          "kurtarma": "Kısa seslerde kol çok açılıyorsa yayın ortasında kal.",
+          "ipucu": "Kısa ses, kısa yol.",
+          "en": {
+            "baslik": "Long and short bows",
+            "anlatim": "Use most of the bow on a long note and about a third of it on a short one. D for two beats, then two short Gs. Play it twice; every note still gets its own bow.",
+            "bak": "Does the bow travel only a little on the short Gs?",
+            "kurtarma": "If your arm opens too far on short notes, stay in the middle of the bow.",
+            "ipucu": "Short note, short path."
+          },
+          "hedef": {
+            "notalar": "D4 G3 G3 D4 G3 G3",
+            "sureler": "2 1 1 2 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "yehu-3",
+      "enstruman": "yehu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İç telde ilk parmaklar",
+      "en": "First fingers on the inner string",
+      "alt": "La, Si ve Do'yu bul",
+      "alt_en": "Find A, B and C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yumuşak parmak ucu",
+          "anlatim": "Sol avucunda bir yumurta varmış gibi parmaklarını yuvarla. Tele tırnağınla ya da tam uçla değil, parmak ucunun eğik etli yanıyla değ. Başparmağın sapı sıkmasın.",
+          "bak": "Avucunda boşluk kaldı mı?",
+          "kontrol": "Dört parmağın da telin üstünde rahatça duruyor.",
+          "kurtarma": "Elin sertleşirse indir, silkele, yeniden yerleştir.",
+          "ipucu": "Avuçta yumurta var.",
+          "en": {
+            "baslik": "Soft fingertips",
+            "anlatim": "Curve your left fingers as if holding an egg. Touch the string not with the nail or the very tip, but with the slanted fleshy side of the fingertip. Don't let the thumb squeeze the neck.",
+            "bak": "Is there still space in your palm?",
+            "kurtarma": "If your hand stiffens, lower it, shake it out and place it again.",
+            "ipucu": "An egg in your palm."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş tel, işaret, orta",
+          "anlatim": "İç telde boş tel Sol, işaret parmağı La, orta parmak Si verir. Üç sesi sırayla çal, son sesi iki vuruş tut. Doğru yeri kulağınla ya da akort cihazıyla ara.",
+          "bak": "La, boş Sol'den ince mi?",
+          "kontrol": "Üç ses basamak basamak çıkıyor.",
+          "kurtarma": "Ses boğuksa parmağını tele biraz daha yaklaştır.",
+          "ipucu": "Boş, işaret, orta.",
+          "en": {
+            "baslik": "Open, index, middle",
+            "anlatim": "On the inner string the open string is G, the index finger gives A and the middle finger B. Play the three in order and hold the last for two beats. Find the exact spots by ear or with a tuner.",
+            "bak": "Is A higher than the open G?",
+            "kurtarma": "If the sound is choked, bring the finger closer to the string.",
+            "ipucu": "Open, index, middle.",
+            "yer": "Inner string: open, index, middle"
+          },
+          "hedef": {
+            "notalar": "G3 A3 B3",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "İç tel: boş, işaret, orta"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yüzük parmağı: Do",
+          "anlatim": "Yüzük parmağı Do'yu verir. Sol'den Do'ya çık, Do'yu iki vuruş tut, sonra aynı yoldan Sol'e in. Do, Si'ye çok yakındır; yüzük parmağını orta parmağın hemen altına koy.",
+          "bak": "Si ile Do birbirine yakın mı duyuluyor?",
+          "kontrol": "Çıkış ve iniş aynı basamaklardan geçiyor.",
+          "kurtarma": "Do fazla inceyse yüzük parmağını orta parmağa yaklaştır.",
+          "ipucu": "Do, Si'nin komşusudur.",
+          "en": {
+            "baslik": "Ring finger: C",
+            "anlatim": "The ring finger gives C. Climb from G to C, hold C for two beats, then come back to G the same way. C is very close to B, so place the ring finger right below the middle finger.",
+            "bak": "Do B and C sound close together?",
+            "kurtarma": "If C is too high, move the ring finger nearer to the middle finger.",
+            "ipucu": "C lives next door to B.",
+            "yer": "Inner string: open, index, middle, ring, middle, index, open"
+          },
+          "hedef": {
+            "notalar": "G3 A3 B3 C4 B3 A3 G3",
+            "sureler": "1 1 1 2 1 1 1",
+            "tempo": 60,
+            "yer": "İç tel: boş, işaret, orta, yüzük, orta, işaret, boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Atlayarak çal",
+          "anlatim": "Alıştırmayı karıştır: Sol, Si, La, Do, sonra uzun Sol. Kullanmadığın parmakları telden çok uzaklaştırma. Her ses yine kendi yayını alsın.",
+          "bak": "Sıçrayan seslerde parmak doğru yere mi iniyor?",
+          "kontrol": "Beş ses de tanıdık basamaklardan geliyor.",
+          "kurtarma": "Yanlış ses gelirse yalnız o iki sesi yavaşça yinele.",
+          "ipucu": "Parmaklar telin yakınında beklesin.",
+          "en": {
+            "baslik": "Play with leaps",
+            "anlatim": "Mix it up: G, B, A, C, then a long G. Keep unused fingers close to the string. Each note still gets its own bow.",
+            "bak": "Do your fingers land in the right place on the leaps?",
+            "kurtarma": "If a note is wrong, repeat just those two notes slowly.",
+            "ipucu": "Let the fingers wait near the string.",
+            "yer": "Inner string: open, middle, index, ring, open"
+          },
+          "hedef": {
+            "notalar": "G3 B3 A3 C4 G3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 58,
+            "yer": "İç tel: boş, orta, işaret, yüzük, boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yehu-4",
+      "enstruman": "yehu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dış telde aynı parmaklar",
+      "en": "The same fingers on the outer string",
+      "alt": "Mi, Fa ve Sol ile tellere köprü",
+      "alt_en": "E, F and G, and a bridge between strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Re, Mi, Fa",
+          "anlatim": "Dış telde boş tel Re, işaret parmağı Mi, orta parmak Fa verir. Dikkat: Mi ile Fa çok yakındır, orta parmağını işaret parmağının hemen altına koy. Fa'yı iki vuruş tut.",
+          "bak": "Mi ile Fa arası dar mı?",
+          "kontrol": "Üç ses çıkıyor, son adım ilkinden küçük.",
+          "kurtarma": "Fa tiz kaçıyorsa iki parmağı birbirine yaklaştır.",
+          "ipucu": "Dışta dar adım Mi ile Fa arasında.",
+          "en": {
+            "baslik": "D, E, F",
+            "anlatim": "On the outer string the open string is D, the index finger E and the middle finger F. Careful: E and F are very close, so place the middle finger right below the index. Hold F for two beats.",
+            "bak": "Is the step from E to F small?",
+            "kurtarma": "If F is too high, bring the two fingers closer.",
+            "ipucu": "Outside, the small step is E to F.",
+            "yer": "Outer string: open, index, middle"
+          },
+          "hedef": {
+            "notalar": "D4 E4 F4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "Dış tel: boş, işaret, orta"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yüzükle ince Sol",
+          "anlatim": "Yüzük parmağı dış telde Sol verir. Bu Sol, iç telin boş Sol'ünün bir oktav incesidir. Re'den Sol'e basamak basamak çık, sonra kalın Sol'e atla ve kulağınla karşılaştır.",
+          "bak": "İki Sol birbirine benziyor mu?",
+          "kontrol": "Biri ince, biri kalın; ama aynı ad.",
+          "kurtarma": "Karşılaştırma zorsa iki Sol'ü art arda üçer kez çal.",
+          "ipucu": "İki tel, iki Sol.",
+          "en": {
+            "baslik": "High G with the ring finger",
+            "anlatim": "The ring finger gives G on the outer string. It is one octave above the open G of the inner string. Climb from D to G, then leap to the low G and compare them by ear.",
+            "bak": "Do the two Gs sound alike?",
+            "kurtarma": "If it's hard to compare, play the two Gs back to back three times.",
+            "ipucu": "Two strings, two Gs.",
+            "yer": "Outer string: open, index, middle, ring; inner string: open"
+          },
+          "hedef": {
+            "notalar": "D4 E4 F4 G4 G3",
+            "sureler": "1 1 1 2 2",
+            "tempo": 60,
+            "yer": "Dış tel: boş, işaret, orta, yüzük; iç tel: boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalından inceye sekiz ses",
+          "anlatim": "Şimdi iki teli birleştir: iç telde Sol, La, Si, Do; dış telde Re, Mi, Fa, Sol. Do'dan Re'ye geçerken bütün parmaklarını kaldır ve başparmağa geç.",
+          "bak": "Do'dan Re'ye geçiş takılıyor mu?",
+          "kontrol": "Sekiz ses kesintisiz inceliyor.",
+          "kurtarma": "Takılıyorsan yalnız Do ve Re'yi beş kez yinele.",
+          "ipucu": "Dört içte, dört dışta.",
+          "en": {
+            "baslik": "Eight notes, low to high",
+            "anlatim": "Now join the strings: G, A, B, C on the inner string; D, E, F, G on the outer. From C to D lift all your fingers and hand over to the thumb.",
+            "bak": "Does the change from C to D catch?",
+            "kurtarma": "If it does, repeat just C and D five times.",
+            "ipucu": "Four inside, four outside."
+          },
+          "hedef": {
+            "notalar": "G3 A3 B3 C4 D4 E4 F4 G4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 58
+          }
+        }
+      ]
+    },
+    {
+      "id": "yehu-5",
+      "enstruman": "yehu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Beş sesle söyle",
+      "en": "Speak with five notes",
+      "alt": "Yarım adımsız sesler ve sus",
+      "alt_en": "Notes without half steps, and rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Beş ses",
+          "anlatim": "Hakka toplulukları çoğunlukla yarım adımı olmayan beş sesle çalar. Bizim beşimiz Sol, La, Do, Re, Mi olsun. Si ile Fa'yı atla: orta parmağın bu adımda dinlensin.",
+          "bak": "Orta parmağın telden uzak mı kaldı?",
+          "kontrol": "Dar adım duyulmuyor, sesler açık ve ferah.",
+          "kurtarma": "Si kaçarsa La ile Do arasını tek başına çalış.",
+          "ipucu": "İşaretten yüzüğe atla.",
+          "en": {
+            "baslik": "Five notes",
+            "anlatim": "Hakka ensembles mostly use five notes without half steps. Ours are G, A, C, D, E. Skip B and F: your middle finger rests in this step.",
+            "bak": "Did your middle finger stay off the string?",
+            "kurtarma": "If a B slips in, practise just A to C.",
+            "ipucu": "Leap from index to ring.",
+            "yer": "Inner string: open, index, ring; outer string: open, index"
+          },
+          "hedef": {
+            "notalar": "G3 A3 C4 D4 E4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60,
+            "yer": "İç tel: boş, işaret, yüzük; dış tel: boş, işaret"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Susarak söyle",
+          "anlatim": "İki kısa söz çal ve aralarında bir vuruş sus: Mi, Re, Do, sus; sonra Do, La, Sol, sus. Sustayken kıl telde kalsın ama yay dursun.",
+          "bak": "Sus gerçekten sessiz mi?",
+          "kontrol": "İki söz birbirinden açıkça ayrılıyor.",
+          "kurtarma": "Sus kısalıyorsa o vuruşta “es” de.",
+          "ipucu": "Sus da müziğin parçası.",
+          "en": {
+            "baslik": "Speak, then rest",
+            "anlatim": "Play two short phrases with a one-beat rest after each: E, D, C, rest; then C, A, G, rest. During the rest keep the hair on the string but stop the bow.",
+            "bak": "Is the rest truly silent?",
+            "kurtarma": "If the rest gets shorter, say \"rest\" on that beat.",
+            "ipucu": "Silence is part of the music."
+          },
+          "hedef": {
+            "notalar": "E4 D4 C4 - C4 A3 G3 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 63
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa ve kopuk yaylar",
+          "anlatim": "Kıl telden hiç kalkmasın, ama her sesin sonunda yay dursun. Dış telde çal: çek, it, sus, çek, it, sus. Üç vuruşta bir küme oluşur. Sesler kısa ve ayrı olmalı.",
+          "bak": "Kıl sus sırasında telde mi?",
+          "kontrol": "İki kısa ses, bir boşluk; iki kez.",
+          "kurtarma": "Ses uzuyorsa yayı daha erken durdur.",
+          "ipucu": "Dur ama kalkma.",
+          "en": {
+            "baslik": "Short, detached bows",
+            "anlatim": "The hair never leaves the string, but the bow stops at the end of each note. On the outer string: pull, push, rest, pull, push, rest. Each group takes three beats. The notes should be short and separate.",
+            "bak": "Is the hair on the string during the rest?",
+            "kurtarma": "If the notes run on, stop the bow sooner.",
+            "ipucu": "Stop, but don't lift."
+          },
+          "hedef": {
+            "vurus": "A Y - A Y -",
+            "tempo": 72,
+            "olcu": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "yehu-6",
+      "enstruman": "yehu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Eşlikten küçük parçaya",
+      "en": "From accompaniment to a small piece",
+      "alt": "Dış telde ince La ve kendi ezgin",
+      "alt_en": "High A on the outer string and a tune of your own",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Serçe parmak: La",
+          "anlatim": "Serçe parmağın dış telde La'ya ulaşır. Sol'den La'ya çık, sonra Sol, Mi, Re diye in. La'yı iki vuruş tut. Serçe parmak kısa kalıyorsa elini zorlama, gevşet.",
+          "bak": "La temiz mi, titrek mi?",
+          "kontrol": "La, şimdiye kadarki en ince sesin.",
+          "kurtarma": "Yetişmiyorsa bırak, dinlen, bileğini gevşetip yeniden dene.",
+          "ipucu": "Serçe parmak La'ya uzanır.",
+          "en": {
+            "baslik": "Little finger: A",
+            "anlatim": "Your little finger reaches A on the outer string. Go from G up to A, then down G, E, D. Hold A for two beats. If the little finger falls short, don't strain; relax the hand.",
+            "bak": "Is the A clean or shaky?",
+            "kurtarma": "If it won't reach, let go, rest, loosen your wrist and try again.",
+            "ipucu": "The little finger reaches for A.",
+            "yer": "Outer string: ring, little, ring, index, open"
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4 E4 D4",
+            "sureler": "1 2 1 1 2",
+            "tempo": 60,
+            "yer": "Dış tel: yüzük, serçe, yüzük, işaret, boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Bu küçük ezgi bu ders için yazıldı. İlk cümle: Sol, La, Do, Re, uzun Mi, sonra uzun Re. Her sese ayrı yay ver ve yayların eşit yumuşaklıkta olsun.",
+          "bak": "Mi ve Re yeterince uzun mu?",
+          "kontrol": "Cümle Re'de havada kalıyor.",
+          "kurtarma": "Uzun seslerde “bir, iki” diye say.",
+          "ipucu": "Dört kısa, iki uzun.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "This little tune was written for this lesson. First phrase: G, A, C, D, long E, then long D. Give each note its own bow and keep them all equally soft.",
+            "bak": "Are the E and the D long enough?",
+            "kurtarma": "Count \"one, two\" on the long notes.",
+            "ipucu": "Four short, two long."
+          },
+          "hedef": {
+            "notalar": "G3 A3 C4 D4 E4 D4",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümle",
+          "anlatim": "İkinci cümle eve döner: Mi, Re, Do, La, sonra dört vuruşluk Sol. Son Sol'de yayın hepsini yavaşça kullan.",
+          "bak": "Son ses dört sayı sürüyor mu?",
+          "kontrol": "Ezgi kalın Sol'de huzurla bitiyor.",
+          "kurtarma": "Yay erken bitiyorsa Sol'e daha yavaş başla.",
+          "ipucu": "Son ses evdir.",
+          "en": {
+            "baslik": "Second phrase",
+            "anlatim": "The second phrase comes home: E, D, C, A, then a four-beat G. Use the whole bow slowly on the last G.",
+            "bak": "Does the last note last four counts?",
+            "kurtarma": "If the bow runs out early, start the G more slowly.",
+            "ipucu": "The last note is home."
+          },
+          "hedef": {
+            "notalar": "E4 D4 C4 A3 G3",
+            "sureler": "1 1 1 1 4",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi yanıtın",
+          "anlatim": "İlk cümleyi çal, ardından kendi yanıtını uydur. Yalnız Sol, La, Do, Re, Mi kullan, her sese ayrı yay ver ve Sol'de bitir. Yehu toplulukta çoğu kez şarkıya ve öbür çalgılara eşlik eder; sesin yumuşak kalsın.",
+          "bak": "Yanıtın Sol'de bitti mi?",
+          "kontrol": "İki cümle birbirine cevap veriyor gibi.",
+          "kurtarma": "Aklına bir şey gelmezse ikinci cümlenin yalnız son sesini değiştir.",
+          "ipucu": "Beş ses, tek ev: Sol.",
+          "en": {
+            "baslik": "Your own answer",
+            "anlatim": "Play the first phrase, then make up your own answer. Use only G, A, C, D, E, one bow per note, and finish on G. In an ensemble the yehu often accompanies singers and other instruments, so keep your tone soft.",
+            "bak": "Did your answer end on G?",
+            "kurtarma": "If nothing comes to mind, change only the last notes of the second phrase.",
+            "ipucu": "Five notes, one home: G."
+          }
+        }
+      ]
+    }
+  ]
+}

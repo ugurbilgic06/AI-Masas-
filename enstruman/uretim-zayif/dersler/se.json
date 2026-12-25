@@ -1,0 +1,411 @@
+{
+ "dersler": [
+  {
+   "id": "se-1",
+   "enstruman": "se",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yirmi beş telin önünde",
+   "en": "In front of twenty-five strings",
+   "alt": "Yer, iki el ve iki ses bölgesi",
+   "alt_en": "Position, two hands and two sound regions",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Seyi önüne yatır",
+     "anlatim": "Se, uzun bir kutu üstünde yirmi beş telli eski bir Çin çalgısıdır. Bugün onu yeni yapılmış bir kopyayla çalışırsın, müzedeki eşyaya dokunulmaz. Çalgıyı dizlerinin önüne yatay koy ve karşısına otur.",
+     "bak": "İki elin de tellerin üstüne rahatça uzanıyor mu?",
+     "kontrol": "Çalgı önünde yatıyor, kolların serbest.",
+     "kurtarma": "Uzanamıyorsan çalgıya biraz daha yaklaş.",
+     "ipucu": "Kutu yatay, kollar serbest.",
+     "en": {
+      "baslik": "Lay the se before you",
+      "anlatim": "The se is an old Chinese instrument with twenty-five strings over a long box. Today you study on a newly made copy, never on a museum piece. Lay it across in front of your knees and sit facing it.",
+      "bak": "Can both hands reach over the strings easily?",
+      "kurtarma": "If you cannot reach, move a little closer.",
+      "ipucu": "Box lying flat, arms free."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ el: kalın bölge",
+     "anlatim": "D harfi sağ elin çaldığı kalın sestir. Sung döneminden kalma bir düzende sağ el kalın sekizliyi çalar. Sağ işaret parmağınla aynı teli kendine doğru çek: çal, sus, çal, sus.",
+     "bak": "Sustuğunda tel çınlamayı sürdürüyor mu?",
+     "kontrol": "İki kalın ses ve aralarında çınlayan boşluk var.",
+     "kurtarma": "Ses cılızsa parmağının ucunu tele biraz daha tak.",
+     "ipucu": "D sağda, kalın.",
+     "en": {
+      "baslik": "Right hand: the low region",
+      "anlatim": "The letter D is the low sound played by the right hand. In a layout known since the Song era the right hand plays the lower octave. Pull one string toward you with the right index: play, rest, play, rest.",
+      "bak": "Does the string keep ringing while you rest?",
+      "kurtarma": "If it is thin, hook the string a little more.",
+      "ipucu": "D is right and low."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sol el: ince bölge",
+     "anlatim": "T harfi sol elin çaldığı ince sestir. Sol el ince sekizliyi çalar. Sol işaret parmağınla: sus, çal, sus, çal.",
+     "bak": "T sesi D sesinden ince mi?",
+     "kontrol": "İki ince ses, her birinden önce bir boşluk.",
+     "kurtarma": "Kalın çıkıyorsa elini ince tellerin bölgesine taşı.",
+     "ipucu": "T solda, ince.",
+     "en": {
+      "baslik": "Left hand: the high region",
+      "anlatim": "The letter T is the high sound played by the left hand. The left hand plays the higher octave. With the left index: rest, play, rest, play.",
+      "bak": "Is T higher than D?",
+      "kurtarma": "If it sounds low, move your hand to the region of the high strings.",
+      "ipucu": "T is left and high."
+     },
+     "hedef": {
+      "desen": "-T-T",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "se-2",
+   "enstruman": "se",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Bir tel, bir ses",
+   "en": "One string, one note",
+   "alt": "Eller sırayla konuşuyor",
+   "alt_en": "The hands take turns",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ, sol, sağ, sol",
+     "anlatim": "Sede tele basılmaz, her tel tek bir ses verir. Sağ elle bir kalın tel, sol elle onun bir sekizli incesini çal: D, T, D, T. İki sesi aynı güçte tut.",
+     "bak": "İki ses aynı sesin kalını ve incesi gibi mi?",
+     "kontrol": "Dört ses eşit aralıkla yürüyor.",
+     "kurtarma": "Uymuyorlarsa sol elle komşu telleri dene.",
+     "ipucu": "Aynı ses, iki boy.",
+     "en": {
+      "baslik": "Right, left, right, left",
+      "anlatim": "On the se you do not stop the strings, each one gives a single note. Play a low string with the right hand and the string an octave higher with the left: D, T, D, T. Keep both equally strong.",
+      "bak": "Do they sound like the low and high form of one note?",
+      "kurtarma": "If they do not agree, try neighbouring strings with the left hand.",
+      "ipucu": "One note, two sizes."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkiye bir",
+     "anlatim": "İki kalın, bir ince, bir sessizlik: D, D, T, sus. İki kez dön. İnce ses her seferinde üçüncü sayıya gelir.",
+     "bak": "İnce ses hep üçüncü sayıda mı?",
+     "kontrol": "Kalın, kalın, ince ve boşluk iki kez geçiyor.",
+     "kurtarma": "Kayarsa \"bir, iki, üç, sus\" diye söyle.",
+     "ipucu": "Üçte ince.",
+     "en": {
+      "baslik": "Two to one",
+      "anlatim": "Two low, one high, one rest: D, D, T, rest. Go round twice. The high sound lands on count three each time.",
+      "bak": "Is the high sound always on three?",
+      "kurtarma": "If it drifts, say \"one, two, three, rest\".",
+      "ipucu": "High on three."
+     },
+     "hedef": {
+      "desen": "DDT-DDT-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yarım sayılık yürüyüş",
+     "anlatim": "Şimdi her sayıya iki ses sığar: D, T, D, T ilk iki sayı. Sonra bir D bir sayı çınlar, sonunda bir sayı sus. Ellerin sırayla kalkıp insin.",
+     "bak": "İlk dört ses eşit hızda mı?",
+     "kontrol": "Dört hızlı ses, bir uzun ses ve sessizlik.",
+     "kurtarma": "Karışırsa ellerini dizine vurarak dene.",
+     "ipucu": "Sağ, sol, yürü ve dur.",
+     "en": {
+      "baslik": "Walking in halves",
+      "anlatim": "Now two sounds fit in each count: D, T, D, T fill the first two counts. Then one D rings for a count, and one count of rest ends it. Let the hands rise and fall in turn.",
+      "bak": "Are the first four sounds even?",
+      "kurtarma": "If it gets tangled, try it by tapping your knees.",
+      "ipucu": "Right, left, walk and stop."
+     },
+     "hedef": {
+      "desen": "DTDTD---",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "se-3",
+   "enstruman": "se",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Sekiz parmak hareketi",
+   "en": "Eight finger strokes",
+   "alt": "İçe ve dışa çekiş",
+   "alt_en": "Plucking inward and outward",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Parmakları say",
+     "anlatim": "Eski yöntemde sağ ve sol elin dört parmağı çalar: baş, işaret, orta, yüzük. Her biri teli içe ya da dışa çeker, böylece sekiz hareket olur. Masanın kenarında sessizce dene, serçe parmağın dinlensin.",
+     "bak": "Sekiz hareketi tek tek yapabildin mi?",
+     "kontrol": "Dört parmağın da içe ve dışa oynuyor.",
+     "kurtarma": "Yüzük parmağı zorlanıyorsa onu yavaşlat.",
+     "ipucu": "Dört parmak, iki yön.",
+     "en": {
+      "baslik": "Count the fingers",
+      "anlatim": "In the old method four fingers play: thumb, index, middle and ring. Each plucks the string inward or outward, which makes eight strokes. Try them silently on the edge of a table while the little finger rests.",
+      "bak": "Could you make all eight strokes one by one?",
+      "kurtarma": "If the ring finger struggles, slow it down.",
+      "ipucu": "Four fingers, two directions."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İşaret içe, işaret dışa",
+     "anlatim": "Sağ işaret parmağınla aynı kalın telde bir içe, bir dışa çek. Her sayıda bir ses: içe, dışa, içe, dışa. Hepsi D ile yazılır, değişen yalnız yöndür.",
+     "bak": "İçe ve dışa çekiş aynı renkte mi?",
+     "kontrol": "Dört kalın ses, yön değiştirerek geliyor.",
+     "kurtarma": "Dışa çekiş zayıfsa tırnağını tele daha yakın tut.",
+     "ipucu": "Aynı parmak, iki yön.",
+     "en": {
+      "baslik": "Index in, index out",
+      "anlatim": "With your right index play the same low string once inward and once outward. One sound per count: in, out, in, out. All are written D, only the direction changes.",
+      "bak": "Do the inward and outward strokes have the same colour?",
+      "kurtarma": "If the outward stroke is weak, keep the nail closer to the string.",
+      "ipucu": "Same finger, two directions."
+     },
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızlı gidip gelme",
+     "anlatim": "Şimdi içe ve dışa çekişi yarım sayılara sığdır: altı hızlı D, sonra bir sayılık boşluk. Tel her seferinde titrerken yakalanır, hafif dokun.",
+     "bak": "Altı ses eşit mi?",
+     "kontrol": "Küçük bir ses şeridi ve ardından sessizlik.",
+     "kurtarma": "Takılırsa dört sese indir.",
+     "ipucu": "Hafif dokun, hızlı dön.",
+     "en": {
+      "baslik": "Quick to and fro",
+      "anlatim": "Now fit the inward and outward strokes into half counts: six quick D sounds, then a one-count gap. You catch the string while it still moves, so touch it lightly.",
+      "bak": "Are the six sounds even?",
+      "kurtarma": "If you trip, go down to four sounds.",
+      "ipucu": "Light touch, quick turn."
+     },
+     "hedef": {
+      "desen": "DDDDDD--",
+      "tempo": 60,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dört parmak sırası",
+     "anlatim": "Bu kez parmak değiştir: sağ başparmak, işaret, orta, sonra solda işaret. İlk üçü üç ayrı kalın tel, sonuncusu bir ince tel: D, D, D, T. İki kez yap.",
+     "bak": "Her parmak kendi telinde mi?",
+     "kontrol": "Üç kalın basamak ve bir ince ses, iki kez.",
+     "kurtarma": "Karışırsa parmakları tellere koyup öyle başla.",
+     "ipucu": "Üç sağda, bir solda.",
+     "en": {
+      "baslik": "Fingers in order",
+      "anlatim": "This time change fingers: right thumb, index, middle, then left index. The first three are three different low strings, the last is a high string: D, D, D, T. Do it twice.",
+      "bak": "Is each finger on its own string?",
+      "kurtarma": "If it gets mixed up, set the fingers on the strings before you begin.",
+      "ipucu": "Three right, one left."
+     },
+     "hedef": {
+      "desen": "DDDTDDDT",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "se-4",
+   "enstruman": "se",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "İki el tek ses",
+   "en": "Two hands, one sound",
+   "alt": "Sekizliyi birlikte çalmak",
+   "alt_en": "Playing the octave together",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Birlikte çek",
+     "anlatim": "K harfi iki elin aynı anda çalmasıdır: sağda kalın, solda onun incesi. K, sus, K, sus. Eski düzende bu birlikte çalış da vardır.",
+     "bak": "İki ses tek ses gibi mi başlıyor?",
+     "kontrol": "Dolgun, geniş iki ses duyuyorsun.",
+     "kurtarma": "Ayrı ayrı geliyorsa önce nefes al, nefesle çal.",
+     "ipucu": "K iki el birden.",
+     "en": {
+      "baslik": "Pluck together",
+      "anlatim": "The letter K means both hands at once: low on the right and its octave on the left. K, rest, K, rest. The old layout includes this way of playing together.",
+      "bak": "Do the two sounds start as one?",
+      "kurtarma": "If they come apart, breathe in first and play with the breath.",
+      "ipucu": "K is both hands at once."
+     },
+     "hedef": {
+      "desen": "K-K-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç renk",
+     "anlatim": "Şimdi üç ses yan yana: D, T, K, sus. İki kez dön. Kalın, ince, sonra ikisi birden.",
+     "bak": "K öbürlerinden daha dolgun mu?",
+     "kontrol": "Sesler giderek zenginleşip duruyor.",
+     "kurtarma": "K cılızsa iki eli de aynı güçte çek.",
+     "ipucu": "Kalın, ince, birlikte.",
+     "en": {
+      "baslik": "Three colours",
+      "anlatim": "Now three sounds side by side: D, T, K, rest. Go round twice. Low, high, then both.",
+      "bak": "Is K fuller than the others?",
+      "kurtarma": "If K is thin, pluck equally with both hands.",
+      "ipucu": "Low, high, together."
+     },
+     "hedef": {
+      "desen": "DTK-DTK-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yavaş tören",
+     "anlatim": "Se eski törenlerde de çalınırdı. Ağır bir yürüyüş kur: K, sus, D, T, K, sus, sus, sus. Son sesin çınlaması bitmeden kımıldama. Kalıp bu ders için yazıldı.",
+     "bak": "Son sesin tamamen söndüğünü duydun mu?",
+     "kontrol": "Dört ses ve uzun, sakin bir bitiş var.",
+     "kurtarma": "Acele ediyorsan sayıları fısıldayarak uzat.",
+     "ipucu": "Son çınlama da törenin parçası.",
+     "en": {
+      "baslik": "A slow ceremony",
+      "anlatim": "The se was also played in old ceremonies. Build a slow walk: K, rest, D, T, K, rest, rest, rest. Do not move until the last sound has rung out. The pattern was written for this lesson.",
+      "bak": "Did you hear the last sound die completely?",
+      "kurtarma": "If you rush, whisper the counts and stretch them.",
+      "ipucu": "The last ringing belongs to the ceremony."
+     },
+     "hedef": {
+      "desen": "K-DTK---",
+      "tempo": 50,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "se-5",
+   "enstruman": "se",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Çin ve se",
+   "en": "The qin and the se",
+   "alt": "İki dost çalgının söyleşisi",
+   "alt_en": "A talk between two friends",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Uyumlu iki dost",
+     "anlatim": "Eski Çin şiirinde qin ile se, birbiriyle iyi geçinen insanların simgesidir. Araştırmacılar kazılarda çıkan seleri inceleyip iki çalgıyı yeniden birlikte çaldı. Böyle bir kaydı aç ve iki sesi ayır.",
+     "bak": "Hangi çalgı daha çok kayan ses veriyor?",
+     "kontrol": "İki telli çalgının ayrı konuştuğunu duyuyorsun.",
+     "kurtarma": "Bulamazsan \"qin se\" sözcükleriyle ara.",
+     "ipucu": "Qin ve se: iki dost.",
+     "en": {
+      "baslik": "Two friends in harmony",
+      "anlatim": "In old Chinese poetry the qin and the se stand for people who live well together. Researchers studied excavated se and played the two instruments together again. Open such a recording and tell the two sounds apart.",
+      "bak": "Which instrument has more sliding notes?",
+      "kurtarma": "If you cannot find one, search with the words \"qin se\".",
+      "ipucu": "Qin and se: two friends."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru",
+     "anlatim": "Yarım sayılarla bir soru: D, D, T, sus, D, T, K, sus. Her sayıya iki simge düşer. Bu söyleşi bu ders için yazıldı.",
+     "bak": "Sorunun sonunda boşluk bıraktın mı?",
+     "kontrol": "İki küçük cümle duyuyorsun, ikincisi dolgun bitiyor.",
+     "kurtarma": "Hızlıysa her simgeye bir sayı ver.",
+     "ipucu": "Sor ve bekle.",
+     "en": {
+      "baslik": "Question",
+      "anlatim": "A question in half counts: D, D, T, rest, D, T, K, rest. Two symbols fall on each count. This dialogue was written for this lesson.",
+      "bak": "Did you leave a gap at the end?",
+      "kurtarma": "If it is too fast, give each symbol a full count.",
+      "ipucu": "Ask and wait."
+     },
+     "hedef": {
+      "desen": "DDT-DTK-",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cevap",
+     "anlatim": "Cevap daha sakindir: T, sus, D, sus, K, sus, sus, sus. Yine yarım sayılar. İnce sesten kalına in, sonra iki elle bitir.",
+     "bak": "Cevap sorudan daha mı sakin?",
+     "kontrol": "Üç seyrek ses ve uzun bir sönüş var.",
+     "kurtarma": "Boşluklar kısalıyorsa ayağınla say.",
+     "ipucu": "Az söz, uzun çınlama.",
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "The answer is calmer: T, rest, D, rest, K, rest, rest, rest. Half counts again. Step from high to low, then end with both hands.",
+      "bak": "Is the answer calmer than the question?",
+      "kurtarma": "If the gaps shrink, tap the counts with your foot.",
+      "ipucu": "Few words, long ringing."
+     },
+     "hedef": {
+      "desen": "T-D-K---",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Söyleşi",
+     "anlatim": "Soruyu ve cevabı arka arkaya iki kez çal. İlkinde orta güçte, ikincisinde çok hafif, uzaktan gelir gibi.",
+     "bak": "İkinci tur gerçekten daha mı uzak?",
+     "kontrol": "Aynı söyleşi önce yakın, sonra uzak duyuluyor.",
+     "kurtarma": "Ara vermek istersen turlar arasında dur ve dinlen.",
+     "ipucu": "Yakın, sonra uzak.",
+     "en": {
+      "baslik": "Dialogue",
+      "anlatim": "Play the question and the answer in a row, twice. The first time at medium strength, the second very softly, as if from far away.",
+      "bak": "Is the second round really farther away?",
+      "kurtarma": "If you want a break, stop and rest between rounds.",
+      "ipucu": "Near, then far."
+     },
+     "hedef": {
+      "desen": "DDT-DTK-T-D-K---DDT-DTK-T-D-K---",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

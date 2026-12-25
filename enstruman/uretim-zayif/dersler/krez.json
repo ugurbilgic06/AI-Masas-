@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "krez-1",
+      "enstruman": "krez",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Krez kucağında",
+      "en": "The krez on your lap",
+      "alt": "Tutuş ve ilk tek ses",
+      "alt_en": "Holding it and the first single note",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kucağına yerleştir",
+          "anlatim": "Krez, Udmurt halkının gusli türü telli çalgısıdır. Otur, çalgıyı kucağına al. Yarım daire biçimli kenarı sana baksın, çalgı biraz eğik dursun.",
+          "bak": "Yuvarlak kenar sana mı bakıyor?",
+          "kontrol": "Çalgı kucağında kaymadan duruyor.",
+          "kurtarma": "Kayıyorsa çalmayı bırak, iki elinle tutup yeniden yerleştir.",
+          "ipucu": "Yuvarlak kenar sana doğru.",
+          "en": {
+            "baslik": "Set it on your lap",
+            "anlatim": "The krez is a gusli-type string instrument of the Udmurt people. Sit down and take it on your lap. The half-round edge faces you and the instrument leans a little.",
+            "bak": "Is the round edge facing you?",
+            "kurtarma": "If it slides, stop, hold it with both hands and settle it again.",
+            "ipucu": "Round edge towards you."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Pes ve tiz tarafı bul",
+          "anlatim": "Telleri sırayla, hafifçe tek tek çek ve dinle. Hangi yana gidince ses inceliyor? İnce sesli teller sağ elinin ezgi yeri, kalın sesli teller sol elinin bas yeri olacak.",
+          "bak": "İnce ve kalın sesli yanı ayırt ettin mi?",
+          "kontrol": "Teller arasında ilerlerken ses hep aynı yöne inceliyor.",
+          "kurtarma": "Karıştırdıysan yalnız iki uçtaki teli çekip karşılaştır.",
+          "ipucu": "Sağ el ezgi, sol el bas.",
+          "en": {
+            "baslik": "Find the low and high sides",
+            "anlatim": "Pluck the strings lightly one by one and listen. Which way does the sound get higher? The high strings will be your right hand's melody area, the low strings your left hand's bass area.",
+            "bak": "Can you tell the high side from the low side?",
+            "kurtarma": "If you lose track, pluck only the two outermost strings and compare them.",
+            "ipucu": "Right hand melody, left hand bass."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek tel, dört sayı",
+          "anlatim": "Sağ elinin parmağıyla ince sesli bir teli çek. X teli çek, çizgi (-) dinle demek. Birde ve üçte çek, ikide ve dörtte sesi dinle.",
+          "bak": "Ses sen bekleyince de çınlıyor mu?",
+          "kontrol": "Çektiğin her ses bir sonraki sayıda da duyuluyor.",
+          "kurtarma": "Ses hemen kesiliyorsa çektikten sonra parmağını telden uzak tut.",
+          "ipucu": "Çek, dinle, çek, dinle.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One string, four counts",
+            "anlatim": "Pluck one high string with a right-hand finger. X means pluck, a dash (-) means listen. Pluck on one and three, listen on two and four.",
+            "bak": "Does the sound ring on while you wait?",
+            "kurtarma": "If the sound stops at once, keep your finger clear of the string after plucking.",
+            "ipucu": "Pluck, listen, pluck, listen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krez-2",
+      "enstruman": "krez",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki parmakla iki tel",
+      "en": "Two strings with two fingers",
+      "alt": "Başparmak ve işaret parmağı birlikte",
+      "alt_en": "Thumb and index finger together",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Birlikte çek",
+          "anlatim": "Krezde ezgi iki telin aynı anda çekilmesiyle çalınır. Sağ başparmağın bir teli, işaret parmağın başka bir teli tutsun, ikisini birlikte çek. Her X bir çekiş: birde ve üçte.",
+          "bak": "İki tel aynı anda mı ses verdi?",
+          "kontrol": "İki ses ayrı ayrı değil, tek bir vuruş gibi geliyor.",
+          "kurtarma": "Sesler arka arkaya geliyorsa parmaklarını önce tellere değdir, sonra çek.",
+          "ipucu": "İki parmak, tek hareket.",
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Pluck together",
+            "anlatim": "On the krez the melody is played by plucking two strings at once. Put your right thumb on one string and your index finger on another, then pluck both together. Each X is one pluck: on one and three.",
+            "bak": "Did both strings sound at the same time?",
+            "kurtarma": "If they sound one after the other, touch both strings first and then pluck.",
+            "ipucu": "Two fingers, one move."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç çekiş, bir sus",
+          "anlatim": "Aynı iki teli birlikte çek. Bir, iki ve üçte çek, dörtte bekle. Kalıp iki kez gelir, toplam altı çekiş olur.",
+          "bak": "Dördüncü sayıda elin duruyor mu?",
+          "kontrol": "Her üç çekişten sonra bir sayılık boşluk duyuluyor.",
+          "kurtarma": "Boşluk kayboluyorsa sayıları yüksek sesle söyle.",
+          "ipucu": "Bir, iki, üç, bekle.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Three plucks, one rest",
+            "anlatim": "Pluck the same two strings together. Pluck on one, two and three, wait on four. The pattern comes twice, six plucks in all.",
+            "bak": "Does your hand stay still on four?",
+            "kurtarma": "If the gap disappears, count out loud.",
+            "ipucu": "One, two, three, wait."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yan tellere kay",
+          "anlatim": "Birinci dört sayıda bir tel çifti, ikinci dört sayıda komşu çifti çek. Her dörtlüde birde, üçte ve dörtte çal, ikide bekle.",
+          "bak": "İkinci dörtlüde başka tellere geçtin mi?",
+          "kontrol": "İkinci dört sayı, birinciden farklı bir sesle başlıyor.",
+          "kurtarma": "Geçiş gecikiyorsa ikinci dörtlüden önce kısa bir ara ver.",
+          "ipucu": "Çek, bekle, çek, çek.",
+          "hedef": {
+            "vurus": "X - X X X - X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Slide to the neighbours",
+            "anlatim": "Pluck one pair of strings for the first four counts and the neighbouring pair for the next four. In each group play on one, three and four, and wait on two.",
+            "bak": "Did you move to other strings in the second group?",
+            "kurtarma": "If the move comes late, take a short pause before the second group.",
+            "ipucu": "Pluck, wait, pluck, pluck."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krez-3",
+      "enstruman": "krez",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol elin bası",
+      "en": "The left-hand bass",
+      "alt": "Kalın teller giriyor",
+      "alt_en": "The low strings come in",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bası tek başına çal",
+          "anlatim": "Sol elinle kalın sesli bir teli çek. D bas teli, çizgi (-) dinle demek. Yalnız birde çek, iki, üç ve dörtte uzayan sesi dinle.",
+          "bak": "Bas ses dörde kadar duyuluyor mu?",
+          "kontrol": "Kalın ses, ince telden daha derin geliyor.",
+          "kurtarma": "Ses boğuksa sağ elini tellerin üstünden çek.",
+          "ipucu": "Birde bas, sonra dinle.",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Bass on its own",
+            "anlatim": "Pluck one low string with your left hand. D is the bass string, a dash (-) means listen. Pluck only on one and hear the note through two, three and four.",
+            "bak": "Can you hear the bass until four?",
+            "kurtarma": "If it sounds muffled, lift your right hand off the strings.",
+            "ipucu": "Bass on one, then listen."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kalın tel birlikte",
+          "anlatim": "Krezde sol el eşliği çift bas seslerle çalar. Sol elinle iki kalın teli aynı anda çek. D artık bu çifttir: birde ve üçte çek.",
+          "bak": "İki kalın ses birlikte mi başladı?",
+          "kontrol": "Bas, tek tele göre daha dolgun geliyor.",
+          "kurtarma": "Kaynaşmıyorsa başka bir kalın tel dene. Hangi çiftin iyi uyduğuna kulağınla karar ver.",
+          "ipucu": "Çift bas, bir ve üç.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two low strings together",
+            "anlatim": "On the krez the left hand accompanies with double bass notes. Pluck two low strings at once with your left hand. D is now this pair: pluck on one and three.",
+            "bak": "Did both low notes start together?",
+            "kurtarma": "If they do not blend, try another low string. Let your ear choose the pair that fits.",
+            "ipucu": "Double bass, one and three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aralıkları dinle",
+          "anlatim": "Bu tür guslilerde kalın teller dörtlü ve beşli aralıklarla, ince teller diyatonik (bir dizinin sesleri sırayla) akortlanır. Önce iki kalın, sonra iki ince komşu teli arka arkaya çek.",
+          "bak": "Kalın tellerin arası daha açık mı geliyor?",
+          "kontrol": "Komşu kalın tellerin sesleri, komşu ince tellerinkinden daha uzak.",
+          "kurtarma": "Duyamıyorsan teli çekerken sesini sen de mırıldan.",
+          "ipucu": "Altta geniş, üstte dar adımlar.",
+          "en": {
+            "baslik": "Listen to the gaps",
+            "anlatim": "On this type of gusli the low strings are tuned in fourths and fifths, the high strings diatonically (the notes of a scale in order). Pluck two neighbouring low strings, then two neighbouring high strings, one after the other.",
+            "bak": "Do the low strings sound further apart?",
+            "kurtarma": "If you cannot hear it, hum each note as you pluck.",
+            "ipucu": "Wide steps below, narrow steps above."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krez-4",
+      "enstruman": "krez",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki el sırayla",
+      "en": "Two hands in turn",
+      "alt": "Bas ve ezgi yer değiştiriyor",
+      "alt_en": "Bass and melody take turns",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bas, ezgi",
+          "anlatim": "D sol elin bas teli, T sağ elin ince teli. Birde D, üçte T çal. İki ve dörtte bekle. Böylece iki elin birbirini dinler.",
+          "bak": "Kalın ve ince ses sırayla mı geliyor?",
+          "kontrol": "Birde kalın, üçte ince ses duyuluyor.",
+          "kurtarma": "Ellerin karışıyorsa önce hareketi tellere değmeden yap.",
+          "ipucu": "Sol, bekle, sağ, bekle.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Bass, melody",
+            "anlatim": "D is the left hand's bass string, T the right hand's high string. Play D on one and T on three. Wait on two and four, so each hand listens to the other.",
+            "bak": "Do low and high take turns?",
+            "kurtarma": "If your hands get mixed up, make the moves first without touching the strings.",
+            "ipucu": "Left, wait, right, wait."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukları doldur",
+          "anlatim": "Şimdi bekleme yok. D ve T hiç durmadan sırayla gelir: birde ve üçte sol el, ikide ve dörtte sağ el.",
+          "bak": "Sesler eşit aralıkla mı geliyor?",
+          "kontrol": "Kalın, ince, kalın, ince diye düzenli bir yürüyüş duyuluyor.",
+          "kurtarma": "Biri aceleci geliyorsa daha yavaş say.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Fill the gaps",
+            "anlatim": "Now there is no waiting. D and T follow each other without a stop: left hand on one and three, right hand on two and four.",
+            "bak": "Are the notes evenly spaced?",
+            "kurtarma": "If one hand rushes, count more slowly.",
+            "ipucu": "Left, right, left, right."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir bas, iki ezgi",
+          "anlatim": "Birde sol elle D, ikide ve üçte sağ elle T çal, dörtte bekle. T seslerinde istersen başparmak ve işaret parmağınla iki teli birlikte çek.",
+          "bak": "Bir kalın sesten sonra iki ince ses geliyor mu?",
+          "kontrol": "Dörtte yeni ses başlamıyor, önceki ses çınlıyor.",
+          "kurtarma": "Çift tel zor geliyorsa T için tek tele dön.",
+          "ipucu": "Bas, ezgi, ezgi, dinle.",
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One bass, two melody",
+            "anlatim": "Play D with the left hand on one, T with the right hand on two and three, and wait on four. For T you may pluck two strings together with thumb and index finger.",
+            "bak": "Do two high notes follow one low note?",
+            "kurtarma": "If the pair is hard, go back to one string for T.",
+            "ipucu": "Bass, melody, melody, listen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krez-5",
+      "enstruman": "krez",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Vuruşu ikiye böl",
+      "en": "Split the beat in two",
+      "alt": "Kısa sesler",
+      "alt_en": "Short notes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve iki ve",
+          "anlatim": "Her sayıyı ikiye böl: bir-ve, iki-ve. Sağ elle ince bir teli T olarak çal: bir, ve, iki. İkinin ve'sinde bekle. Üç ve dörtte aynısı gelir.",
+          "bak": "İlk iki ses kısa, üçüncü daha uzun mu?",
+          "kontrol": "Kısa, kısa, uzun kalıbı iki kez duyuluyor.",
+          "kurtarma": "Sıkışıyorsan bir-ve diye fısıldayarak çal.",
+          "ipucu": "Kısa, kısa, uzun.",
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "One and two and",
+            "anlatim": "Split each count in two: one-and, two-and. Play a high string as T with the right hand: one, and, two. Wait on the and of two. Three and four go the same way.",
+            "bak": "Are the first two notes short and the third longer?",
+            "kurtarma": "If it feels rushed, whisper one-and as you play.",
+            "ipucu": "Short, short, long."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bas sayıda, ezgi arada",
+          "anlatim": "D tam sayıda, T ise ve üzerinde gelir. Sol el dört sayının her birinde, sağ el her sayının arasında çalar.",
+          "bak": "Kalın ses tam sayıyla mı çakışıyor?",
+          "kontrol": "Sayarken her rakamda kalın, her ve'de ince ses geliyor.",
+          "kurtarma": "Önce yalnız sol eli çal, sonra sağ eli ekle.",
+          "ipucu": "Rakamda sol, ve'de sağ.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Bass on, melody between",
+            "anlatim": "D falls on the number and T on the and. The left hand plays on each of the four counts, the right hand between them.",
+            "bak": "Does the low note land on the number?",
+            "kurtarma": "Play the left hand alone first, then add the right.",
+            "ipucu": "Left on the number, right on the and."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun ve kısa karışık",
+          "anlatim": "Birde D çal ve sayı boyunca dinle. İkide T, ikinin ve'sinde bir T daha çal. Üç ve dörtte aynısını yap.",
+          "bak": "Bastan sonra iki kısa ses geliyor mu?",
+          "kontrol": "Bir uzun kalın, iki kısa ince ses sırayla duyuluyor.",
+          "kurtarma": "Kısa sesler eşit değilse ikiyi iki-ve diye say.",
+          "ipucu": "Uzun, kısa kısa.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Long and short mixed",
+            "anlatim": "Play D on one and listen for the whole count. Play T on two and another T on the and of two. Do the same on three and four.",
+            "bak": "Do two short notes follow the bass?",
+            "kurtarma": "If the short notes are uneven, count two as two-and.",
+            "ipucu": "Long, short short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "krez-6",
+      "enstruman": "krez",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Evde küçük bir krez havası",
+      "en": "A small home krez tune",
+      "alt": "Hepsini bir araya getir",
+      "alt_en": "Put it all together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Hangi krez, ne için",
+          "anlatim": "Büyük krez tapınakta dua sırasında çalınan kutsal bir çalgıydı. Evdeki küçük krez ise şarkılara, halka oyunlarına ve danslara eşlik ederdi. Biz evdekini örnek alıyoruz.",
+          "bak": "İki krezin farkını kendi sözlerinle söyleyebiliyor musun?",
+          "kontrol": "Bir cümleyle anlattın: biri dua, öteki eğlence için.",
+          "kurtarma": "Karıştırdıysan metni bir kez daha oku.",
+          "ipucu": "Büyük krez kutsal, küçük krez evin.",
+          "en": {
+            "baslik": "Which krez, and what for",
+            "anlatim": "The great krez was a sacred instrument, played during prayers in the shrine. The smaller home krez went with songs, round dances and dances. We take the home one as our model.",
+            "bak": "Can you say the difference in your own words?",
+            "kurtarma": "If you mix them up, read the text once more.",
+            "ipucu": "The great krez is sacred, the small one belongs to the home."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "İlk dört sayı soru: D, T, T, bekle. Sonraki dört sayı cevap: D, T, D, bekle. Cevap bas sesle bittiği için daha dingin gelir.",
+          "bak": "Soru ince, cevap kalın sesle mi bitiyor?",
+          "kontrol": "İki dörtlünün son sesleri birbirinden farklı.",
+          "kurtarma": "Şaşırırsan iki dörtlüyü önce ayrı ayrı çal.",
+          "ipucu": "Soru ince biter, cevap kalın.",
+          "hedef": {
+            "desen": "DTT-DTD-",
+            "tempo": 70,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "The first four counts are the question: D, T, T, wait. The next four are the answer: D, T, D, wait. The answer feels calmer because it ends on the bass.",
+            "bak": "Does the question end high and the answer low?",
+            "kurtarma": "If you get lost, play the two groups separately first.",
+            "ipucu": "The question ends high, the answer low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük hava",
+          "anlatim": "Bu bizim alıştırmamız, geleneksel ezgi değil. Sekiz sayı, her sayı ikiye bölünür: D-TT D-TT DTDT D---. Sonda bası çınlamaya bırak. İnce telleri sen seç.",
+          "bak": "Son bas uzun uzun çınlıyor mu?",
+          "kontrol": "Baştan sona aynı hızda kaldın ve son ses söndü.",
+          "kurtarma": "Hızlı geliyorsa ilk dört sayıyı öğren, sonra gerisini ekle.",
+          "ipucu": "İki kez uzun kısa kısa, sonra yürü ve bitir.",
+          "hedef": {
+            "desen": "D-TTD-TTDTDTD---",
+            "tempo": 58,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "A small tune",
+            "anlatim": "This is our own exercise, not a traditional melody. Eight counts, each split in two: D-TT D-TT DTDT D---. Let the last bass ring. You choose the high strings.",
+            "bak": "Does the last bass ring for a long time?",
+            "kurtarma": "If it feels fast, learn the first four counts, then add the rest.",
+            "ipucu": "Long short short twice, then walk and finish."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "dersler": [
+    {
+      "id": "kombu-1",
+      "enstruman": "kombu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Boruyu omzuna çevir",
+      "en": "Turn the horn over your shoulder",
+      "alt": "Tutuş ve ilk kalın ses",
+      "alt_en": "Holding it and the first low note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ayakta ve dengede",
+          "anlatim": "Ayağa kalk. Sağ elinle boruyu ağızlığın hemen altından, sol elinle alt ve orta parçanın birleştiği yerin yakınından tut. Boru başının üstüne kıvrılsın, geniş ağzı sağ omzunun arkasına baksın.",
+          "bak": "Geniş ağız sağ omzunun arkasında mı?",
+          "kontrol": "İki elin boruyu taşıyor, ağızlık kendiliğinden dudağına geliyor.",
+          "kurtarma": "Boru öne düşüyorsa sol elini biraz ileri götür.",
+          "ipucu": "Boru sana gelsin, sen boruya eğilme.",
+          "en": {
+            "baslik": "Standing and balanced",
+            "anlatim": "Stand up. Hold the tube just below the mouthpiece with your right hand and near the joint of the lower and middle sections with your left. Let the horn curve over your head, its wide end pointing behind your right shoulder.",
+            "bak": "Is the wide end behind your right shoulder?",
+            "kurtarma": "If the horn tips forward, move your left hand a little farther along.",
+            "ipucu": "Bring the horn to you, do not bend to it."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk titreşim",
+          "anlatim": "Dudaklarını kapat, ağızlığa hafifçe daya ve titreterek üfle. Kısa dene, araya hep dinlenme koy. Başın dönerse ya da dudağın acırsa bırak ve dinlen. Sesi güçlüdür, kimsenin kulağına yakın çalma.",
+          "bak": "Dudakların titriyor mu, yoksa yalnız hava mı geçiyor?",
+          "kontrol": "Çok kısa da olsa borudan bir ses çıktı.",
+          "kurtarma": "Yalnız hava geçiyorsa dudaklarını biraz daha yaklaştır.",
+          "ipucu": "Yanaklarını değil, dudağını çalıştır.",
+          "en": {
+            "baslik": "First buzz",
+            "anlatim": "Close your lips, rest them lightly on the mouthpiece and blow so that they buzz. Keep the tries short and always rest in between. If you feel dizzy or your lip hurts, stop and rest. The horn is loud, so never play near anyone’s ear.",
+            "bak": "Are your lips buzzing, or is only air passing?",
+            "kurtarma": "If only air passes, bring your lips a little closer together.",
+            "ipucu": "Work the lips, not the cheeks."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sa: kalın ses",
+          "anlatim": "Kombu yalnız üç ses verir. En kalını Hint müziğinde Sa adını taşır; burada C4 diye yazıyoruz. Birde çal, ikide sus, üçte çal, dörtte sus. Her sese dilinle kısaca “ta” diyerek başla.",
+          "bak": "İki ses de aynı yükseklikte mi?",
+          "kontrol": "İki kalın ses ve aralarında sessizlik duyuyorsun.",
+          "kurtarma": "Ses yukarı kaçıyorsa dudaklarını biraz gevşet.",
+          "ipucu": "Gevşek dudak, sakin hava.",
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Sa: the low note",
+            "anlatim": "A kombu gives only three notes. The lowest is called Sa in Indian music; here we write it as C4. Play on one, rest on two, play on three, rest on four. Begin each note by saying a short “ta” with your tongue.",
+            "bak": "Are both notes the same height?",
+            "kurtarma": "If the note jumps up, loosen your lips a little.",
+            "ipucu": "Loose lips, calm air."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört kısa Sa",
+          "anlatim": "Aynı kalın sesi bir, iki, üç ve dörtte kısa kısa çal. X dilinle başlattığın bir ses demek. Kombu çalanlar çalgılarını bir ritim çalgısı sayar; o yüzden zamanlama sesin güzelliğinden önce gelir.",
+          "bak": "Dört başlangıç da net mi?",
+          "kontrol": "Eşit aralıklı dört kısa ses duyuyorsun.",
+          "kurtarma": "Dilin yoruluyorsa iki ses çal, iki sayı dinlen.",
+          "ipucu": "Davul gibi düşün.",
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 63,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Four short Sa notes",
+            "anlatim": "Play the same low note briefly on one, two, three and four. X means a note started with the tongue. Kombu players think of their horn as a rhythm instrument, so timing comes before beauty.",
+            "bak": "Are all four starts clear?",
+            "kurtarma": "If your tongue tires, play two and rest for two.",
+            "ipucu": "Think like a drum."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kombu-2",
+      "enstruman": "kombu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İkinci ses: Pa",
+      "en": "The second note: Pa",
+      "alt": "Dudağı sıkarak yukarı geç",
+      "alt_en": "Tighten the lips to move up",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Pa’yı bul",
+          "anlatim": "İkinci sesin adı Pa; burada G4 yazıyoruz. Parmak deliği yok, sesi dudağın değiştirir. Dudaklarını biraz sıkıp havayı biraz hızlandır. Bir ve üçte çal, iki ve dörtte sus ve dudağını gevşet.",
+          "bak": "Bu ses Sa’dan belirgin biçimde ince mi?",
+          "kontrol": "Sa’dan ayrı, daha ince bir ses iki kez duyuluyor.",
+          "kurtarma": "Hep Sa çıkıyorsa boruyu bastırmadan dudağını biraz daha sık.",
+          "ipucu": "Bastırma, sık.",
+          "hedef": {
+            "notalar": "G4 - G4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Find Pa",
+            "anlatim": "The second note is Pa; here we write it as G4. There are no finger holes, your lips change the note. Firm them a little and speed up the air slightly. Play on one and three; rest and relax the lips on two and four.",
+            "bak": "Is it clearly higher than Sa?",
+            "kurtarma": "If you still get Sa, firm the lips a bit more without pressing the horn.",
+            "ipucu": "Do not press, firm up."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sa ile Pa arası",
+          "anlatim": "Sa, sus, Pa, sus çal ve bunu ara vermeden iki kez yap. Suslar dudağın yer değiştirmesi için. Pa’yı çalmadan önce içinden söyle.",
+          "bak": "Pa ilk denemede geldi mi?",
+          "kontrol": "Kalın, ince, kalın, ince diye giden dört ses duyuyorsun.",
+          "kurtarma": "Pa geç geliyorsa susta dudağını erkenden hazırla.",
+          "ipucu": "Duy, hazırlan, çal.",
+          "hedef": {
+            "notalar": "C4 - G4 - C4 - G4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 63
+          },
+          "en": {
+            "baslik": "Between Sa and Pa",
+            "anlatim": "Play Sa, rest, Pa, rest, and do it twice without a break. The rests give your lips time to change. Hear Pa in your head before you play it.",
+            "bak": "Did Pa come on the first try?",
+            "kurtarma": "If Pa is late, set your lips early in the rest.",
+            "ipucu": "Hear it, set it, play it."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Susmadan çık, susmadan in",
+          "anlatim": "Bir ve ikide Sa, üç ve dörtte Pa çal. Sonra beşte iki sayılık bir Sa ile bitir. Üçe geçerken nefes kesilmesin, yalnız dudak ve dil çalışsın.",
+          "bak": "Üçte araya boşluk girdi mi?",
+          "kontrol": "İki kalın, iki ince ve bir uzun kalın ses duyuyorsun.",
+          "kurtarma": "Geçiş kayıyorsa her sese dille yeniden başla.",
+          "ipucu": "Son Sa eve dönüş.",
+          "hedef": {
+            "notalar": "C4 C4 G4 G4 C4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 63
+          },
+          "en": {
+            "baslik": "Up and down without a rest",
+            "anlatim": "Play Sa on one and two, Pa on three and four. Then finish with a two-count Sa on five. Do not cut the breath going into three; only lips and tongue work.",
+            "bak": "Did a gap slip in before three?",
+            "kurtarma": "If the change slides, restart each note with the tongue.",
+            "ipucu": "The last Sa is home."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kombu-3",
+      "enstruman": "kombu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üçüncü ses: yüksek Sa",
+      "en": "The third note: high Sa",
+      "alt": "Üç sesin tamamı",
+      "alt_en": "All three notes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yukarıdaki Sa",
+          "anlatim": "Üçüncü ses yine Sa, ama bir oktav yukarıda: C5. Önce Pa çal, sus, sonra dudağını biraz daha sıkıp yüksek Sa’yı dene, sus. Olmazsa zorlama; dudağın yorulduysa bırak ve dinlen.",
+          "bak": "Yüksek Sa, Pa’dan ince mi?",
+          "kontrol": "Pa’nın üstünde yeni bir ses duydun.",
+          "kurtarma": "Ses çıkmıyorsa bugün Pa ile kal, yarın yeniden dene.",
+          "ipucu": "Az hava, sıkı dudak.",
+          "hedef": {
+            "notalar": "G4 - C5 -",
+            "sureler": "1 1 1 1",
+            "tempo": 58
+          },
+          "en": {
+            "baslik": "The Sa above",
+            "anlatim": "The third note is Sa again, one octave higher: C5. Play Pa, rest, then firm your lips a little more and try high Sa, rest. If it does not come, do not force it; if your lip is tired, stop and rest.",
+            "bak": "Is high Sa above Pa?",
+            "kurtarma": "If nothing sounds, stay with Pa today and try again tomorrow.",
+            "ipucu": "Little air, firm lips."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç basamak",
+          "anlatim": "Sa, Pa, yüksek Sa çal ve dörtte sus. Sonra yüksek Sa, Pa, Sa diye in ve sus. Çalgının bütün sesleri bunlar, artık hepsini tanıyorsun.",
+          "bak": "İnerken Pa’yı atladın mı?",
+          "kontrol": "Üç ses çıkan, üç ses inen bir merdiven duyuyorsun.",
+          "kurtarma": "Pa atlanıyorsa inişi önce iki sesle yap.",
+          "ipucu": "Üç ses, bir merdiven.",
+          "hedef": {
+            "notalar": "C4 G4 C5 - C5 G4 C4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Three steps",
+            "anlatim": "Play Sa, Pa, high Sa and rest on four. Then come down high Sa, Pa, Sa and rest. These are all the notes the horn has, and now you know them.",
+            "bak": "Did you skip Pa on the way down?",
+            "kurtarma": "If Pa gets skipped, come down with just two notes first.",
+            "ipucu": "Three notes, one ladder."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üstteki iki sesle ritim",
+          "anlatim": "Kombu toplulukları ritimlerini çoğunlukla üstteki iki sesle çalar. Pa, Pa, yüksek Sa çal ve sus; aynısını yinele. Bu dizilişi biz yazdık, geleneksel bir kalıp değil.",
+          "bak": "Yüksek ses her öbeğin üçüncü sesi mi?",
+          "kontrol": "İki orta sesin ardından bir ince ses, iki kez duyuluyor.",
+          "kurtarma": "Yüksek Sa yoruyorsa yerine Pa çal, ritmi koru.",
+          "ipucu": "Ritim sesten önce gelir.",
+          "hedef": {
+            "notalar": "G4 G4 C5 - G4 G4 C5 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Rhythm on the upper two notes",
+            "anlatim": "Kombu groups mostly play their rhythms on the upper two notes. Play Pa, Pa, high Sa and rest, then repeat. We wrote this order ourselves; it is not a traditional pattern.",
+            "bak": "Is the high note always the third one?",
+            "kurtarma": "If high Sa is tiring, play Pa instead and keep the rhythm.",
+            "ipucu": "Rhythm comes before pitch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kombu-4",
+      "enstruman": "kombu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sekizlik çevrim: çempata",
+      "en": "An eight-beat cycle: chempata",
+      "alt": "Kerala tapınak müziğinden bir ölçü",
+      "alt_en": "A cycle from Kerala temple music",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Çevrimi çırp",
+          "anlatim": "Çempata sekiz vuruşluk bir çevrimdir. Önce çalgısız: sekize kadar say, birde, üçte ve beşte el çırp. Yedide avucunu sessizce yukarı çevir; bu, sayılan ama çalınmayan vuruştur.",
+          "bak": "Yedide ses çıktı mı?",
+          "kontrol": "Üç çırpma ve sonunda uzun bir sessizlik duyuyorsun.",
+          "kurtarma": "Yediyi kaçırıyorsan o sayıyı yüksek sesle söyle.",
+          "ipucu": "Sessiz vuruş da vuruştur.",
+          "hedef": {
+            "vurus": "X - X - X - - -",
+            "tempo": 76,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Clap the cycle",
+            "anlatim": "Chempata is a cycle of eight beats. First without the horn: count to eight and clap on one, three and five. On seven, turn your palm up silently; that beat is counted but not sounded.",
+            "bak": "Was there any sound on seven?",
+            "kurtarma": "If you miss seven, say that number out loud.",
+            "ipucu": "A silent beat is still a beat."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boruyla çevrim",
+          "anlatim": "Aynı çevrimi Pa sesiyle çal: bir, üç ve beşte kısa birer ses, ötekilerde sus. Yedide boruyu indirme, yalnız içinden say. Burnundan sakin bir nefes al.",
+          "bak": "Yeni çevrimin biri tam zamanında mı?",
+          "kontrol": "Çırptığın ritmin aynısını borudan duyuyorsun.",
+          "kurtarma": "Yetişemiyorsan nefesini yedide değil altıda al.",
+          "ipucu": "Nefesin yeri sessizliktir.",
+          "hedef": {
+            "vurus": "X - X - X - - -",
+            "tempo": 76,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "The cycle on the horn",
+            "anlatim": "Play the same cycle on Pa: a short note on one, three and five, rests on the others. Do not lower the horn on seven, just count inside. Take a calm breath through your nose.",
+            "bak": "Does the next one arrive exactly on time?",
+            "kurtarma": "If you are late, breathe on six instead of seven.",
+            "ipucu": "Silence is where you breathe."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çevrime ses ver",
+          "anlatim": "Şimdi üç vuruşa üç ses koy: birde Sa, üçte Pa, beşte yüksek Sa. Kalan sayılarda sus. Vuruşların yeri çempatadan, seslerin seçimi bizden.",
+          "bak": "Her ses kendi vuruşunda mı?",
+          "kontrol": "Sekiz sayı içinde yükselen üç ses duyuyorsun.",
+          "kurtarma": "Yüksek Sa çıkmıyorsa beşte Pa’yı yinele.",
+          "ipucu": "Önce yer, sonra ses.",
+          "hedef": {
+            "notalar": "C4 - G4 - C5 - - -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 76
+          },
+          "en": {
+            "baslik": "Give the cycle notes",
+            "anlatim": "Now put three notes on the three beats: Sa on one, Pa on three, high Sa on five. Rest on the other counts. The places come from chempata, the choice of notes is ours.",
+            "bak": "Is each note on its own beat?",
+            "kurtarma": "If high Sa will not come, repeat Pa on five.",
+            "ipucu": "Place first, pitch second."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kombu-5",
+      "enstruman": "kombu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "On dört sayı: triputa",
+      "en": "Fourteen counts: thriputa",
+      "alt": "Üç ile ikinin karışımı",
+      "alt_en": "Mixing threes and twos",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Uzun çevrimi çırp",
+          "anlatim": "Triputa on dört sayıda yazılır. 1, 3, 6, 8, 10 ve 12’de el çırp, ötekilerde bekle. Üçten altıya ve on ikiden başa dönerken bekleyiş bir sayı daha uzundur.",
+          "bak": "Üçten sonra iki sayı bekledin mi?",
+          "kontrol": "Altı çırpma ve eşit olmayan boşluklar duyuyorsun.",
+          "kurtarma": "Kaybolursan “bir iki, üç dört beş, altı yedi” diye öbekle.",
+          "ipucu": "Uzun bekleyişleri kolla.",
+          "hedef": {
+            "vurus": "X - X - - X - X - X - X - -",
+            "tempo": 100,
+            "olcu": 14
+          },
+          "en": {
+            "baslik": "Clap the long cycle",
+            "anlatim": "Thriputa is written out in fourteen counts. Clap on 1, 3, 6, 8, 10 and 12 and wait on the rest. After three, and from twelve back to the start, the wait is one count longer.",
+            "bak": "Did you wait two counts after three?",
+            "kurtarma": "If you get lost, group it: “one two, three four five, six seven”.",
+            "ipucu": "Watch for the long waits."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boruya geçir",
+          "anlatim": "Aynı on dört sayıyı Pa sesiyle çal: 1, 3, 6, 8, 10 ve 12. Sesleri kısa tut. On üç ve on dörtte nefes al. Dudağın yanarsa bırak ve dinlen.",
+          "bak": "On ikiden sonra acele ettin mi?",
+          "kontrol": "El çırptığın ritmi borudan tanıyorsun.",
+          "kurtarma": "Zorsa ilk yedi sayıyı ayrı çalış, sonra ötekini ekle.",
+          "ipucu": "Kısa sesler, uzun soluk.",
+          "hedef": {
+            "vurus": "X - X - - X - X - X - X - -",
+            "tempo": 96,
+            "olcu": 14
+          },
+          "en": {
+            "baslik": "Move it to the horn",
+            "anlatim": "Play the same fourteen counts on Pa: 1, 3, 6, 8, 10 and 12. Keep the notes short. Breathe on thirteen and fourteen. If your lip burns, stop and rest.",
+            "bak": "Did you rush after twelve?",
+            "kurtarma": "If it is hard, practise the first seven counts alone, then add the others.",
+            "ipucu": "Short notes, long breath."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın bas, ince yanıt",
+          "anlatim": "İlk yedi sayıda 1’de Sa, 3 ve 6’da Pa çal. İkinci yedide 8’de yüksek Sa, 10’da Pa, 12’de Sa çal. Vuruş yerleri triputadan, ezgi bu ders için.",
+          "bak": "Ezgi on ikide kalın sese dönüyor mu?",
+          "kontrol": "Kalın başlayan, tepeye çıkan ve kalın biten bir çevrim duyuyorsun.",
+          "kurtarma": "Sesler karışıyorsa bütün çevrimi önce tek sesle çal.",
+          "ipucu": "Çevrim evde başlar, evde biter.",
+          "hedef": {
+            "notalar": "C4 - G4 - - G4 - C5 - G4 - C4 - -",
+            "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1",
+            "tempo": 92
+          },
+          "en": {
+            "baslik": "Low start, high reply",
+            "anlatim": "In the first seven counts play Sa on 1 and Pa on 3 and 6. In the second seven play high Sa on 8, Pa on 10 and Sa on 12. The places are thriputa, the tune is for this lesson.",
+            "bak": "Does it return to the low note on twelve?",
+            "kurtarma": "If the notes confuse you, play the whole cycle on one note first.",
+            "ipucu": "The cycle starts and ends at home."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kombu-6",
+      "enstruman": "kombu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Önder ve koro",
+      "en": "Leader and chorus",
+      "alt": "Yinele, yanıtla, hızlan",
+      "alt_en": "Repeat, answer, speed up",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Önder çalar",
+          "anlatim": "Kombu topluluğunda önder o anda bir kalıp bulur, ötekiler yineler. Bizim kalıbımız: Sa, Pa, Pa, sus. Bunu bir kez önder gibi çal, bir kez de koro gibi aynen yinele.",
+          "bak": "İki yarı birbirinin aynı mı?",
+          "kontrol": "Aynı kısa cümleyi iki kez duyuyorsun.",
+          "kurtarma": "İkinci sefer değişiyorsa kalıbı önce söyle: kalın, ince, ince.",
+          "ipucu": "Koro değiştirmez, yineler.",
+          "hedef": {
+            "notalar": "C4 G4 G4 - C4 G4 G4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 76
+          },
+          "en": {
+            "baslik": "The leader plays",
+            "anlatim": "In a kombu group the leader makes up a pattern on the spot and the others repeat it. Ours is Sa, Pa, Pa, rest. Play it once as the leader and once more, unchanged, as the chorus.",
+            "bak": "Are the two halves identical?",
+            "kurtarma": "If the second differs, say it first: low, high, high.",
+            "ipucu": "The chorus does not change, it repeats."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yeni bir çağrı",
+          "anlatim": "Bu kez çağrı daha süslü: Pa, yüksek Sa, Pa, sus. Yanıt Sa, Pa, Sa, sus olsun. Çağrıyı parlak, yanıtı daha yumuşak çal. İkisi de bu ders için yazıldı.",
+          "bak": "Çağrı ile yanıt ayırt ediliyor mu?",
+          "kontrol": "İnce bir çağrı ve kalın bir yanıt duyuyorsun.",
+          "kurtarma": "Yüksek Sa yorgun geliyorsa bir dakika dinlen.",
+          "ipucu": "Biri sorar, biri söyler.",
+          "hedef": {
+            "notalar": "G4 C5 G4 - C4 G4 C4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 76
+          },
+          "en": {
+            "baslik": "A new call",
+            "anlatim": "This call is fancier: Pa, high Sa, Pa, rest. Let the answer be Sa, Pa, Sa, rest. Play the call bright and the answer softer. Both were written for this lesson.",
+            "bak": "Can you tell call from answer?",
+            "kurtarma": "If high Sa feels tired, rest for a minute.",
+            "ipucu": "One asks, one tells."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Biraz daha hızlı",
+          "anlatim": "Kombu müziği yavaş başlar ve giderek hızlanır. Dördüncü dersteki sekizlik çevrimi şimdi daha hızlı çal: bir, üç ve beşte kısa sesler, ötekilerde sus. Önce iki kez eski hızda ısın.",
+          "bak": "Hızlanınca suslar kısaldı mı?",
+          "kontrol": "Aynı ritmi daha canlı ama yine düzgün duyuyorsun.",
+          "kurtarma": "Dağılırsa eski hıza dön, orada bir çevrim daha çal.",
+          "ipucu": "Hız ödüldür, acele değil.",
+          "hedef": {
+            "vurus": "X - X - X - - -",
+            "tempo": 104,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "A little faster",
+            "anlatim": "Kombu music starts slowly and gets steadily faster. Play the eight-beat cycle from lesson four faster now: short notes on one, three and five, rests elsewhere. Warm up twice at the old speed first.",
+            "bak": "Did the rests shrink when you sped up?",
+            "kurtarma": "If it falls apart, go back and play one more cycle slowly.",
+            "ipucu": "Speed is a reward, not a rush."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi çevrimin",
+          "anlatim": "Önder sensin: sekiz sayıya en çok dört ses yerleştirip kendi kalıbını kur. Bir arkadaşın alkışla koro olsun ve yinelesin. Bitince dudağını dinlendir ve üç parçadan oluşan boruyu yumuşak bir yere yatır.",
+          "bak": "Koro kalıbını tek duyuşta yineleyebildi mi?",
+          "kontrol": "Kurduğun kalıbı iki kez aynen çalabildin.",
+          "kurtarma": "Çok karışıksa bir sesi çıkar.",
+          "ipucu": "Yinelenebilen kalıp iyi kalıptır.",
+          "en": {
+            "baslik": "Your own cycle",
+            "anlatim": "You are the leader: place up to four notes in eight counts and build your own pattern. Let a friend be the chorus and clap it back. Then rest your lips and lay the three-part horn on something soft.",
+            "bak": "Could the chorus repeat it after one hearing?",
+            "kurtarma": "If it is too tangled, take one note out.",
+            "ipucu": "A good pattern can be repeated."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "dersler": [
+    {
+      "id": "damaru-1",
+      "enstruman": "damaru",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Belinden tut, çevir",
+      "en": "Hold the waist, turn",
+      "alt": "Boncukların iki yüze değmesi",
+      "alt_en": "Making the beads meet both heads",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İnce belini kavra",
+          "anlatim": "Damaru, iki yüzü derili ve kum saati biçiminde küçük bir davuldur. Tek elinle, ince belinden başparmağın ve işaret parmağınla tut. Davul aşağı yukarı yatay dursun. Ne sık ne de gevşek bırak.",
+          "bak": "İpli boncuklar serbestçe sallanıyor mu?",
+          "kontrol": "Davul iki parmağının arasında duruyor, boncuklara elin değmiyor.",
+          "kurtarma": "Boncuk eline dolanıyorsa ipleri iki yana ayır.",
+          "ipucu": "Boncuklar savrulur, yüzünden uzak tut.",
+          "en": {
+            "baslik": "Grip the narrow waist",
+            "anlatim": "A damaru is a small hourglass drum with skin on both ends. Hold it in one hand by its narrow waist, with thumb and index finger. Keep it roughly horizontal. Hold it neither tightly nor loosely.",
+            "bak": "Do the beads on the strings swing freely?",
+            "kurtarma": "If a bead tangles in your hand, part the strings to each side.",
+            "ipucu": "The beads fly, so keep them away from your face."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek dönüş",
+          "anlatim": "A davulu bir yöne, Y geri yöne çevirmek demek. Birde bileğini bir yöne çevir, üçte geri getir, ikide ve dörtte bekle. Savrulan boncuklar derilere çarpar ve kısa bir vuruş duyulur.",
+          "bak": "Dönüş yarım tur kadar mı?",
+          "kontrol": "Birde ve üçte birer kısa vuruş duyuyorsun.",
+          "kurtarma": "Ses çıkmıyorsa ya daha geniş ya da biraz daha çabuk çevir.",
+          "ipucu": "Vuran elin değil, boncuklar.",
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 56,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A single turn",
+            "anlatim": "A means turning the drum one way, Y means turning it back. Turn your wrist on one, bring it back on three, wait on two and four. The flying beads hit the skins and you hear a short beat.",
+            "bak": "Is the turn about half a circle?",
+            "kurtarma": "If there is no sound, turn wider or slightly quicker.",
+            "ipucu": "The beads strike, not your hand."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Gidiş ve dönüş",
+          "anlatim": "Şimdi her sayıda bir dönüş yap: bir yöne, geri, bir yöne, geri. Dirseğin aşağı yukarı oynamasın, hız hep aynı kalsın. Bir vuruş kayboluyorsa hızın ya da dönüşün eşit değildir.",
+          "bak": "İki yönde de ses var mı?",
+          "kontrol": "Dört vuruş da duyuluyor, hiçbiri eksik değil.",
+          "kurtarma": "Bir yön sessizse o yöne biraz daha fazla çevir.",
+          "ipucu": "Dengeli dönüş, eşit ses.",
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "There and back",
+            "anlatim": "Now turn once on every count: one way, back, one way, back. Do not let your elbow rise or fall, and keep the speed the same. If a beat goes missing, your speed or your turn is uneven.",
+            "bak": "Is there sound in both directions?",
+            "kurtarma": "If one direction is silent, turn a little farther that way.",
+            "ipucu": "Balanced turns, equal sound."
+          }
+        }
+      ]
+    },
+    {
+      "id": "damaru-2",
+      "enstruman": "damaru",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Düzenli yürüyüş",
+      "en": "A steady walk",
+      "alt": "Sekiz vuruş ve suslar",
+      "alt_en": "Eight beats and rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Sekiz sayı boyunca",
+          "anlatim": "Sekize kadar say ve her sayıda çevir: bir yöne, geri, bir yöne, geri. Hızlanmaya çalışma. Rahat ve kolay gelen hız, doğru hızdır.",
+          "bak": "Sekizinci vuruş birincisi kadar rahat mı?",
+          "kontrol": "Sekiz vuruş saat gibi eşit geliyor.",
+          "kurtarma": "Bileğin geriliyorsa dörtte dur, elini silkele, yeniden başla.",
+          "ipucu": "Kolay geliyorsa doğrudur.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 63,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Through eight counts",
+            "anlatim": "Count to eight and turn on every count: one way, back, one way, back. Do not try to speed up. The speed that feels comfortable and easy is the right one.",
+            "bak": "Is the eighth beat as relaxed as the first?",
+            "kurtarma": "If your wrist tightens, stop at four, shake out your hand and restart.",
+            "ipucu": "If it feels easy, it is right."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç vuruş, bir duruş",
+          "anlatim": "Bir, iki ve üçte çevir, dörtte davulu durdur. Beş, altı ve yedide yeniden çevir, sekizde dur. İlk öbek bir yöne, ikinci öbek geri yöne başlar.",
+          "bak": "Durunca boncuklar da susuyor mu?",
+          "kontrol": "Üç vuruş, sessizlik, üç vuruş duyuyorsun.",
+          "kurtarma": "Boncuk dörtte de vuruyorsa durmadan önce dönüşü yumuşat.",
+          "ipucu": "Duruş da çalışmanın parçası.",
+          "hedef": {
+            "vurus": "A Y A - Y A Y -",
+            "tempo": 66,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Three beats, one stop",
+            "anlatim": "Turn on one, two and three and hold the drum still on four. Turn again on five, six and seven and stop on eight. The first group starts one way, the second group the other way.",
+            "bak": "Do the beads fall silent when you stop?",
+            "kurtarma": "If a bead still hits on four, soften the turn before stopping.",
+            "ipucu": "Stopping is part of the practice."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bekle ve gir",
+          "anlatim": "Birde ve ikide sus, üçte ve dörtte iki dönüş yap. Beşte ve altıda yine sus, yedi ve sekizde çevir. Suslarda davulu hazır tut, sayıyı içinden sürdür.",
+          "bak": "Üçe tam zamanında girdin mi?",
+          "kontrol": "İki sayılık sessizliklerin ardından ikişer vuruş geliyor.",
+          "kurtarma": "Erken giriyorsan “bir, iki” sözlerini fısılda.",
+          "ipucu": "Sessizken de say.",
+          "hedef": {
+            "vurus": "- - A Y - - A Y",
+            "tempo": 69,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Wait and enter",
+            "anlatim": "Rest on one and two, make two turns on three and four. Rest again on five and six, turn on seven and eight. Keep the drum ready in the rests and go on counting inside.",
+            "bak": "Did you enter exactly on three?",
+            "kurtarma": "If you come in early, whisper “one, two”.",
+            "ipucu": "Count through the silence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "damaru-3",
+      "enstruman": "damaru",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Vuruştan çınlamaya",
+      "en": "From beats to ringing",
+      "alt": "İki dönüş hızı, iki ayrı ses",
+      "alt_en": "Two turning speeds, two kinds of sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İkiye bölünmüş dönüş",
+          "anlatim": "D bir dönüşün vuruşu demek. Birde ve ikide birer dönüş yap; üçte ve dörtte bir sayıya iki dönüş sığdır. Böylece iki uzun ve dört kısa vuruş çalarsın.",
+          "bak": "Kısa vuruşlar eşit mi?",
+          "kontrol": "İki yavaş, dört hızlı vuruş duyuyorsun.",
+          "kurtarma": "Kısalar dağılıyorsa sayıyı yavaşlat, dönüşü değil.",
+          "ipucu": "Küçük dönüş çabuk olur.",
+          "hedef": {
+            "desen": "D-D-DDDD",
+            "tempo": 56,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Turns split in two",
+            "anlatim": "D means the beat made by one turn. Turn once on one and once on two; on three and four fit two turns into each count. That gives two long and four short beats.",
+            "bak": "Are the short beats even?",
+            "kurtarma": "If the short ones scatter, slow the count, not the turn.",
+            "ipucu": "A smaller turn is a quicker turn."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sürekli çınlama",
+          "anlatim": "Damarunun ikinci sesi çınlamadır: davulu iki yana çok çabuk çevirince vuruşlar birbirine karışır ve kesintisiz bir tıkırtı olur. Üç dört saniye dene, sonra dur ve bileğini gevşet.",
+          "bak": "Vuruşları hâlâ tek tek sayabiliyor musun?",
+          "kontrol": "Ayrı vuruşlar yerine akan bir tıkırtı duyuyorsun.",
+          "kurtarma": "Hızlanamıyorsan dönüşü küçült, elini sıkma.",
+          "ipucu": "Güç değil, çabukluk.",
+          "en": {
+            "baslik": "Continuous ringing",
+            "anlatim": "The damaru has a second sound, ringing: turn it very quickly from side to side and the beats blur into an unbroken rattle. Try it for three or four seconds, then stop and loosen your wrist.",
+            "bak": "Can you still count single beats?",
+            "kurtarma": "If you cannot speed up, make the turn smaller and do not clench.",
+            "ipucu": "Quickness, not strength."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çınlama ve sus",
+          "anlatim": "Birde ve ikide bir sayıya dört çabuk dönüş yap, üçte ve dörtte tam dur. Kısa çınlama, uzun sessizlik. Dört dönüş sığmazsa iki dönüşle başla.",
+          "bak": "Üçte davul gerçekten sustu mu?",
+          "kontrol": "Sıkı bir tıkırtı ve ardından temiz bir sessizlik var.",
+          "kurtarma": "Boncuklar susmuyorsa davulu üçte yavaşça durdur, sıkma.",
+          "ipucu": "Sus, çınlamayı parlatır.",
+          "hedef": {
+            "desen": "DDDDDDDD--------",
+            "tempo": 50,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Ring and rest",
+            "anlatim": "On one and two make four quick turns per count, then stop completely on three and four. Short ringing, long silence. If four turns will not fit, begin with two.",
+            "bak": "Did the drum truly stop on three?",
+            "kurtarma": "If the beads keep going, bring the drum gently to rest on three without gripping.",
+            "ipucu": "Silence makes the ringing shine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "damaru-4",
+      "enstruman": "damaru",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Gittikçe hızlanan",
+      "en": "Faster and faster",
+      "alt": "Yavaştan çınlamaya bir yol",
+      "alt_en": "A road from slow beats to ringing",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üç vites",
+          "anlatim": "Birde ve ikide birer dönüş, üçte iki dönüş, dörtte dört dönüş yap. D her zaman bir dönüş. Sayının hızı aynı kalır, içine sığan dönüş artar.",
+          "bak": "Sayı hızın hiç değişmedi mi?",
+          "kontrol": "Vuruşlar bir, bir, iki, dört diye sıklaşıyor.",
+          "kurtarma": "Dörtte kopuyorsa önce yalnız üç ile dördü çalış.",
+          "ipucu": "Ayak yürür, bilek koşar.",
+          "hedef": {
+            "desen": "D---D---D-D-DDDD",
+            "tempo": 48,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Three gears",
+            "anlatim": "Turn once on one and once on two, twice on three and four times on four. D is always one turn. The count stays the same, more turns fit inside it.",
+            "bak": "Did your count never change?",
+            "kurtarma": "If it breaks on four, practise only three and four first.",
+            "ipucu": "The feet walk, the wrist runs."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hızlı yürüyüş",
+          "anlatim": "İkinci dersteki sekiz dönüşü şimdi daha çabuk çal: bir yöne, geri, bir yöne, geri. Dönüşü biraz küçült ama iki yönde de ses kalsın.",
+          "bak": "Hızlanınca bir yön sustu mu?",
+          "kontrol": "Daha canlı ama yine eşit sekiz vuruş duyuyorsun.",
+          "kurtarma": "Bir yön kayboluyorsa hızı biraz düşür.",
+          "ipucu": "Hız artarken el gevşer.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 96,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Quick walk",
+            "anlatim": "Play the eight turns from lesson two faster now: one way, back, one way, back. Make the turn a little smaller but keep sound in both directions.",
+            "bak": "Did one direction go silent when you sped up?",
+            "kurtarma": "If one direction is lost, slow down a little.",
+            "ipucu": "As speed grows, the hand relaxes."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi hızlanışın",
+          "anlatim": "Yavaş dönüşlerle başla, sayıyı bırak ve azar azar hızlanarak çınlamaya var. Kısa bir an dur, bir kez daha çınlat ve bitir. Bileğin yorulursa bırak ve dinlen.",
+          "bak": "Hızlanma basamaksız mıydı?",
+          "kontrol": "Yavaş vuruşların çınlamaya dönüştüğünü duydun.",
+          "kurtarma": "Birden hızlanıyorsan ilk vuruşları daha uzun sürdür.",
+          "ipucu": "Yokuş aşağı bir top gibi.",
+          "en": {
+            "baslik": "Your own acceleration",
+            "anlatim": "Begin with slow turns, let go of the count and speed up little by little until it rings. Pause briefly, ring once more and finish. If your wrist tires, stop and rest.",
+            "bak": "Was the speeding up smooth?",
+            "kurtarma": "If you jump to fast, stay longer on the first beats.",
+            "ipucu": "Like a ball rolling downhill."
+          }
+        }
+      ]
+    },
+    {
+      "id": "damaru-5",
+      "enstruman": "damaru",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Belini sık, sesi değiştir",
+      "en": "Squeeze the waist, change the note",
+      "alt": "Küçük bir parça",
+      "alt_en": "A little piece",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İpleri hafifçe sık",
+          "anlatim": "Davulu çevirirken belindeki ipleri parmaklarınla hafifçe sık, sonra gevşet. Sıkınca sesin yüksekliği biraz değişir. Az sıkman yeter, ipleri zorlama.",
+          "bak": "Sıkınca ses azıcık yer değiştirdi mi?",
+          "kontrol": "Aynı dönüşte iki farklı ses rengi duyuyorsun.",
+          "kurtarma": "Fark yoksa daha yavaş çevirip sıkmayı dinle.",
+          "ipucu": "Az sık, çok dinle.",
+          "en": {
+            "baslik": "Squeeze the laces lightly",
+            "anlatim": "While turning the drum, lightly squeeze the laces at the waist with your fingers, then release. Squeezing shifts the pitch a little. A small squeeze is enough, do not force the laces.",
+            "bak": "Did the sound shift slightly when you squeezed?",
+            "kurtarma": "If you hear no difference, turn more slowly and listen for the squeeze.",
+            "ipucu": "Squeeze little, listen much."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gevşek ve sıkı",
+          "anlatim": "D gevşek belle, T ipleri hafif sıkarak yapılan dönüş. Birde ve ikide gevşek, üçte ve dörtte sıkı çevir. Aynısını yinele. Sıkarken dönüş hızın değişmesin.",
+          "bak": "Üçte ses hemen değişiyor mu?",
+          "kontrol": "İki vuruşta bir hafifçe yer değiştiren bir ses duyuyorsun.",
+          "kurtarma": "Sıkınca davul yavaşlıyorsa daha az sık.",
+          "ipucu": "Parmak sıkar, bilek döner.",
+          "hedef": {
+            "desen": "DDTTDDTT",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Loose and squeezed",
+            "anlatim": "D is a turn with a loose waist, T a turn while lightly squeezing the laces. Turn loosely on one and two, squeezed on three and four. Repeat. Do not let your turning speed change.",
+            "bak": "Does the sound change right on three?",
+            "kurtarma": "If the drum slows when you squeeze, squeeze less.",
+            "ipucu": "Fingers squeeze, wrist turns."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sokak çağrısı",
+          "anlatim": "Gezgin çalgıcıları düşün: dikkat çeken kısa bir çağrı. Bir ve ikide gevşek, üçte sıkı çevir, dörtte dur. Beşten yediye dek yine gevşek, gevşek, sıkı, sekizde dur. Bu kalıbı biz yazdık.",
+          "bak": "Sıkı vuruş her öbeğin sonunda mı?",
+          "kontrol": "İki kez yinelenen, sonu değişen bir çağrı duyuyorsun.",
+          "kurtarma": "Sıkmayı unutuyorsan üçü yüksek sesle say.",
+          "ipucu": "Kısa ve akılda kalan.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A street call",
+            "anlatim": "Think of wandering players and a short call that turns heads. Turn loose on one and two, squeezed on three, stop on four. From five to seven again loose, loose, squeezed, and stop on eight. We wrote this pattern.",
+            "bak": "Is the squeezed beat at the end of each group?",
+            "kurtarma": "If you forget to squeeze, say three out loud.",
+            "ipucu": "Short and easy to remember."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bitiş",
+          "anlatim": "Bir ve ikide birer yavaş dönüş, üçte dört çabuk dönüş yap; dörtte tek bir vuruşla bitir ve davulu durdur. Bir önceki çağrının hemen arkasına ekle.",
+          "bak": "Son vuruştan sonra tam sessizlik var mı?",
+          "kontrol": "Yavaş, çabuk ve tek vuruşluk bir son duyuyorsun.",
+          "kurtarma": "Dörtte duramıyorsan üçteki dönüşleri ikiye indir.",
+          "ipucu": "Son vuruş bir nokta.",
+          "hedef": {
+            "desen": "D---D---DDDDD---",
+            "tempo": 56,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "The ending",
+            "anlatim": "One slow turn on one and one on two, four quick turns on three; finish with a single beat on four and still the drum. Add it right after the street call.",
+            "bak": "Is it completely silent after the last beat?",
+            "kurtarma": "If you cannot stop on four, use only two turns on three.",
+            "ipucu": "The last beat is a full stop."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "dersler": [
+    {
+      "id": "lion-s-roar-1",
+      "enstruman": "lion-s-roar",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İpten çıkan kükreme",
+      "en": "A roar from a cord",
+      "alt": "İpi ger, bezi kaydır",
+      "alt_en": "Stretch the cord, slide the cloth",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Deri ve ip",
+          "anlatim": "Bu davul sopayla çalınmaz. Tek derisinin ortasındaki delikten bir ip geçer; ip içeride düğümlüdür. Davulu yere sağlamca koy. Bir elinle ipin ucunu tut ve ipi deriden uzağa, gergin olacak kadar çek.",
+          "bak": "İp dümdüz mü, sarkıyor mu?",
+          "kontrol": "İp gergin duruyor, davul yerinden oynamıyor.",
+          "kurtarma": "Davul kayıyorsa birinden gövdeyi tutmasını iste.",
+          "ipucu": "Davul yerde, ip gergin.",
+          "en": {
+            "baslik": "Skin and cord",
+            "anlatim": "You don't play this drum with sticks. A cord passes through a hole in the centre of its single skin and is knotted inside. Set the drum firmly on the floor. Hold the end of the cord in one hand and pull it away from the skin until it is taut.",
+            "bak": "Is the cord straight or sagging?",
+            "kurtarma": "If the drum slides, ask someone to hold the body.",
+            "ipucu": "Drum on the floor, cord taut."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk çekiş",
+          "anlatim": "İp reçinelidir, yani hafif yapışkandır. Öbür eline eldiven giy ya da nemli bir bez al; çıplak elle ip parmağını yakabilir. İpi bezle kavra ve deriden uzağa doğru kaydır. X bir kükreme, çizgi sus: birde çek, üç vuruş dinlen.",
+          "bak": "Ses deriden mi geliyor?",
+          "kontrol": "Kısa, hırıltılı bir böğürme duyuluyor.",
+          "kurtarma": "Yalnız hışırtı varsa ipi biraz daha sıkı kavra.",
+          "ipucu": "Kavra, kaydır, bırak.",
+          "en": {
+            "baslik": "The first pull",
+            "anlatim": "The cord is rosined, which makes it slightly sticky. Wear a glove or take a damp cloth in your other hand; with bare fingers the cord can burn you. Grip the cord with the cloth and slide it away from the skin. X is one roar, a dash is a rest: pull on one, rest for three.",
+            "bak": "Is the sound coming from the skin?",
+            "kurtarma": "If you only hear a hiss, grip the cord a little tighter.",
+            "ipucu": "Grip, slide, let go."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kükreme",
+          "anlatim": "Şimdi iki çekiş yap: birde ve üçte. İkide ve dörtte bezli elini deriye yakın yere geri götür. Geri dönerken ipi sıkma, yoksa istemediğin bir ses çıkar.",
+          "bak": "Geri dönüş sessiz mi?",
+          "kontrol": "İki kükreme arasında temiz bir boşluk var.",
+          "kurtarma": "Dönüşte ses çıkıyorsa bezi tamamen gevşet.",
+          "ipucu": "Çekerken sıkı, dönerken gevşek.",
+          "en": {
+            "baslik": "Two roars",
+            "anlatim": "Now make two pulls: on one and on three. On two and four bring the cloth hand back close to the skin. Don't squeeze the cord on the way back or you'll get an unwanted sound.",
+            "bak": "Is the return silent?",
+            "kurtarma": "If it makes a noise, loosen the cloth completely.",
+            "ipucu": "Tight on the pull, loose on the return."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "lion-s-roar-2",
+      "enstruman": "lion-s-roar",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Yavaş aslan, hızlı aslan",
+      "en": "Slow lion, fast lion",
+      "alt": "Çekiş hızı ve baskı",
+      "alt_en": "Speed and pressure of the pull",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki hız",
+          "anlatim": "Çekiş hızı ve baskı sesi değiştirir. D yavaş çekiş, T hızlı çekiş olsun. Birde D, üçte T çal; ikide ve dörtte bezi geri götür. Hangisi daha ince ve daha güçlü, kulağınla karar ver.",
+          "bak": "İki çekiş farklı duyuluyor mu?",
+          "kontrol": "D ile T'yi gözün kapalı ayırt edebiliyorsun.",
+          "kurtarma": "Aynı geliyorsa T'de hızı daha çok artır.",
+          "ipucu": "D yavaş, T hızlı.",
+          "en": {
+            "baslik": "Two speeds",
+            "anlatim": "The speed and pressure of the pull change the sound. Let D be a slow pull and T a fast one. Play D on one and T on three; bring the cloth back on two and four. Decide by ear which is higher and which is stronger.",
+            "bak": "Do the two pulls sound different?",
+            "kurtarma": "If they sound the same, make T much faster.",
+            "ipucu": "D slow, T fast."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 54,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Önce kısa, sonra uzun",
+          "anlatim": "Sırayı değiştir: önce iki hızlı, sonra bir yavaş. T birde, T üçte, D beşte; aralarda dinlen ve sekize kadar say. Bu kalıp bu ders için yazıldı.",
+          "bak": "Yavaş çekiş en sonda mı?",
+          "kontrol": "İki çabuk hırıltı, ardından ağır bir kükreme.",
+          "kurtarma": "Saymak zorsa sayıları yüksek sesle söyle.",
+          "ipucu": "Çabuk, çabuk, ağır.",
+          "en": {
+            "baslik": "Quick first, then slow",
+            "anlatim": "Change the order: two fast pulls, then one slow. T on one, T on three, D on five; rest in between and count to eight. This pattern was written for this lesson.",
+            "bak": "Does the slow pull come last?",
+            "kurtarma": "If counting is hard, say the numbers aloud.",
+            "ipucu": "Quick, quick, heavy."
+          },
+          "hedef": {
+            "desen": "T-T-D---",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Uzayan kükreme",
+          "anlatim": "Tek bir çekişi ipin boyuna yay: deriye yakın başla, dörde kadar sayarak uca doğru kaydır. Başta az, sonda çok bastır; ses kabarsın. Bir bando notasında bu çalgıya dört vuruşluk böyle uzun sesler yazılmıştır.",
+          "bak": "İp dört sayıya yetiyor mu?",
+          "kontrol": "Ses hafif başlıyor ve büyüyerek bitiyor.",
+          "kurtarma": "İp erken bitiyorsa daha yavaş kaydır.",
+          "ipucu": "Az bastır, çok bastır.",
+          "en": {
+            "baslik": "The growing roar",
+            "anlatim": "Spread one pull over the whole cord: start near the skin and slide toward the end while counting to four. Press lightly at first and harder at the end so the sound swells. One band score writes four-beat notes like this for the instrument.",
+            "bak": "Does the cord last for four counts?",
+            "kurtarma": "If you run out of cord, slide more slowly.",
+            "ipucu": "Press little, press more."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lion-s-roar-3",
+      "enstruman": "lion-s-roar",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Orkestrada bir aslan",
+      "en": "A lion in the orchestra",
+      "alt": "Sus saymak ve doğru yerde girmek",
+      "alt_en": "Counting rests and coming in on time",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Uzun bekleyiş",
+          "anlatim": "Aslan kükremesi orkestrada az ama etkili çalar; çoğunlukla susar ve sayar. Yedi vuruş bekle, sekizincide kükre. Beklerken bezin deriye yakın, elin hazır dursun.",
+          "bak": "Sekizinci vuruşu kaçırdın mı?",
+          "kontrol": "Kükreme tam sekizde patlıyor.",
+          "kurtarma": "Şaşırırsan parmaklarınla say.",
+          "ipucu": "Say, hazırlan, kükre.",
+          "en": {
+            "baslik": "The long wait",
+            "anlatim": "In the orchestra the lion's roar plays little but to great effect; mostly it rests and counts. Wait seven beats and roar on the eighth. While you wait, keep the cloth near the skin and your hand ready.",
+            "bak": "Did you miss beat eight?",
+            "kurtarma": "If you get lost, count on your fingers.",
+            "ipucu": "Count, get ready, roar."
+          },
+          "hedef": {
+            "vurus": "- - - - - - - X",
+            "tempo": 84,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kükreme ve yankı",
+          "anlatim": "Birde güçlü, dörtte hafif bir kükreme çal. İkincisi uzaktan gelen yankı gibi olsun: ipi daha az bastırarak çek. Sonra dört vuruş sus.",
+          "bak": "İkinci ses gerçekten hafif mi?",
+          "kontrol": "Biri yakın, biri uzak iki aslan duyuluyor.",
+          "kurtarma": "İkisi eşitse ikincide bezi gevşet.",
+          "ipucu": "Yakın aslan, uzak aslan.",
+          "en": {
+            "baslik": "Roar and echo",
+            "anlatim": "Play a strong roar on one and a soft one on four. Let the second be an echo from far away: pull with less pressure. Then rest for four beats.",
+            "bak": "Is the second one really soft?",
+            "kurtarma": "If they are equal, loosen the cloth for the second.",
+            "ipucu": "Near lion, far lion."
+          },
+          "hedef": {
+            "vurus": "X - - X - - - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kayıtla birlikte",
+          "anlatim": "Varèse'in 1930'ların başındaki Ionisation adlı vurmalı çalgılar yapıtında bu çalgı da vardır. Önce yapıtı aç ve kükremeyi ara. Sonra kendi kalıbını çal: birde, dörtte ve yedide birer çekiş.",
+          "bak": "Kayıtta kükremeyi bulabildin mi?",
+          "kontrol": "Üç kükremen de sayıların tam üstünde.",
+          "kurtarma": "Bulamadıysan sirenlere benzeyen kayan sesleri dinle.",
+          "ipucu": "Bir, dört, yedi.",
+          "en": {
+            "baslik": "With the recording",
+            "anlatim": "Varèse's percussion piece Ionisation, from the early 1930s, includes this instrument. First play the piece and hunt for the roar. Then play your own pattern: one pull each on one, four and seven.",
+            "bak": "Could you find the roar in the recording?",
+            "kurtarma": "If not, listen for sliding sounds, a bit like the sirens.",
+            "ipucu": "One, four, seven."
+          },
+          "hedef": {
+            "vurus": "X - - X - - X -",
+            "tempo": 76,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aslanın öyküsü",
+          "anlatim": "Hepsini birleştir: hızlı, sus, hızlı, sus, yavaş, sus, sus, hızlı. T hızlı, D yavaş çekiştir. Son hızlı çekişten sonra ipi bırakma, sesi elinle deriye değerek sustur. Elin yorulursa ara ver.",
+          "bak": "Son ses hemen susuyor mu?",
+          "kontrol": "Öykün üç hızlı, bir yavaş kükremeyle anlatılıyor.",
+          "kurtarma": "Yetişemiyorsan son hızlı çekişi atla.",
+          "ipucu": "Kükre ve sustur.",
+          "en": {
+            "baslik": "The lion's story",
+            "anlatim": "Put it all together: fast, rest, fast, rest, slow, rest, rest, fast. T is a fast pull, D a slow one. After the last fast pull keep hold of the cord and touch the skin to silence it. Take a break if your hand gets tired.",
+            "bak": "Does the last sound stop at once?",
+            "kurtarma": "If you can't keep up, skip the last fast pull.",
+            "ipucu": "Roar, then silence."
+          },
+          "hedef": {
+            "desen": "T-T-D--T",
+            "tempo": 66,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

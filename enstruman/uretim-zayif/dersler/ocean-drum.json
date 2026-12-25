@@ -1,0 +1,319 @@
+{
+  "dersler": [
+    {
+      "id": "ocean-drum-1",
+      "enstruman": "ocean-drum",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tepside bir deniz",
+      "en": "A sea on a tray",
+      "alt": "Tutuş ve ilk dalgalar",
+      "alt_en": "Holding it and the first waves",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Tepsi gibi tut",
+          "anlatim": "Okyanus davulunun içinde küçük boncuklar vardır. Kasnağın iki yanından iki elinle tut ve önünde bir tepsi gibi yatay tut. Saydam yüzü varsa yukarı baksın. Boncuklar duruncaya kadar bekle.",
+          "bak": "Davul tam yatay mı?",
+          "kontrol": "Boncuklar kıpırdamıyor ve hiç ses çıkmıyor.",
+          "kurtarma": "Boncuklar bir yana kayıyorsa o yanı azıcık kaldır.",
+          "ipucu": "İki el, yatay davul.",
+          "en": {
+            "baslik": "Hold it like a tray",
+            "anlatim": "An ocean drum has small beads inside. Hold the frame on both sides with both hands, level in front of you like a tray. If it has a clear head, keep that side up. Wait until the beads stop.",
+            "bak": "Is the drum perfectly level?",
+            "kurtarma": "If the beads roll to one side, lift that side slightly.",
+            "ipucu": "Two hands, level drum."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk dalga",
+          "anlatim": "A davulu sola, Y sağa yavaşça eğmek demektir. Birde sola eğ; ikide davulu öyle tut, boncuklar akıp dursun. Üçte sağa eğ, dörtte bekle. Bileklerini yuvarla, kollarını sallama.",
+          "bak": "Boncuklar birlikte mi akıyor?",
+          "kontrol": "Kıyıya vuran yumuşak bir hışırtı duyuluyor.",
+          "kurtarma": "Ses çok sertse daha az eğ.",
+          "ipucu": "Az eğ, çok dinle.",
+          "en": {
+            "baslik": "The first wave",
+            "anlatim": "A means tilt the drum slowly to the left, Y to the right. Tilt left on one; on two hold it there while the beads run out. Tilt right on three, wait on four. Roll your wrists instead of swinging your arms.",
+            "bak": "Do the beads flow together?",
+            "kurtarma": "If the sound is harsh, tilt less.",
+            "ipucu": "Tilt little, listen a lot."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kesintisiz dalga",
+          "anlatim": "Şimdi beklemeden gidip gel: sola, sağa, sola, sağa. Boncuklar bir kenara varmadan yönü değiştir. Ses hiç bitmeyen bir deniz gibi sürsün.",
+          "bak": "Ses arada kesiliyor mu?",
+          "kontrol": "Hışırtı bir yandan öbürüne sürekli geçiyor.",
+          "kurtarma": "Kesiliyorsa yönü biraz daha erken değiştir.",
+          "ipucu": "Kenara varmadan dön.",
+          "en": {
+            "baslik": "The endless wave",
+            "anlatim": "Now go back and forth without waiting: left, right, left, right. Change direction before the beads reach the edge. Let the sound go on like a sea that never ends.",
+            "bak": "Does the sound break off?",
+            "kurtarma": "If it does, turn a little earlier.",
+            "ipucu": "Turn before the edge."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocean-drum-2",
+      "enstruman": "ocean-drum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Palmiye gibi salın",
+      "en": "Sway like a palm tree",
+      "alt": "İki vuruşluk eğim ve sayma",
+      "alt_en": "Two-beat tilts and counting",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "İki vuruşta bir dalga",
+          "anlatim": "Bir müzik öğretmeninin sınıf dersinde okyanus davulu iki vuruşluk seslerle çalınır, çocuklar da palmiye gibi salınır. Sen de öyle yap: birde sola, üçte sağa eğ. Çizgide yeni eğim yok. Ayaktaysan davulla birlikte hafifçe salın.",
+          "bak": "Her dalga iki sayı sürüyor mu?",
+          "kontrol": "Salınman ve hışırtı aynı anda yön değiştiriyor.",
+          "kurtarma": "Hızlanıyorsan sayıyı fısılda.",
+          "ipucu": "Bir iki, üç dört.",
+          "en": {
+            "baslik": "One wave in two beats",
+            "anlatim": "In one music teacher's classroom lesson the ocean drum plays two-beat notes while the children sway like palm trees. Do the same: tilt left on one, right on three. No new tilt on the dashes. If you're standing, sway gently with the drum.",
+            "bak": "Does each wave last two counts?",
+            "kurtarma": "If you speed up, whisper the count.",
+            "ipucu": "One two, three four."
+          },
+          "hedef": {
+            "vurus": "A - Y - A - Y -",
+            "tempo": 80,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçe kadar sayan deniz",
+          "anlatim": "Şimdi üçlü say: birde eğ, ikide ve üçte yeni eğim yapma. Sonraki ölçüde öbür yana eğ. Dalga daha geniş ve sakin olur. Şarkı söyler gibi uzun uzun nefes al.",
+          "bak": "Yönü her birde mi değiştiriyorsun?",
+          "kontrol": "Dalgalar ağır ve eşit geliyor.",
+          "kurtarma": "Boncuklar erken duruyorsa daha yavaş eğ.",
+          "ipucu": "Bir eğ, iki üç dinle.",
+          "en": {
+            "baslik": "The sea that counts to three",
+            "anlatim": "Now count in three: tilt on one, make no new tilt on two and three. In the next bar tilt the other way. The wave becomes wider and calmer. Breathe slowly along with it.",
+            "bak": "Do you change direction on every one?",
+            "kurtarma": "If the beads stop too soon, tilt more slowly.",
+            "ipucu": "Tilt on one, listen on two and three."
+          },
+          "hedef": {
+            "vurus": "A - - Y - -",
+            "tempo": 72,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Büyüyen dalga",
+          "anlatim": "Önce iki uzun, sonra dört kısa dalga yap: sola, bekle, sağa, bekle; sonra sola, sağa, sola, sağa. Hızlandıkça ses de büyür. Tekrarlarken yavaş bölüme sakin dön.",
+          "bak": "Kısa dalgalar daha mı güçlü?",
+          "kontrol": "Deniz önce sakin, sonra hareketli.",
+          "kurtarma": "Yetişemiyorsan kısa dalgalarda daha az eğ.",
+          "ipucu": "Yavaş, yavaş, sonra dört kısa.",
+          "en": {
+            "baslik": "The growing wave",
+            "anlatim": "Make two long waves, then four short ones: left, wait, right, wait; then left, right, left, right. As you speed up the sound grows too. Return calmly to the slow part when you repeat.",
+            "bak": "Are the short waves stronger?",
+            "kurtarma": "If you can't keep up, tilt less on the short waves.",
+            "ipucu": "Slow, slow, then four short."
+          },
+          "hedef": {
+            "vurus": "A - Y - A Y A Y",
+            "tempo": 69,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocean-drum-3",
+      "enstruman": "ocean-drum",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kayaya çarpan dalga",
+      "en": "A wave against the rocks",
+      "alt": "Ani duruş ve parmak vuruşu",
+      "alt_en": "Sudden stops and finger taps",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Birden dur",
+          "anlatim": "Davulu hızlıca eğip birden durdurursan boncuklar kenara çarpar ve kırılan dalga sesi çıkar. X böyle bir çarpma olsun: birde çarp, üç vuruş bekle. Davulu başına ya da yanındakine savurma.",
+          "bak": "Çarpma kısa ve net mi?",
+          "kontrol": "Güçlü bir “şşşak” ve ardından sessizlik.",
+          "kurtarma": "Dağınık geliyorsa duruşu daha ani yap.",
+          "ipucu": "Hız ver, birden dur.",
+          "en": {
+            "baslik": "Stop suddenly",
+            "anlatim": "If you tilt the drum quickly and stop it at once, the beads hit the edge and you hear a breaking wave. Let X be such a crash: crash on one, wait for three. Don't swing the drum at your head or at anyone near you.",
+            "bak": "Is the crash short and clear?",
+            "kurtarma": "If it sounds scattered, stop more abruptly.",
+            "ipucu": "Speed up, stop dead."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Parmakla vur",
+          "anlatim": "Okyanus davulu el davulu gibi de çalınabilir. Davulu kucağına yatay koy. D elinle derinin üstüne yumuşak bir vuruş, T parmak uçlarınla hafif bir tıkırtı olsun. Birde D, ikide T, üçte T, dörtte sus.",
+          "bak": "D ile T'nin sesi ayrı mı?",
+          "kontrol": "Bir dolgun, iki ince ses; boncuklar hafifçe eşlik ediyor.",
+          "kurtarma": "T duyulmuyorsa kenara yakın vur.",
+          "ipucu": "El bir, parmak iki.",
+          "en": {
+            "baslik": "Tap with your fingers",
+            "anlatim": "An ocean drum can also be played like a hand drum. Lay it flat on your lap. Let D be a soft stroke with your hand on the head and T a light tap with your fingertips. D on one, T on two and three, rest on four.",
+            "bak": "Do D and T sound different?",
+            "kurtarma": "If you can't hear T, tap nearer the edge.",
+            "ipucu": "Hand once, fingers twice."
+          },
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 76,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Marakas gibi salla",
+          "anlatim": "Davulu şimdi iki elinle küçük küçük salla; boncuklar bir marakas gibi hışırdasın. X bir sallayış: salla, salla, salla, sus. İlk turda hafif, ikinci turda biraz güçlü çal.",
+          "bak": "Sus vuruşunda boncuklar duruyor mu?",
+          "kontrol": "Üç kısa hışırtı ve temiz bir boşluk.",
+          "kurtarma": "Susta ses sürüyorsa davulu yatay tut.",
+          "ipucu": "Küçük salla, tam dur.",
+          "en": {
+            "baslik": "Shake it like a maraca",
+            "anlatim": "Now shake the drum in small moves with both hands so the beads rustle like a shaker. X is one shake: shake, shake, shake, rest. Play softly the first time and a little stronger the second.",
+            "bak": "Do the beads stop on the rest?",
+            "kurtarma": "If the sound goes on, level the drum.",
+            "ipucu": "Small shakes, full stop."
+          },
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 88,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocean-drum-4",
+      "enstruman": "ocean-drum",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Küçük bir deniz öyküsü",
+      "en": "A little sea story",
+      "alt": "Dalga, damla ve fırtınayı birleştir",
+      "alt_en": "Joining waves, drops and a storm",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Sakin kıyı",
+          "anlatim": "Öykü sakin başlar. Sola eğ ve üç vuruş dinle, sağa eğ ve üç vuruş dinle. O kadar yavaş eğ ki boncuklar tek tek yuvarlansın.",
+          "bak": "Boncukları tek tek duyabiliyor musun?",
+          "kontrol": "Ses neredeyse fısıltı kadar hafif.",
+          "kurtarma": "Hepsi birden kayıyorsa davulu daha az eğ.",
+          "ipucu": "Fısıltı gibi eğ.",
+          "en": {
+            "baslik": "Calm shore",
+            "anlatim": "The story begins calmly. Tilt left and listen for three beats, tilt right and listen for three. Tilt so slowly that the beads roll one by one.",
+            "bak": "Can you hear single beads?",
+            "kurtarma": "If they all slide at once, tilt less.",
+            "ipucu": "Tilt like a whisper."
+          },
+          "hedef": {
+            "vurus": "A - - - Y - - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yağmur başlıyor",
+          "anlatim": "Davulu kucağına koy, yağmur damlaları gelsin. T parmak ucu, D el vuruşu. Her vuruş ikiye bölünür: “bir ve iki ve” diye say. T T, D sus; sonra aynısını tekrarla.",
+          "bak": "Damlalar eşit aralıklı mı?",
+          "kontrol": "İki çabuk damla, bir dolgun ses, bir boşluk.",
+          "kurtarma": "Hızlı geliyorsa sayıyı yavaşlat.",
+          "ipucu": "Tık tık, bom, es.",
+          "en": {
+            "baslik": "Rain begins",
+            "anlatim": "Lay the drum on your lap and let raindrops fall. T is a fingertip, D a hand stroke. Each beat splits in two: count \"one and two and\". T T, D rest; then repeat.",
+            "bak": "Are the drops evenly spaced?",
+            "kurtarma": "If it's too fast, slow the count.",
+            "ipucu": "Tick tick, boom, rest."
+          },
+          "hedef": {
+            "desen": "TTD-TTD-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Fırtına",
+          "anlatim": "Davulu yeniden iki elinle kaldır. Üç hızlı sallayış, sonra bir çarpma için hazırlık: salla, salla, salla, sus, çarp, sus, sus, sus. Beşinci vuruş en güçlüsü olsun.",
+          "bak": "En güçlü ses beşte mi?",
+          "kontrol": "Sallayışlar çarpmaya doğru büyüyor.",
+          "kurtarma": "Çarpma zayıfsa ondan önceki susta davulu yatay hazırla.",
+          "ipucu": "Üç salla, bekle, çarp.",
+          "en": {
+            "baslik": "The storm",
+            "anlatim": "Lift the drum with both hands again. Three quick shakes and then a crash: shake, shake, shake, rest, crash, rest, rest, rest. Make beat five the strongest.",
+            "bak": "Is the strongest sound on five?",
+            "kurtarma": "If the crash is weak, use the rest before it to level the drum.",
+            "ipucu": "Three shakes, wait, crash."
+          },
+          "hedef": {
+            "vurus": "X X X - X - - -",
+            "tempo": 84,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Deniz yeniden sakin",
+          "anlatim": "Öykünü baştan sona kendi sıranla çal: kıyı, yağmur, fırtına ve yeniden kıyı. Sonunda davulu yavaşça yatay duruma getir ve son boncuk duruncaya kadar kıpırdama.",
+          "bak": "Son boncuğu duydun mu?",
+          "kontrol": "Öykün tam bir sessizlikle bitiyor.",
+          "kurtarma": "Sırayı unutursan dört küçük resim çizip önüne koy.",
+          "ipucu": "Son ses sessizliktir.",
+          "en": {
+            "baslik": "Calm sea again",
+            "anlatim": "Play your story from start to end in your own order: shore, rain, storm and shore again. At the end bring the drum slowly level and don't move until the last bead stops.",
+            "bak": "Did you hear the last bead?",
+            "kurtarma": "If you forget the order, draw four small pictures and put them in front of you.",
+            "ipucu": "The last sound is silence."
+          }
+        }
+      ]
+    }
+  ]
+}

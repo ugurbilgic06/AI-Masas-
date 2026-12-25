@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "idakka-1",
+      "enstruman": "idakka",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kum saati davul",
+      "en": "The hourglass drum",
+      "alt": "Sol omuzda askı, belde sol el, sağ elde çubuk",
+      "alt_en": "Strap on the left shoulder, left hand at the waist, stick in the right",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol omza as",
+          "anlatim": "İdakka, Güney Hindistan'ın Kerala eyaletinden kum saati biçimli bir davuldur. Ayakta, sol omza asılarak çalınır. Tapınaklarda saygı gören bir çalgıdır. Geleneğe göre yere konmaz, duvara asılır, sen de öyle yap.",
+          "bak": "Askı sol omzunda mı?",
+          "kontrol": "Davul sol omzunda asılı, ayakta duruyorsun.",
+          "kurtarma": "Omzun yorulduysa davulu as ve dinlen.",
+          "ipucu": "Sol omuz, ayakta.",
+          "en": {
+            "baslik": "Hang it on the left shoulder",
+            "anlatim": "The idakka is an hourglass-shaped drum from Kerala in southern India. It is played standing, hung on the left shoulder. It is honoured in temples. By tradition it is hung on the wall and never put on the ground, so do the same.",
+            "bak": "Is the strap on your left shoulder?",
+            "kurtarma": "If your shoulder tires, hang the drum up and rest.",
+            "ipucu": "Left shoulder, standing."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sol el belde, sağ el çubukta",
+          "anlatim": "Davulun ince belinde iki yüzü bağlayan ipler toplanır. Sol elinle bu ipleri ortadan kavra, henüz sıkma. Sağ eline ince çubuğu al. Vurulan yüz tek yüzdür, arka yüze ve arkana dayanmasına izin verme.",
+          "bak": "Arka yüz bir yere değiyor mu?",
+          "kontrol": "Sol el belde, çubuk ön yüzün karşısında.",
+          "kurtarma": "Davul dönüyorsa sol elinle belinden sabitle.",
+          "ipucu": "Bir el bel, bir el çubuk.",
+          "en": {
+            "baslik": "Left hand at the waist, stick in the right",
+            "anlatim": "The cords joining the two heads gather at the narrow waist of the drum. Hold them there with your left hand, without squeezing yet. Take the thin stick in your right hand. Only one head is struck, so let nothing press against the back one.",
+            "bak": "Is the back head touching anything?",
+            "kurtarma": "If the drum turns, steady it at the waist with your left hand.",
+            "ipucu": "One hand for the waist, one for the stick."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört hafif vuruş",
+          "anlatim": "D, ipler gevşekken ön yüze yaptığın vuruştur. İnce çubukla nazikçe dokun ve geri çek. Dörde kadar say, her sayıya bir D gelsin.",
+          "bak": "Sol elin yanlışlıkla sıkıyor mu?",
+          "kontrol": "Dört sesin yüksekliği birbirinin aynı.",
+          "kurtarma": "Sesler farklıysa sol elini iyice gevşet.",
+          "ipucu": "Nazik vur, sol el gevşek.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four light strokes",
+            "anlatim": "D is a stroke on the front head while the cords are loose. Touch it gently with the thin stick and pull back. Count to four, one D on each count.",
+            "bak": "Is your left hand squeezing by accident?",
+            "kurtarma": "If the pitches differ, relax your left hand fully.",
+            "ipucu": "Strike gently, left hand loose."
+          }
+        }
+      ]
+    },
+    {
+      "id": "idakka-2",
+      "enstruman": "idakka",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sıkınca incelen ses",
+      "en": "Squeeze and it rises",
+      "alt": "Sol elle iki ses yüksekliği bul",
+      "alt_en": "Find two pitches with the left hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sesi yukarı kaydır",
+          "anlatim": "Çubukla yavaş yavaş vur. Bu sırada sol elinle belindeki ipleri azar azar sık, sonra bırak. Deri gerildikçe ses incelir, gevşedikçe kalınlaşır. İpleri zorlama, küçük bir baskı yeter.",
+          "bak": "Ses sıkarken mi, bırakırken mi inceliyor?",
+          "kontrol": "Sesin yukarı çıkıp geri indiğini duydun.",
+          "kurtarma": "Hiç değişmiyorsa ipleri tam ortadan kavra.",
+          "ipucu": "Sık: ince. Bırak: kalın.",
+          "en": {
+            "baslik": "Slide the sound up",
+            "anlatim": "Strike slowly with the stick. Meanwhile squeeze the cords at the waist little by little with your left hand, then let go. As the skin tightens the sound rises, as it loosens the sound falls. Do not force the cords, a small squeeze is enough.",
+            "bak": "Does the sound rise when you squeeze or when you let go?",
+            "kurtarma": "If nothing changes, hold the cords right at the middle.",
+            "ipucu": "Squeeze: high. Release: low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört kalın, dört ince",
+          "anlatim": "T, ipler sıkılıyken yaptığın vuruştur. Dört D çal, ardından ipleri sık ve dört T çal. Sıkma gücün dört T boyunca değişmesin.",
+          "bak": "Dört T'nin hepsi aynı yükseklikte mi?",
+          "kontrol": "Dört kalın sesten sonra dört eşit ince ses geldi.",
+          "kurtarma": "İnce sesler kayıyorsa daha az sık ve öyle tut.",
+          "ipucu": "Sık ve sabit tut.",
+          "hedef": {
+            "desen": "DDDDTTTT",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four low, four high",
+            "anlatim": "T is a stroke made while the cords are squeezed. Play four Ds, then squeeze and play four Ts. Keep the same squeeze through all four Ts.",
+            "bak": "Are all four Ts at the same height?",
+            "kurtarma": "If the high sounds drift, squeeze less and hold it there.",
+            "ipucu": "Squeeze and hold."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir gevşek, bir sıkı",
+          "anlatim": "Şimdi sol el her sayıda iş değiştirsin: tek sayılarda gevşek D, çift sayılarda sıkı T. Çubuk hiç hızlanmasın, asıl çalan sol elin olsun.",
+          "bak": "Sol el vuruştan hemen önce mi değişiyor?",
+          "kontrol": "Kalın ve ince ses tahterevalli gibi gidip geliyor.",
+          "kurtarma": "Ses vuruş sırasında kayıyorsa elini daha erken değiştir.",
+          "ipucu": "Çubuk sayar, sol el söyler.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 58,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One loose, one tight",
+            "anlatim": "Now the left hand changes job on every count: loose D on odd counts, tight T on even ones. Never rush the stick. The left hand is the real player here.",
+            "bak": "Does the left hand change just before the stroke?",
+            "kurtarma": "If the pitch slides during a stroke, change earlier.",
+            "ipucu": "The stick counts, the left hand sings."
+          }
+        }
+      ]
+    },
+    {
+      "id": "idakka-3",
+      "enstruman": "idakka",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Boşlukta hazırlan",
+      "en": "Prepare in the gap",
+      "alt": "Sıkma ve gevşetmeyi sessiz sayılara sakla",
+      "alt_en": "Hide squeezing and releasing in the silent counts",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sessiz sayıda sık",
+          "anlatim": "Sekize kadar say. Birde D, üçte ve beşte T, yedide yine D çal, çift sayılarda sus. Sol elini yalnız sessiz sayılarda sık ya da gevşet.",
+          "bak": "İki T arasında baskı sabit mi kalıyor?",
+          "kontrol": "Kalın, ince, ince, kalın diye dört ses duydun.",
+          "kurtarma": "Yetişemiyorsan sayıyı yavaşlat, sırayı bozma.",
+          "ipucu": "Sessizlik sol elin zamanıdır.",
+          "hedef": {
+            "desen": "D-T-T-D-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Squeeze on the silent count",
+            "anlatim": "Count to eight. Play D on one, T on three and five, D again on seven, and rest on the even counts. Squeeze or release only on silent counts.",
+            "bak": "Is the squeeze steady between the two Ts?",
+            "kurtarma": "If you cannot keep up, slow the count but keep the order.",
+            "ipucu": "Silence is the left hand's time."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kalın, bir ince",
+          "anlatim": "Her dörtlükte D, D, T çal ve dördüncü sayıda sus. Sıkma tam üçüncü vuruştan önce gelsin, sessizlikte gevşe. Dörtlüğü iki kez dön.",
+          "bak": "İkinci D gerçekten kalın mı kaldı?",
+          "kontrol": "İki kalın, bir ince, bir sessiz sıra iki kez geldi.",
+          "kurtarma": "İkinci D inceliyorsa sol elini geç sık.",
+          "ipucu": "Gevşek, gevşek, sık, bırak.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two low, one high",
+            "anlatim": "In each group of four play D, D, T and rest on four. Squeeze just before the third stroke and release in the silence. Go round twice.",
+            "bak": "Did the second D stay truly low?",
+            "kurtarma": "If it creeps up, squeeze later.",
+            "ipucu": "Loose, loose, squeeze, let go."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tepeden in",
+          "anlatim": "Bu cümle ince başlar. Sekize kadar say: birde T, dörtte ve beşte D ve T, sekizde D. Uzun boşluklarda sesi uzuyormuş gibi içinden taşı.",
+          "bak": "Cümle ince başlayıp kalın mı bitiyor?",
+          "kontrol": "Sıra ince, kalın, ince, kalın oldu.",
+          "kurtarma": "Şaşırıyorsan önce sırayı söyle, sonra çal.",
+          "ipucu": "İnceden başla, kalında dur.",
+          "hedef": {
+            "desen": "T--DT--D",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Come down from the top",
+            "anlatim": "This phrase starts high. Count to eight: T on one, D on four, T on five, D on eight. In the long gaps carry the sound on in your head.",
+            "bak": "Does the phrase start high and end low?",
+            "kurtarma": "If you get lost, say the order first, then play.",
+            "ipucu": "Start high, stop low."
+          }
+        }
+      ]
+    },
+    {
+      "id": "idakka-4",
+      "enstruman": "idakka",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Çubuk ikiye bölünür",
+      "en": "The stick doubles",
+      "alt": "Her sayıya iki vuruş, iki ses yüksekliği",
+      "alt_en": "Two strokes per count, two pitches",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Hızlı ve kalın",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Her sayıya ve her ve sözüne bir D koy. Çubuk ince ve hafiftir, bırak bileğin onu sektirsin.",
+          "bak": "Vuruşlar yumuşak mı kalıyor?",
+          "kontrol": "Sekiz eş vuruş aynı kalın sesle aktı.",
+          "kurtarma": "Sertleşiyorsan yarı hızda başla.",
+          "ipucu": "Hızlı ama nazik.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 52,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Fast and low",
+            "anlatim": "Count one and two and three and four and. Put a D on every number and every and. The stick is thin and light, so let your wrist bounce it.",
+            "bak": "Are the strokes still soft?",
+            "kurtarma": "If you stiffen, start at half speed.",
+            "ipucu": "Fast but gentle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkişerli renk",
+          "anlatim": "Her sayının iki vuruşu aynı renkte olsun: birde iki D, ikide iki T, üçte iki D, dörtte iki T. Sol el sayı başına bir kez değişir.",
+          "bak": "Renk tam sayının başında mı değişiyor?",
+          "kontrol": "İkili ikili kalın ve ince gruplar duydun.",
+          "kurtarma": "Ortada değişiyorsa sayıları vurgulu söyle.",
+          "ipucu": "Her sayıya bir renk.",
+          "hedef": {
+            "desen": "DDTTDDTT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Colour in pairs",
+            "anlatim": "Let both strokes in a count share one colour: two Ds on one, two Ts on two, two Ds on three, two Ts on four. The left hand changes once per count.",
+            "bak": "Does the colour change right at the start of a count?",
+            "kurtarma": "If it changes midway, say the numbers with a stress.",
+            "ipucu": "One colour per count."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun, sonra çift",
+          "anlatim": "Birde tek D, ikide iki D çal. Üçte tek T, dörtte iki T. İkinci yarı ilk yarının ince sesle söylenmiş halidir.",
+          "bak": "Birin ve üçün ardındaki ve sessiz mi?",
+          "kontrol": "Aynı ritmi önce kalın, sonra ince duydun.",
+          "kurtarma": "Ritim bozuluyorsa bütününü önce D ile çal.",
+          "ipucu": "Uzun, kısa kısa.",
+          "hedef": {
+            "desen": "D-DDT-TT",
+            "tempo": 52,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Long, then double",
+            "anlatim": "Play one D on one and two Ds on two. Then one T on three and two Ts on four. The second half is the first half said in a higher voice.",
+            "bak": "Is the and after one and three silent?",
+            "kurtarma": "If the rhythm breaks, play it all with D first.",
+            "ipucu": "Long, short short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "idakka-5",
+      "enstruman": "idakka",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Şarkının yanında",
+      "en": "Beside the song",
+      "alt": "İki sesle küçük ezgi çizgileri kur",
+      "alt_en": "Draw small melodic lines with two pitches",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Mırıldan ve izle",
+          "anlatim": "İdakka hem ritim hem ses yüksekliği taşır, bu yüzden Kerala'nın tapınak şarkısı sopanamın yanında çalınır. Ağzını kapatıp bir kalın, iki ince, bir kalın ses mırıldan. Sol elinle havada sıkma hareketini yap.",
+          "bak": "Sesin incelince elin de sıkılıyor mu?",
+          "kontrol": "Mırıltın ve sol elin birlikte inip çıktı.",
+          "kurtarma": "İnce sesi abartma, küçük bir fark yeter.",
+          "ipucu": "Ses çıkar, el sıkar.",
+          "en": {
+            "baslik": "Hum and follow",
+            "anlatim": "The idakka carries both rhythm and pitch, which is why it is played beside sopanam, the temple song of Kerala. Hum one low, two high and one low sound. Make the squeezing motion in the air with your left hand.",
+            "bak": "Does your hand squeeze as your voice goes up?",
+            "kurtarma": "Do not exaggerate the high sound, a small step will do.",
+            "ipucu": "Voice rises, hand squeezes."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Mırıltıyı çal",
+          "anlatim": "Az önceki çizgiyi davula geçir: birde D, üçte ve dörtte T, beşte D. Altı, yedi ve sekizde sus, sesi bekle. İki yerinde de sessizlik kalsın.",
+          "bak": "Son D ilk D ile aynı yükseklikte mi?",
+          "kontrol": "Mırıldandığın çizgiyi davuldan duydun.",
+          "kurtarma": "Son ses ince kalıyorsa sol elini tam bırak.",
+          "ipucu": "Kalın, ince ince, kalın.",
+          "hedef": {
+            "desen": "D-TTD---",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play what you hummed",
+            "anlatim": "Move that line to the drum: D on one, T on three and four, D on five. Rest on six, seven and eight and wait for the sound. Count two is silent as well.",
+            "bak": "Is the last D as low as the first?",
+            "kurtarma": "If the last sound stays high, let go fully with the left hand.",
+            "ipucu": "Low, high high, low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yukarı sor, aşağı yanıtla",
+          "anlatim": "Soru: D, D, T ve sus. Yanıt: T, T, D ve sus. Soru ince seste asılı kalır, yanıt kalın sese iner.",
+          "bak": "Yanıt gerçekten kapanmış gibi duyuluyor mu?",
+          "kontrol": "Biri yukarıda, biri aşağıda biten iki cümle var.",
+          "kurtarma": "Karışıyorsa iki cümleyi ayrı ayrı mırıldan.",
+          "ipucu": "Yukarıda sor, aşağıda bitir.",
+          "hedef": {
+            "desen": "DDT-TTD-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Ask upwards, answer downwards",
+            "anlatim": "Question: D, D, T and rest. Answer: T, T, D and rest. The question hangs on the high sound and the answer comes down to the low one.",
+            "bak": "Does the answer sound finished?",
+            "kurtarma": "If they blur, hum the two phrases one at a time.",
+            "ipucu": "Ask high, end low."
+          }
+        }
+      ]
+    },
+    {
+      "id": "idakka-6",
+      "enstruman": "idakka",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir idakka sözü",
+      "en": "A short idakka speech",
+      "alt": "Vurgu, geçiş ve otuz iki sayılık parça",
+      "alt_en": "Accent, transition and a piece of thirty-two counts",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kalına ağırlık ver",
+          "anlatim": "Her dörtlüğün başında D var, ardından üç T gelir. D'yi biraz daha dolgun, T'leri hafif çal. Vurgu çubuktan gelsin, sol elin fazladan sıkmasın.",
+          "bak": "T'ler hafifken de aynı yükseklikte mi?",
+          "kontrol": "Dörtte bir gelen dolgun kalın sesi seçiyorsun.",
+          "kurtarma": "Hepsi güçlüyse T'leri fısıltı gibi çal.",
+          "ipucu": "Bir dolgun, üç hafif.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Give weight to the low one",
+            "anlatim": "Each four starts with D, followed by three Ts. Play the D a bit fuller and the Ts lightly. The accent comes from the stick, so do not squeeze harder.",
+            "bak": "Do the soft Ts keep the same height?",
+            "kurtarma": "If all are strong, play the Ts like a whisper.",
+            "ipucu": "One full, three light."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluktan akışa",
+          "anlatim": "İlk dört sayı seyrektir: birde D, üçte T. İkinci dört sayı doludur: D, T, D, T. Sol elin seyrek yerde rahat, dolu yerde çevik olmalı.",
+          "bak": "Dolu yerde hız arttı mı, yoksa aynı mı?",
+          "kontrol": "Seyrek ve dolu yarı aynı hızda sayılıyor.",
+          "kurtarma": "Dolu yarı kaçıyorsa onu tek başına çalış.",
+          "ipucu": "Önce nefes, sonra akış.",
+          "hedef": {
+            "desen": "D-T-DTDT",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "From gaps to flow",
+            "anlatim": "The first four counts are sparse: D on one, T on three. The next four are full: D, T, D, T. Your left hand is relaxed in the sparse part and nimble in the full one.",
+            "bak": "Did the speed rise in the full part, or stay the same?",
+            "kurtarma": "If the full half runs away, practise it alone.",
+            "ipucu": "First breathe, then flow."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Otuz iki sayılık parça",
+          "anlatim": "Dört sekizlik parça: mırıldandığın çizgi, soru ile yanıt, vurgulu dörtlükler ve kapanış. Kapanışta birde D, üçte T, beşte D çal, sonra sus. Bu parça bu ders için yazıldı, tapınak ezgisi değildir.",
+          "bak": "Son D'de sol elin tamamen gevşek mi?",
+          "kontrol": "Dört bölümü de duraklamadan bağladın, kalın sesle bitti.",
+          "kurtarma": "Takılan sekizliyi ayır, üç kez çal, geri koy.",
+          "ipucu": "Çizgi, söz, vurgu, son.",
+          "hedef": {
+            "desen": "D-TTD---DDT-TTD-DTTTDTTTD-T-D---",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A piece of thirty-two counts",
+            "anlatim": "Four eights: the line you hummed, question and answer, the accented fours, and an ending. In the ending play D on one, T on three, D on five, then rest. It was written for this lesson and is not a temple tune.",
+            "bak": "Is your left hand fully loose on the last D?",
+            "kurtarma": "Take out the eight that trips you, play it three times, put it back.",
+            "ipucu": "Line, speech, accent, end."
+          }
+        }
+      ]
+    }
+  ]
+}

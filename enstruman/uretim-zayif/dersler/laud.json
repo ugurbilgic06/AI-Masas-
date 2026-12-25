@@ -1,0 +1,464 @@
+{
+  "dersler": [
+    {
+      "id": "laud-1",
+      "enstruman": "laud",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Laúd ve pena",
+      "en": "The laúd and the pick",
+      "alt": "İspanyol laúdunu tut, ilk La'yı çal",
+      "alt_en": "Hold the Spanish laúd, play your first A",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sağ uyluğa oturt",
+          "anlatim": "Laúd, İspanya'nın penayla çalınan 12 telli çalgısıdır. Rahat bir sandalyeye otur, gövdeyi sağ uyluğuna yerleştir. Sağ ön kolunu gövdenin kenarına daya.",
+          "bak": "Gövde uyluğunda sabit mi?",
+          "kontrol": "Sol elini saptan çektiğinde çalgı kaymıyor.",
+          "kurtarma": "Kayıyorsa sandalyende dik otur ve gövdeyi yeniden yerleştir.",
+          "ipucu": "Uyluk taşır, ön kol tutar.",
+          "en": {
+            "baslik": "Rest it on the right thigh",
+            "anlatim": "The laúd is a 12-string instrument from Spain, played with a pick. Sit on a comfortable chair and set the body on your right thigh. Rest your right forearm on the edge of the body.",
+            "bak": "Is the body steady on your thigh?",
+            "kurtarma": "If it slides, sit up straight and set the body down again.",
+            "ipucu": "The thigh carries it, the forearm holds it."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Penayı tut",
+          "anlatim": "Penayı sağ başparmağının ve işaret parmağının etli ucu arasında tut. Öbür parmaklar yan yana dursun. Bileğin tellere ve köprüye değmesin, tele yalnız pena değsin.",
+          "bak": "Tele değen tek şey pena mı?",
+          "kontrol": "Bileğin havada, pena elinde dönmüyor.",
+          "kurtarma": "Pena dönüyorsa biraz daha sıkı tut. Elin ağrırsa bırak ve dinlen.",
+          "ipucu": "Yalnız pena değer.",
+          "en": {
+            "baslik": "Hold the pick",
+            "anlatim": "Hold the pick between the pads of your right thumb and index finger. Keep the other fingers together. Your wrist stays off the strings and the bridge; only the pick touches the strings.",
+            "bak": "Is the pick the only thing touching the strings?",
+            "kurtarma": "If the pick turns, grip a little more. Put it down and rest if your hand hurts.",
+            "ipucu": "Only the pick touches."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk La",
+          "anlatim": "12 tel altı çift eder, her çift aynı sesi verir. En ince çift La'dır (A4). Penayı iki tele yasla, sonra aşağı doğru geçir. Bir ve üçte çal, sesi ikişer sayı uzat.",
+          "bak": "Çiftin iki teli birlikte mi ses verdi?",
+          "kontrol": "Tek ve parlak bir La duyuluyor.",
+          "kurtarma": "İki ayrı ses geliyorsa çiftin akordunu bir akort aletiyle kontrol et.",
+          "ipucu": "Yasla, geçir, dinle.",
+          "hedef": {
+            "notalar": "A4 A4",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "Boş 1. çift"
+          },
+          "en": {
+            "baslik": "Your first A",
+            "anlatim": "The 12 strings make six pairs, and each pair gives one note. The thinnest pair is A4. Rest the pick on both strings, then push it down through them. Play on one and three and hold each note for two counts.",
+            "bak": "Did both strings of the pair sound together?",
+            "kurtarma": "If you hear two different notes, check the pair with a tuner.",
+            "ipucu": "Rest, push, listen.",
+            "yer": "Open pair 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "laud-2",
+      "enstruman": "laud",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Boş çiftler",
+      "en": "The open pairs",
+      "alt": "La, Mi, Si ve Fa diyez",
+      "alt_en": "A, E, B and F sharp",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La'dan Mi'ye",
+          "anlatim": "İkinci çift Mi'dir (E4), La'nın hemen yanındadır. Önce iki La, sonra iki Mi çal. Her ses bir sayı.",
+          "bak": "Pena yalnız ikinci çifte mi değiyor?",
+          "kontrol": "Üçüncü ses öncekilerden daha kalın.",
+          "kurtarma": "Yanlış çifte değiyorsan önce penayı Mi'ye yasla, sonra çal.",
+          "ipucu": "La La Mi Mi.",
+          "hedef": {
+            "notalar": "A4 A4 E4 E4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "Boş çiftler 1, 1, 2, 2"
+          },
+          "en": {
+            "baslik": "From A to E",
+            "anlatim": "The second pair is E4, right next to A. Play two As, then two Es. Each note lasts one count.",
+            "bak": "Does the pick touch only the second pair?",
+            "kurtarma": "If you hit the wrong pair, rest the pick on E first, then play.",
+            "ipucu": "A A E E.",
+            "yer": "Open pairs 1, 1, 2, 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört çift aşağı",
+          "anlatim": "Üçüncü çift Si (B3), dördüncü çift Fa diyezdir (F#3). İnce taraftan kalına in: La, Mi, Si, Fa diyez. Her sesi ikişer sayı uzat.",
+          "bak": "Her adımda ses kalınlaşıyor mu?",
+          "kontrol": "Dört ses, eşit aralıklı dört basamak gibi iniyor.",
+          "kurtarma": "Bir çifti atladıysan yavaşça tekrar say: bir, iki, üç, dört.",
+          "ipucu": "Hep dörtlü aralıkla iner.",
+          "hedef": {
+            "notalar": "A4 E4 B3 F#3",
+            "sureler": "2 2 2 2",
+            "tempo": 66,
+            "yer": "Boş çiftler 1, 2, 3, 4"
+          },
+          "en": {
+            "baslik": "Four pairs down",
+            "anlatim": "The third pair is B3 and the fourth is F#3. Go from thin to thick: A, E, B, F sharp. Hold each note for two counts.",
+            "bak": "Does the sound get lower at each step?",
+            "kurtarma": "If you skipped a pair, count slowly again: one, two, three, four.",
+            "ipucu": "It goes down in fourths.",
+            "yer": "Open pairs 1, 2, 3, 4"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En kalın iki çift",
+          "anlatim": "Beşinci çift Do diyez (C#3), altıncı çift Sol diyezdir (G#2). Do diyez, Sol diyez, Do diyez sırasıyla çal. İlk ikisi birer, sonuncusu iki sayı.",
+          "bak": "Son ses iki sayı uzuyor mu?",
+          "kontrol": "Ortadaki ses üçünün en kalını.",
+          "kurtarma": "Ses vızıldıyorsa penayı daha hafif geçir.",
+          "ipucu": "Do diyez, Sol diyez, uzun Do diyez.",
+          "hedef": {
+            "notalar": "C#3 G#2 C#3",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "Boş çiftler 5, 6, 5"
+          },
+          "en": {
+            "baslik": "The two lowest pairs",
+            "anlatim": "The fifth pair is C#3 and the sixth is G#2. Play C sharp, G sharp, C sharp. The first two last one count each, the last one two.",
+            "bak": "Does the last note ring for two counts?",
+            "kurtarma": "If it buzzes, move the pick through more lightly.",
+            "ipucu": "C sharp, G sharp, long C sharp.",
+            "yer": "Open pairs 5, 6, 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "laud-3",
+      "enstruman": "laud",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Aşağı ve yukarı pena",
+      "en": "Down and up picking",
+      "alt": "Púa directa, púa indirecta, alzapúa",
+      "alt_en": "Púa directa, púa indirecta, alzapúa",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Hep aşağı",
+          "anlatim": "İspanyollar aşağı vuruşa púa directa (düz pena) der. A aşağı demek. Boş La'da dört sayının her birinde aşağı çal.",
+          "bak": "Elin her vuruştan sonra yukarı sessiz mi dönüyor?",
+          "kontrol": "Dört eşit ses geliyor.",
+          "kurtarma": "Dönerken tele çarpıyorsan penayı telden biraz uzaklaştır.",
+          "ipucu": "Aşağı, aşağı, aşağı, aşağı.",
+          "hedef": {
+            "vurus": "A A A A",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Always down",
+            "anlatim": "Spanish players call the downstroke púa directa. A means down. On the open A pair, play down on each of the four counts.",
+            "bak": "Does your hand come back up silently?",
+            "kurtarma": "If it hits the strings on the way back, move the pick a little away from them.",
+            "ipucu": "Down, down, down, down."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yukarı vuruş",
+          "anlatim": "Yukarı vuruşun adı púa indirecta. Y yukarı demek. Birde aşağı, ikide yukarı, üçte aşağı çal, dörtte sus.",
+          "bak": "Yukarı vuruşta da iki tel birden çalıyor mu?",
+          "kontrol": "İkinci ses birinciye yakın güçte.",
+          "kurtarma": "Yukarı vuruş cılızsa tele penanın yalnız ucuyla gir.",
+          "ipucu": "Aşağı, yukarı, aşağı, sus.",
+          "hedef": {
+            "vurus": "A Y A -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The upstroke",
+            "anlatim": "The upstroke is called púa indirecta. Y means up. Play down on one, up on two, down on three, and rest on four.",
+            "bak": "Do both strings sound on the upstroke too?",
+            "kurtarma": "If the upstroke is weak, go in with just the tip of the pick.",
+            "ipucu": "Down, up, down, rest."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Alzapúa",
+          "anlatim": "Bir aşağı ve bir yukarı vuruşun birleşmesine alzapúa denir. Her sayıya iki Mi sığdır: bir-ve, iki-ve. Sayıda aşağı, ve'de yukarı çal. Son Mi iki sayı uzar.",
+          "bak": "Kısa sesler eşit mi?",
+          "kontrol": "Dört kısa sesten sonra bir uzun ses duyuluyor.",
+          "kurtarma": "Düzensizse bir-ve, iki-ve diye yüksek sesle say.",
+          "ipucu": "Sayıda aşağı, ve'de yukarı.",
+          "hedef": {
+            "notalar": "E4 E4 E4 E4 E4",
+            "sureler": "0.5 0.5 0.5 0.5 2",
+            "tempo": 60,
+            "yer": "Boş 2. çift"
+          },
+          "en": {
+            "baslik": "Alzapúa",
+            "anlatim": "One downstroke joined to one upstroke is called alzapúa. Fit two Es into each count: one-and, two-and. Play down on the number, up on the and. The last E lasts two counts.",
+            "bak": "Are the short notes even?",
+            "kurtarma": "If they are uneven, count one-and, two-and out loud.",
+            "ipucu": "Down on the number, up on the and.",
+            "yer": "Open pair 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "laud-4",
+      "enstruman": "laud",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sol el başlıyor",
+      "en": "The left hand begins",
+      "alt": "Her parmağa bir perde",
+      "alt_en": "One finger for each fret",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Parmak ve perde",
+          "anlatim": "Laúdda sol elin ilk dört parmağı ilk dört perdeye gider: işaret 1. perde, orta 2. perde, yüzük 3. perde, serçe 4. perde. Çalmadan, ikinci çiftin üstünde sırayla koy.",
+          "bak": "Her parmak kendi perdesinde mi?",
+          "kontrol": "Parmak numaran ile perde numaran aynı.",
+          "kurtarma": "Serçe parmağın yetişmiyorsa onu en son koy. Zorlama, ağrırsa dinlen.",
+          "ipucu": "Parmak 1, perde 1.",
+          "en": {
+            "baslik": "Finger and fret",
+            "anlatim": "On the laúd the four left-hand fingers go to the first four frets: index on fret 1, middle on 2, ring on 3, little finger on 4. Without playing, place them one by one on the second pair.",
+            "bak": "Is each finger at its own fret?",
+            "kurtarma": "If the little finger does not reach, place it last. Do not force it; rest if it hurts.",
+            "ipucu": "Finger 1, fret 1."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi ve Fa diyez",
+          "anlatim": "İkinci çiftte boş Mi (E4) çal, sonra orta parmağınla 2. perdeye bas: Fa diyez (F#4). Yine Mi'ye dön ve iki sayı uzat.",
+          "bak": "Basınca ses inceliyor mu?",
+          "kontrol": "Ortadaki ses temiz çınlıyor.",
+          "kurtarma": "Cızırtı varsa parmağını perde teline yaklaştır.",
+          "ipucu": "Boş, iki, boş.",
+          "hedef": {
+            "notalar": "E4 F#4 E4",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "2. çift: boş, 2. perde, boş"
+          },
+          "en": {
+            "baslik": "E and F sharp",
+            "anlatim": "On the second pair play open E4, then press fret 2 with your middle finger: F#4. Go back to E and hold it for two counts.",
+            "bak": "Does the sound rise when you press?",
+            "kurtarma": "If it buzzes, move your finger closer to the fret wire.",
+            "ipucu": "Open, two, open.",
+            "yer": "Pair 2: open, fret 2, open"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Serçe parmak: Sol diyez",
+          "anlatim": "Mi, Fa diyez, Sol diyez, La diye çık. Sol diyez (G#4) ikinci çiftin 4. perdesinde, serçe parmakla basılır. La boş birinci çifttir.",
+          "bak": "La'ya geçerken pena birinci çifte mi gitti?",
+          "kontrol": "Dört ses basamak basamak inceliyor.",
+          "kurtarma": "Sol diyez boğuksa önce orta parmağını yerinde tut, sonra serçeyi ekle.",
+          "ipucu": "Boş, iki, dört, sonra boş La.",
+          "hedef": {
+            "notalar": "E4 F#4 G#4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "2. çift: boş, 2, 4; 1. çift: boş"
+          },
+          "en": {
+            "baslik": "Little finger: G sharp",
+            "anlatim": "Climb E, F sharp, G sharp, A. G#4 is at fret 4 of the second pair, pressed with the little finger. A is the open first pair.",
+            "bak": "Did the pick move to the first pair for A?",
+            "kurtarma": "If G sharp is muffled, keep the middle finger down and then add the little finger.",
+            "ipucu": "Open, two, four, then open A.",
+            "yer": "Pair 2: open, 2, 4; pair 1: open"
+          }
+        }
+      ]
+    },
+    {
+      "id": "laud-5",
+      "enstruman": "laud",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "La majör merdiveni",
+      "en": "The A major ladder",
+      "alt": "Dört çiftte sekiz ses",
+      "alt_en": "Eight notes on four pairs",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Alt yarı",
+          "anlatim": "Yüzük parmağınla dördüncü çiftin 3. perdesine bas: La (A3). Sonra boş Si. Üçüncü çiftte orta parmak Do diyez (C#4), yüzük parmak Re (D4).",
+          "bak": "Do diyez 2., Re 3. perdede mi?",
+          "kontrol": "La, Si, Do diyez, Re eşit hızla çıkıyor.",
+          "kurtarma": "Çift değiştirirken takılıyorsan La ile Si'yi birkaç kez ayrı çal.",
+          "ipucu": "Üç, boş, iki, üç.",
+          "hedef": {
+            "notalar": "A3 B3 C#4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60,
+            "yer": "4. çift: 3. perde; 3. çift: boş, 2, 3"
+          },
+          "en": {
+            "baslik": "The lower half",
+            "anlatim": "Press fret 3 of the fourth pair with your ring finger: A3. Then open B. On the third pair the middle finger plays C#4 and the ring finger D4.",
+            "bak": "Is C sharp at fret 2 and D at fret 3?",
+            "kurtarma": "If changing pairs trips you up, play A and B a few times on their own.",
+            "ipucu": "Three, open, two, three.",
+            "yer": "Pair 4: fret 3; pair 3: open, 2, 3"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tam merdiven",
+          "anlatim": "İki yarıyı birleştir: La, Si, Do diyez, Re, Mi, Fa diyez, Sol diyez, La. Her ses bir sayı. İlk La ile son La aynı addadır, biri kalın biri ince.",
+          "bak": "Re'den sonra boş Mi'ye geçtin mi?",
+          "kontrol": "Sekiz ses kesintisiz çıkıyor, son ses eve dönmüş gibi.",
+          "kurtarma": "Uzun geliyorsa ilk dört sesi, sonra son dört sesi çal.",
+          "ipucu": "Kalın La'dan ince La'ya.",
+          "hedef": {
+            "notalar": "A3 B3 C#4 D4 E4 F#4 G#4 A4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60,
+            "yer": "4. çift 3; 3. çift boş, 2, 3; 2. çift boş, 2, 4; 1. çift boş"
+          },
+          "en": {
+            "baslik": "The whole ladder",
+            "anlatim": "Join the two halves: A, B, C sharp, D, E, F sharp, G sharp, A. Each note lasts one count. The first and last A share a name, one low and one high.",
+            "bak": "Did you go to open E after D?",
+            "kurtarma": "If it feels long, play the first four notes, then the last four.",
+            "ipucu": "From low A to high A.",
+            "yer": "Pair 4 fret 3; pair 3 open, 2, 3; pair 2 open, 2, 4; pair 1 open"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aşağı in",
+          "anlatim": "Şimdi ince La'dan geri in: La, Sol diyez, Fa diyez, Mi. Sonra Re, Do diyez, Si, La. Son La'yı iki sayı uzat.",
+          "bak": "İnişte Sol diyez serçe parmakla mı?",
+          "kontrol": "Merdivenin inişi çıkışıyla aynı sesleri veriyor.",
+          "kurtarma": "İnişte şaşırırsan ilk dört sesi üç kez çal.",
+          "ipucu": "Boş, dört, iki, boş, üç, iki, boş, üç.",
+          "hedef": {
+            "notalar": "A4 G#4 F#4 E4 D4 C#4 B3 A3",
+            "sureler": "1 1 1 1 1 1 1 2",
+            "tempo": 60,
+            "yer": "1. çift boş; 2. çift 4, 2, boş; 3. çift 3, 2, boş; 4. çift 3"
+          },
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "Now go down from high A: A, G sharp, F sharp, E. Then D, C sharp, B, A. Hold the last A for two counts.",
+            "bak": "Is G sharp played with the little finger?",
+            "kurtarma": "If you get lost, play the first four notes three times.",
+            "ipucu": "Open, four, two, open, three, two, open, three.",
+            "yer": "Pair 1 open; pair 2 frets 4, 2, open; pair 3 frets 3, 2, open; pair 4 fret 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "laud-6",
+      "enstruman": "laud",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Topluluktaki laúd",
+      "en": "The laúd in the group",
+      "alt": "Uzun sesi titret, ikinci ezgiyi çal",
+      "alt_en": "Shake the long note, play the second line",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Tremoloyu dene",
+          "anlatim": "Uzun sesi yaşatmak için pena telin üstünde durmadan aşağı yukarı gider. Buna tremolo denir. Boş La'da yavaş başla, hareketi eşit tutarak hızlan. Kolun yorulunca dur.",
+          "bak": "Hareket hızlanınca da eşit kalıyor mu?",
+          "kontrol": "Ayrı ayrı vuruşlar tek bir uzun sese dönüşmeye başlıyor.",
+          "kurtarma": "Takılıyorsa penayı düz ve tellere neredeyse paralel tut.",
+          "ipucu": "Önce eşit, sonra hızlı.",
+          "en": {
+            "baslik": "Try a tremolo",
+            "anlatim": "To keep a long note alive, the pick moves down and up over the strings without stopping. This is tremolo. Start slowly on open A, keep it even and speed up. Stop when your arm gets tired.",
+            "bak": "Does it stay even as you speed up?",
+            "kurtarma": "If it catches, hold the pick straight and almost parallel to the strings.",
+            "ipucu": "Even first, fast later."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Karşı ezgi",
+          "anlatim": "Rondalla denen toplulukta bandurria ezgiyi, laúd alttan karşı ezgiyi çalar. Bizim alıştırmamız: Do diyez, Re, Mi, sonra Do diyez, Si, La. Üçüncü ve altıncı sesler ikişer sayı.",
+          "bak": "Mi ile son La uzun mu?",
+          "kontrol": "İlk yarı yukarı, ikinci yarı aşağı gidiyor.",
+          "kurtarma": "Karışırsa iki yarıyı ayrı ayrı çalış.",
+          "ipucu": "Çık ve bekle, in ve bekle.",
+          "hedef": {
+            "notalar": "C#4 D4 E4 C#4 B3 A3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 66,
+            "yer": "3. çift 2, 3; 2. çift boş; 3. çift 2, boş; 4. çift 3"
+          },
+          "en": {
+            "baslik": "The second line",
+            "anlatim": "In a group called a rondalla the bandurria plays the tune and the laúd plays a counter-melody below. Our exercise: C sharp, D, E, then C sharp, B, A. The third and sixth notes last two counts.",
+            "bak": "Are E and the last A long?",
+            "kurtarma": "If it gets mixed up, practise the two halves separately.",
+            "ipucu": "Go up and wait, come down and wait.",
+            "yer": "Pair 3 frets 2, 3; pair 2 open; pair 3 fret 2, open; pair 4 fret 3"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük parça",
+          "anlatim": "Yine kendi alıştırmamız: Mi, Mi, Fa diyez, Mi, La (iki sayı); sonra Sol diyez, Fa diyez, Mi, Re, Do diyez, Si, La (iki sayı). İlk iki Mi yarımşar sayı, alzapúa ile.",
+          "bak": "İlk iki Mi bir sayıya sığdı mı?",
+          "kontrol": "Parça ince La'ya çıkıyor, kalın La'da bitiyor.",
+          "kurtarma": "Hızlıysa önce ilk beş sesi öğren.",
+          "ipucu": "Kısa kısa başla, sakin in.",
+          "hedef": {
+            "notalar": "E4 E4 F#4 E4 A4 G#4 F#4 E4 D4 C#4 B3 A3",
+            "sureler": "0.5 0.5 1 1 2 1 1 1 1 1 1 2",
+            "tempo": 66,
+            "yer": "2. çift boş, 2, boş; 1. çift boş; sonra merdivenden in"
+          },
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "Another exercise of ours: E, E, F sharp, E, A (two counts); then G sharp, F sharp, E, D, C sharp, B, A (two counts). The first two Es last half a count each, with alzapúa.",
+            "bak": "Did the first two Es fit into one count?",
+            "kurtarma": "If it is fast, learn the first five notes first.",
+            "ipucu": "Start short-short, come down calmly.",
+            "yer": "Pair 2 open, 2, open; pair 1 open; then down the ladder"
+          }
+        }
+      ]
+    }
+  ]
+}

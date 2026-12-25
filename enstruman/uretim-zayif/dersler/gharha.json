@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "gharha-1",
+   "enstruman": "gharha",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Testinin iki sesi",
+   "en": "Two sounds of the pot",
+   "alt": "Sağ el gövdede, sol avuç ağızda",
+   "alt_en": "Right hand on the belly, left palm on the mouth",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "İki elin yeri",
+     "anlatim": "Gharha, Pencap'ın toprak su testisidir. Açık ağızlı testiyi devrilmeyecek bir yere koy. Sol avucun ağzın üstünde, sağ parmakların şişkin karında dursun. Toprak kap kırılabilir ve kırığı keser: yavaş vur, çatlaksa çalma.",
+     "bak": "Sol elin ağızda, sağ elin gövdede mi?",
+     "kontrol": "Testi sallanmıyor, iki elin de yerine rahatça ulaşıyor.",
+     "kurtarma": "Testi oynuyorsa çalmayı bırak, daha düz bir yere al.",
+     "ipucu": "Sol ağız, sağ karın.",
+     "en": {
+      "baslik": "Where the hands go",
+      "anlatim": "The gharha is an earthen water pot from Punjab. Set an open-mouthed pot somewhere it cannot tip. Rest your left palm over the mouth and your right fingers on the bulging belly. Clay can break and cut: strike gently, and do not play a cracked pot.",
+      "bak": "Is your left hand at the mouth and your right on the belly?",
+      "kurtarma": "If the pot moves, stop and find a flatter place.",
+      "ipucu": "Left mouth, right belly."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Karna parmak vuruşu",
+     "anlatim": "T, sağ parmakların testinin karnına vurduğu sestir. Yavaşça dörde kadar say ve her sayıda bir kez vur. Sol elin beklesin.",
+     "bak": "Vuran yalnız sağ parmakların mı?",
+     "kontrol": "Dört ses eşit aralıkla geliyor.",
+     "kurtarma": "Hızlanıyorsan önce yalnız say, sonra vuruşu ekle.",
+     "ipucu": "Hafif ve eşit vur.",
+     "en": {
+      "baslik": "Fingers on the belly",
+      "anlatim": "T is the sound of your right fingers striking the belly of the pot. Count slowly to four and strike once on each number. Let the left hand wait.",
+      "bak": "Are only your right fingers striking?",
+      "kurtarma": "If you speed up, count first, then add the strokes.",
+      "ipucu": "Light and even."
+     },
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Avuçla ağzı kapat",
+     "anlatim": "D, sol avucun testinin ağzını kapattığı sestir. Birde ve üçte ağza vur, çizgide avucunu kaldır. Çizgi sustur. Ağız kapanıp açılınca içerideki hava başka bir ses verir.",
+     "bak": "Susta avucun ağızdan ayrılıyor mu?",
+     "kontrol": "D sesi, karna vurulan T sesinden kolayca ayırt ediliyor.",
+     "kurtarma": "Ses çıkmıyorsa avucunu ağzın kenarına değil tam üstüne getir.",
+     "ipucu": "Kapat, aç, kapat, aç.",
+     "en": {
+      "baslik": "Palm over the mouth",
+      "anlatim": "D is the sound of your left palm closing the mouth of the pot. Strike the mouth on one and three, and lift the palm on each dash. A dash is a rest. Closing and opening the mouth makes the air inside give a different sound.",
+      "bak": "Does your palm leave the mouth in the rests?",
+      "kurtarma": "If nothing sounds, bring your palm fully over the mouth, not just onto the edge.",
+      "ipucu": "Close, open, close, open."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gharha-2",
+   "enstruman": "gharha",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Eller konuşuyor",
+   "en": "The hands talk",
+   "alt": "Ağız ve karın sırayla",
+   "alt_en": "Mouth and belly in turn",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ağız, bir karın",
+     "anlatim": "Birde sol avuç, ikide sağ parmaklar, üçte sol, dörtte sağ. Yani D, T, D, T. İki el sırayla çalışır, hiç birlikte vurmaz.",
+     "bak": "Eller sırayla mı iniyor?",
+     "kontrol": "İki ayrı ses düzenli olarak yer değiştiriyor.",
+     "kurtarma": "Karışıyorsa vururken \"ağız, karın\" diye söyle.",
+     "ipucu": "Biri vurur, öteki hazırlanır.",
+     "en": {
+      "baslik": "Mouth, then belly",
+      "anlatim": "Left palm on one, right fingers on two, left on three, right on four. That is D, T, D, T. The hands take turns and never strike together.",
+      "bak": "Do the hands come down in turn?",
+      "kurtarma": "If it gets muddled, say \"mouth, belly\" as you strike.",
+      "ipucu": "One strikes, the other gets ready."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Başı belli et",
+     "anlatim": "Şimdi yalnız birde ağza vur; iki, üç ve dört karında kalsın. D, T, T, T. D sesi her turun başını gösterir.",
+     "bak": "D yalnız birde mi duyuluyor?",
+     "kontrol": "Dinleyen biri turun nerede başladığını anlayabiliyor.",
+     "kurtarma": "Kaybolursan dur, \"bir\" deyip yeniden D ile başla.",
+     "ipucu": "Bir numara hep ağızda.",
+     "en": {
+      "baslik": "Mark the start",
+      "anlatim": "Now strike the mouth only on one; two, three and four stay on the belly. D, T, T, T. The D shows where each round begins.",
+      "bak": "Is D heard only on one?",
+      "kurtarma": "If you get lost, stop, say \"one\" and start again with D.",
+      "ipucu": "Number one is always the mouth."
+     },
+     "hedef": {
+      "desen": "DTTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dörtte sus",
+     "anlatim": "D, T, T çal ve dörtte sus. Susta iki elin de havada kalsın. Sonra aynı turu bir kez daha çal.",
+     "bak": "Dörtte gerçekten sessizlik var mı?",
+     "kontrol": "İki turun arasında açık bir boşluk duyuluyor.",
+     "kurtarma": "Boşluğu dolduruyorsan dörtte \"sus\" diye fısılda.",
+     "ipucu": "Boşluk da kalıbın parçası.",
+     "en": {
+      "baslik": "Rest on four",
+      "anlatim": "Play D, T, T and rest on four. Keep both hands in the air during the rest. Then play the same round once more.",
+      "bak": "Is there real silence on four?",
+      "kurtarma": "If you fill the gap, whisper \"rest\" on four.",
+      "ipucu": "The gap belongs to the pattern."
+     },
+     "hedef": {
+      "desen": "DTT-DTT-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gharha-3",
+   "enstruman": "gharha",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Altı vuruşluk dadra",
+   "en": "Dadra in six",
+   "alt": "Üç artı üç say",
+   "alt_en": "Count three plus three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üç ve üç",
+     "anlatim": "Dadra, altı vuruşluk bir döngüdür ve üçerli iki eşit parçaya ayrılır. Pencaplı müzisyenler gharhada onu kullanır. Alıştırma için birde ve dörtte D, ötekilerde T çal.",
+     "bak": "Dördüncü vuruş yeni bir üçlü gibi mi başlıyor?",
+     "kontrol": "Altı vuruşun içinde iki küçük üçlü duyuluyor.",
+     "kurtarma": "Şaşırırsan \"bir iki üç, bir iki üç\" diye say.",
+     "ipucu": "D her üçlünün kapısı.",
+     "en": {
+      "baslik": "Three and three",
+      "anlatim": "Dadra is a cycle of six beats in two equal halves of three. Punjabi musicians use it on the gharha. For this exercise play D on one and four, and T on the others.",
+      "bak": "Does beat four start like a new group of three?",
+      "kurtarma": "If you slip, count \"one two three, one two three\".",
+      "ipucu": "D opens each three."
+     },
+     "hedef": {
+      "desen": "DTTDTT",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yalnız ilk kapı",
+     "anlatim": "Aynı altı vuruş, ama D şimdi yalnız birde. Dördüncü vuruş da karında, T. Döngü daha uzun duyulur, bu yüzden altıya kadar say.",
+     "bak": "Dörtte sol elin bekliyor mu?",
+     "kontrol": "D sesi altı vuruşta bir kez geliyor.",
+     "kurtarma": "Dörtte elin ağza kaçıyorsa sayarken \"dört\"ü fısılda.",
+     "ipucu": "Altıda bir ağız.",
+     "en": {
+      "baslik": "Only the first door",
+      "anlatim": "The same six beats, but now D comes only on one. Beat four is on the belly too, T. The cycle feels longer, so count all the way to six.",
+      "bak": "Does your left hand wait on four?",
+      "kurtarma": "If your hand slips to the mouth on four, whisper \"four\" as you count.",
+      "ipucu": "One mouth stroke in six."
+     },
+     "hedef": {
+      "desen": "DTTTTT",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlüde nefes",
+     "anlatim": "Bu alıştırmada her üçlünün ortası sus: birde D, ikide sus, üçte T; dörtte D, beşte sus, altıda T.",
+     "bak": "İki ve beşte eller havada mı?",
+     "kontrol": "Ritim \"uzun, kısa\" gibi sallanıyor.",
+     "kurtarma": "Sus kısalıyorsa ikide ve beşte sessizce başını salla.",
+     "ipucu": "D, bekle, T.",
+     "en": {
+      "baslik": "A breath in each three",
+      "anlatim": "In this exercise the middle of each three is a rest: D on one, rest on two, T on three; D on four, rest on five, T on six.",
+      "bak": "Are your hands in the air on two and five?",
+      "kurtarma": "If the rest shrinks, nod silently on two and five.",
+      "ipucu": "D, wait, T."
+     },
+     "hedef": {
+      "desen": "D-TD-T",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gharha-4",
+   "enstruman": "gharha",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sekiz vuruşluk keherva",
+   "en": "Keherwa in eight",
+   "alt": "Dört artı dört say",
+   "alt_en": "Count four plus four",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Önce el çırp",
+     "anlatim": "Keherva sekiz eşit vuruştur ve dörderli iki parçaya ayrılır. Göstermek için birde el çırpılır, beşte el havada sallanır. X el çırpma, çizgi sessiz sayıdır. Beşte elini salla.",
+     "bak": "Sekize kadar kesintisiz sayıyor musun?",
+     "kontrol": "El çırpma yalnız birde, sallama yalnız beşte.",
+     "kurtarma": "Sayıyı kaybedersen önce yalnız dörtlü iki grup say.",
+     "ipucu": "Bir çırp, beş salla.",
+     "en": {
+      "baslik": "Clap it first",
+      "anlatim": "Keherwa is eight equal beats in two parts of four. To show it, you clap on one and wave your hand on five. X is a clap, a dash is a silent count. Wave your hand on five.",
+      "bak": "Are you counting to eight without a break?",
+      "kurtarma": "If you lose count, just count two groups of four first.",
+      "ipucu": "Clap on one, wave on five."
+     },
+     "hedef": {
+      "vurus": "X - - - - - - -",
+      "tempo": 80,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki dörtlü",
+     "anlatim": "Testiye dön. Birde ve beşte ağza vur, öteki sayılarda karna. D iki kez, T altı kez gelir.",
+     "bak": "Beşinci vuruş D mi?",
+     "kontrol": "Sekiz vuruş iki eş dörtlü gibi duyuluyor.",
+     "kurtarma": "Beşi kaçırıyorsan ikinci dörtlüye yine \"bir\" diye başla.",
+     "ipucu": "Bir ve beş ağızda.",
+     "en": {
+      "baslik": "Two groups of four",
+      "anlatim": "Back to the pot. Strike the mouth on one and five, and the belly on the other counts. D comes twice and T six times.",
+      "bak": "Is beat five a D?",
+      "kurtarma": "If you miss five, start the second group by saying \"one\" again.",
+      "ipucu": "One and five on the mouth."
+     },
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Beşte boşluk",
+     "anlatim": "Aynı kalıpta beşinci vuruşu çalma. Birde D gelir, beşte yalnız sayarsın, kalanlar T olur. Ortadaki boşluk döngünün ikinci yarısını gösterir.",
+     "bak": "Beşte iki elin de havada mı?",
+     "kontrol": "Boşluktan sonra üç T sesi, ardından yeni D duyuluyor.",
+     "kurtarma": "Boşlukta hızlanıyorsan \"beş\"i yüksek sesle söyle.",
+     "ipucu": "Boşluğu acele geçme.",
+     "en": {
+      "baslik": "A gap on five",
+      "anlatim": "Leave out beat five in the same pattern. D comes on one, on five you only count, and the rest are T. The gap in the middle shows the second half of the cycle.",
+      "bak": "Are both hands in the air on five?",
+      "kurtarma": "If you rush the gap, say \"five\" out loud.",
+      "ipucu": "Do not hurry the gap."
+     },
+     "hedef": {
+      "desen": "DTTT-TTT",
+      "tempo": 80,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gharha-5",
+   "enstruman": "gharha",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Vuruşu ikiye böl",
+   "en": "Split the beat",
+   "alt": "Sayıların arasına \"ve\" koy",
+   "alt_en": "Put \"and\" between the counts",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ el iki kat",
+     "anlatim": "Her sayıyı ikiye böl: \"bir ve iki ve\". Sağ parmaklar hem sayıda hem \"ve\"de karna vurur. Dört sayıda sekiz T duyulur.",
+     "bak": "\"Ve\"ler sayıların tam ortasında mı?",
+     "kontrol": "Sekiz ses eşit aralıklı.",
+     "kurtarma": "Yetişemiyorsan tempoyu düşür, vuruşu küçült.",
+     "ipucu": "Küçük hareket, eşit aralık.",
+     "en": {
+      "baslik": "Double right hand",
+      "anlatim": "Split each count in two: \"one and two and\". The right fingers strike the belly on the number and on the \"and\". You hear eight Ts in four counts.",
+      "bak": "Are the \"ands\" exactly halfway?",
+      "kurtarma": "If you cannot keep up, slow down and make the strokes smaller.",
+      "ipucu": "Small motion, even spacing."
+     },
+     "hedef": {
+      "desen": "TTTTTTTT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa kısa",
+     "anlatim": "Birde D çal ve \"ve\"de bekle. İkide iki T çal: sayıda ve \"ve\"de. Üç bir gibi, dört iki gibidir.",
+     "bak": "D'den sonra kısa bir bekleme var mı?",
+     "kontrol": "Bir uzun, iki kısa ses art arda dönüyor.",
+     "kurtarma": "T'ler erken geliyorsa \"bir ve\"yi tamamen söyle.",
+     "ipucu": "Ağız bekler, parmaklar koşar.",
+     "en": {
+      "baslik": "Long, short short",
+      "anlatim": "Play D on one and wait on its \"and\". On two play two Ts, on the number and on the \"and\". Three is like one, four is like two.",
+      "bak": "Is there a short wait after D?",
+      "kurtarma": "If the Ts come early, say all of \"one and\".",
+      "ipucu": "The mouth waits, the fingers run."
+     },
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Arada ağız",
+     "anlatim": "Bu kez D iki yere gelir: birin başına ve üçün başına. Aradaki bütün yarım vuruşlar T olur. Yani D, T, T, T, D, T, T, T.",
+     "bak": "Sol el D'den hemen sonra kalkıyor mu?",
+     "kontrol": "T'ler D'nin iki yanında aynı hızda akıyor.",
+     "kurtarma": "Sol el geç kalıyorsa yalnız D'leri çalıp T'leri söyle.",
+     "ipucu": "Avuç dokunur ve kalkar.",
+     "en": {
+      "baslik": "Mouth in between",
+      "anlatim": "This time D comes in two places: at the start of one and at the start of three. Every other half beat is T. So D, T, T, T, D, T, T, T.",
+      "bak": "Does the left hand lift right after D?",
+      "kurtarma": "If the left is late, play only the Ds and speak the Ts.",
+      "ipucu": "The palm touches and lifts."
+     },
+     "hedef": {
+      "desen": "DTTTDTTT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "gharha-6",
+   "enstruman": "gharha",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir eşlik",
+   "en": "A small accompaniment",
+   "alt": "Döngüleri bir parçada birleştir",
+   "alt_en": "Join the cycles in one piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Parmaktaki yüzük",
+     "anlatim": "Bazı çalgıcılar sesi daha çekici kılmak için parmaklarına demir yüzük takar. Sen bu derslerde takma. Bir gharha kaydı bul ve karından gelen parlak vuruşu, ağızdan gelen dolgun sesten ayır.",
+     "bak": "Hangi sesin karından geldiğini seçebiliyor musun?",
+     "kontrol": "İki sesi dinlerken elinle ayrı ayrı gösterebiliyorsun.",
+     "kurtarma": "Seçemezsen kaydı yavaşlat ya da kısa bir bölümü yinele.",
+     "ipucu": "Parlak karın, dolgun ağız.",
+     "en": {
+      "baslik": "Rings on the fingers",
+      "anlatim": "Some players wear iron rings on their fingers to make the sound more attractive. Do not wear any in these lessons. Find a gharha recording and separate the bright strokes on the belly from the full sound of the mouth.",
+      "bak": "Can you pick out the sound from the belly?",
+      "kurtarma": "If not, slow the recording or repeat a short section.",
+      "ipucu": "Bright belly, full mouth."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Şarkıya yer bırak",
+     "anlatim": "Gharha şarkıya eşlik eder. İlk dört vuruşu çal: D, T, T, T. Sonraki dört vuruşta yalnız D çalıp üç vuruş sus. Şarkının sözü oraya sığar.",
+     "bak": "Üç susu tam sayıyor musun?",
+     "kontrol": "Dolu ve boş dörtlük birbirini izliyor.",
+     "kurtarma": "Erken giriyorsan boşlukta \"iki, üç, dört\" diye fısılda.",
+     "ipucu": "Boşluk şarkıcının.",
+     "en": {
+      "baslik": "Leave room for the song",
+      "anlatim": "The gharha accompanies singing. Play the first four beats: D, T, T, T. In the next four play only D and rest for three. The words of the song fit there.",
+      "bak": "Do you count all three rests?",
+      "kurtarma": "If you come in early, whisper \"two, three, four\" in the gap.",
+      "ipucu": "The gap belongs to the singer."
+     },
+     "hedef": {
+      "desen": "DTTTD---",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bitişli parça",
+     "anlatim": "Bu parça derslerin için yazıldı. İki kez D, T, T, T; sonra D, T, D, T; en sonda tek D ve üç sus. Toplam on altı vuruş.",
+     "bak": "Üçüncü dörtlükte eller sırayla mı?",
+     "kontrol": "Son D'den sonra sessizlik oluyor ve parça bitmiş duyuluyor.",
+     "kurtarma": "Takılırsan dörtlükleri tek tek çalış, sonra birleştir.",
+     "ipucu": "Son sesi bırak, dinle.",
+     "en": {
+      "baslik": "A piece with an ending",
+      "anlatim": "This piece was written for your lessons. Play D, T, T, T twice, then D, T, D, T, then a single D and three rests. Sixteen beats in all.",
+      "bak": "Do the hands alternate in the third group?",
+      "kurtarma": "If you stumble, practise each group of four alone, then join them.",
+      "ipucu": "Let the last sound go, and listen."
+     },
+     "hedef": {
+      "desen": "DTTTDTTTDTDTD---",
+      "tempo": 80,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

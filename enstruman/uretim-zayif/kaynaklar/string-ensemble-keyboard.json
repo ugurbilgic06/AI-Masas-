@@ -1,0 +1,91 @@
+{
+  "ses_araligi": {
+    "id": "string-ensemble-keyboard",
+    "alt": null,
+    "ust": null,
+    "dizi": null,
+    "kaynak": []
+  },
+  "teknik": [
+    {
+      "url": "https://vintagesynth.com/arp/solina-string-ensemble",
+      "neyi": "Eski synthesizer ansiklopedisi, Solina sayfası. 49 tuş, altı ses düğmesi, çello ve kontrbasın yalnız en kalın 20 tuşta ve tek sesli olması, öbürlerinin bütün klavyede çok sesli çalması, crescendo ve sustain length sürgüleri.",
+      "alinti": "The Cello and Contra-Bass sounds are monophonic and available only on the lower 20 keys of the keyboard.",
+      "dil": "en"
+    },
+    {
+      "url": "https://www.soundonsound.com/node/4911309",
+      "neyi": "Sound on Sound dergisi, Eminent 310 ve Solina yazısı. 1974, 49 tuş, altı ses, sesin yumuşak başlayıp tuş bırakılınca yavaşça sönmesi, üç gecikme yolu.",
+      "alinti": "allow you to ease in softly and swell, then die away gradually after releasing the keys",
+      "dil": "en"
+    },
+    {
+      "url": "https://dl.arturia.net/products/solina-v/manual/solina-v_Manual_2_10_1_EN.pdf",
+      "neyi": "Arturia'nın Solina V kullanım kılavuzu (yazılım uyarlaması). Crescendo, sustain length ve volume bass sürgülerinin görevi, çok sesliliğin nasıl elde edildiği.",
+      "alinti": "Adjusts the amount of time it takes the Upper instrument to fade out after a key is released",
+      "dil": "en"
+    },
+    {
+      "url": "https://www.adorama.com/col/productManuals/BE071AAM8US1.pdf",
+      "neyi": "Behringer Solina kullanım kılavuzu (yeni yapım). Altı ses düğmesi, crescendo ve sustain length sürgüleri, çello ve kontrbasın tek sesli olması.",
+      "alinti": "Adjust the time it takes for notes to fade after the keys are released",
+      "dil": "en"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/String_synthesizer",
+      "neyi": "Vikipedi (İngilizce). Yaylı synthesizerların 1970'lerde yaylı topluluğu taklit eden ayrı bir çalgı türü oluşu.",
+      "alinti": "The development of the string synthesizer was originally motivated by the need for a cheaper and more portable alternative to the Mellotron",
+      "dil": "en"
+    }
+  ],
+  "nota_kaynagi": [],
+  "ezgiler": [
+    {
+      "ders": "string-ensemble-keyboard-1",
+      "ezgi": "Kısa ve kuyruklu sesler",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "string-ensemble-keyboard-2",
+      "ezgi": "Akor alıştırmaları",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "string-ensemble-keyboard-3",
+      "ezgi": "Bas ve akor kalıpları",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    },
+    {
+      "ders": "string-ensemble-keyboard-4",
+      "ezgi": "Küçük sahne",
+      "durum": "özgün",
+      "kaynak": "Bu ders için yazıldı."
+    }
+  ],
+  "emin_olunmayan": [
+    "Kaynaklar klavyenin çalınışını (bölgeler, sürgüler) anlatır, oturuşu anlatmaz; derste oturuş ve parmak numarası verilmedi.",
+    "Klavyenin en kalın ve en ince tuşunun nota adı açılan kaynaklarda yok; bu yüzden nota adımı yazılmadı.",
+    "Dersler Solina modeline göredir; başka yaylı klavyelerde bölgeler ve düğme adları değişir.",
+    "Birer beyaz tuş atlayarak akor kurma genel klavye bilgisidir; bu çalgıya özgü bir kaynağı yoktur."
+  ],
+  "karar": {
+    "sonuc": "YETERLİ",
+    "tutus_ses": [
+      "https://vintagesynth.com/arp/solina-string-ensemble",
+      "https://www.soundonsound.com/node/4911309"
+    ],
+    "olcu": [
+      "https://vintagesynth.com/arp/solina-string-ensemble",
+      "https://www.soundonsound.com/node/4911309"
+    ],
+    "gerekce": "Tuşların hangi bölgesinin hangi sesi verdiği, sürgülerle ses kurma ve elektronik ses üretimi iki bağımsız kaynakta; 49 tuş ve en kalın 20 tuşluk bölge yazılı."
+  },
+  "acilamayan": [
+    "https://www.soundonsound.com/reviews/eminent-310-string-synthesizer",
+    "https://www.sweetwater.com/insync/arp-string-ensemble/",
+    "https://www.scribd.com/document/370991101/Solina-Manual"
+  ]
+}

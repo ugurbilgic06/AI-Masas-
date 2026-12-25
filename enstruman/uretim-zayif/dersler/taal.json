@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "taal-1",
+   "enstruman": "taal",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Çınlat ve kapat",
+   "en": "Ring and close",
+   "alt": "İki zil, iki ayrı ses",
+   "alt_en": "Two cymbals, two sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "İpten tut",
+     "anlatim": "Taal, iple bağlı iki küçük metal zildir; manjira ve kartal da denir. İpi iki elinde de başparmakla işaret parmağının arasına al, zilin göbeğine yakın tut. Sesi tizdir, kulağından uzakta çal.",
+     "bak": "Parmakların metale değil ipe mi tutunuyor?",
+     "kontrol": "Ziller parmaklarının altında serbestçe sallanıyor.",
+     "kurtarma": "Zil boğuk ses veriyorsa metali kavrayan parmağını ipe kaydır.",
+     "ipucu": "İpi tut, metali serbest bırak.",
+     "en": {
+      "baslik": "Hold the cord",
+      "anlatim": "The taal is two small metal cymbals joined by a cord, also called manjira or kartal. In each hand, take the cord between thumb and first finger, close to the boss of the cymbal. The sound is high, so play it away from your ears.",
+      "bak": "Are your fingers on the cord, not the metal?",
+      "kurtarma": "If it sounds choked, move the finger gripping the metal onto the cord.",
+      "ipucu": "Hold the cord, free the metal."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Açık ses",
+     "anlatim": "D açık, çınlayan sestir. Zilleri birbirine vur ve hemen ayır: sağ zil aşağı, sol zil yukarı gitsin. Birde ve üçte çal, ikide ve dörtte çınlamayı dinle.",
+     "bak": "Vuruştan sonra ziller ayrılıyor mu?",
+     "kontrol": "Ses susta da çınlamayı sürdürüyor.",
+     "kurtarma": "Ses hemen kesiliyorsa zilleri daha çabuk ayır.",
+     "ipucu": "Değ ve ayrıl.",
+     "en": {
+      "baslik": "The open sound",
+      "anlatim": "D is the open, ringing sound. Strike the cymbals together and part them at once: right one down, left one up. Play on one and three, and listen to the ring on two and four.",
+      "bak": "Do the cymbals part after the stroke?",
+      "kurtarma": "If the sound dies at once, part them more quickly.",
+      "ipucu": "Touch and part."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kapalı ses",
+     "anlatim": "T kapalı sestir. İki zili birbirine vur ve bitişik bırak. Çınlama olmaz, el çırpmaya benzeyen kısa bir ses çıkar. Birde ve üçte çal.",
+     "bak": "Ziller vuruştan sonra bitişik mi?",
+     "kontrol": "Kısa ve kuru bir ses duyuyorsun, arkasından çınlama gelmiyor.",
+     "kurtarma": "Çınlıyorsa zilleri birbirine değerken bir an beklet.",
+     "ipucu": "Değ ve kal.",
+     "en": {
+      "baslik": "The closed sound",
+      "anlatim": "T is the closed sound. Strike the two cymbals together and leave them touching. There is no ring, just a short sound like a clap. Play on one and three.",
+      "bak": "Do the cymbals stay together after the stroke?",
+      "kurtarma": "If it rings, let the cymbals rest against each other for a moment.",
+      "ipucu": "Touch and stay."
+     },
+     "hedef": {
+      "desen": "T-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "taal-2",
+   "enstruman": "taal",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Bir açık, bir kapalı",
+   "en": "One open, one closed",
+   "alt": "İki sesi sırayla çal",
+   "alt_en": "Alternate the two sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sırayla",
+     "anlatim": "Birde açık, ikide kapalı, üçte açık, dörtte kapalı: D, T, D, T. Bu kalıp bhajan denen ilahilerin eşliğinde çok kullanılır.",
+     "bak": "Her T, önceki çınlamayı kesiyor mu?",
+     "kontrol": "Uzun ve kısa sesler düzenli yer değiştiriyor.",
+     "kurtarma": "İki ses aynı çıkıyorsa D'de zilleri belirgin biçimde ayır.",
+     "ipucu": "Aç, kapat, aç, kapat.",
+     "en": {
+      "baslik": "Taking turns",
+      "anlatim": "Open on one, closed on two, open on three, closed on four: D, T, D, T. This pattern is very common when accompanying the devotional songs called bhajans.",
+      "bak": "Does each T cut off the ring before it?",
+      "kurtarma": "If both sound the same, part the cymbals more clearly on D.",
+      "ipucu": "Open, close, open, close."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İlk vuruş güçlü",
+     "anlatim": "Döngünün ilk vuruşu en güçlü olandır. Aynı kalıbı iki kez çal, birinci ve beşinci sesi biraz daha belirgin yap, ötekileri yumuşat.",
+     "bak": "Güçlü vuruş bağırmadan mı çıkıyor?",
+     "kontrol": "Dinleyen biri dörtlüğün başını seçebiliyor.",
+     "kurtarma": "Hepsi aynıysa önce bütün vuruşları hafiflet, sonra yalnız başı büyüt.",
+     "ipucu": "Güç başta, gerisi hafif.",
+     "en": {
+      "baslik": "Strong first beat",
+      "anlatim": "The first beat of a cycle has the most force. Play the same pattern twice, make the first and fifth sounds a little clearer and soften the others.",
+      "bak": "Is the strong beat clear without being harsh?",
+      "kurtarma": "If all are the same, lighten every stroke first and then grow only the first.",
+      "ipucu": "Weight at the start, the rest light."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkişer ikişer",
+     "anlatim": "Şimdi iki açık, iki kapalı: D, D, T, T. İkinci D'yi çalmadan önce ziller ayrılmış olmalı. Bu bir el alıştırmasıdır.",
+     "bak": "İki D de çınlıyor mu?",
+     "kontrol": "İki çınlayan sesi iki kuru ses izliyor.",
+     "kurtarma": "İkinci D boğuksa tempoyu yavaşlat.",
+     "ipucu": "Çın çın, tak tak.",
+     "en": {
+      "baslik": "Two and two",
+      "anlatim": "Now two open, two closed: D, D, T, T. The cymbals must already be apart before the second D. This is a hand exercise.",
+      "bak": "Do both Ds ring?",
+      "kurtarma": "If the second D is choked, slow down.",
+      "ipucu": "Ring ring, tap tap."
+     },
+     "hedef": {
+      "desen": "DDTT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "taal-3",
+   "enstruman": "taal",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Ünlü bir, iki, üç",
+   "en": "The famous one, two, three",
+   "alt": "Dört vuruşluk kirtan kalıbı",
+   "alt_en": "The four-beat kirtan pattern",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Önce el çırp",
+     "anlatim": "Kirtanda çok duyulan \"1-2-3\" aslında dört sayıdır. Say: \"bir, bekle, üç, dört\". Birde, üçte ve dörtte el çırp, ikide sus. Çizgi sustur.",
+     "bak": "İkide ellerin duruyor mu?",
+     "kontrol": "Bir ses, boşluk, sonra art arda iki ses duyuluyor.",
+     "kurtarma": "Boşluğu atlıyorsan ikide \"bekle\" de.",
+     "ipucu": "Bir, bekle, üç, dört.",
+     "en": {
+      "baslik": "Clap it first",
+      "anlatim": "The \"1-2-3\" heard so often in kirtan is really four counts. Say \"one, wait, three, four\". Clap on one, three and four, and rest on two. A dash is a rest.",
+      "bak": "Do your hands stop on two?",
+      "kurtarma": "If you skip the gap, say \"wait\" on two.",
+      "ipucu": "One, wait, three, four."
+     },
+     "hedef": {
+      "vurus": "X - X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Zillerle çal",
+     "anlatim": "Birde açık çal ve ikide çınlamaya bırak. Üçte ve dörtte kapalı çal. Yani D, sus, T, T.",
+     "bak": "Boşlukta zillerin ayrı mı?",
+     "kontrol": "Çınlama ikinci sayı boyunca sürüyor, sonra iki kuru ses geliyor.",
+     "kurtarma": "Çınlama erken kesiliyorsa T için zilleri üçe kadar birleştirme.",
+     "ipucu": "Çın, bekle, tak, tak.",
+     "en": {
+      "baslik": "Play it on the cymbals",
+      "anlatim": "Play open on one and let it ring through two. Play closed on three and four. So D, rest, T, T.",
+      "bak": "Are the cymbals apart in the gap?",
+      "kurtarma": "If the ring stops early, do not bring the cymbals together before three.",
+      "ipucu": "Ring, wait, tap, tap."
+     },
+     "hedef": {
+      "desen": "D-TT",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Durmadan dön",
+     "anlatim": "Aynı kalıbı üç kez kesmeden çal. Son T'den hemen sonra yeni D gelir. Hızını koru; kalıp ancak dönerse şarkıya yarar.",
+     "bak": "Turlar arasında ek boşluk oluşuyor mu?",
+     "kontrol": "Üç tur tek bir akış gibi duyuluyor.",
+     "kurtarma": "Tur sonunda duruyorsan son T ile yeni D'yi tek başına çalış.",
+     "ipucu": "Dörtten bire bekleme yok.",
+     "en": {
+      "baslik": "Keep it turning",
+      "anlatim": "Play the same pattern three times without a break. The new D comes right after the last T. Hold your speed; the pattern helps a song only if it keeps turning.",
+      "bak": "Does an extra gap creep in between rounds?",
+      "kurtarma": "If you stop at the end of a round, practise just the last T and the new D.",
+      "ipucu": "No waiting from four to one."
+     },
+     "hedef": {
+      "desen": "D-TTD-TTD-TT",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "taal-4",
+   "enstruman": "taal",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Üç vuruşluk dünya",
+   "en": "A world of three",
+   "alt": "Üçlü döngüler",
+   "alt_en": "Cycles of three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir açık, iki kapalı",
+     "anlatim": "Birde açık, ikide ve üçte kapalı: D, T, T. Altı vuruşluk dadra döngüsünün yavaş çalınışında işe yarar. Alıştırmada kalıbı iki kez çal.",
+     "bak": "Üçten sonra yeniden bire mi dönüyorsun?",
+     "kontrol": "Altı vuruşta iki çınlama duyuluyor.",
+     "kurtarma": "Dörde kayıyorsan \"bir iki üç\" diye yüksek sesle say.",
+     "ipucu": "Bir çın, iki tak.",
+     "en": {
+      "baslik": "One open, two closed",
+      "anlatim": "Open on one, closed on two and three: D, T, T. It is useful for the six-beat dadra cycle in a slow tempo. Play the pattern twice in this exercise.",
+      "bak": "Do you go back to one after three?",
+      "kurtarma": "If you drift into four, count \"one two three\" out loud.",
+      "ipucu": "One ring, two taps."
+     },
+     "hedef": {
+      "desen": "DTTDTT",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ortası boş",
+     "anlatim": "Birde açık, ikide sus, üçte kapalı: D, sus, T. Bengal'in ektal denen döngülerinde sevilen bir kalıptır. İki tur çal.",
+     "bak": "İkide çınlama sürüyor mu?",
+     "kontrol": "Uzun bir çınlama, ardından kısa bir kapanış duyuluyor.",
+     "kurtarma": "T erken geliyorsa ikide sessizce \"iki\" de.",
+     "ipucu": "Çın, uzat, tak.",
+     "en": {
+      "baslik": "Empty in the middle",
+      "anlatim": "Open on one, rest on two, closed on three: D, rest, T. It is a favourite pattern for the Bengali cycles called ektal. Play two rounds.",
+      "bak": "Does the ring last through two?",
+      "kurtarma": "If T comes early, say \"two\" silently on two.",
+      "ipucu": "Ring, hold, tap."
+     },
+     "hedef": {
+      "desen": "D-TD-T",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Halk ezgisine",
+     "anlatim": "Birde ve ikide açık, üçte kapalı: D, D, T. Altı vuruşluk halk şarkılarına yakışan bir seçimdir. İki tur çal.",
+     "bak": "İkinci D için ziller yeniden ayrılıyor mu?",
+     "kontrol": "İki çınlamayı bir kuru ses kesiyor.",
+     "kurtarma": "D'ler birbirine yapışıyorsa daha küçük ve hafif vur.",
+     "ipucu": "Çın, çın, tak.",
+     "en": {
+      "baslik": "For a folk song",
+      "anlatim": "Open on one and two, closed on three: D, D, T. It is a good choice for folk songs with a six-beat rhythm. Play two rounds.",
+      "bak": "Do the cymbals part again for the second D?",
+      "kurtarma": "If the Ds run together, strike smaller and lighter.",
+      "ipucu": "Ring, ring, tap."
+     },
+     "hedef": {
+      "desen": "DDTDDT",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "taal-5",
+   "enstruman": "taal",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yarım vuruşlar",
+   "en": "Half beats",
+   "alt": "Bir sayıya iki ses sığdır",
+   "alt_en": "Fit two sounds into one count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sekiz açık ses",
+     "anlatim": "Her sayıyı ikiye böl: \"bir ve iki ve\". Hem sayıda hem \"ve\"de açık çal. Dört sayıda sekiz D duyulur.",
+     "bak": "\"Ve\"ler sayıların tam ortasında mı?",
+     "kontrol": "Sekiz çınlama eşit aralıkla geliyor.",
+     "kurtarma": "Kollar yoruluyorsa hareketi küçült ve biraz dinlen.",
+     "ipucu": "Küçük hareket yeter.",
+     "en": {
+      "baslik": "Eight open sounds",
+      "anlatim": "Split each count in two: \"one and two and\". Play open on the number and on the \"and\". You hear eight Ds in four counts.",
+      "bak": "Are the \"ands\" exactly halfway?",
+      "kurtarma": "If your arms tire, make the motion smaller and rest a little.",
+      "ipucu": "A small motion is enough."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Açık sayı, kapalı ve",
+     "anlatim": "Sayılarda açık, \"ve\"lerde kapalı çal: D, T, D, T, D, T, D, T. İkinci dersin kalıbı şimdi iki kat hızlı akıyor.",
+     "bak": "T'ler hep \"ve\"ye mi düşüyor?",
+     "kontrol": "Dört sayının her birinde bir çın, bir tak var.",
+     "kurtarma": "Karışıyorsa önce sözle \"çın tak\" de.",
+     "ipucu": "Sayı çın, \"ve\" tak.",
+     "en": {
+      "baslik": "Open number, closed and",
+      "anlatim": "Play open on the numbers and closed on the \"ands\": D, T, D, T, D, T, D, T. The pattern of lesson two now runs twice as fast.",
+      "bak": "Do the Ts always land on \"and\"?",
+      "kurtarma": "If it blurs, say \"ring tap\" first.",
+      "ipucu": "Number rings, \"and\" taps."
+     },
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve kısa",
+     "anlatim": "Birde D çal, çınlasın. İkide iki T: sayıda ve \"ve\"de. Üç bir gibi, dört iki gibi. Bu, el için yazılmış bir alıştırmadır.",
+     "bak": "D'nin çınlaması tam bir sayı sürüyor mu?",
+     "kontrol": "Bir uzun çınlamayı iki kısa ses izliyor, sonra yineleniyor.",
+     "kurtarma": "T'ler acele ediyorsa \"iki ve\"yi söyleyerek çal.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "Long and short",
+      "anlatim": "Play D on one and let it ring. On two play two Ts, on the number and on the \"and\". Three is like one, four is like two. This is an exercise written for the hands.",
+      "bak": "Does the ring of D last a full count?",
+      "kurtarma": "If the Ts hurry, say \"two and\" as you play.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "taal-6",
+   "enstruman": "taal",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Kirtana eşlik",
+   "en": "Accompany a kirtan",
+   "alt": "Kalıpları birleştir",
+   "alt_en": "Join the patterns",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Dinle ve bul",
+     "anlatim": "Taal ibadet şarkılarında sıkça duyulur; dinlerken bu yere saygı göster. Bir bhajan ya da kirtan kaydı aç. Güçlü ilk vuruşu bul ve elinle dizine hafifçe dokun.",
+     "bak": "Dizine hep aynı yerde mi dokunuyorsun?",
+     "kontrol": "Birkaç tur boyunca başı kaybetmeden izleyebiliyorsun.",
+     "kurtarma": "Kaybolursan zillerin çınladığı yeri bekle.",
+     "ipucu": "Önce kulak, sonra el.",
+     "en": {
+      "baslik": "Listen and find it",
+      "anlatim": "The taal is often heard in songs of worship, so listen with respect. Play a recording of a bhajan or kirtan. Find the strong first beat and tap your knee lightly.",
+      "bak": "Do you always tap in the same place?",
+      "kurtarma": "If you get lost, wait for the point where the cymbals ring.",
+      "ipucu": "Ear first, then hand."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ters çevrilmiş kalıp",
+     "anlatim": "Birde kapalı, ikide sus, üçte ve dörtte açık: T, sus, D, D. Hızlı döngülerde kullanılır. Susta ziller bitişik beklesin, üçte ayrılsın.",
+     "bak": "İkide ziller birbirine değiyor mu?",
+     "kontrol": "Kuru bir ses, sessizlik, sonra iki çınlama duyuluyor.",
+     "kurtarma": "Susta ses sızıyorsa T'den sonra zilleri oynatma.",
+     "ipucu": "Tak, bekle, çın, çın.",
+     "en": {
+      "baslik": "The pattern reversed",
+      "anlatim": "Closed on one, rest on two, open on three and four: T, rest, D, D. It is used for faster cycles. Let the cymbals wait together in the rest and part on three.",
+      "bak": "Are the cymbals touching on two?",
+      "kurtarma": "If sound leaks into the rest, keep the cymbals still after T.",
+      "ipucu": "Tap, wait, ring, ring."
+     },
+     "hedef": {
+      "desen": "T-DD",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük eşlik",
+     "anlatim": "Bu parça derslerin için yazıldı. İki kez D, sus, T, T; bir kez D, T, D, T; sonunda tek D ve üç sus. Toplam on altı vuruş.",
+     "bak": "Kalıp değişirken hızın aynı mı?",
+     "kontrol": "Son çınlama kendiliğinden sönüyor.",
+     "kurtarma": "Geçişte takılıyorsan yalnız ikinci ve üçüncü dörtlüğü birleştir.",
+     "ipucu": "Son sesi kapatma, dinle.",
+     "en": {
+      "baslik": "A small accompaniment",
+      "anlatim": "This piece was written for your lessons. Play D, rest, T, T twice; D, T, D, T once; then a single D and three rests. Sixteen beats in all.",
+      "bak": "Is your speed the same when the pattern changes?",
+      "kurtarma": "If the change trips you, join only the second and third groups.",
+      "ipucu": "Do not damp the last sound, listen."
+     },
+     "hedef": {
+      "desen": "D-TTD-TTDTDTD---",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

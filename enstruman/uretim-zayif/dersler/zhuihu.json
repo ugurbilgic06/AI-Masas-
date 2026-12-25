@@ -1,0 +1,466 @@
+{
+  "dersler": [
+    {
+      "id": "zhuihu-1",
+      "enstruman": "zhuihu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Yayla çalınan sanxian",
+      "en": "A sanxian with a bow",
+      "alt": "Tutuş ve iki boş tel",
+      "alt_en": "Holding it, and the two open strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Tuşeli bir yaylı",
+          "anlatim": "Zhuihunun sapı, mızrapla çalınan sanxianın sapına benzer; perdesiz bir tuşesi vardır. Otur, çalgıyı bacağının üstüne koy. Sol elin sapı tutup tele basar, sağ elin yayı çeker. Çalgıyı ve yayı böyle yerleştir.",
+          "bak": "Sol elin tuşe boyunca kayabiliyor mu?",
+          "kontrol": "Çalgı bacağında duruyor, iki elin de serbest.",
+          "kurtarma": "Sap elinden kayıyorsa gövdeyi biraz daha kendine yaklaştır.",
+          "ipucu": "Sol el sapta, sağ el yayda.",
+          "en": {
+            "baslik": "A bowed lute with a fingerboard",
+            "anlatim": "The neck of the zhuihu resembles that of the plucked sanxian, with a fretless fingerboard. Sit and place the instrument on your leg. Your left hand holds the neck and presses the strings, your right hand draws the bow. Set up like this.",
+            "bak": "Can your left hand slide along the fingerboard?",
+            "kurtarma": "If the neck slips, bring the body a little closer to you.",
+            "ipucu": "Left hand on the neck, right hand on the bow."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın tel: La",
+          "anlatim": "Kalın tel La (A3), ince tel Re (D4) akortludur. Akort cihazıyla bak ve teli zorlayarak germe. Sol elinle basmadan kalın telde iki uzun La çal; her biri dört vuruş sürsün.",
+          "bak": "La baştan sona aynı güçte mi?",
+          "kontrol": "Kalın, sürekli bir ses iki kez duyuluyor.",
+          "kurtarma": "Ses titriyorsa yayı daha yavaş çek.",
+          "ipucu": "Önce uzun ve sakin.",
+          "en": {
+            "baslik": "Low string: A",
+            "anlatim": "The low string is A (A3), the high one D (D4). Check with a tuner and don't force a string tighter. Without pressing, play two long As on the low string, four beats each.",
+            "bak": "Is the A equally strong from start to end?",
+            "kurtarma": "If it shakes, draw the bow more slowly.",
+            "ipucu": "Long and calm first."
+          },
+          "hedef": {
+            "notalar": "A3 A3",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce tel: Re",
+          "anlatim": "Şimdi ince tele geç. Üç vuruş Re çal, bir vuruş sus; bunu iki kez yap. Zhuihunun sesi insan sesine benzetilir; Re'yi bir şarkıcının uzun hecesi gibi düşün.",
+          "bak": "Re'yi sustan hemen önce yumuşakça bitirdin mi?",
+          "kontrol": "Re, La'dan ince ve ikisi kolayca ayrılıyor.",
+          "kurtarma": "Öbür tel karışıyorsa yayı durdurup ince tele yeniden yasla.",
+          "ipucu": "Tel de şarkı söyler.",
+          "en": {
+            "baslik": "High string: D",
+            "anlatim": "Now move to the high string. Play D for three beats and rest for one; do it twice. The zhuihu is praised for imitating voices, so think of the D as a singer's long syllable.",
+            "bak": "Did you end the D gently before the rest?",
+            "kurtarma": "If the other string mixes in, stop and set the bow on the high string again.",
+            "ipucu": "Strings can sing too."
+          },
+          "hedef": {
+            "notalar": "D4 - D4 -",
+            "sureler": "3 1 3 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "zhuihu-2",
+      "enstruman": "zhuihu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dörtlü aralığın iki ucu",
+      "en": "Two ends of a fourth",
+      "alt": "Tel değiştirme ve üçlü sayış",
+      "alt_en": "Changing strings and counting in three",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Adım adım tel değiştir",
+          "anlatim": "La ile Re arasındaki uzaklık dörtlüdür. İki La, iki Re çal; sonra aynısını tekrarla. Sesler birer vuruş. Tel değişirken sol elin yerinde kalsın.",
+          "bak": "Değişim anında iki tel birlikte ötüyor mu?",
+          "kontrol": "İki kalın, iki ince ses düzenle dönüyor.",
+          "kurtarma": "Ötüyorsa tel değişiminde yayı bir an hafiflet.",
+          "ipucu": "İki kalın, iki ince.",
+          "en": {
+            "baslik": "Change strings step by step",
+            "anlatim": "The distance between A and D is a fourth. Play two As and two Ds, then repeat. One beat each. Keep your left hand still while the string changes.",
+            "bak": "Do both strings ring at the moment of change?",
+            "kurtarma": "If so, lighten the bow for an instant as you change.",
+            "ipucu": "Two low, two high."
+          },
+          "hedef": {
+            "notalar": "A3 A3 D4 D4 A3 A3 D4 D4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üçe kadar say",
+          "anlatim": "Şimdi üçlü say: birde La, ikide ve üçte Re. İlk vuruşu biraz daha dolgun çal. İki ölçü boyunca bir kalın, iki ince ses gelir.",
+          "bak": "Birinci vuruş ötekilerden dolgun mu?",
+          "kontrol": "Kalıp sallanan bir yürüyüş gibi duyuluyor.",
+          "kurtarma": "Dörtlü saymaya kayıyorsan “bir iki üç”ü sesli say.",
+          "ipucu": "Kalın ses hep birde.",
+          "en": {
+            "baslik": "Count to three",
+            "anlatim": "Now count in three: A on one, D on two and three. Make the first beat a little fuller. For two bars you get one low and two high notes.",
+            "bak": "Is beat one fuller than the others?",
+            "kurtarma": "If you slip into counting four, say \"one two three\" aloud.",
+            "ipucu": "The low note is always on one."
+          },
+          "hedef": {
+            "notalar": "A3 D4 D4 A3 D4 D4",
+            "sureler": "1 1 1 1 1 1",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ince, kısa kalın",
+          "anlatim": "Re'yi üç vuruş tut, La'yı bir vuruşta geç ve yeniden Re'ye dön. Sonunda iki vuruş sus. Uzun ses için yayını idareli kullan.",
+          "bak": "Kısa La'dan sonra Re hemen geliyor mu?",
+          "kontrol": "Uzun, kısa, uzun; ardından sessizlik.",
+          "kurtarma": "Yay yetmiyorsa Re'ye yayın başından başla.",
+          "ipucu": "Uzunda yayı sakla.",
+          "en": {
+            "baslik": "Long high, short low",
+            "anlatim": "Hold D for three beats, pass through A in one, and return to D. Rest for two beats at the end. Save your bow for the long note.",
+            "bak": "Does the D return right after the short A?",
+            "kurtarma": "If you run out of bow, start the D from the very end of the bow.",
+            "ipucu": "Save bow on the long note."
+          },
+          "hedef": {
+            "notalar": "D4 A3 D4 -",
+            "sureler": "3 1 2 2",
+            "tempo": 63
+          }
+        }
+      ]
+    },
+    {
+      "id": "zhuihu-3",
+      "enstruman": "zhuihu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Uzun, kısa, kopuk",
+      "en": "Long, short, detached",
+      "alt": "Üç ayrı yay biçimi",
+      "alt_en": "Three kinds of bow stroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Uzun yay",
+          "anlatim": "Zhuihuda uzun yay en çok kullanılan yaylardandır. İnce telde yayı sağa çekerken üç say, sola iterken üç say. Böylece üçer vuruşluk iki uzun Re çalarsın.",
+          "bak": "Yayın çoğunu kullandın mı?",
+          "kontrol": "İki uzun ses arasında yalnız yön değişiyor.",
+          "kurtarma": "Ses sönerse yayı biraz daha hızlı götür.",
+          "ipucu": "Bir yön, üç vuruş.",
+          "en": {
+            "baslik": "Long bow",
+            "anlatim": "The long bow is one of the most used strokes on the zhuihu. On the high string count three while pulling the bow right, then three while pushing it left. That gives two long Ds of three beats each.",
+            "bak": "Did you use most of the bow?",
+            "kurtarma": "If the sound fades, move the bow a little faster.",
+            "ipucu": "One direction, three beats."
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "3 3",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa yay",
+          "anlatim": "Şimdi her vuruşa bir kısa yay. A yayı sağa çek, Y sola it demektir: çek, it, çek, it. Yayın küçük bir parçasında kal. Kolun değil, bileğin çalışsın.",
+          "bak": "Yay küçük bir alanda mı kalıyor?",
+          "kontrol": "Dört kısa ses eşit aralıklarla geliyor.",
+          "kurtarma": "Dağılıyorsan tempoyu düşür.",
+          "ipucu": "Küçük hareket, net ses.",
+          "en": {
+            "baslik": "Short bow",
+            "anlatim": "Now one short bow per beat. A means pull right, Y push left: pull, push, pull, push. Stay within a small part of the bow. Let the wrist work, not the whole arm.",
+            "bak": "Does the bow stay in a small area?",
+            "kurtarma": "If it falls apart, slow down.",
+            "ipucu": "Small motion, clear sound."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 76,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kopuk yay",
+          "anlatim": "Son biçimde ses kısa kesilir ve ardından boşluk gelir: çek, sus, it, sus, çek, it, çek, sus. Susta yayı durdur ama telde bırak.",
+          "bak": "Suslarda tel gerçekten sessiz mi?",
+          "kontrol": "Önce iki ayrı ses, sonra üç sesli bir küme.",
+          "kurtarma": "Ses uzuyorsa yayı erken durdur.",
+          "ipucu": "Kes ve bekle.",
+          "en": {
+            "baslik": "Detached bow",
+            "anlatim": "In the last kind the note is cut short and followed by a gap: pull, rest, push, rest, pull, push, pull, rest. Stop the bow in the rests but leave it on the string.",
+            "bak": "Is the string really silent in the rests?",
+            "kurtarma": "If the sound runs on, stop the bow earlier.",
+            "ipucu": "Cut and wait."
+          },
+          "hedef": {
+            "vurus": "A - Y - A Y A -",
+            "tempo": 80,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "zhuihu-4",
+      "enstruman": "zhuihu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Ayağın da çalıyor",
+      "en": "Your foot plays too",
+      "alt": "Bir ayakla tahta vuruşu eklemek",
+      "alt_en": "Adding a woodblock beat with one foot",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Yalnız ayak",
+          "anlatim": "Zhuizi ezgicileri hem çalar hem söyler, hem de ayaklarıyla tahta bir vurmalıya vurur. Sende tahta yoksa ayağını yere hafifçe vur. T ayak vuruşudur: birde sus, ikide T, üçte sus, dörtte T.",
+          "bak": "Topuğun yerde kalıyor mu?",
+          "kontrol": "Ayağın hep ikide ve dörtte düşüyor.",
+          "kurtarma": "Şaşırırsan önce ellerini çırparak say.",
+          "ipucu": "Ayak ikide ve dörtte.",
+          "en": {
+            "baslik": "Foot alone",
+            "anlatim": "Zhuizi performers play and sing at once, and work a wooden clapper with a foot as well. If you have none, tap your foot lightly on the floor. T is the foot: rest on one, T on two, rest on three, T on four.",
+            "bak": "Does your heel stay on the floor?",
+            "kurtarma": "If you get lost, clap the count with your hands first.",
+            "ipucu": "Foot on two and four."
+          },
+          "hedef": {
+            "desen": "-T-T-T-T",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yay birde, ayak ikide",
+          "anlatim": "D kalın telde kısa bir yay, T ayak olsun. Sırayla çal: D birde, T ikide, D üçte, T dörtte. İkisi hiç üst üste gelmez.",
+          "bak": "Ayağın yayla birlikte düşüyor mu?",
+          "kontrol": "Yay ve ayak sırayla konuşuyor.",
+          "kurtarma": "Üst üste geliyorlarsa daha yavaş say.",
+          "ipucu": "El, ayak, el, ayak.",
+          "en": {
+            "baslik": "Bow on one, foot on two",
+            "anlatim": "Let D be a short bow on the low string and T the foot. Alternate: D on one, T on two, D on three, T on four. They never fall together.",
+            "bak": "Does your foot drop together with the bow?",
+            "kurtarma": "If they collide, count more slowly.",
+            "ipucu": "Hand, foot, hand, foot."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç yay, bir ayak",
+          "anlatim": "Şimdi kalıp değişir: D, D, D, T. Üç vuruş yay, dördüncüde yalnız ayak. Bu kalıp bu ders için yazılmış bir alıştırmadır.",
+          "bak": "Dördüncü vuruşta yay duruyor mu?",
+          "kontrol": "Ayak her dördüncü vuruşta tek başına duyuluyor.",
+          "kurtarma": "Ayağın erken geliyorsa sayıyı yüksek sesle söyle.",
+          "ipucu": "Üç el, bir ayak.",
+          "en": {
+            "baslik": "Three bows, one foot",
+            "anlatim": "The pattern changes: D, D, D, T. Three beats of bow, and only the foot on four. This pattern is an exercise written for this lesson.",
+            "bak": "Does the bow stop on beat four?",
+            "kurtarma": "If your foot comes early, count out loud.",
+            "ipucu": "Three hands, one foot."
+          },
+          "hedef": {
+            "desen": "DDDTDDDT",
+            "tempo": 72,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "zhuihu-5",
+      "enstruman": "zhuihu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kayan ses",
+      "en": "The sliding note",
+      "alt": "Perdesiz tuşede insan sesi gibi kaymak",
+      "alt_en": "Gliding like a voice on a fretless fingerboard",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Basmadan kay",
+          "anlatim": "Zhuihuda perde olmadığı için parmak tuşe boyunca kesintisiz kayabilir; büyük kaymalar bu çalgının belirgin özelliğidir. Yay çekmeden işaret parmağını ince tele hafifçe koy, aşağı ve yukarı kaydır. Parmağın acırsa bırak ve dinlen.",
+          "bak": "Parmağın takılmadan gidip geliyor mu?",
+          "kontrol": "Parmağın telden ayrılmadan uzun bir yol gidiyor.",
+          "kurtarma": "Takılıyorsa baskıyı azalt.",
+          "ipucu": "Hafif bas, uzun kay.",
+          "en": {
+            "baslik": "Slide without playing",
+            "anlatim": "With no frets, a finger can glide along the zhuihu's fingerboard without a break, and wide slides are a hallmark of the instrument. Without bowing, rest your index finger lightly on the high string and slide it down and up. If the finger hurts, let go and rest.",
+            "bak": "Does the finger travel without catching?",
+            "kurtarma": "If it catches, press less.",
+            "ipucu": "Press lightly, slide far."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir vuruşta bir kayma",
+          "anlatim": "X bir vuruş süren tek yay ve tek kaymadır, çizgide sus. İnce telde birde parmağını gövdeye doğru yavaşça kaydır, ikide sus. Üçte geri kaydır, dörtte sus.",
+          "bak": "Ses basamaksız mı değişiyor?",
+          "kontrol": "Birde ses inceliyor, üçte kalınlaşıyor.",
+          "kurtarma": "Basamak duyuyorsan parmağını hiç durdurma.",
+          "ipucu": "Merdiven değil, rampa.",
+          "en": {
+            "baslik": "One slide per beat",
+            "anlatim": "X is one bow and one slide lasting a beat; rest on the dash. On the high string slowly slide your finger toward the body on one and rest on two. Slide back on three and rest on four.",
+            "bak": "Does the pitch change without steps?",
+            "kurtarma": "If you hear steps, never let the finger stop.",
+            "ipucu": "A ramp, not a staircase."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 46,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Gülen kaymalar",
+          "anlatim": "Çalgıcılar zhuihuda aşağı doğru kısa kaymalarla gülüşü taklit eder. Her X'te parmağını ince bir yerde başlatıp saplı uca doğru hızla kaydır: üç kısa kayma, bir sus.",
+          "bak": "Her kayma aşağı mı iniyor?",
+          "kontrol": "Üç kısa “ha” gibi ses, sonra bir boşluk.",
+          "kurtarma": "Ses inceliyorsa kaydırma yönünü ters çevir.",
+          "ipucu": "Ha, ha, ha, sus.",
+          "en": {
+            "baslik": "Laughing slides",
+            "anlatim": "Players imitate laughter on the zhuihu with short downward slides. On each X start high and quickly slide toward the head of the neck: three short slides, one rest.",
+            "bak": "Does every slide go down?",
+            "kurtarma": "If the pitch rises, reverse the direction of the slide.",
+            "ipucu": "Ha, ha, ha, rest."
+          },
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "zhuihu-6",
+      "enstruman": "zhuihu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Çalgıyla konuş",
+      "en": "Talk with the strings",
+      "alt": "Soru, yanıt ve kendi küçük sahnen",
+      "alt_en": "Question, answer and a small scene of your own",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kalın sesli kişi",
+          "anlatim": "İki kişilik bir sahne kuralım. Kalın sesli kişi boş La telinde konuşur: iki kısa, bir uzun, bir sus. Her sesi ayrı bir yayla çal.",
+          "bak": "Uzun ses iki vuruş sürüyor mu?",
+          "kontrol": "Cümle kısa, kısa, uzun diye bitiyor.",
+          "kurtarma": "Kısa sesler uzuyorsa yayı küçült.",
+          "ipucu": "Kısa, kısa, uzun, sus.",
+          "en": {
+            "baslik": "The low-voiced person",
+            "anlatim": "Let's build a scene for two. The low-voiced person speaks on the open A string: two short, one long, one rest. Use a separate bow for each note.",
+            "bak": "Does the long note last two beats?",
+            "kurtarma": "If the short notes drag, use less bow.",
+            "ipucu": "Short, short, long, rest."
+          },
+          "hedef": {
+            "notalar": "A3 A3 A3 -",
+            "sureler": "1 1 2 1",
+            "tempo": 69
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce sesli kişi",
+          "anlatim": "İnce sesli kişi Re telinde yanıtlar, ama ritmi ters: önce uzun, sonra iki kısa, bir sus. İkisinin farklı karakterde duyulmasına çalış.",
+          "bak": "Yanıt uzun sesle mi başlıyor?",
+          "kontrol": "Uzun, kısa, kısa; ince ve canlı.",
+          "kurtarma": "Karışıyorsa ritmi önce “taaa ta ta” diye söyle.",
+          "ipucu": "Uzun, kısa, kısa, sus.",
+          "en": {
+            "baslik": "The high-voiced person",
+            "anlatim": "The high-voiced person answers on the D string with the rhythm reversed: long first, then two short, one rest. Try to give each a different character.",
+            "bak": "Does the answer begin with the long note?",
+            "kurtarma": "If you mix them up, first say \"taaa ta ta\".",
+            "ipucu": "Long, short, short, rest."
+          },
+          "hedef": {
+            "notalar": "D4 D4 D4 -",
+            "sureler": "2 1 1 1",
+            "tempo": 69
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Karşılıklı konuşma",
+          "anlatim": "İki kişiyi sırayla konuştur: La, La, uzun La; ardından uzun Re, Re, Re. Arada sus yok. Tel değişince karakter de değişsin.",
+          "bak": "Ortadaki tel değişimi temiz mi?",
+          "kontrol": "İki ses sanki birbirine cevap veriyor.",
+          "kurtarma": "Takılırsan iki yarıyı ayrı ayrı çal.",
+          "ipucu": "Kalın sorar, ince yanıtlar.",
+          "en": {
+            "baslik": "The conversation",
+            "anlatim": "Let the two speak in turn: A, A, long A; then long D, D, D. No rest between them. When the string changes, let the character change too.",
+            "bak": "Is the string change in the middle clean?",
+            "kurtarma": "If you stumble, play each half separately.",
+            "ipucu": "Low asks, high answers."
+          },
+          "hedef": {
+            "notalar": "A3 A3 A3 D4 D4 D4",
+            "sureler": "1 1 2 2 1 1",
+            "tempo": 69
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi sahnen",
+          "anlatim": "Bir kapı gıcırtısı, bir kuş ya da gülen biri seç ve kaymalarla taklit et. Sonra La ve Re ile kısa bir cümle ekle. Bu çalgının ustaları insan ve hayvan seslerini taklit etmeyi sever.",
+          "bak": "Dinleyen biri neyi taklit ettiğini anlar mı?",
+          "kontrol": "Sahnenin bir taklidi, bir de cümlesi var.",
+          "kurtarma": "Fikir bulamazsan kendi adını çalgıya söylet.",
+          "ipucu": "Önce taklit, sonra cümle.",
+          "en": {
+            "baslik": "Your own scene",
+            "anlatim": "Pick a creaking door, a bird or someone laughing and imitate it with slides. Then add a short phrase on A and D. Masters of this instrument love to imitate people and animals.",
+            "bak": "Would a listener guess what you are imitating?",
+            "kurtarma": "If you have no idea, make the instrument say your name.",
+            "ipucu": "Imitate first, then speak."
+          }
+        }
+      ]
+    }
+  ]
+}

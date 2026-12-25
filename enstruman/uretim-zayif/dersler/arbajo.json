@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "arbajo-1",
+      "enstruman": "arbajo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kucakta dik duran lavta",
+      "en": "The lute that stands on the lap",
+      "alt": "Tutuş, mızrap ve dört açık tel",
+      "alt_en": "Hold, plectrum and four open strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dik tut, kucağına koy",
+          "anlatim": "Otur ve arbajonun deri kaplı gövdesini kucağına yerleştir. Sap yukarı baksın. Bugün gitar gibi yatay tutan da var, ama geleneksel tutuş dik duruştur. Tahta mızrabı öbür eline al.",
+          "bak": "Gövde kucağında, sap yukarıda mı?",
+          "kontrol": "Çalgı devrilmeden dik duruyor.",
+          "kurtarma": "Kayıyorsa sapı boş elinle destekle.",
+          "ipucu": "Gövde kucakta, baş yukarıda.",
+          "en": {
+            "baslik": "Upright on the lap",
+            "anlatim": "Sit down and rest the skin-covered body of the arbajo on your lap with the neck pointing up. Some players today hold it flat like a guitar, but the traditional hold is upright. Take the wooden plectrum in the other hand.",
+            "bak": "Is the body on your lap and the neck up?",
+            "kurtarma": "If it slips, steady the neck with your free hand.",
+            "ipucu": "Body on the lap, head in the air."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört teli tanı",
+          "anlatim": "Dört teli kalından inceye tek tek çal: kalın Do, orta Do, Sol, ince Do. Her sesi iki vuruş çınlat. Akort ederken teli yavaş ger; çok gerilen tel kopabilir, yüzünü uzak tut.",
+          "bak": "Birinci ve dördüncü tel aynı adın kalını ile incesi mi?",
+          "kontrol": "Dört ses kalından inceye sıralanıyor.",
+          "kurtarma": "Sıra karışırsa telleri önce adıyla söyle.",
+          "ipucu": "Do, Do, Sol, Do.",
+          "hedef": {
+            "notalar": "C2 C3 G3 C4",
+            "sureler": "2 2 2 2",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Meet the four strings",
+            "anlatim": "Play the four strings one by one from low to high: low C, middle C, G, high C. Let each ring for two beats. When tuning, tighten slowly; an overtight string can snap, so keep your face away.",
+            "bak": "Are the first and last strings the low and high of one name?",
+            "kurtarma": "If the order slips, say the string names first.",
+            "ipucu": "C, C, G, C."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hepsine birden vur",
+          "anlatim": "Mızrabı dört telin üstünden tek hareketle geçir. Birde ve üçte çal, ikide ve dörtte bekle. Kalıbı iki kez yap. X bir geçiş, çizgi beklemedir.",
+          "bak": "Dört tel de ses veriyor mu?",
+          "kontrol": "Her geçişte dolgun tek bir ses duyuluyor.",
+          "kurtarma": "Tek tek duyuluyorsa mızrabı daha hızlı geçir.",
+          "ipucu": "Dört tel, tek süpürüş.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "All of them at once",
+            "anlatim": "Sweep the plectrum across all four strings in one move. Play on one and three, wait on two and four. Do the pattern twice. X is one sweep, the dash is a wait.",
+            "bak": "Do all four strings sound?",
+            "kurtarma": "If you hear them one by one, sweep faster.",
+            "ipucu": "Four strings, one sweep."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbajo-2",
+      "enstruman": "arbajo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tellerde merdiven",
+      "en": "A ladder of strings",
+      "alt": "Tek telleri sırayla ve atlayarak çal",
+      "alt_en": "Pick single strings in order and with jumps",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Çık ve in",
+          "anlatim": "Kalından inceye dört teli birer vuruş çal, sonra inceden kalına geri dön. Sekiz vuruşta sekiz ses olacak. Tepede ince Do iki kez çalınır.",
+          "bak": "Mızrap her seferinde tek tele mi değiyor?",
+          "kontrol": "Ses çıkıp aynı yoldan iniyor.",
+          "kurtarma": "İki tel birden çalıyorsa hareketi küçült.",
+          "ipucu": "Dört yukarı, dört aşağı.",
+          "hedef": {
+            "notalar": "C2 C3 G3 C4 C4 G3 C3 C2",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Up and down",
+            "anlatim": "Play the four strings from low to high, one beat each, then come back from high to low. That is eight tones in eight beats. At the top the high C is played twice.",
+            "bak": "Does the plectrum touch only one string each time?",
+            "kurtarma": "If two strings sound, make the move smaller.",
+            "ipucu": "Four up, four down."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın telden uzağa",
+          "anlatim": "Kalın Do'dan her defasında başka bir tele atla: kalın Do, Sol, kalın Do, ince Do. Sonra bir kez daha çal. Kalın tel senin evin olsun.",
+          "bak": "Atlayışta doğru teli buluyor musun?",
+          "kontrol": "Her ikinci ses değişiyor, kalın ses aynı kalıyor.",
+          "kurtarma": "Şaşırıyorsan yarı hızda çal.",
+          "ipucu": "Eve dön, yine çık.",
+          "hedef": {
+            "notalar": "C2 G3 C2 C4 C2 G3 C2 C4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Away from the low string",
+            "anlatim": "Jump from the low C to a different string each time: low C, G, low C, high C. Then play it once more. Let the low string be your home.",
+            "bak": "Do you land on the right string?",
+            "kurtarma": "If you miss, play at half speed.",
+            "ipucu": "Go home, go out again."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ev, kısa gezinti",
+          "anlatim": "Kalın Do'yu iki vuruş çınlat, sonra Sol ve ince Do'yu birer vuruş çal. Aynısını yinele ve dört vuruşluk kalın Do ile bitir.",
+          "bak": "Kalın ses iki vuruş boyunca çınlıyor mu?",
+          "kontrol": "Uzun ve kısa sesler ayrılıyor.",
+          "kurtarma": "Uzun ses kısalıyorsa ikinci vuruşu yüksek sesle say.",
+          "ipucu": "Uzuuun, kısa, kısa.",
+          "hedef": {
+            "notalar": "C2 G3 C4 C2 G3 C4 C2",
+            "sureler": "2 1 1 2 1 1 4",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Long home, short trip",
+            "anlatim": "Let the low C ring for two beats, then play G and high C for one beat each. Repeat, and end with a low C of four beats.",
+            "bak": "Does the low tone ring for two beats?",
+            "kurtarma": "If it gets cut short, say the second beat aloud.",
+            "ipucu": "Looong, short, short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbajo-3",
+      "enstruman": "arbajo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kalın ve ince konuşma",
+      "en": "Low and high talk",
+      "alt": "Arbajo bir ritim çalgısı",
+      "alt_en": "The arbajo as a rhythm instrument",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın, ince",
+          "anlatim": "Arbajo ezgiden çok ritim çalar. Birde ve üçte iki kalın tele, ikide ve dörtte iki ince tele geç. Desende D kalın teller, T ince teller. Kalıbı iki kez çal.",
+          "bak": "Kalın ve ince sırayla mı geliyor?",
+          "kontrol": "İki ayrı renk duyuluyor.",
+          "kurtarma": "Karışıyorsa önce yalnız kalın telleri çal.",
+          "ipucu": "Kalın, ince, kalın, ince.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Low, high",
+            "anlatim": "The arbajo plays rhythm more than melody. Sweep the two low strings on one and three, the two high strings on two and four. In the pattern D is the low pair and T the high pair. Play it twice.",
+            "bak": "Do low and high take turns?",
+            "kurtarma": "If they mix, play only the low pair first.",
+            "ipucu": "Low, high, low, high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir kalın, üç ince",
+          "anlatim": "Birde kalın telleri, ikide, üçte ve dörtte ince telleri çal. Kalıbı iki kez yinele. Kalın ses ölçünün başını gösterir.",
+          "bak": "Ölçünün başını gözün kapalı bulabiliyor musun?",
+          "kontrol": "Her dört vuruşta bir kalın ses var.",
+          "kurtarma": "Kaybolursan kalında ayağını yere vur.",
+          "ipucu": "Kalın, ince, ince, ince.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One low, three high",
+            "anlatim": "Play the low pair on one and the high pair on two, three and four. Repeat the pattern twice. The low sound shows where the bar begins.",
+            "bak": "Can you find the start of the bar with your eyes closed?",
+            "kurtarma": "If you get lost, tap your foot on the low one.",
+            "ipucu": "Low, high, high, high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukla nefes",
+          "anlatim": "Birde kalın, ikide ince, üçte sus, dörtte ince çal. İki kez yinele. Çizgi sessizliktir. Susta mızrabı havada tut, telleri elinle durdurma.",
+          "bak": "Üçüncü vuruş boş mu?",
+          "kontrol": "Kalın, ince, boşluk, ince sırası duyuluyor.",
+          "kurtarma": "Boşluk doluyorsa üçte 'sus' de.",
+          "ipucu": "Kalın, ince, sus, ince.",
+          "hedef": {
+            "desen": "DT-TDT-T",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Breathe with a gap",
+            "anlatim": "Play low on one, high on two, rest on three, high on four. Repeat twice. The dash is silence. Keep the plectrum in the air on the rest and leave the strings ringing.",
+            "bak": "Is beat three empty?",
+            "kurtarma": "If you fill the gap, say 'rest' on three.",
+            "ipucu": "Low, high, rest, high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbajo-4",
+      "enstruman": "arbajo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Vuruşu ikiye böl",
+      "en": "Split the beat",
+      "alt": "Bir vuruşta iki geçiş",
+      "alt_en": "Two sweeps in one beat",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Düzenli zemin",
+          "anlatim": "Bütün tellerin üstünden sekiz vuruşta sekiz geçiş yap. Birinci ve beşinci geçiş biraz daha güçlü olsun. X bir geçiştir. Bileğin gevşek kalsın.",
+          "bak": "Birinci ve beşinci öne çıkıyor mu?",
+          "kontrol": "Sekiz geçiş eşit aralıklı.",
+          "kurtarma": "Hızlanıyorsan yarı sesle çal.",
+          "ipucu": "BİR iki üç dört.",
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 76,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A steady ground",
+            "anlatim": "Make eight sweeps across all the strings in eight beats. Let the first and the fifth be a little stronger. X is one sweep. Keep the wrist loose.",
+            "bak": "Do the first and fifth stand out?",
+            "kurtarma": "If you speed up, play at half volume.",
+            "ipucu": "ONE two three four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir uzun, iki kısa",
+          "anlatim": "Her vuruş iki parçadır. Birinci vuruşta tek kalın, ikinci vuruşta iki ince çal: kalın, in-ce. Bunu dört kez yap. D kalın teller, T ince teller, çizgi uzayan sestir.",
+          "bak": "İki ince ses eşit mi?",
+          "kontrol": "Bir uzun, iki kısa sırası bozulmuyor.",
+          "kurtarma": "Zorlanırsan ağzınla 'dum, tı-kı' de.",
+          "ipucu": "Dum, tı-kı.",
+          "hedef": {
+            "desen": "D-TTD-TTD-TTD-TT",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "One long, two short",
+            "anlatim": "Each beat has two halves. Play one low sweep on the first beat and two high ones on the second: low, high-high. Do it four times. D is the low pair, T the high pair, the dash lets the sound go on.",
+            "bak": "Are the two high sweeps even?",
+            "kurtarma": "If it is hard, say 'dum, ti-ki'.",
+            "ipucu": "Dum, ti-ki."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısalar başa geçsin",
+          "anlatim": "Bu kez kısalar önce gelir. Birinci vuruşta iki kalın, ikinci vuruşta bir ince çal: dum-dum, tık. Dört kez yinele. Çizgi uzayan sestir.",
+          "bak": "Kalıbın nerede başladığını biliyor musun?",
+          "kontrol": "İki kalın sesten sonra bir ince ses var.",
+          "kurtarma": "Önceki kalıba kayarsan dur ve yeniden say.",
+          "ipucu": "Dum-dum, tık.",
+          "hedef": {
+            "desen": "DDT-DDT-DDT-DDT-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Short ones first",
+            "anlatim": "This time the short ones come first. Play two low sweeps on the first beat and one high sweep on the second: dum-dum, tick. Repeat four times. The dash lets the sound go on.",
+            "bak": "Do you know where the pattern starts?",
+            "kurtarma": "If you slip into the last pattern, stop and count again.",
+            "ipucu": "Dum-dum, tick."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbajo-5",
+      "enstruman": "arbajo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Şarkının arkasında",
+      "en": "Behind the song",
+      "alt": "Sese yer bırakarak eşlik et",
+      "alt_en": "Accompany and leave room for the voice",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Erkek ve dişi",
+          "anlatim": "Arbajo, Nepal'in Gandharva müzisyenlerinde yaylı sarangiyle birlikte çalınır. Gandharvalar arbajoya erkek, sarangiye dişi çalgı der. İkisinin birlikte çaldığı bir kayıt bul ve telli zemini seç.",
+          "bak": "Yaylı ezginin altındaki vuruşları duyuyor musun?",
+          "kontrol": "Hangi sesin ezgi, hangisinin zemin olduğunu söylüyorsun.",
+          "kurtarma": "Kayıt yoksa yalnız bir sarangi kaydına elinle vuruş tut.",
+          "ipucu": "Biri söyler, biri yürütür.",
+          "en": {
+            "baslik": "Male and female",
+            "anlatim": "Among Nepal's Gandharva musicians the arbajo is played with the bowed sarangi. They call the arbajo the male instrument and the sarangi the female one. Find a recording of both and pick out the plucked ground.",
+            "bak": "Can you hear the beats under the bowed melody?",
+            "kurtarma": "With no recording, tap along to a sarangi recording.",
+            "ipucu": "One sings, one walks."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Az çal",
+          "anlatim": "Yavaş bir şarkı mırıldan. Yalnız birde bütün tellerin üstünden geç, üç vuruş bekle. Bunu dört ölçü yap. Teller beklerken çınlasın.",
+          "bak": "Mırıltın tellerin üstünde duyuluyor mu?",
+          "kontrol": "Ses ve teller birbirini bastırmıyor.",
+          "kurtarma": "Şarkı kayboluyorsa daha hafif vur.",
+          "ipucu": "Bir vur, üç dinle.",
+          "hedef": {
+            "vurus": "X - - - X - - - X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Play little",
+            "anlatim": "Hum a slow song. Sweep all the strings only on one, then wait three beats. Do this for four bars. Let the strings ring while you wait.",
+            "bak": "Can you hear your humming over the strings?",
+            "kurtarma": "If the song disappears, sweep more softly.",
+            "ipucu": "One sweep, three listens."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cümle sonuna işaret",
+          "anlatim": "Birde kalın, üçte ince çal; bunu üç ölçü sürdür. Dördüncü ölçüde birde kalın, ikide, üçte ve dörtte ince çal. Bu değişiklik cümlenin bittiğini söyler. Çizgiler sustur.",
+          "bak": "Dördüncü ölçü farklı duyuluyor mu?",
+          "kontrol": "Üç aynı ölçüden sonra bir işaret geliyor.",
+          "kurtarma": "Ölçüleri parmağınla say.",
+          "ipucu": "Üç sade, bir işaret.",
+          "hedef": {
+            "desen": "D-T-D-T-D-T-DTTT",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Mark the end of the phrase",
+            "anlatim": "Play low on one and high on three for three bars. In the fourth bar play low on one and high on two, three and four. The change says the phrase is over. Dashes are rests.",
+            "bak": "Does the fourth bar sound different?",
+            "kurtarma": "Count the bars on your fingers.",
+            "ipucu": "Three plain, one sign."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbajo-6",
+      "enstruman": "arbajo",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Yol türküsü zemini",
+      "en": "Ground for a wandering song",
+      "alt": "Öğrendiklerinle küçük bir parça",
+      "alt_en": "A small piece from what you know",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Giriş",
+          "anlatim": "Tek tellerle bir giriş çal: kalın Do iki vuruş, orta Do bir vuruş, Sol bir vuruş, ince Do dört vuruş. Bu parça bizim yazdığımız bir alıştırmadır.",
+          "bak": "Son ses dört vuruş çınlıyor mu?",
+          "kontrol": "Giriş kalından inceye yükseliyor.",
+          "kurtarma": "Son ses kısa kalırsa teli daha güçlü çek.",
+          "ipucu": "Kalından inceye kapıyı aç.",
+          "hedef": {
+            "notalar": "C2 C3 G3 C4",
+            "sureler": "2 1 1 4",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Opening",
+            "anlatim": "Play an opening on single strings: low C two beats, middle C one beat, G one beat, high C four beats. This piece is an exercise we wrote.",
+            "bak": "Does the last tone ring for four beats?",
+            "kurtarma": "If it is short, pluck the string more firmly.",
+            "ipucu": "Open the door from low to high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yürüyüş",
+          "anlatim": "Yürür gibi çal. Birinci vuruşta bir kalın, ikincide iki ince, üçüncüde bir kalın, dördüncüde bir ince. İki ölçü sürdür. D kalın, T ince, çizgi uzayan sestir.",
+          "bak": "Yalnız ikinci vuruş mu ikiye bölünüyor?",
+          "kontrol": "Yürüyüş aksamadan iki ölçü sürüyor.",
+          "kurtarma": "Kalıbı önce 'dum, tı-kı, dum, tık' diye söyle.",
+          "ipucu": "Dum, tı-kı, dum, tık.",
+          "hedef": {
+            "desen": "D-TTD-T-D-TTD-T-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The walk",
+            "anlatim": "Play as if walking. One low sweep on beat one, two high on beat two, one low on beat three, one high on beat four. Keep it for two bars. D is low, T is high, the dash lets the sound go on.",
+            "bak": "Is only the second beat split?",
+            "kurtarma": "Say it first: 'dum, ti-ki, dum, tick'.",
+            "ipucu": "Dum, ti-ki, dum, tick."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kapanış",
+          "anlatim": "Girişin tersini çal: ince Do iki vuruş, Sol bir vuruş, orta Do bir vuruş, kalın Do dört vuruş. Şimdi giriş, yürüyüş ve kapanışı ara vermeden arka arkaya çal.",
+          "bak": "Üç bölüm arasında duruyor musun?",
+          "kontrol": "Parça başladığı kalın sesle bitiyor.",
+          "kurtarma": "Geçiş zorsa bölümleri ikişer ikişer birleştir.",
+          "ipucu": "İnceden kalına eve dön.",
+          "hedef": {
+            "notalar": "C4 G3 C3 C2",
+            "sureler": "2 1 1 4",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Closing",
+            "anlatim": "Play the opening backwards: high C two beats, G one beat, middle C one beat, low C four beats. Now play opening, walk and closing in a row without stopping.",
+            "bak": "Do you stop between the three parts?",
+            "kurtarma": "If the joins are hard, link two parts at a time.",
+            "ipucu": "From high to low, come home."
+          }
+        }
+      ]
+    }
+  ]
+}

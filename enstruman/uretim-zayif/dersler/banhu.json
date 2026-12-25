@@ -1,0 +1,513 @@
+{
+ "dersler": [
+  {
+   "id": "banhu-1",
+   "enstruman": "banhu",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Banhuyla ilk ses",
+   "en": "First sound on the banhu",
+   "alt": "Oturuş, sol el, yay tutuşu ve boş teller",
+   "alt_en": "Seat, left hand, bow hold and open strings",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Hindistan cevizi kucağında",
+     "anlatim": "Sandalyenin ön yarısına otur, ayakların yere bassın. Gövdeyi sol bacağına, karnına yakın koy. Sapı sola doğru biraz eğ. Omuzlarını kaldırma, sırtını dik tut.",
+     "bak": "İki omzun da aynı yükseklikte mi?",
+     "kontrol": "Gövde bacağında duruyor, omuzların gevşek.",
+     "kurtarma": "Omzun kalkıyorsa bir nefes ver ve yeniden otur.",
+     "ipucu": "Gövde sola, karnına yakın.",
+     "en": {
+      "baslik": "A coconut in your lap",
+      "anlatim": "Sit on the front half of a chair with both feet on the floor. Put the body on your left leg, close to your belly. Tilt the neck slightly to the left. Do not raise your shoulders and keep your back straight.",
+      "bak": "Are both shoulders level?",
+      "kurtarma": "If a shoulder creeps up, breathe out and sit again.",
+      "ipucu": "Body on the left, close to the belly."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Bas, taşı, it, kavra",
+     "anlatim": "Sol elin başparmakla işaret arası sapı hafifçe sarsın. Sağ elde yay: başparmak üstten basar, işaret taşır, orta parmak iter, son iki parmak alttan kavrar. Kıllar iki telin arasındadır.",
+     "bak": "Sağ bileğin yumuşak mı?",
+     "kontrol": "Yayı düşürmeden ileri geri sallayabiliyorsun.",
+     "kurtarma": "Bilek sertse eli aç, silkele, yeniden tut.",
+     "ipucu": "Dört iş, tek gevşek el.",
+     "en": {
+      "baslik": "Press, carry, push, hook",
+      "anlatim": "The gap between your left thumb and index gently wraps the neck. Bow in the right hand: thumb presses from above, index carries, middle finger pushes, the last two fingers hook below. The hair lies between the two strings.",
+      "bak": "Is your right wrist soft?",
+      "kurtarma": "If the wrist is stiff, open the hand, shake it and hold again.",
+      "ipucu": "Four jobs, one loose hand."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İnce tel: La",
+     "anlatim": "Kılları dıştaki tele yasla ve yayı iki sayıda çek, iki sayıda it. İki kez yap. Bu tel La sesidir ve çok parlaktır. Sol parmakların tele değmesin.",
+     "bak": "Ses temiz ve parlak mı?",
+     "kontrol": "Dört eşit La duyuyorsun.",
+     "kurtarma": "Gıcırdıyorsa daha az bastır, daha düz çek.",
+     "ipucu": "Kol çeker, bilek yumuşatır.",
+     "en": {
+      "baslik": "The high string: A",
+      "anlatim": "Lean the hair on the outer string, draw for two counts and push for two. Do it twice. This string is A and very bright. Keep your left fingers off the string.",
+      "bak": "Is the sound clean and bright?",
+      "kurtarma": "If it squeaks, press less and draw straighter.",
+      "ipucu": "The arm draws, the wrist softens.",
+      "yer": "Open outer string"
+     },
+     "hedef": {
+      "notalar": "A5 A5 A5 A5",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş dış tel"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın tel: Re",
+     "anlatim": "Şimdi kılları içteki tele yasla. Bu tel Re sesidir. Yine iki sayı çek, iki sayı it, iki kez.",
+     "bak": "Re, La sesinden kalın mı?",
+     "kontrol": "Dört eşit Re duyuyorsun, La karışmıyor.",
+     "kurtarma": "La karışırsa kılları biraz daha içe yasla.",
+     "ipucu": "İçeri yaslan, Re gelsin.",
+     "en": {
+      "baslik": "The low string: D",
+      "anlatim": "Now lean the hair on the inner string. This string is D. Again draw for two counts and push for two, twice.",
+      "bak": "Is D lower than A?",
+      "kurtarma": "If A mixes in, lean the hair a little more inward.",
+      "ipucu": "Lean in for D.",
+      "yer": "Open inner string"
+     },
+     "hedef": {
+      "notalar": "D5 D5 D5 D5",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "Boş iç tel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "banhu-2",
+   "enstruman": "banhu",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Tahtayı çınlat",
+   "en": "Make the board ring",
+   "alt": "Tel değiştirme ve susma",
+   "alt_en": "Changing strings and resting",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Her sayıya bir yay",
+     "anlatim": "Boş dış telde çek, it, çek, it. A çekmek, Y itmek demek. Yayın orta bölümünü kullan. Banhuda tel deriyi değil ince bir tahtayı titreştirir, ses bu yüzden diri çıkar.",
+     "bak": "Her yayın başı duyuluyor mu?",
+     "kontrol": "Dört yay, dört diri ses.",
+     "kurtarma": "Sesler yapışıyorsa her yaydan önce azıcık dur.",
+     "ipucu": "Orta yay, diri ses.",
+     "en": {
+      "baslik": "One bow per count",
+      "anlatim": "On the open outer string: draw, push, draw, push. A means draw, Y means push. Use the middle of the bow. The banhu string shakes a thin board, not a skin, which is why it sounds so lively.",
+      "bak": "Can you hear the start of each bow?",
+      "kurtarma": "If the sounds stick together, pause slightly before each bow.",
+      "ipucu": "Middle of the bow, lively sound."
+     },
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 72,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçüncüde sus",
+     "anlatim": "Boş iç telde çek, it, sus, çek. Susarken yayı telde beklet ama bastırma.",
+     "bak": "Üçüncü sayı gerçekten sessiz mi?",
+     "kontrol": "İki ses, bir boşluk, bir ses.",
+     "kurtarma": "Tel çınlıyorsa sol elinle hafifçe dokun.",
+     "ipucu": "Sessizlik de sayılır.",
+     "en": {
+      "baslik": "Rest on three",
+      "anlatim": "On the open inner string: draw, push, rest, draw. During the rest leave the bow on the string without pressing.",
+      "bak": "Is the third count really silent?",
+      "kurtarma": "If the string rings on, touch it lightly with your left hand.",
+      "ipucu": "Silence counts too."
+     },
+     "hedef": {
+      "vurus": "A Y - A",
+      "tempo": 72,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İçten dışa zıpla",
+     "anlatim": "Re, La, Re, La çal, her biri bir sayı. Son olarak dört sayılık uzun bir Re çek. İki tel arasında beş notalık bir aralık vardır.",
+     "bak": "Kıllar tel değişirken takılıyor mu?",
+     "kontrol": "Kalın, ince, kalın, ince ve uzun bir kalın ses.",
+     "kurtarma": "Takılırsa hızı yarıya indir.",
+     "ipucu": "Bilek küçücük döner.",
+     "en": {
+      "baslik": "Hop from inner to outer",
+      "anlatim": "Play D, A, D, A, one count each. Finish with a long D of four counts. The two strings are five notes apart.",
+      "bak": "Does the hair catch as you change strings?",
+      "kurtarma": "If it catches, halve the speed.",
+      "ipucu": "The wrist turns only a little.",
+      "yer": "Open strings: inner, outer, inner, outer, inner"
+     },
+     "hedef": {
+      "notalar": "D5 A5 D5 A5 D5",
+      "sureler": "1 1 1 1 4",
+      "tempo": 72,
+      "yer": "Boş teller: iç, dış, iç, dış, iç"
+     }
+    }
+   ]
+  },
+  {
+   "id": "banhu-3",
+   "enstruman": "banhu",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İç telde üç parmak",
+   "en": "Three fingers on the inner string",
+   "alt": "Re dizisinin ilk dört sesi",
+   "alt_en": "The first four notes of the D scale",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İşaret parmağı: Mi",
+     "anlatim": "Boş Re çal, sonra işaret parmağının ucuyla iç tele bas: Mi. Tırnağını değil, ucundaki yumuşak yeri kullan. Tel sapa değmez, havada kalır.",
+     "bak": "Mi sesi Re kadar parlak mı?",
+     "kontrol": "Re, Mi, Re, Mi sırası net duyuluyor.",
+     "kurtarma": "Boğuksa parmağını biraz daha kararlı bas.",
+     "ipucu": "Yumuşak uç, kısa tırnak.",
+     "en": {
+      "baslik": "Index finger: E",
+      "anlatim": "Play open D, then press the inner string with the tip of your index finger: E. Use the soft pad, not the nail. The string does not touch the neck, it stays in the air.",
+      "bak": "Is E as bright as D?",
+      "kurtarma": "If it is dull, press a little more firmly.",
+      "ipucu": "Soft pad, short nail.",
+      "yer": "Inner string: open, index, open, index"
+     },
+     "hedef": {
+      "notalar": "D5 E5 D5 E5",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "İç tel: boş, işaret, boş, işaret"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Orta parmak: Fa diyez",
+     "anlatim": "İşaret parmağın yerinde kalsın, orta parmağını ekle: Fa diyez. Sıra: Re, Mi, Fa diyez, Mi, sonra iki sayılık Re. Banhuda basan parmak hemen kalkmaz.",
+     "bak": "İşaret parmağın orta parmak basınca da duruyor mu?",
+     "kontrol": "Üç basamak çıkıp iki basamak iniyorsun.",
+     "kurtarma": "Fa diyez kalın kalırsa orta parmağı biraz aşağı koy.",
+     "ipucu": "Önceki parmak yerinde bekler.",
+     "en": {
+      "baslik": "Middle finger: F sharp",
+      "anlatim": "Leave the index in place and add the middle finger: F sharp. Order: D, E, F sharp, E, then D for two counts. On the banhu a finger that is down does not lift at once.",
+      "bak": "Does the index stay down when the middle finger presses?",
+      "kurtarma": "If F sharp is flat, place the middle finger a little lower on the neck.",
+      "ipucu": "The earlier finger waits in place.",
+      "yer": "Inner string: open, index, middle, index, open"
+     },
+     "hedef": {
+      "notalar": "D5 E5 F#5 E5 D5",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "İç tel: boş, işaret, orta, işaret, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yüzük parmağı: Sol",
+     "anlatim": "Sol için yüzük parmağını orta parmağın hemen yanına koy. Bu iki ses birbirine yakındır. Re, Mi, Fa diyez, Sol çık, son sesi iki sayı tut.",
+     "bak": "Sol, Fa diyezden yalnız azıcık ince mi?",
+     "kontrol": "Dört sesli bir merdiven duyuyorsun.",
+     "kurtarma": "Aralık büyükse yüzük parmağını orta parmağa yaklaştır.",
+     "ipucu": "Son iki parmak yan yana.",
+     "en": {
+      "baslik": "Ring finger: G",
+      "anlatim": "For G put the ring finger right next to the middle finger. These two notes are close together. Climb D, E, F sharp, G and hold the last for two counts.",
+      "bak": "Is G only slightly higher than F sharp?",
+      "kurtarma": "If the gap is too big, move the ring finger closer.",
+      "ipucu": "The last two fingers sit side by side.",
+      "yer": "Inner string: open, index, middle, ring"
+     },
+     "hedef": {
+      "notalar": "D5 E5 F#5 G5",
+      "sureler": "1 1 1 2",
+      "tempo": 60,
+      "yer": "İç tel: boş, işaret, orta, yüzük"
+     }
+    }
+   ]
+  },
+  {
+   "id": "banhu-4",
+   "enstruman": "banhu",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Dış telde devam",
+   "en": "Carry on to the outer string",
+   "alt": "Dizinin üst yarısı ve parmak kaydırma",
+   "alt_en": "The upper half of the scale and a slide",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "La, Si, Do diyez",
+     "anlatim": "Aynı parmak düzeni dış telde de çalışır. Boş La, işaret Si, orta parmak Do diyez. Çık ve in, sonunda boş La iki sayı sürsün.",
+     "bak": "Elin iç teldeki şeklini koruyor mu?",
+     "kontrol": "Üç ince ses çıkıyor, sonra iniyor.",
+     "kurtarma": "İç tele dönüyorsan kılları dışa yasla.",
+     "ipucu": "Aynı el, komşu tel.",
+     "en": {
+      "baslik": "A, B, C sharp",
+      "anlatim": "The same finger pattern works on the outer string. Open A, index B, middle finger C sharp. Go up and down and let open A last two counts at the end.",
+      "bak": "Does your hand keep the shape it had on the inner string?",
+      "kurtarma": "If you drift to the inner string, lean the hair outward.",
+      "ipucu": "Same hand, neighbouring string.",
+      "yer": "Outer string: open, index, middle, index, open"
+     },
+     "hedef": {
+      "notalar": "A5 B5 C#6 B5 A5",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "Dış tel: boş, işaret, orta, işaret, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sekiz basamak",
+     "anlatim": "Şimdi bütün dizi: iç telde Re, Mi, Fa diyez, Sol. Dış telde La, Si, Do diyez, Re. Son Re yüzük parmağıyla çalınır ve ilk Re sesinin ince eşidir.",
+     "bak": "Sol ile La arasında durakladın mı?",
+     "kontrol": "İlk ve son ses aynı ad, farklı incelik.",
+     "kurtarma": "Takılırsan önce son iki iç, ilk iki dış sesi çalış.",
+     "ipucu": "Dört içte, dört dışta.",
+     "en": {
+      "baslik": "Eight steps",
+      "anlatim": "Now the whole scale: D, E, F sharp, G on the inner string, then A, B, C sharp, D on the outer. The last D is played with the ring finger and is the high twin of the first.",
+      "bak": "Did you hesitate between G and A?",
+      "kurtarma": "If you get stuck, practise the last two inner and first two outer notes.",
+      "ipucu": "Four inside, four outside.",
+      "yer": "Inner: open, index, middle, ring; outer: open, index, middle, ring"
+     },
+     "hedef": {
+      "notalar": "D5 E5 F#5 G5 A5 B5 C#6 D6",
+      "sureler": "1 1 1 1 1 1 1 2",
+      "tempo": 60,
+      "yer": "İç: boş, işaret, orta, yüzük; dış: boş, işaret, orta, yüzük"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kaydırma tadı",
+     "anlatim": "Kaydırma banhunun en belirgin süslerindendir. Dış telde işaret parmağını Si sesinden Do diyeze kaydır, geri kay, sonra boş La çal. Yay hiç durmasın.",
+     "bak": "Kayma bir seslenişe benziyor mu?",
+     "kontrol": "Si ile Do diyez arasında süzülen bir ses var.",
+     "kurtarma": "Kopuyorsa parmağı kaldırmadan daha yavaş kay.",
+     "ipucu": "Parmak kayar, yay sürer.",
+     "en": {
+      "baslik": "A taste of sliding",
+      "anlatim": "The slide is one of the most typical banhu ornaments. On the outer string slide the index finger from B up to C sharp, slide back, then play open A. Do not stop the bow.",
+      "bak": "Does the slide sound like a call?",
+      "kurtarma": "If it breaks, slide more slowly without lifting.",
+      "ipucu": "The finger slides, the bow goes on.",
+      "yer": "Outer string: index, index slides, index slides, open"
+     },
+     "hedef": {
+      "notalar": "B5 C#6 B5 A5",
+      "sureler": "2 1 1 4",
+      "tempo": 60,
+      "yer": "Dış tel: işaret, işaret kayar, işaret kayar, boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "banhu-5",
+   "enstruman": "banhu",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yayın dili",
+   "en": "The language of the bow",
+   "alt": "Bağlı yay, duraklı yay ve Henan alışkanlığı",
+   "alt_en": "Slurs, stopped bows and a Henan habit",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Tek yayda iki ses",
+     "anlatim": "Bağlı yayda iki ses aynı yöne sığar. Çekerken Re ile Mi, iterken Fa diyez ile Mi çal. Her ses yarım sayı. Sonra iki sayılık Re.",
+     "bak": "Yay iki seste yalnız bir kez mi yön değiştirdi?",
+     "kontrol": "Sesler birbirine su gibi bağlanıyor.",
+     "kurtarma": "Yay yetmezse daha az yay kullan.",
+     "ipucu": "İki ses, tek yön.",
+     "en": {
+      "baslik": "Two notes in one bow",
+      "anlatim": "In a slur two notes share one bow direction. Draw for D and E, push for F sharp and E. Each note is half a count. Then D for two counts.",
+      "bak": "Did the bow turn only once between the pairs?",
+      "kurtarma": "If you run out of bow, use less of it.",
+      "ipucu": "Two notes, one direction.",
+      "yer": "Inner string: open, index, middle, index, open"
+     },
+     "hedef": {
+      "notalar": "D5 E5 F#5 E5 D5",
+      "sureler": "0.5 0.5 0.5 0.5 2",
+      "tempo": 60,
+      "yer": "İç tel: boş, işaret, orta, işaret, boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Duraklı yay",
+     "anlatim": "Duraklı yayda her sesten sonra yay telde bir an durur. Boş dış telde çek, it, çek, it, çek, it, çek, sus. Sesler kısa ve zıplayan olsun.",
+     "bak": "Seslerin arasında minik boşluklar var mı?",
+     "kontrol": "Yedi kısa ses ve bir sessizlik.",
+     "kurtarma": "Uzuyorsa yayı daha kısa kullan.",
+     "ipucu": "Çal, dur, çal, dur.",
+     "en": {
+      "baslik": "The stopped bow",
+      "anlatim": "In a stopped bow the bow halts on the string after each note. On the open outer string: draw, push, draw, push, draw, push, draw, rest. Keep the sounds short and springy.",
+      "bak": "Are there tiny gaps between the sounds?",
+      "kurtarma": "If they get long, use less bow.",
+      "ipucu": "Play, stop, play, stop."
+     },
+     "hedef": {
+      "vurus": "A Y A Y A Y A -",
+      "tempo": 84,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Güçlü vuruş itilir",
+     "anlatim": "Henan operasında alışkanlık şudur: söz çekişle açılır, güçlü vuruş itişle çalınır. Dördüncü sayıdan başla: önce sus, sus, sus, çek; sonra it, çek, it, çek. İtişleri biraz güçlü çal.",
+     "bak": "Güçlü sesler itişe mi denk geliyor?",
+     "kontrol": "İtilen sesler çekilenlerden belirgin.",
+     "kurtarma": "Karışırsa yalnız \"it, çek\" diye söyleyerek çalış.",
+     "ipucu": "Güçlü it, hafif çek.",
+     "en": {
+      "baslik": "Push the strong beat",
+      "anlatim": "Henan opera has this habit: a phrase opens with a draw and strong beats are pushed. Begin on the fourth count: rest, rest, rest, draw, then push, draw, push, draw. Make the pushes a little stronger.",
+      "bak": "Do the strong sounds fall on the pushes?",
+      "kurtarma": "If it gets confusing, practise saying \"push, draw\".",
+      "ipucu": "Strong push, light draw."
+     },
+     "hedef": {
+      "vurus": "- - - A Y A Y A",
+      "tempo": 72,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Bir opera kaydı dinle",
+     "anlatim": "Kuzey Çin operalarından bir kayıt bul, örneğin Qinqiang ya da Henan operası. Banhu burada şarkıcıya eşlik eden baş çalgıdır. Onu şarkıcının yanında izle.",
+     "bak": "Banhu, şarkıcıdan önce mi sonra mı giriyor?",
+     "kontrol": "İnce, parlak yaylı sesi öbürlerinden ayırıyorsun.",
+     "kurtarma": "Bulamıyorsan önce tek başına çalınan bir banhu dinle.",
+     "ipucu": "En parlak yaylıyı ara.",
+     "en": {
+      "baslik": "Hear an opera recording",
+      "anlatim": "Find a recording of northern Chinese opera, such as Qinqiang or Henan opera. Here the banhu is the leading instrument that accompanies the singer. Follow it beside the voice.",
+      "bak": "Does the banhu enter before or after the singer?",
+      "kurtarma": "If you cannot find it, listen to a solo banhu first.",
+      "ipucu": "Look for the brightest bowed sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "banhu-6",
+   "enstruman": "banhu",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Köy yolunda",
+   "en": "On the village road",
+   "alt": "Soru, cevap ve küçük bir parça",
+   "alt_en": "Question, answer and a small piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Neşeli bir soru: Re, Mi, Fa diyez, Sol yarımşar sayı, sonra bir sayılık iki La. Yayları kısa ve diri tut. Ezgi bu ders için yazıldı.",
+     "bak": "La sesleri eşit uzunlukta mı?",
+     "kontrol": "Koşup duran bir ezgi duyuyorsun.",
+     "kurtarma": "Yetişmezse her sesi bir sayı yap.",
+     "ipucu": "Koş, koş, dur, dur.",
+     "en": {
+      "baslik": "Question",
+      "anlatim": "A cheerful question: D, E, F sharp, G for half a count each, then two A notes of one count. Keep the bows short and lively. The tune was written for this lesson.",
+      "bak": "Are the two A notes equally long?",
+      "kurtarma": "If you cannot keep up, give every note a full count.",
+      "ipucu": "Run, run, stop, stop.",
+      "yer": "Inner: open, index, middle, ring; outer: open, open"
+     },
+     "hedef": {
+      "notalar": "D5 E5 F#5 G5 A5 A5",
+      "sureler": "0.5 0.5 0.5 0.5 1 1",
+      "tempo": 72,
+      "yer": "İç: boş, işaret, orta, yüzük; dış: boş, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap aşağı iner: bir sayılık Si, bir sayılık La, yarımşar Sol, Fa diyez, Mi, Fa diyez, sonunda iki sayılık Re.",
+     "bak": "Cevap Re üstünde rahatladı mı?",
+     "kontrol": "Ezgi inip uzun bir seste duruyor.",
+     "kurtarma": "Ortadaki dört ses hızlıysa onları ayrı çalış.",
+     "ipucu": "İnerek eve dön.",
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "The answer walks down: B for one count, A for one count, then G, F sharp, E, F sharp for half a count each, and D for two counts at the end.",
+      "bak": "Did the answer settle on D?",
+      "kurtarma": "If the four middle notes are too fast, practise them alone.",
+      "ipucu": "Walk down and come home.",
+      "yer": "Outer: index, open; inner: ring, middle, index, middle, open"
+     },
+     "hedef": {
+      "notalar": "B5 A5 G5 F#5 E5 F#5 D5",
+      "sureler": "1 1 0.5 0.5 0.5 0.5 2",
+      "tempo": 72,
+      "yer": "Dış: işaret, boş; iç: yüzük, orta, işaret, orta, boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Köy yolunda",
+     "anlatim": "İkisini birleştir: soru, hemen ardından cevap. İstersen Si sesine işaret parmağını aşağıdan kaydırarak gir.",
+     "bak": "Soruyla cevap arasında durdun mu?",
+     "kontrol": "On üç sesi tek nefeste bir öykü gibi çalıyorsun.",
+     "kurtarma": "Durursan cevabın ilk sesini önceden düşün.",
+     "ipucu": "Bir öykü, iki cümle.",
+     "en": {
+      "baslik": "On the village road",
+      "anlatim": "Join them: the question, then the answer right away. If you like, slide the index finger up into the B.",
+      "bak": "Did you stop between question and answer?",
+      "kurtarma": "If you stop, think of the first note of the answer in advance.",
+      "ipucu": "One story, two sentences.",
+      "yer": "Question, then answer"
+     },
+     "hedef": {
+      "notalar": "D5 E5 F#5 G5 A5 A5 B5 A5 G5 F#5 E5 F#5 D5",
+      "sureler": "0.5 0.5 0.5 0.5 1 1 1 1 0.5 0.5 0.5 0.5 2",
+      "tempo": 72,
+      "yer": "Soru, sonra cevap"
+     }
+    }
+   ]
+  }
+ ]
+}

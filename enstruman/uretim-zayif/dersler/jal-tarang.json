@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "jal-tarang-1",
+   "enstruman": "jal-tarang",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Su dolu kâseler",
+   "en": "Bowls of water",
+   "alt": "Yarım daire dizilişi ve kenara hafif vuruş",
+   "alt_en": "Half circle layout and a light tap on the rim",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Üç kâseyi diz",
+     "anlatim": "Jal tarang, içine su konmuş porselen kâselerle çalınır. Büyük, orta ve küçük üç kâse al. Önüne yarım daire biçiminde, soldan sağa küçülerek diz. Çatlak kâse kullanma, dökülen suyu hemen sil.",
+     "bak": "En büyük kâse solda mı?",
+     "kontrol": "Üç kâseye de uzanmadan ulaşıyorsun.",
+     "kurtarma": "Uzak kalan varsa yarım daireyi daralt.",
+     "ipucu": "Çalanlar genelde on altı kadar kâse kullanır.",
+     "en": {
+      "baslik": "Lay out three bowls",
+      "anlatim": "The jal tarang is played on china bowls holding water. Take a large, a middle and a small bowl. Set them in a half circle in front of you, getting smaller from left to right. Do not use cracked bowls, and wipe up spills at once.",
+      "bak": "Is the largest bowl on the left?",
+      "kurtarma": "If one is far away, tighten the half circle.",
+      "ipucu": "Players usually use around sixteen bowls."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Büyük kâsenin kenarı",
+     "anlatim": "Her eline ince bir tahta çubuk al. D büyük kâsedir. Dört sayı boyunca kâsenin kenarına yumuşakça bir kez vur; porselen kırılabilir.",
+     "bak": "Çubuk kenara mı değiyor?",
+     "kontrol": "Dört derin ve temiz ses duyuluyor.",
+     "kurtarma": "Tok çıkıyorsa çubuğu değer değmez geri çek.",
+     "ipucu": "Vuruş küçük, ses uzun.",
+     "en": {
+      "baslik": "The rim of the large bowl",
+      "anlatim": "Hold a thin wooden stick in each hand. D is the large bowl. Tap its rim softly once on each of four counts; china can break.",
+      "bak": "Does the stick touch the rim?",
+      "kurtarma": "If it sounds dull, lift the stick away as soon as it touches.",
+      "ipucu": "A small tap, a long sound."
+     },
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük kâsenin çınlaması",
+     "anlatim": "T küçük kâsedir. Bir ve üçte kenarına vur, iki ve dörtte sesin sönüşünü dinle. Küçük çan gibi ince bir çınlama gelir.",
+     "bak": "Boş sayılarda ses sürüyor mu?",
+     "kontrol": "Bu ses büyük kâseden belirgin biçimde ince.",
+     "kurtarma": "Fark azsa daha küçük bir kâse dene.",
+     "ipucu": "Büyük derin, küçük ince.",
+     "en": {
+      "baslik": "The ring of the small bowl",
+      "anlatim": "T is the small bowl. Tap its rim on one and three, and listen to the sound fade on two and four. It rings high, like a tiny bell.",
+      "bak": "Does the sound continue on the empty counts?",
+      "kurtarma": "If the difference is small, try a smaller bowl.",
+      "ipucu": "Large is deep, small is high."
+     },
+     "hedef": {
+      "desen": "T-T-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jal-tarang-2",
+   "enstruman": "jal-tarang",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Suyla akort",
+   "en": "Tune with water",
+   "alt": "Su miktarının sesi nasıl değiştirdiğini bul",
+   "alt_en": "Find out how water changes the sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Azar azar su",
+     "anlatim": "Bu çalgı suyla akort edilir. Orta kâseye vur, sesi aklında tut. Birkaç kaşık su ekle, yeniden vur. Ses hangi yöne gitti? Suyu azaltıp bir daha dinle.",
+     "bak": "Her seferinde aynı yere mi vuruyorsun?",
+     "kontrol": "Su değişince sesin de değiştiğini duyuyorsun.",
+     "kurtarma": "Fark duyulmuyorsa daha çok su ekle ya da çıkar.",
+     "ipucu": "Bir seferde az su, sonra dinle.",
+     "en": {
+      "baslik": "Water, little by little",
+      "anlatim": "This instrument is tuned with water. Tap the middle bowl and remember its sound. Add a few spoons of water and tap again. Which way did it move? Take some out and listen once more.",
+      "bak": "Are you tapping the same place each time?",
+      "kurtarma": "If you hear no change, add or remove more water.",
+      "ipucu": "A little water at a time, then listen."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ortayı araya yerleştir",
+     "anlatim": "K orta kâsedir. Birde büyük, ikide orta, üçte küçük kâseye vur, dörtte dinle. Orta ses öbür ikisinin arasında değilse suyunu ayarla.",
+     "bak": "Sesler basamak gibi mi çıkıyor?",
+     "kontrol": "Üç ses derinden inceye sıralanıyor.",
+     "kurtarma": "Orta kâse bir yana yakınsa azar azar su değiştir.",
+     "ipucu": "Kulağın terazi olsun.",
+     "en": {
+      "baslik": "Place the middle one between",
+      "anlatim": "K is the middle bowl. Tap the large bowl on one, the middle on two, the small on three, and listen on four. If the middle sound is not between the others, adjust its water.",
+      "bak": "Do the sounds climb like steps?",
+      "kurtarma": "If the middle bowl is too close to one side, change the water bit by bit.",
+      "ipucu": "Let your ear be the scale."
+     },
+     "hedef": {
+      "desen": "DKT-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Karşılaştırarak dinle",
+     "anlatim": "Akordunu sına: büyük, orta, büyük, orta; sonra küçük, orta, küçük, orta. Sekiz sayı boyunca orta kâsenin sesi hep aynı kalmalı.",
+     "bak": "Orta kâse her çift sayıda mı?",
+     "kontrol": "Orta sesi iki komşusundan da ayırabiliyorsun.",
+     "kurtarma": "Ayıramıyorsan bir önceki adıma dön.",
+     "ipucu": "Orta kâse ölçü taşın.",
+     "en": {
+      "baslik": "Compare and listen",
+      "anlatim": "Test your tuning: large, middle, large, middle; then small, middle, small, middle. The middle bowl should sound the same throughout the eight counts.",
+      "bak": "Is the middle bowl on every even count?",
+      "kurtarma": "If you cannot, go back one step.",
+      "ipucu": "The middle bowl is your reference."
+     },
+     "hedef": {
+      "desen": "DKDKTKTK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jal-tarang-3",
+   "enstruman": "jal-tarang",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Çık ve in",
+   "en": "Up and down",
+   "alt": "Üç sesle yön değiştir",
+   "alt_en": "Change direction with three sounds",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Aşağı inen üçlü",
+     "anlatim": "Geçen derste çıktın, şimdi in. Birde küçük, ikide orta, üçte büyük kâse; dörtte bekle. Gözün bir sonraki kâsede olsun.",
+     "bak": "Çubuk sağdan sola mı ilerliyor?",
+     "kontrol": "İnce sesten derin sese iniyorsun.",
+     "kurtarma": "Yanlış kâseye vuruyorsan önce kâseleri parmağınla göster.",
+     "ipucu": "Göz önde, çubuk arkada.",
+     "en": {
+      "baslik": "Three going down",
+      "anlatim": "Last time you climbed, now come down. Small bowl on one, middle on two, large on three, wait on four. Keep your eyes on the next bowl.",
+      "bak": "Does the stick travel right to left?",
+      "kurtarma": "If you hit the wrong bowl, point at the bowls with a finger first.",
+      "ipucu": "Eyes ahead, stick behind."
+     },
+     "hedef": {
+      "desen": "TKD-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tepe ve dönüş",
+     "anlatim": "Çıkış ve inişi bağla: büyük, orta, küçük, orta. İki kez çal. Küçük kâse tepedir, orta kâseden iki kez geçersin.",
+     "bak": "Küçük kâse üçte ve yedide mi?",
+     "kontrol": "Ses dalga gibi yükselip alçalıyor.",
+     "kurtarma": "Dönüşte şaşırırsan dört sayıyı tek başına yinele.",
+     "ipucu": "Yokuş, tepe, yokuş.",
+     "en": {
+      "baslik": "Top and return",
+      "anlatim": "Link the climb and the descent: large, middle, small, middle. Play it twice. The small bowl is the top, and you pass the middle twice.",
+      "bak": "Is the small bowl on three and seven?",
+      "kurtarma": "If the turn confuses you, repeat four counts alone.",
+      "ipucu": "Slope, top, slope."
+     },
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Atlayarak git",
+     "anlatim": "Ortayı atla: birde büyük, ikide küçük, üçte orta. Dörtte dinle. Geniş atlayıştan sonra araya dönmek kulağını uyarır.",
+     "bak": "İkinci ses en ince olan mı?",
+     "kontrol": "Önce büyük bir sıçrama, sonra küçük bir iniş duyuluyor.",
+     "kurtarma": "Uzak kâseye yetişemiyorsan kolunu değil iki elini kullan.",
+     "ipucu": "Sol el solda, sağ el sağda.",
+     "en": {
+      "baslik": "Take a leap",
+      "anlatim": "Skip the middle: large on one, small on two, middle on three. Listen on four. Coming back between them after a wide leap wakes up your ear.",
+      "bak": "Is the second sound the highest?",
+      "kurtarma": "If you cannot reach the far bowl in time, use both hands instead of one arm.",
+      "ipucu": "Left hand on the left, right hand on the right."
+     },
+     "hedef": {
+      "desen": "DTK-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jal-tarang-4",
+   "enstruman": "jal-tarang",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "İki çubukla çabuk vuruş",
+   "en": "Quick taps with two sticks",
+   "alt": "Bir sayıya iki vuruş sığdır",
+   "alt_en": "Fit two taps into one count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Aynı kâsede iki el",
+     "anlatim": "Her sayıya iki vuruş koy: sol, sağ. İlk iki sayıda büyük, sonraki iki sayıda orta kâsede çal. Vuruşlar küçük ve eşit olsun.",
+     "bak": "İki elin de aynı kenara mı vuruyor?",
+     "kontrol": "Sekiz vuruş eşit aralıkla duyuluyor.",
+     "kurtarma": "Çubuklar çarpışırsa kenarda iki ayrı nokta seç.",
+     "ipucu": "Sol, sağ, sol, sağ.",
+     "en": {
+      "baslik": "Two hands on one bowl",
+      "anlatim": "Put two taps in each count: left, right. Play the large bowl for two counts, then the middle bowl for two counts. Keep the taps small and even.",
+      "bak": "Do both hands tap the same rim?",
+      "kurtarma": "If the sticks collide, choose two separate spots on the rim.",
+      "ipucu": "Left, right, left, right."
+     },
+     "hedef": {
+      "desen": "DDDDKKKK",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve kısa",
+     "anlatim": "Birde büyük kâseye tek vuruş, ikide küçük kâseye iki çabuk vuruş yap. Üç ve dörtte orta ve küçük kâseyle aynısını yinele.",
+     "bak": "Tek vuruştan sonra yarım sayı bekledin mi?",
+     "kontrol": "Bir uzun sesi iki kısa ses izliyor.",
+     "kurtarma": "Kısa sesler acele ederse “bir ve iki ve” diye say.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "Long and short",
+      "anlatim": "Tap the large bowl once on one, and the small bowl twice quickly on two. Repeat on three and four with the middle and small bowls.",
+      "bak": "Did you wait half a count after the single tap?",
+      "kurtarma": "If the short ones rush, count “one and two and”.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "D-TTK-TT",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Akan merdiven",
+     "anlatim": "Üç kâseyi durmadan dolaş: büyük, orta, küçük, orta. Her sayıya iki vuruş gelsin; dört sayıda bu dörtlüyü iki kez çalarsın.",
+     "bak": "Çubuklar sırayla mı iniyor?",
+     "kontrol": "Ses hiç kesilmeden yükselip alçalıyor.",
+     "kurtarma": "Yanlış ses çıkarsa hızı yarıya indir.",
+     "ipucu": "Su gibi aksın.",
+     "en": {
+      "baslik": "A flowing ladder",
+      "anlatim": "Travel round the three bowls without stopping: large, middle, small, middle. Two taps per count, so the group comes twice in four counts.",
+      "bak": "Do the sticks take turns?",
+      "kurtarma": "If wrong sounds appear, halve the speed.",
+      "ipucu": "Let it flow like water."
+     },
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jal-tarang-5",
+   "enstruman": "jal-tarang",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Soru ve cevap",
+   "en": "Question and answer",
+   "alt": "Sonu açık ve sonu kapalı cümle",
+   "alt_en": "An open phrase and a closed phrase",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yukarıda biten soru",
+     "anlatim": "Sekiz sayılık bir soru çal: büyük, orta, büyük, orta, büyük, orta, küçük, sus. İnce sesle bittiği için cümle açık kalır. Ezgi bu ders için yazıldı.",
+     "bak": "Son ses küçük kâseden mi?",
+     "kontrol": "Yedi vuruş ve bir sessiz sayı var.",
+     "kurtarma": "Son üç vuruşu ayrı çalış.",
+     "ipucu": "Sesi yukarıda bırak.",
+     "en": {
+      "baslik": "A question that ends high",
+      "anlatim": "Play an eight count question: large, middle, large, middle, large, middle, small, rest. It ends on the high sound, so the phrase stays open. The tune was written for this lesson.",
+      "bak": "Is the last sound the small bowl?",
+      "kurtarma": "Practise the last three taps alone.",
+      "ipucu": "Leave the sound up high."
+     },
+     "hedef": {
+      "desen": "DKDKDKT-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Aşağıda biten cevap",
+     "anlatim": "Cevap yukarıdan başlar: küçük, orta, küçük, orta, küçük, orta, büyük, sus. Derin sese inince cümle kapanır.",
+     "bak": "İlk vuruş küçük kâsede mi?",
+     "kontrol": "Cümle en derin sesle bitiyor.",
+     "kurtarma": "Soruyla karışırsa yalnız ilk iki vuruşu yinele.",
+     "ipucu": "Aşağı in ve dur.",
+     "en": {
+      "baslik": "An answer that ends low",
+      "anlatim": "The answer starts at the top: small, middle, small, middle, small, middle, large, rest. Landing on the deep sound closes the phrase.",
+      "bak": "Is the first tap on the small bowl?",
+      "kurtarma": "If you mix it with the question, repeat only the first two taps.",
+      "ipucu": "Come down and stop."
+     },
+     "hedef": {
+      "desen": "TKTKTKD-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkisini birleştir",
+     "anlatim": "Soruyu ve cevabı arka arkaya çal. Sekizinci sayıdaki sessizlikte sesin sönmesini bekle, dokuzda küçük kâseyle devam et.",
+     "bak": "Dokuzda küçük kâseye mi geçtin?",
+     "kontrol": "Açık biten cümleyi kapalı biten cümle izliyor.",
+     "kurtarma": "Dokuzda duraklıyorsan sağ elini önceden hazırla.",
+     "ipucu": "Sor, sus, karşılık ver.",
+     "en": {
+      "baslik": "Put them together",
+      "anlatim": "Play the question and the answer back to back. Let the sound fade in the silence on eight, then go on with the small bowl on nine.",
+      "bak": "Did you go to the small bowl on nine?",
+      "kurtarma": "If you hesitate on nine, get your right hand ready early.",
+      "ipucu": "Ask, rest, reply."
+     },
+     "hedef": {
+      "desen": "DKDKDKT-TKTKTKD-",
+      "tempo": 80,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jal-tarang-6",
+   "enstruman": "jal-tarang",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Kendi küçük parçan",
+   "en": "Your own short piece",
+   "alt": "Hafif, güçlü ve iki kısımlı bir parça",
+   "alt_en": "Soft, strong and a two part piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Hafif ve güçlü",
+     "anlatim": "Vuruşun gücü çalanın ustalığıdır. Orta kâseye sekiz kez vur: ilk dördü çok hafif, son dördü biraz daha dolgun olsun. Kâseyi zorlama.",
+     "bak": "Hafifken de kenara mı vuruyorsun?",
+     "kontrol": "İkinci dörtlük birinciden biraz daha dolgun.",
+     "kurtarma": "Ses sertleşirse çubuğu daha gevşek tut.",
+     "ipucu": "İki öbek arasındaki fark küçük olsun.",
+     "en": {
+      "baslik": "Soft and fuller",
+      "anlatim": "How hard you tap is the player's skill. Tap the middle bowl eight times: the first four very soft, the last four a little fuller. Do not force the bowl.",
+      "bak": "Do you still hit the rim when soft?",
+      "kurtarma": "If the sound turns harsh, hold the stick more loosely.",
+      "ipucu": "Keep the difference between the two groups small."
+     },
+     "hedef": {
+      "desen": "KKKKKKKK",
+      "tempo": 80,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Parçanın ilk yarısı",
+     "anlatim": "Dört sayı, her sayıya iki vuruş: birde büyük ve orta, ikide küçük ve orta, üçte büyük ve orta, dörtte küçük kâseye tek vuruş.",
+     "bak": "Son vuruştan sonra yarım sayı bekledin mi?",
+     "kontrol": "Yedi vuruş küçük kâsede sona eriyor.",
+     "kurtarma": "İlk iki sayıyı önce tek başına döndür.",
+     "ipucu": "Yukarıda dur, nefes ver.",
+     "en": {
+      "baslik": "First half of the piece",
+      "anlatim": "Four counts with two taps each: large and middle on one, small and middle on two, large and middle on three, then one tap on the small bowl on four.",
+      "bak": "Did you wait half a count after the last tap?",
+      "kurtarma": "Loop the first two counts alone first.",
+      "ipucu": "Stop up high and breathe."
+     },
+     "hedef": {
+      "desen": "DKTKDKT-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bütün parça",
+     "anlatim": "İlk yarıyı çal, sonra ikinci yarıya geç: küçük ve orta, büyük ve orta, küçük ve orta, sonunda büyük kâseye tek vuruş. Toplam sekiz sayı.",
+     "bak": "Parça büyük kâseyle mi bitti?",
+     "kontrol": "İlk yarı yukarıda, ikinci yarı aşağıda duruyor.",
+     "kurtarma": "İki yarıyı ayrı çalıp sonra bağla.",
+     "ipucu": "Son sesi sönene kadar dinle.",
+     "en": {
+      "baslik": "The whole piece",
+      "anlatim": "Play the first half, then the second: small and middle, large and middle, small and middle, and one last tap on the large bowl. Eight counts in all.",
+      "bak": "Did the piece end on the large bowl?",
+      "kurtarma": "Play the halves separately, then join them.",
+      "ipucu": "Listen to the last sound until it fades."
+     },
+     "hedef": {
+      "desen": "DKTKDKT-TKDKTKD-",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

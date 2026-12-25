@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "paiban-1",
+   "enstruman": "paiban",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Üç tahta, tek el",
+   "en": "Three boards, one hand",
+   "alt": "Tutuş ve ilk çarpma",
+   "alt_en": "The hold and the first clack",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Başparmak ipte",
+     "anlatim": "Üç tahtanın ikisi birbirine sarılıdır, biri ayrıdır. Tek tahtayı sol elinle dik tut. Bağlantı ipi başparmağının üstünde dursun; başparmak iki takımın arasında kalsın. Çift tahta öne doğru serbest sallansın.",
+     "bak": "Başparmağın iki takımın arasında mı?",
+     "kontrol": "Çift tahta elini kıpırdatınca sallanıyor.",
+     "kurtarma": "Sallanmıyorsa ipi biraz gevşet.",
+     "ipucu": "Tek tahta elde, çift tahta serbest.",
+     "en": {
+      "baslik": "Thumb at the cord",
+      "anlatim": "Two of the three boards are bound together and one is separate. Hold the single board upright in your left hand. Rest the connecting cord over your thumb, with the thumb between the two parts. Let the double board swing freely in front.",
+      "bak": "Is your thumb between the two parts?",
+      "kurtarma": "If it doesn't swing, loosen the cord a little.",
+      "ipucu": "Single board in hand, double board free."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İlk çarpma",
+     "anlatim": "D, tahtaların bir kez çarpması, tire ise susmak demektir. Bileğini hafifçe salla, alt uçlar birbirine değsin. Birde çarp, iki, üç, dörtte bekle. Bir kez daha yap. Parmağını tahtaların arasına sokma.",
+     "bak": "Çarpan yer alt uçlar mı?",
+     "kontrol": "Kısa, kuru bir tahta sesi çıkıyor.",
+     "kurtarma": "Çift ses çıkıyorsa hareketi küçült.",
+     "ipucu": "Kol değil, bilek.",
+     "en": {
+      "baslik": "The first clack",
+      "anlatim": "D means the boards clack once, and a dash means rest. Shake your wrist lightly so that the lower ends meet. Clack on one and wait on two, three, four. Do it once more. Keep your fingers out from between the boards.",
+      "bak": "Is it the lower ends that meet?",
+      "kurtarma": "If you get a double sound, make the movement smaller.",
+      "ipucu": "Not the arm, the wrist."
+     },
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve üç",
+     "anlatim": "Birde ve üçte çarp, iki ve dörtte tahtaları açık tut. İki dörtlük boyunca sürdür. Bu çalgının sesi kısadır; sen söndürmeye çalışma, kendisi biter.",
+     "bak": "Sus sayılarında tahtalar ayrı mı?",
+     "kontrol": "Dört kuru ses eşit aralıkla geliyor.",
+     "kurtarma": "Tahtalar kendiliğinden çarpıyorsa bileğini sabit tut.",
+     "ipucu": "Çarp, aç, çarp, aç.",
+     "en": {
+      "baslik": "One and three",
+      "anlatim": "Clack on one and three, and keep the boards open on two and four. Keep going for two fours. This instrument has a short sound; don't try to stop it, it ends by itself.",
+      "bak": "Are the boards apart on the rests?",
+      "kurtarma": "If they clack by themselves, keep your wrist steady.",
+      "ipucu": "Clack, open, clack, open."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "paiban-2",
+   "enstruman": "paiban",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Her sayıda tahta",
+   "en": "A clack on every beat",
+   "alt": "Nanguan'ın boşluksuz ölçüsü: diepai",
+   "alt_en": "The nanguan metre without gaps: diepai",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Diepai",
+     "anlatim": "Güney Çin'in nanguan müziğinde vurulan sayıya pai, sessiz sayıya liao denir. Yalnız pai'lerden oluşan ölçünün adı diepai'dir. Her sayıda çarp, sekiz sayı boyunca.",
+     "bak": "Her sayıda ses var mı?",
+     "kontrol": "Sekiz vuruş boşluksuz ve eşit akıyor.",
+     "kurtarma": "Yoruluyorsan bileğini gevşet, hareketi küçült.",
+     "ipucu": "Hep pai, hiç liao.",
+     "en": {
+      "baslik": "Diepai",
+      "anlatim": "In the nanguan music of southern China, the beat that is struck is called pai and the silent one liao. A metre made only of pai is called diepai. Clack on every count, for eight counts.",
+      "bak": "Is there a sound on every count?",
+      "kurtarma": "If you tire, relax your wrist and make a smaller movement.",
+      "ipucu": "All pai, no liao."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Biraz daha hızlı",
+     "anlatim": "Aynı ölçünün hızlandırılmış biçimi de vardır, adı jindie'dir. Yine her sayıda çarp ama sayıları biraz sıklaştır. Hızlanırken güçlenme.",
+     "bak": "Hızlanınca sertleştin mi?",
+     "kontrol": "Vuruşlar sık ama hâlâ hafif.",
+     "kurtarma": "Dağılıyorsa önceki hıza dön.",
+     "ipucu": "Sık ve hafif.",
+     "en": {
+      "baslik": "A little faster",
+      "anlatim": "There is also a quickened form of the same metre, called jindie. Clack on every count again but bring the counts closer together. Don't get louder as you get faster.",
+      "bak": "Did you get harder as you got faster?",
+      "kurtarma": "If it falls apart, go back to the earlier speed.",
+      "ipucu": "Close and light."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 100,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Yarısında kes",
+     "anlatim": "Beş kez çarp, sonra üç sayı sus. Sessizlikte saymayı sürdür. Bu bizim alıştırmamız; tahtayı tam zamanında durdurmayı öğretir.",
+     "bak": "Altıncı sayıda tahta sustu mu?",
+     "kontrol": "Beşinci vuruştan sonra temiz bir sessizlik var.",
+     "kurtarma": "Fazladan ses geliyorsa bileğini beşte dondur.",
+     "ipucu": "Beş ses, üç sessizlik.",
+     "en": {
+      "baslik": "Cut it off",
+      "anlatim": "Clack five times, then rest for three counts. Keep counting in the silence. This is our own exercise; it teaches you to stop the boards on time.",
+      "bak": "Were the boards silent on count six?",
+      "kurtarma": "If an extra sound slips in, freeze your wrist on five.",
+      "ipucu": "Five sounds, three silences."
+     },
+     "hedef": {
+      "desen": "DDDDD---",
+      "tempo": 72,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "paiban-3",
+   "enstruman": "paiban",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Bir tahta, bir ayak",
+   "en": "One clack, one foot",
+   "alt": "İki sayılı ölçü: yi-er-pai",
+   "alt_en": "The two-count metre: yi-er-pai",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ayak sessiz sayar",
+     "anlatim": "Nanguan'da tahtayı çalan, sessiz sayıları ayağıyla sayar. Yi-er-pai ölçüsünde bir pai'yi bir liao izler. Birde çarp, ikide ayağını hafifçe yere değdir. Tireler ayağındır.",
+     "bak": "Ayağın sessiz sayıda mı iniyor?",
+     "kontrol": "Tahta ve ayak sırayla geliyor.",
+     "kurtarma": "İkisi birden oluyorsa önce yalnız ayağını çalıştır.",
+     "ipucu": "Tahta, ayak, tahta, ayak.",
+     "en": {
+      "baslik": "The foot counts silently",
+      "anlatim": "In nanguan the clapper player counts the silent beats with a foot. In the metre yi-er-pai, one liao follows each pai. Clack on one, touch the floor lightly with your foot on two. The dashes belong to your foot.",
+      "bak": "Does your foot fall on the silent count?",
+      "kurtarma": "If both happen together, practise the foot alone first.",
+      "ipucu": "Clack, foot, clack, foot."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun bir satır",
+     "anlatim": "Aynı ölçüyü bu kez on altı sayı sürdür: sekiz çarpma, sekiz ayak. Nanguan şarkılarının birçoğu bu ölçüdedir. Orada beş tahtalı bir biçim iki elle çalınır; bizimki üç tahtalı.",
+     "bak": "Sona doğru hızın değişti mi?",
+     "kontrol": "İlk ve son ikili aynı hızda.",
+     "kurtarma": "Yarıda karışıyorsan sekiz sayıda bitir.",
+     "ipucu": "Sabırla aynı hız.",
+     "en": {
+      "baslik": "A long line",
+      "anlatim": "Keep the same metre going for sixteen counts: eight clacks, eight foot taps. Many nanguan songs use this metre. There a five-board form is played with both hands; ours has three boards.",
+      "bak": "Did your speed change toward the end?",
+      "kurtarma": "If you get lost halfway, finish after eight counts.",
+      "ipucu": "Patiently the same speed."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-D-D-D-D-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir şiir satırıyla",
+     "anlatim": "Yedi heceli bir söz seç, örneğin bir tekerleme satırı. Heceleri yavaşça söylerken birde, üçte, beşte ve yedide çarp. Öteki sayılar ayağındır.",
+     "bak": "Sözün mü önde, tahta mı?",
+     "kontrol": "Çarpmalar sözün altında düzenli duruyor.",
+     "kurtarma": "Söz acele ediyorsa her sayıya tek hece ver.",
+     "ipucu": "Tahta sözü taşır.",
+     "en": {
+      "baslik": "With a line of verse",
+      "anlatim": "Choose a phrase of seven syllables, such as a line from a nursery rhyme. As you say the syllables slowly, clack on one, three, five and seven. The other counts belong to your foot.",
+      "bak": "Which is ahead, your words or the boards?",
+      "kurtarma": "If the words rush, give each count one syllable.",
+      "ipucu": "The boards carry the words."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "paiban-4",
+   "enstruman": "paiban",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Üç sessiz sayı",
+   "en": "Three silent counts",
+   "alt": "Dört sayılı ölçü: san-liao-pai",
+   "alt_en": "The four-count metre: san-liao-pai",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir pai, üç liao",
+     "anlatim": "San-liao, üç liao demektir. Birde çarp, iki, üç ve dörtte ayağınla say. İki kez yap. Tahta seyrekleşti, ölçüyü artık ayağın taşıyor.",
+     "bak": "Üç ayak vuruşu eşit mi?",
+     "kontrol": "İki çarpma arasında üç ayak sesi var.",
+     "kurtarma": "Sayı kaçıyorsa bir, iki, üç, dört diye söyle.",
+     "ipucu": "Bir tahta, üç ayak.",
+     "en": {
+      "baslik": "One pai, three liao",
+      "anlatim": "San-liao means three liao. Clack on one and count two, three and four with your foot. Do it twice. The boards have become rare, and now your foot carries the metre.",
+      "bak": "Are the three foot taps even?",
+      "kurtarma": "If you lose count, say one, two, three, four.",
+      "ipucu": "One clack, three taps."
+     },
+     "hedef": {
+      "desen": "D---D---",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ayak küçülsün",
+     "anlatim": "Aynı ölçüyü on altı sayı çal ama ayağını neredeyse hiç kaldırma. Sayıyı içinden duy. Çarpma yine tam birde gelsin.",
+     "bak": "Ayağın durunca sayı da durdu mu?",
+     "kontrol": "Dört çarpma eşit uzaklıkta.",
+     "kurtarma": "Kaybolursan ayağını yeniden belirgin vur.",
+     "ipucu": "Sayı içeride sürer.",
+     "en": {
+      "baslik": "Let the foot shrink",
+      "anlatim": "Play the same metre for sixteen counts, but hardly lift your foot at all. Hear the count inside. The clack still comes exactly on one.",
+      "bak": "Did the count stop when your foot did?",
+      "kurtarma": "If you get lost, tap your foot clearly again.",
+      "ipucu": "The count goes on inside."
+     },
+     "hedef": {
+      "desen": "D---D---D---D---",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki ölçüyü yan yana koy",
+     "anlatim": "Önce dört sayılı ölçüyü iki kez çal, sonra iki sayılı ölçüyü dört kez. Çarpmalar sıklaşır ama sayının hızı aynı kalır.",
+     "bak": "Geçişte sayın hızlandı mı?",
+     "kontrol": "Dokuzuncu sayıdan sonra çarpma aralığı yarıya iniyor.",
+     "kurtarma": "Zorsa geçişi yalnız ayağınla dene.",
+     "ipucu": "Sayı aynı, tahta sık.",
+     "en": {
+      "baslik": "Two metres side by side",
+      "anlatim": "First play the four-count metre twice, then the two-count metre four times. The clacks come closer together but the speed of the count stays the same.",
+      "bak": "Did your count speed up at the change?",
+      "kurtarma": "If it is hard, try the change with your foot alone.",
+      "ipucu": "Same count, more clacks."
+     },
+     "hedef": {
+      "desen": "D---D---D-D-D-D-",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "paiban-5",
+   "enstruman": "paiban",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yedi sessiz sayı",
+   "en": "Seven silent counts",
+   "alt": "En geniş ölçü: qi-liao-pai",
+   "alt_en": "The widest metre: qi-liao-pai",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sekizde bir",
+     "anlatim": "Qi-liao-pai'de bir çarpmayı yedi sessiz sayı izler. Birde çarp, ikiden sekize kadar ayağınla say. Sonra yeniden birde çarp ve yine yedi say.",
+     "bak": "Yediyi aceleyle mi geçtin?",
+     "kontrol": "İki çarpma arasında yedi ayak sayabiliyorsun.",
+     "kurtarma": "Uzun geliyorsa iki, üç, dört ve beş, altı, yedi, sekiz diye böl.",
+     "ipucu": "Bir ses, yedi bekleyiş.",
+     "en": {
+      "baslik": "One in eight",
+      "anlatim": "In qi-liao-pai seven silent counts follow each clack. Clack on one and count from two to eight with your foot. Then clack on one again and count seven more.",
+      "bak": "Did you hurry through the seven?",
+      "kurtarma": "If it feels long, split it: two, three, four, then five, six, seven, eight.",
+      "ipucu": "One sound, seven waits."
+     },
+     "hedef": {
+      "desen": "D-------D-------",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşlukta mırıldan",
+     "anlatim": "Aynı ölçüde bu kez sessiz sayılar boyunca tek bir uzun ses mırıldan. Çarpmada soluk al, sonra yeniden başla. Soluğun yetmezse erken bitir, zorlama.",
+     "bak": "Tahta ile soluğun buluştu mu?",
+     "kontrol": "Her yeni ses çarpmayla başlıyor.",
+     "kurtarma": "Soluğun yetmiyorsa yarıda bir soluk daha al.",
+     "ipucu": "Tahta kapıyı açar, ses girer.",
+     "en": {
+      "baslik": "Hum through the gap",
+      "anlatim": "In the same metre, hum one long note through the silent counts. Breathe in at the clack, then start again. If you run out of breath, stop early and don't force it.",
+      "bak": "Did the clack and your breath meet?",
+      "kurtarma": "If your breath is short, take another one halfway.",
+      "ipucu": "The boards open the door, the voice walks in."
+     },
+     "hedef": {
+      "desen": "D-------D-------",
+      "tempo": 72,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Genişten dara",
+     "anlatim": "Bir kez sekiz sayılı, sonra iki kez dört sayılı ölçü çal. Yani birde, dokuzda ve on üçte çarp. Öteki sayılar ayağındır.",
+     "bak": "Dokuzuncu sayıyı yakaladın mı?",
+     "kontrol": "İkinci boşluk ilkinin yarısı kadar.",
+     "kurtarma": "Şaşırırsan on altıya kadar yüksek sesle say.",
+     "ipucu": "Bir, dokuz, on üç.",
+     "en": {
+      "baslik": "From wide to narrow",
+      "anlatim": "Play the eight-count metre once, then the four-count metre twice. That means clacking on one, nine and thirteen. The other counts belong to your foot.",
+      "bak": "Did you catch count nine?",
+      "kurtarma": "If you get lost, count aloud up to sixteen.",
+      "ipucu": "One, nine, thirteen."
+     },
+     "hedef": {
+      "desen": "D-------D---D---",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "paiban-6",
+   "enstruman": "paiban",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Daralan ölçüler",
+   "en": "Metres closing in",
+   "alt": "Öğrendiğin dört ölçüden küçük bir parça",
+   "alt_en": "A small piece from the four metres you know",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Dört, iki, bir",
+     "anlatim": "Bir kez dört sayılı ölçü, iki kez iki sayılı ölçü, sonra dört kez her sayıda çarpma. Toplam on iki sayı. Sayının hızı hiç değişmez.",
+     "bak": "Her geçişte sayın aynı kaldı mı?",
+     "kontrol": "Çarpmalar adım adım sıklaşıyor.",
+     "kurtarma": "Takıldığın yeri dört sayıya bölüp çalış.",
+     "ipucu": "Seyrek, sık, daha sık.",
+     "en": {
+      "baslik": "Four, two, one",
+      "anlatim": "The four-count metre once, the two-count metre twice, then four clacks on every count. Twelve counts in all. The speed of the count never changes.",
+      "bak": "Did your count stay the same at each change?",
+      "kurtarma": "Practise the spot where you stumble in groups of four.",
+      "ipucu": "Rare, closer, closer still."
+     },
+     "hedef": {
+      "desen": "D---D-D-DDDD",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Geri açıl",
+     "anlatim": "Şimdi tersinden git: dört kez her sayıda çarp, iki kez iki sayılı ölçü, bir kez dört sayılı ölçü. Sonunda üç sayı sus.",
+     "bak": "Son üç sayıyı bekledin mi?",
+     "kontrol": "Çarpmalar seyrekleşerek bitiyor.",
+     "kurtarma": "Erken bitiyorsa son sayıları ayağınla vur.",
+     "ipucu": "Sık, seyrek, sessiz.",
+     "en": {
+      "baslik": "Open up again",
+      "anlatim": "Now go the other way: clack on four counts in a row, the two-count metre twice, the four-count metre once. Rest for three counts at the end.",
+      "bak": "Did you wait through the last three counts?",
+      "kurtarma": "If it ends early, tap the last counts with your foot.",
+      "ipucu": "Close, rare, silent."
+     },
+     "hedef": {
+      "desen": "DDDDD-D-D---",
+      "tempo": 66,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bütün parça",
+     "anlatim": "Parça bizim, ölçüler gelenekten. Sekiz sayılı ölçüyle başla, dört sayılıya, sonra iki kez iki sayılıya geç. Dört sayı üst üste çarp, son dört sayıda bir kez çarpıp sus.",
+     "bak": "Son çarpmadan sonra tahtalar sustu mu?",
+     "kontrol": "Yirmi dört sayı boyunca hızın hiç değişmedi.",
+     "kurtarma": "Uzunsa önce ilk on altı sayıyı, sonra kalanı çal.",
+     "ipucu": "Geniş, orta, dar, dolu, sus.",
+     "en": {
+      "baslik": "The whole piece",
+      "anlatim": "The piece is ours, the metres are traditional. Start with the eight-count metre, move to the four-count one, then the two-count one twice. Clack on four counts in a row, and in the last four counts clack once and rest.",
+      "bak": "Were the boards silent after the last clack?",
+      "kurtarma": "If it is long, play the first sixteen counts, then the rest.",
+      "ipucu": "Wide, medium, narrow, full, rest."
+     },
+     "hedef": {
+      "desen": "D-------D---D-D-DDDDD---",
+      "tempo": 66,
+      "bolum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

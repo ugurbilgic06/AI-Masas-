@@ -1,0 +1,86 @@
+{
+  "dersler": [
+    {
+      "id": "duggi-1",
+      "enstruman": "duggi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Baulların yan davulu",
+      "en": "The Bauls' drum at the side",
+      "alt": "Bir elde ektara, öbür elde duggi: tek kişilik eşlik",
+      "alt_en": "Ektara in one hand, duggi in the other: a one-person band",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Küçük bir kazan",
+          "anlatim": "Duggi, Hindistan ve Bangladeş'te çalınan küçük, kazan biçimli bir davuldur. En çok Bengal'in gezgin ozanları Baulların şarkılarında duyulur. Bir Baul fotoğrafında şarkıcının yanına asılı küçük davulu bul.",
+          "bak": "Davul şarkıcının hangi yanında?",
+          "kontrol": "Küçük kazan davulu fotoğrafta gösterdin.",
+          "kurtarma": "Görünmüyorsa ayakta duran bir şarkıcının fotoğrafını ara.",
+          "ipucu": "Küçük, kazan biçimli, yanda asılı.",
+          "en": {
+            "baslik": "A small kettle",
+            "anlatim": "The duggi is a small kettle-shaped drum played in India and Bangladesh. It is heard most in the songs of the Bauls, the wandering singers of Bengal. In a photo of a Baul, find the small drum hanging at the singer's side.",
+            "bak": "On which side of the singer is the drum?",
+            "kurtarma": "If you cannot see it, look for a photo of a singer standing.",
+            "ipucu": "Small, kettle-shaped, hung at the side."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki elin iki işi",
+          "anlatim": "Baul şarkıcısı duggiyi omzundan ya da beline bağlayarak taşır. Bir elinde tek telli ektara vardır, öteki eliyle davula vurur. Sopa yoktur, parmaklar ve avuç çalar. Bir kâseyi sol yanına yasla ve elini üstüne koy.",
+          "bak": "Öbür elin ektara tutar gibi boş ve serbest mi?",
+          "kontrol": "Bir el havada, bir el yandaki kâsenin üstünde.",
+          "kurtarma": "Kâse kayıyorsa otur ve kucağına al.",
+          "ipucu": "Bir el tel, bir el deri.",
+          "en": {
+            "baslik": "Two jobs for two hands",
+            "anlatim": "A Baul singer carries the duggi from the shoulder or tied at the waist. One hand holds the one-stringed ektara and the other strikes the drum. There is no stick, only fingers and palm. Rest a bowl against your left side and put a hand on it.",
+            "bak": "Is your other hand free, as if holding an ektara?",
+            "kurtarma": "If the bowl slips, sit and put it in your lap.",
+            "ipucu": "One hand for string, one for skin."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Vurguda vur",
+          "anlatim": "Duggi, ezginin vurgulu yerlerinde konuşur. Bildiğin bir şarkıyı mırıldan ve dörde kadar say. Vurguyu birde duyup orada kâseye hafifçe vur, öteki sayılarda yalnız mırıldan. Bu bir alıştırmadır, geleneksel kalıp değildir.",
+          "bak": "Vuruşun ezginin vurgusuyla buluşuyor mu?",
+          "kontrol": "İki turda iki vuruş yaptın, mırıltın hiç kesilmedi.",
+          "kurtarma": "Şarkı durunca vuruş kayıyorsa daha yavaş mırıldan.",
+          "ipucu": "Ezgi akar, el vurguyu seçer.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Strike on the accent",
+            "anlatim": "The duggi speaks on the accented parts of the melody. Hum a song you know and count to four. Feel the accent on one and tap the bowl lightly there, only humming on the other counts. This is an exercise, not a traditional pattern.",
+            "bak": "Does your tap meet the accent of the tune?",
+            "kurtarma": "If the tap drifts when the song stops, hum more slowly.",
+            "ipucu": "The tune flows, the hand picks the accent."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Gırtlaktan gelen ses",
+          "anlatim": "Bir müze atölyesi duggiyi gırtlaktan çıkan, tok sesli bir davul diye anlatır. Bir Baul kaydı bul, sesi kısık tut. Önce ektaranın tek telini, sonra davulun tok sesini izle.",
+          "bak": "Tok ses şarkının hangi yerinde geliyor?",
+          "kontrol": "Telin sesiyle davulun sesini ayrı ayrı gösterdin.",
+          "kurtarma": "İkisi karışıyorsa sözsüz bir bölüm bekle.",
+          "ipucu": "Tel çınlar, duggi homurdanır.",
+          "en": {
+            "baslik": "A sound from the throat",
+            "anlatim": "A museum workshop describes the duggi as a guttural-sounding drum. Find a Baul recording and keep the volume low. Follow the single string of the ektara first, then the throaty sound of the drum.",
+            "bak": "Where in the song does the throaty sound come?",
+            "kurtarma": "If they blend, wait for a part without words.",
+            "ipucu": "The string rings, the duggi growls."
+          }
+        }
+      ]
+    }
+  ]
+}

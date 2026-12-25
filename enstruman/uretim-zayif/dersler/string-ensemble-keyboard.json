@@ -1,0 +1,319 @@
+{
+  "dersler": [
+    {
+      "id": "string-ensemble-keyboard-1",
+      "enstruman": "string-ensemble-keyboard",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kutudaki yaylılar",
+      "en": "Strings in a box",
+      "alt": "Sesleri seç, iki sürgüyü tanı",
+      "alt_en": "Choose the sounds, meet two sliders",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Altı ses, tek klavye",
+          "anlatim": "Bu dersler 1974'te çıkan Solina'ya göredir: 49 tuş ve altı ses. Keman, viyola, trompet ve korno klavyenin her yerinde çalar. Çello ile kontrbas yalnız en kalın 20 tuşta çalar. Önce yalnız “Violin” düğmesini aç.",
+          "bak": "Yalnız bir ses düğmesi mi açık?",
+          "kontrol": "Hangi düğmenin hangi sesi açtığını biliyorsun.",
+          "kurtarma": "Çalgın başkaysa “strings” yazan sesi seç.",
+          "ipucu": "Önce tek ses aç.",
+          "en": {
+            "baslik": "Six sounds, one keyboard",
+            "anlatim": "These lessons follow the Solina of 1974: 49 keys and six sounds. Violin, viola, trumpet and horn play all over the keyboard. Cello and contrabass play only on the lowest 20 keys. First switch on only \"Violin\".",
+            "bak": "Is just one sound button on?",
+            "kurtarma": "If you have another instrument, choose the sound marked \"strings\".",
+            "ipucu": "Start with one sound."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bas ve bırak",
+          "anlatim": "Klavyenin ortasında bir tuş seç. X'te bas ve bir vuruş tut, çizgide bırak. “Sustain length” sürgüsü en kısada olsun; ses, tuşu bırakınca hemen bitsin.",
+          "bak": "Bırakınca ses hemen susuyor mu?",
+          "kontrol": "Dört net ses ve aralarında temiz boşluk.",
+          "kurtarma": "Ses uzuyorsa sürgüyü biraz daha kıs.",
+          "ipucu": "Bas, bırak.",
+          "en": {
+            "baslik": "Press and release",
+            "anlatim": "Choose a key in the middle of the keyboard. Press on X and hold for one beat, release on the dash. Keep the \"sustain length\" slider at its shortest so the sound ends as soon as you let go.",
+            "bak": "Does the sound stop at once when you release?",
+            "kurtarma": "If it lingers, lower the slider a little more.",
+            "ipucu": "Press, release."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kuyruklu ses",
+          "anlatim": "Şimdi “sustain length” sürgüsünü uzat ve aynı kalıbı üç vuruşluk boşlukla çal. Tuşu bir vuruş sonra bırak; çizgilerde elin boş, ama ses yavaşça sönerek sürer.",
+          "bak": "Ses elin kalktıktan sonra da duyuluyor mu?",
+          "kontrol": "Her sesin arkasında uzayan bir kuyruk var.",
+          "kurtarma": "Kuyruk yoksa sürgüyü biraz daha aç.",
+          "ipucu": "El kalkar, ses kalır.",
+          "en": {
+            "baslik": "A sound with a tail",
+            "anlatim": "Now lengthen the \"sustain length\" slider and play with three-beat gaps. Release the key after one beat; on the dashes your hand is free, but the sound goes on as it fades.",
+            "bak": "Do you still hear the sound after your hand lifts?",
+            "kurtarma": "If there is no tail, open the slider a little more.",
+            "ipucu": "The hand lifts, the sound stays."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "string-ensemble-keyboard-2",
+      "enstruman": "string-ensemble-keyboard",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Yavaş gelen dalga",
+      "en": "A slow wave",
+      "alt": "Crescendo sürgüsü ve akor",
+      "alt_en": "The crescendo slider and chords",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yumuşak giriş",
+          "anlatim": "“Crescendo” sürgüsü sesin ne kadar yavaş büyüyeceğini ayarlar. Onu ortaya getir. X'te bir tuşa bas ve bir vuruş tut, sonra üç vuruş dinlen. Ses birden değil, kabararak gelir.",
+          "bak": "Ses birden mi başlıyor, büyüyerek mi?",
+          "kontrol": "Tuşa bastığın an ile sesin dolduğu an ayrı.",
+          "kurtarma": "Ses hiç gelmiyorsa sürgü çok yavaştır, biraz kıs.",
+          "ipucu": "Bas ve büyümesini bekle.",
+          "en": {
+            "baslik": "A soft entrance",
+            "anlatim": "The \"crescendo\" slider sets how slowly the sound grows. Put it in the middle. On X press a key and hold it for one beat, then rest for three. The sound swells in instead of starting at once.",
+            "bak": "Does the sound start suddenly or grow?",
+            "kurtarma": "If nothing is heard, the slider is too slow; lower it a little.",
+            "ipucu": "Press and wait for it to grow."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 56,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç tuş birden",
+          "anlatim": "Solina çok seslidir; bastığın her tuş çalar. Sağ elinle birer beyaz tuş atlayarak üç tuşa birlikte bas. X'te bas, çizgide bırak. Üç ses aynı anda başlasın.",
+          "bak": "Üç tuş tam birlikte mi iniyor?",
+          "kontrol": "Dolgun bir akor iki kez, eşit aralıkla duyuluyor.",
+          "kurtarma": "Biri geç kalıyorsa önce sessizce yerleştir, sonra bas.",
+          "ipucu": "Bir bas, bir atla.",
+          "en": {
+            "baslik": "Three keys at once",
+            "anlatim": "The Solina is polyphonic: every key you press sounds. With your right hand press three keys together, skipping one white key between them. Press on X, release on the dash. All three should start together.",
+            "bak": "Do the three keys go down together?",
+            "kurtarma": "If one is late, place your fingers silently first, then press.",
+            "ipucu": "Press one, skip one."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Akoru kaydır",
+          "anlatim": "Aynı el biçimini koru ve ikinci X'te bütün eli bir beyaz tuş sağa taşı, üçüncüde geri dön. Kuyruğu uzun bırakırsan akorlar birbirine karışır; karışıyorsa sürgüyü kıs. Sıra: bas, bas, bas, sus.",
+          "bak": "Elin biçimi bozuluyor mu?",
+          "kontrol": "Akor bir adım yükseliyor ve geri geliyor.",
+          "kurtarma": "Dağılıyorsa önce sessizce taşımayı çalış.",
+          "ipucu": "El aynı, yer değişir.",
+          "en": {
+            "baslik": "Move the chord",
+            "anlatim": "Keep the same hand shape; on the second X move the whole hand one white key to the right, on the third move back. With a long tail the chords blur together; if they do, shorten the slider. Order: press, press, press, rest.",
+            "bak": "Does your hand shape change?",
+            "kurtarma": "If it falls apart, practise the move silently first.",
+            "ipucu": "Same hand, new place."
+          },
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 54,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "string-ensemble-keyboard-3",
+      "enstruman": "string-ensemble-keyboard",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol el çello",
+      "en": "Left hand cello",
+      "alt": "Kalın tek ses ile üstteki akor",
+      "alt_en": "A single low note under a chord",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın tuş, ince tuş",
+          "anlatim": "“Cello” düğmesini de aç. D sol elinle en kalın 20 tuştan biri, T sağ elinle ortadan ince bir tuş olsun. Birde D, üçte T çal; ikide ve dörtte sus. Çello yalnız D'de duyulur.",
+          "bak": "T'de çello sesi kayboluyor mu?",
+          "kontrol": "Kalın bölge ile ince bölge farklı tınlıyor.",
+          "kurtarma": "Fark yoksa D için daha soldaki bir tuş seç.",
+          "ipucu": "Sol kalın, sağ ince.",
+          "en": {
+            "baslik": "Low key, high key",
+            "anlatim": "Switch on \"Cello\" as well. Let D be one of the lowest 20 keys in your left hand and T a key above the middle in your right. Play D on one and T on three; rest on two and four. You hear the cello only on D.",
+            "bak": "Does the cello disappear on T?",
+            "kurtarma": "If there's no difference, choose a key further left for D.",
+            "ipucu": "Left is low, right is high."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 63,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bas ve iki akor",
+          "anlatim": "Çello bölümü tek seslidir: aynı anda bir kalın ses verir. Bu yüzden sol elinle hep tek tuş çal. D birde sol el; T ikide ve üçte sağ elin üç tuşluk akoru; dörtte sus.",
+          "bak": "Sol elin tek tuşta mı kalıyor?",
+          "kontrol": "Bir kalın ses, iki dolgun akor, bir boşluk.",
+          "kurtarma": "El karışıyorsa D'leri yalnız çal, sonra T'leri ekle.",
+          "ipucu": "Bir bas, iki akor.",
+          "en": {
+            "baslik": "Bass and two chords",
+            "anlatim": "The cello section is monophonic: it gives one low note at a time. So play only single keys with your left hand. D on one is the left hand; T on two and three is the right hand's three-key chord; rest on four.",
+            "bak": "Does your left hand stay on one key?",
+            "kurtarma": "If your hands get mixed up, play the Ds alone, then add the Ts.",
+            "ipucu": "One bass, two chords."
+          },
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun yürüyüş",
+          "anlatim": "Basın yerini değiştir: D, D, T, D ve sonra T, sus, D, sus. Bu kalıp bu ders için yazıldı. “Volume bass” sürgüsüyle kalın sesin gücünü ayarla; akoru örtmesin.",
+          "bak": "Bas akoru bastırıyor mu?",
+          "kontrol": "İki el ayrı ayrı ama aynı nabızda.",
+          "kurtarma": "Zorsa ilk dört vuruşu döndür.",
+          "ipucu": "Bas yürür, akor bekler.",
+          "en": {
+            "baslik": "The long walk",
+            "anlatim": "Move the bass around: D, D, T, D and then T, rest, D, rest. This pattern was written for this lesson. Set the strength of the low sound with the \"volume bass\" slider so it doesn't cover the chord.",
+            "bak": "Does the bass drown the chord?",
+            "kurtarma": "If it's hard, loop just the first four beats.",
+            "ipucu": "The bass walks, the chord waits."
+          },
+          "hedef": {
+            "desen": "DDTDT-D-",
+            "tempo": 69,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "string-ensemble-keyboard-4",
+      "enstruman": "string-ensemble-keyboard",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tek kişilik orkestra",
+      "en": "A one-person orchestra",
+      "alt": "Ses renkleriyle küçük bir sahne",
+      "alt_en": "A small scene with sound colours",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Chorus farkı",
+          "anlatim": "Bu çalgının ünlü sesi, üç gecikme yolundan geçen “ensemble” etkisinden gelir. Tek bir akor tut. Düğmesi varsa etkiyi kapat ve aç; yoksa keman ve viyolayı ayrı ayrı, sonra birlikte dinle.",
+          "bak": "Hangisi daha kalabalık duyuluyor?",
+          "kontrol": "Yalın sesle dolgun sesin farkını söyleyebiliyorsun.",
+          "kurtarma": "Fark azsa kulaklıkla dinle.",
+          "ipucu": "Bir ses, bir kalabalık.",
+          "en": {
+            "baslik": "The ensemble effect",
+            "anlatim": "The famous sound of this instrument comes from the \"ensemble\" effect, which passes it through three delay lines. Hold one chord. If there is a button, switch the effect off and on; if not, listen to violin and viola separately, then together.",
+            "bak": "Which one sounds more crowded?",
+            "kurtarma": "If the difference is small, use headphones.",
+            "ipucu": "One voice, one crowd."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yaylı girişi",
+          "anlatim": "Crescendo ortada, kuyruk uzun olsun. Keman ve viyolayı aç. Üç tuşluk akorunu birde ve beşte çal, altıda ve yedide bir daha bas, sekizde sus. Ses bulut gibi üst üste binsin.",
+          "bak": "Akorlar yumuşak mı bağlanıyor?",
+          "kontrol": "Boşluklarda bile hafif bir ses kalıyor.",
+          "kurtarma": "Çok bulanıksa kuyruğu kısalt.",
+          "ipucu": "Yavaş bulutlar.",
+          "en": {
+            "baslik": "String entrance",
+            "anlatim": "Set crescendo to the middle and the tail long. Switch on violin and viola. Play your three-key chord on one and on five, press again on six and seven, and rest on eight. Let the sounds overlap like clouds.",
+            "bak": "Do the chords join softly?",
+            "kurtarma": "If it's too blurred, shorten the tail.",
+            "ipucu": "Slow clouds."
+          },
+          "hedef": {
+            "vurus": "X - - - X X X -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kornolar kısa",
+          "anlatim": "Şimdi “Horn” düğmesini aç, yaylıları kapat. Crescendo ve kuyruğu en kısaya getir. Aynı akoru kısa ve canlı çal: bas, bas, sus, bas. İki kez yap.",
+          "bak": "Sesler hemen başlayıp hemen bitiyor mu?",
+          "kontrol": "Bu kez bulut değil, kısa çağrılar duyuluyor.",
+          "kurtarma": "Ses geç geliyorsa crescendoyu tamamen kıs.",
+          "ipucu": "Kısa ve canlı.",
+          "en": {
+            "baslik": "Short horns",
+            "anlatim": "Now switch on \"Horn\" and turn the strings off. Set crescendo and tail to their shortest. Play the same chord short and lively: press, press, rest, press. Do it twice.",
+            "bak": "Do the sounds start and stop at once?",
+            "kurtarma": "If they come late, turn crescendo all the way down.",
+            "ipucu": "Short and lively."
+          },
+          "hedef": {
+            "vurus": "X X - X X X - X",
+            "tempo": 88,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük sahne",
+          "anlatim": "Yaylılara ve çelloya dön. D sol elin kalın tuşu, T sağ elin akoru: D, T, D, T, sonra D, sus, T, sus. Sonda T'yi bırak ve kuyruğun tümüyle sönmesini bekle.",
+          "bak": "Son sesi sonuna kadar dinledin mi?",
+          "kontrol": "Sahne kalın başlıyor, yavaşça sönerek bitiyor.",
+          "kurtarma": "Eller karışırsa yalnız son dört vuruşu çalış.",
+          "ipucu": "Çal, bırak, dinle.",
+          "en": {
+            "baslik": "A small scene",
+            "anlatim": "Go back to strings and cello. D is the low key in your left hand, T the chord in your right: D, T, D, T, then D, rest, T, rest. At the end release T and wait until the tail has faded completely.",
+            "bak": "Did you listen to the very end?",
+            "kurtarma": "If your hands get mixed up, practise just the last four beats.",
+            "ipucu": "Play, release, listen."
+          },
+          "hedef": {
+            "desen": "DTDTD-T-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

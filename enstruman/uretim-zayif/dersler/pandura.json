@@ -1,0 +1,369 @@
+{
+  "dersler": [
+    {
+      "id": "pandura-1",
+      "enstruman": "pandura",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Pandura ile tanış",
+      "en": "Meet the pandura",
+      "alt": "Yatay sap, üç tel, ilk çekiş",
+      "alt_en": "Level neck, three strings, first pluck",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sapı sola uzat",
+          "anlatim": "Pandura, küçük gövdeli ve uzun saplı bir Antik Yunan çalgısıdır. Günümüzde yapılan bir kopyayı yatay tut; sapı soluna uzansın. Mantineia'da bulunan mermer kabartmada bir müz, yani sanat perisi, pandura çalar.",
+          "bak": "Sap soluna mı uzanıyor, çalgı yatay mı?",
+          "kontrol": "Sağ elin gövdenin, sol elin sapın üstünde.",
+          "kurtarma": "Sapın ucu düşüyorsa çalgıyı indir, yatay duruma yeniden getir.",
+          "ipucu": "Gövde sağda, sap solda.",
+          "en": {
+            "baslik": "Neck to the left",
+            "anlatim": "The pandura is an ancient Greek instrument with a small body and a long neck. Hold a modern copy level, with the neck pointing to your left. A marble relief found at Mantineia shows a Muse, a goddess of the arts, playing one.",
+            "bak": "Does the neck point left, and is it level?",
+            "kurtarma": "If the end of the neck sinks, put it down and bring it level again.",
+            "ipucu": "Body right, neck left."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek tel, dört çekiş",
+          "anlatim": "Üç telden birini seç ve sağ elinin parmağıyla çek. Sol elin sapta dursun ama tellere basmasın. X çek, çizgi (-) sus demek. Birde ve üçte çek, ikide ve dörtte bekle.",
+          "bak": "Hep aynı teli mi çekiyorsun?",
+          "kontrol": "Dört eşit ses, aralarında eşit boşluk var.",
+          "kurtarma": "İki tel birden çınlıyorsa parmağını daha küçük oynat.",
+          "ipucu": "Çek, bekle, çek, bekle.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One string, four plucks",
+            "anlatim": "Choose one of the three strings and pluck it with a right-hand finger. Keep the left hand on the neck without pressing. X means pluck, a dash (-) means rest. Pluck on one and three, wait on two and four.",
+            "bak": "Is it always the same string?",
+            "kurtarma": "If two strings ring, make the finger movement smaller.",
+            "ipucu": "Pluck, wait, pluck, wait."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç tele birden",
+          "anlatim": "Şimdi üç teli tek hareketle tara. A, elinin aşağı doğru geçişi demek. Birde ve ikide tara, üçte ve dörtte telleri dinle.",
+          "bak": "Elin her geçişte üç tele de değiyor mu?",
+          "kontrol": "İki dolgun ses geliyor, ardından çınlama yavaşça sönüyor.",
+          "kurtarma": "Tellere takılıyorsan daha hafif dokun.",
+          "ipucu": "Tara, tara, dinle, dinle.",
+          "hedef": {
+            "vurus": "A A - - A A - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "All three at once",
+            "anlatim": "Now sweep across all three strings in one movement. A means your hand moving down. Sweep on one and two, listen to the strings on three and four.",
+            "bak": "Does each sweep touch all three strings?",
+            "kurtarma": "If you catch on the strings, touch them more lightly.",
+            "ipucu": "Sweep, sweep, listen, listen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pandura-2",
+      "enstruman": "pandura",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Perde ne işe yarar",
+      "en": "What the frets do",
+      "alt": "Sol el sesi değiştirir",
+      "alt_en": "The left hand changes the note",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bas ve karşılaştır",
+          "anlatim": "Sapın üstündeki enine çizgiler perdedir. Bir teli boş çek. Sonra sol elinin bir parmağıyla teli bir perdeye bas ve yine çek. Basınca telin titreşen bölümü kısalır, ses değişir.",
+          "bak": "İki ses birbirinden farklı mı?",
+          "kontrol": "Basılı ses, boş telden daha tiz geliyor.",
+          "kurtarma": "Ses vızlıyorsa parmağını perdeye biraz daha yaklaştır.",
+          "ipucu": "Tel kısalır, ses yükselir.",
+          "en": {
+            "baslik": "Press and compare",
+            "anlatim": "The lines across the neck are frets. Pluck a string open. Then press it to a fret with a left-hand finger and pluck again. Pressing shortens the part that vibrates, and the note changes.",
+            "bak": "Do the two notes differ?",
+            "kurtarma": "If it buzzes, move your finger a little closer to the fret.",
+            "ipucu": "Shorter string, higher note."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boş ve basılı",
+          "anlatim": "Tek telde kal. D boş tel, T aynı telin basılı hâli. Birde D, ikide T, üçte D çal, dörtte sus. Sus sırasında sol parmağını havada tut.",
+          "bak": "Ortadaki ses öbürlerinden tiz mi?",
+          "kontrol": "Pes, tiz, pes diye üç ses ve bir boşluk var.",
+          "kurtarma": "Basmak gecikiyorsa parmağını telin hemen üstünde beklet.",
+          "ipucu": "Boş, bas, boş.",
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Open and pressed",
+            "anlatim": "Stay on one string. D is the open string, T the same string pressed. Play D on one, T on two, D on three, rest on four. During the rest keep the left finger in the air.",
+            "bak": "Is the middle note higher than the others?",
+            "kurtarma": "If you press too late, let the finger wait just above the string.",
+            "ipucu": "Open, press, open."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki basılı ses",
+          "anlatim": "Aynı telde ikinci bir perde seç; sapta gövdeye daha yakın olsun. K onun sesi. D, T, K, T çal: boş, birinci perde, ikinci perde, yine birinci. Sonra D çal ve üç sayı dinle.",
+          "bak": "K en tiz ses mi?",
+          "kontrol": "Ses iki basamak çıkıyor, iki basamak iniyor.",
+          "kurtarma": "Parmakların karışıyorsa D, T, K harflerini söyleyerek bas.",
+          "ipucu": "Çık, çık, in, in.",
+          "hedef": {
+            "desen": "DTKTD---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two pressed notes",
+            "anlatim": "Choose a second fret on the same string, nearer the body. K is its note. Play D, T, K, T: open, first fret, second fret, first again. Then play D and listen for three counts.",
+            "bak": "Is K the highest note?",
+            "kurtarma": "If the fingers get mixed up, say D, T, K as you press.",
+            "ipucu": "Up, up, down, down."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pandura-3",
+      "enstruman": "pandura",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üç telin yolu",
+      "en": "The path of three strings",
+      "alt": "Sağ el telden tele geçer",
+      "alt_en": "The right hand moves from string to string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Telleri say",
+          "anlatim": "Sol elini kaldır, teller boş kalsın. D birinci tel, T ortadaki, K üçüncü tel. D, T, K çal, dörtte sus. Hangi kenardan başlayacağına sen karar ver ama hep oradan başla.",
+          "bak": "T gerçekten ortadaki tel mi?",
+          "kontrol": "Üç ayrı tel sırayla çınlıyor, sonra boşluk geliyor.",
+          "kurtarma": "Bir teli atlıyorsan önce üçüne sessizce dokun.",
+          "ipucu": "Kenar, orta, kenar.",
+          "hedef": {
+            "desen": "DTK-DTK-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Count the strings",
+            "anlatim": "Lift the left hand so the strings are open. D is the first string, T the middle one, K the third. Play D, T, K and rest on four. You decide which edge to start from, but always start there.",
+            "bak": "Is T really the middle string?",
+            "kurtarma": "If you skip a string, touch all three silently first.",
+            "ipucu": "Edge, middle, edge."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ortaya dön",
+          "anlatim": "Bu kez ortadaki tel iki kez gelir: D, T, K, T. Dörtlüyü ara vermeden iki kez çal.",
+          "bak": "Her ikinci ve dördüncü ses orta tel mi?",
+          "kontrol": "Elin salıncak gibi bir kenardan öbürüne gidip geliyor.",
+          "kurtarma": "Dönüşte orta teli kaçırıyorsan yalnız K, T kısmını yinele.",
+          "ipucu": "Kenar, orta, kenar, orta.",
+          "hedef": {
+            "desen": "DTKTDTKT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Back to the middle",
+            "anlatim": "This time the middle string comes twice: D, T, K, T. Play the group twice without a break.",
+            "bak": "Is every second and fourth note the middle string?",
+            "kurtarma": "If you miss the middle on the way back, repeat just K, T.",
+            "ipucu": "Edge, middle, edge, middle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçerli dolaşma",
+          "anlatim": "Şimdi üç sayılık bir döngü: D, T, K, sonra ters yönden K, T, D. Toplam altı sayı. Yön değişirken K iki kez üst üste gelir.",
+          "bak": "Ortada iki K yan yana mı?",
+          "kontrol": "Tellerin sesi gidiyor ve ayna gibi geri dönüyor.",
+          "kurtarma": "Yön değişiminde duruyorsan önce yalnız iki K'yı çal.",
+          "ipucu": "Git, git, git, dön, dön, dön.",
+          "hedef": {
+            "desen": "DTKKTD",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Going round in threes",
+            "anlatim": "Now a cycle of threes: D, T, K, then back the other way K, T, D. Six counts in all. At the turn K comes twice in a row.",
+            "bak": "Are there two Ks side by side in the middle?",
+            "kurtarma": "If you stop at the turn, first play only the two Ks.",
+            "ipucu": "There, there, there, back, back, back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pandura-4",
+      "enstruman": "pandura",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Mızrap ve iki yön",
+      "en": "Plectrum and two directions",
+      "alt": "Vuruşu hızlandır",
+      "alt_en": "Speed up the stroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Mızrapla üç vuruş",
+          "anlatim": "Pandura parmakla da mızrapla da çalınır; mızrap teli çeken küçük parçadır. Onu parmaklarının arasında tut ve tek bir tele aşağı doğru vur. A aşağı. İlk üç sayıda vur, dörtte sus.",
+          "bak": "Mızrap yalnız bir tele mi değiyor?",
+          "kontrol": "Üç net ses ve ardından bir boşluk duyuyorsun.",
+          "kurtarma": "Mızrap takılıyorsa ucunu tele daha az daldır.",
+          "ipucu": "Üç vuruş, bir nefes.",
+          "hedef": {
+            "vurus": "A A A - A A A -",
+            "tempo": 69,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Three strokes with a plectrum",
+            "anlatim": "The pandura can be played with fingers or a plectrum, a small piece that plucks the string. Hold it between your fingers and strike one string downward. A means down. Strike on the first three counts, rest on four.",
+            "bak": "Does the plectrum touch only one string?",
+            "kurtarma": "If it catches, dip the tip less deeply.",
+            "ipucu": "Three strokes, one breath."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı ve yukarı",
+          "anlatim": "Mızrap geri dönerken de ses versin. A aşağı, Y yukarı. Bir teli A, Y, A, Y diye çal. İkinci dörtlüde A, Y çal, sonra iki sayı sus.",
+          "bak": "Yukarı vuruşlar da duyuluyor mu?",
+          "kontrol": "Altı ses eşit aralıklı, sonra uzun bir boşluk var.",
+          "kurtarma": "Y cılızsa yalnız yukarı vuruşu birkaç kez dene.",
+          "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
+          "hedef": {
+            "vurus": "A Y A Y A Y - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Down and up",
+            "anlatim": "Let the plectrum sound on its way back too. A is down, Y is up. Play one string A, Y, A, Y. In the second group play A, Y, then rest for two counts.",
+            "bak": "Can you hear the up strokes too?",
+            "kurtarma": "If Y is thin, try the up stroke alone a few times.",
+            "ipucu": "Down, up, down, up."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sayıda iki ses",
+          "anlatim": "Her sayıyı ikiye böl: bir-ve. D boş tel, T basılı tel. Birde D-T, ikide D, üçte D-T, dörtte D çal. İki ve dördün ve'sinde sus.",
+          "bak": "D her sayının başında mı?",
+          "kontrol": "Kısa kısa uzun, kısa kısa uzun diye akıyor.",
+          "kurtarma": "Sol elin yetişmiyorsa daha yavaş say.",
+          "ipucu": "Boş-bas, boş; boş-bas, boş.",
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 48,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Two notes in one count",
+            "anlatim": "Split each count in two: one-and. D is the open string, T the pressed one. Play D-T on one, D on two, D-T on three, D on four. Rest on the and of two and four.",
+            "bak": "Is D at the start of every count?",
+            "kurtarma": "If the left hand falls behind, count more slowly.",
+            "ipucu": "Open-press, open; open-press, open."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pandura-5",
+      "enstruman": "pandura",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Küçük pandura parçası",
+      "en": "A small pandura piece",
+      "alt": "Ezgi, tarama, soru ve cevap",
+      "alt_en": "Tune, strum, question and answer",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Perdeler yer değiştirirdi",
+          "anlatim": "Eski pandurada perdeler, yerinden oynatılabilen bağlar olabilir; böylece aynı çalgı başka diziler de çalabilirdi. Tek telde üç değişik perdeye sırayla bas, çek ve sesleri karşılaştır.",
+          "bak": "Üç perdeden üç ayrı ses çıktı mı?",
+          "kontrol": "Sevdiğin iki perdeyi seçtin; bir sonraki adımda onları kullanacaksın.",
+          "kurtarma": "Sesler çok yakınsa birbirinden daha uzak iki perde seç.",
+          "ipucu": "Perde seçmek, ses seçmektir.",
+          "en": {
+            "baslik": "Frets that could move",
+            "anlatim": "The frets of the ancient pandura may have been ties that could be shifted, so one instrument could play different scales. On one string press three different frets in turn, pluck, and compare the notes.",
+            "bak": "Did three frets give three notes?",
+            "kurtarma": "If the notes are too close, choose two frets further apart.",
+            "ipucu": "Choosing a fret is choosing a note."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Seçtiğin perdeler T ve K, boş tel D. Soru: D, T, K, sus. Cevap: K, T, D, sus. Soru yukarı çıkar, cevap boş tele iner.",
+          "bak": "Cevap boş telde mi bitiyor?",
+          "kontrol": "İlk yarı havada kalıyor, ikinci yarı yere iniyor gibi.",
+          "kurtarma": "Cevap şaşarsa onu tek başına üç kez çal.",
+          "ipucu": "Çık ve sus, in ve sus.",
+          "hedef": {
+            "desen": "DTK-KTD-",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "Your chosen frets are T and K, the open string is D. Question: D, T, K, rest. Answer: K, T, D, rest. The question climbs, the answer comes down to the open string.",
+            "bak": "Does the answer end on the open string?",
+            "kurtarma": "If the answer goes wrong, play it alone three times.",
+            "ipucu": "Up and rest, down and rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bütün parça",
+          "anlatim": "Soruyu, cevabı, sonra yeni bir bitişi çal: D, D, T, D ve ardından D, üç sayı sus. Toplam 16 sayı. Eski bir ezgi değil, bizim alıştırmamız; antik panduranın akordu bilinmiyor.",
+          "bak": "Son D'den sonra üç sayı bekledin mi?",
+          "kontrol": "Çıkış, iniş ve boş tele yaslanan bitiş ayırt ediliyor.",
+          "kurtarma": "Bitişte takılırsan D, D, T, D kısmını ayrıca çal.",
+          "ipucu": "Soru, cevap, bitiş.",
+          "hedef": {
+            "desen": "DTK-KTD-DDTDD---",
+            "tempo": 63,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The whole piece",
+            "anlatim": "Play the question, the answer, then a new ending: D, D, T, D, then one D and three counts of rest. Sixteen counts in all. It is our own exercise, not an ancient tune; nobody knows how the ancient pandura was tuned.",
+            "bak": "Did you wait three counts after the last D?",
+            "kurtarma": "If the ending trips you up, practise D, D, T, D alone.",
+            "ipucu": "Question, answer, ending."
+          }
+        }
+      ]
+    }
+  ]
+}

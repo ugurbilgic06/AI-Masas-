@@ -1,0 +1,487 @@
+{
+  "dersler": [
+    {
+      "id": "sihu-1",
+      "enstruman": "sihu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dört tel, iki ses",
+      "en": "Four strings, two pitches",
+      "alt": "Oturuş, çift teller ve ilk uzun yaylar",
+      "alt_en": "Posture, paired strings and first long bows",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kucağa dik koy",
+          "anlatim": "Otur ve ses kutusunu sol uyluğunun gövdene yakın köküne koy. Sap dik dursun, başı biraz sola eğilsin. Sol elin sapı tutar, sağ elin yayı. Omuzlarını sıkma.",
+          "bak": "Ses kutusu uyluğunda sabit mi?",
+          "kontrol": "Sağ elini çeksen de çalgı yerinde duruyor.",
+          "kurtarma": "Kutu kayıyorsa onu uyluğunun köküne biraz daha yaklaştır.",
+          "ipucu": "Kutu uylukta, baş hafif solda.",
+          "en": {
+            "baslik": "Upright in your lap",
+            "anlatim": "Sit down and rest the sound box at the root of your left thigh, close to your body. Keep the neck upright with its head leaning slightly left. Your left hand holds the neck, your right hand the bow. Keep your shoulders loose.",
+            "bak": "Is the sound box steady on your thigh?",
+            "kurtarma": "If the box slips, bring it closer to the root of your thigh.",
+            "ipucu": "Box on the thigh, head slightly left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yaya yakından bak",
+          "anlatim": "Sihuda dört tel çifter çifter akort edilir. Yayın kılı da iki demete ayrılır; böylece bir çiftin iki teli birlikte ses verir. Yayı oynatmadan demetleri ve telleri tek tek bul.",
+          "bak": "İki kıl demetini ayrı ayrı görüyor musun?",
+          "kontrol": "Dört teli ve iki kıl demetini gösterebiliyorsun.",
+          "kurtarma": "Göremiyorsan ışığa dön ve yayı yaklaştır.",
+          "ipucu": "Dört tel, iki çift, iki demet.",
+          "en": {
+            "baslik": "Look closely at the bow",
+            "anlatim": "The four strings of the sihu are tuned in pairs. The bow hair is also split into two bunches, so both strings of a pair sound together. Without moving the bow, find each bunch and each string.",
+            "bak": "Can you see the two bunches of hair separately?",
+            "kurtarma": "If you can't, turn to the light and bring the bow closer.",
+            "ipucu": "Four strings, two pairs, two bunches."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Pes çift: Re",
+          "anlatim": "Küçük boy sihuda pes çift Re (D4), tiz çift La (A4) olur. Telleri önce akort cihazıyla kontrol et, zorlayarak germe. Pes çifti birde başlat, dört say; dörder vuruşluk iki uzun Re çal.",
+          "bak": "Ses dört sayı boyunca sürüyor mu?",
+          "kontrol": "İki uzun Re arasında yalnız yayın yönü değişiyor.",
+          "kurtarma": "Ses kesiliyorsa yayı daha yavaş çek.",
+          "ipucu": "Bir çift, bir uzun ses.",
+          "en": {
+            "baslik": "The low pair: D",
+            "anlatim": "On a small sihu the low pair is D (D4) and the high pair A (A4). Check the strings with a tuner first and never force them tighter. Start the low pair on one and count four; play two long Ds of four beats each.",
+            "bak": "Does the sound last all four counts?",
+            "kurtarma": "If it breaks off, draw the bow more slowly.",
+            "ipucu": "One pair, one long sound."
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tiz çift: La",
+          "anlatim": "Şimdi yayı öbür çifte yasla. İki vuruş La çal, iki vuruş sus, sonra aynısını tekrarla. Hangi demetin hangi çifte değdiğini yavaş yavaş, kulağınla bul.",
+          "bak": "Re karışmadan yalnız La mı duyuluyor?",
+          "kontrol": "La, az önceki Re'den belirgin biçimde ince.",
+          "kurtarma": "İki ses birden çıkıyorsa yayı durdur, tek çifte yeniden yerleştir.",
+          "ipucu": "İnce çift La'dır.",
+          "en": {
+            "baslik": "The high pair: A",
+            "anlatim": "Now lean the bow on the other pair. Play A for two beats, rest for two, then repeat. Find out slowly, by ear, which bunch touches which pair.",
+            "bak": "Do you hear only A, with no D mixed in?",
+            "kurtarma": "If both pitches sound, stop the bow and set it on one pair again.",
+            "ipucu": "The high pair is A."
+          },
+          "hedef": {
+            "notalar": "A4 - A4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "sihu-2",
+      "enstruman": "sihu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Çiftten çifte geçiş",
+      "en": "Crossing between pairs",
+      "alt": "Re ile La arasında temiz geçiş",
+      "alt_en": "Clean crossings between D and A",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İkişer ikişer",
+          "anlatim": "Bu alıştırmada önce iki Re, sonra iki La çal. Her ses bir vuruş sürer. Geçişten hemen önce yayı durdurma, yalnız dayandığı çifti değiştir.",
+          "bak": "Üçüncü seste La temiz başlıyor mu?",
+          "kontrol": "Re, Re, La, La sırası karışmadan duyuluyor.",
+          "kurtarma": "Geçişte cızırtı varsa ikinci Re'den sonra bir an dur.",
+          "ipucu": "Çift değişir, hız değişmez.",
+          "en": {
+            "baslik": "Two by two",
+            "anlatim": "In this exercise play two Ds, then two As. Each lasts one beat. Don't stop the bow before the change; only switch the pair it leans on.",
+            "bak": "Does the A start cleanly on the third note?",
+            "kurtarma": "If the change scratches, pause for a moment after the second D.",
+            "ipucu": "The pair changes, the speed doesn't."
+          },
+          "hedef": {
+            "notalar": "D4 D4 A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir pes, bir tiz",
+          "anlatim": "Şimdi her vuruşta çift değiştir: Re, La, Re, La. Sonda iki vuruşluk uzun bir Re ile dinlen. Aradaki uzaklık beşlidir; sihu bu aralıkla akort edilir.",
+          "bak": "Her değişimde ses hemen oturuyor mu?",
+          "kontrol": "Dört kısa ses eşit, son Re iki kat uzun.",
+          "kurtarma": "Acele ediyorsan sayıyı yüksek sesle söyle.",
+          "ipucu": "Kısa kısa dört, uzun bir.",
+          "en": {
+            "baslik": "One low, one high",
+            "anlatim": "Now change pairs on every beat: D, A, D, A. Then rest on a long two-beat D. The distance between them is a fifth, the interval the sihu is tuned in.",
+            "bak": "Does the sound settle at once after each change?",
+            "kurtarma": "If you rush, count out loud.",
+            "ipucu": "Four short, one long."
+          },
+          "hedef": {
+            "notalar": "D4 A4 D4 A4 D4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun La, kısa Re",
+          "anlatim": "Süreleri değiştir: La üç vuruş, Re bir vuruş. Bunu iki kez çal. Uzun seste yayı yavaşlat, kısa seste çok az yay kullan.",
+          "bak": "Kısa Re'de yayın az mı gidiyor?",
+          "kontrol": "La uzun, Re kısa; ikisi de aynı güçte.",
+          "kurtarma": "Yay bitiyorsa La'ya daha yavaş başla.",
+          "ipucu": "Uzun ses yavaş yay ister.",
+          "en": {
+            "baslik": "Long A, short D",
+            "anlatim": "Change the lengths: A for three beats, D for one. Play it twice. Slow the bow on the long note and use very little bow on the short one.",
+            "bak": "Does the bow travel only a little on the short D?",
+            "kurtarma": "If you run out of bow, start the A more slowly.",
+            "ipucu": "A long note needs a slow bow."
+          },
+          "hedef": {
+            "notalar": "A4 D4 A4 D4",
+            "sureler": "3 1 3 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "sihu-3",
+      "enstruman": "sihu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yayın iki yönü",
+      "en": "Two directions of the bow",
+      "alt": "Çekme, itme ve sus",
+      "alt_en": "Pull, push and rest",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Çek, bekle, it, bekle",
+          "anlatim": "Pes çiftte kal. A harfi yayı sağa çekmek, Y sola itmek demektir. Birde çek, ikide bekle, üçte it, dörtte bekle. Sihuda yayın en çok orta bölümü kullanılır; orada kal.",
+          "bak": "Çekiş ve itiş aynı uzunlukta mı?",
+          "kontrol": "İki yön kulağa aynı güçte geliyor.",
+          "kurtarma": "İtiş zayıfsa onu tek başına birkaç kez dene.",
+          "ipucu": "A çek, Y it, çizgi bekle.",
+          "en": {
+            "baslik": "Pull, wait, push, wait",
+            "anlatim": "Stay on the low pair. A means pull the bow to the right, Y means push it to the left. Pull on one, wait on two, push on three, wait on four. Sihu players mostly use the middle of the bow; stay there.",
+            "bak": "Are the pull and the push the same length?",
+            "kurtarma": "If the push is weak, try it alone a few times.",
+            "ipucu": "A pull, Y push, dash wait."
+          },
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aralıksız dört yay",
+          "anlatim": "Şimdi boşluk yok: çek, it, çek, it. Her vuruşta bir yay. Yayın yönü değişirken bileğin yumuşak kalsın, kol durup yeniden başlamasın.",
+          "bak": "Yön değişirken ses kopuyor mu?",
+          "kontrol": "Dört vuruş birbirine yakın uzunlukta akıyor.",
+          "kurtarma": "Kopuyorsa yayın daha kısa bir bölümünü kullan.",
+          "ipucu": "Yön değişir, ses akar.",
+          "en": {
+            "baslik": "Four bows, no gaps",
+            "anlatim": "No gaps now: pull, push, pull, push. One bow per beat. Keep your wrist soft when the bow turns, so the arm doesn't stop and restart.",
+            "bak": "Does the sound break when the bow turns?",
+            "kurtarma": "If it breaks, use a shorter stretch of bow.",
+            "ipucu": "The bow turns, the sound flows."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dördüncü vuruş sessiz",
+          "anlatim": "Çek, it, çek ve sus. İkinci ölçü itişle başlar: it, çek, it ve sus. Böylece ilk vuruş bir kez çekişe, bir kez itişe gelir. Susta yayı telde beklet.",
+          "bak": "İkinci ölçüye itişle mi başladın?",
+          "kontrol": "Dördüncü ve sekizinci vuruşta hiç ses yok.",
+          "kurtarma": "Karışıyorsa iki ölçü arasında durup yönü söyle.",
+          "ipucu": "Sus, yönü değiştirme fırsatıdır.",
+          "en": {
+            "baslik": "Silent fourth beat",
+            "anlatim": "Pull, push, pull and rest. The second bar starts with a push: push, pull, push and rest. So beat one falls once on a pull and once on a push. Let the bow wait on the string during the rest.",
+            "bak": "Did you start the second bar with a push?",
+            "kurtarma": "If you get mixed up, stop between the bars and say the direction.",
+            "ipucu": "Use the rest to get ready."
+          },
+          "hedef": {
+            "vurus": "A Y A - Y A Y -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sihu-4",
+      "enstruman": "sihu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yayın sopası da çalar",
+      "en": "The bow stick plays too",
+      "alt": "Yay sesi ile kutuya vuruşu birleştir",
+      "alt_en": "Combine bowed notes with taps on the box",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki ses kaynağı",
+          "anlatim": "Sihuda yayın sopasıyla ses kutusuna vurup ritmi güçlendirirler. D pes çiftte kısa bir yay, T sopayla kutuya hafif bir dokunuş olsun. Birde D, üçte T; ikide ve dörtte sus. Deriye vurma.",
+          "bak": "Dokunuş hafif ve kuru mu?",
+          "kontrol": "Yay sesi ile tıkırtı kolayca ayrılıyor.",
+          "kurtarma": "Tıkırtı çok sertse sopayı yalnız düşür, bastırma.",
+          "ipucu": "D yay, T tık.",
+          "en": {
+            "baslik": "Two sources of sound",
+            "anlatim": "Sihu players tap the sound box with the bow stick to strengthen the rhythm. Let D be a short bow on the low pair and T a light tap of the stick on the box. D on one, T on three; rest on two and four. Don't hit the skin.",
+            "bak": "Is the tap light and dry?",
+            "kurtarma": "If the tap is too hard, just let the stick drop; don't press.",
+            "ipucu": "D bow, T tap."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir yay, iki tık",
+          "anlatim": "Birde yay çal, ikide ve üçte kutuya dokun, dörtte sus. Bu ders için yazılmış bir alıştırmadır. İki dokunuşun da aynı hafiflikte olmasına çalış.",
+          "bak": "İki dokunuş eşit aralıklı mı?",
+          "kontrol": "Yay, tık, tık, sus sırası her seferinde aynı.",
+          "kurtarma": "Yetişemiyorsan daha yavaş say.",
+          "ipucu": "Uzağa kalkma, kutunun yanında kal.",
+          "en": {
+            "baslik": "One bow, two taps",
+            "anlatim": "Bow on one, tap the box on two and three, rest on four. This is an exercise written for this lesson. Try to keep both taps equally light.",
+            "bak": "Are the two taps evenly spaced?",
+            "kurtarma": "If you can't keep up, count more slowly.",
+            "ipucu": "Stay close to the box."
+          },
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vuruşu ikiye böl",
+          "anlatim": "Şimdi her vuruş iki eşit parçaya bölünür: “bir ve iki ve” diye say. D birde, T “ve”de, D ikide, sonra sus. Üç ve dörtte aynısı gelir.",
+          "bak": "“Ve”ler vuruşların tam ortasında mı?",
+          "kontrol": "Yay, tık, yay arka arkaya; sonra kısa bir boşluk.",
+          "kurtarma": "Önce kalıbı “ta ti ta, es” diye söyle.",
+          "ipucu": "Say: bir ve iki ve.",
+          "en": {
+            "baslik": "Split the beat",
+            "anlatim": "Now each beat splits into two equal parts: count \"one and two and\". D on one, T on \"and\", D on two, then rest. Beats three and four repeat it.",
+            "bak": "Do the \"ands\" fall right in the middle of the beats?",
+            "kurtarma": "First say the pattern as \"ta ti ta, rest\".",
+            "ipucu": "Count: one and two and."
+          },
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 54,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sihu-5",
+      "enstruman": "sihu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Parmağın boğumu",
+      "en": "The finger joint",
+      "alt": "Telleri parmak ucuyla değil boğumla durdur",
+      "alt_en": "Stop the strings with the joint, not the fingertip",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Uç değil, boğum",
+          "anlatim": "Birçok yaylı çalgıda tele parmak ucuyla basılır. Sihuda ise çoğunlukla işaret ve yüzük parmağının ikinci boğumu kullanılır. Yay çekmeden işaret parmağının ikinci boğumunu pes çifte değdir.",
+          "bak": "Tele değen yer parmağının ikinci boğumu mu?",
+          "kontrol": "Parmak ucun havada, boğumun telde.",
+          "kurtarma": "Boğumu bulamıyorsan parmağını bük, ortadaki kemiğe bak.",
+          "ipucu": "Uç havada, boğum telde.",
+          "en": {
+            "baslik": "The joint, not the tip",
+            "anlatim": "On many bowed instruments the fingertip stops the string. On the sihu it is mostly the second joint of the index and ring fingers. Without bowing, touch the low pair with the second joint of your index finger.",
+            "bak": "Is it the second joint that touches the string?",
+            "kurtarma": "If you can't find it, bend the finger and look at the middle knuckle.",
+            "ipucu": "Tip in the air, joint on the string."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boş ve basılı",
+          "anlatim": "D boş pes çift, T işaret parmağının boğumuyla durdurulan aynı çift olsun. Birde D, üçte T çal; ikide ve dörtte sus. Basılı ses daha incedir. Tam yeri kulağınla ara.",
+          "bak": "T, D'den daha ince duyuluyor mu?",
+          "kontrol": "Boş ses ile basılı ses arasında açık bir fark var.",
+          "kurtarma": "T cızırdıyorsa boğumu tele biraz daha yaklaştır.",
+          "ipucu": "Basınca ses incelir.",
+          "en": {
+            "baslik": "Open and stopped",
+            "anlatim": "Let D be the open low pair and T the same pair stopped with the joint of your index finger. Play D on one and T on three; rest on two and four. The stopped note is higher. Search for the exact spot by ear.",
+            "bak": "Does T sound higher than D?",
+            "kurtarma": "If T scratches, bring the joint a little closer to the string.",
+            "ipucu": "Stopping raises the pitch."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yüzük parmağı da gelsin",
+          "anlatim": "K yeni sestir: yüzük parmağının ikinci boğumu, işaret parmağından daha aşağıda. Sırayla boş, işaret, yüzük, sus çal: D, T, K, sus. Sonra ters yönden in: K, T, D, sus.",
+          "bak": "Sesler önce inceliyor, sonra kalınlaşıyor mu?",
+          "kontrol": "Üç ayrı ses duyuyorsun, sonuncusu ilkine dönüyor.",
+          "kurtarma": "Elin yorulursa bırak ve dinlen.",
+          "ipucu": "Çık, sus, in, sus.",
+          "en": {
+            "baslik": "Bring in the ring finger",
+            "anlatim": "K is a new sound: the second joint of the ring finger, lower down than the index. Play open, index, ring, rest: D, T, K, rest. Then come back down: K, T, D, rest.",
+            "bak": "Do the notes go up, then back down?",
+            "kurtarma": "If your hand gets tired, let go and rest.",
+            "ipucu": "Up, rest, down, rest."
+          },
+          "hedef": {
+            "desen": "DTK-KTD-",
+            "tempo": 56,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sihu-6",
+      "enstruman": "sihu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Anlatıcının yanında",
+      "en": "Beside the storyteller",
+      "alt": "Kısa bir söz ve çalgı alışverişi",
+      "alt_en": "A short exchange between words and strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Moğol halk anlatıcıları öykülerini sihu eşliğinde söyler. Bu küçük soruyu çal: iki kısa Re, bir uzun La. Uzun La'dan sonra bir vuruş sus, sanki anlatıcı konuşacakmış gibi.",
+          "bak": "Son La soruyu açık bırakıyor mu?",
+          "kontrol": "İki kısa, bir uzun ses ve bir sus duyuyorsun.",
+          "kurtarma": "La geç geliyorsa ikinci Re'yi kısa kes.",
+          "ipucu": "Soru tizde biter.",
+          "en": {
+            "baslik": "The question",
+            "anlatim": "Mongolian storytellers sing their tales to the sihu. Play this small question: two short Ds and one long A. After the long A rest for one beat, as if the teller were about to speak.",
+            "bak": "Does the last A leave the question open?",
+            "kurtarma": "If the A comes late, cut the second D short.",
+            "ipucu": "The question ends high."
+          },
+          "hedef": {
+            "notalar": "D4 D4 A4 -",
+            "sureler": "1 1 2 1",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıt",
+          "anlatim": "Yanıt tersten gelir: iki kısa La, sonra bir uzun Re ve bir sus. Re'yi biterken yavaşça hafiflet. Bu kalıp bu ders için yazıldı.",
+          "bak": "Re'nin sonu yumuşak mı?",
+          "kontrol": "Yanıt pes seste dinlenerek bitiyor.",
+          "kurtarma": "Son ses sertse yayın son bölümünde elini hafiflet.",
+          "ipucu": "Yanıt peste biter.",
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "The answer comes the other way round: two short As, then a long D and a rest. Let the D fade gently. This pattern was written for this lesson.",
+            "bak": "Is the end of the D soft?",
+            "kurtarma": "If the last note is harsh, lighten your hand near the end of the bow.",
+            "ipucu": "The answer ends low."
+          },
+          "hedef": {
+            "notalar": "A4 A4 D4 -",
+            "sureler": "1 1 2 1",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sözün altına ritim",
+          "anlatim": "Anlatıcı konuşurken yalnız ritim kalsın. D boş pes çift, T sopayla kutuya dokunuş. Birde D, ikide T, üçte T, dörtte D çal. Çalarken bir cümle söylemeyi dene.",
+          "bak": "Konuşurken ritim yavaşlıyor mu?",
+          "kontrol": "Kalıp, sen konuşurken de sürüyor.",
+          "kurtarma": "Konuşmak zorsa önce yalnız “bir, iki” diye say.",
+          "ipucu": "Söz önde, ritim arkada.",
+          "en": {
+            "baslik": "Rhythm under the words",
+            "anlatim": "While the teller speaks, only the rhythm stays. D is the open low pair, T a tap of the stick on the box. Play D on one, T on two and three, D on four. Try saying a sentence as you play.",
+            "bak": "Does the rhythm slow down when you speak?",
+            "kurtarma": "If speaking is hard, just count \"one, two\" first.",
+            "ipucu": "Words in front, rhythm behind."
+          },
+          "hedef": {
+            "desen": "DTTDDTTD",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soru ile yanıtı bağla",
+          "anlatim": "Şimdi ikisini tek solukta çal: Re Re La, sonra La La Re. Uzun sesler ikişer vuruş, arada sus yok. Sonunda yayı telden yavaşça kaldır.",
+          "bak": "Soru ile yanıt arasında boşluk kaldı mı?",
+          "kontrol": "Altı ses kesintisiz akıyor ve Re'de bitiyor.",
+          "kurtarma": "Ortada takılırsan iki yarıyı ayrı ayrı yinele.",
+          "ipucu": "Tizde sor, peste bitir.",
+          "en": {
+            "baslik": "Join question and answer",
+            "anlatim": "Now play both in one go: D D A, then A A D. The long notes last two beats, with no rest between. At the end lift the bow gently off the strings.",
+            "bak": "Was there a gap between question and answer?",
+            "kurtarma": "If you stumble in the middle, repeat each half on its own.",
+            "ipucu": "Ask high, finish low."
+          },
+          "hedef": {
+            "notalar": "D4 D4 A4 A4 A4 D4",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 66
+          }
+        }
+      ]
+    }
+  ]
+}

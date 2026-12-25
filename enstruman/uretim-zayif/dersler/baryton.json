@@ -1,0 +1,385 @@
+{
+ "dersler": [
+  {
+   "id": "baryton-1",
+   "enstruman": "baryton",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bacakların arasında bir prens çalgısı",
+   "en": "A prince's instrument between your legs",
+   "alt": "Tutuş ve iki ince tel",
+   "alt_en": "The hold and two high strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Viyola da gamba gibi otur",
+     "anlatim": "Baryton, viyola da gamba denen perdeli büyük yaylının akrabasıdır. Otur ve çalgıyı bacaklarının arasında dik tut. Yayla altı bağırsak tel çalınır. Sapın arkasında ayrıca metal teller vardır.",
+     "bak": "Çalgı bacaklarının arasında dengede mi?",
+     "kontrol": "Çalgı dik duruyor ve sol elin sapın yanına yetişiyor.",
+     "kurtarma": "Kayıyorsa sandalyenin ucuna doğru otur.",
+     "ipucu": "Bacakların taşır, sol elin serbesttir.",
+     "en": {
+      "baslik": "Sit as for a viol",
+      "anlatim": "The baryton is a relative of the viola da gamba, a large bowed instrument with frets. Sit down and hold it upright between your legs. The bow plays six gut strings. There are also metal strings behind the neck.",
+      "bak": "Is it balanced between your legs?",
+      "kurtarma": "If it slips, sit nearer the edge of the chair.",
+      "ipucu": "Your legs carry it, your left hand is free."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun La",
+     "anlatim": "Bu çalgıda çok tel gerilidir. Akort ederken teli yavaş ger, yüzünü uzak tut. En inceden bir önceki yaylı tel La'dır (A3). Parmak basmadan iki uzun La çal, her biri dört vuruş.",
+     "bak": "Yay yalnız La telinde mi?",
+     "kontrol": "Yay durunca arkadaki metal teller bir an daha çınlıyor.",
+     "kurtarma": "İki tel birden çalıyorsa yayın eğimini değiştir.",
+     "ipucu": "Çal, dur, çınlamayı dinle.",
+     "hedef": {
+      "notalar": "A3 A3",
+      "sureler": "4 4",
+      "tempo": 60,
+      "yer": "beşinci tel, boş"
+     },
+     "en": {
+      "baslik": "Long A",
+      "anlatim": "This instrument carries many tight strings. When tuning, tighten slowly and keep your face away. The bowed string next to the thinnest is A (A3). Without pressing any finger, play two long As, four beats each.",
+      "bak": "Is the bow on the A string only?",
+      "kurtarma": "If two strings sound, change the tilt of the bow.",
+      "ipucu": "Play, stop, listen to the ringing.",
+      "yer": "fifth string, open"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La'dan Re'ye",
+     "anlatim": "En ince yaylı tel Re'dir (D4). La, Re, La, Re çal. Her ses iki vuruş sürsün. Tel değiştirirken kolunu biraz kaldır ya da indir, omzunu sıkma.",
+     "bak": "Tel değişirken ses kesiliyor mu?",
+     "kontrol": "Pes La ile tiz Re sırayla geliyor.",
+     "kurtarma": "Geçişte gürültü varsa daha yavaş çal.",
+     "ipucu": "İki komşu tel, küçük kol hareketi.",
+     "hedef": {
+      "notalar": "A3 D4 A3 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "5. ve 6. tel, boş"
+     },
+     "en": {
+      "baslik": "From A to D",
+      "anlatim": "The thinnest bowed string is D (D4). Play A, D, A, D. Let each note last two beats. To change string, raise or lower your arm a little and keep the shoulder loose.",
+      "bak": "Does the sound break at the change?",
+      "kurtarma": "If the crossing is noisy, play more slowly.",
+      "ipucu": "Two neighbours, a small arm movement.",
+      "yer": "5th and 6th strings, open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baryton-2",
+   "enstruman": "baryton",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Tellerde merdiven",
+   "en": "A ladder of strings",
+   "alt": "Do, Mi, La, Re",
+   "alt_en": "C, E, A, D",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Ortadaki iki tel",
+     "anlatim": "Üçüncü tel Do (C3), dördüncü tel Mi'dir (E3). Do, Mi, Do, Mi çal, her biri iki vuruş. En kalın iki tele şimdilik dokunma. Eski barytonda yazılmış müzikte onlar pek az kullanılır.",
+     "bak": "Kalın teller sessiz mi?",
+     "kontrol": "İki yakın ve sıcak ses sırayla duyuluyor.",
+     "kurtarma": "Yay kalın tele kayıyorsa kolunu ince tellere doğru götür.",
+     "ipucu": "Ortada kal: Do ve Mi.",
+     "hedef": {
+      "notalar": "C3 E3 C3 E3",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "3. ve 4. tel, boş"
+     },
+     "en": {
+      "baslik": "The two middle strings",
+      "anlatim": "The third string is C (C3), the fourth is E (E3). Play C, E, C, E, two beats each. Leave the two thickest strings alone for now. The old music written for the baryton hardly uses them.",
+      "bak": "Are the thick strings silent?",
+      "kurtarma": "If the bow slips onto a thick string, move your arm towards the thin ones.",
+      "ipucu": "Stay in the middle: C and E.",
+      "yer": "3rd and 4th strings, open"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört basamak",
+     "anlatim": "Do, Mi, La, Re diye kalından inceye çık. İlk üç ses birer vuruş, son Re üç vuruş. Altı telin alışılmış akordu Re, Sol, Do, Mi, La, Re'dir.",
+     "bak": "Her telde yalnız bir ses mi var?",
+     "kontrol": "Ses her adımda inceliyor ve en üstte uzuyor.",
+     "kurtarma": "Tel atlıyorsan dört sesi ikişer vuruş çal.",
+     "ipucu": "Kalından inceye dört adım.",
+     "hedef": {
+      "notalar": "C3 E3 A3 D4",
+      "sureler": "1 1 1 3",
+      "tempo": 60,
+      "yer": "3, 4, 5, 6. tel, boş"
+     },
+     "en": {
+      "baslik": "Four steps",
+      "anlatim": "Climb from low to high: C, E, A, D. The first three notes last one beat, the final D three. The usual tuning of the six strings is D, G, C, E, A, D.",
+      "bak": "Is there one note per string?",
+      "kurtarma": "If you skip a string, give each note two beats.",
+      "ipucu": "Four steps from low to high.",
+      "yer": "3rd, 4th, 5th, 6th strings, open"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yayın iki yönü",
+     "anlatim": "A yayı çekmek, Y itmek demektir. La telinde iki uzun, iki kısa, bir uzun ses çal. Yayı avucun aşağı ya da yukarı bakarak tutabilirsin. Eski çalıcılar kendi sevdiği tutuşu seçerdi.",
+     "bak": "Kısa sesler eşit mi?",
+     "kontrol": "Uzun, uzun, kısa, kısa, uzun duyuluyor.",
+     "kurtarma": "Karışırsa önce sayıları elinle vur.",
+     "ipucu": "Rahat ettiğin yay tutuşunu seç.",
+     "hedef": {
+      "vurus": "A - Y - A Y A -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two directions of the bow",
+      "anlatim": "A means pull the bow, Y means push it. On the A string play two long, two short and one long note. You may hold the bow with your palm facing down or up. Players of the past chose the grip they liked.",
+      "bak": "Are the short notes even?",
+      "kurtarma": "If you get lost, clap the counts first.",
+      "ipucu": "Choose the bow hold that feels easy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "baryton-3",
+   "enstruman": "baryton",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Arkadaki gizli teller",
+   "en": "The hidden strings behind",
+   "alt": "Sol başparmakla çekmek",
+   "alt_en": "Plucking with the left thumb",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sapın arkasındaki pencere",
+     "anlatim": "Barytonun sapı arkadan açıktır. Bu açıklıktan sol başparmağınla metal tellere ulaşırsın. Yayı bırak ve başparmağını tellerin üstünde yavaşça gezdir. Bir teli yumuşakça çek.",
+     "bak": "Başparmağın metal tellere yetişiyor mu?",
+     "kontrol": "Arkadan çembaloya ya da mandoline benzeyen bir ses geliyor.",
+     "kurtarma": "Yetişmiyorsa sol elini sap boyunca biraz kaydır.",
+     "ipucu": "Önde yay, arkada başparmak.",
+     "en": {
+      "baslik": "The window behind the neck",
+      "anlatim": "The neck of the baryton is open at the back. Through this opening your left thumb can reach the metal strings. Put the bow down and move your thumb slowly over them. Pluck one softly.",
+      "bak": "Does your thumb reach the metal strings?",
+      "kurtarma": "If it does not, slide your left hand along the neck a little.",
+      "ipucu": "Bow in front, thumb behind."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Başparmak sayıyor",
+     "anlatim": "X burada bir başparmak çekişidir. Aynı metal teli birde, üçte ve beşte çek. Son çekişten sonra üç sayı boyunca çınlamayı dinle. Teli susturmak için dokunma.",
+     "bak": "Sesler eşit aralıklı mı?",
+     "kontrol": "Üç çınlama var ve sonuncusu yavaşça sönüyor.",
+     "kurtarma": "Parmağın takılıyorsa teli daha az kavra.",
+     "ipucu": "Çek ve bırak, gerisini tel yapar.",
+     "hedef": {
+      "vurus": "X - X - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The thumb counts",
+      "anlatim": "Here X is one pluck of the thumb. Pluck the same metal string on one, three and five. After the last pluck listen to the ringing for three counts. Do not touch the string to stop it.",
+      "bak": "Are the sounds evenly spaced?",
+      "kurtarma": "If your thumb catches, take less of the string.",
+      "ipucu": "Pluck and let go, the string does the rest."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Metal Re ve La",
+     "anlatim": "Eski bir akortta metal tellerin arasında Re (D4) ve La (A3) de vardır. Önce yaylı Re'yi çal, aynı sesi veren metal teli kulağınla bul. La için de bul. Sonra yalnız başparmakla Re, La, Re, La çek.",
+     "bak": "Metal ses yaylı sesle aynı mı?",
+     "kontrol": "Dört parlak ses var: tiz, pes, tiz, pes.",
+     "kurtarma": "Teli bulamazsan her metal teli bir kez çekip dinle.",
+     "ipucu": "Önce yayla dinle, sonra arkada ara.",
+     "hedef": {
+      "notalar": "D4 A3 D4 A3",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "metal Re ve La telleri, başparmak"
+     },
+     "en": {
+      "baslik": "Metal D and A",
+      "anlatim": "In one old tuning the metal strings include a D (D4) and an A (A3). First play the bowed D and find by ear the metal string with the same note. Do the same for A. Then pluck D, A, D, A with the thumb alone.",
+      "bak": "Does the metal note match the bowed one?",
+      "kurtarma": "If you cannot find it, pluck each metal string once and listen.",
+      "ipucu": "Listen with the bow first, then search behind.",
+      "yer": "metal D and A strings, thumb"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baryton-4",
+   "enstruman": "baryton",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yay ve başparmak birlikte",
+   "en": "Bow and thumb together",
+   "alt": "Kendine eşlik etmek",
+   "alt_en": "Accompanying yourself",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Bir yay, bir çekiş",
+     "anlatim": "Yaylı La'yı çal, sonra metal La'yı başparmağınla çek. Aynısını Re ile yap. Her ses iki vuruş. Aynı nota iki ayrı renkle gelir: biri akar, biri çınlar.",
+     "bak": "Çekerken yay duruyor mu?",
+     "kontrol": "Aynı sesin yumuşak ve metalik halini sırayla duyuyorsun.",
+     "kurtarma": "Eller karışırsa iki sesin arasında dur.",
+     "ipucu": "Aynı nota, iki renk.",
+     "hedef": {
+      "notalar": "A3 A3 D4 D4",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "yay, başparmak, yay, başparmak"
+     },
+     "en": {
+      "baslik": "One bow, one pluck",
+      "anlatim": "Play the bowed A, then pluck the metal A with your thumb. Do the same with D. Each note lasts two beats. The same note comes in two colours: one flows, one rings.",
+      "bak": "Does the bow rest while you pluck?",
+      "kurtarma": "If the hands get mixed up, pause between the two sounds.",
+      "ipucu": "Same note, two colours.",
+      "yer": "bow, thumb, bow, thumb"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uzun yayın altında çınlama",
+     "anlatim": "La telinde dört sayılık iki yay çek: önce çek, sonra it. Yay yürürken üçüncü sayıda metal La'yı başparmağınla çek. Yay o anda durmamalı. Çalgının en özel işi budur.",
+     "bak": "Yay üçüncü sayıda yürümeyi sürdürüyor mu?",
+     "kontrol": "Uzun sesin ortasında bir çınlama beliriyor.",
+     "kurtarma": "Yay duruyorsa önce çekişi birinci sayıya al.",
+     "ipucu": "Sağ el akar, sol başparmak vurgular.",
+     "hedef": {
+      "vurus": "A - - - Y - - -",
+      "tempo": 54,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A ring under the long bow",
+      "anlatim": "On the A string draw two bows of four counts: first pull, then push. While the bow moves, pluck the metal A with your thumb on count three. The bow should not stop there. This is the instrument's special trick.",
+      "bak": "Does the bow keep moving on three?",
+      "kurtarma": "If it stops, move the pluck to count one first.",
+      "ipucu": "The right hand flows, the left thumb accents."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çekiş yayla aynı anda",
+     "anlatim": "Şimdi iki eli birleştir. Birde yayı çek ve başparmağınla vur, üçte yayı it ve yine çek. İkide ve dörtte yalnız yay sürer. İki ses tek bir başlangıç gibi duyulmalı.",
+     "bak": "İki el aynı anda mı başlıyor?",
+     "kontrol": "Her uzun sesin başı parlak bir çınlamayla açılıyor.",
+     "kurtarma": "Ayrı düşüyorlarsa sayarken başınla işaret ver.",
+     "ipucu": "Bir ve üçte iki el birden.",
+     "hedef": {
+      "vurus": "A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Pluck exactly with the bow",
+      "anlatim": "Now join the hands. On one pull the bow and pluck with the thumb, on three push the bow and pluck again. On two and four only the bow goes on. The two sounds should seem to start as one.",
+      "bak": "Do both hands start together?",
+      "kurtarma": "If they fall apart, nod your head as you count.",
+      "ipucu": "Both hands on one and three."
+     }
+    }
+   ]
+  },
+  {
+   "id": "baryton-5",
+   "enstruman": "baryton",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sayıların anlattığı",
+   "en": "What the numbers tell you",
+   "alt": "Haydn'ın işaretleri ve küçük bir parça",
+   "alt_en": "Haydn's signs and a small piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Haydn dinle",
+     "anlatim": "Bir Haydn baryton üçlüsü aç: baryton, viyola ve viyolonsel birlikte çalar. Haydn bu çalgı için 126 üçlü yazdı. Bazı notaların altındaki küçük sayılar, o sesin başparmakla çekileceğini söyler. Çekilen yeri dinleyerek bul.",
+     "bak": "Metalik çınlamayı seçebildin mi?",
+     "kontrol": "Yaylı seslerin arasında çınlayan sesleri gösterebiliyorsun.",
+     "kurtarma": "Bulamazsan barytonu gösteren bir video seç.",
+     "ipucu": "Yumuşak yay, parlak başparmak.",
+     "en": {
+      "baslik": "Listen to Haydn",
+      "anlatim": "Open a Haydn baryton trio: baryton, viola and cello play together. Haydn wrote 126 trios for this instrument. Small numbers under some notes say that the note is plucked with the thumb. Listen and find a plucked place.",
+      "bak": "Could you pick out the metallic ringing?",
+      "kurtarma": "If you cannot find it, choose a video that shows the baryton.",
+      "ipucu": "Soft bow, bright thumb."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yaylı soru",
+     "anlatim": "Mi, La, Re çık ve La'ya dön. İlk üç ses birer vuruş, son La üç vuruş. Hepsi yayla ve boş telde. Bu cümle bir soru gibi yükselir ve orta yerde bekler.",
+     "bak": "Son La üç vuruş sürüyor mu?",
+     "kontrol": "Yükselen ve ortada duran bir cümle var.",
+     "kurtarma": "Yay yetmezse son sesi hafif çal.",
+     "ipucu": "Çık, dön, bekle.",
+     "hedef": {
+      "notalar": "E3 A3 D4 A3",
+      "sureler": "1 1 1 3",
+      "tempo": 66,
+      "yer": "4, 5, 6, 5. tel, yayla"
+     },
+     "en": {
+      "baslik": "A bowed question",
+      "anlatim": "Climb E, A, D and return to A. The first three notes last one beat, the final A three. Everything is bowed on open strings. The phrase rises like a question and waits in the middle.",
+      "bak": "Does the final A last three beats?",
+      "kurtarma": "If you run out of bow, play the last note lightly.",
+      "ipucu": "Climb, return, wait.",
+      "yer": "4th, 5th, 6th, 5th strings, bowed"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çınlayan cevap",
+     "anlatim": "Önce yaylı soruyu çal: Mi, La, Re, uzun La. Sonra yayı durdur ve cevabı başparmağınla çek: Re, La, Re. Son Re dört vuruş çınlasın. Bu küçük parça bizim alıştırmamız.",
+     "bak": "Cevapta yay susuyor mu?",
+     "kontrol": "Akan bir soru ve metal gibi parlayan bir cevap duyuyorsun.",
+     "kurtarma": "Geçişte acele ediyorsan soru ile cevap arasında bir nefes al.",
+     "ipucu": "Yay sorar, başparmak cevaplar.",
+     "hedef": {
+      "notalar": "E3 A3 D4 A3 D4 A3 D4",
+      "sureler": "1 1 1 3 1 1 4",
+      "tempo": 66,
+      "yer": "dört yay, üç başparmak"
+     },
+     "en": {
+      "baslik": "A ringing answer",
+      "anlatim": "First play the bowed question: E, A, D, long A. Then stop the bow and pluck the answer with your thumb: D, A, D. Let the last D ring for four beats. This little piece is our own exercise.",
+      "bak": "Is the bow silent in the answer?",
+      "kurtarma": "If you rush the change, take a breath between question and answer.",
+      "ipucu": "The bow asks, the thumb answers.",
+      "yer": "four bowed, three with the thumb"
+     }
+    }
+   ]
+  }
+ ]
+}

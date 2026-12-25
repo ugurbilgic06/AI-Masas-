@@ -1,0 +1,374 @@
+{
+ "dersler": [
+  {
+   "id": "sapp-1",
+   "enstruman": "sapp",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Aç ve kapat",
+   "en": "Open and close",
+   "alt": "Saplardan tut, ilk şaklamayı çıkar",
+   "alt_en": "Hold the handles, make the first clap",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "İki sap, iki el",
+     "anlatim": "Sapp, birbirine geçen ahşap X'lerden oluşan Pencap çalgısıdır. İki ucundaki sapları birer elinle tut. Çıtalar kapanırken parmak sıkıştırır: parmakların yalnız saplarda kalsın, çevrende kimse durmasın.",
+     "bak": "Bütün parmakların saplarda mı?",
+     "kontrol": "Kollarını açınca sapp uzuyor, kapatınca toplanıyor.",
+     "kurtarma": "Bir parmağın çıtaların arasına giriyorsa dur, tutuşunu sapa çek.",
+     "ipucu": "Parmak sapta, çıtada değil.",
+     "en": {
+      "baslik": "Two handles, two hands",
+      "anlatim": "The sapp is a Punjabi instrument made of wooden Xs joined together. Take the handle at each end, one in each hand. The slats can pinch as they close, so keep your fingers on the handles only and make sure nobody is close to you.",
+      "bak": "Are all your fingers on the handles?",
+      "kurtarma": "If a finger slips between the slats, stop and move your grip back to the handle.",
+      "ipucu": "Fingers on the handles, never on the slats."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tek şaklama",
+     "anlatim": "X bir kapanış, yani bir şaklamadır. Birde ve üçte hızla kapat. Çizgi sustur: ikide ve dörtte yeniden aç. Ses açarken değil, kapatırken gelir.",
+     "bak": "Susta sapp açılıyor mu?",
+     "kontrol": "Her kapanışta tek ve net bir şaklama duyuluyor.",
+     "kurtarma": "Ses zayıfsa kapatmadan önce daha geniş aç.",
+     "ipucu": "Aç bekle, kapat şaklat.",
+     "en": {
+      "baslik": "One clap",
+      "anlatim": "X is one closing, which makes one clap. Close quickly on one and three. A dash is a rest: open again on two and four. The sound comes from closing, not from opening.",
+      "bak": "Does the sapp open in the rests?",
+      "kurtarma": "If the sound is weak, open wider before you close.",
+      "ipucu": "Open and wait, close and clap."
+     },
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 56,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Geniş aç",
+     "anlatim": "Birde kapat, sonra iki, üç ve dörtte kollarını yavaşça aç. Geniş açılan sapp daha yüksek ses verir. Sesi çok yükselir, yüzünden ve kulağından uzak tut.",
+     "bak": "Dörde geldiğinde sapp iyice açık mı?",
+     "kontrol": "Birdeki şaklama, önceki alıştırmadakinden daha dolgun.",
+     "kurtarma": "Kolların yoruluyorsa bırak ve dinlen.",
+     "ipucu": "Yavaş aç, hızlı kapat.",
+     "en": {
+      "baslik": "Open it wide",
+      "anlatim": "Close on one, then open your arms slowly on two, three and four. A wide-open sapp gives a louder clap. It can be very loud, so hold it away from your face and ears.",
+      "bak": "Is the sapp fully open by four?",
+      "kurtarma": "If your arms tire, put it down and rest.",
+      "ipucu": "Open slowly, close fast."
+     },
+     "hedef": {
+      "vurus": "X - - -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "sapp-2",
+   "enstruman": "sapp",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sayının üstüne otur",
+   "en": "Land on the beat",
+   "alt": "Dört eşit şaklama",
+   "alt_en": "Four even claps",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Her sayıda bir",
+     "anlatim": "Dört sayının her birinde bir kez kapat. İki şaklama arasında hemen yeniden açman gerekir. Açış sessiz, kapanış sesli olsun.",
+     "bak": "Şaklama tam sayının üstünde mi?",
+     "kontrol": "Dört şaklama eşit aralıkla geliyor.",
+     "kurtarma": "Geç kalıyorsan daha az aç; genişliği sonra artır.",
+     "ipucu": "Sayı söylenirken kapanır.",
+     "en": {
+      "baslik": "One on every count",
+      "anlatim": "Close once on each of the four counts. You have to open again quickly between two claps. Opening is silent, closing sounds.",
+      "bak": "Is the clap right on the number?",
+      "kurtarma": "If you are late, open less and add width later.",
+      "ipucu": "It closes as you say the number."
+     },
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç şaklama, bir sus",
+     "anlatim": "Bir, iki ve üçte kapat, dörtte sus. Suskunken sappı aç ve açık tut. Böylece yeni turun birine hazır olursun.",
+     "bak": "Dörtte sapp açık bekliyor mu?",
+     "kontrol": "Üç sesin ardından temiz bir boşluk var.",
+     "kurtarma": "Boşlukta kapanıyorsa dörtte kollarını açık dondur.",
+     "ipucu": "Sus, açık beklemektir.",
+     "en": {
+      "baslik": "Three claps, one rest",
+      "anlatim": "Close on one, two and three, and rest on four. Open the sapp during the rest and keep it open. That way you are ready for the next one.",
+      "bak": "Is the sapp waiting open on four?",
+      "kurtarma": "If it closes in the gap, freeze your arms open on four.",
+      "ipucu": "Rest means waiting open."
+     },
+     "hedef": {
+      "vurus": "X X X -",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ortası boş",
+     "anlatim": "Bir ve ikide kapat, üçte sus, dörtte kapat. İki tur çal. Dörtteki şaklama yeni birin hemen önündedir; ikisi art arda duyulur.",
+     "bak": "Üçte açık bekliyor musun?",
+     "kontrol": "Kalıp iki kez aynı biçimde geliyor.",
+     "kurtarma": "Üçü dolduruyorsan sayarken \"bekle\" de.",
+     "ipucu": "Şak şak, bekle, şak.",
+     "en": {
+      "baslik": "Empty in the middle",
+      "anlatim": "Close on one and two, rest on three, close on four. Play two rounds. The clap on four comes just before the new one, so you hear the two in a row.",
+      "bak": "Do you wait open on three?",
+      "kurtarma": "If you fill in three, say \"wait\" as you count.",
+      "ipucu": "Clap clap, wait, clap."
+     },
+     "hedef": {
+      "vurus": "X X - X X X - X",
+      "tempo": 66,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "sapp-3",
+   "enstruman": "sapp",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Bir sayıda iki şaklama",
+   "en": "Two claps to a count",
+   "alt": "Bhangra dansçısının hızına yaklaş",
+   "alt_en": "Move toward a bhangra dancer's speed",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Yarım vuruşu bul",
+     "anlatim": "D bir şaklamadır. \"Bir ve iki ve\" diye say. Birde bir, ikide iki şaklama çal: ikide ve onun \"ve\"sinde. Üç bir gibi, dört iki gibidir.",
+     "bak": "\"Ve\"deki şaklama tam ortada mı?",
+     "kontrol": "Bir uzun, iki kısa ses art arda dönüyor.",
+     "kurtarma": "İkinciye yetişemiyorsan açışı yarıya indir.",
+     "ipucu": "Küçük açış hız kazandırır.",
+     "en": {
+      "baslik": "Find the half beat",
+      "anlatim": "D is one clap. Count \"one and two and\". Play one clap on one and two on two: on the number and on its \"and\". Three is like one, four is like two.",
+      "bak": "Is the clap on \"and\" exactly halfway?",
+      "kurtarma": "If you cannot reach the second, open only half as far.",
+      "ipucu": "A small opening buys speed."
+     },
+     "hedef": {
+      "desen": "D-DDD-DD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Durmadan pompala",
+     "anlatim": "Bhangra dansçıları her sayıda iki şaklama yapmayı önerir. Dört sayıda sekiz kapanış çal. İlkinde sağ el önde aşağı insin, sonra hareketi kesmeden sürdür.",
+     "bak": "Sekiz kapanışın hepsi duyuluyor mu?",
+     "kontrol": "Sesler kesintisiz ve eşit geliyor.",
+     "kurtarma": "Kolun yorulursa dört şaklamada dur ve dinlen. Bu, kas isteyen bir iştir.",
+     "ipucu": "Akordeon gibi aç kapa.",
+     "en": {
+      "baslik": "Keep pumping",
+      "anlatim": "Bhangra dancers advise making two claps on every count. Play eight closings in four counts. Let the right hand come down first, then keep the motion going without a break.",
+      "bak": "Can you hear all eight closings?",
+      "kurtarma": "If your arms tire, stop after four claps and rest. This takes muscle.",
+      "ipucu": "Open and close like an accordion."
+     },
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 50,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dur ve sürdür",
+     "anlatim": "Bir ve ikide ikişer şaklama yap: dört ses. Üç ve dörtte sappı açık tutup sus. Bu alıştırma hızlı hareketi temiz durdurmayı öğretir.",
+     "bak": "Durunca sapp açık mı kalıyor?",
+     "kontrol": "Dört hızlı şaklamadan sonra tam iki sayı sessizlik var.",
+     "kurtarma": "Durunca fazladan ses çıkıyorsa son kapanıştan sonra yavaş aç.",
+     "ipucu": "Hız kadar duruş da önemli.",
+     "en": {
+      "baslik": "Stop and go on",
+      "anlatim": "Make two claps on one and two on two: four sounds. On three and four hold the sapp open and rest. This exercise teaches you to stop a fast motion cleanly.",
+      "bak": "Does the sapp stay open when you stop?",
+      "kurtarma": "If an extra sound slips out, open slowly after the last closing.",
+      "ipucu": "Stopping matters as much as speed."
+     },
+     "hedef": {
+      "desen": "DDDD----",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sapp-4",
+   "enstruman": "sapp",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yatay ve dikey",
+   "en": "Across and upright",
+   "alt": "Kolların yönünü değiştir",
+   "alt_en": "Change the direction of your arms",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Yönü sessizce dene",
+     "anlatim": "Yatay çalmak kolaydır. Dikeyde sapp çapraz durur: önce sol kol yukarıda, kapanınca hemen yön değişir ve sağ kol yukarı çıkar. Bunu önce çok yavaş, neredeyse sessiz yap.",
+     "bak": "Kapanışta kollar yer değiştiriyor mu?",
+     "kontrol": "Sağ ve sol kol sırayla yukarı çıkıyor.",
+     "kurtarma": "Çıtalar bükülüyorsa zorlama, önce kapat, sonra çevir.",
+     "ipucu": "Kapan, dön, açıl.",
+     "en": {
+      "baslik": "Try the turn silently",
+      "anlatim": "Playing across is the easy way. For upright playing the sapp sits diagonally: the left arm starts high, and as it closes you switch direction at once so the right arm goes up. Do this very slowly first, almost silently.",
+      "bak": "Do the arms trade places as it closes?",
+      "kurtarma": "If the slats bend, do not force them. Close first, then turn.",
+      "ipucu": "Close, turn, open."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört yatay, dört dikey",
+     "anlatim": "Sekiz sayıda sekiz şaklama çal. İlk dördünde sappı önünde yatay tut. Son dördünde çapraz tut ve her kapanışta yukarıdaki kolu değiştir.",
+     "bak": "Beşte yönün değişiyor mu?",
+     "kontrol": "Yön değişirken şaklamalar aynı aralıkta kalıyor.",
+     "kurtarma": "Beşte geç kalırsan dördüncü şaklamadan sonra bir tur sus.",
+     "ipucu": "Kol değişir, sayı değişmez.",
+     "en": {
+      "baslik": "Four across, four upright",
+      "anlatim": "Play eight claps over eight counts. For the first four hold the sapp level in front of you. For the last four hold it diagonally and switch the upper arm at each closing.",
+      "bak": "Does your direction change on five?",
+      "kurtarma": "If you are late on five, rest for one round after the fourth clap.",
+      "ipucu": "Arms change, the count does not."
+     },
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 56,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Boşlukta dön",
+     "anlatim": "Bir ve ikide yatay şaklat, üçte sus. Susta sappı çapraza çevir. Dörtte dikey şaklat. Sus, dönmek için sana zaman verir.",
+     "bak": "Dönüş üçüncü sayıda bitiyor mu?",
+     "kontrol": "Dörtteki şaklama zamanında geliyor.",
+     "kurtarma": "Dönüş uzuyorsa tempoyu düşür.",
+     "ipucu": "Dönüş sessiz olur.",
+     "en": {
+      "baslik": "Turn in the gap",
+      "anlatim": "Clap across on one and two, and rest on three. Turn the sapp to the diagonal during the rest. Clap upright on four. The rest gives you time to turn.",
+      "bak": "Is the turn finished within count three?",
+      "kurtarma": "If the turn takes too long, lower the tempo.",
+      "ipucu": "The turn is silent."
+     },
+     "hedef": {
+      "vurus": "X X - X",
+      "tempo": 56,
+      "olcu": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "sapp-5",
+   "enstruman": "sapp",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Dansla birlikte",
+   "en": "With the dance",
+   "alt": "Çök, kalk ve küçük bir parça",
+   "alt_en": "Bend, rise and a small piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Dizle birlikte",
+     "anlatim": "Bhangracılar sappı sıçrama ve çömelmeyle birlikte çalar. Sen küçük başla: birde ve üçte kapatırken dizlerini hafifçe kır, ikide ve dörtte açarken doğrul.",
+     "bak": "Diz ile şaklama aynı anda mı?",
+     "kontrol": "Beden ve ses aynı sayıya düşüyor.",
+     "kurtarma": "Dizin ağrırsa hareketi bırak, oturarak çal.",
+     "ipucu": "Kapan ve in, açıl ve kalk.",
+     "en": {
+      "baslik": "With your knees",
+      "anlatim": "Bhangra dancers play the sapp while jumping and squatting. Start small: bend your knees a little as you close on one and three, and straighten as you open on two and four.",
+      "bak": "Do the knees and the clap come together?",
+      "kurtarma": "If your knee hurts, stop the movement and play sitting down.",
+      "ipucu": "Close and sink, open and rise."
+     },
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Soru ve cevap",
+     "anlatim": "İlk dört sayı soru: üç şaklama ve sus. İkinci dört sayı cevap: bir şaklama, iki sus ve dörtte bir şaklama. Kalabalık çalarken herkesin aynı yerde susması gerekir.",
+     "bak": "Cevapta iki sayı tam bekliyor musun?",
+     "kontrol": "Soru dolu, cevap seyrek duyuluyor.",
+     "kurtarma": "Cevapta erken kapatıyorsan \"iki, üç\" diye fısılda.",
+     "ipucu": "Sık sor, seyrek yanıtla.",
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "The first four counts ask: three claps and a rest. The next four answer: one clap, two rests and one clap on four. When many play together, everyone has to rest in the same place.",
+      "bak": "Do you wait two full counts in the answer?",
+      "kurtarma": "If you close early in the answer, whisper \"two, three\".",
+      "ipucu": "Ask busily, answer sparsely."
+     },
+     "hedef": {
+      "vurus": "X X X - X - - X",
+      "tempo": 66,
+      "olcu": 4
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bitiş parçası",
+     "anlatim": "Bu parça derslerin için yazıldı. İlk dört sayıda birer şaklama. Beşte ve altıda ikişer şaklama. Yedide bir şaklama, sekizde sus.",
+     "bak": "Beşte hız iki katına çıkıyor mu?",
+     "kontrol": "Dört seyrek, dört sık, sonra tek bir son şaklama duyuluyor.",
+     "kurtarma": "Beşte dağılıyorsan yalnız dördüncü ve beşinci sayıyı birleştir.",
+     "ipucu": "Son şaklamada geniş aç, net kapat.",
+     "en": {
+      "baslik": "Closing piece",
+      "anlatim": "This piece was written for your lessons. One clap on each of the first four counts. Two claps each on five and six. One clap on seven, and rest on eight.",
+      "bak": "Does the speed double on five?",
+      "kurtarma": "If five falls apart, practise joining just counts four and five.",
+      "ipucu": "Open wide for the last clap and close it cleanly."
+     },
+     "hedef": {
+      "desen": "D-D-D-D-DDDDD---",
+      "tempo": 50,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}
