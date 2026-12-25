@@ -58,7 +58,7 @@ if (listede("portre")) {
   try {
     await git("harita");
     await s.locator('[role="tab"]').first().click(); // önceki çekim başka sekmede bırakmış olabilir
-    await s.getByRole("button", { name: /portrait/i }).first().click();
+    await s.locator(".portre.davet .dugme").click();
     await s.locator(".portre h3, .portre .acilis").first().waitFor({ timeout: 30000 });
     await s.waitForTimeout(900);
     await s.evaluate(() => document.querySelector(".portre")?.scrollIntoView({ block: "start" }));

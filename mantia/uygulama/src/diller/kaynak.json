@@ -503,7 +503,7 @@
   },
   {
    "k": "Changing to {0}. {1}",
-   "n": "{0} = ag.donusen.no; {1} = t(ag.donusen.ad) · ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte, paylasim/icerik.ts"
+   "n": "{0} = ag.donusen.no; {1} = t(ag.donusen.ad) · ekran: paylasim/icerik.ts, tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Chart",
@@ -1091,7 +1091,7 @@
   },
   {
    "k": "For entertainment and self-reflection. Your guide is an AI and can be wrong.",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "For reflection and fun. No chart decides a relationship; the two of you do.",
@@ -1903,7 +1903,7 @@
   },
   {
    "k": "Moon",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, icerik/adlar.ts"
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Moon in pada {0}",
@@ -2007,7 +2007,7 @@
   },
   {
    "k": "Next: {0}",
-   "n": "{0} = dasaAdi(v.sonrakiDasa.efendi) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = dasaAdi(v.sonrakiDasa.efendi) | {0} = adimlar[no + 1].ad · ekran: ekranlar/Harita.svelte, tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Night",
@@ -2347,7 +2347,7 @@
   },
   {
    "k": "Photo from your reading",
-   "n": "ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "ekran: tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Pick up your last reading",
@@ -2475,7 +2475,7 @@
   },
   {
    "k": "Read it all",
-   "n": "button that unfolds the full text of the reading · ekran: tasarim/bilesenler/YorumMetni.svelte"
+   "n": "button that unfolds the full text of the reading · ekran: tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Read live with my AI guide on Mantia.",
@@ -2787,7 +2787,7 @@
   },
   {
    "k": "Show less",
-   "n": "button that folds the text again · ekran: tasarim/bilesenler/YorumMetni.svelte"
+   "n": "button that folds the text again · ekran: tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Show something",
@@ -2955,7 +2955,7 @@
   },
   {
    "k": "Sun",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, icerik/adlar.ts"
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Sunday",
@@ -3986,10 +3986,6 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
-   "k": "With your guide",
-   "n": "ekran: ekranlar/Oku.svelte"
-  },
-  {
    "k": "Withdraw",
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
@@ -4087,7 +4083,7 @@
   },
   {
    "k": "You asked",
-   "n": "ekran: ekranlar/Kayit.svelte, tasarim/bilesenler/YorumKarti.svelte, tasarim/bilesenler/YorumMetni.svelte"
+   "n": "ekran: tasarim/bilesenler/SonucMasasi.svelte, tasarim/bilesenler/YorumKarti.svelte, tasarim/bilesenler/YorumMetni.svelte"
   },
   {
    "k": "You book first and look at the map later. Your stories get a little longer each time, and even the people who were there want to hear them again.",
@@ -4787,7 +4783,7 @@
   },
   {
    "k": "Your reading",
-   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/OkumaSonu.svelte, ekranlar/Uyum.svelte"
   },
   {
    "k": "Your reading has ended.",
@@ -5499,7 +5495,7 @@
   },
   {
    "k": "{0} · {1}",
-   "n": "{0} = t(\"Tomorrow\"); {1} = evreAdi(yarinAy.evre) | {0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad | {0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Bugun.svelte, ekranlar/Kurulum.svelte, ekranlar/Oku.svelte"
+   "n": "{0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad | {0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Kurulum.svelte, ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "{0} · {1} min",

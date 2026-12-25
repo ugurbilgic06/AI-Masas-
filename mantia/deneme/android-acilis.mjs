@@ -495,7 +495,7 @@ try {
   await uyu(900);
   kare("harita-acilis");
   await basYazi("/^Enter Mantia/", "Enter Mantia");
-  sonuc("B: ana ekran açıldı", !!(await bekle(`document.querySelectorAll(".turler .tur").length >= 6 ? 1 : 0`)));
+  sonuc("B: ana ekran açıldı", !!(await bekle(`document.querySelectorAll(".masa li button").length >= 6 ? 1 : 0`)));
   sonuc("B: ana ekranda telefonun ekranı kendi süresinde kapanabilir", !(await s.ekranTutuluyor()));
   await uyu(1500);
   kare("oku");
@@ -508,7 +508,7 @@ try {
   }
 
   // ---------- gerçek sunucuyla kısa canlı tarot (Mantia kartları çeker, yalnız ses) ----------
-  const TUR = (ad) => `[...document.querySelectorAll(".turler .tur")].find((e) => e.innerText.trim().startsWith("${ad}"))`;
+  const TUR = (ad) => `[...document.querySelectorAll(".masa li button")].find((e) => e.querySelector(".ad b")?.innerText.trim().startsWith("${ad}"))`;
   await bas(TUR("Tarot"), "Tarot");
   await basYazi("/^Draw for me$/", "Draw for me");
   await uyu(500);
@@ -553,7 +553,7 @@ try {
   sonuc("B: okuma bitince ekran bırakıldı", !(await s.ekranTutuluyor()));
   not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
   geriTusu();
-  sonuc("B: geri tuşu ana ekrana döndü", !!(await bekle(`document.querySelector(".turler") ? 1 : 0`, 8)));
+  sonuc("B: geri tuşu ana ekrana döndü", !!(await bekle(`document.querySelector(".masa") ? 1 : 0`, 8)));
   await bas(`[...document.querySelectorAll(".alt-menu .sekme")].find((e) => e.innerText.trim() === "Journal")`, "Journal");
   await uyu(1500);
   kare("defter");
@@ -604,14 +604,14 @@ try {
 
   // ---------- geri tuşu, arka plan ----------
   const pid = surec();
-  if (!(await s.deger(`!!document.querySelector(".turler")`))) geriTusu();
-  await bekle(`document.querySelector(".turler") ? 1 : 0`, 6);
+  if (!(await s.deger(`!!document.querySelector(".masa")`))) geriTusu();
+  await bekle(`document.querySelector(".masa") ? 1 : 0`, 6);
   geriTusu();
   await uyu(1500);
   sonuc("B: geri tuşu ana ekranda uygulamayı küçülttü, kapatmadı", !ondeki().startsWith(PAKET) && surec() === pid);
   ac();
   await uyu(1500);
-  sonuc("B: geri dönünce kaldığı yerde", surec() === pid && !!(await bekle(`document.querySelector(".turler") ? 1 : 0`, 8)));
+  sonuc("B: geri dönünce kaldığı yerde", surec() === pid && !!(await bekle(`document.querySelector(".masa") ? 1 : 0`, 8)));
   kare("donus");
   await saatOkunuyor("B, geri dönüş");
   sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
