@@ -161,7 +161,10 @@
     const ekraniBirak = calisirkenAcik();
     // Açılan alıştırma kalınan yer olur (Çalış'taki "Devam et" ve hocanın kaldığı yerden devamı buna bakar).
     if (!tanis && no !== il.adim) ui.adimYaz(dersId, no);
-    if ((canliIste || tanis) && (!donus || ui.onayli)) void hocaHazirla(!donus);
+    if (donus && ui.durum.kalan_sn != null && ui.durum.kalan_sn < 15) {
+      // Süre hâlâ bitmiş: çağrılamayacak hocanın şeridi yerine nedeni ve dakika seçeneği görünür.
+      if (canliIste || tanis) [hocaNeden, kapanis] = [ui.aboneMi ? t("Bu ayki canlı hoca süren doldu.") : t("Ücretsiz canlı hoca süren doldu."), "kota"];
+    } else if ((canliIste || tanis) && (!donus || ui.onayli)) void hocaHazirla(!donus);
     return () => {
       ekranda = false;
       document.removeEventListener("visibilitychange", gorunurluk);
@@ -658,7 +661,7 @@
       <div class="kart bilgi-kart" role="status">
         <p>{hocaNeden}</p>
         {#if sureBitti && ui.satisMumkun}
-          <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: ui.aboneMi })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Plan seç")}</button>
+          <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: true })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Dakika al")}</button>
         {:else if izinYok}
           <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="mik" boyut={20} /> {t("Tekrar dene")}</button>
           {#if ayarlarAcilir}<button type="button" class="dugme ikincil" onclick={ayarlariAc}>{t("Ayarları aç")}</button>{/if}
