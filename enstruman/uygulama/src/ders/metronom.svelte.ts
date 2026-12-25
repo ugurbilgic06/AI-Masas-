@@ -36,6 +36,13 @@ export class Metronom {
     const ses = ui.kayit.ayar.metronom ?? 0.8;
     // Kesintiden sonra ses saati baştan başlamış olabilir.
     if (this.sonraki > simdi + 3) this.sonraki = simdi + 0.12;
+    // Arka planda zamanlayıcı durup ses saati yürüdüyse kaçan vuruşlar üst üste çalınmaz: atlanır, ölçü yerinde kalır.
+    if (simdi - this.sonraki > 0.06) {
+      const kacan = Math.ceil((simdi - this.sonraki) / (60 / this.tempo));
+      this.sonraki += kacan * (60 / this.tempo);
+      this.sayac += kacan;
+      this.planlanan = [];
+    }
     while (this.sonraki < simdi + 0.15) {
       const i = this.sayac % Math.max(1, this.olcu);
       motor.tik(this.sonraki, i === 0 && this.olcu > 1, ses);
