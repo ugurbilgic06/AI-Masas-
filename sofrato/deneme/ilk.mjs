@@ -1,5 +1,6 @@
 // İlk açılış (tasarım turu 5): karşılama → rıza → şefle tanışma → mutfak profili.
-// Rıza yalnız en sonda (Mutfağa geç ya da Şimdilik atla) kaydedilir; şef ve profil seçimi anında yazılır.
+// Rıza "Kabul ediyorum"da kaydedilir, geri dönülürse silinir; ilk açılış Mutfağa geç ya da Şimdilik atla ile biter.
+// Şef ve profil seçimi anında yazılır.
 // Kullanım: node deneme/ilk.mjs [çıktı klasörü]   (vite :5173 ve yerel sunucu açık olmalı; deneme/baslat.sh)
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -42,7 +43,7 @@ async function ac({ locale = "tr-TR", koyu = false } = {}) {
 }
 const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__sofrato.kayit)));
 
-// 1. Türkçe, açık tema: dört adım, seçimler, geri dönüş, en sonda rıza.
+// 1. Türkçe, açık tema: dört adım, seçimler, geri dönüş, rıza kaydı.
 {
   console.log("Türkçe: dört adım");
   const { ctx, page } = await ac();
@@ -63,7 +64,8 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   await kabul.click();
 
   await page.getByRole("heading", { name: "Şefini seç" }).waitFor();
-  dogrula(!(await kayit(page)).onay, "Kabul sonrası rıza henüz kaydedilmedi (en sonda kaydedilir)");
+  const ilkOnay = (await kayit(page)).onay;
+  dogrula(ilkOnay?.t > 0 && ilkOnay.tanisma === true, "Kabul rızayı kaydeder, ilk açılış sürer");
   await bekle(400);
   dogrula((await page.evaluate(() => window.__calinan)).some((s) => /ada-tr/.test(s)), "Türkçede şefin tanışma sesi kendiliğinden çaldı");
   const kartlar = page.locator('[role="radiogroup"] [role="radio"]');
@@ -80,6 +82,7 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   await page.getByRole("button", { name: "Geri" }).click();
   await kabul.waitFor();
   dogrula(await kabul.isEnabled(), "geri dönünce kutular işaretli kalır");
+  dogrula(!(await kayit(page)).onay, "rıza adımına dönünce kayıt silinir");
   await kabul.click();
   await page.getByRole("button", { name: /^Devam et$/ }).click();
 
@@ -92,12 +95,13 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   dogrula(k.profil?.diyet === "vejetaryen", "diyet anında kaydedildi");
   dogrula(k.profil?.seviye === "Kalfa", "seviye anında kaydedildi");
   dogrula((k.profil?.kacin ?? []).includes("gluten"), "kaçınılan malzeme anında kaydedildi");
-  dogrula(!k.onay, "profil adımında rıza hâlâ kaydedilmedi");
+  dogrula(k.onay?.t > 0 && k.onay.tanisma === true, "profil adımında rıza kayıtlı, ilk açılış sürüyor");
   await page.screenshot({ path: `${CIKTI}/04-profil.png` });
 
   await page.getByRole("button", { name: /^Mutfağa geç$/ }).click();
   await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
-  dogrula(!!(await kayit(page)).onay?.t, "Mutfağa geç rızayı kaydeder ve mutfağı açar");
+  const sonOnay = (await kayit(page)).onay;
+  dogrula(sonOnay?.t === k.onay.t && !sonOnay.tanisma, "Mutfağa geç ilk açılışı bitirir, rıza zamanı değişmez");
   await page.reload();
   await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
   dogrula(!(await page.getByRole("button", { name: /Başlayalım/ }).isVisible()), "yeniden açılınca ilk açılış gelmez");
@@ -121,7 +125,36 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   await ctx.close();
 }
 
-// 3. Almanca: şef sesi kendiliğinden çalmaz (yalnız Türkçe ve İngilizce kayıt var), düğmeyle çalar.
+// 3. Küçük ekranlar: ilk kutu işaretlenince ikincisi görünür. Kabulden sonra kapatıp açan şef seçiminden sürdürür.
+for (const [width, height] of [[390, 844], [360, 800], [320, 640]]) {
+  console.log(`İki kutu ve kaldığı yer: ${width}x${height}`);
+  const { ctx, page } = await ac();
+  await page.setViewportSize({ width, height });
+  await page.getByRole("button", { name: /Başlayalım/ }).click();
+  await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
+  await bekle(700);
+  const ikinci = await page.locator("label.kutu").nth(1).boundingBox();
+  const alt = await page.locator(".alt-alan").boundingBox();
+  dogrula(ikinci.y >= 0 && ikinci.y + ikinci.height <= alt.y + 1, "ikinci kutu düğme alanının üstünde, tümüyle görünür");
+  dogrula(await page.getByText("Devam etmek için iki kutuyu da işaretle.").isVisible(), "düğmenin neden kapalı olduğu yazar");
+  await page.reload();
+  await page.getByRole("button", { name: /Başlayalım/ }).click();
+  dogrula(!(await kayit(page)).onay, "kabul etmeden kapatan baştan başlar");
+  await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
+  await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
+  await page.getByRole("button", { name: "Kabul ediyorum" }).click();
+  await page.getByRole("heading", { name: "Şefini seç" }).waitFor();
+  await page.reload();
+  await page.getByRole("heading", { name: "Şefini seç" }).waitFor();
+  dogrula(!(await page.getByRole("button", { name: /Başlayalım/ }).isVisible()), "kabulden sonra kapatan şef seçiminden sürdürür");
+  await page.getByRole("button", { name: /^Devam et$/ }).click();
+  await page.getByRole("button", { name: /^Şimdilik atla$/ }).click();
+  await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
+  dogrula((await kayit(page)).onay.tanisma === undefined, "sürdüren kişi ilk açılışı bitirir");
+  await ctx.close();
+}
+
+// 4. Almanca: şef sesi kendiliğinden çalmaz (yalnız Türkçe ve İngilizce kayıt var), düğmeyle çalar.
 {
   console.log("Almanca: ses yalnız istenince");
   const { ctx, page } = await ac({ locale: "de-DE" });
@@ -141,7 +174,7 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   await ctx.close();
 }
 
-// 4. Arapça (sağdan sola) ve koyu tema görüntüleri.
+// 5. Arapça (sağdan sola) ve koyu tema görüntüleri.
 for (const [locale, koyu, ek] of [["ar", false, "ar"], ["tr-TR", true, "koyu"]]) {
   console.log(`Görüntü: ${ek}`);
   const { ctx, page } = await ac({ locale, koyu });

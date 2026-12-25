@@ -45,7 +45,8 @@ export type Kayit = {
   cihaz: string;
   ilerleme: Record<string, Ilerleme>;
   ayar: Ayar;
-  onay?: { t: number; surum: number };
+  /** Açık rıza ve 18 yaş onayı. tanisma: onay verildi ama ilk açılışın kalan adımları (şef, profil) henüz geçilmedi. */
+  onay?: { t: number; surum: number; tanisma?: boolean };
   /** "Kendi desenin": desen fotoğraflarının yurt dışındaki yapay zekâya aktarılmasına açık rıza (zaman). */
   desen_onay?: number;
   /** Gördüğünü pişir açık rızası (bağlantı, yazı ve fotoğraflar; tarif fotoğrafını da kapsar). */

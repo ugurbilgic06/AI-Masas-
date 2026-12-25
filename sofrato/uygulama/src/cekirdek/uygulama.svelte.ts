@@ -435,8 +435,25 @@ async function abonelikTazele() {
  * 2: yalnız 18 yaş ve üstü (Gemini API ek koşulları, 23 Mart 2026). */
 export const ONAY_SURUM = 2;
 
+/** Güncel metne rıza kayıtlı mı (ilk açılışın kalan adımları geçilmemiş olabilir). */
+export const rizaVar = () => (kayit.onay?.surum ?? 0) >= ONAY_SURUM;
+/** İlk açılış bitti mi: rıza verildi, şef ve profil adımları geçildi. */
+export const ilkAcilisBitti = () => rizaVar() && !kayit.onay?.tanisma;
+
+/** "Kabul ediyorum": rıza hemen kaydedilir, uygulamayı burada kapatan şef seçiminden sürdürür. */
+export function rizaVer() {
+  kayit.onay = { t: Date.now(), surum: ONAY_SURUM, tanisma: true };
+  kaydet();
+}
+/** Rıza adımına geri dönüldü: yeniden kabul edilene dek kayıtlı sayılmaz. */
+export function rizaGeriAl() {
+  delete kayit.onay;
+  kaydet();
+}
+
+/** İlk açılışın son adımı geçildi. */
 export function onayVer() {
-  kayit.onay = { t: Date.now(), surum: ONAY_SURUM };
+  kayit.onay = { t: rizaVar() ? kayit.onay!.t : Date.now(), surum: ONAY_SURUM };
   kaydet();
   window.scrollTo(0, 0);
 }

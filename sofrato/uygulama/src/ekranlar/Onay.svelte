@@ -6,6 +6,9 @@
   import {
     durum,
     onayVer,
+    rizaGeriAl,
+    rizaVar,
+    rizaVer,
     kayit,
     sefSec,
     profil,
@@ -26,9 +29,11 @@
   type Adim = 1 | 2 | 3 | 4;
   type SefId = (typeof SEFLER)[number]["id"];
 
-  let adim = $state<Adim>(1);
-  let aktarim = $state(false);
-  let yas = $state(false);
+  // Rızayı verip uygulamayı kapatan kaldığı yerden, şef seçiminden sürdürür.
+  let adim = $state<Adim>(rizaVar() ? 3 : 1);
+  let aktarim = $state(rizaVar());
+  let yas = $state(rizaVar());
+  let yasYeri = $state<HTMLElement>();
   let baslik = $state<HTMLElement>();
 
   const dilAdi = $derived(DILLER.find((d) => d.kod === dil())?.ad ?? "");
@@ -100,10 +105,22 @@
     });
   }
 
+  function kabulEt() {
+    rizaVer();
+    git(3);
+  }
+
+  // İlk kutu işaretlenince ikincisi düğmenin altında kalmaz.
+  $effect(() => {
+    if (aktarim && !yas) yasYeri?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion.current ? "auto" : "smooth" });
+  });
+
   function geri() {
     if (adim === 4) git(3);
-    else if (adim === 3) git(2);
-    else if (adim === 2) git(1);
+    else if (adim === 3) {
+      rizaGeriAl();
+      git(2);
+    } else if (adim === 2) git(1);
   }
 
   function diyetSec(d: Diyet | null) {
@@ -296,7 +313,9 @@
               >{t("Aydınlatma metnini")}</button>{@html kalin(riza.slice(1).join(""))}
             </OnayKutusu>
             <div class="ayrac"></div>
-            <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.")}</OnayKutusu>
+            <div class="yas" bind:this={yasYeri}>
+              <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.")}</OnayKutusu>
+            </div>
           </div>
 
           <div class="guvenlik">
@@ -532,7 +551,7 @@
           class="dugme"
           disabled={!izinTamam}
           aria-describedby={!izinTamam ? "izin-yardim" : undefined}
-          onclick={() => git(3)}
+          onclick={kabulEt}
         >
           {t("Kabul ediyorum")}
         </button>
@@ -825,7 +844,8 @@
   /* Açık rıza */
 
   .maddeler {
-    gap: 20px;
+    gap: 14px;
+    margin-block-start: 18px;
     font-size: 15px;
     line-height: 1.5;
   }
@@ -842,9 +862,9 @@
 
   .riza {
     display: grid;
-    gap: 14px;
-    margin-block-start: 25px;
-    padding-block: 16px;
+    gap: 4px;
+    margin-block-start: 16px;
+    padding-block: 10px;
     padding-inline: 15px;
     border: 1px solid var(--cizgi);
     border-radius: 20px;
