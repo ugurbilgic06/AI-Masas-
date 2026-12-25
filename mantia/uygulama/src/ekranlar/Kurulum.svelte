@@ -10,7 +10,6 @@
   import { tzGecerli } from "../gok/zaman";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import DogumFormu from "../tasarim/bilesenler/DogumFormu.svelte";
-  import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   const duzenleme = profilVar();
@@ -51,48 +50,43 @@
 
   const k = $derived(goster ? benimHaritam() : null);
   const uclu = $derived(k ? buyukUclu(k) : null);
-  // İlk harita gök sahnesiyle başlar: durum çubuğu gece renginde (App.svelte).
-  $effect(() => {
-    ui.koyuUst = goster && k && uclu ? "kurulum" : null;
-  });
 </script>
+
+<!-- Masadaki porselen tabak: ortasında burcun işareti. -->
+{#snippet tabak(isaret: string)}
+  <span class="tabak">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true">
+      <circle r="58" class="porselen" />
+      <circle r="53" class="mavi" stroke-width="3.5" stroke-dasharray="2.2 5.2" />
+      <circle r="48" class="kirmizi" stroke-width="1.2" />
+      <circle r="38" class="cukur" />
+    </svg>
+    <span class="isaret">{isaret}</span>
+  </span>
+{/snippet}
 
 {#if goster && k && uclu}
   <div class="ekran acilis">
-    <div class="sahne">
-      <Yildizlar adet={120} tohum={k.an.getUTCDate() * 31 + k.an.getUTCMonth()} />
-      <div class="sahne-icerik">
-        <p class="ust-yazi">{kayit.profil?.ad ? t("{0}, this is your sky", kayit.profil.ad) : t("This is your sky")}</p>
-        <ul class="uclu" {@attach sigdir("b")}>
-          <li>
-            <span class="isaret buyuk">{ISARET_SEMBOL[uclu.gunes]}</span>
-            <b>{isaretAdi(uclu.gunes)}</b>
-            <small>{t("Sun")}</small>
-          </li>
-          <li>
-            <span class="isaret buyuk">{ISARET_SEMBOL[uclu.ay]}</span>
-            <b>{isaretAdi(uclu.ay)}{k.ayBelirsiz ? "?" : ""}</b>
-            <small>{t("Moon")}</small>
-          </li>
-          <li>
-            {#if uclu.yukselen}
-              <span class="isaret buyuk">{ISARET_SEMBOL[uclu.yukselen]}</span>
-              <b>{isaretAdi(uclu.yukselen)}</b>
-            {:else}
-              <span class="isaret buyuk soluk">?</span>
-              <b>{t("Unknown")}</b>
-            {/if}
-            <small>{t("Rising")}</small>
-          </li>
-        </ul>
-      </div>
-    </div>
-
     <div class="icerik ozet">
+      <h1 class="h1">{kayit.profil?.ad ? t("{0}, this is your sky", kayit.profil.ad) : t("This is your sky")}</h1>
+      <ul class="uclu" {@attach sigdir("b")}>
+        <li class="gunes">
+          {@render tabak(ISARET_SEMBOL[uclu.gunes])}
+          <span class="ad"><b>{isaretAdi(uclu.gunes)}</b><small>{t("Sun")}</small></span>
+        </li>
+        <li>
+          {@render tabak(ISARET_SEMBOL[uclu.ay])}
+          <span class="ad"><b>{isaretAdi(uclu.ay)}{k.ayBelirsiz ? "?" : ""}</b><small>{t("Moon")}</small></span>
+        </li>
+        <li>
+          {@render tabak(uclu.yukselen ? ISARET_SEMBOL[uclu.yukselen] : "?")}
+          <span class="ad"><b>{uclu.yukselen ? isaretAdi(uclu.yukselen) : t("Unknown")}</b><small>{t("Rising")}</small></span>
+        </li>
+      </ul>
       <p class="cumle">
         {t("Your Sun shows how you shine, your Moon how you feel, and your rising sign how you meet the world.")}
       </p>
-      <dl class="diger" {@attach sigdir("dt", "dd")}>
+      <dl class="diger yuzey">
         <div>
           <dt>{t("Chinese zodiac")}</dt>
           <dd>{cinYilAdi(k.cin.sutun.element, k.cin.sutun.hayvan)}</dd>
@@ -221,149 +215,151 @@
 }
 
 .acilis {
-  display: block;
   overflow-y: auto;
-  padding-top: 0;
 }
 
-.sahne {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: clamp(17rem, calc(var(--ekran) * 0.39), 27rem);
-  margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
-  overflow: hidden;
-  padding: calc(var(--ust) + 2rem) calc(0.875rem + var(--sag)) 2rem calc(0.875rem + var(--sol));
-  border-radius: 0 0 2.25rem 2.25rem;
-  background: var(--gok-sahne);
-  color: var(--gok-yazi);
-}
-
-.sahne-icerik {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 1.625rem;
-  width: 100%;
-  max-width: 34rem;
-  --vurgu-yazi: var(--gok-altin);
-}
-
-.sahne-icerik .ust-yazi {
-  text-align: center;
-}
-
+/* Üç tabak: Güneş büyük, Ay ve yükselen yanında üst üste. */
 .uclu {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.375rem;
-  width: 100%;
-  text-align: center;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.875rem 1rem;
+  max-width: 27rem;
+  margin-top: 1.25rem;
 }
 
 .uclu li {
   display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  animation: belir 600ms var(--egri) both;
+  grid-template-columns: minmax(0, 4.25rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.uclu li:nth-child(2) {
-  animation-delay: 120ms;
+.uclu .gunes {
+  grid-row: span 2;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.uclu li:nth-child(3) {
-  animation-delay: 240ms;
-}
-
-.buyuk {
+.tabak {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 4.125rem;
-  height: 4.125rem;
-  border: 1px solid var(--gok-parlak);
-  border-radius: 50%;
-  background: var(--gok-yuzey);
-  color: var(--gok-altin);
-  font-size: 2.375rem;
+  container-type: inline-size;
 }
 
-.soluk {
-  color: var(--gok-soluk);
+.tabak svg {
+  width: 100%;
+  filter: var(--nesne-golge);
+}
+
+.tabak .isaret {
+  position: absolute;
+  color: var(--levha-yazi);
+  font-size: 38cqi;
+  line-height: 1;
+}
+
+.porselen {
+  fill: var(--porselen-ust);
+}
+
+.cukur {
+  fill: var(--porselen-alt);
+}
+
+.mavi {
+  fill: none;
+  stroke: var(--levha-cizgi);
+}
+
+.kirmizi {
+  fill: none;
+  stroke: var(--levha-iz);
+}
+
+.uclu .ad {
+  min-width: 0;
+}
+
+.gunes .ad {
+  text-align: center;
 }
 
 .uclu b {
-  max-width: 100%;
-  font-family: var(--baslik);
-  font-size: clamp(1.0625rem, 4.75vw, 1.5rem);
-  font-weight: 510;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-stretch: 92%;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+.uclu .gunes b {
+  font-size: 1.5rem;
 }
 
 .uclu small {
-  color: var(--gok-ikincil);
-  font-size: 0.8125rem;
-  font-weight: 670;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-@keyframes belir {
-  from {
-    opacity: 0;
-    transform: translateY(0.625rem);
-  }
+  display: block;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
 }
 
 .ozet {
-  padding-top: 1.75rem;
+  flex: 1 0 auto;
+  padding-top: 1.5rem;
   padding-bottom: 1.75rem;
 }
 
 .cumle {
-  font-family: var(--baslik);
-  font-size: 1.3125rem;
-  font-weight: 430;
-  line-height: 1.45;
-  letter-spacing: -0.015em;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 520;
+  line-height: 1.4;
   text-wrap: pretty;
 }
 
 .diger {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding: 0.25rem 1rem;
 }
 
 .diger div {
-  padding: 1rem;
-  border: 1px solid var(--cizgi);
-  border-radius: 1.125rem;
-  background: var(--kart-isik);
-  box-shadow: var(--kart-golge);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0.75rem;
+}
+
+.diger div + div {
+  border-top: 1px solid var(--cizgi);
 }
 
 .diger dt {
   color: var(--ikincil);
-  font-size: 0.875rem;
-  font-weight: 640;
-  line-height: 1.3;
 }
 
 .diger dd {
-  margin-top: 0.4375rem;
-  font-size: 1.0625rem;
-  font-weight: 680;
-  line-height: 1.35;
+  font-weight: 690;
+  text-align: end;
 }
 
 .acilis .alt-alan {
+  z-index: 1;
   position: sticky;
   bottom: 0;
+}
+
+@media (max-width: 359px) {
+  .uclu {
+    column-gap: 0.75rem;
+  }
+
+  .uclu li:not(.gunes) {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
 }
 
 @media (max-height: 540px) {
@@ -377,6 +373,7 @@
   }
 
   .acilis .alt-alan {
+  z-index: 1;
     position: static;
   }
 }

@@ -8,22 +8,23 @@
   // için at", rehber seçimi. "Başla" dokunuşun içinde okumayı açar (iOS sesi ancak böyle açılır).
   import { untrack } from "svelte";
   import { t } from "../dil/dil";
-  import { aboneMi, durum, durumYenile, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, satisMumkun, servisMesaji, ucretsizDolu, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, benimHaritam, durum, durumYenile, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, satisMumkun, servisMesaji, ucretsizDolu, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
-  import { geceMi } from "../cekirdek/uygulama.svelte";
-  import { vurguRenkleri } from "../cekirdek/yardimci";
   import { rehberBul } from "../okuma/rehberler";
   import { kartCek } from "../okuma/tarot";
   import { paraAt, type Cizgi } from "../okuma/iching";
   import { fincanMi, type TurBilgisi } from "../okuma/turler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   const tur = $derived(ui.tur as TurBilgisi);
   const rehber = $derived(rehberBul(kayit.ayar.rehber));
-  const renk = $derived(vurguRenkleri(tur.renk, geceMi()));
+  // Masadaki nesne ana ekrandaki gibidir: harita tabağında kişinin gezegenleri, numeroloji kâğıdında yaşam yolu sayısı.
+  const k = benimHaritam();
+  const noktalar = k ? (["sun", "moon", "venus", "mars"] as const).map((c) => 180 - k.harita.cisimler[c].boylam) : undefined;
   const mesaj = $derived(servisMesaji());
   const kalanDk = $derived(durum.kalan_sn == null ? null : Math.floor(durum.kalan_sn / 60));
   // Numeroloji ve harita sohbeti doğum bilgisinden okunur: profil yoksa önce o istenir (dakikalar boşa gitmesin).
@@ -83,7 +84,7 @@
   }
 </script>
 
-<div class="ekran hazirlik" style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
+<div class="ekran hazirlik">
   <header class="ust-cubuk">
     <button class="ikon-dugme geri" onclick={geri} aria-label={t("Back")}><Simge ad="geri" /></button>
     <span class="etiket">{t("Before your reading")}</span>
@@ -93,8 +94,9 @@
   <div class="kaydir">
     <div class="icerik">
       <header class="giris">
-        <span class="tur-simge" aria-hidden="true"><Simge ad={tur.simge} boyut={30} /></span>
         <h1 class="h1" {@attach sigdir()}>{tur.ad()}</h1>
+        <span class={["nesne-yeri", tur.id]}><Nesne tur={tur.id} {noktalar} sayi={k?.sayilar.yasamYolu ?? "?"} /></span>
+        <p class="kisa">{tur.kisa()}</p>
         <p class="gelenek">{tur.gelenek()}</p>
       </header>
 
@@ -161,19 +163,19 @@
         </div>
       </section>
 
-      <section class="rehber yuzey" aria-label={t("Your guide")}>
+      <section class="rehber" aria-label={t("Your guide")}>
         <RehberYuzu {rehber} boyut={54} />
         <div class="dolgu" {@attach sigdir(".etiket", "small")}>
           <span class="etiket">{t("Reading with you")}</span>
           <b>{rehber.ad}</b>
           <small>{rehber.unvan()}</small>
         </div>
-        <button class="cip" onclick={() => panelAc("rehberSec")}>{t("Change")}</button>
+        <button class="bag" onclick={() => panelAc("rehberSec")}>{t("Change")}</button>
       </section>
 
-      <p class="dil-ipucu"><Simge ad="dunya" boyut={18} />{t("Talk in any language you like. {0} answers in yours.", rehber.ad)}</p>
+      <p class="dil-ipucu">{t("Talk in any language you like. {0} answers in yours.", rehber.ad)}</p>
       {#if hafizaVar()}
-        <p class="dil-ipucu"><Simge ad="defter" boyut={18} />{t("{0} remembers your earlier readings from your journal.", rehber.ad)}</p>
+        <p class="dil-ipucu">{t("{0} remembers your earlier readings from your journal.", rehber.ad)}</p>
       {/if}
     </div>
   </div>
@@ -231,6 +233,7 @@
 .kaydir {
   flex: 1 1 auto;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   padding-bottom: 1.875rem;
   overscroll-behavior: contain;
@@ -242,91 +245,75 @@
 }
 
 .dil-ipucu {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin-top: 0.875rem;
+  margin-top: 0.75rem;
   color: var(--ikincil);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.dil-ipucu > :global(svg) {
-  flex: 0 0 auto;
-  margin-top: 0.1875rem;
+  text-wrap: pretty;
 }
 
 .giris {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: 0.625rem 1rem;
-  padding-top: 0.625rem;
+  gap: 0 0.75rem;
 }
 
-.tur-simge {
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4.5rem;
-  border: 1px solid color-mix(in srgb, var(--tur-yazi) 48%, var(--tur-zemin));
-  border-radius: 2rem 2rem 1.125rem 1.125rem;
-  background: var(--tur-zemin);
-  color: color-mix(in srgb, var(--tur-yazi) 62%, var(--murekkep));
+/* Nesne masanın kenarına doğru hafifçe taşar. */
+.nesne-yeri {
+  justify-self: end;
+  width: calc(100% + 0.75rem);
+  max-width: 15rem;
+  margin-block: 0.25rem 1rem;
+  margin-inline-end: -0.75rem;
+}
+
+.nesne-yeri.kahve,
+.nesne-yeri.tarot {
+  width: calc(100% + 1.75rem);
+  margin-inline-end: -1.75rem;
+}
+
+.nesne-yeri.el,
+.nesne-yeri.sayi {
+  width: 90%;
+  margin-inline-end: 0;
+}
+
+.kisa,
+.gelenek {
+  grid-column: 1 / -1;
+}
+
+.kisa {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
 .gelenek {
-  grid-column: 1 / -1;
+  margin-top: 0.375rem;
   color: var(--ikincil);
-  font-family: var(--baslik);
-  font-size: 1.0625rem;
-  font-style: italic;
-  font-weight: 410;
-  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .adimlar {
-  display: grid;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .adimlar li {
-  position: relative;
   display: grid;
-  grid-template-columns: 2.125rem minmax(0, 1fr);
-  gap: 0.9375rem;
-  padding-bottom: 1.125rem;
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-.adimlar li:not(:last-child)::before {
-  position: absolute;
-  top: 2.375rem;
-  bottom: 0.25rem;
-  inset-inline-start: 1.0625rem;
-  width: 1px;
-  background: var(--cizgi);
-  content: "";
-}
-
-.adimlar li:last-child {
-  padding-bottom: 0;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.8125rem;
+  border-top: 1px solid var(--serit);
+  line-height: 1.45;
 }
 
 .no {
-  display: grid;
-  place-items: center;
-  width: 2.125rem;
-  height: 2.125rem;
-  border-radius: 50%;
-  background: var(--tur-zemin);
-  color: color-mix(in srgb, var(--tur-yazi) 42%, var(--murekkep));
-  font-family: var(--baslik);
-  font-size: 1.0625rem;
-  font-weight: 560;
-  line-height: 1;
+  font-size: 1.375rem;
+  font-weight: 720;
+  line-height: 1.45rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .secim {
@@ -347,7 +334,7 @@
 .el-onay {
   display: grid;
   gap: 0.625rem;
-  padding: 1.125rem 1.125rem 0.375rem;
+  padding: 1rem 1rem 0.25rem;
 }
 
 .el-onay h2 {
@@ -358,8 +345,7 @@
 
 .el-onay p {
   color: var(--ikincil);
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .el-onay .el-verildi {
@@ -388,23 +374,23 @@
   align-items: center;
   gap: 0.875rem;
   margin-top: 1.75rem;
-  padding: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--serit);
 }
 
 .rehber b {
   display: block;
-  margin-top: 0.125rem;
-  font-family: var(--baslik);
   font-size: 1.375rem;
-  font-weight: 520;
+  font-weight: 680;
+  font-stretch: 91%;
   line-height: 1.2;
 }
 
 .rehber small {
-  font-size: 1rem;
+  margin-top: 0.125rem;
 }
 
-.rehber .cip {
+.rehber .bag {
   flex: none;
   max-width: 40%;
 }
@@ -430,6 +416,12 @@
   font-weight: 580;
 }
 
+@media (max-width: 359px) {
+  .giris {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr);
+  }
+}
+
 @media (max-height: 560px) {
   .hazirlik {
     overflow-y: auto;
@@ -438,6 +430,15 @@
   .kaydir {
     flex-shrink: 0;
     overflow: visible;
+  }
+}
+
+/* Yan çevrilmiş telefon: başlat düğmesi kaydırırken de görünür. */
+@media (max-height: 560px) and (min-width: 560px) {
+  .alt-alan {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
   }
 }
 </style>

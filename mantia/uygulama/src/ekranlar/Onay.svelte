@@ -3,16 +3,12 @@
   import { t, dil, dilSecenekleri } from "../dil/dil";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
-  import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
+  import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import Marka from "../tasarim/bilesenler/Marka.svelte";
   import { durum, onayVer, panelAc, ui } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
 
-  // İlk adım gök sahnesiyle başlar: durum çubuğu gece renginde (App.svelte).
-  $effect(() => {
-    ui.koyuUst = ui.onayAdim === 1 ? "onay" : null;
-  });
   let yas = $state(false);
   let anladim = $state(false);
   let riza = $state<HTMLElement>();
@@ -25,45 +21,40 @@
 {#if ui.onayAdim === 1}
   <div class="ekran giris">
     <div class="akis">
-      <div class={["sahne", { dilli: diller.length > 1 }]}>
-        <Yildizlar adet={110} tohum={11} />
+      <header class="tepe">
+        <Marka boyut={38} />
         {#if diller.length > 1}
           <button class="dil-dugme" onclick={() => panelAc("dil")} aria-label={`${t("Language")}: ${dilAdi}`}>
-            <Simge ad="dunya" boyut={17} />
+            <Simge ad="dunya" boyut={18} />
             <span>{dilAdi}</span>
           </button>
         {/if}
-        <div class="sahne-icerik">
-          <Marka boyut={44} />
-          <p class="slogan">{t("Your cup, your cards, your sky.")}</p>
-        </div>
+      </header>
+
+      <!-- Masanın kendisi: fincan, kartlar ve harita tabağı. -->
+      <div class="masa" aria-hidden="true">
+        <span class="fincan"><Nesne tur="kahve" /></span>
+        <span class="kartlar"><Nesne tur="tarot" /></span>
+        <span class="tabak"><Nesne tur="harita" /></span>
       </div>
 
       <section class="bas">
+        <p class="slogan">{t("Your cup, your cards, your sky.")}</p>
         <h1 class="h1">{t("A live guide that reads with you.")}</h1>
-        <ol class="nasil">
+        <ul class="nasil">
           <li>
-            <span class="simge" aria-hidden="true"><Simge ad="fincan" boyut={20} /></span>
-            <span>
-              <b>{t("Show your coffee cup, tea leaves, tarot cards, coins or palm.")}</b>
-              <small>{t("Your guide looks through the camera and talks it through with you, out loud.")}</small>
-            </span>
+            <b>{t("Show your coffee cup, tea leaves, tarot cards, coins or palm.")}</b>
+            <small>{t("Your guide looks through the camera and talks it through with you, out loud.")}</small>
           </li>
           <li>
-            <span class="simge" aria-hidden="true"><Simge ad="harita" boyut={20} /></span>
-            <span>
-              <b>{t("Your birth chart, read three ways.")}</b>
-              <small>{t("Western, Vedic and Chinese astrology, plus numerology and the night sky you were born under.")}</small>
-            </span>
+            <b>{t("Your birth chart, read three ways.")}</b>
+            <small>{t("Western, Vedic and Chinese astrology, plus numerology and the night sky you were born under.")}</small>
           </li>
           <li>
-            <span class="simge" aria-hidden="true"><Simge ad="ay" boyut={20} /></span>
-            <span>
-              <b>{t("Your sky, every day.")}</b>
-              <small>{t("The Moon, retrogrades and the transits touching your own chart.")}</small>
-            </span>
+            <b>{t("Your sky, every day.")}</b>
+            <small>{t("The Moon, retrogrades and the transits touching your own chart.")}</small>
           </li>
-        </ol>
+        </ul>
       </section>
     </div>
 
@@ -79,7 +70,7 @@
         <Simge ad="geri" />
       </button>
       <span class="etiket">{t("Before you start")}</span>
-      <span class="adimlar" aria-label={t("Step 2 of 2")}><i></i><i></i></span>
+      <span class="adimlar" role="img" aria-label={t("Step 2 of 2")}><i></i><i></i></span>
     </header>
 
     <div class="akis">
@@ -87,24 +78,20 @@
         <h1 class="h1">{t("A few honest things first")}</h1>
         <ul class="maddeler">
           <li>
-            <span class="simge" aria-hidden="true"><Simge ad="sohbet" boyut={19} /></span>
-            <span><b>{t("Your guide is an AI.")}</b> {t("Selene, Orion and Nova are AI voices, not people and not psychics. They can be wrong.")}</span>
+            <b>{t("Your guide is an AI.")}</b> {t("Selene, Orion and Nova are AI voices, not people and not psychics. They can be wrong.")}
           </li>
           <li>
-            <span class="simge" aria-hidden="true"><Simge ad="yildiz" boyut={19} /></span>
-            <span><b>{t("For entertainment and reflection.")}</b> {t("Readings don't predict the future and aren't medical, legal, financial or mental-health advice. Important decisions are yours to make.")}</span>
+            <b>{t("For entertainment and reflection.")}</b> {t("Readings don't predict the future and aren't medical, legal, financial or mental-health advice. Important decisions are yours to make.")}
           </li>
           <li>
-            <span class="simge" aria-hidden="true"><Simge ad="kamera" boyut={19} /></span>
-            <span><b>{t("What your guide receives.")}</b> {t("During a live reading, frames, your voice, a short summary of your chart and short notes from your recent readings go to Google Gemini through OpenRouter so your guide can answer you. Mantia doesn't record or store them. Google may keep them for up to 55 days to check for abuse. Your exact birth details stay on this phone, and you can turn the reading notes off in Settings.")}</span>
+            <b>{t("What your guide receives.")}</b> {t("During a live reading, frames, your voice, a short summary of your chart and short notes from your recent readings go to Google Gemini through OpenRouter so your guide can answer you. Mantia doesn't record or store them. Google may keep them for up to 55 days to check for abuse. Your exact birth details stay on this phone, and you can turn the reading notes off in Settings.")}
           </li>
           <li>
-            <span class="simge" aria-hidden="true"><Simge ad="bilgi" boyut={19} /></span>
-            <span>{t("Show the cup, cards, coins or your open hand, never your face. Palm reading asks for its own consent first, and Mantia never reads faces.")}</span>
+            {t("Show the cup, cards, coins or your open hand, never your face. Palm reading asks for its own consent first, and Mantia never reads faces.")}
           </li>
         </ul>
 
-        <div class="riza" bind:this={riza}>
+        <div class="riza yuzey" bind:this={riza}>
           <OnayKutusu bind:checked={yas}>{t("I'm 18 or older.")}</OnayKutusu>
           <div class="ayrac"></div>
           <OnayKutusu bind:checked={anladim}>
@@ -149,62 +136,34 @@
   overflow: hidden;
 }
 
-/* Sahne yandaki sistem şeridinin altına uzar: payları kökün yerine içindekiler taşır. */
-.giris {
-  padding: 0;
-}
-
-.giris .alt-alan {
-  margin-inline: 0;
-}
-
-.giris .bas {
-  max-width: calc(var(--okuma-genislik) + var(--sol) + var(--sag));
-  padding-right: calc(var(--kenar) + var(--sag));
-  padding-left: calc(var(--kenar) + var(--sol));
-}
-
 .akis {
   flex: 1 1 auto;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-padding-block: 1rem;
 }
 
-.sahne {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: clamp(12.5rem, calc(var(--ekran) * 0.27), 22rem);
-  overflow: hidden;
-  padding: calc(var(--ust) + 2rem) calc(var(--kenar) + var(--sag)) 2.25rem calc(var(--kenar) + var(--sol));
-  border-radius: 0 0 2.25rem 2.25rem;
-  background: var(--gok-sahne);
-  color: var(--gok-yazi);
-}
-
-.sahne.dilli {
-  padding-top: calc(var(--ust) + 3.75rem);
+.tepe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--okuma-genislik);
+  min-height: 4.25rem;
+  margin-inline: auto;
+  padding: 0.625rem var(--kenar);
 }
 
 .dil-dugme {
-  position: absolute;
-  z-index: 1;
-  top: calc(var(--ust) + 0.625rem);
-  inset-inline-end: calc(var(--kenar) - 0.25rem + max(var(--sol), var(--sag)));
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
-  max-width: calc(100% - 2 * var(--kenar) - var(--sol) - var(--sag));
-  padding-inline: 0.75rem 0.9375rem;
-  border: 1px solid var(--gok-ince);
-  border-radius: 99px;
-  background: var(--gok-yuzey);
-  color: var(--gok-yazi);
-  font-size: 0.9375rem;
-  font-weight: 620;
+  min-width: 0;
+  color: var(--murekkep);
+  font-size: 1rem;
+  font-weight: 640;
   white-space: nowrap;
 }
 
@@ -213,95 +172,84 @@
   text-overflow: ellipsis;
 }
 
-.sahne::before,
-.sahne::after {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: min(78vw, 25rem);
-  aspect-ratio: 1;
-  border: 1px solid var(--gok-ince);
-  border-radius: 50%;
-  content: "";
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.sahne::after {
-  width: min(94vw, 31rem);
-  opacity: 0.45;
-}
-
-.sahne-icerik {
+/* Fincan masanın başına, kartlar sonuna doğru taşar; harita tabağı ikisinin arasında, önde. */
+.masa {
   position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  text-align: center;
-  --vurgu-yazi: var(--gok-altin);
+  width: 100%;
+  max-width: 29rem;
+  aspect-ratio: 390 / 236;
+  margin-inline: auto;
+}
+
+.masa span {
+  position: absolute;
+}
+
+.fincan {
+  top: 0;
+  inset-inline-start: -9%;
+  width: 57%;
+}
+
+.kartlar {
+  top: -4%;
+  inset-inline-end: -3%;
+  width: 54%;
+}
+
+.tabak {
+  bottom: 0;
+  inset-inline-start: 47%;
+  width: 27%;
 }
 
 .slogan {
-  color: var(--gok-yazi);
-  font-family: var(--baslik);
-  font-size: clamp(1.125rem, 4.9vw, 1.5rem);
-  font-style: italic;
-  font-weight: 390;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  color: var(--ikincil);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .bas {
   width: 100%;
   max-width: var(--okuma-genislik);
   margin-inline: auto;
-  padding: 1.5rem var(--kenar) 2rem;
+  padding: 1.125rem var(--kenar) 2rem;
 }
 
 .h1 {
   max-width: 18ch;
 }
 
+.slogan + .h1 {
+  margin-top: 0.25rem;
+}
+
 .nasil,
 .maddeler {
-  display: grid;
-  gap: 1.375rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .nasil li,
 .maddeler li {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  align-items: start;
-  gap: 0.875rem;
-}
-
-.simge {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--vurgu-zemin);
-  color: var(--vurgu-yazi);
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--serit);
 }
 
 .nasil b {
   display: block;
   font-size: 1.0625rem;
-  font-weight: 680;
-  line-height: 1.35;
+  font-weight: 690;
+  line-height: 1.3;
+  text-wrap: pretty;
 }
 
 .nasil small {
   display: block;
-  margin-top: 0.3125rem;
+  margin-top: 0.25rem;
   color: var(--ikincil);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -310,52 +258,36 @@
   flex: 0 0 44px;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.3125rem;
+  gap: 0.25rem;
 }
 
 .adimlar i {
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 99px;
-  background: var(--soluk);
-}
-
-.adimlar i:last-child {
-  width: 1.25rem;
-  background: var(--vurgu-sinir);
+  width: 1rem;
+  height: 0.25rem;
+  background: var(--murekkep);
 }
 
 .izin .bas {
-  padding-top: 0.625rem;
+  padding-top: 0.5rem;
 }
 
 .maddeler {
-  gap: 1.125rem;
-  margin-bottom: 1.625rem;
-  font-size: 1rem;
-  line-height: 1.52;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .maddeler b {
   font-weight: 710;
 }
 
-.maddeler .simge {
-  background: var(--keten);
-  color: var(--ikincil);
-}
-
 .riza {
   padding: 0.25rem 1rem;
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yaricap);
-  background: var(--kart-isik);
-  box-shadow: var(--kart-golge);
 }
 
 .ayrac {
   height: 1px;
-  margin-inline-start: 2.25rem;
+  margin-inline-start: 2.3125rem;
   background: var(--cizgi);
 }
 
@@ -376,10 +308,6 @@
 }
 
 @media (max-height: 580px) {
-  .sahne {
-    min-height: 12rem;
-  }
-
   .alt-alan {
     max-height: calc(var(--ekran) * 0.45);
     overflow-y: auto;
