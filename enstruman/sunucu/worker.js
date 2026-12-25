@@ -1250,6 +1250,8 @@ async function durum(req, env, url, ctx) {
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
   const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz, (req.cf && req.cf.country) || "", magazaPlatformu(req));
+  // Ağın bugünkü ücretsiz süresi dolduysa uygulama bunu derse girmeden söyler. Abone ve ek dakikası olan etkilenmez.
+  if (d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15 && (await merkez(env).agDolu(await ipKimligi(req, env), magazaPlatformu(req)))) d.ag_dolu = true;
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   return json({ ok: true, surum: SURUM, ...d });
 }
@@ -1808,6 +1810,21 @@ export class Merkez extends DurableObject {
     if (this.tavanDoldu(a, g, odemeli) || (!odemeli && (await this.butceAz(a)))) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
+  /** Bu ağın bugünkü ücretsiz canlı süresi doldu mu. */
+  async agDolu(ip, platform = "", a = null) {
+    a ||= await this.hakAyarlari(platform);
+    const r = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
+    return ((r && r.sn) || 0) >= a.ip_gunluk_sn;
+  }
+  /** Abone ya da ek dakikası olan bugün derse girebilir mi: güvenlik tavanı dolmadıysa ve anahtarda para duruyorsa. Kalan
+   *  on dakikada bir ölçülür; bir doların altında ona da söz verilmez. */
+  async odeyeneAcik(a) {
+    return !this.tavanDoldu(a, await this.gunSuresi(), true) && !(await this.butceAz({ butce_pay_usd: 1 }));
+  }
+  /** Ücretsiz dersler bugünlük kapalı: uygulama dakika seçeneğini yalnız ödeyen gerçekten derse girebiliyorsa gösterir. */
+  async bugunDolu(a, kod, neden) {
+    return { ok: false, kod, neden, satin_alinca: await this.odeyeneAcik(a) };
+  }
   async oturumBasla(cihaz, ip, oturum, ulke = "", platform = "") {
     const a = await this.hakAyarlari(platform);
     const anahtar = await this.anahtar();
@@ -1822,13 +1839,13 @@ export class Merkez extends DurableObject {
     const d = await this.cihazDurumu(cihaz, ulke, platform);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı hoca süren doldu." : "Bu ayki canlı hoca süren doldu." };
     const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
-    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && ip !== "oztest" && (await this.butceAz(a)))) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
+    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && ip !== "oztest" && (await this.butceAz(a)))) {
+      const neden = "Canlı hoca bugün çok yoğun. Yarın tekrar dene.";
+      return odemeli ? { ok: false, kod: "gunluk_tavan", neden } : await this.bugunDolu(a, "gunluk_tavan", neden);
+    }
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da derse girer.
     // Sunucu içi denemeler (_ip "oztest", dışarıdan gelemez) ağ tavanına takılmaz; günlük tavan yine geçerli.
-    if (!odemeli && ip !== "oztest") {
-      const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
-      if (((ipg && ipg.sn) || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
-    }
+    if (!odemeli && ip !== "oztest" && (await this.agDolu(ip, platform, a))) return await this.bugunDolu(a, "ip_tavan", "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.");
     this.aktif.set(cihaz, oturum);
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
     return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn, taban_kalan_sn: d.taban_kalan_sn, plan: d.plan };
@@ -1964,7 +1981,7 @@ export class Oturum extends DurableObject {
     o.ad = adlandirmaKodu(o.dil, o.adl);
     const izin = await m.oturumBasla(o.cihaz, o.ip, o.id, o.ulke, o.platform);
     if (!izin.ok) {
-      gonder({ type: "hoca.durdu", kod: izin.kod, neden: izin.neden });
+      gonder({ type: "hoca.durdu", kod: izin.kod, neden: izin.neden, satin_alinca: izin.satin_alinca });
       try { sunucu.close(4001, izin.kod); } catch {}
       return;
     }

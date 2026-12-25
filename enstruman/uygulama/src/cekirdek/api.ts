@@ -10,6 +10,8 @@ export type Durum = {
   /** Canlı hoca açık mı; kapalıysa nedeni: "kurulum" (sunucu henüz bağlanmadı) ya da "yogun" (günlük tavan doldu). */
   servis: boolean;
   servis_neden?: "kurulum" | "yogun" | null;
+  /** Bu ağın bugünkü ücretsiz süresi doldu (yalnız ücretsiz süresi kalan telefonda gelir). */
+  ag_dolu?: boolean;
   plan?: string;
   /** "abonelik" ya da ücretsiz sürenin dönemi ("toplam", "ay", "gun"). */
   donem?: string;

@@ -110,7 +110,7 @@
         <span class="dolgu">
           <b>{dakikaAl ? t("Dakika al") : kalanDk === 0 ? t("Derse devam et") : t("Canlı hocayla çal")}</b>
           <small class="sayi">
-            {#if kalanDk == null}{t("Canlı hoca")}{:else if kalanDk === 0}{t("Canlı hoca süren bitti")}{:else if ui.aboneMi}{t("{0} dk kaldı", kalanDk)} · {planAdi(ui.durum.plan)}{:else}{t("{0} dk kaldı", kalanDk)} · {t("Ücretsiz")}{/if}
+            {#if kalanDk == null}{t("Canlı hoca")}{:else if kalanDk === 0}{t("Canlı hoca süren bitti")}{:else if ui.bugunDolu}{ui.bugunDolu}{:else if ui.aboneMi}{t("{0} dk kaldı", kalanDk)} · {planAdi(ui.durum.plan)}{:else}{t("{0} dk kaldı", kalanDk)} · {t("Ücretsiz")}{/if}
           </small>
         </span>
         <Simge ad="ileri" boyut={22} />

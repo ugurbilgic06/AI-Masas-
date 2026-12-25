@@ -69,8 +69,11 @@
   let hocaNeden = $state<string | null>(null);
   /** Son canlı dersin bitiş kodu (canli.svelte.ts ya da sunucu): bilgi kartının düğmeleri buna göre seçilir. */
   let kapanis = $state<string | null>(null);
-  /** Süre bitti (kendi süresi ya da ağın ücretsiz süresi): satış açıksa dakika seçeneği görünür. */
-  const sureBitti = $derived(kapanis === "kota" || kapanis === "ip_tavan");
+  /** Ücretsiz dersler bugünlük dolu; dakikası ya da aboneliği olan girebiliyor (canli.svelte.ts). */
+  let satinAlinca = $state<boolean | undefined>();
+  const bugunDolu = $derived((kapanis === "ip_tavan" && satinAlinca !== false) || (kapanis === "gunluk_tavan" && !!satinAlinca));
+  /** Kendi süresi ya da bugünün ücretsiz süresi doldu: satış açıksa dakika seçeneği görünür. */
+  const sureBitti = $derived(kapanis === "kota" || bugunDolu);
   /** Mikrofon izni verilmediği için başlamadı. */
   const izinYok = $derived(kapanis === "izin");
   let onayPaneli = $state(false);
@@ -565,6 +568,7 @@
           return true;
         },
         bitti: (neden, kod) => {
+          satinAlinca = hoca?.satinAlinca;
           hoca = null;
           metronom.durdur();
           mikrofonSal();
@@ -659,12 +663,16 @@
     {/if}
     {#if hocaNeden}
       <div class="kart bilgi-kart" role="status">
-        <p>{hocaNeden}</p>
+        <p>{hocaNeden}{#if bugunDolu && ui.satisMumkun}{" "}{t("Dakikası ya da aboneliği olanlar bugün de derse girebilir.")}{/if}</p>
         {#if sureBitti && ui.satisMumkun}
           <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: true })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Dakika al")}</button>
         {:else if izinYok}
           <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="mik" boyut={20} /> {t("Tekrar dene")}</button>
           {#if ayarlarAcilir}<button type="button" class="dugme ikincil" onclick={ayarlariAc}>{t("Ayarları aç")}</button>{/if}
+        {:else if kapanis === "baglanti" || kapanis === "anahtar_yok" || kapanis === "ders"}
+          <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="tekrar" boyut={20} /> {t("Tekrar dene")}</button>
+        {:else if kapanis === "arka_plan" || kapanis === "mola"}
+          <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
         {/if}
       </div>
     {:else if !hoca && kapanis === "istemci_bitirdi" && ucretsizDk > 0}

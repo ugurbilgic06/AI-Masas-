@@ -4,7 +4,7 @@
 import { katalogGetir, durumGetir, ilkDurum, acilisSay, adimSay, type Durum, type HocaAdimi } from "./api";
 import { kayitYukle, kayitYaz, katalogOnbellek, katalogOnbellekYaz, type Kayit, type Ilerleme } from "./depo";
 import { gunAnahtari, seri } from "./yardimci";
-import { dil } from "../dil/dil";
+import { dil, t } from "../dil/dil";
 import { varsayilanAdlandirma, type Adlandirma } from "../muzik/nota";
 import { katalogKur, type Katalog, type Enstruman, type Ders } from "../icerik/tipler";
 import { birlestir, ekYukle, paketYukle, type DersPaketi, type EkKatalog } from "../icerik/ek";
@@ -296,6 +296,12 @@ class Uygulama {
   /** Mağaza uygulamasında, sunucu satışı açtıysa ve RevenueCat anahtarı geldiyse. */
   get satisMumkun(): boolean {
     return !!(this.durum.satis && magaza.magazaVar() && this.durum.rc?.[PLATFORM as "ios" | "android"]);
+  }
+
+  /** Ücretsiz canlı ders bugün açılamıyorsa nedeni: derse girmeden söylenir. */
+  get bugunDolu(): string | null {
+    if (this.durum.servis === false && this.durum.servis_neden === "yogun") return t("Canlı hoca bugün çok yoğun. Yarın tekrar dene.");
+    return this.durum.ag_dolu ? t("Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.") : null;
   }
 
   get aboneMi(): boolean {
