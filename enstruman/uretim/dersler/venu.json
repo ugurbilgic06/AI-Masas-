@@ -1,0 +1,386 @@
+{
+  "dersler": [
+    {
+      "id": "venu-1",
+      "enstruman": "venu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Venu ve ilk ses",
+      "en": "Meet the venu and make a sound",
+      "alt": "Sekiz deliği tanı ve Ga çal",
+      "alt_en": "Find the eight holes and play Ga",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Delikleri say",
+          "anlatim": "Sekiz parmak delikli bambu Venu ile başlayalım. Tek başına duran üfleme deliğini bul. Onu saymadan, en yakın parmak deliğinden açık uca doğru birden sekize kadar say.",
+          "bak": "Birinci delik hangisi?",
+          "kontrol": "Öğrenci üfleme deliğine en yakın parmak deliğini gösteriyor.",
+          "kurtarma": "Karıştırırsan sekizli sıranın üfleme deliğine yakın ucunu bul.",
+          "ipucu": "Üfleme deliği ayrı.",
+          "en": {
+            "baslik": "Count the holes",
+            "anlatim": "Start with a bamboo venu with eight finger holes. Find the separate blowing hole. Skip it and count from one to eight, starting at the nearest finger hole and moving toward the open end.",
+            "bak": "Which is hole one?",
+            "kurtarma": "If unsure, find the end of the row of eight nearest the blowing hole.",
+            "ipucu": "Leave out the blowing hole."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akort sesini dinle",
+          "anlatim": "Önce flütün tonunu üzerindeki işaretten veya kutudan kontrol et. Örneğimiz Mi (E, 3 kattai). Sabit eşlik sesi veren bir shruti uygulamasında kendi flütünün tonunu seç ve dinle. Bu sesin adı Sa.",
+          "bak": "Seçilen ton flütünle aynı mı?",
+          "kontrol": "Eşlik sesi kesintisiz duyuluyor ve seçilen ton flütün etiketiyle aynı.",
+          "kurtarma": "Ton yazmıyorsa üreticiden öğrenene kadar eşliği kapalı tut.",
+          "ipucu": "Sa flütüne göre değişir.",
+          "en": {
+            "baslik": "Listen to the tuning reference",
+            "anlatim": "First check the key marked on the flute or its box. Our example is E (3 kattai). In a shruti app that plays a steady drone, select your flute’s key and listen. This tone is called Sa.",
+            "bak": "Does the selected key match your flute?",
+            "kurtarma": "If the key is unmarked, leave the drone off until you confirm it with the maker.",
+            "ipucu": "Sa depends on your flute."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Flütü dengele",
+          "anlatim": "Dik otur, karşıya bak. Flütü yatay tut. Sol elin üfleme deliğine yakın, sağ elin açık uca yakın olsun. İki başparmak alttan destek versin. Sağ serçe parmağınla yedinci deliği kapat. Sekizinci açık kalsın.",
+          "bak": "Açık uçta bir delik boşta mı?",
+          "kontrol": "Sağ serçe yedinci delikte, sekizinci delik açık.",
+          "kurtarma": "Flüt kayarsa sol işaret parmağının yanını gövdeye daya. Elin yorulursa flütü indir.",
+          "ipucu": "Her derste yedi kapalı, sekiz açık.",
+          "en": {
+            "baslik": "Balance the flute",
+            "anlatim": "Sit upright and look ahead. Hold the flute horizontally with your left hand near the blowing hole and your right near the open end. Support it with both thumbs underneath. Cover hole seven with your right little finger. Leave eight open.",
+            "bak": "Is one hole uncovered beyond your little finger?",
+            "kurtarma": "If it slips, rest the side of your left index finger against the tube. Lower the flute if your hand tires.",
+            "ipucu": "Keep seven covered and eight open in every lesson."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ga sesini çıkar",
+          "anlatim": "Eşliği sustur. İlk altı deliği açık bırak. P diyecek gibi dudaklarını ger, ortada küçük bir aralık bırak. Üfleme deliğini bu aralığın hemen altında alt dudağına yerleştir. Yanaklarını şişirmeden pu der gibi aşağı doğru kısaca üfle. Başın dönerse dur ve dinlen.",
+          "bak": "Hışırtının içinde bir ses beliriyor mu?",
+          "kontrol": "Hava sesinden ayrı bir flüt sesi duyuluyor.",
+          "kurtarma": "Yalnız hava duyarsan dudak aralığını küçült ve deliği tam altına getir.",
+          "ipucu": "Havayı ince bir çizgi gibi gönder.",
+          "en": {
+            "baslik": "Sound Ga",
+            "anlatim": "Mute the drone. Leave holes one through six open. Stretch your lips as for P with a small gap in the middle. Rest the blowing hole against your lower lip just below the gap. Blow briefly downward as if saying poo, keeping your cheeks flat. Stop and rest if you feel dizzy.",
+            "bak": "Can you hear a tone through the hiss?",
+            "kurtarma": "If you hear only air, narrow the gap and line the hole up just below it.",
+            "ipucu": "Send out a narrow stream of air."
+          }
+        }
+      ]
+    },
+    {
+      "id": "venu-2",
+      "enstruman": "venu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Ga sesini uzat",
+      "en": "Sustain Ga",
+      "alt": "Nefesle sesin süresini değiştir",
+      "alt_en": "Change the length of the tone with your breath",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kısa Ga",
+          "anlatim": "Yedi kapalı, diğer delikler açık olsun. Bir saniye Ga çal ve dur. Normal nefes alıp tekrar dene.",
+          "bak": "İki ses arasında sessizlik var mı?",
+          "kontrol": "İki kısa Ga ayrı ayrı duyuluyor.",
+          "kurtarma": "Ses gecikirse üflemeden önce dudak aralığını hazırla.",
+          "ipucu": "Önce dudaklar hazır.",
+          "en": {
+            "baslik": "Short Ga",
+            "anlatim": "Cover seven and leave the other holes open. Play Ga for one second and stop. Take a normal breath and try again.",
+            "bak": "Is there silence between the sounds?",
+            "kurtarma": "If the tone starts late, shape the lip opening before blowing.",
+            "ipucu": "Set your lips first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki sayıda Ga",
+          "anlatim": "Bir derken üflemeye başla. İçinden iki diye sayarken aynı sesi sürdür ve bitir.",
+          "bak": "İkide ses kesiliyor mu?",
+          "kontrol": "Tek Ga iki sayı boyunca sürüyor.",
+          "kurtarma": "Ses bölünürse bir saniyeye dön ve havayı düz akıt.",
+          "ipucu": "İkide yeniden üfleme.",
+          "en": {
+            "baslik": "Ga for two counts",
+            "anlatim": "Start blowing on one. Keep the same tone through a silent count of two, then stop.",
+            "bak": "Does the sound break on two?",
+            "kurtarma": "If the tone breaks, go back to one second and keep the air steady.",
+            "ipucu": "Keep blowing through two."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa ve uzun",
+          "anlatim": "Bir sayılık Ga çal. Dinlen, sonra iki sayılık Ga çal. Dudakların yorulursa ara ver.",
+          "bak": "Hangi Ga daha uzun?",
+          "kontrol": "Dinlenmeden sonraki Ga daha uzun duyuluyor.",
+          "kurtarma": "Süreler karışırsa önce sesli olarak bir, sonra bir iki diye say.",
+          "ipucu": "Aynı ses, iki süre.",
+          "en": {
+            "baslik": "Short and long",
+            "anlatim": "Play Ga for one count. Rest, then play Ga for two counts. Take a break if your lips tire.",
+            "bak": "Which Ga lasts longer?",
+            "kurtarma": "If the lengths blur together, count one aloud, then one two.",
+            "ipucu": "One pitch, two lengths."
+          }
+        }
+      ]
+    },
+    {
+      "id": "venu-3",
+      "enstruman": "venu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ga’dan Ri’ye",
+      "en": "From Ga to Ri",
+      "alt": "Sol işaret parmağıyla sesi değiştir",
+      "alt_en": "Change pitch with your left index finger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Birinci deliği kapat",
+          "anlatim": "Ga tutuşuyla başla. Sol işaret parmağını hafif çapraz tutup birinci deliğe indir. Üflemeden kaldır ve yeniden kapat.",
+          "bak": "İkinci delik açık mı?",
+          "kontrol": "Yalnız birinci ve yedinci delikler kapalı.",
+          "kurtarma": "Kenarın bir kısmı açıktaysa parmağını o tarafa kaydır.",
+          "ipucu": "Deliğin bütün kenarını hisset.",
+          "en": {
+            "baslik": "Cover hole one",
+            "anlatim": "Start in Ga position. Angle your left index finger slightly and lower it onto hole one. Without blowing, lift it and cover the hole again.",
+            "bak": "Is hole two open?",
+            "kurtarma": "If part of the rim shows, shift your finger toward it.",
+            "ipucu": "Feel the entire rim."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ri’yi dinle",
+          "anlatim": "Birinci ve yedinci delikler kapalıyken kısa bir Ri çal. Dur, sol işaret parmağını kaldır ve Ga çal.",
+          "bak": "Ga daha ince mi?",
+          "kontrol": "Ri’den Ga’ya çıkış duyuluyor.",
+          "kurtarma": "Fark yoksa birinci deliği tam kapatıp Ri’yi tekrar çal.",
+          "ipucu": "Önce kapat, sonra üfle.",
+          "en": {
+            "baslik": "Listen to Ri",
+            "anlatim": "With holes one and seven covered, play a short Ri. Stop, lift your left index finger and play Ga.",
+            "bak": "Is Ga higher?",
+            "kurtarma": "If they sound alike, seal hole one and play Ri again.",
+            "ipucu": "Seal first, then blow."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ri’ye dön",
+          "anlatim": "Ri, Ga, Ri çal. Her ses için ayrı nefes al. Sol işaret parmağın kapatsın, kalksın, tekrar kapatsın.",
+          "bak": "Ortadaki ses daha ince mi?",
+          "kontrol": "Başta ve sonda aynı Ri duyuluyor.",
+          "kurtarma": "Dönüş bulanıksa Ga’dan sonra durup parmağını yerleştir.",
+          "ipucu": "Ortada Ga var.",
+          "en": {
+            "baslik": "Return to Ri",
+            "anlatim": "Play Ri, Ga, Ri. Take a fresh breath for each sound. Cover, lift and cover again with your left index finger.",
+            "bak": "Is the middle tone higher?",
+            "kurtarma": "If the return sounds unclear, pause after Ga to set your finger.",
+            "ipucu": "Ga is in the middle."
+          }
+        }
+      ]
+    },
+    {
+      "id": "venu-4",
+      "enstruman": "venu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sa’yı bul",
+      "en": "Find Sa",
+      "alt": "Sol orta parmağı ekle ve eşliği dinle",
+      "alt_en": "Add the left middle finger and listen to the drone",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ri’den Sa’ya hazırlan",
+          "anlatim": "Ri için bir ve yediyi kapat. Sol işaret parmağını oynatmadan sol orta parmağınla ikinci deliği kapat. Üçten altıya kadar açık bırak.",
+          "bak": "İşaret parmağın yerinde mi?",
+          "kontrol": "Bir, iki ve yedi kapalı, diğer delikler açık.",
+          "kurtarma": "İlk delik açılıyorsa sol el parmaklarını hafif çapraz yerleştir.",
+          "ipucu": "Yalnız orta parmak iner.",
+          "en": {
+            "baslik": "Prepare to move from Ri to Sa",
+            "anlatim": "Cover one and seven for Ri. Keep your left index finger still and cover hole two with your left middle finger. Leave three through six open.",
+            "bak": "Does your index finger stay in place?",
+            "kurtarma": "If hole one opens, angle your left fingers slightly.",
+            "ipucu": "Only the middle finger moves down."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sa ve eşlik",
+          "anlatim": "Flütünün tonunu biliyorsan aynı tonda eşliği aç. Sa tutuşunda yumuşakça üfle. Dur ve eşliği dinle. Sa’yı tekrar çalarken iki sesin nasıl birleştiğini dinle.",
+          "bak": "Sa aniden inceliyor mu?",
+          "kontrol": "Sa tiz bir sese sıçramadan sürüyor.",
+          "kurtarma": "Ses çok tizse daha hafif üfle. Eşlikle uyuşmuyorsa ton seçimini ve iki deliği kontrol et.",
+          "ipucu": "Sa için hafif üfle.",
+          "en": {
+            "baslik": "Sa and the drone",
+            "anlatim": "If you know your flute’s key, start the matching drone. Blow gently with the Sa fingering. Pause and listen to the drone. Play Sa again and listen to how the sounds blend.",
+            "bak": "Does Sa suddenly jump higher?",
+            "kurtarma": "If the tone is too high, blow more softly. If it clashes with the drone, check the key setting and both holes.",
+            "ipucu": "Blow gently for Sa."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir basamak çık",
+          "anlatim": "Eşliği kapat. Sa çal ve dur. Sol orta parmağını kaldırıp Ri çal. Dur, ikinci deliği yeniden kapatıp Sa çal.",
+          "bak": "Ri’den sonra ses kalınlaşıyor mu?",
+          "kontrol": "Sa, Ri, Sa dizisinde ortadaki ses daha ince.",
+          "kurtarma": "Ga duyarsan sol işaret parmağının birinci deliği kapattığına bak.",
+          "ipucu": "İşaret parmağı sabit.",
+          "en": {
+            "baslik": "Go up one step",
+            "anlatim": "Turn off the drone. Play Sa and stop. Lift your left middle finger and play Ri. Stop, cover hole two again and play Sa.",
+            "bak": "Does the pitch drop after Ri?",
+            "kurtarma": "If you hear Ga, check that your left index finger seals hole one.",
+            "ipucu": "Keep your index finger still."
+          }
+        }
+      ]
+    },
+    {
+      "id": "venu-5",
+      "enstruman": "venu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sa’nın altındaki Ni",
+      "en": "Ni below Sa",
+      "alt": "Sol yüzük parmağıyla daha pes bir ses çal",
+      "alt_en": "Play a lower tone with your left ring finger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üçüncü deliği bul",
+          "anlatim": "Sa tutuşunu kur. Sol orta parmağının hemen yanında, açık uç yönündeki üçüncü deliğe sol yüzük parmağını indir. Sağ serçe yedide kalsın.",
+          "bak": "Dördüncü delik açık mı?",
+          "kontrol": "Bir, iki, üç ve yedi kapalı.",
+          "kurtarma": "Orta parmak kalkarsa önce ilk iki deliği kapat, sonra üçüncüyü ekle.",
+          "ipucu": "Üç sol parmak yan yana.",
+          "en": {
+            "baslik": "Find hole three",
+            "anlatim": "Set the Sa fingering. Lower your left ring finger onto hole three, next to your left middle finger toward the open end. Keep your right little finger on seven.",
+            "bak": "Is hole four open?",
+            "kurtarma": "If the middle finger lifts, seal the first two holes before adding the third.",
+            "ipucu": "Three left fingers side by side."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Pes Ni’yi duy",
+          "anlatim": "Üç sol parmak yerindeyken hafifçe üfle. Bu pes Ni. Dur, sol yüzük parmağını kaldır ve Sa çal.",
+          "bak": "Ni, Sa’dan kalın mı?",
+          "kontrol": "Ni’den Sa’ya küçük bir yükseliş duyuluyor.",
+          "kurtarma": "Ni tiz çıkarsa üflemeyi hafiflet ve ilk üç deliğin kenarlarını hisset.",
+          "ipucu": "Pes Ni için yumuşak nefes.",
+          "en": {
+            "baslik": "Hear low Ni",
+            "anlatim": "Blow softly with all three left fingers in place. This is low Ni. Stop, lift your left ring finger and play Sa.",
+            "bak": "Is Ni lower than Sa?",
+            "kurtarma": "If Ni comes out high, ease the air and feel the rims of the first three holes.",
+            "ipucu": "Use gentle air for low Ni."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sa’ya dön",
+          "anlatim": "Sa, pes Ni, Sa çal. Her birine ayrı nefes ver. Dönüşteki Sa’yı iki sayı uzat.",
+          "bak": "En kalın ses ortada mı?",
+          "kontrol": "Ses önce iner, sonra uzun Sa’ya çıkar.",
+          "kurtarma": "Dönüşte Ri duyarsan sol orta parmağını ikinci deliğe geri koy.",
+          "ipucu": "Yalnız yüzük parmağı hareket eder.",
+          "en": {
+            "baslik": "Back to Sa",
+            "anlatim": "Play Sa, low Ni, Sa with a separate breath for each. Hold the returning Sa for two counts.",
+            "bak": "Is the lowest tone in the middle?",
+            "kurtarma": "If you hear Ri on the return, put your left middle finger back on hole two.",
+            "ipucu": "Only the ring finger moves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "venu-6",
+      "enstruman": "venu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük çağrı",
+      "en": "Little Call",
+      "alt": "Dört sesle kısa bir soru ve cevap çal",
+      "alt_en": "Play a short question and answer with four tones",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Sa, Ga, Ri çal. Her sesi ayrı üfle. Sa ve Ga birer sayı, Ri iki sayı sürsün. Sa’dan Ga’ya geçerken sol işaret ve orta parmağını birlikte kaldır.",
+          "bak": "Ga’dan sonra hangi sesi uzattın?",
+          "kontrol": "İnce Ga’dan sonra uzun Ri duyuluyor.",
+          "kurtarma": "Ri yerine Sa çıkarsa ikinci deliği açık bırak.",
+          "ipucu": "Soruyu Ri’de beklet.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play Sa, Ga, Ri with separate breaths. Give Sa and Ga one count each and Ri two. Lift your left index and middle fingers together to move from Sa to Ga.",
+            "bak": "Which tone did you hold after Ga?",
+            "kurtarma": "If Sa comes out instead of Ri, leave hole two open.",
+            "ipucu": "Linger on Ri."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı çal",
+          "anlatim": "Ri, Sa, pes Ni, Sa çal. Her ses için yeni nefes al. Ri, Sa ve pes Ni birer sayı sürsün. Ni’den sonraki Sa’yı iki sayı tut.",
+          "bak": "Ni’den sonra ses yükseliyor mu?",
+          "kontrol": "Pes Ni’den sonra uzun Sa duyuluyor.",
+          "kurtarma": "Ni zor gelirse önce Sa ile pes Ni arasında yavaşça gidip gel.",
+          "ipucu": "Cevap Sa’da biter.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play Ri, Sa, low Ni, Sa. Take a fresh breath for each tone. Give Ri, Sa and low Ni one count each. Hold the Sa after Ni for two counts.",
+            "bak": "Does the pitch rise after Ni?",
+            "kurtarma": "If Ni feels hard, move slowly between Sa and low Ni first.",
+            "ipucu": "The answer ends on Sa."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki cümleyi birleştir",
+          "anlatim": "Sa, Ga, uzun Ri çal. Bir sayı sus. Ri, Sa, pes Ni, uzun Sa ile cevap ver. Uzun sesler iki sayı, diğerleri bir sayı. Nefesin yetmezse ara ver.",
+          "bak": "Aradaki iki Ri ayrı mı duyuluyor?",
+          "kontrol": "Uzun Ri’den sonra sessizlik, ardından kısa Ri duyuluyor.",
+          "kurtarma": "İki Ri birleşirse flütü indirip uzun Ri, sus, kısa Ri diye söyle ve tekrar dene.",
+          "ipucu": "Uzun Ri, sessizlik, kısa Ri.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Play Sa, Ga, long Ri. Rest for one count. Answer with Ri, Sa, low Ni, long Sa. Long tones last two counts, the others one. Pause if you run short of breath.",
+            "bak": "Can you hear two separate Ri tones across the pause?",
+            "kurtarma": "If the two Ri tones merge, lower the flute and say long Ri, rest, short Ri before trying again.",
+            "ipucu": "Long Ri, silence, short Ri."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "dersler": [
+    {
+      "id": "colombian-tiple-1",
+      "enstruman": "colombian-tiple",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk tutuş ve akort kontrolü",
+      "en": "Holding and checking your tiple",
+      "alt": "Dört tel grubunu tanı ve akordu dinle",
+      "alt_en": "Identify four courses and check the tuning",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Tipleyi yerleştir",
+          "anlatim": "Modern Re, Sol, Si, Mi akortlu, 12 telli standart Kolombiya tiplesiyle çalışacağız. Otur ve gövdeyi sol uyluğuna koy. Sap sola ve hafif yukarı baksın.",
+          "bak": "Sap aşağı sarkıyor mu?",
+          "kontrol": "Gövde sol uylukta, sap hafif yukarıda.",
+          "kurtarma": "Öne eğildiysen doğrul ve gövdeyi yeniden yerleştir.",
+          "ipucu": "Sol uyluk, sap hafif yukarı.",
+          "en": {
+            "baslik": "Settle the tiple",
+            "anlatim": "Use a standard 12-string Colombian tiple in modern D, G, B, E tuning. Sit down and rest the body on your left thigh. Point the neck to the left and slightly up.",
+            "ipucu": "Left thigh, neck slightly up.",
+            "bak": "Does the neck droop?",
+            "kurtarma": "If you lean forward, sit up and reset the body."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Üçer üçer say",
+          "anlatim": "Sağ önkolunu gövdenin üst kenarına hafifçe daya. Çalmadan, yere en yakın gruptan başlayıp yukarı doğru say. Birinci grup Mi, ikinci Si, üçüncü Sol, dördüncü Re. Her grupta üç tel var.",
+          "bak": "Mi grubundaki teller aynı kalınlıkta mı?",
+          "kontrol": "Öğrenci dört ayrı üçlü grubu sırayla gösteriyor.",
+          "kurtarma": "Gruplar karışırsa teller arasındaki geniş boşlukları bul.",
+          "ipucu": "Bir grup, üç tel.",
+          "en": {
+            "baslik": "Count in threes",
+            "anlatim": "Rest your right forearm lightly on the upper edge of the body. Without playing, count up from the course nearest the floor. The first is E, the second B, the third G and the fourth D. Each course has three strings.",
+            "ipucu": "One course, three strings.",
+            "bak": "Are the E strings equally thick?",
+            "kurtarma": "If the courses blur together, look for wider gaps between strings."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Her teli ayrı kontrol et",
+          "anlatim": "Her çalışmadan önce kromatik akort cihazıyla telleri tek tek kontrol et. Perdeye basmadan sağ işaret parmağınla her teli hafifçe çek. Yerden yukarı doğru gruplar Mi4 Mi4 Mi4, Si4 Si3 Si4, Sol4 Sol3 Sol4, Re4 Re3 Re4. Akort farklıysa telleri germe, yardım al.",
+          "bak": "Her seferinde tek tel mi titreşiyor?",
+          "kontrol": "Üç Mi aynı yükseklikte duyuluyor. Diğer gruplarda ortadaki tel daha kalın ses veriyor.",
+          "kurtarma": "İki tel birlikte duyulursa ses sönünce tek teli yeniden dene.",
+          "ipucu": "Mi grubu eş sesli, diğerlerinde orta tel bir oktav pes.",
+          "en": {
+            "baslik": "Check each string separately",
+            "anlatim": "Before each practice, check each string with a chromatic tuner. Leave the strings open and pluck each lightly with your right index finger. From the floor up the courses are E4 E4 E4, B4 B3 B4, G4 G3 G4, D4 D3 D4. If the tuning differs, get help before tightening any strings.",
+            "ipucu": "All three E strings match. Elsewhere the middle string is an octave lower.",
+            "bak": "Is just one string vibrating at a time?",
+            "kurtarma": "If two strings sound together, wait for them to fade and try one again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "colombian-tiple-2",
+      "enstruman": "colombian-tiple",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Boş tellerde ilk sesler",
+      "en": "First sounds on open strings",
+      "alt": "Mi ve Si gruplarını ayırt et",
+      "alt_en": "Tell the E and B courses apart",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üç Mi, tek hareket",
+          "anlatim": "Sol elinle perdeye basma. Sağ işaret parmağınla yere en yakın üç Mi telini tek harekette çal. Ses sönene dek dinle.",
+          "bak": "Parmak yalnız Mi grubuna mı değiyor?",
+          "kontrol": "Tek bir parlak Mi sesi uzuyor.",
+          "kurtarma": "Si de duyulursa hareketi Mi grubuyla sınırla.",
+          "ipucu": "Üç tele birden dokun.",
+          "en": {
+            "baslik": "Three Es in one motion",
+            "anlatim": "Leave the strings open. Play the three E strings nearest the floor in one motion with your right index finger. Listen until the sound fades.",
+            "ipucu": "Catch all three strings.",
+            "bak": "Does your finger touch only the E course?",
+            "kurtarma": "If B rings too, keep the motion within the E course."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Si içindeki iki sesi duy",
+          "anlatim": "Mi grubunun hemen üstündeki Si grubunu bul. Sağ işaret parmağınla önce ortadaki teli, sonra ses sönünce üç teli birlikte çal.",
+          "bak": "Ortadaki tel diğer ikisinden kalın mı?",
+          "kontrol": "Üç tel birlikte çalınınca pes Si’ye ince bir Si ekleniyor.",
+          "kurtarma": "Farkı duyamazsan orta teli ve yanındaki ince teli ayrı ayrı dinle.",
+          "ipucu": "Aynı nota, iki oktavda.",
+          "en": {
+            "baslik": "Hear two pitches in B",
+            "anlatim": "Find the B course just above E. Use your right index finger to play the middle string alone. Once it fades, play the three together.",
+            "ipucu": "One note in two octaves.",
+            "bak": "Is the middle string thicker than the other two?",
+            "kurtarma": "If the difference is unclear, listen to the middle string and one thin neighbor separately."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Mi’ye geri dön",
+          "anlatim": "Sağ işaret parmağınla boş grupları Mi, Si, Si, Mi sırasıyla çal. Her gruba bir sayım ayır. Son Mi’yi uzat.",
+          "bak": "El Mi’den bir grup yukarı gidip dönüyor mu?",
+          "kontrol": "Ortada iki ayrı Si, sonda tek Mi duyuluyor.",
+          "kurtarma": "Dönüşte şaşırırsan önce sıralamayı telleri göstererek söyle.",
+          "ipucu": "Mi, iki Si, Mi.",
+          "en": {
+            "baslik": "Return to E",
+            "anlatim": "Play the open courses E, B, B, E with your right index finger. Give each one a beat. Let the final E ring.",
+            "ipucu": "E, two Bs, E.",
+            "bak": "Does your hand go up one course from E and return?",
+            "kurtarma": "If you lose the way back, point to the courses and say the sequence first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "colombian-tiple-3",
+      "enstruman": "colombian-tiple",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dört grupta gezinti",
+      "en": "Exploring all four courses",
+      "alt": "Ayrı seslerden tek vuruşa geç",
+      "alt_en": "Move from separate sounds to one stroke",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Re ve Sol’u bul",
+          "anlatim": "En üstteki Re grubunu sağ işaret parmağınla çal. Bir grup aşağı inip Sol’u çal. İkisini de boş bırak.",
+          "bak": "Re ile Sol yan yana mı?",
+          "kontrol": "Üstteki iki gruptan sırayla iki farklı ses geliyor.",
+          "kurtarma": "Si’ye kadar indiysen bir grup yukarı dön.",
+          "ipucu": "Üstte Re, hemen altında Sol.",
+          "en": {
+            "baslik": "Find D and G",
+            "anlatim": "Play the top D course with your right index finger. Move down one course and play G. Leave both open.",
+            "ipucu": "D on top, G just below.",
+            "bak": "Are D and G next to each other?",
+            "kurtarma": "If you reach B, move back up one course."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört basamak",
+          "anlatim": "Birden dörde kadar eşit aralıklarla say. Sağ işaret parmağınla her sayıda bir boş grup çal. Re, Sol, Si, Mi diye aşağı in.",
+          "bak": "Her sayıda bir sonraki gruba geçiyor musun?",
+          "kontrol": "Dört ayrı ses başlangıcı duyuluyor.",
+          "kurtarma": "Grup atlarsan Re ve Sol’u, ardından Si ve Mi’yi ikili çalış.",
+          "ipucu": "Her sayıda bir grup.",
+          "en": {
+            "baslik": "Four steps",
+            "anlatim": "Count evenly from one to four. Play one open course per count with your right index finger. Go down through D, G, B, E.",
+            "ipucu": "One course per count.",
+            "bak": "Do you move to the next course on each count?",
+            "kurtarma": "If you skip a course, practice D and G as a pair, then B and E."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek vuruşta birleştir",
+          "anlatim": "Sağ elini Re’den Mi’ye doğru tek harekette indir. Boş teller birlikte çınlasın. Elini tellerden uzakta başlangıca getir.",
+          "bak": "Dönüş sessiz mi?",
+          "kontrol": "Tek vuruş duyuluyor, dönüşte yeni ses başlamıyor.",
+          "kurtarma": "Ses basamak basamak gelirse gruplar arasında beklemeden geç.",
+          "ipucu": "Aşağı çal, sessiz dön.",
+          "en": {
+            "baslik": "Join them in one stroke",
+            "anlatim": "Sweep your right hand down from D to E in one motion. Let the open strings ring together. Return without touching them.",
+            "ipucu": "Play down, return silently.",
+            "bak": "Is the return silent?",
+            "kurtarma": "If the sounds come in steps, move between courses without pausing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "colombian-tiple-4",
+      "enstruman": "colombian-tiple",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İlk akorun Do majör",
+      "en": "Your first chord in C major",
+      "alt": "İki parmağı sırayla yerleştir",
+      "alt_en": "Place two fingers one at a time",
+      "dk": 7,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Perdeleri say",
+          "anlatim": "Sol başparmağını sapın arka yüzünün ortasına daya. Burguların olduğu uçtan gövdeye doğru ilk iki metal perdeyi bul. Birinci perdeye basacağın yer ilk metalin hemen önünde, burgular tarafında.",
+          "bak": "Başparmak sapın arkasında mı?",
+          "kontrol": "Öğrenci ilk iki metal perdeyi sırayla gösteriyor.",
+          "kurtarma": "Sapı sıkıyorsan elini gevşet. Ağrı olursa dur.",
+          "ipucu": "Burgulardan gövdeye say.",
+          "en": {
+            "baslik": "Count the frets",
+            "anlatim": "Rest your left thumb midway across the back of the neck. Find the first two metal frets from the tuning pegs toward the body. Fret one just beside the first wire on the peg side.",
+            "ipucu": "Count from the pegs toward the body.",
+            "bak": "Is the thumb behind the neck?",
+            "kurtarma": "If you grip the neck, relax your hand. Stop if it hurts."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Si grubundan Do çıkar",
+          "anlatim": "Yerden ikinci grup olan Si’nin üç teline sol işaret parmağınla birinci perdede bas. Sağ işaret parmağınla bu grubu çal. Sol işaret parmağını kaldırıp aynı grubu yeniden çal.",
+          "bak": "Parmak ilk metalin hemen yanında mı?",
+          "kontrol": "Basılı Do’dan boş Si’ye geçince ses biraz pesleşiyor.",
+          "kurtarma": "Cızırtı varsa parmağını metalin üstüne çıkmadan ona yaklaştır.",
+          "ipucu": "Si grubu, birinci perde.",
+          "en": {
+            "baslik": "Turn B into C",
+            "anlatim": "Press all three strings of B, the second course from the floor, at fret one with your left index finger. Play the course with your right index finger. Lift your left index and play the same course again.",
+            "ipucu": "B course, fret one.",
+            "bak": "Is your finger right beside the first wire?",
+            "kurtarma": "If it buzzes, move closer to the wire without landing on it."
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Do majörü kur",
+          "anlatim": "Sol işaret parmağını Si grubunda birinci perdeye geri koy. Sol orta parmağınla en üstteki Re grubunun üç teline ikinci perdede bas. Sol ve Mi grupları boş kalsın. Sağ elinle yukarıdan aşağı çal.",
+          "bak": "Sol ve Mi grupları serbest mi?",
+          "kontrol": "Dört grup da takılmadan çınlıyor.",
+          "kurtarma": "Boğuk ses varsa grupları tek tek çal. Komşu tele değen parmağı düzelt.",
+          "ipucu": "İşaret Si’de bir, orta Re’de iki.",
+          "en": {
+            "baslik": "Form C major",
+            "anlatim": "Put your left index back on B at fret one. With your left middle finger press the three strings of the top D course at fret two. Leave G and E open. Strum down with your right hand.",
+            "ipucu": "Index on B at one, middle on D at two.",
+            "bak": "Are G and E clear?",
+            "kurtarma": "If the sound is muffled, play each course separately. Adjust any finger touching a neighboring string."
+          },
+          "hedef": {
+            "akorlar": "C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "colombian-tiple-5",
+      "enstruman": "colombian-tiple",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Valsin üç vuruşu",
+      "en": "Three beats of a waltz",
+      "alt": "Boş tellerde aşağı, yukarı, yukarı",
+      "alt_en": "Down, up, up on open strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Birde aşağı",
+          "anlatim": "Telleri boş bırak. Bir, iki, üç diye eşit say. Birde sağ elinle Re’den Mi’ye in. İki ve üçte yeniden vurma. Elini sessizce geri getir ve tekrarla.",
+          "bak": "El yalnız birde mi çalıyor?",
+          "kontrol": "Vuruşların arasında iki sayım geçiyor.",
+          "kurtarma": "Erken girersen iki ve üçü sesli say.",
+          "ipucu": "Birde çal, iki ve üçte bekle.",
+          "en": {
+            "baslik": "Down on one",
+            "anlatim": "Leave the strings open. Count one, two, three evenly. On one sweep your right hand down from D to E. Make no new stroke on two or three. Return silently and repeat.",
+            "ipucu": "Play on one, wait on two and three.",
+            "bak": "Does the hand play only on one?",
+            "kurtarma": "If you come in early, say two and three aloud."
+          },
+          "hedef": {
+            "tempo": 60,
+            "olcu": 3,
+            "vurus": "A - - A - -"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Başparmakla yukarı",
+          "anlatim": "Birde sağ elinle aşağı çal. İkide sağ başparmağınla Mi’den Re’ye doğru yukarı çal. Üçte bekle. Aynı sırayı tekrarla.",
+          "bak": "Başparmak Mi’den mi başlıyor?",
+          "kontrol": "Aşağı ve yukarı vuruşun ardından bir sayım boş kalıyor.",
+          "kurtarma": "Başparmak takılırsa tellere daha hafif dokun.",
+          "ipucu": "Aşağı, yukarı, bekle.",
+          "en": {
+            "baslik": "Up with the thumb",
+            "anlatim": "Strum down with your right hand on one. On two sweep your right thumb up from E to D. Wait on three. Repeat the sequence.",
+            "ipucu": "Down, up, wait.",
+            "bak": "Does the thumb start at E?",
+            "kurtarma": "If the thumb catches, brush the strings more lightly."
+          },
+          "hedef": {
+            "tempo": 60,
+            "olcu": 3,
+            "vurus": "A Y - A Y -"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kez yukarı",
+          "anlatim": "Birde aşağı, ikide sağ başparmakla yukarı çal. Başparmağı tellere değmeden Mi’nin altına getir. Üçte tekrar yukarı çal. İki ölçü sürdür.",
+          "bak": "İki yukarı vuruş arasında el sessizce iniyor mu?",
+          "kontrol": "Her ölçüde eşit aralıklı üç vuruş duyuluyor.",
+          "kurtarma": "Araya fazladan ses girerse iki yukarı vuruşu yavaşça çalış.",
+          "ipucu": "Aşağı, yukarı, yukarı.",
+          "en": {
+            "baslik": "Two upstrokes",
+            "anlatim": "Play down on one and up with your right thumb on two. Bring the thumb back below E without touching the strings. Play up again on three. Keep going for two bars.",
+            "ipucu": "Down, up, up.",
+            "bak": "Does your hand drop silently between upstrokes?",
+            "kurtarma": "If an extra sound slips in, practice the two upstrokes slowly."
+          },
+          "hedef": {
+            "tempo": 60,
+            "olcu": 3,
+            "vurus": "A Y Y A Y Y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "colombian-tiple-6",
+      "enstruman": "colombian-tiple",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Do majörde kısa vals",
+      "en": "A short waltz in C major",
+      "alt": "Akoru koru, ilk vuruşu vurgula ve bitir",
+      "alt_en": "Hold the chord, accent beat one and finish",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "akor",
+          "baslik": "Akoru yeniden bul",
+          "anlatim": "Sol işaret parmağını Si grubunda birinci perdeye, sol orta parmağını Re grubunda ikinci perdeye koy. Sağ işaret parmağınla en üstten yere doğru her grubu ayrı çal. Ardından dört tel grubunu her vuruşta yukarıdan aşağı tek seferde çal.",
+          "bak": "İki parmak da yerinde kalıyor mu?",
+          "kontrol": "Sırayla Mi, Sol, Do, Mi duyuluyor.",
+          "kurtarma": "Boş Sol kısılıyorsa iki yanındaki parmakların Sol tellerine değip değmediğine bak.",
+          "ipucu": "Üstten alta Mi, Sol, Do, Mi.",
+          "en": {
+            "baslik": "Find the chord again",
+            "anlatim": "Set your left index on B at fret one and your left middle finger on D at fret two. Play each course separately with your right index finger from the top toward the floor. Then strum all four courses in one downstroke on each beat.",
+            "ipucu": "Top to bottom, E, G, C, E.",
+            "bak": "Do both fingers stay in place?",
+            "kurtarma": "If open G is muted, check whether either finger beside it touches the G strings."
+          },
+          "hedef": {
+            "akorlar": "C"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Birinci vuruşu öne çıkar",
+          "anlatim": "Do majörü tut. Birde sağ elinle aşağı çal. İki ve üçte sağ başparmakla daha hafif yukarı çal. İki ölçü boyunca saymayı sürdür.",
+          "bak": "Yukarı vuruşlar daha hafif mi?",
+          "kontrol": "Her üçlüde ilk vuruş belirgin, aralıklar eşit.",
+          "kurtarma": "Vurgu yaparken hızlanırsan yalnız yukarı vuruşları hafiflet.",
+          "ipucu": "Güçlü, hafif, hafif.",
+          "en": {
+            "baslik": "Bring out beat one",
+            "anlatim": "Hold C major. Strum down with your right hand on one. Play lighter upstrokes with your right thumb on two and three. Keep counting for two bars.",
+            "ipucu": "Strong, light, light.",
+            "bak": "Are the upstrokes lighter?",
+            "kurtarma": "If accenting makes you rush, just soften the upstrokes."
+          },
+          "hedef": {
+            "tempo": 60,
+            "olcu": 3,
+            "vurus": "A Y Y A Y Y"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Son akoru dinle",
+          "anlatim": "Do majörde üç ölçü aşağı, yukarı, yukarı çal. Dördüncü ölçüde yalnız birde aşağı vur. İki ve üç boyunca akoru tut. Ses sönünce sol elini gevşet.",
+          "bak": "Son vuruştan sonra sağ el tellerden uzak mı?",
+          "kontrol": "Son akor yeni bir vuruş olmadan uzuyor.",
+          "kurtarma": "Bitişi kaçırırsan önce sadece üçüncü ve dördüncü ölçüyü birleştir.",
+          "ipucu": "Dördüncü ölçüde bir kez vur.",
+          "en": {
+            "baslik": "Listen to the closing chord",
+            "anlatim": "Play down, up, up for three bars on C major. In bar four play only a downstroke on one. Hold the chord through two and three. Relax your left hand as the sound fades.",
+            "ipucu": "One stroke in bar four.",
+            "bak": "Does the right hand stay clear after the last stroke?",
+            "kurtarma": "If you miss the ending, first link just bars three and four."
+          },
+          "hedef": {
+            "tempo": 60,
+            "olcu": 3,
+            "vurus": "A Y Y A Y Y A Y Y A - -"
+          }
+        }
+      ]
+    }
+  ]
+}
