@@ -35,6 +35,8 @@ export function kartAdi(id: string): string {
   return m ? t("{0} of {1}", t(DERECE_AD[m[1]] ?? m[1]), t(TAKIM_AD[m[2]] ?? m[2])) : id;
 }
 
+export const takimAdi = (takim: (typeof TAKIMLAR)[number]) => t(TAKIM_AD[takim]);
+
 export type Acilim = "tek" | "uclu";
 export const ACILIM_KONUMLARI: Record<Acilim, string[]> = {
   tek: ["guidance"],

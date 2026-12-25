@@ -1,21 +1,35 @@
+<script module lang="ts">
+  /** Kayda bakıp dönünce arama ve süzgeç kaldığı gibi durur; deftere başka yerden gelince boştur. */
+  let kayitAcildi = false;
+  let sakli: { suzgec: "hepsi" | "okuma" | "not"; arama: string; secili: string } = { suzgec: "hepsi", arama: "", secili: "" };
+  /** Listeye bir seferde eklenen kayıt; 300 kayıtlık defter açılırken ve aranırken takılmasın. */
+  const PARCA = 40;
+  /** Çizilen kayıt sayısı: deftere dönünce liste kaydırıldığı yere kadar yine çizilir. */
+  let cizilen = PARCA;
+</script>
+
 <script lang="ts">
   // Defter: okumaların ve kişinin notlarının listesi, aya göre gruplu. Hepsi yalnız telefonda durur.
-  // Kayda dokununca ayrıntı (Kayit) açılır; üstten hızlı not eklenir.
+  // Kayda dokununca ayrıntı (Kayit) açılır; üstten hızlı not eklenir. Defter büyüyünce arama ve örüntüler görünür.
   import { t } from "../dil/dil";
   import { tarih } from "../dil/tarih";
   import { defter, geriBakilacaklar, geriBakKaldir, git, hazirlikAc, kaydirmaYeri, notEkle, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl, type DefterKaydi } from "../cekirdek/depo";
   import { onMount } from "svelte";
   import { sonZaman, tarihYaz } from "../cekirdek/yardimci";
+  import { ARAMA_ESIK, aramaMetni, aramaUyar, oruntuler, type Oruntu } from "../cekirdek/defterArama";
+  import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { turBul } from "../okuma/turler";
-  import { kartAdi } from "../okuma/tarot";
+  import { kartAdi, takimAdi } from "../okuma/tarot";
   import { altigram, type Cizgi } from "../okuma/iching";
   import type { SimgeAdi } from "../tasarim/simgeler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   type Suzgec = "hepsi" | "okuma" | "not";
-  let suzgec = $state<Suzgec>("hepsi");
+  const onceki = kayitAcildi ? sakli : { suzgec: "hepsi" as Suzgec, arama: "", secili: "" };
+  kayitAcildi = false;
+  let suzgec = $state<Suzgec>(onceki.suzgec);
   let yaziyor = $state(false);
   let not = $state("");
 
@@ -31,10 +45,44 @@
   });
 
   const okumaSayisi = $derived(tum.filter((k) => k.tur !== "not").length);
-  const liste = $derived(tum.filter((k) => suzgec === "hepsi" || (suzgec === "not" ? k.tur === "not" : k.tur !== "not")));
+
+  let arama = $state(onceki.arama);
+  /** Seçili örüntünün anahtarı: liste onun kayıtlarına süzülür. */
+  let secili = $state(onceki.secili);
+  const aranir = $derived(OZELLIKLER.defterArama && (tum.length >= ARAMA_ESIK || !!arama));
+  // Metinler ilk aramada bir kez hazırlanır, defter değişmedikçe yeniden kurulmaz.
+  const metinler = $derived(new Map(tum.map((k) => [k.id, aramaMetni(k, [baslik(k), ayrinti(k)])])));
+  const oruntu = $derived(OZELLIKLER.defterArama ? oruntuler(tum) : null);
+  const desen = $derived(oruntu && secili ? ([...oruntu.kartlar, oruntu.takim, oruntu.ters, ...oruntu.semboller].find((o) => o?.anahtar === secili) ?? null) : null);
+  const suzulu = $derived((aranir && !!arama.trim()) || !!desen);
+
+  const liste = $derived(
+    tum.filter(
+      (k) =>
+        (suzgec === "hepsi" || (suzgec === "not" ? k.tur === "not" : k.tur !== "not")) &&
+        (!desen || desen.ids.has(k.id)) &&
+        (!aranir || !arama.trim() || aramaUyar(metinler.get(k.id)!, arama)),
+    ),
+  );
+
+  // Arama ya da süzgeç değişince liste yeniden baştan çizilir, sonuna yaklaştıkça uzar.
+  let adet = $derived((void [arama, secili, suzgec], PARCA));
+  adet = cizilen;
+  $effect(() => void (cizilen = adet));
+  const uzat = (simdiki: number) => (el: HTMLElement) => {
+    const g = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && (adet = simdiki + PARCA), { root: el.closest(".ekran"), rootMargin: "1200px" });
+    g.observe(el);
+    return () => g.disconnect();
+  };
+
+  function desenSec(o: Oruntu) {
+    secili = secili === o.anahtar ? "" : o.anahtar;
+    // Örüntüler okumalardan gelir: Notlar seçiliyken liste boş kalmasın.
+    if (secili && suzgec === "not") suzgec = "hepsi";
+  }
   const gruplar = $derived.by(() => {
     const g: { ay: string; kayitlar: DefterKaydi[] }[] = [];
-    for (const k of liste) {
+    for (const k of liste.slice(0, adet)) {
       const ay = tarih(new Date(k.zaman), { month: "long", year: "numeric" });
       if (g.at(-1)?.ay !== ay) g.push({ ay, kayitlar: [] });
       g.at(-1)!.kayitlar.push(k);
@@ -52,6 +100,8 @@
   }
 
   function ac(k: DefterKaydi) {
+    kayitAcildi = true;
+    sakli = { suzgec, arama, secili };
     ui.kayitId = k.id;
     git("kayit");
   }
@@ -63,6 +113,10 @@
     yaziyor = false;
   }
 </script>
+
+{#snippet cip(o: Oruntu, ad: string)}
+  <button class={["cip", { sec: secili === o.anahtar }]} aria-pressed={secili === o.anahtar} onclick={() => desenSec(o)}><span>{ad}</span><b>{o.adet}</b></button>
+{/snippet}
 
 <div class="ekran sekmeli" {@attach kaydirmaYeri("defter")}>
   <div class="icerik">
@@ -106,11 +160,40 @@
     {/if}
 
     {#if tum.length}
+      {#if aranir}
+        <div class="arama">
+          <Simge ad="ara" boyut={19} />
+          <input class="alan" type="search" enterkeyhint="search" autocomplete="off" maxlength="80" placeholder={t("Search your journal")} aria-label={t("Search your journal")} bind:value={arama} onkeydown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
+          {#if arama}<button class="ikon-dugme" aria-label={t("Clear search")} onclick={() => (arama = "")}><Simge ad="kapat" boyut={16} /></button>{/if}
+        </div>
+      {/if}
+
       <div class="segment suzgec" role="radiogroup" aria-label={t("Show")} {@attach sigdir("button")}>
         <button role="radio" aria-checked={suzgec === "hepsi"} class={{ sec: suzgec === "hepsi" }} onclick={() => (suzgec = "hepsi")}>{t("All")}</button>
         <button role="radio" aria-checked={suzgec === "okuma"} class={{ sec: suzgec === "okuma" }} onclick={() => (suzgec = "okuma")}>{t("Readings")}</button>
         <button role="radio" aria-checked={suzgec === "not"} class={{ sec: suzgec === "not" }} onclick={() => (suzgec = "not")}>{t("Notes")}</button>
       </div>
+
+      {#if oruntu && (desen || !arama.trim())}
+        <section class="oruntu yuzey">
+          <div class="oruntu-bas"><h2 class="h3">{t("Patterns")}</h2><small>{t("{0} readings", oruntu.okuma)}</small></div>
+          {#if oruntu.kartlar.length || oruntu.takim || oruntu.ters}
+            <div class="ciplar" role="group" aria-label={t("Cards")}>
+              <span class="cip-ad">{t("Cards")}</span>
+              {#each oruntu.kartlar as o (o.anahtar)}{@render cip(o, kartAdi(o.kart))}{/each}
+              {#if oruntu.takim}{@render cip(oruntu.takim, takimAdi(oruntu.takim.takim))}{/if}
+              {#if oruntu.ters}{@render cip(oruntu.ters, t("Reversed"))}{/if}
+            </div>
+          {/if}
+          {#if oruntu.semboller.length}
+            <div class="ciplar" role="group" aria-label={t("Symbols")}>
+              <span class="cip-ad">{t("Symbols")}</span>
+              {#each oruntu.semboller as o (o.anahtar)}{@render cip(o, o.ad)}{/each}
+            </div>
+          {/if}
+        </section>
+      {/if}
+      {#if suzulu && liste.length}<p class="kucuk-not" role="status">{liste.length === 1 ? t("1 entry") : t("{0} entries", liste.length)}</p>{/if}
 
       {#each gruplar as g (g.ay)}
         <section class="bolum ay-grubu">
@@ -141,8 +224,9 @@
           </ul>
         </section>
       {:else}
-        <p class="kucuk-not">{suzgec === "not" ? t("No notes yet.") : t("No readings yet.")}</p>
+        <p class="kucuk-not" role="status">{suzulu ? t("Nothing found in your journal.") : suzgec === "not" ? t("No notes yet.") : t("No readings yet.")}</p>
       {/each}
+      {#if liste.length > adet}<div {@attach uzat(adet)}></div>{/if}
     {:else if !yaziyor}
       <section class="bos">
         <Simge ad="defter" boyut={36} kalinlik={1.4} />
@@ -209,6 +293,80 @@
 
 .bakma .dolgu {
   text-align: start;
+}
+
+.arama {
+  position: relative;
+  margin-top: 1.375rem;
+}
+
+.arama > :global(svg) {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.9375rem;
+  color: var(--ikincil);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.arama .alan {
+  padding-inline: 2.75rem 3rem;
+  appearance: none;
+}
+
+.arama .alan::-webkit-search-cancel-button {
+  display: none;
+}
+
+.arama .ikon-dugme {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.3125rem;
+  margin-top: -22px;
+  background: var(--saydam);
+  color: var(--ikincil);
+}
+
+.arama + .suzgec {
+  margin-top: 0.75rem;
+}
+
+.oruntu {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.oruntu-bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.oruntu-bas small {
+  color: var(--ikincil);
+  font-size: 0.875rem;
+}
+
+.ciplar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cip-ad {
+  flex-basis: 100%;
+  color: var(--ikincil);
+  font-size: 0.875rem;
+}
+
+.cip b {
+  color: var(--vurgu-yazi);
+  font-variant-numeric: tabular-nums;
 }
 
 .suzgec {
