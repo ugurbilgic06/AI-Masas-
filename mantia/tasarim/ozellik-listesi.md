@@ -83,6 +83,7 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] kişi listesi, ekle, gizlilik notu
 - [x] iki kişi: ad, Güneş, Ay, ilişki; ton
 - [x] burçlar, Çin burcu, yaşam yolu; 7 açı; saat notu
+- [x] ikinizin takvimi: 30 günlük cetvel, 3-5 boncuk, dokununca tek cümle
 - [x] uzun yorum: abone düğmesi, yazılıyor, hata, sonuç, abone değil çağrısı
 - [x] paylaşım, eğlence notu
 ### Kişi

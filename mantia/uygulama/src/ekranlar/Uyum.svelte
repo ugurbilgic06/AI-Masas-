@@ -5,6 +5,7 @@
   import { kucuk, t } from "../dil/dil";
   import type { Kisi } from "../cekirdek/depo";
   import { aboneMi, benimHaritam, geri, git, isaretAdi, kayit, kisiHaritasi, kisiler, ui, uyumYorumu } from "../cekirdek/uygulama.svelte";
+  import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { ilkBuyuk } from "../cekirdek/yardimci";
   import { buyukUclu, type KisiHaritasi } from "../gok/kisi";
   import { ISARET_SEMBOL, ELEMENT, type Cisim, type Isaret } from "../gok/temel";
@@ -13,6 +14,7 @@
   import { sayiTipi } from "../icerik/harita-anlamlari";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Acilir from "../tasarim/bilesenler/Acilir.svelte";
+  import IkiTakvim from "../tasarim/bilesenler/IkiTakvim.svelte";
   import SecilenKagit from "../tasarim/bilesenler/SecilenKagit.svelte";
   import SofraTabagi from "../tasarim/bilesenler/SofraTabagi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
@@ -219,6 +221,8 @@
       {:else}
         <SecilenKagit anahtar={`${secili.id}-ton`} baslik={tonYazisi.baslik} metin={tonYazisi.metin} />
       {/if}
+
+      {#if OZELLIKLER.ikiTakvim}{#key secili.id}<IkiTakvim ben={ben.harita} o={o.harita} />{/key}{/if}
 
       <section class="uzun">
         {#if yorum}
