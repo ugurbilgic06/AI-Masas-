@@ -48,7 +48,7 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
     return resim ? [{ resim, ters: c.ters }] : [];
   });
   const asil = (o.bolumler ?? []).filter((b) => !b.konu);
-  const soz = asil.filter((b) => b.tip === "son").at(-1)?.metin;
+  const soz = asil.filter((b) => b.tip === "son").at(-1)?.metin.trim();
   if (asil.length) {
     const foto = soz && fincanMi(o.tur) ? o.foto : null;
     const gorselli = soz && (foto || resimler.length);
@@ -92,7 +92,8 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
       metin: o.ozet?.trim() || undefined,
       etiketler,
       // Altıgramda çizgiler fotoğraftan (paralar) daha çok şey söyler.
-      foto: ag ? null : o.foto,
+      // Elin fotoğrafı onay metnindeki söz gereği karta hiç konmaz.
+      foto: ag || o.tur === "el" ? null : o.foto,
       cizgiler: ag ? o.cizgiler : undefined,
       kartlar: resimler,
     },

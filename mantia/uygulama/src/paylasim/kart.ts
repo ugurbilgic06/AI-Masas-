@@ -11,7 +11,7 @@ export type KartIcerigi = {
   baslik: string;
   /** Başlığın yerine büyük ve italik yazılan söz (rehberin kapanış sözü, portrenin imza cümlesi). */
   soz?: string;
-  /** Başlığın altında italik satır (kişinin sorusu, uyum özeti...). */
+  /** Başlığın altında italik satır (kartların adları, uyum özeti...). */
   alt?: string;
   /** Gövde metni (rehberin özeti, günün yorumu). */
   metin?: string;
@@ -151,8 +151,10 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   const baslikYazi = k.soz?.trim() || k.baslik;
   const [boylar, enCok, bicim, sikilik] = k.soz?.trim() ? ([[84, 74, 64, 56], 6, "italic 450", 1.28] as const) : ([[100, 86, 72], 3, "600", 1.12] as const);
   const baslikYaz = (boy: number) => (x.font = `${bicim} ${boy}px ${baslikF}`);
-  const baslikBoyu = boySec(x, baslikYazi, boylar, enCok, GENIS, baslikYaz);
+  let baslikBoyu = boySec(x, baslikYazi, boylar, enCok, GENIS, baslikYaz);
   baslikYaz(baslikBoyu);
+  // Üç uzun kart adı yine sığmıyorsa kesmek yerine biraz daha küçülür.
+  if (satirla(x, baslikYazi, GENIS).length > enCok) baslikYaz((baslikBoyu = boySec(x, baslikYazi, [60, 52], enCok, GENIS, baslikYaz)));
   const baslikSatir = kirp(x, satirla(x, baslikYazi, GENIS), enCok, GENIS);
   x.font = `italic 400 48px ${baslikF}`;
   const altSatir = k.alt ? kirp(x, satirla(x, k.alt, GENIS - 40), 3, GENIS - 40) : [];
@@ -191,7 +193,10 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
       baslikSatir.length * baslikSatirAraligi +
       (altSatir.length ? 26 + altSatir.length * 64 : 0) +
       (k.metin ? 90 : 0);
-    metinYeri = Math.max(0, ALT_SINIR - UST_SINIR - 120 - sabit);
+    const yer = ALT_SINIR - UST_SINIR - 120 - sabit;
+    metinYeri = Math.max(0, yer);
+    // Metinsiz kartta da uzun söz ve kart adları etiketlerin üstüne taşmasın.
+    if (yer < 0) continue;
     if ((!fotoBoyu && !cizgiBoyu && !kartBoyu) || Math.floor(metinYeri / METIN_ARALIK) >= tumMetin.length) break;
   }
   const metinSatir = tumMetin.length ? kirp(x, tumMetin, Math.max(2, Math.floor(metinYeri / METIN_ARALIK)), GENIS) : [];
@@ -338,9 +343,11 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   // Alt yazı: davet, adres, eğlence notu.
   x.direction = "ltr";
   x.fillStyle = ikincil;
-  x.font = `500 34px ${govdeF}`;
   x.direction = rtl ? "rtl" : "ltr";
-  x.fillText(tekSatir(x, t("Read live with your AI guide"), GENIS), ORTA, 1726);
+  // Yapay zekâ bildirimi kesilmez: uzun dillerde (Makedonca) yazı küçülür.
+  const davet = t("Read live with your AI guide");
+  x.font = `500 ${boySec(x, davet, [34, 30, 26], 1, GENIS, (boy) => (x.font = `500 ${boy}px ${govdeF}`))}px ${govdeF}`;
+  x.fillText(tekSatir(x, davet, GENIS), ORTA, 1726);
   x.direction = "ltr";
   x.fillStyle = altin;
   x.font = `700 38px ${govdeF}`;

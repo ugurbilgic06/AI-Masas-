@@ -91,7 +91,7 @@ export function kirp(x: Olcer, satirlar: string[], n: number, w: number): string
   if (satirlar.length <= n) return satirlar;
   const s = satirlar.slice(0, Math.max(1, n));
   const harfler = kes(s[s.length - 1], "grapheme");
-  const son = () => `${harfler.join("").replace(/[\s,;:·、，]+$/u, "")}…`;
+  const son = () => `${harfler.join("").replace(/[\s.,;:·…。、，]+$/u, "")}…`;
   while (harfler.length && x.measureText(son()).width > w) harfler.pop();
   s[s.length - 1] = son();
   return s;

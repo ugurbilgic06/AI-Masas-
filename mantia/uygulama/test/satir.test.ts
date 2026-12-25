@@ -62,4 +62,17 @@ describe("paylaşım kartında satırlar", () => {
     expect(kirp(x, ["bir", "iki"], 2, 100)).toEqual(["bir", "iki"]);
     expect(tekSatir(x, "", 100)).toBe("");
   });
+
+  it("kesilen metinde noktanın ardına üç nokta binmez", () => {
+    expect(kirp(x, ["Take it slow.", "Next line"], 1, 200)).toEqual(["Take it slow…"]);
+  });
+
+  it("uzun kart adları kesilmek yerine küçülür", () => {
+    let boy = 0;
+    const olcer = { measureText: (s: string) => ({ width: s.length * boy * 0.5 }) };
+    const ad = "Queen of Pentacles (reversed) · Wheel of Fortune (reversed) · Knight of Pentacles (reversed)";
+    const b = boySec(olcer, ad, [60, 52], 3, 900, (n) => (boy = n));
+    boy = b;
+    expect(satirla(olcer, ad, 900)).toHaveLength(3);
+  });
 });
