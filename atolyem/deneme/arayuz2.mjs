@@ -83,7 +83,7 @@ try {
   await sekme(page, 1);
   await page.getByText("Ne yapmak istiyorsun?").waitFor();
   const atolyeAdlari = await page.locator("button.at b").allInnerTexts();
-  sonuc("dört atölye", atolyeAdlari.join("|") === "Örgü ve tığ|Nakış|Boncuk ve takı|Kil", atolyeAdlari.join(", "));
+  sonuc("dokuz atölye", atolyeAdlari.join("|") === "Örgü ve tığ|Nakış|Boncuk ve takı|Kil|Dikiş ve terzilik|Kâğıt|Boya|Mum ve sabun|Deri", atolyeAdlari.join(", "));
   await cek(page, "atolyeler", true);
   await page.locator(".ne-hucre", { hasText: "Takı" }).click();
   await page.getByText("Bütün atölyelerden").waitFor();
@@ -185,7 +185,7 @@ try {
     await page.getByText("What do you want to make?").waitFor();
     m = await metin(page);
     sonuc("EN Atölyeler: Türkçe yok", !turkce(m), turkce(m));
-    sonuc("EN dört atölye", (await page.locator("button.at").count()) === 4);
+    sonuc("EN dokuz atölye", (await page.locator("button.at").count()) === 9);
     await cek(page, "en-atolyeler", true);
     await page.locator("button.at").nth(2).click();
     await bekle(800);

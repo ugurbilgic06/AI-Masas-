@@ -126,7 +126,7 @@ try {
   sonuc("ders kalıp projesiyle açılır", (canli.searchParams.get("proje") || "").startsWith("desen-kp"), canli.searchParams.get("proje") || "");
   const rol = (await modelGunlugu()).reverse().find((s) => s.includes(" rol "));
   sonuc("hoca dikiş hocası", !!rol && rol.includes("ölçüden kalıpla giysi dikimi"), rol ? rol.slice(13, 110) : "");
-  sonuc("derste portresiz hoca, Suna değil", (await page.locator(".soz .usta img").count()) === 0 && (await page.locator(".soz .usta b").innerText()) === "Hoca");
+  sonuc("derste dikiş hocası Nermin, Suna değil", (await page.locator(".soz .usta b").innerText()) === "Nermin");
   await cek(page, "etek-ders");
   await page.getByRole("button", { name: "Dersi bitir" }).first().click();
   await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
