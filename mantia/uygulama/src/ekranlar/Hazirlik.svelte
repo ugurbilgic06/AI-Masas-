@@ -265,18 +265,18 @@
 /* Nesne masadan alınıp öne konur: ekranın yarısı onundur. */
 .nesne-yeri {
   display: block;
-  width: min(72%, 18rem);
+  width: min(72%, 18rem, calc(var(--ekran) * 0.32));
   margin: -0.75rem auto 0.25rem;
 }
 
 .nesne-yeri.kahve,
 .nesne-yeri.tarot {
-  width: min(88%, 21rem);
+  width: min(88%, 21rem, calc(var(--ekran) * 0.38));
 }
 
 .nesne-yeri.sayi,
 .nesne-yeri.el {
-  width: min(62%, 15rem);
+  width: min(62%, 15rem, calc(var(--ekran) * 0.28));
 }
 
 .kisa {
