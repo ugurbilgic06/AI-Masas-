@@ -6,8 +6,10 @@ import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, ty
 import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, portreGetir, sunucudaSil, uyumGetir, yorumGetir, type Durum, type Portre } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
-import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
+import { bildirimDokunusu, bildirimDurumu, bildirimIzni, bildirimVar, disAc, geriBakBildirimleriIptal, geriBakBildirimleriKur, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
 import { bekle, rastgeleId, trGunu } from "./yardimci";
+import { OZELLIKLER } from "./ozellikler";
+import { bosNo, geriBakZamani, gunuGeldi, gunuGelenler, type GeriBakSuresi } from "./geriBak";
 import { yasDenetle, yasUnut, type YasKarari } from "./yas";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
 import { turBul, type TurBilgisi } from "../okuma/turler";
@@ -705,6 +707,7 @@ export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: st
     ...(s.kare ? { foto: true } : {}),
   };
   if (s.kare) kareYaz(k.id, s.kare);
+  tasanHatirlatmalariIptal();
   kayit.defter = [k, ...defter()].slice(0, EN_COK_KAYIT);
   // Konuşma izi ve yorumun tam metni yalnız en yeni okumalarda durur (telefonun deposu dolmasın); eskilerde özet ve bulunanlar kalır.
   for (const x of kayit.defter.slice(IZ_KAYIT)) delete x.iz;
@@ -716,6 +719,7 @@ export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: st
 export function notEkle(metin: string) {
   const m = metin.trim().slice(0, 2000);
   if (!m) return;
+  tasanHatirlatmalariIptal();
   kayit.defter = [{ id: rastgeleId(), tur: "not", zaman: Date.now(), ozet: m } as DefterKaydi, ...defter()].slice(0, EN_COK_KAYIT);
   kaydet();
 }
@@ -724,14 +728,74 @@ export function kayitNotu(id: string, not: string) {
   const k = defter().find((x) => x.id === id);
   if (!k) return;
   k.not = not.trim().slice(0, 2000) || undefined;
+  // Günü gelen kayda bakıldı ve yazıldı: hatırlatma kalkar. Günü gelmeyen yerinde durur.
+  if (k.not && gunuGeldi(k, Date.now())) return geriBakKaldir(id);
   kaydet();
 }
 
 export function defterSil(id: string) {
+  hatirlatmalariIptal(defter().filter((x) => x.id === id));
   kayit.defter = defter().filter((x) => x.id !== id);
   kareSil(id);
   kaydet();
   bildir(t("Deleted."));
+}
+
+// ---------- okumana geri bak ----------
+// Tarih kayıtta durur, bildirim telefonda kurulur. Bildirim yoksa ya da izin verilmediyse günü gelen kayıt yine
+// Defter'in üstünde görünür.
+const hatirlatmalariIptal = (kayitlar: DefterKaydi[]) => void geriBakBildirimleriIptal(kayitlar.flatMap((k) => (k.geriBak ? [k.geriBak.no] : [])));
+/** Yeni kayıt eklenince defterin sonundan düşecek kaydın bildirimi de gider. */
+const tasanHatirlatmalariIptal = () => hatirlatmalariIptal(defter().slice(EN_COK_KAYIT - 1));
+
+const geriBakYaz = (kayitlar: DefterKaydi[]) =>
+  geriBakBildirimleriKur(
+    kayitlar.map((k) => ({ no: k.geriBak!.no, zaman: new Date(k.geriBak!.t), kayitId: k.id })),
+    t("Time to look back"),
+    t("A reading in your journal is waiting for you."),
+  );
+
+/** Kaydın hatırlatmasını kurar ya da değiştirir. Dokunuşla çağrılır: bildirim izni ilk kez burada istenir. */
+export async function geriBakKur(id: string, sure: GeriBakSuresi) {
+  const k = defter().find((x) => x.id === id);
+  if (!k) return;
+  const zaman = geriBakZamani(sure, new Date()).getTime();
+  k.geriBak = { t: zaman, no: k.geriBak?.no ?? bosNo(defter()) };
+  kaydet();
+  titres("hafif");
+  if (!(await bildirimIzni())) return;
+  // İzin sorulurken kayıt silinmiş ya da başka bir gün seçilmiş olabilir.
+  const son = defter().find((x) => x.id === id);
+  if (son?.geriBak?.t === zaman) await geriBakYaz([son]);
+}
+
+export function geriBakKaldir(id: string) {
+  const k = defter().find((x) => x.id === id);
+  if (!k?.geriBak) return;
+  hatirlatmalariIptal([k]);
+  delete k.geriBak;
+  kaydet();
+}
+
+/** Geri bakma zamanı gelen kayıtlar (özellik kapalıysa hiç). */
+export const geriBakilacaklar = (simdi: number) => (OZELLIKLER.geriBak ? gunuGelenler(defter(), simdi) : []);
+
+/** Açılışta ve öne gelince: izin sonradan verildiyse ya da dil değiştiyse bekleyen bildirimler yeniden kurulur. Özellik
+ *  kapatıldıysa önceden kurulanlar iptal edilir. */
+async function geriBakEsitle() {
+  const bekleyen = () => defter().filter((k) => k.geriBak && !gunuGeldi(k, Date.now() + 60_000));
+  if (!bekleyen().length) return;
+  if (!OZELLIKLER.geriBak) return hatirlatmalariIptal(bekleyen());
+  if ((await bildirimDurumu()) === "acik") await geriBakYaz(bekleyen());
+}
+
+/** Hatırlatma bildirimine dokunuldu: kayıt, silinmişse defter açılır. Süren okuma bölünmez, kayıt Defter'in üstünde bekler. */
+function geriBakAc(id: string) {
+  if (okuma.etkin) return;
+  if (!OZELLIKLER.geriBak || !defter().some((k) => k.id === id)) return git("defter");
+  ui.kayitId = id;
+  ui.sekme = "defter";
+  git("kayit");
 }
 
 // ---------- paylaşım ----------
@@ -823,6 +887,7 @@ export async function baslat() {
   bildirimDokunusu((ek) => {
     // Süren okuma bildirimle yarıda bırakılmaz.
     if (ek.ekran === "bugun" && !okuma.etkin) git("bugun");
+    if (ek.ekran === "kayit") geriBakAc(ek.kayit);
   });
   let gizliydi = document.hidden;
   document.addEventListener("visibilitychange", () => {
@@ -833,6 +898,7 @@ export async function baslat() {
     if (document.hidden) return;
     anGuncelle();
     void acilisSay();
+    void geriBakEsitle();
     // Bölge kapısı bellekte kalmış uygulamada takılı kalmasın: açık bir ülkeye dönen yeniden sorar.
     // Bağlantı kopmuştu ya da bilgi eskidi (yenilenen dakikalar, açılan servis) ise de sorulur.
     if (bolgeKapali() || ui.cevrimdisi || Date.now() - durumT > DURUM_ESKI_MS) void durumYenile();
@@ -848,6 +914,7 @@ export async function baslat() {
   if (kayit.devam && Date.now() - kayit.devam.t > DEVAM_MS) devamiBirak();
   window.setInterval(anGuncelle, 60_000);
   if (kayit.onay && !profilVar() && !kayit.dogumSonra) ui.ekran = "kurulum";
+  void geriBakEsitle();
   await durumYenile();
   ui.yuklendi = true;
   void yasBak();
@@ -961,6 +1028,7 @@ export async function incelemeKoduGir(kod: string): Promise<{ ok: boolean; neden
 // ---------- veriler ----------
 export async function verileriSil() {
   await sunucudaSil(kayit.cihaz);
+  hatirlatmalariIptal(defter());
   const yeni = yereliSil(kayit.cihaz, kayit.acilisGun);
   for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
   void planBildirimleriIptal();

@@ -4,11 +4,14 @@
   // Not alandan çıkınca kaydedilir; silmek iki dokunuş ister (sistem penceresi açılmaz).
   import { t } from "../dil/dil";
   import { saatDakika, tarih } from "../dil/tarih";
-  import { defter, defterdenDevam, defterSil, devamEdilebilir, durum, geri, hazirlikAc, kayitNotu, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { defter, defterdenDevam, defterSil, devamEdilebilir, durum, geri, geriBakKaldir, hazirlikAc, kayitNotu, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { kareAl, type OkumaTuru } from "../cekirdek/depo";
   import { sonZaman } from "../cekirdek/yardimci";
+  import { gunuGeldi } from "../cekirdek/geriBak";
+  import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { turBul } from "../okuma/turler";
   import { altigram, altigramSimgesi, type Cizgi } from "../okuma/iching";
+  import GeriBak from "../tasarim/bilesenler/GeriBak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
   import { sigdir } from "../tasarim/sigdir";
@@ -23,6 +26,10 @@
   const okumaMi = $derived(devamEdilebilir(k));
   const mesaj = $derived(servisMesaji());
   const baslik = $derived(!k ? "" : k.tur === "not" ? t("Note") : k.tur === "gunluk" ? t("Daily reading") : turBul(k.tur).ad());
+
+  // Geri bakma zamanı geldiyse üstte sorulur; not yazınca ya da kapatınca kalkar.
+  const geriBakma = $derived(OZELLIKLER.geriBak && !!k && gunuGeldi(k, Date.now()));
+  let notAlani = $state<HTMLTextAreaElement>();
 
   let not = $state("");
   let silOnay = $state(false);
@@ -88,6 +95,17 @@
       <p class="ust-yazi zaman">{zaman}{k.dk ? ` · ${t("{0} min", k.dk)}` : ""}</p>
       {#if k.son}<p class="ust-yazi devam-zaman">{t("Continued {0}", sonZaman(k.son))}</p>{/if}
 
+      {#if geriBakma}
+        <section class="geri-bakma yuzey">
+          <h2 class="h3">{t("Time to look back")}</h2>
+          <p>{t("What has happened since this reading, and what do you think of it now?")}</p>
+          <div>
+            <button class="bag" onclick={() => geriBakKaldir(k.id)}>{t("Dismiss")}</button>
+            <button class="dugme ince" onclick={() => notAlani?.focus()}><Simge ad="kalem" boyut={17} />{t("Write a note")}</button>
+          </div>
+        </section>
+      {/if}
+
       {#if foto}<img src={foto} alt={t("Photo from your reading")} class="foto" />{/if}
 
       {#if k.niyet}
@@ -142,7 +160,8 @@
       {#if k.tur !== "not"}
         <section class="bolum kucuk-bolum">
           <label class="etiket-baslik" for="ky-not">{t("Looking back")}</label>
-          <textarea id="ky-not" class="alan" rows="3" maxlength="2000" bind:value={not} onblur={notuKaydet} placeholder={t("Add a note: what happened next, how it felt…")}></textarea>
+          <textarea id="ky-not" bind:this={notAlani} class="alan" rows="3" maxlength="2000" bind:value={not} onblur={notuKaydet} placeholder={t("Add a note: what happened next, how it felt…")}></textarea>
+          {#if OZELLIKLER.geriBak && !geriBakma}<GeriBak id={k.id} />{/if}
         </section>
       {/if}
 
@@ -185,6 +204,33 @@
   line-height: 1.45;
   text-align: center;
   text-wrap: pretty;
+}
+
+.geri-bakma {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  padding: 1.125rem;
+  border-color: var(--vurgu-sinir);
+  background: var(--sicak-kart);
+}
+
+.geri-bakma p {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.geri-bakma div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 1rem;
+}
+
+.geri-bakma .dugme {
+  border-color: var(--vurgu-sinir);
+  background: var(--vurgu-zemin);
 }
 
 .foto {

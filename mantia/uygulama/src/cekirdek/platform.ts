@@ -289,6 +289,43 @@ export async function planBildirimleriIptal() {
   await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: Array.from({ length: PLAN_GUN }, (_, i) => ({ id: PLAN_ID + i })) }));
 }
 
+// ---------- "okumana geri bak" hatırlatmaları ----------
+// Her defter kaydının kendi numarası vardır (geriBak.ts, 7000'den başlar); yukarıdaki iptaller bunlara dokunmaz.
+
+/** Bildirim izni sorulmadan bakılır: verilmiş, verilmemiş ya da bu cihazda bildirim yok. */
+export async function bildirimDurumu(): Promise<"acik" | "kapali" | "yok"> {
+  const b = eklenti<Bildirimler>("LocalNotifications");
+  if (!b) return "yok";
+  try {
+    return (await b.checkPermissions()).display === "granted" ? "acik" : "kapali";
+  } catch {
+    return "kapali";
+  }
+}
+
+export type GeriBakBildirimi = { no: number; zaman: Date; kayitId: string };
+
+/** Aynı numaralı bildirimin yerine geçer. Kilit ekranında okumadan hiçbir şey görünmesin diye metin hepsinde aynıdır. */
+export async function geriBakBildirimleriKur(liste: GeriBakBildirimi[], baslik: string, metin: string): Promise<void> {
+  if (!liste.length) return;
+  await sessiz(
+    eklenti<Bildirimler>("LocalNotifications")?.schedule({
+      notifications: liste.map((x) => ({
+        id: x.no,
+        title: duz(baslik),
+        body: duz(metin),
+        extra: { ekran: "kayit", kayit: x.kayitId },
+        schedule: { at: x.zaman, allowWhileIdle: true },
+        isExactNotification: false,
+      })),
+    }),
+  );
+}
+
+export async function geriBakBildirimleriIptal(nolar: number[]): Promise<void> {
+  if (nolar.length) await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: nolar.map((id) => ({ id })) }));
+}
+
 /** Bildirime dokununca ne açılacağı (ek bilgiyle: ekran). */
 export function bildirimDokunusu(f: (ek: Record<string, string>) => void) {
   void sessiz(eklenti<Bildirimler>("LocalNotifications")?.addListener?.("localNotificationActionPerformed", (e) => f(e.notification?.extra ?? {})));

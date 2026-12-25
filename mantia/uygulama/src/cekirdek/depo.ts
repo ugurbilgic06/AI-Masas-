@@ -39,6 +39,8 @@ export type DefterKaydi = {
   iz?: string[];
   /** Okumaya sonradan devam edildiyse son devamın anı (ms). */
   son?: number;
+  /** "Okumana geri bak" hatırlatması: günü (ms) ve bildirimin numarası. */
+  geriBak?: { t: number; no: number };
 };
 
 export type Ayar = {

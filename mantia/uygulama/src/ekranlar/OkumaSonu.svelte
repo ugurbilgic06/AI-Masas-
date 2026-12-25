@@ -10,6 +10,8 @@
   import { kayit } from "../cekirdek/uygulama.svelte";
   import { altigram, altigramSimgesi } from "../okuma/iching";
   import { okumaPaylasimi } from "../paylasim/icerik";
+  import { OZELLIKLER } from "../cekirdek/ozellikler";
+  import GeriBak from "../tasarim/bilesenler/GeriBak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
@@ -183,6 +185,7 @@
           <button class="bag" onclick={() => git("defter")}>{t("Open journal")}</button>
           <button class="dugme ince orta" onclick={notuKaydet} disabled={notKaydedildi}>{notKaydedildi ? t("Saved") : t("Save note")}</button>
         </div>
+        {#if OZELLIKLER.geriBak && okuma.defterId}<GeriBak id={okuma.defterId} />{/if}
       </section>
     {/if}
 

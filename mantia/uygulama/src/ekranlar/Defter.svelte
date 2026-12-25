@@ -3,9 +3,10 @@
   // Kayda dokununca ayrıntı (Kayit) açılır; üstten hızlı not eklenir.
   import { t } from "../dil/dil";
   import { tarih } from "../dil/tarih";
-  import { defter, git, hazirlikAc, kaydirmaYeri, notEkle, ui } from "../cekirdek/uygulama.svelte";
+  import { defter, geriBakilacaklar, geriBakKaldir, git, hazirlikAc, kaydirmaYeri, notEkle, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl, type DefterKaydi } from "../cekirdek/depo";
-  import { sonZaman } from "../cekirdek/yardimci";
+  import { onMount } from "svelte";
+  import { sonZaman, tarihYaz } from "../cekirdek/yardimci";
   import { turBul } from "../okuma/turler";
   import { kartAdi } from "../okuma/tarot";
   import { altigram, type Cizgi } from "../okuma/iching";
@@ -19,6 +20,16 @@
   let not = $state("");
 
   const tum = $derived(defter());
+  // Geri bakma zamanı gelen okumalar; defter açıkken günü gelen, uygulamaya dönünce görünür.
+  let simdi = $state(Date.now());
+  /** En çok üçü görünür; biri kalkınca sıradaki gelir. */
+  const bakilacak = $derived(geriBakilacaklar(simdi));
+  onMount(() => {
+    const don = () => void (simdi = Date.now());
+    document.addEventListener("visibilitychange", don);
+    return () => document.removeEventListener("visibilitychange", don);
+  });
+
   const okumaSayisi = $derived(tum.filter((k) => k.tur !== "not").length);
   const liste = $derived(tum.filter((k) => suzgec === "hepsi" || (suzgec === "not" ? k.tur === "not" : k.tur !== "not")));
   const gruplar = $derived.by(() => {
@@ -74,6 +85,23 @@
           <button class="bag" onclick={() => ((yaziyor = false), (not = ""))}>{t("Cancel")}</button>
           <button class="dugme ince" disabled={!not.trim()} onclick={kaydetNot}>{t("Save")}</button>
         </div>
+      </section>
+    {/if}
+
+    {#if bakilacak.length}
+      <section class="bolum bakma">
+        <div class="bolum-baslik"><h2>{t("Time to look back")}</h2></div>
+        <ul class="satirlar yuzey">
+          {#each bakilacak.slice(0, 3) as k (k.id)}
+            <li>
+              <button class="dolgu" onclick={() => ac(k)}>
+                <b>{baslik(k)} · {tarihYaz(k.zaman)}</b>
+                <small>{t("What has happened since this reading, and what do you think of it now?")}</small>
+              </button>
+              <button class="ikon-dugme" onclick={() => geriBakKaldir(k.id)} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+            </li>
+          {/each}
+        </ul>
       </section>
     {/if}
 
@@ -163,6 +191,24 @@
 .yazi-alt .dugme:not(:disabled) {
   border-color: var(--vurgu-sinir);
   background: var(--vurgu-zemin);
+}
+
+.bakma {
+  margin-top: 1.5rem;
+}
+
+.bakma ul {
+  border-color: var(--vurgu-sinir);
+  background: var(--sicak-kart);
+}
+
+.bakma li {
+  align-items: center;
+  padding: 0.75rem 1rem;
+}
+
+.bakma .dolgu {
+  text-align: start;
 }
 
 .suzgec {
