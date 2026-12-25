@@ -9,12 +9,14 @@
     aboneMi, abonelikYonet, ayarYaz, benimHaritam, bildirimKapaliYazisi, bildirimMumkun, durum, git, gorunumSec, gunlukBildirimAc, gunlukBildirimKapat,
     gunlukBildirimKur, incelemeGirisi, isaretAdi, kaydet, kaydirmaYeri, kayit, kisiler, panelAc, planAdi, satisMumkun, ucretliKapali, verileriSil,
   } from "../cekirdek/uygulama.svelte";
+  import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
   import { buyukUclu } from "../gok/kisi";
   import { ISARET_SEMBOL } from "../gok/temel";
   import Bilet from "../tasarim/bilesenler/Bilet.svelte";
+  import GokTakvimi from "../tasarim/bilesenler/GokTakvimi.svelte";
   import RehberSahnesi from "../tasarim/bilesenler/RehberSahnesi.svelte";
   import Tabak from "../tasarim/bilesenler/Tabak.svelte";
   import { belir, hareketAz } from "../tasarim/hareket";
@@ -178,6 +180,8 @@
         </button>
       </li>
     </ul>
+
+    {#if OZELLIKLER.gokTakvimi}<GokTakvimi />{/if}
 
     <div class="dolap" {@attach belir}>
       {#snippet ayarlar()}

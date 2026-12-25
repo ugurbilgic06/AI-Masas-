@@ -113,7 +113,8 @@ function base64(b: Blob): Promise<string> {
 
 /**
  * Görseli telefonun paylaşım menüsüyle paylaşır (Instagram, WhatsApp, TikTok, Fotoğraflar'a kaydet).
- * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme.
+ * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme. Takvim dosyası da bu yolla,
+ * metinsiz gider.
  */
 export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Promise<PaylasimSonucu> {
   const fs = eklenti<Dosyalar>("Filesystem");
@@ -121,7 +122,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   if (fs && sh) {
     try {
       const { uri } = await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" });
-      await sh.share({ text: duz(metin), files: [uri], dialogTitle: t("Share") });
+      await sh.share({ ...(metin ? { text: duz(metin) } : {}), files: [uri], dialogTitle: t("Share") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
@@ -130,7 +131,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   const dosya = new File([gorsel], ad, { type: gorsel.type });
   if (navigator.share && navigator.canShare?.({ files: [dosya] })) {
     try {
-      await navigator.share({ files: [dosya], text: duz(metin) });
+      await navigator.share({ files: [dosya], ...(metin ? { text: duz(metin) } : {}) });
       return "paylasildi";
     } catch (e) {
       return (e as Error)?.name === "AbortError" ? "vazgecildi" : "olmadi";

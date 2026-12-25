@@ -7,8 +7,9 @@ import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, po
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimDokunusu, bildirimDurumu, bildirimIzni, bildirimVar, disAc, geriBakBildirimleriIptal, geriBakBildirimleriKur, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
-import { bekle, rastgeleId, trGunu } from "./yardimci";
+import { bekle, rastgeleId, tarihYaz, trGunu } from "./yardimci";
 import { OZELLIKLER } from "./ozellikler";
+import { icsAn, icsYaz, type GokGunu } from "./takvim";
 import { bosNo, geriBakZamani, gunuGeldi, gunuGelenler, type GeriBakSuresi } from "./geriBak";
 import { yasDenetle, yasUnut, type YasKarari } from "./yas";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
@@ -21,7 +22,7 @@ import { ayDurumu, gokOzeti, transitOzeti, yilOzeti } from "../gok/gunluk";
 import { isoTarih, tarihCoz } from "../gok/zaman";
 import { kisiselDongu } from "../gok/sayi";
 import { ISARETLER } from "../gok/temel";
-import { evreAdi } from "../icerik/anlamlar";
+import { evreAdi, evreAnlami } from "../icerik/anlamlar";
 import { dil, kucuk, t } from "../dil/dil";
 
 export type Ekran =
@@ -804,6 +805,29 @@ export async function kartPaylas(gorsel: Blob, ad: string, metin: string) {
   else if (sonuc === "olmadi") bildir(t("Couldn't share. Try again?"), 4500);
   return sonuc;
 }
+
+// ---------- gök takvimi ----------
+/** Gök gününün adı ve kısa anlamı: "Full Moon · Leo", tutulmada "Total lunar eclipse · Leo". */
+export function gokGunuYazisi(g: GokGunu): { ad: string; anlam: string } {
+  if (g.tur === "donus") return { ad: t("Happy solar return!"), anlam: t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(g.an.getTime())) };
+  const cesit = g.tutulma && t(g.tutulma.cesit.charAt(0).toUpperCase() + g.tutulma.cesit.slice(1));
+  const olay = !g.tutulma ? evreAdi(g.tur) : g.tutulma.tur === "solar" ? t("{0} solar eclipse", cesit!) : t("{0} lunar eclipse", cesit!);
+  return { ad: t("{0} · {1}", olay, isaretAdi(g.isaret)), anlam: evreAnlami(g.tur) };
+}
+
+/** Günleri telefonun takvimine verir: .ics dosyası paylaşım menüsünden açılır, tarayıcıda iner. */
+export async function takvimeEkle(gunler: GokGunu[]) {
+  const olaylar = gunler.map((g) => {
+    const y = gokGunuYazisi(g);
+    return { kimlik: `${g.tur}-${icsAn(g.an).slice(0, 8)}`, an: g.an, baslik: y.ad, aciklama: `${y.anlam}\n\n${t("Mantia is for entertainment and self-reflection. Your guide is an AI.")}` };
+  });
+  const ad = gunler.length === 1 ? `mantia-${bugunTarih(gunler[0].an)}.ics` : "mantia-sky.ics";
+  const sonuc = await gorselPaylas(new Blob([icsYaz(olaylar, "Mantia")], { type: "text/calendar" }), ad, "");
+  if (sonuc === "paylasildi") titres("basari");
+  else if (sonuc === "indirildi") bildir(t("Saved"));
+  else if (sonuc === "olmadi") bildir(t("Couldn't share. Try again?"), 4500);
+}
+
 export const metniPaylas = (metin: string) => metinPaylas(metin);
 
 // ---------- günlük bildirim ----------
