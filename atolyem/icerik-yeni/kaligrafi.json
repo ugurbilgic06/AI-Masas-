@@ -548,8 +548,8 @@
     },
     {
      "baslik": "Harf boyunu çiz",
-     "anlatim": "Ucu yan çevirip üst üste 4 kare damga yap: 4 × 2,5 mm = 10 mm. Uncial, eski kitaplardaki geniş, yuvarlak harflerdir; boyu küçük tutulur. Provanın kuru bir yerine üç çizgilik satır çiz: tepe çizgisi, 5 mm altına harf üstü, 10 mm altına taban. Tabandan sonra 15 mm bırak, dört satır yap. Harfler dik durur, eğim çizgisi gerekmez.",
-     "kontrol": "Dört karenin 10 mm'yi bulduğunu cetvelle ölçtür. Kareler ezik çıkıyorsa mürekkep fazladır; batırdıktan sonra provada bir çizgi çekip öyle damgalamasını söyle.",
+     "anlatim": "Ucu, yazan kenarı dik duracak biçimde çevir ve 2,5 mm sağa çek: küçük bir kare çıkar. Köşe köşeye üst üste 4 kare yap: 4 × 2,5 mm = 10 mm. Uncial, eski kitaplardaki geniş, yuvarlak harflerdir; boyu küçük tutulur. Provanın kuru bir yerine üç çizgilik satır çiz: tepe çizgisi, 5 mm altına harf üstü, 10 mm altına taban. Tabandan sonra 15 mm bırak, dört satır yap. Harfler dik durur, eğim çizgisi gerekmez.",
+     "kontrol": "Dört karenin 10 mm'yi bulduğunu cetvelle ölçtür. Kareler ezik çıkıyorsa mürekkep fazladır; batırdıktan sonra provada bir çizgi çekip kareleri ondan sonra yapmasını söyle.",
      "hedef": "4 kare = 10 mm"
     },
     {
@@ -925,7 +925,7 @@
      "baslik": "Yuvarlak aile: O, C, G, S",
      "anlatim": "İkinci prova. O: tepenin ortasından sola ince başla, sol yanı bastırarak in, dipte incel, sağdan ince çıkıp kapat. C: sağ üstten, tepenin 5 mm altından başla; sola dön, kalın in, dipte incelip sağa çık, açık bırak. G: C yaz; sonra yarı boyda sağa kısa ince çizgi, ucundan tabana kalın in. S: C gibi başla, sol üstte bastır, ortadan sağ aşağı geç, sağ altta yine bastır, tabanda sola ince bitir.",
      "kontrol": "O'nun yalnız sol yanı kalın olmalı; bunu yakın çekimde birlikte bulun. S'nin orta geçişi düz bir çubuk gibiyse iki kavisi büyütmesini, ortadaki eğik bölümü kısaltmasını söyle.",
-     "hedef": "Sol yanları kalın 4 yuvarlak harf"
+     "hedef": "İnişleri kalın 4 yuvarlak harf"
     },
     {
      "baslik": "Eğik aile: A, V, N, M",
@@ -947,7 +947,7 @@
     },
     {
      "baslik": "Kurut ve temizle",
-     "anlatim": "Tabloyu düz yerde 20 dakika kurut. Önce kutuların dik çizgilerini, sonra yatay çizgileri sil; silgiyi hep aynı yöne, hafifçe sür. Mürekkepli yerden bir kez geç, ovma. Kırıntıları üfleme, kâğıdı yan yatırıp silkele. Kalemin kapağını tık sesi duyana dek kapat. Provaları at, seçtiğin noktalı harflerin yaprağını bir sonraki yazında örnek diye sakla.",
+     "anlatim": "Tabloyu düz yerde 20 dakika kurut. Önce kutuların dik çizgilerini, sonra yatay çizgileri sil; silgiyi hep aynı yöne, hafifçe sür. Mürekkepli yerden bir kez geç, ovma. Kırıntıları üfleme, kâğıdı yan yatırıp silkele. Kalemin kapağını tık sesi duyana dek kapat. Üç provayı atma; noktalı harflerini bir sonraki yazında örnek diye kullan.",
      "kontrol": "Bütün tabloyu bir metre uzaktan göstermesini iste; satırlar aynı koyulukta mı? Silerken harf soluyorsa kâğıt tam kurumamıştır; silgiyi bıraktırıp 10 dakika daha bekletin.",
      "hedef": "Çizgisiz, temiz harf tablosu"
     }
@@ -1050,13 +1050,13 @@
    "adimlar": [
     {
      "baslik": "Üç ton denemesi",
-     "anlatim": "Prova yaprağına alt alta değil yan yana, 30 mm boyunda üç kalın iniş çek. 5 dakika kurut. İkisinin alt yarısından, 15 mm'lik bölümden bir kat daha geç. 5 dakika bekle. Sonuncunun yalnız en alt 7 mm'sine üçüncü katı sür. Aynı kalemle açık, orta ve koyu üç ton görürsün. Yaşken üstüne sürersen ton oluşmaz, kâğıt da havlanır. Başka bir kalem gerekmez, sabır yeter.",
+     "anlatim": "Prova yaprağını yatay koy. Üst kenarına alt alta değil yan yana, 30 mm boyunda üç kalın iniş çek. 5 dakika kurut. İkisinin alt yarısından, 15 mm'lik bölümden bir kat daha geç. 5 dakika bekle. Sonuncunun yalnız en alt 7 mm'sine üçüncü katı sür. Aynı kalemle açık, orta ve koyu üç ton görürsün. Yaşken üstüne sürersen ton oluşmaz, kâğıt da havlanır. Başka bir kalem gerekmez, sabır yeter.",
      "kontrol": "Üç çizgiyi yan yana yakından iste: biri düz, biri iki tonlu, biri üç tonlu olmalı. Ton farkı görünmüyorsa kat kurumadan sürülmüştür; yeni bir çizgide 5 dakikayı saatle tuttur.",
      "hedef": "1, 2 ve 3 katlı çizgiler"
     },
     {
      "baslik": "Kartı çizgile",
-     "anlatim": "Kartonu yatay koy: eni 210 mm, boyu 148 mm. Üstten 48, 60, 75, 87 mm aşağıya silik çizgiler çek. Sırayla uzun harf tepesi, küçük harf üstü, taban, kuyruk sınırı. Küçük harf boyu 15 mm. Prova yaprağını yatay koy, denemelerin altındaki boş yere aynı aralıklarla, yani 12, 15 ve 12 mm arayla dört çizgi çek. Bir takım da 20 mm altına ekle.",
+     "anlatim": "Kartonu yatay koy: eni 210 mm, boyu 148 mm. Üstten 48, 60, 75, 87 mm aşağıya silik çizgiler çek. Sırayla uzun harf tepesi, küçük harf üstü, taban, kuyruk sınırı. Küçük harf boyu 15 mm. Yatay duran prova yaprağında, denemelerin altındaki boş yere aynı aralıklarla, yani 12, 15 ve 12 mm arayla dört çizgi çek. Bir takım da 20 mm altına ekle.",
      "kontrol": "Kartı düz tepeden görmek iste. Dört çizginin orta aralığı en geniş olmalı; değilse iki işaretin yeri karışmıştır, 60 mm ve 75 mm çizgilerini yeniden ölçtür.",
      "hedef": "Çizgiler 48, 60, 75, 87 mm'de"
     },
@@ -1068,13 +1068,13 @@
     },
     {
      "baslik": "y ve l harfleri, sonra kelime",
-     "anlatim": "y: küçük harf üstünden kalın in, dipte dönüp ince çık. Kaldır; aynı yerden kalın in, kuyruk sınırında sola dön, ince çizgiyle gövdeyi kesip sağa çık. l: ince çizgiyle tepe çizgisine çık, tabana kalın in, sağa kıvrıl. 4'er tane yaz. Sonra ikinci takımda h, a, y, a, l harflerini bağlayarak kelimeyi kur. Kalın inişleri say: 2, 2, 2, 2 ve 1, toplam 9. Genişliği ölç, 110 mm'yi geçmesin.",
+     "anlatim": "y: küçük harf üstünden kalın in, dipte dönüp ince çık. Kaldır; aynı yerden kalın in, kuyruk sınırında sola dön, ince çizgiyle gövdeyi kesip sağa çık. l: ince çizgiyle tepe çizgisine çık, tabana kalın in, sağa kıvrıl. 4'er tane yaz. Sonra ikinci takımda h, a, y, a, l harflerini bağlayarak kelimeyi kur; komşu harflerin kalın inişleri de en az 4 mm ayrı dursun. Kalın inişleri say: 2, 2, 2, 2 ve 1, toplam 9. Genişliği ölç, 110 mm'yi geçmesin.",
      "kontrol": "9 inişi birlikte saymadan geçme. Sayı eksikse bir iniş ince kalmıştır; hangisi olduğunu buldurup kelimeyi bir kez daha yazdır, çünkü gölge kalın çizgi ister.",
      "hedef": "9 kalın iniş, en çok 110 mm"
     },
     {
      "baslik": "Karta ilk katı yaz",
-     "anlatim": "Kelimenin genişliğini 210'dan çıkar, ikiye böl; 80 mm'lik kelime 65 mm içeriden başlar. Yerini iki noktayla belirle, harfleri silik kurşun çizgisiyle taslakla ve oku. Temiz A4'ü elinin altına koy. Kelimeyi eşit basınçla, durmadan ama yavaş yaz. Solaksan kartı saat yönünde çevir ve elini tabanın altında tut. Harfin üstünden ikinci kez geçme; koyulaştırma sonra yapılacak. 10 dakika kurut.",
+     "anlatim": "Kelimenin genişliğini 210'dan çıkar, ikiye böl; 80 mm'lik kelime 65 mm içeriden başlar. Yerini iki noktayla belirle, harfleri silik kurşun çizgisiyle taslakla ve oku. Açık turuncu kurşunu örtmez; silgiyi taslağa bastırıp zor görünene dek soldur. Temiz A4'ü elinin altına koy. Kelimeyi eşit basınçla, durmadan ama yavaş yaz. Solaksan kartı saat yönünde çevir ve elini tabanın altında tut. Harfin üstünden ikinci kez geçme; koyulaştırma sonra yapılacak. 10 dakika kurut.",
      "kontrol": "Bütün harfler tek ve açık tonda mı bak. Bir yerde koyu leke varsa kalem orada beklemiştir; sorun değil, o noktayı gölgenin içinde kalacak biçimde kullanmasını söyle.",
      "hedef": "80 mm kelime için 65 mm başlangıç"
     },
@@ -1087,12 +1087,12 @@
     {
      "baslik": "Beyaz ışık çizgisi",
      "anlatim": "Jel kalemi provadaki üç tonlu çizgide dene; top uç takılırsa kâğıda küçük daireler çiz. Kartta her kalın inişin üst yarısında, sol kenarın 1 mm içine, 5 mm boyunda ince beyaz bir çizgi çek. Hemen altına minik bir nokta koy. Işık hep soldan geliyormuş gibi 9 inişte de aynı yana koy. Bastırma, turuncuyu kaldırırsın. Elini yaş beyaza sürmeden soldan sağa ilerle; solaksan sağdan başla.",
-     "kontrol": "Beyaz çizgilerin hepsi aynı yanda mı? Biri sağda kaldıysa kuruyunca turuncuyla üstünü kapatıp sola yenisini çektir. Beyaz soluksa 5 dakika sonra ikinci kez geçsin.",
+     "kontrol": "Beyaz çizgilerin hepsi aynı yanda mı? Biri sağda kaldıysa üstünü boyatma, turuncu beyazı örtmez; kuruyunca sola da bir çizgi çektir. Beyaz soluksa 5 dakika sonra ikinci kez geçsin.",
      "hedef": "9 çizgi ve 9 nokta, hep solda"
     },
     {
      "baslik": "Bitir ve sakla",
-     "anlatim": "Kartı 20 dakika düz yerde bırak; jel mürekkep geç kurur. Kılavuzları harflerin dışındaki yerlerden sil, beyaz çizgilerin üstünden silgi geçirme. Harflerin içinden geçen soluk kurşun izi turuncunun altında kalır, uğraşma. İki kalemin kapağını kapat. Kartı güneş gören pencereye değil, gölge bir rafa koy; su bazlı renk güneşte solar.",
+     "anlatim": "Kartı 20 dakika düz yerde bırak; jel mürekkep geç kurur. Kılavuzları harflerin dışındaki yerlerden sil, beyaz çizgilerin üstünden silgi geçirme. Harflerin içinde kalan çok soluk kurşun iziyle uğraşma, boyanın altından silinmez. İki kalemin kapağını kapat. Kartı güneş gören pencereye değil, gölge bir rafa koy; su bazlı renk güneşte solar.",
      "kontrol": "Kartı ışığa hafif eğdirip beyaz çizgilerin parlak ve bütün olduğunu gör. Bulaşma varsa erken silinmiştir; bulaşan yeri temizletmeye çalışma, 10 dakika daha kurutup beyazı yenilet.",
      "hedef": "Temiz 21 × 14,8 cm kart"
     }
@@ -1131,7 +1131,7 @@
     },
     {
      "baslik": "24 yaprak yeri işaretle",
-     "anlatim": "Halkayla artı çizgileri dört yerde kesişir. Açıklığı 55 mm'de tutarak pergelin sivri ucunu her kesişmeye koy ve halkanın üstünde iki yana birer küçük çentik at. Toplam 4 kesişme ve 8 çentik, 12 eşit nokta eder. Şimdi her iki noktanın tam ortasına gözünle bir nokta daha koy. Bitince 24 nokta olur, araları yaklaşık 14 mm'dir. Noktalardan birer atlayarak dışına küçük d harfi yaz: bunlar dış yapraklar.",
+     "anlatim": "Halkayla artı çizgileri dört yerde kesişir. Açıklığı 55 mm'de tutarak pergelin sivri ucunu her kesişmeye koy ve halkanın üstünde iki yana birer küçük çentik at. Toplam 4 kesişme ve 8 çentik, 12 eşit nokta eder. Şimdi her iki noktanın tam ortasına gözünle bir nokta daha koy. Bitince 24 nokta olur, araları yaklaşık 14 mm'dir. Noktalardan birer atlayarak halkanın iç yanına, noktanın 4 mm yakınına küçük d harfi yaz: bunlar dış yapraklar. Yaprak dışa çizileceği için d boyanın altında kalmaz.",
      "kontrol": "Noktaları tepeden say: 24 tane, 12'sinde d olmalı. Aralıklar bariz farklıysa pergelin açıklığı kapanmıştır; cetvelde 55 mm'yi yeniden ayarlatıp çentikleri tekrar attır.",
      "hedef": "24 nokta, 12'si dış yaprak"
     },
@@ -1211,7 +1211,7 @@
     },
     {
      "baslik": "İsmi oklarla çöz",
-     "anlatim": "Altı ismi prova yaprağının kenarına yaz, yazılışlarını sahibine ya da listeye bakarak doğrula. Şimdi “Ada” ile dene: normal el yazınla, 2 cm boyunda, harfleri ayırarak yaz. Her çizginin yanına kaleminin gittiği yönde ok koy. Aşağı ok kalın, yukarı ve yana ok ince olacak. A'nın sağ bacağı, d'nin oval solu ve uzun gövdesi, a'nın oval solu ve sağ inişi aşağı oktur: 5 kalın çizgi. Kendi isimlerini de böyle okla.",
+     "anlatim": "Altı ismi prova yaprağının kenarına yaz, yazılışlarını sahibine ya da listeye bakarak doğrula. Şimdi “Ada” ile dene: normal el yazınla, 2 cm boyunda, harfleri ayırarak yaz; A'ya sol alttan yukarı çıkarak başla. Her çizginin yanına kaleminin gittiği yönde ok koy. Aşağı ok kalın, yukarı ve yana ok ince olacak. A'nın sağ bacağı, d'nin oval solu ve uzun gövdesi, a'nın oval solu ve sağ inişi aşağı oktur: 5 kalın çizgi. Kendi isimlerini de böyle okla.",
      "kontrol": "Ada'daki 5 aşağı oku birlikte saydır. Ovalin sağ yanına da aşağı ok koyduysa yönü yanlış izlemiştir; sol yandan inip sağdan çıktığını parmakla havada çizdir.",
      "hedef": "Ada'da 5 kalın çizgi"
     },
@@ -1241,7 +1241,7 @@
     },
     {
      "baslik": "Kurut, sil, dik",
-     "anlatim": "15 dakika kurut. Çizgileri harflerin eğimi yönünde, tek yöne hafifçe sil. İsmin altına, tabandan 8 mm aşağıya mor kalemin ucuyla yan yana üç küçük nokta koy; 5 dakika daha bekle. Kalemin kapağını kapat. Kartları kat yerinden yeniden katla, çadır gibi masaya diz. Islak bardaktan uzak koy, mürekkep suda dağılır.",
+     "anlatim": "15 dakika kurut. Çizgileri harflerin eğimi yönünde, tek yöne hafifçe sil. İsmin altına, tabandan 12 mm aşağıya, harf kuyruklarının altına mor kalemin ucuyla yan yana üç küçük nokta koy; 5 dakika daha bekle. Kalemin kapağını kapat. Kartları kat yerinden yeniden katla, çadır gibi masaya diz. Islak bardaktan uzak koy, mürekkep suda dağılır.",
      "kontrol": "Altı kartı yan yana dizip göz hizasından göstermesini iste. Tabanlar farklı yükseklikteyse o kartta çizgi yanlış yüzden ölçülmüştür; bir sonraki sefer için kattan ölçmesini hatırlat.",
      "hedef": "Ayakta duran 6 isim kartı"
     }
@@ -1315,7 +1315,7 @@
     {
      "baslik": "Üç baklavayla bitir",
      "anlatim": "Kelimenin 9 mm altına, orta hizaya bir nokta koy. Ucu aynı açıyla koyup sağ aşağı 2 mm çek: küçük bir baklava çıkar. İki yanına 6 mm arayla birer tane daha yap. Kapağı kapat, kartı 15 dakika kurut. Kılavuzları tek yöne silgiyle sil. Kartı bir kitaplığa dayayabilir ya da defter kapağının içine koyabilirsin. Açı şablonunu sakla, sonraki yazında yeniden kullanırsın.",
-     "kontrol": "Ortadaki baklava kelimenin ortasında mı? Kaymış duruyorsa yanlara birer baklava daha ekletip sırayı ortalat. Silerken mavi sıvaşırsa 10 dakika daha beklet.",
+     "kontrol": "Ortadaki baklava kelimenin ortasında mı? Kaymış duruyorsa kısa kalan uca bir baklava daha ekletip sırayı dengelet. Silerken mavi sıvaşırsa 10 dakika daha beklet.",
      "hedef": "3 baklava, temiz kart"
     }
    ],
@@ -1377,7 +1377,7 @@
     },
     {
      "baslik": "Kartı ve hilali çiz",
-     "anlatim": "Gri kartonu yatay koy: eni 148 mm, boyu 105 mm. Üstten 58, 72 mm aşağıya silik çizgi çek. Soldan 74 mm'ye, üstten 29 mm'ye nokta koy; hilalin ortası burası. Kapağı noktaya ortala, çevresini hafifçe çiz: 3 cm'lik daire. Kapağı 8 mm sağa kaydır ve yalnız ilk dairenin içinde kalan yayı çiz. Solda kalan dilim hilaldir. İlk dairenin sağdaki fazla parçasını sil.",
+     "anlatim": "Gri kartonu yatay koy: eni 148 mm, boyu 105 mm. Üstten 58, 72 mm aşağıya silik çizgi çek. Soldan 74 mm'ye, üstten 29 mm'ye nokta koy; burası dairenin ortası. Kapağı noktaya ortala, çevresini hafifçe çiz: 3 cm'lik daire. Kapağı 8 mm sağa kaydır ve yalnız ilk dairenin içinde kalan yayı çiz. Solda kalan dilim hilaldir. İlk dairenin sağdaki fazla parçasını sil.",
      "kontrol": "Hilalin en kalın yeri 8 mm, uçları sivri olmalı. İnce bir tırnak gibi kaldıysa kapak az kaydırılmıştır; iç yayı silip 8 mm'yi cetvelle göstererek yeniden çizdir.",
      "hedef": "3 cm boyunda hilal"
     },
@@ -1432,19 +1432,19 @@
     },
     {
      "baslik": "Sade “hey” yaz",
-     "anlatim": "Provaya sırayla 12 mm, 10 mm aralıklı üç çizgi çek: tepe, harf üstü, taban. h: tepeden tabana hafif sağa yatık in; kaldırmadan gövdeden geri çık, yarı yükseklikte sağa ayrıl, harf üstünde yuvarlan, tabana in, ince bitir. e: ortadan sağa ince çık, tepede sola dön, tabana in, sağa ince bitir. y: harf üstünden in, dipte dön, ince çık; aynı yerden in ve şimdilik tabanın 8 mm altında dur. Kelimeyi 6 kez yaz.",
+     "anlatim": "Birinci ve üçüncü provayı dik koy, sırayla 12 mm, 10 mm aralıklı üç çizgi çek: tepe, harf üstü, taban. Takımı 30 mm boşluk bırakarak yinele, yaprakta 5 takım olsun. h: tepeden tabana hafif sağa yatık in; kaldırmadan gövdeden geri çık, yarı yükseklikte sağa ayrıl, harf üstünde yuvarlan, tabana in, ince bitir. e: ortadan sağa ince çık, tepede sola dön, tabana in, sağa ince bitir. y: harf üstünden in, dipte dön, ince çık; aynı yerden in ve şimdilik tabanın 8 mm altında dur. Kelimeyi birinci provaya 6 kez yaz.",
      "kontrol": "Süs eklenmeden kelime okunuyor mu, sen oku. y'nin iki kolu üstte birleşmişse g'ye benzer; sağ inişi 5 mm açıkta başlatmasını söyle.",
      "hedef": "“hey”, 30 mm kadar geniş"
     },
     {
      "baslik": "h'nin tepe süsü",
-     "anlatim": "Üçüncü provaya sade kelimenin yanına çalış. Süs, h'nin tepesinden önce başlar: gövdenin 35 mm sağında ve tepe çizgisinin 6 mm üstünde ucu koy. Sola doğru yatık bir dalgayla ilerle, h'nin üstüne gelince yumuşakça aşağı dön ve kaldırmadan gövdeyi tabana indir. Dönüş köşe değil, geniş bir omuz olsun. Dalga e ile y'nin üstünde dam gibi durur ama harflere değmez. 8 kez dene, en iyisinin altına nokta koy.",
+     "anlatim": "Üçüncü provada, sade kelimeye bakarak çalış. Süs, h'nin tepesinden önce başlar: gövdenin 35 mm sağında ve tepe çizgisinin 6 mm üstünde ucu koy. Sola doğru yatık bir dalgayla ilerle, h'nin üstüne gelince yumuşakça aşağı dön ve kaldırmadan gövdeyi tabana indir. Dönüş köşe değil, geniş bir omuz olsun. Dalga e ile y'nin üstünde dam gibi durur ama harflere değmez. Ardından e ile y'yi yaz. 8 kez dene, en iyisinin altına nokta koy.",
      "kontrol": "Dalga ile harflerin arasında boşluk var mı? Süs gövdeye sert köşeyle bağlanıyorsa dönüşten önce yavaşlıyordur; dönüşe 10 mm kala kolunu gevşetip hızını korumasını iste.",
      "hedef": "35 mm'lik üst dalga"
     },
     {
      "baslik": "y'nin kuyruk süsü",
-     "anlatim": "y'nin sağ inişini tabandan 10 mm aşağı uzat. Orada sola dön, kelimenin altından h'nin 12 mm soluna kadar yatay bir yayla git. Küçük bir dönüş yapıp sağa geri gel ve hafif dalgayla y'nin 20 mm sağında ince bitir. İki yatay çizgi arasında en geniş yerde 8 mm kadar boşluk kalsın. Önce kurşun kalemle çiz, sonra kalemle üstünden 5 kez geç. Yarıda durursan mürekkep göllenir; tek nefeste bitir.",
+     "anlatim": "y'nin sağ inişini tabandan 10 mm aşağı uzat. Orada sola dön, kelimenin altından h'nin 12 mm soluna kadar yatay bir yayla git. Küçük bir dönüş yapıp sağa geri gel ve hafif dalgayla y'nin 20 mm sağında ince bitir. İki yatay çizgi arasında en geniş yerde 8 mm kadar boşluk kalsın. Boş bir takımda önce kurşun kalemle çiz, sonra ona bakarak kesik uçla 5 kez yaz. Yarıda durursan mürekkep göllenir; tek nefeste bitir.",
      "kontrol": "Kuyruğun gidiş ve dönüşü paralel iki ray gibi mi yoksa akıyor mu? Çizgiler birbirine değdiyse sol dönüş çok dardır; dönüşü 2-3 mm aşağıdan aldır.",
      "hedef": "Kelimenin altında gidip dönen kuyruk"
     },
@@ -1538,7 +1538,7 @@
     {
      "baslik": "Kurut ve sofraya koy",
      "anlatim": "Kartı düz bir yüzeyde, üstüne hiçbir şey koymadan 15 dakika beklet. Orta çizgiyi harflerin ve etiketlerin arasından, satır çizgilerini tek yöne silerek temizle. Etiketlerin üstünden silgi geçirme, renk açılabilir. Kalemlerin ve yapıştırıcının kapağını kapat. Menüyü tabağın üstüne yatır ya da bardağa daya; mumdan ve su damlasından uzak tut.",
-     "kontrol": "Son kez bütün menüyü sen oku. Harf eksikse kartı atma; o satırın üstüne aynı hardal kâğıttan ince bir şerit yazıp yapıştırmayı öner.",
+     "kontrol": "Son kez bütün menüyü sen oku. Harf eksikse kartı atma; eksik harfi ince kalemle satırın hemen üstüne küçük yazdırıp yerini bir ^ işaretiyle göstert.",
      "hedef": "Okunaklı A5 menü"
     }
    ],
@@ -1582,7 +1582,7 @@
     },
     {
      "baslik": "b ve r harfleri",
-     "anlatim": "Provanın altındaki boşluğa 14 mm arayla iki düz çizgi çek ve orada çalış. İnişte bastır, çıkışta değdir. b: harf üstünün 11 mm yukarısına ince çık, oradan tabana kalın in, sağa dönüp ince çık, sola kıvrılıp göbeği gövdeye kapat; üstünden sağa kısa bir bağ bırak. r: harf üstüne ince çık, sağa küçük bir omuz yap, tabana kalın in, sağa ince kıvrıl. 5'er tane yaz. Solaksan kâğıdı saat yönünde yatır.",
+     "anlatim": "Provanın altındaki boşluğa 14 mm arayla iki düz çizgi çek, 30 mm altlarına iki takım daha ekle ve orada çalış. İnişte bastır, çıkışta değdir. b: harf üstünün 11 mm yukarısına ince çık, oradan tabana kalın in, sağa dönüp ince çık, sola kıvrılıp göbeği gövdeye kapat; üstünden sağa kısa bir bağ bırak. r: harf üstünü azıcık geçene dek ince çık, sağa hafif inen küçük bir omuz yap, tabana kalın in, sağa ince kıvrıl. 5'er tane yaz. Solaksan kâğıdı saat yönünde yatır.",
      "kontrol": "r'nin omzu seçiliyor mu bak. Omuz yoksa harf i gibi okunur; inmeden önce tepede sağa 3 mm yürümesini söyle. b'nin göbeği üstte kapalı olmalı.",
      "hedef": "5'er tane b ve r"
     },
@@ -1612,7 +1612,7 @@
     },
     {
      "baslik": "İçini yaz, bitir",
-     "anlatim": "15 dakika kurut. Yayları ve orta çizgiyi tek yöne, hafifçe sil; sarıların üstünden geçme, kurşunu sarıya bulaştırırsın. Kartı kattan kapat ve tırnağınla değil, parmağının düz yanıyla ez. İçini açıp alt yarıya kısa bir kutlama yaz: kimi, ne için kutladığını söyle ve tarihi ekle. Kalemlerin kapaklarını kapat. Zarfa koymadan önce bir saat havalandır.",
+     "anlatim": "15 dakika kurut. Yayları ve orta çizgiyi tek yöne, hafifçe sil; sarıların üstünden geçme, kurşunu sarıya bulaştırırsın. Kartı kattan kapat ve tırnağınla değil, parmağının düz yanıyla ez. İçini açıp alt yarıya, kırmızı kalemin yalnız ucuyla kısa bir kutlama yaz: kimi, ne için kutladığını söyle ve tarihi ekle. Kalemlerin kapaklarını kapat. Zarfa koymadan önce bir saat havalandır.",
      "kontrol": "İç yazıyı yazmadan yüksek sesle söyletip yazımı birlikte denetle. Dış yüzde kurşun izi kaldıysa yalnız beyaz alanlarda silgi gezdir.",
      "hedef": "Verilmeye hazır kart"
     }
@@ -1658,7 +1658,7 @@
     },
     {
      "baslik": "Harfleri çalış",
-     "anlatim": "Provaya 10 mm arayla iki çizgi, alttakinin 8 mm altına üçüncüyü çek; dört takım yap. İnişte bastır, çıkışta yalnız değdir. s: sağ yukarı ince çık, tepede küçük bir uç yap, sağa bombeli kalın in, tabanda sola dön; kaldır, tabandan sağa ince bağ çıkar. a: sağ üstten sola dön, solu kalın in, ince çıkıp kapat; sağına kalın iniş ekle, kıvrıl. n: kalın in, dipten ince çık, dön, kalın in, kıvrıl. 5'er tane yaz. Solaksan kâğıdı saat yönünde çevir.",
+     "anlatim": "Provaya 10 mm arayla iki çizgi, alttakinin 8 mm altına üçüncüyü çek; dört takım yap. İnişte bastır, çıkışta yalnız değdir. s: sağ yukarı ince çık, tepede küçük bir uç yap, sağa bombeli kalın in, tabanda sola dönüp baştaki ince çizgiye değ; kaldır, tabandan sağa ince bağ çıkar. a: sağ üstten sola dön, solu kalın in, ince çıkıp kapat; sağına kalın iniş ekle, kıvrıl. n: kalın in, dipten ince çık, dön, kalın in, kıvrıl. 5'er tane yaz. Solaksan kâğıdı saat yönünde çevir.",
      "kontrol": "İki yuvarlak yerin kapalı olduğunu yakından gör: a'nın ovali ve s'nin dibi. n'nin kemeri sivriyse dönüşü hızlı geçmiştir; tepede yavaşlatıp yeniden yazdır.",
      "hedef": "10 mm boyunda harfler"
     },
@@ -1716,13 +1716,13 @@
    "adimlar": [
     {
      "baslik": "Panoyu kurşunla böl",
-     "anlatim": "Kartonu yatay koy: eni 420 mm, boyu 297 mm. Üstten 15, 40 mm'ye başlık çizgileri, 52, 67 mm'ye gün adı çizgileri çek. Soldan 17,5 mm'den başlayıp 55 mm arayla sekiz dik çizgi koy; son çizgi 402,5 mm'ye gelir. Dikler 48 mm'den başlasın, 285 mm'de bitsin. Üstten 73 mm'ye de gün adlarının altına yatay çizgi çek. 30 cm cetvel yetmediği yerde önce üstte ve altta nokta koy, sonra çizgiyi iki parçada birleştir.",
+     "anlatim": "Kartonu yatay koy: eni 420 mm, boyu 297 mm. Üstten 15, 40 mm'ye başlık çizgileri, 52, 67 mm'ye gün adı çizgileri çek. Soldan 17,5 mm'den başlayıp 55 mm arayla sekiz dik çizgi koy; son çizgi 402,5 mm'ye gelir. Dikler 48 mm'den başlasın, 285 mm'de bitsin. Üstten 73 mm'ye de gün adlarının altına yatay çizgi çek. 30 cm cetvel uzun yataylara yetmez: önce solda, ortada ve sağda aynı yükseklikte nokta koy, sonra çizgiyi iki parçada birleştir.",
      "kontrol": "Sütunları saydır: yedi tane, her biri 55 mm. Son sütun dar kaldıysa ölçüler kaymıştır; dik çizgileri birbirinden değil, hep sol kenardan toplayarak ölçtür.",
      "hedef": "55 mm enli 7 sütun"
     },
     {
      "baslik": "Düz çizgili harfler",
-     "anlatim": "Provaya 15 mm arayla çizgi çiftleri çiz. İskelet harf tek kalınlıkta, süssüz büyük harftir. Bütün dik çizgiler yukarıdan aşağı, yataylar soldan sağa. L, E, F, H, T: dik gövde, sonra kollar; orta kol tam yarıda. Z: üst yatay, sol aşağı çapraz, alt yatay. A: iki eğik bacak, kuşak alttan üçte birde. M: dik iniş, ortaya inen ve çıkan iki çapraz, dik iniş. Harf eni 10 mm, yalnız M 14 mm. Her harften 4 tane yaz.",
+     "anlatim": "Üç provaya da 15 mm arayla çizgi çiftleri çiz. İskelet harf tek kalınlıkta, süssüz büyük harftir. Bütün dik çizgiler yukarıdan aşağı, yataylar soldan sağa. L, E, F, H, T: dik gövde, sonra kollar; orta kol tam yarıda. Z: üst yatay, sol aşağı çapraz, alt yatay. A: iki eğik bacak, kuşak alttan üçte birde. M: dik iniş, ortaya inen ve çıkan iki çapraz, dik iniş. Harf eni 10 mm, yalnız M 14 mm. Her harften 4 tane yaz.",
      "kontrol": "Gövdelerin dik durduğunu cetvelin kenarıyla kıyaslat. M'nin ortası tabana kadar iniyorsa ağır görünür; çaprazları harf boyunun üçte ikisinde buluşturmasını söyle.",
      "hedef": "15 mm boyunda düz harfler"
     },
@@ -1740,8 +1740,8 @@
     },
     {
      "baslik": "Başlığı yaz",
-     "anlatim": "Başlık HAFTA: harf boyu 25 mm, harf eni 17 mm, ara 8 mm. Provada bir kez yaz, ölç ve 420'den çıkarıp ikiye böl; 120 mm'lik başlık 150 mm içeriden başlar. Kartona kurşunla çiz. Lacivertle üstünden geç. Sonra her harfin ilk dik ya da eğik gövdesinin sağına, 3 mm uzağa ikinci bir çizgi çek ve arasını doldur. Yalnız o gövde kalınlaşır; başlık günlerden ayrılır.",
-     "kontrol": "Kalın gövde her harfte solda mı, tek tek göstersin. Bir harfte sağ taraf kalınlaştıysa solu da doldurtma, harf kararır; olduğu gibi bıraktırıp sonrakine dikkat ettir.",
+     "anlatim": "Başlık HAFTA: harf boyu 25 mm, harf eni 17 mm, ara 8 mm. Bir provanın arkasında bir kez yaz, ölç ve 420'den çıkarıp ikiye böl; 120 mm'lik başlık 150 mm içeriden başlar. Kartona kurşunla çiz. Lacivertle üstünden geç. Sonra her harfin ilk dik ya da eğik gövdesinin sağına, 3 mm uzağa ikinci bir çizgi çek ve arasını doldur. Yalnız o gövde kalınlaşır; başlık günlerden ayrılır.",
+     "kontrol": "Kalın gövde solda, yalnız T'de ortada olmalı; harfleri tek tek göstersin. Bir harfte sağ taraf kalınlaştıysa solu da doldurtma, harf kararır; olduğu gibi bıraktırıp sonrakine dikkat ettir.",
      "hedef": "25 mm boyunda başlık"
     },
     {
@@ -1753,7 +1753,7 @@
     {
      "baslik": "Çizgileri gri çek",
      "anlatim": "Dik sütun çizgilerini ve 73 mm'deki yatayı gri ince kalemle, cetvelle çek. Cetvelin yazılı yüzünü alta çevir; eğik kenarı havada kalır, mürekkep altına sızmaz. Uzun çizgiyi iki parçada çekerken cetveli kaydır, 1 cm üst üste bindir. Her çizgiden sonra cetveli yana sürüklemeden yukarı kaldır. 10 dakika kurut, bütün kurşun izlerini uzun ve tek yönlü çekişlerle sil.",
-     "kontrol": "Çizgi birleşme yerlerini yakından göstersin. Orada basamak oluştuysa cetvel kaymıştır; o çizgiyi kalınlaştırmaya kalkmasın, notlar üstünü kapatacak.",
+     "kontrol": "Çizgi birleşme yerlerini yakından göstersin. Orada basamak oluştuysa cetvel kaymıştır; o çizgiyi kalınlaştırmaya kalkmasın, ince gri basamak uzaktan seçilmez.",
      "hedef": "8 dik, 1 yatay gri çizgi"
     },
     {
