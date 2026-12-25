@@ -12,6 +12,22 @@
       "dk": 5,
       "adimlar": [
         {
+          "tur": "serbest",
+          "baslik": "Önce saygı",
+          "anlatim": "Pahu Hawaii'de güç ve kutsallık taşıyan bir davuldur. Büyükleri tapınakta çalınırdı; sesi tanrının sesi sayılırdı. Bu derslerde tören vuruşu yok. Tören davuluna dokunma; kendi davulunda ya da sağlam bir kutuda çalış.",
+          "bak": "Çalışacağın davul ya da kutu sıradan bir eşya mı?",
+          "kontrol": "Bu derslerin neden tören vuruşu öğretmediğini söyleyebiliyorsun.",
+          "kurtarma": "Davulun geçmişini bilmiyorsan çalma, bir kutuyla çalış.",
+          "ipucu": "Hula pahu ustasından öğrenilir.",
+          "en": {
+            "baslik": "Respect first",
+            "anlatim": "In Hawaii the pahu is a drum of power and sacredness. Large ones were played in temples, where the sound was held to be a god's voice. These lessons contain no ceremonial beats. Do not touch a ceremonial drum; practise on your own drum or a sturdy box.",
+            "bak": "Is the drum or box you will use an ordinary object?",
+            "kurtarma": "If you do not know a drum's history, leave it alone and use a box.",
+            "ipucu": "Hula pahu is learned from a master."
+          }
+        },
+        {
           "tur": "durus",
           "baslik": "Yere koy, önüne otur",
           "anlatim": "Pahu, ağaç kütüğünden oyulan ve üstüne köpek balığı derisi gerilen Hawaii davuludur. Yere, açık ucu altta duracak biçimde koy. Tek çalıyorsan önünde dursun; bağdaş kur ya da diz çök.",
@@ -78,14 +94,14 @@
       "sira": 2,
       "baslik": "İki sayılık ölçü",
       "en": "A measure of two",
-      "alt": "Hula pahunun 2/4 yürüyüşü",
-      "alt_en": "The 2/4 walk of hula pahu",
+      "alt": "İki sayılık ölçüde alıştırmalar",
+      "alt_en": "Exercises in a two-count measure",
       "dk": 4,
       "adimlar": [
         {
           "tur": "vurmali",
           "baslik": "Ağır vuruşu yerleştir",
-          "anlatim": "Yazıya geçirilen bir hula pahu, baştan sona düzgün iki sayılık ölçüdedir. Dört ölçü çal: birde D, ikide bekle. Boş sayıyı içinden say.",
+          "anlatim": "Yazıya geçirilen bir hula pahu, baştan sona düzgün iki sayılık ölçüdedir. Biz o parçayı çalmıyoruz, yalnız ölçüsünde alıştırma yapıyoruz. Dört ölçü: birde D, ikide bekle. Boş sayıyı içinden say.",
           "bak": "Boş sayılar dolu sayılar kadar uzun mu?",
           "kontrol": "Dört ana ses eşit aralıklı.",
           "kurtarma": "Boşluk kısalıyorsa ikiyi sesli söyle.",
@@ -97,7 +113,7 @@
           },
           "en": {
             "baslik": "Place the heavy beat",
-            "anlatim": "One hula pahu that was written down keeps a regular two-count measure throughout. Play four measures: D on one, wait on two. Count the empty beat inside.",
+            "anlatim": "One hula pahu that was written down keeps a regular two-count measure throughout. We do not play that piece, we only practise in its measure. Four measures: D on one, wait on two. Count the empty beat inside.",
             "bak": "Are the empty counts as long as the played ones?",
             "kurtarma": "If the gap shrinks, say two aloud.",
             "ipucu": "Strike, wait."
@@ -370,23 +386,23 @@
         },
         {
           "tur": "vurmali",
-          "baslik": "Seyrek cevap",
-          "anlatim": "Sağ el bu kez yalnız iki ve dördüncü sayının ardından girsin: bir, iki-ve, üç, dört-ve. Sol el hiç değişmez.",
-          "bak": "Birden ve üçten sonra sustun mu?",
-          "kontrol": "Her iki derin seste bir hafif cevap.",
-          "kurtarma": "Sol el duraksıyorsa sağ eli bırakıp solu yeniden kur.",
-          "ipucu": "İkide bir cevap.",
+          "baslik": "Pahu seyrek, küçük davul sık",
+          "anlatim": "Eski bir anlatımda pahu daha seyrek, pūniu daha sık vurur. Bu alıştırmada sol el yalnız birde ve üçte çalsın. Sağ el aradaki bütün yerleri doldursun: ve, iki, ve. Sonra ve, dört, ve.",
+          "bak": "Sol el ikide ve dörtte susuyor mu?",
+          "kontrol": "Her derin sesin ardından üç hafif ses duyuyorsun.",
+          "kurtarma": "Karışıyorsa yavaşla ve söyle: sol, sağ, sağ, sağ.",
+          "ipucu": "Bir derin, üç hafif.",
           "hedef": {
-            "desen": "D-DTD-DT",
+            "desen": "DTTTDTTT",
             "tempo": 54,
             "bolum": 2
           },
           "en": {
-            "baslik": "A sparser reply",
-            "anlatim": "This time let the right hand enter only after counts two and four: one, two-and, three, four-and. The left hand never changes.",
-            "bak": "Were you silent after one and three?",
-            "kurtarma": "If the left hand hesitates, drop the right and rebuild the left.",
-            "ipucu": "One reply for every two."
+            "baslik": "Pahu sparse, small drum busy",
+            "anlatim": "An early account has the pahu sounding at longer intervals and the pūniu more closely. In this exercise the left hand plays only on one and three. The right hand fills every place between: and, two, and. Then and, four, and.",
+            "bak": "Is the left hand silent on two and four?",
+            "kurtarma": "If it gets muddled, slow down and say: left, right, right, right.",
+            "ipucu": "One deep, three light."
           }
         }
       ]
@@ -447,14 +463,14 @@
         {
           "tur": "serbest",
           "baslik": "Gerçek vuruşları dinle",
-          "anlatim": "Hula pahu vuruşları ailelerde ve okullarda ustadan öğrenilir, bazıları tapınaktan gelir. Bir kayıt bul ve dinle: ana ses birde mi, ikide mi? Duyduğunu ustasız çalmaya kalkma, yalnız tanı.",
+          "anlatim": "Hula pahu vuruşları ailelerde ve okullarda ustadan öğrenilir. Bunların eski kutsal dansların vuruşlarıyla bağlı olduğu düşünülür. Bir kayıt bul, saygıyla dinle: ana ses birde mi, ikide mi? Duyduğunu ustasız çalmaya kalkma, yalnız tanı.",
           "bak": "Tek davul mu, iki davul mu duydun?",
           "kontrol": "Ana ses ile hafif sesi ayırt ediyorsun.",
           "kurtarma": "Karışıksa yalnız en derin sesi izle.",
           "ipucu": "Önce saygı, sonra kulak.",
           "en": {
             "baslik": "Listen to the real beats",
-            "anlatim": "Hula pahu beats are learned from a master in families and schools, and some come from the temple. Find a recording and listen: is the main sound on one or on two? Do not try to copy it without a teacher, just recognise it.",
+            "anlatim": "Hula pahu beats are learned from a master in families and schools. They are thought to be related to the beats of older sacred dances. Find a recording and listen with respect: is the main sound on one or on two? Do not copy it without a teacher, just recognise it.",
             "bak": "Did you hear one drum or two?",
             "kurtarma": "If it is dense, follow only the deepest sound.",
             "ipucu": "Respect first, then the ear."

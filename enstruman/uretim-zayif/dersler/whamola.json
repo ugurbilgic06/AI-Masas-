@@ -1,508 +1,102 @@
 {
-  "dersler": [
+ "dersler": [
+  {
+   "id": "whamola-1",
+   "enstruman": "whamola",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Whamola ile tanış",
+   "en": "Meet the whamola",
+   "alt": "Kolla bükülen tek telli bas",
+   "alt_en": "A one-string bass bent with a lever",
+   "dk": 5,
+   "adimlar": [
     {
-      "id": "whamola-1",
-      "enstruman": "whamola",
-      "seviye": "Çırak",
-      "sira": 1,
-      "baslik": "Kol, tel ve çubuk",
-      "en": "Lever, string and stick",
-      "alt": "Elleri yerleştir, ilk vuruşları yap",
-      "alt_en": "Place your hands and play the first strokes",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "baslik": "İki elin iki işi",
-          "anlatim": "Whamola tek telli bir bas çalgısıdır. Bir elinle yumuşak bir çubuk tut, öbür elini tepedeki kola koy. Tel gövde boyunca aşağıdan yukarı uzanır ve kola bağlanır. Kolu henüz çekme.",
-          "bak": "Bir el çubukta, öbür el kolda mı?",
-          "kontrol": "Çalgı sağlam duruyor, iki elin yeri belli.",
-          "kurtarma": "Çalgı sallanıyorsa çalmadan önce ayağını ya da standını sabitle.",
-          "ipucu": "Bir el vurur, öbür el sesi büker.",
-          "en": {
-            "baslik": "Two hands, two jobs",
-            "anlatim": "The whamola is a bass instrument with one string. Hold a soft stick in one hand and rest the other on the lever at the top. The string runs up along the body and is attached to the lever. Do not pull the lever yet.",
-            "ipucu": "One hand strikes, the other bends the note.",
-            "bak": "Is one hand on the stick and the other on the lever?",
-            "kurtarma": "If the instrument wobbles, steady its foot or stand before you play."
-          }
-        },
-        {
-          "tur": "durus",
-          "baslik": "Teli koru, kendini koru",
-          "anlatim": "Kol sert çekilirse tel kopabilir. Yüzünü telin yakınından uzak tut ve kolu hep yavaş hareket ettir. Çalgı elektriklidir, amfinin sesini en kısıktan başlat. Yeni teli başta hafif çal.",
-          "bak": "Yüzün telden uzakta mı?",
-          "kontrol": "Kol yavaş hareket ediyor, amfi kısık.",
-          "kurtarma": "Kolu bırakırken fırlıyorsa elini hiç ayırmadan geri getir.",
-          "ipucu": "Yavaş kol, uzun ömürlü tel.",
-          "en": {
-            "baslik": "Protect the string and yourself",
-            "anlatim": "The string can break if the lever is pulled hard. Keep your face away from the string and always move the lever slowly. The instrument is electric, so start with the amplifier at its lowest. Play a new string gently at first.",
-            "ipucu": "Slow lever, long string life.",
-            "bak": "Is your face away from the string?",
-            "kurtarma": "If the lever springs back, keep your hand on it all the way."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "İlk vuruş",
-          "anlatim": "D, kol boştayken çıkan ses demektir. Çizgi susma sayısıdır. Birde ve üçte çubukla tele vur, ikide ve dörtte dinle. Çubuk vurup hemen geri dönsün.",
-          "bak": "Çubuk telin üstünde kalmıyor, değil mi?",
-          "kontrol": "Birde ve üçte iki açık bas sesi var.",
-          "kurtarma": "Ses tok kalıyorsa çubuğu daha çabuk kaldır.",
-          "ipucu": "Vur ve geri çekil.",
-          "en": {
-            "baslik": "The first stroke",
-            "anlatim": "D means the note you get with the lever at rest. A dash is a silent beat. Strike the string with the stick on one and three, listen on two and four. Let the stick come straight back.",
-            "ipucu": "Strike and step back.",
-            "bak": "The stick is not staying on the string, is it?",
-            "kurtarma": "If the sound is dull, lift the stick away faster."
-          },
-          "hedef": {
-            "desen": "D-D-",
-            "tempo": 70,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Dört eşit vuruş",
-          "anlatim": "Her sayıda D çal: bir, iki, üç, dört. Çalıcılar whamolayı bas gitardan çok davul gibi düşünür. Bu yüzden önce eşit ve rahat vur.",
-          "bak": "Vuruşların gücü birbirine yakın mı?",
-          "kontrol": "Dört eşit bas sesi duyuluyor.",
-          "kurtarma": "Kolun yorulursa çubuğu daha gevşek tut ve ara ver.",
-          "ipucu": "Davul gibi say.",
-          "en": {
-            "baslik": "Four even strokes",
-            "anlatim": "Play D on every count: one, two, three, four. Players think of the whamola more like drums than a bass guitar. So aim first for even, relaxed strokes.",
-            "ipucu": "Count like a drummer.",
-            "bak": "Are the strokes about equally strong?",
-            "kurtarma": "If your arm tires, hold the stick more loosely and take a break."
-          },
-          "hedef": {
-            "desen": "DDDD",
-            "tempo": 70,
-            "bolum": 1
-          }
-        }
-      ]
+     "tur": "serbest",
+     "baslik": "Adının içinde iki söz",
+     "anlatim": "Whamola tek telli bir bas çalgısıdır. Adı iki sözden doğar: sesi büken kol anlamındaki “whammy bar” ve “viola”. Atası, leğenden yapılan halk bası washtub bass sayılır. Adını iki kez söyle.",
+     "bak": "Adın hangi iki sözden geldiğini söyleyebiliyor musun?",
+     "kontrol": "Adın anlamını ve kaç teli olduğunu söyledim.",
+     "kurtarma": "Unutursan kolu düşün: adın başındaki “wham” oradan gelir.",
+     "ipucu": "Tek tel, bir kol.",
+     "en": {
+      "baslik": "Two words in its name",
+      "anlatim": "The whamola is a bass instrument with one string. Its name joins two words: “whammy bar”, the lever that bends the sound, and “viola”. It descends from the washtub bass, a folk bass built from a tub. Say the name twice.",
+      "bak": "Can you say which two words the name comes from?",
+      "kurtarma": "If you forget, think of the lever: “wham” comes from there.",
+      "ipucu": "One string, one lever."
+     }
     },
     {
-      "id": "whamola-2",
-      "enstruman": "whamola",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "Kolla ikinci ses",
-      "en": "A second note with the lever",
-      "alt": "Kolu çek, tut ve bırak",
-      "alt_en": "Pull the lever, hold it, let it go",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Kolu çek ve tut",
-          "anlatim": "T, kol çekiliyken çıkan ses demektir. Kolu az çek ve orada tut. Birde ve üçte vur, ikide ve dörtte dinle. Kolu sonuna kadar çekmene gerek yok.",
-          "bak": "Ses D’den farklı bir yükseklikte mi?",
-          "kontrol": "İki vuruşta aynı yeni ses duyuluyor.",
-          "kurtarma": "İki T farklıysa kolu tutan elini daha sakin tut.",
-          "ipucu": "Az çek, sabit tut.",
-          "en": {
-            "baslik": "Pull and hold",
-            "anlatim": "T means the note you get with the lever pulled. Pull it a little and hold it there. Strike on one and three, listen on two and four. You do not need to pull it all the way.",
-            "ipucu": "Pull a little, hold steady.",
-            "bak": "Is the note at a different height from D?",
-            "kurtarma": "If the two T notes differ, keep your lever hand calmer."
-          },
-          "hedef": {
-            "desen": "T-T-",
-            "tempo": 70,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Boşta, çekili",
-          "anlatim": "Birde kol boşta vur, üçte kol çekili vur: D, sus, T, sus. İkide kolu çek, dörtte geri bırak. Bunu iki kez yap.",
-          "bak": "Vururken kolun durmuş oluyor mu?",
-          "kontrol": "İki farklı ses sırayla geliyor.",
-          "kurtarma": "Ses kayıyorsa kolu sayının hemen başında hareket ettir.",
-          "ipucu": "İkide çek, dörtte bırak.",
-          "en": {
-            "baslik": "Rest, pulled",
-            "anlatim": "Strike with the lever at rest on one and pulled on three: D, rest, T, rest. Pull the lever on two and release it on four. Do this twice.",
-            "ipucu": "Pull on two, release on four.",
-            "bak": "Has the lever stopped moving when you strike?",
-            "kurtarma": "If the note slides, move the lever right at the start of the count."
-          },
-          "hedef": {
-            "desen": "D-T-D-T-",
-            "tempo": 70,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Boşluksuz geçiş",
-          "anlatim": "D, D, T, T çal. Bu kez kol için ayrı bir susma sayısı yok. İkinci D’den sonra kolu çabuk ama yumuşak çek.",
-          "bak": "Üçüncü vuruş sayıyla birlikte mi?",
-          "kontrol": "İki ses ikişer kez, eşit aralıkla duyuluyor.",
-          "kurtarma": "Yetişemezsen tempoyu yavaşlat, kolu sertleştirme.",
-          "ipucu": "Çabuk ama yumuşak.",
-          "en": {
-            "baslik": "Change without a gap",
-            "anlatim": "Play D, D, T, T. This time there is no silent beat for the lever. After the second D, pull the lever quickly but gently.",
-            "ipucu": "Quick but gentle.",
-            "bak": "Does the third stroke land on the count?",
-            "kurtarma": "If you are late, slow the tempo rather than jerking the lever."
-          },
-          "hedef": {
-            "desen": "DDTT",
-            "tempo": 66,
-            "bolum": 1
-          }
-        }
-      ]
+     "tur": "serbest",
+     "baslik": "Teli yukarıya kadar çiz",
+     "anlatim": "Kâğıda uzun ve ince bir gövde çiz. Altına bir köprü, boydan boya tek bir tel ekle. Tel tepede bir makaraya ve kola bağlanır. Kol telin gerginliğini değiştirir. Boyu çoğu kez çalanın boyuna yakındır.",
+     "bak": "Tel köprüden tepedeki kola kadar gidiyor mu?",
+     "kontrol": "Gövdeyi, köprüyü, teli ve kolu çizdim.",
+     "kurtarma": "Kolu nereye koyacağını bilemezsen telin en üst ucuna çiz.",
+     "ipucu": "Aşağıda köprü, yukarıda kol.",
+     "en": {
+      "baslik": "Draw the string to the top",
+      "anlatim": "Draw a long, thin body. Add a bridge near the bottom and a single string along the body. At the top the string runs to a pulley and a lever. The lever changes the tension of the string. It is often about as tall as its player.",
+      "bak": "Does the string run from the bridge to the lever at the top?",
+      "kurtarma": "If you are unsure where the lever goes, draw it at the very top of the string.",
+      "ipucu": "Bridge below, lever above."
+     }
     },
     {
-      "id": "whamola-3",
-      "enstruman": "whamola",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "Davul gibi çal",
-      "en": "Play it like a drum",
-      "alt": "Yarım vuruşlu kalıplar",
-      "alt_en": "Patterns with half beats",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Araya bir vuruş",
-          "anlatim": "“Bir ve iki ve üç ve dört ve” diye say. Her sayıda D çal, bir de ikinin “ve”sinde. Beş vuruşun hepsinde kol boşta.",
-          "bak": "Ek vuruş iki ile üçün ortasında mı?",
-          "kontrol": "Sayılar bozulmadan bir ek vuruş duyuluyor.",
-          "kurtarma": "Önce çubukla dizine vurarak dene.",
-          "ipucu": "Çubuk küçük zıplasın.",
-          "en": {
-            "baslik": "One stroke in between",
-            "anlatim": "Count “one and two and three and four and”. Play D on every number and also on the “and” of two. The lever stays at rest for all five strokes.",
-            "ipucu": "Let the stick make small bounces.",
-            "bak": "Is the extra stroke halfway between two and three?",
-            "kurtarma": "Try it first by tapping your knee with the stick."
-          },
-          "hedef": {
-            "desen": "D-DDD-D-",
-            "tempo": 66,
-            "bolum": 2
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Boşluklu kalıp",
-          "anlatim": "Bir D, bir “ve” D, ikide sus, üç D, dört sus. Yani başta iki hızlı vuruş, ortada bir boşluk var. Kol yine boşta.",
-          "bak": "İki hızlı vuruştan sonra elin gerçekten bekliyor mu?",
-          "kontrol": "İki yakın vuruş ve sonra tek vuruş duyuluyor.",
-          "kurtarma": "Boşluk kısalıyorsa ikiyi yüksek sesle söyle.",
-          "ipucu": "İki hızlı, bir yalnız.",
-          "en": {
-            "baslik": "Pattern with a gap",
-            "anlatim": "D on one, D on the “and” of one, rest on two, D on three, rest on four. So there are two quick strokes, then a gap. The lever is still at rest.",
-            "ipucu": "Two quick, one alone.",
-            "bak": "Does your hand really wait after the two quick strokes?",
-            "kurtarma": "If the gap shrinks, say “two” out loud."
-          },
-          "hedef": {
-            "desen": "DD--D---",
-            "tempo": 66,
-            "bolum": 2
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Kalıba kolu ekle",
-          "anlatim": "Aynı kalıbı çal, yalnız üçüncü sayıda kolu çek. Bir D, “ve” D, ikide sus, üçte T, dörtte sus. İkideki boşluk kolu hazırlamak içindir.",
-          "bak": "Kol üçten önce yerinde mi?",
-          "kontrol": "İki hızlı sesten sonra başka yükseklikte bir ses geliyor.",
-          "kurtarma": "Karışırsa kolu bir kenara bırakıp yalnız ritmi çal.",
-          "ipucu": "Boşlukta kol çalışır.",
-          "en": {
-            "baslik": "Add the lever",
-            "anlatim": "Play the same pattern, but pull the lever on beat three only. D on one, D on “and”, rest on two, T on three, rest on four. The gap on two is for setting the lever.",
-            "ipucu": "The lever works during the gap.",
-            "bak": "Is the lever in place before three?",
-            "kurtarma": "If it gets mixed up, leave the lever and play the rhythm alone."
-          },
-          "hedef": {
-            "desen": "DD--T---",
-            "tempo": 66,
-            "bolum": 2
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Dolu ölçü",
-          "anlatim": "Bir D, “ve” D, iki T, üç D, “ve” D, dört T. Kol her T’de çekilir, her D’den önce boşa döner. Bu kalıp bu ders için yazıldı.",
-          "bak": "Kol her D’den önce boşa dönüyor mu?",
-          "kontrol": "Aynı küçük cümle bir ölçüde iki kez duyuluyor.",
-          "kurtarma": "Yavaşla. Kol sert gidiyorsa hız fazladır.",
-          "ipucu": "D D T, D D T.",
-          "en": {
-            "baslik": "A full bar",
-            "anlatim": "D on one, D on “and”, T on two, D on three, D on “and”, T on four. The lever is pulled for every T and back at rest before every D. This pattern was written for this lesson.",
-            "ipucu": "D D T, D D T.",
-            "bak": "Is the lever back at rest before each D?",
-            "kurtarma": "Slow down. If the lever is jerky, you are too fast."
-          },
-          "hedef": {
-            "desen": "DDT-DDT-",
-            "tempo": 60,
-            "bolum": 2
-          }
-        }
-      ]
+     "tur": "ritim",
+     "baslik": "İki elin iki işi",
+     "anlatim": "Çalan, bir elinde tuttuğu çubukla tele vurur, öbür eliyle kolu oynatıp sesi değiştirir. Çalgısız dene: birde ve üçte bir elinle dizine vur. İkide ve dörtte öbür elini yavaşça ileri götürüp geri getir. Ritim alıştırmadır.",
+     "bak": "Bir elin vururken öbürü sakin mi?",
+     "kontrol": "Vuruşlar birde ve üçte, kol hareketi aralarda.",
+     "kurtarma": "Karışırsa önce yalnız vuran eli çalıştır.",
+     "ipucu": "Bir el vurur, öbürü büker.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two hands, two jobs",
+      "anlatim": "The player hits the string with a stick held in one hand and moves the lever with the other to change the pitch. Try it without the instrument: tap your knee on one and three. On two and four move your other hand slowly forward and back. The rhythm is an exercise.",
+      "bak": "Is one hand calm while the other taps?",
+      "kurtarma": "If you get mixed up, practise only the tapping hand first.",
+      "ipucu": "One hand hits, the other bends."
+     }
     },
     {
-      "id": "whamola-4",
-      "enstruman": "whamola",
-      "seviye": "Çırak",
-      "sira": 4,
-      "baslik": "Sesi bük",
-      "en": "Bend the note",
-      "alt": "Vurduktan sonra kolu oynat",
-      "alt_en": "Move the lever after the stroke",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "ritim",
-          "baslik": "Vur, sonra çek",
-          "anlatim": "X bir vuruş demektir. Birde vur. Ses sürerken iki boyunca kolu yavaşça çek, üç ve dörtte orada tut. Tek vuruştan kayan bir ses çıkar.",
-          "bak": "Ses kesilmeden yer değiştiriyor mu?",
-          "kontrol": "Bir vuruşla başlayıp kayan tek bir ses duyuluyor.",
-          "kurtarma": "Kayma duyulmuyorsa vuruştan hemen sonra başla.",
-          "ipucu": "Tek vuruş, uzun yol.",
-          "en": {
-            "baslik": "Strike, then pull",
-            "anlatim": "X means one stroke. Strike on one. While the note rings, pull the lever slowly during two, then hold it through three and four. One stroke gives you a sliding note.",
-            "ipucu": "One stroke, a long path.",
-            "bak": "Does the note change height without stopping?",
-            "kurtarma": "If you hear no slide, start pulling right after the stroke."
-          },
-          "hedef": {
-            "vurus": "X - - -",
-            "tempo": 60,
-            "olcu": 4
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Çek, vur, bırak",
-          "anlatim": "Bu kez kolu vurmadan önce çek. Birde vur, iki boyunca kolu yavaşça boşa bırak. Üçte kolu yeniden çek ve hemen vur, dörtte bırak. Kayma ters yöne gider.",
-          "bak": "Kayma önceki alıştırmanın tersi mi?",
-          "kontrol": "İki vuruşun ikisinde de ses boş telin sesine dönüyor.",
-          "kurtarma": "Kolu elinden kaçırma, yavaşça eşlik et.",
-          "ipucu": "Hazır kol, sonra vuruş.",
-          "en": {
-            "baslik": "Pull, strike, release",
-            "anlatim": "This time pull the lever before you strike. Strike on one and slowly let the lever return during two. On three, pull again and strike, then release on four. The slide goes the other way.",
-            "ipucu": "Lever ready, then strike.",
-            "bak": "Is the slide the reverse of the last exercise?",
-            "kurtarma": "Do not let the lever fly, guide it back slowly."
-          },
-          "hedef": {
-            "vurus": "X - X -",
-            "tempo": 56,
-            "olcu": 4
-          }
-        },
-        {
-          "tur": "ritim",
-          "baslik": "Titreyen ses",
-          "anlatim": "Birde vur ve iki, üç, dört boyunca kolu çok küçük hareketlerle ileri geri oynat. Beşte yeniden vur ve altı, yedi, sekizde kolu hiç oynatma. İki sesi karşılaştır.",
-          "bak": "Birinci ses dalgalanıyor, ikincisi düz mü?",
-          "kontrol": "Dalgalı ve düz iki uzun ses ayırt ediliyor.",
-          "kurtarma": "Dalga çok büyükse kolu daha az oynat.",
-          "ipucu": "Küçük hareket yeter.",
-          "en": {
-            "baslik": "A wavering note",
-            "anlatim": "Strike on one, then rock the lever back and forth in very small moves through two, three and four. Strike again on five and keep the lever still through six, seven and eight. Compare the two notes.",
-            "ipucu": "Small moves are enough.",
-            "bak": "Does the first note waver and the second stay level?",
-            "kurtarma": "If the wave is too big, move the lever less."
-          },
-          "hedef": {
-            "vurus": "X - - - X - - -",
-            "tempo": 66,
-            "olcu": 4
-          }
-        }
-      ]
+     "tur": "serbest",
+     "baslik": "Kayan bası dinle",
+     "anlatim": "Bir whamola kaydı bul. Önce çubuğun tele vurduğu anları say. Sonra vuruştan sonra yükselen ya da alçalan sesi izle: onu kol yapar. Ses telin altındaki manyetikten hoparlöre gider. Sesi kısık başlat.",
+     "bak": "Vuruş ile kaymayı ayırabildin mi?",
+     "kontrol": "Bir vuruşu ve ardından gelen kaymayı duydum.",
+     "kurtarma": "Kalabalık bir parçada zorlanıyorsan en kalın sesi izle.",
+     "ipucu": "Önce vuruş, sonra kayma.",
+     "en": {
+      "baslik": "Listen to the sliding bass",
+      "anlatim": "Find a whamola recording. First count the moments when the stick hits the string. Then follow the sound that rises or falls after the hit: the lever does that. A pickup under the string sends the sound to the speaker. Start at low volume.",
+      "bak": "Could you tell the hit from the slide?",
+      "kurtarma": "If the music is crowded, follow the lowest sound.",
+      "ipucu": "First the hit, then the slide."
+     }
     },
     {
-      "id": "whamola-5",
-      "enstruman": "whamola",
-      "seviye": "Çırak",
-      "sira": 5,
-      "baslik": "Parmakla üçüncü ses",
-      "en": "A third note with a finger",
-      "alt": "Kolu bırak, tele sapta bas",
-      "alt_en": "Leave the lever and press the string on the neck",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Tele bas",
-          "anlatim": "Elini koldan sapa indir ve tele bir parmakla bas. K, bu basılı ses demektir. Birde ve üçte vur. Kol yerinde durmuyorsa ya da sap tahtası yoksa bu dersi atla, çünkü iki elin var.",
-          "bak": "Kol sen dokunmadan yerinde duruyor mu?",
-          "kontrol": "Basılı telde aynı ses iki kez duyuluyor.",
-          "kurtarma": "Ses cılızsa tele biraz daha yakın ve sağlam bas.",
-          "ipucu": "El sapa inince kol dinlenir.",
-          "en": {
-            "baslik": "Press the string",
-            "anlatim": "Move your hand from the lever down to the neck and press the string with one finger. K means this pressed note. Strike on one and three. If the lever does not stay put or there is no fingerboard, skip this lesson: you only have two hands.",
-            "ipucu": "When the hand is on the neck, the lever rests.",
-            "bak": "Does the lever stay put without your hand?",
-            "kurtarma": "If the note is weak, press the string more firmly."
-          },
-          "hedef": {
-            "desen": "K-K-",
-            "tempo": 66,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Boş ve basılı",
-          "anlatim": "Birde boş tel, üçte basılı tel: D, sus, K, sus, sonra bir kez daha. Parmağını kaldırınca D, basınca K çıkar. Çubuklu elin hiç hız değiştirmesin.",
-          "bak": "Parmak kalkınca ses eski yerine dönüyor mu?",
-          "kontrol": "İki ayrı ses temiz biçimde ayrılıyor.",
-          "kurtarma": "Boş ses boğuksa parmağını telden tam kaldır.",
-          "ipucu": "Kaldır D, bas K.",
-          "en": {
-            "baslik": "Open and pressed",
-            "anlatim": "Open string on one, pressed string on three: D, rest, K, rest, then once more. Lifting the finger gives D, pressing gives K. Keep the stick hand at one speed.",
-            "ipucu": "Lift for D, press for K.",
-            "bak": "Does the note return when you lift the finger?",
-            "kurtarma": "If the open note is muffled, lift the finger fully clear."
-          },
-          "hedef": {
-            "desen": "D-K-D-K-",
-            "tempo": 66,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Hızlı parmak",
-          "anlatim": "D, K, D, D, K, sus: her harf ve sus yarım sayıdır, sonda iki yarım sus daha var. Yani dört sayılık bir cümle çalarsın. Önce parmağını çubuksuz dene.",
-          "bak": "Parmak ile çubuk aynı anda mı geliyor?",
-          "kontrol": "Beş vuruşluk cümle ve ardından boşluk duyuluyor.",
-          "kurtarma": "Uymuyorsa her sesi tek tek, sayısız çal.",
-          "ipucu": "Parmak ve çubuk birlikte.",
-          "en": {
-            "baslik": "Quick finger",
-            "anlatim": "D, K, D, D, K, rest: each letter and the rest last half a beat, and two more half-beat rests follow. That makes a phrase of four beats. Try the finger alone first, without the stick.",
-            "ipucu": "Finger and stick together.",
-            "bak": "Do finger and stick arrive together?",
-            "kurtarma": "If they do not match, play each note slowly with no count."
-          },
-          "hedef": {
-            "desen": "DKDDK---",
-            "tempo": 56,
-            "bolum": 2
-          }
-        }
-      ]
-    },
-    {
-      "id": "whamola-6",
-      "enstruman": "whamola",
-      "seviye": "Çırak",
-      "sira": 6,
-      "baslik": "Davulla sohbet",
-      "en": "Talk with a drum",
-      "alt": "Çağrı, cevap ve kısa parça",
-      "alt_en": "Call, response and a short piece",
-      "dk": 6,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Çağrı",
-          "anlatim": "D, D, sus, T çal ve bir arkadaşın ya da davul kaydı sana dört sayı cevap versin. Sonra yeniden çal. Whamola tek başına değil, topluluk içinde daha iyi duyulur.",
-          "bak": "Cevap verilirken dört sayıyı içinden sayıyor musun?",
-          "kontrol": "Çağrın her seferinde aynı biçimde geliyor.",
-          "kurtarma": "Arkadaşın yoksa cevabı ayağınla vur.",
-          "ipucu": "Çal, sonra dinle.",
-          "en": {
-            "baslik": "Call",
-            "anlatim": "Play D, D, rest, T and let a friend or a drum recording answer for four counts. Then play it again. The whamola makes more sense in a group than on its own.",
-            "ipucu": "Play, then listen.",
-            "bak": "Do you count four silently during the answer?",
-            "kurtarma": "If you have no partner, tap the answer with your foot."
-          },
-          "hedef": {
-            "desen": "DD-T----",
-            "tempo": 76,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Cevap",
-          "anlatim": "Şimdi cevabı sen ver: T, sus, D, D. İlk vuruşta kol çekili başlar, üçten önce boşa döner. İki kez arka arkaya çal.",
-          "bak": "Kol üçten önce boşta mı?",
-          "kontrol": "Cevap iki kez, boş telin sesiyle bitiyor.",
-          "kurtarma": "Kol geç kalırsa ikideki boşluğu uzunca say.",
-          "ipucu": "Çekili başla, boşta bitir.",
-          "en": {
-            "baslik": "Response",
-            "anlatim": "Now you give the answer: T, rest, D, D. The lever starts pulled and is back at rest before three. Play it twice in a row.",
-            "ipucu": "Start pulled, finish at rest.",
-            "bak": "Is the lever at rest before three?",
-            "kurtarma": "If the lever is late, count the rest on two carefully."
-          },
-          "hedef": {
-            "desen": "T-DDT-DD",
-            "tempo": 76,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Kısa parça",
-          "anlatim": "Çağrı ile cevabı birleştir: D D sus T, T sus D D, D D sus T, D ve üç sus. On altı sayı eder. Son sesi uzat ve kolu hiç oynatma.",
-          "bak": "On altı sayı sonunda hâlâ aynı hızda mısın?",
-          "kontrol": "Parça düz ve uzayan bir sesle bitiyor.",
-          "kurtarma": "Dağılırsa her dört sayıyı ayrı çalış.",
-          "ipucu": "Son ses düz ve uzun.",
-          "en": {
-            "baslik": "A short piece",
-            "anlatim": "Join call and response: D D rest T, T rest D D, D D rest T, D and three rests. That makes sixteen counts. Let the last note ring and do not move the lever.",
-            "ipucu": "Last note level and long.",
-            "bak": "Are you still at the same speed after sixteen counts?",
-            "kurtarma": "If it falls apart, practise each group of four alone."
-          },
-          "hedef": {
-            "desen": "DD-TT-DDDD-TD---",
-            "tempo": 76,
-            "bolum": 1
-          }
-        },
-        {
-          "tur": "serbest",
-          "baslik": "Bük, vur, sus",
-          "anlatim": "Bir dakika boyunca kendi cümleni kur. Bir kayma, bir hızlı çift vuruş ve bir boşluk kullan. Bitirince hangi bölümü yeniden çalmak istediğini seç ve onu üç kez tekrarla.",
-          "bak": "Üç öğeyi de kullandın mı?",
-          "kontrol": "Seçtiğin bölümü üç kez benzer çalıyorsun.",
-          "kurtarma": "Aklına bir şey gelmezse D D sus T ile başla.",
-          "ipucu": "Az fikir, çok tekrar.",
-          "en": {
-            "baslik": "Bend, strike, rest",
-            "anlatim": "Build your own phrase for one minute. Use one slide, one quick double stroke and one gap. When you finish, choose the part you want to hear again and repeat it three times.",
-            "ipucu": "Few ideas, many repeats.",
-            "bak": "Did you use all three elements?",
-            "kurtarma": "If nothing comes to mind, start with D D rest T."
-          }
-        }
-      ]
+     "tur": "serbest",
+     "baslik": "Bir gün karşına çıkarsa",
+     "anlatim": "Whamola az bulunur, çoğunu çalgıcılar kendisi yapar. Bir gün denersen kolu yavaş oynat: sert çekilen kol teli koparabilir. Yüzünü telden uzak tut. Durulacak yeri ve çalgının boyunu sahibine sor.",
+     "bak": "Kolun neden yavaş oynatıldığını biliyor musun?",
+     "kontrol": "Teli koparmamak için ne yapacağımı söyledim.",
+     "kurtarma": "Unutursan şunu düşün: kol teli gerer.",
+     "ipucu": "Yavaş kol, sağlam tel.",
+     "en": {
+      "baslik": "If you meet one some day",
+      "anlatim": "Whamolas are rare and most are made by musicians themselves. If you ever try one, move the lever slowly: a lever pulled hard can break the string. Keep your face away from the string. Ask the owner where to stand and how to set the height.",
+      "bak": "Do you know why the lever is moved slowly?",
+      "kurtarma": "If you forget, remember that the lever tightens the string.",
+      "ipucu": "Slow lever, safe string."
+     }
     }
-  ]
+   ]
+  }
+ ]
 }

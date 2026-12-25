@@ -1,298 +1,86 @@
 {
-  "dersler": [
+ "dersler": [
+  {
+   "id": "blaster-beam-1",
+   "enstruman": "blaster-beam",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Blaster beam ile tanış",
+   "en": "Meet the blaster beam",
+   "alt": "Metrelerce uzun, gergin telli bir kiriş",
+   "alt_en": "A beam metres long, strung with tight wires",
+   "dk": 5,
+   "adimlar": [
     {
-      "id": "blaster-beam-1",
-      "enstruman": "blaster-beam",
-      "seviye": "Çırak",
-      "sira": 1,
-      "baslik": "Dev telle tanış",
-      "en": "Meet the giant strings",
-      "alt": "Uzun kiriş, gergin teller, manyetikler",
-      "alt_en": "Long beam, tight wires, pickups",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "baslik": "Kirişin yanında dur",
-          "anlatim": "Blaster Beam, üstüne teller gerilmiş metrelerce uzun bir metal kiriştir. Ayaklar üstünde, elinin rahat yetişeceği yükseklikte durur. Yanına geç, teller önünde uzansın. Gergin tellere yüzünü yaklaştırma.",
-          "bak": "Teller elinin altında mı?",
-          "kontrol": "Kirişin yanında rahatça duruyor, tellere uzanabiliyorsun.",
-          "kurtarma": "Uzanman gerekiyorsa kirişe bir adım yaklaş.",
-          "ipucu": "Bu çalgı kucağa alınmaz.",
-          "en": {
-            "baslik": "Stand beside the beam",
-            "anlatim": "The Blaster Beam is a metal beam several metres long with wires stretched over it. It rests on supports at a convenient height for your hands. Stand beside it with the wires in front of you. Keep your face away from the tight wires.",
-            "bak": "Are the wires under your hands?",
-            "kurtarma": "If you have to stretch, step closer to the beam.",
-            "ipucu": "You do not hold this one in your lap."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Parmakla çek",
-          "anlatim": "D, bir teli gitar gibi parmağınla çekmek demek. Önce yükselticinin sesini kıs. Birde bir teli çek, sekize kadar say. Tellerin altındaki manyetikler titreşimi alır, hoparlör duyurur.",
-          "bak": "Tel titrerken elin ona değiyor mu?",
-          "kontrol": "Pes ve uzun bir ses duyuyorsun.",
-          "kurtarma": "Ses kısa kesiliyorsa teli çektikten sonra elini uzaklaştır.",
-          "ipucu": "Çek ve bırak.",
-          "hedef": {
-            "desen": "D-------",
-            "tempo": 66,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Pluck with a finger",
-            "anlatim": "D means pluck one wire with your finger, like a guitar string. First turn the amplifier down. Pluck on one and count to eight. Pickups under the wires catch the vibration and the speaker plays it.",
-            "bak": "Is your hand touching the wire while it rings?",
-            "kurtarma": "If the sound is cut short, move your hand away after plucking.",
-            "ipucu": "Pluck and let go."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "İki tel, iki ses",
-          "anlatim": "Birde bir teli, beşte yanındaki başka bir teli çek. Teller ayrı ayrı akort edildiği için sesleri değişir. Hangisi daha pes, kulağınla bul.",
-          "bak": "İkinci tel ilkinden pes mi, tiz mi?",
-          "kontrol": "İki telin farkını söyleyebiliyorsun.",
-          "kurtarma": "Fark duyulmuyorsa daha uzaktaki bir teli dene.",
-          "ipucu": "Akordu değil, farkı dinle.",
-          "hedef": {
-            "desen": "D---D---",
-            "tempo": 66,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Two wires, two sounds",
-            "anlatim": "Pluck one wire on one and a different one on five. The wires are tuned differently, so their sounds differ. Find by ear which one is lower.",
-            "bak": "Is the second wire lower or higher?",
-            "kurtarma": "If you hear no difference, try a wire further away.",
-            "ipucu": "Listen for the difference, not the tuning."
-          }
-        }
-      ]
+     "tur": "serbest",
+     "baslik": "Odaya sığmayan çalgı",
+     "anlatim": "Blaster beam, üstüne gergin teller çekilmiş uzun bir metal kiriştir. Boyu üç buçuk ile beş buçuk metre arasındadır. Bulunduğun yerde bu boyu adımlarınla göster: bir çocuğun yaklaşık yedi ile on bir adımı eder.",
+     "bak": "Başladığın ve bittiğin yer arasında bir kiriş hayal edebildin mi?",
+     "kontrol": "Çalgının boyunu adımlarımla gösterdim.",
+     "kurtarma": "Yer darsa odanın bir ucundan öbür ucuna bak ve sayıyı aklında tut.",
+     "ipucu": "Kucağa sığmaz.",
+     "en": {
+      "baslik": "Too big for the room",
+      "anlatim": "The blaster beam is a long metal beam strung with tight wires. It is between three and a half and five and a half metres long. Show that length with your steps: it is roughly seven to eleven steps for a child.",
+      "bak": "Could you picture a beam between your start and end points?",
+      "kurtarma": "If space is short, look from one end of the room to the other and keep the number in mind.",
+      "ipucu": "It does not fit on a lap."
+     }
     },
     {
-      "id": "blaster-beam-2",
-      "enstruman": "blaster-beam",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "Çubukla vur",
-      "en": "Strike with a stick",
-      "alt": "Parmak ve çubuk iki ayrı ses verir",
-      "alt_en": "Finger and stick give two different sounds",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Hafif vuruş",
-          "anlatim": "T, tellere bir çubukla vurmak demek. Birde ve beşte hafifçe vur ve çubuğu hemen kaldır. Çalgının sesi pes ve güçlüdür, sonuna kadar açma.",
-          "bak": "Çubuk telin üstünde kalıyor mu?",
-          "kontrol": "Vuruş belirgin başlıyor, ardından uğultu kalıyor.",
-          "kurtarma": "Tıkırtı çıkıyorsa çubuğu daha çabuk kaldır.",
-          "ipucu": "Bileğin düşsün, kolun değil.",
-          "hedef": {
-            "desen": "T---T---",
-            "tempo": 63,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "A light strike",
-            "anlatim": "T means strike the wires with a stick. Strike lightly on one and five and lift the stick at once. The instrument is low and powerful, so do not turn it all the way up.",
-            "bak": "Does the stick stay on the wires?",
-            "kurtarma": "If it clatters, lift the stick sooner.",
-            "ipucu": "Drop the wrist, not the arm."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Parmak ve çubuk",
-          "anlatim": "Bir elin tel çeksin, öbür elin çubuk tutsun. Birde D ile çek, beşte T ile vur. İki dokunuşun başlangıcını karşılaştır.",
-          "bak": "Hangi ses daha yumuşak başlıyor?",
-          "kontrol": "Çekilen ve vurulan sesi gözün kapalı ayırabiliyorsun.",
-          "kurtarma": "Uğultu karışıyorsa ikinci sesten önce daha uzun bekle.",
-          "ipucu": "Aynı tel, iki dil.",
-          "hedef": {
-            "desen": "D---T---",
-            "tempo": 63,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Finger and stick",
-            "anlatim": "Let one hand pluck and the other hold the stick. Pluck D on one, strike T on five. Compare how the two sounds begin.",
-            "bak": "Which one starts more softly?",
-            "kurtarma": "If the hum blurs them, wait longer before the second sound.",
-            "ipucu": "Same wire, two languages."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "İki adım, bir darbe",
-          "anlatim": "Birde ve üçte parmakla çek, beşte çubukla vur ve sekize kadar bekle. Aynı şeyi bir kez daha yap. Beklediğin yerde uğultu çalar.",
-          "bak": "Beklerken sayıyı sürdürüyor musun?",
-          "kontrol": "İki yumuşak ses ve bir güçlü darbe tekrar ediyor.",
-          "kurtarma": "Sıkışıyorsan darbeden sonra daha uzun say.",
-          "ipucu": "Boşluğu çalgı doldurur.",
-          "hedef": {
-            "desen": "D-D-T---D-D-T---",
-            "tempo": 72,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Two steps, one blow",
-            "anlatim": "Pluck on one and three, strike with the stick on five, and wait until eight. Do the same again. The hum plays in the space where you wait.",
-            "bak": "Do you keep counting while you wait?",
-            "kurtarma": "If it feels tight, count longer after the blow.",
-            "ipucu": "The instrument fills the gap."
-          }
-        }
-      ]
+     "tur": "serbest",
+     "baslik": "Sesi taşıyan manyetik",
+     "anlatim": "Kâğıda uzun bir kiriş, üstüne teller çiz. Tellerin altına elektro gitardaki gibi manyetikler ekle. Bunlar telin titreşimini hoparlöre taşır. Yerleri değiştirilince ses de değişir. Bir ok çiz: tel, manyetik, hoparlör.",
+     "bak": "Manyetikler tellerin altında mı?",
+     "kontrol": "Telden hoparlöre giden yolu çizdim.",
+     "kurtarma": "Sırayı karıştırırsan önce teli, en son hoparlörü çiz.",
+     "ipucu": "Tel, manyetik, hoparlör.",
+     "en": {
+      "baslik": "The pickup that carries the sound",
+      "anlatim": "Draw a long beam with wires on it. Under the wires add pickups like those of an electric guitar. They carry the vibration to a loudspeaker. When they are moved, the sound changes too. Draw an arrow: wire, pickup, speaker.",
+      "bak": "Are the pickups under the wires?",
+      "kurtarma": "If you mix up the order, draw the wire first and the speaker last.",
+      "ipucu": "Wire, pickup, speaker."
+     }
     },
     {
-      "id": "blaster-beam-3",
-      "enstruman": "blaster-beam",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "Boruyla yuvarla",
-      "en": "Roll with a tube",
-      "alt": "Silindir tellere sürtünce uğultu başlar",
-      "alt_en": "A cylinder on the wires starts the roar",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "serbest",
-          "baslik": "Silindiri tellere koy",
-          "anlatim": "Boş, pürüzsüz bir metal boruyu tellerin üstüne nazikçe yatır ve küçük bir mesafede yuvarla. Çalgının yapımcısı böyle silindirler kullanır. Ağır boruyu iki elinle tut, düşürme.",
-          "bak": "Boru tellerle birlikte mi titriyor?",
-          "kontrol": "Yuvarlandıkça süren bir uğultu duyuyorsun.",
-          "kurtarma": "Gıcırtı varsa daha hafif bastır.",
-          "ipucu": "Bastırma, taşı.",
-          "en": {
-            "baslik": "Rest the cylinder",
-            "anlatim": "Gently lay an empty, smooth metal tube on the wires and roll it over a small distance. The maker of the instrument uses cylinders like this. Hold a heavy tube with both hands and do not drop it.",
-            "bak": "Is the tube trembling with the wires?",
-            "kurtarma": "If it squeaks, press less.",
-            "ipucu": "Carry it, do not press."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Uzun yuvarlama",
-          "anlatim": "K, boruyu yuvarlamak demek. Birde başla ve dörde kadar bir yöne yuvarla, sonra dur ve sekize kadar dinle. Dokuzda ters yöne dön, on ikiye kadar yuvarla.",
-          "bak": "Hızın baştan sona aynı mı?",
-          "kontrol": "İki uzun, dalgalı ses ve aralarında bekleyiş var.",
-          "kurtarma": "Boru sekiyorsa daha yavaş yuvarla.",
-          "ipucu": "Yavaş hareket, büyük ses.",
-          "hedef": {
-            "desen": "K-------K-------",
-            "tempo": 66,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "A long roll",
-            "anlatim": "K means roll the tube. Start on one and roll in one direction until four, then stop and listen until eight. On nine go the other way and roll until twelve.",
-            "bak": "Is your speed the same throughout?",
-            "kurtarma": "If the tube bounces, roll more slowly.",
-            "ipucu": "Slow movement, big sound."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Yuvarla ve vur",
-          "anlatim": "Birde boruyu yuvarlamaya başla, dörtte durup tellerden kaldır. Beşte çubukla T çal ve bekle. Borunun uğultusu darbeye hazırlık olur.",
-          "bak": "Boru beşten önce tellerden ayrıldı mı?",
-          "kontrol": "Büyüyen bir uğultu ve ardından tek bir darbe var.",
-          "kurtarma": "Yetişemiyorsan yuvarlamayı üçte bitir.",
-          "ipucu": "Önce fırtına, sonra gök gürültüsü.",
-          "hedef": {
-            "desen": "K---T---",
-            "tempo": 63,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Roll, then strike",
-            "anlatim": "Start rolling the tube on one, stop on four and lift it off the wires. Play T with the stick on five and wait. The roar of the tube prepares the blow.",
-            "bak": "Did the tube leave the wires before five?",
-            "kurtarma": "If you are late, end the roll on three.",
-            "ipucu": "First the storm, then the thunder."
-          }
-        }
-      ]
+     "tur": "ritim",
+     "baslik": "Çek ve vur",
+     "anlatim": "Bu çalgının telleri parmakla çekilir ya da çubuk ve boruyla vurulur. Çalgısız dene: birde havada bir tel çeker gibi yap, üçte masaya parmağınla hafifçe vur. İkide ve dörtte bekle. Ritim bizim alıştırmamızdır.",
+     "bak": "Çekme ve vurma hareketin birbirinden farklı mı?",
+     "kontrol": "Birde çektim, üçte vurdum, aralarda bekledim.",
+     "kurtarma": "Karışırsa iki hareketi ayrı ayrı dörder kez yap.",
+     "ipucu": "Parmak çeker, çubuk vurur.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Pluck and strike",
+      "anlatim": "The wires are plucked with the fingers or struck with sticks and pipes. Try it without the instrument: on one, pretend to pluck a wire in the air; on three, tap the table lightly. Wait on two and four. The rhythm is our own exercise.",
+      "bak": "Do your pluck and strike look different?",
+      "kurtarma": "If you get mixed up, do each movement four times on its own.",
+      "ipucu": "Fingers pluck, sticks strike."
+     }
     },
     {
-      "id": "blaster-beam-4",
-      "enstruman": "blaster-beam",
-      "seviye": "Çırak",
-      "sira": 4,
-      "baslik": "Uzay gemisi yaklaşıyor",
-      "en": "The spaceship approaches",
-      "alt": "Üç dokunuşla küçük bir film sesi",
-      "alt_en": "A small film sound with three touches",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Uzaktan",
-          "anlatim": "Birde ve beşte parmakla iki hafif ses çek. Dokuzda çubukla vur ve on altıya kadar bekle. Bu çalgı bir uzay filminin gizemli konuğunu seslendirmesiyle ünlendi.",
-          "bak": "İlk iki ses gerçekten hafif mi?",
-          "kontrol": "İki uzak ses, bir yakın darbe duyuyorsun.",
-          "kurtarma": "Beklemek uzunsa sayıları parmağınla göster.",
-          "ipucu": "Sessizlik gerilimi büyütür.",
-          "hedef": {
-            "desen": "D---D---T-------",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "From far away",
-            "anlatim": "Pluck two soft sounds on one and five. Strike with the stick on nine and wait until sixteen. This instrument became famous as the voice of a mysterious visitor in a space film.",
-            "bak": "Are the first two sounds really soft?",
-            "kurtarma": "If the wait is long, show the counts on your fingers.",
-            "ipucu": "Silence builds the tension."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Yakından",
-          "anlatim": "Birde boruyu yuvarlamaya başla ve altıya kadar sürdür. Dokuzda çubukla vur, on üçte tek bir teli parmakla çek ve sönmesini bekle.",
-          "bak": "Boruyu bırakıp çubuğa zamanında geçtin mi?",
-          "kontrol": "Uğultu, darbe ve tek ses sırayla geliyor.",
-          "kurtarma": "Geçiş zorsa boruyu dörtte kaldır.",
-          "ipucu": "Büyükten küçüğe.",
-          "hedef": {
-            "desen": "K-------T---D---",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Close up",
-            "anlatim": "Start rolling the tube on one and keep it going until six. Strike with the stick on nine, then pluck a single wire on thirteen and let it fade.",
-            "bak": "Did you change from tube to stick in time?",
-            "kurtarma": "If the change is hard, lift the tube on four.",
-            "ipucu": "From big to small."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Bütün sahne",
-          "anlatim": "İki bölümü birleştir: otuz iki sayı. Uzaktan bölümünü hafif, yakından bölümünü biraz daha güçlü çal. Son tel sönene kadar kıpırdama. Uzun çalıştıysan kulaklarını dinlendir.",
-          "bak": "Bölümler arasında sayı aktı mı?",
-          "kontrol": "Sahne uzaktan başlıyor, yaklaşıyor ve sönüyor.",
-          "kurtarma": "Uzunsa on altı sayılık iki parça olarak çalış.",
-          "ipucu": "Son sesin bitişi de sahnenin içinde.",
-          "hedef": {
-            "desen": "D---D---T-------K-------T---D---",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "The whole scene",
-            "anlatim": "Join the two parts: thirty-two counts. Play the far part softly and the close part a little stronger. Stay still until the last wire fades. After a long session, rest your ears.",
-            "bak": "Did the count keep flowing between parts?",
-            "kurtarma": "If it is long, practise it as two halves of sixteen.",
-            "ipucu": "The end of the last sound belongs to the scene."
-          }
-        }
-      ]
+     "tur": "serbest",
+     "baslik": "Uzay gemisinin sesi",
+     "anlatim": "Blaster beam, 1979 yapımı bir uzay filminin gizemli konuğu V’ger’i seslendirmesiyle ünlendi. Sesi çok kalındır; karanlık ve ürkütücü diye anlatılır. Kısık sesle bir kaydını dinle ve aklına gelen resmi tek sözcükle söyle.",
+     "bak": "Sesin en kalın yerini duyabildin mi?",
+     "kontrol": "Dinledim ve sesi bir sözcükle anlattım.",
+     "kurtarma": "Küçük hoparlörde kalın ses kaybolur, kulaklığı kısık sesle dene.",
+     "ipucu": "Kalın, karanlık, uzun.",
+     "en": {
+      "baslik": "The sound of a spaceship",
+      "anlatim": "The blaster beam became famous as the voice of V’ger, the mysterious visitor of a 1979 space film. Its tone is very low and is described as dark and sinister. Listen to a recording at low volume and name the picture it gives you in one word.",
+      "bak": "Could you hear the lowest part of the sound?",
+      "kurtarma": "Small speakers lose low sounds, so try headphones at low volume.",
+      "ipucu": "Low, dark, long."
+     }
     }
-  ]
+   ]
+  }
+ ]
 }

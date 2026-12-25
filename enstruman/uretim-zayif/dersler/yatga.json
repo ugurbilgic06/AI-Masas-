@@ -150,25 +150,25 @@
     },
     {
      "tur": "nota",
-     "baslik": "Birer tel atla",
-     "anlatim": "Bu kez araya boşluk koy: La, Mi, Sol, Re, Mi, Do. Her ses bir sayı, son Do üç sayı. Elin atlarken gözün gideceğin telde olsun.",
+     "baslik": "Atla ve geri dön",
+     "anlatim": "Bu kez bir tel atlayarak in, bir tel geri dön: La, Mi, Sol, Re, Mi, Do. Her ses bir sayı, son Do üç sayı. Elin atlarken gözün gideceğin telde olsun.",
      "bak": "Gözün elinden önce tele varıyor mu?",
      "kontrol": "Altı ses de temiz, atlarken ses çarpmıyor.",
      "kurtarma": "İki telin arasında kalıyorsan ilk üç sesi ayrı çalış.",
      "ipucu": "Önce göz, sonra el.",
      "en": {
-      "baslik": "Skip a string",
-      "anlatim": "This time leave gaps: A, E, G, D, E, C. One count each, and three counts for the last C. Keep your eyes on the string you are going to.",
+      "baslik": "Skip and step back",
+      "anlatim": "This time skip one string going down, then step back one: A, E, G, D, E, C. One count each, and three counts for the last C. Keep your eyes on the string you are going to.",
       "bak": "Do your eyes reach the string before your hand?",
       "kurtarma": "If you land between strings, practise the first three notes alone.",
       "ipucu": "Eyes first, hand second.",
-      "yer": "Skipping one string"
+      "yer": "Skip one string, step back one"
      },
      "hedef": {
       "notalar": "A4 E4 G4 D4 E4 C4",
       "sureler": "1 1 1 1 1 3",
       "tempo": 56,
-      "yer": "Bir tel atlayarak"
+      "yer": "Bir tel atla, bir tel geri dön"
      }
     }
    ]
