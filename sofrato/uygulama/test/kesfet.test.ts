@@ -43,6 +43,17 @@ describe("keşfet araması", () => {
     expect(sefTarifiOner("falafel", [])).toBe(true);
   });
 
+  it("Çince, Japonca ve Korecede iki harfli yemek adı da yazdırılır; yalnız işaret ya da rakam yazdırılmaz", () => {
+    for (const ad of ["寿司", "炒饭", "김밥"]) expect(sefTarifiOner(ad, [])).toBe(true);
+    for (const ad of ["寿", "???", "12345", "🍕🍕🍕"]) expect(sefTarifiOner(ad, [])).toBe(false);
+  });
+
+  it("Çince ve Japoncada malzemenin ortasındaki sözcük de bulunur, Taycada ve Türkçede kelime başı aranır", () => {
+    const p = { ...bul("mercimek-corbasi"), baslik: "x", alt: "", malzemeler: [{ ad: "溶かしバター" }, { ad: "无盐黄油" }, { ad: "ขนมปัง" }, { ad: "pastırma" }] } as Tarif;
+    for (const sorgu of ["バター", "黄油"]) expect(tarifAra([p], raflar, { ...bosSecim(), sorgu })).toHaveLength(1);
+    for (const sorgu of ["นม", "tırma"]) expect(tarifAra([p], raflar, { ...bosSecim(), sorgu })).toHaveLength(0);
+  });
+
   it("her kelime bir yerde geçmeli; uymayan sorgu boş döner", () => {
     expect(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "yumurta palamut" })).toEqual([]);
     expect(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "zzz" })).toEqual([]);

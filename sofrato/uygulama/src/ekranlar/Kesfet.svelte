@@ -208,6 +208,7 @@
             placeholder={t("Tarif ya da malzeme ara")}
             enterkeyhint="search"
             autocomplete="off"
+            maxlength={60}
             oninput={() => { hata = ""; basaKaydir("kesfet"); }}
             onkeydown={(event) => {
               if (eylemTusuMu(event)) {

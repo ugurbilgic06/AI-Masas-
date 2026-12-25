@@ -45,6 +45,12 @@ export function sadelestir(s: string): string {
     .trim();
 }
 
+// Çin ve Japon yazısında sözcükler boşlukla ayrılmaz: "溶かしバター" içindeki "バター" kelime başında durmaz. Tay yazısı
+// da ayırmaz, ama orada parça aramak yanıltır ("นม" süt, "ขนมปัง" ekmek); kelime başı aranır.
+const BITISIK_YAZI = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+// Çin, Japon ve Kore yazısında yemek adı iki harf olabilir ("寿司", "김밥").
+const KISA_AD = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+
 /** Bir seçim süzgeci açık mı (sorgu ve raf hariç). */
 export const suzgecVar = (s: Secim) => s.sure !== null || s.seviye !== null || s.diyet !== null || s.favori;
 
@@ -70,7 +76,7 @@ function puan(p: Tarif, kelimeler: string[], rafAdlari: Map<string, string>): nu
   const raf = p.desen ? "" : " " + sadelestir([p.raf, ...(p.raflar ?? [])].map((r) => (r ? rafAdlari.get(r) ?? "" : "")).join(" "));
   let toplam = 0;
   for (const k of kelimeler) {
-    const bas = " " + k;
+    const bas = [...k].length > 1 && BITISIK_YAZI.test(k) ? k : " " + k;
     const p1 = baslik.includes(bas) ? 8 : baslik.includes(k) ? 5 : 0;
     const p2 = alt.includes(bas) ? 3 : 0;
     const p3 = malzeme.includes(bas) ? 3 : 0;
@@ -98,10 +104,11 @@ export function tarifAra(tarifler: Tarif[], raflar: Raf[], s: Secim, favoriler: 
     .map((x) => x.p);
 }
 
+/** Aranan yemek listede yoksa şefe yazdırılabilir. Yalnız noktalama, rakam ya da emoji yemek adı sayılmaz. */
 export function sefTarifiOner(sorgu: string, sonuclar: Tarif[]): boolean {
   const q = sorgu.trim();
   const ad = sadelestir(q);
-  return [...q].length >= 3 && !sonuclar.some((p) => sadelestir(p.baslik) === ad);
+  return [...q].length >= (KISA_AD.test(q) ? 2 : 3) && /\p{L}/u.test(ad) && !sonuclar.some((p) => sadelestir(p.baslik) === ad);
 }
 
 export type RafOzeti = { raf: Raf; sayi: number; kapak: Tarif | null };
