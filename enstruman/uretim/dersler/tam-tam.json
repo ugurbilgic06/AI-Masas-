@@ -1,0 +1,410 @@
+{
+  "dersler": [
+    {
+      "id": "tam-tam-1",
+      "enstruman": "tam-tam",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk çınlama",
+      "en": "The first ring",
+      "alt": "Askıyı kontrol et ve tek vuruşu dinle.",
+      "alt_en": "Check the suspension and listen to one stroke.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Askıya bak",
+          "anlatim": "Küçük, standa asılı bir orkestra tam-tamıyla başlıyoruz. Sabit bir notası yok, akort gerekmez. Çalmadan önce askı ipine ve standa bak.",
+          "bak": "İp yıpranmış mı, stand sallanıyor mu?",
+          "kontrol": "İp sağlam görünüyor ve stand sabit duruyor.",
+          "kurtarma": "İp aşınmışsa ya da stand oynuyorsa çalma. Ağır diski tek başına kaldırma, yardım iste.",
+          "ipucu": "Önce ip ve stand.",
+          "en": {
+            "baslik": "Check the cord",
+            "anlatim": "We’ll start with a small orchestral tam-tam hanging on a stand. It has no fixed pitch and needs no tuning. Before playing, inspect the cord and stand.",
+            "ipucu": "Check the cord and stand first.",
+            "bak": "Is the cord frayed or the stand wobbling?",
+            "kurtarma": "If the cord is worn or the stand moves, don’t play. Ask for help lifting the heavy disc."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tokmağı hazırla",
+          "anlatim": "Çalgının boyuna uygun, yumuşak keçe kaplı bir tam-tam tokmağı al. Diskin merkezinden bir el eni kadar aşağıyı hedefle. Henüz vurma.",
+          "bak": "Tokmağın başı merkezin altında mı?",
+          "kontrol": "Tokmağın başı merkezin yaklaşık bir el eni altında, metalden ayrı duruyor.",
+          "kurtarma": "Hedef kenara çok yakınsa merkeze doğru birkaç santim dön.",
+          "ipucu": "Ortayı bul, bir el eni aşağı in.",
+          "en": {
+            "baslik": "Get the mallet ready",
+            "anlatim": "Take a soft felt-covered tam-tam mallet sized for your instrument. Aim one hand width below the centre of the disc. Hold off on striking.",
+            "ipucu": "Find the centre and move down one hand width.",
+            "bak": "Is the mallet head below the centre?",
+            "kurtarma": "If the target is too close to the rim, move a few centimetres back towards the centre."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir kez dokun",
+          "anlatim": "İşitmeni korumak için hafif çal. Seçtiğin yere tokmakla çok hafifçe bir kez vur ve tokmağı hemen geri çek. Ses kaybolana kadar dinle.",
+          "bak": "Tokmak vuruştan sonra metalden ayrılıyor mu?",
+          "kontrol": "Tek bir vuruş duyuluyor, ardından çınlama azalıyor.",
+          "kurtarma": "Ses hemen kesilirse tokmağı yüzeyde bekletme. Ses rahatsız ederse dur.",
+          "ipucu": "Vur, çek, dinle.",
+          "en": {
+            "baslik": "Tap once",
+            "anlatim": "Play softly to protect your hearing. Tap your spot very lightly once and draw the mallet straight back. Listen until the sound fades.",
+            "ipucu": "Tap, pull back and listen.",
+            "bak": "Does the mallet leave the metal after the tap?",
+            "kurtarma": "If the sound cuts off, avoid resting the mallet on the surface. Stop if the sound feels uncomfortable."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tam-tam-2",
+      "enstruman": "tam-tam",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sesin en dolgun olduğu yer",
+      "en": "The fullest sound",
+      "alt": "İki yakın noktayı aynı hafif vuruşla karşılaştır.",
+      "alt_en": "Compare two nearby spots with the same light stroke.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Başlangıç noktasını dinle",
+          "anlatim": "Merkezin bir el eni altına hafifçe vur. Tokmağı çekince ilk dokunuşun ardından gelen uğultuya kulak ver.",
+          "bak": "İlk dokunuştan sonra nasıl bir ses kalıyor?",
+          "kontrol": "Vuruşun başlangıcı ve ardından uzayan ses ayırt ediliyor.",
+          "kurtarma": "İlk ses baskınsa yeniden vurmadan biraz daha dinle.",
+          "ipucu": "Uğultuyu aklında tut.",
+          "en": {
+            "baslik": "Listen at the starting spot",
+            "anlatim": "Tap lightly one hand width below the centre. Pull back and listen for the hum that follows the initial tap.",
+            "ipucu": "Remember the hum.",
+            "bak": "What sound remains after the initial tap?",
+            "kurtarma": "If the attack stands out, listen a little longer before striking again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Biraz aşağı in",
+          "anlatim": "Ses sönünce başlangıç noktasından yaklaşık iki santim aşağıya, alt kenara doğru kay. Aynı tokmakla aynı hafiflikte bir kez vur.",
+          "bak": "Vuruş yeri değişirken vuruş hafif kalıyor mu?",
+          "kontrol": "Yeni vuruş öncekinin biraz altında ve yine hafif.",
+          "kurtarma": "Kenara geldiysen başlangıç noktasına dön ve oradan iki santim yukarı, merkeze doğru dene.",
+          "ipucu": "Yalnızca yeri değiştir.",
+          "en": {
+            "baslik": "Move down a little",
+            "anlatim": "Once the sound fades, move about two centimetres down from the starting spot towards the lower rim. Tap once just as softly with the same mallet.",
+            "ipucu": "Change only the spot.",
+            "bak": "Does the stroke stay soft as the spot changes?",
+            "kurtarma": "If you reach the rim, return to the starting spot and try two centimetres up towards the centre instead."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yerini seç",
+          "anlatim": "Sesler arasında bekleyerek iki noktayı sırayla tekrar dene. Hangisinde daha dolgun bir uğultu duyuyorsan bundan sonra oraya vur.",
+          "bak": "Hangi noktada uğultu daha dolgun geliyor?",
+          "kontrol": "Tokmak seçilen noktaya geri geliyor.",
+          "kurtarma": "Fark duymuyorsan ilk noktayı kullan. Daha sert vurman gerekmez.",
+          "ipucu": "Merkeze olan uzaklığı hatırla.",
+          "en": {
+            "baslik": "Choose your spot",
+            "anlatim": "Try both spots again in order, letting each sound fade. Use the spot with the fuller hum from now on.",
+            "ipucu": "Remember the distance from the centre.",
+            "bak": "Where does the hum sound fuller?",
+            "kurtarma": "If they sound alike, use the first spot. There’s no need to hit harder."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tam-tam-3",
+      "enstruman": "tam-tam",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Çınlamayı bitir",
+      "en": "End the ring",
+      "alt": "Sesin süresini boş elinle belirle.",
+      "alt_en": "Use your free hand to control how long the sound lasts.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sesi serbest bırak",
+          "anlatim": "Seçtiğin noktaya hafifçe vur ve tokmağı çek. Yavaşça dörde kadar sayarken iki elini de diskten uzak tut.",
+          "bak": "Sayarken elin metale değiyor mu?",
+          "kontrol": "Ses kendiliğinden azalıyor.",
+          "kurtarma": "Çınlama erken kesilirse tokmağın da diskten ayrıldığını kontrol et.",
+          "ipucu": "Sesi kendi hâline bırak.",
+          "en": {
+            "baslik": "Let it ring",
+            "anlatim": "Tap your chosen spot lightly and pull back. Keep both hands clear of the disc as you count slowly to four.",
+            "ipucu": "Let the sound fade on its own.",
+            "bak": "Does your hand touch the metal as you count?",
+            "kurtarma": "If the ring cuts off early, check that the mallet is clear of the disc too."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üçte sustur",
+          "anlatim": "Birde hafifçe vurup tokmağı çek. İkide dinle. Üçte boş elini küçük tam-tamın yüzeyine yumuşakça koy ve ses sönene kadar tut. Buna susturma denir.",
+          "bak": "Elin değdiğinde çınlama nasıl değişiyor?",
+          "kontrol": "El temas edince ses belirgin biçimde azalıyor.",
+          "kurtarma": "Elinden bir vurma sesi gelirse yüzeye daha yavaş yaklaş.",
+          "ipucu": "Birde vur, üçte dokun.",
+          "en": {
+            "baslik": "Damp on three",
+            "anlatim": "Tap softly on one and pull back. Listen on two. On three, gently rest your free hand on the face of the small tam-tam until the sound dies away. This is called damping.",
+            "ipucu": "Strike on one, touch on three.",
+            "bak": "How does the ring change when your hand touches the disc?",
+            "kurtarma": "If your hand makes a slap, bring it to the surface more slowly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa bir ses çıkar",
+          "anlatim": "Elini diskten kaldır. Hafifçe vur, tokmağı çek ve hemen boş elinle sustur. Bu sesi üçte susturduğun sesle karşılaştır.",
+          "bak": "Elin tokmak ayrıldıktan hemen sonra mı değiyor?",
+          "kontrol": "Çınlama önceki denemeden daha kısa sürüyor.",
+          "kurtarma": "Vuruş hiç duyulmuyorsa elini biraz daha geç koy.",
+          "ipucu": "Önce tokmak ayrılır, sonra el değer.",
+          "en": {
+            "baslik": "Make a short sound",
+            "anlatim": "Lift your hand off the disc. Tap softly, pull the mallet back and damp immediately with your free hand. Compare this sound with the one you damped on three.",
+            "ipucu": "Mallet off first, then hand on.",
+            "bak": "Does your hand touch just after the mallet leaves?",
+            "kurtarma": "If you can’t hear the tap at all, place your hand a little later."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tam-tam-4",
+      "enstruman": "tam-tam",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dört sayıda iki vuruş",
+      "en": "Two strokes in four beats",
+      "alt": "Çınlama sürerken eşit aralıklarla say.",
+      "alt_en": "Count evenly as the sound rings on.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Birde çal",
+          "anlatim": "D hafif bir vuruş demek. Her çizgide bir sayı bekle, yeniden vurma. Birde çal, iki, üç, dört diye eşit aralıklarla say. Ses çınlasın.",
+          "bak": "Çizgilerde tokmak diskten ayrı mı?",
+          "kontrol": "Birde tek vuruş duyuluyor, sayım sürüyor.",
+          "kurtarma": "Saymayı unutursan önce çalmadan dörde kadar say.",
+          "ipucu": "Çizgide de say.",
+          "en": {
+            "baslik": "Play on one",
+            "anlatim": "D means a light stroke. Count one beat for each dash without striking again. Play on one and count two, three, four evenly. Let the sound ring.",
+            "ipucu": "Keep counting on each dash.",
+            "bak": "Is the mallet clear of the disc during the dashes?",
+            "kurtarma": "If you lose count, count to four without playing first."
+          },
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte yeniden çal",
+          "anlatim": "Birde ve üçte aynı noktaya hafifçe vur. İkide ve dörtte yeni vuruş yapma. Arada elinle susturma.",
+          "bak": "İki ve dört sayıları da aynı uzunlukta mı?",
+          "kontrol": "İkinci vuruş, iki sayısından sonra geliyor.",
+          "kurtarma": "Üç erken geliyorsa ikiyi yüksek sesle söyle.",
+          "ipucu": "Vur, bekle, vur, bekle.",
+          "en": {
+            "baslik": "Play again on three",
+            "anlatim": "Tap the same spot softly on one and three. Skip two and four. Let the disc ring between strokes.",
+            "ipucu": "Tap, wait, tap, wait.",
+            "bak": "Do two and four last as long as the other beats?",
+            "kurtarma": "If three comes early, say two out loud."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkide başla",
+          "anlatim": "Bu kez biri sesli sayıp bekle. İkide vur, üçte bekle, dörtte vur. Son vuruşun çınlamasını dinle.",
+          "bak": "Birde tokmak bekliyor mu?",
+          "kontrol": "İlk vuruş ikide, sonraki dörtte duyuluyor.",
+          "kurtarma": "Birde vuruyorsan önce bekle, vur, bekle, vur diye söyle.",
+          "ipucu": "Önce say, sonra çal.",
+          "en": {
+            "baslik": "Start on two",
+            "anlatim": "This time, say one aloud and wait. Tap on two, wait on three and tap on four. Listen to the final ring.",
+            "ipucu": "Count first, then play.",
+            "bak": "Does the mallet wait on one?",
+            "kurtarma": "If you strike on one, say wait, tap, wait, tap first."
+          },
+          "hedef": {
+            "desen": "-D-D",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tam-tam-5",
+      "enstruman": "tam-tam",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Hafif vuruşlarla vurgu",
+      "en": "Accents at low volume",
+      "alt": "Aynı noktada iki farklı ses şiddeti dene.",
+      "alt_en": "Try two volume levels at the same spot.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Seçtiğin noktaya çok hafif vur. Ses sönünce aynı yere biraz daha belirgin vur. İki ses de kulağına rahat gelsin.",
+          "bak": "İki vuruş aynı yere mi geliyor?",
+          "kontrol": "İkinci ses biraz daha güçlü duyuluyor.",
+          "kurtarma": "Fark belirsizse ilk vuruşu hafiflet. Ses rahatsız ederse dur.",
+          "ipucu": "Küçük bir fark yeter.",
+          "en": {
+            "baslik": "Compare two sounds",
+            "anlatim": "Tap your spot very softly. Once the sound fades, give the same spot a slightly clearer stroke. Keep both sounds comfortable to hear.",
+            "ipucu": "A small difference is enough.",
+            "bak": "Do both strokes land on the same spot?",
+            "kurtarma": "If the difference is unclear, soften the first stroke. Stop if the sound feels uncomfortable."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İlk vuruşu öne çıkar",
+          "anlatim": "D yine vuruş, çizgi bekleme demek. Birde biraz belirgin, üçte çok hafif çal. İkide ve dörtte çınlamayı dinle.",
+          "bak": "Üçteki dokunuş daha hafif mi?",
+          "kontrol": "Birdeki vuruşun başlangıcı daha belirgin duyuluyor.",
+          "kurtarma": "Sesler birbirini örtüyorsa daha yavaş say ve birdeki vuruşu da hafiflet.",
+          "ipucu": "Vuruşun başladığı anı dinle.",
+          "en": {
+            "baslik": "Bring out the first stroke",
+            "anlatim": "D still means strike and a dash means wait. Play a little more clearly on one and very softly on three. Listen to the ring on two and four.",
+            "ipucu": "Listen to the start of each stroke.",
+            "bak": "Is the tap on three lighter?",
+            "kurtarma": "If the sounds overlap too much, count more slowly and soften the stroke on one as well."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vurguyu üçe taşı",
+          "anlatim": "Çınlama bitince yeniden say. Bu kez birde çok hafif, üçte biraz daha belirgin çal. Dörtte bekle.",
+          "bak": "Vurgu değişince sayım hızlanıyor mu?",
+          "kontrol": "Üçteki vuruş öne çıkıyor ve sayım düzenli sürüyor.",
+          "kurtarma": "Acele ediyorsan çalmadan say ve üçü biraz daha belirgin söyle.",
+          "ipucu": "Aynı tempo, yeni vurgu.",
+          "en": {
+            "baslik": "Move the accent to three",
+            "anlatim": "When the ring fades, count again. This time play very softly on one and a little more clearly on three. Wait on four.",
+            "ipucu": "Same tempo, new accent.",
+            "bak": "Does the count speed up as the accent shifts?",
+            "kurtarma": "If you rush, count without playing and give the word three a little emphasis."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tam-tam-6",
+      "enstruman": "tam-tam",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Question and answer",
+      "alt": "İki kısa ritmi birleştir ve son sesi sustur.",
+      "alt_en": "Join two short rhythms and damp the final sound.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "D gördüğünde vur, çizgide bekle. Birde çok hafif, üçte biraz daha belirgin çal. Dörtte sesin uzamasına izin ver.",
+          "bak": "Üçteki vurgu dörde taşıyor mu?",
+          "kontrol": "Dörtte yeni bir vuruş olmadan çınlama sürüyor.",
+          "kurtarma": "Dörtte elin diske gidiyorsa sayım bitene kadar elini uzakta tut.",
+          "ipucu": "Soru açık kalsın.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Strike on D and wait on each dash. Play very softly on one and a little more clearly on three. Let the sound ring on four.",
+            "ipucu": "Let the question hang.",
+            "bak": "Does the accent on three ring into four?",
+            "kurtarma": "If your hand moves to the disc on four, keep it clear until the count ends."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Yeniden birden dörde say. Birde bekle, ikide hafif vur, üçte dinle. Dörtte boş elinle sustur.",
+          "bak": "Dörtte yalnızca boş elin mi değiyor?",
+          "kontrol": "İkide başlayan ses dörtte el temasıyla azalıyor.",
+          "kurtarma": "Erken susturuyorsan üçü söylerken elini diskten ayrı tut.",
+          "ipucu": "İkide vur, dörtte sustur.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Count from one to four again. Wait on one, tap softly on two and listen on three. Damp with your free hand on four.",
+            "ipucu": "Tap on two, damp on four.",
+            "bak": "Does only your free hand touch on four?",
+            "kurtarma": "If you damp too soon, keep your hand clear as you say three."
+          },
+          "hedef": {
+            "desen": "-D--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek seferde çal",
+          "anlatim": "Ara vermeden iki kez dörde kadar say. İlk grupta birde çok hafif, üçte biraz daha belirgin vur. İkinci grupta yalnız ikide hafif vur. İkinci grubun dördünde elinle sustur.",
+          "bak": "İlk grubun dördünde ve ikinci grubun birinde tokmak bekliyor mu?",
+          "kontrol": "Sorudan sonra iki sayı boyunca yeni vuruş yok. Cevabın sonunda ses kısılıyor.",
+          "kurtarma": "Gruplar karışırsa önce ritmi söyle. Vur, bekle, vur, bekle. Bekle, vur, dinle, sustur.",
+          "ipucu": "Dört ve bir boyunca bekle.",
+          "en": {
+            "baslik": "Play it through",
+            "anlatim": "Count to four twice without pausing. In the first group, play very softly on one and a little more clearly on three. In the second group, tap softly only on two. Damp by hand on four of the second group.",
+            "ipucu": "Wait through four and one.",
+            "bak": "Does the mallet wait on four of the first group and one of the second?",
+            "kurtarma": "If you mix up the groups, speak the rhythm first. Tap, wait, tap, wait. Wait, tap, listen, damp."
+          },
+          "hedef": {
+            "desen": "D-D--D--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

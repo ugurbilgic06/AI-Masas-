@@ -1,0 +1,419 @@
+{
+  "dersler": [
+    {
+      "id": "handbell-1",
+      "enstruman": "handbell",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk Do sesi",
+      "en": "Your first C",
+      "alt": "Çanı seç, tut ve bir kez çal",
+      "alt_en": "Choose, hold and ring one bell",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki çanı ayır",
+          "anlatim": "İki oktavlık, 25 çanlı İngiliz tipi el çanı seti kullanacağız. Çalmadan önce setin çizelgesinden çanların akordunu kontrol et. Çanları kumaş kaplı sünger serili bir masaya koy ve metal gövdelere çıplak elle dokunma. Yazılı Si4 (B4) solda, Do5 (C5) sağda olsun. Çanlar bir oktav tiz duyulur. Si4’ten Si5, Do5’ten Do6 duyarsın.",
+          "bak": "Do çanının numarası 5 mi?",
+          "kontrol": "Solda B4, sağda C5 görünüyor.",
+          "kurtarma": "Do5 ile Do6’yı karıştırırsan çizelgede Si4’ün hemen üstündeki Do’yu bul ve C5 yazan çanı seç.",
+          "ipucu": "Sağdaki çan yazılı Do5.",
+          "en": {
+            "baslik": "Pick out two bells",
+            "anlatim": "We’ll use a two-octave set of 25 English handbells. Before playing, check the pitches against the set’s chart. Rest the bells on a fabric-covered foam pad on the table and avoid touching the metal with bare hands. Put written B4 on the left and C5 on the right. The bells sound an octave higher. B4 sounds B5 and C5 sounds C6.",
+            "ipucu": "The bell on the right is written C5.",
+            "bak": "Is the C bell numbered 5?",
+            "kurtarma": "If you mix up C5 and C6, find the C just above B4 on the chart and choose the bell marked C5."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sapı kavra",
+          "anlatim": "Do5’i sağ eline al. Saptaki çan simgesi sana baksın. Sapı koruyucu diskin hemen altından kavra. Disk başparmağınla işaret parmağına otursun. Diğer parmakların sapa hafifçe değsin.",
+          "bak": "Parmakların sapın dışında mı?",
+          "kontrol": "Disk elin üzerinde, parmaklar sapın dışında.",
+          "kurtarma": "Parmaklarını halkadan geçirdiysen çanı masaya koyup sapı dıştan kavra.",
+          "ipucu": "Diski başparmağınla işaret parmağın taşısın.",
+          "en": {
+            "baslik": "Grip the handle",
+            "anlatim": "Pick up C5 in your right hand with the bell symbol facing you. Grip just below the handguard. Rest the guard on your thumb and index finger. Let the other fingers touch the handle lightly.",
+            "ipucu": "Support the guard with your thumb and index finger.",
+            "bak": "Are your fingers outside the handle loop?",
+            "kurtarma": "If your fingers are through the loop, put the bell down and grip from the outside."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Omuzda hazırlan",
+          "anlatim": "Sağ ön kolunu masaya paralel tut. Bileğini ön kolunla aynı hizada tutarak çanı kaldır. Çanın ağız kenarını sağ omzuna hafifçe değdir.",
+          "bak": "Bileğin yana bükülüyor mu?",
+          "kontrol": "Çan sağ omza değiyor, bilek ön kolla aynı hizada.",
+          "kurtarma": "Bileğin bükülürse kolunu indirip yeniden hizala.",
+          "ipucu": "Kenarı omzuna hafifçe değdir.",
+          "en": {
+            "baslik": "Get ready at the shoulder",
+            "anlatim": "Hold your right forearm parallel to the table. Keep your wrist in line with your forearm as you lift the bell. Touch the rim lightly to your right shoulder.",
+            "ipucu": "Touch the rim lightly to your shoulder.",
+            "bak": "Does your wrist bend sideways?",
+            "kurtarma": "If your wrist bends, lower your arm and line it up again."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tek bir Do",
+          "anlatim": "Sağ kolunla aşağı ve öne doğru bir yay çiz. Yayın öndeki en alt noktasında sapı avucuna doğru hafifçe sık. İçteki tokmak çana vurunca parmaklarını gevşet. Daireyi tamamlayıp çanı sağ omzunda sustur.",
+          "bak": "Tek bir vuruş duyuyor musun?",
+          "kontrol": "Bir Do duyuluyor ve omuzda kesiliyor.",
+          "kurtarma": "Ses çıkmazsa simgeyi kendine çevir ve önde sapı biraz daha sık. Bileğini savurma.",
+          "ipucu": "Önde çal, omuzda sustur.",
+          "en": {
+            "baslik": "One clear C",
+            "anlatim": "Sweep your right arm down and forward. At the lowest point in front, squeeze the handle gently into your palm. Relax your fingers as the clapper strikes. Complete the circle and stop the sound at your right shoulder.",
+            "ipucu": "Ring out front and damp at the shoulder.",
+            "bak": "Do you hear a single strike?",
+            "kurtarma": "If there’s no sound, turn the symbol toward you and squeeze a little more out front. Avoid flicking your wrist."
+          },
+          "hedef": {
+            "notalar": "C6",
+            "tempo": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "handbell-2",
+      "enstruman": "handbell",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Ses ne zaman biter?",
+      "en": "When does the sound end?",
+      "alt": "Do sesini bir ve iki vuruş uzat",
+      "alt_en": "Let C ring for one and two beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İkiye kadar dinle",
+          "anlatim": "Yavaşça bir, iki, üç, dört diye say. Sağdaki Do’yu birde çal. İkide çan hâlâ omzundan uzakta olsun. Üçte sağ omzuna değdir ve dördüncü vuruşta sessiz kal.",
+          "bak": "İkide ses sürüyor mu?",
+          "kontrol": "Do ikide sürüyor, üçte kesiliyor.",
+          "kurtarma": "Erken kesilirse dönüşte daha geniş bir yay çiz.",
+          "ipucu": "Üçte omza dön.",
+          "en": {
+            "baslik": "Listen through beat two",
+            "anlatim": "Count slowly to four. Ring C in your right hand on one. Keep it away from your shoulder through two. Touch it to your right shoulder on three and stay silent on four.",
+            "ipucu": "Return to the shoulder on three.",
+            "bak": "Is the sound still ringing on two?",
+            "kurtarma": "If the sound stops early, make a wider arc on the way back."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa Do",
+          "anlatim": "Aynı hızda dörde kadar say. Sağ elle birde Do çal, bu kez ikide sağ omzunda sustur. Üç ve dört boyunca sessiz kal.",
+          "bak": "İkide sessizlik başlıyor mu?",
+          "kontrol": "Yalnız birinci vuruşta ses var.",
+          "kurtarma": "Geç kalırsan kolunla daha küçük bir daire çiz.",
+          "ipucu": "Kısa ses için küçük daire.",
+          "en": {
+            "baslik": "A short C",
+            "anlatim": "Count to four at the same speed. Ring C with your right hand on one. This time damp at your right shoulder on two. Stay silent through three and four.",
+            "ipucu": "Use a small circle for a short sound.",
+            "bak": "Does the silence start on two?",
+            "kurtarma": "If you’re late, make a smaller circle with your arm."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "Dörde kadar sayarken sağ elle birde Do çal, üçte sustur. Yeniden dörde kadar sayarken birde Do çal, ikide sustur. İki turun sayma hızı aynı kalsın.",
+          "bak": "Hangi Do daha uzun sürdü?",
+          "kontrol": "İlk Do ikinci Do’dan uzun duyuluyor.",
+          "kurtarma": "Süreler eşitse ilk turda ikiyi duyana kadar çanı omzundan uzak tut.",
+          "ipucu": "Önce geniş, sonra küçük daire.",
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "Count to four, ringing C with your right hand on one and damping on three. Count to four again, ringing C on one and damping on two. Keep the same pulse both times.",
+            "ipucu": "Make a wide circle, then a small one.",
+            "bak": "Which C lasted longer?",
+            "kurtarma": "If both sound equal, keep the bell off your shoulder through two in the first round."
+          }
+        }
+      ]
+    },
+    {
+      "id": "handbell-3",
+      "enstruman": "handbell",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Do ile yankı",
+      "en": "An echo on C",
+      "alt": "Aynı sesi daha hafif tekrarla",
+      "alt_en": "Repeat the same note more softly",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Rahat bir ses bul",
+          "anlatim": "Sağ elle Do’yu bir kez rahatça çal. Sesin başlangıcını dinle, sonra sağ omzunda sustur. Elin yorulursa çanı bırakıp dinlen.",
+          "bak": "Vuruştan sonra parmakların gevşiyor mu?",
+          "kontrol": "Vuruştan sonra elin gevşiyor, çan elde sabit kalıyor.",
+          "kurtarma": "Sapı sürekli sıkıyorsan vuruştan sonra alt parmaklarını gevşet.",
+          "ipucu": "Vuruştan sonra gevşe.",
+          "en": {
+            "baslik": "Find a comfortable sound",
+            "anlatim": "Ring C once with an easy right arm stroke. Listen to the start of the sound, then damp at your right shoulder. If your hand tires, put the bell down and rest.",
+            "ipucu": "Relax after the strike.",
+            "bak": "Do your fingers relax after the strike?",
+            "kurtarma": "If you keep squeezing, relax your lower fingers after the strike."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Daha hafif çal",
+          "anlatim": "Sağ elle Do’yu yeniden çal. Kolunu biraz daha yavaş götür ve sapı daha hafif sık. Sesi dinleyip sağ omzunda sustur.",
+          "bak": "Do hâlâ net duyuluyor mu?",
+          "kontrol": "Do daha hafif ama belirgin duyuluyor.",
+          "kurtarma": "Tokmak çana ulaşmazsa kolunu azıcık hızlandır.",
+          "ipucu": "Hafif sık, sesi dinle.",
+          "en": {
+            "baslik": "Play more softly",
+            "anlatim": "Ring C again with your right hand. Move your arm a little more slowly and squeeze more gently. Listen and damp at your right shoulder.",
+            "ipucu": "Squeeze gently and listen.",
+            "bak": "Can you still hear C clearly?",
+            "kurtarma": "If the clapper misses, speed up your arm slightly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyla cevap ver",
+          "anlatim": "Yavaşça dörde kadar say. Sağ elle birde normal bir Do çal, ikide sustur. Üçte daha hafif bir Do çal, dörtte sustur.",
+          "bak": "İki ses de birer vuruş sürüyor mu?",
+          "kontrol": "İkinci Do daha hafif, süreler eşit.",
+          "kurtarma": "Yankı kısa kalırsa omza dönmek için dördü bekle.",
+          "ipucu": "Aynı süre, daha hafif cevap.",
+          "en": {
+            "baslik": "Answer with an echo",
+            "anlatim": "Count slowly to four. With your right hand, ring a normal C on one and damp on two. Ring a softer C on three and damp on four.",
+            "ipucu": "Same length, softer answer.",
+            "bak": "Does each sound last one beat?",
+            "kurtarma": "If the echo is too short, wait until four to touch your shoulder."
+          }
+        }
+      ]
+    },
+    {
+      "id": "handbell-4",
+      "enstruman": "handbell",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sol elde Si",
+      "en": "B in the left hand",
+      "alt": "Si ile Do’yu kulağınla ayır",
+      "alt_en": "Hear the difference between B and C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol eli hazırla",
+          "anlatim": "Do5 masada sağda kalsın. Yazılı Si4 çanını sol eline al. Simgesi sana baksın. Diski başparmağınla işaret parmağına oturt. Ağız kenarını sol omzuna değdir.",
+          "bak": "Sol bileğin ön kolunla aynı hizada mı?",
+          "kontrol": "Si çanı sol omuzda, bilek düz.",
+          "kurtarma": "Elin metal gövdeye değiyorsa sapı diskin hemen altından tut.",
+          "ipucu": "Si solda hazır.",
+          "en": {
+            "baslik": "Prepare the left hand",
+            "anlatim": "Leave C5 on the right of the table. Pick up written B4 in your left hand with the symbol facing you. Rest the guard on your thumb and index finger. Touch the rim to your left shoulder.",
+            "ipucu": "B is ready on the left.",
+            "bak": "Is your left wrist in line with your forearm?",
+            "kurtarma": "If your hand touches the metal body, grip just below the guard."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si sesini dinle",
+          "anlatim": "Sol kolunla aşağı ve öne bir yay çiz. Önde en alt noktada sapı hafifçe sıkıp gevşet. Duyduğun ses Si5. Daireyi sol omzunda bitir.",
+          "bak": "Sol omzuna değince ses kesiliyor mu?",
+          "kontrol": "Si tek vuruşla başlıyor ve sol omuzda bitiyor.",
+          "kurtarma": "İki vuruş duyarsan bileğini savurmadan kolunla tek bir yay çiz.",
+          "ipucu": "Sol elle çal, solda sustur.",
+          "en": {
+            "baslik": "Listen to B",
+            "anlatim": "Sweep your left arm down and forward. At the lowest point in front, squeeze gently and release the pressure. You hear B5. Finish the circle at your left shoulder.",
+            "ipucu": "Ring with the left hand and damp on the left.",
+            "bak": "Does the sound stop at your left shoulder?",
+            "kurtarma": "If you hear two strikes, make one sweep with your arm and keep your wrist steady."
+          },
+          "hedef": {
+            "notalar": "B5",
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sesten sese yüksel",
+          "anlatim": "Sol elde Si hazırken sağ eline Do’yu al. Birde sol elle Si çal, ikide sol omzunda sustur. Üçte sağ elle Do çal, dörtte sağ omzunda sustur.",
+          "bak": "Sağdaki ses biraz daha tiz mi?",
+          "kontrol": "Si’den sonra biraz daha tiz bir Do duyuluyor.",
+          "kurtarma": "Ses aşağı iniyorsa solda B4, sağda C5 olduğunu yeniden kontrol et.",
+          "ipucu": "Soldan sağa ses yükselir.",
+          "en": {
+            "baslik": "Step up in pitch",
+            "anlatim": "Keep B ready in your left hand and pick up C in your right. Ring B on one and damp at your left shoulder on two. Ring C on three and damp at your right shoulder on four.",
+            "ipucu": "Pitch rises from left to right.",
+            "bak": "Is the sound on the right slightly higher?",
+            "kurtarma": "If the pitch goes down, check for B4 on the left and C5 on the right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "handbell-5",
+      "enstruman": "handbell",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki el sırayla",
+      "en": "Take turns",
+      "alt": "Sesleri üst üste bindirmeden el değiştir",
+      "alt_en": "Change hands without overlapping sounds",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dönüş yolunu dinle",
+          "anlatim": "Sağ elde Do, sol elde Si ile başla. Birde Do çal, ikide sağ omzunda sustur. Üçte Si çal, dörtte sol omzunda sustur.",
+          "bak": "Do ile Si arasında sessizlik var mı?",
+          "kontrol": "Aradan sonra daha pes bir Si duyuluyor.",
+          "kurtarma": "Do sürüyorsa sağ çanın kenarını ikide omzuna tam değdir.",
+          "ipucu": "Sağdan sola ses alçalır.",
+          "en": {
+            "baslik": "Listen on the way down",
+            "anlatim": "Start with C in your right hand and B in your left. Ring C on one and damp at your right shoulder on two. Ring B on three and damp at your left shoulder on four.",
+            "ipucu": "Pitch falls from right to left.",
+            "bak": "Is there silence between C and B?",
+            "kurtarma": "If C lingers, bring its rim fully against your right shoulder on two."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boşluğu kapat",
+          "anlatim": "Yavaşça say. Birde sağ elle Do çal. Üçte Do’yu sağ omzunda susturduğun anda sol elle Si çal. Dört bitince Si’yi sol omzunda sustur.",
+          "bak": "Üçte sesler birbirine karışıyor mu?",
+          "kontrol": "Do biterken Si başlıyor, arada boşluk duyulmuyor.",
+          "kurtarma": "Boşluk kalırsa sol kolunu üçten biraz önce hareket ettir. Tokmak üçte vursun.",
+          "ipucu": "Üçte sağ susar, sol çalar.",
+          "en": {
+            "baslik": "Close the gap",
+            "anlatim": "Count slowly. Ring C with your right hand on one. On three, damp C at your right shoulder just as you ring B with your left hand. Damp B at your left shoulder at the end of four.",
+            "ipucu": "On three the right stops and the left rings.",
+            "bak": "Do the sounds overlap on three?",
+            "kurtarma": "If there’s a gap, start moving your left arm a little before three. Let the clapper strike on three."
+          },
+          "hedef": {
+            "notalar": "C6 B5",
+            "tempo": 50,
+            "sureler": "2 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si’ye geri dön",
+          "anlatim": "Altıya kadar yavaşça say. Birde soldan Si, üçte sağdan Do, beşte soldan Si çal. Her geçişte önceki çanı kendi omzunda sustur. Altı bitince Si’yi kes.",
+          "bak": "Başlangıçla bitiş aynı ses mi?",
+          "kontrol": "Ses yükselip başlangıçtaki Si’ye dönüyor.",
+          "kurtarma": "Eller karışırsa önce çalmadan sol, sağ, sol diye say.",
+          "ipucu": "Sol, sağ, sol.",
+          "en": {
+            "baslik": "Return to B",
+            "anlatim": "Count slowly to six. Ring B on the left on one, C on the right on three and B on the left on five. At each change damp the previous bell at its own shoulder. Stop B at the end of six.",
+            "ipucu": "Left, right, left.",
+            "bak": "Do you start and finish on the same pitch?",
+            "kurtarma": "If the hands get mixed up, say left, right, left before playing."
+          },
+          "hedef": {
+            "notalar": "B5 C6 B5",
+            "tempo": 50,
+            "sureler": "2 2 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "handbell-6",
+      "enstruman": "handbell",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki çanla küçük bir ezgi",
+      "en": "A little tune for two bells",
+      "alt": "Kapıdaki Kuş adlı ezgiyi iki cümlede çal",
+      "alt_en": "Play Bird at the Door in two phrases",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kuş sesleniyor",
+          "anlatim": "Yavaşça dörde kadar say. Birde sol elle Si, ikide sağ elle Do çal. İkide Si’yi sustur. Üçte sağ elle Do’yu yeniden çal ve dört bitince sağ omzunda sustur.",
+          "bak": "Do’nun ikinci vuruşu belirgin mi?",
+          "kontrol": "Kısa Si ve kısa Do’dan sonra uzun bir Do duyuluyor.",
+          "kurtarma": "Do tekrarı çıkmazsa ikideki vuruştan hemen sonra sapı sıkan parmaklarını gevşet.",
+          "ipucu": "Sol, sağ, uzun sağ.",
+          "en": {
+            "baslik": "The bird calls",
+            "anlatim": "Count slowly to four. Ring B with your left hand on one and C with your right on two. Damp B on two. Ring C again with your right hand on three and damp at your right shoulder at the end of four.",
+            "ipucu": "Left, right, long right.",
+            "bak": "Can you hear the second strike on C clearly?",
+            "kurtarma": "If C fails to repeat, relax your gripping fingers just after the strike on two."
+          },
+          "hedef": {
+            "notalar": "B5 C6 C6",
+            "tempo": 50,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kapıdan cevap",
+          "anlatim": "Birde sağ elle Do, ikide sol elle Si, üçte sağ elle Do çal. Her el değişiminde önceki sesi omuzda kes. Son Do’yu dört bitene kadar uzatıp sustur.",
+          "bak": "Ortadaki Si daha pes mi?",
+          "kontrol": "Ses Do’dan Si’ye inip uzun Do’ya dönüyor.",
+          "kurtarma": "Si geç kalıyorsa daha yavaş say ve kısa seslerde daireyi küçült.",
+          "ipucu": "Sağ, sol, uzun sağ.",
+          "en": {
+            "baslik": "An answer from the door",
+            "anlatim": "Ring C with the right hand on one, B with the left on two and C with the right on three. Damp the previous sound at the shoulder at each change. Hold the last C through four, then damp.",
+            "ipucu": "Right, left, long right.",
+            "bak": "Is the middle B lower?",
+            "kurtarma": "If B is late, slow the count and use smaller circles for the short notes."
+          },
+          "hedef": {
+            "notalar": "C6 B5 C6",
+            "tempo": 50,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kapıdaki Kuş",
+          "anlatim": "İki kez dörde kadar say. Bir, iki ve üçte çal, dörtte sesi uzat. İlk turda soldan Si, sağdan Do, Do çal. İkinci turun birinde sağdan Do’yu yeniden çal, soldan Si ve sağdan Do ile bitir. El değiştirirken önceki sesi kes. İkinci turun dördüncü vuruşu bitince Do’yu sustur.",
+          "bak": "Her turun dördünde yeni vuruş yapmadan Do’yu duyuyor musun?",
+          "kontrol": "İki cümle de uzun bir Do ile bitiyor.",
+          "kurtarma": "Geçişte takılırsan önce her turun ilk sesini söyle. İlk tur Si, ikinci tur Do ile başlıyor.",
+          "ipucu": "Si Do Do, Do Si Do.",
+          "en": {
+            "baslik": "Bird at the Door",
+            "anlatim": "Count to four twice. Ring on one, two and three, then sustain through four. First play B on the left and C twice on the right. Ring C again on one of the next round, then finish with B on the left and C on the right. Damp the previous sound when changing hands. Damp C at the end of the final four.",
+            "ipucu": "B C C, C B C.",
+            "bak": "Can you hear C on four in each round without another strike?",
+            "kurtarma": "If the change trips you up, say the starting notes first. The first round starts on B and the second starts on C."
+          },
+          "hedef": {
+            "notalar": "B5 C6 C6 C6 B5 C6",
+            "tempo": 50,
+            "sureler": "1 1 2 1 1 2"
+          }
+        }
+      ]
+    }
+  ]
+}
