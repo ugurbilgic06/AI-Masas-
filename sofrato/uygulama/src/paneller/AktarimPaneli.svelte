@@ -22,7 +22,7 @@
     <p>{@html tb("Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</p>
   {/if}
   {#if yazi}
-    <p>{@html tb("Şefe yazdıkların, dolabın, mutfak profilin ve şefin notları yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>. Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}</p>
+    <p>{@html tb("Şefe yazdıkların, dolabın, mutfak profilin, pişirme defterin ve şefin notları yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>. Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}</p>
   {/if}
   {#if canli}
     <p class="riza">

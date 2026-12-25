@@ -7,7 +7,7 @@ vi.hoisted(() => {
   g.window ??= globalThis;
   g.scrollTo ??= () => {};
 });
-import { aktarim, aktarimIste, aktarimKabul, aktarimOnayli, geri, kayit, onayGeriAl, onayVar, onayVer, pisirmeOnaylari, ui, verileriSil } from "../src/cekirdek/uygulama.svelte";
+import { aktarim, aktarimIste, aktarimKabul, aktarimOnayli, geri, gidenHafiza, kayit, onayGeriAl, onayVar, onayVer, pisirmeOnaylari, ui, verileriSil } from "../src/cekirdek/uygulama.svelte";
 
 describe("yapay zekâ onayı", () => {
   beforeEach(() => {
@@ -57,6 +57,11 @@ describe("yapay zekâ onayı", () => {
     delete kayit.profil;
     Object.assign(kayit, { hafiza: [{ t: Date.now(), metin: "Acıyı az sever." }] });
     expect(pisirmeOnaylari()).toEqual(["canli", "yazi"]);
+    // Ders sürerken alınan not, yazı onayı verilmeden yeniden bağlanınca gitmez.
+    expect(gidenHafiza()).toBe("");
+    aktarimIste("yazi", () => {});
+    aktarimKabul();
+    expect(gidenHafiza()).toContain("Acıyı az sever.");
     kayit.ayar.hafiza = false;
     expect(pisirmeOnaylari()).toEqual(["canli"]);
     delete kayit.ayar.hafiza;

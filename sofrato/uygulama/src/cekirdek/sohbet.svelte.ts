@@ -2,9 +2,8 @@
 // Sohbetin kendisi (mikrofon, şefle bağlantı) ders/sohbet.svelte.ts'te.
 import { Sohbet, type SohbetSonu } from "../ders/sohbet.svelte";
 import { malzemeler, sohbetTarifi } from "./dolap.svelte";
-import { aktarimIste, aktarimOnayli, defter, ders, durum, durumYenile, git, hafizaAcik, hafizayaEkle, kayit, profil, tarifBul } from "./uygulama.svelte";
+import { aktarimIste, aktarimOnayli, ders, durum, durumYenile, gidenHafiza, git, hafizaAcik, hafizayaEkle, kayit, profil, tarifBul } from "./uygulama.svelte";
 import { titres } from "./platform";
-import { hafizaMetni } from "../icerik/hafiza";
 import { t } from "../dil/dil";
 
 export const sohbet = $state({
@@ -35,7 +34,7 @@ export function sorBaslat() {
     profil: profil(),
     dolap: malzemeler(),
     hafizaAcik,
-    hafiza: () => (hafizaAcik() ? hafizaMetni(kayit.hafiza, defter()) : ""),
+    hafiza: gidenHafiza,
     hatirla: (not) => hafizayaEkle(not),
     bitti: (sonu, sn) => void sohbetBitti(s, sonu, sn),
   });

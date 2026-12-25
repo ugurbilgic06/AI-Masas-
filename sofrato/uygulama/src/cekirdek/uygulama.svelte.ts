@@ -436,7 +436,7 @@ export function onayVer(aktarimda = true) {
   window.scrollTo(0, 0);
 }
 
-/** canli: şefle pişirirken görüntü ve ses; yazi: şefe yazılanlar, dolap, mutfak profili ve şefin notları. */
+/** canli: şefle pişirirken görüntü ve ses; yazi: şefe yazılanlar, dolap, mutfak profili, pişirme defteri ve şefin notları. */
 export type AktarimTuru = "canli" | "yazi";
 export const aktarim = $state({ turler: ["canli"] as AktarimTuru[] });
 let aktarimSonrasi: (() => void) | null = null;
@@ -463,7 +463,10 @@ export function aktarimKabul() {
   is?.();
 }
 
-/** Pişirirken gidenler: görüntü ve ses; mutfak profili ya da şefin notları doluysa onlar da şefe gider. */
+/** Şefe giden hafıza: yazı onayı yoksa boş (derste alınan ilk not, bağlantı yenilenince onaysız gitmesin). */
+export const gidenHafiza = (): string => (hafizaAcik() && aktarimOnayli("yazi") ? hafizaMetni(kayit.hafiza, defter()) : "");
+
+/** Pişirirken gidenler: görüntü ve ses; mutfak profili, defter ya da şefin notları doluysa onlar da şefe gider. */
 export const pisirmeOnaylari = (): AktarimTuru[] =>
   profilGonder(profil()) || (hafizaAcik() && hafizaMetni(kayit.hafiza, defter())) ? ["canli", "yazi"] : ["canli"];
 
@@ -605,7 +608,7 @@ export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean
       if (sonNotlar.length > 10) sonNotlar.shift();
     },
     hafizaAcik,
-    hafiza: () => (hafizaAcik() ? hafizaMetni(kayit.hafiza, defter()) : ""),
+    hafiza: gidenHafiza,
     hatirla: (not) => hafizayaEkle(not, adimsizMi(p) ? undefined : p.id),
     hemen: !!secenek.hemen,
   });
