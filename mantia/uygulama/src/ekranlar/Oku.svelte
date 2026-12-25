@@ -1,14 +1,15 @@
 <script lang="ts">
-  // Ana sayfa (Oku): günün göğünden kısa bir şerit ve canlı okuma türleri.
+  // Ana sayfa (Oku): üstten bakılan bir masa. Her okuma türü masadaki bir nesnedir; dokununca hazırlığı açılır.
   import { t } from "../dil/dil";
   import { yuzde } from "../dil/sayi";
-  import { aboneMi, defterdenDevam, devamiKapat, devamKaydi, durum, elKapali, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
-  import { sonZaman, tarihYaz, vurguRenkleri } from "../cekirdek/yardimci";
-  import { TURLER, turBul } from "../okuma/turler";
+  import { aboneMi, benimHaritam, defterdenDevam, devamiKapat, devamKaydi, durum, elKapali, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
+  import { sonZaman, tarihYaz } from "../cekirdek/yardimci";
+  import { turBul } from "../okuma/turler";
   import { ayDurumu, geriGidenler } from "../gok/gunluk";
   import { evreAdi } from "../icerik/anlamlar";
   import { CISIM_SEMBOL } from "../gok/temel";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
@@ -23,7 +24,6 @@
 
   const kalanDk = $derived(durum.kalan_sn == null ? null : Math.floor(durum.kalan_sn / 60));
   const mesaj = $derived(servisMesaji());
-  const gece = $derived(geceMi());
   // Yarıda kalan okuma (30 dk içinde): kaldığı yerden sürdürülebilir.
   const devam = $derived.by(() => {
     const an = ui.an; // dakikada bir yeniden bakılır: süresi dolan kart kalkar
@@ -38,24 +38,20 @@
     const k = sonOkuma();
     return k ? { id: k.id, tur: turBul(k.tur), niyet: k.niyet, once: sonZaman(k.son ?? k.zaman, ui.an) } : null;
   });
-  // Harita sohbeti ve numeroloji profil varsa en üstte, yoksa en altta.
-  const sesli = TURLER.filter((x) => !x.kamera);
-  // El falı kapalı bölgede (Illinois, Texas, Washington) listede görünmez.
-  const kamerali = $derived(TURLER.filter((x) => x.kamera && !(x.id === "el" && elKapali())));
-  const sirali = $derived(profilVar() ? [...sesli, ...kamerali] : [...kamerali, ...sesli]);
+  // El falı kapalı bölgede (Illinois, Texas, Washington) masada yoktur.
+  const masa = $derived((["kahve", "tarot", "el", "iching", "cay", "harita", "sayi"] as const).filter((x) => !(x === "el" && elKapali())).map(turBul));
+  // Harita tabağında kişinin kendi gezegenleri, numeroloji kâğıdında kendi yaşam yolu sayısı durur.
+  const k = benimHaritam();
+  const noktalar = k ? (["sun", "moon", "venus", "mars"] as const).map((c) => 180 - k.harita.cisimler[c].boylam) : undefined;
 </script>
 
 <div class="ekran sekmeli" {@attach kaydirmaYeri("oku")}>
   <div class="icerik">
     <header class="bas">
-      <div>
-        <p class="ust-yazi">{tarihYaz(simdi.getTime())}</p>
-        <h1 class="h1">{ad ? t("{0}, {1}", selam, ad) : selam}</h1>
-      </div>
+      <p class="ust-yazi">{tarihYaz(simdi.getTime())}</p>
       <!-- Kalan süre bilinmiyorsa (açılış, bağlantı yok) düğme dakika sattırmaz. -->
       {#if aboneMi() || kalanDk != null}
-        <button class={["cip", "dakika", { altin: aboneMi() }]} onclick={() => git("abonelik")} disabled={ucretliKapali()}>
-          <Simge ad="saat" boyut={16} kalinlik={2} />
+        <button class="dakika" onclick={() => git("abonelik")} disabled={ucretliKapali()}>
           {#if aboneMi()}
             {t("{0} · {1} min", planAdi(durum.plan), kalanDk ?? 0)}
           {:else if kalanDk != null && kalanDk > 0}
@@ -65,123 +61,90 @@
           {/if}
         </button>
       {/if}
+      <h1 class="h1">{ad ? t("{0}, {1}", selam, ad) : selam}</h1>
     </header>
 
-    <button class="gok-seridi" onclick={() => git("bugun")}>
-      <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={52} />
-      <span class="dolgu" {@attach sigdir("b")}>
+    <button class="gok" onclick={() => git("bugun")}>
+      <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={30} />
+      <span class="dolgu">
         <b>{t("Moon in {0}", isaretAdi(ay.isaret))}</b>
-        <small>{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</small>
-        {#if geri.length}
-          <span class="retrolar">
-            {#each geri as c (c)}
-              <span class="cip"><span class="isaret">{CISIM_SEMBOL[c]}</span> {t("{0} retrograde", t(bas(c)))}</span>
-            {/each}
-          </span>
-        {/if}
+        <span>{evreAdi(ay.evre)}, {yuzde(ay.aydinlik)}</span>
+        {#each geri as c (c)}<span class="retro"><span class="isaret">{CISIM_SEMBOL[c]}</span> {t("{0} retrograde", t(bas(c)))}</span>{/each}
       </span>
-      <Simge ad="sag" boyut={20} />
     </button>
 
+    {#if mesaj}
+      <p class="servis" role="status">{mesaj}</p>
+    {/if}
+
+    <!-- Yarıda kalan okumanın süresi işler: masanın üstünde durur. Bitmiş son okuma ise masanın altındadır. -->
     {#if devam}
-      {const renk = $derived(vurguRenkleri(devam.tur.renk, gece))}
-      <div class="devam yuzey" style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
-        <button class="devam-dugme" onclick={okumayaDevam}>
-          <span class="tur-simge kucuk" aria-hidden="true"><Simge ad={devam.tur.simge} boyut={22} /></span>
-          <span class="dolgu" {@attach sigdir("b")}>
-            <b>{t("Continue your reading")}</b>
-            <small>{t("{0} · {1}", devam.tur.ad(), devam.once)}</small>
-            {#if devam.niyet}<span class="niyet">“<bdi>{devam.niyet}</bdi>”</span>{/if}
-          </span>
-          <Simge ad="devam" boyut={22} />
+      <div class="fis">
+        <button class="fis-dugme" onclick={okumayaDevam}>
+          <b>{t("Continue your reading")}</b>
+          {#if devam.niyet}<q><bdi>{devam.niyet}</bdi></q>{/if}
+          <small>{t("{0} · {1}", devam.tur.ad(), devam.once)}</small>
         </button>
-        <button class="ikon-dugme kapat" onclick={devamiKapat} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+        <button class="ikon-dugme" onclick={devamiKapat} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
       </div>
-    {:else if son}
-      {const renk = $derived(vurguRenkleri(son.tur.renk, gece))}
-      <div class="devam yuzey" style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
-        <button class="devam-dugme" onclick={() => defterdenDevam(son.id)}>
-          <span class="tur-simge kucuk" aria-hidden="true"><Simge ad={son.tur.simge} boyut={22} /></span>
-          <span class="dolgu" {@attach sigdir("b")}>
-            <b>{t("Pick up your last reading")}</b>
-            <small>{t("{0} · {1}", son.tur.ad(), son.once)}</small>
-            {#if son.niyet}<span class="niyet">“<bdi>{son.niyet}</bdi>”</span>{/if}
-          </span>
-          <Simge ad="devam" boyut={22} />
+    {/if}
+
+    <h2 class="gizli-baslik">{t("Live readings")}</h2>
+    <ul class="masa" {@attach sigdir("b")}>
+      {#each masa as tur (tur.id)}
+        <li class={tur.id}>
+          <button onclick={() => hazirlikAc(tur.id)}>
+            <span class="cizim"><Nesne tur={tur.id} {noktalar} sayi={k?.sayilar.yasamYolu ?? "?"} /></span>
+            <span class="ad"><b>{tur.ad()}</b><small>{t("about {0} min", tur.dk)}</small></span>
+          </button>
+        </li>
+      {/each}
+    </ul>
+
+    {#if son}
+      <div class="fis">
+        <button class="fis-dugme" onclick={() => defterdenDevam(son.id)}>
+          <b>{t("Pick up your last reading")}</b>
+          {#if son.niyet}<q><bdi>{son.niyet}</bdi></q>{/if}
+          <small>{t("{0} · {1}", son.tur.ad(), son.once)}</small>
         </button>
-        <button class="ikon-dugme kapat" onclick={() => sonOkumayiGizle(son.id)} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+        <button class="ikon-dugme" onclick={() => sonOkumayiGizle(son.id)} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
       </div>
     {/if}
 
     {#if !profilVar()}
-      <button class="profil-cagri yuzey" onclick={() => git("kurulum")}>
-        <Simge ad="harita" boyut={24} />
-        <span class="dolgu">
+      <div class="fis">
+        <button class="fis-dugme" onclick={() => git("kurulum")}>
           <b>{t("Add your birth details")}</b>
           <small>{t("Your guide reads with your chart, and Today becomes about you.")}</small>
-        </span>
-        <Simge ad="sag" boyut={20} />
-      </button>
-    {/if}
-
-    <section class="bolum">
-      <div class="bolum-baslik">
-        <h2>{t("Live readings")}</h2>
-        <span class="etiket">{t("With your guide")}</span>
+        </button>
       </div>
-
-      {#if mesaj}
-        <p class="servis" role="status"><Simge ad="bilgi" boyut={18} />{mesaj}</p>
-      {/if}
-
-      <ul class="turler" {@attach sigdir("b")}>
-        {#each sirali as tur (tur.id)}
-          {const renk = $derived(vurguRenkleri(tur.renk, gece))}
-          <li>
-            <button class="tur yuzey" onclick={() => hazirlikAc(tur.id)} style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
-              <span class="tur-simge" aria-hidden="true"><Simge ad={tur.simge} boyut={26} /></span>
-              <span class="dolgu">
-                <b>{tur.ad()}</b>
-                <small>{tur.kisa()}</small>
-                <span class="meta">
-                  <Simge ad={tur.kamera ? "kamera" : "mik"} boyut={14} kalinlik={2} />
-                  {t("about {0} min", tur.dk)}
-                </span>
-              </span>
-              <Simge ad="sag" boyut={20} />
-            </button>
-          </li>
-        {/each}
-      </ul>
-    </section>
+    {/if}
 
     <p class="eglence-notu">{t("Mantia is for entertainment and self-reflection. Your guide is an AI.")}</p>
   </div>
 </div>
 
 <style>
-.bas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+.sekmeli .bas {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.75rem;
-}
-
-.bas > div {
-  display: contents;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  min-height: 3.75rem;
+  padding-top: 0.75rem;
 }
 
 .bas .ust-yazi {
-  grid-column: 1;
-  grid-row: 1;
+  min-height: 44px;
+  align-content: center;
 }
 
-.bas .h1 {
-  grid-column: 1 / -1;
-  grid-row: 2;
+.sekmeli .bas .h1 {
+  flex: 1 0 100%;
   margin-top: 0;
-  font-size: clamp(2.0625rem, 8.85vw, 2.75rem);
-  text-wrap: pretty;
+  font-size: clamp(1.875rem, 8.6vw, 2.75rem);
 }
 
 /* iPhone Japonca söz öbeklerini bilmez: selam ile ad virgülden ayrılır. */
@@ -192,271 +155,228 @@
 }
 
 .dakika {
-  grid-column: 2;
-  grid-row: 1;
-  max-width: 12rem;
-  padding-inline: 0.8125rem;
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu-zemin);
-  color: var(--vurgu-yazi);
-  font-size: 0.875rem;
-  font-weight: 680;
+  flex: 0 1 auto;
+  max-width: 62%;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--vurgu);
+  color: var(--ters);
+  font-size: 0.9375rem;
+  font-weight: 720;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(1.5deg);
 }
 
-.gok-seridi {
-  position: relative;
-  isolation: isolate;
+.dakika:disabled {
+  background: var(--pasif);
+}
+
+.gok {
   display: flex;
   align-items: center;
-  gap: 1.125rem;
+  gap: 0.625rem;
   width: 100%;
-  min-height: 7.5rem;
-  margin-top: 1.375rem;
-  overflow: hidden;
-  padding: 1.125rem 1rem 1.125rem 1.25rem;
-  border: 1px solid var(--gok-ince);
-  border-radius: 1.5rem;
-  background: var(--ay-sahne);
-  box-shadow: var(--gok-golge);
-  color: var(--gok-yazi);
-  text-align: start;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
-.gok-seridi::before,
-.gok-seridi::after {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  inset-inline-start: calc(1.25rem + 26px - 2.25rem);
-  width: 4.5rem;
-  height: 4.5rem;
-  border: 1px solid var(--gok-ince);
-  border-radius: 50%;
-  content: "";
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.gok-seridi::after {
-  inset-inline-start: calc(1.25rem + 26px - 3.4375rem);
-  width: 6.875rem;
-  height: 6.875rem;
-  opacity: 0.45;
-}
-
-.gok-seridi b {
-  display: block;
-  font-family: var(--baslik);
-  font-size: 1.375rem;
-  font-weight: 510;
-  line-height: 1.2;
-  letter-spacing: -0.023em;
-}
-
-.gok-seridi small {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--gok-ikincil);
-  font-size: 1rem;
-}
-
-.retrolar {
+.gok .dolgu {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-top: 0.625rem;
+  gap: 0 0.75rem;
+  color: var(--ikincil);
 }
 
-.retrolar .cip {
-  min-height: 1.625rem;
-  padding: 0.25rem 0.5625rem;
-  border: 1px solid var(--gok-ince);
-  background: var(--gok-altin-zemin);
-  color: var(--gok-altin);
-  font-size: 0.8125rem;
-  font-weight: 590;
-}
-
-.profil-cagri {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  width: 100%;
-  margin-top: 0.875rem;
-  padding: 1rem;
-  text-align: start;
-}
-
-.profil-cagri > :global(svg:first-child) {
-  color: var(--vurgu-yazi);
-}
-
-.profil-cagri b {
-  font-size: 1.0625rem;
-}
-
-.devam {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-top: 0.875rem;
-  padding: 0.375rem 0.375rem 0.375rem 0;
-  border-color: color-mix(in srgb, var(--tur-yazi) 40%, var(--cizgi));
-}
-
-.devam-dugme {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  gap: 0.875rem;
-  min-width: 0;
-  min-height: 3.5rem;
-  padding: 0.625rem 0.5rem 0.625rem 1rem;
+.gok b {
   color: var(--murekkep);
-  text-align: start;
-}
-
-.devam-dugme > :global(svg:last-child) {
-  color: var(--tur-yazi);
-}
-
-.devam b {
-  font-size: 1.0625rem;
-}
-
-.devam .niyet {
-  display: -webkit-box;
-  margin-top: 0.25rem;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  color: var(--ikincil);
-  font-family: var(--baslik);
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.tur-simge.kucuk {
-  flex: 0 0 2.75rem;
-  height: 3rem;
-}
-
-.devam .kapat {
-  flex: 0 0 auto;
-  color: var(--ikincil);
 }
 
 .servis {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  margin-bottom: 0.875rem;
-  padding: 0.875rem 1rem;
-  border-radius: var(--kucuk-yaricap);
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--yaricap);
   background: var(--uyari-zemin);
   color: var(--uyari);
-  font-size: 1rem;
-  font-weight: 560;
-}
-
-.turler {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.tur {
-  display: flex;
-  align-items: center;
-  gap: 0.9375rem;
-  width: 100%;
-  min-height: 7.5rem;
-  padding: 1.0625rem 0.875rem 1.0625rem 1rem;
-  color: var(--murekkep);
-  text-align: start;
-}
-
-.tur-simge {
-  position: relative;
-  display: grid;
-  flex: 0 0 3.375rem;
-  place-items: center;
-  height: 3.875rem;
-  border: 1px solid color-mix(in srgb, var(--tur-yazi) 46%, var(--tur-zemin));
-  border-radius: 1.75rem 1.75rem 1rem 1rem;
-  background: var(--tur-zemin);
-  color: color-mix(in srgb, var(--tur-yazi) 68%, var(--murekkep));
-}
-
-.tur-simge::after {
-  position: absolute;
-  inset: auto 0 0.4375rem;
-  width: 0.9375rem;
-  height: 1px;
-  margin-inline: auto;
-  background: color-mix(in srgb, var(--tur-yazi) 62%, transparent);
-  content: "";
-}
-
-.tur b {
-  display: block;
-  font-family: var(--baslik);
-  font-size: 1.3125rem;
-  font-weight: 520;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.tur small {
-  margin-top: 0.3125rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
-.tur .meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
+.gizli-baslik {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Masa: altı sütunlu ızgara. Ad nesnenin altında kendi satırlarını açar, uzun dillerde öteki nesnelerin üstüne binmez. */
+.masa {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem;
   margin-top: 0.5rem;
-  color: color-mix(in srgb, var(--tur-yazi) 45%, var(--murekkep));
-  font-size: 0.875rem;
-  font-weight: 680;
-  line-height: 1.25;
 }
 
-.tur > :global(svg:last-child),
-.profil-cagri > :global(svg:last-child) {
+/* Örtünün dokuma şeridi. */
+.masa::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 6% 0 auto;
+  width: 1.75rem;
+  border: 0 solid var(--serit);
+  border-width: 0 3px;
+  background: var(--serit-doku);
+  content: "";
+  opacity: 0.45;
+}
+
+li {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.kahve {
+  grid-column: span 7;
+}
+
+.tarot {
+  grid-column: span 5;
+}
+
+.harita {
+  grid-column: 2 / span 5;
+}
+
+.sayi {
+  grid-column: span 5;
+}
+
+li button {
+  display: block;
+  width: 100%;
+}
+
+.cizim {
+  display: block;
+  transition: transform 220ms var(--egri);
+}
+
+.kahve .cizim {
+  width: 98%;
+  margin-inline-start: -12%;
+}
+
+.tarot .cizim {
+  width: 112%;
+  margin-inline-start: -4%;
+  padding-top: 14%;
+}
+
+.el .cizim {
+  width: 88%;
+}
+
+.iching .cizim,
+.cay .cizim {
+  width: 94%;
+  padding-top: 10%;
+}
+
+.cay .cizim {
+  width: 80%;
+  padding-top: 20%;
+}
+
+.harita .cizim {
+  width: 68%;
+}
+
+.sayi .cizim {
+  width: 55%;
+  padding-top: 8%;
+}
+
+li button:not(:disabled):active {
+  transform: none;
+  opacity: 1;
+}
+
+li button:active .cizim {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.ad {
+  display: block;
+  padding-top: 0.375rem;
+  line-height: 1.15;
+}
+
+.ad b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+.ad small {
+  display: block;
+  margin-top: 0.125rem;
   color: var(--ikincil);
+  font-size: 0.875rem;
 }
 
-.gok-seridi > :global(svg:last-child) {
-  color: var(--gok-altin);
+/* Masadaki kâğıt fiş: köşesi kıvrık, hafif eğik. */
+.fis {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0.625rem 0.25rem 0.75rem 1rem;
+  background: var(--beyaz);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  transform: rotate(-0.6deg);
 }
 
-@media (max-width: 370px) {
-  .tur {
-    gap: 0.75rem;
-    padding-inline: 0.75rem;
-  }
-
-  .tur-simge {
-    flex-basis: 3rem;
-    height: 3.5rem;
-  }
-
-  .gok-seridi {
-    gap: 0.875rem;
-  }
+:global([dir="rtl"]) .fis {
+  padding: 0.625rem 1rem 0.75rem 0.25rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px));
 }
 
-@media (min-width: 700px) {
-  .turler {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.fis-dugme {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 
-  .tur {
-    height: 100%;
+.fis b {
+  display: block;
+  color: var(--vurgu-yazi);
+  font-size: 0.9375rem;
+}
+
+.fis q {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.125rem;
+  font-weight: 620;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.fis small {
+  display: block;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 560px) {
+  .masa {
+    max-width: 34rem;
+    margin-inline: auto;
   }
 }
 </style>

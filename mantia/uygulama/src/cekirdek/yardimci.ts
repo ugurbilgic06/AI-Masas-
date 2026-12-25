@@ -104,12 +104,14 @@ export function karsitlik(a: string, b: string): number {
 export const VARSAYILAN_VURGU = "#C9A45C";
 
 /** Gece (varsayılan) sayfa zemini: temel.css --kagit ile aynı. */
-export const GECE_ZEMIN = "#101421";
-/** Gündüz (parşömen) sayfa zemini. */
-export const GUNDUZ_ZEMIN = "#F6F0E5";
-export const KAMERA_CUBUK = "#080D17";
+export const GECE_ZEMIN = "#371A22";
+/** Gece görünümünde kâğıdın rengi (temel.css --beyaz): vurgu yazısı en açık zeminde de okunsun. */
+const GECE_KAGIT = "#4D2A33";
+/** Gündüz (masa örtüsü) sayfa zemini. */
+export const GUNDUZ_ZEMIN = "#CFDAD6";
+export const KAMERA_CUBUK = "#120B08";
 /** Gök ekranlarının üst rengi (temel.css --gok): yıldız haritası ve gök sahneleri iki temada da karanlık. */
-export const GOK_CUBUK = "#0B1020";
+export const GOK_CUBUK = "#14304A";
 
 /**
  * Vurgu rengini arayüze uygun hâle getirir: yazı için zeminde en az 4,6:1 karşıtlık sağlayan tonu ve çok
@@ -119,11 +121,11 @@ export function vurguRenkleri(hex: string, koyu = false): { vurgu: string; yazi:
   const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : VARSAYILAN_VURGU;
   const [r, g, b] = rgb(temel);
   let yazi = temel;
-  for (let k = 1; k > 0.3 && karsitlik(yazi, "#FFFFFF") < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);
+  for (let k = 1; k > 0.3 && karsitlik(yazi, GUNDUZ_ZEMIN) < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);
   if (koyu) {
     // Gece: dolgu açık yazıyı taşısın diye koyulaştırılmış ton; yazı koyu zeminde okunsun diye açılmış ton.
     let acik = temel;
-    for (let k = 0.04; k < 0.9 && karsitlik(acik, GECE_ZEMIN) < 4.6; k += 0.04) acik = hexle(r + (255 - r) * k, g + (255 - g) * k, b + (255 - b) * k);
+    for (let k = 0.04; k < 0.9 && karsitlik(acik, GECE_KAGIT) < 4.6; k += 0.04) acik = hexle(r + (255 - r) * k, g + (255 - g) * k, b + (255 - b) * k);
     const [zr, zg, zb] = rgb(GECE_ZEMIN);
     const zemin = hexle(zr + (r - zr) * 0.2, zg + (g - zg) * 0.2, zb + (b - zb) * 0.2);
     return { vurgu: yazi, yazi: acik, zemin };
