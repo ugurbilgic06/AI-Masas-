@@ -1,0 +1,40 @@
+name: Üç uygulama · deneme APK'sı
+# Yalnız claude/project-thread-izabae dalında, bu dosya değişince çalışır. Mağaza paketi üretmez, derleme dallarına dokunmaz.
+on:
+  push:
+    branches: [claude/project-thread-izabae]
+    paths: ['.github/workflows/uc-deneme-apk.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Üç APK
+        run: |
+          mkdir -p "$RUNNER_TEMP/apk"
+          for U in atolyem:atolyem enstruman:muzik-hocam sofrato:sofrato; do
+            D=${U%:*}; AD=${U#*:}
+            (
+              set -e
+              (cd $D/uygulama && npm ci && npm run kontrol)
+              cd $D/store-kit && npm ci && npm run web && npx cap sync android
+              cd android && chmod +x gradlew
+              VERSION_CODE=100 ./gradlew --no-daemon assembleDebug || { sleep 30; VERSION_CODE=100 ./gradlew --no-daemon assembleDebug; }
+              V=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
+              cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apk/$AD-$V-deneme.apk"
+            )
+          done
+      - name: APK'ları bu dala koy
+        run: |
+          mkdir -p apk-cikti && cp "$RUNNER_TEMP"/apk/*.apk apk-cikti/
+          printf 'kaynak %s\n' "$GITHUB_SHA" > apk-cikti/BILGI.txt
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f apk-cikti && git commit -qm "Deneme APK'ları [skip ci]"
+          git push -q origin HEAD:claude/project-thread-izabae
