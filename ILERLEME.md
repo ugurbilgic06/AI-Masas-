@@ -18,3 +18,7 @@ Dallar: `claude/hesapa-muzik` (taban `claude/project-thread-577agp`, uygulama ve
 
 ## Sırada
 - Bu dalda bekleyen iş yok. Gerçek telefon, gerçek hoca ve paket derlemesi denenmedi. Bağlama tutuşuna bir hoca bakmalı.
+
+## Sofrato yerel denemeleri
+- Ekran görüntüleri için `sofrato/deneme/OKU.md` artık `vitrin.mjs` komutunu gösteriyor (`vitrin.test.ts`).
+- `sofrato/deneme/vitrin.mjs` Hesap sekmesini açıp görünmesini bekliyor. Ekran ve panel eşleşmeleri `vitrin.test.ts` ile denetlendi.

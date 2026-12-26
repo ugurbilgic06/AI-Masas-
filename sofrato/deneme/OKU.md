@@ -21,7 +21,7 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 
 ## Dene
 
-    NODE_PATH=$(npm root -g) node sofrato/deneme/ekran.mjs [çıktı klasörü]
+    NODE_PATH=$(npm root -g) node sofrato/deneme/vitrin.mjs [çıktı klasörü]
     NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri]
     NODE_PATH=$(npm root -g) node sofrato/deneme/dolap.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/geribildirim.mjs
@@ -41,7 +41,7 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node sofrato/deneme/izin.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/yas.mjs
 
-- `ekran.mjs`: Atölyem'den kaldı, Sofrato'ya uyarlanmadı; ekranlar için `vitrin.mjs` kullanılır.
+- `vitrin.mjs` Sofrato ekranlarını varsayılan olarak yerel deneme klasöründeki `vitrin/` dizinine kaydeder. Eski `ekran.mjs` Atölyem'den kaldı.
 - `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Deneme boyunca sahte modelin bekleme modu kapatılır. Sonda "ÖZET: n / n geçti" yazar.
 - `dolap.mjs`: alt menü, Keşfet (kategori, arama, süzgeç), Dolap (malzeme ekleme, eşleşen tarifler, "Şef önersin", öneriden tarif ve canlı şef), Hesap; ekran görüntüleri `dolap/` klasörüne.
 - `geribildirim.mjs` ana sayfadan aramayı, sahte şefe falafel tarifi yazdırmayı, porsiyonları, canlı Tarif panelini, dar ekranda kumandayı ve Şef okulunu dener. Elle molada mikrofon sesi verir, bağlantının yalnız Devam et ile yeniden açıldığını doğrular.
