@@ -52,6 +52,7 @@ const VARSAYILAN = {
   davet_max: 5, // bir cihazın en çok kaç daveti ödüllenir
   davet_esik_sn: 120, // davetli bu kadar canlı ders yapınca ikisine süre eklenir
   davet_gun: 14, // davet kodu, cihaz ilk derse başladıktan sonra en çok bu kadar gün içinde girilebilir
+  adim_say: 0, // 1: uygulamadaki adımlar kimliksiz sayılır (adimSay); 0 iken uygulama göndermez, sunucu yazmaz
   desen_acik: 0, // 1.1 "Kendi desenin": desen fotoğrafından adımlar ve ders; 0 kapalı (Mirac'ın onayıyla açılır)
   desen_deneme: 1, // sınırsız planda olmayan cihazın okutabileceği desen sayısı (toplam, başarılı okumalar)
   desen_plan: "bassef", // günlük tavanla okuyabilen planlar: "bassef", "abone" (Şef ve Baş Şef) ya da "hepsi"
@@ -248,8 +249,130 @@ async function katalog(env, dil) {
 // Uygulama (21 Ara 2026'dan sonraki yapılar) Türkiye gününe göre günde en çok bir kez {p: platform, ilk} gönderir. İstekte cihaz kimliği
 // yoktur; yalnız gün ve platform başına toplam tutulur (400 gün, gizlilik metni "Günlük açılış sayısı"). Sayaç
 // şişirilmesin diye aynı ağdan günde en çok ACILIS_AG_GUNLUK istek sayılır (IP'nin günlük özeti, desen_sayac'ta 2 gün).
+// ---------- Vardan paneli: açılışı kim yaptı (dışarıdan / biz / robot) ----------
+// Sayılan her açılış üç sınıftan birine de yazılır: "biz" (panel_ekip tablosundaki ekip ağları), "robot" (mağaza incelemesi,
+// deneme çiftlikleri, CI ve kendi sunucularımız: Google, Apple, Microsoft, Hetzner ağları) ya da "dis". IP saklanmaz; yalnız
+// gün, platform ve sınıf başına toplam tutulur. Eski aktif/yeni toplamları değişmez.
+const AYRIM_BAS = "2026-12-24";
+const ROBOT_ASN = [15169, 396982, 19527, 714, 6185, 8075, 24940];
+function ipSayisi(s) {
+  const v6 = s.includes(":");
+  let p;
+  if (v6) {
+    const [bas, son] = s.split("::");
+    const b = bas ? bas.split(":") : [], e = son ? son.split(":") : [];
+    p = son === undefined ? b : [...b, ...Array(Math.max(0, 8 - b.length - e.length)).fill("0"), ...e];
+  } else p = s.split(".");
+  if (p.length !== (v6 ? 8 : 4)) return null;
+  let n = 0n;
+  for (const x of p) n = (n << (v6 ? 16n : 8n)) | BigInt(parseInt(x, v6 ? 16 : 10) || 0);
+  return { bit: v6 ? 128 : 32, n };
+}
+// ag: "1.2.3.4", "1.2.3.0/24" ya da "2a02:abcd:12:3400::/56".
+function ekipAginda(ip, ag) {
+  const [adres, uzunluk] = String(ag).split("/");
+  const x = ipSayisi(ip), y = ipSayisi(adres);
+  if (!x || !y || x.bit !== y.bit) return false;
+  const kay = BigInt(x.bit - (uzunluk === undefined ? x.bit : +uzunluk));
+  return x.n >> kay === y.n >> kay;
+}
+// Hata sayımı bozmaz: sınıf bulunamazsa (panel_ekip yoksa) ayrıma yazılmaz, adım da yazılmaz (adimYaz).
+async function ayrimSinifi(req, env) {
+  try {
+    const ip = req.headers.get("CF-Connecting-IP") || "";
+    const ekip = (await env.DB.prepare("SELECT ag FROM panel_ekip").all()).results || [];
+    if (ekip.some((r) => ekipAginda(ip, r.ag))) return "biz";
+    return ROBOT_ASN.includes(Number(req.cf?.asn)) ? "robot" : "dis";
+  } catch (e) {
+    console.log("ayrim", String(e));
+    return null;
+  }
+}
+async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
+  if (!sinif || (!aktif && !yeni)) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO panel_ayrim (gun, platform, sinif, aktif, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, sinif) DO UPDATE SET aktif = aktif + excluded.aktif, yeni = yeni + excluded.yeni"
+    ).bind(g, platform, sinif, aktif, yeni).run();
+  } catch (e) {
+    console.log("ayrim", String(e));
+  }
+}
+// Panel özeti: gün → { dis, biz, robot: { aktif: {ios, android}, yeni: {ios, android} } }; ölçümden önceki gün null.
+async function ayrimOku(env, ilk) {
+  let satirlar;
+  try {
+    satirlar = (await env.DB.prepare("SELECT gun, platform, sinif, aktif, yeni FROM panel_ayrim WHERE gun >= ?").bind(ilk).all()).results || [];
+  } catch {
+    return () => null;
+  }
+  return (g) => {
+    if (g < AYRIM_BAS) return null;
+    const o = Object.fromEntries(["dis", "biz", "robot"].map((s) => [s, { aktif: { ios: 0, android: 0 }, yeni: { ios: 0, android: 0 } }]));
+    for (const r of satirlar) {
+      if (r.gun !== g || !o[r.sinif]) continue;
+      o[r.sinif].aktif[r.platform] = r.aktif;
+      o[r.sinif].yeni[r.platform] = r.yeni;
+    }
+    return o;
+  };
+}
+
 const ACILIS_PLATFORM = ["ios", "android", "web"];
 const ACILIS_AG_GUNLUK = 300;
+
+// ---------- kimliksiz adım sayacı ----------
+// Yalnız adim_say ayarı açıkken. Uygulama her adımı kurulum başına bir kez {p: platform, a: adım} diye gönderir; istekte kimlik
+// yoktur. Gün × platform × adım toplamı ve onun dis/biz/robot ayrımı tutulur (400 gün). "tavan" telefondan değil, günlük
+// ücretsiz sınır yüzünden geri çevrilen bağlantılardan sayılır (her biri). Tablolar yoksa (goc-ayrim.sql, goc-adim.sql) sayım atlanır.
+const ADIMLAR = {
+  basla: "İlk ekranda Başlayalım",
+  riza: "Kabul ediyorum",
+  secim: "Tarif açıldı",
+  izin: "Kamera ya da mikrofon izni verildi",
+  izin_yok: "İzin verilmedi",
+  baglanamadi: "Şefe bağlanılamadı",
+  tavan: "Günlük sınır (her istek)",
+  sure_bitti: "Süre bitti",
+  teklif: "Planlar ve fiyatlar göründü",
+  urun_yok: "Mağaza ürün vermedi",
+  satin_al: "Satın al düğmesi",
+  vazgec: "Satın almadan vazgeçildi",
+  alim_hata: "Satın alma hatası",
+};
+const ADIM_AG_GUNLUK = 3000;
+
+async function adimYaz(env, platform, adim, sinif) {
+  if (!sinif) return false; // ayrımı bilinmeyen adım yazılmaz: toplam ile ayrım hep aynı kalır
+  try {
+    const g = gun();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO panel_adim (gun, platform, adim, sayi) VALUES (?, ?, ?, 1) ON CONFLICT(gun, platform, adim) DO UPDATE SET sayi = sayi + 1").bind(g, platform, adim),
+      env.DB.prepare("INSERT INTO panel_adim_ayrim (gun, platform, adim, sinif, sayi) VALUES (?, ?, ?, ?, 1) ON CONFLICT(gun, platform, adim, sinif) DO UPDATE SET sayi = sayi + 1").bind(g, platform, adim, sinif),
+    ]);
+    return true;
+  } catch (e) {
+    console.log("adim", String(e));
+    return false;
+  }
+}
+async function adimSay(req, env, platform, adim, ag) {
+  if (adim === "tavan" || !Object.hasOwn(ADIMLAR, adim)) return json({ ok: false, hata: "adim" }, 400);
+  if (!+(await merkez(env).ayarlar()).adim_say) return json({ ok: false, hata: "kapali" }, 403);
+  const n = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind("adim:" + ag, gun()).first();
+  if ((n?.n || 0) > ADIM_AG_GUNLUK) return json({ ok: true });
+  // Yazılamadıysa uygulama adımı sonraki açılışta yeniden dener.
+  const yazildi = await adimYaz(env, platform, adim, await ayrimSinifi(req, env));
+  return json({ ok: yazildi }, yazildi ? 200 : 503);
+}
+// Sınıf ayrımı satırları; tablo yoksa null.
+async function adimOku(env, ilk) {
+  try {
+    return (await env.DB.prepare("SELECT gun, platform, adim, sinif, sayi FROM panel_adim_ayrim WHERE gun >= ? ORDER BY gun").bind(ilk).all()).results || [];
+  } catch {
+    return null;
+  }
+}
 
 async function acilisSay(req, env, url) {
   const g = await req.json().catch(() => ({}));
@@ -259,12 +382,15 @@ async function acilisSay(req, env, url) {
   const gn = gun();
   // Yerel denemede ?_ip= başka bir ağı taklit eder (tavan, aynı makineden denenebilsin); yayında yok sayılır.
   const yerelAg = yerelMi(url) && url.searchParams.get("_ip");
+  const agOzeti = yerelAg ? "yerel-" + yerelAg.slice(0, 40) : await ipKimligi(req, env);
+  if (g.a != null) return await adimSay(req, env, p, String(g.a), agOzeti);
   const ag = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n")
-    .bind("acilis:" + (yerelAg ? "yerel-" + yerelAg.slice(0, 40) : await ipKimligi(req, env)), gn).first();
+    .bind("acilis:" + agOzeti, gn).first();
   // Tavanı aşan istek sayılmaz ama uygulama yeniden denemesin diye yine ok döner.
   if ((ag?.n || 0) > ACILIS_AG_GUNLUK) return json({ ok: true });
   await env.DB.prepare("INSERT INTO acilis (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni")
     .bind(gn, p, ilk).run();
+  await ayrimYaz(env, gn, p, await ayrimSinifi(req, env), 1, ilk);
   return json({ ok: true });
 }
 
@@ -340,7 +466,16 @@ async function panelOzeti(env) {
     gunler.push({ gun: g, aktif: acilisSayi(g, "aktif"), yeni: acilisSayi(g, "yeni"), kullanim });
   }
   // butce: şefin OpenRouter anahtarı; sınır dolunca şef herkese kapanır. Ölçüm yoksa null.
-  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, butce: await merkez(env).butce(), gunler, adlar: PANEL_ADLAR };
+  const ayrim = await ayrimOku(env, gun(pencere));
+  // adimlar: adım → sınıf → platform → sayı (yalnız sayılanlar); ilk sayımdan önceki gün ve sayaç kapalıyken null.
+  const adimSatir = (await adimOku(env, gun(pencere))) || [];
+  const adimlar = (g) => {
+    if (!adimSatir.length || g < adimSatir[0].gun) return null;
+    const o = {};
+    for (const r of adimSatir) if (r.gun === g) ((o[r.adim] ??= {})[r.sinif] ??= {})[r.platform] = r.sayi;
+    return o;
+  };
+  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, ayrim_bas: AYRIM_BAS, butce: await merkez(env).butce(), gunler: gunler.map((x) => ({ ...x, ayrim: ayrim(x.gun), adimlar: adimlar(x.gun) })), adlar: PANEL_ADLAR };
 }
 
 // ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
@@ -868,6 +1003,8 @@ const ana = {
           env.DB.prepare("DELETE FROM odeme WHERE zaman < ?").bind(simdi - 3653 * 86400e3),
         ])
       );
+      // Adım tabloları göçten önce yoktur; öbür temizliği düşürmesin diye ayrı.
+      for (const t of ["panel_adim", "panel_adim_ayrim"]) ctx.waitUntil(env.DB.prepare(`DELETE FROM ${t} WHERE gun < ?`).bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
     }
     // Google onaylayınca uygulama kendiliğinden yayına girer (playYayini).
     if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 6) ctx.waitUntil(playYayini(env).catch((e) => console.log("play", String(e))));
@@ -1196,6 +1333,15 @@ async function durum(req, env, url, ctx) {
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   const ayar = await merkez(env).hakAyarlari(platform);
+  // Ağın bugünkü ücretsiz süresi doldu mu: uygulama şef çağrılmadan, ana sayfada söyler (sınır oturumAc'takiyle aynı).
+  d.ag_dolu = false;
+  if (d.plan === "ucretsiz" && !(d.paket_sn > 0) && d.kalan_sn >= 15) {
+    const ag = await env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(await ipKimligi(req, env), gun()).first();
+    d.ag_dolu = (ag?.sn || 0) >= ayar.ip_gunluk_sn;
+  }
+  // Bugünlük dolan yalnız ücretsiz süreyse (ağ ya da günlük sınır): parasını ödeyen şu an girebilir mi. Eski uygulama alanı okumaz.
+  d.satin_alinca = d.plan === "ucretsiz" && !(d.paket_sn > 0) && (d.ag_dolu || d.servis_neden === "yogun") && (await merkez(env).odemeliAcik());
+  if (+ayar.adim_say) d.adim_say = 1;
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   const sepet = (await merkez(env).instacart().catch(() => null)) ? ["instacart"] : [];
   return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik }, sepet });
@@ -2350,6 +2496,8 @@ const cihazMi = (x) => typeof x === "string" && /^[a-zA-Z0-9-]{16,64}$/.test(x);
 const sayiMi = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const RC_API = "https://api.revenuecat.com/v1/subscribers/";
 const RC_ARALIK_MS = 3000; // aynı cihaz için RevenueCat'e en sık bu aralıkla sorulur
+const RC_SURE_MS = 8000; // RevenueCat bu sürede yanıt vermezse okunamadı sayılır
+const YENILEME_PAYI_MS = 6 * 3600e3; // yenilenmesi beklenen abonelik dönem bitince en çok bu kadar daha sürer
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Abonelik ayı: satın alma anından başlar, her ay aynı gün yenilenir (ay kısaysa ayın son günü).
@@ -2368,7 +2516,7 @@ function ayBasi(bas, simdi, ileri = 0) {
 async function rcMusteri(ayar, cihaz) {
   const anahtar = ayar.rc_ios || ayar.rc_android;
   if (!anahtar) return null;
-  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" } });
+  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" }, signal: AbortSignal.timeout(RC_SURE_MS) }).catch((e) => ({ ok: false, status: String(e) }));
   if (!r.ok) {
     console.log("revenuecat", r.status);
     return null;
@@ -2394,17 +2542,29 @@ async function rcTest(env, cihaz) {
   return sonuc;
 }
 
+// Google yenileme ödemesini dönem bittikten sonra, kimi zaman saatler sonra bildirir; o arada yetki boş görünür. Yenilenmesi açık
+// abonelik bu sürede kapatılmaz (revenuecat.com/docs/customers/google-play-renewal-extensions).
+function yenilenmesiBekleniyor(abone, urun, bitis, simdi) {
+  const kok = String(urun || "").split(":")[0];
+  const a = Object.entries(abone.subscriptions || {}).find(([ad]) => ad.split(":")[0] === kok)?.[1];
+  return !!a && a.store === "play_store" && simdi - bitis < YENILEME_PAYI_MS && !a.unsubscribe_detected_at && !a.billing_issues_detected_at && !a.refunded_at && !a.auto_resume_date;
+}
+
 // Etkin yetkiden plan: Baş Şef, Şef'ten önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
 function rcPlan(abone, simdi) {
   const ms = (t) => (t ? Date.parse(t) || 0 : 0);
-  for (const plan of ["bassef", "sef"]) {
+  // Önce süresi geçmemiş planlar: yenilenmesi beklenen eski plan, geçilen ve ödenmiş yeni planın önüne geçmez.
+  for (const [plan, bekleyen] of [["bassef", false], ["sef", false], ["bassef", true], ["sef", true]]) {
     const y = abone.entitlements && abone.entitlements[plan];
     if (!y) continue;
     const suresiz = y.expires_date == null;
-    const bitis = Math.max(ms(y.expires_date), ms(y.grace_period_expires_date));
-    if (!suresiz && bitis <= simdi) continue;
+    let bitis = Math.max(ms(y.expires_date), ms(y.grace_period_expires_date));
+    if (!suresiz && bitis <= simdi) {
+      if (!bekleyen || !yenilenmesiBekleniyor(abone, y.product_identifier, bitis, simdi)) continue;
+      bitis += YENILEME_PAYI_MS;
+    }
     const bas = ms(y.purchase_date) || simdi;
-    return { plan, bas, bitis: suresiz ? bas + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
+    return { plan, bas, bitis: suresiz ? simdi + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
   }
   return null;
 }
@@ -2430,7 +2590,12 @@ async function rcEsitle(env, cihaz, yeniOlabilir = false) {
     ).bind(cihaz, simdi, p.plan, p.bitis, p.bas, p.urun, simdi).run();
   else if (k && k.plan !== "ucretsiz")
     await env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = MIN(COALESCE(plan_bitis, ?), ?) WHERE id = ?").bind(simdi, simdi, cihaz).run();
-  await paketleriIsle(env, await merkez(env).ayarlar(), cihaz, abone).catch((e) => console.log("paket", String(e)));
+  try {
+    await paketleriIsle(env, await merkez(env).ayarlar(), cihaz, abone);
+  } catch (e) {
+    console.log("paket", String(e));
+    return { hata: true };
+  }
   return { plan: p ? p.plan : "ucretsiz", abone };
 }
 
@@ -2469,12 +2634,14 @@ async function paketleriIsle(env, ayar, cihaz, abone) {
   return ifadeler.length;
 }
 
-// Cihazın geçerli paket bakiyesi: süresi bitmemiş, harcanmamış paketler; en yakın bitiş (süresizse null).
+// Cihazın geçerli paket bakiyesi: süresi bitmemiş, harcanmamış paketler; en yakın bitiş (süresizse null). adet: bitenler dahil
+// işlenen bütün alımlar (uygulama, mağazada görünüp buraya düşmemiş alımı bununla fark eder).
 async function paketBakiye(env, cihaz, simdi = Date.now()) {
-  const r = await env.DB.prepare(
-    "SELECT COALESCE(SUM(sn - harcanan), 0) AS sn, MIN(bitis) AS bitis FROM paket WHERE cihaz = ? AND harcanan < sn AND (bitis IS NULL OR bitis > ?)"
-  ).bind(cihaz, simdi).first();
-  return { sn: r?.sn || 0, bitis: r?.bitis || null };
+  const [r, n] = await env.DB.batch([
+    env.DB.prepare("SELECT COALESCE(SUM(sn - harcanan), 0) AS sn, MIN(bitis) AS bitis FROM paket WHERE cihaz = ? AND harcanan < sn AND (bitis IS NULL OR bitis > ?)").bind(cihaz, simdi),
+    env.DB.prepare("SELECT COUNT(*) AS adet FROM paket WHERE cihaz = ?").bind(cihaz),
+  ]);
+  return { sn: r.results?.[0]?.sn || 0, bitis: r.results?.[0]?.bitis || null, adet: n.results?.[0]?.adet || 0 };
 }
 
 // Plan ya da ücretsiz süre bitince harcanan süre paketlerden düşer: önce süresi en yakın biten, sonra en eski paket.
@@ -2520,11 +2687,14 @@ async function revenuecatAl(req, env, ctx) {
   for (const id of kimlikler) {
     const s = await rcEsitle(env, id, true);
     if (!s) continue;
-    islenen++;
     // Az önce başka bir istekle okunduysa, bildirimdeki değişiklik kaçmasın diye kısa süre sonra yeniden okunur.
-    if (s.atlandi) ctx.waitUntil(bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id)).catch((x) => console.log("rc", String(x))));
-    if (id === e.app_user_id && s.abone) asil = s.abone;
+    const son = s.atlandi ? await bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id, true)) : s;
+    if (!son?.abone) continue;
+    islenen++;
+    if (id === e.app_user_id) asil = son.abone;
   }
+  // Okunamayan cihaz varsa bildirim geri çevrilir: RevenueCat 200 dışındaki yanıtta aynı olayı sonra yeniden gönderir (5 kez).
+  if (islenen < kimlikler.length) return json({ ok: false, cihaz: islenen, hata: "sonra" }, 503);
   // Gelir monitörü için kayıt: yalnız ürünü RevenueCat'te doğrulanan bilinen cihaz. Ürünsüz olay (ör. TRANSFER) bilinen cihazla yazılır.
   const bilinen = cihazMi(e.app_user_id) && (await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ?").bind(e.app_user_id).first());
   if (bilinen) {
@@ -2692,18 +2862,32 @@ export class Merkez extends DurableObject {
   }
   async cihazDurumu(cihaz, platform = "") {
     const a = await this.hakAyarlari(platform);
-    const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
+    const oku = () => this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, plan_olay_ms, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
+    const bitti = (x) => !!(x && x.plan && x.plan !== "ucretsiz" && (x.plan_bitis || 0) <= Date.now());
+    let c = await oku();
+    // Dönemi bitmiş görünen abonelik (kişi uygulamayı haftalar sonra açmış da olabilir): yenileme bildirimi gecikmiş ya da kaçmış
+    // olabilir, "süren bitti" demeden RevenueCat'ten okunur. Dönem bittikten sonra az önce sorulduysa (aynı istekte) ikinci kez beklenmez.
+    if (bitti(c) && !(c.plan_olay_ms > c.plan_bitis && Date.now() - c.plan_olay_ms < RC_SURE_MS + RC_ARALIK_MS)) {
+      await rcEsitle(this.env, cihaz).catch((e) => console.log("rc", String(e)));
+      c = await oku();
+    }
     const simdi = Date.now();
+    // RevenueCat okunamadıysa plan kapanmaz: parasını ödeyen kişi başkasının arızasında kapıda kalmasın.
+    const bekleyen = bitti(c) && simdi - c.plan_bitis < YENILEME_PAYI_MS;
     // Ek dakika paketleri: plan ya da ücretsiz süre bitince harcanır. kalan_sn ikisinin toplamıdır, taban_kalan_sn yalnız plan/ücretsiz süre.
     const pk = await paketBakiye(this.env, cihaz, simdi);
     const paketler = a.satis_acik ? Object.fromEntries([...paketHaritasi(a)].map(([u, sn]) => [u, Math.round(sn / 60)])) : null;
     const ortak = {
       satis: !!a.satis_acik, planlar: { sef_dk: a.sef_dk, bassef_dk: a.bassef_dk }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null,
-      paket_sn: pk.sn, paket_bitis: pk.bitis, paketler, paket_gun: +a.paket_gun || 0,
+      paket_sn: pk.sn, paket_bitis: pk.bitis, paket_adet: pk.adet, paketler, paket_gun: +a.paket_gun || 0,
     };
-    if (c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi) {
+    if (c && c.plan && c.plan !== "ucretsiz" && ((c.plan_bitis || 0) > simdi || bekleyen)) {
       // Abone: dakikalar abonelik ayının başında yenilenir. Ay başındaki toplam kullanım saklanır; veri silme sayacı sıfırlamaz.
-      const bas = ayBasi(c.plan_bas || simdi, simdi);
+      // Yenileme beklenirken önceki ayın kalanı geçerlidir, yeni ayın dakikası yenileme kesinleşince gelir.
+      const an = Math.min(simdi, c.plan_bitis - YENILEME_PAYI_MS - 60e3);
+      // Apple yenilemenin parasını dönem başlamadan önce (24 saate kadar) alabilir: yeni dönem başlayana kadar eski ay sürer.
+      const erken = (c.plan_bas || 0) > simdi;
+      const bas = !erken ? ayBasi(c.plan_bas || simdi, an) : c.donem_bas > c.plan_bas - 32 * 86400e3 ? c.donem_bas : simdi;
       let sn0 = c.donem_sn0;
       if (c.donem_bas !== bas || sn0 == null) {
         sn0 = c.kullanilan_sn || 0;
@@ -2719,7 +2903,7 @@ export class Merkez extends DurableObject {
         donem: "abonelik",
         plan: c.plan,
         plan_bitis: c.plan_bitis,
-        yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1),
+        yenilenme: erken ? c.plan_bas : ayBasi(c.plan_bas || simdi, an, 1),
         ...(await this.servisDurumu(a, true, platform)),
         ...ortak,
       };
@@ -2741,7 +2925,7 @@ export class Merkez extends DurableObject {
       donem: a.ucretsiz_donem,
       plan: "ucretsiz",
       ...(await this.servisDurumu(a, pk.sn > 0, platform)),
-      plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3),
+      plan_gecti: bitti(c),
       ...ortak,
     };
   }
@@ -2755,7 +2939,23 @@ export class Merkez extends DurableObject {
     const dolu = odemeli ? g.toplam >= a.odemeli_tavan_sn : g.ucretsiz >= a.gunluk_tavan_sn || (await this.butceAz(platform));
     return dolu ? { servis: false, servis_neden: "yogun" } : { servis: true, servis_neden: null };
   }
+  /** Parasını ödeyen şu an pişirebilir mi: satış açık, güvenlik tavanı dolmamış, şefin bütçesi bitmemiş (eski ölçüme bakılmaz). */
+  async odemeliAcik() {
+    const [a, g, b, anahtar] = await Promise.all([this.ayarlar(), this.gunSuresi(), this.butce(), this.anahtar()]);
+    const bitti = typeof b?.kalan_usd === "number" && Date.now() - b.olcum_ts < 3600e3 && b.kalan_usd < 1;
+    return !!anahtar && !!a.satis_acik && g.toplam < a.odemeli_tavan_sn && !bitti;
+  }
+  /**
+   * Oturumu açar. Ücretsiz sınıra takılan istek "tavan" ile döner: yanıtındaki odemeli alanı, uygulamanın planları gösterip
+   * göstermeyeceğini söyler. Alanı bilmeyen eski uygulama eskisi gibi yalnız nedeni yazar. adim_say: bu ret sayılsın mı;
+   * parası ödenmiş süre güvenlik tavanına takılırsa sayılmaz.
+   */
   async oturumBasla(cihaz, ip, oturum, platform) {
+    const r = await this.oturumAc(cihaz, ip, oturum, platform);
+    if (r.ok || !["gunluk_tavan", "ip_tavan"].includes(r.kod)) return r;
+    return { ok: true, adim_say: r.odemeli ? 0 : +(await this.ayarlar()).adim_say, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
+  }
+  async oturumAc(cihaz, ip, oturum, platform) {
     const a = await this.hakAyarlari(platform);
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı şef henüz açılmadı. Biraz sonra tekrar dene." };
@@ -2768,7 +2968,7 @@ export class Merkez extends DurableObject {
     }
     const d = await this.cihazDurumu(cihaz, platform);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı şef süren doldu." : "Bu ayki canlı şef süren doldu." };
-    if (d.servis_neden === "yogun") return { ok: false, kod: "gunluk_tavan", neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
+    if (d.servis_neden === "yogun") return { ok: false, kod: "gunluk_tavan", odemeli: d.plan !== "ucretsiz" || d.paket_sn > 0, neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da pişirir.
     if (d.plan === "ucretsiz" && !(d.paket_sn > 0)) {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
@@ -2804,6 +3004,7 @@ export class Oturum extends DurableObject {
     }
     this.baslat(sunucu, {
       cihaz,
+      ayrim: () => ayrimSinifi(req, this.env), // adım sayacı: bağlantıyı kim açtı (dis/biz/robot)
       ip: q.get("_ip") || "",
       id: q.get("_id") || "",
       tarif: (q.get("tarif") || "serbest").slice(0, 40),
@@ -2895,13 +3096,25 @@ export class Oturum extends DurableObject {
         let tabandan = s.taban == null ? ek : Math.min(ek, Math.max(0, s.taban));
         if (s.taban != null) s.taban -= tabandan;
         const paketIfade = [];
+        let yazilan = 0;
+        if (ek - tabandan > 0 && s.taban != null && !s.ucretsiz) {
+          // Pişirme sürerken abonelik ayı döndüyse önce yeni ayın dakikası harcanır, ek dakikaya dokunulmaz.
+          if (tabandan > 0) await env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ? WHERE id = ?").bind(tabandan, o.cihaz).run();
+          yazilan = tabandan;
+          const d = await m.cihazDurumu(o.cihaz, o.platform);
+          if (d.plan !== "ucretsiz" && d.taban_kalan_sn > 0) {
+            const yeni = Math.min(ek - tabandan, d.taban_kalan_sn);
+            s.taban = d.taban_kalan_sn - yeni;
+            tabandan += yeni;
+          }
+        }
         if (ek - tabandan > 0) {
           const h = await paketHarca(env, o.cihaz, ek - tabandan, simdi);
           paketIfade.push(...h.ifadeler);
           tabandan += h.artan;
         }
         const ifadeler = [
-          env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ?, son = ? WHERE id = ?").bind(tabandan, simdi, o.cihaz),
+          env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ?, son = ? WHERE id = ?").bind(tabandan - yazilan, simdi, o.cihaz),
           ...paketIfade,
           env.DB.prepare("INSERT INTO gunluk (gun, sn, oturum) VALUES (?, ?, 0) ON CONFLICT(gun) DO UPDATE SET sn = sn + excluded.sn").bind(gun(), ek),
           // Ücretsiz deneme sayaçları (bu ağ ve bütün ağlar): abonelik ve ek dakika sayılmaz.
@@ -2923,6 +3136,12 @@ export class Oturum extends DurableObject {
     if (!izin.ok) {
       gonder({ type: "sofrato.durdu", kod: izin.kod, neden: izin.neden });
       try { sunucu.close(4001, izin.kod); } catch {}
+      return;
+    }
+    if (izin.tavan) {
+      gonder({ type: "sofrato.durdu", ...izin.tavan });
+      try { sunucu.close(4001, izin.tavan.kod); } catch {}
+      if (izin.adim_say && ACILIS_PLATFORM.includes(o.platform)) await adimYaz(env, o.platform, "tavan", await o.ayrim());
       return;
     }
     const ayar = izin.ayar;
@@ -3384,8 +3603,14 @@ export class Oturum extends DurableObject {
         }, (izinliSn - 30) * 1000),
       );
     zamanlayicilar.push(
-      setTimeout(() => {
-        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
+      setTimeout(async () => {
+        if (kotaBiter) {
+          // Bu arada abonelik ayı döndüyse şef susmaz: uygulama sessizce yeniden bağlanır.
+          await yaz(false);
+          const d = await m.cihazDurumu(o.cihaz, o.platform).catch(() => null);
+          if (d && d.plan !== "ucretsiz" && d.kalan_sn >= 15) return bitir("yenile", null);
+          bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
+        }
         else if (tarif.sor) bitir("sor_sure", "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.");
         else if (tarif.acil) bitir("acil_sure", "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.");
         else bitir("yenile", null);
@@ -4814,6 +5039,10 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
   const paket = await env.DB.prepare(
     "SELECT COUNT(*) AS adet, COALESCE(SUM(CASE WHEN zaman >= ? THEN 1 END), 0) AS donem, COALESCE(SUM(sn - harcanan), 0) AS bekleyen_sn FROM paket WHERE COALESCE(ortam, 'PRODUCTION') = 'PRODUCTION' AND (bitis IS NULL OR bitis > ?)"
   ).bind(basMs, Date.now()).first().catch(() => null);
+  // Kimliksiz adımlar, son 7 gün: adım → { dis, biz, robot }; tablo yoksa null.
+  const adimSatir = await adimOku(env, gunler.at(-7));
+  const adimlar = adimSatir && Object.fromEntries(Object.keys(ADIMLAR).map((a) => [a, { dis: 0, biz: 0, robot: 0 }]));
+  for (const r of adimSatir || []) if (adimlar[r.adim] && r.sinif in adimlar[r.adim]) adimlar[r.adim][r.sinif] += r.sayi;
   const bul = (liste, g) => liste.find((r) => r.g === g) || {};
   const satirlar = gunler.map((g) => {
     const b = bul(baslayan, g), d = bul(ders, g), o = bul(odeme, g), h = bul(harcama, g);
@@ -4835,7 +5064,7 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     };
   });
   const aktifAbone = { şef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "sef").n || 0, bassef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "bassef").n || 0 };
-  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn }, aktif_abone: aktifAbone, paket, davet: davetler, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn, adim_say: ayar.adim_say }, aktif_abone: aktifAbone, paket, davet: davetler, adimlar, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
 function ozetle(satirlar, ayar) {
@@ -4900,6 +5129,7 @@ function monitorHtml(mon, kod) {
     .join("");
   const secenek = Object.entries(KANAL_AD).map(([k, ad]) => `<option value="${k}">${kacis(ad)}</option>`).join("");
   const tik = (mon.tiklama || []).map((r) => `<tr><td>${kacis(r.kod)}</td><td>${r.ios}</td><td>${r.android}</td><td>${r.masaustu}</td><td>${r.toplam}</td></tr>`).join("");
+  const adimSatir = Object.entries(mon.adimlar || {}).map(([a, s]) => `<tr><td>${kacis(ADIMLAR[a])}</td><td>${s.dis}</td><td>${s.biz}</td><td>${s.robot}</td></tr>`).join("");
   return `<h2 id="monitor">Gelir monitörü</h2>
 <p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
 <p>Şu an aktif abone: Şef ${mon.aktif_abone?.şef || 0}, Baş Şef ${mon.aktif_abone?.bassef || 0}. Ek dakika paketi: dönemde ${mon.paket?.donem || 0} satış, kullanılmayı bekleyen ${Math.round((mon.paket?.bekleyen_sn || 0) / 60)} dk.</p>
@@ -4910,6 +5140,10 @@ function monitorHtml(mon, kod) {
 <h3>Tanıtım bağlantıları (son 14 gün)</h3>
 <p>Her içerik üreticisine, QR'a ya da reklama ayrı kod: <b>sofrato.vardan.systems/i/<i>kod</i></b> (küçük harf, rakam, tire). Telefon mağazaya kampanya koduyla gider (App Store'da ct, Play'de utm_source); kurulumlar mağaza panellerinde aynı kodla görünür. Önizleme botları sayılmaz.</p>
 ${tik ? `<table><tr><th>Kod</th><th>iPhone</th><th>Android</th><th>Bilgisayar</th><th>Toplam</th></tr>${tik}</table>` : "<p>Henüz tıklama yok.</p>"}
+<h3 id="adimlar">Adımlar (son 7 gün)</h3>
+<p>Sayaç ${+mon.ayar?.adim_say ? "açık" : "kapalı"}. Her adım kurulum başına bir kez, kimliksiz sayılır; günlük sınır sunucuda her istekte sayılır.</p>
+${mon.adimlar ? `<table><tr><th>Adım</th><th>Dış</th><th>Biz</th><th>Robot</th></tr>${adimSatir}</table>` : "<p>Sayım tablosu yok (goc-adim.sql çalışmamış).</p>"}
+<form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}"><label>Adım sayacı (0 kapalı, 1 açık; önce gizlilik metni)<input name="adim_say" value="${kacis(mon.ayar?.adim_say)}"></label><button>Kaydet</button></form>
 <h3>Harcama ya da kurulum gir</h3>
 <form method="post" action="/yonetim/harcama?kod=${encodeURIComponent(kod)}">
 <label>Gün<input name="gun" value="${gun()}"></label><label>Kanal<select name="kanal">${secenek}</select></label><label>Tutar (TL)<input name="tl" value="0"></label><label>Kurulum (panelin saydığı)<input name="kurulum"></label>

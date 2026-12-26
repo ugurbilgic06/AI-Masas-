@@ -38,6 +38,10 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
+   "k": "Abonelik istemiyorsan yalnız dakika alabilirsin.",
+   "n": "Önceki sürümle uyumluluk"
+  },
+  {
    "k": "Abonelik planları",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
@@ -415,7 +419,7 @@
   },
   {
    "k": "Bu ayki canlı şef süren bitti.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Bu ayki canlı şef süren doldu.",
@@ -427,7 +431,7 @@
   },
   {
    "k": "Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
@@ -435,7 +439,7 @@
   },
   {
    "k": "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: cekirdek/uygulama.svelte.ts, sunucu/worker.js"
   },
   {
    "k": "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?",
@@ -451,7 +455,7 @@
   },
   {
    "k": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
@@ -567,7 +571,11 @@
   },
   {
    "k": "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: cekirdek/sohbet.svelte.ts, ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Bugünkü ücretsiz süre doldu.",
+   "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Bugünlük tarif okuma hakkın doldu.",
@@ -675,7 +683,7 @@
   },
   {
    "k": "Dakikaların hazır.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Dakikası {0}",
@@ -800,6 +808,10 @@
   {
    "k": "Devam et",
    "n": "ekran: ekranlar/Canli.svelte, ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Devam etmek için iki kutuyu da işaretle.",
+   "n": "Önceki sürümle uyumluluk"
   },
   {
    "k": "Değiştir",
@@ -1935,7 +1947,7 @@
   },
   {
    "k": "Planlara bak",
-   "n": "ekran: ekranlar/Desen.svelte"
+   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Hazirlik.svelte, ekranlar/Mutfak.svelte"
   },
   {
    "k": "Porsiyon sayısı",
@@ -1956,6 +1968,10 @@
   {
    "k": "Profilime uygun: profiline uymayan {0} tarif gizli",
    "n": "{0} = gizli · ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.",
+   "n": "Önceki sürümle uyumluluk"
   },
   {
    "k": "Profilin yalnız bu telefonda saklanır. Şefi kullandığında yanıt için yapay zekâya gönderilir. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.",
@@ -2534,8 +2550,16 @@
    "n": "ekran: ders/motor.svelte.ts"
   },
   {
+   "k": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür.",
+   "n": "Önceki sürümle uyumluluk"
+  },
+  {
    "k": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.",
+   "n": "Önceki sürümle uyumluluk"
   },
   {
    "k": "Uygulamadan çıkınca sohbet kapandı. İstediğinde yeniden sorabilirsin.",
@@ -2899,7 +2923,7 @@
   },
   {
    "k": "{0} dakika eklendi.",
-   "n": "{0} = Math.round((yeni - onceki) / 60) · ekran: cekirdek/uygulama.svelte.ts"
+   "n": "{0} = Math.round(gelen / 60) | {0} = Math.round((yeni - onceki) / 60) · ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "{0} dal",
@@ -3004,6 +3028,10 @@
   {
    "k": "{0} konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
    "n": "{0} = sef.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "n": "Önceki sürümle uyumluluk"
   },
   {
    "k": "{0} konuşuyor",
@@ -3150,6 +3178,10 @@
    "n": "{0} = sef.ad; {1} = d.ilerleme.adim + 1 · ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "n": "Önceki sürümle uyumluluk"
+  },
+  {
    "k": "{0} çay kaşığı",
    "n": "ekran: icerik/olcu.ts"
   },
@@ -3255,6 +3287,10 @@
   },
   {
    "k": "Ödemen alındı, dakikaların ekleniyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ödemen henüz onaylanmadı. Onaylanırsa kendiliğinden eklenir, yeniden satın almadan önce biraz bekle.",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
@@ -3550,6 +3586,10 @@
    "n": "ekran: cekirdek/magaza.ts"
   },
   {
+   "k": "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez.",
+   "n": "Önceki sürümle uyumluluk"
+  },
+  {
    "k": "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez. Sesin yapay zekâ hizmetine (Google Gemini) gider.",
    "n": "ekran: icerik/izinMetinleri.ts"
   },
@@ -3684,6 +3724,10 @@
   {
    "k": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
    "n": "ekran: ekranlar/Onay.svelte, paneller/AktarimPaneli.svelte"
+  },
+  {
+   "k": "Şefle pişirirken şef kameradan tencereni ve ellerini görür, adım adım yönlendirir. Sofrato görüntüyü kaydetmez.",
+   "n": "Önceki sürümle uyumluluk"
   },
   {
    "k": "Şefle pişirirken şef kameradan tencereni ve ellerini görür, adım adım yönlendirir. Sofrato görüntüyü kaydetmez. Dolabının ya da bir tarifin fotoğrafını da çekebilirsin. Görüntüler yapay zekâ hizmetine (Google Gemini) gider.",

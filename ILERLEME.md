@@ -25,3 +25,6 @@ Dallar: `claude/hesapa-muzik` (taban `claude/project-thread-577agp`, uygulama ve
 - `uc.mjs / kapatma` — İlk bağlantıda hocanın ilk sözü bitmeden uygulama kapansa da “Kaldığın yer” için ilk adım kaydediliyor (`ilk-ders.test.ts`).
 - `ek.mjs / geri yükleme` — Mağaza boş dönse bile sunucunun doğruladığı abonelik için “bulunamadı” denmiyor (`ders-sonu.test.ts`).
 - `yol.mjs / kimliksiz adım sayacı` — Yanlış biçimde saklanmış sayaç kaydı artık durum yanıtını ve adımın tek sefer sayılmasını bozmuyor (`adim.test.ts`).
+## Sofrato yerel denemeleri
+- Ekran görüntüleri için `sofrato/deneme/OKU.md` artık `vitrin.mjs` komutunu gösteriyor (`vitrin.test.ts`).
+- `sofrato/deneme/vitrin.mjs` Hesap sekmesini açıp görünmesini bekliyor. Ekran ve panel eşleşmeleri `vitrin.test.ts` ile denetlendi.

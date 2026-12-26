@@ -15,6 +15,7 @@
     kisiOku,
     kisiYaz,
     paylasimAc,
+    planlaAcik,
     servisMesaji,
     ui,
     profil,
@@ -424,10 +425,11 @@
   <footer class="alt-alan eylemler">
     <div class="eylem-icerik">
       {#if servisMesaji()}
-        <p class="servis" role="status">
+        <div class="servis" role="status">
           <Simge ad="uyari" boyut={18} />
-          {servisMesaji()}
-        </p>
+          <p>{servisMesaji()}</p>
+          {#if planlaAcik()}<button class="bag" onclick={() => git("abonelik")}>{t("Planlara bak")}</button>{/if}
+        </div>
       {/if}
       <button class="dugme pisir" onclick={pisir}>
         <Simge ad="sef" boyut={25} kalinlik={1.7} />
@@ -1014,6 +1016,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
+    margin-block-end: 10px;
     padding: 10px 13px;
     border-radius: 11px;
     background: var(--uyari-zemin);

@@ -4,8 +4,13 @@
   import { t, tb, kalin, dil, DILLER } from "../dil/dil";
   import { etiketAdi } from "../icerik/tipler";
   import {
+    aboneMi,
     durum,
     onayVer,
+    rizaGeriAl,
+    rizaVar,
+    aktarimOnayli,
+    rizaVer,
     kayit,
     sefSec,
     profil,
@@ -16,6 +21,7 @@
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
+  import { adimBildir } from "../cekirdek/acilis";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import DilSecici from "../tasarim/bilesenler/DilSecici.svelte";
@@ -26,16 +32,18 @@
   type Adim = 1 | 2 | 3 | 4;
   type SefId = (typeof SEFLER)[number]["id"];
 
-  let adim = $state<Adim>(1);
-  let aktarim = $state(false);
-  let yas = $state(false);
+  // Yaşını onaylayıp uygulamayı kapatan kaldığı yerden, şef seçiminden sürdürür.
+  let adim = $state<Adim>(rizaVar() ? 3 : 1);
+  let aktarim = $state(aktarimOnayli("canli"));
+  let yas = $state(rizaVar());
+  let yasYeri = $state<HTMLElement>();
   let baslik = $state<HTMLElement>();
 
   const dilAdi = $derived(DILLER.find((d) => d.kod === dil())?.ad ?? "");
-  const ucretsizDk = $derived(Math.round((durum.hak_sn || 600) / 60));
+  const ucretsizDk = $derived(Math.round(durum.hak_sn / 60));
 
   /** Sunucu yanıt verene dek ücretsiz dakika yazılmaz: önce varsayılan, sonra gerçek sayı görünmesin. */
-  const durumGeldi = $derived(durum.kalan_sn != null);
+  const durumGeldi = $derived(durum.kalan_sn != null && !aboneMi() && ucretsizDk > 0);
   // Yapay zekâ onayı isteğe bağlı: onsuz da tarifler, dolap ve menü kullanılır. 18 yaş onayı zorunlu.
   const izinTamam = $derived(yas);
 
@@ -101,10 +109,27 @@
     });
   }
 
+  function basla() {
+    adimBildir("basla");
+    git(2);
+  }
+
+  function kabulEt() {
+    rizaVer(aktarim);
+    git(3);
+  }
+
+  // İlk kutu işaretlenince ikincisi düğmenin altında kalmaz.
+  $effect(() => {
+    if (aktarim && !yas) yasYeri?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion.current ? "auto" : "smooth" });
+  });
+
   function geri() {
     if (adim === 4) git(3);
-    else if (adim === 3) git(2);
-    else if (adim === 2) git(1);
+    else if (adim === 3) {
+      rizaGeriAl();
+      git(2);
+    } else if (adim === 2) git(1);
   }
 
   function diyetSec(d: Diyet | null) {
@@ -297,7 +322,9 @@
               >{t("Aydınlatma metnini")}</button>{@html kalin(riza.slice(1).join(""))}
             </OnayKutusu>
             <div class="ayrac"></div>
-            <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.")}</OnayKutusu>
+            <div class="yas" bind:this={yasYeri}>
+              <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.")}</OnayKutusu>
+            </div>
           </div>
 
           <div class="guvenlik">
@@ -518,7 +545,7 @@
 
     <div class="alt-alan">
       {#if adim === 1}
-        <button type="button" class="dugme" onclick={() => git(2)}>
+        <button type="button" class="dugme" onclick={basla}>
           {t("Başlayalım")}<Simge ad="ileri" boyut={24} />
         </button>
         <small
@@ -533,12 +560,12 @@
           class="dugme"
           disabled={!izinTamam || !aktarim}
           aria-describedby={!aktarim ? "izin-yardim" : undefined}
-          onclick={() => git(3)}
+          onclick={kabulEt}
         >
           {t("Kabul ediyorum")}
         </button>
         {#if !aktarim}
-          <button type="button" class="atla" disabled={!izinTamam} onclick={() => git(3)}>{t("Şimdilik atla")}</button>
+          <button type="button" class="atla" disabled={!izinTamam} onclick={kabulEt}>{t("Şimdilik atla")}</button>
           <small id="izin-yardim">{t("Bu onay isteğe bağlı: tarifleri, dolabı ve menüyü onsuz da kullanabilirsin. Şefi ilk açtığında yeniden sorulur.")}</small>
         {/if}
       {:else if adim === 3}
@@ -546,10 +573,10 @@
           {t("Devam et")}<Simge ad="ileri" boyut={24} />
         </button>
       {:else}
-        <button type="button" class="dugme" onclick={() => onayVer(aktarim)}>
+        <button type="button" class="dugme" onclick={() => onayVer()}>
           {t("Mutfağa geç")}<Simge ad="ileri" boyut={24} />
         </button>
-        <button type="button" class="atla" onclick={() => onayVer(aktarim)}>
+        <button type="button" class="atla" onclick={() => onayVer()}>
           {t("Şimdilik atla")}
         </button>
       {/if}
@@ -827,7 +854,8 @@
   /* Açık rıza */
 
   .maddeler {
-    gap: 20px;
+    gap: 14px;
+    margin-block-start: 18px;
     font-size: 15px;
     line-height: 1.5;
   }
@@ -844,9 +872,9 @@
 
   .riza {
     display: grid;
-    gap: 14px;
-    margin-block-start: 25px;
-    padding-block: 16px;
+    gap: 4px;
+    margin-block-start: 16px;
+    padding-block: 10px;
     padding-inline: 15px;
     border: 1px solid var(--cizgi);
     border-radius: 20px;
