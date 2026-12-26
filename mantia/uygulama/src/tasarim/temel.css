@@ -1127,23 +1127,23 @@ input.alan:disabled {
 
 .ekran > .icerik > *,
 .ekran .kaydir > .icerik > * {
-  animation: konur 420ms var(--egri) backwards;
+  animation: konur 300ms var(--egri) backwards;
 }
 
 .ekran .icerik > :nth-child(2) {
-  animation-delay: 50ms;
+  animation-delay: 25ms;
 }
 
 .ekran .icerik > :nth-child(3) {
-  animation-delay: 100ms;
+  animation-delay: 50ms;
 }
 
 .ekran .icerik > :nth-child(4) {
-  animation-delay: 150ms;
+  animation-delay: 75ms;
 }
 
 .ekran .icerik > :nth-child(n + 5) {
-  animation-delay: 190ms;
+  animation-delay: 95ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

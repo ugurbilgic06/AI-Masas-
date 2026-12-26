@@ -24,7 +24,7 @@
     kayit.gununKarti = { tarih: gun };
     kaydet();
     if (hareketAz()) return;
-    (e.currentTarget as HTMLElement).querySelector(".kalkan")?.animate(
+    (e.currentTarget as HTMLElement).closest("section")?.querySelector(".kalkan")?.animate(
       [{ transform: "none" }, { transform: "translateY(-18px) scale(1.09)", offset: 0.4 }, { transform: "none" }],
       { duration: 900, easing: "cubic-bezier(0.22, 0.72, 0.28, 1)" },
     );
@@ -56,7 +56,8 @@
         {/if}
       {:else}
         <h2 id="gk-baslik" class="kart-adi">{t("Today's card")}</h2>
-        <p class="ust-yazi">{t("Tap to turn it over")}</p>
+        <!-- Yazıya dokunan da kartı çevirir; klavye ve okuyucu kartın kendi düğmesini kullanır. -->
+        <button class="ust-yazi" tabindex="-1" aria-hidden="true" onclick={cevir}>{t("Tap to turn it over")}</button>
       {/if}
     </div>
   </section>
