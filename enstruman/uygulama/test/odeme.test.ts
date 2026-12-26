@@ -79,6 +79,25 @@ describe("yanıt vermeyen mağaza", () => {
   /** Henüz kurulmamış mağaza (kurulum modülde saklanır; öteki denemelere taşınmasın). */
   const tazeMagaza = () => (vi.resetModules(), import("../src/cekirdek/magaza"));
 
+  it("plan ve ek dakika aynı mağaza yanıtını paylaşır, ek paket yalnız bir kez sunulur", async () => {
+    const magaza = await tazeMagaza();
+    await magaza.hazirla("goog_deneme", "cihaz");
+    const plan = { identifier: "aylik", product: { identifier: "enstruman_hoca_aylik", priceString: "x" } };
+    const getir = vi.fn(async () => ({
+      current: { availablePackages: [plan, paket] },
+      all: { ek_dakika: { availablePackages: [paket] } },
+    }));
+    Purchases.getOfferings = getir;
+    try {
+      expect(await Promise.all([magaza.paketler(), magaza.ekPaketler()])).toEqual([[plan], [paket]]);
+      expect(getir).toHaveBeenCalledTimes(1);
+      await magaza.ekPaketler();
+      expect(getir).toHaveBeenCalledTimes(2);
+    } finally {
+      delete Purchases.getOfferings;
+    }
+  });
+
   it("kurulum yanıtsız kalırsa bırakılır ve yeniden denenebilir", async () => {
     const magaza = await tazeMagaza();
     Purchases.configure = yanitsiz;

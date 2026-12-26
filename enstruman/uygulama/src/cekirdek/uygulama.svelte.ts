@@ -1,10 +1,10 @@
 // Uygulamanın durumu: kayıt (telefonda), katalog, sunucu durumu ve hangi ekranın açık olduğu.
 // Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
 
-import { katalogGetir, durumGetir, ilkDurum, acilisSay, adimSay, type Durum, type HocaAdimi } from "./api";
+import { katalogGetir, durumGetir, ilkDurum, acilisSay, adimSay, ekAdimMi, type Durum, type HocaAdimi } from "./api";
 import { kayitYukle, kayitYaz, katalogOnbellek, katalogOnbellekYaz, type BekleyenOdeme, type Kayit, type Ilerleme } from "./depo";
 import { gunAnahtari, seri } from "./yardimci";
-import { dil } from "../dil/dil";
+import { dil, t } from "../dil/dil";
 import { varsayilanAdlandirma, type Adlandirma } from "../muzik/nota";
 import { katalogKur, type Katalog, type Enstruman, type Ders } from "../icerik/tipler";
 import { birlestir, ekYukle, paketYukle, type DersPaketi, type EkKatalog } from "../icerik/ek";
@@ -62,6 +62,10 @@ class Uygulama {
   private sayiliyor = false;
   private adimGidiyor = false;
   private odemeSorusu = 0;
+  private durumSorusu = 0;
+  private sonYanit = 0;
+  /** Sunucunun durumu gelmeden ulaşılan ek adımlar: sayacın açık olup olmadığı belli olunca sayılır ya da unutulur. */
+  private erkenAdim: HocaAdimi[] = [];
 
   constructor() {
     if (!this.kayit.karsilandi) this.ekran = { ad: "karsilama" };
@@ -72,12 +76,11 @@ class Uygulama {
     void this.gunlukSay();
     void this.hocaAdimi();
     const ek = ekYukle((v) => (this.ek = v));
-    const [k, d] = await Promise.all([katalogGetir(), durumGetir(this.kayit.cihaz)]);
+    const [k] = await Promise.all([katalogGetir(), this.durumYenile()]);
     if (k) {
       this.temel = yerellestir(k);
       katalogOnbellekYaz(k);
     }
-    this.durumYaz(d);
     void this.odemeTamamla();
     await ek;
   }
@@ -118,9 +121,14 @@ class Uygulama {
   /**
    * Canlı hocaya giden yolun adımları (gizlilik metninde "Canlı hocaya giden adımlar"): 18 yaş onayı verildi, mikrofon izni
    * verildi ya da reddedildi. Her adım bu kurulumda bir kez, kimliksiz sayılır; gitmezse sonraki açılışta yeniden denenir.
+   * Ek adımlar sunucu sayacı açmadıysa ne işaretlenir ne gönderilir.
    */
   async hocaAdimi(a?: HocaAdimi) {
     const k = this.kayit;
+    if (a && ekAdimMi(a) && !this.durum.adim_say) {
+      if (!this.durum.ok) this.erkenAdim.push(a);
+      return;
+    }
     if (a && k.hoca_adim?.[a] == null) {
       k.hoca_adim = { ...k.hoca_adim, [a]: 0 };
       this.kaydet();
@@ -129,7 +137,7 @@ class Uygulama {
     this.adimGidiyor = true;
     try {
       let bekleyen: HocaAdimi | undefined;
-      while ((bekleyen = (Object.keys(this.kayit.hoca_adim ?? {}) as HocaAdimi[]).find((x) => !this.kayit.hoca_adim![x]))) {
+      while ((bekleyen = (Object.keys(this.kayit.hoca_adim ?? {}) as HocaAdimi[]).find((x) => !this.kayit.hoca_adim![x] && (this.durum.adim_say || !ekAdimMi(x))))) {
         if (!(await adimSay(bekleyen))) return;
         this.kayit.hoca_adim = { ...this.kayit.hoca_adim, [bekleyen]: 1 };
         this.kaydet();
@@ -140,13 +148,19 @@ class Uygulama {
   }
 
   async durumYenile(yokla = false) {
-    this.durumYaz(await durumGetir(this.kayit.cihaz, yokla));
+    const soru = ++this.durumSorusu;
+    const d = await durumGetir(this.kayit.cihaz, yokla);
+    // Dersten geç dönen yanıt, satın alma sonrası gelen yeni bakiyeyi ve sayaç ayarını ezmesin.
+    if (!d || soru < this.sonYanit) return;
+    this.sonYanit = soru;
+    this.durumYaz(d);
   }
 
-  /** Sunucu durumunu yazar; bekleyen satın almanın hakkı geldiyse işaretini kaldırır. */
-  private durumYaz(d: Durum | null) {
-    if (!d) return;
+  /** Açılış ve yenilemede aynı yanıt hem erken adımları hem bekleyen ödemeleri sonuçlandırır. */
+  private durumYaz(d: Durum) {
     this.durum = d;
+    for (const a of this.erkenAdim.splice(0)) void this.hocaAdimi(a);
+    if (d.adim_say) void this.hocaAdimi();
     const { plan, ek } = this.kayit.odeme ?? {};
     const sn = d.paket_sn ?? 0;
     if (plan && this.aboneMi) this.odemeYaz("plan");
@@ -169,7 +183,11 @@ class Uygulama {
   }
 
   git(e: Ekran) {
-    if (this.ekran.ad !== e.ad || JSON.stringify(this.ekran) !== JSON.stringify(e)) this.gecmis.push(this.ekran.ad === "ders" ? { ...this.ekran, donus: true } : this.ekran);
+    if (this.ekran.ad !== e.ad || JSON.stringify(this.ekran) !== JSON.stringify(e)) {
+      // Hocasız açılan derste de sonradan hoca çağrılıp dakika alınabilir.
+      const onceki = this.ekran;
+      this.gecmis.push(onceki.ad === "ders" ? { ...onceki, donus: true, canli: onceki.canli || e.ad === "abonelik" } : onceki);
+    }
     if (this.gecmis.length > 20) this.gecmis.shift();
     this.ekran = e;
     window.scrollTo?.(0, 0);
@@ -194,6 +212,7 @@ class Uygulama {
   /** Karşılamada kategoriden dersi olmayan bir enstrüman seçildi: sayfası açılır, geri tuşu Keşfet'e götürür. */
   karsilaGor(enstId: string) {
     this.enstrumanSec(enstId);
+    void this.hocaAdimi("secim");
     this.kayit.karsilandi = true;
     this.kaydet();
     this.gecmis = [{ ad: "kesfet" }];
@@ -328,8 +347,21 @@ class Uygulama {
     return !!(this.durum.satis && magaza.magazaVar() && this.durum.rc?.[PLATFORM as "ios" | "android"]);
   }
 
+  /** Ücretsiz canlı ders bugün açılamıyorsa nedeni: derse girmeden söylenir. */
+  get bugunDolu(): string | null {
+    if (this.durum.servis === false && this.durum.servis_neden === "yogun") return t("Canlı hoca bugün çok yoğun. Yarın tekrar dene.");
+    return this.durum.ag_dolu ? t("Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.") : null;
+  }
+
   get aboneMi(): boolean {
     return !!this.durum.plan && this.durum.plan !== "ucretsiz";
+  }
+
+  /** Satın alınan ek dakika, ücretsiz deneme süresine dahil değildir. */
+  get ucretsizDk(): number {
+    const d = this.durum;
+    const sn = d.taban_kalan_sn ?? (d.kalan_sn ?? 0) - (d.paket_sn ?? 0);
+    return this.aboneMi ? 0 : Math.max(0, Math.floor(sn / 60));
   }
 
   get rcAnahtari(): string | undefined {
@@ -449,7 +481,10 @@ class Uygulama {
 
   /** İlk açılış bitti. İndirilecek dersler için çalgıyı, paketli içerikte ilk dersi ya da tanışmayı aç. */
   karsila(enstId: string | null) {
-    if (enstId) this.enstrumanSec(enstId);
+    if (enstId) {
+      this.enstrumanSec(enstId);
+      void this.hocaAdimi("secim");
+    }
     this.kayit.karsilandi = true;
     this.kaydet();
     this.gecmis = [];

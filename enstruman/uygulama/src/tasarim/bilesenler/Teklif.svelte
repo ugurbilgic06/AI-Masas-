@@ -71,6 +71,7 @@
     paketler = !hazir ? [] : ek ? await magaza.ekPaketler(ui.durum.paketler) : await magaza.paketler(ui.durum.planlar);
     secili = (paketler.find((p) => !ek && bilgi(p).yillik) ?? paketler[0])?.identifier ?? null;
     yukleniyor = false;
+    void ui.hocaAdimi(paketler.length ? "teklif" : "urun_yok");
   }
   onMount(() => void yukle());
 
@@ -80,7 +81,9 @@
     bekliyor = false;
     mesaj = "";
     const onceki = ui.durum.paket_sn ?? 0;
+    void ui.hocaAdimi("satin_al");
     const s = await ui.satinAl(secilen, ek);
+    if (s === "vazgecti" || s === "hata") void ui.hocaAdimi(s === "hata" ? "alim_hata" : "vazgec");
     if (s === "sahip" && !ek) await aboneligiAc();
     else if ((s === "tamam" || s === "sahip") && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");

@@ -10,6 +10,10 @@ export type Durum = {
   /** Canlı hoca açık mı; kapalıysa nedeni: "kurulum" (sunucu henüz bağlanmadı) ya da "yogun" (günlük tavan doldu). */
   servis: boolean;
   servis_neden?: "kurulum" | "yogun" | null;
+  /** Bu ağın bugünkü ücretsiz süresi doldu (yalnız ücretsiz süresi kalan telefonda gelir). */
+  ag_dolu?: boolean;
+  /** Ücretsiz dersler bugünlük doluyken gelir: dakikası ya da aboneliği olan girebiliyor mu. */
+  satin_alinca?: boolean;
   plan?: string;
   /** "abonelik" ya da ücretsiz sürenin dönemi ("toplam", "ay", "gun"). */
   donem?: string;
@@ -29,6 +33,8 @@ export type Durum = {
   /** Ek dakika bakiyesi (sn) ve ürün → dakika haritası. */
   paket_sn?: number;
   paketler?: Record<string, number> | null;
+  /** Ek adımların sayacı açık (ekAdimMi); kapalıyken alan hiç gelmez. */
+  adim_say?: 1;
 };
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
@@ -81,7 +87,11 @@ export async function acilisSay(yeni: boolean): Promise<boolean> {
 }
 
 /** Canlı hocaya giden yolun sayılan adımları. Hocanın bağlandığı, ders kaydından bellidir. */
-export type HocaAdimi = "onay" | "mikrofon" | "mikrofon_yok";
+const HOCA_ADIMI = ["onay", "mikrofon", "mikrofon_yok"] as const;
+/** Yalnız sunucu açtıysa (durum.adim_say) sayılan adımlar. */
+const EK_ADIM = ["basla", "secim", "baglanamadi", "sure_bitti", "teklif", "urun_yok", "satin_al", "vazgec", "alim_hata"] as const;
+export type HocaAdimi = (typeof HOCA_ADIMI)[number] | (typeof EK_ADIM)[number];
+export const ekAdimMi = (a: HocaAdimi) => (EK_ADIM as readonly string[]).includes(a);
 
 /** Adım sayacı: açılış sayacıyla aynı yol ve kural (yalnız platform ve adım; cihaz kimliği gitmez). */
 export async function adimSay(a: HocaAdimi): Promise<boolean> {

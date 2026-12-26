@@ -61,12 +61,20 @@ export function paketBilgi(p: Paket, planlar?: Planlar): PlanBilgi {
 export const planAdi = (plan?: string | null, yillik = false) =>
   plan === "usta" ? t("Usta") : plan === "hoca" ? (yillik ? t("Hoca, yıllık") : t("Hoca")) : t("Ücretsiz");
 
+// Aynı ekrandaki plan ve dakika listeleri aynı mağaza yanıtını kullanır. Yeniden denemede tekrar sorulur.
+let teklifIstegi: ReturnType<Purchases["getOfferings"]> | undefined;
+function teklifler(r: Purchases) {
+  return (teklifIstegi ??= sureli(r.getOfferings()).finally(() => (teklifIstegi = undefined)));
+}
+
 export async function paketler(planlar?: Planlar): Promise<Paket[]> {
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
-    const o = await sureli(r.getOfferings());
-    return (o.current?.availablePackages || []).slice().sort((a, b) => paketBilgi(a, planlar).sira - paketBilgi(b, planlar).sira);
+    const o = await teklifler(r);
+    // Mağazanın varsayılan teklifinde de bulunan ek dakikayı ikinci kez abonelik olarak gösterme.
+    const ekler = new Set(o.all?.[EK_TEKLIF]?.availablePackages?.map((p) => p.product.identifier));
+    return (o.current?.availablePackages || []).filter((p) => !ekler.has(p.product.identifier)).sort((a, b) => paketBilgi(a, planlar).sira - paketBilgi(b, planlar).sira);
   } catch {
     return [];
   }
@@ -86,7 +94,7 @@ export async function ekPaketler(harita?: Record<string, number> | null): Promis
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
-    const o = await sureli(r.getOfferings());
+    const o = await teklifler(r);
     return (o.all?.[EK_TEKLIF]?.availablePackages || []).filter((p) => ekDk(p, harita) > 0).sort((a, b) => ekDk(a, harita) - ekDk(b, harita));
   } catch {
     return [];

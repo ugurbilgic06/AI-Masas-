@@ -93,7 +93,7 @@
     <section class="bakiye canli-kart">
       <Dalgalar />
       <div class="bakiye-ust">
-        <span class="bakiye-plan"><Simge ad="hoca" boyut={20} />{ui.aboneMi ? magaza.planAdi(ui.durum.plan) : t("Ücretsiz deneme")}</span>
+        <span class="bakiye-plan"><Simge ad="hoca" boyut={20} />{ui.aboneMi ? magaza.planAdi(ui.durum.plan) : ui.durum.paket_sn ? t("Canlı hoca") : t("Ücretsiz deneme")}</span>
         {#if ui.aboneMi}<span class="aktif">{t("Etkin")}</span>{/if}
       </div>
       <b class="bakiye-sayi sayi">{kalanDk != null ? t("{0} dk kaldı", kalanDk) : t("Canlı hoca")}</b>

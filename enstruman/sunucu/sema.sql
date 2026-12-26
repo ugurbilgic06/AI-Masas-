@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS ceviri (dil TEXT NOT NULL, parca TEXT NOT NULL, zaman
 CREATE TABLE IF NOT EXISTS panel_sayac (gun TEXT NOT NULL, platform TEXT NOT NULL, aktif INTEGER NOT NULL DEFAULT 0, yeni INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform));
 -- Canlı hocaya giden yolun kimliksiz sayacı (onay, mikrofon, mikrofon_yok): gün, platform ve adım başına toplam.
 CREATE TABLE IF NOT EXISTS panel_adim (gun TEXT NOT NULL, platform TEXT NOT NULL, adim TEXT NOT NULL, sayi INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform, adim));
+-- Adımların dışarıdan / biz / robot ayrımı (worker.js, ayrimSinifi). Yalnız günün toplamı; kimlik ve IP yok.
+CREATE TABLE IF NOT EXISTS panel_adim_ayrim (gun TEXT NOT NULL, platform TEXT NOT NULL, adim TEXT NOT NULL, sinif TEXT NOT NULL, sayi INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform, adim, sinif));
 
 -- Vardan paneli ayrımı: açılışlar dışarıdan / biz / robot diye de sayılır (worker.js, ayrimSinifi). IP saklanmaz.
 CREATE TABLE IF NOT EXISTS panel_ayrim (gun TEXT NOT NULL, platform TEXT NOT NULL, sinif TEXT NOT NULL, aktif INTEGER NOT NULL DEFAULT 0, yeni INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform, sinif));

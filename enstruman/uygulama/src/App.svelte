@@ -25,6 +25,8 @@
       if (!aktif) return;
       void ui.gunlukSay();
       void ui.odemeTamamla();
+      // Bekleyen ödeme varsa odemeTamamla zaten güncel süreyi ve günlük sınırı sorar.
+      if (!ui.kayit.odeme && (ui.bugunDolu || (ui.durum.kalan_sn ?? Infinity) < 15)) void ui.durumYenile();
     });
     geriTusu(() => {
       if (!ui.geri()) (window as unknown as { Capacitor?: { Plugins?: { App?: { minimizeApp?: () => void } } } }).Capacitor?.Plugins?.App?.minimizeApp?.();
