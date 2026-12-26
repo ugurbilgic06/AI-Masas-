@@ -10,7 +10,7 @@ import { profilGonder, type Profil } from "../icerik/profil";
 import { dil, t } from "../dil/dil";
 import { olcuSistemi } from "../icerik/olcu";
 import { sefBul } from "../icerik/sefler";
-import { altyaziKirp } from "./motor.svelte";
+import { ACILMA_MS, altyaziKirp, KOPUK_MS } from "./motor.svelte";
 import { Ses } from "./ses";
 
 export type SohbetHal = "baglaniyor" | "canli" | "bitti";
@@ -18,7 +18,7 @@ export type SohbetAlt = "dinliyor" | "dusunuyor" | "konusuyor";
 export type SohbetSonu =
   | { tur: "ac"; id: string }
   | { tur: "yeni"; baslik: string; alt: string }
-  | { tur: "kapat"; kod: string; neden: string | null };
+  | { tur: "kapat"; kod: string; neden: string | null; odemeli?: boolean };
 
 export type SohbetBaglami = {
   cihaz: string;
@@ -38,8 +38,10 @@ const SESSIZ_MS = 75_000;
 /** Şef tarifi açarken vedalaşır; sözü bu kadar uzarsa beklemeden açılır. */
 const VEDA_EN_GEC_MS = 7_000;
 const EN_COK_DENEME = 2;
+/** Bu kadar yaşayan bağlantı sağlam sayılır: sonra koparsa denemeler baştan sayılır. */
+const SAGLAM_MS = 20_000;
 
-type Olay = { type: string; delta?: string; d?: string; kalan_sn?: number; ad?: string; idler?: string[]; id?: string; baslik?: string; alt?: string; not?: string; satir?: string; kod?: string; neden?: string | null };
+type Olay = { type: string; delta?: string; d?: string; kalan_sn?: number; ad?: string; idler?: string[]; id?: string; baslik?: string; alt?: string; not?: string; satir?: string; kod?: string; neden?: string | null; odemeli?: boolean };
 
 export class Sohbet {
   hal = $state<SohbetHal>("baglaniyor");
@@ -57,6 +59,8 @@ export class Sohbet {
   private ws: WebSocket | null = null;
   private hazir = false;
   private deneme = 0;
+  /** Bu bağlantıda şefin hazır olduğu an. */
+  private hazirT = 0;
   private yanitVar = false;
   private susturuldu = false;
   private yeniYanit = true;
@@ -69,6 +73,7 @@ export class Sohbet {
   private kuyrukZ = 0;
   private vedaZ = 0;
   private sessizZ = 0;
+  private kanalZ = 0;
   private readonly uyanik = new Uyanik();
 
   constructor(b: SohbetBaglami) {
@@ -145,17 +150,31 @@ export class Sohbet {
     ws.onmessage = (e) => {
       if (this.ws === ws) this.mesaj(e.data);
     };
-    ws.onclose = () => {
-      if (this.ws !== ws || this.bitirildi) return;
-      this.ws = null;
-      this.hazir = false;
-      if (this.kapanis) return this.bitir(this.kapanis);
-      if (this.deneme++ < EN_COK_DENEME) window.setTimeout(() => this.baglan(true), 600);
-      else this.bitir({ tur: "kapat", kod: "baglanti", neden: t("Bağlantı koptu. İnternetini kontrol edip yeniden sorabilirsin.") });
+    ws.onclose = () => this.kanalKapandi(ws);
+    // Açılmayan ya da açılıp susan bağlantı sonsuza dek beklenmez (süreler pişirmedekiyle aynı).
+    this.kanalZ = window.setTimeout(() => this.kanalKapandi(ws), ACILMA_MS);
+    ws.onopen = () => {
+      if (this.ws !== ws) return;
+      clearTimeout(this.kanalZ);
+      this.kanalZ = window.setTimeout(() => this.kanalKapandi(ws), KOPUK_MS);
     };
   }
 
+  /** Bağlantı koptu ya da süresinde kurulamadı: birkaç kez yeniden denenir, olmazsa sohbet biter. */
+  private kanalKapandi(ws: WebSocket) {
+    if (this.ws !== ws || this.bitirildi) return;
+    this.kanaliKapat();
+    this.hazir = false;
+    if (this.kapanis) return this.bitir(this.kapanis);
+    this.yanitVar = this.susturuldu = false; // yarım kalan söz bitmez: yeni bağlantıda sessizlik yeniden sayılır
+    if (this.hazirT && Date.now() - this.hazirT > SAGLAM_MS) this.deneme = 0;
+    this.hazirT = 0;
+    if (this.deneme++ < EN_COK_DENEME) window.setTimeout(() => this.baglan(true), 600);
+    else this.bitir({ tur: "kapat", kod: "baglanti", neden: t("Bağlantı koptu. İnternetini kontrol edip yeniden sorabilirsin.") });
+  }
+
   private kanaliKapat() {
+    clearTimeout(this.kanalZ);
     const ws = this.ws;
     this.ws = null;
     if (ws && ws.readyState <= 1) {
@@ -184,8 +203,9 @@ export class Sohbet {
         if (!this.susturuldu && x.delta) this.ses?.cal(x.delta);
         break;
       case "sofrato.hazir":
+        clearTimeout(this.kanalZ);
         this.hazir = true;
-        this.deneme = 0;
+        this.hazirT = Date.now();
         this.baslaT ||= Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";
@@ -221,10 +241,15 @@ export class Sohbet {
         break;
       case "sofrato.durdu":
         if (x.kod === "yenile" && !this.kapanis) {
+          // Eski kanalın kapanışı ikinci bir deneme başlatmasın.
+          this.kanaliKapat();
+          this.hazir = this.yanitVar = this.susturuldu = false;
+          this.hazirT = 0;
           this.deneme = 0;
           window.setTimeout(() => this.baglan(true), 300);
-        } else if (this.kapanis) this.bitir(this.kapanis);
-        else this.bitir({ tur: "kapat", kod: x.kod || "durdu", neden: x.neden ? t(x.neden) : null });
+        } else if (this.ws && /^(yukari|sunucu$|acik_oturum$|kopuk$)/.test(x.kod || "")) this.kanalKapandi(this.ws); // pişirmedeki gibi: şefle bağlantı koptu
+        else if (this.kapanis) this.bitir(this.kapanis);
+        else this.bitir({ tur: "kapat", kod: x.kod || "durdu", neden: x.neden ? t(x.neden) : null, odemeli: x.odemeli });
         break;
     }
   }

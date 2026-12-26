@@ -8,7 +8,7 @@
   import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import { oneriyiAc, sohbet, sohbetiKapat, sorBaslat } from "../cekirdek/sohbet.svelte";
-  import { git, hareketAcik, kayit, sureAlinabilir, tarifBul } from "../cekirdek/uygulama.svelte";
+  import { git, hareketAcik, kayit, sureSonucu, tarifBul } from "../cekirdek/uygulama.svelte";
   import { sefBul } from "../icerik/sefler";
   import type { Tarif } from "../icerik/tipler";
 
@@ -49,11 +49,12 @@
       case "arka_plan":
         return t("Uygulamadan çıkınca sohbet kapandı. İstediğinde yeniden sorabilirsin.");
       default:
+        if (sureEkle && son.odemeli) return t("Bugünkü ücretsiz süre doldu.");
         return son.neden ?? t("Sohbet bitti. İstediğinde yeniden sorabilirsin.");
     }
   });
-  const kota = $derived(sohbet.son?.kod === "kota");
-  const sureEkle = $derived(kota && sureAlinabilir());
+  // Abonelik ekranından plan ya da ek dakika alıp dönen kaldığı yerden yeniden sorar.
+  const { sureGeldi, kota, teklif: sureEkle } = $derived(sureSonucu(sohbet.son));
 
   let altyaziAlani = $state<HTMLDivElement>();
 
@@ -101,8 +102,8 @@
           </div>
         {:else if bitti}
           <div class="bitis" role="status">
-            <p class="bitis-basligi">{kota ? t("Canlı şef süren bitti") : t("Sohbet bitti")}</p>
-            <p class="ikincil">{sonMetni}</p>
+            <p class="bitis-basligi">{sureGeldi ? t("Dakikaların hazır.") : kota ? t("Canlı şef süren bitti") : t("Sohbet bitti")}</p>
+            {#if !sureGeldi}<p class="ikincil">{sonMetni}</p>{/if}
           </div>
         {:else}
           <div class={["durum", { dinliyor, kapali: mikrofonKapali && !kapaniyor }]} role="status" aria-live="polite">

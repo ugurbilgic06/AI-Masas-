@@ -4,7 +4,7 @@ import { Ders, type DersBaglami } from "../src/ders/motor.svelte";
 vi.mock("../src/cekirdek/yas", () => ({ yasDenetle: async () => "serbest" }));
 vi.mock("../src/ders/kamera", () => ({
   Kamera: class {
-    ac() {}
+    async ac() {}
     bagla() {}
     denetle() {}
     isik() { return 100; }

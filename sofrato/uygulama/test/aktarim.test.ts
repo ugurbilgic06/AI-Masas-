@@ -7,7 +7,7 @@ vi.hoisted(() => {
   g.window ??= globalThis;
   g.scrollTo ??= () => {};
 });
-import { aktarim, aktarimIste, aktarimKabul, aktarimOnayli, geri, gidenHafiza, kayit, onayGeriAl, onayVar, onayVer, pisirmeOnaylari, ui, verileriSil } from "../src/cekirdek/uygulama.svelte";
+import { aktarim, aktarimIste, aktarimKabul, aktarimOnayli, geri, gidenHafiza, ilkAcilisBitti, kayit, rizaGeriAl, rizaVer, onayGeriAl, onayVar, onayVer, pisirmeOnaylari, ui, verileriSil } from "../src/cekirdek/uygulama.svelte";
 
 describe("yapay zekâ onayı", () => {
   beforeEach(() => {
@@ -17,6 +17,22 @@ describe("yapay zekâ onayı", () => {
     ui.bildirim = "";
   });
 
+  it.each([true, false])("tanışma tamamlanınca aktarım tercihi (%s), zamanı ve alım izi korunur", (izin) => {
+    kayit.alim_oldu = true;
+    rizaVer(izin);
+    expect(ilkAcilisBitti()).toBe(false);
+    expect(aktarimOnayli("canli")).toBe(izin);
+    rizaGeriAl();
+    expect(kayit.onay).toBeUndefined();
+    rizaVer(izin);
+    kayit.onay!.t = 123;
+    onayVer();
+    expect(ilkAcilisBitti()).toBe(true);
+    expect(kayit.onay?.t).toBe(123);
+    expect([aktarimOnayli("canli"), aktarimOnayli("yazi")]).toEqual([izin, false]);
+    expect(kayit.alim_oldu).toBe(true);
+    delete kayit.alim_oldu;
+  });
   it("eski kayıtta (alan yok) görüntü ve ses onayı verilmiş sayılır, yazı onayı ayrıca sorulur", () => {
     kayit.onay = { t: 1, surum: 2 };
     expect([aktarimOnayli("canli"), aktarimOnayli("yazi")]).toEqual([true, false]);

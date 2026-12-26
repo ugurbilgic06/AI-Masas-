@@ -46,8 +46,12 @@ export type Kayit = {
   ilerleme: Record<string, Ilerleme>;
   ayar: Ayar;
   /** İlk açılış onayı. aktarim: false = görüntü ve ses onayı verilmedi (canlı şef ilk açılışında sorulur); eski
-   *  kayıtlarda alan yoktur, onlarda onay verilmiştir. yazi: şefe yazılanlar, dolap ve profil için onayın zamanı. */
-  onay?: { t: number; surum: number; aktarim?: boolean; yazi?: number };
+   *  kayıtlarda alan yoktur, onlarda onay verilmiştir. yazi: şefe yazılanlar, dolap ve profil için onayın zamanı.
+   *  tanisma: yaş onayı kaydedildi, şef ve profil adımları henüz bitmedi. */
+  onay?: { t: number; surum: number; aktarim?: boolean; yazi?: number; tanisma?: boolean };
+  /** Satın alma izi. true: bu telefonda satın alma başlatıldı ya da mağazada, sunucuda bir alım görüldü; mağaza açılışta da okunur.
+   *  false: alım yok, açılışta mağazaya bağlanılmaz. Alan yoksa kayıt bunu yazmayan eski sürümdendir: mağazaya bir kez bakılır. */
+  alim_oldu?: boolean;
   /** "Kendi desenin": desen fotoğraflarının yurt dışındaki yapay zekâya aktarılmasına açık rıza (zaman). */
   desen_onay?: number;
   /** Gördüğünü pişir açık rızası (bağlantı, yazı ve fotoğraflar; tarif fotoğrafını da kapsar). */
@@ -94,6 +98,7 @@ export const YAS_ANAHTARI = "sofrato-yas";
 const TARIF_ONBELLEK = "sofrato-tarifler";
 const KARE = "sofrato-kare:";
 const ACILIS = "sofrato-acilis";
+const ADIM = "sofrato-adim";
 
 /** Kimliksiz açılış sayacının telefondaki izi: son bildirilen Türkiye günü ve ilk açılışın henüz bildirilmediği.
  *  Cihaz kimliği içermez; "Verilerimi sil" dokunmaz (yalnız aynı gün iki kez sayılmasın diye). */
@@ -114,7 +119,7 @@ export function kayitYukle(): Kayit {
   // bir sürümden güncelleyenin kaydı vardır, yeni sayılmaz.
   if (ham === null && !acilisKaydiVar()) acilisYaz({ ilk: true });
   const k: Kayit = {
-    ...d,
+    ...(ham === null ? { alim_oldu: false } : d),
     cihaz: d.cihaz || rastgeleId(),
     ilerleme: d.ilerleme || {},
     ayar: { ...ilkAyar(), ...(d.ayar || {}) },
@@ -169,6 +174,21 @@ export function acilisYaz(a: AcilisKaydi) {
   }
 }
 
+/** Adım sayacının işaretleri (ayrı durur: "Verilerimi sil" silmez). 0: gönderilecek, 1: gönderildi. */
+export function adimlariOku(): Record<string, 0 | 1> {
+  try {
+    return (JSON.parse(localStorage.getItem(ADIM) || "{}") as Record<string, 0 | 1> | null) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export function adimlariYaz(a: Record<string, 0 | 1>) {
+  try {
+    localStorage.setItem(ADIM, JSON.stringify(a));
+  } catch {}
+}
+
 const onbellekAnahtari = (dil: string) => (dil === "tr" ? TARIF_ONBELLEK : `${TARIF_ONBELLEK}:${dil}`);
 
 /** Son alınan katalog (dil başına ayrı: dil değişince eski dilin tarifleri görünmez). */
@@ -214,7 +234,7 @@ export function yereliSil(cihaz: string): Kayit {
   try {
     for (const a of Object.keys(localStorage)) if (a.startsWith(KARE) || a === YAS_ANAHTARI) localStorage.removeItem(a);
   } catch {}
-  const k: Kayit = { cihaz, ilerleme: {}, ayar: ilkAyar() };
+  const k: Kayit = { cihaz, ilerleme: {}, ayar: ilkAyar(), alim_oldu: kayitYukle().alim_oldu }; // iz kalır: onay bekleyen ödeme sonra gelebilir
   kayitYaz(k);
   return k;
 }
