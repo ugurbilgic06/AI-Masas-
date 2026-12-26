@@ -41,6 +41,7 @@
         <Teklif tur="ek" baslik={t("Ya da tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al.")} />
       </div>
     {/if}
+    <p class="dipnot">{t("Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.")}</p>
   {:else}
     <p class="bilgi">{t("Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.")}</p>
   {/if}

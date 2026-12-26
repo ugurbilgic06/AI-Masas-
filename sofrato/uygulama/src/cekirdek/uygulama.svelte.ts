@@ -4,7 +4,7 @@
 import { MediaQuery } from "svelte/reactivity";
 import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type HafizaNotu, type Ilerleme, type Kayit } from "./depo";
 import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, gorOkut, ilkDurum, katalogGetir, sunucudaSil, type Davet, type DesenSonucu, type Durum } from "./api";
-import { acilisBildir } from "./acilis";
+import { acilisBildir, adimAyari, adimBildir, bitisBildir } from "./acilis";
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
@@ -77,6 +77,8 @@ function ilerlemeAl(id: string): Ilerleme {
 }
 
 export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
+/** Parası ödenmiş süresi var mı (abonelik ya da ek dakika): ücretsiz denemenin günlük sınırları ona uygulanmaz. */
+const odenmisSureVar = () => (durum.kalan_sn ?? 0) >= 15 && (aboneMi() || (durum.paket_sn ?? 0) > 0);
 export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
 /** Ek dakika paketi satılabilir mi: satış açık ve sunucu ürün listesini gönderiyor. */
 export const ekSatisMumkun = () => satisMumkun() && Object.keys(durum.paketler ?? {}).length > 0;
@@ -89,12 +91,23 @@ export function tabanDkKalan(): number | null {
 }
 /** Satın alma ekranının işi var mı: plan ya da aboneye ek dakika. */
 export const sureAlinabilir = () => (aboneMi() ? ekSatisMumkun() : satisMumkun());
+/** Ders ve sohbet bitince aynı kural geçerli. Günlük sınırda ücretsiz bakiye tek başına engeli kaldırmaz. */
+export function sureSonucu(son: { kod: string; odemeli?: boolean } | null) {
+  const sureGeldi = son?.kod === "kota" ? (durum.kalan_sn ?? 0) >= 15 : !!son?.odemeli && odenmisSureVar();
+  const kota = son?.kod === "kota" && !sureGeldi;
+  const teklif = !sureGeldi && (kota || !!son?.odemeli) && sureAlinabilir();
+  return { sureGeldi, kota, teklif };
+}
+/** Bugünlük yalnız ücretsiz süre kapalı ve satış açık: uyarının yanında planlara yol verilir. */
+export const planlaAcik = () => !!durum.satin_alinca && satisMumkun();
 export const planAdi = (p?: string) => (p === "bassef" ? t("Baş Şef") : p === "sef" ? t("Şef") : t("Ücretsiz"));
 
 /** Canlı şef kapalıysa kullanıcıya gösterilecek cümle; açıksa (ya da durum henüz gelmediyse) null. */
 export function servisMesaji(): string | null {
-  if (!ui.yuklendi || durum.servis) return null;
-  if (durum.servis_neden === "yogun") return t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
+  if (!ui.yuklendi) return null;
+  if (durum.servis) return durum.ag_dolu ? t("Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.") : null;
+  // Ücretsiz süresi zaten kalmayanı günlük sınır etkilemez: ödeyene açıksa ona uyarı yok.
+  if (durum.servis_neden === "yogun") return planlaAcik() && (durum.kalan_sn ?? 0) < 15 ? null : t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
   if (durum.servis_neden === "kurulum") return t("Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.");
   return t("Canlı şef şu an kapalı. Biraz sonra tekrar dene.");
 }
@@ -165,7 +178,7 @@ let tarifDonusu: Ekran | null = null;
 const DONULEN = new Set<Ekran>(["sofra", "okul"]);
 /** Abonelik ekranından geri tuşu, açıldığı ekrana döner. */
 let abonelikDonusu: Ekran = "mutfak";
-const ABONELIK_ACAN = new Set<Ekran>(["mutfak", "hesap", "desen", "son"]);
+const ABONELIK_ACAN = new Set<Ekran>(["mutfak", "hesap", "desen", "son", "sor", "tarif", "hazirlik"]);
 
 /** donus verilirse tariften geri tuşu o ekrana döner (ör. ders sonundan açılan sıradaki ders → Şef okulu). */
 export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif, donus?: Ekran | null) {
@@ -176,6 +189,7 @@ export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif, donus?: Ekran 
   ui.tarif = tarif;
   ui.ekran = ekran;
   if (sekmeMi(ekran)) ui.sekme = ekran;
+  if (ekran === "tarif") adimBildir("secim");
   window.scrollTo(0, 0);
 }
 
@@ -398,6 +412,8 @@ export async function baslat() {
     if (document.hidden || !gizliydi) ders.etkin?.gorunurluk(true);
     gizliydi = document.hidden;
     if (!gizliydi) ders.etkin?.gorunurluk(false);
+    // Gün, ağ veya ödeme durumu değişmiş olabilir. Tek sorguyla sınırlar ve kalan süre yenilenir.
+    if (!gizliydi && ui.yuklendi && !ders.etkin) void sureTazele();
     // Gece açık kalıp ertesi gün dönülen uygulama da o günün açılışı sayılır (günde en çok bir kez).
     if (!document.hidden) void acilisBildir();
   });
@@ -411,28 +427,84 @@ export async function baslat() {
     icerik.raflar = h.raflar;
   }
   ui.yuklendi = true;
-  void abonelikTazele();
+  void alimBak();
 }
 
+// Ödeme veya ağ değişiminden önce başlayan sorgu geç dönerse yeni bakiyeyi ve sınırları ezmesin.
+let durumIstegi = 0;
+let sonDurum = 0;
 export async function durumYenile(yokla = false) {
+  const istek = ++durumIstegi;
   const d = await durumGetir(kayit.cihaz, yokla);
-  if (d) Object.assign(durum, d);
+  if (!d || istek < sonDurum) return;
+  sonDurum = istek;
+  Object.assign(durum, d);
+  adimAyari(!!d.adim_say);
+  if (aboneMi() || durum.paket_adet) alimIzi();
 }
 
-/** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. */
-async function abonelikTazele() {
-  if (aboneMi() || !satisMumkun()) return;
+/** true: bundan sonra mağazadaki alımlar açılışta ve uygulamaya dönünce de denetlenir (magazaTazele). */
+export function alimIzi(oldu = true) {
+  if (kayit.alim_oldu === oldu) return;
+  kayit.alim_oldu = oldu;
+  kaydet();
+}
+
+/** Onay vermemiş ya da hiç satın almamış kişinin cihaz kimliği RevenueCat'e gönderilmez; satın alma ekranı açılınca Teklif kendisi bağlanır.
+ *  İzi yazmayan eski sürümden güncelleyen kişide bir kez bakılır: ödediği hâlde sunucuya düşmemiş alım olabilir. */
+const alimBak = () => (ilkAcilisBitti() && kayit.alim_oldu !== false ? magazaTazele() : undefined);
+/** Kalan süreyi ve mağazadaki alımları yeniden okur. */
+export const sureTazele = () => durumYenile().then(alimBak);
+
+let tazeleniyor: Promise<void> | null = null;
+/**
+ * Mağazada görünüp sunucuya düşmemiş alım varsa sunucuya yeniden okutur: yenilenme bildirimi gecikmiş abonelik, alındığı sırada
+ * sunucunun yanıt vermediği ya da ödemesi sonradan onaylanan ek dakika.
+ */
+export const magazaTazele = (): Promise<void> => (tazeleniyor ??= eksikAlimIste().finally(() => (tazeleniyor = null)));
+async function eksikAlimIste() {
+  if (!satisMumkun()) return;
   if (!(await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz))) return;
-  if (await magaza.magazadaEtkin()) await durumYenile(true);
+  const m = await magaza.magazadaki(durum.paketler);
+  if (!m) return;
+  if (m.almis || kayit.alim_oldu === undefined) alimIzi(m.almis);
+  const eksik = () => (m.abone && !aboneMi()) || m.ek > (durum.paket_adet ?? m.ek);
+  const onceki = durum.paket_sn ?? 0;
+  for (let i = 0; i < 2 && eksik(); i++) {
+    if (i) await bekle(3500); // sunucu aynı cihaz için RevenueCat'e 3 saniyede bir sorar
+    await durumYenile(true);
+  }
+  const gelen = (durum.paket_sn ?? 0) - onceki;
+  if (gelen > 0) bildir(t("{0} dakika eklendi.", Math.round(gelen / 60)));
 }
 
 /** Onay metni değişince artar; eski onaylı cihazlar ilk açılış onayını yeniden görür.
  * 2: yalnız 18 yaş ve üstü (Gemini API ek koşulları, 23 Mart 2026). */
 export const ONAY_SURUM = 2;
 
-export function onayVer(aktarimda = true) {
-  kayit.onay = { t: Date.now(), surum: ONAY_SURUM, ...(aktarimda ? {} : { aktarim: false }) };
+/** Güncel yaş onayı kayıtlı mı (ilk açılışın kalan adımları geçilmemiş olabilir). */
+export const rizaVar = () => (kayit.onay?.surum ?? 0) >= ONAY_SURUM;
+/** İlk açılış bitti mi: yaş onaylandı, şef ve profil adımları geçildi. */
+export const ilkAcilisBitti = () => rizaVar() && !kayit.onay?.tanisma;
+
+/** Yaş onayı ve isteğe bağlı aktarım tercihi hemen kaydedilir, uygulamayı burada kapatan şef seçiminden sürdürür. */
+export function rizaVer(aktarim: boolean) {
+  kayit.onay = { t: Date.now(), surum: ONAY_SURUM, tanisma: true, ...(aktarim ? {} : { aktarim: false }) };
   kaydet();
+  if (aktarim) adimBildir("riza");
+}
+/** Rıza adımına geri dönüldü: yeniden kabul edilene dek kayıtlı sayılmaz. */
+export function rizaGeriAl() {
+  delete kayit.onay;
+  kaydet();
+}
+
+/** İlk açılışın son adımı geçildi. */
+export function onayVer(aktarimda = true) {
+  if (rizaVar() && kayit.onay?.tanisma) delete kayit.onay.tanisma;
+  else kayit.onay = { t: Date.now(), surum: ONAY_SURUM, ...(aktarimda ? {} : { aktarim: false }) };
+  kaydet();
+  if (ui.yuklendi) void alimBak();
   window.scrollTo(0, 0);
 }
 
@@ -441,7 +513,7 @@ export type AktarimTuru = "canli" | "yazi";
 export const aktarim = $state({ turler: ["canli"] as AktarimTuru[] });
 let aktarimSonrasi: (() => void) | null = null;
 export const aktarimOnayli = (tur: AktarimTuru): boolean =>
-  !!kayit.onay && kayit.onay.surum >= ONAY_SURUM && (tur === "canli" ? kayit.onay.aktarim !== false : !!kayit.onay.yazi);
+  !!kayit.onay && rizaVar() && (tur === "canli" ? kayit.onay.aktarim !== false : !!kayit.onay.yazi);
 
 /** Yapay zekâya veri gönderen her işten önce: onay varsa iş hemen yapılır, yoksa panel eksik olanları sorar ve
  * kabulde sürdürür. */
@@ -585,6 +657,8 @@ export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean
   ders.tarif = p;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };
+    bitisBildir("kota");
+    void sureTazele(); // telefondaki sayı eskiyse (ay yenilendi, dakika eklendi) ekran kendiliğinden düzelir
     return git("son", p);
   }
   if (adimsizMi(p) && !secenek.devam) kayit.ilerleme[p.id] = { adim: 0, tamam: [] }; // yeni serbest pişirme ve acil şef baştan
@@ -638,6 +712,7 @@ function dersBitti(s: Sonuc) {
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (d && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(d.kalan));
   ders.etkin = null;
+  bitisBildir(s.kod, d?.basladi);
   // Serbest pişirme duraklatılınca (uygulamadan çıkma) deftere yazılmaz: dönüşte aynı yemek sürer.
   ders.defter =
     p?.sofra && s.tarifBitti
@@ -814,9 +889,13 @@ export function ilerlemeSifirla(p: Tarif) {
 }
 
 // ---------- abonelik ----------
+/** Alımdan sonra sunucuya en çok bu kadar süre sorulur (sunucu yanıt vermiyorsa ekran daha uzun kilitli kalmaz). */
+const ALIM_BEKLE_MS = 35_000;
+
 export async function planBekle(durumYaz: (m: string) => void): Promise<boolean> {
   // Mağaza onayından sonra sunucu planı RevenueCat'ten okur; kayıt birkaç saniyede düşer.
-  for (let i = 0; i < 12; i++) {
+  const son = performance.now() + ALIM_BEKLE_MS;
+  for (let i = 0; i < 12 && performance.now() < son; i++) {
     await durumYenile(true);
     if (aboneMi()) {
       // Pişirme sonunda alındıysa o ekranın başlığı değişir ve "Pişirmeye dön" gelir; bildirim düğmeyi örtmesin.
@@ -832,7 +911,8 @@ export async function planBekle(durumYaz: (m: string) => void): Promise<boolean>
 
 /** Ek dakika alındıktan sonra sunucu satın almayı RevenueCat'ten okur; bakiye artınca döner. */
 export async function ekBekle(onceki: number, durumYaz: (m: string) => void): Promise<boolean> {
-  for (let i = 0; i < 12; i++) {
+  const son = performance.now() + ALIM_BEKLE_MS;
+  for (let i = 0; i < 12 && performance.now() < son; i++) {
     await durumYenile(true);
     const yeni = durum.paket_sn ?? 0;
     if (yeni > onceki) {
@@ -854,7 +934,7 @@ export async function verileriSil() {
   const desenVardi = desenler().length > 0;
   const sunucuTamam = await sunucudaSil(kayit.cihaz);
   const yeni = yereliSil(kayit.cihaz);
-  // Cihaz kimliği, boş ilerleme ve ilk ayarlar dışında her şey gider (dolap, profil, defter, menü dahil).
+  // Cihaz kimliği, satın alma izi, boş ilerleme ve ilk ayarlar dışında her şey gider (dolap, profil, defter, menü dahil).
   for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
   void hatirlatmaIptal();
   void planBildirimleriIptal();
@@ -868,7 +948,7 @@ export async function verileriSil() {
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul, geri, hazirlik, acilBaslat };
+if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul, geri, hazirlik, acilBaslat, onayVer, verileriSil };
 
 // ---------- dil ve ölçü ----------
 /** Dil değişince uygulama yeniden açılır (sözlük, katalog ve tarih biçimleri baştan yüklenir). */

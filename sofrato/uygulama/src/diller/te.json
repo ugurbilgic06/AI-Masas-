@@ -755,7 +755,10 @@
  "{0} / {1} davet ödüllendi": "{0} / {1} ఆహ్వానాలకి రివార్డ్ వచ్చింది",
  "{0} aboneliği": "{0} సబ్‌స్క్రిప్షన్",
  "{0} aboneliğin etkin. Mutfakta keyifli saatler!": "మీ {0} సబ్‌స్క్రిప్షన్ యాక్టివ్‌గా ఉంది. హాయిగా వండుకోండి!",
- "{0} adet": "{0}",
+ "{0} adet": {
+  "one": "{0}",
+  "other": "{0}"
+ },
  "{0} adım": {
   "one": "{0} దశ",
   "other": "{0} దశలు"
@@ -883,7 +886,10 @@
   "one": "{0} వంటకం",
   "other": "{0} వంటకాలు"
  },
- "{0} tane": "{0}",
+ "{0} tane": {
+  "one": "{0}",
+  "other": "{0}"
+ },
  "{0} tarif": {
   "one": "{0} రెసిపీ",
   "other": "{0} రెసిపీలు"
@@ -1081,5 +1087,16 @@
  "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığın yerden sürdürür.": "మీరు యాప్ నుండి బయటకు వెళ్లినందున వంటను పాజ్ చేశాను. మీరు తిరిగి రాగానే ఆపిన చోటు నుంచే షెఫ్ కొనసాగిస్తారు.",
  "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.": "మీరు యాప్ నుండి బయటకు వెళ్లినందున షెఫ్‌ను హోల్డ్‌లో ఉంచాను, మీ సమయం తగ్గడం లేదు. మాట్లాడినా లేదా 'కొనసాగించండి' నొక్కినా ఆపిన చోటు నుంచే షెఫ్ కొనసాగిస్తారు.",
  "{0} konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.": "{0} మీరు మాట్లాడినవన్నీ గుర్తుంచుకున్నారు, ఆపిన చోటు నుంచే కొనసాగిస్తారు.",
- "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.": "{0} {1}వ దశలో మాట్లాడినవి గుర్తుంచుకున్నారు, ఆపిన చోటు నుంచే కొనసాగిస్తారు."
+ "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.": "{0} {1}వ దశలో మాట్లాడినవి గుర్తుంచుకున్నారు, ఆపిన చోటు నుంచే కొనసాగిస్తారు.",
+ "Abonelik istemiyorsan yalnız dakika alabilirsin.": "సబ్‌స్క్రిప్షన్ వద్దనుకుంటే కేవలం నిమిషాలను మాత్రమే కొనుగోలు చేయవచ్చు.",
+ "Bugünkü ücretsiz süre doldu.": "ఈ రోజుకి ఉచిత సమయం పూర్తయింది.",
+ "Devam etmek için iki kutuyu da işaretle.": "కొనసాగడానికి రెండు బాక్సులను ఎంచుకోండి.",
+ "Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.": "మీ ప్రొఫైల్ ఈ ఫోన్‌లో మాత్రమే ఉంటుంది. తీవ్రమైన అలర్జీలు ఉంటే ప్యాకెట్లపై లేబుల్స్ స్వయంగా సరిచూసుకోండి.",
+ "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür.": "మీరు యాప్ నుండి బయటకు వెళ్లినందున వంటను పాజ్ చేశాను. మీరు తిరిగి రాగానే ఆపిన చోటు నుంచే షెఫ్ కొనసాగిస్తాడు.",
+ "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.": "మీరు యాప్ నుండి బయటకు వెళ్లినందున షెఫ్‌ను హోల్డ్‌లో ఉంచాను, సమయం నడవదు. మాట్లాడినా లేదా 'కొనసాగించండి' నొక్కినా ఆపిన చోటు నుంచే షెఫ్ కొనసాగిస్తాడు.",
+ "{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.": "{0} మీరు మాట్లాడినవన్నీ గుర్తుంచుకుంది, ఆపిన చోటు నుంచే కొనసాగిస్తుంది.",
+ "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.": "{0} {1}వ అడుగులో మాట్లాడినవి గుర్తుంచుకుంది, ఆపిన చోటు నుంచే కొనసాగిస్తుంది.",
+ "Ödemen henüz onaylanmadı. Onaylanırsa kendiliğinden eklenir, yeniden satın almadan önce biraz bekle.": "మీ చెల్లింపు ఇంకా నిర్ధారణ కాలేదు. నిర్ధారణ అయితే మీ కొనుగోలు దానంతటదే జతవుతుంది, మళ్ళీ కొనే ముందు కాసేపు వేచి ఉండండి.",
+ "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez.": "షెఫ్‌ను వాయిస్ ద్వారా ప్రశ్నలు అడగడానికి మైక్రోఫోన్ ఉపయోగించబడుతుంది. Sofrato ఆడియోను రికార్డ్ చేయదు.",
+ "Şefle pişirirken şef kameradan tencereni ve ellerini görür, adım adım yönlendirir. Sofrato görüntüyü kaydetmez.": "షెఫ్‌తో వండేటప్పుడు షెఫ్ కెమెరా ద్వారా మీ గిన్నెను, చేతులను చూసి, దశలవారీగా మార్గదర్శనం చేస్తాడు. Sofrato వీడియోను రికార్డ్ చేయదు."
 }

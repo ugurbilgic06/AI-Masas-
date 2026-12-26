@@ -35,6 +35,8 @@ export type Sonuc = {
   /** Son karenin JPEG'i (data: adresi); yalnız telefonda saklanır. */
   kare: string | null;
   sonNot: string | null;
+  /** Ücretsiz dersler bugünlük kapalı, abone ve ek dakikası olan girebiliyor (sunucu söyler). */
+  satinAlinca?: boolean;
 };
 
 export type DersBaglami = {
@@ -94,6 +96,7 @@ type Olay = {
   nabiz?: number;
   kod?: string;
   neden?: string;
+  satin_alinca?: boolean;
   ad?: string;
   n?: number;
   metin?: string;
@@ -193,6 +196,7 @@ export class Ders {
   /** Hoca bu dersteki ilk sözünü bitirdi mi; ondan önce kopan bağlantı dersi baştan açar, hoca yine selamlar. */
   private hocaKonustu = false;
   private bitirildi = false;
+  private satinAlinca = false;
   private readonly uyanik = new Uyanik();
   // Hoca hafızası (2.0): önceki dersin ve bu dersin son sözleri, son not, ders sayısı. Bağlanırken sunucuya gider.
   private satirlar: string[] = [];
@@ -240,7 +244,7 @@ export class Ders {
   async hazirla(video: HTMLVideoElement) {
     adimSay("hazirlik");
     try {
-      await this.kamera.ac(this.b.ayar.kamera);
+      await (this.izin = this.kamera.ac(this.b.ayar.kamera));
       if (this.bitirildi) return this.kamera.kapat();
       adimSay("izin");
       await this.kamera.bagla(video);
@@ -269,6 +273,9 @@ export class Ders {
     this.saniyeT = this.araT = Date.now();
   }
 
+  /** Kamera ve mikrofon izni: pencere yanıtlanana kadar bekler. */
+  private izin: Promise<unknown> = Promise.resolve();
+
   async hocayiCagir() {
     if (this.hal !== "hazirlik") return;
     adimSay("cagir");
@@ -285,6 +292,9 @@ export class Ders {
       this.bitir(t("Canlı dersten önce uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp uygulamayı yeniden aç."), "yas_dogrulama");
       return;
     }
+    // İzin penceresi açıkken bağlanılmaz: hoca görmeden ve duymadan süre işlemesin. İzin verilmezse hazirla() dersi bitirir.
+    await this.izin.catch(() => {});
+    if (this.bitirildi) return;
     this.deneme = 0;
     this.baglan(false);
   }
@@ -425,8 +435,13 @@ export class Ders {
         this.sonIz = null; // yeni bağlantıda ilk kare hemen gider
         if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = x.kalan_sn;
         this.kalanT = Date.now();
-        this.baslaT ||= Date.now();
-        this.basladi = true;
+        if (!this.basladi) {
+          this.baslaT = Date.now();
+          this.basladi = true;
+          // İlk yanıt bitmeden uygulama kapanırsa da "Kaldığın yer" görünsün.
+          this.ilerleme.son = this.baslaT;
+          this.b.kaydet();
+        }
         this.sonKonusma = this.hazirT = Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";
@@ -780,6 +795,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
+    this.satinAlinca = x.satin_alinca === true;
     this.bitir(x.neden || t("Ders bitti."), kod);
   }
 
@@ -867,6 +883,7 @@ export class Ders {
       projeBitti,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: projeBitti ? this.sonHocaNotu ?? this.sonNot : this.sonNot,
+      satinAlinca: this.satinAlinca,
     });
   }
 }

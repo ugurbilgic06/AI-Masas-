@@ -9,6 +9,7 @@
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import ProjeKart from "../tasarim/bilesenler/ProjeKart.svelte";
   import {
+    aboneMi,
     akisKartlari,
     atolyeBilgi,
     atolyeler,
@@ -16,8 +17,10 @@
     davet,
     desenler,
     dersBaslat,
+    durum,
     git,
     ilerlemeOku,
+    ilkKez,
     ilkProje,
     kaydedildiMi,
     kaydetDegistir,
@@ -43,6 +46,11 @@
       return (ilerlemeOku(b.id).son ?? 0) - (ilerlemeOku(a.id).son ?? 0);
     }));
   const ilk = $derived(devam.length ? null : ilkProje());
+  // İlk ders öncesi: ücretsiz süresi hiç harcanmamış telefonda. Süre sunucudan gelmeden yalnız ilk açılışta gösterilir.
+  const tanisma = $derived(
+    ilkKez() && !aboneMi() && !durum.paket_sn && durum.servis && !durum.ag_dolu && durum.hak_sn >= 60 &&
+      (durum.kalan_sn == null ? !!kayit.ilk_acilis : (durum.taban_kalan_sn ?? durum.kalan_sn) >= durum.hak_sn),
+  );
   const kisa = $derived(projeler.filter(({ sure_dk }) => sure_dk != null && sure_dk > 0 && sure_dk <= 60));
   const hediye = $derived(projeler.filter((p) => p.kategori?.includes("ozel-gun")));
 
@@ -81,6 +89,14 @@
 <div class="ekran kesfet sekmeli">
   <Klipler />
   <ServisUyarisi />
+  {#if tanisma}
+    <p class="tanisma">
+      <b>{durum.kalan_sn == null
+        ? t("Canlı dersi ücretsiz dene. Hesap gerekmez.")
+        : t("İlk {n} dakika canlı ders ücretsiz. Hesap gerekmez.", { n: Math.floor(durum.hak_sn / 60) })}</b>
+      {t("Hocan yapay zekâ: kameradan ellerine bakar, sesle anlatır.")}
+    </p>
+  {/if}
 
   {#if devam.length}
     <section class="raf devam">
@@ -174,6 +190,15 @@
 
 <style>
   .ekran.kesfet::before { background: var(--klip-durum); }
+
+  .tanisma {
+    margin: 0 var(--kenar) 18px;
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .tanisma b { display: block; color: var(--murekkep); font-weight: 700; }
 
   .raf { margin-bottom: 8px; }
   .devam { margin-bottom: 17px; }

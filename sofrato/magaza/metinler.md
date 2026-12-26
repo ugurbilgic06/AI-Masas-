@@ -100,7 +100,7 @@ HOW TO TRY IT
 Recipes, Fridge, Plan (weekly menu), Grocery list and Cooking journal work without the live chef.
 
 FREE TIME
-The live chef is free to try without a purchase: every new install normally gets 10 free live minutes once, and 60 while the app is in review.
+The live chef is free to try without a purchase: the app shows the available trial time on the welcome screen. During review, each new install gets 60 free live minutes.
 
 SUBSCRIPTIONS AND CONSUMABLES
 Account > Subscription options. Chef (monthly, 45 live minutes every month), Head Chef (monthly, 65), Chef annual (45 every month), and consumable packs of 10 and 30 extra minutes that never expire. Subscriptions also include daily use of "Cook what you see", which anyone can try a few times for free. Restore Purchases, Terms of Use and Privacy Policy are on the same screen.

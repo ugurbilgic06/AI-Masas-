@@ -46,6 +46,8 @@ export type Sonuc = {
   /** Son karenin JPEG'i (data: adresi); yalnız telefonda saklanır. */
   kare: string | null;
   sonNot: string | null;
+  /** Ücretsiz deneme günlük sınıra takıldı ama şef parası ödenmiş süreye açık (sunucu söyler). */
+  odemeli?: boolean;
 };
 
 export type DersBaglami = {
@@ -83,9 +85,9 @@ const MOLA_ZAMAN_MS = 120 * 60_000;
 const SES_BEKLE_MS = 20_000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
-const KOPUK_MS = 20_000;
+export const KOPUK_MS = 20_000;
 /** Ağ yeni dönerken başlayan deneme takılı kalabiliyor: henüz açılmamış bağlantı bu kadar beklenir, sonra yenisi denenir. */
-const ACILMA_MS = 10_000;
+export const ACILMA_MS = 10_000;
 /** Kopan bağlantı bu aralıklarla (sn) yeniden denenir. Şef hiç bağlanmadıysa yalnız ilk üçü: hata çabuk görünsün. */
 const TEKRAR_SN = [1.2, 2.4, 3.6, 5, 6, 7, 8, 8];
 /** Şef zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */
@@ -128,6 +130,7 @@ type Olay = {
   bekle?: boolean;
   satir?: string;
   not?: string;
+  odemeli?: boolean;
 };
 
 /** Konuşma izi kayda en çok bu aralıkla yazılır (bitişte hemen). */
@@ -296,7 +299,7 @@ export class Ders {
   /** Kamera ve mikrofon açılır, masa kontrolü başlar. Şef henüz bağlı değildir. */
   async hazirla(video: HTMLVideoElement) {
     try {
-      await this.kamera.ac(this.b.ayar.kamera);
+      await (this.izin = this.kamera.ac(this.b.ayar.kamera));
       if (this.bitirildi) return this.kamera.kapat();
       await this.kamera.bagla(video);
       this.ayna = this.kamera.yon === "user";
@@ -322,6 +325,9 @@ export class Ders {
     if (this.b.hemen && !document.hidden) void this.sefiCagir();
   }
 
+  /** Kamera ve mikrofon izni: pencere yanıtlanana kadar bekler. */
+  private izin: Promise<unknown> = Promise.resolve();
+
   async sefiCagir() {
     if (this.hal !== "hazirlik") return;
     this.ses?.uyandir();
@@ -331,6 +337,9 @@ export class Ders {
     const yas = await yasDenetle();
     if (this.bitirildi) return;
     if (yas !== "serbest") return this.bitir(yasMesaji(yas), `yas_${yas}`);
+    // İzin penceresi açıkken bağlanılmaz: şef görmeden ve duymadan süre işlemesin. İzin verilmezse hazirla() dersi bitirir.
+    await this.izin.catch(() => {});
+    if (this.bitirildi) return;
     this.deneme = 0;
     this.baglan();
   }
@@ -911,7 +920,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
-    this.bitir(x.neden ? t(x.neden) : t("Pişirme bitti."), kod);
+    this.bitir(x.neden ? t(x.neden) : t("Pişirme bitti."), kod, Date.now(), !!x.odemeli);
   }
 
   /** Bağlantı kapanmadan sustu (dk dakika): yeniden bağlanan şef ilk sözü kendisi söyler. */
@@ -994,8 +1003,8 @@ export class Ders {
     this.sesBekcisi();
   }
 
-  /** son: pişirmenin durduğu an (uygulamadan çıkıldıysa çıkış anı). */
-  bitir(neden: string | null, kod: string, son = Date.now()) {
+  /** son: pişirmenin durduğu an (uygulamadan çıkıldıysa çıkış anı). odemeli: şef parası ödenmiş süreye açık (Sonuc). */
+  bitir(neden: string | null, kod: string, son = Date.now(), odemeli = false) {
     if (this.bitirildi) return;
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
@@ -1027,6 +1036,7 @@ export class Ders {
       tarifBitti,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: this.sonNot,
+      odemeli,
     });
   }
 }

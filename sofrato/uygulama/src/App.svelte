@@ -33,7 +33,7 @@
   import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
   import { sofraUi } from "./cekirdek/sofra.svelte";
   import { defterUi } from "./cekirdek/defter.svelte";
-  import { ONAY_SURUM, baslat, davet, ders, geceMi, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
+  import { baslat, davet, ders, geceMi, ilkAcilisBitti, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
   import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK, VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
 
@@ -43,7 +43,7 @@
   const gece = $derived(geceMi());
   const renk = $derived(vurguRenkleri(vurguTarif?.renk ?? VARSAYILAN_VURGU, gece));
   const ekran = $derived(
-    !kayit.onay || kayit.onay.surum < ONAY_SURUM ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : ((ui.ekran === "tarif" || ui.ekran === "hazirlik") && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
+    !ilkAcilisBitti() ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : ((ui.ekran === "tarif" || ui.ekran === "hazirlik") && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
   );
   let menuYuksekligi = $state(0);
   // Alt menü yalnız beş sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.

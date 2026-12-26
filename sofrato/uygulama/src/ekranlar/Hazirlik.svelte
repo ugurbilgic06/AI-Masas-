@@ -6,6 +6,7 @@
   import {
     dersBaslat,
     geri,
+    git,
     hazirlik,
     hazirlikHepsi,
     hazirlikIsaretle,
@@ -14,6 +15,7 @@
     kayit,
     kisiOku,
     panelAc,
+    planlaAcik,
     servisMesaji,
     ui
   } from "../cekirdek/uygulama.svelte";
@@ -208,10 +210,11 @@
   <footer class="alt-alan eylemler">
     <div class="eylem-icerik">
       {#if servisMesaji()}
-        <p class="servis" role="status">
+        <div class="servis" role="status">
           <Simge ad="uyari" boyut={18} />
-          {servisMesaji()}
-        </p>
+          <p>{servisMesaji()}</p>
+          {#if planlaAcik()}<button class="bag" onclick={() => git("abonelik")}>{t("Planlara bak")}</button>{/if}
+        </div>
       {/if}
 
       <button class="dugme basla" onclick={basla}>
@@ -815,7 +818,7 @@
 
   .servis {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
     color: var(--uyari);
     font-size: 0.875rem;

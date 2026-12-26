@@ -22,6 +22,8 @@
   const basladi = $derived(dersler.some((d) => (ui.kayit.ilerleme[d.id]?.tamam.length ?? 0) > 0));
   const kalanSn = $derived(ui.durum.kalan_sn);
   const kalanDk = $derived(kalanSn != null ? Math.max(0, Math.floor(kalanSn / 60)) : null);
+  /** Süre bitti ve satış açık: hoca düğmesi dakika paketlerine gider. */
+  const dakikaAl = $derived(kalanDk === 0 && ui.satisMumkun);
   const bolge = $derived(e ? secenekAdi(k.bolgeler.find((b) => b.id === e.bolge)) : "");
   const sistem = $derived(e?.sistem ? secenekAdi(k.sistemler.find((s) => s.id === e.sistem)) : "");
   const ETIKET: Record<string, string> = { dunya: t("Dünyada yaygın"), yukselen: t("İlgisi artıyor"), ucuz: t("Uygun fiyatlı") };
@@ -43,7 +45,7 @@
 
   function hoca() {
     if (!e) return;
-    if (kalanDk === 0) ui.git({ ad: "abonelik", ek: ui.aboneMi });
+    if (dakikaAl) ui.git({ ad: "abonelik", ek: true });
     else if (siradaki) derseGir(siradaki.id, true);
     else ui.git({ ad: "ders", id: `tanis-${e.id}`, canli: true });
   }
@@ -130,14 +132,21 @@
       <div class="sayfa ic">
         {#if siradaki}
           <button type="button" class="dugme" onclick={() => derseGir(siradaki.id)}>{basladi ? t("Derse devam et") : t("1. derse başla")}<Simge ad="ileri" boyut={20} /></button>
-          <button type="button" class="dugme hoca-dugme ikinci-hoca" onclick={hoca}>
-            <Simge ad="hoca" boyut={20} />
-            <span class="hoca-yazi">{kalanDk === 0 ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<small class="sayi">{t("{0} dk kaldı", kalanDk)}</small>{/if}</span>
-          </button>
+          {#if kalanDk !== 0 || dakikaAl}
+            <button type="button" class="dugme hoca-dugme ikinci-hoca" onclick={hoca}>
+              <Simge ad="hoca" boyut={20} />
+              <span class="hoca-yazi">{dakikaAl ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<small class="sayi">{t("{0} dk kaldı", kalanDk)}</small>{/if}</span>
+            </button>
+          {/if}
+          {#if kalanDk === 0 && !dakikaAl}
+            <p class="kucuk soluk-yazi hoca-not">{t("Canlı hoca süren bitti")}</p>
+          {:else if kalanDk && ui.bugunDolu}
+            <p class="kucuk soluk-yazi hoca-not">{ui.bugunDolu}</p>
+          {/if}
         {:else if !e.ekDersSurumu}
-          <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
+          <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{dakikaAl ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
           <p class="kucuk soluk-yazi hoca-not">
-            {#if kalanDk}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı", kalanDk)}{:else}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.")}{/if}
+            {#if kalanDk && ui.bugunDolu}{ui.bugunDolu}{:else if kalanDk}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı", kalanDk)}{:else}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.")}{/if}
           </p>
         {/if}
       </div>

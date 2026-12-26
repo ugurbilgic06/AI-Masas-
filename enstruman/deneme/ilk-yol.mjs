@@ -75,8 +75,9 @@ async function anaYol() {
   await onay.waitFor({ timeout: 8000 });
   await s.waitForTimeout(500);
   await s.screenshot({ path: `${CIKTI}/1-onay.png` });
-  const panel = await s.evaluate(() => document.querySelector(".panel")?.innerText || "");
-  sonuc("çalgı seçilince ilk ders ve onay açılıyor, davet yazısı var", /Hocan seni bekliyor/.test(panel) && /ilk 10 dakika ücretsiz/.test(panel) && (await s.evaluate(() => window.__enstruman.ui.ekran.id)) === "gitar-1", JSON.stringify(panel.slice(0, 150)));
+  await s.waitForFunction(() => window.__enstruman.ui.durum.ok);
+  const panel = await s.locator(".panel").innerText();
+  sonuc("çalgı seçilince ilk ders ve onay açılıyor, davet yazısı var", /Hocan seni bekliyor/.test(panel) && panel.includes("ilk 5 dakika ücretsiz") && (await s.evaluate(() => window.__enstruman.ui.ekran.id)) === "gitar-1", JSON.stringify(panel.slice(0, 150)));
   sonuc("onaydan önce izin istenmedi, bağlanılmadı", (await istenen(s)) === "" && (await say(s, "ac")) === 0);
   await onay.click();
   sonuc("onaydan sonra hoca kendiliğinden bağlandı", await olay(s, "al", "hoca.hazir"));

@@ -444,6 +444,25 @@ hr {
   text-underline-offset: 0.2em;
 }
 
+/* Şef uyarısı (ana sayfa, tarif, hazırlık): planlara giden düğme cümlenin yanına sığmazsa altına iner. */
+.servis {
+  flex-wrap: wrap;
+}
+
+.servis p {
+  flex: 1 1 175px;
+  min-width: 0;
+  margin: 0;
+}
+
+.servis .bag {
+  flex: none;
+  margin-block: -8px;
+  margin-inline-start: auto;
+  color: inherit;
+  font-size: inherit;
+}
+
 /* Satır içi bağlantı: genel düğme yüksekliği satırı büyütmesin; dokunma alanı ::after ile 44 px. */
 .bag.satir-ici {
   position: relative;

@@ -4,7 +4,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, sureAlinabilir, tarifBul } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, sureSonucu, tarifBul } from "../cekirdek/uygulama.svelte";
   import { hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { ACIL, adimsizMi, SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -24,11 +24,10 @@
 
   // Sürenin bitmesi ya da şefin kapalı olması pişirmeye dönmeyi engeller.
   const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "yas_kucuk"];
-  // Süre bitince bu ekranda plan ya da ek dakika alınırsa engel kalkar, kaldığı yerden sürdürülür.
-  const sureGeldi = $derived(s.kod === "kota" && (durum.kalan_sn ?? 0) >= 15);
+  // Süre bitince (ya da ücretsiz denemenin günlük sınırında) bu ekranda plan ya da ek dakika alınırsa engel kalkar,
+  // kaldığı yerden sürdürülür.
+  const { sureGeldi, kota, teklif } = $derived(sureSonucu(s));
   const engel = $derived(ENGEL.includes(s.kod) && !sureGeldi);
-  const kota = $derived(s.kod === "kota" && !sureGeldi);
-  const teklif = $derived(kota && sureAlinabilir());
   // Abone yalnız ek dakika alır; diğerleri önce planları görür, isterse ek dakikaya geçer.
   let ekSecildi = $state(false);
   const ekTeklif = $derived(aboneMi() || (ekSecildi && ekSatisMumkun()));
@@ -67,6 +66,7 @@
         : t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.");
     }
     if (s.kod === "acil_sure") return t("Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.");
+    if (teklif) return t("Bugünkü ücretsiz süre doldu.");
     if (s.neden && s.kod !== "kullanici") return t(s.neden);
     return "";
   });

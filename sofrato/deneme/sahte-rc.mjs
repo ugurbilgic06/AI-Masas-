@@ -1,4 +1,5 @@
 // Yerel deneme: RevenueCat GET /v1/subscribers/{id} taklidi. Yanıtlar rc-durum.json'dan, her istekte yeniden okunur.
+// Yanıt vermeme denemesi: kimliğin kaydına "_http": 503 yazılırsa o kodla döner, "_bekle": 20000 yazılırsa o kadar ms sonra yanıtlar.
 // Google Play sayfası taklidi de burada: /play?id=<paket>, /play-yayin?id=<paket> çağrılana kadar 404 (kimliksiz çağrı yayından kaldırır).
 import http from "node:http";
 import fs from "node:fs";
@@ -17,7 +18,9 @@ http.createServer((req, res) => {
   let durum = {};
   try { durum = JSON.parse(fs.readFileSync("rc-durum.json", "utf8")); } catch {}
   const id = decodeURIComponent(m[1]);
-  const s = durum[id] || { entitlements: {}, subscriptions: {}, non_subscriptions: {} };
-  res.writeHead(200, { "content-type": "application/json" });
-  res.end(JSON.stringify({ request_date_ms: Date.now(), subscriber: { original_app_user_id: id, ...s } }));
+  const { _http, _bekle, ...s } = durum[id] || { entitlements: {}, subscriptions: {}, non_subscriptions: {} };
+  setTimeout(() => {
+    res.writeHead(_http || 200, { "content-type": "application/json" });
+    res.end(_http ? "{}" : JSON.stringify({ request_date_ms: Date.now(), subscriber: { original_app_user_id: id, ...s } }));
+  }, _bekle || 0);
 }).listen(8791, "127.0.0.1");

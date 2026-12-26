@@ -1,6 +1,6 @@
 <script lang="ts">
   // Abonelik: abone olana bu ayın kalan dakikası, yenilenme ve yönetim; olmayana neyin dahil olduğu ve planlar.
-  // Satış açıksa tek seferlik ek dakika paketleri de burada. ek=true ile açılırsa (dakika bitti) paketler önce gelir.
+  // Satış açıksa tek seferlik ek dakika paketleri de burada. ek=true ile açılırsa (dakika bitti) paketler en üstte gelir.
   import { t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { planAdi } from "../cekirdek/magaza";
@@ -22,8 +22,23 @@
     { simge: "dalga", baslik: t("Telefon dinler"), yazi: t("Telefon notalarını, akorlarını ve ritmini analiz eder. Hocan sonuçlara göre öneriler sunabilir.") },
     { simge: "tekrar", baslik: t("Kaldığın yerden"), yazi: t("Hoca ilerlemeni hatırlar, bir sonraki derste oradan devam eder.") },
   ]);
-  const geriDon = () => ui.geri();
+  // Kullanıcı ödeme beklerken kapattıysa geç gelen sonuç bir ekran daha geri götürmesin.
+  const ekran = ui.ekran;
+  const geriDon = () => {
+    if (ui.ekran === ekran) ui.geri();
+  };
 </script>
+
+{#snippet neVar()}
+  <ul class="dahil">
+    {#each dahil as x (x.baslik)}
+      <li>
+        <span class="dahil-simge"><Simge ad={x.simge} boyut={22} /></span>
+        <span><b>{x.baslik}</b><small>{x.yazi}</small></span>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
 
 <main class="ekran abonelik">
   <header class="afis">
@@ -48,25 +63,19 @@
       <button type="button" class="dugme ikincil yonet" onclick={() => ui.abonelikYonet()}>{t("Aboneliği yönet ya da iptal et")}<Simge ad="disari" boyut={18} /></button>
       {#if ui.satisMumkun}
         <div class="teklif-yer">
-          <Teklif tur="ek" baslik={t("Ek dakika al")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin. Ek dakikaların süresi dolmaz.")} />
+          <Teklif tur="ek" baslik={t("Ek dakika al")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin. Ek dakikaların süresi dolmaz.")} tamam={ek ? geriDon : undefined} />
         </div>
       {/if}
     {:else}
       <p class="alt-yazi">{t("Kendi dilinde konuş, anında geri bildirim al. Telefonun dinlediği dersler, akort ve metronom hep ücretsiz.")}</p>
-      <ul class="dahil">
-        {#each dahil as x (x.baslik)}
-          <li>
-            <span class="dahil-simge"><Simge ad={x.simge} boyut={22} /></span>
-            <span><b>{x.baslik}</b><small>{x.yazi}</small></span>
-          </li>
-        {/each}
-      </ul>
+      {#if !(ek && ui.satisMumkun)}{@render neVar()}{/if}
 
       {#if ui.satisMumkun}
         {#if ek}
           <div class="teklif-yer ilk">
             <Teklif tur="ek" baslik={t("Ek dakika al")} aciklama={t("Abonelik istemiyorsan tek seferlik dakika al; süresi dolmaz.")} tamam={geriDon} />
           </div>
+          {@render neVar()}
           <div class="teklif-yer">
             <Teklif baslik={t("Ya da plan seç")} tamam={geriDon} />
           </div>

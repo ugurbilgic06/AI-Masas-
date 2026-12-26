@@ -123,12 +123,10 @@ if (!process.env.VITRIN_YALNIZ_YENI) {
   await cek("ders-sonu");
 } else no = 10;
 
-// Hesap paneli
-await motor(() => { window.__sofrato.ui.panel = "hesap"; });
-await bekle(900);
+// Hesap ayrı bir sekme. Önceki ekranı Hesap adıyla kaydetme.
+await motor(() => window.__sofrato.git("hesap", null));
+await page.locator(".ekran.hesap").waitFor();
 await cek("hesap");
-await motor(() => { window.__sofrato.ui.panel = null; });
-await bekle(500);
 
 // Pişirme sırasında adımlar paneli (olmazsa ekran atlanır, betik sürer)
 try {

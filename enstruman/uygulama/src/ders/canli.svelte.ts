@@ -90,6 +90,7 @@ type Olay = {
   kota?: boolean;
   kod?: string;
   neden?: string | null;
+  satin_alinca?: boolean;
   ad?: string;
   n?: number;
   metin?: string;
@@ -114,6 +115,8 @@ const IZ_YAZ_MS = 8000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
 const KOPUK_MS = 20_000;
+/** Hoca hiç bağlanamadıysa çağrı en geç bu kadar sürer: sonra neden ve "Tekrar dene" görünür. */
+const ILK_BAGLANTI_MS = 30_000;
 /** Kopan bağlantı bu aralıklarla (sn) yeniden denenir. Hiç başlamamış derste yalnız ilk üçü: hata çabuk görünsün. */
 const TEKRAR_SN = [1.2, 2.4, 3.6, 6, 10, 15];
 const ALTYAZI_UZUNLUK = 170;
@@ -173,7 +176,11 @@ export class CanliHoca {
   private hazir = false;
   private deneme = 0;
   /** Bu derste hoca en az bir kez hazır oldu. */
-  private basladi = false;
+  basladi = false;
+  /** Hocanın çağrıldığı an. */
+  private cagriT = 0;
+  /** Ücretsiz dersler bugünlük dolu, dakikası olan girebiliyor (sunucu ret yanıtında söyler; eski sunucuda boş). */
+  satinAlinca: boolean | undefined;
   private sonGelen = 0;
   private yoklamaT = 0;
   /** Kesinti sırasında biten çalışın raporu: hoca yeniden hazır olunca gider. */
@@ -258,7 +265,7 @@ export class CanliHoca {
     if (this.b.kameraAcik) await this.kamerayiAc(video);
     if (this.bitirildi) return;
     void this.uyanik.iste();
-    this.saniyeT = Date.now();
+    this.saniyeT = this.cagriT = Date.now();
     this.araliklar.push(window.setInterval(() => this.saniye(), 1000));
     this.deneme = 0;
     this.baglan(this.kaldigiYer);
@@ -763,6 +770,7 @@ export class CanliHoca {
     const son = this.saniyeT;
     this.saniyeT = simdi;
     if (simdi - son > ARKA_PLAN_MS) return this.cikti(son);
+    if (!this.basladi && !this.cikisT && simdi - this.cagriT > ILK_BAGLANTI_MS) return this.baglanamadi();
     if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && simdi - this.sonGelen > KOPUK_MS) {
       this.dondu ??= Math.round((simdi - this.sonGelen) / 60000);
       this.kapatKanal(false);
@@ -820,7 +828,12 @@ export class CanliHoca {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
+    this.satinAlinca = x.satin_alinca;
     this.bitir(x.neden ? t(x.neden) : t("Ders bitti."), kod);
+  }
+
+  private baglanamadi() {
+    this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
   }
 
   private kopukluk() {
@@ -829,8 +842,7 @@ export class CanliHoca {
     clearTimeout(this.kareZ);
     const sn = TEKRAR_SN[this.deneme];
     if (!sn || (!this.basladi && this.deneme >= 3)) {
-      this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
-      return;
+      return this.baglanamadi();
     }
     this.deneme++;
     // Dönünce ilk sözü hoca söyler: o sırada söylenen ya da hocanın beklediği şey (örneğin bitmesi) ona ulaşmamış olabilir.
@@ -877,6 +889,7 @@ export class CanliHoca {
     this.cikisT = 0;
     if (cikis && Date.now() - cikis > ARKA_PLAN_MS) return this.cikti(cikis);
     if (this.saniyeT) this.saniyeT = Date.now(); // bu çıkış sayıldı, saniye sayacı bir daha saymasın
+    if (cikis) this.cagriT += Date.now() - cikis; // dışarıda geçen süre ilk bağlantının süresinden yemesin
     void this.uyanik.iste();
     if (this.hal === "bekliyor" && this.mola === "arka_plan") this.devamEt();
   }
