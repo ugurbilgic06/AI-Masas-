@@ -9,6 +9,9 @@ import { vitrinOku, type Vitrin } from "../icerik/vitrin";
 import type { AkisKarti } from "./api";
 
 export type Ilerleme = { adim: number; tamam: number[]; son?: number };
+/** Satın almanın izi. t: başladığı an; onceki: o andaki ek dakika bakiyesi (sn); son: mağazanın yanıtı (yoksa belli değil);
+ *  sn: alınan ek dakika; ilk: bundan önce alınıp hâlâ beklenen ek dakika. */
+export type AlimIzi = { t: number; onceki: number; son?: "bekliyor" | "tamam" | "sahip"; sn?: number; ilk?: AlimIzi };
 export type Ayar = { kamera: "user" | "environment"; kulaklik: boolean };
 export type Kayit = {
   cihaz: string;
@@ -33,6 +36,9 @@ export type Kayit = {
   ilk_acilis?: boolean;
   /** 2.0.3: bu telefonda en az bir kez abonelik görüldü. Açılışta RevenueCat'e yalnız bu varken bağlanılır. */
   abone_oldu?: boolean;
+  /** Sonucu henüz öğrenilemeyen satın alma (onay bekleyen ödeme, kopan ağ, ödeme sırasında kapanan uygulama). Mağaza
+   *  penceresi açılmadan yazılır, hak görününce ya da ödeme alınmadığı kesinleşince silinir. */
+  bekleyen_alim?: { ek?: AlimIzi; abonelik?: AlimIzi };
   /** 2.1 Ölçüden kalıp: son girilen ölçüler (türe göre, cm), birim ve kâğıt. Yalnız bu telefonda durur. */
   kalip?: { olculer: Record<string, Record<string, number>>; birim?: "cm" | "in"; kagit?: "A4" | "Letter" };
 };

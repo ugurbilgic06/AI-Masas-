@@ -25,6 +25,8 @@ export type Durum = {
   taban_kalan_sn?: number;
   yenilenme?: number;
   desen?: DesenHakki;
+  /** Yoklamada mağaza kaydı okunamadı: bakiyenin artmaması satın alma olmadığını göstermez. */
+  okunamadi?: boolean;
 };
 
 /** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
@@ -65,12 +67,17 @@ export function adimSay(ad: "basla" | "onay" | "proje" | "hazirlik" | "izin" | "
 
 export async function durumGetir(cihaz: string, yokla = false, ilk = false): Promise<Durum | null> {
   adimCihazi = cihaz;
+  // Yanıt gelmeyen ağda satın alma beklemesi sonsuza dek asılı kalmasın.
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 20_000);
   try {
-    const r = await fetch(durumAdresi(cihaz, yokla, ilk), { cache: "no-store" });
+    const r = await fetch(durumAdresi(cihaz, yokla, ilk), { cache: "no-store", signal: iptal.signal });
     const j = (await r.json()) as Durum;
     return j.ok ? j : null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(z);
   }
 }
 
