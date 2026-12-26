@@ -1,10 +1,10 @@
 name: Sofrato · geri bildirim deneme APK'sı (dal)
-# Yalnız claude/project-thread-znysq4 dalında çalışır. Mağaza uygulamasının yanına ayrı bir "Sofrato Deneme" kurulur
+# claude/project-thread-znysq4 ve ys6ba2 dallarında çalışır. Mağaza uygulamasının yanına ayrı bir "Sofrato Deneme" kurulur
 # (paket adının sonuna .deneme eklenir; bu yüzden içinde satın alma çalışmaz). APK iş çıktısıdır. Yalnız gönderim
 # iletisinde [apk-al] varsa APK ayrıca bu dala geçici olarak konur (bulut oturumu iş çıktısını indiremiyor); alınınca silinir.
 on:
   push:
-    branches: [claude/project-thread-znysq4]
+    branches: [claude/project-thread-znysq4, claude/project-thread-ys6ba2]
     paths: ['.github/workflows/sofrato-deneme-apk.yml', 'sofrato/uygulama/src/**', 'sofrato/store-kit/**']
   workflow_dispatch:
 permissions:
@@ -50,4 +50,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f sofrato/deneme-apk/sofrato-deneme.apk
           git commit -qm "Sofrato: geçici deneme APK'sı, alınınca silinecek (${{ github.run_number }}) [skip ci]"
-          git push -q origin HEAD:claude/project-thread-znysq4
+          git push -q origin HEAD:${{ github.ref_name }}
