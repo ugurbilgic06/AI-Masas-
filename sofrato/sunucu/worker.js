@@ -73,7 +73,7 @@ const VARSAYILAN = {
   gor_video_model: "google/gemini-3.8-flash", // YouTube videosunu izleyip tarif çıkaran model (video girdisi; yalnız Google AI Studio)
   gor_video_max_sn: 1800,
   // Süresi okunamayan (Shorts olmayan) YouTube videosu modele gönderilsin mi: 0 = yalnız başlık ve açıklama.
-  gor_video_bilinmeyen: 0, // oEmbed süreyi vermez: 1 yapılırsa her uzunluktaki video modele gider ve gor_video_max_sn işlemez
+  gor_video_bilinmeyen: 1, // bundan uzun YouTube videosu okunmaz (süre izleme sayfasından okunabildiğinde)
 };
 
 const TURLER = {
@@ -2055,18 +2055,56 @@ function gorBaglantiCoz(ham) {
   return { platform: "web", url: u.href };
 }
 
-/** YouTube: başlık, kanal ve kapak yalnız resmî oEmbed'den (izleme sayfası okunmaz). Süre bilinmiyor sayılır; video modele adresiyle gider. */
+/** YouTube: başlık ve kanal oEmbed'den; açıklama ve süre izleme sayfasından (okunamazsa bilinmiyor sayılır). Video modele adresiyle gider. */
 async function gorYoutube(c) {
-  const o = await gorGetir("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(c.url), { kabul: "application/json", enCok: 100_000 });
+  // SOCS=CAI: Avrupa'daki sunucularda izleme sayfası yerine çerez onay sayfası gelmesin (yalnız onay tercihi, kimlik değil).
+  const [o, s] = await Promise.all([
+    gorGetir("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(c.url), { kabul: "application/json", enCok: 100_000 }),
+    gorGetir(c.url + "&hl=en", { enCok: 4_000_000, sure: 14000, cerez: "SOCS=CAI" }),
+  ]);
   if (!o.ok) return { ok: false, kod: [401, 403, 404].includes(o.durum) ? "gizli" : "okunamadi", durum: o.durum };
   let j = {};
   try {
     j = JSON.parse(o.yazi());
   } catch {}
-  return { ok: true, url: c.url, ad: desenKes(j.title, 120), yazar: desenKes(j.author_name, 60), aciklama: "", sure_sn: null, video: c.url, kisa: !!c.kisa, tani: { oembed: o.durum }, kapakAdr: j.thumbnail_url, kapakYedek: j.thumbnail_url };
+  let sure_sn = null;
+  let aciklama = "";
+  const veri = { izle: s.durum, izle_kb: s.bayt ? Math.round(s.bayt.length / 1024) : 0, izle_alan: (() => { try { return new URL(s.url).hostname; } catch { return ""; } })(), izle_hata: s.hata };
+  if (s.ok) {
+    const h = s.yazi();
+    const sn = h.match(/"lengthSeconds":"(\d+)"/) || h.match(/"approxDurationMs":"(\d+)"/);
+    if (sn) sure_sn = /approx/.test(sn[0]) ? Math.round(Number(sn[1]) / 1000) : Number(sn[1]);
+    if (!sure_sn) {
+      // itemprop="duration" content="PT12M5S"
+      const iso = h.match(/itemprop="duration" content="PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?"/);
+      if (iso) sure_sn = (Number(iso[1] || 0) * 3600 + Number(iso[2] || 0) * 60 + Number(iso[3] || 0)) || null;
+    }
+    const ac = h.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/);
+    if (ac) {
+      try {
+        aciklama = JSON.parse('"' + ac[1] + '"');
+      } catch {}
+    }
+    veri.oynatma = (h.match(/"playabilityStatus":\{"status":"([A-Z_]+)"/) || [])[1];
+  }
+  const kapakAdr = c.id ? `https://i.ytimg.com/vi/${c.id}/${c.kisa ? "oar2" : "hq720"}.jpg` : j.thumbnail_url;
+  return { ok: true, url: c.url, ad: desenKes(j.title, 120), yazar: desenKes(j.author_name, 60), aciklama: String(aciklama).slice(0, 5000), sure_sn, video: c.url, kisa: !!c.kisa, tani: veri, kapakAdr, kapakYedek: j.thumbnail_url };
 }
 
-/** TikTok: kısa bağlantı asıl adrese çözülür; açıklama, hesap ve kapak yalnız resmî oEmbed'den (gönderi sayfası okunmaz). */
+/** TikTok gönderi sayfasındaki veri (giriş istemeyen herkese açık sayfa): __UNIVERSAL_DATA_FOR_REHYDRATION__ içindeki gönderi. */
+function tiktokVeri(h) {
+  const m = h.match(/<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) return null;
+  try {
+    const d = JSON.parse(m[1])?.__DEFAULT_SCOPE__?.["webapp.video-detail"];
+    if (!d) return null;
+    return { durum: Number(d.statusCode || 0), oge: d.itemInfo?.itemStruct || null };
+  } catch {
+    return null;
+  }
+}
+
+/** TikTok: kısa bağlantı asıl adrese çözülür; açıklama, hesap ve kapak karesi gönderi sayfasından (yedek: oEmbed). */
 async function gorTiktok(c) {
   let asil = c.url;
   if (!/\/video\/\d+|\/photo\/\d+/.test(asil)) {
@@ -2080,6 +2118,23 @@ async function gorTiktok(c) {
   }
   const temiz = asil.split("?")[0];
   const tani = {};
+  const r = await gorGetir(temiz, { enCok: 4_000_000, sure: 12000 });
+  tani.sayfa = r.durum;
+  tani.sayfa_kb = r.bayt ? Math.round(r.bayt.length / 1024) : 0;
+  if (r.ok) {
+    const v = tiktokVeri(r.yazi());
+    tani.veri = v ? v.durum : "yok";
+    const oge = v?.oge;
+    // statusCode 10204 ve benzerleri (kaldırılmış ya da gizli gönderi): oEmbed'in 400/404'ü ayırt eder.
+    if (oge) {
+      const metin = String(oge.desc || (oge.contents || []).map((x) => x?.desc || "").join("\n") || "").trim().slice(0, 4000);
+      const kapak = oge.video?.originCover || oge.video?.cover || oge.imagePost?.cover?.imageURL?.urlList?.[0] || "";
+      const yazar = oge.author?.uniqueId ? "@" + desenKes(oge.author.uniqueId, 40) : desenKes(oge.author?.nickname, 60);
+      const gorsel = await gorselVeri(kapak);
+      if (metin || gorsel) return { ok: true, url: temiz, ad: metin.slice(0, 120), yazar, aciklama: metin, gorsel, sure_sn: Number(oge.video?.duration) || undefined, tani };
+    }
+  }
+  // Yedek: oEmbed (bazı dönemlerde başlık ve kapak da verir).
   const o = await gorGetir("https://www.tiktok.com/oembed?url=" + encodeURIComponent(temiz), { kabul: "application/json", enCok: 200_000 });
   tani.oembed = o.durum;
   if (!o.ok) return { ok: false, kod: o.durum === 404 || o.durum === 400 ? "gizli" : "okunamadi", durum: o.durum, url: temiz, tani };
@@ -2091,7 +2146,8 @@ async function gorTiktok(c) {
   }
   const metin = htmlCoz(String(j.title || "")).trim().slice(0, 4000);
   const gorsel = await gorselVeri(j.thumbnail_url);
-  if (!metin && !gorsel) return { ok: false, kod: "okunamadi", durum: o.durum, url: temiz, tani };
+  // Sayfa verisi gönderinin olmadığını söylediyse (10204 vb.) ve oEmbed de boşsa: kaldırılmış ya da gizli.
+  if (!metin && !gorsel) return { ok: false, kod: typeof tani.veri === "number" && tani.veri ? "gizli" : "okunamadi", durum: o.durum, url: temiz, tani };
   return {
     ok: true,
     url: temiz,
@@ -2103,9 +2159,32 @@ async function gorTiktok(c) {
   };
 }
 
-/** Instagram: resmî oEmbed uygulama anahtarı ister; anahtar olmadan gönderi okunmaz, kişi açıklamayı yapıştırır. */
+/** Instagram: gönderinin gömme sayfasından açıklama, hesap ve görsel (giriş istemeyen herkese açık sayfa). */
 async function gorInstagram(c) {
-  return { ok: false, kod: "okunamadi", durum: 0, url: c.url };
+  const r = await gorGetir(`https://www.instagram.com/p/${c.kod}/embed/captioned/`, { enCok: 2_000_000 });
+  if (!r.ok) return { ok: false, kod: r.durum === 404 ? "gizli" : "okunamadi", durum: r.durum, url: c.url };
+  const h = r.yazi();
+  let yazar = "";
+  let metin = "";
+  const kutu = (h.match(/<div class="Caption">([\s\S]*?)<div class="CaptionComments">/) || h.match(/<div class="Caption">([\s\S]*?)<\/div>/) || [])[1];
+  if (kutu) {
+    yazar = htmlYazi((kutu.match(/<a class="CaptionUsername"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "");
+    metin = htmlYazi(kutu.replace(/<a class="CaptionUsername"[^>]*>[\s\S]*?<\/a>/, ""));
+  }
+  if (!metin) {
+    // Gömme sayfasının içindeki veri: "edge_media_to_caption" ... "text":"..."
+    const m = h.match(/edge_media_to_caption\\?"\s*:\s*\{\\?"edges\\?"\s*:\s*\[\{\\?"node\\?"\s*:\s*\{\\?"text\\?"\s*:\s*\\?"((?:[^"\\]|\\.)*?)\\?"\}/);
+    if (m) {
+      try {
+        metin = JSON.parse('"' + m[1].replace(/\\\\/g, "\\") + '"');
+      } catch {}
+    }
+  }
+  if (!yazar) yazar = htmlYazi((h.match(/<span class="UsernameText">([\s\S]*?)<\/span>/) || [])[1] || "");
+  const gorselAdr = htmlCoz((h.match(/<img[^>]+class="EmbeddedMediaImage"[^>]*src="([^"]+)"/) || h.match(/<img[^>]+src="([^"]+)"[^>]+class="EmbeddedMediaImage"/) || [])[1] || "");
+  metin = String(metin || "").trim().slice(0, 4000);
+  if (!metin && !gorselAdr) return { ok: false, kod: "okunamadi", durum: r.durum, url: c.url };
+  return { ok: true, url: c.url, ad: desenKes(metin, 120), yazar: yazar ? "@" + desenKes(yazar.replace(/^@/, ""), 40) : "", aciklama: metin, gorsel: await gorselVeri(gorselAdr) };
 }
 
 /** schema.org Recipe nesnesi (JSON-LD; @graph ya da mainEntity içinde de olabilir). */
@@ -2340,14 +2419,11 @@ async function gorIstek(req, env, ctx, url) {
   const baglanti = typeof g.baglanti === "string" ? g.baglanti.slice(0, 2000) : "";
   const metin = typeof g.metin === "string" ? g.metin.slice(0, 8000) : "";
   if (tur === "baglanti" && !baglanti.trim() && metin.replace(/\s/g, "").length < 20) return json({ ok: false, kod: "bos", neden: "Bir bağlantı ya da tarif yazısı yapıştır." }, 400);
-  let yaziSart = "";
   if (tur === "baglanti") {
     // Bozuk ya da gönderiye gitmeyen bağlantı hak ve sayaçlardan düşmeden geri çevrilir.
     const ayir = gorBaglantiAyir([baglanti, metin].join("\n"));
     const c = ayir.url ? gorBaglantiCoz(ayir.url) : null;
     if (ayir.url && (!c || c.hata)) return json({ ok: false, kod: "baglanti", neden: "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?" }, 400);
-    // Instagram gönderisi okunmaz, kısa olmayan YouTube videosunun da süresi bilinmez: ikisi yapıştırılan yazıyla okunur.
-    if (c && !ayir.metin.trim()) yaziSart = c.platform === "youtube" && !c.kisa ? "video" : c.platform === "instagram" ? "gonderi" : "";
   }
   const m = merkez(env);
   const platform = magazaPlatformu(req);
@@ -2356,8 +2432,6 @@ async function gorIstek(req, env, ctx, url) {
   const hak = await desenHakki(env, ayar, cihaz, d.plan);
   if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
   if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
-  // Hak ve sayaç düşmeden açıklama istenir.
-  if (yaziSart === "gonderi" || (yaziSart === "video" && !ayar.gor_video_bilinmeyen)) return json({ ok: false, kod: "okunamadi", neden: GOR_HATA.okunamadi, hak });
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
   if (await butceDurdurur(m, d, platform)) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
