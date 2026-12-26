@@ -3,8 +3,8 @@
 
 import { tick } from "svelte";
 import { ICERIK_DILI, INGILIZCE, MARKA, seviyeAdi, t, tn } from "./dil";
-import { akisOnbellek, akisOnbellekYaz, kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, vitrinOnbellek, vitrinOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
-import { adimSay, akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, kalipKaydet, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
+import { akisOnbellek, akisOnbellekYaz, kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, vitrinOnbellek, vitrinOnbellekYaz, yereliSil, type AlimIzi, type Ilerleme, type Kayit } from "./depo";
+import { adimBildir, adimSay, akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, kalipKaydet, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
 import { DONUS_MS, hafizaOku, hafizaSil, hafizaYaz } from "./hafiza";
 import type { KalipOzeti } from "../icerik/kalip";
@@ -242,6 +242,7 @@ export function sekmeAc(s: Sekme) {
   if (ui.ekran === s && !yigin.length) return window.scrollTo({ top: 0, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   if ((SEKMELER as Ekran[]).includes(ui.ekran)) sekmeKaydirma[ui.ekran] = window.scrollY;
   yigin.length = 0;
+  ders.sonuc = null;
   sekme.aktif = s;
   ui.panel = null;
   ui.proje = null;
@@ -285,6 +286,7 @@ export function geri() {
   if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik" && ders.sonuc) return git("son", ders.proje);
+  if (ui.ekran === "son") ders.sonuc = null;
   const k = yigin.pop();
   if (k) {
     ui.panel = null;
@@ -388,7 +390,10 @@ export async function baslat() {
   for (const a of atolyeler()) if (a.id !== "orgu") atolyeYerel(a.id);
   icerik.akis = akisOnbellek() ?? yerelAkis();
   geriTusu(geri);
-  document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
+  document.addEventListener("visibilitychange", () => {
+    ders.etkin?.gorunurluk(document.hidden);
+    if (!document.hidden) void geriDonuldu();
+  });
   // Android'de kamera izni verilmeyince "Fotoğraf çek" sessizce kapanır; MainActivity haber verir. Canlı dersin kendi iletisi var.
   window.addEventListener("kameraIzniYok", () => {
     if (!ders.etkin) bildir(t("Fotoğraf çekmek için kamera izni gerekiyor. Telefonun ayarlarından Atölyem'e izin verebilirsin."), 6000);
@@ -409,7 +414,7 @@ export async function baslat() {
   // Diğer atölyeler: sunucunun listesindekiler birlikte yüklenir (biri gelmezse paketteki ya da son katalog kalır).
   await Promise.all(atolyeler().filter((x) => x.id !== "orgu").map((x) => atolyeYukle(x.id)));
   ui.yuklendi = true;
-  void abonelikTazele();
+  void alimYokla().then(abonelikTazele);
 }
 
 /** Atölyenin son katalog ve vitrini (önbellek, yoksa paket). */
@@ -434,10 +439,15 @@ async function atolyeYukle(id: string) {
   }
 }
 
-export async function durumYenile(yokla = false) {
+let sonDurum = 0;
+
+/** Süreyi ve planı sunucudan okur; yanıt gelmediyse false döner, eldeki durum kalır. */
+export async function durumYenile(yokla = false): Promise<boolean> {
   const d = await durumGetir(kayit.cihaz, yokla, kayit.ilk_acilis === true);
-  if (!d) return;
-  Object.assign(durum, d);
+  if (!d) return false;
+  sonDurum = Date.now();
+  // Yeni yanıtta gelmeyen isteğe bağlı alanlar önceki uyarıdan kalmasın.
+  Object.assign(durum, { ag_dolu: false, ucretsiz_dolu: false, satin_alinca: false, adim_say: undefined }, d);
   if (ders.etkin?.kisaYol && !ders.etkin.basladi && sureBitti()) ders.etkin.bitir(null, "kullanici");
   // İlk açılış sunucuya ulaştı: sonraki isteklerde ilk=0.
   if (kayit.ilk_acilis) {
@@ -448,6 +458,7 @@ export async function durumYenile(yokla = false) {
     kayit.abone_oldu = true;
     kaydet();
   }
+  return true;
 }
 
 /** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. Yalnız daha önce abone
@@ -456,6 +467,15 @@ async function abonelikTazele() {
   if (aboneMi() || !kayit.abone_oldu || !satisMumkun()) return;
   if (!(await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz))) return;
   if (await magaza.magazadaEtkin()) await durumYenile(true);
+}
+
+/** Uygulama arka plandan döndü: bellekte duran süre eskimiş olabilir (abonelik yenilendi, bekleyen ödeme onaylandı). */
+async function geriDonuldu() {
+  if (alimSuruyor || ders.etkin) return;
+  // Uyarı varken gün ya da ağ değişmiş olabilir. Normal dönüşte 30 saniyelik sınır korunur.
+  if (durum.servis && !durum.ag_dolu && !kayit.bekleyen_alim && Math.abs(Date.now() - sonDurum) < 30_000) return;
+  if (kayit.bekleyen_alim) await alimYokla();
+  else await durumYenile();
 }
 
 /** Rıza metninin sürümü. 2: yalnız 18 yaş üstü (Google Gemini şartı); 3: hoca hafızasının notu da rızada (2.0);
@@ -746,34 +766,221 @@ export function hafizayiSil() {
 }
 
 // ---------- abonelik ----------
-export async function planBekle(durumYaz: (m: string) => void): Promise<boolean> {
-  // Mağaza onayından sonra sunucu planı RevenueCat'ten okur; kayıt birkaç saniyede düşer.
-  for (let i = 0; i < 12; i++) {
-    await durumYenile(true);
+export type AlimTuru = "abonelik" | "ek";
+type Yaz = (m: string) => void;
+
+/** Satın alma ya da geri yükleme sürüyor: mağaza penceresi uygulamayı arkaya atar, dönüş yoklaması araya girmesin. */
+// Aynı ekrandaki plan ve ek dakika teklifleri tek mağaza işlemini paylaşır.
+let alimSuruyor = $state(false);
+export const alimMesgul = () => alimSuruyor;
+/** Onay bekleyen ödeme günler sürebilir (mağazada nakit); bundan eskisi unutulur. */
+const ALIM_UNUT_MS = 30 * 86400_000;
+/** Sunucu aynı cihaz için RevenueCat'e 3 saniyede bir sorar; daha sık yoklamanın yarısı boşa gider. */
+const YOKLA_MS = 3100;
+/** Önceki alımın sonucu belli değilken yeniden satılmayan süre. Reddedilen ödemeyi mağaza bildirmez: sonunda yeniden alınabilir. */
+const YENI_ALIM_MS = 5 * 60_000;
+const YENI_ONAY_MS = 15 * 60_000;
+
+function alimYaz(tur: AlimTuru, iz: AlimIzi | undefined) {
+  const b = { ...kayit.bekleyen_alim, [tur]: iz };
+  if (!iz) delete b[tur];
+  if (b.ek || b.abonelik) kayit.bekleyen_alim = b;
+  else delete kayit.bekleyen_alim;
+  kaydet();
+}
+
+const ekEklendi = (sn: number) => bildir(tn(Math.round(sn / 60), "{n} dakika eklendi. İyi çalışmalar!"));
+const ONAY_BEKLIYOR = () => t("Ödemen onay bekliyor. Onaylanınca kendiliğinden eklenir; yeniden satın alma.");
+const BELIRSIZ = () => t("Ödemenin sonucu henüz belli değil. Alındıysa kendiliğinden eklenir; yeniden satın almadan önce birkaç dakika bekle.");
+const EK_YOLDA = () => t("Ödemen alındı, dakikaların birkaç dakika içinde görünür.");
+const PLAN_YOLDA = () => t("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.");
+/** Var olan abonelik bulundu ama açılamadı: bu sırada ödeme alınmadı. */
+const PLAN_ACILAMADI = () => t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
+
+/** Ek dakika bakiyesi arttı: alım işlendi, izi silinir. Ondan önceki alım hâlâ bekleniyorsa onun izi kalır (ikisi birlikte
+ *  geldiyse artış, büyük olanından da fazladır). */
+function ekIslendi(simdi: number) {
+  const iz = $state.snapshot(kayit.bekleyen_alim?.ek) as AlimIzi | undefined;
+  const bekler = iz?.ilk && simdi - iz.onceki <= Math.max(iz.sn ?? 0, iz.ilk.sn ?? 0);
+  alimYaz("ek", bekler ? { ...iz.ilk!, onceki: simdi } : undefined);
+}
+
+const planAcildi = () => bildir(t("{plan} aboneliğin etkin. İyi çalışmalar!", { plan: planAdi(durum.plan) }));
+
+/** Sonucu öğrenilemeyen satın alma bu arada işlendiyse haber verir ve izini siler. okundu: false ise sonuç hâlâ bilinmiyor. */
+async function bekleyenAlimBak(): Promise<Record<AlimTuru | "okundu", boolean>> {
+  const geldi = { ek: false, abonelik: false, okundu: false };
+  if (!(await durumYenile(true))) return geldi;
+  geldi.okundu = !durum.okunamadi;
+  const { ek, abonelik } = kayit.bekleyen_alim ?? {};
+  if (abonelik) {
     if (aboneMi()) {
-      bildir(t("{plan} aboneliğin etkin. İyi çalışmalar!", { plan: planAdi(durum.plan) }));
-      if (ders.sonuc) git("son", ders.proje);
-      else geri();
+      geldi.abonelik = true;
+      planAcildi();
+    }
+    if (geldi.abonelik || Date.now() - abonelik.t > ALIM_UNUT_MS) alimYaz("abonelik", undefined);
+  }
+  if (ek) {
+    const simdi = durum.paket_sn ?? 0;
+    if (simdi > ek.onceki) {
+      geldi.ek = true;
+      ekEklendi(simdi - ek.onceki);
+      ekIslendi(simdi);
+    } else if (Date.now() - ek.t > ALIM_UNUT_MS) alimYaz("ek", undefined);
+    else if (simdi < ek.onceki) alimYaz("ek", { ...ek, onceki: simdi });
+  }
+  return geldi;
+}
+
+/** Açılışta ve uygulamaya dönünce: yarım kalan alım varsa mağaza eklentisi açılır (onu RevenueCat'e o bildirir) ve sunucu
+ *  yeniden okur. Yarım kalan alım yoksa hiçbir şey yapmaz. */
+async function alimYokla() {
+  if (alimSuruyor || !kayit.bekleyen_alim) return;
+  if (satisMumkun()) await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz);
+  if (alimSuruyor || !kayit.bekleyen_alim) return;
+  await bekleyenAlimBak();
+  if (!kayit.bekleyen_alim) return;
+  await bekle(YOKLA_MS);
+  if (!alimSuruyor) await bekleyenAlimBak();
+}
+
+/** Teklif görününce: mağazanın gördüğü abonelik ya da ek dakika alımını sunucu duymamış olabilir, yeniden okutulur. */
+export async function teklifteTazele() {
+  const m = await magaza.alimGoruluyor();
+  if (!alimSuruyor && ((m.abonelik && !aboneMi()) || m.ek)) await durumYenile(true);
+}
+
+/** Satın alma akışı. durumYaz ekrandaki iletiyi değiştirir; hak görününce true döner. */
+export async function satinAl(p: magaza.Paket, tur: AlimTuru, durumYaz: Yaz): Promise<boolean> {
+  if (alimSuruyor) return false;
+  alimSuruyor = true;
+  try {
+    return await alimYap(p, tur, durumYaz);
+  } finally {
+    alimSuruyor = false;
+  }
+}
+
+async function alimYap(p: magaza.Paket, tur: AlimTuru, durumYaz: Yaz): Promise<boolean> {
+  const ek = tur === "ek";
+  const izOku = () => $state.snapshot(kayit.bekleyen_alim?.[tur]) as AlimIzi | undefined;
+  if (izOku()) {
+    // Önceki alımın sonucu öğrenilememişti; bu arada işlendiyse, yeniyse ya da şu an okunamıyorsa ikinci kez ödetilmez.
+    const bak = await bekleyenAlimBak();
+    if (bak[tur]) {
+      if (!ek) planSonrasi();
       return true;
     }
-    await bekle(2500);
+    const son = izOku();
+    const sure = son?.son === "bekliyor" ? YENI_ONAY_MS : YENI_ALIM_MS;
+    if (son && son.son !== "sahip" && (!bak.okundu || Math.abs(Date.now() - son.t) < sure)) {
+      durumYaz(son.son === "bekliyor" ? ONAY_BEKLIYOR() : son.son === "tamam" ? (ek ? EK_YOLDA() : PLAN_YOLDA()) : BELIRSIZ());
+      return false;
+    }
   }
-  durumYaz(t("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun."));
+  const iz = izOku();
+  if (!ek && (await magaza.abonelikVar())) {
+    durumYaz(t("Aboneliğin bulundu, açılıyor…"));
+    return planBekle(durumYaz, 10, PLAN_ACILAMADI());
+  }
+  // Karşılaştırılacak bakiye satın almadan önceki güncel bakiyedir; mağaza penceresi açılırken okunur.
+  const once = ek ? Promise.race([durumYenile(), bekle(5000)]).then(() => durum.paket_sn ?? 0) : Promise.resolve(0);
+  const yeni: AlimIzi = { t: Date.now(), onceki: durum.paket_sn ?? 0, ...(ek && { sn: magaza.ekDk(p, durum.paketler) * 60, ...(iz && { ilk: iz }) }) };
+  alimYaz(tur, yeni);
+  const s = await magaza.satinAl(p);
+  if (s === "vazgecti" || s === "hata") {
+    if (!ek) adimBildir(s === "vazgecti" ? "vazgec" : "alim_hata");
+    alimYaz(tur, iz);
+    if (s === "hata") durumYaz(t("Satın alma tamamlanamadı. Biraz sonra tekrar dene."));
+    return false;
+  }
+  const onceki = await once;
+  // Ek dakikada "zaten aldın": önceki alım tamamlanmamış, yeni ödeme alınıp alınmadığı belli değil.
+  const belirsiz = s === "belirsiz" || (ek && s === "sahip");
+  alimYaz(tur, { ...yeni, t: Date.now(), onceki, ...(!belirsiz && { son: s as AlimIzi["son"] }) });
+  if (s === "bekliyor") {
+    durumYaz(ONAY_BEKLIYOR());
+    return false;
+  }
+  if (belirsiz) {
+    durumYaz(BELIRSIZ());
+    await magaza.esitle();
+    return ek ? ekBekle(onceki, durumYaz, 5, BELIRSIZ()) : planBekle(durumYaz, 5, BELIRSIZ());
+  }
+  if (s === "sahip") {
+    durumYaz(t("Aboneliğin bulundu, açılıyor…"));
+    await magaza.esitle();
+    return planBekle(durumYaz, 10, PLAN_ACILAMADI());
+  }
+  durumYaz(ek ? t("Ödemen alındı, dakikaların ekleniyor…") : t("Ödemen alındı, aboneliğin açılıyor…"));
+  return ek ? ekBekle(onceki, durumYaz) : planBekle(durumYaz);
+}
+
+/** "Satın alımları geri yükle". Tek seferlik alım geri yüklenemez; ama sunucuya düşmemiş ek dakika varsa bu sırada eklenir. */
+export async function geriYukle(durumYaz: Yaz): Promise<boolean> {
+  if (alimSuruyor) return false;
+  alimSuruyor = true;
+  try {
+    const onceki = durum.paket_sn ?? 0;
+    const s = await magaza.geriYukle();
+    if (s === "bulundu") {
+      durumYaz(t("Aboneliğin bulundu, açılıyor…"));
+      return await planBekle(durumYaz, 10, PLAN_ACILAMADI());
+    }
+    if (s === "yok") {
+      const yenilendi = await durumYenile(true);
+      const yeni = durum.paket_sn ?? 0;
+      if (yeni > onceki) ekIslendi(yeni);
+      // Mağazanın boş yanıtından sonra sunucu bekleyen aboneliği doğrulamış olabilir.
+      if (yenilendi && aboneMi()) return planDogrulandi();
+      if (yeni > onceki) {
+        ekEklendi(yeni - onceki);
+        return true;
+      }
+    }
+    durumYaz(s === "yok" ? t("Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene."));
+    return false;
+  } finally {
+    alimSuruyor = false;
+  }
+}
+
+function planSonrasi() {
+  if (ui.ekran === "son") git("son", ders.proje);
+  else if (ui.ekran === "abonelik") geri();
+}
+
+function planDogrulandi() {
+  alimYaz("abonelik", undefined);
+  planAcildi();
+  planSonrasi();
+  return true;
+}
+
+async function planBekle(durumYaz: Yaz, deneme = 10, son = PLAN_YOLDA()): Promise<boolean> {
+  // Mağaza onayından sonra sunucu planı RevenueCat'ten okur; kayıt birkaç saniyede düşer.
+  for (let i = 0; i < deneme; i++) {
+    await durumYenile(true);
+    if (aboneMi()) return planDogrulandi();
+    await bekle(YOKLA_MS);
+  }
+  durumYaz(son);
   return false;
 }
 
 /** Ek dakika alındıktan sonra sunucu satın almayı RevenueCat'ten okur; bakiye artınca döner. */
-export async function ekBekle(onceki: number, durumYaz: (m: string) => void): Promise<boolean> {
-  for (let i = 0; i < 12; i++) {
+async function ekBekle(onceki: number, durumYaz: Yaz, deneme = 10, son = EK_YOLDA()): Promise<boolean> {
+  for (let i = 0; i < deneme; i++) {
     await durumYenile(true);
     const yeni = durum.paket_sn ?? 0;
     if (yeni > onceki) {
-      bildir(tn(Math.round((yeni - onceki) / 60), "{n} dakika eklendi. İyi çalışmalar!"));
+      ekIslendi(yeni);
+      ekEklendi(yeni - onceki);
       return true;
     }
-    await bekle(2500);
+    await bekle(YOKLA_MS);
   }
-  durumYaz(t("Ödemen alındı, dakikaların birkaç dakika içinde görünür."));
+  durumYaz(son);
   return false;
 }
 

@@ -170,7 +170,9 @@ export const EN: Record<string, Karsilik> = {
   "Hoca bakar, düzeltir, ilerletir.": "The teacher watches, corrects and moves you on.",
   "Yanlışı görünce söyler, adım bitince sıradakine geçer.": "It points out mistakes as it sees them and moves on when a step is done.",
   "Başlayalım": "Let's begin",
+  "Canlı dersi ücretsiz dene. Hesap gerekmez.": "Try a live lesson for free. No account needed.",
   "İlk {n} dakika canlı ders ücretsiz. Hesap gerekmez.": "Your first {n} minutes of live lessons are free. No account needed.",
+  "Hocan yapay zekâ: kameradan ellerine bakar, sesle anlatır.": "Your teacher is an AI that watches your hands through the camera and explains out loud.",
   "Başlamadan önce": "Before you start",
   "Görüntün ve sesin nereye gider?": "Where do your images and voice go?",
   "Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.":
@@ -216,6 +218,9 @@ export const EN: Record<string, Karsilik> = {
   "Ödemen alındı, dakikaların ekleniyor…": "Payment received, adding your minutes…",
   "Ödemen alındı, aboneliğin açılıyor…": "Payment received, activating your subscription…",
   "Satın alma tamamlanamadı. Biraz sonra tekrar dene.": "The purchase couldn't be completed. Try again a little later.",
+  "Ödemen onay bekliyor. Onaylanınca kendiliğinden eklenir; yeniden satın alma.": "Your payment is waiting for approval. Your purchase will be added automatically once it's approved, so don't buy it again.",
+  "Ödemenin sonucu henüz belli değil. Alındıysa kendiliğinden eklenir; yeniden satın almadan önce birkaç dakika bekle.":
+    "We don't know yet whether your payment went through. If it did, your purchase will be added automatically. Wait a few minutes before buying again.",
   "Aboneliğin bulundu, açılıyor…": "Subscription found, activating…",
   "Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.": "No active My Workshop subscription was found on this store account.",
   "Geri yükleme yapılamadı. Biraz sonra tekrar dene.": "Couldn't restore purchases. Try again a little later.",
@@ -226,6 +231,7 @@ export const EN: Record<string, Karsilik> = {
   "Tekrar dene": "Try again",
   "Ek dakika paketleri": "Extra minute packs",
   "Abonelik planları": "Subscription plans",
+  "Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.": "A subscription is optional: projects and steps are open without one.",
   "Şimdilik değil": "Not now",
   "Satın alımları geri yükle": "Restore purchases",
   "Gizlilik": "Privacy",
@@ -281,12 +287,17 @@ export const EN: Record<string, Karsilik> = {
   "Yakından bak": "Close-up",
   // ders sonu
   "Dakikaların eklendi.": "Your minutes have been added.",
+  "Canlı ders süren hazır.": "Your live lesson time is ready.",
   "Bu ayki süren doldu.": "You've used this month's time.",
   "Deneme süren bitti.": "Your trial time is over.",
   "Kamera izni gerekli.": "Camera access needed.",
   "Bağlantı koptu.": "Connection lost.",
   "Ders duraklatıldı.": "Lesson paused.",
   "Ders durdu.": "Lesson stopped.",
+  "Ücretsiz dersler bugün doldu.": "Free lessons are full for today.",
+  "Abonelikle şimdi başlayabilirsin.": "With a subscription, you can start now.",
+  "Bu ağdan bugünkü ücretsiz süre doldu.": "Today's free time on this network is used up.",
+  "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.": "Today's free time on this network is used up. Please try again tomorrow.",
   "Canlı ders 18 yaş ve üzeri için.": "Live lessons are for ages 18 and up.",
   "Desen okuma 18 yaş ve üzeri için.": "Pattern scanning is for ages 18 and up.",
   "Yaş aralığın gerekli.": "Your age range is needed.",
@@ -703,6 +714,11 @@ export const EN: Record<string, Karsilik> = {
   "Kesim çizgisi": "Cutting line",
   "Dikiş çizgisi": "Stitching line",
   "Kıvırma çizgisi": "Fold line",
+  // Önceki ekran metinleri için karşılıklar.
+  "Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.": "I give my <b>explicit consent</b> for my pattern photos to be sent to the AI service abroad to extract the steps. We don't store the photos; Google may keep them for up to 55 days for abuse monitoring.",
+  "Evcil hayvanının, sevdiğin bir karakterin ya da bir çiçeğin fotoğrafını seç. Telefonun onu ütü boncuğu desenine çevirir, hocan sıra sıra dizdirir.": "Choose a photo of your pet, a character you love or a flower. Your phone turns it into a fuse bead pattern and your teacher guides you row by row.",
+  "Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.": "I give my <b>explicit consent</b> for my photo to be sent to an AI service outside Türkiye to work out the steps. We don't keep the photo; Google may keep it for up to 55 days for abuse monitoring.",
+  "Ölçüler ve kalıp telefonunda kalır.": "Your measurements and pattern stay on your phone.",
 };
 
 // İngiltere (UK) terimleri: yalnız ABD'den farklı olanlar. Türkçe "sık iğne" ABD'de single crochet, İngiltere'de double crochet.

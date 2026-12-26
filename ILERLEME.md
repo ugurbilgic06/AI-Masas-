@@ -19,3 +19,9 @@ Dallar: `claude/hesapa-muzik` (taban `claude/project-thread-577agp`, uygulama ve
 
 ## Sırada
 - Bu dalda bekleyen iş yok. Gerçek telefon, gerçek hoca ve paket derlemesi denenmedi. Bağlama tutuşuna bir hoca bakmalı.
+
+# Atölyem yerel denetimi
+
+- `uc.mjs / kapatma` — İlk bağlantıda hocanın ilk sözü bitmeden uygulama kapansa da “Kaldığın yer” için ilk adım kaydediliyor (`ilk-ders.test.ts`).
+- `ek.mjs / geri yükleme` — Mağaza boş dönse bile sunucunun doğruladığı abonelik için “bulunamadı” denmiyor (`ders-sonu.test.ts`).
+- `yol.mjs / kimliksiz adım sayacı` — Yanlış biçimde saklanmış sayaç kaydı artık durum yanıtını ve adımın tek sefer sayılmasını bozmuyor (`adim.test.ts`).

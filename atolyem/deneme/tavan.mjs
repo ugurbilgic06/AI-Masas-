@@ -2,6 +2,7 @@
 // ücretsiz denemeleri durdurur. Abone ve ek dakikası olan, aynı ağda ücretsiz süre dolmuşken de derse girer; onun süresi
 // başkasının ücretsiz hakkından düşmez. Ödenmiş süre için ayrı, yüksek bir güvenlik tavanı vardır (odemeli_tavan_sn).
 // OpenRouter anahtarında az para kalınca da ücretsiz dersler durur, kalan ödemiş olanlara ayrılır (butce_pay_usd, 0.13.10).
+// Ücretsiz dersler bugünlük kapalıyken ret yanıtındaki satin_alinca ve ana ekranın ag_dolu, ucretsiz_dolu alanları da burada denenir.
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: node atolyem/deneme/tavan.mjs (yaklaşık 1,5 dakika sürer)
 // Ağlar cf-connecting-ip başlığıyla ayrılır; her çalıştırma kendi ağlarını kullanır. Sonda ayarlar varsayılana döner.
 import fs from "node:fs";
@@ -25,7 +26,10 @@ async function ayar(alanlar) {
   const r = await fetch(`${S}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
   if (r.status !== 303) throw new Error("ayar kaydedilemedi: " + r.status);
 }
-const durum = async (c, yokla = false) => (await fetch(`${S}/api/durum?cihaz=${c}${yokla ? "&yokla=1" : ""}`)).json();
+const durum = async (c, yokla = false, ip = null) => (await fetch(`${S}/api/durum?cihaz=${c}${yokla ? "&yokla=1" : ""}`, { headers: ip ? { "cf-connecting-ip": ip } : {} })).json();
+const ret = {}; // cihaz -> son ret yanıtı
+/** Eski sürümler nedeni metin olarak okur; satin_alinca yanına eklenir. */
+const retDogru = (c, satin) => typeof ret[c]?.neden === "string" && ret[c].satin_alinca === satin;
 
 // Derse girer, sureMs kadar kalır. "hazir" ya da ret kodunu döner.
 function ders(c, ip, sureMs = 800) {
@@ -40,7 +44,7 @@ function ders(c, ip, sureMs = 800) {
         setTimeout(() => ws.close(1000, "bitti"), sureMs);
         nabiz = setInterval(() => ws.send('{"type":"ping"}'), 2000); // susan telefonun süresi işlemez (0.13.9)
       }
-      if (x.type === "atolyem.durdu" && kod !== "hazir") kod = x.kod;
+      if (x.type === "atolyem.durdu" && kod !== "hazir") (kod = x.kod), (ret[c] = x);
     };
     const t = setTimeout(() => ws.close(1000, "bitti"), sureMs + 15_000);
     ws.onclose = () => { clearTimeout(t); clearInterval(nabiz); setTimeout(() => coz(kod), 1200); };
@@ -70,6 +74,9 @@ try {
   const g1 = await ders(ucretsiz1, dolu, 22_000);
   const g2 = await ders(ucretsiz2, dolu);
   not("ağın ücretsiz süresi doldu, yeni ücretsiz cihaz durur", g1 === "hazir" && g2 === "ip_tavan", `${g1}, ${g2}`);
+  not("ağ tavanı yanıtı ödeyene açık olduğunu söyler, nedeni eskisi gibi metindir", retDogru(ucretsiz2, true), JSON.stringify(ret[ucretsiz2]));
+  const [a1, a2, a3, a4] = [await durum(ucretsiz2, false, dolu), await durum(ucretsiz2, false, ag()), await durum(paketli, false, dolu), await durum(abone, false, dolu)];
+  not("ana ekran ağın dolduğunu yalnız o ağdaki ücretsiz telefona söyler", a1.ag_dolu === true && a1.satin_alinca === true && a1.servis === true && [a2, a3, a4].every((x) => x.ag_dolu === false) && [a1, a2, a3, a4].every((x) => x.ucretsiz_dolu === false), [a1, a2, a3, a4].map((x) => x.ag_dolu).join(", "));
   const g3 = await ders(paketli, dolu);
   not("ek dakika alan aynı ağda derse girer", g3 === "hazir", g3);
   const g4 = await ders(abone, dolu);
@@ -90,9 +97,15 @@ try {
   await ayar({ gunluk_tavan_sn: "0", ip_gunluk_sn: "2400" });
   const [d1, d2, d3] = [await durum(ucretsiz4), await durum(paketli), await durum(abone)];
   not("masada hoca: ücretsize kapalı, ödemiş olana açık", d1.servis === false && d2.servis === true && d3.servis === true, `${d1.servis}, ${d2.servis}, ${d3.servis}`);
+  not("nedeni yalnız ücretsiz telefona söylenir, ödeyene açık olduğu da", d1.ucretsiz_dolu === true && d1.satin_alinca === true && [d2, d3].every((x) => x.ucretsiz_dolu === false && !("satin_alinca" in x)), `${d1.ucretsiz_dolu}, ${d2.ucretsiz_dolu}, ${d3.ucretsiz_dolu}`);
   const bos = ag();
   const g8 = await ders(ucretsiz4, bos), g9 = await ders(paketli, bos), g10 = await ders(abone, bos);
   not("günlük tavan yalnız ücretsiz denemeyi durdurur", g8 === "gunluk_tavan" && g9 === "hazir" && g10 === "hazir", `${g8}, ${g9}, ${g10}`);
+  not("günlük tavan yanıtı ödeyene açık olduğunu söyler", retDogru(ucretsiz4, true), JSON.stringify(ret[ucretsiz4]));
+  await ayar({ odemeli_tavan_sn: "0" });
+  await Promise.all([ders(ucretsiz4, bos), ders(abone, bos)]);
+  const [f1, f2] = [await durum(ucretsiz4), await durum(abone)];
+  not("iki tavan da doluysa ödeyene açık denmez", retDogru(ucretsiz4, false) && retDogru(abone, undefined) && f1.ucretsiz_dolu === true && f1.satin_alinca === false && f2.servis === false && f2.ucretsiz_dolu === false, JSON.stringify([ret[ucretsiz4], ret[abone]]));
 
   // 4) Güvenlik tavanı ödenmiş süreye de işler (olağandışı kullanım).
   await ayar({ odemeli_tavan_sn: "0", gunluk_tavan_sn: "1000000" });
@@ -107,9 +120,13 @@ try {
   };
   await butce(4.9);
   const [e1, e2, e3] = [await durum(ucretsiz4), await durum(paketli), await durum(abone)];
-  not("bütçe azaldı, masada hoca: ücretsize kapalı, ödemiş olana açık", e1.servis === false && e2.servis === true && e3.servis === true, `${e1.servis}, ${e2.servis}, ${e3.servis}`);
+  not("bütçe azaldı, masada hoca: ücretsize kapalı, ödemiş olana açık", e1.servis === false && e1.ucretsiz_dolu === true && e1.satin_alinca === true && e2.servis === true && e3.servis === true, `${e1.servis}, ${e2.servis}, ${e3.servis}`);
   const g14 = await ders(ucretsiz4, bos), g15 = await ders(paketli, bos), g16 = await ders(abone, bos);
   not("bütçe azaldı, ders: yalnız ücretsiz durur", g14 === "gunluk_tavan" && g15 === "hazir" && g16 === "hazir", `${g14}, ${g15}, ${g16}`);
+  not("bütçe azaldı, ayrılan para dururken ödeyene açık denir", retDogru(ucretsiz4, true), JSON.stringify(ret[ucretsiz4]));
+  await butce(0.4);
+  await ders(ucretsiz4, bos);
+  not("ayrılan para da bitmek üzereyse denmez", retDogru(ucretsiz4, false), JSON.stringify(ret[ucretsiz4]));
   await butce(39.58);
   const g17 = await ders(ucretsiz4, bos);
   not("bütçe yenilenince ücretsiz ders açılır", g17 === "hazir", g17);
