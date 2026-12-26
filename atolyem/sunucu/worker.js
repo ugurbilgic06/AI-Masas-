@@ -59,6 +59,7 @@ const VARSAYILAN = {
   katalog_acik: 1, // 1.2 kataloğu: "katalog": 2 alanlı yeni projeler k parametresi göndermeyen eski uygulamalara (1.0, 1.1) bu ayar 2 olunca açılır; 1.2 uygulaması k=2 gönderip hep görür, site hepsini gösterir
   goster: 1, // 2.0.1 teknik gösterimi: yetenek=goster gönderen uygulamada hocaya goster aracı (çizimli kareler) verilir; 0 aracı kapatır, öğretme yöntemi sözlü kalır
   hafiza: 1, // 2.0 hoca hafızası: uygulamanın telefonda tuttuğu ders notu (ozet, dondu, ders, sira, ilmek) derse bağlam olarak girer, sunucu saklamaz; 0 notu yok sayar (1.x göndermez)
+  adim_say: 0, // kimliksiz adım sayacı (KIMLIKSIZ_ADIM ve tavan) ve bütün adımların dış/biz/robot ayrımı: 0 kapalı, 1 açık. Kapalıyken uygulama göndermez, sunucu yazmaz
 };
 
 const TURLER = {
@@ -1083,6 +1084,30 @@ async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
     console.log("ayrim", String(e));
   }
 }
+// Adımların aynı ayrımı (ayar: adim_say). Tablo yoksa yalnız toplam tutulur.
+async function adimAyrimYaz(env, g, platform, ad, sinif, n) {
+  try {
+    await env.DB.prepare(
+      "INSERT INTO panel_adim_ayrim (gun, platform, adim, sinif, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, adim, sinif) DO UPDATE SET n = n + excluded.n"
+    ).bind(g, platform, ad, sinif, n).run();
+  } catch (e) {
+    console.log("adim ayrim", String(e));
+  }
+}
+// Gün, platform ve adım başına toplam ile ayrımı; ayrımı tutulmamış satırda dis, biz ve robot null.
+async function adimOku(env, ilk) {
+  const q = (sql) => env.DB.prepare(sql).bind(ilk).all().then((r) => r.results || []).catch(() => []);
+  const [toplam, ayrim] = await Promise.all([
+    q("SELECT gun, platform, adim, n, yeni FROM panel_adim WHERE gun >= ? ORDER BY gun, platform, adim"),
+    q("SELECT gun, platform, adim, sinif, n FROM panel_adim_ayrim WHERE gun >= ?"),
+  ]);
+  const m = new Map();
+  for (const r of ayrim) {
+    const k = [r.gun, r.platform, r.adim].join();
+    m.set(k, { ...(m.get(k) || { dis: 0, biz: 0, robot: 0 }), [r.sinif]: r.n });
+  }
+  return toplam.map((r) => ({ ...r, ...(m.get([r.gun, r.platform, r.adim].join()) || { dis: null, biz: null, robot: null }) }));
+}
 // Panel özeti: gün → { dis, biz, robot: { aktif: {ios, android}, yeni: {ios, android} } }; ölçümden önceki gün null.
 async function ayrimOku(env, ilk) {
   let satirlar;
@@ -1186,6 +1211,7 @@ async function panelOzetVerisi(env, simdi = Date.now()) {
       const yeni = yy && (yy.ios !== null || yy.android !== null) ? yy : null;
       return { gun: g, aktif, yeni, kullanim, ayrim: ayrim(g) };
     }),
+    adimlar: await adimOku(env, gunler[0]), // ilk derse ve aboneliğe giden adımlar
     adlar: Object.fromEntries(bolumler.map((b) => [b, adlar[b]])),
     butce: await merkez(env).butce(), // OpenRouter anahtarında kalan (on dakikada bir ölçülür)
   };
@@ -1246,7 +1272,7 @@ const ana = {
         ])
       );
       ctx.waitUntil(env.DB.prepare("DELETE FROM panel_gun WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
-      ctx.waitUntil(env.DB.prepare("DELETE FROM panel_adim WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
+      for (const tablo of ["panel_adim", "panel_adim_ayrim"]) ctx.waitUntil(env.DB.prepare(`DELETE FROM ${tablo} WHERE gun < ?`).bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
     }
     if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 3) ctx.waitUntil(merkez(env).anahtarDurumu().catch(() => {})); // kalan bütçe
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (ör. öz test).
@@ -1295,8 +1321,8 @@ const magazaAndroid = (ayar, kod) =>
 const platformu = (ua) => (/iphone|ipad|ipod/i.test(ua) ? "ios" : /android/i.test(ua) ? "android" : "masaustu");
 
 // Telefonda altta duran indirme şeridi: yalnız o telefonun mağazası açıksa. Bulunduğu bölümle birlikte belirir ve biter.
-const indirSeridi = (adres, baslik) =>
-  !adres ? "" : `<a class="serit" href="${kacis(adres)}"><img src="/simge-192.png" alt="" width="44" height="44"><span><b>${kacis(baslik)}</b>İlk 10 dakika ücretsiz</span><i>İndir</i></a>`;
+const indirSeridi = (adres, baslik, ucretsizDk) =>
+  !adres ? "" : `<a class="serit" href="${kacis(adres)}"><img src="/simge-192.png" alt="" width="44" height="44"><span><b>${kacis(baslik)}</b>${ucretsizDk > 0 ? `İlk ${ucretsizDk} dakika ücretsiz` : ""}</span><i>İndir</i></a>`;
 // Bilgisayarda karekod: /i/qr telefonu kendi mağazasına gönderir.
 const KAREKOD = `<figure class="kare"><img src="/site/qr.svg" alt="Karekod: atolyem.vardan.systems/i/qr" width="132" height="132"><figcaption class="etiket">Telefonunun kamerasıyla okut</figcaption></figure>`;
 
@@ -1471,7 +1497,7 @@ function tanitimSayfasi({ ios, android, platform, atolyeler = [], ucretsizDk = 0
 ${atolyelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Projeler</span><h2>${atolyeler.length > 1 ? `${atolyeler.length} atölye, ${toplam} proje` : "Bitirilebilir işler"}</h2></div><div class="atolyeler">${atolyelerHtml}<p class="etiket foto-notu">Proje fotoğrafları yapay zekâyla üretildi, temsilîdir</p></div></div></section>` : ""}
 <section class="bolum"><div class="kap"><div><span class="etiket">Sorular</span><h2>Bilmen iyi olur</h2></div>
 <div class="sorular">${sorular.map(([s, c]) => `<details><summary>${s}</summary><p>${c}</p></details>`).join("")}</div></div></section>
-${indirSeridi(platform === "ios" ? ios : platform === "android" ? android : null, "Atölyem")}
+${indirSeridi(platform === "ios" ? ios : platform === "android" ? android : null, "Atölyem", ucretsizDk)}
 </div>
 </main>`;
   // /i/<kod> adreslerinin hepsi aynı sayfadır: arama motoruna tek adres gösterilir.
@@ -1527,7 +1553,7 @@ ${(p.malzemeler || []).length ? `<section><h2>Malzemeler</h2><ul class="malzeme"
 ${pikselDeseni(p.piksel)}<section><h2>Adımlar</h2><ol class="adimlar">${p.adimlar
     .map((a, i) => `<li><span class="no">${iki(i)}</span><h3>${kacis(a.baslik)}</h3><p>${kacis(a.anlatim)}</p>${a.hedef ? `<span class="etiket">Hedef: ${kacis(a.hedef)}</span>` : ""}</li>`)
     .join("")}</ol></section>
-${indirSeridi(indirilir && platform !== "masaustu" ? `/i/p-${p.id}` : null, "Bu projeyi hocayla yap")}
+${indirSeridi(indirilir && platform !== "masaustu" ? `/i/p-${p.id}` : null, "Bu projeyi hocayla yap", ucretsizDk)}
 </div>
 <aside class="yan">${fotoluMu(p) ? `<figure><img src="/projeler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Yapay zekâyla üretildi, temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
 </div>
@@ -1589,16 +1615,24 @@ async function ipKimligi(req, env) {
   return hex16((env.YONETIM_KODU || "atolyem") + "|" + ip + "|" + gun());
 }
 
-const ADIM_BIT = { basla: 8, onay: 16, proje: 32, hazirlik: 64, izin: 128, izin_yok: 256, cagir: 512, ders: 1024 };
+/** Bu ağın bugünkü ücretsiz canlı süresi (sn). */
+const agSuresi = async (env, ip) => (await env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first())?.sn || 0;
+
+const ADIM_BIT = { basla: 8, onay: 16, proje: 32, hazirlik: 64, izin: 128, izin_yok: 256, cagir: 512, ders: 1024, tavan: 2048 };
+// Bu ikisini uygulama değil sunucu sayar: hoca hazır olunca, ücretsiz dersler bugünlük kapalıysa.
+const SUNUCU_ADIM = ["ders", "tavan"];
+// Kimlik taşımayan adımlar: telefon kurulum başına bir kez gönderir, yalnız günün toplamı artar (ayar: adim_say).
+const KIMLIKSIZ_ADIM = ["baglanamadi", "sure_bitti", "teklif", "urun_yok", "satin_al", "vazgec", "alim_hata"];
 
 function adimIstek(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
-  if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   const ad = url.searchParams.get("ad");
-  // Dersi yalnız hoca hazır olunca sunucu sayar.
-  if (ad === "ders" || !Object.hasOwn(ADIM_BIT, ad)) return json({ ok: false, hata: "ad" }, 400);
+  const kimliksiz = KIMLIKSIZ_ADIM.includes(ad);
+  if (!kimliksiz && !cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  if (!kimliksiz && (SUNUCU_ADIM.includes(ad) || !Object.hasOwn(ADIM_BIT, ad))) return json({ ok: false, hata: "ad" }, 400);
   const pf = KOKEN_PLATFORM[req.headers.get("Origin") || ""];
-  if (pf) ctx.waitUntil(merkez(env).adimSay(cihaz, pf, ad).catch((e) => console.log("adim", String(e))));
+  const say = (sinif) => (kimliksiz ? merkez(env).adimToplam(pf, ad, sinif) : merkez(env).adimSay(cihaz, pf, ad, sinif));
+  if (pf) ctx.waitUntil(ayrimSinifi(req, env).then(say).catch((e) => console.log("adim", String(e))));
   return new Response(null, { status: 204, headers: CORS });
 }
 
@@ -1620,6 +1654,12 @@ async function durum(req, env, url, ctx) {
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   const ayar = await merkez(env).ayarlar();
+  // Ağın bugünkü ücretsiz süresi dolduysa uygulama bunu derse girmeden söyler. Abone ve ek dakikası olan etkilenmez.
+  d.ag_dolu = d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15 && (await agSuresi(env, await ipKimligi(req, env))) >= ayar.ip_gunluk_sn;
+  // servis kapalı ama anahtar duruyorsa neden ücretsiz derslerin bugün dolmasıdır (günlük tavan ya da azalan bütçe).
+  d.ucretsiz_dolu = d.plan === "ucretsiz" && !d.paket_sn && !d.servis && !!(await merkez(env).anahtar());
+  if (d.ag_dolu || d.ucretsiz_dolu) d.satin_alinca = await merkez(env).odeyeneAcik();
+  if (ayar.adim_say) d.adim_say = 1;
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   // 2.0: satış sürüme bağlı açılabilir; uygulama sürümünü göndermeyen (1.0, 1.1) ya da eski sürüm abonelik ekranını görmez.
   if (ayar.satis_surum && surumKucuk(url.searchParams.get("surum") || "0", ayar.satis_surum)) Object.assign(d, { satis: false, rc: null, paketler: null });
@@ -2689,6 +2729,7 @@ async function canliBaglan(req, env, url) {
   const u = new URL(req.url);
   for (const k of [...u.searchParams.keys()]) if (k.startsWith("_")) u.searchParams.delete(k);
   u.searchParams.set("_ip", await ipKimligi(req, env));
+  u.searchParams.set("_sinif", (await ayrimSinifi(req, env)) || "");
   u.searchParams.set("_id", id.toString());
   await yeniBitenPlan(env, u.searchParams.get("cihaz") || "");
   return env.OTURUM.get(id).fetch(new Request(u.toString(), req));
@@ -2743,18 +2784,22 @@ export class Merkez extends DurableObject {
       for (const [ad, bit] of Object.entries(ADIM_BIT)) if (eski & bit) await this.adimEkle(a.gun, platform, ad, 0, 1);
     }
   }
-  async adimSay(cihaz, platform, ad) {
-    if (!Object.hasOwn(ADIM_BIT, ad)) return;
+  async adimSay(cihaz, platform, ad, sinif = null) {
+    if (!Object.hasOwn(ADIM_BIT, ad) || (ad === "tavan" && !(await this.ayarlar()).adim_say)) return;
     const a = await this.gunlukIsaretle(cihaz, ADIM_BIT[ad]);
-    if (a) await this.adimEkle(a.gun, platform, ad, 1, a.yeni & 4 ? 1 : 0);
+    if (a) await this.adimEkle(a.gun, platform, ad, 1, a.yeni & 4 ? 1 : 0, sinif);
   }
-  async adimEkle(g, platform, ad, n, yeni) {
+  async adimToplam(platform, ad, sinif) {
+    if ((await this.ayarlar()).adim_say) await this.adimEkle(gun(), platform, ad, 1, 0, sinif);
+  }
+  async adimEkle(g, platform, ad, n, yeni, sinif = null) {
     await this.env.DB.prepare(
       `INSERT INTO panel_adim (gun, platform, adim, n, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, adim) DO UPDATE SET
         n = n + excluded.n, yeni = yeni + excluded.yeni`
     )
       .bind(g, platform, ad, n, yeni)
       .run();
+    if (sinif && n && (await this.ayarlar()).adim_say) await adimAyrimYaz(this.env, g, platform, ad, sinif, n);
   }
   async acilisGunu() {
     const g = gun();
@@ -2931,7 +2976,20 @@ export class Merkez extends DurableObject {
       ...ortak,
     };
   }
+  /** Abone ya da ek dakikası olan bugün derse girebilir mi: güvenlik tavanı dolmadıysa ve anahtarda para duruyorsa. Kalan
+   *  on dakikada bir ölçülür; bir doların altında ona da söz verilmez. */
+  async odeyeneAcik() {
+    const a = await this.ayarlar();
+    return !!(await this.anahtar()) && !this.tavanDoldu(a, await this.gunSuresi(), true) && !(await this.butceAz({ butce_pay_usd: 1 }));
+  }
+  /** Ücretsiz dersler bugünlük kapalıysa (günlük tavan, ağ tavanı, bütçe) nedenle birlikte satin_alinca da gider: uygulama
+   *  planları yalnız ödeyen gerçekten derse girebiliyorsa gösterir. */
   async oturumBasla(cihaz, ip, oturum) {
+    const izin = await this.oturumDene(cihaz, ip, oturum);
+    if ((izin.kod === "gunluk_tavan" && !izin.odemeli) || izin.kod === "ip_tavan") izin.neden = { metin: izin.neden, satin_alinca: await this.odeyeneAcik() };
+    return izin;
+  }
+  async oturumDene(cihaz, ip, oturum) {
     const a = await this.ayarlar();
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene." };
@@ -2945,7 +3003,7 @@ export class Merkez extends DurableObject {
     const d = await this.cihazDurumu(cihaz);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı ders süren doldu." : "Bu ayki canlı ders süren doldu." };
     const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
-    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && (await this.butceAz(a)))) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
+    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && (await this.butceAz(a)))) return { ok: false, kod: "gunluk_tavan", odemeli, neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da derse girer.
     if (!odemeli) {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
@@ -2996,6 +3054,7 @@ export class Oturum extends DurableObject {
       cihaz,
       ip: q.get("_ip") || "",
       id: q.get("_id") || "",
+      sinif: q.get("_sinif") || null, // dis, biz ya da robot (ayrimSinifi)
       proje: (q.get("proje") || "serbest").slice(0, 40),
       // 1.2: örgü dışındaki atölyenin dersi (1.0 ve 1.1 göndermez: örgü).
       atolye: /^[a-z0-9-]{2,30}$/.test(q.get("atolye") || "") ? q.get("atolye") : "orgu",
@@ -3030,8 +3089,16 @@ export class Oturum extends DurableObject {
     const env = this.env;
     const m = merkez(env);
     const en = ingilizceMi(o.dil);
+    const adimSay = (ad) => {
+      if (o.platform === "ios" || o.platform === "android") this.ctx.waitUntil(m.adimSay(o.cihaz, o.platform, ad, o.sinif).catch((e) => console.log("adim", String(e))));
+    };
     const gonder = (x) => {
       try {
+        // Merkez'in { metin, satin_alinca } nedeni telefona düz alanlarla gider: eski sürümler nedeni eskisi gibi okur.
+        if (x?.neden?.metin) {
+          x = { ...x, neden: x.neden.metin, satin_alinca: x.neden.satin_alinca };
+          adimSay("tavan");
+        }
         // İngilizce derste durma nedeni İngilizce gider (Türkçede değişmez).
         if (en && x && typeof x === "object" && x.type === "atolyem.durdu" && x.neden) x = { ...x, neden: dilde(x.neden, o.dil) };
         sunucu.send(typeof x === "string" ? x : JSON.stringify(x));
@@ -3259,7 +3326,7 @@ export class Oturum extends DurableObject {
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
-      if (ilkBaglanti && (o.platform === "ios" || o.platform === "android")) this.ctx.waitUntil(m.adimSay(o.cihaz, o.platform, "ders").catch((e) => console.log("adim", String(e))));
+      if (ilkBaglanti) adimSay("ders");
       gonder({ type: "atolyem.hazir", nabiz: 1, kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
       if (!o.devam) yanitIste(selamMetni(o.hafiza, en));
       else if (donus === "mola" || donus === "yarim") ilkSoz();
@@ -4489,8 +4556,9 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
       harcama_tl: h.tl || 0,
     };
   });
+  const adimlar = await adimOku(env, gun(Date.now() - 6 * 86400e3)); // son 7 gün
   const aktifAbone = { hoca: bul(aktif.map((r) => ({ ...r, g: r.plan })), "hoca").n || 0, usta: bul(aktif.map((r) => ({ ...r, g: r.plan })), "usta").n || 0 };
-  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn }, aktif_abone: aktifAbone, paket, davet: davetler, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn, adim_say: ayar.adim_say }, aktif_abone: aktifAbone, paket, davet: davetler, gunler: satirlar, tiklama, adimlar, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
 function ozetle(satirlar, ayar) {
@@ -4555,6 +4623,14 @@ function monitorHtml(mon, kod) {
     .join("");
   const secenek = Object.entries(KANAL_AD).map(([k, ad]) => `<option value="${k}">${kacis(ad)}</option>`).join("");
   const tik = (mon.tiklama || []).map((r) => `<tr><td>${kacis(r.kod)}</td><td>${r.ios}</td><td>${r.android}</td><td>${r.masaustu}</td><td>${r.toplam}</td></tr>`).join("");
+  const adimTablosu = ["ios", "android"]
+    .map((pf) => {
+      const t = {};
+      for (const r of mon.adimlar || []) if (r.platform === pf) for (const k of ["n", "dis", "biz", "robot"]) (t[r.adim] ??= { n: 0, dis: 0, biz: 0, robot: 0 })[k] += r[k] || 0;
+      const sira = [...Object.keys(ADIM_BIT), ...KIMLIKSIZ_ADIM].filter((ad) => t[ad]);
+      return sira.map((ad) => `<tr><td>${pf === "ios" ? "iPhone" : "Android"}</td><td>${ad}</td><td>${t[ad].n}</td><td>${t[ad].dis}</td><td>${t[ad].biz}</td><td>${t[ad].robot}</td></tr>`).join("");
+    })
+    .join("");
   return `<h2 id="monitor">Gelir monitörü</h2>
 <p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
 <p>Şu an aktif abone: Hoca ${mon.aktif_abone?.hoca || 0}, Usta ${mon.aktif_abone?.usta || 0}. Ek dakika paketi: dönemde ${mon.paket?.donem || 0} satış, kullanılmayı bekleyen ${Math.round((mon.paket?.bekleyen_sn || 0) / 60)} dk.</p>
@@ -4565,6 +4641,10 @@ function monitorHtml(mon, kod) {
 <h3>Tanıtım bağlantıları (son 14 gün)</h3>
 <p>Her içerik üreticisine, QR'a ya da reklama ayrı kod: <b>atolyem.vardan.systems/i/<i>kod</i></b> (küçük harf, rakam, tire). Telefon mağazaya kampanya koduyla gider (App Store'da ct, Play'de utm_source); kurulumlar mağaza panellerinde aynı kodla görünür. Önizleme botları sayılmaz.</p>
 ${tik ? `<table><tr><th>Kod</th><th>iPhone</th><th>Android</th><th>Bilgisayar</th><th>Toplam</th></tr>${tik}</table>` : "<p>Henüz tıklama yok.</p>"}
+<h3 id="adimlar">Adımlar (son 7 gün)</h3>
+<p>basla-ders: cihaz başına günde bir. ${KIMLIKSIZ_ADIM[0]}-${KIMLIKSIZ_ADIM.at(-1)}: kurulum başına bir, kimliksiz; bunlar ve tavan yalnız sayaç açıkken yazılır. Dış, biz ve robot ayrımı da yalnız sayaç açıkken yazılır; kapalıyken sayılan yalnız toplamdadır.</p>
+${adimTablosu ? `<table><tr><th>Telefon</th><th>Adım</th><th>Toplam</th><th>Dış</th><th>Biz</th><th>Robot</th></tr>${adimTablosu}</table>` : "<p>Henüz adım yok.</p>"}
+<form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}"><label>Kimliksiz adım sayacı (0 kapalı, 1 açık)<input name="adim_say" value="${kacis(mon.ayar?.adim_say)}"></label><button>Kaydet</button></form>
 <h3>Harcama ya da kurulum gir</h3>
 <form method="post" action="/yonetim/harcama?kod=${encodeURIComponent(kod)}">
 <label>Gün<input name="gun" value="${gun()}"></label><label>Kanal<select name="kanal">${secenek}</select></label><label>Tutar (TL)<input name="tl" value="0"></label><label>Kurulum (panelin saydığı)<input name="kurulum"></label>

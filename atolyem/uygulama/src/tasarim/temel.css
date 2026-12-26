@@ -382,6 +382,17 @@ h1, h2, h3, .h1, .h2, .h3 {
   text-wrap: balance;
 }
 
+/* Planların en altındaki kısa not (abonelik ekranı ve ders sonu). */
+.dipnot {
+  margin: 14px auto 0;
+  max-width: 316px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .h1 { font-size: clamp(32px, 9.5vw, 40px); }
 .h2 { font-size: clamp(28px, 8.2vw, 35px); }
 .h3 { font-size: 21px; }

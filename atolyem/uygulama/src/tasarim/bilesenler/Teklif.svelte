@@ -4,8 +4,9 @@
   // mağazanın istediği yasal bilgi. Ders sonu ve Abonelik ekranı aynı bileşeni kullanır; satın alma akışı tek yerde durur.
   import { onMount } from "svelte";
   import Simge from "./Simge.svelte";
+  import { adimBildir } from "../../cekirdek/api";
   import * as magaza from "../../cekirdek/magaza";
-  import { durum, geriYukle as geriYukleAkisi, kayit, satinAl, teklifteTazele } from "../../cekirdek/uygulama.svelte";
+  import { aboneMi, alimMesgul, durum, geriYukle as geriYukleAkisi, kayit, satinAl, teklifteTazele } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
   import { disAc } from "../../cekirdek/platform";
 
@@ -21,7 +22,6 @@
   let paketler = $state.raw<magaza.Paket[]>([]);
   let secili = $state<string | null>(null);
   let yukleniyor = $state(true);
-  let mesgul = $state(false);
   let mesaj = $state("");
 
   const ek = $derived(tur === "ek");
@@ -61,33 +61,30 @@
     const yillik = ek ? undefined : paketler.find((p) => bilgi(p).yillik);
     secili = (yillik ?? paketler[0])?.identifier ?? null;
     yukleniyor = false;
-    if (hazir) void teklifteTazele();
+    // Planlarla birlikte gösterilen ek paketler için ikinci kez yoklama yapma.
+    if (hazir && (!ek || aboneMi())) void teklifteTazele();
   }
   onMount(() => void yukle());
 
+  // Kimliksiz adım sayacı yalnız abonelik planlarını sayar, ek dakikayı saymaz.
+  $effect(() => {
+    if (!ek && !yukleniyor) adimBildir(paketler.length ? "teklif" : "urun_yok");
+  });
+
   async function al() {
-    if (!secilen || mesgul) return;
-    mesgul = true;
+    if (!secilen || alimMesgul()) return;
+    if (!ek) adimBildir("satin_al");
     mesaj = "";
-    try {
-      if (await satinAl(secilen, tur, (m) => (mesaj = m))) {
-        mesaj = "";
-        if (ek) tamam?.();
-      }
-    } finally {
-      mesgul = false;
+    if (await satinAl(secilen, tur, (m) => (mesaj = m))) {
+      mesaj = "";
+      if (ek) tamam?.();
     }
   }
 
   async function geriYukle() {
-    if (mesgul) return;
-    mesgul = true;
+    if (alimMesgul()) return;
     mesaj = "";
-    try {
-      if (await geriYukleAkisi((m) => (mesaj = m))) mesaj = "";
-    } finally {
-      mesgul = false;
-    }
+    if (await geriYukleAkisi((m) => (mesaj = m))) mesaj = "";
   }
 </script>
 
@@ -113,7 +110,7 @@
         </button>
       {/each}
     </div>
-    <button class="dugme" disabled={!secilen || mesgul} onclick={al}>{dugmeYazi}</button>
+    <button class="dugme" disabled={!secilen || alimMesgul()} onclick={al}>{dugmeYazi}</button>
   {/if}
 
   {#if mesaj}<p class="durum" role="status" aria-live="polite">{mesaj}</p>{/if}
@@ -121,7 +118,7 @@
   {#if vazgec || !ek}
     <div class="ince-satir">
       {#if vazgec}<button class="bag" onclick={vazgec}>{t("Şimdilik değil")}</button>{/if}
-      {#if !ek}<button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Satın alımları geri yükle")}</button>{/if}
+      {#if !ek}<button class="bag" onclick={geriYukle} disabled={alimMesgul()}>{t("Satın alımları geri yükle")}</button>{/if}
     </div>
   {/if}
   <p class="yasal">{ek ? magaza.ekYasalMetin() : magaza.yasalMetin()}</p>

@@ -1,13 +1,13 @@
 // Ek dakika arayüzü denemesi (1.1, yerel düzen): süre bitince ek dakika teklifi, satın alma, bakiye ve derse dönüş.
 // Abone olmayan: planların altında "Ya da tek seferlik ek dakika al". Abone: aylık süresi bitince ek dakika ana teklif.
-// Üçüncü bölüm: deneme süresi biten cihaz Hoca aboneliğini alır, plan açılır.
+// Dördüncü bölüm: deneme süresi biten cihaz Hoca aboneliğini alır, plan açılır.
 // Beşinci bölüm: yolunda gitmeyen satın almalar (onay bekleyen, sonucu belirsiz, sunucu yanıtsız, zaten abone, geri yükleme).
 // Satın alma mağaza eklentisi taklidiyle yapılır; taklit, sahte RevenueCat'in okuduğu dosyaya alımı yazar, sunucu da
 // yoklamada bunu paket bakiyesine ya da plana çevirir (gerçek sunucu 0.9.0 akışı).
 // Taklit iPhone köprüsü gibi davranır: çağrının verisi kopyalanamıyorsa (Svelte'in $state ile sardığı nesne) yerel tarafa
 // ulaşmaz ve hiç yanıtlanmaz. 2.0.0 ve 2.0.1 (9) yapılarında satın alma bu yüzden başlamıyordu.
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/ek.mjs [çıktı klasörü]
-// Denemede satış açık, ücretsiz süre ve Hoca dakikası 0 olur ki ders hemen "süre bitti"ye düşsün; sonda varsayılana döner.
+// Denemede satış açık, ücretsiz süre ve ikinci bölümde Hoca dakikası 0 olur ki ders hemen "süre bitti"ye düşsün; sonda varsayılana döner.
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -294,11 +294,13 @@ try {
     await ctx.close();
   }
 
-  // 4) Deneme süresi bitmiş cihaz abone olur: satın alma yerel tarafa ulaşır, sunucu planı açar
+  // 4) Deneme süresi bitmiş cihaz abone olur: satın alma yerel tarafa ulaşır, sunucu planı açar, ders kaldığı adımdan sürer
   {
     const C = uuid();
     await ayar({ hoca_dk: "45" });
-    const { ctx, page } = await sayfaAc(C, false);
+    const { ctx, page } = await sayfaAc(C, false, { ilerleme: { "tig-ilk-adim": { adim: 2, tamam: [0, 1], son: Date.now() - 86400e3 } } });
+    let dersAdimi = null;
+    page.on("websocket", (w) => w.url().includes("/api/canli") && (dersAdimi = new URL(w.url()).searchParams.get("adim")));
     try {
       await page.goto(ADRES);
       await page.locator(".ekran.kesfet").waitFor();
@@ -311,8 +313,13 @@ try {
       const d1 = await durum(C);
       not("abone olunca plan açılıyor", d1.plan === "hoca" && d1.kalan_sn === 45 * 60, JSON.stringify({ plan: d1.plan, kalan: d1.kalan_sn }));
       not("abone olunduğu telefonda not ediliyor", await page.evaluate(() => JSON.parse(localStorage.getItem("atolyem")).abone_oldu === true));
+      not("ders sonunda süre hazır, ek dakika teklifi yok", (await page.getByText("Canlı ders süren hazır.").isVisible()) && (await page.getByText(/Kalan ders süresi: 45 dk/).isVisible()) && !(await page.locator(".teklif").count()));
       await cek(page, "6-abone-oldu");
       not("abone olunca derse dönülebiliyor", (await page.getByRole("button", { name: /Derse dön/ }).isVisible()) && !(await page.getByText("Bu ayki süren doldu.").count()));
+      await page.getByRole("button", { name: "Derse dön" }).click();
+      await page.getByRole("button", { name: /Hocayı çağır/ }).click();
+      await page.locator(".kontroller").waitFor({ timeout: 20000 });
+      not("derse dönünce hoca bağlanıyor, ders aynı adımdan sürüyor", dersAdimi === "2", `adım ${dersAdimi}`);
     } catch (e) {
       not("abone olma akışı", false, e.message.split("\n")[0]);
       await cek(page, "hata-3").catch(() => {});

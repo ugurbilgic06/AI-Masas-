@@ -102,10 +102,10 @@ async function durumYenile(yokla = false) {
   } catch {}
   if (DURUM.kalan_sn != null) alanYaz("kalan", dk(DURUM.kalan_sn));
   const abone = aboneMi();
-  if (!abone) {
+  if (!abone && DURUM.kalan_sn != null && DURUM.hak_sn >= 60) {
     const onEk = DURUM.donem === "ay" ? "Her ay" : DURUM.donem === "gun" ? "Her gün" : "İlk";
-    alanYaz("ucretsiz-metin", `${onEk} ${Math.round((DURUM.hak_sn || 600) / 60)} dakika canlı ders ücretsiz. Hesap gerekmez.`);
-  }
+    alanYaz("ucretsiz-metin", `${onEk} ${Math.floor(DURUM.hak_sn / 60)} dakika canlı ders ücretsiz. Hesap gerekmez.`);
+  } else alanYaz("ucretsiz-metin", "Hesap gerekmez.");
   alanYaz("kalan-etiket", abone ? "Bu ayki canlı ders süren:" : "Kalan ücretsiz süren:");
   $("#abonelik-ac").hidden = abone || !satisMumkun();
   $("#ayar-abonelik").hidden = !abone && !satisMumkun();

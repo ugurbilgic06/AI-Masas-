@@ -24,6 +24,13 @@ export type Durum = {
   paketler?: Record<string, number> | null;
   taban_kalan_sn?: number;
   yenilenme?: number;
+  /** servis kapalı, çünkü ücretsiz dersler bugün doldu (abonede ve ek dakikası olanda gelmez); satin_alinca: ödeyen yine girebilir. */
+  ucretsiz_dolu?: boolean;
+  /** Bu ağın bugünkü ücretsiz süresi doldu (yalnız ücretsiz süresi kalan telefonda). */
+  ag_dolu?: boolean;
+  satin_alinca?: boolean;
+  /** Kimliksiz adım sayacı açık (adimBildir); kapalıyken alan hiç gelmez. */
+  adim_say?: 1;
   desen?: DesenHakki;
   /** Yoklamada mağaza kaydı okunamadı: bakiyenin artmaması satın alma olmadığını göstermez. */
   okunamadi?: boolean;
@@ -65,7 +72,56 @@ export function adimSay(ad: "basla" | "onay" | "proje" | "hazirlik" | "izin" | "
   void fetch(`${API}/api/adim?cihaz=${encodeURIComponent(adimCihazi)}&ad=${ad}`, { keepalive: true, cache: "no-store" }).catch(() => {});
 }
 
+/** Kimliksiz adımlar: istek yalnız adımın adını taşır, kurulum başına bir kez gider. Sunucu sayacı açmadıysa hiçbir şey
+ *  gönderilmez ve işaretlenmez. İşaret telefonda durur (0 bekliyor, 1 ulaştı); ulaşmayan bir sonraki açılışta yeniden denenir. */
+export type Adim = "baglanamadi" | "sure_bitti" | "teklif" | "urun_yok" | "satin_al" | "vazgec" | "alim_hata";
+const ADIM_KAYDI = "atolyem.adim";
+let adimIsaret: Partial<Record<Adim, 0 | 1>> | null = null;
+let adimAcik = false;
+let bekleyenDenendi = false;
+
+function isaretler() {
+  if (!adimIsaret) {
+    try {
+      adimIsaret = JSON.parse(localStorage.getItem(ADIM_KAYDI) || "{}") as Partial<Record<Adim, 0 | 1>>;
+    } catch {
+      adimIsaret = {};
+    }
+  }
+  return adimIsaret;
+}
+
+async function adimYolla(ad: Adim) {
+  const isaretle = (n: 0 | 1) => {
+    isaretler()[ad] = n;
+    try {
+      localStorage.setItem(ADIM_KAYDI, JSON.stringify(isaretler()));
+    } catch {}
+  };
+  isaretle(0);
+  try {
+    if ((await fetch(`${API}/api/adim?ad=${ad}`, { keepalive: true, cache: "no-store" })).ok) isaretle(1);
+  } catch {}
+}
+
+export function adimBildir(ad: Adim) {
+  if (adimAcik && !(ad in isaretler())) void adimYolla(ad);
+}
+
+function adimAyari(acik: boolean) {
+  adimAcik = acik;
+  if (!acik || bekleyenDenendi) return;
+  bekleyenDenendi = true;
+  for (const ad of Object.keys(isaretler()) as Adim[]) if (!isaretler()[ad]) void adimYolla(ad);
+}
+
+// Ders sonu veya öne dönüş isteği satın alma yoklamasından sonra dönebilir.
+// Yalnız daha yeni başarılı bir yanıt varsa eskisini atla.
+let durumSira = 0;
+let sonBasarili = 0;
+
 export async function durumGetir(cihaz: string, yokla = false, ilk = false): Promise<Durum | null> {
+  const sira = ++durumSira;
   adimCihazi = cihaz;
   // Yanıt gelmeyen ağda satın alma beklemesi sonsuza dek asılı kalmasın.
   const iptal = new AbortController();
@@ -73,7 +129,10 @@ export async function durumGetir(cihaz: string, yokla = false, ilk = false): Pro
   try {
     const r = await fetch(durumAdresi(cihaz, yokla, ilk), { cache: "no-store", signal: iptal.signal });
     const j = (await r.json()) as Durum;
-    return j.ok ? j : null;
+    if (!j.ok || sira < sonBasarili) return null;
+    sonBasarili = sira;
+    adimAyari(j.adim_say === 1);
+    return j;
   } catch {
     return null;
   } finally {
