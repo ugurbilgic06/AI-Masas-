@@ -15,6 +15,7 @@ const sonuc = (ad, ok, ek = "") => { if (!ok) kalan++; console.log(`${ok ? "GEÇ
 const ayar = (a) => fetch(`${S}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(a), redirect: "manual" });
 const OLAGAN = { ucretsiz_sn: "600", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000", ip_gunluk_sn: "2400", adim_say: "0", satis_acik: "1", satis_android: "1", rc_android: "goog_deneme", rc_ios: "appl_deneme" };
 
+const baslangicDk = Number(OLAGAN.ucretsiz_sn) / 60;
 const paket = (teklif, identifier, packageType, urun, price, ek = {}) => ({
   identifier, packageType, offeringIdentifier: teklif, presentedOfferingContext: { offeringIdentifier: teklif },
   product: { identifier: urun, title: urun, priceString: `₺${price.toFixed(2).replace(".", ",")}`, price, currencyCode: "TRY", introPrice: null, discounts: [], ...ek },
@@ -85,7 +86,7 @@ async function kapatinca() {
   await s.kart().waitFor();
   await s.waitForTimeout(1500);
   const yazi = await s.kart().innerText();
-  sonuc("hoca kapatılınca kalan süre, Hocayı çağır ve Planları gör görünür", /9 dk kaldı · Ücretsiz/.test(yazi) && /Hocayı çağır/.test(yazi) && /Planları gör/.test(yazi), yazi);
+  sonuc("hoca kapatılınca kalan süre, Hocayı çağır ve Planları gör görünür", yazi.includes(`${baslangicDk - 1} dk kaldı · Ücretsiz`) && /Hocayı çağır/.test(yazi) && /Planları gör/.test(yazi), yazi);
   await s.resim("1-kapatinca");
   await s.dugme("Planları gör").click();
   sonuc("Planları gör abonelik ekranını açar", await s.getByText("Canlı hocanla daha çok çal").isVisible());
@@ -199,7 +200,7 @@ async function gunDonunce() {
   await ders.s.dugme("Hocayı çağır").waitFor({ timeout: 5000 }).catch(() => {});
   await ana.s.waitForTimeout(500);
   const sonra = await ana.s.locator(".hoca-kart").innerText();
-  sonuc("yer açılınca öne gelen uygulamada ana ekran uyarısı kalkar", /çok yoğun/.test(once) && /10 dk kaldı/.test(sonra), once + " / " + sonra);
+  sonuc("yer açılınca öne gelen uygulamada ana ekran uyarısı kalkar", /çok yoğun/.test(once) && sonra.includes(`${baslangicDk} dk kaldı`), once + " / " + sonra);
   sonuc("yer açılınca öne gelen derste Hocayı çağır görünür", (await ders.s.dugme("Hocayı çağır").count()) === 1 && !(await ders.s.dugme("Dakika al").count()));
   await Promise.all([ana.ctx.close(), ders.ctx.close()]);
 }

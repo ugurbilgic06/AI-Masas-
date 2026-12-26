@@ -627,7 +627,7 @@ Three clearly differentiated states:
 
 The subscription pays for the teacher's time, **not** access to the catalogue or ordinary listening lessons.
 
-Do not obscure the free option or treat the ten free minutes as a recurring trial.
+Do not obscure the free option or treat the five free minutes as a recurring trial.
 
 ### Store configuration
 
@@ -819,7 +819,7 @@ Additional language strings:
 | Çalış · Keşfet · Araçlar · Hesap | Practice · Explore · Tools · Account |
 | Canlı hoca | Live teacher |
 | 42 dk kaldı | 42 min left |
-| Bir defaya mahsus 10 dakika ücretsiz | 10 free minutes, once |
+| Bir defaya mahsus 5 dakika ücretsiz | 5 free minutes, once |
 | Tam okul | Full school |
 | Başlangıç okulu · yakında | Starter school · coming soon |
 | Tanış | Meet |

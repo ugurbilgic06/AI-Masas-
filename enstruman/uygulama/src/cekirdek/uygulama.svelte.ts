@@ -357,11 +357,11 @@ class Uygulama {
     return !!this.durum.plan && this.durum.plan !== "ucretsiz";
   }
 
-  /** Satın alınan ek dakika, ücretsiz deneme süresine dahil değildir. */
+  /** Yalnız davet metninde en çok 5 dakika gösterilir. Ek paket ve abonelik bu süreye girmez. */
   get ucretsizDk(): number {
     const d = this.durum;
     const sn = d.taban_kalan_sn ?? (d.kalan_sn ?? 0) - (d.paket_sn ?? 0);
-    return this.aboneMi ? 0 : Math.max(0, Math.floor(sn / 60));
+    return this.aboneMi ? 0 : Math.min(5, Math.max(0, Math.floor(sn / 60)));
   }
 
   get rcAnahtari(): string | undefined {

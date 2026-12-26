@@ -11,6 +11,7 @@ Dallar: `claude/hesapa-muzik` (taban `claude/project-thread-577agp`, uygulama ve
 ## 4.2 Diller ve ekranlar (bitti)
 - On dilde 320, 360 ve 390 piksel, 450 ekran: taşma yok.
 - İlk ekranda dil paneli açılınca görünmeyen başlık ve üste binen "Başla" düğmesi düzeltildi; `deneme/pencere.mjs` bunu yakalıyor.
+- Karşılama ve ilk ders daveti en çok 5 dakika gösteriyor. Örnek ekranlar ve deneme metinleri güncellendi. On dilde kontrol için `enstruman/uygulama/test/ucretsiz-davet.test.ts` eklendi.
 
 ## 4.3 Yerel düzen (bitti)
 - `npm run kontrol` ve `npx vitest run` geçiyor. Deneme betikleri: kapi, yazili-arac, kapi-olcum, ilk-yol, canli-ders, canli-gosterim, satin-alma, telli, baglanti, arka-ses, sunucu-deneme, pencere geçiyor.
