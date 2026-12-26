@@ -46,8 +46,9 @@
     if (!(await magaza.hazirla(ui.rcAnahtari, ui.kayit.cihaz))) {
       ui.bildir(t("Mağazaya ulaşılamadı. Biraz sonra tekrar dene."));
     } else {
-      const s = await magaza.geriYukle();
-      if (s === "bulundu") ui.bildir((await ui.planBekle()) ? t("Aboneliğin geri yüklendi.") : t("Aboneliğin bulundu, birkaç dakika içinde açılacak."));
+      const s = await ui.geriYukle();
+      if (s === "acildi") ui.bildir(t("Aboneliğin geri yüklendi."));
+      else if (s === "bulundu") ui.bildir(t("Aboneliğin bulundu, birkaç dakika içinde açılacak."));
       else ui.bildir(s === "yok" ? t("Bu mağaza hesabında etkin bir Müzik Hocam aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene."));
     }
     geriYukleniyor = false;
@@ -72,7 +73,7 @@
     siliniyor = true;
     const cihaz = ui.kayit.cihaz;
     const ok = await sunucudaSil(cihaz);
-    ui.kayit = yereliSil(cihaz, ui.kayit.sayac_gun, ui.kayit.hoca_adim);
+    ui.kayit = yereliSil(cihaz, ui.kayit.sayac_gun, ui.kayit.hoca_adim, ui.kayit.odeme);
     siliniyor = false;
     silPaneli = false;
     ui.bildir(ok ? t("Verilerin silindi.") : t("Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene."));

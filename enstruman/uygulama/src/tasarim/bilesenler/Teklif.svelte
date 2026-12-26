@@ -25,6 +25,7 @@
   let yukleniyor = $state(true);
   let mesgul = $state(false);
   let mesaj = $state("");
+  let bekliyor = $state(false); // iletinin anlattığı hak henüz gelmedi
 
   const ek = $derived(tur === "ek");
   const bilgi = (p: magaza.Paket) => magaza.paketBilgi(p, ui.durum.planlar);
@@ -76,10 +77,12 @@
   async function al() {
     if (!secilen || mesgul) return;
     mesgul = true;
+    bekliyor = false;
     mesaj = "";
     const onceki = ui.durum.paket_sn ?? 0;
-    const s = await magaza.satinAl(secilen);
-    if (s === "tamam" && ek) {
+    const s = await ui.satinAl(secilen, ek);
+    if (s === "sahip" && !ek) await aboneligiAc();
+    else if ((s === "tamam" || s === "sahip") && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ui.ekBekle(onceki)) {
         mesaj = "";
@@ -91,23 +94,40 @@
         mesaj = "";
         tamam?.();
       } else mesaj = t("Ödemen alındı. Aboneliğin birkaç dakika içinde açılacak.");
-    } else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
+    } else if (s === "bekliyor") mesaj = t("Ödemen onay bekliyor. Onaylanınca hakkın kendiliğinden eklenir, tekrar ödeme yapma.");
+    else if (s === "belirsiz") mesaj = t("Ödemenin sonucu henüz belli değil. Para çekildiyse hakkın kendiliğinden eklenir; yeniden denemeden önce birkaç dakika bekle.");
+    else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
+    bekliyor = !!mesaj && izVar();
     mesgul = false;
   }
 
   async function geriYukle() {
     if (mesgul) return;
     mesgul = true;
+    bekliyor = false;
     mesaj = "";
-    const s = await magaza.geriYukle();
-    if (s === "bulundu") {
-      mesaj = t("Aboneliğin bulundu, açılıyor…");
-      if (await ui.planBekle()) {
-        mesaj = "";
-        tamam?.();
-      }
-    } else mesaj = s === "yok" ? t("Bu mağaza hesabında etkin bir Müzik Hocam aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
+    await aboneligiAc();
+    bekliyor = !!mesaj && izVar();
     mesgul = false;
+  }
+
+  /** Hakkı henüz görünmemiş satın alma var mı (uygulama açık kaldıkça sorulur, hak gelince iz kalkar). */
+  const izVar = () => !!ui.kayit.odeme?.[ek ? "ek" : "plan"];
+  // Bekleyen hak sonradan geldi: ileti kalkar, ekran olağan alımdaki gibi kapanır.
+  $effect(() => {
+    if (!bekliyor || mesgul || izVar()) return;
+    bekliyor = false;
+    mesaj = "";
+    tamam?.();
+  });
+
+  async function aboneligiAc() {
+    const s = await ui.geriYukle(() => (mesaj = t("Aboneliğin bulundu, açılıyor…")));
+    if (s === "acildi") {
+      mesaj = "";
+      tamam?.();
+    } else if (s === "bulundu") mesaj = t("Aboneliğin bulundu, birkaç dakika içinde açılacak.");
+    else mesaj = s === "yok" ? t("Bu mağaza hesabında etkin bir Müzik Hocam aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
   }
 
   const tr = () => dil() === "tr";
