@@ -82,6 +82,7 @@ async function tur(gorunum) {
   // Hazırlık: menemen, iki malzeme ve bir ekipman işaretli
   await tarifeGit("menemen");
   await bekle(500);
+  await page.locator("#adim-baslik").click();
   await kaydir(".adim-listesi", 120);
   await s(() => document.querySelector(".adim-listesi li:nth-child(2) .adim-dugme")?.click());
   await bekle(300);

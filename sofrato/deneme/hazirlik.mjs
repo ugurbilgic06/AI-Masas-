@@ -88,6 +88,7 @@ await bekle(800);
 console.log("Yeni pişirme: önce hazırlık");
 await tarifeGit("menemen");
 await bekle(500);
+await page.locator("#adim-baslik").click();
 kontrol("dokunmadan her adım okunur", (await page.locator(".adim-listesi .adim-anlatim:visible").count()) === menemen.adimlar.length);
 await page.locator(".tarif .dugme.pisir").click();
 await bekle(400);

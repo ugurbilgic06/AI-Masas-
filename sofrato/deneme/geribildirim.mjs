@@ -121,6 +121,7 @@ try {
   await page.getByRole("heading", { name: "Falafel", exact: true }).waitFor();
   const metinler = await page.evaluate(() => window.__sofrato.ui.tarif.adimlar.map((a) => a.anlatim));
   assert.ok(metinler.length >= 3);
+  await dugme("Adımlar").click();
   const anlatim = page.locator(".adim-listesi .adim-anlatim:visible");
   assert.deepEqual(await anlatim.allInnerTexts(), metinler);
   const birinci = page.locator(".adim-listesi .adim-dugme").first();
@@ -128,6 +129,7 @@ try {
   await page.locator(".adim-icerik .ipucu").first().waitFor();
   await birinci.click();
   assert.deepEqual(await anlatim.allInnerTexts(), metinler);
+  await dugme("Malzemeler").click();
   await dugme("Porsiyonu artır").click();
   const malzemeler = await page.locator(".malzeme-listesi li").allInnerTexts();
   assert.match(malzemeler[0], /300 g/);

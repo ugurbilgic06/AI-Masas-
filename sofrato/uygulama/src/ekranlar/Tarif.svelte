@@ -35,9 +35,13 @@
   import MalzemeListesi from "../tasarim/bilesenler/MalzemeListesi.svelte";
   import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import KaynakKarti from "../tasarim/bilesenler/KaynakKarti.svelte";
+  import { vitrinKapagi } from "../tasarim/vitrin";
+  import SefSecici from "../tasarim/bilesenler/SefSecici.svelte";
+  import type { SimgeAdi } from "../tasarim/simgeler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
 
+  let kapakUstte = $state(true);
   let p = $derived(ui.tarif as Tarif);
   let kare = $derived(p.desen ? kareAl(p.id) : null);
   // Mutfak profiline uymuyorsa (kaçınılan malzeme ya da diyet) başlığın altında kısa uyarı.
@@ -86,19 +90,22 @@
   );
 
   let bilgiler = $derived.by(() => {
-    const liste: { ad: string; deger: string }[] = [];
+    const liste: { ad: string; simge: SimgeAdi; deger: string }[] = [];
     if (p.sure_dk != null) {
-      liste.push({ ad: t("Toplam süre"), deger: t("{0} dk", p.sure_dk) });
+      liste.push({ ad: t("Toplam süre"), simge: "saat", deger: t("{0} dk", p.sure_dk) });
     }
     if (p.aktif_dk != null) {
-      liste.push({ ad: t("Aktif süre"), deger: t("{0} dk", p.aktif_dk) });
+      liste.push({ ad: t("Aktif süre"), simge: "zamanlayici", deger: t("{0} aktif", t("{0} dk", p.aktif_dk)) });
     }
     if (p.seviye) {
-      liste.push({ ad: t("Seviye"), deger: t(p.seviye) });
+      liste.push({ ad: t("Seviye"), simge: "sef", deger: t(p.seviye) });
     }
     return liste;
   });
 
+  const malzemeVar = $derived(!!(p.malzemeler.length || p.kisi));
+  let adimTarifi = $state<string | null>(null);
+  const adimlarAcik = $derived(!!p.adimlar.length && (!malzemeVar || adimTarifi === p.id));
   let acikAdim = $state<number | null>(null);
   let onayTarifi = $state<string | null>(null);
   let silOnayi = $state<string | null>(null);
@@ -151,12 +158,12 @@
 </script>
 
 <div
-  class="ekran tarif"
+  class={["ekran tarif", { "kapak-ustte": kapakUstte }]}
   style:--tarif={p.renk || "var(--vurgu)"}
 >
-  <div class="tarif-icerik">
-    <div class="kapak">
-      <TarifGorsel tarif={p} {kare} hareketli />
+  <div class="tarif-icerik" onscroll={(e) => (kapakUstte = e.currentTarget.scrollTop <= 0)}>
+    <div class={["kapak", { uyarili: !!servisMesaji() }]}>
+      <TarifGorsel tarif={p} {kare} kapak={vitrinKapagi(p)} hareketli konum="50% 47%" />
       <button class="ikon-dugme geri" aria-label={t("Geri")} onclick={geri}>
         <Simge ad="geri" boyut={25} />
       </button>
@@ -167,7 +174,7 @@
         {#if dersNo}
           <p class="ders-etiketi mono">{t("Şef okulu · Ders {0}", String(dersNo).padStart(2, "0"))}</p>
         {/if}
-        <h1 class="h1 uzun-ad">{p.baslik}</h1>
+        <h1 class={["h1 uzun-ad", { uzun: p.baslik.length > 12 }]}>{p.baslik}</h1>
         {#if p.alt}
           <p>{p.alt}</p>
         {/if}
@@ -189,8 +196,11 @@
         <dl class="bilgiler">
           {#each bilgiler as bilgi (bilgi.ad)}
             <div>
-              <dt>{bilgi.ad}</dt>
-              <dd class="mono">{bilgi.deger}</dd>
+              <dt class="okuyucu">{bilgi.ad}</dt>
+              <dd>
+                <Simge ad={bilgi.simge} boyut={bilgi.simge === "sef" ? 20 : 19} />
+                <span>{bilgi.deger}</span>
+              </dd>
             </div>
           {/each}
         </dl>
@@ -200,16 +210,16 @@
         <div class="hizli">
           {#if favoriOlabilir}
             <button class={["hap", "favori", { secili: favori }]} aria-pressed={favori} onclick={() => favoriDegistir(p)}>
-              <Simge ad="kalp" boyut={17} kalinlik={2} />
-              {favori ? t("Favorilerde") : t("Favorilere ekle")}
+              <Simge ad="kalp" boyut={24} />
+              <span class="okuyucu">{favori ? t("Favorilerde") : t("Favorilere ekle")}</span>
             </button>
           {/if}
           <button class={["hap", { secili: !!menuGunu }]} onclick={() => panelAc("gunSec")}>
-            <Simge ad={menuGunu ? "tamam" : "plan"} boyut={17} kalinlik={2} />
+            <Simge ad={menuGunu ? "tamam" : "plan"} boyut={20} />
             {menuGunu ? t("Menüde: {0}", menuGunu) : t("Menüye ekle")}
           </button>
           <button class="hap" onclick={() => pisirdim(p)}>
-            <Simge ad="defter" boyut={17} kalinlik={2} />
+            <Simge ad="defter" boyut={20} />
             {t("Pişirdim")}
           </button>
           {#if desenMi(p)}
@@ -226,101 +236,52 @@
         </div>
       {/if}
 
-      {#if p.malzemeler.length || p.kisi}
-        <section class="bolum malzemeler" aria-labelledby="malzeme-baslik">
-          <div class="bolum-baslik">
-            <h2 class="h2" id="malzeme-baslik">{t("Malzemeler")}</h2>
-
-            {#if p.kisi}
-              <div class="kisi" role="group" aria-label={t("Porsiyon sayısı")}>
-                <button
-                  aria-label={t("Porsiyonu azalt")}
-                  disabled={kisi <= KISI_EN_AZ}
-                  onclick={() => kisiYaz(p, kisi - 1)}
-                >
-                  <Simge ad="eksi" boyut={20} kalinlik={2.1} />
-                </button>
-                <span class="mono" aria-live="polite">{t("{0} kişilik", kisi)}</span>
-                <button
-                  aria-label={t("Porsiyonu artır")}
-                  disabled={kisi >= KISI_EN_COK}
-                  onclick={() => kisiYaz(p, kisi + 1)}
-                >
-                  <Simge ad="arti" boyut={20} kalinlik={2.1} />
-                </button>
-              </div>
-            {/if}
-          </div>
-
-          <MalzemeListesi tarif={p} {kisi} />
-
-          {#if eksik > 0}
-            <button class="eksik-al" onclick={() => marketAc("tarif", p)}>
-              <Simge ad="sepet" boyut={19} />
-              <span>{t("Eksikleri al ({0})", eksik)}</span>
+      {#if malzemeVar || p.adimlar.length}
+        <div class="bolum-baslik">
+          {#if malzemeVar}
+            <button id="malzeme-baslik" aria-pressed={!adimlarAcik} onclick={() => (adimTarifi = null)}>
+              {t("Malzemeler")}
             </button>
           {/if}
-        </section>
-      {/if}
-
-      {#if p.ekipman?.length}
-        <section class="bolum ekipman" aria-labelledby="ekipman-baslik">
-          <h2 class="h3" id="ekipman-baslik">{t("Ekipman")}</h2>
-          <ul>
-            {#each p.ekipman as parca}
-              <li>{parca}</li>
-            {/each}
-          </ul>
-        </section>
-      {/if}
-
-      {#if p.alerjen?.length || p.diyet?.length}
-        <div class="ozellikler">
-          {#if p.alerjen?.length}
-            <section class="ozellik">
-              <h2 class="etiket">{t("Alerjenler")}</h2>
-              <ul class="rozetler">
-                {#each p.alerjen as ad}
-                  <li>{etiketAdi(ad)}</li>
-                {/each}
-              </ul>
-            </section>
+          {#if p.adimlar.length}
+            <button id="adim-baslik" aria-pressed={adimlarAcik} onclick={() => (adimTarifi = p.id)}>
+              {t("Adımlar")}
+            </button>
           {/if}
-          {#if p.diyet?.length}
-            <section class="ozellik">
-              <h2 class="etiket">{t("Beslenme")}</h2>
-              <ul class="rozetler diyet">
-                {#each p.diyet as ad}
-                  <li>{etiketAdi(ad)}</li>
-                {/each}
-              </ul>
-            </section>
+          {#if !adimlarAcik && p.kisi}
+            <div class="kisi" role="group" aria-label={t("Porsiyon sayısı")}>
+              <button
+                aria-label={t("Porsiyonu azalt")}
+                disabled={kisi <= KISI_EN_AZ}
+                onclick={() => kisiYaz(p, kisi - 1)}
+              >
+                <Simge ad="eksi" boyut={20} kalinlik={2.1} />
+              </button>
+              <span class="mono" aria-live="polite">{t("{0} kişilik", kisi)}</span>
+              <button
+                aria-label={t("Porsiyonu artır")}
+                disabled={kisi >= KISI_EN_COK}
+                onclick={() => kisiYaz(p, kisi + 1)}
+              >
+                <Simge ad="arti" boyut={20} kalinlik={2.1} />
+              </button>
+            </div>
+          {:else if adimlarAcik}
+            <span class="adim-sayisi mono">
+              {#if bitti}
+                <Simge ad="tamam" boyut={17} kalinlik={2.3} /> {t("Tamamlandı")}
+              {:else if basladi}
+                {t("{0}/{1} tamamlandı", p.adimlar.filter((_, i) => ilerleme.tamam.includes(i)).length, p.adimlar.length)}
+              {:else}
+                {t("{0} adım", p.adimlar.length)}
+              {/if}
+            </span>
           {/if}
         </div>
       {/if}
 
-      {#if p.guvenlik?.length}
-        <aside class="guvenlik">
-          <div class="guvenlik-baslik">
-            <Simge ad="uyari" boyut={21} />
-            <h2>{t("Dikkat et")}</h2>
-          </div>
-          {#each p.guvenlik as not}
-            <p>{not}</p>
-          {/each}
-        </aside>
-      {/if}
-
-      {#if p.adimlar.length}
-        <section class="bolum adimlar" aria-labelledby="adim-baslik">
-          <div class="bolum-baslik">
-            <h2 class="h2" id="adim-baslik">{t("Adımlar")}</h2>
-            <span class="adim-sayisi mono">
-              {#if bitti}
-                <Simge ad="tamam" boyut={17} kalinlik={2.3} /> {t("Tamamlandı")} {:else if basladi} {t("{0}/{1} tamamlandı", p.adimlar.filter((_, i) => ilerleme.tamam.includes(i)).length, p.adimlar.length)} {:else} {t("{0} adım", p.adimlar.length)} {/if}
-            </span>
-          </div>
-
+      {#if adimlarAcik}
+        <section class="adimlar" aria-labelledby="adim-baslik">
           <ol class="adim-listesi">
             {#each p.adimlar as adim, i}
               {const tamam = $derived(ilerleme.tamam.includes(i))}
@@ -418,6 +379,69 @@
           </ol>
         </section>
       {/if}
+
+      {#if !adimlarAcik || !malzemeVar}
+        {#if malzemeVar}
+          <section class="malzemeler" aria-labelledby="malzeme-baslik">
+            <MalzemeListesi tarif={p} {kisi} satirIci />
+
+            {#if eksik > 0}
+              <button class="eksik-al" onclick={() => marketAc("tarif", p)}>
+                <Simge ad="sepet" boyut={19} />
+                <span>{t("Eksikleri al ({0})", eksik)}</span>
+              </button>
+            {/if}
+          </section>
+        {/if}
+
+        {#if p.ekipman?.length}
+          <section class="bolum ekipman" aria-labelledby="ekipman-baslik">
+            <h2 class="h3" id="ekipman-baslik">{t("Ekipman")}</h2>
+            <ul>
+              {#each p.ekipman as parca}
+                <li>{parca}</li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
+
+        {#if p.alerjen?.length || p.diyet?.length}
+          <div class="ozellikler">
+            {#if p.alerjen?.length}
+              <section class="ozellik">
+                <h2 class="etiket">{t("Alerjenler")}</h2>
+                <ul class="rozetler">
+                  {#each p.alerjen as ad}
+                    <li>{etiketAdi(ad)}</li>
+                  {/each}
+                </ul>
+              </section>
+            {/if}
+            {#if p.diyet?.length}
+              <section class="ozellik">
+                <h2 class="etiket">{t("Beslenme")}</h2>
+                <ul class="rozetler diyet">
+                  {#each p.diyet as ad}
+                    <li>{etiketAdi(ad)}</li>
+                  {/each}
+                </ul>
+              </section>
+            {/if}
+          </div>
+        {/if}
+      {/if}
+
+      {#if p.guvenlik?.length}
+        <aside class="guvenlik">
+          <div class="guvenlik-baslik">
+            <Simge ad="uyari" boyut={21} />
+            <h2>{t("Dikkat et")}</h2>
+          </div>
+          {#each p.guvenlik as not}
+            <p>{not}</p>
+          {/each}
+        </aside>
+      {/if}
     </article>
   </div>
 
@@ -429,10 +453,13 @@
           {servisMesaji()}
         </p>
       {/if}
-      <button class="dugme pisir" onclick={pisir}>
-        <Simge ad="sef" boyut={25} kalinlik={1.7} />
-        {eylem}
-      </button>
+      <div class="pisir-satiri">
+        <SefSecici tarif />
+        <button class="dugme pisir" onclick={pisir}>
+          {#if !basladi}<Simge ad="sef" boyut={23} />{/if}
+          <span>{eylem}</span>
+        </button>
+      </div>
 
       {#if bitti}
         <button
@@ -460,7 +487,7 @@
 <style>
   /* .tarif-baslik p kuralını ezer: küçük, vurgu renginde üst etiket. */
   .tarif-baslik .ders-etiketi {
-    margin: 0 auto 7px;
+    margin: 0 0 7px;
     color: var(--vurgu-yazi);
     font-size: 13px;
     font-weight: 720;
@@ -469,6 +496,13 @@
   }
 
   .tarif {
+    --kenar: clamp(16px, calc(var(--en) * .0513), 32px);
+    --vurgu: var(--marka);
+    --vurgu-yazi: var(--marka-yazi);
+    --ust-dugme: max(47px, var(--ust));
+    --alt-pay: max(34px, var(--alt));
+    padding-top: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -478,6 +512,7 @@
   }
 
   .tarif-icerik {
+    position: relative;
     flex: 1;
     min-height: 0;
     overflow-x: hidden;
@@ -494,123 +529,122 @@
   .kapak {
     position: relative;
     width: 100%;
-    height: clamp(185px, calc(var(--en) * .54), 310px);
+    --boy: clamp(150px, calc(var(--ekran) * .45 - 136px), 410px);
+    height: var(--boy);
+    min-height: calc(var(--ust-dugme) + 56px);
     overflow: hidden;
     background: var(--tarif);
   }
 
-  .geri {
+  .kapak.uyarili { height: calc(var(--boy) - 40px); }
+
+  .geri, .hap.favori {
     position: absolute;
-    top: 14px;
-    inset-inline-start: var(--kenar);
-    width: 48px;
-    min-height: 48px;
-    background: var(--beyaz);
+    top: var(--ust-dugme);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--beyaz) 91%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
   }
 
-  .sayfa,
-  .eylem-icerik {
+  .geri { inset-inline-start: var(--kenar); }
+  .hap.favori { inset-inline-end: var(--kenar); }
+  .hap.favori.secili :global(svg) { color: var(--marka); fill: currentColor; }
+
+  .sayfa, .eylem-icerik {
     width: 100%;
     max-width: 680px;
     margin-inline: auto;
   }
-
-  .sayfa {
-    padding: 0 var(--kenar) 36px;
-  }
-
-  .tarif-baslik {
-    padding: 25px 0 23px;
-    text-align: center;
-  }
+  .sayfa { padding: 16px var(--kenar) 36px; }
 
   .tarif-baslik h1 {
-    overflow-wrap: anywhere;
+    font-size: clamp(34px, calc(var(--en) * .105), 50px);
+    font-weight: 730;
+    font-variation-settings: "opsz" 102;
+    line-height: 1.1;
+    letter-spacing: -.009em;
+    word-spacing: .025em;
+    text-wrap: pretty;
   }
 
+  .tarif-baslik h1.uzun { font-size: clamp(29px, calc(var(--en) * .089), 43px); }
   .tarif-baslik p {
-    max-width: 34em;
-    margin: 9px auto 0;
+    margin-top: 5px;
     color: var(--ikincil);
-    font-size: 17px;
-    line-height: 1.4;
-    text-wrap: balance;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.38;
   }
 
   .bilgiler {
     display: flex;
-    justify-content: center;
-    padding: 16px 0;
-    border-block: 1px solid var(--cizgi);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 13px 0 15px;
+    font-size: 15px;
+    font-weight: 590;
+    line-height: 1.38;
   }
-
-  .bilgiler > div {
-    flex: 1;
-    padding: 0 6px;
-    text-align: center;
-  }
-
-  .bilgiler > div + div {
-    border-inline-start: 1px solid var(--cizgi);
-  }
-
-  .bilgiler dt {
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 530;
-    line-height: 1.3;
-  }
-
   .bilgiler dd {
-    margin-top: 5px;
-    color: var(--tarif-yazi);
-    font-size: 19px;
-    font-weight: 720;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
   }
 
-  .bolum {
-    margin-top: 28px;
-  }
-
+  .bilgiler :global(svg), .hap:not(.favori) :global(svg) { color: var(--marka-yazi); }
+  .bolum { margin-top: 28px; }
   .bolum-baslik {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 0 16px;
+    margin-top: 9px;
+    border-bottom: 1px solid var(--cizgi);
   }
-
+  .bolum-baslik > button {
+    position: relative;
+    min-height: 55px;
+    min-width: 44px;
+    font-size: clamp(16px, calc(var(--en) * .047), 19px);
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -.02em;
+    color: var(--ikincil);
+  }
+  .bolum-baslik > button[aria-pressed=true] { color: var(--marka-yazi); }
+  .bolum-baslik > button[aria-pressed=true]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    border-radius: 4px;
+    background: var(--marka);
+  }
   .kisi {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 46px;
-    border: 1px solid var(--cizgi);
-    border-radius: 24px;
-    background: var(--beyaz);
+    margin-inline: auto -9px;
+    font-size: 15px;
+    font-weight: 685;
+    letter-spacing: -.015em;
+    line-height: 1.24;
   }
-
   .kisi button {
     display: grid;
     place-items: center;
+    flex: 0 0 44px;
     width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    color: var(--vurgu-yazi);
+    min-height: 44px;
+    color: var(--marka-yazi);
   }
-
-  .kisi button:disabled {
-    opacity: 0.35;
-  }
-
-  .kisi span {
-    min-width: 58px;
-    font-size: 15px;
-    font-weight: 680;
-    text-align: center;
-    white-space: nowrap;
-  }
+  .kisi button:disabled { opacity: .42; }
+  .kisi span { min-width: 61px; text-align: center; }
 
   .eksik-al {
     display: inline-flex;
@@ -689,47 +723,36 @@
   .hizli {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
+    border-block: 1px solid var(--cizgi);
+    margin-top: 15px;
   }
 
-  .hap {
-    display: inline-flex;
+  .hap:not(.favori) {
+    position: relative;
+    display: flex;
+    flex: 1 1 100px;
     align-items: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 0 15px;
-    border: 1px solid var(--cizgi);
-    border-radius: 999px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    font-size: 14px;
-    font-weight: 650;
-    transition: background-color var(--hizli) var(--egri);
+    justify-content: center;
+    gap: 9px;
+    min-height: 51px;
+    padding: 6px 3px;
+    font-size: 15px;
+    font-weight: 640;
+    line-height: 1.24;
+    text-align: center;
   }
 
-  .hap:active {
-    background: var(--keten);
+  .hap:not(.favori) + .hap::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 22px;
+    background: var(--cizgi);
   }
-
-  .hap.secili {
-    border-color: transparent;
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-  }
-
-  .hap.favori.secili :global(svg) {
-    fill: currentColor;
-  }
-
-  .hap.sil {
-    display: inline-grid;
-    justify-items: center;
-  }
-
-  .hap.sil.onay {
-    color: var(--tehlike);
-  }
+  .hap.secili { color: var(--marka-yazi); }
+  .hizli .hap.sil { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .hap.sil.onay { color: var(--tehlike); }
 
   .hap.sil .yuz {
     grid-area: 1 / 1;
@@ -785,22 +808,14 @@
     line-height: 1.5;
   }
 
-  .adimlar {
-    margin-top: 34px;
-  }
-
   .adim-sayisi {
+    margin-inline-start: auto;
     display: inline-flex;
     align-items: center;
     gap: 5px;
     color: var(--ikincil);
     font-size: 14px;
     font-weight: 570;
-  }
-
-  .adim-listesi {
-    margin-top: 16px;
-    border-top: 1px solid var(--cizgi);
   }
 
   .adim-listesi > li {
@@ -940,91 +955,80 @@
     z-index: 1;
     max-height: 50%;
     overflow-y: auto;
-    padding-top: 12px;
-    padding-bottom: calc(12px + var(--alt));
+    padding-block: 13px calc(var(--alt-pay) + 4px);
     background: var(--beyaz);
   }
-
+  .pisir-satiri {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
   .pisir {
-    min-height: 62px;
-    font-size: 19px;
+    flex: 1;
+    min-width: 0;
+    min-height: 55px;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    font-size: 18px;
+    font-weight: 710;
+    letter-spacing: -.022em;
+    line-height: 1.17;
   }
 
-  .eylemler .ince {
-    color: var(--ikincil);
-  }
-
-  .eylemler .onay {
-    color: var(--tehlike);
-  }
-
+  .eylemler .ince { color: var(--ikincil); }
+  .eylemler .onay { color: var(--tehlike); }
   .telefon-notu {
     max-width: 420px;
     margin: 9px auto 0;
     color: var(--ikincil);
-    font-size: 13px;
-    line-height: 1.4;
+    font-size: 13.5px;
+    font-weight: 520;
+    line-height: 1.32;
     text-align: center;
     text-wrap: balance;
   }
-
-  .eylemler .ince + .telefon-notu {
-    margin-top: 0;
-  }
-
-  @media (max-width: 355px) {
-    .malzemeler .h2 {
-      font-size: 23px;
-    }
-
-    .kisi span {
-      min-width: 53px;
-      font-size: 14px;
-    }
-
-    .adim-anlatim,
-    .adim-icerik {
-      padding-inline-start: 0;
-    }
-
-    .bilgiler dt {
-      font-size: 12px;
-    }
-
-    .bilgiler dd {
-      font-size: 17px;
-    }
-  }
-
-  @media (min-width: 720px) {
-    .kapak {
-      height: 320px;
-    }
-
-    .geri {
-      left: max(var(--kenar), calc(50% - 320px));
-    }
-
-    .sayfa {
-      padding-bottom: 48px;
-    }
-  }
-
+  .eylemler .ince + .telefon-notu { margin-top: 0; }
   .servis {
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 10px 13px;
-    border-radius: 11px;
-    background: var(--uyari-zemin);
+    margin-bottom: 8px;
     color: var(--uyari);
     font-size: 14px;
     font-weight: 540;
     line-height: 1.35;
   }
 
-  .servis :global(svg) {
-    flex-shrink: 0;
+  @media (max-height: 730px) {
+    .sayfa { padding-top: 11px; }
+    .tarif-baslik h1 { font-size: 34px; }
+    .tarif-baslik p { margin-top: 3px; font-size: 15px; }
+    .bilgiler { margin-block: 9px; }
+    .hizli { margin-top: 9px; }
+    .hap:not(.favori) { min-height: 44px; }
+    .bolum-baslik { margin-top: 3px; }
+    .bolum-baslik > button { min-height: 46px; }
+    .eylemler { padding-block: 8px var(--alt-pay); }
+    .pisir { min-height: 50px; font-size: 17px; }
+    .telefon-notu { margin-top: 6px; font-size: 12.5px; }
+  }
+
+  @media (max-width: 375px) {
+    .bilgiler dd { gap: 5px; }
+    .bolum-baslik { column-gap: 12px; }
+    .bolum-baslik > button { font-size: 16.5px; }
+    .kisi { font-size: 14px; }
+    .kisi span { min-width: 57px; }
+    .pisir-satiri { gap: 10px; }
+    .pisir { font-size: 16px; }
+  }
+  @media (max-width: 344px) {
+    .tarif { --kenar: 13px; }
+    .bolum-baslik { column-gap: 7px; }
+    .bolum-baslik > button { font-size: 15px; }
+    .kisi span { min-width: 53px; }
+    .adim-anlatim, .adim-icerik { padding-inline-start: 0; }
   }
 
   /* Adım fotoğrafları (tasarım turu 4) */
@@ -1217,7 +1221,7 @@
       transform: none;
     }
   }
-  .kaynak-alani {
-    margin-top: 18px;
-  }
+  .kaynak-alani { margin-top: 18px; }
+  .kaynak-alani :global(.hesap) { white-space: normal; }
+  .kaynak-alani :global(.eylem) { max-width: 45%; }
 </style>

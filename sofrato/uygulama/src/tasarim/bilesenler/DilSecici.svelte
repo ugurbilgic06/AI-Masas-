@@ -5,16 +5,18 @@
   import { dilDegistir } from "../../cekirdek/uygulama.svelte";
   import Simge from "./Simge.svelte";
 
-  let { foto = false, tam = false }: { foto?: boolean; tam?: boolean } = $props();
+  let { foto = false, tam = false, sade = false }: { foto?: boolean; tam?: boolean; sade?: boolean } = $props();
 
   const kod = dil();
   const ad = DILLER.find((d) => d.kod === kod)?.ad ?? kod;
 </script>
 
-<label class={["dil-secici", { foto }]}>
-  <Simge ad="dunya" boyut={16} kalinlik={2} />
-  <span class="yazi" lang={kod}>{tam ? ad : kod.toUpperCase()}</span>
-  <Simge ad="asagi" boyut={13} kalinlik={2} />
+<label class={["dil-secici", { foto, sade }]}>
+  <Simge ad="dunya" boyut={sade ? 21 : 16} kalinlik={sade ? 1.8 : 2} />
+  {#if !sade}
+    <span class="yazi" lang={kod}>{tam ? ad : kod.toUpperCase()}</span>
+    <Simge ad="asagi" boyut={13} kalinlik={2} />
+  {/if}
   <select value={kod} aria-label={t("Uygulama dili")} onchange={(e) => dilDegistir(e.currentTarget.value)}>
     {#each DILLER as d (d.kod)}
       <option value={d.kod} lang={d.kod}>{d.ad}</option>
@@ -62,7 +64,10 @@
     z-index: 1;
   }
 
-  .dil-secici > :global(svg:last-of-type) {
+  .sade { padding: 0; min-height: 46px; }
+  .sade::before { background: none; border: none; }
+
+  .dil-secici:not(.sade) > :global(svg:last-of-type) {
     color: var(--ikincil);
   }
 

@@ -743,7 +743,7 @@
   },
   {
    "k": "Deneme bitti",
-   "n": "ekran: ekranlar/Mutfak.svelte"
+   "n": "ekran: tasarim/sefSuresi.ts"
   },
   {
    "k": "Deneme hakkın: {0} tarif.",
@@ -1479,7 +1479,7 @@
   },
   {
    "k": "Keşfet",
-   "n": "ekran: ekranlar/Kesfet.svelte, tasarim/bilesenler/AltMenu.svelte"
+   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Mutfak.svelte, tasarim/bilesenler/AltMenu.svelte"
   },
   {
    "k": "Kiler",
@@ -2862,6 +2862,10 @@
    "n": "{0} = toplam; {1} = tamam.length · ekran: tasarim/bilesenler/Ilerleme.svelte"
   },
   {
+   "k": "{0} aktif",
+   "n": "{0} = t(\"{0} dk\", p.aktif_dk) · ekran: ekranlar/Tarif.svelte"
+  },
+  {
    "k": "{0} aramasında aç: {1}",
    "n": "{0} = market.ad; {1} = k.ad · ekran: paneller/MarketPaneli.svelte"
   },
@@ -2927,7 +2931,7 @@
   },
   {
    "k": "{0} dk",
-   "n": "{0} = kalan | {0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = dk | {0} = d.tarif.sure_dk | {0} = aktifDk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Canli.svelte"
+   "n": "{0} = kalan | {0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = d.tarif.sure_dk | {0} = aktifDk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk | {0} = dk · ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Canli.svelte"
   },
   {
    "k": "{0} dk bekleme",
@@ -2939,11 +2943,11 @@
   },
   {
    "k": "{0} dk bu ay",
-   "n": "{0} = dk · ekran: ekranlar/Mutfak.svelte"
+   "n": "{0} = dk · ekran: tasarim/sefSuresi.ts"
   },
   {
    "k": "{0} dk deneme",
-   "n": "{0} = dk · ekran: ekranlar/Mutfak.svelte"
+   "n": "{0} = dk · ekran: tasarim/sefSuresi.ts"
   },
   {
    "k": "{0} ekle",
@@ -3555,7 +3559,7 @@
   },
   {
    "k": "Şefe sor",
-   "n": "ekran: ekranlar/Sor.svelte, tasarim/bilesenler/SefSahnesi.svelte"
+   "n": "ekran: ekranlar/Mutfak.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
@@ -3659,7 +3663,7 @@
   },
   {
    "k": "Şefini seç",
-   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Şefinle pişirmeye devam et.",

@@ -9,7 +9,7 @@
   import { malzemeler } from "../../cekirdek/dolap.svelte";
   import Simge from "./Simge.svelte";
 
-  let { aktif }: { aktif: Sekme } = $props();
+  let { aktif, yukseklik = $bindable(0) }: { aktif: Sekme; yukseklik?: number } = $props();
 
   const adlar: Record<Sekme, string> = {
     mutfak: t("Mutfak"),
@@ -31,7 +31,7 @@
   }
 </script>
 
-<nav class="alt-menu" aria-label={t("Ana menü")}>
+<nav class="alt-menu" bind:offsetHeight={yukseklik} aria-label={t("Ana menü")}>
   <div class="menu-icerik">
     {#each SEKMELER as sekme (sekme)}
       <button
@@ -43,19 +43,11 @@
           : adlar[sekme]}
         onclick={() => sekmeAc(sekme)}
       >
-        <span class="simge-yeri" aria-hidden="true">
-          <Simge
-            ad={sekme}
-            boyut={25}
-            kalinlik={sekme === aktif ? 2.1 : 1.7}
-          />
-
-          {#if sekme === "dolap" && malzemeSayisi > 0}
-            <span class="sayac mono">{malzemeSayisi}</span>
-          {/if}
-        </span>
-
+        <Simge ad={sekme} boyut={22} kalinlik={sekme === aktif ? 2 : 1.8} />
         <span class="sekme-adi">{adlar[sekme]}</span>
+        {#if sekme === "dolap" && malzemeSayisi > 0}
+          <span class="sayac mono" aria-hidden="true">{malzemeSayisi}</span>
+        {/if}
       </button>
     {/each}
   </div>
@@ -66,96 +58,68 @@
     position: fixed;
     z-index: 40;
     inset: auto 0 0;
-    box-sizing: border-box;
-    height: var(--menu);
-    padding: 0 var(--sag) var(--alt) var(--sol);
-    background: var(--beyaz);
-    border-top: 1px solid var(--cizgi);
+    padding: 1px var(--sag) max(34px, var(--alt)) var(--sol);
+    color: var(--ters);
+    background: var(--menu-zemin);
   }
 
   .menu-icerik {
     display: grid;
+    /* Eşit payı aşan adlar kadar yer aç, kalan sekmeleri eşit tut. */
     grid-template-columns: repeat(5, minmax(max-content, 1fr));
-    width: 100%;
-    max-width: 560px;
-    height: 100%;
+    max-width: 580px;
+    min-height: 54px;
+    padding-inline: 10px;
     margin-inline: auto;
   }
 
   .sekme {
     position: relative;
     display: flex;
-    min-width: 0;
-    min-height: 44px;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 3px;
-    padding: 5px 0 3px;
-    color: var(--ikincil);
-    transition: color var(--hizli) var(--egri);
-  }
-
-  .sekme::before {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 26px;
-    height: 3px;
-    border-radius: 0 0 4px 4px;
-    background: var(--vurgu);
-    content: "";
-    opacity: 0;
-    transform: translateX(-50%) scaleX(0.6);
-    transition:
-      opacity var(--hizli) var(--egri),
-      transform var(--hizli) var(--egri);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 7px 2px 3px;
+    font-size: clamp(10.5px, calc(var(--en) / 30), 12px);
+    font-weight: 655;
+    line-height: 14px;
+    text-align: center;
   }
 
   .sekme.etkin {
-    color: var(--vurgu-yazi);
+    margin-block: -1px 5px;
+    padding-top: 8px;
+    border-radius: 0 0 9px 9px;
+    background: var(--kagit);
+    color: var(--marka-yazi);
   }
 
-  .sekme.etkin::before {
-    opacity: 1;
-    transform: translateX(-50%) scaleX(1);
-  }
-
-  .simge-yeri {
-    position: relative;
-    display: grid;
-    width: 29px;
-    height: 27px;
-    place-items: center;
-  }
-
-  .sekme-adi {
-    max-width: 100%;
-    overflow: hidden;
-    padding-inline: 2px;
-    font-size: 12px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 650;
-    line-height: 16px;
-  }
+  .sekme-adi { white-space: nowrap; }
 
   .sayac {
     position: absolute;
-    top: -3px;
-    inset-inline-start: 19px;
-    display: grid;
-    box-sizing: border-box;
-    min-width: 18px;
-    height: 18px;
-    padding-inline: 3px;
-    place-items: center;
-    border: 1.5px solid var(--beyaz);
-    border-radius: 10px;
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-    font-size: 10px;
+    top: 1px;
+    inset-inline-end: 0;
+    min-width: 17px;
+    padding-inline: 2px;
+    border-radius: 11px;
+    background: var(--kagit);
+    color: var(--marka-yazi);
+    font-size: 11px;
     font-weight: 780;
-    line-height: 1;
+    line-height: 15px;
+  }
+
+  @media (max-width: 375px) {
+    .menu-icerik { min-height: 50px; }
+    .sekme { padding-block: 5px 1px; }
+    .sekme.etkin { padding-top: 6px; }
+  }
+
+  @media (max-width: 359px) {
+    .menu-icerik { padding-inline: 3px; }
+    .sekme { padding-inline: 1px; }
   }
 </style>

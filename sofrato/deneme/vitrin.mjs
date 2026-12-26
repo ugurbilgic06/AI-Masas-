@@ -64,7 +64,7 @@ async function cek(ad) {
 }
 const kaydir = async (y) => {
   await page.evaluate((y) => {
-    const e = document.querySelector(".ekran");
+    const e = document.querySelector(".tarif-icerik") ?? document.querySelector(".ekran");
     if (e && e.scrollHeight > e.clientHeight + 4) e.scrollTo(0, y);
     else window.scrollTo(0, y);
   }, y);
@@ -87,7 +87,10 @@ if (!process.env.VITRIN_YALNIZ_YENI) {
   await cek("tarif");
   await kaydir(520);
   await cek("tarif-malzeme");
-  await kaydir(1150);
+  await page.locator("#adim-baslik").click();
+  await page.locator("#adim-baslik").evaluate((e) => {
+    e.closest(".tarif-icerik").scrollBy(0, e.getBoundingClientRect().top - 60);
+  });
   await cek("tarif-adimlar");
 
   await tarifeGit("mercimek-corbasi");

@@ -2,7 +2,7 @@
   import type { Tarif } from "../../icerik/tipler";
   import { malzemeNotu, miktarYaz, oran } from "../../icerik/olcu";
 
-  let { tarif, kisi, kisa = false }: { tarif: Tarif; kisi: number; kisa?: boolean } = $props();
+  let { tarif, kisi, kisa = false, satirIci = false }: { tarif: Tarif; kisi: number; kisa?: boolean; satirIci?: boolean } = $props();
   const olcek = $derived(oran(tarif, kisi));
   const satirlar = $derived(tarif.malzemeler.map((m) => ({
     ad: m.ad, miktar: miktarYaz(m, olcek), not: malzemeNotu(m, olcek)
@@ -12,17 +12,19 @@
 {#if kisa}
   <span class="ozet">{satirlar.map(({ ad, miktar }) => [ad, miktar].filter(Boolean).join(" ")).join(" · ")}</span>
 {:else}
-  <ul class="malzeme-listesi">
+  <ul class={["malzeme-listesi", { "satir-ici": satirIci }]}>
     {#each satirlar as { ad, miktar, not }}
       <li>
         <div class="malzeme-satir">
-          <span class="malzeme-ad">{ad}</span>
+          <span class="malzeme-ad">{ad}{#if satirIci && miktar && not} <small>{not}</small>{/if}</span>
           {#if miktar}
-            <span class="nokta" aria-hidden="true"></span>
+            {#if !satirIci}<span class="nokta" aria-hidden="true"></span>{/if}
             <span class="miktar mono">{miktar}</span>
+          {:else if satirIci && not}
+            <small>{not}</small>
           {/if}
         </div>
-        {#if not}
+        {#if !satirIci && not}
           <span class="malzeme-not">{not}</span>
         {/if}
       </li>
@@ -84,5 +86,33 @@
     color: var(--ikincil);
     font-size: 14px;
     line-height: 1.4;
+  }
+
+  .satir-ici { margin-top: 0; }
+  .satir-ici li {
+    min-height: 46px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--cizgi);
+  }
+  .satir-ici .malzeme-satir { gap: 11px; font-size: 16px; }
+  .satir-ici .malzeme-ad { flex: 1; font-weight: 545; }
+  .satir-ici .malzeme-ad::first-letter { text-transform: uppercase; }
+  .satir-ici small {
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 48%;
+  }
+  .satir-ici .malzeme-ad small { margin-inline-start: 4px; }
+  .satir-ici .miktar {
+    max-width: 48%;
+    font-size: 15.5px;
+    font-weight: 670;
+    color: var(--marka-yazi);
+    font-variant-numeric: normal;
+  }
+
+  @media (max-height: 730px) {
+    .satir-ici li { padding-block: 7px; min-height: 37px; }
   }
 </style>

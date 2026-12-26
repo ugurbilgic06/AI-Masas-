@@ -56,6 +56,7 @@
 
     position: relative;
     display: inline-grid;
+    grid-template: minmax(0, 100%) / minmax(0, 100%);
     flex: none;
     place-items: center;
     box-sizing: border-box;
@@ -94,23 +95,6 @@
   img,
   .dongu {
     grid-area: 1 / 1;
-  }
-
-  .dongu {
-    inline-size: 100%;
-    block-size: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 500ms var(--egri);
-  }
-
-  .dongu:global(.oynuyor) {
-    opacity: 1;
-  }
-
-  img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
@@ -119,6 +103,15 @@
     border-radius: 50%;
     object-fit: cover;
     pointer-events: none;
+  }
+
+  .dongu {
+    opacity: 0;
+    transition: opacity 500ms var(--egri);
+  }
+
+  .dongu:global(.oynuyor) {
+    opacity: 1;
   }
 
   b {

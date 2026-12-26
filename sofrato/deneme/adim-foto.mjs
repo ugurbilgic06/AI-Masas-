@@ -11,6 +11,7 @@ let gecen = 0, toplam = 0; const k = (ad, ok) => { toplam++; if (ok) gecen++; co
 await p.goto("http://127.0.0.1:5173/");
 await p.waitForFunction(() => !!window.__sofrato);
 await p.evaluate(() => { const x = window.__sofrato; x.git("tarif", x.tarifBul("menemen")); });
+await p.locator("#adim-baslik").click();
 await p.waitForTimeout(800);
 const kucuk = p.locator(".adim-listesi .foto");
 const fotolu = await p.evaluate(() => window.__sofrato.tarifBul("menemen").adimlar.map((a) => !!a.foto));
@@ -49,6 +50,7 @@ await p.waitForTimeout(300);
 await p.reload();
 await p.waitForFunction(() => !!window.__sofrato);
 await p.evaluate(() => { const x = window.__sofrato; x.git("tarif", x.tarifBul("menemen")); });
+await p.locator("#adim-baslik").click();
 await p.waitForTimeout(1500);
 await p.locator(".adim-listesi .foto").last().scrollIntoViewIfNeeded(); // küçük fotoğraflar yaklaşınca yüklenir
 await p.waitForTimeout(800);

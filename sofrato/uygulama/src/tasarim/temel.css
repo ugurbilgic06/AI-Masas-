@@ -16,6 +16,12 @@
   --vurgu-yazi: #a33321;
   --vurgu-zemin: #fae9e1;
   --marka: #b93e29;
+  --marka-yazi: #a33321;
+  --sef-satiri: #f6e8dc;
+  --arama-yazi: #514338;
+  --sure-yazi: #676561;
+  --menu-zemin: #34241d;
+  --adim-bos: #c6b9a9;
   --sofra: #963721;
   --sofra-cizgi: #edb49a;
   --tarif: var(--vurgu);
@@ -90,6 +96,11 @@
   --vurgu-yazi: #f2937a;
   --vurgu-zemin: #3b221a;
   --marka: #d9573d;
+  --marka-yazi: #f2937a;
+  --sef-satiri: #32231d;
+  --arama-yazi: var(--murekkep);
+  --sure-yazi: var(--ikincil);
+  --adim-bos: var(--soluk);
   --sofra: #7e2f1d;
   --sofra-cizgi: #6a3726;
 
@@ -262,6 +273,14 @@ hr {
 
 .ekran::-webkit-scrollbar {
   display: none;
+}
+
+.okuyucu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .ust-cubuk {

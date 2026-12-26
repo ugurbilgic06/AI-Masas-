@@ -45,7 +45,8 @@
   const ekran = $derived(
     !kayit.onay || kayit.onay.surum < ONAY_SURUM ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : ((ui.ekran === "tarif" || ui.ekran === "hazirlik") && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
   );
-  // Alt menü yalnız dört sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.
+  let menuYuksekligi = $state(0);
+  // Alt menü yalnız beş sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.
   const sekme = $derived(ekran !== "onay" && sekmeMi(ekran) ? ekran : null);
 
   // Gece modu: temel.css koyu paleti açar; üst çubuk canlı derste siyah, gece modunda koyu zemin.
@@ -56,7 +57,13 @@
   });
 </script>
 
-<div class="kok" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+<div
+  class="kok"
+  style:--menu={sekme && menuYuksekligi ? `${menuYuksekligi}px` : undefined}
+  style:--vurgu={renk.vurgu}
+  style:--vurgu-yazi={renk.yazi}
+  style:--vurgu-zemin={renk.zemin}
+>
   {#if ekran === "onay"}
     <Onay />
   {:else if ekran === "mutfak"}
@@ -96,7 +103,7 @@
   {/if}
 
   {#if sekme}
-    <AltMenu aktif={sekme} />
+    <AltMenu aktif={sekme} bind:yukseklik={menuYuksekligi} />
   {/if}
 
   {#if ui.panel === "bildir"}
@@ -141,6 +148,10 @@
     z-index: 30;
     block-size: var(--ust);
     background: var(--kagit);
+  }
+  /* Kapak üstteyken fotoğraf durum çubuğunun arkasına uzanır. Kaydırınca yazılar korunur. */
+  .kok > :global(.tarif.kapak-ustte + .saat-alani) {
+    background: transparent;
   }
   .bildirim {
     position: fixed;

@@ -8,11 +8,14 @@
   let {
     tarif,
     kare = null,
+    kapak = null,
     konum = "50% 50%",
     hareketli = false
   }: {
     tarif: Tarif;
     kare?: string | null;
+    /** Bu görünüm için pakete alınmış katalog fotoğrafı. */
+    kapak?: string | null;
     konum?: string;
     /** Kapağın 4 sn'lik döngüsü fotoğrafın üstünde oynasın (tarif sayfası gibi tek büyük görselde). */
     hareketli?: boolean;
@@ -24,7 +27,7 @@
   let bozukKare = $state<string | null>(null);
   let bozukFoto = $state<string | null>(null);
 
-  let foto = $derived(tarifFoto(tarif));
+  let foto = $derived(kapak ?? tarifFoto(tarif));
   let kullaniciKaresi = $derived(kare && kare !== bozukKare ? kare : null);
   let kaynak = $derived(
     kullaniciKaresi ?? (foto && foto !== bozukFoto ? foto : null)
