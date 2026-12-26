@@ -4,7 +4,7 @@
   // üstte sahne şeridi: hoca göster (örnek), birlikte çal, sen çal (dinle) düzeniyle yürütür, telefonun raporuyla
   // düzeltir. "tanis-<enstrüman>" dersinde listede alıştırma yok: hoca desen ya da notalar verdikçe ekranda
   // "Hocanın alıştırması" açılır (derste de bir parçayı ayrıca göstermek için).
-  import { onMount, tick } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
   import { dil, t, turkceMi } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { yasDenetle } from "../cekirdek/yas";
@@ -67,12 +67,20 @@
   let bitti = $state(false);
   let hoca = $state<CanliHoca | null>(null);
   let hocaNeden = $state<string | null>(null);
-  /** Canlı ders süre bittiği için mi durdu (kendi süresi ya da ağın ücretsiz süresi): satış açıksa dakika seçeneği görünür. */
-  let sureBitti = $state(false);
-  /** Canlı ders mikrofon izni verilmediği için başlamadı. */
-  let izinYok = $state(false);
+  /** Son canlı dersin bitiş kodu (canli.svelte.ts ya da sunucu): bilgi kartının düğmeleri buna göre seçilir. */
+  let kapanis = $state<string | null>(null);
+  /** Ücretsiz dersler bugünlük dolu; dakikası ya da aboneliği olan girebiliyor (canli.svelte.ts). */
+  let satinAlinca = $state<boolean | undefined>();
+  const bugunDolu = $derived((kapanis === "ip_tavan" && satinAlinca !== false) || (kapanis === "gunluk_tavan" && !!satinAlinca));
+  /** Kendi süresi ya da bugünün ücretsiz süresi doldu: satış açıksa dakika seçeneği görünür. */
+  const sureBitti = $derived(kapanis === "kota" || bugunDolu);
+  /** Mikrofon izni verilmediği için başlamadı. */
+  const izinYok = $derived(kapanis === "izin");
   let onayPaneli = $state(false);
-  const ucretsizDk = $derived(ui.durum.kalan_sn != null && !ui.aboneMi ? Math.floor(ui.durum.kalan_sn / 60) : 0);
+  /** Biten canlı derste telefonun saydığı kalan süre: sunucu dersin son yarım dakikasını geç yazabilir. */
+  let hocaKalan = $state(Infinity);
+  const kalanDk = $derived(ui.durum.kalan_sn != null ? Math.floor(Math.min(ui.durum.kalan_sn, hocaKalan) / 60) : null);
+  const ucretsizDk = $derived(Math.min(ui.ucretsizDk, kalanDk ?? 0));
   let takilirsan = $state(false);
   let video = $state<HTMLVideoElement>();
   let akortPaneli = $state<ReturnType<typeof AkortPaneli>>();
@@ -159,7 +167,13 @@
     const ekraniBirak = calisirkenAcik();
     // Açılan alıştırma kalınan yer olur (Çalış'taki "Devam et" ve hocanın kaldığı yerden devamı buna bakar).
     if (!tanis && no !== il.adim) ui.adimYaz(dersId, no);
-    if ((canliIste || tanis) && (!donus || ui.onayYeter(puansiz))) void hocaHazirla(!donus);
+    if (canliIste || tanis) {
+      if (!donus) void hocaHazirla();
+      else {
+        donusKartiniYenile();
+        if (kapanis === "kota") void sureyeBak();
+      }
+    }
     return () => {
       ekranda = false;
       document.removeEventListener("visibilitychange", gorunurluk);
@@ -442,6 +456,39 @@
 
   let yasBekliyor = false;
 
+  // Mağazadan dönüş ve sonradan gelen hak aynı kartı günceller. Hoca kendiliğinden bağlanmaz.
+  function donusKartiniYenile() {
+    const d = ui.durum;
+    if (d.kalan_sn != null && d.kalan_sn < 15) {
+      hocaNeden = ui.aboneMi ? t("Bu ayki canlı hoca süren doldu.") : t("Ücretsiz canlı hoca süren doldu.");
+      kapanis = "kota";
+    } else if (ui.bugunDolu) {
+      hocaNeden = ui.bugunDolu;
+      kapanis = d.ag_dolu ? "ip_tavan" : "gunluk_tavan";
+      satinAlinca = d.satin_alinca;
+    } else {
+      hocaNeden = kapanis = null;
+      hocaKalan = Infinity;
+      if (ui.onayYeter(puansiz)) void hocaHazirla(false);
+    }
+  }
+
+  // Kart açılırken eldeki eski bakiye kartı kapatmasın. Yalnız yeni yanıtı izle.
+  $effect(() => {
+    const d = ui.durum;
+    untrack(() => {
+      if (ekranda && !hoca && d.kalan_sn != null && kapanis && ["kota", "ip_tavan", "gunluk_tavan"].includes(kapanis)) donusKartiniYenile();
+    });
+  });
+
+  // Mağaza ekranından ödeme izi olmadan dönüldüyse geç gelen dakikalar için kısa süre daha bak.
+  async function sureyeBak() {
+    for (let i = 0; i < 12 && ekranda && !hoca && sureBitti && !ui.kayit.odeme; i++) {
+      await ui.durumYenile();
+      if (i < 11 && sureBitti) await new Promise((r) => setTimeout(r, 10_000));
+    }
+  }
+
   /** Hocayı çağırır (önce gerekirse onay ve yaş). Başka ekrandan geri dönünce çağırmaz, yalnız şeridi açar. */
   async function hocaHazirla(cagir = true) {
     if (!e || hoca || yasBekliyor) return;
@@ -451,7 +498,7 @@
     }
     if (cagir) sesMotoru(); // iOS'ta ses ancak dokunuşun içinde açılır; aşağıda mağazanın yaş penceresi beklenebilir
     hocaNeden = null;
-    sureBitti = izinYok = false;
+    kapanis = null;
     // ABD gibi mağazanın yaş güvencesi istediği yerlerde: 18 yaş altına canlı hoca kapalı (Google Gemini şartı).
     yasBekliyor = true;
     const yasK = await yasDenetle().finally(() => (yasBekliyor = false));
@@ -463,7 +510,7 @@
       hocaNeden = t("Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını {0} üzerinden paylaşınca yeniden dene.", PLATFORM === "ios" ? "App Store" : "Google Play");
       return;
     }
-    if (!e || hoca) return;
+    if (!ekranda || !e || hoca) return;
     hoca = new CanliHoca(
       {
         cihaz: ui.kayit.cihaz,
@@ -560,12 +607,16 @@
           return true;
         },
         bitti: (neden, kod) => {
+          const basladi = !!hoca?.basladi;
+          satinAlinca = hoca?.satinAlinca;
+          if (basladi) hocaKalan = hoca!.kalan;
           hoca = null;
           metronom.durdur();
           mikrofonSal();
           if (neden && kod !== "istemci_kapatti" && kod !== "istemci_bitirdi") hocaNeden = neden;
-          sureBitti = kod === "kota" || kod === "ip_tavan";
-          izinYok = kod === "izin";
+          kapanis = kod;
+          if (!basladi && (kod === "baglanti" || kod === "yogun")) void ui.hocaAdimi("baglanamadi");
+          if (kod === "kota" && !ui.aboneMi) void ui.hocaAdimi("sure_bitti");
           void ui.durumYenile();
         },
       },
@@ -582,8 +633,10 @@
   }
 
   function hocayiKapat() {
+    const cagrildi = hoca?.hal !== "hazirlik";
     hoca?.bitir(null, "istemci_bitirdi");
     hoca = null;
+    if (!cagrildi) kapanis = null;
   }
 
   function yasOnayla() {
@@ -600,6 +653,10 @@
     <ElResmi yanan={sekiller[ad].parmak.split("").map(Number)} ayna={solak} />
     <span class="kucuk soluk-yazi">{t("Parmaklar: 1 işaret, 2 orta, 3 yüzük, 4 serçe")}</span>
   </div>
+{/snippet}
+
+{#snippet dakikaDugmesi()}
+  <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: true })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Dakika al")}</button>
 {/snippet}
 
 {#snippet ilerleme()}
@@ -653,13 +710,28 @@
     {/if}
     {#if hocaNeden}
       <div class="kart bilgi-kart" role="status">
-        <p>{hocaNeden}</p>
+        <p>{hocaNeden}{#if bugunDolu && ui.satisMumkun}{" "}{t("Dakikası ya da aboneliği olanlar bugün de derse girebilir.")}{/if}</p>
         {#if sureBitti && ui.satisMumkun}
-          <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: ui.aboneMi })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Plan seç")}</button>
+          {@render dakikaDugmesi()}
         {:else if izinYok}
           <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="mik" boyut={20} /> {t("Tekrar dene")}</button>
           {#if ayarlarAcilir}<button type="button" class="dugme ikincil" onclick={ayarlariAc}>{t("Ayarları aç")}</button>{/if}
+        {:else if kapanis && ["baglanti", "yogun", "anahtar_yok", "ders"].includes(kapanis)}
+          <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="tekrar" boyut={20} /> {t("Tekrar dene")}</button>
+        {:else if kapanis === "arka_plan" || kapanis === "mola"}
+          <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
         {/if}
+      </div>
+    {:else if !hoca && kapanis === "istemci_bitirdi" && !ui.aboneMi && kalanDk != null && kalanDk > 0}
+      <div class="kart bilgi-kart" role="status">
+        <p class="kalan"><Simge ad="saat" boyut={18} /> <b class="sayi">{t("{0} dk kaldı", kalanDk)}</b>{#if !ui.durum.paket_sn}{" · "}{t("Ücretsiz")}{/if}</p>
+        <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
+        {#if ui.satisMumkun}<button type="button" class="dugme ikincil" onclick={() => ui.git({ ad: "abonelik" })}>{t("Planları gör")}</button>{/if}
+      </div>
+    {:else if !hoca && kapanis === "istemci_bitirdi" && kalanDk === 0}
+      <div class="kart bilgi-kart" role="status">
+        <p>{t("Canlı hoca süren bitti")}</p>
+        {#if ui.satisMumkun}{@render dakikaDugmesi()}{/if}
       </div>
     {/if}
 
@@ -1002,6 +1074,11 @@
 
   .bilgi-kart .dugme + .dugme {
     margin-top: 8px;
+  }
+  .bilgi-kart .kalan :global(svg) {
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: -3px;
   }
 
   .onay .bag {

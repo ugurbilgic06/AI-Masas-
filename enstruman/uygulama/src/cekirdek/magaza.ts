@@ -2,6 +2,7 @@
 // kullanılır. Plan ve dakikalar sunucuda tutulur; RevenueCat bildirimi cihaz kimliğiyle gelir, sunucu doğrular.
 
 import { eklenti, PLATFORM } from "./ortam";
+import { bekle } from "./yardimci";
 import { dil, t } from "../dil/dil";
 
 export type Paket = {
@@ -16,6 +17,7 @@ type Purchases = {
   getOfferings(): Promise<{ current?: Teklif | null; all?: Record<string, Teklif> }>;
   purchasePackage(o: { aPackage: Paket }): Promise<unknown>;
   restorePurchases(): Promise<{ customerInfo?: MusteriBilgisi }>;
+  syncPurchases(): Promise<void>;
   getCustomerInfo(): Promise<{ customerInfo?: MusteriBilgisi }>;
 };
 
@@ -24,12 +26,16 @@ let hazir: Promise<boolean> | null = null;
 
 export const magazaVar = () => PLATFORM !== "web" && !!rc();
 
+/** Mağaza yanıt vermezse ekran "Planlar yükleniyor…" yazısında ya da kapalı düğmeyle kalmasın: bu süreden sonra hata sayılır. Pencere
+ *  açan çağrılarda (satın alma, geri yükleme) kullanılmaz, orada kullanıcı beklenir. */
+const MAGAZA_BEKLE_MS = 12_000;
+const sureli = <T>(is: Promise<T>): Promise<T> => Promise.race([is, bekle(MAGAZA_BEKLE_MS).then(() => Promise.reject(new Error("mağaza yanıt vermedi")))]);
+
 export function hazirla(anahtar: string | undefined | null, cihaz: string): Promise<boolean> {
   const r = rc();
   if (!r || !anahtar) return Promise.resolve(false);
   if (!hazir) {
-    hazir = r
-      .configure({ apiKey: anahtar, appUserID: cihaz })
+    hazir = sureli(r.configure({ apiKey: anahtar, appUserID: cihaz }))
       .then(() => true)
       .catch(() => {
         hazir = null;
@@ -55,12 +61,20 @@ export function paketBilgi(p: Paket, planlar?: Planlar): PlanBilgi {
 export const planAdi = (plan?: string | null, yillik = false) =>
   plan === "usta" ? t("Usta") : plan === "hoca" ? (yillik ? t("Hoca, yıllık") : t("Hoca")) : t("Ücretsiz");
 
+// Aynı ekrandaki plan ve dakika listeleri aynı mağaza yanıtını kullanır. Yeniden denemede tekrar sorulur.
+let teklifIstegi: ReturnType<Purchases["getOfferings"]> | undefined;
+function teklifler(r: Purchases) {
+  return (teklifIstegi ??= sureli(r.getOfferings()).finally(() => (teklifIstegi = undefined)));
+}
+
 export async function paketler(planlar?: Planlar): Promise<Paket[]> {
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
-    const o = await r.getOfferings();
-    return (o.current?.availablePackages || []).slice().sort((a, b) => paketBilgi(a, planlar).sira - paketBilgi(b, planlar).sira);
+    const o = await teklifler(r);
+    // Mağazanın varsayılan teklifinde de bulunan ek dakikayı ikinci kez abonelik olarak gösterme.
+    const ekler = new Set(o.all?.[EK_TEKLIF]?.availablePackages?.map((p) => p.product.identifier));
+    return (o.current?.availablePackages || []).filter((p) => !ekler.has(p.product.identifier)).sort((a, b) => paketBilgi(a, planlar).sira - paketBilgi(b, planlar).sira);
   } catch {
     return [];
   }
@@ -80,7 +94,7 @@ export async function ekPaketler(harita?: Record<string, number> | null): Promis
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
-    const o = await r.getOfferings();
+    const o = await teklifler(r);
     return (o.all?.[EK_TEKLIF]?.availablePackages || []).filter((p) => ekDk(p, harita) > 0).sort((a, b) => ekDk(a, harita) - ekDk(b, harita));
   } catch {
     return [];
@@ -127,14 +141,26 @@ export function yasalMetin(): string {
   );
 }
 
-export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
+/**
+ * bekliyor: ödeme onay bekliyor (nakit, aile ya da banka onayı). sahip: mağaza hesabında zaten var. belirsiz: mağaza işlemi
+ * bitirmiş, yanıt RevenueCat'e giderken kopmuş olabilir. Son ikisinde yeniden satın aldırılmaz.
+ */
+export type SatinAlma = "tamam" | "vazgecti" | "bekliyor" | "sahip" | "belirsiz" | "hata";
+
+// RevenueCat hata kodları (PURCHASES_ERROR_CODE, 25 Ara 2026): 20 PAYMENT_PENDING; 6 PRODUCT_ALREADY_PURCHASED, 7 ve 13 makbuz
+// başka kullanıcıda; 0 UNKNOWN, 2 STORE_PROBLEM, 10 NETWORK, 12 ve 16 arka uç, 15 IN_PROGRESS, 29 CUSTOMER_INFO, 35 OFFLINE, 37 SIGNATURE.
+const KODLAR: Record<string, SatinAlma> = { "1": "vazgecti", "20": "bekliyor" };
+for (const k of ["6", "7", "13"]) KODLAR[k] = "sahip";
+for (const k of ["0", "2", "10", "12", "15", "16", "29", "35", "37"]) KODLAR[k] = "belirsiz";
+
+export async function satinAl(p: Paket): Promise<SatinAlma> {
   try {
     // Düz bir kopya gider: iPhone köprüsü Svelte'in sardığı nesneyi (Proxy) geçiremez ve çağrı hiç yanıt vermez.
     await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string };
-    return h?.userCancelled || h?.code === "1" ? "vazgecti" : "hata";
+    return h?.userCancelled ? "vazgecti" : (KODLAR[String(h?.code)] ?? "hata");
   }
 }
 
@@ -149,14 +175,23 @@ export async function geriYukle(): Promise<"bulundu" | "yok" | "hata"> {
   }
 }
 
-/** Mağazada etkin abonelik var mı (sunucunun bilmediği bir yenilenmeyi yakalamak için). */
+/**
+ * Mağaza hesabında etkin abonelik var mı (yeni telefonda ya da silip kurunca uygulama bilmez). Google Play aynı hesaba ikinci
+ * bir aboneliği ayrıca satar; bu yüzden orada önce hesaptaki alımlar eşitlenir (pencere açmaz).
+ */
 export async function magazadaEtkin(): Promise<boolean> {
   try {
     if (!(await hazir)) return false;
-    return etkin((await rc()!.getCustomerInfo()).customerInfo);
+    if (PLATFORM === "android") await sureli(rc()!.syncPurchases()).catch(() => {});
+    return etkin((await sureli(rc()!.getCustomerInfo())).customerInfo);
   } catch {
     return false;
   }
+}
+
+/** RevenueCat kitaplığı müşteri bilgisini yalnız sorulunca tazeler (belge, 25 Ara 2026): uygulama açıkken bekleyen satın almada sorulur. */
+export async function tazele(): Promise<void> {
+  if (await hazir) await sureli(rc()!.getCustomerInfo()).catch(() => {});
 }
 
 export async function yonetimAdresi(): Promise<string> {

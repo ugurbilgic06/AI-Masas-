@@ -24,6 +24,8 @@
   const yapilan = $derived(il?.tamam.length ?? 0);
   const kalanSn = $derived(ui.durum.kalan_sn);
   const kalanDk = $derived(kalanSn != null ? Math.max(0, Math.floor(kalanSn / 60)) : null);
+  /** Süre bitti ve satış açık: hoca düğmesi dakika paketlerine gider. Satış kapalıysa hocasız ders açılır. */
+  const dakikaAl = $derived(kalanDk === 0 && ui.satisMumkun);
   const hedefDk = $derived(ui.kayit.ayar.gunluk ?? 10);
   const bugunDk = $derived(Math.floor(ui.bugun / 60));
   const hedefOran = $derived(Math.min(1, bugunDk / hedefDk));
@@ -36,8 +38,8 @@
   }
 
   function hocaAc() {
-    if (kalanDk === 0) ui.git({ ad: "abonelik", ek: ui.aboneMi });
-    else if (siradaki) ui.git({ ad: "ders", id: siradaki.id, canli: true });
+    if (dakikaAl) ui.git({ ad: "abonelik", ek: true });
+    else if (siradaki) ui.git({ ad: "ders", id: siradaki.id, canli: kalanDk !== 0 });
     else if (e) ui.git({ ad: "enstruman", id: e.id });
   }
 
@@ -106,9 +108,9 @@
       <button type="button" class="hoca-kart canli-kart" onclick={hocaAc}>
         <Dalgalar /><Isaret boyut={47} />
         <span class="dolgu">
-          <b>{kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla çal")}</b>
+          <b>{dakikaAl ? t("Dakika al") : kalanDk !== 0 ? t("Canlı hocayla çal") : yapilan ? t("Derse devam et") : t("Derse başla")}</b>
           <small class="sayi">
-            {#if kalanDk == null}{t("Canlı hoca")}{:else if kalanDk === 0}{t("Canlı hoca süren bitti")}{:else if ui.aboneMi}{t("{0} dk kaldı", kalanDk)} · {planAdi(ui.durum.plan)}{:else}{t("{0} dk kaldı", kalanDk)} · {t("Ücretsiz")}{/if}
+            {#if kalanDk == null}{t("Canlı hoca")}{:else if kalanDk === 0}{t("Canlı hoca süren bitti")}{:else if ui.bugunDolu}{ui.bugunDolu}{:else if ui.aboneMi}{t("{0} dk kaldı", kalanDk)} · {planAdi(ui.durum.plan)}{:else}{t("{0} dk kaldı", kalanDk)}{#if !ui.durum.paket_sn} · {t("Ücretsiz")}{/if}{/if}
           </small>
         </span>
         <Simge ad="ileri" boyut={22} />

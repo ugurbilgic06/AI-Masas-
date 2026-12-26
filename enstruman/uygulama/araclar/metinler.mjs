@@ -2,7 +2,7 @@
 // anahtarlarını src/diller/kaynak.json'a toplar (çeviri işinin kaynağı). Çalıştırma: node araclar/metinler.mjs [--yaz]
 import { parse } from "svelte/compiler";
 import ts from "typescript";
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 
 const KOK = new URL("..", import.meta.url).pathname;
@@ -190,5 +190,14 @@ for (const f of dosyalar(SRC, [".svelte"])) {
 if (kenarlar.length) console.log("\nSatır içi öğeyle bölünen metinler:\n" + kenarlar.join("\n"));
 console.log(`\n${toplam} değişiklik${yaz ? " yazıldı" : " (deneme; yazmak için --yaz)"}`);
 const metinler = anahtarlar();
-writeFileSync(join(SRC, "diller", "kaynak.json"), JSON.stringify({ aciklama: "Arayüzün Türkçe kaynak metinleri (araclar/metinler.mjs üretir; elle düzenleme).", metinler }, null, 1) + "\n");
+// Önceki sürümün anahtarları yeniden üretimde de korunur. Güncel ekran ipuçları önceliklidir.
+const dosya = join(SRC, "diller", "kaynak.json");
+if (existsSync(dosya)) {
+  const etkin = new Set(metinler.map(({ k }) => k));
+  for (const { k, n } of JSON.parse(readFileSync(dosya, "utf8")).metinler) {
+    if (n === "Önceki sürüm" && !etkin.has(k)) metinler.push({ k, n });
+  }
+  metinler.sort((a, b) => (a.k < b.k ? -1 : 1));
+}
+writeFileSync(dosya, JSON.stringify({ aciklama: "Arayüzün Türkçe kaynak metinleri (araclar/metinler.mjs üretir; elle düzenleme).", metinler }, null, 1) + "\n");
 console.log(metinler.length, "anahtar src/diller/kaynak.json'a yazıldı");

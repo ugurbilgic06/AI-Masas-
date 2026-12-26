@@ -555,7 +555,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   for (const g of [{ p: "android", a: "onay" }, { p: "android", a: "onay" }, { p: "android", a: "mikrofon", cihaz: "gonderilse-de-saklanmaz" }, { p: "ios", a: "mikrofon_yok" }, { p: "android", a: "baska" }, { p: "web", a: "onay" }, { p: "android", a: "" }]) adimYanit.push((await say(g)).durum);
   const adimSonra = adimlar();
   const fark = (k) => (adimSonra[k] || 0) - (adimOnce[k] || 0);
-  not("Adım sayacı: yalnız üç bilinen adım, gün ve platform başına toplam", adimYanit.join() === "200,200,200,200,400,400,400" && fark("android/onay") === 2 && fark("android/mikrofon") === 1 && fark("ios/mikrofon_yok") === 1 && Object.keys(adimSonra).every((k) => /^(ios|android)\/(onay|mikrofon|mikrofon_yok)$/.test(k)), `${adimYanit} ${JSON.stringify({ adimOnce, adimSonra })}`);
+  not("Adım sayacı: ek adımlar kapalıyken yalnız üç bilinen adım, gün ve platform başına toplam", adimYanit.join() === "200,200,200,200,400,400,400" && fark("android/onay") === 2 && fark("android/mikrofon") === 1 && fark("ios/mikrofon_yok") === 1 && Object.keys(adimSonra).every((k) => /^(ios|android)\/(onay|mikrofon|mikrofon_yok)$/.test(k) || fark(k) === 0), `${adimYanit} ${JSON.stringify({ adimOnce, adimSonra })}`);
   const sonra = await oku();
   const s0 = (alan, p) => (once.bugun && once.bugun[alan] ? once.bugun[alan][p] || 0 : 0);
   const b = sonra.bugun || {};
@@ -594,7 +594,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   await ayar({ ip_gunluk_sn: "0", ucretsiz_sn: "600", inceleme_bitis: GECMIS });
   const c1 = rastgeleCihaz();
   const n1 = await durumAl(c1), g1 = await gir(c1);
-  not("inceleme kapalı: 10 dk ve ağ tavanı geçerli", n1.hak_sn === 600 && g1 === "ip_tavan", `${n1.hak_sn} sn, ${g1}`);
+  not("inceleme kapalı: ayarlanan süre ve ağ tavanı geçerli", n1.hak_sn === 600 && g1 === "ip_tavan", `${n1.hak_sn} sn, ${g1}`);
   await ayar({ inceleme_bitis: YARIN });
   const n2 = await durumAl(c1), g2 = await gir(c1);
   not("inceleme açık: 60 dk ve ağ tavanı yüksek", n2.hak_sn === 3600 && g2 === "hazir", `${n2.hak_sn} sn, ${g2}`);
@@ -659,10 +659,10 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("inceleme, hiçbir mağazada yayında değil: herkese 60 dk", h0 === "3600 / 3600 / 3600", h0);
   await ayar({ yayin_android: "1" });
   const h1 = await haklar(), c1 = [await canli("ios"), await canli("android")];
-  not("Play'de yayında: Android 10 dk, iPhone incelemecisi 60 dk", h1 === "3600 / 600 / 600" && c1[0] === 3600 && c1[1] === 600, `${h1}, canlı ders ${c1.join(" / ")}`);
+  not("Play'de yayında: Android normal sürede, iPhone inceleme süresinde", h1 === "3600 / 600 / 600" && c1[0] === 3600 && c1[1] === 600, `${h1}, canlı ders ${c1.join(" / ")}`);
   await ayar({ yayin_android: "0", yayin_ios: "1" });
   const h2 = await haklar();
-  not("App Store'da yayında: iPhone 10 dk, Android incelemecisi 60 dk", h2 === "600 / 3600 / 600", h2);
+  not("App Store'da yayında: iPhone normal sürede, Android inceleme süresinde", h2 === "600 / 3600 / 600", h2);
   await ayar({ yayin_ios: "0" });
 
   const yokla = async () => {

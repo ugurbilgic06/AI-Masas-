@@ -71,7 +71,7 @@
   },
   {
    "k": "Aboneliğin bulundu, birkaç dakika içinde açılacak.",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Aboneliğin geri yüklendi.",
@@ -142,8 +142,8 @@
    "n": "ekran: icerik/katalog.ts"
   },
   {
-   "k": "Telefonun ölçtüğü alıştırmalarda çaldığın telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; telefonun puan vermediği derslerde mikrofon açıkken çaldığın da gider. Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "k": "Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.",
+   "n": "Önceki sürüm"
   },
   {
    "k": "Alıştırmalar",
@@ -407,11 +407,11 @@
   },
   {
    "k": "Bu ayki canlı hoca süren doldu.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: ekranlar/Ders.svelte, sunucu/worker.js"
   },
   {
    "k": "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "Bu enstrümanla tanış",
@@ -499,7 +499,7 @@
   },
   {
    "k": "Canlı hoca bugün çok yoğun. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "Canlı hoca hazır",
@@ -508,6 +508,10 @@
   {
    "k": "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını App Store ya da Google Play'de paylaşınca yeniden dene.",
+   "n": "Önceki sürüm"
   },
   {
    "k": "Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını {0} üzerinden paylaşınca yeniden dene.",
@@ -527,7 +531,7 @@
   },
   {
    "k": "Canlı hoca süren bitti",
-   "n": "ekran: ekranlar/Calis.svelte"
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
   },
   {
    "k": "Canlı hoca süren bitti: dakika al",
@@ -540,6 +544,10 @@
   {
    "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.",
    "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.",
+   "n": "Önceki sürüm"
   },
   {
    "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez; mikrofon açıkken çaldığın da hocaya gider. Mikrofonu kapatabilirsin.",
@@ -583,11 +591,15 @@
   },
   {
    "k": "Dakika al",
-   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte"
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
   },
   {
    "k": "Dakika bilgisi alınamadı. İnternetini kontrol et.",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Dakikası ya da aboneliği olanlar bugün de derse girebilir.",
+   "n": "ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "Davul ve vurmalılar",
@@ -651,7 +663,7 @@
   },
   {
    "k": "Derse devam et",
-   "n": "ekran: ekranlar/Enstruman.svelte"
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte"
   },
   {
    "k": "Dersi baştan al",
@@ -1030,6 +1042,10 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
+   "k": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.",
+   "n": "Önceki sürüm"
+  },
+  {
    "k": "Hoca konuşurken de seni duyar. Metronom tıkları mikrofona karışmaz.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -1111,7 +1127,7 @@
   },
   {
    "k": "Hocayı çağır",
-   "n": "ekran: ders/CanliKatman.svelte"
+   "n": "ekran: ders/CanliKatman.svelte, ekranlar/Ders.svelte"
   },
   {
    "k": "Hızlandır",
@@ -1184,6 +1200,10 @@
   {
    "k": "Kendi dilinde konuş, anında geri bildirim al. Telefonun dinlediği dersler, akort ve metronom hep ücretsiz.",
    "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Kendine bak:",
+   "n": "Önceki sürüm"
   },
   {
    "k": "Kendini kontrol et:",
@@ -1451,7 +1471,7 @@
   },
   {
    "k": "Plan seç",
-   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Ders.svelte, tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Planlar yükleniyor…",
@@ -1459,7 +1479,7 @@
   },
   {
    "k": "Planları gör",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Ders.svelte, ekranlar/Hesap.svelte"
   },
   {
    "k": "Pop, rock, sahne",
@@ -1642,6 +1662,10 @@
    "n": "{0} = yuz(aktifOran) · ekran: muzik/degerlendir.ts"
   },
   {
+   "k": "Sürenin %{0}'inde çaldın",
+   "n": "Önceki sürüm"
+  },
+  {
    "k": "Süz",
    "n": "ekran: ekranlar/Koleksiyon.svelte"
   },
@@ -1766,6 +1790,10 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Telefonun ölçtüğü alıştırmalarda çaldığın telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; telefonun puan vermediği derslerde mikrofon açıkken çaldığın da gider. Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Teli biraz gevşet",
    "n": "ekran: ders/AkortPaneli.svelte"
   },
@@ -1882,8 +1910,16 @@
    "n": "ekran: ders/canli.svelte.ts"
   },
   {
+   "k": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür.",
+   "n": "Önceki sürüm"
+  },
+  {
    "k": "Uygulamaya döndüğünde hoca kaldığın yerden sürdürür.",
    "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Uygulamaya döndüğünde hoca kaldığınız yerden sürer.",
+   "n": "Önceki sürüm"
   },
   {
    "k": "Uygun bütçe",
@@ -2078,6 +2114,10 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
+   "k": "eksik",
+   "n": "Önceki sürüm"
+  },
+  {
    "k": "eksilmiş",
    "n": "ekran: muzik/nota.ts"
   },
@@ -2187,7 +2227,7 @@
   },
   {
    "k": "{0} dk kaldı",
-   "n": "{0} = kalanDk · ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte, ekranlar/Hesap.svelte"
+   "n": "{0} = kalanDk · ekran: ekranlar/Calis.svelte, ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
   },
   {
    "k": "{0} enstrüman",
@@ -2282,6 +2322,14 @@
    "n": "{0} = tel; {1} = k.parmak · ekran: muzik/sap.ts"
   },
   {
+   "k": "{0} uzun notada perde oynadı",
+   "n": "Önceki sürüm"
+  },
+  {
+   "k": "{0} uzun notada ses düzeyi dalgalandı",
+   "n": "Önceki sürüm"
+  },
+  {
    "k": "{0} vuruş duyulmadı",
    "n": "{0} = eksik · ekran: muzik/degerlendir.ts"
   },
@@ -2296,6 +2344,14 @@
   {
    "k": "{0} vuruşlarının {1} tanesi tiz çıktı",
    "n": "{0} = adD; {1} = tini.pesTiz · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} vuruşun {1} tanesi pes çıktı",
+   "n": "Önceki sürüm"
+  },
+  {
+   "k": "{0} vuruşun {1} tanesi tiz çıktı",
+   "n": "Önceki sürüm"
   },
   {
    "k": "{0} yerine {1} duyuldu",
@@ -2454,6 +2510,14 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "Ödemen onay bekliyor. Onaylanınca hakkın kendiliğinden eklenir, tekrar ödeme yapma.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ödemenin sonucu henüz belli değil. Para çekildiyse hakkın kendiliğinden eklenir; yeniden denemeden önce birkaç dakika bekle.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
    "k": "Ölçü",
    "n": "ekran: ekranlar/Araclar.svelte"
   },
@@ -2487,11 +2551,11 @@
   },
   {
    "k": "Ücretsiz",
-   "n": "ekran: cekirdek/magaza.ts, ekranlar/Calis.svelte"
+   "n": "ekran: cekirdek/magaza.ts, ekranlar/Calis.svelte, ekranlar/Ders.svelte"
   },
   {
    "k": "Ücretsiz canlı hoca süren doldu.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: ekranlar/Ders.svelte, sunucu/worker.js"
   },
   {
    "k": "Ücretsiz deneme",

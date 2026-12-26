@@ -677,7 +677,7 @@ The confirmation sheet must repeat the amount, price, one-time purchase status a
 - Explain what happens to local progress and purchases when a device changes or local storage is removed.
 - Use real, public, localized legal URLs in the production app and store metadata.
 
-Always show renewal and cancellation text appropriate to the relevant store and market. Do not claim “free trial” when referring to the one-time ten-minute allowance.
+Always show renewal and cancellation text appropriate to the relevant store and market. Do not claim “free trial” when referring to the one-time five-minute allowance.
 
 ---
 
@@ -814,7 +814,7 @@ During ordinary launches, transition directly from the symbol to the home lesson
 |---|---|---|
 | 01 Welcome | Sen çal. Ben dinlerim. | You play. I’ll listen. |
 |  | Başla | Get started |
-|  | Canlı hocayla ilk 10 dakika ücretsiz. | Your first 10 minutes with the live teacher are free. |
+|  | Canlı hocayla ilk 5 dakika ücretsiz. | Your first 5 minutes with the live teacher are free. |
 | 02 Choose | Ne çalmak istiyorsun? | What would you like to play? |
 |  | Bana uygun olanı bul | Find my instrument |
 |  | Dünyanın 130 enstrümanına bak | Explore all 130 instruments |
