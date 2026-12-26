@@ -4,6 +4,7 @@
 // Mantia'ya özel resimleri deste.ts'te.
 
 import { t } from "../dil/dil";
+import type { DefterKaydi } from "../cekirdek/depo";
 
 export const BUYUK = ["fool", "magician", "high-priestess", "empress", "emperor", "hierophant", "lovers", "chariot", "strength", "hermit", "wheel-of-fortune", "justice", "hanged-man", "death", "temperance", "devil", "tower", "star", "moon", "sun", "judgement", "world"] as const;
 export const DERECELER = ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "page", "knight", "queen", "king"] as const;
@@ -40,6 +41,16 @@ export const ACILIM_KONUMLARI: Record<Acilim, string[]> = {
   tek: ["guidance"],
   uclu: ["past", "present", "future"],
 };
+
+export type KayitliTarot = Pick<DefterKaydi, "acilim" | "kartlar" | "cekilen">;
+
+/** Eski kayıtta tek bir kart, yarıda bırakılmış üçlü de olabilir. */
+export function kayitliAcilim(k: KayitliTarot): Acilim | undefined {
+  if (k.acilim) return k.acilim;
+  const kartlar = k.kartlar?.length ? k.kartlar : k.cekilen;
+  if (kartlar?.[0]?.pozisyon === "guidance") return "tek";
+  return kartlar?.length === 3 ? "uclu" : undefined;
+}
 
 /** Uygulamanın çektiği kartlar (fiziksel destesi olmayanlar için): karıştırıp üstten n kart, %30 ters. */
 export function kartCek(n: number, rastgele: () => number = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32): { kart: string; ters: boolean }[] {

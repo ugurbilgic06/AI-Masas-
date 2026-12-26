@@ -46,7 +46,21 @@ const git = async (e, ek = "") => { await s.evaluate(([e, ek]) => { const m = wi
 const cek = async (ad, tam = true) => { await s.screenshot({ path: `${CIKTI}/${ad}.png`, fullPage: tam }); console.log("ok", ad); };
 const hedef = process.argv[2] || "hepsi";
 const listede = (x) => hedef === "hepsi" || hedef.split(",").includes(x);
-if (listede("oku")) { await git("oku"); await cek("oku"); }
+if (listede("oku")) {
+  await git("oku");
+  await cek("oku");
+  await s.locator(".oku .surdur").click();
+  await s.waitForSelector(".hazirlik .acilim img.ters");
+  await s.waitForFunction(() => Array.from(document.querySelectorAll(".acilim img")).every((i) => i.complete && i.naturalWidth));
+  await cek("oku-devam-hazirlik");
+  await s.locator(".hazirlik .geri").click();
+  await s.locator(".oku .tumu").click();
+  await s.waitForSelector("dialog[open] .turler");
+  await s.waitForTimeout(400);
+  await cek("oku-tumu");
+  await s.locator("dialog header button").click();
+  await s.waitForSelector("dialog[open]", { state: "detached" });
+}
 if (listede("bugun")) { await git("bugun"); await s.waitForTimeout(800); await cek("bugun"); }
 if (listede("harita")) {
   await git("harita"); await cek("harita-bati");

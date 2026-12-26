@@ -90,7 +90,7 @@ class SatinAlmaTemel: XCTestCase {
             throw Hata.webGorunumuYok
         }
         _ = await js(web, "window.__magazaHazir()")
-        yaz("plan ekranı: \(try await bas(web, "button.cip.dakika"))")
+        yaz("plan ekranı: \(try await bas(web, "button.dakika"))")
         let geldi = try await olana(web, "document.querySelectorAll('.teklif .plan').length === 2 && document.querySelector('.satin-al:not(:disabled)')", saniye: 60)
         yaz("aylık planlar \(geldi ? "geldi" : "GELMEDİ"): \(await js(web, "window.__durumOku()"))")
         return (magaza, web)
@@ -109,7 +109,7 @@ class SatinAlmaTemel: XCTestCase {
         yaz("\(ad): \(alindi ? "ALINDI" : "ALINAMADI") (\(Int(Date().timeIntervalSince(bas))) sn), StoreKit işlemleri: \(islemler(magaza))")
         // Alım bitince uygulama plan ekranını kendisi kapatır; süre, ekran yeniden açılınca orada görünür.
         let kapandi = try await olana(web, "!document.querySelector('.teklif')", saniye: 30)
-        _ = try await self.bas(web, "button.cip.dakika")
+        _ = try await self.bas(web, "button.dakika")
         let acildi = try await olana(web, "(document.querySelector('.abonelik .kalan')?.innerText || '').trim().startsWith('\(kalan)')", saniye: 30)
         yaz("\(ad): uygulamada \(kapandi && acildi ? "AÇILDI" : "AÇILMADI") \(await js(web, "window.__durumOku()"))")
     }

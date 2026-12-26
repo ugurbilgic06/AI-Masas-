@@ -77,32 +77,6 @@ export function sonZaman(ms: number, simdi = Date.now()): string {
   return tarihYaz(ms);
 }
 
-/** "#D04B57" → [208, 75, 87] */
-function rgb(hex: string): [number, number, number] {
-  const h = hex.replace("#", "");
-  const t = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
-  const n = parseInt(t.slice(0, 6), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-const hexle = (r: number, g: number, b: number) =>
-  "#" + [r, g, b].map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, "0")).join("").toUpperCase();
-
-function parlaklik([r, g, b]: [number, number, number]): number {
-  const k = (c: number) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * k(r) + 0.7152 * k(g) + 0.0722 * k(b);
-}
-
-export function karsitlik(a: string, b: string): number {
-  const [x, y] = [parlaklik(rgb(a)), parlaklik(rgb(b))].sort((m, n) => n - m);
-  return (x + 0.05) / (y + 0.05);
-}
-
-/** Mantia'nın altın vurgusu. Okuma türünün rengi de bu işlevden geçer. */
-export const VARSAYILAN_VURGU = "#C9A45C";
-
 /** Gece (varsayılan) sayfa zemini: temel.css --kagit ile aynı. */
 export const GECE_ZEMIN = "#101421";
 /** Gündüz (parşömen) sayfa zemini. */
@@ -110,27 +84,6 @@ export const GUNDUZ_ZEMIN = "#F6F0E5";
 export const KAMERA_CUBUK = "#080D17";
 /** Gök ekranlarının üst rengi (temel.css --gok): yıldız haritası ve gök sahneleri iki temada da karanlık. */
 export const GOK_CUBUK = "#0B1020";
-
-/**
- * Vurgu rengini arayüze uygun hâle getirir: yazı için zeminde en az 4,6:1 karşıtlık sağlayan tonu ve çok
- * hafif bir zemin tonu.
- */
-export function vurguRenkleri(hex: string, koyu = false): { vurgu: string; yazi: string; zemin: string } {
-  const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : VARSAYILAN_VURGU;
-  const [r, g, b] = rgb(temel);
-  let yazi = temel;
-  for (let k = 1; k > 0.3 && karsitlik(yazi, "#FFFFFF") < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);
-  if (koyu) {
-    // Gece: dolgu açık yazıyı taşısın diye koyulaştırılmış ton; yazı koyu zeminde okunsun diye açılmış ton.
-    let acik = temel;
-    for (let k = 0.04; k < 0.9 && karsitlik(acik, GECE_ZEMIN) < 4.6; k += 0.04) acik = hexle(r + (255 - r) * k, g + (255 - g) * k, b + (255 - b) * k);
-    const [zr, zg, zb] = rgb(GECE_ZEMIN);
-    const zemin = hexle(zr + (r - zr) * 0.2, zg + (g - zg) * 0.2, zb + (b - zb) * 0.2);
-    return { vurgu: yazi, yazi: acik, zemin };
-  }
-  const zemin = hexle(r + (255 - r) * 0.86, g + (255 - g) * 0.86, b + (255 - b) * 0.86);
-  return { vurgu: hexle(r, g, b), yazi, zemin };
-}
 
 /** Davet kodu: büyük harf, yalnız harf ve rakam (sunucudakiyle aynı kural). */
 export function davetKoduTemizle(ham: string): string {

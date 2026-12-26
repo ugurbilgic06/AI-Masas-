@@ -47,7 +47,7 @@
     if (bolgeKapali()) return "kapali";
     if (ui.yas !== "serbest") return "yas";
     if (ui.ekran === "okuma" && !okuma.etkin) return "oku";
-    if (ui.ekran === "hazirlik" && !ui.tur) return "oku";
+    if (ui.ekran === "hazirlik" && (!ui.tur || !ui.hazirlik)) return "oku";
     if (ui.ekran === "son" && !okuma.sonuc) return "oku";
     return ui.ekran;
   });
@@ -58,7 +58,7 @@
     document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
     const canli = ekran === "okuma";
     // Yıldız haritası ve gök sahnesiyle başlayan ekranlar gündüz temasında da karanlık: çubuk krem kalırsa üstte şerit olur.
-    const gok = ekran === "gokyuzu" || ui.koyuUst === ekran;
+    const gok = ekran === "oku" || ekran === "hazirlik" || ekran === "gokyuzu" || ui.koyuUst === ekran;
     const sayfa = gece ? GECE_ZEMIN : GUNDUZ_ZEMIN;
     durumCubugu(canli || gece || gok, canli ? KAMERA_CUBUK : gok ? GOK_CUBUK : sayfa, ekran === "gokyuzu" ? GOK_CUBUK : sayfa);
   });
@@ -99,7 +99,7 @@
   {:else if ekran === "oku"}
     <Oku />
   {:else if ekran === "hazirlik"}
-    {#key ui.tur?.id}<Hazirlik />{/key}
+    {#key ui.hazirlik}<Hazirlik />{/key}
   {:else if ekran === "okuma" && okuma.etkin}
     {#key okuma.etkin}<Canli d={okuma.etkin} />{/key}
   {:else if ekran === "son"}

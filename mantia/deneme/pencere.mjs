@@ -20,6 +20,9 @@ mkdirSync(CIKTI, { recursive: true });
 
 // ad, dil, en, boy, paylar [üst, sağ, alt, sol]
 const PENCERELER = [
+  ["telefon-320", "tr", 320, 640, [20, 0, 0, 0]],
+  ["telefon-360", "tr", 360, 640, [24, 0, 16, 0]],
+  ["telefon-390", "tr", 390, 844, [47, 0, 34, 0]],
   ["duo-kapali", "tr", 466, 678, [0, 84, 34, 0]],
   ["duo-kapali", "de", 466, 678, [0, 84, 34, 0]],
   ["duo-kapali", "he", 466, 678, [0, 84, 34, 0]],
@@ -60,8 +63,65 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
     if (e.closest(".alt-menu, .alt-alan, .alt-eylem, .kumanda") && k.bottom > boy - alt + 1) kotu.push(`altta ${Math.round(k.bottom - boy + alt)} pt: ${ad}`);
     if (e.closest(".kamera-ust, dialog header") && k.top < ust - 1) kotu.push(`üstte ${Math.round(ust - k.top)} pt: ${ad}`);
   }
+  if (document.querySelector(".okuma-sayfasi")) {
+    const alan = panel || document.querySelector(".okuma-sayfasi");
+    const hedefler = [...alan.querySelectorAll("button, .kutu, textarea")].map((e) => ({
+      ad: (e.innerText || e.getAttribute("aria-label") || e.className).slice(0, 24),
+      k: e.getBoundingClientRect(),
+      bolum: e.closest(".kaydir, .alt-eylem, .ust-cubuk"),
+    })).filter(({ k }) => k.width && k.height);
+    for (const [i, { ad, k, bolum }] of hedefler.entries()) {
+      if (k.width < 43.99 || k.height < 43.99) kotu.push("44 pt altı: " + ad);
+      for (const b of hedefler.slice(i + 1)) {
+        // Kaydırılan gövdenin çubukların altında kalan görünmez bölümü aynı düzlemde değildir.
+        if (bolum !== b.bolum && (bolum?.matches(".kaydir") || b.bolum?.matches(".kaydir"))) continue;
+        if (Math.min(k.right, b.k.right) - Math.max(k.left, b.k.left) > 1 &&
+            Math.min(k.bottom, b.k.bottom) - Math.max(k.top, b.k.top) > 1) kotu.push("çakışan hedefler: " + ad + " / " + b.ad);
+      }
+    }
+    for (const e of alan.querySelectorAll(".icerik, .acilim, button:not(.haritam), .haritam b, .soru, .yasal, .govde, .butce, .evre, .retrolar")) {
+      if (e.scrollWidth > e.clientWidth + 2) kotu.push("içerik taşıyor: " + e.className);
+    }
+    // overflow-wrap: anywhere harfleri tek tek alta dizebilir, yatay taşma olmaz.
+    for (const e of alan.querySelectorAll(".acilim button b span, .acilim button small")) {
+      const satir = Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight));
+      if (satir > 3) kotu.push(`kart etiketi ${satir} satır: ${e.innerText}`);
+    }
+    if (panel?.querySelector(".ayrinti .okuma-karti")) {
+      const parlaklik = (renk) => {
+        const [r, g, b] = renk.match(/\d+/g).map((x) => Number(x) / 255).map((x) => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const zemin = parlaklik(getComputedStyle(panel.querySelector(".yaprak")).backgroundColor);
+      for (const e of panel.querySelectorAll(".ayrinti small, .ayrinti strong")) {
+        const yazi = parlaklik(getComputedStyle(e).color);
+        const oran = (Math.max(yazi, zemin) + 0.05) / (Math.min(yazi, zemin) + 0.05);
+        if (!(oran >= 4.5)) kotu.push(`kart ayrıntısı kontrastı ${oran.toFixed(2)}: ${e.innerText}`);
+      }
+    }
+    const oku = alan.querySelector(".oku");
+    if (oku && boy <= 640) {
+      const uyari = oku.querySelector("footer .yasal");
+      const liste = oku.querySelector(".turler");
+      if (!uyari?.offsetHeight || uyari.getBoundingClientRect().top < liste.getBoundingClientRect().bottom - 1) {
+        kotu.push("uyarı kaydırılan listenin sonunda değil");
+      }
+      const altSinir = oku.getBoundingClientRect().bottom;
+      const sonda = oku.scrollTop + oku.clientHeight >= oku.scrollHeight - 1;
+      if (sonda && uyari && uyari.getBoundingClientRect().bottom > altSinir + 1) kotu.push("uyarı menünün altında");
+      if (liste.matches(".kisa")) {
+        const sureler = [...liste.querySelectorAll(".tur:not(.haritam) .sure")];
+        if (sureler.length !== 3 || sureler.some((e) => !e.offsetHeight || !/\p{N}/u.test(e.innerText))) {
+          kotu.push("üç kısayolun süreleri eksik");
+        }
+        if ((sonda || (en === 320 && boy === 640)) && sureler.some((e) => e.getBoundingClientRect().bottom > altSinir + 1)) {
+          kotu.push("kısayol süresi görünür alanın altında");
+        }
+      }
+    }
+  }
   // Sayfanın başındayken geri düğmesi saatin altında.
-  const bas = document.querySelector(".ekran .ust-cubuk button");
+  const bas = document.querySelector(".ekran .ust-cubuk button, .hazirlik .ust-cubuk button");
   if (bas && !panel && document.querySelector(".ekran").scrollTop < 1 && bas.getBoundingClientRect().top < ust - 1) kotu.push("geri düğmesi saatin altında");
   const ekran = document.querySelector(".ekran");
   const tasma = Math.max(document.documentElement.scrollWidth - en, ekran ? ekran.scrollWidth - ekran.clientWidth : 0);
@@ -84,6 +144,7 @@ async function pencere([ad, dil, en, boy, paylar]) {
   const hatalar = [];
   let ekranSayisi = 0;
   const ac = async (depo) => {
+    const dil = depo.ayar.dil;
     const ctx = await tarayici.newContext({ viewport: { width: en, height: boy }, isMobile: true, hasTouch: true, locale: dil === "en" ? "en-US" : dil, timezoneId: "Europe/London", colorScheme: "light", permissions: ["microphone", "camera"] });
     await ctx.addInitScript((k) => localStorage.getItem("mantia") || localStorage.setItem("mantia", k), JSON.stringify(depo));
     const s = await ctx.newPage();
@@ -140,20 +201,56 @@ async function pencere([ad, dil, en, boy, paylar]) {
   await ilk.bak("05-ilk-harita");
   await ilk.ctx.close();
 
-  const { ctx, s, bak } = await ac({
+  const kayitli = {
     ...temel, onay: { t, surum: 1 }, profil,
     kisiler: [{ id: "k1", ad: "Sam", iliski: "partner", dogum: { tarih: "1992-03-02", saat: "21:10", yer: { ad: "New York", ulke: "US", eyalet: "NY", enlem: 40.7128, boylam: -74.006, tz: "America/New_York" } } }],
     defter: [
-      { id: "d1", tur: "tarot", zaman: t - 3600e3 * 5, dk: 9, niyet: "Should I take the new job?", ozet: "The Star after the Tower: a hopeful rebuild. Trust the slow, steady path.", kartlar: [{ kart: "tower", ters: false }, { kart: "star", ters: false }, { kart: "sun", ters: true }] },
+      { id: "d1", tur: "tarot", zaman: t - 3600e3 * 5, dk: 9, niyet: "Should I take the new job?", ozet: "The Star after the Tower: a hopeful rebuild. Trust the slow, steady path.", kartlar: [{ kart: "tower", ters: false }, { kart: "star", ters: false }, { kart: "three-of-cups", ters: true }] },
       { id: "d2", tur: "not", zaman: t - 86400e3 * 2, ozet: "Dreamt of water again. Third time this month." },
     ],
-  });
+  };
+  if (boy === 640) {
+    for (const dil of ["de", "ja", "hi", "hu"]) {
+      const kisa = await ac({ ...kayitli, cihaz: kayitli.cihaz + "-" + dil, ayar: { ...kayitli.ayar, dil } });
+      await kisa.bak("06-oku-" + dil);
+      await kisa.s.locator(".oku").evaluate((e) => e.scrollTop = e.scrollHeight);
+      await kisa.bak("06-oku-son-" + dil);
+      await kisa.ctx.close();
+    }
+  }
+  const { ctx, s, bak } = await ac(kayitli);
   const git = async (ekran, ek, ad2) => {
     await s.evaluate(([e, ek]) => { const m = window.__mantia; Object.assign(m.ui, ek || {}); m.git(e); }, [ekran, ek]);
     await s.waitForTimeout(600);
     await bak(ad2);
   };
   await git("oku", null, "06-oku");
+  await s.locator(".oku .tumu").click();
+  await s.waitForSelector("dialog[open] .turler");
+  await s.waitForTimeout(400);
+  await bak("06-tumu");
+  await s.locator("dialog header button").click();
+  await s.waitForSelector("dialog[open]", { state: "detached" });
+  await s.locator(".oku .surdur").click();
+  await s.waitForSelector(".hazirlik .acilim img.ters");
+  if (await s.locator(".acilim button").count() !== 3) bulunan.push("06-devam: üç kart açılmadı");
+  await bak("06-devam");
+  await s.locator(".acilim button").nth(2).click();
+  await s.waitForSelector("dialog[open] .ayrinti small strong");
+  await s.waitForTimeout(400);
+  await bak("06-kart-ayrinti");
+  await s.locator("dialog header button").click();
+  await s.waitForSelector("dialog[open]", { state: "detached" });
+  await s.locator(".soru-satiri [aria-expanded]").click();
+  await s.locator("#hz-niyet").fill("İkinci soru ".repeat(25));
+  await bak("06-ek-soru");
+  await s.locator(".soru-satiri [aria-expanded]").click();
+  await s.evaluate(() => { window.__mantia.kayit.ayar.gorunum = "koyu"; });
+  await s.waitForSelector('html[data-gorunum="koyu"]');
+  await bak("06-devam-koyu");
+  await git("oku", null, "06-oku-koyu");
+  await s.evaluate(() => { window.__mantia.kayit.ayar.gorunum = "acik"; });
+  await s.waitForSelector('html[data-gorunum="acik"]');
   await git("bugun", null, "07-bugun");
   await git("harita", null, "08-harita");
   await git("defter", null, "09-defter");

@@ -15,8 +15,16 @@ export type Kisi = { id: string; ad: string; dogum: Dogum; iliski?: "partner" | 
 
 export type OkumaTuru = "kahve" | "cay" | "tarot" | "iching" | "el" | "harita" | "sayi";
 
+/** Otomatik çekim ve atışlar okunan kartlardan/çizgilerden ayrıdır. İzin gereksinimini de belirler. */
+export type OkumaSecimi = {
+  acilim?: "tek" | "uclu";
+  cekilen?: { kart: string; ters: boolean; pozisyon?: string }[];
+  atilan?: number[];
+  fincanHazir?: boolean;
+};
+
 /** Defterdeki bir okuma ya da not. Fotoğraf (fincan ya da okumanın son karesi) ayrı durur (kareAl). */
-export type DefterKaydi = {
+export type DefterKaydi = OkumaSecimi & {
   id: string;
   tur: OkumaTuru | "not" | "gunluk";
   zaman: number;
@@ -59,16 +67,12 @@ export type Ayar = {
  * Yarıda kalan okuma (Uğur 21 Ara): 30 dk içinde "kaldığın yerden devam" için yalnız bu telefonda durur.
  * Rehberin söyledikleri ve bulunanlar kısa bir iz olarak tutulur; devam edilince rehbere gider.
  */
-export type DevamKaydi = {
+export type DevamKaydi = OkumaSecimi & {
   /** Okumanın kimliği: devam eden okuma aynı kimliği taşır. */
   kimlik: string;
   tur: OkumaTuru;
   rehber: string;
   niyet: string;
-  acilim?: "tek" | "uclu";
-  cekilen?: { kart: string; ters: boolean; pozisyon?: string }[];
-  atilan?: number[];
-  fincanHazir?: boolean;
   semboller: { ad: string; anlam?: string }[];
   kartlar: { kart: string; ters: boolean; pozisyon?: string }[];
   cizgiler: number[];

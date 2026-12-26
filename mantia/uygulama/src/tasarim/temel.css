@@ -89,6 +89,14 @@
   --solma: linear-gradient(180deg, #000 55%, transparent 100%);
 
   /* Gökyüzü ve kamera: iki temada da karanlık, aynı renk uzayı. */
+  --okuma-gece: #151e33;
+  --okuma-gece-doku: url("./okuma/gece.webp");
+  --okuma-keten: url("./okuma/keten.webp");
+  --okuma-kagit: #fbf5e9;
+  --okuma-alt: #fbf7ef;
+  --okuma-dugme: #101421;
+  --okuma-dugme-yazi: #f6f0e5;
+  --okuma-kart-golge: 0 6px 13px rgb(3 7 17 / 34%);
   --gok: #0b1020;
   --gok-derin: #090e1b;
   --gok-orta: #212b46;
@@ -211,6 +219,10 @@
   color-scheme: dark;
 
   --kagit: #101421;
+  --okuma-kagit: #20283a;
+  --okuma-alt: var(--kagit);
+  --okuma-dugme: var(--gok-altin);
+  --okuma-dugme-yazi: var(--ters);
   --beyaz: #1a2030;
   --murekkep: #f6f0e5;
   --ikincil: #bdc2d1;

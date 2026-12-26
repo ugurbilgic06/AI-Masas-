@@ -8,7 +8,7 @@ import type { SimgeAdi } from "../tasarim/simgeler";
 export type TurBilgisi = {
   id: OkumaTuru;
   ad: () => string;
-  /** Kartın altındaki tek satır. */
+  /** Hazırlıktaki kısa açıklama. */
   kisa: () => string;
   /** Hangi gelenekten (saygıyla anılır). */
   gelenek: () => string;
@@ -18,8 +18,6 @@ export type TurBilgisi = {
   dk: number;
   /** Hazırlık adımları. */
   hazirlik: () => string[];
-  /** Vurgu rengi. */
-  renk: string;
   simge: SimgeAdi;
   /** Yorum net bir fotoğraftan yapılır (avuç, fincan): fotoğraf okuma sürerken ekranda durur, anlatılan yer aydınlanır. */
   netFoto?: boolean;
@@ -41,7 +39,6 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Let it rest 5 to 10 minutes until cool. Your guide can set a timer for you."),
       t("Find good light. You'll show the inside of the cup from a few angles, then the saucer."),
     ],
-    renk: "#C88D62",
     simge: "fincan",
     netFoto: true,
   },
@@ -58,7 +55,6 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Swirl three times with your left hand, then turn the cup over onto the saucer and let it drain."),
       t("Turn it upright. Your guide reads from the handle around the rim and down to the bottom."),
     ],
-    renk: "#89A979",
     simge: "yaprak",
     netFoto: true,
   },
@@ -75,7 +71,6 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Lay them face down. You'll turn them over one by one in front of the camera."),
       t("No deck? Choose “Draw for me” and Mantia draws the cards."),
     ],
-    renk: "#A18BC5",
     simge: "kart",
   },
   {
@@ -91,7 +86,6 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Show each throw to the camera. Your guide records the line and builds the hexagram from the bottom up."),
       t("No coins? Choose “Throw for me”."),
     ],
-    renk: "#D1AC70",
     simge: "para",
   },
   {
@@ -107,7 +101,6 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Use the hand you write with: in palmistry it shows what you have made of your life. Your other hand shows what you were born with, and you can show it afterwards."),
       t("Only your hand is needed. Keep your face and other people out of view."),
     ],
-    renk: "#D59A86",
     simge: "el",
     netFoto: true,
     kareSaklanmaz: true,
@@ -123,7 +116,6 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Find a quiet place. This one is voice only; you can turn the camera on anytime."),
       t("Your guide knows your chart and today's transits. Ask about anything: love, work, timing, a decision."),
     ],
-    renk: "#7799CA",
     simge: "sohbet",
   },
   {
@@ -138,12 +130,13 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Mantia calculates your numbers from your birth date and full birth name. Your guide reads them with you."),
       t("Ask about this year, love, work or a decision, or just let your guide walk you through your core numbers."),
     ],
-    renk: "#C98AB0",
     simge: "sayi",
   },
 ];
 
 /** Fincana bakılan okumalar: kişi fincanı önceden hazırlamış olabilir. */
 export const fincanMi = (id: string) => id === "kahve" || id === "cay";
+
+export const gorusmeBicimi = (kamera: boolean) => kamera ? t("Camera and voice") : t("Voice only");
 
 export const turBul = (id?: string | null): TurBilgisi => TURLER.find((x) => x.id === id) ?? TURLER[0];

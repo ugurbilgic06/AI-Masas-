@@ -53,7 +53,7 @@
   addEventListener("load", async () => {
     try {
       yaz(`platform ${window.Capacitor?.getPlatform?.()}, eklenti ${!!P?.purchasePackage}, ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}`);
-      (await bekle(() => document.querySelector("button.cip.dakika:not(:disabled)"), 30))?.click();
+      (await bekle(() => document.querySelector("button.dakika:not(:disabled)"), 30))?.click();
       const al = await bekle(() => document.querySelector(".satin-al:not(:disabled)"));
       sonuc("plan ekranı açıldı", !!al, al?.innerText);
       yaz("kare planlar");

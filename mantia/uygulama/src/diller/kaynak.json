@@ -102,6 +102,10 @@
    "n": "ekran: okuma/turler.ts"
   },
   {
+   "k": "Abandon unfinished reading",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
    "k": "Abundance",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -112,6 +116,10 @@
   {
    "k": "Ace",
    "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Add a follow-up question",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Add a note: what happened next, how it felt…",
@@ -219,7 +227,7 @@
   },
   {
    "k": "All",
-   "n": "ekran: ekranlar/Defter.svelte"
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "All guides are AI voices. They know your chart and keep the same honest, gentle rules.",
@@ -291,7 +299,7 @@
   },
   {
    "k": "Ask about any card, or what they say together.",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Ask about this year, love, work or a decision, or just let your guide walk you through your core numbers.",
@@ -303,7 +311,7 @@
   },
   {
    "k": "Ask what the hexagram means for your question.",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Astronomy Engine, GeoNames, Hipparcos star data",
@@ -352,10 +360,6 @@
   {
    "k": "Before you start",
    "n": "ekran: ekranlar/Onay.svelte"
-  },
-  {
-   "k": "Before your reading",
-   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Begin",
@@ -452,6 +456,10 @@
   {
    "k": "Calm and grounded",
    "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Camera and voice",
+   "n": "ekran: okuma/turler.ts"
   },
   {
    "k": "Cancel",
@@ -583,7 +591,7 @@
   },
   {
    "k": "Close",
-   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Yaprak.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Hazirlik.svelte, tasarim/bilesenler/Yaprak.svelte"
   },
   {
    "k": "Closer look",
@@ -643,7 +651,7 @@
   },
   {
    "k": "Continue with {0}",
-   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Continue your reading",
@@ -778,10 +786,6 @@
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
   {
-   "k": "Dismiss",
-   "n": "ekran: ekranlar/Oku.svelte"
-  },
-  {
    "k": "Dispersion",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -823,7 +827,7 @@
   },
   {
    "k": "During a live reading, frames, your voice, a short summary of your chart and short notes from your recent readings go to Google Gemini through OpenRouter so your guide can answer you. Mantia doesn't record or store them. Google may keep them for up to 55 days to check for abuse. Your exact birth details stay on this phone, and you can turn the reading notes off in Settings.",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "During the reading, live video of your hand goes to Google Gemini through OpenRouter, like the other camera readings. Mantia doesn't save these images, doesn't measure your hand and doesn't make a hand print or any other biometric template. Google may keep the video for up to 55 days to check for abuse. No photo of your hand is kept in your journal or on a share card.",
@@ -851,7 +855,7 @@
   },
   {
    "k": "Edit",
-   "n": "ekran: ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Uyum.svelte"
   },
   {
    "k": "Edit birth details",
@@ -1003,7 +1007,7 @@
   },
   {
    "k": "Find good, even light. Daylight from a window is best.",
-   "n": "ekran: okuma/turler.ts"
+   "n": "ekran: ekranlar/Hazirlik.svelte, okuma/turler.ts"
   },
   {
    "k": "Finish",
@@ -1135,7 +1139,7 @@
   },
   {
    "k": "Future",
-   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte, tasarim/okuma/gorseller.ts"
   },
   {
    "k": "Gathering Together",
@@ -1159,7 +1163,7 @@
   },
   {
    "k": "Get ready",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "Goat",
@@ -1215,7 +1219,7 @@
   },
   {
    "k": "Guidance",
-   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte, tasarim/okuma/gorseller.ts"
   },
   {
    "k": "Guide remembers your readings",
@@ -1256,6 +1260,10 @@
   {
    "k": "Hexagram lines from the bottom: {0}",
    "n": "{0} = cizgiler.map((c) => (c === 7 || c === 9  · ekran: tasarim/bilesenler/AltigramCizimi.svelte"
+  },
+  {
+   "k": "Hide last reading",
+   "n": "ekran: ekranlar/Oku.svelte"
   },
   {
    "k": "Hold a question or wish in mind, swirl the cup three times and turn it upside down onto the saucer.",
@@ -1503,7 +1511,7 @@
   },
   {
    "k": "Keep your cards face down until your guide asks you to turn one over.",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Keeping Still",
@@ -1626,10 +1634,6 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
-   "k": "Live readings",
-   "n": "ekran: ekranlar/Oku.svelte"
-  },
-  {
    "k": "Live readings are paused right now. Try again in a little while.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
@@ -1743,7 +1747,7 @@
   },
   {
    "k": "Mantia is for entertainment and self-reflection. Your guide is an AI.",
-   "n": "ekran: ekranlar/Oku.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "Mantia is for reflection and entertainment. Astrology describes possibilities, not certainties.",
@@ -1759,7 +1763,7 @@
   },
   {
    "k": "Mantia needs camera and microphone access.",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "Mantia threw the coins for you. Your guide will read the hexagram with you.",
@@ -1812,6 +1816,10 @@
   {
    "k": "Mic off",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Microphone access is required.",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Microphone level",
@@ -1967,7 +1975,7 @@
   },
   {
    "k": "New reading",
-   "n": "ekran: ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Kayit.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "Next: {0}",
@@ -2111,7 +2119,7 @@
   },
   {
    "k": "Open journal",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "Opposite animals: a strong pull that needs patience.",
@@ -2175,7 +2183,7 @@
   },
   {
    "k": "Palm reading needs your consent in the app first.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: ekranlar/Hazirlik.svelte, sunucu/worker.js"
   },
   {
    "k": "Palmistry from India, China and Europe",
@@ -2191,7 +2199,7 @@
   },
   {
    "k": "Past",
-   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte, tasarim/okuma/gorseller.ts"
   },
   {
    "k": "Past · Present · Future",
@@ -2298,10 +2306,6 @@
    "n": "ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
-   "k": "Pick up your last reading",
-   "n": "ekran: ekranlar/Oku.svelte"
-  },
-  {
    "k": "Pig",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -2363,7 +2367,7 @@
   },
   {
    "k": "Present",
-   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte, tasarim/okuma/gorseller.ts"
   },
   {
    "k": "Privacy",
@@ -2436,10 +2440,6 @@
   {
    "k": "Reading ended.",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
-  },
-  {
-   "k": "Reading with you",
-   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Readings",
@@ -2515,7 +2515,7 @@
   },
   {
    "k": "Reversed",
-   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+   "n": "ekran: ekranlar/Oku.svelte, tasarim/bilesenler/HazirlikKartlari.svelte, tasarim/bilesenler/TarotKarti.svelte"
   },
   {
    "k": "Review access",
@@ -2643,7 +2643,7 @@
   },
   {
    "k": "Selene, Orion and Nova are AI voices, not people and not psychics. They can be wrong.",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "Send report",
@@ -2731,7 +2731,7 @@
   },
   {
    "k": "Show the cup, cards, coins or your open hand, never your face. Palm reading asks for its own consent first, and Mantia never reads faces.",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "Show the hand you write with, fingers slightly apart, so that it fills the picture. Light from the front, not behind.",
@@ -3511,7 +3511,7 @@
   },
   {
    "k": "This month's live minutes are used up.",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "This one is a voice conversation. Turn the camera on anytime to show something.",
@@ -3535,7 +3535,7 @@
   },
   {
    "k": "Throw the coins and show them. Line {0} of 6.",
-   "n": "{0} = d.cizgiler.length + 1 · ekran: ekranlar/Canli.svelte"
+   "n": "{0} = d.cizgiler.length + 1 | {0} = (cizgiler?.length ?? 0) + 1 · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Thursday",
@@ -3551,7 +3551,7 @@
   },
   {
    "k": "Time left {0}",
-   "n": "{0} = saat(Math.max(0, d.kalan)) · ekran: ekranlar/Canli.svelte"
+   "n": "{0} = saat(Math.max(0, d.kalan)) | {0} = saat(sn) · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Time of birth",
@@ -3607,7 +3607,7 @@
   },
   {
    "k": "Today's review minutes are used up. They renew tomorrow.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: ekranlar/Hazirlik.svelte, sunucu/worker.js"
   },
   {
    "k": "Tomorrow",
@@ -3718,6 +3718,10 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
+   "k": "Voice only",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
    "k": "Void of course until {0}",
    "n": "{0} = saatDakika(hesap.bosta.bit) · ekran: ekranlar/Bugun.svelte"
   },
@@ -3823,7 +3827,7 @@
   },
   {
    "k": "What your guide receives.",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "What's coming this month",
@@ -3896,10 +3900,6 @@
   {
    "k": "Willow",
    "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
-   "k": "With your guide",
-   "n": "ekran: ekranlar/Oku.svelte"
   },
   {
    "k": "Withdraw",
@@ -4555,7 +4555,7 @@
   },
   {
    "k": "Your free minutes are used up.",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "Your full compatibility reading",
@@ -4567,7 +4567,7 @@
   },
   {
    "k": "Your guide",
-   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Your guide is an AI.",
@@ -4595,7 +4595,7 @@
   },
   {
    "k": "Your guide remembers this reading and picks up where you left off.",
-   "n": "ekran: ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Kayit.svelte"
   },
   {
    "k": "Your guide speaks the language you choose here.",
@@ -4632,10 +4632,6 @@
   {
    "k": "Your minutes start when {0} joins.",
    "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
-  },
-  {
-   "k": "Your minutes start when {0} joins. {1} min left.",
-   "n": "{0} = rehber.ad; {1} = kalanDk · ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Your nakshatra",
@@ -4683,7 +4679,7 @@
   },
   {
    "k": "Your reading",
-   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Hazirlik.svelte, ekranlar/Kayit.svelte"
   },
   {
    "k": "Your reading has ended.",
@@ -4739,7 +4735,7 @@
   },
   {
    "k": "about {0} min",
-   "n": "{0} = tur.dk · ekran: ekranlar/Oku.svelte"
+   "n": "{0} = tur.dk · ekran: ekranlar/Hazirlik.svelte, tasarim/bilesenler/OkumaTurleri.svelte"
   },
   {
    "k": "abundance, confidence and personal power",
@@ -5283,7 +5279,7 @@
   },
   {
    "k": "{0} min",
-   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
+   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk | {0} = tur.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
   },
   {
    "k": "{0} min a month",
@@ -5295,7 +5291,7 @@
   },
   {
    "k": "{0} min left",
-   "n": "{0} = kalanDakika · ekran: ekranlar/Canli.svelte"
+   "n": "{0} = kalanDakika | {0} = Math.floor(sn / 60) · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "{0} min of live reading to try",
@@ -5351,7 +5347,7 @@
   },
   {
    "k": "{0} retrograde",
-   "n": "{0} = t(bas(c)) · ekran: ekranlar/Oku.svelte"
+   "n": "{0} = t(c.charAt(0).toUpperCase() + c.slice(1) · ekran: ekranlar/Oku.svelte"
   },
   {
    "k": "{0} solar eclipse",
@@ -5383,11 +5379,11 @@
   },
   {
    "k": "{0} · {1}",
-   "n": "{0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad | {0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Kurulum.svelte, ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "{0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Kurulum.svelte, ekranlar/OkumaSonu.svelte, paylasim/icerik.ts"
   },
   {
    "k": "{0} · {1} min",
-   "n": "{0} = planAdi(durum.plan); {1} = kalanDk ?? 0 · ekran: ekranlar/Oku.svelte"
+   "n": "{0} = planAdi(durum.plan); {1} = kalanDk · ekran: ekranlar/Oku.svelte"
   },
   {
    "k": "{0}'s chart",

@@ -2,7 +2,7 @@
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
 import { MediaQuery } from "svelte/reactivity";
-import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type DevamKaydi, type Dogum, type Kayit, type Kisi, type OkumaTuru } from "./depo";
+import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type DevamKaydi, type Dogum, type Kayit, type Kisi, type OkumaSecimi, type OkumaTuru } from "./depo";
 import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, portreGetir, sunucudaSil, uyumGetir, yorumGetir, type Durum, type Portre } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
@@ -12,7 +12,7 @@ import { yasDenetle, yasUnut, type YasKarari } from "./yas";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
 import { turBul, type TurBilgisi } from "../okuma/turler";
 import { rehberBul } from "../okuma/rehberler";
-import { kartAdiEn } from "../okuma/tarot";
+import { kartAdiEn, kayitliAcilim } from "../okuma/tarot";
 import { altigram, type Cizgi } from "../okuma/iching";
 import { haritaOzeti, kisiHesapla, portreGirdisi, type KisiHaritasi } from "../gok/kisi";
 import { ayDurumu, gokOzeti, transitOzeti, yilOzeti } from "../gok/gunluk";
@@ -24,7 +24,18 @@ import { dil, t } from "../dil/dil";
 export type Ekran =
   | "oku" | "bugun" | "harita" | "defter" | "sen"
   | "kurulum" | "hazirlik" | "okuma" | "son" | "abonelik" | "gokyuzu" | "uyum" | "kisi" | "kayit";
-export type Panel = "bildir" | "rehberSec" | "dakika" | "dil" | "inceleme" | null;
+export type Panel = "bildir" | "rehberSec" | "dakika" | "dil" | "inceleme" | "turler" | "adimlar" | "izin" | "kart" | null;
+
+/** Yalnız hazırlık ve onun açtığı alt sayfalar boyunca bellekte kalır. */
+type Hazirlik = {
+  devam?: DevamKaydi;
+  kaynak?: "yarim" | "son" | "defter";
+  rehber?: string;
+  soru: string;
+  acilim: "tek" | "uclu";
+  benimIcin: boolean;
+  fincanHazir: boolean;
+};
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["oku", "bugun", "harita", "defter", "sen"] as const;
 export type Sekme = (typeof SEKMELER)[number];
@@ -40,6 +51,7 @@ export const ui = $state({
   sekme: "oku" as Sekme,
   /** Hazırlık ve okuma ekranının türü. */
   tur: null as TurBilgisi | null,
+  hazirlik: null as Hazirlik | null,
   /** Açık defter kaydı (kayit ekranı) ya da uyum kişisi. */
   kayitId: null as string | null,
   kisiId: null as string | null,
@@ -123,6 +135,8 @@ export function gorunumSec(g: "sistem" | "acik" | "koyu") {
 // ---------- gezinti ----------
 export function git(ekran: Ekran) {
   ui.panel = null;
+  if (ekran !== "hazirlik" && ekran !== "abonelik" && ekran !== "kayit") ui.hazirlik = null;
+  if (ekran === "oku") okuma.sonuc = null;
   ui.ekran = ekran;
   if (sekmeMi(ekran)) ui.sekme = ekran;
 }
@@ -151,11 +165,14 @@ export function basaKaydir(ad: string) {
 export function geri() {
   if (ui.panel) return void (ui.panel = null);
   if (ui.ekran === "okuma" && okuma.etkin) return okuma.etkin.bitir(null, "kullanici");
-  if (ui.ekran === "abonelik") return git(okuma.sonuc ? "son" : ui.sekme);
+  if (ui.ekran === "abonelik") return git(ui.hazirlik ? "hazirlik" : okuma.sonuc ? "son" : ui.sekme);
   if (ui.ekran === "hazirlik" || ui.ekran === "son") return git("oku");
   if (ui.ekran === "gokyuzu") return git("harita");
   if (ui.ekran === "uyum" || ui.ekran === "kisi") return git("sen");
-  if (ui.ekran === "kayit") return git("defter");
+  if (ui.ekran === "kayit") {
+    if (ui.hazirlik && defter().some((k) => k.id === ui.kayitId)) return git("hazirlik");
+    return git(ui.sekme === "oku" || ui.hazirlik ? "oku" : "defter");
+  }
   if (ui.ekran === "kurulum") return profilVar() ? git("sen") : kucult();
   if (ui.ekran !== "oku") return git("oku");
   kucult();
@@ -195,6 +212,7 @@ export function ayarYaz<K extends keyof Kayit["ayar"]>(a: K, v: Kayit["ayar"][K]
 }
 
 export function rehberSec(id: string) {
+  if (ui.ekran === "hazirlik" && ui.hazirlik) ui.hazirlik.rehber = id;
   kayit.ayar.rehber = id;
   kaydet();
 }
@@ -272,8 +290,9 @@ export async function portreYaz(): Promise<{ ok: boolean; neden?: string }> {
 
 // ---------- okuma ----------
 /** Okuma türünü seçer, hazırlık ekranını açar. */
-export function hazirlikAc(tur: OkumaTuru) {
+export function hazirlikAc(tur: OkumaTuru, devam?: DevamKaydi, kaynak?: Hazirlik["kaynak"]) {
   ui.tur = turBul(tur);
+  ui.hazirlik = { devam, kaynak, rehber: devam?.rehber, soru: "", acilim: "uclu", benimIcin: false, fincanHazir: true };
   git("hazirlik");
 }
 
@@ -315,8 +334,10 @@ export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
 export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   if (okuma.etkin) return;
+  if (!defterBaglantisiGecerli(s.devam?.defterId)) return suresiGecti();
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     okuma.sonuc = { kod: "kota", neden: null, sureDk: 0, kare: null, sonNot: null, ozet: null, semboller: [], kartlar: [], cizgiler: [], bolumler: [], iz: [] };
+    okuma.defterId = s.devam?.defterId ?? null;
     // Devam denemesiyse dakika alınınca aynı okuma sürdürülebilsin.
     okuma.kimlik = s.devam?.kimlik ?? null;
     okuma.rehberId = s.devam?.rehber ?? null;
@@ -329,6 +350,12 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   const d = s.devam;
   const kimlik = d?.kimlik ?? rastgeleId();
   let defterId = d?.defterId;
+  const secim = (): OkumaSecimi => ({
+    ...(s.acilim && { acilim: s.acilim }),
+    ...(s.cekilen?.length && { cekilen: s.cekilen }),
+    ...(s.atilan?.length && { atilan: s.atilan }),
+    ...(s.fincanHazir != null && { fincanHazir: o.fincanHazir }),
+  });
   const o: Okuma = new Okuma(tur, {
     cihaz: kayit.cihaz,
     ayar: kayit.ayar,
@@ -357,15 +384,13 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
         }
       : undefined,
     devamYaz: (x) => {
+      if (!defterBaglantisiGecerli(defterId)) return;
       kayit.devam = {
         kimlik,
         tur: tur.id,
         rehber: o.rehberId,
         niyet: s.niyet,
-        ...(s.acilim ? { acilim: s.acilim } : {}),
-        ...(s.cekilen?.length ? { cekilen: s.cekilen } : {}),
-        ...(s.atilan?.length ? { atilan: s.atilan } : {}),
-        ...(s.fincanHazir ? { fincanHazir: true } : {}),
+        ...secim(),
         ...x,
         ...(defterId ? { defterId } : {}),
         t: Date.now(),
@@ -374,7 +399,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
     },
     kaydet,
     bitti: (sonuc) => {
-      defterId = okumaBitti(sonuc, defterId, { niyet: s.niyet, rehber: o.rehberId });
+      defterId = okumaBitti(sonuc, defterId, { niyet: s.niyet, rehber: o.rehberId, secim: secim() });
       if (kayit.devam?.kimlik === kimlik && defterId) {
         kayit.devam.defterId = defterId;
         kaydet();
@@ -396,15 +421,17 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
 }
 
 /** Okuma bitti: deftere yazılır (devam eden okumada önceki kayıt güncellenir). Defter kaydının kimliğini döndürür. */
-function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: string; rehber: string }): string | undefined {
+function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: string; rehber: string; secim: OkumaSecimi }): string | undefined {
   const tur = okuma.etkin?.tur ?? ui.tur;
   const o = okuma.etkin;
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (o && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(o.kalan));
   okuma.etkin = null;
   const icerik = !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.bolumler.length || s.sureDk >= 2);
-  if (tur && icerik && oncekiKayit && defter().some((k) => k.id === oncekiKayit)) okuma.defterId = defterGuncelle(oncekiKayit, s);
-  else okuma.defterId = tur && icerik ? defterEkle(tur.id, s, ek.niyet, ek.rehber) : null;
+  // Bağlı kayıt arada silindiyse bitiş bildirimi yeni bir kayıt açmamalı.
+  if (!tur || !icerik) okuma.defterId = null;
+  else if (oncekiKayit) okuma.defterId = defterGuncelle(oncekiKayit, s, ek.rehber, ek.secim);
+  else okuma.defterId = defterEkle(tur.id, s, ek.niyet, ek.rehber, ek.secim);
   okuma.sonuc = s;
   git("son");
   window.setTimeout(() => void durumYenile(), 1500);
@@ -414,23 +441,78 @@ function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: stri
 // ---------- kaldığın yerden devam ----------
 /** Yarıda kalan okuma bu kadar süre sürdürülebilir. */
 export const DEVAM_MS = 30 * 60_000;
+export const SON_OKUMA_MS = 7 * 86_400_000;
 
-/** Sürdürülebilecek yarım okuma (okuma sürerken ya da süresi geçtiyse yok). */
-export function devamKaydi(): DevamKaydi | null {
-  const d = kayit.devam;
-  if (!d || okuma.etkin) return null;
-  return Date.now() - d.t <= DEVAM_MS ? d : null;
+// İlk kez yarıda kalan okumalar henüz Defter'e yazılmamış olabilir.
+function defterBaglantisiGecerli(id?: string) {
+  return id == null || defter().some((k) => k.id === id && okumaKaydiMi(k));
 }
 
-/** Kaldığın yerden devam: dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
+function devamGecerli(d: DevamKaydi, simdi: number) {
+  return simdi - d.t <= DEVAM_MS && defterBaglantisiGecerli(d.defterId);
+}
+
+/** Sürdürülebilecek yarım okuma (okuma sürerken ya da süresi geçtiyse yok). */
+export function devamKaydi(simdi = Date.now()): DevamKaydi | null {
+  const d = kayit.devam;
+  return d && !okuma.etkin && devamGecerli(d, simdi) ? d : null;
+}
+
+function suresiGecti() {
+  if (kayit.devam && !devamGecerli(kayit.devam, Date.now())) devamiBirak();
+  if (ui.ekran === "hazirlik") git("oku");
+  bildir(t("That reading can't be continued anymore. Start a new one anytime."), 4500);
+}
+
+/** Okuma sonundaki yeniden bağlanma aynı oturuma doğrudan döner. */
 export function okumayaDevam() {
+  if (okuma.etkin) return;
   const d = devamKaydi();
-  if (!d) {
-    devamiBirak();
-    bildir(t("That reading can't be continued anymore. Start a new one anytime."), 4500);
-    return;
+  if (!d) return suresiGecti();
+  devamBaslat(d);
+}
+
+function devamBaslat(d: DevamKaydi) {
+  okumaBaslat(turBul(d.tur), {
+    niyet: d.niyet,
+    acilim: d.tur === "tarot" ? kayitliAcilim(d) ?? "uclu" : d.acilim,
+    cekilen: d.cekilen as Kart[] | undefined,
+    atilan: d.atilan as Cizgi[] | undefined, fincanHazir: d.fincanHazir, devam: d,
+  });
+}
+
+/** Ana ekranda görülen önerinin yerine fark ettirmeden başka bir oturumu açma. */
+export function oneriyiAc(k: DevamKaydi | DefterKaydi) {
+  if ("kimlik" in k) {
+    const d = devamKaydi();
+    if (!d || d.kimlik !== k.kimlik) return suresiGecti();
+    hazirlikAc(d.tur, d, "yarim");
+  } else {
+    if (sonOkuma()?.id !== k.id) return suresiGecti();
+    defterdenDevam(k.id, "son");
   }
-  okumaBaslat(turBul(d.tur), { niyet: d.niyet, acilim: d.acilim, cekilen: d.cekilen as Kart[] | undefined, atilan: d.atilan as Cizgi[] | undefined, fincanHazir: d.fincanHazir, devam: d });
+}
+
+/** Kullanıcı hazırlıkta beklemiş, kaydı silmiş ya da notunu değiştirmiş olabilir. */
+export function hazirliktanDevam() {
+  const h = ui.hazirlik;
+  if (!h?.devam || okuma.etkin || servisMesaji()) return;
+  const onceki = h.devam;
+  let d: DevamKaydi;
+  if (h.kaynak === "yarim") {
+    const yarim = devamKaydi();
+    if (!yarim || yarim.kimlik !== onceki.kimlik) return suresiGecti();
+    d = yarim;
+  } else {
+    const k = h.kaynak === "son" ? sonOkuma() : defter().find((x) => x.id === onceki.defterId);
+    if (!k || k.id !== onceki.defterId || !okumaKaydiMi(k)) return suresiGecti();
+    d = defterTohumu(k, onceki.kimlik);
+  }
+  if (d.tur === "el" && (elKapali() || !kayit.elOnay)) return;
+  // Niyet alanı ilk soruya ait. Ek soru, izde son kullanıcı iletisi olarak rehbere gider.
+  const soru = h.soru.trim().slice(0, 300);
+  const iz = soru ? [...d.iz, `- The person's follow-up question: "${tekSatir(soru, 300)}"`] : d.iz;
+  devamBaslat({ ...d, rehber: h.rehber ?? d.rehber, iz });
 }
 
 /** Yarım okumanın kaydını siler (kullanıcı vazgeçti ya da süresi geçti). */
@@ -528,20 +610,31 @@ export const hafizaVar = () => kayit.ayar.hafiza !== false && defter().some(okum
 /** Defterdeki okumaya devam edilebilir mi. */
 export const devamEdilebilir = (k: DefterKaydi | null) => !!k && okumaKaydiMi(k);
 
-/**
- * Defterdeki bir okumaya sonradan devam (süre sınırı yok): rehber o okumanın izini, bulunanlarını ve özetini
- * bilerek sürdürür; aynı defter kaydı güncellenir. Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar).
- */
-export function defterdenDevam(id: string) {
+/** Defterden girişte yedi gün sınırı yok. Aynı kaydın yarımı varsa zamanlayıcılarıyla sürer. */
+export function defterdenDevam(id: string, kaynak: "defter" | "son" = "defter") {
   const k = defter().find((x) => x.id === id);
   if (!k || !okumaKaydiMi(k)) return;
-  // 30 dakikalık yarım okuma bu kayda aitse o (zamanlayıcılarıyla birlikte) sürer.
-  if (devamKaydi()?.defterId === id) return okumayaDevam();
+  const taslak = ui.hazirlik?.devam?.defterId === id ? ui.hazirlik : null;
+  const yarim = devamKaydi();
+  if (yarim?.defterId === id) {
+    if (taslak?.kaynak === "yarim" && taslak.devam?.kimlik === yarim.kimlik) return git("hazirlik");
+    return hazirlikAc(yarim.tur, yarim, "yarim");
+  }
+  if (taslak?.kaynak === "defter" || (taslak?.kaynak === "son" && sonOkuma()?.id === id)) return git("hazirlik");
+  const d = defterTohumu(k, rastgeleId());
+  hazirlikAc(d.tur, d, kaynak);
+}
+
+function defterTohumu(k: DefterKaydi, kimlik: string): DevamKaydi {
   const iz = (k.iz ?? []).slice(-12);
   if (k.ozet) iz.push(`- The summary saved at the end of that reading: "${tekSatir(k.ozet, 500)}"`);
   if (k.not) iz.push(`- The person's note about it afterwards: "${tekSatir(k.not, 200)}"`);
-  const tohum: DevamKaydi = {
-    kimlik: rastgeleId(),
+  return {
+    kimlik,
+    acilim: kayitliAcilim(k),
+    cekilen: k.cekilen,
+    atilan: k.atilan,
+    fincanHazir: k.fincanHazir,
     tur: k.tur as OkumaTuru,
     rehber: rehberBul(k.rehber ?? kayit.ayar.rehber).id,
     niyet: k.niyet ?? "",
@@ -558,16 +651,14 @@ export function defterdenDevam(id: string) {
     t: sonEtkinlik(k),
     bitti: true,
   };
-  okumaBaslat(turBul(k.tur), { niyet: tohum.niyet, devam: tohum });
 }
 
 /** Ana sayfadaki "son okumana devam et" kartı: son 7 günün en yeni okuması (30 dk'lık yarım okuma yoksa, kapatılmadıysa). */
-export function sonOkuma(): DefterKaydi | null {
-  if (okuma.etkin || devamKaydi()) return null;
-  const simdi = Date.now();
+export function sonOkuma(simdi = Date.now()): DefterKaydi | null {
+  if (okuma.etkin || devamKaydi(simdi)) return null;
   let en: DefterKaydi | null = null;
   for (const k of defter()) {
-    if (!okumaKaydiMi(k) || simdi - sonEtkinlik(k) > 7 * 86_400_000) continue;
+    if (!okumaKaydiMi(k) || simdi - sonEtkinlik(k) > SON_OKUMA_MS) continue;
     if (!en || sonEtkinlik(k) > sonEtkinlik(en)) en = k;
   }
   return en && en.id !== kayit.sonGizli ? en : null;
@@ -587,11 +678,12 @@ const IZ_KAYIT = 40;
 const BOLUM_KAYIT = 100;
 
 /** Devam eden okumanın defter kaydı: bulunanlar ve süre yenilenir, yeni özet ve fotoğraf eskisinin yerine geçer. */
-function defterGuncelle(id: string, s: Sonuc): string {
+function defterGuncelle(id: string, s: Sonuc, rehber: string, secim: OkumaSecimi): string | null {
   const k = defter().find((x) => x.id === id);
-  if (!k) return id;
+  if (!k) return null;
   k.dk = Math.max(k.dk ?? 0, s.sureDk);
   k.son = Date.now();
+  Object.assign(k, secim, { rehber });
   if (s.ozet) k.ozet = s.ozet;
   if (s.iz.length) k.iz = s.iz;
   if (s.semboller.length) k.semboller = s.semboller;
@@ -606,8 +698,9 @@ function defterGuncelle(id: string, s: Sonuc): string {
   return id;
 }
 
-export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: string): string {
+export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: string, secim?: OkumaSecimi): string {
   const k: DefterKaydi = {
+    ...secim,
     id: rastgeleId(),
     tur,
     zaman: Date.now(),
@@ -647,6 +740,12 @@ export function kayitNotu(id: string, not: string) {
 
 export function defterSil(id: string) {
   kayit.defter = defter().filter((x) => x.id !== id);
+  if (kayit.devam?.defterId === id) delete kayit.devam;
+  if (kayit.sonGizli === id) delete kayit.sonGizli;
+  if (ui.hazirlik?.devam?.defterId === id) {
+    ui.hazirlik = null;
+    if (ui.ekran === "hazirlik") git("oku");
+  }
   kareSil(id);
   kaydet();
   bildir(t("Deleted."));
@@ -733,8 +832,8 @@ export async function baslat() {
     void yasBak();
   });
   void acilisSay();
-  // Süresi geçen yarım okuma kaydı silinir.
-  if (kayit.devam && Date.now() - kayit.devam.t > DEVAM_MS) devamiBirak();
+  // Eski sürümde Defter'den silinmiş bir okumanın yarımı da kalmış olabilir.
+  if (kayit.devam && !devamGecerli(kayit.devam, Date.now())) devamiBirak();
   if (kayit.onay && !profilVar()) ui.ekran = "kurulum";
   await durumYenile();
   ui.yuklendi = true;
@@ -782,7 +881,7 @@ export async function planBekle(durumYaz: (m: string) => void, dakikaMi = false)
     await durumYenile(true);
     if (dakikaMi ? (durum.kalan_sn ?? 0) > once : aboneMi()) {
       bildir(dakikaMi ? t("Minutes added. Enjoy your reading!") : t("{0} is active. Welcome!", planAdi(durum.plan)));
-      git(okuma.sonuc ? "son" : ui.sekme);
+      git(ui.hazirlik ? "hazirlik" : okuma.sonuc ? "son" : ui.sekme);
       return true;
     }
     await bekle(2500);
