@@ -44,8 +44,7 @@
     if (!hazir || !yer) return;
     const k = kisiKaydet({ ...(eski ? { id: eski.id } : {}), ad, iliski, dogum: { tarih, saat: saatYok ? null : saat, yer: $state.snapshot(yer) as Yer } });
     ui.kisiId = k.id;
-    if (eski) geri();
-    else git("uyum");
+    git("uyum");
   }
 
   function sil() {
@@ -80,8 +79,7 @@
       {/each}
     </div>
 
-    <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer kimin="onun" />
-    {#if tarihHatasi}<p class="hata">{tarihHatasi}</p>{/if}
+    <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer kimin="onun" hata={tarihHatasi} />
 
     <p class="alan-notu gizlilik"><Simge ad="kilit" boyut={15} />{t("Only stored on this phone. Ask before adding someone's details.")}</p>
 
@@ -139,13 +137,6 @@
   box-shadow: var(--secim-golge);
   color: var(--vurgu-yazi);
   font-weight: 710;
-}
-
-.hata {
-  margin-top: 0.625rem;
-  color: var(--tehlike);
-  font-size: 1rem;
-  font-weight: 600;
 }
 
 .gizlilik {

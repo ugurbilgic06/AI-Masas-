@@ -241,7 +241,10 @@ export function donusAnlari(natal: Harita, c: Cisim, bas: Date, gun: number): Da
 
 /** Sonraki Güneş dönüşü: Güneş'in doğumdaki boylamına döndüğü ilk an (doğum günü haritası). */
 export function gunesDonusu(natal: Harita, an: Date): Date | null {
-  const t = A.SearchSunLongitude(natal.cisimler.sun.boylam, A.MakeTime(an), 370);
+  const hedef = natal.cisimler.sun.boylam;
+  // Bir yıldan uzun aralıkta iki dönüş olabilir ve arama yakındakini atlar: yalnız beklenen günün çevresine bakılır.
+  const kalan = (norm360(hedef - boylam("sun", an)) / 360) * 365.2422;
+  const t = A.SearchSunLongitude(hedef, A.MakeTime(new Date(an.getTime() + Math.max(0, kalan - 5) * GUN)), 12);
   return t ? t.date : null;
 }
 

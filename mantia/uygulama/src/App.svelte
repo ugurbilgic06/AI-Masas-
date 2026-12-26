@@ -26,10 +26,19 @@
   import DilPaneli from "./paneller/DilPaneli.svelte";
   import IncelemePaneli from "./paneller/IncelemePaneli.svelte";
   import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kapaliIncelemeGirisi, kayit, okuma, panelAc, sekmeMi, ui, yasBak } from "./cekirdek/uygulama.svelte";
-  import { GECE_ZEMIN, GOK_CUBUK, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
+  import { ciftDokunusDenetimi, GECE_ZEMIN, GOK_CUBUK, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
 
   onMount(() => void baslat());
+
+  // Tür seçiminin veya hazırlığı geçmenin ikinci dokunuşu yeni ekrandaki başlatma düğmesine denk gelebilir.
+  const ciftDokunus = ciftDokunusDenetimi();
+  function okumaBaslangici(e: MouseEvent) {
+    if (ciftDokunus(e) && e.target instanceof Element && e.target.closest("[data-okuma-baslat]")) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }
 
   /** Klavye açılınca ekran kısalır (iPhone'da App.swift): yazılan alan görünür kalsın. Pencerenin resize olayı buna yetmez,
    *  iOS 27'de ekranın boyu (dvh) ondan sonra değişir: alanı içeren kutuların boyu izlenir. */
@@ -64,7 +73,7 @@
   });
 </script>
 
-<svelte:window onfocusin={yaziliyor} onfocusout={yaziliyor} />
+<svelte:window onfocusin={yaziliyor} onfocusout={yaziliyor} onclickcapture={okumaBaslangici} />
 
 <div class="kok">
   {#if ekran === "onay"}

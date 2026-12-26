@@ -219,6 +219,65 @@ describe("Okuma ve hazırlık", () => {
     }
   });
 
+  it("hazırlık açıldığı sekmeye veya kayda döner, kayıtla arasında döngü oluşmaz", () => {
+    git("harita");
+    hazirlikAc("harita");
+    geri();
+    expect(ui.ekran).toBe("harita");
+    for (const sekme of ["oku", "defter"] as const) {
+      git(sekme);
+      ui.kayitId = eski.id;
+      git("kayit");
+      defterdenDevam(eski.id);
+      git("abonelik");
+      geri();
+      expect(ui.ekran).toBe("hazirlik");
+      geri();
+      expect(ui.ekran).toBe("kayit");
+      expect(ui.kayitId).toBe(eski.id);
+      geri();
+      expect(ui.ekran).toBe(sekme);
+    }
+  });
+
+  it("rehber katılmadan çıkınca otomatik kartlar veya atışlar Defter'e ve ana ekrana düşmez", () => {
+    for (const tur of ["tarot", "iching"] as const) {
+      hazirlikAc(tur);
+      okumaBaslat(turBul(tur), tur === "tarot" ? { niyet: "", cekilen: kartlar } : { niyet: "", atilan: [6, 7, 8, 9, 7, 8] });
+      expect(okuma.etkin?.sesli).toBe(true);
+      geri();
+      expect(okuma.sonuc).toMatchObject({ sureDk: 0, kartlar: [], cizgiler: [] });
+      expect(okuma.defterId).toBeNull();
+      expect(defter()).toEqual([eski]);
+      expect(devamKaydi()).toBeNull();
+      expect(sonOkuma()?.id).toBe(eski.id);
+    }
+  });
+
+  it("çağrı öncesi izin hatası kartları kaydetmez, devamdan vazgeçmek eski kaydı değiştirmez", () => {
+    okumaBaslat(turBul("tarot"), { niyet: "", cekilen: kartlar });
+    okuma.etkin!.bitir(null, "izin");
+    expect(defter()).toEqual([eski]);
+    git("oku");
+    oneriyiAc(sonOkuma()!);
+    hazirliktanDevam();
+    geri();
+    expect(okuma.defterId).toBe(eski.id);
+    expect(okuma.sonuc?.kartlar).toEqual(kartlar);
+    expect(defter()).toEqual([eski]);
+  });
+
+  it("yeniden denerken tür değişse bile geri tuşu önceki okumanın sonucuna döner", () => {
+    okumaBaslat(turBul("kahve"), { niyet: "" });
+    okuma.etkin!.bitir(null, "izin");
+    hazirlikAc("kahve");
+    hazirlikAc("tarot");
+    geri();
+    expect(ui.ekran).toBe("son");
+    expect(ui.tur?.id).toBe("kahve");
+    expect(okuma.sonuc?.kod).toBe("izin");
+  });
+
   it("30. dakikada yarım öncelikli. Başlatmadan süre aşılırsa başka kaydı başlatmaz", () => {
     kayit.devam = structuredClone(yarim);
     expect(sonOkuma()).toBeNull();

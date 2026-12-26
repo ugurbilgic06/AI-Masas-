@@ -5,8 +5,8 @@
   import { dil, t } from "../dil/dil";
   import { ondalik, yuzde } from "../dil/sayi";
   import { saatDakika, tarih } from "../dil/tarih";
-  import { aboneMi, benimHaritam, git, gunlukYorum, isaretAdi, kaydirmaYeri, kayit, kisiselYorum, satisMumkun } from "../cekirdek/uygulama.svelte";
-  import { tarihYaz } from "../cekirdek/yardimci";
+  import { aboneMi, benimHaritam, git, gunlukYorum, gunuIzle, isaretAdi, kaydirmaYeri, kayit, kisiselYorum, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { gunFarki, tarihYaz } from "../cekirdek/yardimci";
   import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type AnaEvre, type Durus, type Giris, type Transit, type Tutulma } from "../gok/gunluk";
   import { kisiselDongu, melekSayisi } from "../gok/sayi";
   import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, isaretBul, type Isaret } from "../gok/temel";
@@ -18,8 +18,8 @@
   import { sigdir } from "../tasarim/sigdir";
   import { gunlukPaylasimi } from "../paylasim/icerik";
 
-  const simdi = new Date();
-  const ay = ayDurumu(simdi);
+  let simdi = $state(new Date());
+  const ay = $derived(ayDurumu(simdi));
   const k = benimHaritam();
   const gunesIsareti: Isaret | null = k ? k.harita.cisimler.sun.isaret : null;
   let secilenIsaret = $state<Isaret>(gunesIsareti ?? isaretBul(0));
@@ -27,7 +27,6 @@
 
   const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   const gunVeSaat = (d: Date) => t("{0}, {1}", tarih(d, { weekday: "short", day: "numeric", month: "short" }), saatDakika(d));
-  const gunKaldi = (d: Date) => Math.max(0, Math.ceil((d.getTime() - simdi.getTime()) / 86_400_000));
 
   // Ağır hesaplar ilk çizimden sonra.
   let hesap = $state<{
@@ -48,17 +47,21 @@
   let yorum = $state<{ baslik?: string; metin?: string; kisisel: boolean } | null>(null);
   let yorumYukleniyor = $state(true);
   let yorumHatasi = $state("");
+  let yorumNo = 0;
 
   async function yorumYukle() {
+    const no = ++yorumNo;
     yorumYukleniyor = true;
     yorumHatasi = "";
     if (k && aboneMi()) {
       const r = await kisiselYorum();
+      if (no !== yorumNo) return;
       if (r.ok && r.metin) yorum = { baslik: r.baslik, metin: r.metin, kisisel: true };
       else yorumHatasi = r.neden ?? t("Couldn't write your reading right now. Try again in a moment.");
     }
     if (!yorum) {
       const r = await gunlukYorum(isaret);
+      if (no !== yorumNo) return;
       yorum = r?.metin ? { baslik: r.baslik, metin: r.metin, kisisel: false } : null;
     }
     yorumYukleniyor = false;
@@ -75,28 +78,40 @@
     await yorumYukle();
   }
 
-  onMount(() => {
-    const z = window.setTimeout(() => {
+  let hesapZ: number;
+  function gunuYenile(an: Date) {
+    simdi = an;
+    clearTimeout(hesapZ);
+    hesapZ = window.setTimeout(() => {
+      // Bugünün olayları saatleri geçse de takvimde kalsın.
+      const gunBasi = new Date(an.getFullYear(), an.getMonth(), an.getDate());
       hesap = {
-        giris: ayGirisi(simdi),
-        bosta: bostaAy(simdi),
-        geri: geriGidenler(simdi),
-        durus: duruslar(simdi, 60),
-        gir: girisler(simdi, 30, ["sun", "mercury", "venus", "mars", "jupiter", "saturn"]),
-        evre: sonrakiEvreler(simdi, 4),
-        tutulma: tutulmalar(simdi, 365).slice(0, 4),
-        transit: k ? transitler(k.harita, simdi) : [],
-        saturn: k ? saturnDonusu(k.harita, simdi) : null,
-        donus: k ? gunesDonusu(k.harita, simdi) : null,
+        giris: ayGirisi(an),
+        bosta: bostaAy(an),
+        geri: geriGidenler(an),
+        durus: duruslar(gunBasi, 60),
+        gir: girisler(gunBasi, 30, ["sun", "mercury", "venus", "mars", "jupiter", "saturn"]),
+        evre: sonrakiEvreler(gunBasi, 4),
+        tutulma: tutulmalar(gunBasi, 365).slice(0, 4),
+        transit: k ? transitler(k.harita, an) : [],
+        saturn: k ? saturnDonusu(k.harita, an) : null,
+        donus: k ? gunesDonusu(k.harita, gunBasi) : null,
       };
     }, 30);
-    void yorumYukle();
-    return () => clearTimeout(z);
+    yenidenDene();
+  }
+
+  onMount(() => {
+    const durdur = gunuIzle(gunuYenile);
+    return () => {
+      durdur();
+      clearTimeout(hesapZ);
+    };
   });
 
   // Numeroloji
   const dogum = kayit.profil?.dogum ? tarihCoz(kayit.profil.dogum.tarih) : null;
-  const dongu = dogum ? kisiselDongu(dogum.ay, dogum.gun, { yil: simdi.getFullYear(), ay: simdi.getMonth() + 1, gun: simdi.getDate() }) : null;
+  const dongu = $derived(dogum ? kisiselDongu(dogum.ay, dogum.gun, { yil: simdi.getFullYear(), ay: simdi.getMonth() + 1, gun: simdi.getDate() }) : null);
 
   // Melek sayısı
   let melekGirdi = $state("");
@@ -241,10 +256,11 @@
         {/if}
 
         {#if hesap.donus}
+          {const kaldi = $derived(gunFarki(hesap.donus, simdi))}
           <div class="ozel yuzey">
             <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL.sun}</span>
             <div>
-              <b>{gunKaldi(hesap.donus) === 0 ? t("Happy solar return!") : t("Solar return in {0} days", gunKaldi(hesap.donus))}</b>
+              <b>{kaldi <= 0 ? t("Happy solar return!") : kaldi === 1 && dil() === "en" ? t("Solar return tomorrow") : t("Solar return in {0} days", kaldi)}</b>
               <small>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</small>
             </div>
           </div>

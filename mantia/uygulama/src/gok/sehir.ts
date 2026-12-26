@@ -53,6 +53,23 @@ export async function sehirAra(sorgu: string, sinir = 8, dil = "en"): Promise<Se
   return sehirBul(d, sorgu, sinir, dil);
 }
 
+/** Her arama kutusu kendi sırasını tutar. Kısa veya boş sorgu da yoldaki yanıtı geçersiz kılar. */
+export function sehirAramasi(goster: (sonuclar: Sehir[]) => void) {
+  let sira = 0;
+  let zamanlayici: ReturnType<typeof setTimeout>;
+  return (sorgu: string, dil: string) => {
+    const no = ++sira;
+    clearTimeout(zamanlayici);
+    const s = sorgu.trim();
+    if (s.length < 2) return false;
+    zamanlayici = setTimeout(async () => {
+      const r = await sehirAra(s, 8, dil).catch(() => []);
+      if (no === sira) goster(r);
+    }, 140);
+    return true;
+  };
+}
+
 export function sehirBul(d: Dizin, sorgu: string, sinir = 8, dil = "en"): Sehir[] {
   const [adKismi, ...geri] = sorgu.split(",");
   const ad = sadelestir(adKismi);

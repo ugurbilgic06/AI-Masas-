@@ -11,6 +11,16 @@ export const jsonCoz = (ham: string) => JSON.parse(ham.replaceAll("ดูดว�
 
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 
+/** Ekran değişse de aynı yerdeki ikinci dokunuşu tanır. Klavye ve ekran okuyucu tıklamalarını saymaz. */
+export function ciftDokunusDenetimi() {
+  let onceki: { x: number; y: number; an: number } | null = null;
+  return ({ clientX: x, clientY: y, timeStamp: an, detail }: Pick<MouseEvent, "clientX" | "clientY" | "timeStamp" | "detail">) => {
+    const ilk = onceki;
+    onceki = detail ? { x, y, an } : null;
+    return !!ilk && !!onceki && an - ilk.an < 500 && Math.hypot(x - ilk.x, y - ilk.y) < 30;
+  };
+}
+
 /** Türkiye günü (UTC+3, yaz saati yok): sunucunun günlük sayaçlarının ve Vardan panelinin günü. */
 export const trGunu = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
 
@@ -109,10 +119,15 @@ export function hatirlatmaZamani(simdi: Date): Date {
   return z;
 }
 
-/** "Bugün", "Yarın" ya da gün adı (takvim gününe göre; yaz saati geçişinde de doğru). */
-export function gunAdi(z: Date, simdi: Date): string {
+/** z'nin günü simdi'nin gününden kaç takvim günü sonra (yaz saati geçişinde de doğru). */
+export function gunFarki(z: Date, simdi: Date): number {
   const gun = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const fark = Math.round((gun(z) - gun(simdi)) / 86_400_000);
+  return Math.round((gun(z) - gun(simdi)) / 86_400_000);
+}
+
+/** "Bugün", "Yarın" ya da gün adı (takvim gününe göre). */
+export function gunAdi(z: Date, simdi: Date): string {
+  const fark = gunFarki(z, simdi);
   if (fark === 0) return t("Today");
   if (fark === 1) return t("Tomorrow");
   return tarih(z, { weekday: "long" });

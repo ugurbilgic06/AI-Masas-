@@ -1,8 +1,19 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { duz, ilkBuyuk, jsonCoz, numaralar } from "../src/cekirdek/yardimci";
+import { ciftDokunusDenetimi, duz, gunFarki, ilkBuyuk, jsonCoz, numaralar } from "../src/cekirdek/yardimci";
 import { dilKur } from "../src/dil/dil";
 
 afterEach(() => dilKur("en", {}));
+
+it("çift dokunuş yalnız aynı konumda ve kısa aralıkla tanınır, klavye tıklamaları sayılmaz", () => {
+  const cift = ciftDokunusDenetimi();
+  const dokun = (timeStamp: number, clientX: number, detail = 1) => cift({ clientX, clientY: 500, timeStamp, detail });
+  expect(dokun(0, 50)).toBe(false);
+  expect(dokun(200, 55)).toBe(true);
+  expect(dokun(260, 110)).toBe(false);
+  expect(dokun(760, 110)).toBe(false);
+  expect(dokun(800, 110, 0)).toBe(false);
+  expect(dokun(900, 110)).toBe(false);
+});
 
 describe("bölüm başlığı", () => {
   it("büyük harfle başlar, kalanı değişmez", () => {
@@ -44,5 +55,13 @@ describe("görünmez satır işaretleri", () => {
     expect(m).toEqual({ ok: true, metin: "การดูด\u2060วงวันนี้", n: 3 });
     expect(duz(m.metin)).toBe("การดูดวงวันนี้");
     expect(duz("Hohe\u00adpriesterin")).toBe("Hohepriesterin");
+  });
+});
+
+describe("gün farkı", () => {
+  it("saate değil takvim gününe bakar", () => {
+    expect(gunFarki(new Date(2027, 7, 21, 1), new Date(2027, 7, 20, 23))).toBe(1);
+    expect(gunFarki(new Date(2027, 7, 21, 1), new Date(2027, 7, 21, 23))).toBe(0);
+    expect(gunFarki(new Date(2027, 3, 1, 0), new Date(2027, 2, 1, 23))).toBe(31);
   });
 });

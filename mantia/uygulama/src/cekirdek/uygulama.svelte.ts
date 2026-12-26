@@ -6,7 +6,7 @@ import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, ty
 import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, portreGetir, sunucudaSil, uyumGetir, yorumGetir, type Durum, type Portre } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
-import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
+import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
 import { bekle, rastgeleId, trGunu } from "./yardimci";
 import { yasDenetle, yasUnut, type YasKarari } from "./yas";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
@@ -28,6 +28,8 @@ export type Panel = "bildir" | "rehberSec" | "dakika" | "dil" | "inceleme" | "tu
 
 /** Yalnız hazırlık ve onun açtığı alt sayfalar boyunca bellekte kalır. */
 type Hazirlik = {
+  /** Sekme dışında hazırlığı açan kayıt veya yeniden denenen okumanın türü. */
+  donus: { kayitId: string } | { sonTur: TurBilgisi } | null;
   devam?: DevamKaydi;
   kaynak?: "yarim" | "son" | "defter";
   rehber?: string;
@@ -133,8 +135,10 @@ export function gorunumSec(g: "sistem" | "acik" | "koyu") {
 }
 
 // ---------- gezinti ----------
+let abonelikDonus: Ekran = "oku";
 export function git(ekran: Ekran) {
   ui.panel = null;
+  if (ekran === "abonelik" && ui.ekran !== "abonelik") abonelikDonus = ui.ekran;
   if (ekran !== "hazirlik" && ekran !== "abonelik" && ekran !== "kayit") ui.hazirlik = null;
   if (ekran === "oku") okuma.sonuc = null;
   ui.ekran = ekran;
@@ -165,15 +169,30 @@ export function basaKaydir(ad: string) {
 export function geri() {
   if (ui.panel) return void (ui.panel = null);
   if (ui.ekran === "okuma" && okuma.etkin) return okuma.etkin.bitir(null, "kullanici");
-  if (ui.ekran === "abonelik") return git(ui.hazirlik ? "hazirlik" : okuma.sonuc ? "son" : ui.sekme);
-  if (ui.ekran === "hazirlik" || ui.ekran === "son") return git("oku");
-  if (ui.ekran === "gokyuzu") return git("harita");
-  if (ui.ekran === "uyum" || ui.ekran === "kisi") return git("sen");
+  if (ui.ekran === "abonelik") return git(abonelikDonus);
+  if (ui.ekran === "hazirlik") {
+    const donus = ui.hazirlik?.donus;
+    if (donus && "sonTur" in donus && okuma.sonuc) {
+      ui.tur = donus.sonTur;
+      return git("son");
+    }
+    if (donus && "kayitId" in donus && defter().some((k) => k.id === donus.kayitId)) {
+      // Kaydı bu kez hazırlık açmadı. Geri tuşu kayıttan tekrar hazırlığa dönmemeli.
+      ui.hazirlik = null;
+      ui.kayitId = donus.kayitId;
+      return git("kayit");
+    }
+    return git(ui.sekme);
+  }
+  if (ui.ekran === "son") return git("oku");
+  if (ui.ekran === "gokyuzu") return git(ui.sekme);
+  if (ui.ekran === "kisi") return git("uyum");
+  if (ui.ekran === "uyum") return ui.kisiId ? void (ui.kisiId = null) : git("sen");
   if (ui.ekran === "kayit") {
     if (ui.hazirlik && defter().some((k) => k.id === ui.kayitId)) return git("hazirlik");
-    return git(ui.sekme === "oku" || ui.hazirlik ? "oku" : "defter");
+    return git(ui.sekme);
   }
-  if (ui.ekran === "kurulum") return profilVar() ? git("sen") : kucult();
+  if (ui.ekran === "kurulum") return profilVar() ? git(ui.sekme) : kucult();
   if (ui.ekran !== "oku") return git("oku");
   kucult();
 }
@@ -221,7 +240,7 @@ export function rehberSec(id: string) {
 export const kisiler = (): Kisi[] => kayit.kisiler ?? [];
 export function kisiKaydet(k: Omit<Kisi, "id"> & { id?: string }): Kisi {
   const yeni: Kisi = { ...k, id: k.id ?? rastgeleId(), ad: k.ad.trim().slice(0, 40) || t("Someone") };
-  kayit.kisiler = [yeni, ...kisiler().filter((x) => x.id !== yeni.id)].slice(0, 30);
+  kayit.kisiler = [yeni, ...kisiler().filter((x) => x.id !== yeni.id)];
   kaydet();
   return yeni;
 }
@@ -240,6 +259,30 @@ export async function uyumYorumu(k: Kisi) {
 // ---------- günlük ----------
 /** Yerel bugünün tarihi (YYYY-AA-GG). */
 export const bugunTarih = (d = new Date()) => isoTarih(d.getFullYear(), d.getMonth() + 1, d.getDate());
+
+/** Açılışta ve yerel gün değiştiğinde çalışır. Telefon uyurken kaçan gece yarısını dönüşte yakalar. */
+export function gunuIzle(yenile: (an: Date) => void) {
+  let gun = "";
+  let zamanlayici: number;
+  function denetle() {
+    clearTimeout(zamanlayici);
+    if (document.hidden) return;
+    const an = new Date();
+    const bugun = bugunTarih(an);
+    if (gun !== bugun) {
+      gun = bugun;
+      yenile(an);
+    }
+    const yarin = new Date(an.getFullYear(), an.getMonth(), an.getDate() + 1);
+    zamanlayici = window.setTimeout(denetle, yarin.getTime() - an.getTime());
+  }
+  document.addEventListener("visibilitychange", denetle);
+  denetle();
+  return () => {
+    clearTimeout(zamanlayici);
+    document.removeEventListener("visibilitychange", denetle);
+  };
+}
 
 /** Herkese açık günlük yorum (Güneş burcuna göre; profil yoksa seçilen burç). */
 export async function gunlukYorum(isaret: string) {
@@ -291,8 +334,11 @@ export async function portreYaz(): Promise<{ ok: boolean; neden?: string }> {
 // ---------- okuma ----------
 /** Okuma türünü seçer, hazırlık ekranını açar. */
 export function hazirlikAc(tur: OkumaTuru, devam?: DevamKaydi, kaynak?: Hazirlik["kaynak"]) {
+  const donus = ui.ekran === "kayit" && ui.kayitId ? { kayitId: ui.kayitId }
+    : ui.ekran === "son" && ui.tur ? { sonTur: ui.tur }
+    : ui.hazirlik?.donus ?? null;
   ui.tur = turBul(tur);
-  ui.hazirlik = { devam, kaynak, rehber: devam?.rehber, soru: "", acilim: "uclu", benimIcin: false, fincanHazir: true };
+  ui.hazirlik = { donus, devam, kaynak, rehber: devam?.rehber, soru: "", acilim: "uclu", benimIcin: false, fincanHazir: true };
   git("hazirlik");
 }
 
@@ -427,9 +473,12 @@ function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: stri
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (o && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(o.kalan));
   okuma.etkin = null;
+  // Hazırlıkta çekilen kartlar ve atılan paralar tek başına okuma sayılmaz.
+  if (!s.sureDk && !o?.devamMi) s = { ...s, kartlar: [], cizgiler: [] };
   const icerik = !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.bolumler.length || s.sureDk >= 2);
   // Bağlı kayıt arada silindiyse bitiş bildirimi yeni bir kayıt açmamalı.
-  if (!tur || !icerik) okuma.defterId = null;
+  if (!s.sureDk) okuma.defterId = oncekiKayit && defterBaglantisiGecerli(oncekiKayit) ? oncekiKayit : null;
+  else if (!tur || !icerik) okuma.defterId = null;
   else if (oncekiKayit) okuma.defterId = defterGuncelle(oncekiKayit, s, ek.rehber, ek.secim);
   else okuma.defterId = defterEkle(tur.id, s, ek.niyet, ek.rehber, ek.secim);
   okuma.sonuc = s;
@@ -752,13 +801,6 @@ export function defterSil(id: string) {
 }
 
 // ---------- paylaşım ----------
-export async function kartPaylas(gorsel: Blob, ad: string, metin: string) {
-  const sonuc = await gorselPaylas(gorsel, ad, metin);
-  if (sonuc === "paylasildi") titres("basari");
-  else if (sonuc === "indirildi") bildir(t("Image saved."));
-  else if (sonuc === "olmadi") bildir(t("Couldn't share. Try again?"), 4500);
-  return sonuc;
-}
 export const metniPaylas = (metin: string) => metinPaylas(metin);
 
 // ---------- günlük bildirim ----------
@@ -881,7 +923,7 @@ export async function planBekle(durumYaz: (m: string) => void, dakikaMi = false)
     await durumYenile(true);
     if (dakikaMi ? (durum.kalan_sn ?? 0) > once : aboneMi()) {
       bildir(dakikaMi ? t("Minutes added. Enjoy your reading!") : t("{0} is active. Welcome!", planAdi(durum.plan)));
-      git(ui.hazirlik ? "hazirlik" : okuma.sonuc ? "son" : ui.sekme);
+      git(ui.ekran === "abonelik" ? abonelikDonus : ui.ekran);
       return true;
     }
     await bekle(2500);
@@ -926,6 +968,12 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   okuma.sonuc = null;
   onbellek = null;
+  kisiOnbellek.clear();
+  yilOnbellek = null;
+  kaydirmalar.clear();
+  sonNotlar.length = 0;
+  ui.kisiId = ui.kayitId = null;
+  ui.sekme = "oku";
   git("kurulum");
   bildir(t("Your birth details, people, journal and photos were deleted."));
 }

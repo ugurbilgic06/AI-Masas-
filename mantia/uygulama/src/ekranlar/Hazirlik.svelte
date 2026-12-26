@@ -222,7 +222,7 @@
             <small>{t("Your minutes start when {0} joins.", rehber.ad)}</small>
           </button>
         {/if}
-        <button class="dugme baslat" disabled={!!mesaj || !elHazir} onclick={basla}>
+        <button class="dugme baslat" data-okuma-baslat disabled={!!mesaj || !elHazir} onclick={basla}>
           <Simge ad={sesli ? "mik" : "kamera"} boyut={22} kalinlik={2} />
           {d ? t("Continue with {0}", rehber.ad) : tur.kamera ? t("Start live reading") : t("Start conversation")}
         </button>

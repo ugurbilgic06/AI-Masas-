@@ -1,7 +1,7 @@
 // Günün göğü: bilinen 2026 olaylarıyla (yayımlanmış takvimler) ve bağımsız kaba taramayla karşılaştırma.
 import * as A from "astronomy-engine";
 import { describe, expect, it } from "vitest";
-import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gokOzeti, sonrakiEvreler, transitOzeti, tutulmalar } from "../src/gok/gunluk";
+import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gokOzeti, gunesDonusu, sonrakiEvreler, transitOzeti, tutulmalar } from "../src/gok/gunluk";
 import { cisimBoylami, haritaHesapla } from "../src/gok/harita";
 import { norm180 } from "../src/gok/temel";
 
@@ -72,6 +72,18 @@ describe("günün göğü", () => {
       }
       expect(Math.abs(b.bas.getTime() - son), s).toBeLessThan(11 * 60e3);
     }
+  });
+
+  it("Güneş dönüşü: yaklaşırken bu yılınki, geçince gelecek yılınki", () => {
+    const natal = haritaHesapla({ an: new Date("1994-08-21T06:45:00Z"), enlem: 51.5, boylam: -0.13, saatBilinmiyor: false });
+    const donus = gunesDonusu(natal, new Date("2027-08-01T00:00:00Z"))!;
+    expect(gun(donus)).toBe("2027-08-21");
+    // Yılın her gününden aranan dönüş, o günden sonraki ilk dönüştür.
+    for (let i = 0; i < 365; i++) {
+      const an = new Date(donus.getTime() - 60e3 - i * 864e5);
+      expect(Math.abs(gunesDonusu(natal, an)!.getTime() - donus.getTime()), an.toISOString()).toBeLessThan(60e3);
+    }
+    expect(gun(gunesDonusu(natal, new Date(donus.getTime() + 60e3))!)).toBe("2028-08-20");
   });
 
   it("özetler üretilir", () => {

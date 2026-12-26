@@ -3,7 +3,7 @@
   import { tick } from "svelte";
   import { t, dil } from "../../dil/dil";
   import type { Yer } from "../../cekirdek/depo";
-  import { sehirAra, ulkeAdi, type Sehir } from "../../gok/sehir";
+  import { sehirAramasi, ulkeAdi, type Sehir } from "../../gok/sehir";
   import Simge from "./Simge.svelte";
 
   let {
@@ -12,38 +12,29 @@
     saatYok = $bindable(false),
     yer = $bindable(null),
     kimin = "senin",
-  }: { tarih?: string; saat?: string; saatYok?: boolean; yer?: Yer | null; kimin?: "senin" | "onun" } = $props();
+    hata = null,
+  }: { tarih?: string; saat?: string; saatYok?: boolean; yer?: Yer | null; kimin?: "senin" | "onun"; hata?: string | null } = $props();
 
   const kimlik = $props.id();
   let sorgu = $state("");
   let sonuclar = $state<Sehir[]>([]);
   let araniyor = $state(false);
-  let aramaZ = 0;
-  let aramaNo = 0;
   let arama = $state<HTMLElement>();
 
   const bugun = new Date().toISOString().slice(0, 10);
   const yerEtiketi = (y: Yer) => [y.ad, y.eyalet, ulkeAdi(y.ulke, dil())].filter(Boolean).join(", ");
 
-  function ara() {
-    clearTimeout(aramaZ);
-    const s = sorgu.trim();
-    if (s.length < 2) {
-      sonuclar = [];
-      araniyor = false;
-      return;
-    }
-    araniyor = true;
-    const no = ++aramaNo;
-    aramaZ = window.setTimeout(async () => {
-      const r = await sehirAra(s, 8, dil()).catch(() => []);
-      if (no !== aramaNo) return;
-      sonuclar = r;
-      araniyor = false;
-      // Klavye açıkken ekranın yarısı kalır: kutu yukarı kayar, sonuçlar altında görünür.
-      await tick();
-      arama?.scrollIntoView({ block: "nearest" });
-    }, 140);
+  const ara = sehirAramasi(async (r) => {
+    sonuclar = r;
+    araniyor = false;
+    // Klavye açıkken ekranın yarısı kalır: kutu yukarı kayar, sonuçlar altında görünür.
+    await tick();
+    arama?.scrollIntoView({ block: "nearest" });
+  });
+
+  function sorguDegisti(s: string) {
+    sonuclar = [];
+    araniyor = ara(s, dil());
   }
 
   function sec(s: Sehir) {
@@ -55,7 +46,8 @@
 
 <div class="form">
   <label class="alan-etiket" for={`${kimlik}-tarih`}>{kimin === "senin" ? t("Date of birth") : t("Their date of birth")}</label>
-  <input id={`${kimlik}-tarih`} class="alan" type="date" min="1900-01-01" max={bugun} bind:value={tarih} required />
+  <input id={`${kimlik}-tarih`} class="alan" type="date" min="1900-01-01" max={bugun} bind:value={tarih} required aria-invalid={!!hata} aria-describedby={hata ? `${kimlik}-hata` : undefined} />
+  {#if hata}<p class="hata" id={`${kimlik}-hata`} role="alert">{hata}</p>{/if}
 
   <label class="alan-etiket" for={`${kimlik}-saat`}>{t("Time of birth")}</label>
   <div class="saat-satiri">
@@ -90,7 +82,7 @@
         autocomplete="off"
         placeholder={t("Start typing a city")}
         bind:value={sorgu}
-        oninput={ara}
+        oninput={(e) => sorguDegisti(e.currentTarget.value)}
         aria-controls={`${kimlik}-sonuclar`}
       />
       {#if sonuclar.length}
@@ -112,6 +104,13 @@
 </div>
 
 <style>
+.hata {
+  margin-top: 0.625rem;
+  color: var(--tehlike);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .saat-satiri {
   display: flex;
   flex-wrap: wrap;

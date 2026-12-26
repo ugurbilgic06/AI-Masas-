@@ -127,15 +127,11 @@
     ui.kisiId = null;
     git("kisi");
   }
-  function geriDon() {
-    if (secili) ui.kisiId = null;
-    else geri();
-  }
 </script>
 
 <div class="ekran">
   <header class="ust-cubuk">
-    <button class="ikon-dugme" aria-label={t("Back")} onclick={geriDon}><Simge ad="geri" /></button>
+    <button class="ikon-dugme" aria-label={t("Back")} onclick={geri}><Simge ad="geri" /></button>
     <span class="ust-baslik" {@attach sigdir()}>{secili ? secili.ad : t("Compatibility")}</span>
     {#if secili}
       <button class="ikon-dugme" aria-label={t("Edit")} onclick={() => git("kisi")}><Simge ad="kalem" /></button>

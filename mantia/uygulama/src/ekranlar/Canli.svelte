@@ -270,7 +270,7 @@
       </div>
 
       <div class="alt-eylem">
-        <button class="dugme ana-dugme" disabled={d.hal !== "hazirlik"} onclick={() => d.rehberiCagir()}>
+        <button class="dugme ana-dugme" data-okuma-baslat disabled={d.hal !== "hazirlik"} onclick={() => d.rehberiCagir()}>
           {#if baglaniyor}
             <Dalga hal="baglaniyor" />
             {t("{0} is joining…", rehber.ad)}

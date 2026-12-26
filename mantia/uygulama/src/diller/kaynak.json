@@ -690,10 +690,6 @@
    "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
-   "k": "Couldn't share. Try again?",
-   "n": "ekran: cekirdek/uygulama.svelte.ts"
-  },
-  {
    "k": "Couldn't switch the camera.",
    "n": "ekran: okuma/motor.svelte.ts"
   },
@@ -1372,10 +1368,6 @@
   {
    "k": "Ik' · Wind",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
-  },
-  {
-   "k": "Image saved.",
-   "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "Image saved. Share it from your photos.",
@@ -2675,7 +2667,7 @@
   },
   {
    "k": "Share",
-   "n": "ekran: cekirdek/platform.ts, ekranlar/Gokyuzu.svelte, tasarim/bilesenler/PaylasimSatiri.svelte"
+   "n": "ekran: cekirdek/platform.ts, tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
    "k": "Share today's reading",
@@ -2783,7 +2775,11 @@
   },
   {
    "k": "Solar return in {0} days",
-   "n": "{0} = gunKaldi(hesap.donus) · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = kaldi · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Solar return tomorrow",
+   "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
    "k": "Someone",

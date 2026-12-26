@@ -110,7 +110,7 @@
     </div>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={() => git(duzenleme ? "sen" : "oku")}>{duzenleme ? t("Done") : t("Enter Mantia")}<Simge ad="ileri" boyut={22} /></button>
+      <button class="dugme" onclick={() => git(duzenleme ? ui.sekme : "oku")}>{duzenleme ? t("Done") : t("Enter Mantia")}<Simge ad="ileri" boyut={22} /></button>
     </div>
   </div>
 {:else}
@@ -132,10 +132,7 @@
       <label class="alan-etiket" for="kurulum-ad">{t("What should your guide call you?")}</label>
       <input id="kurulum-ad" class="alan" type="text" maxlength="40" autocomplete="given-name" placeholder={t("First name or nickname (optional)")} bind:value={ad} />
 
-      <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer />
-      {#if tarihHatasi}
-        <p class="hata" role="alert">{tarihHatasi}</p>
-      {/if}
+      <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer hata={tarihHatasi} />
 
       {#if ayrinti}
         <label class="alan-etiket" for="kurulum-dogum-adi">{t("Full name at birth")}</label>
@@ -190,13 +187,6 @@
   font-size: 1rem;
   line-height: 1.55;
   text-wrap: pretty;
-}
-
-.hata {
-  margin-top: 0.625rem;
-  color: var(--tehlike);
-  font-size: 1rem;
-  font-weight: 600;
 }
 
 .numeroloji {
