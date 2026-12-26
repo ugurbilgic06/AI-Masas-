@@ -73,6 +73,21 @@ it("bir ödeme sürerken ek paket veya geri yükleme ikinci mağaza işlemi baş
   expect(adimBildir).not.toHaveBeenCalledWith("alim_hata");
 });
 
+it("geri yüklemede mağaza boş dönse de sunucuda doğrulanan abonelik tanınır", async () => {
+  vi.stubGlobal("window", { scrollTo() {}, setTimeout: vi.fn() });
+  vi.spyOn(magaza, "geriYukle").mockResolvedValue("yok");
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ok: true, servis: true, plan: "hoca", hak_sn: 2700, kalan_sn: 2700 })));
+  kayit.bekleyen_alim = { abonelik: { t: Date.now(), onceki: 0, son: "bekliyor" } };
+  ui.ekran = "son";
+  const yaz = vi.fn();
+  const basarili = await geriYukle(yaz);
+  expect(durum.plan).toBe("hoca");
+  expect(yaz).not.toHaveBeenCalledWith(expect.stringContaining("bulunamadı"));
+  expect(basarili).toBe(true);
+  expect(kayit.bekleyen_alim).toBeUndefined();
+  expect(ui.bildirim).toContain("Hoca aboneliğin etkin");
+});
+
 it("yalnız abonelikte kesin hata ve vazgeçme ayrı sayılır", async () => {
   const al = vi.spyOn(magaza, "satinAl").mockResolvedValueOnce("vazgecti").mockResolvedValue("hata");
   for (const tur of ["abonelik", "abonelik", "ek"] as const) await satinAl(paket, tur, vi.fn());

@@ -928,10 +928,12 @@ export async function geriYukle(durumYaz: Yaz): Promise<boolean> {
       return await planBekle(durumYaz, 10, PLAN_ACILAMADI());
     }
     if (s === "yok") {
-      await durumYenile(true);
+      const yenilendi = await durumYenile(true);
       const yeni = durum.paket_sn ?? 0;
+      if (yeni > onceki) ekIslendi(yeni);
+      // Mağazanın boş yanıtından sonra sunucu bekleyen aboneliği doğrulamış olabilir.
+      if (yenilendi && aboneMi()) return planDogrulandi();
       if (yeni > onceki) {
-        ekIslendi(yeni);
         ekEklendi(yeni - onceki);
         return true;
       }
@@ -948,16 +950,18 @@ function planSonrasi() {
   else if (ui.ekran === "abonelik") geri();
 }
 
+function planDogrulandi() {
+  alimYaz("abonelik", undefined);
+  planAcildi();
+  planSonrasi();
+  return true;
+}
+
 async function planBekle(durumYaz: Yaz, deneme = 10, son = PLAN_YOLDA()): Promise<boolean> {
   // Mağaza onayından sonra sunucu planı RevenueCat'ten okur; kayıt birkaç saniyede düşer.
   for (let i = 0; i < deneme; i++) {
     await durumYenile(true);
-    if (aboneMi()) {
-      alimYaz("abonelik", undefined);
-      planAcildi();
-      planSonrasi();
-      return true;
-    }
+    if (aboneMi()) return planDogrulandi();
     await bekle(YOKLA_MS);
   }
   durumYaz(son);

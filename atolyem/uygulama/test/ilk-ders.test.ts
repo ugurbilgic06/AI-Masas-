@@ -105,6 +105,26 @@ describe("ilk derse kısa yol", () => {
     expect(istek).not.toHaveBeenCalled();
   });
 
+  it("ilk bağlantıda hoca sözünü bitirmeden uygulama kapanırsa ilk adım kayıtlıdır", async () => {
+    const kanal = { onmessage: (_: { data: string }) => {}, close() {} };
+    vi.stubGlobal("WebSocket", class { constructor() { return kanal; } });
+    vi.stubGlobal("window", { scrollTo() {}, scrollY: 0, setTimeout: vi.fn() });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response()));
+    vi.spyOn(Ders.prototype, "sesiAc").mockImplementation(() => {});
+    kayit.onay = { t: 1, surum: ONAY_SURUMU };
+    dersBaslat(bir());
+    const ilerleme = () => JSON.parse(localStorage.getItem("atolyem")!).ilerleme.bir;
+    try {
+      await ders.etkin!.hocayiCagir();
+      expect(ilerleme().son).toBeUndefined();
+      kanal.onmessage({ data: JSON.stringify({ type: "atolyem.hazir" }) });
+      expect(ilerleme()).toMatchObject({ son: expect.any(Number), adim: 0, tamam: [] });
+    } finally {
+      geri();
+      if (ders.sonuc) geri();
+    }
+  });
+
   it("ağ hatasında da aynı adımı bir kez gönderir", async () => {
     const istek = vi.fn().mockRejectedValue(new Error("çevrimdışı"));
     vi.stubGlobal("fetch", istek);

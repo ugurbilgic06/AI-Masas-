@@ -435,8 +435,13 @@ export class Ders {
         this.sonIz = null; // yeni bağlantıda ilk kare hemen gider
         if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = x.kalan_sn;
         this.kalanT = Date.now();
-        this.baslaT ||= Date.now();
-        this.basladi = true;
+        if (!this.basladi) {
+          this.baslaT = Date.now();
+          this.basladi = true;
+          // İlk yanıt bitmeden uygulama kapanırsa da "Kaldığın yer" görünsün.
+          this.ilerleme.son = this.baslaT;
+          this.b.kaydet();
+        }
         this.sonKonusma = this.hazirT = Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";

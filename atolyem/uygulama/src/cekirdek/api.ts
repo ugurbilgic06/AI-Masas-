@@ -83,7 +83,8 @@ let bekleyenDenendi = false;
 function isaretler() {
   if (!adimIsaret) {
     try {
-      adimIsaret = JSON.parse(localStorage.getItem(ADIM_KAYDI) || "{}") as Partial<Record<Adim, 0 | 1>>;
+      const kayit: unknown = JSON.parse(localStorage.getItem(ADIM_KAYDI) || "{}");
+      adimIsaret = kayit && typeof kayit === "object" && !Array.isArray(kayit) ? kayit : {};
     } catch {
       adimIsaret = {};
     }

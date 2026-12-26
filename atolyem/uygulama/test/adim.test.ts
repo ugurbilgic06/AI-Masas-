@@ -45,6 +45,18 @@ describe("kimliksiz adım sayacı", () => {
     expect(localStorage.getItem(KAYIT)).toBeNull();
   });
 
+  it.each(["null", "[]", "0"])("bozuk sayaç kaydı (%s) durum yanıtını ve adımın tekil kaydını bozmaz", async (ham) => {
+    localStorage.setItem(KAYIT, ham);
+    vi.resetModules();
+    const api = await import("../src/cekirdek/api");
+    sayac = 1;
+    expect(await api.durumGetir(cihaz)).toMatchObject({ ok: true, adim_say: 1 });
+    api.adimBildir("teklif");
+    await vi.waitFor(() => expect(JSON.parse(localStorage.getItem(KAYIT)!)).toEqual({ teklif: 1 }));
+    (await ac(1)).adimBildir("teklif");
+    expect(adimlar()).toEqual(["/api/adim?ad=teklif"]);
+  });
+
   it("kurulum başına bir kez gider, istekte kimlik yok", async () => {
     let api = await ac(1);
     api.adimBildir("teklif");
