@@ -35,8 +35,8 @@ Dal: `claude/project-thread-36iuau` (kökü `claude/project-thread-xc7599`, 1f4a
 | --- | --- |
 | `npm run kontrol` | 289 deneme geçti |
 | `ozellik.mjs` | 337/337 |
-| `uc.mjs` | 13/13 |
-| `ekran.mjs` | koyu, açık ve `EKRAN_DIL=he` hatasız |
+| `uc.mjs` | 48/48 |
+| `ekran.mjs` | açık son sürümde; koyu ve `EKRAN_DIL=he` son birleştirmeden hemen önce; hatasız |
 | `pencere.mjs` | 13/13 |
 | Taşma, 43 dil, 320 px, 17 ekran | yana taşma yok |
 | `sunucu.mjs`, `yorumlar.mjs` | 134/134 ve 102/102 (önceki turda; sunucu kodu o zamandan beri aynı) |
