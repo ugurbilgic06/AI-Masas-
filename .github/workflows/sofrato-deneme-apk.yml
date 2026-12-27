@@ -4,7 +4,7 @@ name: Sofrato · geri bildirim deneme APK'sı (dal)
 # iletisinde [apk-al] varsa APK ayrıca bu dala geçici olarak konur (bulut oturumu iş çıktısını indiremiyor); alınınca silinir.
 on:
   push:
-    branches: [claude/project-thread-znysq4, claude/project-thread-ys6ba2]
+    branches: [claude/project-thread-znysq4, claude/project-thread-ys6ba2, claude/project-thread-e489s6]
     paths: ['.github/workflows/sofrato-deneme-apk.yml', 'sofrato/uygulama/src/**', 'sofrato/store-kit/**']
   workflow_dispatch:
 permissions:
