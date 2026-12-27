@@ -1,0 +1,413 @@
+{
+  "dersler": [
+    {
+      "id": "ajaeng-1",
+      "enstruman": "ajaeng",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Sekiz telli ajaeng",
+      "en": "The eight-string ajaeng",
+      "alt": "Oturuş, iki komşu tel ve akort kontrolü",
+      "alt_en": "Sitting position, two adjacent strings and a tuning check",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yerini al",
+          "anlatim": "At kılı yayla çalınan sekiz telli sanjo ajaeng kullanacağız. Yüksek ayak sağında kalsın. Yere bağdaş kur, bacaklarını çalgının altına al. Karnınla çalgı arasında 20 ile 30 cm boşluk bırak. Sana en yakın teli gözünle izle. Altındaki küçük köprüye anjok denir. Şimdi senden uzağa doğru bir tel ilerle. Bu iki tele yakın tel ve komşu tel diyeceğiz.",
+          "bak": "Yüksek uç sağda mı?",
+          "kontrol": "Gövde sabit, sağ uç daha yüksek.",
+          "kurtarma": "Dizlerin gövdeye değiyorsa biraz geri çekil. Karışırsa gövdenin sana bakan kenarından yeniden say.",
+          "ipucu": "Sağ uç yukarıda.",
+          "en": {
+            "baslik": "Take your seat",
+            "anlatim": "We’ll use an eight-string sanjo ajaeng with a horsehair bow. Keep the tall support on your right. Sit cross-legged on the floor with your legs under the instrument. Leave 20 to 30 cm between your torso and the instrument. Follow the string nearest you with your eyes. Its little bridge is called an anjok. Move one string away from you. We’ll call these the near string and its neighbor.",
+            "ipucu": "Right end up.",
+            "bak": "Is the raised end on your right?",
+            "kurtarma": "If your knees touch the body, move back a little. If you lose track, count again from the edge facing you."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Yakın telin akordu",
+          "anlatim": "Her çalışmadan önce iki telin akordunu kontrol et. Çalgının düzenine uygun bir öğretmen kaydından yakın teli dinle. Sol elle basmadan yakın teli parmağınla çekip bırak. Kaydı yeniden dinle ve aynı sesi tekrar çal.",
+          "bak": "Yakın tel örnekle aynı perdede mi?",
+          "kontrol": "Yakın telin sesi örnekle aynı yükseklikte.",
+          "kurtarma": "Örnek yoksa ya da ses uyuşmuyorsa çalmadan önce akordu bir ajaeng öğretmenine kontrol ettir.",
+          "ipucu": "Önce örnek, sonra aynı tel.",
+          "en": {
+            "baslik": "Check the near string by ear",
+            "anlatim": "Check the tuning of both strings before each practice. Listen to the near string on a teacher’s recording for your tuning. Pluck the near string without pressing with your left hand. Listen again and play the same tone once more.",
+            "ipucu": "Sample first, then the same string.",
+            "bak": "Does the near string match the reference pitch?",
+            "kurtarma": "If you lack a sample or the pitches differ, have an ajaeng teacher check the tuning before playing."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "hedef": {},
+          "baslik": "Komşu telin akordu",
+          "anlatim": "Kayıttan komşu teli dinle. Sol elle basmadan komşu teli parmağınla çekip bırak. Şimdi kayıttaki iki sesi sırayla dinle ve yakın telden başlayarak aynı sırayla çal. Her telin perdesini kendi örneğiyle karşılaştır.",
+          "bak": "İkinci ses komşu telin örneğiyle uyuşuyor mu?",
+          "kontrol": "İki açık tel de kendi örneğiyle aynı perdede.",
+          "kurtarma": "Örnek yoksa ya da ses uyuşmuyorsa çalmadan önce akordu bir ajaeng öğretmenine kontrol ettir.",
+          "ipucu": "Yakın tel, sonra komşu tel.",
+          "en": {
+            "baslik": "Check the neighboring string",
+            "anlatim": "Listen to the neighboring string on the recording. Pluck it without pressing with your left hand. Now listen to both recorded tones in sequence and play them in the same order, starting on the near string. Compare each pitch with its own reference.",
+            "bak": "Does the second tone match the neighboring string reference?",
+            "kurtarma": "If you lack a sample or the pitches differ, have an ajaeng teacher check the tuning before playing.",
+            "ipucu": "Near string, then its neighbor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajaeng-2",
+      "enstruman": "ajaeng",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İlk yay sesi",
+      "en": "Your first bow stroke",
+      "alt": "Açık telin sesini çekişte ve itişte koru",
+      "alt_en": "Match the open string pitch on the pull and push",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yayı yerleştir",
+          "anlatim": "Akordu kontrol ettikten sonra yayın sapını sağ elinle tut. Yay kılının gergin ve reçineli olduğundan emin ol. Yakın telin köprüsünün sağında, yay kılının ortasını tele koy. Sol elin tele basmasın.",
+          "bak": "Tele kıl mı değiyor?",
+          "kontrol": "Kılın ortası köprünün sağında tek tele değiyor.",
+          "kurtarma": "İki tele değiyorsan yayı kaldırıp yakın teli yeniden bul.",
+          "ipucu": "Kılın ortası, köprünün sağı.",
+          "en": {
+            "baslik": "Set the bow",
+            "anlatim": "After checking the tuning, hold the bow handle in your right hand. Make sure the bow hair is taut and rosined. Set the middle of the bow hair on the near string to the right of its bridge. Keep your left hand off the string.",
+            "ipucu": "Middle of the hair, right of the bridge.",
+            "bak": "Is the hair touching the string?",
+            "kurtarma": "If you touch two strings, lift the bow and find the near string again."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Kendine çek",
+          "anlatim": "Yakın telin akort örneğini dinle. Bileğini rahat bırak. Kılın ortasından başlayıp yayı kendine doğru kısa bir hareketle çek ve dur. Elin yorulursa yayı bırakıp dinlen. Çekişin perdesini örnekle karşılaştır. Yayı kaldırıp ortadan tekrar çek.",
+          "bak": "Tek ses duyuyor musun ve perdesi örnekle aynı mı?",
+          "kontrol": "Çekişte yalnız yakın tel, örnekle aynı perdeden duyuluyor.",
+          "kurtarma": "Ses kesilirse kılın telden ayrılmadığını kontrol et. Kıl telde kayıyor ve hiç ses çıkmıyorsa yay kılına reçine sür.",
+          "ipucu": "Bileğin rahat, yay sana doğru.",
+          "en": {
+            "baslik": "Pull toward you",
+            "anlatim": "Listen to the tuning reference for the near string. Keep your wrist supple. Starting at the middle of the hair, draw the bow a short way toward you and stop. If your hand tires, put the bow down and rest. Compare the pitch of the pull with the reference. Lift the bow and pull again from the middle.",
+            "ipucu": "Supple wrist, bow toward you.",
+            "bak": "Do you hear one tone at the reference pitch?",
+            "kurtarma": "If the sound cuts out, check that the hair stays on the string. If the hair slips across the string without making a sound, apply rosin to the bow hair."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "baslik": "Dışarı it",
+          "anlatim": "Çekişi bitirdiğin yerden yayı kendinden uzağa it. Kılın ortası yeniden tele geldiğinde dur. Yakın telin akort örneğini tekrar dinle. Kısa bir çekiş ve itiş çal. İtişteki sesi örnekle karşılaştır.",
+          "bak": "İtişte örneğin perdesini korudun mu?",
+          "kontrol": "İtiş ve çekiş açık tel örneğiyle aynı perdede.",
+          "kurtarma": "Farklı bir ses gelirse yakın telin köprüsünü bulup hareketi kısalt.",
+          "ipucu": "Geldiğin yoldan dön.",
+          "en": {
+            "baslik": "Push away",
+            "anlatim": "From where the pull ended, push the bow away from you. Stop when the middle of the hair is back on the string. Listen to the near string tuning reference again. Play a short pull and push. Compare the pitch on the push with the reference.",
+            "ipucu": "Retrace your stroke.",
+            "bak": "Did the push keep the reference pitch?",
+            "kurtarma": "If you hear a different pitch, find the near string’s bridge and shorten the stroke."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çek, it, dinle",
+          "anlatim": "Yakın telde birde kendine çek, ikide dışarı it. Üçte yayı kaldır, dörtte ortasını yeniden tele koy. Dört vuruşu aynı hızda tekrarla. Elin yorulursa dinlen.",
+          "bak": "İki kısa sesin ardından boşluk duyuyor musun?",
+          "kontrol": "Çekiş ve itiş birer vuruş sürüyor. Ardından iki vuruş boyunca yeni ses başlamıyor.",
+          "kurtarma": "Ortaya dönemiyorsan çekişi kısalt.",
+          "ipucu": "Çek, it, kaldır, hazırla.",
+          "en": {
+            "baslik": "Pull, push, listen",
+            "anlatim": "On the near string, pull on one and push on two. Lift on three and set the middle of the bow back on the string on four. Repeat the four beats at the same pace. Rest if your hand gets tired.",
+            "bak": "Do you hear a gap after two short tones?",
+            "kurtarma": "Shorten the pull if you cannot return to the middle.",
+            "ipucu": "Pull, push, lift, prepare."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajaeng-3",
+      "enstruman": "ajaeng",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yayı kesmeden dön",
+      "en": "Change direction smoothly",
+      "alt": "İki vuruşluk yaylarda perdeyi dinle ve yön değiştir",
+      "alt_en": "Listen for a steady pitch and change direction every two beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "akort",
+          "baslik": "İki vuruş çek",
+          "anlatim": "Yakın telin akort örneğini dinle ve açık teli parmağınla çekerek kontrol et. Yakın telde kılın ortasından başla. İçinden eşit aralıklarla bir, iki derken yayı kendine çek. İki bitince dur. Örneği yeniden dinle ve çekişi tekrarla. İkinci vuruştaki perdeyi örnekle karşılaştır.",
+          "bak": "İkinci vuruşta hâlâ örnekteki sesi duyuyor musun?",
+          "kontrol": "Açık telin perdesi iki vuruş boyunca sabit.",
+          "kurtarma": "Yay erken biterse daha yavaş çek.",
+          "ipucu": "Bir, iki boyunca çek.",
+          "en": {
+            "baslik": "Pull for two beats",
+            "anlatim": "Listen to the near string tuning reference and check it by plucking the open string. Start at the middle of the hair on the near string. Draw toward you as you count one, two evenly in your head. Stop at the end of two. Listen again and repeat the pull. Compare the pitch on beat two with the reference.",
+            "ipucu": "Pull through one and two.",
+            "bak": "Do you still hear the reference pitch on beat two?",
+            "kurtarma": "If you run out of bow early, pull more slowly."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "baslik": "İki vuruş it",
+          "anlatim": "Kaldığın yerden dışarı doğru it. Aynı hızda bir, iki say. İki biterken kılın ortasına dön. Yakın telin akort örneğini dinle. İki vuruş çekip iki vuruş it ve dönüşün sonundaki perdeyi örnekle karşılaştır.",
+          "bak": "İtişin sonunda perde örnekle aynı mı?",
+          "kontrol": "İtiş çekiş kadar sürüyor ve açık telin perdesinde bitiyor.",
+          "kurtarma": "Ortaya erken gelirsen yayı daha yavaş it.",
+          "ipucu": "Sayışın değişmesin.",
+          "en": {
+            "baslik": "Push for two beats",
+            "anlatim": "Push away from where you stopped. Count one, two at the same pace. Return to the middle of the hair by the end of two. Listen to the near string tuning reference. Pull for two beats and push for two. Compare the pitch at the end of the return with the reference.",
+            "ipucu": "Keep the count steady.",
+            "bak": "Does the end of the push match the reference pitch?",
+            "kurtarma": "If you reach the middle early, push more slowly."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki yönü birleştir",
+          "anlatim": "Yakın telde ortadan başla. Bir ve ikide kendine çek, üç ve dörtte dışarı it. Yön değiştirirken bekleme. Dört biter bitmez tekrar çek. Her turda yön değişimini dinle.",
+          "bak": "Üçe geçerken boşluk var mı?",
+          "kontrol": "Ses yön değişiminde de sürüyor.",
+          "kurtarma": "Boşluk duyarsan bileğini gevşetip daha yavaş say.",
+          "ipucu": "Üçte yön değiştir.",
+          "en": {
+            "baslik": "Join the strokes",
+            "anlatim": "Start at mid-bow on the near string. Pull toward you on one and two, then push away on three and four. Change direction without pausing. Pull again as soon as four ends. Listen to each change of direction.",
+            "ipucu": "Reverse on three.",
+            "bak": "Is there a gap going into three?",
+            "kurtarma": "If you hear a gap, relax your wrist and count more slowly."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajaeng-4",
+      "enstruman": "ajaeng",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Komşu tele geç",
+      "en": "Move to the neighboring string",
+      "alt": "İki açık telin akordunu dinle ve Git ve dön ezgisini çal",
+      "alt_en": "Check both open strings by ear and play Go there and back",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "akort",
+          "baslik": "Yakın teli hatırla",
+          "anlatim": "Sol elinle basmadan yakın telde yayın ortasından kendine çek. Dur ve sesi aklında tut. Kayıttan yakın telin akort örneğini dinle. Aynı teli önce parmağınla çek, sonra yayla tekrar çal. İki sesi de örnekle karşılaştır.",
+          "bak": "Parmakla ve yayla çaldığında perde örnekle aynı mı?",
+          "kontrol": "Tek tel duyuluyor ve iki çalışta da perde örnekle aynı.",
+          "kurtarma": "İki ses duyarsan yayı kaldırıp sana en yakın tele yerleştir.",
+          "ipucu": "Bu sesi aklında tut.",
+          "en": {
+            "baslik": "Recall the near string",
+            "anlatim": "Leave the near string open and pull toward you from mid-bow. Stop and remember the sound. Listen to the recorded tuning reference for the near string. Pluck that string, then bow it again. Compare both pitches with the reference.",
+            "ipucu": "Remember this sound.",
+            "bak": "Do both plucked and bowed tones match the reference pitch?",
+            "kurtarma": "If you hear two pitches, lift the bow and set it on the string nearest you."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "baslik": "Komşuyu dinle",
+          "anlatim": "Yayı kaldır. Senden uzağa doğru bir tel geç. O telin kendi köprüsünün sağında kılın ortasından kendine çek. Kayıttan komşu telin akort örneğini dinle. Aynı teli önce parmağınla çek, sonra yayla tekrar çal. İki sesi de örnekle karşılaştır.",
+          "bak": "Parmakla ve yayla çaldığında perde örnekle aynı mı?",
+          "kontrol": "Tek tel duyuluyor ve iki çalışta da perde örnekle aynı.",
+          "kurtarma": "Aynı sesi duyarsan iki teli parmağınla sırayla çekip dinle.",
+          "ipucu": "Her telin kendi köprüsünü bul.",
+          "en": {
+            "baslik": "Listen to the neighbor",
+            "anlatim": "Lift the bow. Move one string away from you. Start at the middle of the hair to the right of that string’s own bridge and pull toward you. Listen to the recorded tuning reference for the neighboring string. Pluck that string, then bow it again. Compare both pitches with the reference.",
+            "ipucu": "Find each string’s own bridge.",
+            "bak": "Do both plucked and bowed tones match the reference pitch?",
+            "kurtarma": "If the pitches sound the same, pluck the strings in turn and listen."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Git ve dön",
+          "anlatim": "Yakın tel, komşu tel, yakın tel sırasıyla çal. Her seferinde yayı kaldırıp ortadan başla ve kendine çek. Geçişlerde acele etme. Her sese bir vuruş, yayı kaldırıp hazırlamaya bir vuruş ayır. Üç sesi aynı sırayla tekrarla.",
+          "bak": "Başlangıçtaki ses geri geldi mi?",
+          "kontrol": "Ortadaki ses farklı, iki uçtaki sesler aynı.",
+          "kurtarma": "Dönüşte kaybolursan sana en yakın kenardan başla.",
+          "ipucu": "Yakın, komşu, yakın.",
+          "en": {
+            "baslik": "Go there and back",
+            "anlatim": "Play near, neighbor, near. Lift the bow before each stroke and pull toward you from the middle. Take your time between strings. Give each tone one beat and take one beat to lift and prepare the bow. Repeat the three tones in order.",
+            "ipucu": "Near, neighbor, near.",
+            "bak": "Did the opening pitch return?",
+            "kurtarma": "If you lose your place on the way back, start at the edge nearest you."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajaeng-5",
+      "enstruman": "ajaeng",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir vuruş dinlen",
+      "en": "Rest for one beat",
+      "alt": "Yakın telde akort kontrolü, kısa ses, sus ve uzun ses",
+      "alt_en": "Check the near string pitch and play a short tone, a rest and a long tone",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "akort",
+          "baslik": "Dinle, say ve çal",
+          "anlatim": "Yayı bırak. Dört eşit vuruş say. Birde dizine dokun, ikide elini havada tut, üçte dizine dokunup dört bitene kadar orada tut. Yakın telin akort örneğini dinle. Aynı sayışla birde ve üçte açık yakın teli parmağınla çekip bırak. Sesler sönerken perdelerini örnekle karşılaştır.",
+          "bak": "Birde ve üçte örneğin perdesini duyuyor musun?",
+          "kontrol": "İki çekiş de örneğin perdesinde. İkide yeni ses başlamıyor.",
+          "kurtarma": "İkiyi atlıyorsan sayıları sesli söyle.",
+          "ipucu": "Bir vuruş çal, bir sus, iki vuruş çal.",
+          "en": {
+            "baslik": "Listen, count and play",
+            "anlatim": "Put the bow down. Count four even beats. Tap your knee on one, keep your hand up on two, then touch your knee on three and hold through four. Listen to the near string tuning reference. Count again and pluck the open near string on one and three. Compare the fading pitches with the reference.",
+            "ipucu": "One beat on, one off, two on.",
+            "bak": "Do you hear the reference pitch on one and three?",
+            "kurtarma": "If you skip two, count aloud."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "baslik": "Susa yer aç",
+          "anlatim": "Yakın telin akort örneğini dinle. Birde yayın ortasından kendine çek. İkide yayı durdur ve kaldır. Sesin sönüşünü dinle. Üçte yine ortadan kısa bir çekiş yap, dörtte yayı kaldır. İki kısa sesin perdesini örnekle karşılaştırıp tekrarla.",
+          "bak": "Sustan sonra aynı perde geri geliyor mu?",
+          "kontrol": "İkide yeni ses başlamıyor. Birdeki ve üçteki sesler örneğin perdesinde.",
+          "kurtarma": "Yay geç kalkıyorsa birde daha kısa çek.",
+          "ipucu": "İkide yayı kaldır.",
+          "en": {
+            "baslik": "Make room for the rest",
+            "anlatim": "Listen to the near string tuning reference. Pull toward you from mid-bow on one. Stop and lift on two. Listen to the tone fade. On three, make another short pull from the middle and lift on four. Compare both short tones with the reference pitch and repeat.",
+            "ipucu": "Lift on two.",
+            "bak": "Does the same pitch return after the rest?",
+            "kurtarma": "If the bow comes up late, shorten the pull on one."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Uzun sesi ekle",
+          "anlatim": "Yakın telde birde ortadan kendine çek, ikide yayı kaldır. Üçte yine ortadan kendine çek ve dört bitene kadar sürdür. Yayı kaldırıp başa dön. Her tekrarda kısa ve uzun sesi karşılaştır.",
+          "bak": "Sustan sonraki ses daha uzun mu?",
+          "kontrol": "Kısa sesin ardından bir boşluk ve uzun bir ses duyuluyor.",
+          "kurtarma": "Uzun ses erken biterse üçte daha yavaş çek.",
+          "ipucu": "Bir, sus, üç dört.",
+          "en": {
+            "baslik": "Add the long tone",
+            "anlatim": "On the near string, pull toward you from the middle on one and lift on two. On three, pull toward you again from the middle and continue through four. Lift the bow and start again. Compare the short and long tones on each repeat.",
+            "ipucu": "One, rest, three four.",
+            "bak": "Is the tone after the rest longer?",
+            "kurtarma": "If the long tone ends early, pull more slowly on three."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajaeng-6",
+      "enstruman": "ajaeng",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıda yankı",
+      "en": "Echo by the shore",
+      "alt": "İki telin akordunu karşılaştır ve sekiz vuruşluk özgün ezgiyi çal",
+      "alt_en": "Check both strings against their references and play an original eight-beat tune",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "akort",
+          "baslik": "Soruyu çal",
+          "anlatim": "Önce yakın telin, sonra komşu telin akort örneğini dinle. Her sesi yayın ortasından kendine çekerek başlat. Birde yakın teli çal, ikide yayı kaldır. Üç ve dört boyunca komşu teli tek yayda çal. Örnekleri yeniden dinle ve aynı dört vuruşu tekrarla. Özellikle uzun sesin sonunu ikinci örnekle karşılaştır.",
+          "bak": "Uzun ses komşu telin örneğiyle aynı perdede mi?",
+          "kontrol": "Kısa yakın tel sesi ve uzun komşu tel sesi kendi örnekleriyle aynı perdede.",
+          "kurtarma": "İkide komşu telin köprüsüne bakıp yayı hazırla.",
+          "ipucu": "Yakın, sus, komşuyu uzat.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Listen to the tuning references for the near string and then the neighboring string. Start each tone by pulling toward you from mid-bow. Play the near string on one, lift on two. Play the neighbor in one stroke through three and four. Listen to the references again and repeat the four beats. Pay special attention to how the end of the long tone matches the second reference.",
+            "ipucu": "Near, rest, hold the neighbor.",
+            "bak": "Does the long tone match the neighboring string reference?",
+            "kurtarma": "On two, look at the neighbor’s bridge and get the bow ready."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "akort",
+          "baslik": "Cevabı çal",
+          "anlatim": "Önce komşu telin, sonra yakın telin akort örneğini dinle. Bu kez birde komşu teli çal, ikide yayı kaldır. Üç ve dört boyunca yakın teli çal. İki sese de ortadan kendine çekerek başla. Örnekleri yeniden dinle ve aynı dört vuruşu tekrarla. Özellikle uzun sesin sonunu ikinci örnekle karşılaştır.",
+          "bak": "Uzun ses yakın telin örneğiyle aynı perdede mi?",
+          "kontrol": "Kısa komşu tel sesi ve uzun yakın tel sesi kendi örnekleriyle aynı perdede.",
+          "kurtarma": "Teller karışırsa önce komşuyu, sonra yakın teli göster.",
+          "ipucu": "Komşu, sus, yakını uzat.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Listen to the tuning references for the neighboring string and then the near string. This time play the neighbor on one and lift on two. Play the near string through three and four. Start both tones by pulling toward you from mid-bow. Listen to the references again and repeat the four beats. Pay special attention to how the end of the long tone matches the second reference.",
+            "ipucu": "Neighbor, rest, hold the near string.",
+            "bak": "Does the long tone match the near string reference?",
+            "kurtarma": "If you mix them up, point to the neighbor first, then the near string."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyı birleştir",
+          "anlatim": "İki kez dörde say. İlk turda yakın, sus, komşu, sürdür. İkinci turda komşu, sus, yakın, sürdür. Turlar arasında komşu telde yayı kaldırıp ortadan yeniden çek. Sekiz vuruştan sonra yayı kaldır. Bir tur dinlenip ezgiyi aynı hızda yeniden çal.",
+          "bak": "Komşu telde iki ayrı başlangıç duyuyor musun?",
+          "kontrol": "Komşu telde uzun sesi kısa bir ses izliyor. Ezgi yakın telde bitiyor.",
+          "kurtarma": "İki ses birleşirse yalnız komşu telde uzun çek, kaldır ve kısa çek. Sonra ezgiye dön.",
+          "ipucu": "Komşuda uzun, sonra kısa.",
+          "en": {
+            "baslik": "Put the echo together",
+            "anlatim": "Count to four twice. First round, near, rest, neighbor, hold. Second round, neighbor, rest, near, hold. Between rounds lift the bow on the neighbor and pull again from the middle. Lift the bow after eight beats. Rest for one round and play the tune again at the same pace.",
+            "ipucu": "Long on the neighbor, then short.",
+            "bak": "Do you hear two separate starts on the neighbor?",
+            "kurtarma": "If the tones blend, practice a long pull, lift and short pull on the neighbor alone. Then return to the tune."
+          },
+          "hedef": {
+            "sure_sn": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "dersler": [
+    {
+      "id": "paigu-1",
+      "enstruman": "paigu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Paigu ile tanış",
+      "en": "Meet the paigu",
+      "alt": "Baget tutuşu ve iki davulun ses kontrolü",
+      "alt_en": "Stick grip and a sound check on two drums",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki komşu davul seç",
+          "anlatim": "Yaygın beşli, çift derili Paigu takımıyla başlıyoruz. Kurulu takımda önündeki iki komşu davulu seç. Üstteki derileri kullanacağız. Yüzleri çevirme.",
+          "bak": "İki deri de önünde mi?",
+          "kontrol": "Seçtiğin davullar yan yana duruyor.",
+          "kurtarma": "Arada başka davul varsa hemen yanındakini seç.",
+          "ipucu": "Yan yana iki deri.",
+          "en": {
+            "baslik": "Choose two adjacent drums",
+            "anlatim": "Start with the common set of five double-headed paigu drums. Pick two adjacent drums in front of you on the assembled set. Use the heads facing up. Leave the drums as they are.",
+            "ipucu": "Two adjacent heads.",
+            "bak": "Are both heads in front of you?",
+            "kurtarma": "If another drum sits between them, choose a closer pair."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Bagetleri tut",
+          "anlatim": "Her eline bir baget al. Sapın arka ucundan baget boyunun dörtte biri ile üçte biri arasındaki orta noktayı bul. Burayı başparmak yastığıyla işaret parmağının ilk boğumu arasında tut. Kalan parmaklarla hafifçe destekle.",
+          "bak": "Bagetin uzun kısmı deriye mi bakıyor?",
+          "kontrol": "İki bagetin de vuruş ucu elinden ileri uzanıyor.",
+          "kurtarma": "Elin kasılırsa bagetleri bırakıp dinlen. Yeniden tutarken son üç parmağını gevşet.",
+          "ipucu": "Son üç parmak hafifçe desteklesin.",
+          "en": {
+            "baslik": "Hold the sticks",
+            "anlatim": "Take a stick in each hand. Find the midpoint between a quarter and a third of the stick length from the butt end. Hold it between your thumb pad and the first joint of your index finger. Support it lightly with the remaining fingers.",
+            "ipucu": "Let the last three fingers support lightly.",
+            "bak": "Does the longer part point toward the head?",
+            "kurtarma": "If your hand tightens, put the sticks down and rest. Relax the last three fingers when you pick them up again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akort farkını dinle",
+          "anlatim": "Çalmaya geçmeden akordu kulakla kontrol et. Soldaki deriye sol bagetle, sonra sağdakine sağ bagetle hafifçe birer kez vur. Uçlar geri sekiyor mu? Hangi ses daha kalın? Kulaklarını korumak için hafif çal.",
+          "bak": "Hangi davulun daha ince ses verdiği belli mi?",
+          "kontrol": "Bir davul daha kalın, öbürü daha ince duyuluyor.",
+          "kurtarma": "Sesler yakınsa başka bir komşu çift dene. Akort vidalarını olduğu gibi bırak.",
+          "ipucu": "Kalın sesi veren davulu aklında tut.",
+          "en": {
+            "baslik": "Check the relative tuning",
+            "anlatim": "Before playing a pattern, check the tuning by ear. Tap the left head once with the left stick, then the right head once with the right stick. Do the tips rebound? Which sound is lower? Play softly to protect your hearing.",
+            "ipucu": "Remember which drum sounds lower.",
+            "bak": "Can you hear a difference in pitch?",
+            "kurtarma": "If the pitches are close, try another adjacent pair. Leave the tuning screws alone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "paigu-2",
+      "enstruman": "paigu",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tek davulda dört vuruş",
+      "en": "Four beats on one drum",
+      "alt": "Sağ ve sol eli sırayla kullan",
+      "alt_en": "Alternate right and left hands",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Tek vuruşu dinle",
+          "anlatim": "Kalın sesli davulu seç. Sağ bagetle deriye hafifçe vur. Ucun geri sekmesine izin ver. Ses sönünce aynı şeyi sol bagetle yap.",
+          "bak": "Uç deride kalıyor mu?",
+          "kontrol": "Her vuruştan sonra baget deriden ayrılıyor.",
+          "kurtarma": "Ses boğulursa son üç parmağını gevşetip yeniden vur.",
+          "ipucu": "Vur ve sekmesine izin ver.",
+          "en": {
+            "baslik": "Listen to a single stroke",
+            "anlatim": "Choose the lower drum. Tap the head lightly with the right stick. Let the tip rebound. When the sound fades, do the same with the left stick.",
+            "ipucu": "Strike and let it rebound.",
+            "bak": "Does the tip stay on the head?",
+            "kurtarma": "If the sound is choked, relax the last three fingers and try again."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Araya bir sayı koy",
+          "anlatim": "D kalın davul, çizgi sus demek. Birden dörde say. Birde sağ elle, üçte sol elle aynı davula vur. İki ve dörtte saymayı sürdür.",
+          "bak": "İki ve dörtte eller bekliyor mu?",
+          "kontrol": "İki ses arasında bir boş sayım duyuluyor.",
+          "kurtarma": "Acele edersen önce yalnızca “vur, bekle, vur, bekle” de.",
+          "ipucu": "Sağ, bekle, sol, bekle.",
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Leave a beat between strokes",
+            "anlatim": "D means the lower drum and a dash means rest. Count to four. Play the same drum with your right hand on one and your left on three. Keep counting on two and four.",
+            "ipucu": "Right, wait, left, wait.",
+            "bak": "Do both hands wait on two and four?",
+            "kurtarma": "If you rush, first say “play, wait, play, wait”."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukları doldur",
+          "anlatim": "Şimdi kalın davulda her sayıda çal. Birde sağ, ikide sol, üçte sağ, dörtte sol elini kullan. Aynı sırayla bir tur daha çal.",
+          "bak": "İki elin sesi eşit mi?",
+          "kontrol": "Vuruşlar eşit aralıklarla duyuluyor.",
+          "kurtarma": "Bir el baskınsa o elle daha hafif vur.",
+          "ipucu": "Sağ, sol, sağ, sol.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Fill the gaps",
+            "anlatim": "Now play the lower drum on every beat. Use right on one, left on two, right on three and left on four. Repeat in the same order.",
+            "ipucu": "Right, left, right, left.",
+            "bak": "Do both hands sound equally loud?",
+            "kurtarma": "If one hand stands out, play more softly with it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "paigu-3",
+      "enstruman": "paigu",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki davul arasında",
+      "en": "Between two drums",
+      "alt": "Kalın ve ince sesi sırayla çal",
+      "alt_en": "Alternate low and high sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Her ele bir davul",
+          "anlatim": "Sol elin soldaki, sağ elin sağdaki davulu çalsın. Kalın sesi bulup “D” diyerek vur. İnce sese “T” diyerek cevap ver. Bu derslerde harfler davulu gösterir.",
+          "bak": "Kalın ses hangi tarafta?",
+          "kontrol": "D derken kalın, T derken ince ses duyuluyor.",
+          "kurtarma": "Karıştırırsan iki sesi yeniden dinle ve kalın olanı önce göster.",
+          "ipucu": "D kalın, T ince.",
+          "en": {
+            "baslik": "One drum per hand",
+            "anlatim": "Use your left hand on the left drum and your right on the right drum. Find the lower sound and play it saying “D”. Answer on the higher drum saying “T”. The letters stand for drums in these lessons.",
+            "ipucu": "D low, T high.",
+            "bak": "Which side sounds lower?",
+            "kurtarma": "If you mix them up, listen again and point to the lower drum first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayla cevap ver",
+          "anlatim": "Dört eşit sayı boyunca kalın, ince, kalın, ince çal. Her el kendi tarafında kalsın.",
+          "bak": "Eller çaprazlanıyor mu?",
+          "kontrol": "Ses her sayıda kalından inceye ya da inceden kalına geçiyor.",
+          "kurtarma": "Geçişte duruyorsan önce vurmadan sırayla derileri göster.",
+          "ipucu": "Her sayıda davul değiştir.",
+          "hedef": {
+            "desen": "DTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Take turns answering",
+            "anlatim": "Play low, high, low, high over four equal counts. Keep each hand on its own side.",
+            "ipucu": "Switch drums on every beat.",
+            "bak": "Do the hands cross?",
+            "kurtarma": "If you pause on the switch, point to each head in turn without striking first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkişer vuruş",
+          "anlatim": "Kalın davula kendi tarafındaki elle iki kez vur. Aynı aralıkla ince davula öbür elle iki kez vur. Dördü de eşit sürsün.",
+          "bak": "Davul değişince aralık uzuyor mu?",
+          "kontrol": "İki kalın sesi iki ince ses izliyor.",
+          "kurtarma": "Üçte gecikirsen ince davulun bagetini baştan hazır tut.",
+          "ipucu": "İki kalın, iki ince.",
+          "hedef": {
+            "desen": "DDTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two strokes each",
+            "anlatim": "Strike the lower drum twice with the hand on its side. Play twice on the higher drum with the other hand at the same pace. Give all four beats equal time.",
+            "ipucu": "Two low, two high.",
+            "bak": "Does the gap grow when you change drums?",
+            "kurtarma": "If beat three is late, have the stick over the higher drum ready from the start."
+          }
+        }
+      ]
+    },
+    {
+      "id": "paigu-4",
+      "enstruman": "paigu",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Susarken de say",
+      "en": "Count through rests",
+      "alt": "Sessiz sayının yerini değiştir",
+      "alt_en": "Move the rest",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki sayı bekle",
+          "anlatim": "Birde kalın, ikide ince çal. Üç ve dördü sesli sayarken vurma. Dört bitince kalın sesle yeniden başla.",
+          "bak": "Üç ve dört de eşit uzunlukta mı?",
+          "kontrol": "İnce sesten sonra iki sayı boyunca yeni vuruş yok.",
+          "kurtarma": "Erken dönersen üç ve dörtte bagetleri deriden uzak tut.",
+          "ipucu": "Kalın, ince, üç, dört.",
+          "hedef": {
+            "desen": "DT--",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Wait two beats",
+            "anlatim": "Play low on one and high on two. Count three and four aloud without striking. After four, start again on the lower drum.",
+            "ipucu": "Low, high, three, four.",
+            "bak": "Are three and four equally long too?",
+            "kurtarma": "If you come back early, keep both sticks clear of the heads on three and four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Susu araya al",
+          "anlatim": "Birde kalın çal. İkiyi boş bırak. Üçte ince çal, dörtte bekle. Aynı kalıbı tekrarla.",
+          "bak": "İnce ses üçe denk geliyor mu?",
+          "kontrol": "Kalın ve ince ses arasında bir boş sayı var.",
+          "kurtarma": "İnce ses erken gelirse “iki” derken yalnızca ince davula bak.",
+          "ipucu": "Bir ve üçte vur.",
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Put the rest in between",
+            "anlatim": "Play low on one. Leave two empty. Play high on three and wait on four. Repeat the pattern.",
+            "ipucu": "Play on one and three.",
+            "bak": "Does the high sound land on three?",
+            "kurtarma": "If the high sound comes early, just look at the higher drum as you say “two”."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dörtte geri dön",
+          "anlatim": "Birde kalın, ikide ince çal. Üçte bekle ve dörtte kalın davula dön. Orada bitir.",
+          "bak": "Üçte yeni vuruş var mı?",
+          "kontrol": "Boşluğu tek kalın vuruş izliyor.",
+          "kurtarma": "Dördü kaçırırsan önce yalnızca “üç, dört” sayıp dörtte kalın çal.",
+          "ipucu": "Üçte bekle, dörtte dön.",
+          "hedef": {
+            "desen": "DT-D",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Come back on four",
+            "anlatim": "Play low on one and high on two. Wait on three and return to the lower drum on four. End there.",
+            "ipucu": "Wait on three, return on four.",
+            "bak": "Is there a new stroke on three?",
+            "kurtarma": "If you miss four, count just “three, four” and play low on four."
+          }
+        }
+      ]
+    },
+    {
+      "id": "paigu-5",
+      "enstruman": "paigu",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Ritimle soru ve cevap",
+      "en": "Rhythmic questions and answers",
+      "alt": "Aynı ritmi iki farklı sesle başlat",
+      "alt_en": "Start the same rhythm on two different drums",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın sesle sor",
+          "anlatim": "Bir, iki, üç derken kalın, ince, kalın çal. Dörtte bekle. Bu senin sorun.",
+          "bak": "Başladığın davula döndün mü?",
+          "kontrol": "Kalın sesle başlayan soru yine kalın sesle bitiyor.",
+          "kurtarma": "Son ses ince çıkarsa bir ve üçte aynı eli kullan.",
+          "ipucu": "Kalın, ince, kalın, sus.",
+          "hedef": {
+            "desen": "DTD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Ask with a low sound",
+            "anlatim": "Play low, high, low as you count one, two, three. Rest on four. This is your question.",
+            "ipucu": "Low, high, low, rest.",
+            "bak": "Did you return to the starting drum?",
+            "kurtarma": "If the last sound is high, use the same hand on one and three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İnce sesle yanıtla",
+          "anlatim": "Bu kez ince davuldan başla. İkide kalın, üçte ince çal. Dörtte yine bekle.",
+          "bak": "İlk vuruş ince davulda mı?",
+          "kontrol": "İki ince sesin arasında bir kalın ses duyuluyor.",
+          "kurtarma": "Eski sıraya dönersen önce ince davulun adını söyle, sonra vur.",
+          "ipucu": "İnce, kalın, ince, sus.",
+          "hedef": {
+            "desen": "TDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Answer with a high sound",
+            "anlatim": "This time start on the higher drum. Play low on two and high on three. Rest again on four.",
+            "ipucu": "High, low, high, rest.",
+            "bak": "Is the first stroke on the higher drum?",
+            "kurtarma": "If you slip into the old order, name the higher drum before striking."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkisini birleştir",
+          "anlatim": "İki kez dörde say. İlk turda soruyu, ikinci turda cevabı çal. Her turun dördünü sesli say ve vurma.",
+          "bak": "İkinci tur ince sesle mi başlıyor?",
+          "kontrol": "İki turun ritmi aynı, başlangıç sesleri farklı.",
+          "kurtarma": "Geçiş karışırsa ilk turun dördünde gözünü ince davula çevir.",
+          "ipucu": "Önce kalın, sonra ince başla.",
+          "hedef": {
+            "desen": "DTD- TDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Put them together",
+            "anlatim": "Count to four twice. Play the question in the first round and the answer in the second. Say four aloud each time without striking.",
+            "ipucu": "Start low, then start high.",
+            "bak": "Does the second round start high?",
+            "kurtarma": "If the switch is tricky, look at the higher drum on four of the first round."
+          }
+        }
+      ]
+    },
+    {
+      "id": "paigu-6",
+      "enstruman": "paigu",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir Paigu parçası",
+      "en": "A short paigu piece",
+      "alt": "İki bölümü durmadan bağla",
+      "alt_en": "Join two sections without stopping",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Açılışı çal",
+          "anlatim": "İki tur dörde say. Önce iki kalın, iki ince çal. Sonra kalın, ince, kalın çal ve dörtte bekle.",
+          "bak": "İlk turdaki ikinci ince ses duyuluyor mu?",
+          "kontrol": "İkişerli vuruşların ardından sesler sırayla değişiyor.",
+          "kurtarma": "İlk turda erken dönersen üç ve dörtte ince davulda kal.",
+          "ipucu": "İkişer vur, sonra sırayla çal.",
+          "hedef": {
+            "desen": "DDTT DTD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play the opening",
+            "anlatim": "Count two rounds of four. Play two low and two high strokes. Then play low, high, low and rest on four.",
+            "ipucu": "Play in pairs, then alternate.",
+            "bak": "Can you hear the second high stroke in the first round?",
+            "kurtarma": "If you return too soon in the first round, stay on the higher drum for three and four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapanışı çalış",
+          "anlatim": "İnce, kalın, ince çal ve dörtte bekle. Yeni turda kalın, ince çal. Üçte sus, dörtte tek kalın vuruşla bitir.",
+          "bak": "Son turda sus hangi sayıda?",
+          "kontrol": "Kapanışta üç boş kalıyor ve dörtte kalın ses geliyor.",
+          "kurtarma": "Susu dörtte yapıyorsan son turu “kalın, ince, bekle, kalın” diye söyle.",
+          "ipucu": "Son turda üçü boş bırak.",
+          "hedef": {
+            "desen": "TDT- DT-D",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Practice the ending",
+            "anlatim": "Play high, low, high and rest on four. In the next round play low, high. Rest on three and finish with a single low stroke on four.",
+            "ipucu": "Leave three empty in the last round.",
+            "bak": "Where is the rest in the last round?",
+            "kurtarma": "If you rest on four, say the last round as “low, high, wait, low”."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Baştan sona çal",
+          "anlatim": "Dörde sayarak hızını belirle. Açılışı ve kapanışı ara vermeden çal. İkinci ve üçüncü turun dördünde, son turda üçte bekle. Son kalın sesi dinle.",
+          "bak": "Kapanışa geçerken sayım sürüyor mu?",
+          "kontrol": "Açılıştan sonra ince sesle cevap geliyor. Parça tek kalın vuruşla bitiyor.",
+          "kurtarma": "Bağlantı koparsa yalnızca ortadaki soru ve cevabı çal. Sonra başa dön.",
+          "ipucu": "İkişer vur, sor, yanıtla, bitir.",
+          "hedef": {
+            "desen": "DDTT DTD- TDT- DT-D",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play all the way through",
+            "anlatim": "Count to four to set your pace. Play the opening and ending without a break. Rest on four in rounds two and three and on three in the last round. Listen to the final low sound.",
+            "ipucu": "Play in pairs, ask, answer, finish.",
+            "bak": "Does the count continue into the ending?",
+            "kurtarma": "If you lose the transition, play just the question and answer in the middle. Then start again."
+          }
+        }
+      ]
+    }
+  ]
+}

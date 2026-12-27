@@ -1,0 +1,94 @@
+import Capacitor
+#if canImport(DeclaredAgeRange)
+import DeclaredAgeRange
+#endif
+
+/// App Store'un yaş aralığı sinyali (Declared Age Range): ABD eyalet yaş yasaları (Texas SB 2420 ve
+/// sonrakiler) ve yapay zekâ şefinin 18 yaş altına kapalı olması için (Google Gemini şartı).
+///
+/// Yalnız sistem "bu kişi için yaş güvencesi gerekli" derse (isEligibleForAgeFeatures, iOS 26.2+) yaş
+/// aralığı istenir; Türkiye'de, eski iOS sürümlerinde ve eski Xcode ile derlenmiş pakette hiçbir şey
+/// göstermez. Yanıt: { uygulanir, durum, alt?, ust? }; alt/ust yaş aralığının sınırlarıdır
+/// (13, 16 ve 18 eşikleriyle: 12 ve altı, 13-15, 16-17, 18 ve üstü).
+@objc(YasSinyaliPlugin)
+public class YasSinyaliPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "YasSinyaliPlugin"
+    public let jsName = "YasSinyali"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "kontrol", returnType: CAPPluginReturnPromise)
+    ]
+
+    @objc func kontrol(_ call: CAPPluginCall) {
+        #if canImport(DeclaredAgeRange) && compiler(>=6.2.3)
+        if #available(iOS 26.2, *) {
+            Task { @MainActor in
+                call.resolve(await self.sor())
+            }
+            return
+        }
+        #endif
+        call.resolve(["uygulanir": false, "durum": "desteklenmiyor"])
+    }
+
+    #if canImport(DeclaredAgeRange) && compiler(>=6.2.3)
+    @available(iOS 26.2, *)
+    @MainActor
+    private func sor() async -> [String: Any] {
+        // Apple'ın uygunluk denetimi bazı sürümlerde hiç dönmeyebiliyor: en çok 8 saniye beklenir.
+        guard let uygun = await uygunluk(saniye: 8) else {
+            return ["uygulanir": false, "durum": "hata"]
+        }
+        guard uygun else {
+            return ["uygulanir": false, "durum": "yok"]
+        }
+        guard let ekran = bridge?.viewController else {
+            return ["uygulanir": true, "durum": "hata"]
+        }
+        do {
+            let yanit = try await AgeRangeService.shared.requestAgeRange(ageGates: 13, 16, 18, in: ekran)
+            switch yanit {
+            case .sharing(let aralik):
+                var sonuc: [String: Any] = ["uygulanir": true, "durum": "paylasildi"]
+                if let alt = aralik.lowerBound { sonuc["alt"] = alt }
+                if let ust = aralik.upperBound { sonuc["ust"] = ust }
+                return sonuc
+            case .declinedSharing:
+                return ["uygulanir": true, "durum": "reddetti"]
+            @unknown default:
+                return ["uygulanir": true, "durum": "hata"]
+            }
+        } catch {
+            return ["uygulanir": true, "durum": "hata"]
+        }
+    }
+
+    /// isEligibleForAgeFeatures'ı süre sınırıyla sorar; süre dolarsa ya da hata olursa nil.
+    @available(iOS 26.2, *)
+    @MainActor
+    private func uygunluk(saniye: Double) async -> Bool? {
+        let tek = TekSefer()
+        return await withCheckedContinuation { (devam: CheckedContinuation<Bool?, Never>) in
+            Task { @MainActor in
+                let cevap = try? await AgeRangeService.shared.isEligibleForAgeFeatures
+                if !tek.bitti {
+                    tek.bitti = true
+                    devam.resume(returning: cevap)
+                }
+            }
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: UInt64(saniye * 1_000_000_000))
+                if !tek.bitti {
+                    tek.bitti = true
+                    devam.resume(returning: nil)
+                }
+            }
+        }
+    }
+    #endif
+}
+
+/// Süre sınırlı beklemede devam çağrısının yalnız bir kez yapılması için.
+@MainActor
+private final class TekSefer {
+    var bitti = false
+}

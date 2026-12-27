@@ -1,0 +1,435 @@
+{
+  "dersler": [
+    {
+      "id": "washboard-1",
+      "enstruman": "washboard",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk tık",
+      "en": "Your first tap",
+      "alt": "Tahtayı yerleştir ve yüksükle ses çıkar.",
+      "alt_en": "Set up the board and play a tap with a thimble.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Tahtayı kucağına al",
+          "anlatim": "Ahşap çerçeveli, oluklu metal bir çamaşır tahtasıyla başlıyoruz. Sandalyeye otur. Tahtanın altını kucağına koy, üstünü göğsüne yasla. Oluklu yüz dışarı baksın.",
+          "bak": "İki elin de serbest mi?",
+          "kontrol": "Tahta göğse yaslı duruyor ve eller tahtayı tutmuyor.",
+          "kurtarma": "Tahta kayarsa altını dizlerinin arasına al.",
+          "ipucu": "Oluklar önünde, ellerin serbest.",
+          "en": {
+            "baslik": "Rest the board on your lap",
+            "anlatim": "Start with a wooden-framed washboard with a ribbed metal panel. Sit on a chair. Rest the bottom on your lap and lean the top against your chest. Face the ribs outward.",
+            "bak": "Are both hands free?",
+            "kurtarma": "If the board slips, hold the bottom between your knees.",
+            "ipucu": "Ribs in front, hands free."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yüksükleri tak",
+          "anlatim": "İki elinin de işaret ve orta parmaklarına birer metal dikiş yüksüğü tak. Parmaklarını açıp kapat. Elin ağrırsa ara ver.",
+          "bak": "Yüksükler parmak uçlarında kalıyor mu?",
+          "kontrol": "Parmaklar açılıp kapanırken yüksükler düşmüyor.",
+          "kurtarma": "Kayan ya da sıkan yüksüğü parmağına uyan bir boyla değiştir.",
+          "ipucu": "Her elde işaret ve orta parmak.",
+          "en": {
+            "baslik": "Put on the thimbles",
+            "anlatim": "Put metal sewing thimbles on the index and middle fingers of both hands. Open and close your hands. Take a break if your hand hurts.",
+            "bak": "Do the thimbles stay on your fingertips?",
+            "kurtarma": "Replace a loose or tight thimble with one that fits.",
+            "ipucu": "Index and middle fingers on each hand."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek bir tık çıkar",
+          "anlatim": "Bu tahtada akort gerekmez. Yazı yazdığın elin işaret parmağındaki yüksükle metal bir çıkıntıya hafifçe vur ve hemen geri çek. Sesi dinle.",
+          "bak": "Yüksük metalde kayıyor mu?",
+          "kontrol": "Tek, kısa bir tık duyuluyor.",
+          "kurtarma": "Sürtme sesi gelirse yüksüğü aşağı indirmeden yüzeyden ayır.",
+          "ipucu": "Dokun ve çek.",
+          "en": {
+            "baslik": "Make one tap",
+            "anlatim": "This board needs no tuning. Use the thimble on the index finger of your writing hand to tap a metal ridge lightly. Pull away immediately and listen.",
+            "bak": "Does the thimble slide on the metal?",
+            "kurtarma": "If you hear a scrape, lift the thimble off without moving down.",
+            "ipucu": "Touch and release."
+          }
+        }
+      ]
+    },
+    {
+      "id": "washboard-2",
+      "enstruman": "washboard",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört sayıda ritim",
+      "en": "A four-count beat",
+      "alt": "Kısa vuruşlarla eşit aralıklar ve suslar çal.",
+      "alt_en": "Space your taps evenly and leave rests.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dört eşit tık",
+          "anlatim": "T kısa vuruş demek. Bir, iki, üç, dört diye say. Yazı yazdığın elin işaret yüksüğüyle her sayıda metale bir kez vur.",
+          "bak": "Vuruşlar sayılarla aynı anda mı?",
+          "kontrol": "Tıklar eşit aralıklarla duyuluyor.",
+          "kurtarma": "Hızlanırsan önce çalmadan say, sonra tıkları ekle.",
+          "ipucu": "Her sayıya bir tık.",
+          "en": {
+            "baslik": "Four even taps",
+            "anlatim": "T means a short tap. Count one, two, three, four. Tap the metal once per count with the index thimble of your writing hand.",
+            "bak": "Do the taps land on the counts?",
+            "kurtarma": "If you speed up, count without playing first, then add the taps.",
+            "ipucu": "One tap per count."
+          },
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Arada sus",
+          "anlatim": "Çizgi sus demek. Dörde kadar sayarken bir ve üçte vur. İki ve dörtte saymaya devam et ama metale dokunma.",
+          "bak": "Susarken sayışın sürüyor mu?",
+          "kontrol": "Tıkların arasında birer boş sayım duyuluyor.",
+          "kurtarma": "Üçe erken girersen ikiyi sesli söyle.",
+          "ipucu": "Vur, bekle, vur, bekle.",
+          "en": {
+            "baslik": "Leave a gap",
+            "anlatim": "A dash means rest. Count to four and tap on one and three. Keep counting on two and four without touching the metal.",
+            "bak": "Do you keep counting through the rests?",
+            "kurtarma": "If you come in early on three, say two aloud.",
+            "ipucu": "Tap, wait, tap, wait."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sustan sonra geri dön",
+          "anlatim": "Bir, iki, üçte vur, dörtte sus. Aynı dört sayıyı ara vermeden bir kez daha çal.",
+          "bak": "Dörtten sonraki bir zamanında mı?",
+          "kontrol": "İki vuruş grubu arasında tek sayılık boşluk var.",
+          "kurtarma": "Boşluk uzarsa dört ve ardından gelen biri eşit aralıkla söyle.",
+          "ipucu": "Dörtte sus, birde dön.",
+          "en": {
+            "baslik": "Come back after a rest",
+            "anlatim": "Tap on one, two and three. Rest on four. Play the same four counts once more without pausing.",
+            "bak": "Does the next one come on time?",
+            "kurtarma": "If the gap grows, say four and the next one evenly.",
+            "ipucu": "Rest on four, return on one."
+          },
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "washboard-3",
+      "enstruman": "washboard",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki ve dörtte vurgu",
+      "en": "Accents on two and four",
+      "alt": "Vuruşların sesini değiştirirken tempoyu koru.",
+      "alt_en": "Keep time as you change the volume of your taps.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki ses düzeyi bul",
+          "anlatim": "Aynı yüksükle aynı çıkıntıya önce hafif, sonra biraz daha belirgin vur. Ses kulağını rahatsız ederse daha hafif çal.",
+          "bak": "İki vuruş da aynı yere mi geliyor?",
+          "kontrol": "İkinci tık ilkinden daha güçlü duyuluyor.",
+          "kurtarma": "Fark azsa ilk vuruşu hafiflet.",
+          "ipucu": "Vurgu için önceki sesi kıs.",
+          "en": {
+            "baslik": "Find two volume levels",
+            "anlatim": "Tap the same ridge with the same thimble, first softly, then a little louder. Play more softly if the sound bothers your ears.",
+            "bak": "Do both taps land in the same spot?",
+            "kurtarma": "If they sound alike, soften the first tap.",
+            "ipucu": "Soften the tap before the accent."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vurgunun yerini bul",
+          "anlatim": "Birden dörde kadar say. Bir ve üçte sus. İki ve dörtte belirgin birer tık çal.",
+          "bak": "İlk tık ikide mi geliyor?",
+          "kontrol": "Yalnız iki ve dörtte tık duyuluyor.",
+          "kurtarma": "Birde vuruyorsan önce “bir” diye say, sonra ikide vur.",
+          "ipucu": "Bir ve üçte bekle, iki ve dörtte vur.",
+          "en": {
+            "baslik": "Place the accents",
+            "anlatim": "Count from one to four. Rest on one and three. Play a clear tap on two and four.",
+            "bak": "Does the first tap land on two?",
+            "kurtarma": "If you tap on one, say one first, then tap on two.",
+            "ipucu": "Rest on one and three, tap on two and four."
+          },
+          "hedef": {
+            "desen": "-T-T",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Hafif vuruşları ekle",
+          "anlatim": "Şimdi bir ve üçe hafif birer tık ekle. Örnekte iki ve dört vurgulanmadığı için bu sayılardaki tıkları sen biraz daha güçlü çal. Dört sayıyı tekrar et.",
+          "bak": "Vurguda hızlanıyor musun?",
+          "kontrol": "Tıklar eşit aralıklı, iki ve dört daha güçlü.",
+          "kurtarma": "Vurgu kayarsa bir tur yalnız iki ve dörtte çal.",
+          "ipucu": "Hafif, belirgin, hafif, belirgin.",
+          "en": {
+            "baslik": "Add the soft taps",
+            "anlatim": "Now add soft taps on one and three. The example leaves beats two and four unaccented, so play those taps a little louder yourself. Repeat the four counts.",
+            "bak": "Do you rush the accents?",
+            "kurtarma": "If the accents drift, play just two and four for one round.",
+            "ipucu": "Soft, clear, soft, clear."
+          },
+          "hedef": {
+            "desen": "TTTTTTTT",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "washboard-4",
+      "enstruman": "washboard",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tıktan sürtmeye",
+      "en": "From tap to scrape",
+      "alt": "Yüksüğü aşağı kaydır ve dönüşü sessiz yap.",
+      "alt_en": "Scrape downward and return silently.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Olukları aş",
+          "anlatim": "Yazı yazdığın elin işaret yüksüğünü metal yüzeyin üst kısmına değdir. Birkaç çıkıntı üzerinden aşağı kaydırıp kaldır.",
+          "bak": "Yüksük aşağı inerken çıkıntıları geçiyor mu?",
+          "kontrol": "Tek tık yerine art arda gelen pürüzlü bir ses duyuluyor.",
+          "kurtarma": "Yalnız tık gelirse yüksüğü biraz daha aşağı kaydırdıktan sonra kaldır.",
+          "ipucu": "Üstten başla, aşağı kaydır.",
+          "en": {
+            "baslik": "Cross the ridges",
+            "anlatim": "Touch the upper part of the metal panel with the index thimble of your writing hand. Slide down across a few ridges and lift off.",
+            "bak": "Does the thimble cross ridges on the way down?",
+            "kurtarma": "If you only hear a tap, slide a little farther down before lifting off.",
+            "ipucu": "Start high and slide down."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sessizce yukarı dön",
+          "anlatim": "D aşağı sürtme demek. Bir ve üçte kısa birer sürtme çal. İki ve dörtte yüksüğü metale değdirmeden yukarı getir.",
+          "bak": "Yukarı dönerken yüksük metalden ayrı mı?",
+          "kontrol": "Sürtme yalnız aşağı inerken duyuluyor.",
+          "kurtarma": "Dönüşte ses gelirse önce elini yüzeyden uzaklaştır, sonra yukarı taşı.",
+          "ipucu": "Aşağı sesli, yukarı sessiz.",
+          "en": {
+            "baslik": "Return silently",
+            "anlatim": "D means a downward scrape. Play a short scrape on one and three. On two and four bring the thimble back up without touching the metal.",
+            "bak": "Is the thimble clear of the metal on the way up?",
+            "kurtarma": "If the return makes a sound, move away from the panel before going up.",
+            "ipucu": "Sound going down, silence going up."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir el, iki ses",
+          "anlatim": "Aynı işaret yüksüğüyle bir ve üçte aşağı sürt, iki ve dörtte kısa vur. Her tıktan sonra elini sessizce yukarı al.",
+          "bak": "Sürtme tıktan önce bitiyor mu?",
+          "kontrol": "Pürüzlü sesle kısa tık sırayla duyuluyor.",
+          "kurtarma": "Tık kaybolursa daha az çıkıntı üzerinden geç.",
+          "ipucu": "Sürt, tık, sürt, tık.",
+          "en": {
+            "baslik": "One hand, two sounds",
+            "anlatim": "With the same index thimble, scrape down on one and three and tap on two and four. Return silently to the top after each tap.",
+            "bak": "Does each scrape end before the tap?",
+            "kurtarma": "If the tap gets lost, cross fewer ridges.",
+            "ipucu": "Scrape, tap, scrape, tap."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "washboard-5",
+      "enstruman": "washboard",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aralara tık ekle",
+      "en": "Tap between beats",
+      "alt": "Sayıları bir el, aradaki “ve”leri öteki el çalsın.",
+      "alt_en": "Play the numbers with one hand and the “ands” with the other.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Öteki eli hazırla",
+          "anlatim": "Bir ve iki ve diye eşit aralıklarla say. Sayılarda sus. Her “ve”de yazı yazmadığın elin işaret yüksüğüyle metale vur.",
+          "bak": "Tıklar “ve” ile çakışıyor mu?",
+          "kontrol": "Her tık bir sayıdan sonra, tam “ve”de duyuluyor.",
+          "kurtarma": "Tık sayıya kayarsa önce yalnız “ve”leri vurgulayarak say.",
+          "ipucu": "Bir, tık, iki, tık.",
+          "en": {
+            "baslik": "Prepare the other hand",
+            "anlatim": "Count one and two and evenly. Rest on the numbers. On each “and”, tap the metal with the index thimble of your non-writing hand.",
+            "bak": "Do the taps line up with “and”?",
+            "kurtarma": "If you tap on a number, first count with emphasis on the “ands”.",
+            "ipucu": "One, tap, two, tap."
+          },
+          "hedef": {
+            "desen": "-T-T",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Elleri sırayla kullan",
+          "anlatim": "Bir ve iki ve diye say. Bir ve ikide yazı yazdığın elle aşağı sürt. Her “ve”de öteki elle kısa vur. İki elinde de işaret yüksüğünü kullan.",
+          "bak": "Eller aynı anda mı, sırayla mı çalıyor?",
+          "kontrol": "Her sürtmeyi ayrı bir tık izliyor.",
+          "kurtarma": "Sesler üst üste binerse sürtmeyi kısalt ve daha yavaş say.",
+          "ipucu": "Sayıda sürt, “ve”de vur.",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Count one and two and. Scrape down with your writing hand on one and two. Tap with the other hand on each “and”. Use both index thimbles.",
+            "bak": "Do the hands play together or take turns?",
+            "kurtarma": "If the sounds overlap, shorten the scrape and count slower.",
+            "ipucu": "Scrape on numbers, tap on “and”."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dörde kadar uzat",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Her sayıda yazı yazdığın elle aşağı sürt, her “ve”de öteki elle vur. Dörtten sonraki tıkla bitir.",
+          "bak": "Dörtten sonra bir tık daha geliyor mu?",
+          "kontrol": "Sürtme ve tık düzeni son “ve”ye kadar sürüyor.",
+          "kurtarma": "Üçte duraksarsan iki ve üç ve bölümünü ayrıca çal.",
+          "ipucu": "Dört ve, sonra dur.",
+          "en": {
+            "baslik": "Extend to four beats",
+            "anlatim": "Count one and two and three and four and. Scrape down with your writing hand on each number and tap with the other on each “and”. End with the tap after four.",
+            "bak": "Is there a tap after four?",
+            "kurtarma": "If you hesitate on three, practice two and three and separately.",
+            "ipucu": "Four and, then stop."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "washboard-6",
+      "enstruman": "washboard",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Yağmur ritmi",
+      "en": "Rain rhythm",
+      "alt": "Vurgulu bir eşliği kısa bir bitirişle tamamla.",
+      "alt_en": "Finish an accented groove with a short ending.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Yağmur başlıyor",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Sayılarda yazı yazdığın elle aşağı sürt. Örnekte iki ve dörtteki sürtmeler vurgulanmadığı için bu sürtmelerin başını sen biraz vurgula. Öteki elle her “ve”de hafif vur.",
+          "bak": "Vurgu hangi elde?",
+          "kontrol": "İki ve dörtte sürtme belirgin, aradaki tıklar hafif.",
+          "kurtarma": "Vurgu tıklara geçerse önce yalnız sayılarda sürt.",
+          "ipucu": "İki ve dört öne çıksın.",
+          "en": {
+            "baslik": "Rain begins",
+            "anlatim": "Count one and two and three and four and. Scrape down with your writing hand on the numbers. The example leaves the scrapes on two and four unaccented, so add a slight accent at the start of each of those scrapes. Tap softly with the other hand on each “and”.",
+            "bak": "Which hand plays the accents?",
+            "kurtarma": "If the taps take the accents, practice just the scrapes on the numbers first.",
+            "ipucu": "Bring out two and four."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Son damla",
+          "anlatim": "Aynı eşliği üçten sonraki “ve”ye kadar çal. Dörtte sürtme yapma. Dörtten sonraki “ve”de öteki elinle tek tık çal ve dur.",
+          "bak": "Dörtte iki el de bekliyor mu?",
+          "kontrol": "Kısa bir sessizlikten sonra tek tık duyuluyor.",
+          "kurtarma": "Erken bitirirsen üç ve dört ve diye sayarak sürt, vur, bekle, vur.",
+          "ipucu": "Dörtte bekle, “ve”de bitir.",
+          "en": {
+            "baslik": "Last drop",
+            "anlatim": "Play the same groove through the “and” after three. Skip the scrape on four. Play one tap with your non-writing hand on the “and” after four and stop.",
+            "bak": "Do both hands wait on four?",
+            "kurtarma": "If you finish early, count three and four and as you scrape, tap, wait, tap.",
+            "ipucu": "Wait on four, finish on “and”."
+          },
+          "hedef": {
+            "desen": "DTDTDT-T",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki turu birleştir",
+          "anlatim": "İki kez bir ve iki ve üç ve dört ve diye say. İlk turda tam eşliği çal. Durmadan ikinci tura geç. Yalnız ikinci turun dördünde sus, son “ve”de vur ve dur.",
+          "bak": "İlk turun son vuruşundan sonra yeni bir sürtme geliyor mu?",
+          "kontrol": "İlk tur kesintisiz, ikinci turun sonunda boşluk ve tek tık var.",
+          "kurtarma": "Geçişte takılırsan ilk turun dört ve sayımını ikinci turun bir ve sayımına bağla.",
+          "ipucu": "İlk tur tam, ikinci turda son damla.",
+          "en": {
+            "baslik": "Join both rounds",
+            "anlatim": "Count one and two and three and four and twice. Play the full groove the first time. Go straight into the second round. Rest only on four of that round, tap on the final “and” and stop.",
+            "bak": "Does a new scrape follow the last tap of round one?",
+            "kurtarma": "If you stumble, link four and of round one to one and of round two.",
+            "ipucu": "Full groove first, last drop second."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT DTDTDT-T",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

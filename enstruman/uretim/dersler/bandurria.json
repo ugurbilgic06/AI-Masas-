@@ -1,0 +1,456 @@
+{
+  "dersler": [
+    {
+      "id": "bandurria-1",
+      "enstruman": "bandurria",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Altı tel çifti",
+      "en": "Six pairs of strings",
+      "alt": "Çalgıyı tanı, akordu denetle ve boş La çal.",
+      "alt_en": "Meet the instrument, check tuning and play open A.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çiftleri say",
+          "anlatim": "Altı çift telli İspanyol soprano bandurriasıyla başlayalım. Otur, gövdeyi kucağına al, sap sola baksın. Yere en yakın çift La, hemen üstündeki Mi. Çalmadan çiftleri say.",
+          "bak": "Sap solda mı?",
+          "kontrol": "Öğrenci yan yana duran iki teli birlikte gösteriyor.",
+          "kurtarma": "Teller karışırsa çiftler arasındaki geniş boşluklara bak.",
+          "ipucu": "Birinci çift yere en yakın.",
+          "en": {
+            "baslik": "Count the pairs",
+            "anlatim": "Start with a Spanish soprano bandurria with six pairs of strings. Sit with the body in your lap and the neck pointing left. The pair nearest the floor is A, with E just above it. Count the pairs without playing.",
+            "ipucu": "The first pair is nearest the floor.",
+            "bak": "Is the neck on the left?",
+            "kurtarma": "If you lose track, look for the wider gaps between pairs."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce akordu dinle",
+          "anlatim": "İlk alıştırmadan önce akort cihazını aç. Penayı sağ başparmağınla işaret parmağın arasında ucu biraz dışarıda kalacak şekilde tut, her teli tek tek çal ve ekrandaki notaya bak. Birinci çiftten altıncıya sesler La5, Mi5, Si4, Fa diyez4, Do diyez4, Sol diyez3. Her çiftin iki teli aynı sesi vermeli.",
+          "bak": "Her çiftin iki teli de deneniyor mu?",
+          "kontrol": "Çiftin iki telini sırayla dinleyince sesin yüksekliği değişmiyor.",
+          "kurtarma": "Ses farklıysa veya oktavdan emin değilsen burguyu zorlama. Devam etmeden bir öğretmenden akort yardımı al.",
+          "ipucu": "Her çalışmadan önce akordu kontrol et.",
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "Before the first exercise, turn on a tuner. Hold the pick between your right thumb and index finger with a little of the tip showing, then pick each string separately and read the note on the display. From pair one to six the pitches are A5, E5, B4, F#4, C#4, G#3. Both strings in each pair should sound alike.",
+            "ipucu": "Check tuning before each practice.",
+            "bak": "Are both strings of each pair being checked?",
+            "kurtarma": "If the pitch differs or you are unsure of the octave, do not force the peg. Ask a teacher for tuning help before continuing."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Penayı hazırla",
+          "anlatim": "Penayı sağ başparmağınla işaret parmağının arasında tut. Ucu biraz dışarı çıksın. Ses deliğinin ortasında La çiftinin üzerinde bekle. Elin yorulursa mola ver.",
+          "bak": "Diğer parmaklar serbest mi?",
+          "kontrol": "Pena ucu görünüyor, diğer parmaklar kapağa dayanmıyor.",
+          "kurtarma": "Elin kasılırsa penayı bırakıp gevşekçe yeniden tut.",
+          "ipucu": "Penayı sıkma.",
+          "en": {
+            "baslik": "Get the pick ready",
+            "anlatim": "Hold the pick between your right thumb and index finger. Leave a little tip showing. Hover over the A pair at the centre of the sound hole. Rest if your hand tires.",
+            "ipucu": "Keep a light grip.",
+            "bak": "Are the other fingers relaxed?",
+            "kurtarma": "If your hand tenses, put the pick down and take it up loosely."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş La",
+          "anlatim": "Sol elin tellere değmesin. Sağ elindeki penayı birinci çiftin iki telinden tek harekette yere doğru geçir. La sesinin sönüşünü dinle. Burada yazdığımız La5, duyduğun La5’tir.",
+          "bak": "Pena yalnız La çiftinden mi geçiyor?",
+          "kontrol": "Tek bir parlak La duyuluyor.",
+          "kurtarma": "Mi de duyulursa penayı La ile Mi arasındaki boşluktan başlat.",
+          "ipucu": "Boş telde perdeye basma.",
+          "en": {
+            "baslik": "Open A",
+            "anlatim": "Keep your left hand off the strings. Take the pick in your right hand across both strings of pair one towards the floor in one motion. Listen as A fades. Here the written A5 is the A5 you hear.",
+            "ipucu": "Leave the open strings unfretted.",
+            "bak": "Does the pick cross only the A pair?",
+            "kurtarma": "If E rings too, start the pick in the gap between A and E.",
+            "yer": "A5 pair 1 open"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "A5",
+            "yer": "La5 (A5) 1. çift boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandurria-2",
+      "enstruman": "bandurria",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "La ile Mi arasında",
+      "en": "Between A and E",
+      "alt": "İki komşu çifti dinleyerek ayırt et.",
+      "alt_en": "Tell two neighbouring pairs apart by ear.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Mi çiftini bul",
+          "anlatim": "Sağ elindeki penayı yere en yakın La çiftinin üzerine getir. Tellere değmeden bir çift yukarı çık. İkinci çift Mi üzerinde dur.",
+          "bak": "La çifti penanın hemen altında mı?",
+          "kontrol": "Pena ikinci çiftin üzerinde bekliyor.",
+          "kurtarma": "Tek tek telleri saydıysan alttan başlayıp ikişer say.",
+          "ipucu": "Mi, La’nın hemen üstünde.",
+          "en": {
+            "baslik": "Find the E pair",
+            "anlatim": "Bring the pick in your right hand over the A pair nearest the floor. Move up one pair without touching the strings. Stop over the second pair, E.",
+            "ipucu": "E is just above A.",
+            "bak": "Is the A pair just below the pick?",
+            "kurtarma": "If you counted single strings, start at the bottom and count in twos."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’yi tek başına duy",
+          "anlatim": "Sol elin tellerden uzakta olsun. İkinci çifti iki kez aşağı çal. Her vuruşu La çiftine gelmeden bitir.",
+          "bak": "Pena La’ya değiyor mu?",
+          "kontrol": "İki vuruşta da aynı Mi duyuluyor.",
+          "kurtarma": "İnce bir ses eklenirse aşağı hareketi kısalt.",
+          "ipucu": "İki tel, tek hareket.",
+          "en": {
+            "baslik": "Hear E on its own",
+            "anlatim": "Keep your left hand clear. Play two downstrokes on the second pair. End each stroke before reaching the A pair.",
+            "ipucu": "Two strings in one motion.",
+            "bak": "Does the pick touch A?",
+            "kurtarma": "If a higher sound joins in, shorten the downstroke.",
+            "yer": "E5 pair 2 open"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "E5 E5",
+            "yer": "Mi5 (E5) 2. çift boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’ya dön",
+          "anlatim": "Her tıkta bir kez aşağı çal. Boş La, Mi, La, La. Mi için bir çift yukarı çık, sonra La’ya dön.",
+          "bak": "İkinci vuruş Mi çiftinde mi?",
+          "kontrol": "Ses önce kalınlaşıyor, sonra incelip aynı kalıyor.",
+          "kurtarma": "Geçiş karışırsa önce yalnız La ve Mi çal.",
+          "ipucu": "Yukarıdaki Mi daha kalın.",
+          "en": {
+            "baslik": "Return to A",
+            "anlatim": "Play one downstroke per click. Play open A, E, A, A. Move up one pair for E, then return to A.",
+            "ipucu": "E sits higher but sounds lower.",
+            "bak": "Is the second stroke on the E pair?",
+            "kurtarma": "If the change is tricky, play just A and E first.",
+            "yer": "A5 pair 1 open / E5 pair 2 open"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "A5 E5 A5 A5",
+            "yer": "La5 (A5) 1. çift boş / Mi5 (E5) 2. çift boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandurria-3",
+      "enstruman": "bandurria",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Pena yönünü değiştir",
+      "en": "Reverse the pick",
+      "alt": "Boş La üzerinde eşit aşağı ve yukarı vuruşlar yap.",
+      "alt_en": "Play even downstrokes and upstrokes on open A.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yukarı vuruş",
+          "anlatim": "Penayı birinci çiftin yere bakan tarafından başlat. İki teli yukarı doğru tek harekette çal. Mi’ye varmadan dur.",
+          "bak": "Pena La’nın altından mı başlıyor?",
+          "kontrol": "Yukarı vuruşta yalnız La duyuluyor.",
+          "kurtarma": "Pena takılırsa ucunu biraz daha az çıkar.",
+          "ipucu": "La’nın altından başla.",
+          "en": {
+            "baslik": "Upstroke",
+            "anlatim": "Start on the floor side of the first pair. Pick both strings upwards in one motion. Stop short of E.",
+            "ipucu": "Start below A.",
+            "bak": "Does the pick start below A?",
+            "kurtarma": "If the pick catches, expose a little less tip."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Gidiş dönüş",
+          "anlatim": "Boş La’da bir, iki, üç, dört say. Bir ve üçte aşağı, iki ve dörtte yukarı çal.",
+          "bak": "Her tıkta yön değişiyor mu?",
+          "kontrol": "Pena dönüşte de ses çıkarıyor.",
+          "kurtarma": "Dönüş sessizse yalnız aşağı ve yukarı vuruşu art arda dene.",
+          "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
+          "en": {
+            "baslik": "Down and back",
+            "anlatim": "Count one, two, three, four on open A. Pick down on one and three, up on two and four.",
+            "ipucu": "Down, up, down, up.",
+            "bak": "Does the direction change on each click?",
+            "kurtarma": "If the return is silent, try just one downstroke followed by one upstroke."
+          },
+          "hedef": {
+            "tempo": 60,
+            "olcu": 4,
+            "vurus": "A Y A Y"
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki turu bağla",
+          "anlatim": "Boş La’da dört vuruşluk kalıbı iki kez ara vermeden çal. Yukarı vuruşlar da aşağı vuruşlar kadar belirgin olsun.",
+          "bak": "Bilek rahat mı?",
+          "kontrol": "Vuruşlar eşit aralıklı ve benzer gürlükte duyuluyor.",
+          "kurtarma": "Aşağı vuruşlar baskınsa onları hafiflet.",
+          "ipucu": "Dönüşü aceleye getirme.",
+          "en": {
+            "baslik": "Join two rounds",
+            "anlatim": "Play the four-beat pattern twice on open A without stopping. Make upstrokes as clear as downstrokes.",
+            "ipucu": "Take your time on the return.",
+            "bak": "Is the wrist relaxed?",
+            "kurtarma": "If downstrokes stand out, play them more lightly."
+          },
+          "hedef": {
+            "tempo": 60,
+            "olcu": 4,
+            "vurus": "A Y A Y A Y A Y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandurria-4",
+      "enstruman": "bandurria",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Mi’den Fa’ya",
+      "en": "From E to F",
+      "alt": "İkinci çiftte işaret parmağını kullan.",
+      "alt_en": "Use your index finger on the second pair.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Birinci perdeyi bul",
+          "anlatim": "Sapın burgulara yakın ucunda tellerin geçtiği üst eşiği bul. Eşikle ilk metal perde teli arasına sol işaret parmağını koy. İkinci çiftin iki teline birlikte bas.",
+          "bak": "Parmak iki teli de kapsıyor mu?",
+          "kontrol": "İşaret parmağı Mi çiftinde ilk aralıkta duruyor.",
+          "kurtarma": "Parmağın metalin üstündeyse eşiğe doğru ilk aralığa kaydır.",
+          "ipucu": "Eşikten gövdeye doğru say.",
+          "en": {
+            "baslik": "Find fret one",
+            "anlatim": "Find the nut where the strings cross the neck near the tuning pegs. Put your left index finger between the nut and the first metal fret. Press both strings of the second pair together.",
+            "ipucu": "Count from the nut towards the body.",
+            "bak": "Does the finger cover both strings?",
+            "kurtarma": "If you are on the metal, slide towards the nut into the first space."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir adım yüksel",
+          "anlatim": "İkinci çifti önce boş çal. Sonra sol işaret parmağınla birinci perdeye basıp yeniden çal. İki vuruş da aşağı. Mi’den Fa’ya küçük yükselişi dinle.",
+          "bak": "Parmak ikinci vuruştan önce yerleşiyor mu?",
+          "kontrol": "Fa, Mi’den biraz ince duyuluyor.",
+          "kurtarma": "İki ses karışırsa işaret parmağının çiftin iki teline de bastığına bak.",
+          "ipucu": "Boş Mi, birinci perde Fa.",
+          "en": {
+            "baslik": "Go up one step",
+            "anlatim": "Play the second pair open. Then press fret one with your left index finger and play again. Use two downstrokes. Listen for the small rise from E to F.",
+            "ipucu": "Open E, fret one F.",
+            "bak": "Is the finger in place before beat two?",
+            "kurtarma": "If pitches mix, check that your index presses both strings.",
+            "yer": "E5 pair 2 open / F5 pair 2 fret 1, index"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "E5 F5",
+            "yer": "Mi5 (E5) 2. çift boş / Fa5 (F5) 2. çift 1. perde, işaret"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa’yı tekrarla",
+          "anlatim": "İkinci çiftte her tıkta aşağı çal. Mi, Fa, Fa, Mi. İki Fa boyunca işaret parmağın yerinde kalsın. Dördüncü vuruştan önce kaldır.",
+          "bak": "İki Fa arasında parmak kalkıyor mu?",
+          "kontrol": "Başta ve sonda aynı boş Mi duyuluyor.",
+          "kurtarma": "Son Mi boğuksa sol parmağını tellerden tamamen ayır.",
+          "ipucu": "Bas, bekle, bırak.",
+          "en": {
+            "baslik": "Repeat F",
+            "anlatim": "Pick down on each click on pair two. Play E, F, F, E. Keep your index in place for both Fs. Lift it before beat four.",
+            "ipucu": "Press, hold, release.",
+            "bak": "Does the finger lift between the Fs?",
+            "kurtarma": "If the final E sounds muted, lift your left finger clear.",
+            "yer": "E5 pair 2 open / F5 pair 2 fret 1, index"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "E5 F5 F5 E5",
+            "yer": "Mi5 (E5) 2. çift boş / Fa5 (F5) 2. çift 1. perde, işaret"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandurria-5",
+      "enstruman": "bandurria",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üçüncü perdede Sol",
+      "en": "G at fret three",
+      "alt": "Boş Mi ile Sol arasındaki farkı dinle.",
+      "alt_en": "Hear the distance between open E and G.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üç aralık say",
+          "anlatim": "İkinci çiftte üst eşikten gövdeye doğru üç perde say. Sol yüzük parmağını ikinci ve üçüncü metal perde tellerinin arasına yerleştir. İki tele birlikte bas.",
+          "bak": "Yüzük parmağı üçüncü aralıkta mı?",
+          "kontrol": "Eşikle parmak arasında iki metal perde teli görünüyor.",
+          "kurtarma": "Elin gerilirse bırakıp dinlen. Sonra aralıkları yeniden say.",
+          "ipucu": "Üçüncü perdeye yüzük parmağıyla bas.",
+          "en": {
+            "baslik": "Count three spaces",
+            "anlatim": "On pair two, count three frets from the nut towards the body. Place your left ring finger between the second and third metal frets. Press both strings together.",
+            "ipucu": "Use your ring finger at fret three.",
+            "bak": "Is the ring finger in the third space?",
+            "kurtarma": "If your hand feels strained, release and rest. Then count the spaces again."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi, Sol, Mi",
+          "anlatim": "İkinci çifti boş çal. Sol yüzük parmağınla üçüncü perdeye basıp Sol çal. Parmağını kaldırıp yeniden boş Mi çal. Hep aşağı vur.",
+          "bak": "Sol için çift değişiyor mu?",
+          "kontrol": "Ses yükselip başlangıçtaki Mi’ye dönüyor.",
+          "kurtarma": "Sol bulanıksa iki telin de üçüncü aralıkta basılı olduğunu kontrol et.",
+          "ipucu": "Aynı çiftte kal.",
+          "en": {
+            "baslik": "E, G, E",
+            "anlatim": "Play pair two open. Press fret three with your left ring finger and play G. Lift the finger and play open E again. Use downstrokes throughout.",
+            "ipucu": "Stay on the same pair.",
+            "bak": "Does the player switch pairs for G?",
+            "kurtarma": "If G is unclear, check both strings are pressed in the third space.",
+            "yer": "E5 pair 2 open / G5 pair 2 fret 3, ring finger"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "E5 G5 E5",
+            "yer": "Mi5 (E5) 2. çift boş / Sol5 (G5) 2. çift 3. perde, yüzük"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa’ya geri dön",
+          "anlatim": "İkinci çiftte aşağı vuruşlarla Mi, Fa, Sol, Fa çal. Boş başla. Birinci perdeye işaret, üçüncüye yüzük parmağınla bas. Sonra birinci perdeye dön.",
+          "bak": "Son Fa’da yüzük parmağı kalkmış mı?",
+          "kontrol": "Sol’dan sonra daha kalın bir Fa geliyor.",
+          "kurtarma": "Son ses Sol kalırsa yüzük parmağını kaldırıp birinci perdeye işaret parmağınla bas.",
+          "ipucu": "Boş, bir, üç, bir.",
+          "en": {
+            "baslik": "Come back to F",
+            "anlatim": "Use downstrokes on pair two for E, F, G, F. Start open. Use your index at fret one and ring finger at fret three. Then return to fret one.",
+            "ipucu": "Open, one, three, one.",
+            "bak": "Is the ring finger lifted for the final F?",
+            "kurtarma": "If G persists, lift your ring finger and press fret one with your index.",
+            "yer": "E5 pair 2 open / F5 pair 2 fret 1, index / G5 pair 2 fret 3, ring finger"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "E5 F5 G5 F5",
+            "yer": "Mi5 (E5) 2. çift boş / Fa5 (F5) 2. çift 1. perde, işaret / Sol5 (G5) 2. çift 3. perde, yüzük"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandurria-6",
+      "enstruman": "bandurria",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük yankı",
+      "en": "Little Echo",
+      "alt": "İki kısa cümleyi bir ezgide birleştir.",
+      "alt_en": "Join two short phrases into a tune.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soruyu çal",
+          "anlatim": "İkinci çiftte her tıkta aşağı çal. Mi, Fa, Sol, Sol. Boş başla, işaret parmağınla birinci perdeye geç. Yüzük parmağını iki Sol boyunca üçüncü perdede tut.",
+          "bak": "Sol iki kez çalınıyor mu?",
+          "kontrol": "Yükselişin sonunda iki ayrı Sol duyuluyor.",
+          "kurtarma": "İki Sol birleşirse dördüncü tıkta yeniden vur.",
+          "ipucu": "Boş, bir, üç, üç.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Pick down on each click on pair two. Play E, F, G, G. Start open, then use your index at fret one. Keep your ring finger on fret three for both Gs.",
+            "ipucu": "Open, one, three, three.",
+            "bak": "Is G picked twice?",
+            "kurtarma": "If the Gs blend together, pick again on click four.",
+            "yer": "E5 pair 2 open / F5 pair 2 fret 1, index / G5 pair 2 fret 3, ring finger"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "E5 F5 G5 G5",
+            "yer": "Mi5 (E5) 2. çift boş / Fa5 (F5) 2. çift 1. perde, işaret / Sol5 (G5) 2. çift 3. perde, yüzük"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La ile yanıtla",
+          "anlatim": "Aşağı vuruşlarla Sol, Fa, Mi, La çal. İkinci çiftte üçüncü perdeden birinciye dön, sonra boş çal. Dördüncü vuruşta birinci çifti boş çal.",
+          "bak": "Pena dördüncü vuruşta bir çift aşağı iniyor mu?",
+          "kontrol": "İnen üç sesten sonra ince La duyuluyor.",
+          "kurtarma": "La yerine Mi gelirse son iki sesi boş çiftlerde ayrı çalış.",
+          "ipucu": "Üç, bir, boş Mi, boş La.",
+          "en": {
+            "baslik": "Answer with A",
+            "anlatim": "Play G, F, E, A with downstrokes. On pair two go from fret three to fret one, then play open. On beat four play pair one open.",
+            "ipucu": "Three, one, open E, open A.",
+            "bak": "Does the pick move down one pair on beat four?",
+            "kurtarma": "If you get E instead of A, practise the last two sounds separately on open pairs.",
+            "yer": "G5 pair 2 fret 3, ring finger / F5 pair 2 fret 1, index / E5 pair 2 open / A5 pair 1 open"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "G5 F5 E5 A5",
+            "yer": "Sol5 (G5) 2. çift 3. perde, yüzük / Fa5 (F5) 2. çift 1. perde, işaret / Mi5 (E5) 2. çift boş / La5 (A5) 1. çift boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük yankı",
+          "anlatim": "Her tıkta aşağı çal. Mi, Fa, Sol, Sol. Ara vermeden Sol, Fa, Mi, La. Ortadaki üç Sol boyunca yüzük parmağın üçüncü perdede kalsın. En sondaki boş La’yı dinle.",
+          "bak": "Pena yalnız sekizinci vuruşta birinci çifte geçiyor mu?",
+          "kontrol": "Ortada üç eşit Sol, bitişte çınlayan bir La duyuluyor.",
+          "kurtarma": "Birleşme yerinde duruyorsan önce üç Sol’u eşit çal, sonra ezgiyi baştan dene.",
+          "ipucu": "Üç Sol’u say, La’da bitir.",
+          "en": {
+            "baslik": "Little Echo",
+            "anlatim": "Pick down on each click. Play E, F, G, G. Continue straight into G, F, E, A. Keep your ring finger at fret three for the three Gs in the middle. Listen to the final open A.",
+            "ipucu": "Count three Gs and finish on A.",
+            "bak": "Does the pick move to pair one only on beat eight?",
+            "kurtarma": "If you pause at the join, play three even Gs first, then try the tune from the start.",
+            "yer": "E5 pair 2 open / F5 pair 2 fret 1, index / G5 pair 2 fret 3, ring finger / A5 pair 1 open"
+          },
+          "hedef": {
+            "tempo": 50,
+            "notalar": "E5 F5 G5 G5 G5 F5 E5 A5",
+            "yer": "Mi5 (E5) 2. çift boş / Fa5 (F5) 2. çift 1. perde, işaret / Sol5 (G5) 2. çift 3. perde, yüzük / La5 (A5) 1. çift boş"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@
   import DersSonu from "./ekranlar/DersSonu.svelte";
   import Abonelik from "./ekranlar/Abonelik.svelte";
   import Desen from "./ekranlar/Desen.svelte";
+  import Kalip from "./ekranlar/Kalip.svelte";
   import HesapPaneli from "./paneller/HesapPaneli.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
@@ -35,7 +36,7 @@
   const sekmeli = $derived(["atolyeler", "projelerim", "masa", "katalog", "proje"].includes(ekran));
 </script>
 
-<div class="kok" data-proje={vurguProje?.id ?? ""} style:--ip={vurguProje?.renk}>
+<main class="kok" data-proje={vurguProje?.id ?? ""} style:--ip={vurguProje?.renk}>
   {#if ekran === "onay"}
     <Onay />
   {:else if ekran === "kesfet"}
@@ -60,6 +61,8 @@
     <Abonelik />
   {:else if ekran === "desen"}
     <Desen />
+  {:else if ekran === "kalip"}
+    {#key ui.kalip}<Kalip />{/key}
   {/if}
 
   {#if sekmeli}
@@ -81,7 +84,7 @@
   {#if ui.bildirim}
     <p class="bildirim" role="status" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 160 }}>{ui.bildirim}</p>
   {/if}
-</div>
+</main>
 
 <style>
   .kok {

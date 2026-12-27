@@ -340,7 +340,7 @@
   {:else}
     <p class="giris-yazi">
       {mod === "piksel"
-        ? t("Evcil hayvanının, sevdiğin bir karakterin ya da bir çiçeğin fotoğrafını seç. Telefonun onu ütü boncuğu desenine çevirir, hocan sıra sıra dizdirir.")
+        ? t("Evcil hayvanının, kendi çizdiğin bir resmin ya da bir çiçeğin fotoğrafını seç. Telefonun onu ütü boncuğu desenine çevirir, hocan sıra sıra dizdirir.")
         : t("Beğendiğin bitmiş bir işin fotoğrafını çek ya da seç. Sosyal medyada gördüğün bir işin ekran görüntüsünü de seçebilirsin. Hocan adımları çıkarır, sonra seninle yapar.")}
     </p>
 
@@ -367,7 +367,7 @@
       {:else if mod === "piksel" || (tarifAcik && !hakBitti)}
         {#if mod === "tarif" && !onayli}
           <OnayKutusu bind:checked={riza}>
-            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
+            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetlerine (OpenRouter ve Google Gemini, ABD) aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
             <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
           </OnayKutusu>
         {/if}

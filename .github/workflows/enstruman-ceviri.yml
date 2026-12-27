@@ -1,0 +1,48 @@
+# Müzik Hocam çevirileri: sunucudaki çevirileri (enstruman.vardan.systems/api/ceviri/<dil>) denetleyip dala yazar.
+# Çeviriyi sunucu yapar (yönetim işi "ceviri"); bu iş yalnız sonucu alır, denetler ve commit eder.
+# Tetik: enstruman/araclar/ceviri-getir.txt değişince ya da elle (workflow_dispatch).
+name: Enstrüman · çeviriler
+
+on:
+  push:
+    branches: [claude/project-thread-ehulwo]
+    paths: [enstruman/araclar/ceviri-getir.txt]
+  workflow_dispatch:
+    inputs:
+      diller:
+        description: "Diller (boşlukla; boş: sözlükteki hepsi)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enstruman-ceviri
+  cancel-in-progress: false
+
+jobs:
+  getir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-ehulwo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Çevirileri al ve denetle
+        env:
+          DILLER: ${{ github.event.inputs.diller }}
+        run: |
+          if [ -z "$DILLER" ] && [ -f enstruman/araclar/ceviri-getir.txt ]; then DILLER="$(grep -v '^#' enstruman/araclar/ceviri-getir.txt | tr '\n' ' ')"; fi
+          node enstruman/araclar/ceviri-getir.mjs $DILLER
+      - name: Dala yaz
+        run: |
+          git config user.name "enstruman-ceviri"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A enstruman/uygulama/src/diller enstruman/web/ceviri enstruman/magaza/yerel enstruman/store-kit/android/app/src/main/res enstruman/store-kit/ios/App/App enstruman/araclar/ceviri-raporu.md
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -q -m "Müzik Hocam çevirileri (sunucudan, denetlendi)"
+          for i in 1 2 3; do git pull -q --rebase origin claude/project-thread-ehulwo && git push -q origin HEAD:claude/project-thread-ehulwo && break || sleep 5; done

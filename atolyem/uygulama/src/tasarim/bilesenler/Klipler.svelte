@@ -15,6 +15,11 @@
     nakis: "nakis-cicek-buketi",
     boncuk: "boncuk-papatya-bileklik",
     kil: "kil-mantar",
+    dikis: "dikis-fermuarli-canta",
+    kagit: "kagit-dev-sakayik",
+    boya: "boya-gunbatimi",
+    "mum-sabun": "mum-kavanoz",
+    deri: "deri-anahtarlik",
   };
   const dosyalar = import.meta.glob<string>("../../varliklar/klip/*.{jpg,mp4}", { eager: true, import: "default" });
   const klipler = $derived(atolyeler().flatMap(({ id, ad }) => {
@@ -113,7 +118,7 @@
       <div class="klip">
         <button class="kapak" aria-label={t("Klip") + " · " + p.baslik} onclick={() => git("proje", p)}>
           {#key secili.id}
-            {#if oynat}
+            {#if oynat && secili.video}
               <video autoplay muted loop playsinline poster={secili.kapak} src={secili.video} aria-hidden="true"></video>
             {:else}
               <img src={secili.kapak} alt="" draggable="false" />
@@ -368,6 +373,8 @@
     background: var(--oynat);
     border-radius: 50%;
   }
+  /* Çok atölye açıkken noktalar daralır, oklar 44 px kalır. */
+  .noktalar button:has(i) { min-width: clamp(18px, 15vw - 30px, 24px); padding: 0; }
   i {
     width: 8px;
     height: 8px;

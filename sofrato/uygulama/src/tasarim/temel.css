@@ -1,0 +1,571 @@
+:root {
+  color-scheme: light;
+
+  --kagit: #fbf7f0;
+  --beyaz: #fffdf9;
+  --murekkep: #241c17;
+  --ikincil: #706458;
+  --cizgi: #e5dcd0;
+  --soluk: #b9aa99;
+  /* İşaretlenmemiş kutu ve seçim halkası: zeminde en az 3:1 (WCAG 1.4.11). */
+  --kontrol-cizgi: #8f8172;
+  --keten: #f2ebe0;
+  --porselen: #fff5df;
+
+  --vurgu: #b93e29;
+  --vurgu-yazi: #a33321;
+  --vurgu-zemin: #fae9e1;
+  --marka: #b93e29;
+  --sofra: #963721;
+  --sofra-cizgi: #edb49a;
+  --tarif: var(--vurgu);
+
+  --basari: #356344;
+  --basari-zemin: #e6efe3;
+  --uyari: #80520e;
+  --uyari-zemin: #fbefd6;
+  --tehlike: #ab3027;
+
+  --kamera: #17130f;
+  --kamera-plaka: #211b16;
+  --kamera-yazi: #fffaf2;
+  --kamera-ikincil: #ded2c3;
+  --kamera-cizgi: #62564a;
+  --kamera-vurgu: #ffb19a;
+  --kamera-tehlike: #9c2e20;
+  --kamera-zaman: #ffd38b;
+  --flas: #ffffff;
+  --perde: rgb(26 19 13 / 52%);
+  --altyazi: rgb(23 18 14 / 94%);
+  --altyazi-etiket: #ffba9e;
+  --saydam: transparent;
+  --odak: #9b3523;
+  /* Renkli ya da koyu dolgunun üstündeki yazı ve simge: iki görünümde de açık kalır. */
+  --ters: #fffdf9;
+
+  --baslik: 'Fraunces Variable', Georgia, serif;
+  --govde: 'Figtree Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: var(--govde);
+
+  --ust: env(safe-area-inset-top, 0px);
+  --alt: env(safe-area-inset-bottom, 0px);
+  /* Katlanan iPhone'da (Duo) kamera, saat ve pil yandaki şerittedir (kapalıyken sağda 84 pt): iki yan eşit değildir
+     ve yazı yönüyle yer değiştirmez. */
+  --sol: env(safe-area-inset-left, 0px);
+  --sag: env(safe-area-inset-right, 0px);
+  /* Yandaki şerit dışında kalan en: ekrana göre büyüyen yazı ve boşluklar bunu kullanır. (vi yerine vw: WebView 108'den
+     önce vi yok.) */
+  --en: calc(100vw - var(--sol) - var(--sag));
+  /* Ekranın boyu. Eski WebView (108'den önce) dvh birimini bilmez. */
+  --ekran: 100vh;
+  --kenar: clamp(18px, calc(var(--en) * .051), 32px);
+  /* Alt menünün yüksekliği (güvenli alan dahil): sekme ekranları altta bu kadar boşluk bırakır. */
+  --menu: calc(64px + var(--alt));
+  --egri: cubic-bezier(0.22, 0.75, 0.28, 1);
+  --hizli: 120ms;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --ekran: 100dvh;
+  }
+}
+
+/* Gece modu: sıcak, kömür tonlu koyu palet. Kamera ekranı zaten koyu; diğer yüzeyler ona uyar.
+   Tarifin vurgu rengi App.svelte'te bu zemine göre yeniden hesaplanır (vurguRenkleri, koyu). */
+:root[data-gorunum="koyu"] {
+  color-scheme: dark;
+
+  --kagit: #16120e;
+  --beyaz: #211b16;
+  --murekkep: #f4ece2;
+  --ikincil: #b9ab9b;
+  --cizgi: #3a3029;
+  --soluk: #7a6c5f;
+  --kontrol-cizgi: #8a7b6d;
+  --keten: #2a231d;
+  --porselen: #2e251e;
+
+  --vurgu: #c8452d;
+  --vurgu-yazi: #f2937a;
+  --vurgu-zemin: #3b221a;
+  --marka: #d9573d;
+  --sofra: #7e2f1d;
+  --sofra-cizgi: #6a3726;
+
+  --basari: #4f9a64;
+  --basari-zemin: #172419;
+  --uyari: #d9a24a;
+  --uyari-zemin: #33280f;
+  --tehlike: #e5675a;
+
+  --perde: rgb(0 0 0 / 62%);
+  --odak: #ffb19a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#uygulama {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+html {
+  background: var(--kagit);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--kagit);
+  color: var(--murekkep);
+  font-family: var(--govde);
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.45;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: var(--saydam);
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  color: inherit;
+  font-family: var(--govde);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--saydam);
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--hizli) var(--egri),
+    color var(--hizli) var(--egri),
+    opacity var(--hizli) var(--egri),
+    transform var(--hizli) var(--egri);
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button:not(:disabled):active {
+  opacity: 0.78;
+}
+
+a {
+  color: var(--vurgu-yazi);
+  text-underline-offset: 0.18em;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--odak);
+  outline-offset: 3px;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+small {
+  font-size: 0.875em;
+}
+
+hr {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--cizgi);
+}
+
+.ekran {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--ust) var(--sag) 0 var(--sol);
+  background: var(--kagit);
+  color: var(--murekkep);
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.ekran::-webkit-scrollbar {
+  display: none;
+}
+
+.ust-cubuk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px var(--kenar);
+}
+
+.ikon-dugme {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  color: var(--murekkep);
+}
+
+.ikon-dugme:not(:disabled):active {
+  background: var(--keten);
+}
+
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 20px;
+  border: 1px solid var(--vurgu);
+  border-radius: 14px;
+  background: var(--vurgu);
+  color: var(--ters);
+  font-size: 17px;
+  font-weight: 720;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+  text-align: center;
+}
+
+.dugme:not(:disabled):active {
+  transform: scale(0.985);
+  opacity: 0.9;
+}
+
+.dugme.ikincil {
+  border-color: var(--cizgi);
+  background: var(--beyaz);
+  color: var(--murekkep);
+}
+
+.dugme.ince {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-color: var(--saydam);
+  background: var(--saydam);
+  color: var(--vurgu-yazi);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.dugme.orta {
+  width: auto;
+}
+
+.dugme:disabled,
+.ikon-dugme:disabled {
+  opacity: 0.48;
+}
+
+.etiket {
+  color: var(--ikincil);
+  font-size: 13px;
+  font-weight: 660;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.h1,
+.h2,
+.h3 {
+  font-family: var(--baslik);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.h1 {
+  font-size: clamp(32px, calc(var(--en) * .087), 46px);
+  font-weight: 550;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+
+.h2 {
+  font-size: clamp(25px, calc(var(--en) * .068), 33px);
+  font-weight: 550;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+}
+
+.h3 {
+  font-size: 21px;
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.satir {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cizgi);
+  color: var(--murekkep);
+  font-size: 16px;
+  font-weight: 580;
+  text-align: start;
+}
+
+.satir small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ikincil);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+.alt-alan {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 14px var(--kenar) calc(14px + var(--alt));
+  border-top: 1px solid var(--cizgi);
+  background: var(--kagit);
+}
+
+.bag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--vurgu-yazi);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Satır içi bağlantı: genel düğme yüksekliği satırı büyütmesin; dokunma alanı ::after ile 44 px. */
+.bag.satir-ici {
+  position: relative;
+  display: inline;
+  min-height: 0;
+  height: auto;
+  vertical-align: baseline;
+  padding: 0;
+  border: 0;
+  background: var(--saydam);
+  color: var(--vurgu-yazi);
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.bag.satir-ici::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.soluk-yazi {
+  color: var(--ikincil);
+}
+
+/* Ortak denetimler (Hesap, Plan, Defter): kutulu satır grubu, iki ya da daha çok seçenekli düğme, anahtar. */
+.grup {
+  border: 1px solid var(--cizgi);
+  border-radius: 19px;
+  background: var(--beyaz);
+}
+
+.dolgu {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dolgu small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ikincil);
+  font-size: 14px;
+  font-weight: 470;
+  line-height: 1.4;
+}
+
+/* Tarif, kategori ve sorun adları. Bileşik sözcüklü dillerde satıra sığmayan uzun ad ortasından değil heceden bölünür. */
+.uzun-ad:is(:lang(de), :lang(nl), :lang(da), :lang(sv), :lang(nb), :lang(fi), :lang(hu)) {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
+  hyphenate-limit-chars: 13 5 5;
+}
+
+.segment {
+  display: inline-grid;
+  flex: none;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--keten);
+}
+
+.segment button {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  min-height: 44px;
+  padding: 8px 11px;
+  box-sizing: border-box;
+  border: 1px solid var(--saydam);
+  border-radius: 99px;
+  background: var(--saydam);
+  color: var(--ikincil);
+  font-family: var(--govde);
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.1;
+  transition:
+    background-color var(--hizli) var(--egri),
+    border-color var(--hizli) var(--egri);
+}
+
+.segment button.sec {
+  border-color: var(--cizgi);
+  background: var(--beyaz);
+  color: var(--murekkep);
+  font-weight: 720;
+}
+
+.anahtar {
+  position: relative;
+  display: block;
+  flex: 0 0 51px;
+  width: 51px;
+  height: 31px;
+  box-sizing: border-box;
+  border-radius: 99px;
+  background: var(--ikincil);
+  transition: background-color var(--hizli) var(--egri);
+}
+
+.anahtar i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: block;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--beyaz);
+  transition: transform var(--hizli) var(--egri);
+}
+
+.anahtar.acik {
+  background: var(--vurgu);
+}
+
+.anahtar.acik i {
+  transform: translateX(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition: none !important; /* süre kısaltmak yetmez: yazı boyu ölçülürken (sigdir) eski değer okunur */
+  }
+}

@@ -1,0 +1,562 @@
+{
+  "dersler": [
+    {
+      "id": "wind-controller-1",
+      "enstruman": "wind-controller",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk sesin Si",
+      "en": "Your first B",
+      "alt": "Çalgıyı hazırla, Do ayarını kontrol et ve Si çal.",
+      "alt_en": "Set up, check the key of C and play B.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çalgıyı aç",
+          "anlatim": "Blok flüt parmak düzenli Roland Aerophone mini AE-01 ile başlayalım. Piller takılıyken BATTERY seç. Kapağı çıkar. Gücü ON konumuna getir ve yedi saniye ağızlığa dokunma.",
+          "bak": "Açılışta ağızlık serbest mi?",
+          "kontrol": "Güç ışığı yanıyor ve ağızlık boşta.",
+          "kurtarma": "Ağızlığa dokunduysan kapat. Işık sönünce yeniden aç.",
+          "ipucu": "Sensör ayarlanırken bekle.",
+          "en": {
+            "baslik": "Power up",
+            "anlatim": "Start with the Roland Aerophone mini AE-01 in recorder fingering. With batteries installed, select BATTERY. Remove the cap. Switch the power to ON and leave the mouthpiece untouched for seven seconds.",
+            "bak": "Is the mouthpiece clear during startup?",
+            "kurtarma": "If you touched the mouthpiece, switch off. Once the light goes out, switch on again.",
+            "ipucu": "Wait for the sensor to adjust."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ön tuşları tanı",
+          "anlatim": "Öndeki yedi ana tuşu ağızlıktan aşağı doğru say. İşitmeni korumak için sesi düşük tut. FUNCTION basılıyken 2 numaralı VOLUME tuşuna tek bip duyana kadar aralıklarla bas.",
+          "bak": "Parmak ikinci ana tuşta mı?",
+          "kontrol": "Ses ayarında tek bip duyuluyor.",
+          "kurtarma": "Birden fazla bip duyarsan aynı tuşa bir kez daha basıp dinle.",
+          "ipucu": "Her basıştan sonra bekle.",
+          "en": {
+            "baslik": "Find the front keys",
+            "anlatim": "Count the seven main keys down from the mouthpiece. Keep the volume low to protect your hearing. Hold FUNCTION and tap key 2, VOLUME, pausing after each tap until you hear one beep.",
+            "bak": "Is your finger on the second main key?",
+            "kurtarma": "If you hear several beeps, tap the same key again and listen.",
+            "ipucu": "Wait after each tap."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tını ve nefes",
+          "anlatim": "FUNCTION basılıyken 1 numaralı TONE tuşuna tek bip duyana kadar tek tek bas. Bu SAX tınısı. Aynısını 3 numaralı BREATH tuşuyla yap. Bu ayarda çalgı hafif nefese de tepki verir. Henüz üfleme.",
+          "bak": "TONE ve BREATH tuşlarını ayırabiliyor musun?",
+          "kontrol": "Her ayarın sonunda tek bip duyuluyor.",
+          "kurtarma": "Ayarı geçtiysen FUNCTION basılıyken aynı tuşla tek bipe dön.",
+          "ipucu": "Tını birde, nefes üçte.",
+          "en": {
+            "baslik": "Tone and breath",
+            "anlatim": "Hold FUNCTION and tap key 1, TONE, until you hear a single beep for SAX. Repeat with key 3, BREATH, for a light breath response. Don't blow yet.",
+            "bak": "Can you tell TONE and BREATH apart?",
+            "kurtarma": "If you go past the setting, hold FUNCTION and keep tapping that key until one beep returns.",
+            "ipucu": "Tone is on key one, breath on three."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Do ayarını doğrula",
+          "anlatim": "Çalmadan önce aktarımı kontrol et. FUNCTION basılıyken diyez tuşuna bir kez bas. FUNCTION tuşunu bırakmadan arkadaki UP ve DOWN tuşlarına birlikte bas. İki orta perdeli bip Do ayarını bildirir. Tüm tuşları bırak.",
+          "bak": "UP ve DOWN birlikte mi basılıyor?",
+          "kontrol": "Aynı orta perdede iki bip duyuluyor.",
+          "kurtarma": "İnce ya da kalın bip duyarsan FUNCTION basılıyken UP ve DOWN tuşlarına aynı anda yeniden bas.",
+          "ipucu": "Do ayarında yazılı Si4, Si4 duyulur.",
+          "en": {
+            "baslik": "Check the key of C",
+            "anlatim": "Before playing, check transposition. Hold FUNCTION and tap the sharp key once. Keep holding FUNCTION and press UP and DOWN together on the back. Two mid-pitched beeps confirm C. Release all keys.",
+            "bak": "Do UP and DOWN go down together?",
+            "kurtarma": "If the beeps sound high or low, keep FUNCTION held and press UP and DOWN together again.",
+            "ipucu": "In C, written B4 sounds as B4."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Başparmaklara destek",
+          "anlatim": "Verilen bandı ağızlığın hemen altına sar. Boyun askısının kancasını askı halkasına tak. Sol başparmağını arka dayanağa, sağ başparmağını alt kancanın altına yerleştir.",
+          "bak": "Sol başparmak oktav tuşlarından uzak mı?",
+          "kontrol": "Çalgı sabit ve sol başparmak dayanakta.",
+          "kurtarma": "Çalgı kayarsa sağ başparmağını kancanın altına yeniden yerleştir.",
+          "ipucu": "Solda dayanak, sağda kanca.",
+          "en": {
+            "baslik": "Support both thumbs",
+            "anlatim": "Wrap the supplied band just below the mouthpiece. Clip the neck strap to the strap ring. Rest your left thumb on the rear thumb rest and slip your right thumb under the lower thumb hook.",
+            "bak": "Is the left thumb clear of the octave keys?",
+            "kurtarma": "If the instrument slips, reposition your right thumb under the hook.",
+            "ipucu": "Left on the rest, right under the hook."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si sesini başlat",
+          "anlatim": "Sol işaret parmağınla yalnız 1 numaralı ana tuşa bas. Ağızlığı ağzına al. Hafifçe üfle, içinden bir, iki say ve üflemeyi bırak. Başın dönerse dur ve dinlen.",
+          "bak": "Üflerken yalnız üst tuş mu basılı?",
+          "kontrol": "Tek ses başlıyor ve nefes bitince sönüyor.",
+          "kurtarma": "Ses çıkmazsa FUNCTION tuşunu bıraktığını kontrol et ve nefesi biraz artır.",
+          "ipucu": "Önce tuş, sonra nefes.",
+          "en": {
+            "baslik": "Start a B",
+            "anlatim": "Press only main key 1 with your left index finger. Take the mouthpiece into your mouth. Blow gently, count one, two silently and stop blowing. If you feel dizzy, stop and rest.",
+            "bak": "Is only the top key down as you blow?",
+            "kurtarma": "If silent, check that FUNCTION is released and blow a little more firmly.",
+            "ipucu": "Key first, then breath."
+          },
+          "hedef": {
+            "notalar": "B4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "wind-controller-2",
+      "enstruman": "wind-controller",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Si ve sessizlik",
+      "en": "B and silence",
+      "alt": "Sesi nefesle başlat, uzat ve kes.",
+      "alt_en": "Start, sustain and stop a note with your breath.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Si tutuşunu bul",
+          "anlatim": "Üflemeden sol işaret parmağınla 1 numaralı tuşu basılı tut. Sol başparmağın dayanakta kalsın.",
+          "bak": "Diğer ana tuşlar serbest mi?",
+          "kontrol": "Yalnız en üst ana tuş basılı.",
+          "kurtarma": "İki tuşa birden basıyorsan orta parmağını kaldır.",
+          "ipucu": "Si için tek tuş.",
+          "en": {
+            "baslik": "Find the B position",
+            "anlatim": "Without blowing, hold key 1 with your left index finger. Keep your left thumb on its rest.",
+            "bak": "Are the other main keys free?",
+            "kurtarma": "If two keys are down, lift your middle finger.",
+            "ipucu": "One key for B."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sesi uzat",
+          "anlatim": "Si çalarken içinden bir, iki, üç say. Üçüncü vuruş bitince nefesi kes.",
+          "bak": "Ses ortada kesiliyor mu?",
+          "kontrol": "Si tek nefeste kesintisiz duyuluyor.",
+          "kurtarma": "Nefesin yetmezse dinlen ve önce iki vuruş dene.",
+          "ipucu": "Nefesi eşit ver.",
+          "en": {
+            "baslik": "Extend the sound",
+            "anlatim": "Play B while counting one, two, three silently. Stop blowing at the end of beat three.",
+            "bak": "Does the sound break in the middle?",
+            "kurtarma": "If you run short of air, rest and try two beats first.",
+            "ipucu": "Keep the air steady."
+          },
+          "hedef": {
+            "notalar": "B4",
+            "sureler": "3",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir vuruş boşluk",
+          "anlatim": "Dört vuruş say. Birde Si çal, ikide sus. Üçte yeniden Si çal, dörtte sus. Parmağın tuşta kalsın.",
+          "bak": "Susarken parmak yerinde mi?",
+          "kontrol": "İki kısa Si arasında sessizlik duyuluyor.",
+          "kurtarma": "Sesler birleşirse ikinci vuruş boyunca üflemeyi tamamen bırak.",
+          "ipucu": "Çal, sus, çal, sus.",
+          "en": {
+            "baslik": "Leave a beat of silence",
+            "anlatim": "Count four beats. Play B on one, rest on two. Play B again on three and rest on four. Keep the key down.",
+            "bak": "Does your finger stay in place during rests?",
+            "kurtarma": "If the notes run together, stop blowing for all of beat two.",
+            "ipucu": "Play, rest, play, rest."
+          },
+          "hedef": {
+            "notalar": "B4 - B4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa Si, uzun Si",
+          "anlatim": "Bir vuruş Si çal, bir vuruş sus. Yeniden Si çal ve iki vuruş tut. Sol işaret parmağın 1 numarada kalsın.",
+          "bak": "Son Si dördüncü vuruşun sonuna kadar sürüyor mu?",
+          "kurtarma": "Son Si kısa kalırsa üç ve dört diye sayarken üflemeyi sürdür.",
+          "ipucu": "İkinci vuruşta yalnız nefesi kes.",
+          "kontrol": "İki Si arasında bir vuruş sessizlik var. İkinci Si ilkinden uzun.",
+          "en": {
+            "baslik": "Short B, long B",
+            "anlatim": "Play B for one beat, rest for one beat, then play B for two beats. Keep your left index finger on key 1.",
+            "bak": "Does the last B sound through the end of beat four?",
+            "kurtarma": "If the last B ends early, keep blowing as you count three and four.",
+            "ipucu": "On beat two, stop only the airflow."
+          },
+          "hedef": {
+            "notalar": "B4 - B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "wind-controller-3",
+      "enstruman": "wind-controller",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "La için bir parmak daha",
+      "en": "One more finger for A",
+      "alt": "Orta parmağınla Si ile La arasında geçiş yap.",
+      "alt_en": "Move between B and A with your middle finger.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sessiz geçiş",
+          "anlatim": "Sol işaret parmağın 1 numarada kalsın. Sol orta parmağınla hemen altındaki 2 numaralı tuşa bas ve bırak. Henüz üfleme.",
+          "bak": "İşaret parmağı kalkıyor mu?",
+          "kontrol": "Yalnız sol orta parmak hareket ediyor.",
+          "kurtarma": "İki parmak birlikte kalkarsa 1 numarayı basılı tutup daha yavaş dene.",
+          "ipucu": "Bir sabit, iki hareketli.",
+          "en": {
+            "baslik": "Silent change",
+            "anlatim": "Keep your left index finger on key 1. Press and release key 2 directly below it with your left middle finger. Hold off on blowing.",
+            "bak": "Does your index finger lift?",
+            "kurtarma": "If both fingers lift, hold key 1 down and slow the movement.",
+            "ipucu": "Hold one, move two."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La sesini dinle",
+          "anlatim": "Sol işaret ve orta parmaklarınla yalnız 1 ve 2 numaralı tuşlara bas. İki vuruş La çal.",
+          "bak": "İki tuş da üflemeden önce basılı mı?",
+          "kontrol": "La, önceki dersteki Si sesinden daha kalın duyuluyor.",
+          "kurtarma": "Hâlâ Si duyarsan 2 numaralı tuşun tam indiğine bak.",
+          "ipucu": "La için üstteki iki tuş.",
+          "en": {
+            "baslik": "Listen to A",
+            "anlatim": "Press only keys 1 and 2 with your left index and middle fingers. Play A for two beats.",
+            "bak": "Are both keys down before you blow?",
+            "kurtarma": "If you still hear B, check that key 2 is fully down.",
+            "ipucu": "Top two keys for A."
+          },
+          "hedef": {
+            "notalar": "A4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si, La, Si",
+          "anlatim": "Tek nefeste bir vuruş Si çal. Orta parmağını indirip bir vuruş La çal. Kaldırıp iki vuruş Si tut.",
+          "bak": "Nefes parmak değişirken sürüyor mu?",
+          "kontrol": "Ses kalınlaşıp başladığı perdeye dönüyor.",
+          "kurtarma": "Geçişte ses kesilirse önce üflemeden hareketi tekrarla.",
+          "ipucu": "İndir, kaldır, bekle.",
+          "en": {
+            "baslik": "B, A, B",
+            "anlatim": "In one breath, play B for one beat. Lower your middle finger for one beat of A. Lift it and hold B for two beats.",
+            "bak": "Does the air continue through the change?",
+            "kurtarma": "If the sound breaks, rehearse the motion without blowing first.",
+            "ipucu": "Lower, lift, hold."
+          },
+          "hedef": {
+            "notalar": "B4 A4 B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La sesine dön",
+          "anlatim": "La, Si, La çal. Her sese bir vuruş ver, dördüncü vuruşta sus. Orta parmağını ikinci vuruşta kaldır, üçüncüde indir.",
+          "bak": "İşaret parmağın 1 numarada kalıyor mu?",
+          "kurtarma": "Si duyulmuyorsa 2 numaralı tuşu tamamen bırakıp geçişi yavaşça dene.",
+          "ipucu": "Orta parmağını tuşa yakın tut.",
+          "kontrol": "Si iki La arasında duyuluyor. Dördüncü vuruş sessiz.",
+          "en": {
+            "baslik": "Return to A",
+            "anlatim": "Play A, B, A for one beat each, then rest on beat four. Lift your middle finger on beat two and lower it on beat three.",
+            "bak": "Does your index finger stay on key 1?",
+            "kurtarma": "If you cannot hear B, release key 2 fully and try the change slowly.",
+            "ipucu": "Keep your middle finger close to the key."
+          },
+          "hedef": {
+            "notalar": "A4 B4 A4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "wind-controller-4",
+      "enstruman": "wind-controller",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sol ile üç ses",
+      "en": "Three notes with G",
+      "alt": "Yüzük parmağını ekle, Sol sesine in ve La sesine dön.",
+      "alt_en": "Add your ring finger, descend to G and return to A.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üçüncü tuş",
+          "anlatim": "Üflemeden La tutuşunu kur. Sol yüzük parmağını 2 numaranın hemen altındaki 3 numaralı ana tuşa indir. Sağ elin ön tuşlara basmasın.",
+          "bak": "Solda üç parmak yan yana mı?",
+          "kontrol": "Üstteki üç ana tuş basılı, dördüncü serbest.",
+          "kurtarma": "Arada boşluk varsa ağızlıktan başlayarak bir, iki, üç diye say.",
+          "ipucu": "Üçü de sol elde.",
+          "en": {
+            "baslik": "The third key",
+            "anlatim": "Set up A without blowing. Lower your left ring finger onto main key 3 just below key 2. Keep your right hand off the front keys.",
+            "bak": "Are the three left fingers on consecutive keys?",
+            "kurtarma": "If there is a gap, count one, two, three from the mouthpiece.",
+            "ipucu": "All three on the left."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La sesinden Sol sesine",
+          "anlatim": "Önce 1 ve 2 ile iki vuruş La çal. Üflemeyi sürdürüp 3 numarayı ekle. Sol sesini iki vuruş tut.",
+          "bak": "Yüzük parmağı inerken orta parmak yerinde mi?",
+          "kontrol": "La sesinden daha kalın bir Sol duyuluyor.",
+          "kurtarma": "Ses değişmezse yüzük parmağının 3 numaraya bastığını kontrol et.",
+          "ipucu": "La iki tuş, Sol üç tuş.",
+          "en": {
+            "baslik": "From A to G",
+            "anlatim": "Play A on keys 1 and 2 for two beats. Keep blowing and add key 3. Hold G for two beats.",
+            "bak": "Does the middle finger stay down as the ring finger lands?",
+            "kurtarma": "If the pitch stays the same, check that the ring finger presses key 3.",
+            "ipucu": "Two keys for A, three for G."
+          },
+          "hedef": {
+            "notalar": "A4 G4",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Basamak basamak in",
+          "anlatim": "Bir vuruş Si, bir vuruş La çal. Sol sesine gelince iki vuruş bekle. Her inişte bir parmak ekle.",
+          "bak": "Orta parmak yüzük parmağından önce mi iniyor?",
+          "kontrol": "Üç ses sırayla kalınlaşıyor ve Sol daha uzun sürüyor.",
+          "kurtarma": "La kaybolursa 2 numaraya bastıktan sonra bir vuruş bekle.",
+          "ipucu": "İşaret, orta, yüzük.",
+          "en": {
+            "baslik": "Step down",
+            "anlatim": "Play B for one beat and A for one beat. Hold G for two beats. Add a finger at each step down.",
+            "bak": "Does the middle finger land before the ring finger?",
+            "kurtarma": "If A disappears, wait a full beat after pressing key 2.",
+            "ipucu": "Index, middle, ring."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol sesinden geri dön",
+          "anlatim": "Si, La, Sol, La çal. Her nota bir vuruş sürsün. Son La için yalnız yüzük parmağını kaldır.",
+          "bak": "Son vuruşta 1 ve 2 basılı mı?",
+          "kurtarma": "Son ses Si olursa orta parmağını 2 numarada tutup son iki sesi tekrar çal.",
+          "ipucu": "Sol sesinde beklemeden geri dön.",
+          "kontrol": "Sesler eşit sürelerle Sol sesine inip La sesine dönüyor.",
+          "en": {
+            "baslik": "Turn back from G",
+            "anlatim": "Play B, A, G, A for one beat each. Lift only your ring finger for the last A.",
+            "bak": "Are keys 1 and 2 down on the last beat?",
+            "kurtarma": "If you end on B, hold your middle finger on key 2 and play the last two notes again.",
+            "ipucu": "Turn back without lingering on G."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "wind-controller-5",
+      "enstruman": "wind-controller",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Nefesle sesin gücünü değiştir",
+      "en": "Shape the volume with your breath",
+      "alt": "Sol sesini iki farklı güçte çal. Yükselirken sesi artır, inerken hafiflet.",
+      "alt_en": "Play G at two volumes. Get louder as you ascend and softer as you descend.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Nefes ayarını dinle",
+          "anlatim": "Üflemeden FUNCTION tuşunu tut. 3 numaralı BREATH tuşuna tek bip duyana kadar aralıklarla bas. İkisini de bırak.",
+          "bak": "Parmağın üçüncü ana tuşta mı?",
+          "kontrol": "Nefes ayarı tek biple doğrulanıyor.",
+          "kurtarma": "Bipler karışırsa her basıştan sonra sesin bitmesini bekle.",
+          "ipucu": "Hafif nefes yeter.",
+          "en": {
+            "baslik": "Check the breath setting",
+            "anlatim": "Without blowing, hold FUNCTION. Tap key 3, BREATH, with pauses until you hear one beep. Release both keys.",
+            "bak": "Is your finger on the third main key?",
+            "kurtarma": "If the beeps overlap, wait for silence after each tap.",
+            "ipucu": "A light breath is enough."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki farklı Sol",
+          "anlatim": "1, 2 ve 3 basılıyken hafif bir Sol çal. Bir vuruş sus. Aynı tuşlarla biraz daha güçlü bir Sol çal ve bir vuruş dinlen.",
+          "bak": "İki seste de parmaklar sabit mi?",
+          "kontrol": "İkinci Sol daha gür, perde aynı.",
+          "kurtarma": "İkisi de gürse ilk Sol için daha az hava kullan.",
+          "ipucu": "Zorlamadan üfle.",
+          "en": {
+            "baslik": "Two shades of G",
+            "anlatim": "Hold 1, 2 and 3 and play a soft G. Rest one beat. Play a slightly stronger G on the same keys and rest one beat.",
+            "bak": "Do the fingers stay still for both notes?",
+            "kurtarma": "If both are loud, use less air for the first G.",
+            "ipucu": "Blow without straining."
+          },
+          "hedef": {
+            "notalar": "G4 - G4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol, La, Si",
+          "anlatim": "Hafif bir Sol ile başla. Yüzük parmağını kaldırıp La çal. Orta parmağını da kaldırıp Si sesini biraz daha gür çal. Sol ve La birer, Si iki vuruş.",
+          "bak": "İşaret parmağı 1 numarada kalıyor mu?",
+          "kontrol": "Ses adım adım inceliyor ve Si daha gür duyuluyor.",
+          "kurtarma": "La atlanırsa önce yalnız yüzük parmağını kaldırıp bekle.",
+          "ipucu": "Önce yüzük, sonra orta.",
+          "en": {
+            "baslik": "G, A, B",
+            "anlatim": "Start with a soft G. Lift your ring finger for A. Lift your middle finger too and play B a little louder. Give G and A one beat each and B two beats.",
+            "bak": "Does the index finger stay on key 1?",
+            "kurtarma": "If you skip A, lift only the ring finger first and wait.",
+            "ipucu": "Ring finger first, then middle."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yumuşak iniş",
+          "anlatim": "Si, La, Sol çal. Si ve La birer vuruş, Sol iki vuruş sürsün. Si ile rahatça başla, her yeni notada nefesini biraz hafiflet.",
+          "bak": "Hafif çaldığın Sol kesilmeden sürüyor mu?",
+          "kurtarma": "Sol kesilirse nefesini biraz artır ve iki vuruş boyunca sabit tut.",
+          "ipucu": "Ses hafiflerken tempo aynı kalsın.",
+          "kontrol": "Her nota bir öncekinden daha hafif duyuluyor. Sol iki vuruş sürüyor.",
+          "en": {
+            "baslik": "A gentle descent",
+            "anlatim": "Play B, A, G. Give B and A one beat each and G two beats. Start B at a comfortable volume and ease the airflow slightly with each new note.",
+            "bak": "Does the soft G sound without a break?",
+            "kurtarma": "If G cuts out, increase the airflow slightly and keep it steady for two beats.",
+            "ipucu": "Keep the tempo steady as you get softer."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "wind-controller-6",
+      "enstruman": "wind-controller",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük yankı",
+      "en": "Little Echo",
+      "alt": "Bir soru ve bir cevabı sekiz vuruşta birleştir.",
+      "alt_en": "Join a question and an answer in eight beats.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soruyu çal",
+          "anlatim": "Sol, La, Si çal. Her sese bir vuruş ver. Dördüncü vuruşta sus ve rahatça nefes al.",
+          "bak": "Dördüncü vuruş boş mu?",
+          "kontrol": "Üç yükselen sesten sonra bir boşluk duyuluyor.",
+          "kurtarma": "Si uzarsa içinden dört derken üflemeyi bırak.",
+          "ipucu": "Sol, La, Si, sus.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play G, A, B for one beat each. Rest on beat four and take a comfortable breath.",
+            "bak": "Is beat four silent?",
+            "kurtarma": "If B runs long, stop blowing as you count four.",
+            "ipucu": "G, A, B, rest."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 -",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevabı çal",
+          "anlatim": "Yalnız 1 numaraya basarak Si ile başla. Bir vuruş sonra La için 2 numarayı ekle. Üçüncü vuruşta 3 numarayı da ekleyip Sol sesini dördüncü vuruşun sonuna kadar tut.",
+          "bak": "Sol boyunca üç tuş da basılı mı?",
+          "kontrol": "Cevap uzun ve kalın bir Sol ile bitiyor.",
+          "kurtarma": "Sol kısa kalırsa üç ve dört sayarken üflemeyi sürdür.",
+          "ipucu": "Si, La, uzun Sol.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Start on B with key 1 alone. After one beat add key 2 for A. On beat three add key 3 for G and sustain it through the end of beat four.",
+            "bak": "Are all three keys held throughout G?",
+            "kurtarma": "If G ends early, keep blowing as you count three and four.",
+            "ipucu": "B, A, long G."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük yankıyı tamamla",
+          "anlatim": "Sol, La, Si çal ve bir vuruş sus. Yeniden Si ile gir, La çal ve Sol sesini iki vuruş uzat. Uzun Sol dışındaki her nota bir vuruş.",
+          "bak": "Sus boyunca işaret parmağı 1 numarada mı?",
+          "kontrol": "İki Si arasında sessizlik var ve ezgi uzun bir Sol ile bitiyor.",
+          "kurtarma": "İki Si birleşirse yalnız Si, sus, Si bölümünü çalışıp baştan dene.",
+          "ipucu": "Sorudan sonra nefes al.",
+          "en": {
+            "baslik": "Complete Little Echo",
+            "anlatim": "Play G, A, B and rest one beat. Come back in on B, play A and hold G for two beats. Each note except the long G lasts one beat.",
+            "bak": "Does the index finger stay on key 1 during the rest?",
+            "kurtarma": "If the two Bs merge, practise just B, rest, B and start again.",
+            "ipucu": "Breathe after the question."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 - B4 A4 G4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "dersler": [
+    {
+      "id": "bata-drum-1",
+      "enstruman": "bata-drum",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Batá ile tanış",
+      "en": "Meet the batá",
+      "alt": "Okónkolo’yu yerleştir, iki deriyi dinle ve sırayla çal",
+      "alt_en": "Set up the okónkolo, listen to both heads and play them in turn",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulu yerleştir",
+          "anlatim": "Küba Batá takımının en küçük davulu okónkolo ile başlıyoruz. Otur ve davulu bacaklarının üzerine yatay koy. Sağ el düzeninde büyük deri enú sağında, küçük deri chachá solunda olsun.",
+          "bak": "Büyük deri sağda mı?",
+          "kontrol": "Davul yatay, küçük deri solda.",
+          "kurtarma": "Tersse davulu kaldırıp uçlarını yer değiştir.",
+          "ipucu": "Büyük sağda, küçük solda.",
+          "en": {
+            "baslik": "Set up the drum",
+            "anlatim": "Start with the okónkolo, the smallest drum in the Cuban batá set. Sit with it across your lap. For this right-handed setup, keep the large head, enú, on your right and the small head, chachá, on your left.",
+            "ipucu": "Large on the right, small on the left.",
+            "bak": "Is the large head on your right?",
+            "kurtarma": "If reversed, lift the drum and swap ends."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ellerini hazırla",
+          "anlatim": "Vurmadan sağ elini enú’ya, sol elini chachá’ya yaklaştır. Sağ parmaklarını hafifçe arala. Solda tek parmak kullanacağız.",
+          "bak": "İki el de derilere yakın mı?",
+          "kontrol": "Eller hazırken davul yuvarlanmıyor.",
+          "kurtarma": "Davul kayıyorsa çalmadan önce kendi sabitleme kayışıyla bacaklarına sabitle.",
+          "ipucu": "Eller deriye yakın.",
+          "en": {
+            "baslik": "Get your hands ready",
+            "anlatim": "Bring your right hand close to the enú and your left to the chachá without striking. Spread your right fingers slightly. We’ll use one finger on the left.",
+            "ipucu": "Hands close to the heads.",
+            "bak": "Are both hands close to the heads?",
+            "kurtarma": "If the drum slips, secure it to your legs with its lap strap before playing."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kulakla kontrol et",
+          "anlatim": "Ritme başlamadan iki sesi karşılaştır. Sağda aralık parmaklarla hafifçe vurup hemen geri sek. Solda Matanzas usulü tek parmakla hafifçe vurup sektir. Elin ağrırsa dur.",
+          "bak": "Sağdaki ses daha kalın mı?",
+          "kontrol": "Soldan daha ince, sağdan daha kalın ses geliyor.",
+          "kurtarma": "Farkı duyamazsan seslerin arasını aç. Hâlâ belirsizse akordu bir Batá öğretmenine kontrol ettir.",
+          "ipucu": "Sabit nota arama, iki sesi karşılaştır.",
+          "en": {
+            "baslik": "Check tuning by ear",
+            "anlatim": "Compare the sounds before playing a rhythm. Tap lightly with spread fingers on the right and rebound immediately. On the left, use a Matanzas stroke, tapping lightly with one finger and letting it bounce off. Stop if your hand hurts.",
+            "ipucu": "Compare the sounds without aiming for a fixed note.",
+            "bak": "Is the right sound lower?",
+            "kurtarma": "If unclear, leave more time between taps. If still unsure, have a batá teacher check the tuning."
+          }
+        },
+        {
+          "baslik": "Kalından inceye",
+          "anlatim": "D-T- desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Birde sağ elinle vur. İkide sesi dinle. Üçte sol parmağınla vur ve dörtte ince sesi dinle.",
+          "bak": "İkinci ses daha ince mi?",
+          "kontrol": "İki vuruş arasında bir sayı boş geçiyor.",
+          "kurtarma": "Sol el erken gelirse ikinci sayıyı sesli söyle ve üçte vur.",
+          "ipucu": "Sağ, sus, sol, sus.",
+          "en": {
+            "baslik": "From low to high",
+            "anlatim": "Play D-T-. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. A dash means rest for one count. Strike with your right hand on one. Listen on two. Tap with your left finger on three and listen to the higher tone on four.",
+            "bak": "Is the second tone higher?",
+            "kurtarma": "If your left hand comes in early, say two aloud and strike on three.",
+            "ipucu": "Right, rest, left, rest."
+          },
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "bata-drum-2",
+      "enstruman": "bata-drum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Enú’da açık ses",
+      "en": "Open tone on the enú",
+      "alt": "Sağ eli sektir ve düzenli aralıklarla çal",
+      "alt_en": "Rebound with the right hand and play at regular intervals",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sesin sonunu dinle",
+          "anlatim": "D--- desenini çal. D sağ elle enú’ya açık vuruş. Çizgi bir sayılık sus. Sağ parmaklarını hafifçe arala. Birde vurup elini hemen çek. İki, üç, dört diye sayarken sesin nasıl söndüğünü dinle. Sonraki birde yeniden vur.",
+          "bak": "El deriden hemen ayrılıyor mu?",
+          "kontrol": "El çekilince ses bir süre daha duyuluyor.",
+          "kurtarma": "Ses kesiliyorsa parmaklarını deride bekletme.",
+          "ipucu": "Vur ve bırak.",
+          "en": {
+            "baslik": "Listen to the decay",
+            "anlatim": "Play D---. D is an open right-hand stroke on the enú. A dash means rest for one count. Spread your right fingers slightly. Strike on one and lift your hand immediately. Listen to the sound fade as you count two, three, four. Strike again on the next one.",
+            "ipucu": "Strike and release.",
+            "bak": "Does the hand leave the head immediately?",
+            "kurtarma": "If the sound cuts off, avoid leaving your fingers on the head."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 54
+          },
+          "baslik": "Bir ve üç",
+          "anlatim": "D-D- desenini çal. D sağ elle enú’ya açık vuruş. Çizgi bir sayılık sus. Dörde kadar eşit aralıklarla say. Bir ve üçte vur, iki ve dörtte bekle.",
+          "bak": "Sayılar eşit aralıklı mı?",
+          "kontrol": "İki sağ vuruş arasında bir sayı boş geçiyor.",
+          "kurtarma": "Erken giriyorsan önce yalnız say, sonra sağ eli ekle.",
+          "ipucu": "Bir, bekle, üç, bekle.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "Play D-D-. D is an open right-hand stroke on the enú. A dash means rest for one count. Count evenly to four. Strike on one and three, rest on two and four.",
+            "ipucu": "One, rest, three, rest.",
+            "bak": "Are the counts evenly spaced?",
+            "kurtarma": "If you come in early, count alone first, then add the right hand."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 2,
+            "tempo": 54
+          },
+          "baslik": "Boşlukları doldur",
+          "anlatim": "DDDD desenini çal. D sağ elle enú’ya açık vuruş. Aynı hızda yeniden dörde say. Bu kez her sayıda sağla enú’ya vur. Her vuruştan sonra elin geri seksin.",
+          "bak": "Sonlara doğru hızlanıyor musun?",
+          "kontrol": "Dört ses eşit aralıklarla geliyor.",
+          "kurtarma": "Son sesler sıkışıyorsa baştan daha yavaş say.",
+          "ipucu": "Her sayıya bir ses.",
+          "en": {
+            "baslik": "Fill the gaps",
+            "anlatim": "Play DDDD. D is an open right-hand stroke on the enú. Count to four again at the same speed. This time play the enú with your right hand on every count. Rebound after each stroke.",
+            "ipucu": "One sound per count.",
+            "bak": "Do you speed up near the end?",
+            "kurtarma": "If the last sounds bunch up, start counting more slowly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bata-drum-3",
+      "enstruman": "bata-drum",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Chachá’nın ince sesi",
+      "en": "The high sound of the chachá",
+      "alt": "Sol eli çalıştır ve iki sesi sırala",
+      "alt_en": "Practice the left hand and alternate the sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tek parmağı sektir",
+          "anlatim": "T--- desenini çal. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Birde hafifçe vur ve parmağını hemen sektir. İki, üç, dört diye sayarken sesi dinle. Sonraki birde aynı parmakla tekrarla.",
+          "bak": "Deriye tek parmak mı değiyor?",
+          "kontrol": "Sol parmak vurup deriden ayrılıyor.",
+          "kurtarma": "Başka parmaklar da değiyorsa önce vurmadan teması dene.",
+          "ipucu": "Dokun ve sek.",
+          "en": {
+            "baslik": "Bounce one finger",
+            "anlatim": "Play T---. T is a tap on the chachá with one left finger. A dash means rest for one count. Tap lightly on one and let your finger bounce off immediately. Listen as you count two, three, four. Repeat with the same finger on the next one.",
+            "ipucu": "Touch and bounce.",
+            "bak": "Does just one finger touch the head?",
+            "kurtarma": "If other fingers touch too, practice making contact without striking first."
+          },
+          "hedef": {
+            "desen": "T---",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "tempo": 54
+          },
+          "baslik": "Sol elle aralıklı vur",
+          "anlatim": "T-T- desenini çal. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Dörde say. Bir ve üçte sol parmağınla vur. İki ve dörtte sağ elin de sol elin de beklesin.",
+          "bak": "Sağ el bekliyor mu?",
+          "kontrol": "İnce sesler arasında bir sayılık boşluk var.",
+          "kurtarma": "Çift ses geliyorsa seken parmağını yeniden deriye değdirme.",
+          "ipucu": "Sol, sus, sol, sus.",
+          "en": {
+            "baslik": "Space out the left strokes",
+            "anlatim": "Play T-T-. T is a tap on the chachá with one left finger. A dash means rest for one count. Count to four. Tap with your left finger on one and three. Rest both hands on two and four.",
+            "ipucu": "Left, rest, left, rest.",
+            "bak": "Does the right hand stay still?",
+            "kurtarma": "If you hear a double tap, keep the rebounding finger from touching again."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 2,
+            "tempo": 54
+          },
+          "baslik": "İki sesi sırala",
+          "anlatim": "DTDT desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Bir ve üçte sağla enú’ya, iki ve dörtte solla chachá’ya vur. Saymayı sürdür.",
+          "bak": "Eller sırayla mı vuruyor?",
+          "kontrol": "Kalın ve ince sesler sırayla duyuluyor.",
+          "kurtarma": "Eller çakışırsa yavaşça sağ, sol de ve ellerini sözlerine uydur.",
+          "ipucu": "Kalın, ince, kalın, ince.",
+          "en": {
+            "baslik": "Alternate the sounds",
+            "anlatim": "Play DTDT. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. Play the enú with your right on one and three, the chachá with your left on two and four. Keep counting.",
+            "ipucu": "Low, high, low, high.",
+            "bak": "Do the hands take turns?",
+            "kurtarma": "If the hands overlap, say right, left slowly and match your hands to the words."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bata-drum-4",
+      "enstruman": "bata-drum",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Susarken say",
+      "en": "Count through rests",
+      "alt": "Boşluğu taşı ve zamanında geri gir",
+      "alt_en": "Move the rest and come back in on time",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DT--",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "baslik": "İki sayı bekle",
+          "anlatim": "DT-- desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Birde sağ, ikide sol vur. Üç ve dördü sesli sayarken ellerini derilere yakın tut. Aynı turu tekrarla.",
+          "bak": "Dördü de sayıyor musun?",
+          "kontrol": "Sol vuruştan sonra iki sayı boyunca yeni vuruş yok.",
+          "kurtarma": "Sağ el erken gelirse üç ve dördü yüksek sesle söyle.",
+          "ipucu": "Üç ve dört boş.",
+          "en": {
+            "baslik": "Wait two counts",
+            "anlatim": "Play DT--. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. A dash means rest for one count. Play right on one, left on two. Keep your hands close to the heads as you count three and four aloud. Repeat the round.",
+            "ipucu": "Rest on three and four.",
+            "bak": "Do you count four as well?",
+            "kurtarma": "If the right hand comes in early, say three and four out loud."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "baslik": "Solu üçe taşı",
+          "anlatim": "D-T- desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Birde sağla vur. İkiyi boş bırak, üçte solla vur. Dörtte bekle ve başa dön.",
+          "bak": "Sol el üçü bekliyor mu?",
+          "kontrol": "İki sesin arasında bir sayılık boşluk var.",
+          "kurtarma": "Sol erken gelirse ikide vurmadan “iki” diye say.",
+          "ipucu": "Sağ, sus, sol, sus.",
+          "en": {
+            "baslik": "Move the left to three",
+            "anlatim": "Play D-T-. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. A dash means rest for one count. Play right on one. Rest on two, play left on three. Rest on four and start again.",
+            "ipucu": "Right, rest, left, rest.",
+            "bak": "Does the left hand wait for three?",
+            "kurtarma": "If the left comes in early, just say two on that count."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-TD",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "baslik": "Dörtte geri dön",
+          "anlatim": "D-TD desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Birde sağla vur, ikide sus. Üçte sol, dörtte sağ vur ve dur.",
+          "bak": "Üç ve dört peş peşe mi?",
+          "kontrol": "Tek boşluk ikinci sayıda, son ses kalın.",
+          "kurtarma": "Sonda boşluk kalıyorsa önce yalnız üçte sol, dörtte sağ çalış.",
+          "ipucu": "Yalnız iki boş.",
+          "en": {
+            "baslik": "Come back on four",
+            "anlatim": "Play D-TD. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. A dash means rest for one count. Play right on one, rest on two. Play left on three, right on four and stop.",
+            "ipucu": "Rest only on two.",
+            "bak": "Do three and four come one after the other?",
+            "kurtarma": "If a gap creeps in at the end, practice just left on three and right on four."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bata-drum-5",
+      "enstruman": "bata-drum",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki el birlikte",
+      "en": "Both hands together",
+      "alt": "İki deriyi aynı anda çal ve tek ele dön",
+      "alt_en": "Play both heads together and return to one hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tek başlangıç",
+          "anlatim": "K--- desenini çal. K sağ elle enú’ya ve sol elin tek parmağıyla chachá’ya aynı anda vuruş. Çizgi bir sayılık sus. Sağ parmaklarını enú’ya, sol elinin tek parmağını chachá’ya yaklaştır. Birde hafifçe vurup iki elini de sektir. İki, üç, dört diye sayarken ellerini derilere yakın tut.",
+          "bak": "Eller aynı anda mı değiyor?",
+          "kontrol": "İki ses birlikte başlıyor.",
+          "kurtarma": "İki ayrı vuruş duyarsan önce iki deriye sessizce aynı anda dokun.",
+          "ipucu": "İki el, tek an.",
+          "en": {
+            "baslik": "One onset",
+            "anlatim": "Play K---. K means striking the enú with your right hand and the chachá with one left finger at the same time. A dash means rest for one count. Bring your right fingers close to the enú and one left finger close to the chachá. Strike lightly on one and let both hands rebound. Keep them close to the heads as you count two, three, four.",
+            "ipucu": "Two hands, one instant.",
+            "bak": "Do the hands land together?",
+            "kurtarma": "If you hear two separate taps, first touch both heads silently at once."
+          },
+          "hedef": {
+            "desen": "K---",
+            "bolum": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birlikte başla",
+          "anlatim": "K-D- desenini çal. D sağ elle enú’ya açık vuruş. K sağ elle enú’ya ve sol elin tek parmağıyla chachá’ya aynı anda vuruş. Çizgi bir sayılık sus. Dörde say. Birde iki elle birlikte vur, ikide bekle. Üçte yalnız sağla vur, dörtte bekle.",
+          "bak": "Üçte sol el bekliyor mu?",
+          "kontrol": "İnce ses yalnız birde duyuluyor.",
+          "kurtarma": "Sol el üçte de vuruyorsa önce birde birlikte vurup dur. Sonra üçü ekle.",
+          "ipucu": "Birlikte, sus, sağ, sus.",
+          "en": {
+            "baslik": "Start together",
+            "anlatim": "Play K-D-. D is an open right-hand stroke on the enú. K means striking the enú with your right hand and the chachá with one left finger at the same time. A dash means rest for one count. Count to four. Play both hands on one, rest on two. Play just the right on three, rest on four.",
+            "ipucu": "Both, rest, right, rest.",
+            "bak": "Does the left hand stay still on three?",
+            "kurtarma": "If the left plays on three too, first play both on one and stop. Then add three."
+          },
+          "hedef": {
+            "desen": "K-D-",
+            "bolum": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birlikte bitir",
+          "anlatim": "DT-K desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. K sağ elle enú’ya ve sol elin tek parmağıyla chachá’ya aynı anda vuruş. Çizgi bir sayılık sus. Birde sağ, ikide sol vur. Üçte bekle. Dörtte iki deriye aynı anda vurup ellerini geri çek.",
+          "bak": "İki el de dörtte hazır mı?",
+          "kontrol": "Boşluktan sonra iki ses aynı anda başlıyor.",
+          "kurtarma": "Son vuruş dağılıyorsa üçte ellerini derilere yaklaştırıp dörtte birlikte vur.",
+          "ipucu": "Üçte hazırlan, dörtte birlikte vur.",
+          "en": {
+            "baslik": "Finish together",
+            "anlatim": "Play DT-K. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. K means striking the enú with your right hand and the chachá with one left finger at the same time. A dash means rest for one count. Play right on one, left on two. Rest on three. On four, strike both heads together and let your hands rebound.",
+            "ipucu": "Get ready on three, play together on four.",
+            "bak": "Are both hands ready on four?",
+            "kurtarma": "If the last stroke splits, bring your hands close on three and play together on four."
+          },
+          "hedef": {
+            "desen": "DT-K",
+            "bolum": 2,
+            "tempo": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "bata-drum-6",
+      "enstruman": "bata-drum",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sekiz sayılık soru ve cevap",
+      "en": "An eight-count question and answer",
+      "alt": "İki kısa kalıbı bağla ve döngüyü sürdür",
+      "alt_en": "Join two short patterns and keep the cycle going",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTD-",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "DTD- desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Dörde sayarken sağ, sol, sağ vur. Dörtte sus. Aynı soruyu bir kez daha çal.",
+          "bak": "Dörtte eller bekliyor mu?",
+          "kontrol": "Her soru kalın sesle başlayıp kalın sesle bitiyor.",
+          "kurtarma": "Dörtte de vuruyorsan o sayıda yüksek sesle “sus” de.",
+          "ipucu": "Sağ, sol, sağ, sus.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play DTD-. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. A dash means rest for one count. Count to four and play right, left, right. Rest on four. Play the same question once more.",
+            "ipucu": "Right, left, right, rest.",
+            "bak": "Are both hands still on four?",
+            "kurtarma": "If you play on four, say rest aloud on that count."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-DD",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "baslik": "Cevabı çal",
+          "anlatim": "T-DD desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. Bu kez birde solla başla. İkide bekle. Üç ve dörtte sağ elle iki ayrı açık ses çıkar.",
+          "bak": "Sağ el iki kez sekiyor mu?",
+          "kontrol": "İnce sesi bir boşluk ve peş peşe iki kalın ses izliyor.",
+          "kurtarma": "Sağ vuruşlar birleşiyorsa yavaşla ve üçte elini hemen çek.",
+          "ipucu": "Sol, sus, sağ, sağ.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play T-DD. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. A dash means rest for one count. This time start with the left on one. Wait on two. Play two distinct open right-hand tones on three and four.",
+            "ipucu": "Left, rest, right, right.",
+            "bak": "Does the right hand rebound twice?",
+            "kurtarma": "If the right strokes blend, slow down and release immediately on three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTD-T-DD",
+            "bolum": 2,
+            "tempo": 60
+          },
+          "baslik": "İki turu bağla",
+          "anlatim": "DTD-T-DD desenini çal. D sağ elle enú’ya açık vuruş. T sol elin tek parmağıyla chachá’ya vuruş. Çizgi bir sayılık sus. İki kez dörde say. Önce sağ, sol, sağ, sus. Ardından sol, sus, sağ, sağ. Bu sekiz sayıyı ara vermeden tekrarla ve sekizinci sayıyı ikinci kez çalınca dur.",
+          "bak": "Başa dönerken tempo korunuyor mu?",
+          "kontrol": "Cevabın son iki sağ vuruşu ile yeni sorunun ilk sağ vuruşu eşit aralıklı.",
+          "kurtarma": "Başa dönerken takılırsan cevabın üç ve dördünü, ardından sorunun birini sağ elle çalış.",
+          "ipucu": "Dönüşte üç sağ peş peşe.",
+          "en": {
+            "baslik": "Join the rounds",
+            "anlatim": "Play DTD-T-DD. D is an open right-hand stroke on the enú. T is a tap on the chachá with one left finger. A dash means rest for one count. Count to four twice. First play right, left, right, rest. Then left, rest, right, right. Repeat all eight counts without a break and stop the second time you play count eight.",
+            "ipucu": "Three right strokes in a row across the repeat.",
+            "bak": "Does the tempo hold when you start again?",
+            "kurtarma": "If the restart trips you up, practice three and four of the answer followed by one of the question with your right hand."
+          }
+        }
+      ]
+    }
+  ]
+}

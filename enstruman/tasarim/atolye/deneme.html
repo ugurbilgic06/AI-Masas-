@@ -1,0 +1,1511 @@
+<!doctype html><html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Müzik Hocam · Atölye</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#f9f4ea;--paper:#fffdf7;--ink:#301c13;--muted:#6d5847;--copper:#983c1b;--hair:#deceba;--jade:#153e36;--gold:#f9d28b;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--shadow:0 2px 3px #5e34100a,0 5px 16px #60390b09}
+html{background:#e6dece;color:var(--ink);font:15px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:auto;max-width:390px;min-height:100dvh;background:radial-gradient(ellipse 100% 430px at 85% 0,#f3e6d1,transparent),var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,.serif{font:normal 28px/1.1 var(--serif);letter-spacing:-.8px}
+h1{font-size:35px;letter-spacing:-1.35px}
+h2{font-size:26px}
+button,a,label{font:inherit;color:inherit;background:none;text-decoration:none;border:0;padding:0;cursor:pointer;min-width:48px;min-height:48px;-webkit-tap-highlight-color:transparent}
+button,a,.row,.between,.center{display:flex;align-items:center;gap:8px}
+button,a,.center{justify-content:center}
+.between{justify-content:space-between}
+button,a{font-weight:600}
+:is(a,button):active{filter:brightness(.92)}
+:focus-visible{outline:3px solid #126a91;outline-offset:2px}
+svg{display:block;flex:none}
+.art,.waves{position:absolute;width:100%;height:100%;inset:0;z-index:-1;pointer-events:none}
+.card{border:1px solid #e4d6c4;background:var(--paper);border-radius:19px;box-shadow:var(--shadow)}
+.primary,.secondary,.brass{border-radius:15px;height:54px;font-size:16px;font-weight:650;gap:9px}
+.primary{background:linear-gradient(#a74921,#8e3416);border:1px solid #843015;box-shadow:inset 0 1px #ffffff4a,0 2px 0 #6a240e,0 4px 9px #6a240e25;color:#fffdf6}
+.secondary{background:linear-gradient(#fffffc,#f9f1e3);border:1px solid #bfa88c;color:#582f18;box-shadow:0 2px 2px #56391913}
+.brass{color:#351a09;background:linear-gradient(177deg,#ffe2a3,#e8b064);box-shadow:0 3px 6px #1c0d0688,inset 0 1px 1px #fff2c0,0 1.6px #a05c24;border:1px solid #ebbc70}
+.live{background:linear-gradient(112deg,#1f5045,#0c302a);border:1px solid #13372f;box-shadow:0 3px 8px #102f281c,inset 0 1px #ffffff22;color:#fffbec;border-radius:19px;position:relative;isolation:isolate;overflow:hidden}
+.coin{filter:drop-shadow(0px 3px 3px #091b1b66)}
+small{font-size:13px;color:var(--muted)}
+
+.home main{padding:0 18px 110px}.home header{height:84px}.home header button{background:#fffaf0;border:1px solid #d5bfa3;border-radius:25px;padding:0 15px;box-shadow:var(--shadow)}.home header button svg:first-child{color:var(--copper)}.home .hero{padding:23px 21px 20px;min-height:260px;position:relative;overflow:hidden;isolation:isolate;color:#fff9e9;border-radius:21px;box-shadow:0 5px 12px #53280d24;background:#412410}.home .hero:after{content:"";position:absolute;inset:5px;border:1px solid #f8cf844d;pointer-events:none;border-radius:16px}.home .hero .art{width:100%;height:100%}.home .course{color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.15px}.home .hero h2{font-size:30px;line-height:1.16;letter-spacing:-.85px;margin:9px 0 11px;text-shadow:0 1px 6px #291007}.home .steps{font-size:13px;gap:10px;font-weight:600}.home .steps span{width:77px;height:5px;background:linear-gradient(90deg,#facb7c 80%,#fff8ec55 80%);border-radius:8px}.home .brass{min-height:49px;height:49px;border-radius:24px;padding:0 19px;margin-top:15px;gap:13px}.home .live{margin-top:14px;height:88px;padding:0 17px;gap:13px;width:100%;justify-content:flex-start;text-align:left}.home .live .waves{width:105%;left:2%;mask-image:linear-gradient(90deg,transparent 30%,black)}.home .live .i{margin-left:auto;color:var(--gold)}.home .live strong{font:normal 22px var(--serif);letter-spacing:-.45px;display:block}.home .live small{display:block;color:#f8e6c1;font-weight:500;margin-top:5px;font-size:13px}.home .stats{display:grid;grid-template-columns:1.12fr 1fr;margin:15px 0 26px;padding:16px 0}.home .stats .row{gap:11px;justify-content:center}.home .stats .row+.row{border-left:1px solid var(--hair)}.home .stats strong{display:block;font-size:20px;letter-spacing:-.55px}.home .stats strong span{font-size:16px}.home .stats small{display:block;margin-top:1px}.home section .between{margin-bottom:13px}.home .count{font-size:13px;color:#6a4933;font-weight:550;background:#f0e5d4;padding:6px 11px;border-radius:20px}.home .list{padding:0 14px}.home .lesson{justify-content:start;gap:12px;text-align:left;position:relative;width:100%;min-height:80px;padding:15px 0}.home .lesson+.lesson{border-top:1px solid #e9dfcf}.home .number{width:37px;height:37px;border-radius:50%;background:linear-gradient(#faf3e5,#eee2ce);border:1px solid #ddc9aa;font-weight:600;color:#69462b;flex:none;font-size:16px}.home .lesson:first-child .number{background:linear-gradient(#bb5628,#8b3016);border:0;color:white;box-shadow:0 0 0 2px #fffaf0,0 0 0 3px #c88551}.home .lesson:first-child{color:var(--copper)}.home .lesson>.i:last-child{margin-left:auto;color:#785739}.home .lesson .number .i{color:#fffaf0;margin:auto}.home .lesson b{font-size:15.5px;line-height:1.25;display:block;letter-spacing:-.25px;font-weight:600}.home .lesson small{display:flex;align-items:center;gap:5px;margin-top:5px;font-weight:450}.home .short{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.home .short button{height:62px;font-size:15px}.home .short svg,.home .mine svg,.home .explore svg{color:var(--copper)}.home .mine,.home .explore button{width:100%;justify-content:start;gap:12px;padding:14px 17px;text-align:left}.home .mine svg:last-child,.home .explore button svg:last-child{margin-left:auto}.home .explore{margin-top:28px}.home .explore button{background:linear-gradient(115deg,#f9e9d2,#f1d2a1);border-color:#ddbd8d;height:92px}.home .explore small{display:block;margin-top:5px;color:#604328}nav{position:fixed;width:min(100%,390px);bottom:0;z-index:3;border-top:1px solid #ddcdb9;box-shadow:0 -5px 17px #42291a0a;background:#fffaf1;display:flex;height:78px;padding:0 5px 6px}
+nav>*{flex:1;flex-direction:column;gap:5px;color:#665344;font-size:12px;font-weight:550;position:relative}
+nav [aria-current]{color:var(--copper);font-weight:700}
+nav [aria-current]:before{position:absolute;top:-1px;width:44px;height:3px;background:var(--copper);content:"";border-radius:0 0 6px 6px}
+.home .hero{min-height:232px;padding-block:16px}.home .hero h2{font-size:27px;margin:6px 0 8px}.home .live{margin-top:10px;height:78px}.home .stats{margin:10px 0 0;padding:11px 0}.home .short{grid-template-columns:1fr 1.25fr 1.2fr;gap:8px;margin:10px 0 18px}.home .short button{height:54px;font-size:14px;gap:6px;padding:0 4px}.home .short svg{width:20px;height:20px}.plan header{height:164px;padding:22px 18px 0;background:linear-gradient(112deg,#fff7e9 15%,#f5e8cf 63%,#e4c28b);position:relative;isolation:isolate;border-bottom:1px solid #dbc7a6;overflow:hidden}.plan header .brand{font:600 16px var(--serif);letter-spacing:-.4px;color:#543018;gap:8px}.plan .brand .coin{filter:drop-shadow(0px 1px 1px #61380c50)}.plan header a{position:absolute;right:9px;top:8px;border-radius:50%;color:#4c2c14}.plan header a:before{content:"";position:absolute;inset:4px;border:1px solid #b89b75;border-radius:50%;background:#fffaf1;box-shadow:var(--shadow);z-index:-1}.plan h1{font-size:35px;line-height:1.09;margin-top:16px;letter-spacing:-1.25px}.plan h1 em{color:#823516}.plan main{padding:0 17px}.plan .benefits{display:flex;flex-direction:column;gap:11px;margin:17px 0}.plan .benefits p{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.32;color:#564231;letter-spacing:-.1px}.plan .benefits p>span+span{text-wrap:pretty}.plan .benefits b{color:#331e0f;font-weight:650}.plan .badge{width:40px;height:40px;flex:none;background:#ede4cd;color:var(--jade);border-radius:50%;border:1px solid #e2d3b5}.plan .plans{display:grid;gap:8px}.plan label{display:flex;position:relative;align-items:center;gap:11px;padding:11px 13px;min-height:68px}.plan label.card{border-radius:15px;border-color:#d9c7af}.plan input{margin:0;position:absolute;opacity:0}.plan label:focus-within{outline:2px solid var(--jade);outline-offset:2px}.plan .radio{width:22px;height:22px;border-radius:50%;border:1.5px solid #9a836d;color:transparent;flex:none}.plan label:has(:checked){box-shadow:inset 0 0 0 1px var(--copper),0 3px 7px #992d100e;background:linear-gradient(120deg,#fff1d9,#ffeed2);border-color:var(--copper)}.plan :checked+.radio{background:var(--copper);border-color:var(--copper);color:white}.plan label b{display:block;font-size:17px;font-weight:650;letter-spacing:-.4px}.plan label small{display:block;font-size:12.5px;color:#684d37;margin-top:2px}.plan .price{font-size:16px;font-weight:650;margin-left:auto;white-space:nowrap;letter-spacing:-.4px}.plan .price span{font-size:13px;font-weight:500;color:#674c38;letter-spacing:0}.plan .primary{margin:15px 0 5px;width:100%;gap:15px}.plan .extra{width:100%;color:#843216;gap:7px;font-size:14px}.plan .extra span{font-weight:450}.plan .free{text-wrap:balance;display:flex;align-items:center;justify-content:center;gap:8px;margin:1px 0 11px;color:#264736;font-size:13px;line-height:1.32;background:#edf0e4;padding:8px 13px;border-radius:11px}.plan footer{border-top:1px solid var(--hair);padding:10px 16px 3px;text-align:center;color:#665040;font-size:12px}.plan footer p{line-height:1.42;text-wrap:balance}.plan .links{display:flex;justify-content:space-between;gap:4px;margin-top:1px}.plan .links button{font-size:12px;color:#673b21;font-weight:550;text-decoration:underline;text-underline-offset:3px;letter-spacing:-.2px}.studio .practice{display:grid;grid-template-columns:46% 54%;align-items:center;padding:12px 11px;gap:0}.studio .neck{width:100%}.studio .chord{text-align:center;font-size:14px;font-weight:550;color:var(--muted);line-height:21px}.studio .chord b{color:var(--ink);font:600 18px var(--serif)}.studio .rhythm{margin-left:14px}.studio .beats{display:flex;gap:5px}.studio .beats span{flex:1;text-align:center;color:#643518;font-size:13px;font-weight:600;border-radius:10px;border:1px solid #e8d3b8;background:linear-gradient(#fff9ef,#f4e6d2);padding:9px 0 6px}.studio .beats .i{margin:0 auto 6px}.studio .tempo{margin-top:9px;border-radius:15px;border:1px solid #e1ceba;height:50px;gap:0}.studio .tempo b{font-size:18px}.studio .tempo small{display:block;font-size:12px;line-height:14px}.studio .tempo span{display:flex;flex-direction:column;align-items:center;line-height:19px}.studio .metro{width:100%;font-size:14px;gap:5px;color:#54351d;justify-content:space-between;margin-top:3px}.studio .switch{display:flex;align-items:center;width:37px;height:22px;background:#89735e;border-radius:18px;padding:3px}.studio .switch:after{content:"";border-radius:50%;background:var(--paper);width:16px;height:16px;box-shadow:0 1px 2px #3215}.studio [aria-pressed=true] .switch{background:var(--jade);justify-content:end}/* Atölye */
+:root{--blue:var(--copper);--line:var(--hair);--gray:var(--muted);--bar:#fcf7ee;--sand:#f0e5d4;--edge:#bfa88c;--sub:#5c4636;--g:17px;--success:#185548}
+body{box-shadow:0 0 28px #40240a11}
+button{letter-spacing:-.15px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--copper);outline-offset:1px}
+.full,.spread{width:100%}.spread{justify-content:space-between;padding:0 19px}.muted,.review{color:var(--muted)}.blue,.policy{color:var(--copper)}.small,.review{font-size:12px}
+.review{gap:5px}.brand{font:600 20px var(--serif);letter-spacing:-.7px;gap:7px}.brand .coin{width:32px;height:32px}
+.pair,.actions{display:flex;gap:10px}.pair>*,.actions>*{flex:1}.outline,.mast button:not(.review){background:var(--paper);border:1px solid var(--edge);border-radius:27px;box-shadow:var(--shadow);padding:0 13px}
+.mast{min-height:68px}.mast button{font-size:13px}
+.start,.end,.permit,.studio{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:0 var(--g)}
+.start h1{font-size:32px;margin:7px 0 16px;letter-spacing:-1.25px}
+.start section{flex:1;min-height:378px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:11px;margin-bottom:16px}
+.instrument,.cover{position:relative;display:block;border-radius:17px;isolation:isolate;overflow:hidden}
+.instrument{border:1px solid #d6be9a;background:var(--paper);box-shadow:0 3px 7px #5c320c13,inset 0 1px #fffaef}
+.instrument:before,.cover:before,.summaryHero:before{content:"";position:absolute;inset:0 0 38px;z-index:-1;background:repeating-linear-gradient(113deg,#af6a1910 0px,transparent 1px 4px),radial-gradient(ellipse at 46% 47%,#fffbeb 9%,#f4e3c8 58%,#e6c99f)}
+.engrave{width:100%;height:100%;filter:drop-shadow(-3px 4px 3px #49210359)}
+.instrument .engrave{position:absolute;inset:3px 0 40px;height:calc(100% - 45px);transform:scale(1.06);z-index:-1}
+.instrument>span,.cover>b{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:38px;font:600 18px var(--serif);letter-spacing:-.4px;border-top:1px solid var(--hair)}
+.instrument span svg{color:var(--copper)}.world{font-size:14px;margin-top:2px}
+.start footer{border-top:1px solid var(--hair);font-size:12px;gap:2px;letter-spacing:-.22px}.start footer b,.age b{display:inline-block;color:var(--copper);background:var(--sand);padding:4px 6px;border-radius:8px}
+.permit,.studio{height:100vh;height:100dvh;min-height:0}.permit article{overflow:auto;flex:1;padding:10px 1px}
+.intro,.legal,.age,.end .next{margin-top:18px;line-height:1.48}.intro{font-size:17px}.legal,.age,.next{padding:16px;background:var(--paper);border-radius:17px;box-shadow:var(--shadow);border:1px solid var(--hair)}
+.policy{text-decoration:underline;text-underline-offset:4px}.age{display:flex;align-items:center;gap:11px;margin-top:4px;font-size:14px}
+.permit .push{padding:9px 0 5px}.consent{font-size:15px}.cancel{color:var(--muted)}
+.end{gap:12px}.end .intro{margin-top:0}.summaryHero{flex:1;height:210px;min-height:160px;position:relative;isolation:isolate;overflow:hidden;border-radius:19px}
+.summaryHero:before{bottom:0}.summaryHero svg{position:absolute;padding:15px}.next h3{margin:6px 0 12px}.next{margin-bottom:8px}.end .next{margin-top:0}
+nav{left:50%;transform:translateX(-50%);height:76px}.home .steps span{background:linear-gradient(90deg,#facb7c var(--amount),#fff8ec55 var(--amount))}
+.home .hero .art{width:100%}.home .hero h2{font-size:26px}.home .short button{font-size:13.5px;gap:4px}
+.home .lesson b{font-size:15px}.home .lesson small{font-size:12.5px}.home .live{padding-inline:14px;gap:10px}
+.home .review,.pages>.review,.plan .review{margin:12px auto}.home .hero{background:linear-gradient(110deg,#361809,#693817)}
+.home .live .coin{width:47px}.home .live strong{font-size:21px}.home .live small{font-size:12.5px}
+.home .between h1{font-size:34px}
+.plan header .art{transform:translateX(37px)}.plan header{height:158px}
+.plan .closePlan{position:absolute;right:12px;top:10px;border-radius:50%;color:var(--ink);background:var(--paper);border:1px solid var(--edge)}
+.plan h1{font-size:33px}.plan .brand .coin{width:28px;height:28px}
+.plan .free{background:none;padding:2px 0;margin-bottom:6px}
+.plan .price{font-size:15.5px}.plan label{gap:9px;padding-inline:11px}
+.plan input{inset:0;width:100%;height:100%;cursor:pointer}.plan .links{flex-wrap:wrap;justify-content:space-evenly}
+.plan .links button{font-size:12px}
+.plan .benefits p{font-size:14.5px}.plan .benefits{gap:9px;margin:15px 0}
+.plan .extra{margin:0}
+.plan .primary{position:sticky;bottom:12px;z-index:1}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(100%,390px);max-width:none;max-height:88dvh;inset:auto 0 0;margin:0 auto;padding:0 19px 22px;color:var(--ink);background:var(--cream);border:1px solid var(--hair);border-radius:24px 24px 0 0;overscroll-behavior:contain;box-shadow:0 -10px 40px #13080233}
+dialog::backdrop{background:#1b0e07a3}
+dialog header{position:sticky;top:0;z-index:2;padding:9px 0;background:var(--cream);margin-bottom:8px}
+dialog h3,.next h3{font:500 24px/1.15 var(--serif);letter-spacing:-.6px}
+dialog p,.pages #results p{margin:12px 0 16px;line-height:1.5}dialog .primary{margin-top:12px}
+button.list,summary{width:100%;justify-content:space-between;min-height:52px;text-align:left;border-bottom:1px solid var(--hair);padding:8px 1px;cursor:pointer}
+summary{font-weight:600;padding-top:15px;color:var(--copper)}
+button.list svg,.setting>svg,.setting span svg{color:var(--copper)}
+.selected{color:var(--copper);background:var(--sand)}
+input[type=search]{display:block;width:100%;font:inherit;height:52px;background:var(--paper);border:1px solid var(--edge);border-radius:15px;color:var(--ink);padding:0 15px}
+input::placeholder{color:var(--muted)}
+/* Ders */
+.studio{padding:0}.studio>header,.controls{background:var(--bar);border-bottom:1px solid var(--hair);padding:0 var(--g);min-height:62px;font-size:14px;flex:none}
+.studio header button,.timer{gap:5px}.finish{position:relative;isolation:isolate;color:#922b1a;padding-inline:11px}
+.finish:before{content:"";position:absolute;inset:5px 0;background:#f9e9dd;border:1px solid #e5c3af;border-radius:23px;z-index:-1}
+.timer{font-size:13.5px;font-weight:650}
+.middle{min-height:0;overflow-y:auto;flex:1;display:flex;flex-direction:column;padding:15px var(--g) 0;gap:14px;scrollbar-width:thin}
+.middle>*{flex:none}.meta{font-size:14px;color:var(--copper);font-weight:650}
+button.meta{min-height:48px;margin:-13px 0 -11px}.meta .row{color:var(--sub);font-size:13px}
+.meter{background:repeating-linear-gradient(90deg,transparent 0 10px,var(--cream) 10px 13px),linear-gradient(90deg,var(--copper) var(--pct),var(--edge) var(--pct));height:6px;width:62px;border-radius:4px}
+.studio h1{font-size:29px;margin:7px 0 8px;line-height:1.13;letter-spacing:-1px}
+.command{color:var(--sub);font:400 16px/1.42 Inter,-apple-system,Arial,sans-serif;letter-spacing:0}
+.command.long{font-size:15px}.number{white-space:nowrap}
+.study{overflow:hidden;position:relative;flex:1 0 171px}
+.study svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.tutor{padding:11px 13px;display:flex;flex-direction:column;justify-content:center}
+.middle:has(.board,.study) .tutor{flex-grow:.38}
+@media(min-height:771px){
+ .middle:has(.modes),.middle.result,.middle:has(.tuner){gap:10px}
+ .middle:has(.modes) .strings,.result .strings{min-height:148px}
+ .result .tutor .score{margin:5px 0}
+ .result .board{padding-block:10px}
+}
+.middle:has(.board,.study) .tutor>.coach:last-child .orbit{min-width:54px;min-height:54px}
+.middle:has(.board,.study) .tutor>.coach:last-child .orbit .coin{width:48px;height:48px}.coach{gap:8px}.coach strong{display:block;font-size:16px;font-weight:600;letter-spacing:-.3px}
+.orbit{border-radius:50%;margin-left:-3px;color:var(--gold)}.orbit .coin{height:42px;width:42px}
+.orbit:not(:has(.coin)){background:#fff3cc16;border:1px solid #f3cc864f}
+.tutor .waves{opacity:.6;mask-image:linear-gradient(90deg,transparent 30%,black)}
+.status{color:var(--gold);font-size:13px;display:flex;align-items:center;gap:6px;margin-top:2px}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#ffce76}
+.tutor p{font-size:16.5px;line-height:1.4;margin:9px 0 10px}.tutor p:last-child{margin-bottom:3px}
+.tutor .caption{font-size:14px;color:#ffebc4}
+.ikinci{margin-left:auto;color:#ffebc4;font-size:13px;position:relative;padding:0 9px;gap:4px;white-space:nowrap}
+.ikinci:after{content:"";position:absolute;inset:6px 0;border-radius:24px;border:1px solid #e8cd9799}
+.camtools{gap:6px;margin-top:9px}.camtools button{flex:1;font-size:12px;gap:4px;flex-direction:column;min-height:65px;background:#f7efd911;border:1px solid #eedfc738;border-radius:11px}
+.camtools svg{color:#ffda91}.camtools .mini,.camera{position:relative;background:#2c2b35;border:1px solid #d7b379;overflow:hidden}
+.camtools .mini{max-width:87px}
+.player{position:absolute;inset:0;width:100%;height:100%}
+.mini .player{height:calc(100% - 12px)}.mini span,.camera small{position:absolute;bottom:0;width:100%;background:#161419dc;color:white;font-size:12px;font-weight:450;line-height:18px;text-align:center}
+.camera{border-radius:16px;flex:1 0 210px}
+.camera small{line-height:24px}
+.camera:after,.mini:after{content:"";position:absolute;inset:12px 12px 36px;pointer-events:none;
+ --line-mark:linear-gradient(#fff2da,#fff2da);
+ background:var(--line-mark) left top,var(--line-mark) left bottom,var(--line-mark) right top,var(--line-mark) right bottom,var(--line-mark) left top,var(--line-mark) left bottom,var(--line-mark) right top,var(--line-mark) right bottom;
+ background-size:18px 2px,18px 2px,18px 2px,18px 2px,2px 18px,2px 18px,2px 18px,2px 18px;background-repeat:no-repeat}
+.mini:after{inset:4px 4px 21px;background-size:7px 1px,7px 1px,7px 1px,7px 1px,1px 7px,1px 7px,1px 7px,1px 7px}
+.camera .flip{position:absolute;bottom:49px;right:25px;color:white;border:1px solid #fff9;border-radius:50%;background:#181720df}
+.actions{padding:13px var(--g) 15px}.actions:empty{display:none}.actions button{font-size:15.5px;gap:6px}
+.controls{display:flex;padding:6px 6px 10px;border-top:1px solid var(--hair);border-bottom:0}
+.controls button{flex:1;flex-direction:column;gap:4px;font-size:12px;min-height:58px;color:var(--sub);white-space:nowrap;position:relative}
+.controls button+button:before{content:"";position:absolute;height:28px;left:0;border-left:1px solid var(--hair)}
+.controls .selected{color:var(--copper);border-radius:13px}
+/* Alt satır tam sığmazsa kaydırma alanının hemen altında başlar. */
+.auxSpace{container:aux / size;position:relative;flex:0 1 50px;margin-top:auto}
+@container aux (height < 49px){.aux{position:absolute;top:100%;width:100%}}
+.aux{font-size:13px;border-top:1px solid var(--hair)}.aux .review{margin-left:auto}
+.modes{display:flex;width:100%;gap:6px}
+.modes button{flex:1;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+.modes span{font-size:12px;display:grid;place-items:center;width:21px;height:21px;border:1px solid var(--edge);border-radius:50%}
+.modes [aria-pressed=true] span{background:var(--sand);color:var(--sub);border-color:var(--muted);font-weight:650}
+.board,.tuner{width:100%;display:block;background:var(--paper);padding:14px;border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow);font-size:14px;font-weight:500}
+.board{display:flex;flex-direction:column;align-items:stretch;gap:0;flex:1 0 auto;text-align:left}
+.strings{display:flex;position:relative;isolation:isolate;min-height:167px;flex:auto;margin-top:8px;--nut:32px}
+.strings:before{position:absolute;content:"";inset:var(--nut) 0 27px;z-index:-1;border-radius:6px;border-top:7px solid #f2ddb2;border-inline:3px solid #ba824a;box-shadow:inset 0 2px 5px #120500b3,0 0 0 1px #633313;background:linear-gradient(0deg,#846442,#dfbf8a 1px,#ae8656 2.5px,transparent 3px) 0 0/100% 25%,repeating-linear-gradient(91deg,#efb56217 0,transparent 1px 4px),linear-gradient(100deg,#2a1109,#5b311e 28%,#311808 48%,#5d3422 80%,#2e160a)}
+.string{flex:1;position:relative;display:flex;justify-content:center;align-items:end;font-size:13px;font-weight:600}
+.string i{background:linear-gradient(90deg,#877160,#e9d7b9,#aa8664);position:absolute;inset:var(--nut) auto 27px;box-shadow:2px 0 1px #0008}
+.string:is(.current,.correct,.wrong) i{min-width:5px;background:linear-gradient(90deg,#cf7824,#ffcf55 27%,#fff1a6 55%,#ffb738 85%,#a95814);box-shadow:0 0 0 1px #844012,0 0 7px #ffb42d99,2px 0 1px #0008}
+.string.current i{min-width:7px}
+.string.current:after,.string svg{content:"";position:absolute;top:0;border-radius:50%;width:25px;height:25px;border:1px solid #f6d88e;box-shadow:0 1px 2px #40190033}
+.string.current:after{box-sizing:border-box;border:3px solid #a95519;background:var(--paper);box-shadow:inset 0 0 0 3px #ffd676,0 1px 2px #40190033}
+.dark .string.current:after{border-color:#ffcc78;box-shadow:inset 0 0 0 3px #af5815}
+.string svg{background:#105349;color:white;padding:3px}.string.wrong svg{background:#972d14}.wrong,.string.current{color:var(--copper)}
+.reverse{flex-direction:row-reverse}.reading{margin-top:10px;font-size:13px}
+.measure,.measure span{display:flex;gap:10px;margin-top:8px}.measure span{flex:1;gap:3px}.measure i{height:22px;flex:1;border-radius:4px;background:var(--sand)}
+.board:not(:has(.strings)) .measure{flex:auto;max-height:82px;margin-block:auto}
+.board:not(:has(.strings)) .measure i{height:auto;min-height:22px}
+.measure .past{background:var(--success)}.measure .now,.measure .late{background:var(--copper)}
+.tuner{text-align:center}.tuner svg{width:100%;max-height:64px;margin:auto;color:var(--copper)}
+.tutor .score{margin:8px 0;color:var(--gold);font:500 24px var(--serif)}.tutor .score~p{font-size:14px;margin:4px 0;color:#fff6e7}
+.studio .beats .pulse,.ticks .pulse{background:linear-gradient(#ffe09b,#e7b65e);color:#361808;border-color:#835125}
+.studio .neck{max-height:161px}.studio .practice{padding:11px}
+.studio .metro{min-height:48px}
+
+/* Keşfet, araçlar ve ayarlar */
+.pages{padding:0 var(--g) 98px}.pages>header{height:78px}.pages h2{font-size:24px;letter-spacing:-.65px;margin:24px 0 13px}
+.pages .between:has(h2){margin:18px 0 9px}.pages .between h2{margin:0}
+.count{font-size:13px;color:var(--sub);font-weight:550;background:var(--sand);padding:6px 11px;border-radius:20px}
+.pages .search{position:relative}.search input{padding-left:43px}.search svg{position:absolute;top:16px;left:14px;color:var(--muted)}
+.finder{justify-content:flex-start;text-align:left;font:normal 22px/1.1 var(--serif);letter-spacing:-.4px;gap:13px;margin:15px 0;padding:14px 16px}
+.finder small{display:block;font:500 13px/1.3 Inter,Arial,sans-serif;color:var(--gold);margin-top:6px;letter-spacing:0}
+.finder svg:last-child{color:var(--gold);margin-left:auto}.shelf{display:flex;overflow-x:auto;gap:12px;margin-inline:calc(-1 * var(--g));padding:3px var(--g) 8px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:var(--g)}.shelf>*{flex:none;scroll-snap-align:start}
+.filters{gap:7px}.filters button{font-size:13px;padding-inline:11px}
+.filters [aria-pressed=true],.stringsPick .selected{background:var(--success);color:white;border-color:var(--success)}
+.product{position:relative;width:206px;padding-bottom:14px}.cover{width:100%;height:171px}
+.cover>b{font-size:21px;border:0;height:42px}.cover svg{position:absolute;inset:5px 0;height:122px}
+.hear{position:absolute;top:127px;right:4px;color:var(--success)}
+.product small,.product .count{margin:3px 12px 0;display:block;font-size:13px}.product .count{margin-block:10px 8px;color:var(--copper);width:fit-content}
+.region{display:grid;grid-template-rows:repeat(2,1fr);grid-auto-flow:column;grid-auto-columns:45%;gap:9px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;align-items:start;justify-content:end;padding:13px;text-align:left;background:radial-gradient(ellipse at top left,#fffffa45,transparent),linear-gradient(130deg,#ffedcc,#ebc285);border:1px solid #c6a06a;border-radius:17px;min-height:107px;color:#3a2010;box-shadow:var(--shadow)}
+.tile:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-radial-gradient(circle at top right,transparent 0 5px,#86441022 5px 6px);mask-image:linear-gradient(235deg,#000,transparent 55%)}
+.tile b{font:600 17px/1.06 var(--serif);letter-spacing:-.4px}.tile small{color:inherit;font-weight:500;font-size:12px}
+.region svg{position:absolute;top:13px;right:12px}
+.tile:nth-child(3n+2),.tile:nth-child(7){background:linear-gradient(120deg,#873916,#58200f);border-color:#834021;color:#fff5da}
+.tile:nth-child(3),.tile:nth-child(4),.tile:nth-child(9){background:linear-gradient(120deg,#315d50,#15382e);border-color:#315d50;color:#fff5da}
+.families{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.families .tile{padding:12px 8px;min-height:122px;justify-content:start;gap:9px}.families small{margin-top:auto;letter-spacing:-.25px}
+.families b{font-size:16px}
+.trial{padding:18px 20px}.trial .row{font-weight:550;color:var(--gold)}.trial h1{margin:10px 0 16px}.trial button{padding:0 18px;border-radius:30px;height:48px;font-size:15px}
+.setting{padding:13px 14px;font-weight:600;gap:10px;text-align:left}.setting+.setting{border-top:1px solid var(--hair)}
+.setting small{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height:1.45}
+.setting>svg:last-child{margin-left:auto}.toggle{flex:none}
+.switch{display:flex;align-items:center;width:48px;height:28px;background:#89735e;border-radius:18px;padding:3px}
+.switch:after{content:"";border-radius:50%;background:#fffaf3;width:22px;height:22px;box-shadow:0 1px 2px #3215}
+[aria-pressed=true] .switch{background:var(--success);justify-content:end}
+.segment{display:flex;justify-content:stretch;border-radius:17px;background:var(--sand);gap:3px;padding:4px;flex:none}
+.segment button{flex:1;color:var(--sub);padding:0 10px;font-size:14px;white-space:nowrap}
+.segment [aria-pressed=true]{color:var(--ink);box-shadow:0 1px 3px #4e260b33;background:var(--paper);border:1px solid var(--edge);border-radius:14px}
+.araclar{padding-top:16px}.araclar>.segment button{font-size:16px}
+.tuning{margin:16px 0}.tuningCard,.metCard{text-align:center;padding:18px 20px}
+.tuningCard>.between{font-size:13px;font-weight:500}.tuningCard .center{font-weight:600}
+#pitch{font:500 64px/1 var(--serif);margin:13px 0 25px}
+.gauge{height:58px;display:flex;align-items:center;justify-content:space-between;margin:0 10px 8px;position:relative}
+.gauge i{height:20px;border-radius:2px;width:2px;background:var(--muted)}.gauge i:nth-child(5n+1){height:36px;width:3px}
+.gauge:before{position:absolute;content:"";background:#d898363b;width:34px;inset:0 calc(50% - 17px);border-radius:10px}
+#needle{position:absolute;height:58px;background:var(--copper);width:4px;border-radius:5px;left:50%;transform:translateX(-50%);transition:left .5s}
+#needle:after{content:"";position:absolute;top:-4px;left:-5px;border:7px solid transparent;border-top-color:var(--copper)}
+.tuningCard h2{margin:12px 0 0}.stringsPick{display:flex;gap:5px}.stringsPick button{padding:0;flex:1;flex-direction:column;border-radius:13px;min-height:70px;gap:4px;font-size:15px}
+.stringsPick small{font-size:12px;color:inherit;font-weight:500}
+.araclar p{margin:14px 0;text-align:center;font-size:14px;line-height:1.5}
+.metCard{margin:16px 0}.ticks{gap:14px;margin:12px 0}.ticks i{height:24px;width:24px;background:var(--sand);border-radius:50%;border:2px solid var(--edge)}.ticks i:first-child{border-color:var(--copper)}
+.tempoLine{margin:25px 0}.tempoLine span{font-size:14px;font-weight:500;color:var(--muted)}#bpm{display:block;font:600 76px/1 var(--serif);color:var(--ink);letter-spacing:-3px}
+#speed{display:block;margin:12px auto 22px;accent-color:var(--copper);width:100%;height:48px}
+.metCard .segment button{font-size:17px}.araclar .pair button{height:62px;font-size:16px}
+@media(max-width:370px){
+ :root{--g:12px}.start h1{font-size:30px}.start footer{font-size:12px}.home main{padding-inline:12px}
+ .home .hero{padding-left:16px}.home .hero h2{font-size:25px}
+ .home .live{padding:0 10px;gap:9px}.home .live strong{font-size:20px}.home .stats .row{gap:6px}.home .stats small,.home .live small{font-size:12px}
+ .plan main{padding-inline:12px}.plan label{padding:9px 8px;gap:7px}.plan .price{font-size:14px}.plan label small{font-size:12px}.plan header{padding-left:13px}.plan h1{font-size:30px}
+ .coach{gap:5px}.coach strong{font-size:14.5px}.tutor{padding-inline:9px}.camtools .mini{max-width:74px}
+ .studio .rhythm{margin-left:8px}.studio .practice{padding:9px 7px}.actions button{font-size:14px}
+ .studio>header{font-size:13px;gap:5px}.timer{font-size:12.5px}.finish{padding-inline:8px}.segment button{font-size:13px;padding-inline:9px}
+ .stringsPick{gap:4px}.setting{padding-inline:12px}
+}
+@media(max-height:770px){
+ .start section{gap:9px;margin-bottom:12px}.start .mast{min-height:58px}.start h1{margin:4px 0 12px}.start .primary{height:50px}
+ .permit .mast{min-height:54px}.permit article{padding-top:2px}.permit h1{font-size:31px}.intro{font-size:16px;margin-top:12px}
+ .legal{padding:13px;font-size:14px;margin-top:12px}.age{padding:12px}.permit .push{padding:5px 0}
+ .studio>header{min-height:54px}.middle{gap:10px;padding-top:13px}.studio h1{font-size:26px;margin:5px 0}
+ .command,.command.long{font-size:14px;line-height:1.35}.actions{padding-block:8px 11px}.actions button{height:50px}.controls{padding:3px 4px 6px}.controls button{min-height:54px}
+ .tutor{padding-block:7px}.tutor p{font-size:15px;margin-block:5px;line-height:1.32}.tutor .score{font-size:20px;margin-block:4px}
+ .studio .practice{padding-block:6px}.studio .beats span{padding:3px 0}.studio .beats svg{height:19px;margin-bottom:1px}.studio .tempo{margin-top:5px}.studio .metro{margin-top:0}.studio .neck{max-height:139px}
+ .camtools{margin-top:6px}.camtools button{min-height:55px}.study{flex-basis:143px}
+ .board,.tuner{padding:10px}.strings{min-height:133px}.measure,.measure span{margin-top:5px}
+ .plan header{height:143px;padding-top:13px}.plan h1{margin-top:11px}.plan .benefits{gap:7px;margin:12px 0}.plan .benefits p{font-size:14px}
+ .plan label{min-height:62px;padding-block:8px}.plan .primary{margin:12px 0 4px}
+}
+
+/* Koyu ceviz */
+html.dark{color-scheme:dark;--cream:#24160f;--paper:#352219;--ink:#fff1db;--muted:#dec8b0;--copper:#ffbd83;--hair:#694933;--jade:#245a4e;--sand:#4c3324;--bar:#2f1e15;--edge:#a57a54;--sub:#f1d6b8;--success:#257265;background:#110b07}
+.dark body{background:repeating-linear-gradient(99deg,#ffaa4403 0 1px,transparent 2px 7px),radial-gradient(ellipse 110% 400px at 90% 0,#472b1b,transparent),var(--cream)}
+.dark .card,.dark .instrument{border-color:var(--hair);box-shadow:0 4px 8px #10070238,inset 0 1px #fff2de09}
+.dark .secondary,.dark .home header button,.dark .studio .beats span,.dark .home .number,.dark .home .explore button{color:var(--ink);background:linear-gradient(#553824,#392215);border-color:#876041}
+.dark .home .lesson:first-child .number,.dark .primary{background:linear-gradient(#a94922,#822b10);border-color:#c37042}
+.dark .home .lesson:first-child .number{box-shadow:0 0 0 2px #402311,0 0 0 3px #cf8f5d}
+.dark .home .count,.dark .finish:before{background:var(--sand);border-color:#9c6649}
+.dark .home .count,.dark .home .explore small,.dark .home .lesson>.i:last-child,.dark .studio .metro,.dark .plan label small,.dark .plan .price span,.dark .plan .benefits p,.dark .plan footer{color:var(--muted)}
+.dark nav{background:var(--bar);border-color:var(--hair)}
+.dark nav button:not([aria-current]){color:var(--muted)}
+.dark .home .lesson+.lesson,.dark .tempo,.dark .plan footer{border-color:var(--hair)}
+.dark .finish,.dark .plan .extra,.dark .plan h1 em,.dark .plan .links button{color:var(--copper)}
+.dark .plan header{background:linear-gradient(112deg,#2a190f 15%,#402718 63%,#815828);border-color:var(--hair)}
+.dark .plan .brand,.dark .plan .benefits b,.dark .plan .free{color:var(--ink)}
+.dark .plan label:has(:checked){background:linear-gradient(120deg,#543017,#402719);border-color:var(--copper)}
+.dark .plan :checked+.radio{color:var(--cream)}
+.dark .instrument:before,.dark .cover:before,.dark .summaryHero:before{background:repeating-linear-gradient(113deg,#ffcc7f0d 0,transparent 1px 4px),radial-gradient(ellipse at 53% 48%,#ac7d50,#573822 77%,#412714)}
+.dark .studio .beats .pulse{background:#f4c682;color:#39210c}
+.dark .tile:nth-child(3n+1):not(:nth-child(4),:nth-child(7)),.dark .tile:nth-child(6){background:linear-gradient(130deg,#785031,#56301b);color:var(--ink);border-color:var(--hair)}
+
+
+.home .mine{margin-top:16px}.region svg{top:10px;right:11px}.region .tile{min-height:121px}
+.home .complete .lesson:first-child .number{background:#195245;box-shadow:none}.home .complete .lesson:first-child{color:var(--ink)}
+.home .complete .lesson:nth-child(2){color:var(--copper)}
+.home .complete .lesson:nth-child(2) .number{background:linear-gradient(#a94720,#862e14);color:white;border:0}
+.result .command{font-weight:650;color:var(--copper)}
+.studio .neck{width:100%}.studio .metro{font-size:13px}
+.studio .controls .selected{background:none}
+.studio .timer{white-space:nowrap}
+.studio .tutor .status{font-size:13px}
+.studio .tutor .status:before{flex:none}
+button.meta .meter{position:relative}
+button.meta .meter:after{content:'';position:absolute;right:0;top:0}
+.home .hero .course{text-shadow:0 1px 4px #271306}
+.engrave{overflow:visible}.instrument .engrave{transform:scale(1)}
+.instrument:nth-child(3) .engrave{transform:scale(1.045)}
+.product .engrave{overflow:hidden}
+.aux{margin-bottom:1px}
+@media(max-height:770px){
+ .studio .neck{max-height:143px}
+ .middle:has(.practice),.middle.result,.middle:has(.modes){gap:7px}
+ .result .board{padding-block:8px}
+ .result .strings{min-height:124px}
+ .result .tutor p{line-height:1.26}
+ .middle:has(.practice) .tutor{padding-block:6px}
+ .middle.suggest{gap:7px}.suggest .strings{min-height:116px}
+ .suggest .board{padding-block:8px}.suggest .tutor p{line-height:1.26}.suggest .score{font-size:19px}
+ 
+}
+@media(max-width:370px){.region .tile b{font-size:16px}.home .short button{font-size:13px;gap:3px}.controls button{letter-spacing:-.35px}}
+
+
+.studio .switch:after{background:#fff7ea}
+.studio .switch{background:#816c59}
+.studio [aria-pressed=true] .switch{background:var(--success)}
+.studio .tutor .say+.caption{margin-top:5px}
+.studio .mini svg{pointer-events:none}
+@media(max-height:770px){.studio .tutor .say+.caption{font-size:13px}}
+
+</style></head><body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="gold" x2=".28" y2="1"><stop offset="0%" stop-color="#8e5321"/><stop offset="20%" stop-color="#fff0b4"/><stop offset="40%" stop-color="#d29141"/><stop offset="60%" stop-color="#915122"/><stop offset="80%" stop-color="#f9db85"/><stop offset="100%" stop-color="#a66c32"/></linearGradient><linearGradient id="metal" x2="0" y2="1"><stop offset="0%" stop-color="#685242"/><stop offset="25%" stop-color="#efdab2"/><stop offset="50%" stop-color="#fffff4"/><stop offset="75%" stop-color="#928072"/><stop offset="100%" stop-color="#493627"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="fiber" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".56 .03" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <linearGradient id="spruce" ><stop offset="0%" stop-color="#a74917"/><stop offset="16%" stop-color="#e49342"/><stop offset="33%" stop-color="#f5b768"/><stop offset="50%" stop-color="#fbd48b"/><stop offset="66%" stop-color="#f4b560"/><stop offset="83%" stop-color="#dc812a"/><stop offset="100%" stop-color="#aa4b17"/></linearGradient>
+ <linearGradient id="neck" ><stop offset="0%" stop-color="#130c09"/><stop offset="25%" stop-color="#422417"/><stop offset="50%" stop-color="#291711"/><stop offset="75%" stop-color="#482818"/><stop offset="100%" stop-color="#1f120f"/></linearGradient>
+ <linearGradient id="side" ><stop offset="0%" stop-color="#271108"/><stop offset="20%" stop-color="#733112"/><stop offset="40%" stop-color="#2c0e09"/><stop offset="60%" stop-color="#4b1d0b"/><stop offset="80%" stop-color="#230c08"/><stop offset="100%" stop-color="#0d0605"/></linearGradient>
+ <linearGradient id="bridge" x2="0" y2="1"><stop offset="0%" stop-color="#1b0d07"/><stop offset="25%" stop-color="#5c3220"/><stop offset="50%" stop-color="#2c160d"/><stop offset="75%" stop-color="#1c0c05"/><stop offset="100%" stop-color="#4f2915"/></linearGradient>
+ <linearGradient id="wire" x2="0" y2="1"><stop offset="0%" stop-color="#b88c57"/><stop offset="33%" stop-color="#fff4c8"/><stop offset="66%" stop-color="#c49a61"/><stop offset="100%" stop-color="#fdf7dd"/></linearGradient>
+ <radialGradient id="hole" cx=".45" cy=".24" r=".77"><stop stop-color="#070505"/><stop offset="1" stop-color="#361b0c"/></radialGradient>
+ <radialGradient id="rim" cx=".51" cy=".4" r=".62"><stop stop-color="#ffdf98" stop-opacity=".04"/><stop offset=".65" stop-color="#de7b25" stop-opacity=".06"/><stop offset="1" stop-color="#862608" stop-opacity=".7"/></radialGradient>
+ <path id="body" d="M0 -148C57 -148 115 -119 114 -66C113 -28 88 -15 90 19C92 56 150 78 150 146C150 218 84 255 0 255S-150 218 -150 146C-150 78 -92 56 -90 19C-88 -15 -113 -28 -114 -66C-115 -119 -57 -148 0 -148Z"/><clipPath id="mask"><use href="#body"/></clipPath>
+  <path id="gthead" d="M-36 98C-37 76 -43 71 -53 57L-58 -83Q-32 -81 0 -98Q32 -81 58 -83L53 57C43 71 37 76 36 98Z"/>
+ <linearGradient id="gtebony" ><stop offset="0%" stop-color="#1e0b05"/><stop offset="16%" stop-color="#502110"/><stop offset="33%" stop-color="#823c18"/><stop offset="50%" stop-color="#572411"/><stop offset="66%" stop-color="#341509"/><stop offset="83%" stop-color="#562716"/><stop offset="100%" stop-color="#290f06"/></linearGradient>
+ <linearGradient id="gtkey" x2=".28" y2="1"><stop offset="0%" stop-color="#a66c2d"/><stop offset="16%" stop-color="#ffe8a1"/><stop offset="33%" stop-color="#6e3f19"/><stop offset="50%" stop-color="#a46a26"/><stop offset="66%" stop-color="#ffe996"/><stop offset="83%" stop-color="#bf7833"/><stop offset="100%" stop-color="#743f15"/></linearGradient>
+ <radialGradient id="gtpin" cx=".4" cy=".25" r=".72"><stop stop-color="#ffedac"/><stop offset="1" stop-color="#97541b"/></radialGradient>
+ <linearGradient id="gtnut" x2="0" y2="1"><stop offset="0%" stop-color="#b48b54"/><stop offset="50%" stop-color="#fff8d9"/><stop offset="100%" stop-color="#c4a572"/></linearGradient>
+ <g id="gttuning">
+ <rect x="-71" y="-5" width="22" height="10" fill="url(#gtkey)" stroke="#693e1c"/>
+ <rect x="-68" y="-8" width="5" height="16" rx="2" fill="url(#gtkey)"/>
+ <path d="M-70 -9Q-72 -15 -81 -15Q-86 -14 -86 -9V9Q-86 14 -81 15Q-72 15 -70 9Z" fill="url(#gtkey)" stroke="#8f591c" stroke-width="1.2"/><path d="M-83 -9V8" stroke="#fff4b7" stroke-width="1.3"/>
+ </g>
+ <g id="gtpost">
+ <circle cx="-2" cy="3" r="12" fill="#140b05"/>
+ <circle r="11" fill="url(#gtkey)" stroke="#ebc97a" stroke-width=".7"/>
+ <circle r="8" fill="url(#gtpin)" stroke="#4a2b0c" stroke-width="2"/>
+ <circle r="5" fill="url(#gtkey)" stroke="#fff2af"/>
+ <path d="M-3 -1L3 1" stroke="#573314" stroke-width="1.6"/>
+ </g>
+ <g id="guitarHead" transform="translate(0 -425) scale(.65)">
+ <use href="#gthead" fill="url(#gtebony)" stroke="#351105" stroke-width="5"/>
+ <use href="#gthead" transform="scale(.94 .96)" stroke="#ffd289" fill="none" stroke-width="2"/>
+ <path d="M0-77l7 13-7 13-7-13Z" fill="url(#gtkey)"/>
+ <rect x="-38" y="94" width="76" height="10" rx="2" fill="url(#gtnut)" stroke="#593411" stroke-width="2"/><g transform="scale(-1 1)"><use href="#gttuning" transform="translate(2 -54)"/><use href="#gtpost" transform="translate(-36 -54)"/>
+ <path d="M-30 -54L-6 100" stroke="#ffebbc" stroke-width="2.2"/><use href="#gttuning" transform="translate(2 -3)"/><use href="#gtpost" transform="translate(-36 -3)"/>
+ <path d="M-30 -3L-17 100" stroke="#ffebbc" stroke-width="2.2"/><use href="#gttuning" transform="translate(2 48)"/><use href="#gtpost" transform="translate(-36 48)"/>
+ <path d="M-30 48L-28 100" stroke="#ffebbc" stroke-width="2.2"/></g><g transform="scale(1 1)"><use href="#gttuning" transform="translate(2 -54)"/><use href="#gtpost" transform="translate(-36 -54)"/>
+ <path d="M-30 -54L-6 100" stroke="#ffebbc" stroke-width="2.2"/><use href="#gttuning" transform="translate(2 -3)"/><use href="#gtpost" transform="translate(-36 -3)"/>
+ <path d="M-30 -3L-17 100" stroke="#ffebbc" stroke-width="2.2"/><use href="#gttuning" transform="translate(2 48)"/><use href="#gtpost" transform="translate(-36 48)"/>
+ <path d="M-30 48L-28 100" stroke="#ffebbc" stroke-width="2.2"/></g></g>
+ <g id="guitar"><use href="#guitarHead"/><use href="#body" fill="#562509" transform="translate(-8,12) scale(1.02)" filter="url(#blur)" opacity=".21"/>
+ <use href="#body" transform="translate(-7 9)" fill="url(#side)" stroke="#190f09" stroke-width="3"/>
+ <use href="#body" fill="url(#spruce)" stroke="#1d0e07" stroke-width="4"/>
+ <g clip-path="url(#mask)">
+ <g opacity=".65"><g fill="none"><path d="M36 57q-0.2 137 -0.1 275t-0.1 275M65 75q0.2 137 0.1 275t0.1 275M72 -2q2.0 137 1.0 275t1.0 275M-143 -211q2.8 137 1.4 275t1.4 275M76 -177q1.4 137 0.7 275t0.7 275M-102 -140q-0.4 137 -0.2 275t-0.2 275M-84 -223q0.0 137 0.0 275t0.0 275M45 -155q0.8 137 0.4 275t0.4 275M149 -254q-1.2 137 -0.6 275t-0.6 275M-126 -21q-0.4 137 -0.2 275t-0.2 275M-18 -182q1.6 137 0.8 275t0.8 275M80 -107q1.8 137 0.9 275t0.9 275M-83 -146q2.6 137 1.3 275t1.3 275M-84 -221q-2.6 137 -1.3 275t-1.3 275M53 31q-2.6 137 -1.3 275t-1.3 275M-6 -126q-1.0 137 -0.5 275t-0.5 275M-82 -131q-2.0 137 -1.0 275t-1.0 275M130 -200q0.2 137 0.1 275t0.1 275M43 -29q-0.2 137 -0.1 275t-0.1 275M7 75q-1.8 137 -0.9 275t-0.9 275M-92 -162q1.4 137 0.7 275t0.7 275M-23 -129q-2.4 137 -1.2 275t-1.2 275M-115 -31q-1.6 137 -0.8 275t-0.8 275M-12 -186q-1.0 137 -0.5 275t-0.5 275M-95 64q0.6 137 0.3 275t0.3 275M-4 -189q1.8 137 0.9 275t0.9 275M19 -224q-1.8 137 -0.9 275t-0.9 275M139 -154q-0.4 137 -0.2 275t-0.2 275M-125 51q-1.4 137 -0.7 275t-0.7 275M19 -4q0.2 137 0.1 275t0.1 275M-38 -177q1.0 137 0.5 275t0.5 275M-75 -44q2.6 137 1.3 275t1.3 275M131 -23q0.6 137 0.3 275t0.3 275M-105 29q2.2 137 1.1 275t1.1 275M-47 -251q0.2 137 0.1 275t0.1 275M-21 42q1.4 137 0.7 275t0.7 275M-21 -76q-0.2 137 -0.1 275t-0.1 275M50 -35q0.8 137 0.4 275t0.4 275M-87 25q-2.6 137 -1.3 275t-1.3 275M-73 -67q-2.6 137 -1.3 275t-1.3 275M31 -154q-1.0 137 -0.5 275t-0.5 275M-130 -132q0.4 137 0.2 275t0.2 275M-139 37q2.8 137 1.4 275t1.4 275M6 -68q1.8 137 0.9 275t0.9 275M47 -26q-0.2 137 -0.1 275t-0.1 275M6 -138q-2.2 137 -1.1 275t-1.1 275M86 -25q-2.8 137 -1.4 275t-1.4 275M86 93q-0.6 137 -0.3 275t-0.3 275M129 -193q0.8 137 0.4 275t0.4 275M93 -123q-1.2 137 -0.6 275t-0.6 275M-112 -71q-1.0 137 -0.5 275t-0.5 275M-7 -44q-1.4 137 -0.7 275t-0.7 275M-28 -259q1.0 137 0.5 275t0.5 275M71 -164q-1.6 137 -0.8 275t-0.8 275M42 -105q1.8 137 0.9 275t0.9 275M77 -106q-0.4 137 -0.2 275t-0.2 275M24 -50q-0.2 137 -0.1 275t-0.1 275" stroke="#ffe0a2" opacity="0.26" stroke-width="0.48"/><path d="M13 -136q1.0 137 0.5 275t0.5 275M-4 -225q0.8 137 0.4 275t0.4 275M-54 -148q0.4 137 0.2 275t0.2 275M114 -124q-0.6 137 -0.3 275t-0.3 275M43 43q1.6 137 0.8 275t0.8 275M151 -251q0.2 137 0.1 275t0.1 275M-42 -138q-1.0 137 -0.5 275t-0.5 275M28 8q0.8 137 0.4 275t0.4 275M-132 -100q1.8 137 0.9 275t0.9 275M-35 -171q-0.8 137 -0.4 275t-0.4 275M34 -161q-1.8 137 -0.9 275t-0.9 275M-151 -226q1.0 137 0.5 275t0.5 275M-134 -152q-1.2 137 -0.6 275t-0.6 275M96 35q-2.6 137 -1.3 275t-1.3 275M-112 -179q-2.0 137 -1.0 275t-1.0 275M-6 77q-0.6 137 -0.3 275t-0.3 275M55 -84q2.4 137 1.2 275t1.2 275M-33 -27q-2.2 137 -1.1 275t-1.1 275M-39 -261q0.0 137 0.0 275t0.0 275M41 -202q-0.2 137 -0.1 275t-0.1 275M56 -153q2.4 137 1.2 275t1.2 275M-131 -140q2.6 137 1.3 275t1.3 275M145 -89q-1.8 137 -0.9 275t-0.9 275M-52 -123q-0.8 137 -0.4 275t-0.4 275M-20 -140q2.2 137 1.1 275t1.1 275M-143 41q-0.6 137 -0.3 275t-0.3 275M148 61q2.2 137 1.1 275t1.1 275M8 44q-2.0 137 -1.0 275t-1.0 275M-51 -225q-2.6 137 -1.3 275t-1.3 275M131 -135q-1.6 137 -0.8 275t-0.8 275M121 27q0.6 137 0.3 275t0.3 275M-63 -232q-2.0 137 -1.0 275t-1.0 275M34 66q0.8 137 0.4 275t0.4 275M-75 -214q1.8 137 0.9 275t0.9 275M81 -91q0.4 137 0.2 275t0.2 275M-138 -223q2.6 137 1.3 275t1.3 275M-145 26q-1.8 137 -0.9 275t-0.9 275M72 -217q-2.2 137 -1.1 275t-1.1 275M52 75q0.0 137 0.0 275t0.0 275M125 -22q2.0 137 1.0 275t1.0 275M19 55q1.0 137 0.5 275t0.5 275M-29 -122q1.8 137 0.9 275t0.9 275M-136 -96q-2.2 137 -1.1 275t-1.1 275M105 -70q1.8 137 0.9 275t0.9 275M-35 -110q0.2 137 0.1 275t0.1 275M33 -187q-2.4 137 -1.2 275t-1.2 275M0 -235q0.0 137 0.0 275t0.0 275M-112 -46q0.2 137 0.1 275t0.1 275M-104 25q-0.2 137 -0.1 275t-0.1 275M134 -160q-0.0 137 -0.0 275t-0.0 275M-33 -11q-0.8 137 -0.4 275t-0.4 275M23 -99q-1.6 137 -0.8 275t-0.8 275M143 -155q2.2 137 1.1 275t1.1 275M29 -112q-0.6 137 -0.3 275t-0.3 275M-76 -227q-1.2 137 -0.6 275t-0.6 275M136 -215q-0.0 137 -0.0 275t-0.0 275M-9 -152q-2.6 137 -1.3 275t-1.3 275" stroke="#2e0d04" opacity="0.26" stroke-width="0.48"/><path d="M75 -81q0.6 137 0.3 275t0.3 275M-14 63q0.2 137 0.1 275t0.1 275M57 -191q-0.6 137 -0.3 275t-0.3 275M36 70q1.4 137 0.7 275t0.7 275M99 -96q1.4 137 0.7 275t0.7 275M92 20q-2.0 137 -1.0 275t-1.0 275M78 84q1.6 137 0.8 275t0.8 275M51 -270q-0.8 137 -0.4 275t-0.4 275M-139 -12q0.6 137 0.3 275t0.3 275M131 -239q0.2 137 0.1 275t0.1 275M148 47q-2.2 137 -1.1 275t-1.1 275M-30 95q-1.0 137 -0.5 275t-0.5 275M14 -229q2.2 137 1.1 275t1.1 275M130 -117q-2.2 137 -1.1 275t-1.1 275M-43 -34q2.4 137 1.2 275t1.2 275M1 -123q-1.8 137 -0.9 275t-0.9 275M-51 -151q1.8 137 0.9 275t0.9 275M-17 14q-1.8 137 -0.9 275t-0.9 275M-133 -213q-2.0 137 -1.0 275t-1.0 275M136 -99q-1.0 137 -0.5 275t-0.5 275M-134 -184q1.2 137 0.6 275t0.6 275M59 -66q-1.0 137 -0.5 275t-0.5 275M100 -144q1.8 137 0.9 275t0.9 275M-151 75q0.2 137 0.1 275t0.1 275M111 86q-2.2 137 -1.1 275t-1.1 275M-145 -175q-1.8 137 -0.9 275t-0.9 275M64 -71q0.6 137 0.3 275t0.3 275M137 -158q0.8 137 0.4 275t0.4 275M-77 -49q2.8 137 1.4 275t1.4 275M-130 -43q2.6 137 1.3 275t1.3 275M101 -187q1.2 137 0.6 275t0.6 275M-44 -83q-2.8 137 -1.4 275t-1.4 275M53 -73q-1.4 137 -0.7 275t-0.7 275M-89 -246q1.8 137 0.9 275t0.9 275M-31 -181q2.6 137 1.3 275t1.3 275M-104 -133q-2.6 137 -1.3 275t-1.3 275M-95 -104q-1.6 137 -0.8 275t-0.8 275M118 -195q1.6 137 0.8 275t0.8 275M-4 -3q1.8 137 0.9 275t0.9 275M122 62q1.2 137 0.6 275t0.6 275M-118 -170q-0.4 137 -0.2 275t-0.2 275M143 -38q2.2 137 1.1 275t1.1 275M-133 95q2.4 137 1.2 275t1.2 275M121 -137q-1.0 137 -0.5 275t-0.5 275M14 8q-2.8 137 -1.4 275t-1.4 275M11 53q2.6 137 1.3 275t1.3 275M-5 -268q1.6 137 0.8 275t0.8 275M12 -49q-1.2 137 -0.6 275t-0.6 275M71 -42q-2.6 137 -1.3 275t-1.3 275M68 88q-0.6 137 -0.3 275t-0.3 275M6 -171q-2.4 137 -1.2 275t-1.2 275M138 -1q-1.8 137 -0.9 275t-0.9 275M148 -37q1.4 137 0.7 275t0.7 275M-36 -131q-1.6 137 -0.8 275t-0.8 275M-31 11q-2.0 137 -1.0 275t-1.0 275M-130 -178q-1.0 137 -0.5 275t-0.5 275M125 83q1.8 137 0.9 275t0.9 275" stroke="#ffe0a2" opacity="0.13" stroke-width="0.9"/><path d="M-67 -257q2.6 137 1.3 275t1.3 275M32 88q1.6 137 0.8 275t0.8 275M-134 -32q-2.4 137 -1.2 275t-1.2 275M-130 -72q1.0 137 0.5 275t0.5 275M-24 52q0.4 137 0.2 275t0.2 275M-119 -260q2.2 137 1.1 275t1.1 275M52 32q-0.8 137 -0.4 275t-0.4 275M2 -95q2.6 137 1.3 275t1.3 275M-78 -228q-1.6 137 -0.8 275t-0.8 275M-21 41q0.2 137 0.1 275t0.1 275M38 -232q2.0 137 1.0 275t1.0 275M89 -145q0.8 137 0.4 275t0.4 275M49 -239q2.2 137 1.1 275t1.1 275M68 -263q0.0 137 0.0 275t0.0 275M26 13q1.6 137 0.8 275t0.8 275M-69 -90q2.6 137 1.3 275t1.3 275M84 -134q1.6 137 0.8 275t0.8 275M-111 -92q1.4 137 0.7 275t0.7 275M-52 -90q1.2 137 0.6 275t0.6 275M-109 91q2.4 137 1.2 275t1.2 275M-47 25q1.8 137 0.9 275t0.9 275M-57 -227q1.8 137 0.9 275t0.9 275M85 -101q2.6 137 1.3 275t1.3 275M-62 -82q-2.2 137 -1.1 275t-1.1 275M88 -124q1.6 137 0.8 275t0.8 275M-115 -86q-1.0 137 -0.5 275t-0.5 275M37 -107q-2.4 137 -1.2 275t-1.2 275M140 33q2.2 137 1.1 275t1.1 275M122 -27q-0.4 137 -0.2 275t-0.2 275M146 -224q0.6 137 0.3 275t0.3 275M50 48q2.4 137 1.2 275t1.2 275M-141 53q-1.8 137 -0.9 275t-0.9 275M0 -260q0.4 137 0.2 275t0.2 275M144 -100q0.4 137 0.2 275t0.2 275M-121 28q0.2 137 0.1 275t0.1 275M1 -125q0.0 137 0.0 275t0.0 275M116 -22q-2.4 137 -1.2 275t-1.2 275M-144 -191q-2.2 137 -1.1 275t-1.1 275M-30 -45q2.2 137 1.1 275t1.1 275M107 -141q-1.6 137 -0.8 275t-0.8 275M91 -216q-1.0 137 -0.5 275t-0.5 275M13 -114q-0.2 137 -0.1 275t-0.1 275M-83 -99q-0.4 137 -0.2 275t-0.2 275M53 -10q1.2 137 0.6 275t0.6 275M-149 40q0.4 137 0.2 275t0.2 275M24 -49q2.4 137 1.2 275t1.2 275M29 -81q1.0 137 0.5 275t0.5 275M-4 -107q0.6 137 0.3 275t0.3 275M77 -237q-2.6 137 -1.3 275t-1.3 275M-140 -44q-0.6 137 -0.3 275t-0.3 275M73 23q-2.2 137 -1.1 275t-1.1 275M52 -140q2.4 137 1.2 275t1.2 275M85 -83q-0.2 137 -0.1 275t-0.1 275M26 -43q-0.6 137 -0.3 275t-0.3 275M38 -245q0.2 137 0.1 275t0.1 275M-3 -219q-1.0 137 -0.5 275t-0.5 275M15 76q1.6 137 0.8 275t0.8 275" stroke="#2e0d04" opacity="0.13" stroke-width="0.9"/><path d="M-54 49q-2.2 137 -1.1 275t-1.1 275M74 -185q-2.4 137 -1.2 275t-1.2 275M58 -179q-1.4 137 -0.7 275t-0.7 275M143 -143q0.6 137 0.3 275t0.3 275M142 -3q-0.6 137 -0.3 275t-0.3 275M0 -135q1.4 137 0.7 275t0.7 275M-63 -49q-0.6 137 -0.3 275t-0.3 275M-102 -83q-2.2 137 -1.1 275t-1.1 275M78 -237q-2.6 137 -1.3 275t-1.3 275M39 -157q-0.2 137 -0.1 275t-0.1 275M55 -24q0.2 137 0.1 275t0.1 275M-135 65q2.0 137 1.0 275t1.0 275M-5 -42q-2.0 137 -1.0 275t-1.0 275M146 61q-0.8 137 -0.4 275t-0.4 275M27 -108q-2.2 137 -1.1 275t-1.1 275M23 -252q-2.0 137 -1.0 275t-1.0 275M118 9q-2.4 137 -1.2 275t-1.2 275M143 -33q0.0 137 0.0 275t0.0 275M88 -262q0.6 137 0.3 275t0.3 275M-6 69q-0.6 137 -0.3 275t-0.3 275M-61 77q1.8 137 0.9 275t0.9 275M-90 -232q-2.4 137 -1.2 275t-1.2 275M105 -177q-2.6 137 -1.3 275t-1.3 275M20 -74q1.8 137 0.9 275t0.9 275M-69 -256q-2.2 137 -1.1 275t-1.1 275M6 -24q-2.0 137 -1.0 275t-1.0 275M123 -47q1.2 137 0.6 275t0.6 275M80 69q-2.2 137 -1.1 275t-1.1 275M-54 58q2.2 137 1.1 275t1.1 275M38 56q2.6 137 1.3 275t1.3 275M-7 50q-2.2 137 -1.1 275t-1.1 275M136 -227q2.4 137 1.2 275t1.2 275M13 -14q-0.2 137 -0.1 275t-0.1 275M46 -169q2.4 137 1.2 275t1.2 275M146 -126q1.4 137 0.7 275t0.7 275M-65 19q-1.2 137 -0.6 275t-0.6 275M-80 -232q2.2 137 1.1 275t1.1 275M-74 -17q2.0 137 1.0 275t1.0 275M73 56q1.8 137 0.9 275t0.9 275M-132 -177q1.6 137 0.8 275t0.8 275M29 -29q1.8 137 0.9 275t0.9 275M-44 17q0.4 137 0.2 275t0.2 275M-8 73q2.4 137 1.2 275t1.2 275M-134 -249q1.8 137 0.9 275t0.9 275M86 -251q2.2 137 1.1 275t1.1 275M-82 -206q-1.6 137 -0.8 275t-0.8 275M-5 -123q0.6 137 0.3 275t0.3 275M66 -31q0.2 137 0.1 275t0.1 275M-120 57q1.4 137 0.7 275t0.7 275M19 17q0.2 137 0.1 275t0.1 275M42 -166q2.8 137 1.4 275t1.4 275M-132 79q-0.8 137 -0.4 275t-0.4 275M143 50q0.0 137 0.0 275t0.0 275M-1 -116q-1.6 137 -0.8 275t-0.8 275M47 -239q-2.2 137 -1.1 275t-1.1 275M23 62q-0.4 137 -0.2 275t-0.2 275M-154 -257q1.4 137 0.7 275t0.7 275" stroke="#ffe0a2" opacity="0.075" stroke-width="2.6"/><path d="M-125 -272q2.0 137 1.0 275t1.0 275M84 -137q-0.2 137 -0.1 275t-0.1 275M69 -78q-1.6 137 -0.8 275t-0.8 275M24 35q-0.4 137 -0.2 275t-0.2 275M-34 -184q2.6 137 1.3 275t1.3 275M-16 -123q-1.8 137 -0.9 275t-0.9 275M-122 -219q0.6 137 0.3 275t0.3 275M-87 -160q-2.4 137 -1.2 275t-1.2 275M-24 92q-1.0 137 -0.5 275t-0.5 275M43 13q0.2 137 0.1 275t0.1 275M-123 -265q2.8 137 1.4 275t1.4 275M-68 -169q0.6 137 0.3 275t0.3 275M4 56q1.0 137 0.5 275t0.5 275M-132 -271q-1.8 137 -0.9 275t-0.9 275M36 -189q2.4 137 1.2 275t1.2 275M-40 70q1.0 137 0.5 275t0.5 275M-10 -157q1.4 137 0.7 275t0.7 275M-144 -255q0.8 137 0.4 275t0.4 275M58 -75q0.2 137 0.1 275t0.1 275M-75 -122q-1.0 137 -0.5 275t-0.5 275M80 -33q0.8 137 0.4 275t0.4 275M-148 -186q-2.0 137 -1.0 275t-1.0 275M-25 63q-1.2 137 -0.6 275t-0.6 275M140 -106q1.0 137 0.5 275t0.5 275M-149 -30q1.6 137 0.8 275t0.8 275M140 42q-1.2 137 -0.6 275t-0.6 275M-93 -114q-2.4 137 -1.2 275t-1.2 275M-54 47q-0.2 137 -0.1 275t-0.1 275M29 -182q2.2 137 1.1 275t1.1 275M-6 -166q-0.8 137 -0.4 275t-0.4 275M-3 5q-2.6 137 -1.3 275t-1.3 275M98 -174q-1.2 137 -0.6 275t-0.6 275M-18 -128q1.8 137 0.9 275t0.9 275M-60 46q2.0 137 1.0 275t1.0 275M-125 -260q1.2 137 0.6 275t0.6 275M-81 -49q-0.4 137 -0.2 275t-0.2 275M-46 -151q1.6 137 0.8 275t0.8 275M-7 -46q1.0 137 0.5 275t0.5 275M96 -254q0.6 137 0.3 275t0.3 275M-58 -108q-1.0 137 -0.5 275t-0.5 275M-47 -147q0.6 137 0.3 275t0.3 275M60 -91q-2.6 137 -1.3 275t-1.3 275M-136 -25q-2.4 137 -1.2 275t-1.2 275M-66 -44q-0.2 137 -0.1 275t-0.1 275M-59 -151q2.0 137 1.0 275t1.0 275M-133 -143q-1.2 137 -0.6 275t-0.6 275M-133 40q0.4 137 0.2 275t0.2 275M-44 84q-1.8 137 -0.9 275t-0.9 275M61 -156q-0.4 137 -0.2 275t-0.2 275M-92 -115q-0.6 137 -0.3 275t-0.3 275M151 1q-2.0 137 -1.0 275t-1.0 275M84 -244q0.2 137 0.1 275t0.1 275M-58 -111q1.4 137 0.7 275t0.7 275M-38 -254q2.4 137 1.2 275t1.2 275M96 -111q2.6 137 1.3 275t1.3 275M92 -45q0.8 137 0.4 275t0.4 275M140 28q1.8 137 0.9 275t0.9 275" stroke="#2e0d04" opacity="0.075" stroke-width="2.6"/></g></g>
+ <path d="M-150 -150H150V260H-150Z" filter="url(#fiber)" opacity=".42" style="mix-blend-mode:soft-light"/>
+ <use href="#body" fill="url(#rim)"/>
+ <path d="M-148 98Q-54 80 130 -116L157 -30Q14 92 -148 138Z" fill="#fff4d4" opacity=".10" filter="url(#blur)"/>
+ <path d="M0 -148V254" stroke="#73350b" stroke-width=".7" opacity=".33"/>
+ </g>
+ <use href="#body" fill="none" stroke="#fff4c8" stroke-width="3"/><use href="#body" fill="none" stroke="#3a1a06" stroke-width="1.8" transform="translate(0 1) scale(.984)"/>
+ <use href="#body" fill="none" stroke="#441b06" stroke-width=".85" transform="translate(0 1.5) scale(.971)"/>
+ <path d="M-139 113Q-128 86 -110 69 M-107 -46Q-118 -90 -80 -120" fill="none" stroke="#fff9d8" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M49 -25C76 -26 71 15 85 51C103 99 59 102 37 73Q27 60 35 48Q67 12 49 -25" fill="url(#bridge)" stroke="#481905" stroke-width="2"/>
+ <circle r="56" fill="#411c0d" stroke="#54260c" stroke-width="1"/>
+ <circle r="54" fill="#f8cc7c" stroke="#fff7c5" stroke-width="1"/>
+ <circle r="51" fill="none" stroke="#371907" stroke-width="5"/>
+ <circle r="51" fill="none" stroke="#eaab59" stroke-dasharray="2 2.45" stroke-width="3.5"/>
+ <circle r="51" fill="none" stroke="#fff2c3" stroke-dasharray="2.45 2" stroke-width="1"/>
+ <circle r="47" fill="#8a4014" stroke="#331708" stroke-width="1.6"/>
+ <circle r="44.5" fill="url(#hole)" stroke="#ffd996" stroke-width="2.6"/><path d="M-41 12A43 43 0 0 1 42 -6A43 43 0 0 0 -41 23" fill="#070402" opacity=".8"/>
+ <path d="M-24 -360H24L30 -42H-30Z" fill="#180904" transform="translate(-4 4)" opacity=".62"/>
+ <path d="M-24 -360H24L30 -42H-30Z" fill="url(#neck)" stroke="#1a0a06" stroke-width="2"/>
+ <path d="M-24 -360L-30 -43M24 -360L30 -43" fill="none" stroke="#f3c584" stroke-width="1.25"/><rect x="-29.7" y="-57" width="59.5" height="3.4" rx="1" fill="url(#metal)"/><rect x="-29.4" y="-72" width="58.9" height="3.4" rx="1" fill="url(#metal)"/><rect x="-29.1" y="-88" width="58.3" height="3.4" rx="1" fill="url(#metal)"/><circle cy="-95" r="3.8" fill="#efdfbe"/><rect x="-28.8" y="-105" width="57.6" height="3.4" rx="1" fill="url(#metal)"/><rect x="-28.5" y="-123" width="57.0" height="3.4" rx="1" fill="url(#metal)"/><circle cx="-12" cy="-131" r="3.2" fill="#efdfbe"/><circle cx="12" cy="-131" r="3.2" fill="#efdfbe"/><rect x="-28.1" y="-142" width="56.2" height="3.4" rx="1" fill="url(#metal)"/><rect x="-27.7" y="-162" width="55.5" height="3.4" rx="1" fill="url(#metal)"/><rect x="-27.3" y="-183" width="54.7" height="3.4" rx="1" fill="url(#metal)"/><circle cy="-190" r="3.8" fill="#efdfbe"/><rect x="-26.9" y="-206" width="53.8" height="3.4" rx="1" fill="url(#metal)"/><rect x="-26.4" y="-230" width="52.9" height="3.4" rx="1" fill="url(#metal)"/><circle cy="-237" r="3.8" fill="#efdfbe"/><rect x="-26.0" y="-255" width="51.9" height="3.4" rx="1" fill="url(#metal)"/><rect x="-25.5" y="-281" width="51.0" height="3.4" rx="1" fill="url(#metal)"/><circle cy="-288" r="3.8" fill="#efdfbe"/><rect x="-24.9" y="-309" width="49.9" height="3.4" rx="1" fill="url(#metal)"/><rect x="-24.4" y="-338" width="48.8" height="3.4" rx="1" fill="url(#metal)"/><path d="M-70 116H70V139Q40 135 18 148H-18Q-40 135 -70 139Z" transform="translate(-3 4)" fill="#682e0f"/>
+ <path d="M-70 115H70V139Q40 134 18 147H-18Q-40 134 -70 139Z" fill="url(#bridge)" stroke="#241004" stroke-width="1.7"/>
+ <path d="M-66 118H66" stroke="#a36537"/><path d="M-34 126L34 121" stroke="#140904" stroke-width="6"/><path d="M-34 124L34 119" stroke="#ffeac2" stroke-width="4"/><path d="M-21.0 -360L-28.0 135" stroke="#150900" opacity=".55" stroke-width="1.6"/><path d="M-18.0 -360L-25.0 132" stroke="url(#wire)" stroke-width="1.68"/>
+  <circle cx="-25.0" cy="133" r="4" fill="#190e05"/><circle cx="-25.0" cy="132" r="3" fill="#fbe7b5"/><circle cx="-25.0" cy="132" r="1.4" fill="#371b10"/><path d="M-13.799999999999999 -360L-18.0 135" stroke="#150900" opacity=".55" stroke-width="1.6"/><path d="M-10.799999999999999 -360L-15.0 132" stroke="url(#wire)" stroke-width="1.51"/>
+  <circle cx="-15.0" cy="133" r="4" fill="#190e05"/><circle cx="-15.0" cy="132" r="3" fill="#fbe7b5"/><circle cx="-15.0" cy="132" r="1.4" fill="#371b10"/><path d="M-6.6 -360L-8.0 135" stroke="#150900" opacity=".55" stroke-width="1.6"/><path d="M-3.5999999999999996 -360L-5.0 132" stroke="url(#wire)" stroke-width="1.3399999999999999"/>
+  <circle cx="-5.0" cy="133" r="4" fill="#190e05"/><circle cx="-5.0" cy="132" r="3" fill="#fbe7b5"/><circle cx="-5.0" cy="132" r="1.4" fill="#371b10"/><path d="M0.5999999999999996 -360L2.0 135" stroke="#150900" opacity=".55" stroke-width="1.6"/><path d="M3.5999999999999996 -360L5.0 132" stroke="url(#wire)" stroke-width="1.17"/>
+  <circle cx="5.0" cy="133" r="4" fill="#190e05"/><circle cx="5.0" cy="132" r="3" fill="#fbe7b5"/><circle cx="5.0" cy="132" r="1.4" fill="#371b10"/><path d="M7.799999999999999 -360L12.0 135" stroke="#150900" opacity=".55" stroke-width="1.6"/><path d="M10.799999999999999 -360L15.0 132" stroke="url(#wire)" stroke-width="0.9999999999999999"/>
+  <circle cx="15.0" cy="133" r="4" fill="#190e05"/><circle cx="15.0" cy="132" r="3" fill="#fbe7b5"/><circle cx="15.0" cy="132" r="1.4" fill="#371b10"/><path d="M15.0 -360L22.0 135" stroke="#150900" opacity=".55" stroke-width="1.6"/><path d="M18.0 -360L25.0 132" stroke="url(#wire)" stroke-width="0.8299999999999998"/>
+  <circle cx="25.0" cy="133" r="4" fill="#190e05"/><circle cx="25.0" cy="132" r="3" fill="#fbe7b5"/><circle cx="25.0" cy="132" r="1.4" fill="#371b10"/></g></defs><defs>
+<linearGradient id="mahogany"><stop stop-color="#351008"/><stop offset=".13" stop-color="#853311"/><stop offset=".45" stop-color="#cb7337"/><stop offset=".51" stop-color="#af5023"/><stop offset=".79" stop-color="#a7461d"/><stop offset="1" stop-color="#511906"/></linearGradient>
+<radialGradient id="sunburst" r=".59"><stop stop-color="#ffa746"/><stop offset=".38" stop-color="#d04916"/><stop offset=".69" stop-color="#881812"/><stop offset=".91" stop-color="#2b0d0a"/><stop offset="1" stop-color="#140606"/></radialGradient>
+<linearGradient id="lacquer" x1=".12" y1=".05" x2=".8" y2=".76"><stop stop-color="#241915"/><stop offset=".42" stop-color="#0c0909"/><stop offset=".47" stop-color="#342f30"/><stop offset=".67" stop-color="#17100c"/><stop offset=".83" stop-color="#080707"/><stop offset="1" stop-color="#31211c"/></linearGradient>
+<linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#b59776"/><stop offset=".54" stop-color="#ffebca"/><stop offset=".82" stop-color="#fffdf6"/><stop offset=".87" stop-color="#ad8a67"/><stop offset="1" stop-color="#eedaba"/></linearGradient>
+<linearGradient id="maple"><stop stop-color="#b7601b"/><stop offset=".14" stop-color="#f8be64"/><stop offset=".46" stop-color="#ffe0a3"/><stop offset=".72" stop-color="#f6c378"/><stop offset="1" stop-color="#c77725"/></linearGradient>
+<pattern id="figure" width="24" height="100" patternUnits="userSpaceOnUse"><path d="M2 0Q4 25 2 50T2 100M9 0Q11 25 9 50T9 100M12 0V100M17 0V100M21 0Q20 25 21 50T21 100" fill="none" stroke="#5a2107" opacity=".29" stroke-width="1.3"/><path d="M5 0Q7 25 5 50T5 100M16 0V100" fill="none" stroke="#fff4b4" opacity=".52" stroke-width="2"/></pattern>
+<path id="saz" d="M-16-192Q-30-150-79-67C-178 102-119 158 0 158S178 102 79-67Q30-150 16-192Z"/>
+<path id="bass" d="M-23-125C-67-120-39-225-69-225C-118-217-84-75-129 38C-174 164-113 201-7 201C102 201 155 138 117 39C78-42 124-96 81-135C65-151 51-139 53-118C62-67 30-68 17-90Z"/>
+<path id="fiddle" d="M0-171C-73-172-103-128-88-86L-98-71C-47-86-41 24-93 12L-85 29C-154 131-91 190 0 184C91 190 154 131 85 29L93 12C41 24 47-86 98-71L88-86C103-128 73-172 0-171Z"/>
+<path id="uke" d="M0-148C92-148 119-82 96-28C68 38 139 35 139 125C139 196 75 223 0 223S-139 196-139 125C-139 35-68 38-96-28C-119-82-92-148 0-148Z"/>
+<path id="fHole" d="M39 -36C49-47 52-38 50-30C47-10 25 15 36 34Q40 39 47 31Q38 35 39 25C40 7 62-20 54-36Q51-44 39-36" fill="#250e05" stroke="#512307" stroke-width="2"/>
+<g id="peg"><rect x="15" y="-3" width="22" height="6" fill="url(#wire)"/><rect x="34" y="-7" width="12" height="14" rx="5" fill="url(#gold)" stroke="#472007"/><circle cx="16" r="6" fill="url(#gold)" stroke="#522406"/></g>
+</defs>
+</svg>
+<div id="app"></div><dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<script>"use strict";
+const steps = [
+  {
+    "tur": "durus",
+    "cizim": "gitar-tutus",
+    "baslik": "Oturuş ve tutuş",
+    "anlatim": "Sandalyenin önüne, sırtın dik otur. Gitarın belini sağ bacağına koy (klasik gitarda sol bacak da olur); gövde göğsüne yaslansın, sap hafif yukarı baksın. Sağ kolun gövdenin üstünden rahatça sarksın.",
+    "bak": "Sırt dik mi; gitar gövdeye yaslı mı; sap yere paralel ya da hafif yukarıda mı; omuzlar kalkık mı.",
+    "kontrol": "Kamerada sırt dik, gitar sabit, sap hafif yukarı; öğrenci elini çekince gitar kaymıyor.",
+    "kurtarma": "Gitar kayıyorsa sandalyeyi değiştir ya da ayağının altına bir kitap koy. Sap aşağı düşüyorsa gövdeyi biraz daha çapraz tut.",
+    "ipucu": "Sırt dik, gitar göğsüne yaslı, sap hafif yukarı."
+  },
+  {
+    "tur": "durus",
+    "cizim": "pena",
+    "baslik": "Sağ el: pena ya da başparmak",
+    "anlatim": "Penayı başparmakla işaret parmağının yan tarafı arasında tut; ucu yalnız 2-3 milimetre dışarıda kalsın. Pena yoksa başparmağınla çal. Hareket bilekten gelsin, bütün kol sallanmasın.",
+    "bak": "Penanın ucu kısa mı; bilek gevşek mi; hareket dirsekten değil bilekten mi geliyor.",
+    "kontrol": "Pena ucu kısa, bilek gevşek; pena telleri takılmadan geçiyor.",
+    "kurtarma": "Pena elden kayıyorsa biraz daha sıkı tut ama parmak uçların beyazlamasın. Tele takılıyorsa ucu daha az çıkar."
+  },
+  {
+    "tur": "akort",
+    "baslik": "Akort: standart akort",
+    "anlatim": "Telefon her teli dinler. Kalın telden başla: teli çal, ekrandaki ibre ortaya gelene kadar burguyu yavaşça çevir. Burguyu çevirirken teli çalmayı sürdür.",
+    "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
+    "kontrol": "Telefon raporunda altı telin hepsi ±10 sent içinde.",
+    "kurtarma": "İbre ters yöne gidiyorsa burguyu öbür yöne çevir. Tel çok gergin geliyorsa dur: büyük olasılıkla bir üst sese çıkmışsın, teli gevşetip yeniden yaklaş.",
+    "hedef": {}
+  },
+  {
+    "tur": "nota",
+    "baslik": "Altı boş tel",
+    "anlatim": "Kalın telden (6. tel) inceye doğru her teli metronomla bir kez çal: Mi, La, Re, Sol, Si, Mi. Telin adını içinden söylemek akılda kalmasını kolaylaştırır.",
+    "bak": "Pena tek teli mi geçiyor, komşu tele çarpıyor mu; sol el tellere değmiyor mu.",
+    "kontrol": "Raporda altı nota da doğru sırada; zamanlama ortalaması 100 ms'nin altında.",
+    "kurtarma": "Komşu tel de çınlıyorsa vuruşu küçült: pena teli geçip bir sonraki telin üstünde dursun.",
+    "hedef": {
+      "notalar": "E2 A2 D3 G3 B3 E4",
+      "tempo": 60,
+      "yer": "Mi: 6. tel boş; La: 5. tel boş; Re: 4. tel boş; Sol: 3. tel boş; Si: 2. tel boş; Mi: 1. tel boş"
+    }
+  },
+  {
+    "tur": "ritim",
+    "baslik": "Metronomla düz vuruş",
+    "anlatim": "6. teli (kalın Mi) metronomla birlikte her vuruşta bir kez aşağı çal. Dört ölçü boyunca hızlanma ya da yavaşlama olmasın; ayağınla tempoyu tutmak işe yarar.",
+    "bak": "Ayağıyla ya da başıyla tempo tutuyor mu; vuruş bilekten mi.",
+    "kontrol": "Raporda 16 vuruşun en az 14'ü zamanında (±80 ms).",
+    "kurtarma": "Hızlanıyorsan metronomun sesini aç ve içinden 'bir, iki, üç, dört' say.",
+    "hedef": {
+      "vurus": "A A A A",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "6. tel (Mi) boş",
+      "resim": {
+        "notalar": "E2"
+      }
+    }
+  }
+];
+const lessons = ["Gitarla tanış: tutuş ve boş teller", "İlk akor: Mi minör (Em)", "La minör (Am) ve ilk geçiş", "Do (C) ve Sol (G) majör", "Re majör (D) ve vuruş deseni", "İlk ezgi: Neşeye Övgü"];
+
+const $ = id => document.getElementById(id);
+const app=$('app'), sheet=$('sheet');
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const icons={
+  mark:'<path stroke-width="3.7" d="M2 27l6-22m0 22 6-22m0 22 6-22m0 22 6-22"/>',
+  world:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20Z"/>',
+  next:'M9 5l7 7-7 7', down:'M6 9l6 6 6-6', back:'M20 12H4m7-7-7 7 7 7',
+  arrow:'M3 12h18m-7-7 7 7-7 7', go:'M5 19 19 5M5 5h14v14', cross:'M6 6l12 12M6 18 18 6', ok:'M4 12l5 5L20 6',
+  flag:'M5 22V4c5-5 9 4 15-1v11c-5 4-10-4-15 1',
+  sound:'M2 10v4M6 6v12M10 3v18M14 5v14M18 8v8M22 10v4',
+  cut:'M2 9v6M6 5v14M10 3v18M14 6v4m4-2v1m-4 6 6 6m0-6-6 6',
+  mic:'<rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/>',
+  mute:'M2 2l20 20M9 4a3.5 3.5 0 0 1 6.5 2v5m-7-2v2.5a3.5 3.5 0 0 0 5 3M5 11a7 7 0 0 0 12 5m1.5-3 .5-2m-7 7v4m-3 0h6',
+  pause:'<path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/>',
+  play:'<path fill="currentColor" d="M6 4l13 8-13 8z"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+  camera:'<rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4"/>',
+  flip:'M3 9a9 9 0 0 1 16-3l2 3m-5 0h5V4M21 15a9 9 0 0 1-16 3l-2-3m5 0H3v5',
+  music:'<ellipse cx="6" cy="18" rx="4" ry="3"/><ellipse cx="18" cy="16" rx="4" ry="3"/><path d="M10 18V5l12-3v14"/>',
+  explore:'<circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7Z"/>',
+  settings:'<path d="M2 5h10m4 0h6M2 12h4m4 0h12M2 19h10m4 0h6"/><circle cx="14" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="19" r="2"/>',
+  pick:'M2 7C2 1 22 1 22 7c0 4-7 15-10 15S2 11 2 7Zm6 1q4-2 8 0',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>',
+  moon:'M21 14A9 9 0 0 1 10 3a8.5 8.5 0 0 0 11 11Z',
+  more:'M4 12h16M12 4v16',
+  grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>'
+};
+function icon(key,size=20){
+  const d=icons[key],box=key==='mark'?32:24;
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 '+box+' '+box+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(d.startsWith('<')?d:'<path d="'+d+'"/>')+'</svg>';
+}
+function btn(action,content,cls='',label='',attr=''){
+  return '<button type="button" class="'+cls+'" data-act="'+action+'" '+(label?'aria-label="'+label+'" ':'')+attr+'>'+content+'</button>';
+}
+const primary=(a,t,i='arrow')=>btn(a,t+(i?icon(i,21):''),'primary');
+const item=(a,t)=>btn(a,t+icon('next',17),'list');
+const review=()=>btn('states',icon('grid',14)+'Durumlar','review');
+const path=(d,attrs='')=>'<path d="'+d+'" '+attrs+'/>';
+const circle=(x,y,r,attrs='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
+
+const instruments=['Gitar','Bağlama','Piyano','Keman','Ukulele','Bas gitar'];
+
+const waves=`<svg class="waves" aria-hidden="true" viewBox="0 0 350 126" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 89C230 148 245 -39 375 18"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 92C230 152 245 -33 375 22"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 95C230 156 245 -27 375 26"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 98C230 160 245 -21 375 30"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 101C230 164 245 -15 375 34"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 104C230 168 245 -9 375 38"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 107C230 172 245 -3 375 42"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 110C230 176 245 3 375 46"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 113C230 180 245 9 375 50"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 116C230 184 245 15 375 54"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 119C230 188 245 21 375 58"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 122C230 192 245 27 375 62"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 125C230 196 245 33 375 66"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 128C230 200 245 39 375 70"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 131C230 204 245 45 375 74"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 134C230 208 245 51 375 78"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 137C230 212 245 57 375 82"/><path fill="none" stroke="#e9c589" stroke-width=".6" opacity=".26" d="M125 140C230 216 245 63 375 86"/></svg>`,coin=`<svg class="coin" aria-hidden="true" viewBox="0 0 50 50" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="coin" x2=".7" y2="1"><stop stop-color="#ffe6a5"/><stop offset=".32" stop-color="#f3c579"/><stop offset=".62" stop-color="#c99043"/><stop offset="1" stop-color="#ffdb8d"/></linearGradient></defs>
+ <circle cx="25" cy="25" r="24" fill="url(#coin)" stroke="#f8da98"/><circle cx="25" cy="25" r="21.5" fill="none" stroke="#885224" stroke-width=".8"/>
+ <path d="M11 23v4m4-9v14m4-18v22m4-17v12m4-20v28m4-22v16m4-13v10m4-7v4" stroke="#22392f" stroke-width="2.3" stroke-linecap="round"/></svg>`;
+const brand=()=>'<div class="brand row">'+coin+'Müzik Hocam</div>';
+const remaining=()=>seconds?Math.ceil(seconds/60)+' dk kaldı · Ücretsiz':'Süren bitti';
+function home(){
+ const complete=done.size===5, progress='Adım '+(complete?5:step+1)+'/5', mins=Math.min(10,Math.floor(used/60));
+ return `
+<main>
+<header class="between"><h1>İyi günler</h1><button data-act="select"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" xmlns="http://www.w3.org/2000/svg"><path d="M15 7l4-5 3 2-5 5-2 1c.9 2.6-.6 4.4-2.5 5.3-.7 3.6-3 6.1-6.6 5.5a6 6 0 0 1-4-4c-.5-2.9 1.1-6 5.1-6.6C8.6 7 10.2 6 13.8 7.9ZM6 15l3 3M11.5 12.4a1.55 1.55 0 1 0-3.1 0 1.55 1.55 0 0 0 3.1 0ZM11 11l4-4" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> Gitar <svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+<section class="hero" aria-label="${complete?'Sıradaki ders':'Kaldığın yerden devam'}"><svg class="art" aria-hidden="true" viewBox="0 0 354 260" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="oak" x2=".28" y2="1"><stop offset="0%" stop-color="#32180f"/><stop offset="20%" stop-color="#4e2615"/><stop offset="40%" stop-color="#63351d"/><stop offset="60%" stop-color="#4c2513"/><stop offset="80%" stop-color="#74381c"/><stop offset="100%" stop-color="#4d2210"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#200e06" stop-opacity=".58"/><stop offset=".5" stop-color="#230b00" stop-opacity=".28"/><stop offset="1" stop-color="#481500" stop-opacity="0"/></linearGradient></defs>
+ <path fill="url(#oak)" d="M0 0H360V300H0Z"/>
+ <g transform="translate(185 130) rotate(72)"><g opacity=".56"><g fill="none"><path d="M-168 56q14.8 185 7.4 370t7.4 370M-112 -120q-2.8 185 -1.4 370t-1.4 370M69 26q-22.8 185 -11.4 370t-11.4 370M-216 50q-3.8 185 -1.9 370t-1.9 370M120 -368q-3.0 185 -1.5 370t-1.5 370M101 -254q25.0 185 12.5 370t12.5 370M184 -354q-26.6 185 -13.3 370t-13.3 370M19 102q-6.6 185 -3.3 370t-3.3 370M-130 -157q-26.4 185 -13.2 370t-13.2 370M-128 -149q-0.2 185 -0.1 370t-0.1 370M-122 -253q-15.8 185 -7.9 370t-7.9 370M-18 -224q-26.8 185 -13.4 370t-13.4 370M155 -89q8.0 185 4.0 370t4.0 370M-144 129q20.2 185 10.1 370t10.1 370M-174 -202q12.4 185 6.2 370t6.2 370M97 101q-4.4 185 -2.2 370t-2.2 370M151 -32q-11.0 185 -5.5 370t-5.5 370M40 74q19.4 185 9.7 370t9.7 370M2 -73q-26.0 185 -13.0 370t-13.0 370M-118 31q-4.8 185 -2.4 370t-2.4 370M-150 -93q11.4 185 5.7 370t5.7 370M80 -181q-3.4 185 -1.7 370t-1.7 370M3 21q1.2 185 0.6 370t0.6 370M-49 -123q-26.4 185 -13.2 370t-13.2 370M-209 -16q27.0 185 13.5 370t13.5 370M42 -171q-18.4 185 -9.2 370t-9.2 370M1 124q15.2 185 7.6 370t7.6 370M18 62q-15.0 185 -7.5 370t-7.5 370M6 109q4.4 185 2.2 370t2.2 370M-18 -234q2.6 185 1.3 370t1.3 370M210 -367q15.8 185 7.9 370t7.9 370M147 75q13.4 185 6.7 370t6.7 370M142 -109q3.4 185 1.7 370t1.7 370M-33 -341q20.8 185 10.4 370t10.4 370M32 -269q0.2 185 0.1 370t0.1 370M-6 -190q-8.6 185 -4.3 370t-4.3 370M17 -56q6.2 185 3.1 370t3.1 370M-19 -355q-15.2 185 -7.6 370t-7.6 370M-148 -75q20.2 185 10.1 370t10.1 370M137 31q17.8 185 8.9 370t8.9 370M-112 53q9.6 185 4.8 370t4.8 370M-191 -361q-27.2 185 -13.6 370t-13.6 370M117 -244q-21.8 185 -10.9 370t-10.9 370M57 -196q-24.2 185 -12.1 370t-12.1 370M-156 -104q-18.6 185 -9.3 370t-9.3 370M-104 -11q-2.6 185 -1.3 370t-1.3 370M-81 -131q-26.6 185 -13.3 370t-13.3 370M-52 -158q-17.4 185 -8.7 370t-8.7 370M-179 82q0.6 185 0.3 370t0.3 370M-133 -65q17.8 185 8.9 370t8.9 370M-220 -361q-19.8 185 -9.9 370t-9.9 370M100 -289q11.4 185 5.7 370t5.7 370M81 -95q-15.6 185 -7.8 370t-7.8 370M218 31q1.0 185 0.5 370t0.5 370M-127 -43q-5.8 185 -2.9 370t-2.9 370M34 -208q7.4 185 3.7 370t3.7 370M-202 -219q26.2 185 13.1 370t13.1 370M172 -215q20.0 185 10.0 370t10.0 370" stroke="#ffe0a2" opacity="0.26" stroke-width="0.48"/><path d="M-87 102q13.6 185 6.8 370t6.8 370M-38 -243q-27.6 185 -13.8 370t-13.8 370M174 -350q17.8 185 8.9 370t8.9 370M212 -83q-18.4 185 -9.2 370t-9.2 370M169 120q11.4 185 5.7 370t5.7 370M4 -179q-8.6 185 -4.3 370t-4.3 370M-135 -30q-3.8 185 -1.9 370t-1.9 370M-140 -317q9.2 185 4.6 370t4.6 370M-93 -118q-9.8 185 -4.9 370t-4.9 370M170 82q-27.0 185 -13.5 370t-13.5 370M-137 -205q27.2 185 13.6 370t13.6 370M130 -199q-16.0 185 -8.0 370t-8.0 370M80 51q24.2 185 12.1 370t12.1 370M-71 74q10.4 185 5.2 370t5.2 370M-7 125q-14.8 185 -7.4 370t-7.4 370M103 -327q-18.4 185 -9.2 370t-9.2 370M189 -262q14.6 185 7.3 370t7.3 370M46 53q-7.4 185 -3.7 370t-3.7 370M-73 -223q20.6 185 10.3 370t10.3 370M47 110q21.6 185 10.8 370t10.8 370M-167 -92q-22.2 185 -11.1 370t-11.1 370M-211 -333q20.6 185 10.3 370t10.3 370M132 46q-9.0 185 -4.5 370t-4.5 370M52 23q-6.8 185 -3.4 370t-3.4 370M32 -257q-23.4 185 -11.7 370t-11.7 370M-107 78q3.6 185 1.8 370t1.8 370M195 -139q-12.4 185 -6.2 370t-6.2 370M132 46q-27.4 185 -13.7 370t-13.7 370M78 -323q-21.6 185 -10.8 370t-10.8 370M177 -349q-14.6 185 -7.3 370t-7.3 370M224 -158q-21.6 185 -10.8 370t-10.8 370M-153 -248q13.6 185 6.8 370t6.8 370M-182 88q-6.8 185 -3.4 370t-3.4 370M216 87q-11.6 185 -5.8 370t-5.8 370M-113 -129q-22.4 185 -11.2 370t-11.2 370M69 -350q-27.4 185 -13.7 370t-13.7 370M221 -221q5.4 185 2.7 370t2.7 370M-23 -212q-24.4 185 -12.2 370t-12.2 370M190 118q26.4 185 13.2 370t13.2 370M-178 -261q6.6 185 3.3 370t3.3 370M220 -96q10.6 185 5.3 370t5.3 370M74 -239q2.4 185 1.2 370t1.2 370M-88 -246q-23.4 185 -11.7 370t-11.7 370M-100 124q-3.0 185 -1.5 370t-1.5 370M69 -46q24.6 185 12.3 370t12.3 370M-50 -215q-9.6 185 -4.8 370t-4.8 370M-84 56q22.0 185 11.0 370t11.0 370M-90 -201q2.4 185 1.2 370t1.2 370M36 -70q-14.2 185 -7.1 370t-7.1 370M-220 -247q-24.0 185 -12.0 370t-12.0 370M23 -334q-23.8 185 -11.9 370t-11.9 370M62 -223q16.4 185 8.2 370t8.2 370M-3 64q-19.4 185 -9.7 370t-9.7 370M0 30q-23.6 185 -11.8 370t-11.8 370M206 -282q15.4 185 7.7 370t7.7 370M223 43q-10.0 185 -5.0 370t-5.0 370M-180 -111q23.4 185 11.7 370t11.7 370M-94 79q-20.0 185 -10.0 370t-10.0 370" stroke="#2e0d04" opacity="0.26" stroke-width="0.48"/><path d="M188 -354q-10.4 185 -5.2 370t-5.2 370M185 34q22.8 185 11.4 370t11.4 370M156 5q10.6 185 5.3 370t5.3 370M-148 -152q-19.2 185 -9.6 370t-9.6 370M98 -33q-13.8 185 -6.9 370t-6.9 370M-200 114q17.2 185 8.6 370t8.6 370M22 -97q19.6 185 9.8 370t9.8 370M-21 -170q-9.0 185 -4.5 370t-4.5 370M-111 -357q8.2 185 4.1 370t4.1 370M-38 -82q-24.6 185 -12.3 370t-12.3 370M-66 -300q-21.0 185 -10.5 370t-10.5 370M-110 47q-5.8 185 -2.9 370t-2.9 370M-45 -61q-15.0 185 -7.5 370t-7.5 370M-226 -103q0.0 185 0.0 370t0.0 370M68 -149q10.4 185 5.2 370t5.2 370M106 -250q-0.2 185 -0.1 370t-0.1 370M-9 -256q-5.0 185 -2.5 370t-2.5 370M27 86q23.4 185 11.7 370t11.7 370M-103 -44q-25.4 185 -12.7 370t-12.7 370M-197 -112q21.2 185 10.6 370t10.6 370M-156 15q21.4 185 10.7 370t10.7 370M-86 -21q19.6 185 9.8 370t9.8 370M-59 -17q13.2 185 6.6 370t6.6 370M43 60q22.2 185 11.1 370t11.1 370M211 -82q-18.2 185 -9.1 370t-9.1 370M-114 -260q3.8 185 1.9 370t1.9 370M118 -343q10.2 185 5.1 370t5.1 370M99 -194q0.8 185 0.4 370t0.4 370M-154 -2q-25.8 185 -12.9 370t-12.9 370M221 36q7.2 185 3.6 370t3.6 370M-106 89q25.8 185 12.9 370t12.9 370M-166 20q19.2 185 9.6 370t9.6 370M73 -17q-3.0 185 -1.5 370t-1.5 370M195 118q-6.6 185 -3.3 370t-3.3 370M139 -152q-18.8 185 -9.4 370t-9.4 370M-80 -306q22.8 185 11.4 370t11.4 370M211 -310q5.6 185 2.8 370t2.8 370M-42 -310q-11.4 185 -5.7 370t-5.7 370M-115 7q-27.8 185 -13.9 370t-13.9 370M-142 -149q-26.8 185 -13.4 370t-13.4 370M58 -65q18.8 185 9.4 370t9.4 370M-134 -226q2.4 185 1.2 370t1.2 370M-104 -75q-14.0 185 -7.0 370t-7.0 370M84 28q17.2 185 8.6 370t8.6 370M217 -95q-0.6 185 -0.3 370t-0.3 370M163 16q4.0 185 2.0 370t2.0 370M-53 -227q-22.0 185 -11.0 370t-11.0 370M141 -310q13.8 185 6.9 370t6.9 370M20 115q14.6 185 7.3 370t7.3 370M217 -301q0.0 185 0.0 370t0.0 370M33 -213q0.2 185 0.1 370t0.1 370M-65 -104q-28.0 185 -14.0 370t-14.0 370M-26 -143q-11.0 185 -5.5 370t-5.5 370M-46 24q10.2 185 5.1 370t5.1 370M-3 -44q-6.8 185 -3.4 370t-3.4 370M-136 -368q-12.4 185 -6.2 370t-6.2 370M45 73q18.4 185 9.2 370t9.2 370M5 126q-2.2 185 -1.1 370t-1.1 370" stroke="#ffe0a2" opacity="0.13" stroke-width="0.9"/><path d="M153 -164q13.6 185 6.8 370t6.8 370M224 -216q-18.4 185 -9.2 370t-9.2 370M55 -102q-7.8 185 -3.9 370t-3.9 370M-228 -174q-4.2 185 -2.1 370t-2.1 370M-43 63q4.8 185 2.4 370t2.4 370M107 81q14.0 185 7.0 370t7.0 370M-3 5q7.8 185 3.9 370t3.9 370M68 -53q-5.2 185 -2.6 370t-2.6 370M59 -51q24.4 185 12.2 370t12.2 370M129 55q15.0 185 7.5 370t7.5 370M145 -65q-8.4 185 -4.2 370t-4.2 370M-108 -13q21.0 185 10.5 370t10.5 370M20 -293q18.6 185 9.3 370t9.3 370M-7 -134q-25.4 185 -12.7 370t-12.7 370M4 4q-4.4 185 -2.2 370t-2.2 370M-66 -39q-26.8 185 -13.4 370t-13.4 370M3 106q10.6 185 5.3 370t5.3 370M-45 -23q5.8 185 2.9 370t2.9 370M-133 -265q21.6 185 10.8 370t10.8 370M-106 -332q18.6 185 9.3 370t9.3 370M10 -184q0.6 185 0.3 370t0.3 370M108 -285q8.6 185 4.3 370t4.3 370M98 40q-12.8 185 -6.4 370t-6.4 370M50 -253q3.4 185 1.7 370t1.7 370M-150 27q20.6 185 10.3 370t10.3 370M-78 -258q26.0 185 13.0 370t13.0 370M95 54q-26.2 185 -13.1 370t-13.1 370M183 -56q-10.2 185 -5.1 370t-5.1 370M-31 13q16.0 185 8.0 370t8.0 370M-142 -55q-18.8 185 -9.4 370t-9.4 370M217 -146q23.2 185 11.6 370t11.6 370M104 -64q-13.4 185 -6.7 370t-6.7 370M12 -300q-20.2 185 -10.1 370t-10.1 370M99 -188q14.0 185 7.0 370t7.0 370M-119 -8q12.2 185 6.1 370t6.1 370M-89 -316q-5.8 185 -2.9 370t-2.9 370M-3 -319q-17.6 185 -8.8 370t-8.8 370M-204 -69q21.8 185 10.9 370t10.9 370M-130 -352q11.4 185 5.7 370t5.7 370M144 115q6.4 185 3.2 370t3.2 370M-72 51q-21.4 185 -10.7 370t-10.7 370M88 -322q-5.6 185 -2.8 370t-2.8 370M-2 -179q-18.6 185 -9.3 370t-9.3 370M-123 42q-2.0 185 -1.0 370t-1.0 370M36 -263q12.0 185 6.0 370t6.0 370M-78 -71q23.0 185 11.5 370t11.5 370M227 -346q16.6 185 8.3 370t8.3 370M164 -209q-6.6 185 -3.3 370t-3.3 370M36 92q-5.6 185 -2.8 370t-2.8 370M174 11q-19.4 185 -9.7 370t-9.7 370M190 -362q-19.8 185 -9.9 370t-9.9 370M75 -341q-6.8 185 -3.4 370t-3.4 370M-170 -137q19.0 185 9.5 370t9.5 370M186 -352q-24.6 185 -12.3 370t-12.3 370M156 -348q-12.6 185 -6.3 370t-6.3 370M-175 -324q-26.4 185 -13.2 370t-13.2 370M63 4q10.4 185 5.2 370t5.2 370M158 -36q-6.2 185 -3.1 370t-3.1 370" stroke="#2e0d04" opacity="0.13" stroke-width="0.9"/><path d="M60 117q8.0 185 4.0 370t4.0 370M-118 -339q24.4 185 12.2 370t12.2 370M41 -194q5.8 185 2.9 370t2.9 370M27 -107q-24.6 185 -12.3 370t-12.3 370M-67 -162q-16.8 185 -8.4 370t-8.4 370M174 -156q9.0 185 4.5 370t4.5 370M98 4q12.4 185 6.2 370t6.2 370M116 -243q26.6 185 13.3 370t13.3 370M-160 92q19.8 185 9.9 370t9.9 370M161 -343q-22.8 185 -11.4 370t-11.4 370M144 -133q-7.2 185 -3.6 370t-3.6 370M222 -349q1.8 185 0.9 370t0.9 370M-26 -305q-5.8 185 -2.9 370t-2.9 370M95 73q-26.6 185 -13.3 370t-13.3 370M11 -324q16.8 185 8.4 370t8.4 370M-190 -352q-6.4 185 -3.2 370t-3.2 370M106 -212q-20.8 185 -10.4 370t-10.4 370M135 36q20.0 185 10.0 370t10.0 370M-90 -156q-14.2 185 -7.1 370t-7.1 370M26 -203q-9.0 185 -4.5 370t-4.5 370M130 111q4.8 185 2.4 370t2.4 370M-181 -41q-2.8 185 -1.4 370t-1.4 370M224 -8q18.8 185 9.4 370t9.4 370M92 -100q22.2 185 11.1 370t11.1 370M152 -223q-19.2 185 -9.6 370t-9.6 370M-59 -107q-22.6 185 -11.3 370t-11.3 370M-71 -80q-25.6 185 -12.8 370t-12.8 370M144 -42q-10.4 185 -5.2 370t-5.2 370M-92 -192q-9.8 185 -4.9 370t-4.9 370M114 -117q1.4 185 0.7 370t0.7 370M-161 90q-9.8 185 -4.9 370t-4.9 370M-79 -335q26.8 185 13.4 370t13.4 370M-9 89q24.0 185 12.0 370t12.0 370M216 40q23.8 185 11.9 370t11.9 370M194 33q-20.4 185 -10.2 370t-10.2 370M10 -80q27.6 185 13.8 370t13.8 370M130 -16q13.8 185 6.9 370t6.9 370M-63 104q8.0 185 4.0 370t4.0 370M-44 -136q26.8 185 13.4 370t13.4 370M14 -285q-19.6 185 -9.8 370t-9.8 370M86 -86q22.8 185 11.4 370t11.4 370M-145 -163q12.8 185 6.4 370t6.4 370M-206 -320q2.6 185 1.3 370t1.3 370M-107 -316q-13.4 185 -6.7 370t-6.7 370M60 -105q-23.6 185 -11.8 370t-11.8 370M-196 58q8.0 185 4.0 370t4.0 370M-150 63q-26.8 185 -13.4 370t-13.4 370M-60 56q11.8 185 5.9 370t5.9 370M-99 78q5.4 185 2.7 370t2.7 370M168 79q-4.2 185 -2.1 370t-2.1 370M80 -96q25.0 185 12.5 370t12.5 370M137 -4q17.6 185 8.8 370t8.8 370M229 -240q-16.8 185 -8.4 370t-8.4 370M113 17q0.8 185 0.4 370t0.4 370M-5 -166q21.4 185 10.7 370t10.7 370M136 -75q-25.8 185 -12.9 370t-12.9 370M161 -139q-17.4 185 -8.7 370t-8.7 370M-92 -22q-27.6 185 -13.8 370t-13.8 370" stroke="#ffe0a2" opacity="0.075" stroke-width="2.6"/><path d="M-174 -217q21.6 185 10.8 370t10.8 370M113 118q2.4 185 1.2 370t1.2 370M33 -92q1.4 185 0.7 370t0.7 370M19 41q25.4 185 12.7 370t12.7 370M-42 -53q-10.8 185 -5.4 370t-5.4 370M-91 -115q4.8 185 2.4 370t2.4 370M22 121q-18.8 185 -9.4 370t-9.4 370M62 130q13.2 185 6.6 370t6.6 370M30 -184q-5.4 185 -2.7 370t-2.7 370M200 80q9.6 185 4.8 370t4.8 370M183 95q19.4 185 9.7 370t9.7 370M-53 -136q16.6 185 8.3 370t8.3 370M-58 7q-1.0 185 -0.5 370t-0.5 370M-75 -140q-21.4 185 -10.7 370t-10.7 370M-66 -161q-27.0 185 -13.5 370t-13.5 370M-150 -239q20.0 185 10.0 370t10.0 370M41 -225q27.8 185 13.9 370t13.9 370M-111 -111q13.4 185 6.7 370t6.7 370M88 -151q15.6 185 7.8 370t7.8 370M-6 -9q-0.4 185 -0.2 370t-0.2 370M216 -9q-22.8 185 -11.4 370t-11.4 370M-170 116q-15.2 185 -7.6 370t-7.6 370M-217 -242q-1.2 185 -0.6 370t-0.6 370M207 -169q12.6 185 6.3 370t6.3 370M153 -325q6.2 185 3.1 370t3.1 370M228 -93q2.0 185 1.0 370t1.0 370M-70 106q26.2 185 13.1 370t13.1 370M-182 -91q-4.6 185 -2.3 370t-2.3 370M78 -310q-13.2 185 -6.6 370t-6.6 370M-101 -128q16.4 185 8.2 370t8.2 370M164 25q10.0 185 5.0 370t5.0 370M-189 -173q9.4 185 4.7 370t4.7 370M-94 -114q22.6 185 11.3 370t11.3 370M-176 59q-22.0 185 -11.0 370t-11.0 370M-52 85q-16.8 185 -8.4 370t-8.4 370M9 -160q21.8 185 10.9 370t10.9 370M226 -224q-0.4 185 -0.2 370t-0.2 370M181 -95q-16.0 185 -8.0 370t-8.0 370M119 -200q-0.8 185 -0.4 370t-0.4 370M-226 127q8.8 185 4.4 370t4.4 370M195 117q-13.0 185 -6.5 370t-6.5 370M18 -148q14.6 185 7.3 370t7.3 370M157 -254q-12.6 185 -6.3 370t-6.3 370M94 -162q-20.8 185 -10.4 370t-10.4 370M-140 -87q5.6 185 2.8 370t2.8 370M211 -101q6.2 185 3.1 370t3.1 370M-161 -161q-12.4 185 -6.2 370t-6.2 370M89 -235q-16.0 185 -8.0 370t-8.0 370M-60 -133q-9.0 185 -4.5 370t-4.5 370M48 -278q21.2 185 10.6 370t10.6 370M89 -100q-24.8 185 -12.4 370t-12.4 370M-80 -22q8.2 185 4.1 370t4.1 370M143 78q-10.4 185 -5.2 370t-5.2 370M-2 -203q-20.8 185 -10.4 370t-10.4 370M-165 -240q-23.0 185 -11.5 370t-11.5 370M17 -16q3.6 185 1.8 370t1.8 370M84 -256q-16.8 185 -8.4 370t-8.4 370M31 74q-4.4 185 -2.2 370t-2.2 370" stroke="#2e0d04" opacity="0.075" stroke-width="2.6"/></g></g><path d="M-246 -250H246V250H-246Z" filter="url(#fiber)" opacity=".54" style="mix-blend-mode:overlay"/></g>
+ <path fill="url(#shade)" d="M0 0H360V300H0Z"/><use href="#guitar" transform="translate(268 186) rotate(17) scale(.352)"/></svg>
+<div class="course">Gitar · Ders ${complete?2:1} · Çırak</div>
+<h2>${complete?'İlk akor:<br>Mi minör<br>(Em)':'Gitarla tanış:<br>tutuş ve<br>boş teller'}</h2>
+<div class="row steps">${complete?'Ders 2/6':progress} <span style="--amount:${(step+1)*20}%"></span></div>
+<button data-act="${complete?'lesson:1':'resume'}"  class="brass">${complete?'Derse bak':'Devam et'} <svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</section>
+<button data-act="live" class="live">${waves}${coin}<span><strong>Canlı hocayla çal</strong><small>${remaining()} · 18+</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="stats card">
+<div class="row"><svg class="" aria-hidden="true" viewBox="0 0 48 48" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="21" fill="none" stroke="#ecdfcc" stroke-width="5"/><circle cx="24" cy="24" r="21" fill="none" stroke="#a3461e" stroke-width="5" stroke-linecap="round" stroke-dasharray="${mins*13.195} 132" transform="rotate(-90 24 24)"/><g transform="translate(13 13) scale(.91)" color="var(--copper)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></g></svg><div><strong>${mins}/10 <span>dk</span></strong><small>Bugünkü hedef</small></div></div>
+<div class="row"><svg class="" aria-hidden="true" viewBox="0 0 40 46" width="38" height="44" xmlns="http://www.w3.org/2000/svg"><linearGradient id="flame" x2="0" y2="1"><stop offset="0%" stop-color="#e9ae5e"/><stop offset="50%" stop-color="#c86729"/><stop offset="100%" stop-color="#973614"/></linearGradient><path fill="url(#flame)" d="M14 1C17 12 8 19 8 23 6 21 5 19 5 16-4 33 7 44 20 44S42 32 34 14Q34 19 29 21C30 14 25 5 14 1Z"/><path fill="#ffe8ac" d="M19 40C9 38 13 30 16 27Q16 30 18 31Q21 27 21 21C30 32 25 40 19 40Z"/></svg><div><strong>3 <span>gün</span></strong><small>üst üste</small></div></div>
+</div>
+<div class="short"><button data-act="tools:0" class="secondary"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 2v8a5 5 0 0 0 10 0V2M12 15v7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> Akort</button><button data-act="tools:1" class="secondary"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M10 3h4l5 18H5ZM6 17h12m-6 0 7-12m-3 2 3 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> Metronom</button><button data-act="page:kesfet" class="secondary"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 130 çalgı</button></div><section>
+<div class="between"><h2>Ders yolu</h2><span class="count">${+complete}/6 ders bitti</span></div>
+<div class="card list ${complete?'complete':''}" ><button data-act="lesson:0" class="lesson"><span class="number center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path d="M6 4.6Q6 3 7.5 3.9L20 11.3Q21.1 12 20 12.7L7.5 20.1Q6 21 6 19.4Z" stroke="currentColor" fill="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Gitarla tanış: tutuş ve boş teller</b><small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> 10 dk &nbsp;·&nbsp; ${progress}</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button data-act="lesson:1" class="lesson"><span class="number center">2</span><span><b>İlk akor: Mi minör (Em)</b><small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> 12 dk &nbsp;·&nbsp; 5 alıştırma</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button data-act="lesson:2" class="lesson"><span class="number center">3</span><span><b>La minör (Am) ve ilk geçiş</b><small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> 12 dk &nbsp;·&nbsp; 4 alıştırma</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button data-act="lesson:3" class="lesson"><span class="number center">4</span><span><b>Do (C) ve Sol (G) majör</b><small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> 14 dk &nbsp;·&nbsp; 5 alıştırma</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button data-act="lesson:4" class="lesson"><span class="number center">5</span><span><b>Re majör (D) ve vuruş deseni</b><small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> 14 dk &nbsp;·&nbsp; 5 alıştırma</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button data-act="lesson:5" class="lesson"><span class="number center">6</span><span><b>İlk ezgi: Neşeye Övgü</b><small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg> 12 dk &nbsp;·&nbsp; 5 alıştırma</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div></section>
+
+<button data-act="select" class="mine card"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg"><path d="M15 7l4-5 3 2-5 5-2 1c.9 2.6-.6 4.4-2.5 5.3-.7 3.6-3 6.1-6.6 5.5a6 6 0 0 1-4-4c-.5-2.9 1.1-6 5.1-6.6C8.6 7 10.2 6 13.8 7.9ZM6 15l3 3M11.5 12.4a1.55 1.55 0 1 0-3.1 0 1.55 1.55 0 0 0 3.1 0ZM11 11l4-4" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>Enstrümanlarım<svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<section class="explore">
+<div class="between"><h2>Keşfet</h2><span class="count">130 enstrüman</span></div>
+<button data-act="find" class="card"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sana uygun enstrümanı bul<small>6 soru · 1 dakika</small></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</section>${review()}</main>${nav()}
+`}
+function nav(){return `<nav aria-label="Alt menü"><button data-act="page:ana" ${page==='ana'?'aria-current="page"':''}><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M9 17V5l12-2v12M9 9l12-2M9 17.5A3.5 3 0 1 1 2 17.5a3.5 3 0 0 1 7 0ZM21 15.5A3.5 3 0 1 1 14 15.5a3.5 3 0 0 1 7 0Z" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Çalış</button><button data-act="page:kesfet" ${page==='kesfet'?'aria-current="page"':''}><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM16.5 7.5l-3 6-6 3 3-6Z" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>Keşfet</button><button data-act="page:araclar" ${page==='araclar'?'aria-current="page"':''}><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 3v4m0 6v8m7-18v9m0 6v3m7-18v2m0 6v10M2.5 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0Zm7 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0Zm7-7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0Z" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>Araçlar</button><button data-act="page:ayarlar" ${page==='ayarlar'?'aria-current="page"':''}><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M10 2h4l.6 2.4 2.5 1.4 2.3-.6 2 3.4-1.8 1.9v3l1.8 1.9-2 3.4-2.3-.6-2.5 1.4L14 22h-4l-.6-2.4-2.5-1.4-2.3.6-2-3.4 1.8-1.9v-3L2.6 8.6l2-3.4 2.3.6 2.5-1.4ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>Ayarlar</button></nav>
+`}
+function subscription(){return `
+<header>
+<svg class="art" aria-hidden="true" viewBox="0 0 390 164" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg"><circle cx="345" cy="197" r="100" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="106" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="112" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="118" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="124" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="130" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="136" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="142" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="148" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="154" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="160" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="166" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="172" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="178" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="184" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="190" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="196" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><circle cx="345" cy="197" r="202" stroke="#ae7c35" opacity=".24" fill="none" stroke-width=".6"/><defs><linearGradient id="plgold" x2=".28" y2="1"><stop offset="0%" stop-color="#8e5321"/><stop offset="20%" stop-color="#fff0b4"/><stop offset="40%" stop-color="#d29141"/><stop offset="60%" stop-color="#915122"/><stop offset="80%" stop-color="#f9db85"/><stop offset="100%" stop-color="#a66c32"/></linearGradient><linearGradient id="plmetal" x2="0" y2="1"><stop offset="0%" stop-color="#685242"/><stop offset="25%" stop-color="#efdab2"/><stop offset="50%" stop-color="#fffff4"/><stop offset="75%" stop-color="#928072"/><stop offset="100%" stop-color="#493627"/></linearGradient>
+ <path id="plhead" d="M-36 98C-37 76 -43 71 -53 57L-58 -83Q-32 -81 0 -98Q32 -81 58 -83L53 57C43 71 37 76 36 98Z"/><clipPath id="plclip"><use href="#plhead"/></clipPath>
+ <linearGradient id="plebony" ><stop offset="0%" stop-color="#1e0b05"/><stop offset="16%" stop-color="#502110"/><stop offset="33%" stop-color="#823c18"/><stop offset="50%" stop-color="#572411"/><stop offset="66%" stop-color="#341509"/><stop offset="83%" stop-color="#562716"/><stop offset="100%" stop-color="#290f06"/></linearGradient>
+ <linearGradient id="plkey" x2=".28" y2="1"><stop offset="0%" stop-color="#a66c2d"/><stop offset="16%" stop-color="#ffe8a1"/><stop offset="33%" stop-color="#6e3f19"/><stop offset="50%" stop-color="#a46a26"/><stop offset="66%" stop-color="#ffe996"/><stop offset="83%" stop-color="#bf7833"/><stop offset="100%" stop-color="#743f15"/></linearGradient>
+ <radialGradient id="plpin" cx=".4" cy=".25" r=".72"><stop stop-color="#ffedac"/><stop offset="1" stop-color="#97541b"/></radialGradient>
+ <linearGradient id="plnut" x2="0" y2="1"><stop offset="0%" stop-color="#b48b54"/><stop offset="50%" stop-color="#fff8d9"/><stop offset="100%" stop-color="#c4a572"/></linearGradient>
+ <filter id="plsoft"><feGaussianBlur stdDeviation="6"/></filter>
+ <g id="pltuning">
+ <rect x="-71" y="-5" width="22" height="10" fill="url(#plkey)" stroke="#693e1c"/>
+ <rect x="-68" y="-8" width="5" height="16" rx="2" fill="url(#plkey)"/>
+ <path d="M-70 -9Q-72 -15 -81 -15Q-86 -14 -86 -9V9Q-86 14 -81 15Q-72 15 -70 9Z" fill="url(#plkey)" stroke="#8f591c" stroke-width="1.2"/><path d="M-83 -9V8" stroke="#fff4b7" stroke-width="1.3"/>
+ </g>
+ <g id="plpost">
+ <circle cx="-2" cy="3" r="12" fill="#140b05"/>
+ <circle r="11" fill="url(#plkey)" stroke="#ebc97a" stroke-width=".7"/>
+ <circle r="8" fill="url(#plpin)" stroke="#4a2b0c" stroke-width="2"/>
+ <circle r="5" fill="url(#plkey)" stroke="#fff2af"/>
+ <path d="M-3 -1L3 1" stroke="#573314" stroke-width="1.6"/>
+ </g></defs>
+ <g transform="translate(291 103) rotate(23) scale(.76)">
+ <g filter="url(#plsoft)" opacity=".47" fill="#77421a" transform="translate(-14 11)"><use href="#plhead"/><path d="M-37 96H37V250H-37Z"/></g>
+ <use href="#plhead" transform="translate(-4 5)" stroke="#301208" stroke-width="3" fill="#632915"/>
+ <path d="M-39 95H36L42 266H-45Z" fill="url(#plebony)" stroke="#401908" stroke-width="3"/>
+ <rect x="-39" y="146" width="78" height="5" fill="url(#plmetal)"/>
+ <use href="#plhead" fill="url(#plebony)" stroke="#311307" stroke-width="3"/>
+ <g clip-path="url(#plclip)" opacity=".64"><g fill="none"><path d="M-4 -52q-2.8 53 -1.4 107t-1.4 107M43 -106q0.0 53 0.0 107t0.0 107M47 -95q0.4 53 0.2 107t0.2 107M13 -101q-1.0 53 -0.5 107t-0.5 107M24 -41q1.8 53 0.9 107t0.9 107M-41 -72q-3.2 53 -1.6 107t-1.6 107M0 27q0.8 53 0.4 107t0.4 107M32 -51q2.0 53 1.0 107t1.0 107M-47 -64q1.4 53 0.7 107t0.7 107M27 -45q-3.2 53 -1.6 107t-1.6 107M-27 -76q-1.8 53 -0.9 107t-0.9 107M37 -78q3.0 53 1.5 107t1.5 107M45 -99q-1.0 53 -0.5 107t-0.5 107M0 -104q-0.6 53 -0.3 107t-0.3 107M48 -91q0.8 53 0.4 107t0.4 107M-45 -22q3.2 53 1.6 107t1.6 107M-35 -106q-3.4 53 -1.7 107t-1.7 107M4 -104q-3.4 53 -1.7 107t-1.7 107M0 27q-0.6 53 -0.3 107t-0.3 107M-12 -14q-3.2 53 -1.6 107t-1.6 107M9 -82q0.8 53 0.4 107t0.4 107M54 -99q0.4 53 0.2 107t0.2 107M12 -85q-1.8 53 -0.9 107t-0.9 107M59 38q-3.0 53 -1.5 107t-1.5 107M24 31q-2.2 53 -1.1 107t-1.1 107M13 -101q-1.0 53 -0.5 107t-0.5 107M20 -21q2.2 53 1.1 107t1.1 107" stroke="#ffe0a2" opacity="0.26" stroke-width="0.48"/><path d="M-49 -56q3.0 53 1.5 107t1.5 107M10 -41q-0.8 53 -0.4 107t-0.4 107M58 -23q-3.8 53 -1.9 107t-1.9 107M35 -59q-0.6 53 -0.3 107t-0.3 107M-34 -42q-1.4 53 -0.7 107t-0.7 107M-49 -15q-3.2 53 -1.6 107t-1.6 107M34 -103q2.2 53 1.1 107t1.1 107M36 -34q1.6 53 0.8 107t0.8 107M-30 0q-0.6 53 -0.3 107t-0.3 107M-32 33q-0.8 53 -0.4 107t-0.4 107M-15 18q-1.0 53 -0.5 107t-0.5 107M20 -82q2.8 53 1.4 107t1.4 107M-28 -100q3.8 53 1.9 107t1.9 107M-39 30q3.8 53 1.9 107t1.9 107M12 -105q-3.6 53 -1.8 107t-1.8 107M-34 -50q0.8 53 0.4 107t0.4 107M55 -55q-2.8 53 -1.4 107t-1.4 107M7 -87q-3.4 53 -1.7 107t-1.7 107M6 -5q-3.4 53 -1.7 107t-1.7 107M-5 -4q2.2 53 1.1 107t1.1 107M-14 22q-2.6 53 -1.3 107t-1.3 107M25 5q3.0 53 1.5 107t1.5 107M0 -92q-3.6 53 -1.8 107t-1.8 107M3 -82q1.0 53 0.5 107t0.5 107M-49 6q-2.2 53 -1.1 107t-1.1 107M-58 -81q-0.4 53 -0.2 107t-0.2 107M7 -50q-2.6 53 -1.3 107t-1.3 107" stroke="#2e0d04" opacity="0.26" stroke-width="0.48"/><path d="M-2 30q0.2 53 0.1 107t0.1 107M52 -103q4.0 53 2.0 107t2.0 107M46 -27q0.2 53 0.1 107t0.1 107M4 25q-3.4 53 -1.7 107t-1.7 107M17 -28q-1.6 53 -0.8 107t-0.8 107M26 -2q-3.2 53 -1.6 107t-1.6 107M23 -41q-0.0 53 -0.0 107t-0.0 107M16 -99q0.8 53 0.4 107t0.4 107M-15 20q-2.2 53 -1.1 107t-1.1 107M38 0q1.0 53 0.5 107t0.5 107M45 -102q0.8 53 0.4 107t0.4 107M13 -8q-0.8 53 -0.4 107t-0.4 107M-51 -79q0.8 53 0.4 107t0.4 107M-38 -98q-1.2 53 -0.6 107t-0.6 107M-3 -29q-3.8 53 -1.9 107t-1.9 107M33 -58q2.2 53 1.1 107t1.1 107M-58 31q0.8 53 0.4 107t0.4 107M57 36q2.6 53 1.3 107t1.3 107M-47 -56q-2.2 53 -1.1 107t-1.1 107M33 -79q-2.2 53 -1.1 107t-1.1 107M-46 -89q3.6 53 1.8 107t1.8 107M57 -53q2.0 53 1.0 107t1.0 107M-3 -31q-1.0 53 -0.5 107t-0.5 107M16 -72q-2.0 53 -1.0 107t-1.0 107M2 -78q-0.4 53 -0.2 107t-0.2 107M53 -104q-3.2 53 -1.6 107t-1.6 107M35 -99q-2.0 53 -1.0 107t-1.0 107" stroke="#ffe0a2" opacity="0.13" stroke-width="0.9"/><path d="M42 -19q-2.2 53 -1.1 107t-1.1 107M-52 -67q-1.6 53 -0.8 107t-0.8 107M36 35q2.2 53 1.1 107t1.1 107M48 28q3.0 53 1.5 107t1.5 107M50 33q-3.2 53 -1.6 107t-1.6 107M-21 -71q0.8 53 0.4 107t0.4 107M0 -56q2.6 53 1.3 107t1.3 107M-12 -76q-1.8 53 -0.9 107t-0.9 107M-4 -18q0.6 53 0.3 107t0.3 107M-7 -80q-0.8 53 -0.4 107t-0.4 107M-20 -82q0.4 53 0.2 107t0.2 107M-37 -3q1.2 53 0.6 107t0.6 107M-43 -16q-1.2 53 -0.6 107t-0.6 107M-6 -18q2.0 53 1.0 107t1.0 107M46 0q-2.4 53 -1.2 107t-1.2 107M5 -58q-3.8 53 -1.9 107t-1.9 107M6 -38q3.0 53 1.5 107t1.5 107M-21 14q0.2 53 0.1 107t0.1 107M-48 -2q-1.8 53 -0.9 107t-0.9 107M4 -97q-4.0 53 -2.0 107t-2.0 107M50 -101q-2.8 53 -1.4 107t-1.4 107M-40 -93q2.6 53 1.3 107t1.3 107M59 -12q-0.8 53 -0.4 107t-0.4 107M46 -33q-3.0 53 -1.5 107t-1.5 107M22 -55q-1.8 53 -0.9 107t-0.9 107M-21 -51q-2.6 53 -1.3 107t-1.3 107M13 19q0.6 53 0.3 107t0.3 107" stroke="#2e0d04" opacity="0.13" stroke-width="0.9"/><path d="M-58 -7q-3.8 53 -1.9 107t-1.9 107M-2 19q1.4 53 0.7 107t0.7 107M48 2q-1.8 53 -0.9 107t-0.9 107M-42 -41q1.4 53 0.7 107t0.7 107M-32 -59q2.0 53 1.0 107t1.0 107M-18 -19q0.4 53 0.2 107t0.2 107M51 -103q-2.6 53 -1.3 107t-1.3 107M33 -9q-3.2 53 -1.6 107t-1.6 107M-43 -76q0.4 53 0.2 107t0.2 107M48 -75q-2.4 53 -1.2 107t-1.2 107M22 -45q2.8 53 1.4 107t1.4 107M59 29q1.8 53 0.9 107t0.9 107M0 -98q2.4 53 1.2 107t1.2 107M-12 -39q1.0 53 0.5 107t0.5 107M55 -26q3.4 53 1.7 107t1.7 107M55 -95q-1.2 53 -0.6 107t-0.6 107M46 4q3.8 53 1.9 107t1.9 107M-37 -29q3.4 53 1.7 107t1.7 107M4 -9q3.8 53 1.9 107t1.9 107M-39 -99q2.8 53 1.4 107t1.4 107M9 -78q2.6 53 1.3 107t1.3 107M-25 -88q-1.6 53 -0.8 107t-0.8 107M-55 -48q2.2 53 1.1 107t1.1 107M-5 33q-3.6 53 -1.8 107t-1.8 107M-39 -86q0.6 53 0.3 107t0.3 107M-36 -9q0.2 53 0.1 107t0.1 107M9 16q2.4 53 1.2 107t1.2 107" stroke="#ffe0a2" opacity="0.075" stroke-width="2.6"/><path d="M50 -85q-1.0 53 -0.5 107t-0.5 107M55 -49q-1.8 53 -0.9 107t-0.9 107M-2 -81q2.8 53 1.4 107t1.4 107M16 -93q3.8 53 1.9 107t1.9 107M2 -70q1.0 53 0.5 107t0.5 107M53 -56q-3.8 53 -1.9 107t-1.9 107M-36 -98q0.2 53 0.1 107t0.1 107M-22 16q-2.4 53 -1.2 107t-1.2 107M-58 -39q-3.0 53 -1.5 107t-1.5 107M-22 -74q-2.6 53 -1.3 107t-1.3 107M16 29q-1.0 53 -0.5 107t-0.5 107M16 -60q3.4 53 1.7 107t1.7 107M6 -103q2.0 53 1.0 107t1.0 107M-34 -100q-3.8 53 -1.9 107t-1.9 107M40 -3q-1.2 53 -0.6 107t-0.6 107M6 -4q-3.4 53 -1.7 107t-1.7 107M24 -3q3.6 53 1.8 107t1.8 107M-52 -23q0.0 53 0.0 107t0.0 107M41 -54q1.2 53 0.6 107t0.6 107M47 -56q0.2 53 0.1 107t0.1 107M47 -102q3.8 53 1.9 107t1.9 107M-22 -40q-1.6 53 -0.8 107t-0.8 107M35 -29q2.0 53 1.0 107t1.0 107M-47 21q2.6 53 1.3 107t1.3 107M21 -74q-2.0 53 -1.0 107t-1.0 107M-5 -97q3.6 53 1.8 107t1.8 107M-11 31q-2.6 53 -1.3 107t-1.3 107" stroke="#2e0d04" opacity="0.075" stroke-width="2.6"/></g></g>
+ <use href="#plhead" fill="none" stroke="#f9d186" stroke-width="2"/>
+ <use href="#plhead" transform="scale(.943 .966)" fill="none" stroke="#d6a566" stroke-width="1"/>
+ 
+ <path d="M-36 94H36V105H-36Z" fill="url(#plnut)" stroke="#412915"/>
+ <path d="M-11 86L-6 49Q0 40 6 49L11 86Z" fill="#24130b" stroke="#daa96c"/>
+ <circle cy="77" r="2" fill="#e8bd78"/><circle cy="52" r="1.8" fill="#e8bd78"/><g transform="scale(-1 1)"><use href="#pltuning" transform="translate(1 -54)"/><use href="#plpost" transform="translate(-37.0 -54)"/>
+   <path d="M-31.0 -54L-6 94L-8 240" fill="none" stroke="#1a0b05" stroke-width="2" transform="translate(-1 2)"/>
+   <path d="M-31.0 -54L-6 94L-8 240" fill="none" stroke="#ffeacb" stroke-width="1.08"/></g><g transform="scale(-1 1)"><use href="#pltuning" transform="translate(3 -3)"/><use href="#plpost" transform="translate(-35.5 -3)"/>
+   <path d="M-29.5 -3L-17 94L-19 240" fill="none" stroke="#1a0b05" stroke-width="2" transform="translate(-1 2)"/>
+   <path d="M-29.5 -3L-17 94L-19 240" fill="none" stroke="#ffeacb" stroke-width="1.08"/></g><g transform="scale(-1 1)"><use href="#pltuning" transform="translate(5 48)"/><use href="#plpost" transform="translate(-34.0 48)"/>
+   <path d="M-28.0 48L-28 94L-30 240" fill="none" stroke="#1a0b05" stroke-width="2" transform="translate(-1 2)"/>
+   <path d="M-28.0 48L-28 94L-30 240" fill="none" stroke="#ffeacb" stroke-width="1.08"/></g><g transform="scale(1 1)"><use href="#pltuning" transform="translate(1 -54)"/><use href="#plpost" transform="translate(-37.0 -54)"/>
+   <path d="M-31.0 -54L-6 94L-8 240" fill="none" stroke="#1a0b05" stroke-width="2" transform="translate(-1 2)"/>
+   <path d="M-31.0 -54L-6 94L-8 240" fill="none" stroke="#ffe4a2" stroke-width="1.65"/></g><g transform="scale(1 1)"><use href="#pltuning" transform="translate(3 -3)"/><use href="#plpost" transform="translate(-35.5 -3)"/>
+   <path d="M-29.5 -3L-17 94L-19 240" fill="none" stroke="#1a0b05" stroke-width="2" transform="translate(-1 2)"/>
+   <path d="M-29.5 -3L-17 94L-19 240" fill="none" stroke="#ffe4a2" stroke-width="1.65"/></g><g transform="scale(1 1)"><use href="#pltuning" transform="translate(5 48)"/><use href="#plpost" transform="translate(-34.0 48)"/>
+   <path d="M-28.0 48L-28 94L-30 240" fill="none" stroke="#1a0b05" stroke-width="2" transform="translate(-1 2)"/>
+   <path d="M-28.0 48L-28 94L-30 240" fill="none" stroke="#ffe4a2" stroke-width="1.65"/></g></g></svg><div class="row brand"><svg class="coin" aria-hidden="true" viewBox="0 0 50 50" width="29" height="29" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plcoin" x2=".7" y2="1"><stop stop-color="#ffe6a5"/><stop offset=".32" stop-color="#f3c579"/><stop offset=".62" stop-color="#c99043"/><stop offset="1" stop-color="#ffdb8d"/></linearGradient></defs>
+ <circle cx="25" cy="25" r="24" fill="url(#plcoin)" stroke="#f8da98"/><circle cx="25" cy="25" r="21.5" fill="none" stroke="#885224" stroke-width=".8"/>
+ <path d="M11 23v4m4-9v14m4-18v22m4-17v12m4-20v28m4-22v16m4-13v10m4-7v4" stroke="#22392f" stroke-width="2.3" stroke-linecap="round"/></svg>Müzik Hocam</div>
+<button class="closePlan" data-act="backPlan" aria-label="Kapat"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<h1>Canlı hocanla<br><em>daha çok çal</em></h1></header>
+<main>
+<section class="benefits" aria-label="Abonelikle gelenler">
+<p><span class="center badge"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M6 18H5q-3 0-3-3V7q0-4 4-4h12q4 0 4 4v7q0 4-4 4h-7l-5 4ZM8 10v1m4-3v5m4-4v3" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Canlı hoca:</b> sesle anlatır, duruşuna ve ellerine bakar.</span></p>
+<p><span class="center badge"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M2 10v4M6 6v12M10 2v20M14 7v10M18 4v16M22 10v4" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Telefon dinler:</b> notanı, akorunu ve ritmini ölçer.</span></p>
+<p><span class="center badge"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M3 4v6h6M3 10a9 9 0 1 1 .8 6M12 7v5l3 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Kaldığın yerden:</b> hoca ilerlemeni hatırlar.</span></p>
+</section>
+<div class="plans" role="radiogroup" aria-label="Abonelik planı"><label class="card"><input type="radio" name="plan" value="Hoca" checked><span class="radio center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Hoca</b><small>ayda 45 dk canlı ders</small></span><span class="price">349,99 TL <span>/ ay</span></span></label>
+<label class="card"><input type="radio" name="plan" value="Usta" ><span class="radio center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Usta</b><small>ayda 65 dk</small></span><span class="price">499,99 TL <span>/ ay</span></span></label>
+<label class="card"><input type="radio" name="plan" value="Hoca yıllık" ><span class="radio center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Hoca yıllık</b><small>her ay 45 dk</small></span><span class="price">2.999,99 TL <span>/ yıl</span></span></label>
+</div>
+<button data-act="buy" class="primary">Aboneliği başlat <svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button data-act="extra" class="extra"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>Ek dakika al <span>· süresi dolmaz</span></button>
+<p class="free"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" xmlns="http://www.w3.org/2000/svg"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Telefonun dinlediği dersler, akort ve metronom hep ücretsiz.</p>
+</main>
+<footer><p>Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. İstediğin zaman mağazadan iptal edebilirsin.</p>
+<div class="links"><button data-act="restore">Satın alımları geri yükle</button><button data-act="terms">Kullanım Koşulları</button><button data-act="privacy">Gizlilik</button></div>${review()}</footer>
+`}
+function chord(){return `<section class="practice card" aria-label="Akor ve ritim">
+<div class="chord" role="img" aria-label="Mi minör. 2. parmak 5. telde, 3. parmak 4. telde, ikisi de 2. perdede. Diğer teller boş."><b>Em</b> · Mi minör<svg class="neck" aria-hidden="true" viewBox="-16 0 166 176"  xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x2="0" y2="1"><stop offset="0%" stop-color="#685242"/><stop offset="25%" stop-color="#efdab2"/><stop offset="50%" stop-color="#fffff4"/><stop offset="75%" stop-color="#928072"/><stop offset="100%" stop-color="#493627"/></linearGradient><linearGradient id="board" ><stop offset="0%" stop-color="#271207"/><stop offset="16%" stop-color="#643820"/><stop offset="33%" stop-color="#392216"/><stop offset="50%" stop-color="#522c1c"/><stop offset="66%" stop-color="#311808"/><stop offset="83%" stop-color="#532e1b"/><stop offset="100%" stop-color="#2d130b"/></linearGradient><linearGradient id="line" x2="0" y2="1"><stop offset="0%" stop-color="#bc9360"/><stop offset="50%" stop-color="#fdf2c9"/><stop offset="100%" stop-color="#d2b177"/></linearGradient><linearGradient id="pearl" x2="0" y2="1"><stop offset="0%" stop-color="#fff4bf"/><stop offset="100%" stop-color="#e6ab53"/></linearGradient><clipPath id="cut"><rect x="3" y="24" width="144" height="130" rx="4"/></clipPath></defs>
+ <g clip-path="url(#cut)"><rect x="3" y="24" width="144" height="130" fill="url(#board)"/>
+ <g opacity=".52" transform="translate(75 78)"><g fill="none"><path d="M18 18q-0.6 43 -0.3 87t-0.3 87M33 23q0.2 43 0.1 87t0.1 87M37 0q4.2 43 2.1 87t2.1 87M-74 -66q6.0 43 3.0 87t3.0 87M39 -56q3.0 43 1.5 87t1.5 87M-52 -44q-0.8 43 -0.4 87t-0.4 87M-43 -70q0.0 43 0.0 87t0.0 87M23 -49q2.0 43 1.0 87t1.0 87M77 -80q-2.6 43 -1.3 87t-1.3 87M-65 -6q-1.0 43 -0.5 87t-0.5 87M-9 -57q3.4 43 1.7 87t1.7 87M41 -34q3.8 43 1.9 87t1.9 87M-43 -46q5.4 43 2.7 87t2.7 87M-43 -69q-5.6 43 -2.8 87t-2.8 87M27 10q-5.4 43 -2.7 87t-2.7 87M-3 -40q-2.0 43 -1.0 87t-1.0 87M-42 -41q-4.4 43 -2.2 87t-2.2 87M67 -63q0.4 43 0.2 87t0.2 87" stroke="#ffe0a2" opacity="0.26" stroke-width="0.48"/><path d="M22 -9q-0.4 43 -0.2 87t-0.2 87M3 23q-4.0 43 -2.0 87t-2.0 87M-47 -51q2.8 43 1.4 87t1.4 87M-12 -40q-5.0 43 -2.5 87t-2.5 87M-59 -9q-3.2 43 -1.6 87t-1.6 87M-6 -58q-2.2 43 -1.1 87t-1.1 87M-49 20q1.4 43 0.7 87t0.7 87M-2 -59q4.0 43 2.0 87t2.0 87M9 -71q-3.8 43 -1.9 87t-1.9 87M72 -48q-1.0 43 -0.5 87t-0.5 87M-64 16q-3.0 43 -1.5 87t-1.5 87M10 -1q0.4 43 0.2 87t0.2 87M-19 -56q2.4 43 1.2 87t1.2 87M-38 -14q5.4 43 2.7 87t2.7 87M67 -7q1.2 43 0.6 87t0.6 87M-54 9q5.0 43 2.5 87t2.5 87M-24 -79q0.4 43 0.2 87t0.2 87M-10 13q3.0 43 1.5 87t1.5 87" stroke="#2e0d04" opacity="0.26" stroke-width="0.48"/><path d="M-10 -24q-0.2 43 -0.1 87t-0.1 87M25 -11q2.0 43 1.0 87t1.0 87M-45 8q-5.4 43 -2.7 87t-2.7 87M-37 -21q-5.6 43 -2.8 87t-2.8 87M16 -48q-2.0 43 -1.0 87t-1.0 87M-67 -42q1.0 43 0.5 87t0.5 87M-72 11q5.8 43 2.9 87t2.9 87M3 -21q3.8 43 1.9 87t1.9 87M24 -8q-0.2 43 -0.1 87t-0.1 87M3 -43q-4.8 43 -2.4 87t-2.4 87M44 -8q-6.0 43 -3.0 87t-3.0 87M44 29q-1.0 43 -0.5 87t-0.5 87M66 -61q1.6 43 0.8 87t0.8 87M48 -38q-2.6 43 -1.3 87t-1.3 87M-58 -22q-2.4 43 -1.2 87t-1.2 87M-3 -14q-3.2 43 -1.6 87t-1.6 87M-14 -82q2.0 43 1.0 87t1.0 87M37 -52q-3.4 43 -1.7 87t-1.7 87" stroke="#ffe0a2" opacity="0.13" stroke-width="0.9"/><path d="M21 -33q3.8 43 1.9 87t1.9 87M39 -33q-0.8 43 -0.4 87t-0.4 87M12 -16q-0.2 43 -0.1 87t-0.1 87M7 -43q2.4 43 1.2 87t1.2 87M-2 -71q1.6 43 0.8 87t0.8 87M-28 -46q1.0 43 0.5 87t0.5 87M59 -39q-1.2 43 -0.6 87t-0.6 87M22 13q3.6 43 1.8 87t1.8 87M78 -79q0.4 43 0.2 87t0.2 87M-21 -43q-2.2 43 -1.1 87t-1.1 87M14 2q1.8 43 0.9 87t0.9 87M-68 -31q4.0 43 2.0 87t2.0 87M-18 -54q-1.8 43 -0.9 87t-0.9 87M17 -51q-4.0 43 -2.0 87t-2.0 87M-78 -71q2.2 43 1.1 87t1.1 87M-69 -48q-2.6 43 -1.3 87t-1.3 87M49 11q-5.4 43 -2.7 87t-2.7 87M-57 -56q-4.2 43 -2.1 87t-2.1 87" stroke="#2e0d04" opacity="0.13" stroke-width="0.9"/><path d="M-3 24q-1.2 43 -0.6 87t-0.6 87M28 -26q5.0 43 2.5 87t2.5 87M-17 -8q-4.6 43 -2.3 87t-2.3 87M-20 -82q0.2 43 0.1 87t0.1 87M21 -64q-0.2 43 -0.1 87t-0.1 87M29 -48q5.2 43 2.6 87t2.6 87M-67 -44q5.8 43 2.9 87t2.9 87M75 -28q-3.8 43 -1.9 87t-1.9 87M-26 -39q-1.6 43 -0.8 87t-0.8 87M-10 -44q4.6 43 2.3 87t2.3 87M-73 13q-1.4 43 -0.7 87t-0.7 87M76 19q5.0 43 2.5 87t2.5 87M4 14q-4.4 43 -2.2 87t-2.2 87M-26 -71q-5.4 43 -2.7 87t-2.7 87M67 -42q-3.4 43 -1.7 87t-1.7 87M62 8q1.4 43 0.7 87t0.7 87M-32 -73q-4.4 43 -2.2 87t-2.2 87M17 21q1.6 43 0.8 87t0.8 87" stroke="#ffe0a2" opacity="0.075" stroke-width="2.6"/><path d="M-38 -68q4.0 43 2.0 87t2.0 87M42 -28q1.0 43 0.5 87t0.5 87M-71 -70q5.6 43 2.8 87t2.8 87M-75 8q-4.0 43 -2.0 87t-2.0 87M37 -68q-4.8 43 -2.4 87t-2.4 87M27 24q0.2 43 0.1 87t0.1 87M64 -7q4.4 43 2.2 87t2.2 87M9 17q2.2 43 1.1 87t1.1 87M-14 -38q4.0 43 2.0 87t2.0 87M-70 -30q-4.8 43 -2.4 87t-2.4 87M54 -22q4.0 43 2.0 87t2.0 87M-18 -34q0.6 43 0.3 87t0.3 87M17 -59q-5.4 43 -2.7 87t-2.7 87M0 -74q0.0 43 0.0 87t0.0 87M-57 -14q0.4 43 0.2 87t0.2 87M-53 8q-0.4 43 -0.2 87t-0.2 87M69 -50q-0.0 43 -0.0 87t-0.0 87M-17 -3q-1.8 43 -0.9 87t-0.9 87" stroke="#2e0d04" opacity="0.075" stroke-width="2.6"/></g></g>
+ <path d="M5 24V160M145 24V160" stroke="#c7915c" stroke-width="3"/>
+ <circle cx="75" cy="111" r="4.2" fill="#eddcba"/><rect x="5" y="60" width="140" height="2.5" fill="#a98f68"/><rect x="5" y="92" width="140" height="2.5" fill="#a98f68"/><rect x="5" y="122" width="140" height="2.5" fill="#a98f68"/><rect x="5" y="150" width="140" height="2.5" fill="#a98f68"/><rect x="3" y="24" width="144" height="6" fill="#f6e4b8" stroke="#846142"/></g><path stroke="#130905" opacity=".68" stroke-width="2" d="M16.5 28V154"/><path stroke="#f6e7bd" stroke-width="2.1" d="M15 24V154"/><circle fill="none" cx="15" cy="13" r="5.2" stroke="var(--ink)" stroke-width="1.9"/><path stroke="#130905" opacity=".68" stroke-width="2" d="M40.5 28V154"/><path stroke="#f6e7bd" stroke-width="1.8900000000000001" d="M39 24V154"/><circle cx="39" cy="78" r="12" fill="#2b1003"/><circle cx="39" cy="77" r="10.85" fill="url(#pearl)" stroke="#ffe5a1"/><text fill="#381c08" x="39" y="82" font-size="15" font-weight="750" text-anchor="middle">2</text><path stroke="#130905" opacity=".68" stroke-width="2" d="M64.5 28V154"/><path stroke="#f6e7bd" stroke-width="1.6800000000000002" d="M63 24V154"/><circle cx="63" cy="78" r="12" fill="#2b1003"/><circle cx="63" cy="77" r="10.85" fill="url(#pearl)" stroke="#ffe5a1"/><text fill="#381c08" x="63" y="82" font-size="15" font-weight="750" text-anchor="middle">3</text><path stroke="#130905" opacity=".68" stroke-width="2" d="M88.5 28V154"/><path stroke="#f6e7bd" stroke-width="1.4700000000000002" d="M87 24V154"/><circle fill="none" cx="87" cy="13" r="5.2" stroke="var(--ink)" stroke-width="1.9"/><path stroke="#130905" opacity=".68" stroke-width="2" d="M112.5 28V154"/><path stroke="#f6e7bd" stroke-width="1.2600000000000002" d="M111 24V154"/><circle fill="none" cx="111" cy="13" r="5.2" stroke="var(--ink)" stroke-width="1.9"/><path stroke="#130905" opacity=".68" stroke-width="2" d="M136.5 28V154"/><path stroke="#f6e7bd" stroke-width="1.05" d="M135 24V154"/><circle fill="none" cx="135" cy="13" r="5.2" stroke="var(--ink)" stroke-width="1.9"/><g font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle"><text x="15" y="172">6</text><text x="39" y="172">5</text><text x="63" y="172">4</text><text x="87" y="172">3</text><text x="111" y="172">2</text><text x="135" y="172">1</text><text x="-8" y="83">2.</text></g></svg></div>
+<div class="rhythm">
+<div class="beats" aria-label="Dört aşağı vuruş"><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>1</span><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>2</span><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>3</span><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>4</span></div>
+<div class="between tempo"><button aria-label="Tempoyu düşür" data-act="emtempo:-1"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg"><path stroke="currentColor" stroke-width="2" d="M4 12h16"/></svg></button><span><b id="tempo">${emBpm}</b> <small>vuruş/dk</small></span><button aria-label="Tempoyu yükselt" data-act="emtempo:1"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16M12 4v16" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<button class="metro" data-act="emclick" aria-pressed="${emClick}"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg"><path d="M10 3h4l5 18H5ZM6 17h12m-6 0 7-12m-3 2 3 2" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>Metronom<span class="switch"></span></button></div>
+</section>`}
+function piano(){
+ return `<g transform="translate(63 16) scale(.91)">
+ <path fill="url(#lacquer)" stroke="#251913" stroke-width="4" d="M63 291L84 287L82 394H70ZM356 332H385L375 436H361ZM492 231L512 219L508 332H499Z"/>
+ <path d="M70 394h13v8H70zM360 435h16v8h-16zM499 332h10v7h-10zM204 298l7 63 46 7 3-62" fill="url(#gold)"/>
+ <path d="M56 212L124 167Q225 99 347 141Q389 150 452 136Q556 115 541 186L536 236L384 350 50 303Z" fill="url(#lacquer)" stroke="#321a0e" stroke-width="5"/>
+ <path d="M57 210L229 155Q304 131 356 147Q419 162 467 142Q531 130 538 169L386 269Z" fill="url(#gold)" stroke="#24120c" stroke-width="7"/>
+ ${repeat(21,i=>path('M'+(124+i*12)+' '+(219+i*1.7)+'l129 -73','stroke="#552d12" stroke-width="2"'))}
+ <path d="M48 210L469 12Q530-4 532 25Q501 107 461 132L388 262Z" fill="url(#lacquer)" stroke="#130b08" stroke-width="5"/>
+ <path d="M59 208L465 17Q513 1 526 18L392 122Z" fill="#faf0dc" opacity=".13"/>
+ <path d="M61 210L383 258M386 261L527 27" stroke="#eeb657" stroke-width="3"/>
+ <path d="M103 246L232 155" stroke="#2b180b" stroke-width="10"/>
+ <path d="M85 203L418 250L405 299L71 254Z" fill="url(#lacquer)" stroke="#28180d" stroke-width="7"/>
+ <path d="M64 237L402 284M48 296L380 342" stroke="#c98940" stroke-width="3"/>
+ <g transform="matrix(1 .14 -.77 .77 93 242)">
+ ${repeat(40,i=>`<rect x="${i*7.55}" width="7.5" height="54" fill="url(#ivory)" stroke="#29180b" stroke-width=".9"/>`)}
+ ${repeat(39,i=>[2,6].includes(i%7)?'':`<rect x="${i*7.55+5}" y="-1" width="5.5" height="33" rx="1" fill="#100b09" stroke="#48352a"/>`)}</g>
+ <path d="M104 223L395 264M223 248l28 4" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M40 282v-37l49-33v31l-30 39v17H42ZM365 327v-28l48-34v29l-27 33v20h-21Z" fill="url(#lacquer)"/>
+ </g>`
+}
+function bodyShape(id,paint){
+ return `<use href="#${id}" transform="translate(-8 10)" fill="url(#side)" stroke="#200e05" stroke-width="7"/>
+ <use href="#${id}" fill="url(#${paint})" stroke="#2d1006" stroke-width="7"/>
+ <use href="#${id}" fill="url(#figure)" opacity=".54"/>
+ <use href="#${id}" fill="url(#rim)" stroke="#ffdda1" stroke-width="2.6"/>
+ <use href="#${id}" transform="scale(.96)" fill="none" stroke="#441608" stroke-width="2.8"/>`
+}
+function instrumentArt(i){
+ if(i===0)return '<use href="#guitar" transform="translate(222 224) rotate(61) scale(.79)"/>';
+ if(i===2)return piano();
+ const violin=i===3, bass=i===5, saz=i===1;
+ const n=saz?7:4, y=saz?-516:bass?-486:-325, w=saz?15:bass?23:violin?17:26;
+ let body=bodyShape(['','saz','','fiddle','uke','bass'][i],['','maple','','mahogany','mahogany','sunburst'][i]);
+ const end=violin?-13:saz?-186:-52;
+ const neck=`<path d="M-${w} ${y}H${w}L${w+6} ${end}H-${w+6}Z" fill="url(#${saz?'maple':violin?'lacquer':'neck'})" stroke="#2b1408" stroke-width="4"/>
+ ${violin?'':repeat(saz?25:17,j=>{const t=1-Math.pow(1-j/(saz?25:17),1.35),b=w+t*6;return path('M-'+b+' '+(y+t*(end-y))+'h'+2*b,'stroke="'+(saz?'#5f260d':'url(#wire)')+'" stroke-width="'+(j?2.5:6)+'"')+(j%3===2&&!saz?circle(0,y+t*(end-y)-6,3,'fill="#fff6b7"'):'')})}`;
+ let detail=violin?`<use href="#fHole"/><use href="#fHole" transform="scale(-1 1)"/>
+ <path d="M-16 175L-24 69Q0 52 24 69L13 175Z" fill="url(#lacquer)" stroke="#160d09" stroke-width="3"/>
+ <path d="M-32 7Q0-3 32 7V17H-32Z" stroke="#612e0e" fill="#ffdd95" stroke-width="3"/>
+ <ellipse cx="-48" cy="150" rx="46" ry="27" transform="rotate(17 -48 150)" fill="url(#lacquer)" stroke="#281004" stroke-width="5"/>`:
+ bass?`<path d="M-12-82Q21-34 65-100C73-23 76 43 74 71L35 55H-52V-42Z" fill="#f9e1bc" stroke="#411707" stroke-width="3"/>
+ <rect x="-47" width="90" height="26" rx="4" fill="#15100e"/><rect x="-46" y="67" width="88" height="21" rx="4" fill="#130e0d"/>
+ <rect x="-38" y="114" width="74" height="32" fill="url(#wire)"/>${repeat(3,j=>circle(66,80+26*j,10,'fill="url(#metal)" stroke="#1c0805" stroke-width="3"'))}`:
+ saz?`<path d="M-18-522H18V-511H-18Z" fill="url(#ivory)" stroke="#512207" stroke-width="2"/>
+ <path d="M-55 84H55L60 101H39Q34 93 28 101H-28Q-34 93-39 101H-60Z" fill="url(#neck)" stroke="#462008" stroke-width="2"/>
+ <path d="M-51 86H51" stroke="#fff0ca" stroke-width="4"/>
+ <path d="M-39 141H39L31 161H-31Z" fill="url(#bridge)" stroke="#3e1407" stroke-width="3"/><path d="M-86-34Q-30-140-17-153M86-34Q30-140 17-153" fill="none" stroke="#62320e" stroke-width="3"/><path d="M-85 5Q-123 96-49 119" fill="none" stroke="#fff4cc" stroke-width="6" opacity=".66"/>`:
+ `<circle r="51" fill="#411805" stroke="#ffc980" stroke-width="4"/><circle r="47" fill="none" stroke="#ffdfb3" stroke-dasharray="3 3" stroke-width="5"/><circle r="40" fill="url(#hole)" stroke="#eead55" stroke-width="2"/><rect x="-57" y="110" width="114" height="27" rx="4" fill="url(#neck)"/><path d="M-33 119H33" stroke="#fff4cc" stroke-width="6"/>`;
+ const head=`<g transform="translate(0 ${y})"><path d="M-${w} 0L-${w+6}-80Q0-92 ${w+6}-80L${w} 0Z" fill="url(#${bass||saz?'maple':'neck'})" stroke="#391806" stroke-width="4"/>
+ ${repeat(n,j=>`<use href="#peg" transform="translate(0 ${-13-(bass||saz?j*10:Math.floor(j/2)*43)}) scale(${j%2||bass?1:-1} 1)"/>`)}
+ ${violin?'<circle cy="-89" r="24" fill="url(#mahogany)" stroke="#461709" stroke-width="6"/><circle cy="-89" r="12" fill="url(#mahogany)" stroke="#602509" stroke-width="5"/>':''}</g>`;
+ const wires=repeat(n,j=>{
+  if(saz){
+   const x=[-12,-9,-2,1,8,11,14][j],b=[-32,-25,-7,0,18,25,32][j];
+   const d='M'+(j%2?16:-16)+' '+(y-13-j*10)+'L'+x+' '+y+'L'+b+' 86V150';
+   return path(d,'fill="none" stroke="#3d1b09" stroke-width="4"')+path(d,'fill="none" stroke="#fff4d2" stroke-width="1.6"')+circle(b,150,2.7,'fill="#ffe198"');
+  }
+  let x=(j/(n-1)-.5);return path('M'+(x*w*1.5)+' '+y+'L'+(x*(violin?29:53))+' '+(violin?80:131),'stroke="#fff0c6" stroke-width="'+(bass?3-j*.38:1.6)+'"')});
+ const trans=['','translate(171 272) rotate(57) scale(.76)','','translate(246 252) rotate(51) scale(.87)','translate(249 232) rotate(54) scale(.89)','translate(201 279) rotate(55) scale(.76)'][i];
+ return `<g transform="${trans}">${body+head+neck+detail+wires}</g>`
+}
+function engraving(i){
+ return `<svg class="engrave" aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">${instrumentArt(i)}</svg>`
+}
+
+const disclosure="Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.";
+const names=['Mi','La','Re','Sol','Si','Mi'], pitches=['E2','A2','D3','G3','B3','E4'], hz=[82.407,110,146.832,195.998,246.942,329.628];
+const instructions=['Dik otur, gitarı sağ bacağına koy.','Penayı tut, ucu 2–3 mm çıksın.','Kalın Mi telini çal, ibreyi ortaya getir.','En kalın tele bir kez vur.','Her vuruşta kalın Mi’yi aşağı çal.'];
+const spoken=['Sandalyenin önüne, sırtın dik otur. Gitarın belini sağ bacağına koy.','Penayı başparmakla işaret parmağının yanı arasında tut. Penan yoksa başparmağınla çal.','Kalın telden başla: teli çal, ibre ortaya gelene kadar burguyu yavaşça çevir.','En kalın telden başla, inceye doğru her tele bir kez vur: Mi, La, Re, Sol, Si, Mi.','Kalın Mi telini metronomla her vuruşta bir kez aşağı çal.'];
+const statuses={connect:'Hoca bağlanıyor…',talk:'Hoca konuşuyor',listen:'Hoca dinliyor',think:'Hoca düşünüyor',ready:'Sıra sende',demo:'Hoca çalıyor',duet:'Birlikte çalıyorsunuz',phone:'Telefon dinliyor',judge:'Dinlediklerim değerlendiriliyor…',good:'Çok iyi',near:'Yaklaştın',bad:'Bir daha deneyelim',silent:'Ses duyulmadı',pause:'Duraklatıldı',mute:'Mikrofon kapalı',camera:'Kamera açık',expired:'Canlı hoca süren bitti',tune:'Akort',tuned:'Akort tamam',suggest:'Akort önerisi'};
+const routes=[
+ ['acilis','Çalgı seçimi'],['izin','İzin'],['ana','Çalış'],['ayarlar','Ayarlar'],['kesfet','Keşfet'],['araclar','Araçlar'],
+ ...steps.map((s,i)=>['adim-'+(i+1),(i+1)+'. '+s.baslik,'ready',i]),
+ ['baglaniyor',statuses.connect,'connect',0],['konusuyor',statuses.talk,'talk'],['dinliyor',statuses.listen,'listen'],['dusunuyor',statuses.think,'think'],
+ ['dinle',statuses.demo,'demo'],['birlikte',statuses.duet,'duet'],['sen-cal',statuses.phone,'phone'],['degerlendirme',statuses.judge,'judge'],
+ ['cok-iyi',statuses.good,'good'],['yaklastin',statuses.near,'near'],['tekrar',statuses.bad,'bad'],['akort-onerisi',statuses.suggest,'suggest'],
+ ['ses-yok',statuses.silent,'silent'],['duraklatildi',statuses.pause,'pause'],['mikrofon-kapali',statuses.mute,'mute'],
+ ['kamera',statuses.camera,'camera',0],['yakin','Yakından göster','camera',1],['arka-kamera','Arka kamera','camera',0],['durus','Duruşuma bak','camera',0],['son-dakika','1 dakika kaldı','talk'],
+ ['sure-bitti',statuses.expired,'expired'],['hocasiz','Hocasız ders','ready'],['akort','Akort ölçümü','tune',2],['akort-tamam',statuses.tuned,'tuned',2],
+ ['ritim','Metronomla düz vuruş · Sen çal','phone',4],['ritim-sonuc','Ritim sonucu','good',4],['ayrinti','Adım ayrıntıları','ready',1],['kendine-bak','Kendine bak','ready',1],['takilirsan','Takılırsan','ready',1],['bildir','Bildir','ready'],['bitir','Dersi bitir','ready'],['son','Ders bitti'],['akor-em','Ders 2 · Em: dört aşağı vuruş'],['plan','Plan seç'],['metronom','Metronom'],['akort-keman','Akort · Keman']
+];
+const alias={'calgi-secimi':'acilis','secim':'acilis','ders':'konusuyor','ana-ekran':'ana','hoca-caliyor':'dinle','telefon':'sen-cal','sonuc':'yaklastin','bir-daha':'tekrar','sessiz':'ses-yok','duraklat':'duraklatildi','mikrofon':'mikrofon-kapali','kamera-acik':'kamera','1-dakika':'son-dakika','bitti':'son','ders-sonu':'son','ders-bitti':'son','birlikte-cal':'birlikte','degerlendiriliyor':'degerlendirme'};
+let page,step,phase,live,seconds,accepted,done,hold,paused,muted,camera,zoom,rear,turn,beat,mode,misses,wrong,returnStep,feedback,returnPage,used,elapsed,help;
+let timeout, audio, metronome=false, metTimer, dark=false;
+function reset(){
+  page='acilis';step=0;phase='ready';live=true;seconds=300;done=new Set();accepted=false;paused=muted=camera=zoom=rear=false;
+  turn=beat=mode=misses=used=elapsed=0;wrong=[];returnStep=null;feedback='';help=false;returnPage='acilis';
+}
+const slug=s=>s.toLocaleLowerCase('tr').replace(/[ıİ]/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function jump(id,freeze=false){
+  stopSounds(); closeSheet(false); reset();resetExtra();
+  const key=slug(id);
+  const r=routes.find(r=>r[0]===key)||routes.find(r=>slug(r[1])===key||r[0]===alias[key])||routes[0];
+  const [dest,,state,index=3]=r;
+  hold=freeze;
+  window.scrollTo(0,0);
+  if(!state){
+    page=dest;
+    if(dest==='akor-em'){em=true;live=accepted=true;seconds=240;page='ders';phase='talk';emCam=true}
+    if(['araclar','metronom','akort-keman'].includes(dest)){page='araclar';tab=+(dest==='metronom');tuneIndex=dest==='akort-keman'?1:0}
+    if(dest==='plan')origin='ayarlar';
+    if(page==='ana'){step=3;done=new Set([0,1,2]);used=240;seconds=300}
+    if(page==='son'){done=new Set([0,1,2,3,4]);step=4;used=600;seconds=0}
+  }else{
+    page='ders';step=index;phase=state;live=dest!=='hocasiz'&&state!=='expired';accepted=live;
+    seconds=dest==='son-dakika'?60:state==='expired'?0:state==='connect'?300:240;
+    for(let j=0;j<step;j++)done.add(j);
+    if(state==='pause'){phase='ready';paused=true}
+    if(state==='mute'){phase='ready';muted=true}
+    if(state==='camera'){
+      phase='ready';camera=true;zoom=dest==='yakin';rear=dest==='arka-kamera';
+      if(dest==='durus')feedback='Omuzlarını gevşet, sapı biraz kaldır.';
+    }
+    if(['judge','good','near','bad','suggest','phone','duet','demo','silent'].includes(state)){
+      mode=state==='demo'?0:state==='duet'?1:2;
+      beat=state==='phone'||state==='duet'?(step===4?6:3):0;
+      wrong=step===4||['good','demo','duet'].includes(state)?[]:state==='bad'?[1,2,4]:[2];
+      misses=state==='suggest'?2:['bad','near'].includes(state)?1:0;
+      turn=state==='suggest'?2:['phone','demo','duet','silent'].includes(state)?0:1;
+    }
+    if(state==='good')done.add(step);
+    if(state==='tune')beat=1;
+    if(['talk','listen','think'].includes(state)&&step===3)mode=2;
+    if(state==='listen'||state==='think')help=true;
+  }
+  render();
+  if(['ayrinti','bildir','bitir'].includes(dest))openSheet(dest);
+  if(['kendine-bak','takilirsan'].includes(dest))openSheet('ayrinti',dest==='kendine-bak'?1:2);
+}
+function address(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  dark=q.get('koyu')==='1';
+  jump(q.get('d')||'acilis',q.has('d'));
+}
+let selectionFrom='';
+function start(){
+  return `<header class="between mast">${selectionFrom?btn("page:"+selectionFrom,icon("back",18),"","Geri"):brand()}${btn('lang',icon('world',17)+'Türkçe'+icon('down',15))}</header>
+  <h1>Ne çalmak istiyorsun?</h1><section>${instruments.map((name,i)=>btn('instrument:'+i,engraving(i)+'<span>'+name+icon('next',16)+'</span>','instrument')).join('')}</section>
+  ${btn('find','Bana uygun olanı bul'+icon('arrow',22),'primary spread')}
+  ${btn('catalog',icon('world',19)+'Dünyanın 130 enstrümanına bak','blue world full')}
+  <footer class="between muted"><span>Canlı hocayla ilk 5 dakika ücretsiz <b>18+</b></span>${review()}</footer>`;
+}
+function permit(){
+  return `<header class="mast between">${btn('cancel',icon('back',23),'','Geri')}${review()}</header>
+  <article><h1>Hocan seni bekliyor.</h1>
+  <p class="intro">Canlı hocayla ilk 5 dakika ücretsiz. Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.</p>
+  <p class="legal">${disclosure}</p>
+  ${btn('privacy','Gizlilik politikası','policy')}
+  <section class="age"><b>18+</b> <p>Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.</p></section>
+  </article><div class="push">${btn('accept','18 yaşından büyüğüm, kabul ediyorum','primary consent full')}${btn('cancel','Vazgeç','full cancel')}</div>`;
+}
+function end(){
+  const complete=done.size===5;
+  return `<header class="mast between">${brand()}${review()}</header><h1>Ders bitti</h1>
+  <p class="intro">${lessons[0]}<br><strong>${done.size}/5 alıştırma tamam</strong></p>
+  <div class="summaryHero">${engraving(0)}</div>
+  <section class="next"><span class="muted">${complete?'Sonraki ders':'Kaldığın adım'}</span><h3>${complete?lessons[1]:steps[step].baslik}</h3>
+  ${btn(complete?'lesson:1':'resume',(complete?'Sonraki derse bak':'Devam et')+icon('arrow'),'outline')}</section>
+  <div class="push">${btn('page:ana','Çalış’a dön'+icon('arrow'),'primary spread')}<div style="height:32px"></div></div>`;
+}
+
+
+const playing=()=>['duet','demo','phone'].includes(phase);
+const result=()=>['good','near','bad','suggest'].includes(phase);
+const total=()=>step===4?16:6;
+const title=()=>camera&&!paused&&!muted?'Kamera açık':phase==='phone'||phase==='tune'?'Alıştırma':live?'Yapay zekâ hoca':'Hocasız ders';
+function command(t){
+  return '<h2 class="command '+(t.length>32?'long':'')+'">'+t.replace('2–3 mm','<span class="number">2–3 mm</span>')+'</h2>';
+}
+function modes(next){
+  return '<div class="modes" aria-label="Çalışma biçimi">'+['Dinle','Birlikte','Sen çal'].map((t,i)=>{
+    const selected=i===next;
+    return btn('mode:'+i,'<span>'+ (i+1)+'</span>'+t,'',t,'aria-pressed="'+selected+'"');
+  }).join('')+'</div>';
+}
+function board(options={}){
+  const {showAll=false,plain=false}=options;
+  const rhythm=step===4,tuning=step===2;
+  const current=rhythm?0:Math.min(beat,5),showHeard=phase==='phone'&&!plain;
+  // beat sıradaki vuruş. Ölçüm ve işaretler yalnız biten vuruşlara ait.
+  const last=beat-1, missed=wrong.includes(last);
+  const heard=rhythm?0:missed?(last+1)%6:last;
+  const label=showAll?(rhythm?'Vuruşların':'Çaldığın teller'):rhythm?'6. tel · Mi (E2)':'Hedef';
+  const right=showAll?(rhythm?'4 ölçü':'Kalından inceye'):rhythm?('Ölçü '+(Math.floor(beat/4)+1)+'/4 · '+(beat%4+1)+'/4'):(6-current)+'. tel · '+names[current]+' ('+pitches[current]+')';
+  const strings=repeat(6,i=>{
+    const mark=!rhythm&&(showAll||i<beat&&(showHeard||phase==='duet'||tuning));
+    const bad=mark&&!tuning&&phase!=='duet'&&wrong.includes(i);
+    const active=!showAll&&i===current;
+    const state=bad?'wrong':mark?'correct':'';
+    return `<span class="string ${state} ${active?'current':''}" aria-label="${6-i}. tel ${names[i]}${mark?bad?', yanlış':phase==='duet'?', çalındı':', doğru':active?', hedef':''}"><i style="width:${4.5-i*.5}px"></i>${mark?icon(bad?'cross':'ok',19):''}<span>${6-i} · ${note(i)}</span></span>`;
+  });
+  const beats=rhythm?'<div class="measure">'+repeat(4,i=>'<span>'+repeat(4,j=>{
+    const n=i*4+j;
+    return '<i class="'+((showAll||n<beat&&showHeard)&&wrong.includes(n)?'late':showAll||n<beat?'past':n===beat?'now':'')+'"></i>';
+  })+'</span>')+'</div>':'';
+  const reading=showHeard?`<div class="between reading"><span>Duyulan nota${!rhythm&&beat?' ('+(6-last)+'. tel)':''}</span><b class="${missed?'wrong':'blue'}">${beat?names[heard]+' ('+pitches[heard]+') · '+(missed?'Yanlış':'Doğru'):'—'}</b></div>`:'';
+  const neck=rhythm&&showAll?'':`<div class="strings${left?' reverse':''}">${strings}</div>`;
+  const inside=`<div class="between"><span class="muted">${label}</span><b class="blue">${right}</b></div>${neck}${beats}${reading}`;
+  return !plain&&(playing()||phase==='tune')?btn('advance',inside,'board','Vuruşu ilerlet · '+right):'<div class="board">'+inside+'</div>';
+}
+function meter(){
+  const cents=[-21,14,-17,19,-13,16][beat];
+  const val=elapsed?0:cents;
+  return `<div class="tuner">
+    <svg viewBox="0 0 300 64" role="img" aria-label="${val} sent">
+      <path d="M15 56Q150-38 285 56" fill="none" stroke="var(--line)"/>
+      ${repeat(31,i=>path('M150 9v'+(i%5===0?15:7),'stroke="'+(i===15?'currentColor':'var(--gray)')+'" transform="rotate('+((i-15)*2.27)+' 150 245)"'))}
+      <path d="M150 4V37" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      <g font-size="14" font-weight="600" fill="var(--sub)"><text x="3" y="32">Pes</text><text x="297" y="32" text-anchor="end">Tiz</text></g>
+      <path d="M150 60V7" transform="rotate(${val*1.65} 150 60)" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="59" r="5" fill="currentColor"/>
+    </svg><b class="blue">${val?((val>0?'+':'')+val+' sent · '+(val>0?'Biraz gevşet':'Biraz ger')):'0 sent · Akort doğru'}</b></div>`;
+}
+function still(){
+  return step<2?study(step):board({plain:true});
+}
+function resultView(){
+  const rhythm=step===4, count=total()-wrong.length;
+  const rating=phase==='suggest'?'near':phase;
+  const score={near:83,good:100,bad:50}[rating];
+  const action=rating==='good'&&phase!=='suggest'?'next':'retry';
+  const label=action==='next'?'Sonraki':'Tekrar çal';
+  const tip=phase==='suggest'?'İki turda da 4. tel yerine 3. tel duyuldu. 4. tele (Re) vur.':rhythm?'Aşağı vuruşları aynı aralıkla sürdür.':wrong.length>1?'Yanlış teller: '+wrong.map(i=>(6-i)+'. tel ('+names[i]+')').join(', ')+'.':wrong.length?'Re yerine Sol duyuldu':'Altı teli de sırayla çaldın.';
+  return `${coach(live?'Ders değerlendirmesi':'Ölçüm sonucu',action,label)}
+  ${command(statuses[rating])}
+  <div><div class="score">Puan ${score}/100</div><p>${count}/${total()} ${rhythm?'vuruş zamanında':'nota doğru'}</p>${phase==='suggest'?'':'<p>'+tip+'</p>'}
+  <p class="muted">Zamanlama: ortalama ${rating==='good'?42:rating==='bad'?145:80} ms sapma</p>
+  ${phase==='suggest'?'<p class="blue">'+tip+'</p>':''}</div>
+  ${board({showAll:true})}
+  ${phase==='suggest'?btn('retune','Tel doğruysa akorda bak','blue full'):''}
+  <div class="pair">${btn('retry','Tekrar çal',action==='retry'?'primary':'outline')}${btn('next','Sonraki'+icon('arrow',18),action==='next'?'primary':'outline')}</div>
+  <div class="pair">${btn('mode:0','Dinle','blue')}${btn('mode:1','Birlikte çal','blue')}</div>`;
+}
+function stage(){
+  if(paused||muted){
+    const key=paused?'pause':'mute',action=paused?'pause':'mic',label=paused?'Devam':'Mikrofonu aç';
+    return coach(statuses[key],action,label)+command(paused?'Hazır olduğunda devam et.':'Devam etmek için mikrofonu aç.')+primary(action,label,paused?'play':'mic')+still();
+  }
+  if(camera)return cameraView();
+  if(result())return resultView();
+  const firstListen=step===3?'Önce altı boş teli dinle.':'Önce dört ölçü dinle.';
+  const text=step>=3&&mode===0?firstListen:instructions[step], status=statuses[phase];
+  if(phase==='expired')return coach('0 dk kaldı','solo','Hocasız devam et')+command(status)+'<p class="notice">Kaldığın adımdan kendi başına devam edebilirsin.</p>'+primary('plan','Plan seç')+btn('solo','Hocasız devam et','full')+still();
+  if(phase==='silent')return coach('Telefon dinlemeyi bitirdi','retry','Tekrar çal')+command(status)+'<p class="notice">Telefon neredeyse hiç ses duymadı. Telefonu enstrümana yaklaştır ve tekrar dene.</p>'+primary('retry','Tekrar çal')+still();
+  if(phase==='judge')return coach(status)+command('Biraz bekle.')+board({showAll:true})+primary('advance','Sonucu gör');
+  if(phase==='tune')return coach('Telefon dinliyor','advance','Akordu ilerlet')+command('Teli çalarken burguyu yavaşça çevir.')+meter()+board()+primary('advance',elapsed?(beat===5?'Akordu bitir':'Sonraki tel'):'Teli kontrol et');
+  if(phase==='tuned')return coach(status,'next','Devam et')+command('Altı tel de akortlu.')+'<p class="notice">Tüm teller ±10 sent içinde.</p>'+board({showAll:true})+primary('next',returnStep===null?'Sonraki':returnStep===-1?'Araçlara dön':'Alıştırmaya dön');
+  if(playing()){
+    const phone=phase==='phone',demo=phase==='demo';
+    const phrase=step===4?(demo?'Düz vuruşları dinle.':'Her vuruşta Mi telini aşağı çal.'):
+      demo?'Telleri sırayla dinle.':(6-beat)+'. tele bir kez vur.';
+    const hint=phone?(live?'Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.':'Telefon notalarını ölçüyor.'):demo?'Kalından inceye · 60 BPM':'Bu turda telefon ölçmez';
+    return coach(!live&&demo?'Örnek çalıyor':status,'advance','Vuruşu ilerlet')+command(phrase)+
+    '<p class="caption">'+(step===4&&demo?'4 ölçü · 60 BPM':hint)+'</p>'+board()+
+    (phone?btn('stop',icon('stop',18)+'Durdur','primary'):primary('finished',demo?'Birlikte çal':'Sen çal'))+modes(mode);
+  }
+  const label=step<2?'Hazırım':step===2?'Akorda başla':['Dinle','Birlikte çal','Sen çal'][mode];
+  const next=step<2?'next':step===2?'tune':'mode:'+mode;
+  let button,caption='',line=text;
+  if(phase==='connect'){button=primary('advance','Derse başla')}
+  else if(phase==='talk'){button=primary(next,label)+btn('interrupt',icon('cut',18)+'Sözünü kes','blue ikinci');line=feedback||text}
+  else if(phase==='think'){button=help?primary('advance','Yanıtı gör'):primary(next,label)}
+  else if(phase==='listen'){button=help?primary('advance','Sorumu bitirdim'):primary(next,label);caption=help?'Sorunu şimdi söyle.':'Sorunu söyleyebilir ya da devam edebilirsin.'}
+  else if(step<3)button=primary(next,label);
+  else {
+    button=primary(next,label);
+    line=mode===1?'Şimdi benimle çal.':text;
+    if(!live&&mode===1)line='Örnekle birlikte çal.';
+    caption='60 BPM · '+(step===3?'Kalından inceye':'4 ölçü · 16 vuruş');
+  }
+  let content=coach(status,phase==='ready'&&live?'ask':'advance',phase==='ready'&&live?'Hocaya sor':'Devam et')+
+    command(line)+(phase==='talk'&&!feedback?'<p class="say">“'+spoken[step]+'”</p>':'')+(caption?'<p class="caption">'+caption+'</p>':'')+(button||'')+still();
+  if(step>=3&&phase==='ready')content+=modes(mode);
+  if(!live&&returnStep!==-1)content+=btn('live',icon('sound',18)+'Canlı hocaya sor','blue');
+  return content;
+}
+function expire(){
+  seconds=0;phase='expired';emCam=false;live=false;camera=paused=muted=false;render();
+}
+function timeText(){return seconds===0?'0 dk kaldı':seconds<=60?'1 dakika kaldı':Math.ceil(seconds/60)+' dk kaldı'}
+Object.assign(icons,{
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ minus:'M4 12h16',volume:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14',
+ lens:'<circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M7 10h6M10 7v6"/>',
+ hand:'M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v8C19 24 9 24 6 19l-4-6q-1-4 2-3l3 3Z',
+ search:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
+ chat:'M3 4h18v13h-9l-6 5v-5H3ZM7 10h.1m4.9 0h.1m4.9 0h.1',
+ fork:'M7 2v8a5 5 0 0 0 10 0V2M12 15v7'
+});
+function study(pick){
+ const roomy=phase==='connect'||muted||paused;
+ return `<div class="study card">${pick?`<svg viewBox="0 0 332 160" preserveAspectRatio="xMidYMid slice" aria-label="Ses deliğinin üzerinde, başparmakla işaret parmağı arasından 2–3 mm çıkan pena ucu" role="img">
+ <defs>
+ <linearGradient id="finger" x1="0.3" y1="0" x2=".5" y2="1"><stop stop-color="#ffe5bf"/><stop offset=".45" stop-color="#eead79"/><stop offset=".85" stop-color="#c57142"/><stop offset="1" stop-color="#974525"/></linearGradient>
+ <linearGradient id="thumb" x1=".4" y1=".18" x2=".35" y2=".97"><stop stop-color="#ffe3b8"/><stop offset=".66" stop-color="#f6b781"/><stop offset="1" stop-color="#cb7146"/></linearGradient>
+ <linearGradient id="pick"><stop stop-color="#681f0a"/><stop offset=".47" stop-color="#d4571a"/><stop offset=".72" stop-color="#b53b0c"/><stop offset="1" stop-color="#72250a"/></linearGradient>
+ </defs>
+ <rect x="-200" y="-140" width="740" height="460" fill="url(#spruce)"/>
+ <path d="M-130-100H480V320H-130Z" transform="rotate(90 150 80)" fill="url(#figure)" opacity=".52"/>
+ <g transform="translate(151 86)">
+ <circle r="95" fill="#4c200b" stroke="#7a3b15" stroke-width="2"/><circle r="91" fill="#6c2b0b" stroke="#ffebbd" stroke-width="2"/>
+ <circle r="85" stroke="#f6b85b" fill="#361603" stroke-width="7" stroke-dasharray="3 4"/>
+ <circle r="83" stroke="#ffefb9" fill="none" stroke-width="2" stroke-dasharray="4 3"/>
+ <circle r="79" stroke="#f5bc70" fill="url(#hole)" stroke-width="4"/>
+ <path d="M-73 16A75 75 0 0 1 74-9A75 75 0 0 0-69 28Z" fill="#080402"/>
+ </g>
+ ${repeat(6,j=>`<path d="M-150 ${47+j*18}H500" stroke="#210e06" opacity=".65" stroke-width="${4.6-j*.53}"/><path d="M-150 ${45+j*18}H500" stroke="#8a531f" stroke-width="${4.2-j*.52}"/><path d="M-150 ${44+j*18}H500" stroke="#fff1c2" stroke-width="${2.6-j*.34}"/>`)}
+ <g stroke="#783a23" stroke-width="1.45" stroke-linejoin="round">
+ <path d="M-32-68L116-53Q141 -13 169 4L198 28Q215 41 203 56L176 86Q165 94 155 85L128 65L112 78L76 70L23 51Z" fill="url(#finger)"/>
+ <path d="M120 40L169 21Q180 17 190 28L201 44Q207 52 198 63L176 83Q165 91 154 82L125 69Z" fill="url(#finger)"/>
+ <path d="M106 46Q120 27 153 32Q165 33 178 45L192 61Q200 72 189 80L166 93Q154 98 144 90Q136 82 145 74L158 62L126 66Z" fill="url(#finger)"/>
+ <path d="M175 66Q179 70 179 75M180 64L183 70" stroke="#ae5630" fill="none"/>
+ <path d="M112 56C105 33 184 32 181 52C179 69 165 106 156 112Q153 114 150 111Q118 82 112 56Z" fill="url(#pick)" stroke="#ffdf8c" stroke-width="2"/>
+ <path d="M131 49Q157 37 174 49M149 105L153 108" stroke="#ffc284" fill="none"/>
+ <path d="M-50-75L83-44C94-26 103 8 118 27Q126 36 140 45L169 61C191 75 175 98 155 95Q139 93 121 85C101 78 88 83 65 73C33 59 19 41-10 29Z" fill="url(#thumb)"/>
+ <path d="M139 62Q146 55 158 61L170 68Q180 75 170 85Q166 90 155 87L139 80Q132 76 139 62Z" stroke="#c8835a" fill="#ffdab8"/>
+ <path d="M166 66Q178 75 166 86" stroke="#ffefd4" stroke-width="3.5" fill="none"/>
+ <path d="M114 58Q119 51 128 48M122 56Q127 52 131 52M78 10Q94 31 115 38" fill="none" stroke="#be7750" stroke-linecap="round"/>
+ </g>
+ <path d="M160 95H194M159 112H194M188 95V112" fill="none" stroke="#2b1408" stroke-width="4"/>
+ <path d="M160 95H194M159 112H194M188 95V112" fill="none" stroke="#ffe193" stroke-width="1.8"/>
+ <rect x="198" y="89" width="79" height="29" rx="7" fill="#331a0d" stroke="#f4c980"/>
+ <text x="237.5" y="109" text-anchor="middle" fill="#fff3ce" font-weight="600" font-size="16">2–3 mm</text></svg>`:`<svg viewBox="${roomy?'0 0 332 240':'0 0 332 160'}" role="img" aria-label="Gitarın sapı hafif yukarıda">
+ <use href="#guitar" transform="${roomy?'translate(122 131) rotate(61) scale(.43)':'translate(121 78) rotate(76) scale(.39)'}"/>
+ <path d="${roomy?'M191 160H301M191 126l109-61':'M186 115H299M186 91l112-29'}" stroke="var(--copper)" stroke-dasharray="5 4" stroke-width="1.5"/>
+ <path d="${roomy?'M278 159q0-34-20-62l-2 12m2-12 12 5':'M272 114q0-18-8-42l-4 11m4-11 10 6'}" stroke="var(--copper)" stroke-width="2" fill="none"/></svg>`}</div>`
+}
+const note=i=>letters?pitches[i][0]:names[i];
+function coach(status,action='advance',label='Devam et'){
+ const glyph=paused?'pause':muted?'mute':phase==='phone'||phase==='tune'?'mic':'sound';
+ const emblem=live&&!paused&&!muted&&glyph==='sound'?coin:icon(glyph,28);
+ return `<div class="coach row">${btn(action,emblem,'orbit',label)}
+ <div><strong>${em&&!camera&&live?'Yapay zekâ hoca':title()}</strong><span class="status" role="status">${status}</span></div></div>`
+}
+function silhouette(mini=false){
+ const mirror=rear===left;
+ return `<svg class="player" viewBox="${zoom?(mirror?'104 88 188 158':'48 88 188 158'):'-23 -12 386 332'}" preserveAspectRatio="xMidYMin ${mini?'meet':'slice'}" aria-hidden="true">
+ <g transform="${mirror?'translate(340 0) scale(-1 1)':''}">
+ <path fill="#41414e" d="M71 239Q67 224 81 216H202Q214 217 214 237L208 309H196L193 248H91L87 309H75Z"/>
+ <path fill="#585a69" d="M82 191Q113 205 174 188L216 207Q234 210 238 230L246 307H201L196 253Q167 254 150 234Q127 256 102 249L85 310H39L53 232Q56 207 82 191Z"/>
+ <path fill="#686b7c" d="M117 64L158 66L160 84C180 94 191 88 201 111L218 157L245 137L257 146Q229 201 204 193Q194 192 184 172L179 211L81 206L84 141L56 161L45 139Q57 96 81 92L113 82Z"/>
+ <path fill="#737687" d="M113 67Q103 59 106 45C99 19 120 8 139 10Q166 10 173 34L170 50L174 59L169 62L165 76Q162 85 148 82L141 89Q120 89 113 77Z"/>
+ <path fill="#535562" d="M108 61Q85 10 130 7Q151 2 166 17Q179 19 172 40L158 32L135 39L128 53Q115 42 119 59Z"/>
+ <g transform="rotate(-16 133 173)">
+ <path fill="#989bac" d="M66 171C66 135 99 116 129 133C148 145 158 130 176 137Q207 148 200 185C195 205 176 214 157 206C139 199 136 226 101 221C76 217 64 194 66 171Z"/>
+ <path fill="#838698" d="M167 161H282L298 153H328V190H298L282 183H167Z"/>
+ <path stroke="#989bac" stroke-width="3" d="M305 153V144M315 153V144M325 153V144M305 190V199M315 190V199M325 190V199"/>
+ <path stroke="#989bac" stroke-width="7" stroke-linecap="round" d="M305 143h.01M315 143h.01M325 143h.01M305 200h.01M315 200h.01M325 200h.01"/>
+ <circle cx="141" cy="172" r="18" fill="#3a3946"/>
+ <path d="M99 153V192" stroke="#444553" stroke-width="9"/>
+ <path d="M104 168H289M104 175H289" stroke="#c3c5d4" opacity=".6" stroke-width="1.5"/>
+ </g>
+ <path fill="#787b8d" d="M83 97Q67 91 52 118Q34 153 49 161C69 176 100 166 119 174L136 185Q145 190 149 184L139 174L150 179Q158 180 151 172L135 159Q126 155 114 155L72 141Q95 110 83 97Z"/>
+ <path fill="#808394" d="M230 153L237 137Q235 120 241 121L248 135L254 124Q259 118 262 125Q270 126 267 135L257 151L240 162Z"/>
+ </g></svg>`
+}
+function cameraView(){
+ return coach(feedback?'Duruş önerisi':phase==='phone'?'Telefon dinliyor':live?'Hoca dinliyor':'Ön izleme',feedback?'camera':'look',feedback?'Derse dön':'Duruşuma bak')+
+ command(feedback||(zoom?'Sağ elini kadraja al.':'Gitarı ve omuzlarını kadraja al.'))+
+ `<div class="camera">${silhouette()}<small>Kameran · ${rear?'Arka':'Ön'}</small>${btn('flip',icon('flip',22),'flip','Kamerayı çevir')}</div>`+
+ (feedback?primary('camera','Derse dön'):primary('look','Duruşuma bak','camera'))+btn('zoom',zoom?'Geniş göster':'Yakından göster','secondary');
+}
+function cameraTools(){
+ return `<div class="row camtools">${btn('camera',silhouette(true)+'<span>Kameran</span>','mini','Kameran')}
+ ${btn('posture',icon('hand',21)+'Duruşuma bak')}${btn('closer',icon('lens',21)+'Yakından göster')}</div>`
+}
+function emStage(){
+ if(camera&&!paused&&!muted)return cameraView();
+ if(phase==='expired'&&!paused&&!muted)return coach('0 dk kaldı','solo','Hocasız devam et')+command(statuses.expired)+'<p class="notice">Kaldığın adımdan kendi başına devam edebilirsin.</p>'+chord()+primary('plan','Plan seç')+btn('solo','Hocasız devam et','full');
+ if(paused||muted){
+  const a=paused?'pause':'mic',label=paused?'Devam':'Mikrofonu aç';
+  return coach(statuses[paused?'pause':'mute'],a,label)+command(paused?'Hazır olduğunda devam et.':'Devam etmek için mikrofonu aç.')+chord()+primary(a,label,paused?'play':'mic')
+ }
+ const running=['demo','phone'].includes(phase);
+ const text=phase==='listen'?'Sorunu şimdi söyle.':phase==='think'?'Biraz bekle.':running?'Her vuruşta bir kez aşağı çal.':feedback||'Orta parmağın 5. telde, yüzük parmağın 4. telde. Altı telin hepsini tek hareketle aşağı çal.';
+ const base=coach(!live&&phase==='demo'?'Örnek çalıyor':statuses[phase],phase==='ready'?'ask':'advance',phase==='ready'?'Hocaya sor':'Devam et')+command('Parmakların yerindeyken altı telin hepsini yukarıdan aşağı tek hareketle çal. Her vuruşta bir kez aşağı; akor çınlamayı sürdürsün.')+chord()+'<p class="say">'+text+'</p>';
+ return base+(phase==='talk'?btn('interrupt',icon('stop',13)+'Sözünü kes','ikinci'):'')+(running?primary('emstop','Durdur','stop'):phase==='listen'||phase==='think'?primary('advance',phase==='listen'?'Sorumu bitirdim':'Yanıtı gör'):btn('emplay:0',icon('volume')+'Örneği dinle','secondary')+btn('emplay:1',icon('play',17)+'Sen çal','primary'));
+}
+function lesson(){
+ const control=(a,i,label,selected)=>btn(a,icon(i,22)+label,selected?'selected':'');
+ const camOpen=camera||em&&emCam;
+ const time=seconds>0&&seconds<=60&&live?btn('expire',timeText(),'blue','Süre sonuna geç','id="time"'):'<span id="time">'+timeText()+'</span>';
+ const raw=document.createElement('div');
+ raw.innerHTML=em?emStage():stage();
+ function take(sel){const n=raw.querySelector(sel);if(!n)return '';n.remove();return n.outerHTML}
+ const commandText=take('.command'),interrupt=take('.ikinci');
+ const top=raw.querySelector('.coach');
+ top.insertAdjacentHTML('beforeend',interrupt);
+ const head=take('.coach');
+ let info=take('.say')+take('.notice')+take('.caption');
+ if(!em&&live&&!camera&&!paused&&!muted&&phase==='ready'){
+   info='<p class="say">'+spoken[step]+'</p>'+info;
+ }
+ if(result()&&!paused&&!muted&&!camera)info=take('div:has(>.score)');
+ const useCamera=!camera&&!muted&&!paused&&live&&(em?emCam:step<2)&&phase!=='connect';
+ let actions='';
+ if(raw.querySelector('.pair'))actions=take('.pair');
+ else actions=take(':scope > button.secondary')+take(':scope > button.primary');
+ if(phase==='expired'&&!muted&&!paused&&!camera)actions=take('[data-act="solo"]')+actions;
+ let boardHTML=take('.practice')+take('.tuner')+take('.board')+take('.study')+take('.camera');
+ const teacher=`<section class="live tutor">${waves}${head}${info}${useCamera?cameraTools():''}</section>`;
+ const num=em?3:step+1;
+ const meta=`<span>Gitar · Ders ${em?2:1}</span><span class="row">Adım ${num}/5 <span class="meter" style="--pct:${num*20}%"></span></span>`;
+ return `<header class="between">${btn('bildir',icon('flag',18)+'Bildir')}<span class="row timer">${icon('clock',17)}${time}</span>${btn('bitir',icon('cross',17)+'Dersi bitir','finish')}</header>
+ <main class="middle ${result()?'result':''} ${phase==='suggest'?'suggest':''}">
+ <section>${em?'<div class="between meta">'+meta+'</div>':btn('steps',meta,'between meta full','Gitar · '+steps[step].baslik+' · Adım '+num+'/5')}
+ <h1>${em?'Em: dört aşağı vuruş':steps[step].baslik}</h1>
+ ${commandText}</section>
+ ${boardHTML}${teacher}${raw.innerHTML}
+ <div class="auxSpace"><div class="between aux">${em?'':btn('ayrinti',icon('more',16)+'Adım ayrıntıları','blue')}${review()}</div></div>
+ </main>
+ <div class="actions">${actions}</div>
+ <footer class="controls">${control('mic',muted?'mute':'mic',muted?'Mikrofonu aç':'Mikrofonu kapat',muted)}
+ ${control('pause',paused?'play':'pause',paused?'Devam':'Duraklat',paused)}
+ ${control('camera','camera',camOpen?'Kamerayı kapat':'Kamerayı aç',camOpen)}</footer>`
+}
+function render(){
+ clearTimeout(timeout);
+ document.documentElement.classList.toggle('dark',dark);
+ const views={acilis:start,izin:permit,ana:home,ders:lesson,son:end,plan:subscription,ayarlar:settings,kesfet:discover,araclar:toolsPage};
+ app.className=({acilis:'start',izin:'permit',ana:'home',ders:'studio',son:'end',plan:'plan'})[page]||'pages '+page;
+ app.innerHTML=views[page]();
+ if(em&&page==='ders'&&left){
+   const neck=app.querySelector('.neck');
+   if(neck){
+    for(const node of neck.querySelectorAll('text')){
+     const x=Number(node.getAttribute('x'));
+     node.setAttribute('transform','translate('+(x*2)+' 0) scale(-1 1)')
+    }
+    neck.style.transform='scaleX(-1)';
+   }
+ }
+ schedule();
+}
+
+let em,emCam,emBpm,emClick,origin,originY,tab,tuneIndex,auto,stringIndex,tuningTimer,letters=false,left=false,memory=true,tempo=80,measure=4,taps=[],filter=-1,quiz=[],emPending=false;
+let autoWire=0,backNoTime=false;
+function resetExtra(){selectionFrom='';autoWire=0;backNoTime=false;em=emCam=emClick=emPending=false;emBpm=60;tab=tuneIndex=0;auto=true;stringIndex=filter=-1;originY=0;taps=[]}
+function segment(labels,selected,action){
+ return '<div class="segment">'+labels.map((t,i)=>btn(action+':'+i,t,'','','aria-pressed="'+(i===selected)+'"')).join('')+'</div>'
+}
+const toggle=(a,on,label)=>btn(a,'<span class="switch"></span>','toggle',label,'aria-pressed="'+on+'"');
+function settings(){
+ return `<header class="between"><h1>Ayarlar</h1>${coin}</header>
+ <section class="trial live">${waves}<div class="row">${icon('chat')}Ücretsiz deneme</div>
+ <h1>${timeText()}</h1>${btn('plan','Planları gör'+icon('arrow',18),'brass')}</section>
+ <h2>Canlı hoca</h2><div class="card"><div class="between setting"><span>Hocanın hafızası<small>Hoca seni hatırlasın diye kısa notlar alır. Notlar yalnız bu telefonda durur.</small></span>${toggle('memory',memory,'Hocanın hafızası')}</div></div>
+ <h2>Görünüm ve dil</h2><div class="card">${btn('lang',icon('world')+'<span>Dil<small>Türkçe</small></span>'+icon('next',17),'setting full')}
+ <div class="between setting"><span class="row">${icon(dark?'moon':'sun')}Görünüm</span>${segment(['Açık','Koyu'],+dark,'theme')}</div></div>
+ <h2>Çalışma</h2><div class="card"><div class="between setting">Nota adları${segment(['Do Re Mi','C D E'],+letters,'names')}</div>
+ <div class="between setting"><span>Çaldığın el<small>Solaksan akor şekilleri ters çevrilir.</small></span>${segment(['Sağ','Sol'],+left,'hand')}</div>
+ ${btn('select',icon('pick')+'Çalgı · Gitar'+icon('next',17),'setting full')}</div>
+ ${item('privacy','Gizlilik politikası')}${review()}${nav()}`
+}
+const regions=[['Anadolu',17,[1,14,15,16,17,18,48,49,50,51,58,59,60,61,62,63,110]],['Arap dünyası',5,[12,13,105,106,58]],['İran ve Orta Asya',10,[42,43,44,45,46,47,28,36,18,69]],['Güney Asya',11,[24,25,26,27,28,57,71,97,117,46,106]],['Çin',8,[32,33,34,35,72,127,107,67]],['Japonya',9,[29,30,31,70,103,64,127,128,67]]];
+const families=[['Telli',45,[0,1,4,5,...Array.from({length:41},(_,i)=>6+i).filter(j=>j!==35&&j!==36&&j!==28)]],['Yaylı',13,[3,35,36,48,49,50,51,52,53,54,55,56,57]],['Klavyeli',3,[2,98,99,100,101,102]],['Kamışlı',6,[93,94,95,96,97,92]],['Üflemeli',25,[47,...Array.from({length:25},(_,j)=>58+j),91]],['Bakır',4,[83,84,85,86,87,88,89,90]],['Vurmalı',21,[...Array.from({length:15},(_,j)=>103+j),125,126,129]],['Ezgili vurmalı',12,[28,118,119,120,121,122,123,124,127,128]],['Ses',1,[]]];
+Object.assign(icons,{
+  guitar:'M13 6l6-5 3 1-1 3-6 6c2 4-1 6-3 6-2 7-10 5-11 0-.5-2 .5-4 3-5 0-3 3-7 7-4ZM6 16l2 2m4-7 8-8M7 13a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
+  violin:'M9 2v14m-2-14h4M6 16h6M9 6C2 3 0 9 5 12c-5 3-4 9 4 10 8-1 9-7 4-10 5-3 3-9-4-6ZM22 2l-4 20m1-18 4 1',
+  keys:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 6v13m5-13v13m5-13v13"/><path stroke-width="3" d="M7 6v7m5-7v7m5-7v7"/>',
+  bellows:'M3 5h4v14H3ZM17 5h4v14h-4ZM7 7h10M7 17h10M10 7v10m4-10v10M3 9h3m-3 3h3m-3 3h3',
+  wind:'M5 2h14l-2 5v10l2 5H5l2-5V7ZM7 7h10M7 17h10m-5-3h.1m-.1-4h.1',
+  horn:'M2 10h12q4-1 7-5v14q-3-4-7-5H2Zm4 4v3a3 3 0 1 0 6 0v-3M6 7h7m-5 0v3m4-3v3M2 9v6',
+  drum:'<ellipse cx="12" cy="9" rx="10" ry="3"/><path d="M2 9v9c0 4 20 4 20 0V9M3 11l4 9 5-8 5 8 4-9M7 2l7 6 5-6"/>',
+  bars:'M2 21l20-3M3 20V10h3v10M8 20V8h3v11M13 19V5h3v14M18 18V3h3v15'
+ });
+const types=['guitar','violin','keys','bellows','wind','horn','drum','bars','mic'];
+const filterGroups=[[0,1],[4,2,0,65,122,96,93],[4,65,93,107,126,129]];
+function resultList(indices,q=''){
+ return indices.filter(i=>slug(catalog[i]).includes(slug(q))).map(i=>item('instrument:'+i,catalog[i])).join('')||'<p>Eşleşen çalgı yok.</p>'
+}
+function searchRows(q){
+ return resultList(filter<0?catalog.map((_,i)=>i):filterGroups[filter],q)
+}
+function instrumentsRow(arr){
+ return '<div class="shelf">'+arr.map(i=>`<div class="card product">${btn('instrument:'+i,engraving(i)+'<b>'+instruments[i]+'</b>','cover')}${btn('hear:'+i,icon('sound'),'hear',instruments[i]+' sesini dinle')}
+ <small>${['Avrupa · Telli','Türkiye · Telli','Avrupa · Klavyeli','Avrupa · Yaylı','Hawaii · Telli','Amerika · Telli'][i]}</small>
+ ${i<2?'<span class="count">Tam kurs · 6 ders</span><small>Başlangıç: Orta</small>':''}</div>`).join('')+'</div>'
+}
+function discover(){
+ const group=(name,key)=>'<div class="between"><h2>'+name+'</h2>'+btn(key,'Tümü'+icon('next',16),'blue')+'</div>';
+ return `<header class="between"><h1>Keşfet</h1><span class="count">130 enstrüman</span></header>
+ <div class="search">${icon('search')}<input type="search" id="search" aria-label="130 enstrüman içinde ara" placeholder="130 enstrüman içinde ara"></div>
+ ${btn('find',waves+coin+'<span>Sana uygun enstrümanı bul<small>6 soru · 1 dakika</small></span>'+icon('arrow',23),'live finder full')}
+ <div class="shelf filters">${['Tam kurs','Kolay başlangıç','Uygun bütçe'].map((v,i)=>btn('filter:'+i,v,'outline','','aria-pressed="'+(i===filter)+'"')).join('')}</div>
+ <div id="results">${filter<0?'':searchRows('')}</div>
+ <div id="browse" ${filter<0?'':'hidden'}>${group('Hocayla baştan sona','courses')}${instrumentsRow([0,1])}
+ <h2>Dünyayı dolaş</h2><div class="shelf region">${regions.map(([t,n],i)=>btn('region:'+i,'<b>'+t+'</b><small>'+n+' enstrüman</small>'+icon(types[[0,6,1,0,0,4][i]],29),'tile')).join('')}</div>
+ <h2>Ailelerine göre</h2><div class="families">${families.map(([t,n],i)=>btn('family:'+i,icon(types[i],23)+'<b>'+t+'</b><small>'+n+' enstrüman</small>','tile')).join('')}</div>
+ ${group('Yükselenler','catalog')}${instrumentsRow([2,3,4,5])}</div>${review()}${nav()}`
+}
+const instrumentsTuning=[
+ ['Gitar',['Mi2','La2','Re3','Sol3','Si3','Mi4'],hz],
+ ['Keman',['Sol3','Re4','La4','Mi5'],[196,293.665,440,659.255]],
+ ['Ukulele',['Sol4','Do4','Mi4','La4'],[392,261.63,329.63,440]],
+ ['Bas gitar',['Mi1','La1','Re2','Sol2'],[41.203,55,73.416,98]]
+];
+function tuneName(i){
+ const name=instrumentsTuning[tuneIndex][1][i];
+ return letters?name.replace(/Do|Re|Mi|Fa|Sol|La|Si/,m=>({Do:'C',Re:'D',Mi:'E',Fa:'F',Sol:'G',La:'A',Si:'B'})[m]):name
+}
+function tuner(){
+ const [titleName,ns]=instrumentsTuning[tuneIndex];
+ return `<div class="between tuning">${btn('chooseTune',icon('fork')+titleName+icon('down',16),'outline')}<span>440 Hz</span></div>
+ <section class="card tuningCard"><div class="center blue">${icon('sound')}Dinliyorum</div>
+ <div id="pitch">${stringIndex<0?'—':tuneName(stringIndex)}</div>
+ <div class="gauge">${repeat(21,j=>'<i></i>')}<b id="needle"></b></div>
+ <div class="between"><span>−50</span><span>−25</span><span>0</span><span>+25</span><span>+50</span></div><div class="between muted"><span>Pes</span><span>Tiz</span></div>
+ <h2 id="tuneHint">Bir teli çal</h2></section>
+ <div class="between"><h2>Teller</h2><div class="row">Otomatik${toggle('auto',auto,'Otomatik')}</div></div>
+ <div class="stringsPick">${ns.map((n,i)=>btn('wire:'+i,tuneName(i)+'<small>'+(ns.length-i)+'. tel</small>','outline '+(stringIndex===i?'selected':''))).join('')}</div>
+ <p class="muted">Telefon hangi teli çaldığını kendisi bulur. Bir tele dokunursan yalnız onu dinler.</p>
+ ${btn('tone',icon('volume')+'Telin sesini dinle','secondary full')}${btn('tool','Gitar · Akort alıştırması'+icon('next',16),'blue full')}`
+}
+function metronomePage(){
+ return `<section class="card metCard"><div class="center ticks">${repeat(measure,()=>'<i></i>')}</div>
+ <div class="between tempoLine">${btn('bpm:-1',icon('minus',24),'secondary','Tempoyu düşür')}<span><b id="bpm">${tempo}</b>vuruş/dk</span>${btn('bpm:1',icon('more',24),'secondary','Tempoyu yükselt')}</div>
+ <input id="speed" type="range" min="30" max="240" value="${tempo}" aria-label="Tempo">
+ <div class="between"><b>Ölçü</b>${segment([2,3,4,6],[2,3,4,6].indexOf(measure),'measure')}</div></section>
+ <div class="pair">${btn('tap','Dokunarak ayarla','secondary')}${btn('playClick',icon(metronome?'stop':'play',17)+(metronome?'Durdur':'Başlat'),'primary')}</div>`
+}
+function toolsPage(){
+ return segment(['Akort','Metronom'],tab,'tools')+(tab?metronomePage():tuner())+review()+nav()
+}
+function stopSounds(){
+ clearInterval(metTimer);clearTimeout(tuningTimer);metronome=false;emClick=false;
+}
+function tickLoop(){
+ clearInterval(metTimer);
+ let n=0;
+ function tick(){
+  const count=em?4:measure;
+  if(em&&n===4&&playing()){phase='ready';beat=0;clearInterval(metTimer);render();return}
+  const k=n%count;
+  if(!em||emClick)sound(k?800:1100,.06,true);
+  if(em&&phase==='demo')[82.4,123.47,164.81,196,246.94,329.63].forEach((f,j)=>setTimeout(()=>sound(f,.78),j*15));
+  document.querySelectorAll(em?'.beats span':'.ticks i').forEach((el,j)=>el.classList.toggle('pulse',j===k));n++;
+ }
+ tick();metTimer=setInterval(tick,60000/(em?emBpm:tempo))
+}
+function tuneSample(){
+ const j=auto?autoWire:Math.max(0,stringIndex);if(auto)autoWire=(autoWire+1)%instrumentsTuning[tuneIndex][1].length;
+ sound(instrumentsTuning[tuneIndex][2][j],1.6);
+ $('pitch').textContent=tuneName(j);$('needle').style.left='29%';$('tuneHint').textContent='Biraz ger';
+ clearTimeout(tuningTimer);
+ tuningTimer=setTimeout(()=>{if($('needle')){$('needle').style.left='50%';$('tuneHint').textContent='Akort doğru'}},1050)
+}
+function startEm(){
+ if(seconds&&!accepted){emPending=true;returnPage=page;show('izin');return}
+ closeSheet(false);page='ders';hold=false;window.scrollTo(0,0);em=true;emCam=live=!!seconds;phase=live?'talk':'ready';paused=muted=camera=zoom=rear=false;feedback='';render();
+}
+function extraAction(a,x,i){
+ switch(a){
+ case 'plan':backNoTime=sheet.open;origin=page;originY=scrollY;closeSheet(false);page='plan';window.scrollTo(0,0);render();return true;
+ case 'backPlan':page=origin;render();window.scrollTo(0,originY);if(backNoTime)openSheet('noTime');return true;
+ case 'buy':case 'restore':case 'extra':case 'terms':case 'courses':case 'family':case 'region':case 'chooseTune':openSheet(a,i);return true;
+ case 'memory':memory=!memory;break;
+ case 'names':letters=!!i;break;
+ case 'hand':left=!!i;break;
+ case 'hear':sound([82.407,220,261.626,440,392,55][i]);return true;
+ case 'find':quiz=[];openSheet('find');return true;
+ case 'answer':quiz.push(i);if(quiz.length<6)openSheet('find');else openSheet('recommend',recommendation());return true;
+ case 'filter':{
+ filter=filter===i?-1:i;
+ document.querySelectorAll('.filters button').forEach((b,j)=>b.setAttribute('aria-pressed',j===filter));updateSearch();return true}
+ case 'tools':stopSounds();tab=i;show('araclar');return true;
+ case 'auto':auto=!auto;stringIndex=auto?-1:0;stopSounds();break;
+ case 'selectTune':closeSheet();tuneIndex=i;autoWire=0;stringIndex=-1;auto=true;break;
+ case 'wire':auto=false;stringIndex=i;render();tuneSample();return true;
+ case 'tone':tuneSample();return true;
+ case 'tap':{
+  const now=performance.now();if(now-taps.at(-1)>2200)taps=[];taps.push(now);if(taps.length>6)taps.shift();
+  if(taps.length>1)tempo=clamp(Math.round(60000*(taps.length-1)/(now-taps[0])));else sound(1000,.065,true);break}
+ case 'bpm':tempo=clamp(tempo+i);break;
+ case 'measure':measure=[2,3,4,6][i];break;
+ case 'playClick':metronome=!metronome;clearInterval(metTimer);break;
+ case 'posture':case 'closer':camera=true;zoom=a==='closer';feedback=zoom?'':'Omuzlarını gevşet, sapı biraz kaldır.';hold=false;stopSounds();break;
+ case 'accept':if(!emPending)return false;accepted=true;emPending=false;startEm();return true;
+ case 'cancel':emPending=false;return false;
+ case 'emtempo':emBpm=clamp(emBpm+i);break;
+ case 'emclick':hold=false;emClick=!emClick;clearInterval(metTimer);break;
+ case 'emplay':feedback='';phase=i?'phone':'demo';hold=false;break;
+ case 'emstop':phase='ready';stopSounds();break;
+ case 'camera':
+   if(!em)return false;
+   if(camera){camera=zoom=rear=false;feedback=''}else emCam=!emCam;
+   break;
+ case 'pause':case 'mic':
+   if(!em)return false;
+   if(a==='pause')paused=!paused;else muted=!muted;
+   clearInterval(metTimer);hold=false;break;
+ case 'end':if(!em)return false;camera=paused=muted=false;show('ana');return true;
+ case 'solo':if(!em)return false;live=false;phase='ready';paused=muted=false;break;
+ case 'advance':
+ if(!em||camera)return false;
+ hold=false;
+ if(phase==='listen')phase='think';
+ else if(phase==='think'){phase='talk';feedback='Orta parmağın 5. telde, yüzük parmağın 4. telde. İkisi de 2. perdede.'}
+ else if(playing()){phase='ready';stopSounds()}
+ else phase='ready';break;
+ default:return false;
+ }
+ render();
+ if(metronome)tickLoop();
+ return true;
+}
+const clamp=n=>Math.max(30,Math.min(n,240));
+function updateSearch(){
+ const q=$('search').value;
+ $('browse').hidden=!!q||filter>=0;
+ $('results').innerHTML=$('browse').hidden?searchRows(q):'';
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='search')updateSearch();
+ if(e.target.id==='speed'){tempo=+e.target.value;$('bpm').textContent=tempo;if(metronome)tickLoop()}
+})
+
+const questions=[
+ ['Nasıl çalmak istersin?',['Akorlarla şarkıya eşlik etmek',[0]],['Tezeneyle türkü çalmak',[1]],['İki elle tuşlara basmak',[2]],['Yayla uzun sesler çıkarmak',[3]],['Küçük bir çalgıyla eşlik etmek',[4]],['Kalın seslerle ritmi taşımak',[5]]],
+ ['Hangi sesi seviyorsun?',['Parlak ve canlı',[1,4]],['Derin ve tok',[5,0]],['Akıcı ve yumuşak',[2,3]]],
+ ['Çalgını yanında taşır mısın?',['Sık sık',[4,3]],['Bazen',[0,1,5]],['Evde çalacağım',[2]]],
+ ['Kiminle çalmak istersin?',['Tek başıma',[0,2]],['Bir grupla',[3,5]],['Şarkı söyleyen arkadaşlarımla',[1,4]]],
+ ['Hangi müzik sana daha yakın?',['Halk müziği',[1]],['Klasik müzik',[2,3]],['Pop ve rock',[0,4,5]]],
+ ['En çok ne çalışmak istersin?',['Melodi',[1,2,3]],['Akor',[0,2,4]],['Ritim',[0,5]]]
+];
+function recommendation(){
+ const scores=instruments.map((_,i)=>quiz.reduce((v,k,j)=>v+(questions[j][k+1][1].includes(i)?(j?1:4):0),0));
+ return scores.indexOf(Math.max(...scores));
+}
+
+const catalog=instruments.concat(('Klasik gitar|Akustik gitar|Elektro gitar|Perdesiz gitar|Arp|Lavta|Ud|Kanun|Cümbüş|Tanbur|Cura|Divan sazı|Kopuz|Buzuki|Mandolin|Banjo|Balalayka|Domra|Sitar|Sarod|Veena|Tambura|Santoor|Koto|Şamisen|Biwa|Pipa|Guzheng|Guqin|Erhu|Morin huur|Kora|Çarango|Cuatro|Vihuela|Lir|Tar|Setar|Dutar|Dombra|Rubab|Balaban|Yaylı tanbur|Kabak kemane|Karadeniz kemençesi|Klasik kemençe|Viyola|Viyolonsel|Kontrbas|Viola da gamba|Nyckelharpa|Sarangi|Ney|Kaval|Mey|Zurna|Tulum|Sipsi|Yan flüt|Blok flüt|Pikolo|Pan flüt|Okarina|Duduk|Şakuhaçi|Bansuri|Dizi|Obua|İngiliz kornosu|Klarnet|Bas klarnet|Fagot|Kontrfagot|Soprano saksofon|Alto saksofon|Tenor saksofon|Bariton saksofon|Trompet|Kornet|Flugelhorn|Trombon|Korno|Tuba|Öfonyum|Alp kornosu|Didgeridoo|Gayda|Mızıka|Akordeon|Bandoneon|Melodika|Armonyum|Org|Klavsen|Klavikord|Elektrikli piyano|Sentezleyici|Davul|Bateri|Darbuka|Bendir|Def|Kudüm|Nakkare|Asma davul|Timpani|Trampet|Bongo|Konga|Cajón|Djembe|Tabla|Marimba|Ksilofon|Vibrafon|Glockenspiel|Kalimba|Hang|Çelik davul|Kastanyet|Marakas|Gong|Çan|Üçgen').split('|'));
+function matches(q=''){
+  const rows=catalog.map((n,i)=>slug(n).includes(slug(q))?item('instrument:'+i,n):'').join('');
+  return rows||'<p>Eşleşen çalgı yok.</p>';
+}
+function closeSheet(resume=true){
+  stopSounds();
+  if(sheet.open)sheet.close();
+  if(resume)schedule();
+}
+function openSheet(key,index){
+  clearTimeout(timeout);
+  if(metronome||emClick){stopSounds();render();clearTimeout(timeout)}
+  stopSounds();
+  const s=steps[step];
+  let title,body;
+  switch(key){
+    case 'courses':title='Hocayla baştan sona';body=resultList(filterGroups[0]);break;
+    case 'region':case 'family':{
+      const [name,,list]=(key==='region'?regions:families)[index];
+      title=name;body=list.length?'<p class="muted">Örnek enstrümanlar</p>'+resultList(list):'<p>Ses · Bu denemede ses dersi açık değil.</p>';break}
+    case 'chooseTune':title='Akort';body=instrumentsTuning.map(([name],j)=>item('selectTune:'+j,name)).join('');break;
+    case 'buy':case 'extra':case 'restore':
+      title=key==='extra'?'Ek dakika al':key==='restore'?'Satın alımları geri yükle':document.querySelector('input[name="plan"]:checked').value;
+      body='<p>Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.</p>'+btn('close','Planlara dön','primary full');break;
+    case 'terms':title='Kullanım Koşulları';body='<p>Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. İstediğin zaman mağazadan iptal edebilirsin.</p><p>Bu denemede satın alma yapılmaz.</p>';break;
+    case 'find':{
+      const [q,...opts]=questions[quiz.length];
+      title='Sana uygun enstrümanı bul';body='<small>Soru '+(quiz.length+1)+'/6</small><p><b>'+q+'</b></p>'+opts.map((o,j)=>item('answer:'+j,o[0])).join('');break}
+
+
+    case 'states':
+      title='Durumlar';
+      body=routes.map(([id,name],i)=>{
+        const h=({0:'Ekranlar',6:'Ders 1',11:'Canlı ders'})[i];
+        return (h?'<p class="muted small">'+h+'</p>':'')+item('jump:'+id,name);
+      }).join('');break;
+    case 'steps':
+      title='Gitar · Ders 1';
+      body=steps.map((st,i)=>btn('step:'+i,(i+1)+'. '+st.baslik+icon(done.has(i)?'ok':'next',18),'list '+(step===i?'selected':''))).join('');break;
+    case 'ayrinti':
+      title='Adım ayrıntıları';
+      body='<p><b>'+s.baslik+'</b></p>'+
+        [['Anlatım','anlatim'],['Kendine bak','bak'],['Takılırsan','kurtarma']].map(([t,k],i)=>'<details '+(i===(index||0)?'open':'')+'><summary>'+t+'</summary><p>'+s[k]+'</p></details>').join('')+
+        (step>=2?'<p class="muted small">'+(step===2?'Hedef · Altı tel de ±10 sent içinde.':step===3?'Hedef · Altı nota sırayla, ortalama sapma 100 ms’nin altında.':'Hedef · 16 vuruştan en az 14’ü ±80 ms içinde.')+'</p>':'')+
+        (live&&!paused&&!muted&&!playing()&&!result()&&phase!=='judge'?btn('ask',icon('sound',18)+'Hocaya sor','blue full'):'')+btn('close','Derse dön','primary full');break;
+    case 'bildir':
+      title='Bildir';
+      body='<p>Hocanın söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle hocanın son sözleri gider; görüntü ve ses gitmez.</p>'+['Uygunsuz ya da kırıcı','Yanlış ya da tehlikeli bilgi','Teknik sorun','Diğer'].map((t,i)=>item('report:'+i,t)).join('');break;
+    case 'report':
+      title='Bildirim hazır';
+      body='<p>Bu denemede bildirim gönderilmez.</p>'+btn('close','Derse dön','primary full');break;
+    case 'bitir':
+      title='Dersi bitir';
+      body=em?'<p>Em: dört aşağı vuruş</p>'+btn('end','Dersi bitir','primary full')+btn('close','Derse dön','full'):'<p>Adım '+(step+1)+'/5’te kaldın. Çalış ekranından bu adıma dönebilirsin.</p>'+btn('end','Dersi bitir','primary full')+btn('close','Derse dön','full');break;
+    case 'lang':
+      title='Dil';body=btn('close','Türkçe'+icon('ok'),'list selected')+'<p>Bu deneme Türkçe hazırlandı.</p>';break;
+    case 'privacy':
+      title='Gizlilik politikası';body='<p>'+disclosure+'</p><p class="muted small">Bu deneme mikrofon veya kameraya erişmez. Ses ve görüntü göndermez.</p>';break;
+    case 'catalog':
+      title='130 enstrüman';body='<input id="query" type="search" placeholder="Çalgı ara" aria-label="Çalgı ara"><div id="matches" class="catalog">'+matches()+'</div>';break;
+    case 'recommend':
+    case 'preview':
+      title=catalog[index];
+      body=(index<6?'<div style="display:grid;place-items:center;color:var(--blue);margin:32px auto;height:140px">'+engraving(index)+'</div>':'')+
+        '<p>'+(index===0?'Gitarla tanış: tutuş ve boş teller.':'Bu denemede gitarın ilk dersi ve ikinci dersten Mi minör alıştırması açık.')+'</p>'+
+        btn('instrument:0','Gitar dersine geç'+icon('arrow'),'primary full')+btn('catalog','Çalgılara bak','full');break;
+    case 'lesson':
+      title='Ders '+(index+1);body='<p class="intro">'+lessons[index]+'</p><p>Bu denemede gitarın ilk dersi ve ikinci dersten Mi minör alıştırması açık.</p>'+btn('lesson:0','İlk dersi çalış','primary full')+btn('page:ana','Çalış’a dön','full');break;
+    case 'noTime':
+      title='Canlı hoca süren bitti';body='<p>Hocasız çalışmaya devam edebilirsin.</p>'+btn('plan','Plan seç','primary full')+btn(page==='ders'?'close':'solo','Hocasız devam et','full');break;
+    default:return;
+  }
+  sheet.innerHTML='<header class="between"><h3 id="sheetTitle">'+title+'</h3>'+btn('close',icon('cross',23),'','Kapat')+'</header>'+body;
+  if(!sheet.open)sheet.showModal();
+  sheet.scrollTop=0;
+}
+// Yalnız örnek nota ve metronom üretir. Giriş aygıtı kullanılmaz.
+function sound(frequency,duration=.7,click=false){
+  if(!audio||audio.state!=='running')return;
+  const at=audio.currentTime;
+  const partials=click?[1]:[1,2,3,4,5,6];
+  for(const n of partials){
+    const osc=audio.createOscillator(),gain=audio.createGain();
+    osc.frequency.value=frequency*n;
+    gain.gain.setValueAtTime(.0001,at);
+    gain.gain.exponentialRampToValueAtTime((click?.09:.19)/(n*n),at+.004);
+    gain.gain.exponentialRampToValueAtTime(.0001,at+duration/Math.sqrt(n));
+    osc.connect(gain).connect(audio.destination);osc.start(at);osc.stop(at+duration+.02);
+  }
+}
+function playBeat(){
+  if(!playing()||paused||muted||camera||sheet.open||hold)return;
+  if(phase!=='phone')sound(step===4?hz[0]:hz[beat]);
+  if(step===4||phase!=='demo')sound(beat%4===0?1100:800,.055,true);
+}
+// Adresle açılan durumlar, inceleme sırasında kendiliğinden değişmez.
+function schedule(){
+  clearTimeout(timeout);
+  if(hold||page!=='ders'||sheet.open||paused||muted||camera)return;
+  if(em){if(playing()||emClick)tickLoop();return}
+  const delay={connect:1500,talk:4800,listen:4200,think:1400,judge:1800,demo:1000,duet:1000,phone:1000,tune:elapsed?1150:1650}[phase];
+  if(delay)timeout=setTimeout(advance,delay);
+}
+let toolStep=0;
+function show(newPage){
+  if(newPage!=='ders')em=false;closeSheet(false);if(returnStep===-1&&newPage!=='ders'){step=toolStep;returnStep=null}page=newPage;hold=false;window.scrollTo(0,0);render();
+}
+function enter(n,talk=live){
+  em=false;step=n;paused=muted=camera=zoom=rear=false;beat=turn=misses=elapsed=mode=0;wrong=[];feedback='';help=false;
+  phase=talk?'talk':'ready';show('ders');
+}
+function begin(){
+  accepted=true;live=true;enter(step);phase='connect';render();
+}
+function requestLive(){
+  if(!seconds){openSheet('noTime');return}
+  if(accepted){begin();return}
+  returnPage=page;show('izin');
+}
+function next(){
+  if(step===2&&returnStep!==null){
+    const target=returnStep;returnStep=null;
+    if(target===-1){step=toolStep;show('araclar');return}
+    enter(target,false);mode=2;turn=2;render();return;
+  }
+  done.add(step);
+  if(step===4){
+    if(done.size<5){enter(steps.findIndex((s,i)=>!done.has(i)));return}
+    show('son');return;
+  }
+  enter(step+1);
+}
+// İlk iki tam nota turunda Re yerine Sol duyulduğunu canlandır.
+function startMode(n){
+  if(playing()&&mode===n){advance();return}
+  mode=n;help=false;phase=['demo','duet','phone'][n];beat=0;feedback='';
+  wrong=n===2&&step===3&&turn<2?[2]:[];
+  
+  render();playBeat();
+}
+function finishTurn(){
+  if(phase==='phone'){turn++;phase='judge'}
+  else if(phase==='demo'||phase==='duet'){
+    mode=phase==='demo'?1:2;phase='ready';beat=0;
+  }
+  render();
+}
+function advance(){
+  if(camera){act('look');return}
+  switch(phase){
+    case 'connect':phase='talk';break;
+    case 'talk':phase=feedback?'ready':'listen';feedback='';break;
+    case 'listen':phase='think';break;
+    case 'think':
+      if(help){
+        feedback=['Gitar kayıyorsa ayağının altına bir kitap koy.','Pena tele takılıyorsa ucunu kısalt.','İbre uzaklaşıyorsa burguyu ters yöne çevir.','Komşu tel çınlıyorsa vuruşu küçült.','Ayağınla tempo tut, içinden dörde kadar say.'][step];
+        help=false;phase='talk';
+      }else phase='ready';
+      break;
+    case 'tune':
+      if(!elapsed)elapsed=1;
+      else if(beat===5)phase='tuned';
+      else {beat++;elapsed=0}
+      break;
+    case 'ready':
+      if(step===2)act('tune');else if(step<2)next();else startMode(mode);
+      return;
+    case 'demo':case 'duet':case 'phone':
+      if(beat===total()-1){finishTurn();return}
+      beat++;render();playBeat();return;
+    case 'judge':
+      misses=wrong.length?misses+1:0;
+      phase=misses>=2&&live?'suggest':wrong.length===0?'good':wrong.length>2?'bad':'near';
+      if(phase==='good')done.add(step);
+      break;
+    default:return;
+  }
+  render();
+}
+function act(action){
+  const [a,x]=action.split(':'),i=Number(x);
+  if(a==='close'){closeSheet();return}
+  if(a==='jump'){jump(x);return}
+  if(extraAction(a,x,i))return;
+  if(['states','ayrinti','bitir','bildir','steps','privacy','catalog','find','lang','recommend','report'].includes(a)){openSheet(a,i);return}
+  closeSheet(false);hold=false;
+  switch(a){
+    case 'instrument':
+      if(i){openSheet('preview',i);return}
+      step=0;done.clear();returnStep=null;requestLive();return;
+    case 'page':show(x);return;
+    case 'select':selectionFrom=page;show('acilis');return;
+    case 'cancel':show(returnPage);return;
+    case 'accept':begin();return;
+    case 'theme':dark=!!i;break;
+    case 'end':camera=paused=muted=false;show('son');return;
+    case 'lesson':
+      if(i===1){startEm();return}
+      if(i){openSheet('lesson',i);return}
+      returnStep=null;if(done.size===5){done.clear();step=0}
+      if(!accepted&&seconds){requestLive();return}
+      live=accepted&&seconds>0;enter(step);return;
+    case 'resume':live=accepted&&seconds>0;enter(step);return;
+    case 'live':requestLive();return;
+    case 'expire':expire();return;
+    case 'solo':live=false;enter(step,false);return;
+    case 'step':{const keepMute=muted,keepPause=paused;returnStep=null;enter(i);muted=keepMute;paused=keepPause;break}
+    case 'ask':camera=false;phase='listen';help=true;feedback='';break;
+    case 'interrupt':phase='listen';help=true;feedback='';break;
+    case 'advance':advance();return;
+    case 'next':next();return;
+    case 'pause':paused=!paused;break;
+    case 'mic':muted=!muted;break;
+    case 'camera':
+      camera=!camera;zoom=false;rear=false;feedback='';
+      break;
+    case 'flip':rear=!rear;break;
+    case 'zoom':zoom=!zoom;feedback='';break;
+    case 'look':feedback=zoom?'Pena ucunu kısa tut, bileğini gevşet.':'Omuzlarını gevşet, sapı biraz kaldır.';break;
+    case 'tool':toolStep=step;returnStep=-1;live=false;enter(2,false);phase='tune';break;
+    case 'retune':returnStep=step;enter(2,false);phase='tune';break;
+    case 'tune':phase='tune';beat=elapsed=0;break;
+    case 'retry':if(step===2){act('tune');return}startMode(2);return;
+    case 'mode':startMode(i);return;
+    case 'finished':startMode(phase==='demo'?1:2);return;
+    case 'stop':
+      if(beat===total()-1)finishTurn();
+      else if(beat===0){phase='silent';mode=2}
+      else {phase='ready';beat=0;mode=2}
+      break;
+  }
+  render();
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-act]');
+  if(!button)return;
+  if(!audio&&window.AudioContext)try{audio=new AudioContext()}catch{}
+  if(audio&&audio.state==='suspended')audio.resume().catch(()=>{});
+  act(button.dataset.act);
+});
+sheet.addEventListener('cancel',e=>{e.preventDefault();closeSheet()});
+sheet.addEventListener('click',e=>{
+  if(e.target===sheet){
+    const b=sheet.getBoundingClientRect();
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeSheet();
+  }
+});
+sheet.addEventListener('input',e=>{if(e.target.id==='query')$('matches').innerHTML=matches(e.target.value)});
+window.addEventListener('hashchange',address);
+setInterval(()=>{
+  if(page!=='ders'||sheet.open||hold||paused||muted||phase==='expired')return;
+  used++;
+  if(!live||seconds<=0)return;
+  seconds--;
+  if(!seconds){stopSounds();expire()}
+  else if(seconds===60){
+    $('time').outerHTML=btn('expire',timeText(),'blue','Süre sonuna geç','id="time"');
+  }
+  else if($('time'))$('time').textContent=timeText()
+},1000);
+address();
+</script></body></html>

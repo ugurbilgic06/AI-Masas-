@@ -33,6 +33,8 @@ export type Kayit = {
   ilk_acilis?: boolean;
   /** 2.0.3: bu telefonda en az bir kez abonelik görüldü. Açılışta RevenueCat'e yalnız bu varken bağlanılır. */
   abone_oldu?: boolean;
+  /** 2.1 Ölçüden kalıp: son girilen ölçüler (türe göre, cm), birim ve kâğıt. Yalnız bu telefonda durur. */
+  kalip?: { olculer: Record<string, Record<string, number>>; birim?: "cm" | "in"; kagit?: "A4" | "Letter" };
 };
 
 const ANAHTAR = "atolyem";

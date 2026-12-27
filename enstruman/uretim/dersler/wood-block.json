@@ -1,0 +1,475 @@
+{
+  "dersler": [
+    {
+      "id": "wood-block-1",
+      "enstruman": "wood-block",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk tak sesi",
+      "en": "Your first tap",
+      "alt": "Bloğu tut ve sesin en dolgun çıktığı yeri bul.",
+      "alt_en": "Hold the block and find its fullest sound.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Block and mallet",
+            "anlatim": "Start with a rectangular wooden block with a horizontal slot on its side. You don’t tune this block to a specific note. Choose a mallet with a rubber head softer than the wood.",
+            "bak": "Which side has the slot?",
+            "kurtarma": "If you can’t find the slot, turn the block and check the long sides.",
+            "ipucu": "Find the slot before you play."
+          },
+          "kontrol": "Yatay yarık ve kauçuk tokmak başı görünüyor.",
+          "baslik": "Blok ve tokmak",
+          "anlatim": "Yan yüzünde yatay yarık olan dikdörtgen ahşap blokla başlayacağız. Bu blok belli bir notaya akort edilmez. Ahşaptan daha yumuşak, kauçuk başlı bir tokmak seç.",
+          "bak": "Yarık hangi yüzde?",
+          "kurtarma": "Yarığı bulamazsan bloğu çevirip uzun yan yüzlerine bak.",
+          "ipucu": "Yarığı bul, henüz vurma."
+        },
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Face the slot forward",
+            "anlatim": "Take the mallet in your dominant hand. Hold the block by one short end with your other hand. Keep it horizontal at chest height with the slot facing away from you. Keep the underside off your palm.",
+            "bak": "Is there space under the block?",
+            "kurtarma": "If your palm covers the underside, shift your grip toward the short end.",
+            "ipucu": "Hold the end and leave space underneath."
+          },
+          "kontrol": "Blok göğüs hizasında, yarık öne bakıyor ve alt yüz avuçtan ayrı.",
+          "baslik": "Yarığı öne çevir",
+          "anlatim": "Tokmağı baskın eline al. Diğer elinle bloğu kısa ucundan tut. Göğüs hizasında yatay tutarken yarık karşıya baksın. Bloğun altını avucuna yaslama.",
+          "bak": "Bloğun altı açık mı?",
+          "kurtarma": "Avucun alt yüzü kapatıyorsa tutuşunu kısa uca kaydır.",
+          "ipucu": "Ucundan tut, altı açık kalsın."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Listen to two spots",
+            "anlatim": "Tap the center of the top face lightly. Let the mallet rebound. Then move slightly toward the slot and tap just as lightly. Alternate between the two spots. A hard blow can crack the wood.",
+            "bak": "Which spot sounds fuller?",
+            "kurtarma": "If it sounds muffled, move your palm clear and try the center again. If both sound alike, stay in the center.",
+            "ipucu": "Remember the spot with the fullest sound."
+          },
+          "kontrol": "Kısa, net bir tak sesi duyuluyor. Tokmak yüzeyde kalmıyor.",
+          "baslik": "İki noktayı dinle",
+          "anlatim": "Üst yüzün tam ortasına hafifçe vur. Tokmak geri sıçrasın. Sonra ortadan yarığa doğru biraz kayıp aynı hafiflikte vur. İki noktayı sırayla dene. Sert vurma, ahşap çatlayabilir.",
+          "bak": "Hangi noktada ses daha dolgun?",
+          "kurtarma": "Ses boğuksa avucunu alttan çekip merkezde tekrar dene. Fark duymuyorsan merkezde kal.",
+          "ipucu": "En dolgun sesi aldığın yeri aklında tut.",
+          "hedef": {
+            "sure_sn": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "wood-block-2",
+      "enstruman": "wood-block",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört eşit vuruş",
+      "en": "Four steady beats",
+      "alt": "Sayışını ve tokmağını aynı tempoda tut.",
+      "alt_en": "Keep your count and your mallet in time.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Start on one",
+            "anlatim": "T means one light tap and a dash means a rest. Each symbol lasts one beat here. Count one, two, three, four evenly. Tap your chosen spot only on one. Play twice.",
+            "bak": "Do you hear four before the next one?",
+            "kurtarma": "If you come in early, count a round without playing first.",
+            "ipucu": "Tap on one and keep counting."
+          },
+          "kontrol": "İki tak sesi arasında iki, üç, dört sayılıyor.",
+          "baslik": "Birde başla",
+          "anlatim": "T bir hafif vuruş, kısa çizgi bir sus demek. Her işaret bir sayım sürüyor. Bir, iki, üç, dört diye eşit say. Yalnız birde seçtiğin noktaya vur. İki tur çal.",
+          "bak": "Yeni birden önce dört duyuluyor mu?",
+          "kurtarma": "Erken giriyorsan önce bir tur yalnız say.",
+          "ipucu": "Birde vur, saymaya devam et.",
+          "hedef": {
+            "desen": "T---",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "For two rounds, tap on one and three. Keep the block silent as you say two and four.",
+            "bak": "Is the gap after three just as long?",
+            "kurtarma": "If you rush after three, say four out loud.",
+            "ipucu": "Tap, wait, tap, wait."
+          },
+          "kontrol": "Tak sesleri eşit aralıklarla geliyor.",
+          "baslik": "Bir ve üç",
+          "anlatim": "İki tur boyunca birde ve üçte vur. İkiyi ve dördü söylerken blok sessiz kalsın.",
+          "bak": "Üçten sonraki boşluk da aynı uzunlukta mı?",
+          "kurtarma": "Üçten sonra acele ediyorsan dördü sesli söyle.",
+          "ipucu": "Vur, bekle, vur, bekle.",
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "One tap per beat",
+            "anlatim": "Now tap the same spot on every count. Go straight from four to one. Play twice.",
+            "bak": "Does the gap grow between four and one?",
+            "kurtarma": "If you speed up, play on one and three again. Then add two and four.",
+            "ipucu": "Same count, more taps."
+          },
+          "kontrol": "Sayışla tak sesleri birlikte ilerliyor.",
+          "baslik": "Her sayıya bir ses",
+          "anlatim": "Şimdi her sayıda aynı noktaya vur. Dörtten sonra beklemeden bire dön. İki tur çal.",
+          "bak": "Dörtten bire geçerken ara uzuyor mu?",
+          "kurtarma": "Hızlanırsan bir ve üçte çalmaya dön. Sonra iki ve dördü ekle.",
+          "ipucu": "Sayış aynı, sesler sıklaştı.",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wood-block-3",
+      "enstruman": "wood-block",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Susarken say",
+      "en": "Count through rests",
+      "alt": "Boşluğu ölçünün sonundan ortasına taşı.",
+      "alt_en": "Move the rest from the end of the bar to the middle.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Rest on four",
+            "anlatim": "One round of four beats is a bar here. Tap on one, two and three. Just count on four. Play two bars.",
+            "bak": "Does the mallet touch the block on four?",
+            "kurtarma": "If you also tap on four, say “tap tap tap rest” first.",
+            "ipucu": "Count four without playing it."
+          },
+          "kontrol": "Üç sesin ardından dört sessiz geçiyor.",
+          "baslik": "Dörtte sus",
+          "anlatim": "Dört sayılık bir tura ölçü diyeceğiz. Bir, iki, üçte vur. Dörtte yalnız say. İki ölçü çal.",
+          "bak": "Dörtte tokmak bloğa değiyor mu?",
+          "kurtarma": "Dörtte de vuruyorsan önce “tak tak tak sus” de.",
+          "ipucu": "Dördü say ama çalma.",
+          "hedef": {
+            "desen": "TTT-",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Leave beat three open",
+            "anlatim": "Tap on one and two. Rest on three and tap again on four. Keep counting for two bars.",
+            "bak": "Does the tap land right on four?",
+            "kurtarma": "If you miss four, count just “two, three, four” and tap on two and four.",
+            "ipucu": "Quiet on three, tap on four."
+          },
+          "kontrol": "İki ile dört arasında üç sessiz geçiyor.",
+          "baslik": "Üçte boşluk bırak",
+          "anlatim": "Bir ve ikide vur. Üçte sus, dörtte yeniden vur. İki ölçü boyunca saymayı sürdür.",
+          "bak": "Dörtteki ses tam sayıyla mı geliyor?",
+          "kurtarma": "Dördü kaçırırsan önce yalnız “iki, üç, dört” sayıp iki ve dörtte vur.",
+          "ipucu": "Üç sessiz, dört sesli.",
+          "hedef": {
+            "desen": "TT-T",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Leave beat two open",
+            "anlatim": "Tap on one, rest on two. Tap on three and four. Go straight into beat one of the second bar and repeat the pattern.",
+            "bak": "Are three, four and the next one evenly spaced?",
+            "kurtarma": "If you pause, say “three, four, one” and play three evenly spaced taps.",
+            "ipucu": "Rest only on two."
+          },
+          "kontrol": "Ölçü değişirken art arda üç eşit aralıklı ses geliyor.",
+          "baslik": "İkide boşluk bırak",
+          "anlatim": "Birde vur, ikide sus. Üç ve dörtte vur. İkinci ölçünün birine ara vermeden geç ve aynı deseni çal.",
+          "bak": "Üç, dört ve sonraki bir eşit aralıklı mı?",
+          "kurtarma": "Araya boşluk girerse “üç, dört, bir” diyerek üç kez eşit aralıkla vur.",
+          "ipucu": "Boşluk sadece ikide.",
+          "hedef": {
+            "desen": "T-TT",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wood-block-4",
+      "enstruman": "wood-block",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sesin şiddetini değiştir",
+      "en": "Change the volume",
+      "alt": "Aynı noktada hafif ve vurgulu sesler çal.",
+      "alt_en": "Play soft and accented taps in the same spot.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Two volume levels",
+            "anlatim": "Tap the same spot very softly, then a little louder. Repeat the pair slowly. Stop if the sound bothers your ears.",
+            "bak": "Is the second tap a little louder?",
+            "kurtarma": "If the difference is small, make the first tap softer.",
+            "ipucu": "Make the first tap a whisper."
+          },
+          "kontrol": "Vuruş yeri sabitken iki ses düzeyi duyuluyor.",
+          "baslik": "İki ses düzeyi",
+          "anlatim": "Aynı noktaya önce çok hafif, sonra biraz daha belirgin vur. Bu ikiliyi yavaşça tekrarla. Ses kulağını rahatsız ederse dur.",
+          "bak": "İkinci ses biraz daha güçlü mü?",
+          "kurtarma": "Fark azsa ilk sesi daha hafif çal.",
+          "ipucu": "İlk ses fısıltı gibi olsun.",
+          "hedef": {
+            "sure_sn": 20
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Bring out beat one",
+            "anlatim": "An accent makes a tap stand out by playing it a little louder. Play two bars. Accent one in each bar and play two, three and four softly.",
+            "bak": "Does the tempo change after the accent?",
+            "kurtarma": "If you hesitate after one, reduce the contrast.",
+            "ipucu": "ONE, two, three, four."
+          },
+          "kontrol": "Her ölçünün başı daha belirgin, ses aralıkları eşit.",
+          "baslik": "Biri öne çıkar",
+          "anlatim": "Bir sesi çevresindekilerden biraz güçlü çalmaya vurgu denir. İki ölçü çal. Her ölçüde biri vurgula, iki, üç ve dördü hafif çal.",
+          "bak": "Vurgudan sonra tempo değişiyor mu?",
+          "kurtarma": "Birden sonra duraklıyorsan vurgu farkını küçült.",
+          "ipucu": "BİR, iki, üç, dört.",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Move the accent to three",
+            "anlatim": "Tap on every beat for two bars again. This time accent only three. Return to a soft tap on four.",
+            "bak": "Does four sound soft again?",
+            "kurtarma": "If one also comes out loud, say “one, two, THREE, four” without playing first.",
+            "ipucu": "Let only three stand out."
+          },
+          "kontrol": "Üç belirgin, diğer sesler hafif duyuluyor.",
+          "baslik": "Vurguyu üçe taşı",
+          "anlatim": "Yine iki ölçü boyunca her sayıda vur. Bu kez yalnız üçü vurgula. Dörtte hafif sese dön.",
+          "bak": "Dörtte ses yeniden hafifliyor mu?",
+          "kurtarma": "Bir de güçlü çıkıyorsa önce çalmadan “bir, iki, ÜÇ, dört” de.",
+          "ipucu": "Yalnız üç öne çıksın.",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 1,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wood-block-5",
+      "enstruman": "wood-block",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir sayıya iki ses",
+      "en": "Two taps in one beat",
+      "alt": "Sayıların arasına eşit aralıklarla “ve” ekle.",
+      "alt_en": "Place “and” halfway between beats.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Count the space",
+            "anlatim": "Count “one and two and three and four and” evenly. Each symbol now lasts half a beat, from a number to “and” or from “and” to the next number. For two bars, tap on the numbers and rest on each “and”.",
+            "bak": "Is each “and” halfway between numbers?",
+            "kurtarma": "If the numbers speed up, say just the numbers first. Then add “and” between them.",
+            "ipucu": "Tap on the number, wait on “and”."
+          },
+          "kontrol": "Tak sesleri yalnız sayıların üstüne geliyor.",
+          "baslik": "Arayı say",
+          "anlatim": "“Bir ve iki ve üç ve dört ve” diye eşit aralıklarla say. Artık her işaret yarım sayım sürüyor. İki ölçü boyunca sayılarda vur, “ve”lerde sus.",
+          "bak": "“Ve” iki sayının tam ortasında mı?",
+          "kurtarma": "Sayılar hızlanırsa önce sadece sayıları söyle. Sonra aralarına “ve” ekle.",
+          "ipucu": "Sayıda vur, “ve”de bekle.",
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "One and",
+            "anlatim": "Tap on every number. Add a tap only on the “and” right after one. Play two bars.",
+            "bak": "Are the taps on “one and two” evenly spaced?",
+            "kurtarma": "If two comes early, say “one and two” evenly before playing it.",
+            "ipucu": "Add the tap on the “and” of one."
+          },
+          "kontrol": "Bir ile iki arasına tam ortada bir ses giriyor.",
+          "baslik": "Bir ve",
+          "anlatim": "Her sayıda vur. Yalnız birden hemen sonraki “ve”ye bir vuruş ekle. İki ölçü çal.",
+          "bak": "“Bir ve iki” eşit aralıklarla mı duyuluyor?",
+          "kurtarma": "İki erken gelirse önce “bir ve iki”yi eşit aralıklarla söyle, sonra çal.",
+          "ipucu": "Ek ses birin hemen ardından gelen “ve”de.",
+          "hedef": {
+            "desen": "TTT-T-T-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Add a tap after three",
+            "anlatim": "Tap on each number. Also tap on the “and” after one and after three. Play two bars.",
+            "bak": "Do both halves of the bar sound alike?",
+            "kurtarma": "If an extra tap follows four, just say the last “and”.",
+            "ipucu": "One and two, three and four."
+          },
+          "kontrol": "“Bir ve iki” ile “üç ve dört” aynı ritimde duyuluyor.",
+          "baslik": "Üçe de ekle",
+          "anlatim": "Her sayıda vur. Birden ve üçten sonraki “ve”lerde de çal. İki ölçü tekrarla.",
+          "bak": "Ölçünün iki yarısı aynı mı duyuluyor?",
+          "kurtarma": "Dörtten sonra fazladan ses gelirse son “ve”yi yalnız söyle.",
+          "ipucu": "Bir ve iki, üç ve dört.",
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wood-block-6",
+      "enstruman": "wood-block",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kapıda kim var?",
+      "en": "Who’s at the door?",
+      "alt": "İki ölçülük bir soru ve cevap çal.",
+      "alt_en": "Play a two-bar call and response.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Knock on the door",
+            "anlatim": "Count “one and two and three and four and”. Tap on one, the “and” of one, two and three. Rest for all of beat four. Play this call twice.",
+            "bak": "Is the block silent after three?",
+            "kurtarma": "If you restart early, count “and four and” aloud after tapping on three.",
+            "ipucu": "Listen through beat four.",
+            "kontrol": "You hear three quick, evenly spaced taps, then a single tap followed by silence."
+          },
+          "kontrol": "Eşit aralıklı üç yakın sesten sonra bir tek ses ve bir boşluk duyuluyor.",
+          "baslik": "Kapıyı çal",
+          "anlatim": "“Bir ve iki ve üç ve dört ve” diye say. Bir, birden sonraki “ve”, iki ve üçte vur. Dördün tamamında sus. Bu soruyu iki kez çal.",
+          "bak": "Üçten sonra blok sessiz mi?",
+          "kurtarma": "Erken başlıyorsan üçte vurduktan sonra “ve dört ve”yi sesli say.",
+          "ipucu": "Dört boyunca dinle.",
+          "hedef": {
+            "desen": "TTT-T---",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Answer from inside",
+            "anlatim": "Tap on one. Rest for all of beat two. Tap on three, the “and” of three and four. Rest on the final “and”. Play the answer twice.",
+            "bak": "Do you wait until three after the first tap?",
+            "kurtarma": "If three comes early, say “and two and” after one without playing.",
+            "ipucu": "One tap, then three close together."
+          },
+          "kontrol": "Tek sesin ardından boşluk, sonra eşit aralıklı üç ses duyuluyor.",
+          "baslik": "İçeriden cevap",
+          "anlatim": "Birde vur. İkinin tamamında sus. Üçte, üçten sonraki “ve”de ve dörtte vur. Son “ve”de sus. Cevabı iki kez çal.",
+          "bak": "İlk sesten sonra üçe kadar bekliyor musun?",
+          "kurtarma": "Üçe erken girersen birden sonra “ve iki ve”yi çalmadan söyle.",
+          "ipucu": "Bir tek ses, sonra üç yakın ses.",
+          "hedef": {
+            "desen": "T---TTT-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Call and respond",
+            "anlatim": "Play the call in the first bar and the answer in the second. Gently accent beat one of each bar. Play both bars together twice. Tap on four of the final answer, count the last “and” silently and finish.",
+            "bak": "Are the close taps at the start of the call and the end of the answer?",
+            "kurtarma": "If the bars get mixed up, play without accents first. Rest on four in the call and two in the answer.",
+            "ipucu": "Rest on four in the call and two in the answer."
+          },
+          "kontrol": "Soru ile cevap sırayla duyuluyor. Son sesten sonra yeni bir vuruş gelmiyor.",
+          "baslik": "Sor ve cevapla",
+          "anlatim": "İlk ölçüde soruyu, ikinci ölçüde cevabı çal. Her ölçünün birini hafifçe vurgula. İki ölçüyü birlikte iki kez çal. Son cevabın dördünde vur, son “ve”yi sessiz say ve bitir.",
+          "bak": "Yakın vuruşlar sorunun başında, cevabın sonunda mı?",
+          "kurtarma": "İki ölçü karışırsa önce vurgusuz çal. Soruda dört, cevapta iki sessiz kalsın.",
+          "ipucu": "Soruda dörtte, cevapta ikide sus.",
+          "hedef": {
+            "desen": "TTT-T---T---TTT-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    }
+  ]
+}

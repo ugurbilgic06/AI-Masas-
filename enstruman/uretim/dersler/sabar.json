@@ -1,0 +1,435 @@
+{
+  "dersler": [
+    {
+      "id": "sabar-1",
+      "enstruman": "sabar",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Sol elle bas sesi",
+      "en": "Bass with the left hand",
+      "alt": "Mbëng-mbëng üzerinde gin ve sus",
+      "alt_en": "Gin and rests on the mbëng-mbëng",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulu tanı",
+          "anlatim": "Bu derslerde mbëng-mbëng türü sabar kullanacağız. Davulu önünde sabitle. Çubuğu sağ eline al. Sol elinle derinin ortasını vurmadan göster.",
+          "bak": "Çubuk hangi elde?",
+          "kontrol": "Davul sabit, çubuk sağ elde.",
+          "kurtarma": "Davul oynuyorsa dur ve sabitlemek için yardım al.",
+          "ipucu": "Sol el boşta.",
+          "en": {
+            "baslik": "Meet your drum",
+            "anlatim": "We’ll use a mbëng-mbëng sabar. Set it securely in front of you. Take the stick in your right hand. Point to the middle of the head with your left hand without striking.",
+            "ipucu": "Keep the left hand free.",
+            "bak": "Which hand holds the stick?",
+            "kurtarma": "If the drum moves, stop and get help securing it."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Akordu yapılmış bir davulla başla. Çubuğu bırak. Kontrol için sol elinle derinin ortasına hafifçe vurup elini sektir. Tok bir bas sesi dinle. Kulağını rahatsız ederse dur.",
+          "bak": "El deriden ayrılıyor mu?",
+          "kontrol": "Tek ve tok bir ses duyuluyor.",
+          "kurtarma": "Elini kaldırınca da ses boğuksa çalmadan önce akordu bir sabar ustasına kontrol ettir.",
+          "ipucu": "Hafifçe vur ve dinle.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Start with a tuned drum. Put the stick down. To check it, tap the centre lightly with your left hand and let it bounce off. Listen for a full bass sound. Stop if it hurts your ears.",
+            "ipucu": "Tap lightly and listen.",
+            "bak": "Does the hand come off the head?",
+            "kurtarma": "If it still sounds muffled with your hand off, have a sabar player check the tuning before you play."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gin ve boşluk",
+          "anlatim": "Bu bas vuruşunun adı gin. Ekranda D, gin demek. Her işaret bir sayım sürer. Bir ve üçte sol elle ortaya vurup sektir. İki ve dörtte çizgi var, vurma.",
+          "bak": "Boşlukta el bekliyor mu?",
+          "kontrol": "Bas sesleri arasında eşit boşluk var.",
+          "kurtarma": "Aralar kısalıyorsa iki ve dördü sesli say.",
+          "ipucu": "Vur, bekle, vur, bekle.",
+          "en": {
+            "baslik": "Gin and a gap",
+            "anlatim": "This bass stroke is called gin. D stands for gin here. Each symbol lasts one count. On one and three, strike the centre with your left hand and rebound. The dashes on two and four mean rest.",
+            "ipucu": "Play, wait, play, wait.",
+            "bak": "Does the hand wait during the gap?",
+            "kurtarma": "If the gaps shrink, count two and four aloud."
+          },
+          "hedef": {
+            "desen": "D - D -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sabar-2",
+      "enstruman": "sabar",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sağ elde çubuk",
+      "en": "Stick in the right hand",
+      "alt": "Açık tan sesi ve düzenli vuruşlar",
+      "alt_en": "An open tan sound and a steady beat",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Çubuğu sektir",
+          "anlatim": "Sol elini deriden uzak tut. Sağ elindeki çubukla derinin ortasına hafifçe vur. Çubuk geri seksin. Bu açık sesin adı tan.",
+          "bak": "Çubuk deride kalıyor mu?",
+          "kontrol": "Çubuk ayrılınca ses çınlıyor.",
+          "kurtarma": "Ses kesiliyorsa çubuğu deriye bastırmadan tekrar dene.",
+          "ipucu": "Ortaya vur, bırak çınlasın.",
+          "en": {
+            "baslik": "Let the stick bounce",
+            "anlatim": "Keep your left hand off the head. Tap the centre lightly with the stick in your right hand. Let it bounce off. This open sound is called tan.",
+            "ipucu": "Strike the centre and let it ring.",
+            "bak": "Does the stick stay on the head?",
+            "kurtarma": "If the sound cuts off, try again without pressing the stick into the head."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki açık ses",
+          "anlatim": "T gördüğünde tan çal. Bir ve üçte sağdaki çubuğu sektir. İki ve dörtte sesin nasıl söndüğünü dinle.",
+          "bak": "Sol el deriye değiyor mu?",
+          "kontrol": "İki açık çubuk sesi duyuluyor.",
+          "kurtarma": "Seslerden biri kısaysa sol elini deriden çek.",
+          "ipucu": "Boşlukta sesi dinle.",
+          "en": {
+            "baslik": "Two open sounds",
+            "anlatim": "Play tan when you see T. Bounce the right-hand stick on one and three. Listen to the sound fade on two and four.",
+            "ipucu": "Listen in the gap.",
+            "bak": "Is the left hand touching the head?",
+            "kurtarma": "If one sound is short, lift your left hand clear."
+          },
+          "hedef": {
+            "desen": "T - T -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her sayıda tan",
+          "anlatim": "Birden dörde kadar eşit aralıklarla say. Her sayıda sağ elindeki çubukla bir tan çal. Bir tur daha tekrarla.",
+          "bak": "Çubuk her seferinde ortaya geliyor mu?",
+          "kontrol": "Çubuk sesleri eşit aralıklarla geliyor.",
+          "kurtarma": "Acele ediyorsan önce çalmadan dört say.",
+          "ipucu": "Her sayıya tek ses.",
+          "en": {
+            "baslik": "Tan on every count",
+            "anlatim": "Count evenly from one to four. Play one tan with the right-hand stick on each count. Repeat once.",
+            "ipucu": "One sound per count.",
+            "bak": "Does the stick land in the centre each time?",
+            "kurtarma": "If you rush, count to four without playing first."
+          },
+          "hedef": {
+            "desen": "T T T T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sabar-3",
+      "enstruman": "sabar",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "El ve çubuk sırayla",
+      "en": "Hand and stick in turn",
+      "alt": "Gin ile tan arasında geçiş",
+      "alt_en": "Switch between gin and tan",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce söyle",
+          "anlatim": "Davula vurmadan yavaşça “gin, tan” de. Gin derken sol elini, tan derken sağ elindeki çubuğu havada hareket ettir.",
+          "bak": "El ve çubuk ayrı ayrı mı hareket ediyor?",
+          "kontrol": "Önce sol el, sonra çubuk hareket ediyor.",
+          "kurtarma": "İkisi birlikte iniyorsa heceler arasında dur.",
+          "ipucu": "Gin sol, tan sağ.",
+          "en": {
+            "baslik": "Say it first",
+            "anlatim": "Slowly say “gin, tan” without touching the drum. Mime gin with your left hand and tan with the stick in your right hand.",
+            "ipucu": "Gin left, tan right.",
+            "bak": "Do hand and stick move separately?",
+            "kurtarma": "If both come down together, pause between syllables."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki ses, iki sus",
+          "anlatim": "Birde sol elle ortaya gin vur. Sol elin çekilince ikide sağdaki çubukla ortaya tan vur. Üç ve dörtte bekle.",
+          "bak": "Çubuk inerken orta boş mu?",
+          "kontrol": "Bas sesini açık çubuk sesi izliyor.",
+          "kurtarma": "Elin yetişmiyorsa dur. Hareketleri daha yavaş, havada dene.",
+          "ipucu": "Önce ortayı boşalt.",
+          "en": {
+            "baslik": "Two sounds, two rests",
+            "anlatim": "Play gin in the centre with your left hand on one. Once it clears, play tan in the centre with your right-hand stick on two. Rest on three and four.",
+            "ipucu": "Clear the centre first.",
+            "bak": "Is the centre clear as the stick comes down?",
+            "kurtarma": "If your hand is late, stop. Mime the moves more slowly."
+          },
+          "hedef": {
+            "desen": "D T - -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukları doldur",
+          "anlatim": "Bir ve üçte gin, iki ve dörtte tan çal. Her vuruştan sonra ortayı diğer ele bırak. İki tur çal.",
+          "bak": "Dörtte hangi el çalıyor?",
+          "kontrol": "Bas ve çubuk sesleri sırayla duyuluyor.",
+          "kurtarma": "Sıra karışırsa bir kez “sol, sağ, sol, sağ” deyip yeniden başla.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "en": {
+            "baslik": "Fill the gaps",
+            "anlatim": "Play gin on one and three, tan on two and four. Clear the centre after each stroke. Play twice through.",
+            "ipucu": "Left, right, left, right.",
+            "bak": "Which hand plays on four?",
+            "kurtarma": "If you lose the order, say “left, right, left, right” once and restart."
+          },
+          "hedef": {
+            "desen": "D T D T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sabar-4",
+      "enstruman": "sabar",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Çınlamayı kısalt",
+      "en": "Shorten the ring",
+      "alt": "Tan ile tac arasındaki fark",
+      "alt_en": "The difference between tan and tac",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kenarı sustur",
+          "anlatim": "Sol elini derinin kenarına koy. Ortayı boş bırak. Sağ elindeki çubuğu ortadan bir kez sektir. Sol elin kenarda kalsın. Bu kısa sesin adı tac.",
+          "bak": "Sol el derinin kenarında mı?",
+          "kontrol": "Çubuk sekiyor, ses kısa sürüyor.",
+          "kurtarma": "Ses hâlâ uzunsa sol elinin ahşaba değil deriye değdiğini kontrol et.",
+          "ipucu": "Sol el kenarda, çubuk ortada.",
+          "en": {
+            "baslik": "Damp the edge",
+            "anlatim": "Rest your left hand on the edge of the head. Leave the centre clear. Bounce the stick in your right hand once in the centre. Keep your left hand at the edge. This short sound is called tac.",
+            "ipucu": "Left hand at the edge, stick in the centre.",
+            "bak": "Is the left hand at the edge of the head?",
+            "kurtarma": "If it still rings, check that your left hand touches the skin instead of the wood."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa sesi tekrarla",
+          "anlatim": "Ekranda K, tac demek. Sol elini kenarda tut. Bir ve üçte sağdaki çubukla tac çal. İki ve dörtte bekle.",
+          "bak": "Çubuk her vuruştan sonra kalkıyor mu?",
+          "kontrol": "İki kısa sesin arasında boşluk duyuluyor.",
+          "kurtarma": "Çubuk yapışıyorsa sekmesine izin verip yalnız sol elle sesi kısalt.",
+          "ipucu": "Çubuk yine seksin.",
+          "en": {
+            "baslik": "Repeat the short sound",
+            "anlatim": "K stands for tac here. Keep your left hand at the edge. Play tac with the right-hand stick on one and three. Rest on two and four.",
+            "ipucu": "Let the stick rebound as before.",
+            "bak": "Does the stick lift after each stroke?",
+            "kurtarma": "If the stick stays on the head, let it rebound and damp with the left hand alone."
+          },
+          "hedef": {
+            "desen": "K - K -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık ve kısa",
+          "anlatim": "Birde sol el havadayken tan çal. İkide sol elini sessizce kenara koy. Üçte tac çal. Dörtte sol elini kaldır. Tekrarla.",
+          "bak": "İki ve dörtte sol el ne yapıyor?",
+          "kontrol": "İlk çubuk sesi ikinciden uzun sürüyor.",
+          "kurtarma": "İki ses aynıysa çubuğu hep ortadan sektirip yalnız sol elin temasını değiştir.",
+          "ipucu": "Tan çınlar, tac kısa sürer.",
+          "en": {
+            "baslik": "Open and short",
+            "anlatim": "On one, play tan with your left hand raised. On two, silently place it at the edge. On three, play tac. Lift your left hand on four. Repeat.",
+            "ipucu": "Tan rings, tac is short.",
+            "bak": "What does the left hand do on two and four?",
+            "kurtarma": "If both sound alike, keep bouncing the stick in the centre and vary only the left hand’s contact."
+          },
+          "hedef": {
+            "desen": "T - K -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sabar-5",
+      "enstruman": "sabar",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Susu say",
+      "en": "Count the rest",
+      "alt": "Boşluğu kalıbın içinde taşı",
+      "alt_en": "Move the rest within the pattern",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İkide bekle",
+          "anlatim": "Birde sol elle gin çal. İkiyi sesli sayarken vurma. Üç ve dörtte sağ elindeki çubukla birer tan çal.",
+          "bak": "İkide çubuk bekliyor mu?",
+          "kontrol": "Bastan sonra boşluk, ardından iki açık ses duyuluyor.",
+          "kurtarma": "Çubuk erken giriyorsa “iki” derken çubuğu havada tut.",
+          "ipucu": "Gin, sus, tan, tan.",
+          "en": {
+            "baslik": "Rest on two",
+            "anlatim": "Play gin with your left hand on one. Say two aloud without striking. Play tan with your right-hand stick on both three and four.",
+            "ipucu": "Gin, rest, tan, tan.",
+            "bak": "Does the stick wait on two?",
+            "kurtarma": "If the stick comes in early, hold it up as you say “two”."
+          },
+          "hedef": {
+            "desen": "D - T T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte bekle",
+          "anlatim": "Şimdi birde gin, ikide tan çal. Üçü boş bırak. Dörtte bir tan daha çal.",
+          "bak": "Boşluk iki çubuk sesinin arasında mı?",
+          "kontrol": "Üçte yeni bir vuruş duyulmuyor.",
+          "kurtarma": "Dördü kaçırırsan önce “gin, tan, sus, tan” diye eşit aralıklarla söyle.",
+          "ipucu": "Üçte saymaya devam et.",
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "Now play gin on one and tan on two. Leave three empty. Play another tan on four.",
+            "ipucu": "Keep counting through three.",
+            "bak": "Is the gap between the stick sounds?",
+            "kurtarma": "If you miss four, first say “gin, tan, rest, tan” evenly."
+          },
+          "hedef": {
+            "desen": "D T - T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kalıbı bağla",
+          "anlatim": "İki kez dörde kadar say. İlk turda ikiyi, ikinci turda üçü boş bırak. Her tura sol elle gin vurarak başla. Diğer vuruşlar tan.",
+          "bak": "Yeni tur birde başlıyor mu?",
+          "kontrol": "İlk turda iki tan bitişik, ikinci turda aralıklı duyuluyor.",
+          "kurtarma": "Geçişte duruyorsan ilk turun dördündeki tan ile sonraki birdeki gini art arda çalış.",
+          "ipucu": "İkide sus, sonra üçte sus.",
+          "en": {
+            "baslik": "Link the two patterns",
+            "anlatim": "Count to four twice. Rest on two the first time and three the second time. Start each group with a left-hand gin. All other strokes are tan.",
+            "ipucu": "Rest on two, then on three.",
+            "bak": "Does the next group start on one?",
+            "kurtarma": "If you pause at the change, practise tan on four followed by gin on the next one."
+          },
+          "hedef": {
+            "desen": "D - T T D T - T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sabar-6",
+      "enstruman": "sabar",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "Üç sesi sekiz sayımda birleştir",
+      "alt_en": "Combine three sounds in eight counts",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "Birde sol elle gin, ikide sağdaki çubukla tan çal. Üçte bekle. Dörtte tan çal ve çınlamayı dinle.",
+          "bak": "Son tan sırasında sol el havada mı?",
+          "kontrol": "Soru açık bir sesle bitiyor.",
+          "kurtarma": "Son ses kısaysa üçte sol elini deriden uzaklaştır.",
+          "ipucu": "Dörtte açık bitir.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Play a left-hand gin on one and a right-hand tan on two. Rest on three. Play tan on four and listen to it ring.",
+            "ipucu": "Play an open stroke on four.",
+            "bak": "Is your left hand raised for the last tan?",
+            "kurtarma": "If the last sound is short, move your left hand clear on three."
+          },
+          "hedef": {
+            "desen": "D T - T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Yine birde gin, ikide tan çal. Üçte vurmadan sol elini derinin kenarına koy. Dörtte sağdaki çubuğu ortadan sektirip tac çal.",
+          "bak": "Sol el üçte sessizce yerleşiyor mu?",
+          "kontrol": "Cevap kısa bir sesle bitiyor.",
+          "kurtarma": "Üçte fazladan ses çıkarsa sol elini kenara daha yavaş indir.",
+          "ipucu": "Üçte hazırlan, dörtte tac.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Again play gin on one and tan on two. On three, place your left hand at the edge without striking. On four, bounce the right-hand stick in the centre for tac.",
+            "ipucu": "Prepare on three, play tac on four.",
+            "bak": "Does the left hand settle silently on three?",
+            "kurtarma": "If you hear an extra sound on three, lower your left hand to the edge more slowly."
+          },
+          "hedef": {
+            "desen": "D T - K",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki farklı son",
+          "anlatim": "Durmadan iki kez dörde say. İki turda da gin, tan çal ve üçte sus. İlk turun dördünde tan, ikinci turun dördünde tac çal. Bitince ellerini dinlendir.",
+          "bak": "Sol el yalnız ikinci turun üçünde kenara geliyor mu?",
+          "kontrol": "Sorunun son sesi çınlıyor, cevabınki kısa sürüyor.",
+          "kurtarma": "Sonlar karışırsa önce “gin, tan, sus, tan” sonra “gin, tan, sus, tac” de ve yeniden çal.",
+          "ipucu": "Soru uzun, cevap kısa.",
+          "en": {
+            "baslik": "Two different endings",
+            "anlatim": "Count to four twice without stopping. In both groups play gin, tan and rest on three. Play tan on four in the first group and tac on four in the second. Rest your hands when done.",
+            "ipucu": "The call rings, the response ends short.",
+            "bak": "Does the left hand move to the edge only on three of the second group?",
+            "kurtarma": "If the endings get mixed up, say “gin, tan, rest, tan” then “gin, tan, rest, tac” and play again."
+          },
+          "hedef": {
+            "desen": "D T - T D T - K",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

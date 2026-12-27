@@ -1,0 +1,460 @@
+{
+  "dersler": [
+    {
+      "id": "zabumba-1",
+      "enstruman": "zabumba",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Zabumbayla tanış",
+      "en": "Meet the zabumba",
+      "alt": "Askıyı yerleştir, iki deriyi dinle",
+      "alt_en": "Fit the strap and listen to both heads",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulu yerleştir",
+          "anlatim": "Forró müziğinde yaygın olan çift derili zabumbayla başlıyoruz. Ayakta dur, askıyı omzuna geçir. Davulu iki deriye de erişebileceğin kadar eğ. Omzun ağrırsa davulu indir.",
+          "bak": "Alt deriye erişebiliyor musun?",
+          "kontrol": "Davul askıda sabit, alt deriye giden yol açık.",
+          "kurtarma": "Gövde koluna engel oluyorsa davulun eğimini biraz değiştir.",
+          "ipucu": "İki deri de elinin altında olsun.",
+          "en": {
+            "baslik": "Set up the drum",
+            "anlatim": "We’ll use the two-headed zabumba common in forró. Stand up and put the strap over your shoulder. Tilt the drum just enough to reach both heads. Put it down if your shoulder hurts.",
+            "ipucu": "Keep both heads within reach.",
+            "bak": "Can you reach the bottom head?",
+            "kurtarma": "If the shell blocks your arm, change the tilt slightly."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tokmakla çubuğu ayır",
+          "anlatim": "Yumuşak başlı tokmağı sağ eline al. Bacalhau denen ince çubuğu sol eline al. Vurmadan tokmağı üst deriye, çubuğu alt deriye yaklaştır.",
+          "bak": "İnce çubuk davulun altında mı?",
+          "kontrol": "Sağdaki tokmak yukarıda, soldaki çubuk aşağıda.",
+          "kurtarma": "Karıştırırsan önce yalnız sağ eline tokmağı al, sonra çubuğu soluna al.",
+          "ipucu": "Sağ üstte, sol altta.",
+          "en": {
+            "baslik": "Identify the two beaters",
+            "anlatim": "Take the padded mallet in your right hand and the thin stick called a bacalhau in your left. Bring the mallet near the top head and the stick near the bottom without striking.",
+            "ipucu": "Right on top, left underneath.",
+            "bak": "Is the thin stick beneath the drum?",
+            "kurtarma": "If you mix them up, take just the mallet in your right hand first, then the stick in your left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kulakla kontrol et",
+          "anlatim": "Ritme başlamadan önce üst deriye sağdaki tokmakla hafifçe vur. Ses sönünce alt deriye soldaki çubukla hafifçe vur. Üstten kalın, alttan daha ince ve keskin bir ses bekle.",
+          "bak": "Alt derinin sesi daha ince mi?",
+          "kontrol": "Önce kalın, ardından daha ince bir ses duyuluyor.",
+          "kurtarma": "Sesler ayırt edilmiyorsa ellerini kontrol edip tekrar dene. Fark hâlâ yoksa çalmadan önce akordu bir öğretmene kontrol ettir.",
+          "ipucu": "Üstte düm, altta tek.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Before playing a rhythm, gently tap the top head with the right mallet. Once the sound fades, gently tap the bottom head with the left stick. Listen for a low sound on top and a higher, sharper one below.",
+            "ipucu": "Düm on top, tek below.",
+            "bak": "Does the bottom head sound higher?",
+            "kurtarma": "If the sounds seem alike, check your hands and try again. If they still sound alike, have a teacher check the tuning before playing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zabumba-2",
+      "enstruman": "zabumba",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dümle nabız tut",
+      "en": "Keep a pulse with düm",
+      "alt": "Sağ elle eşit aralıklarla çal",
+      "alt_en": "Space right-hand strokes evenly",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Birde vur",
+          "anlatim": "Yavaşça bir, iki, üç, dört diye eşit aralıklarla say. Birde sağ tokmakla üst deriye hafifçe vur. Kalan sayılarda bekle. D düm demek, çizgi ise yeni vuruş yok demek.",
+          "bak": "Düm birle aynı anda mı?",
+          "kontrol": "Birde düm duyuluyor, diğer sayılar tek başına kalıyor.",
+          "kurtarma": "Geç kalırsan önce bir tur yalnız say, sonraki birde vur.",
+          "ipucu": "Birde düm, sonra bekle.",
+          "en": {
+            "baslik": "Play on one",
+            "anlatim": "Count one, two, three, four slowly and evenly. On one, lightly strike the top head with the right mallet. Wait through the other counts. D means düm and a dash means no new stroke.",
+            "ipucu": "Düm on one, then wait.",
+            "bak": "Does düm land on one?",
+            "kurtarma": "If you’re late, count a round without playing and strike on the next one."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Üçü ekle",
+          "anlatim": "Aynı hızda dörde kadar say. Birde ve üçte sağ elle düm çal. İki ve dörtte yalnız sesin duyulsun.",
+          "bak": "İkiyi aceleyle mi söylüyorsun?",
+          "kontrol": "İki düm arasına tam bir sayı sığıyor.",
+          "kurtarma": "Üç erken gelirse önce düm, iki, düm, dört diye söyle.",
+          "ipucu": "Bir ve üçte sağ el.",
+          "en": {
+            "baslik": "Add three",
+            "anlatim": "Count to four at the same pace. Play düm with your right hand on one and three. Let your voice sound alone on two and four.",
+            "ipucu": "Right hand on one and three.",
+            "bak": "Are you rushing two?",
+            "kurtarma": "If three comes early, say düm, two, düm, four first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Her sayıya bir düm",
+          "anlatim": "Şimdi dörde kadar sayarken her sayıda üst deriye sağ tokmakla bir kez vur. Sesi hafif tut.",
+          "bak": "Son iki ses birbirine yaklaşıyor mu?",
+          "kontrol": "Dümler eşit aralıklarla duyuluyor.",
+          "kurtarma": "Hızlanırsan sayıları uzatarak daha yavaş söyle.",
+          "ipucu": "Dört eşit düm.",
+          "en": {
+            "baslik": "A düm on every count",
+            "anlatim": "Now count to four and strike the top head once with the right mallet on each count. Keep it soft.",
+            "ipucu": "Four even düms.",
+            "bak": "Do the last two sounds get closer together?",
+            "kurtarma": "If you speed up, stretch out the counts and slow down."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zabumba-3",
+      "enstruman": "zabumba",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İnce sesi bul",
+      "en": "Find the high sound",
+      "alt": "Sol elle alt deride tek çalış",
+      "alt_en": "Practice tek on the bottom head with your left hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T---",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Tek sesini dinle",
+          "anlatim": "T ince sesimiz olan tek demek. Birde sol elindeki ince çubukla alt deriye hafifçe vur. Dörde kadar sayarken sesi dinle. Sağ el beklesin.",
+          "bak": "Keskin bir tek duydun mu?",
+          "kontrol": "Sol çubuk alt deriye değiyor, ince ses çıkıyor.",
+          "kurtarma": "Çubuk kasnağa değerse ucunu alt derinin üzerine getir.",
+          "ipucu": "Sol el altta.",
+          "en": {
+            "baslik": "Listen to tek",
+            "anlatim": "T stands for tek, our high sound. On one, lightly strike the bottom head with the thin stick in your left hand. Listen as you count through four. Keep your right hand still.",
+            "ipucu": "Left hand underneath.",
+            "bak": "Did you hear a sharp tek?",
+            "kurtarma": "If the stick hits the hoop, move the tip onto the bottom head."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "-T-T",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "İki ve dörtte cevap ver",
+          "anlatim": "Birden dörde say. Birde bekle, ikide sol elle tek çal. Üçte bekle, dörtte yine tek çal.",
+          "bak": "Birde çubuk bekliyor mu?",
+          "kontrol": "Tek sesleri iki ve dörtle çakışıyor.",
+          "kurtarma": "Erken girersen bir ve üçü sesli söyle, aralara tek koy.",
+          "ipucu": "Bir, tek, üç, tek.",
+          "en": {
+            "baslik": "Answer on two and four",
+            "anlatim": "Count from one to four. Wait on one, play tek with your left hand on two. Wait on three and play tek again on four.",
+            "ipucu": "One, tek, three, tek.",
+            "bak": "Does the stick wait on one?",
+            "kurtarma": "If you come in early, say one and three aloud and put tek between them."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "--TT",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Yan yana iki tek",
+          "anlatim": "Bir ve ikiyi çalmadan say. Üç ve dörtte sol çubukla alt deriye birer kez vur.",
+          "bak": "Dörtteki tek ayrı duyuluyor mu?",
+          "kontrol": "İki sessiz sayının ardından iki ayrı ince ses geliyor.",
+          "kurtarma": "Sesler birleşirse saymayı yavaşlat ve üçü bitirmeden dörde geçme.",
+          "ipucu": "Bekle, bekle, tek, tek.",
+          "en": {
+            "baslik": "Two consecutive teks",
+            "anlatim": "Count one and two without playing. Strike the bottom head with your left stick once on three and once on four.",
+            "ipucu": "Wait, wait, tek, tek.",
+            "bak": "Can you hear a distinct tek on four?",
+            "kurtarma": "If the sounds run together, slow down and finish saying three before starting four."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zabumba-4",
+      "enstruman": "zabumba",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki eli sırayla çal",
+      "en": "Alternate hands",
+      "alt": "Kalın sese ince sesle cevap ver",
+      "alt_en": "Answer the low sound with the high sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Diğer ele geç",
+          "anlatim": "Birde sağ tokmakla üstte düm çal. İkide bekle. Üçte sol çubukla altta tek çal. Dörtte bekle.",
+          "bak": "Üçte yalnız sol el mi vuruyor?",
+          "kontrol": "Kalın sesin ardından bir sayı boş kalıyor, sonra ince ses geliyor.",
+          "kurtarma": "İki el birlikte vurursa önce hareketleri deriye değmeden sırayla yap.",
+          "ipucu": "Sağ, bekle, sol, bekle.",
+          "en": {
+            "baslik": "Switch hands to change sounds",
+            "anlatim": "On one, play düm on top with the right mallet. Wait on two. On three, play tek below with the left stick. Wait on four.",
+            "ipucu": "Right, wait, left, wait.",
+            "bak": "Does only the left hand strike on three?",
+            "kurtarma": "If both hands strike together, practice the motions in turn without touching the heads."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DT--",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Cevabı öne al",
+          "anlatim": "Birde sağ elle düm çal. Bu kez sol elle teki ikide çal. Üç ve dördü sesli sayarak bekle.",
+          "bak": "Tek ikiyle buluşuyor mu?",
+          "kontrol": "İlk iki sayıda farklı sesler duyuluyor, son iki sayıda davul susuyor.",
+          "kurtarma": "Tek üçe kayarsa düm, tek, üç, dört diye söyleyip aynı sırayla çal.",
+          "ipucu": "Cevap ikide.",
+          "en": {
+            "baslik": "Answer sooner",
+            "anlatim": "Play düm with your right hand on one. This time play tek with your left on two. Wait while counting three and four aloud.",
+            "ipucu": "Answer on two.",
+            "bak": "Does tek land on two?",
+            "kurtarma": "If tek slips to three, say düm, tek, three, four and play in that order."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Sırayı sürdür",
+          "anlatim": "Bir ve üçte sağ elle üstte düm, iki ve dörtte sol elle altta tek çal. Her sayıda el değiştir.",
+          "bak": "Dörtte hangi el vurdu?",
+          "kontrol": "Kalın ve ince sesler sırayla geliyor, sol el bitiriyor.",
+          "kurtarma": "Sıra bozulursa sağ, sol diye sayarak bir çifti çalış, sonra çifti tekrarla.",
+          "ipucu": "Düm, tek, düm, tek.",
+          "en": {
+            "baslik": "Keep alternating",
+            "anlatim": "Play düm on top with your right hand on one and three, tek below with your left on two and four. Switch hands on every count.",
+            "ipucu": "Düm, tek, düm, tek.",
+            "bak": "Which hand struck on four?",
+            "kurtarma": "If you lose the order, practice one pair while saying right, left, then repeat the pair."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zabumba-5",
+      "enstruman": "zabumba",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Boşluğu koru",
+      "en": "Keep the rest",
+      "alt": "Vurmadığın sayıda da tempoyu sürdür",
+      "alt_en": "Keep time through silent counts",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DT-T",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Üçte boşluk bırak",
+          "anlatim": "Birde sağ elle düm, ikide sol elle tek çal. Üçü sesli söyle ama vurma. Dörtte yine sol elle tek çal.",
+          "bak": "Üçte sağ el bekliyor mu?",
+          "kontrol": "İki tek arasına bir boş sayı giriyor.",
+          "kurtarma": "Üçte düm gelirse sağ eli yalnız birde kullanarak yeniden dene.",
+          "ipucu": "Düm, tek, üç, tek.",
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "Play a right-hand düm on one and a left-hand tek on two. Say three aloud without striking. Play another left-hand tek on four.",
+            "ipucu": "Düm, tek, three, tek.",
+            "bak": "Does the right hand wait on three?",
+            "kurtarma": "If you hear düm on three, try again using your right hand only on one."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-DT",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Boşluğu ikiye taşı",
+          "anlatim": "Birde sağ elle düm çal, ikide bekle. Üçte sağ elle bir düm daha çal. Dörtte sol elle tek ekle.",
+          "bak": "İkinci düm üçte mi?",
+          "kontrol": "İkide boşluk var, üç ve dörtte kalın ve ince ses art arda geliyor.",
+          "kurtarma": "İkide tek duyarsan önce yalnız sağ elle bir ve üçü çal, sonra dörtte solu ekle.",
+          "ipucu": "Düm, iki, düm, tek.",
+          "en": {
+            "baslik": "Move the rest to two",
+            "anlatim": "Play a right-hand düm on one and wait on two. Play another right-hand düm on three. Add a left-hand tek on four.",
+            "ipucu": "Düm, two, düm, tek.",
+            "bak": "Is the second düm on three?",
+            "kurtarma": "If you hear tek on two, play just the right hand on one and three first, then add the left on four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-DTD-DT",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "İki turu bağla",
+          "anlatim": "Bir, iki, üç, dört diye iki tur say. Her turda bir ve üçte düm, dörtte tek çal. Dörtten sonraki bire ara vermeden geç.",
+          "bak": "Dörtten bire geçerken tempo değişiyor mu?",
+          "kontrol": "İlk turun tekiyle yeni turun dümü ardışık sayılarda duyuluyor.",
+          "kurtarma": "Araya fazladan boşluk girerse yalnız dört, bir geçişini sol, sağ diye çalış.",
+          "ipucu": "Dörtte sol, yeni birde sağ.",
+          "en": {
+            "baslik": "Link two rounds",
+            "anlatim": "Count one, two, three, four twice. In each round play düm on one and three and tek on four. Go straight from four to the next one.",
+            "ipucu": "Left on four, right on the next one.",
+            "bak": "Does the pace change from four to one?",
+            "kurtarma": "If an extra gap creeps in, practice just four to one, saying left, right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zabumba-6",
+      "enstruman": "zabumba",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir ritim cümlesi",
+      "en": "A short rhythm phrase",
+      "alt": "Bir soru çal, cevabı değiştir ve bitir",
+      "alt_en": "Play a question, change the answer and finish",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-TT",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "Birde sağ elle düm çal, ikide bekle. Üç ve dörtte sol elle birer tek çal. Bu dört sayı bizim sorumuz.",
+          "bak": "İki ince ses yan yana mı?",
+          "kontrol": "Boşluktan sonra iki tek duyuluyor.",
+          "kurtarma": "Sol el erken girerse ikiyi yüksek sesle say.",
+          "ipucu": "Düm, iki, tek, tek.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play a right-hand düm on one, then wait on two. Play a left-hand tek on three and again on four. These four counts are our question.",
+            "ipucu": "Düm, two, tek, tek.",
+            "bak": "Are the high sounds consecutive?",
+            "kurtarma": "If your left hand comes in early, count two out loud."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTD-",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Cevabı çal",
+          "anlatim": "Birde sağ, ikide sol, üçte sağ elle çal. Dörtte iki el de beklesin. Cevabın kalın sesle bittiğini dinle.",
+          "bak": "Dörtte yeni bir ses geliyor mu?",
+          "kontrol": "Üçteki dümden sonra yeni vuruş duyulmuyor.",
+          "kurtarma": "Sol elin de vuruyorsa dörtte vurmak yerine dur de.",
+          "ipucu": "Düm, tek, düm, dur.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play right on one, left on two and right on three. Rest both hands on four. Listen for the low sound that ends the answer.",
+            "ipucu": "Düm, tek, düm, stop.",
+            "bak": "Is there a new sound on four?",
+            "kurtarma": "If your left hand keeps going, say stop instead of striking on four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-TTDTD-",
+            "bolum": 1,
+            "olcu_yazi": "4/4",
+            "tekrar": 1
+          },
+          "baslik": "Soruyla cevabı birleştir",
+          "anlatim": "İki tur dörde kadar say. İlk turda düm, bekle, tek, tek çal. Hemen ardından düm, tek, düm, bekle diye cevap ver. İkinci turun dördünü sayıp bitir.",
+          "bak": "İki tekin ardından sağ el zamanında giriyor mu?",
+          "kontrol": "Soru iki ince sesle, cevap kalın bir ses ve boşlukla bitiyor.",
+          "kurtarma": "Geçişte takılırsan ilk turun üç ve dördünü, sonra ikinci turun birini çal. Sol, sol, sağ.",
+          "ipucu": "Tek, tek, düm diye bağla.",
+          "en": {
+            "baslik": "Join question and answer",
+            "anlatim": "Count to four twice. Play düm, rest, tek, tek in the first round. Answer immediately with düm, tek, düm, rest. Finish by counting four in the second round.",
+            "ipucu": "Link the rounds with tek, tek, düm.",
+            "bak": "Does the right hand come in on time after the two teks?",
+            "kurtarma": "If the change is tricky, play three and four of the first round followed by one of the second. Left, left, right."
+          }
+        }
+      ]
+    }
+  ]
+}

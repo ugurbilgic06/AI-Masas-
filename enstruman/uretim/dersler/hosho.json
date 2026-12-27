@@ -1,0 +1,441 @@
+{
+  "dersler": [
+    {
+      "id": "hosho-1",
+      "enstruman": "hosho",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki kabak, iki ses",
+      "en": "Two gourds, two sounds",
+      "alt": "Sapları bul ve tohumları dinle",
+      "alt_en": "Find the handles and listen to the seeds",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Find the handles",
+            "anlatim": "Start with a pair of dried gourds filled with seeds, a common type in Zimbabwe. Find the narrow, curved end of each gourd. Hold one hosho in each hand by these handles.",
+            "bak": "Are both hands on the handles?",
+            "kurtarma": "If you are holding the body, slide your hand to the narrow end.",
+            "ipucu": "One gourd per hand."
+          },
+          "baslik": "Sapları bul",
+          "anlatim": "Zimbabve’de yaygın olan, içi tohum dolu kuru kabak çiftiyle başlayalım. Her kabağın ince, kıvrık ucunu bul. Bu saplardan tutarak her eline bir hosho al.",
+          "bak": "Eller saplarda mı?",
+          "kurtarma": "Gövdeyi tuttuysan elini ince uca kaydır.",
+          "ipucu": "Her elde bir kabak.",
+          "kontrol": "Her el bir kabağı sapından tutuyor."
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Listen to the right hand",
+            "anlatim": "Hosho have no fixed pitch and need no tuning. Keep the gourds away from your ears. In D---, give the right gourd a short, gentle shake for D. Hold still on each dash. Keep your left hand still throughout.",
+            "bak": "Is only the right hand moving?",
+            "kurtarma": "If the sounds blend, put the left gourd down and try again.",
+            "ipucu": "Listen for the seeds hitting the shell."
+          },
+          "baslik": "Sağ eli dinle",
+          "anlatim": "Hosho’nun sabit perdesi yok, akort gerekmez. Kabakları kulağından uzakta tut. D--- deseninde D için sağdaki kabağı hafifçe ve kısaca salla. Her çizgide ellerini sabit tut. Sol elin tur boyunca dursun.",
+          "bak": "Yalnız sağ el mi hareket ediyor?",
+          "kurtarma": "Sesler karışıyorsa soldaki kabağı bırakıp tekrar dene.",
+          "ipucu": "Tohumların kabuğa çarpışını dinle.",
+          "kontrol": "Sağdaki kabaktan bir hışırtı geliyor.",
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Listen to the left hand",
+            "anlatim": "Play T---D---. Give a short, gentle shake with the left hand for T and the right for D. Hold still on each dash. Compare the tones of the two gourds.",
+            "bak": "Does the first sound end before the next starts?",
+            "kurtarma": "If the sounds overlap, shorten the first shake.",
+            "ipucu": "Left first, then right."
+          },
+          "baslik": "Sol eli dinle",
+          "anlatim": "T---D--- desenini çal. T için sol, D için sağ elinle kısa ve hafif bir sallama yap. Her çizgide ellerini sabit tut. İki kabağın tınısını karşılaştır.",
+          "bak": "İkinci ses başlamadan ilki bitiyor mu?",
+          "kurtarma": "Sesler örtüşürse ilk sallamayı kısalt.",
+          "ipucu": "Önce sol, sonra sağ.",
+          "kontrol": "İki kabağın sesi ayrı ayrı duyuluyor.",
+          "hedef": {
+            "desen": "T---D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "hosho-2",
+      "enstruman": "hosho",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tek ve net bir ses",
+      "en": "One crisp sound",
+      "alt": "Tohumların bir arada çarpmasını dinle",
+      "alt_en": "Listen for the seeds striking together",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "A short snap",
+            "anlatim": "In D---D---, give the right gourd a short shake and stop on each D. Rest on the dashes. When the seeds hit the inside of the shell together, you hear a snap.",
+            "bak": "Do you hear one distinct sound per shake?",
+            "kurtarma": "If you hear a long swish, shorten the shake.",
+            "ipucu": "Shake and stop."
+          },
+          "baslik": "Kısa bir çak",
+          "anlatim": "D---D--- deseninde her D için sağdaki kabağı kısaca salla ve dur. Çizgilerde bekle. Tohumlar kabuğun iç yüzeyine topluca çarpınca kısa bir “çak” duyarsın.",
+          "bak": "Her sallamada tek bir belirgin ses geliyor mu?",
+          "kurtarma": "Uzun bir hışırtı duyarsan sallamayı kısalt.",
+          "ipucu": "Salla ve dur.",
+          "kontrol": "Sesin başlangıcı net duyuluyor.",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Try the left side",
+            "anlatim": "Keep your right hand still. In T---T---, give the left gourd a short shake for a snap on each T. Rest on the dashes. Take a break if your hand gets tired.",
+            "bak": "Does the left hand stop between sounds?",
+            "kurtarma": "If the sound lingers, practice a single short shake first.",
+            "ipucu": "Wait after each sound."
+          },
+          "baslik": "Solda da dene",
+          "anlatim": "Sağ elin sabit kalsın. T---T--- deseninde her T için soldaki kabağı kısaca sallayıp bir çak çıkar. Çizgilerde bekle. Elin yorulursa ara ver.",
+          "bak": "İki ses arasında sol el duruyor mu?",
+          "kurtarma": "Ses uzuyorsa önce tek bir kısa sallama çalış.",
+          "ipucu": "Her sesten sonra bekle.",
+          "kontrol": "Soldan iki ayrı kısa ses geliyor.",
+          "hedef": {
+            "desen": "T---T---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Play and rest",
+            "anlatim": "Count D---T--- as “one and two and three and four and.” Give a short shake with your right hand for D on one and your left for T on three. Hold still on the dashes.",
+            "bak": "Are two and four quiet?",
+            "kurtarma": "If the rests disappear, say “right, rest, left, rest” first.",
+            "ipucu": "Right, rest, left, rest."
+          },
+          "baslik": "Çal ve sus",
+          "anlatim": "D---T--- desenini “bir ve iki ve üç ve dört ve” diye say. Birde D için sağ, üçte T için sol elinle kısa bir sallama yap. Çizgilerde ellerin dursun.",
+          "bak": "İki ve dört sessiz mi?",
+          "kurtarma": "Boşluklar kaybolursa önce “sağ, sus, sol, sus” de.",
+          "ipucu": "Sağ, sus, sol, sus.",
+          "kontrol": "Her kısa sesi bir boşluk izliyor.",
+          "hedef": {
+            "desen": "D---T---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "hosho-3",
+      "enstruman": "hosho",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Elden ele ritim",
+      "en": "Passing the beat",
+      "alt": "Dört eşit vuruşta elleri sırayla kullan",
+      "alt_en": "Alternate hands over four even beats",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Say the order",
+            "anlatim": "Hold the gourds still. Say “right, left, right, left” slowly and evenly. Say the sequence once more.",
+            "bak": "Are the words evenly spaced?",
+            "kurtarma": "If the second round speeds up, start slower.",
+            "ipucu": "One word per beat."
+          },
+          "baslik": "Sırayı söyle",
+          "anlatim": "Kabakları sabit tut. Yavaş ve eşit aralıklarla “sağ, sol, sağ, sol” de. Aynı sırayı bir kez daha söyle.",
+          "bak": "Sözcükler eşit aralıklı mı?",
+          "kurtarma": "İkinci tur hızlanıyorsa daha yavaş başla.",
+          "ipucu": "Her sözcük bir vuruş.",
+          "kontrol": "İki tur arasında fazladan bekleme duyulmuyor."
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Turn words into sounds",
+            "anlatim": "In D-T-D-T-, D is a short right-hand shake and T a short left-hand shake. Say “right, left, right, left” and shake the hand you name. Rest for half a beat on each dash.",
+            "bak": "Do the hands take turns?",
+            "kurtarma": "If both hands play together, practice just “right, left.”",
+            "ipucu": "Match each sound to its word."
+          },
+          "baslik": "Sözü sese çevir",
+          "anlatim": "D-T-D-T- deseninde D sağ elle, T sol elle kısa sallama demek. “Sağ, sol, sağ, sol” derken her sözcükte o eli salla. Çizgilerde yarım vuruş bekle.",
+          "bak": "Eller sırayla mı hareket ediyor?",
+          "kurtarma": "İki el birlikte çalıyorsa sadece “sağ, sol” çalış.",
+          "ipucu": "Sözcükle ses aynı anda gelsin.",
+          "kontrol": "Her sözcükle birlikte tek bir çak duyuluyor.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Link two rounds",
+            "anlatim": "In D-T-D-T-D-T-D-T-, shake briefly with the right hand for D and the left for T. Rest for half a beat on each dash. Link two rounds of four beats, switching back to the right on beat five.",
+            "bak": "Does the gap grow between rounds?",
+            "kurtarma": "Say “left, right” where the rounds meet.",
+            "ipucu": "Go straight from left to right."
+          },
+          "baslik": "İki turu bağla",
+          "anlatim": "D-T-D-T-D-T-D-T- deseninde D için sağ, T için sol elinle kısa bir sallama yap. Her çizgide yarım vuruş bekle. Dörder vuruşluk iki turu bağlarken beşinci vuruşta sağa geç.",
+          "bak": "Tur değişirken aralık uzuyor mu?",
+          "kurtarma": "İki turun birleştiği yerde “sol, sağ” diye say.",
+          "ipucu": "Soldan sağa ara vermeden geç.",
+          "kontrol": "Tur değişse de ses aralıkları eşit kalıyor.",
+          "hedef": {
+            "desen": "D-T-D-T-D-T-D-T-",
+            "bolum": 2,
+            "tempo": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "hosho-4",
+      "enstruman": "hosho",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Çak ve hış",
+      "en": "Snap and swish",
+      "alt": "Kısa sesi daha uzun bir sesle eşleştir",
+      "alt_en": "Pair a short sound with a longer one",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Find the swish",
+            "anlatim": "Make a short snap with your left hand. Wait. Now shake the same gourd a little longer and listen to the seeds swishing.",
+            "bak": "Is the second sound longer?",
+            "kurtarma": "If both sounds are short, keep the second shake going as you say “swish.”",
+            "ipucu": "Short snap, long swish."
+          },
+          "baslik": "Hışırtıyı bul",
+          "anlatim": "Sol elinle kısa bir çak çıkar. Bekle. Şimdi aynı kabağı biraz daha uzun salla ve tohumların hışırtısını dinle.",
+          "bak": "İkinci ses daha uzun mu?",
+          "kurtarma": "İkisi de kısa kalırsa ikinci sallamayı “hış” diyene kadar sürdür.",
+          "ipucu": "Çak kısa, hış uzun.",
+          "kontrol": "Aynı kabaktan iki farklı ses duyuluyor."
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Pair the sounds",
+            "anlatim": "In DK--DK--, give the right gourd a short shake for a snap on D. Follow it immediately with a slightly longer shake of the left gourd for a swish on K. Rest for both dashes and repeat the pair.",
+            "bak": "Does the swish follow the snap?",
+            "kurtarma": "If the starts blend together, start the left hand a little later.",
+            "ipucu": "Right snap, left swish."
+          },
+          "baslik": "İki sesi eşleştir",
+          "anlatim": "DK--DK-- deseninde D için sağdaki kabağı kısaca sallayıp çak çıkar. Hemen ardından K için soldakini biraz daha uzun sallayıp hış çıkar. İki çizgi boyunca dur ve çifti tekrarla.",
+          "bak": "Hışırtı kısa sesten sonra mı geliyor?",
+          "kurtarma": "Başlangıçlar karışırsa sol eli biraz daha geç başlat.",
+          "ipucu": "Sağ çak, sol hış.",
+          "kontrol": "Her çiftte önce keskin ses, sonra hışırtı duyuluyor.",
+          "hedef": {
+            "desen": "DK--DK--",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Keep the snaps even",
+            "anlatim": "Play DKDKDKDK while saying “one and two and” twice. On each number, give a short right-hand shake for a snap on D. On each “and,” shake a little longer with the left for a swish on K.",
+            "bak": "Are the right-hand sounds evenly spaced?",
+            "kurtarma": "If the swish masks the next snap, shorten it.",
+            "ipucu": "Let the right hand mark the numbers."
+          },
+          "baslik": "Çakları eşit tut",
+          "anlatim": "DKDKDKDK desenini çalarken iki tur “bir ve iki ve” de. Sayılarda D için sağ elinle kısa bir çak çıkar. Her “ve”de K için sol elinle biraz daha uzun sallayıp hış çıkar.",
+          "bak": "Sağ elin sesleri eşit aralıklı mı?",
+          "kurtarma": "Hış sonraki çakı örtüyorsa hışırtıyı kısalt.",
+          "ipucu": "Sayıları sağ el belirlesin.",
+          "kontrol": "Her iki çak arasına bir hış sığıyor.",
+          "hedef": {
+            "desen": "DKDKDKDK",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "hosho-5",
+      "enstruman": "hosho",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üçlü adımlar",
+      "en": "Groups of three",
+      "alt": "Altı eşit heceyi üçerli iki grup halinde çal",
+      "alt_en": "Play six even syllables in two groups of three",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Count three syllables",
+            "anlatim": "Hold the gourds still. Divide each beat into three equal parts. Say “one ta ta” on the first beat and “two ta ta” on the second.",
+            "bak": "Do “one” and “two” fall on the beats?",
+            "kurtarma": "If you speed up, repeat “one ta ta” slowly. Add “two ta ta” at the same pace.",
+            "ipucu": "Three syllables per beat, two beats per round.",
+            "kontrol": "Each beat has three evenly spaced syllables."
+          },
+          "baslik": "Üç hece say",
+          "anlatim": "Kabakları sabit tut. Her vuruşu üç eşit parçaya böl. İlk vuruşta “bir ta ta”, ikinci vuruşta “ki ta ta” de. “İki” yerine tek heceli “ki”yi kullan.",
+          "bak": "“Bir” ve “ki” vuruş başlarına denk geliyor mu?",
+          "kurtarma": "Hızlanıyorsan önce “bir ta ta”yı yavaşça tekrarla. Sonra aynı hızda “ki ta ta”yı ekle.",
+          "ipucu": "Bir vuruşta üç hece, bir turda iki vuruş.",
+          "kontrol": "Her vuruşta eşit aralıklarla üç hece duyuluyor."
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Play the numbers",
+            "anlatim": "Count D--D-- as “one ta ta, two ta ta.” Each D starts a beat. Give the right gourd a short shake on “one” and “two.” Say “ta” on each dash and keep both hands still.",
+            "bak": "Does your right hand play at the start of both beats?",
+            "kurtarma": "If the second snap comes early, say both “ta” syllables aloud after “one” before playing on “two.”",
+            "ipucu": "Each dash lasts a third of a beat.",
+            "kontrol": "A snap sounds on “one” and “two.” The gourds stay quiet on every “ta.”"
+          },
+          "baslik": "Sayıları çal",
+          "anlatim": "D--D-- desenini “bir ta ta, ki ta ta” diye say. Her D bir vuruşun başına gelir. “Bir” ve “ki” derken sağdaki kabağı kısaca salla. Her çizgide bir “ta” söyle ve ellerini sabit tut.",
+          "bak": "Sağ elin iki vuruşun da başında çalıyor mu?",
+          "kurtarma": "İkinci çak erken geliyorsa “bir”den sonra iki “ta”yı da sesli sayıp “ki”de çal.",
+          "ipucu": "Her çizgi bir vuruşun üçte biri kadar sürer.",
+          "kontrol": "“Bir” ve “ki” ile birlikte birer çak duyuluyor. Kabaklar “ta”larda sessiz kalıyor.",
+          "hedef": {
+            "desen": "D--D--",
+            "bolum": 3,
+            "tempo": 40
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Fill the gaps",
+            "anlatim": "In DTDTDT, give one short shake per syllable. Use your right hand for D and your left for T. On the first beat, play right, left, right for “one ta ta.” On the second beat, play left, right, left for “two ta ta.”",
+            "bak": "Does your left hand play on “two” at the start of the second beat?",
+            "kurtarma": "If you start the second beat with your right hand, practice “two ta ta” alone as left, right, left. Then join the two groups.",
+            "ipucu": "Right on “one,” left on “two.”",
+            "kontrol": "The six sounds are evenly spaced. The right hand starts the first beat and the left starts the second."
+          },
+          "baslik": "Boşlukları doldur",
+          "anlatim": "DTDTDT deseninde her hecede kısa bir sallama yap. D sağ el, T sol el. İlk vuruşta “bir ta ta” derken sağ, sol, sağ çal. İkinci vuruşta “ki ta ta” derken sol, sağ, sol çal.",
+          "bak": "İkinci vuruşta “ki” derken sol elin mi çalıyor?",
+          "kurtarma": "İkinci vuruşa sağ elle giriyorsan “ki ta ta”yı sol, sağ, sol diye ayrı çalış. Sonra iki üçlüyü birleştir.",
+          "ipucu": "“Bir” sağda, “ki” solda.",
+          "kontrol": "Altı ses eşit aralıklarla geliyor. İlk vuruş sağ elle, ikinci vuruş sol elle başlıyor.",
+          "hedef": {
+            "desen": "DTDTDT",
+            "bolum": 3,
+            "tempo": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "hosho-6",
+      "enstruman": "hosho",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir eşlik",
+      "en": "A short accompaniment",
+      "alt": "Bekle, ritme katıl ve zamanında bitir",
+      "alt_en": "Wait, join the rhythm and finish in time",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Prepare the entrance",
+            "anlatim": "Hosho usually join after the mbira starts. In this exercise, count one round before playing. Say “one ta ta” on the first beat and “two ta ta” on the second. Hold the gourds still.",
+            "bak": "Are the gourds quiet for both beats?",
+            "kurtarma": "If you play too soon, put the gourds down and count both beats aloud. Pick them up and repeat the count without playing.",
+            "ipucu": "Count two beats first.",
+            "kontrol": "Only the count is audible during the opening round. Each beat has three evenly spaced syllables."
+          },
+          "baslik": "Girişi hazırla",
+          "anlatim": "Hosho genellikle mbira başladıktan sonra katılır. Bu alıştırmada önce bir tur yalnızca say. İlk vuruşta “bir ta ta”, ikinci vuruşta “ki ta ta” de. Kabakları sabit tut.",
+          "bak": "İki vuruş boyunca kabaklar sessiz mi?",
+          "kurtarma": "Erken çalıyorsan kabakları bırakıp iki vuruşu sesli say. Sonra kabakları eline alıp aynı sayımı çalmadan tekrarla.",
+          "ipucu": "Önce iki vuruş say.",
+          "kontrol": "Giriş turunda yalnızca sayım duyuluyor. Her vuruşa üç eşit hece sığıyor."
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Join the next round",
+            "anlatim": "In ------DTDTDT, count “one ta ta, two ta ta” without playing over the first six dashes. After these two beats, repeat the count. This time give one short shake per syllable, right hand for D and left for T.",
+            "bak": "In the playing round, do you play “one” with your right hand and “two” with your left?",
+            "kurtarma": "If you miss the entrance, start over. Count the six dashes in groups of three and play with your right hand on the next “one.”",
+            "ipucu": "Count the first “one” and play the next “one” with your right hand.",
+            "kontrol": "After the two-beat count, the first snap falls on “one” of the new round."
+          },
+          "baslik": "Yeni turda katıl",
+          "anlatim": "------DTDTDT deseninde ilk altı çizgi boyunca çalmadan “bir ta ta, ki ta ta” diye say. İki vuruşun ardından aynı sayımı tekrarla. Bu kez her hecede kısa bir sallama yap. D için sağ, T için sol elini kullan.",
+          "bak": "Çaldığın turda “bir”e sağ elle, “ki”ye sol elle mi giriyorsun?",
+          "kurtarma": "Girişi kaçırırsan baştan başla. Altı çizgiyi üçer üçer sayıp sonraki “bir”de sağ elinle çal.",
+          "ipucu": "İlk “bir”de say, sonraki “bir”de sağ elle çal.",
+          "kontrol": "İki vuruşluk sayımdan sonra ilk çak yeni turun “bir”iyle birlikte geliyor.",
+          "hedef": {
+            "desen": "------DTDTDT",
+            "bolum": 3,
+            "tempo": 44
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Play two rounds and finish",
+            "anlatim": "In ------DTDTDTDTDTDT, each round lasts two beats. Count “one ta ta, two ta ta” without playing over the six dashes. Play two rounds to the same count. Give one short shake per syllable, right hand for D and left for T. Play the final “ta” with your left hand and stop.",
+            "bak": "In both playing rounds, does “one” fall on the right and “two” on the left?",
+            "kurtarma": "If you add an extra sound, practice the last beat alone. Play left, right, left as you say “two ta ta” and stop.",
+            "ipucu": "Each playing round starts on the right and ends on the left.",
+            "kontrol": "Two beats of counting lead into four beats of playing. Silence follows the last snap."
+          },
+          "baslik": "İki tur çal ve bitir",
+          "anlatim": "------DTDTDTDTDTDT deseninde her tur iki vuruş sürer. Altı çizgi boyunca çalmadan “bir ta ta, ki ta ta” diye say. Aynı sayımla iki tur çal. Her hecede D için sağ, T için sol elinle kısa bir sallama yap. Son “ta”da sol elle çalıp dur.",
+          "bak": "İki çalma turunda da “bir” sağa, “ki” sola denk geliyor mu?",
+          "kurtarma": "Fazladan ses gelirse son vuruşu ayrı çalış. “Ki ta ta” derken sol, sağ, sol çal ve dur.",
+          "ipucu": "Çaldığın her tur sağ elle başlar, sol elle biter.",
+          "kontrol": "İki vuruşluk sayımı dört vuruşluk eşlik izliyor. Son çaktan sonra sessizlik geliyor.",
+          "hedef": {
+            "desen": "------DTDTDTDTDTDT",
+            "bolum": 3,
+            "tempo": 44
+          }
+        }
+      ]
+    }
+  ]
+}

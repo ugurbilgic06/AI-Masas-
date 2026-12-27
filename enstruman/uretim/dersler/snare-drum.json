@@ -1,0 +1,446 @@
+{
+  "dersler": [
+    {
+      "id": "snare-drum-1",
+      "enstruman": "snare-drum",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bagetleri hazırla",
+      "en": "Get your sticks ready",
+      "alt": "Ayakta duruş, tutuş ve akort kontrolü",
+      "alt_en": "Standing position, grip and tuning check",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Trampetin karşısına geç",
+          "anlatim": "Sehpa üzerinde, alt derisinde teller olan standart akustik trampetle çalışacağız. Bir adım geri çekil. Kollarını serbest bırak, sonra dirseklerinden büküp ön kollarını rahatça kaldır.",
+          "bak": "Dirseklerinle gövden arasında boşluk var mı?",
+          "kontrol": "Omuzlar aşağıda, dirsekler gövdeden biraz açık.",
+          "kurtarma": "Omuzların kalkıyorsa kollarını salıp yeniden dene.",
+          "ipucu": "Omuzlarını rahat bırak.",
+          "en": {
+            "baslik": "Stand facing the drum",
+            "anlatim": "We'll use a standard acoustic snare drum on a stand with wires across the bottom head. Take a step back. Let your arms hang, then bend your elbows and raise your forearms to a comfortable position.",
+            "ipucu": "Relax your shoulders.",
+            "bak": "Is there a gap between your elbows and your sides?",
+            "kurtarma": "If your shoulders rise, let your arms hang and try again."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki elde aynı tutuş",
+          "anlatim": "Bageti işaret parmağının ucuna en yakın eklem çizgisine yerleştir. Yaklaşık üçte ikisi öne çıksın. Başparmağını karşısına, baget boyunca uzat. Diğer parmaklarını gevşekçe sar. Öbür elde de aynısını yap.",
+          "bak": "İki başparmak da baget boyunca mı uzanıyor?",
+          "kontrol": "İki bagetin elden öne çıkan kısımları benzer uzunlukta.",
+          "kurtarma": "Ellerin yorulursa ara ver. Sonra parmaklarını sıkmadan yeniden kavra.",
+          "ipucu": "Başparmak uzun, tutuş gevşek.",
+          "en": {
+            "baslik": "Use the same grip in both hands",
+            "anlatim": "Rest the stick at the joint nearest the tip of your index finger. Let about two thirds extend forward. Place your thumb opposite that joint, pointing along the stick. Wrap the other fingers loosely around it. Repeat with the other hand.",
+            "ipucu": "Thumb along the stick, grip loose.",
+            "bak": "Do both thumbs point along the sticks?",
+            "kurtarma": "If your hands tire, take a break. Then grip again without squeezing."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sehpa yüksekliğini ayarla",
+          "anlatim": "Trampete yaklaş. Alt telleri devreye sokan küçük kol sana yakın olsun. Kollarının rahat konumunu koru. Sehpayı, üst deri baget uçlarına gelecek şekilde ayarla. Uçları derinin merkezinde birbirine yaklaştır.",
+          "bak": "Bagetler üstten bakınca V gibi mi?",
+          "kontrol": "Omuzlar rahat, baget uçları derinin ortasında birbirine yakın.",
+          "kurtarma": "Uçlar derinin üstünde kalıyorsa sehpayı yükselt. Omuzlarını kaldırman gerekiyorsa alçalt.",
+          "ipucu": "Deriyi baget uçlarına getir.",
+          "en": {
+            "baslik": "Adjust the stand height",
+            "anlatim": "Step up to the drum with the snare lever closest to you. Keep your arms in their relaxed position. Adjust the stand so the top head meets the stick tips. Bring the tips close together at the center of the head.",
+            "ipucu": "Bring the head to the tips.",
+            "bak": "Do the sticks form a V from above?",
+            "kurtarma": "Raise the stand if the tips float above the head. Lower it if you have to lift your shoulders."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinleyerek kontrol et",
+          "anlatim": "Çalmadan önce işitme koruyucunu tak. Üst derinin çevresindeki gergi vidalarını bul. Küçük kolla alt telleri devreden çıkar. Her vidanın hemen iç tarafında deriye baget ucuyla hafifçe dokun. Komşu sesleri karşılaştır. Kontrol bitince aynı kolla telleri yeniden devreye sok.",
+          "bak": "Bir noktada ses belirgin biçimde ince ya da kalın mı?",
+          "kontrol": "Deri çevresinde benzer yükseklikte sesler duyuluyor.",
+          "kurtarma": "Fark duyarsan aynı hafiflikle tekrar dene. Fark sürerse çalmadan önce bir öğretmenden akordu düzeltmesini iste.",
+          "ipucu": "Vidaya değil, deriye dokun.",
+          "en": {
+            "baslik": "Check tuning by ear",
+            "anlatim": "Put on hearing protection before playing. Find the tension screws around the top head. Use the lever to switch the snares off. Tap the head lightly with the stick tip just inside each screw. Compare neighboring sounds. Switch the snares back on when you finish checking.",
+            "ipucu": "Tap the head, avoiding the screw.",
+            "bak": "Does one spot sound noticeably higher or lower?",
+            "kurtarma": "If you hear a difference, repeat with equally light taps. If it persists, ask a teacher to adjust the tuning before playing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "snare-drum-2",
+      "enstruman": "snare-drum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Baget nasıl seker?",
+      "en": "How does the stick rebound?",
+      "alt": "Her elde tek ve temiz bir ses",
+      "alt_en": "One clear sound with each hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 4
+          },
+          "baslik": "Sağ elle başla",
+          "anlatim": "İşitme koruyucunu tak. Bu derslerde T bir trampet vuruşu demek. Yavaşça bir, iki, üç, dört say. Her sayıda sağ bileğinden bageti kaldırıp derinin ortasına hafifçe vur. Ucun geri sekmesine izin ver.",
+          "bak": "Sağ baget deriden ayrılıyor mu?",
+          "kontrol": "Her dokunuştan sonra uç yeniden yukarıda.",
+          "kurtarma": "Uç deride kalıyorsa parmaklarını gevşet ve tek vuruş dene.",
+          "ipucu": "Vur ve bırak, baget seksin.",
+          "en": {
+            "baslik": "Start with the right hand",
+            "anlatim": "Put on hearing protection. In these lessons T means one snare hit. Count one, two, three, four slowly. On each count, lift the right stick from the wrist and tap the center lightly. Let the tip bounce back up.",
+            "ipucu": "Tap and let it rebound.",
+            "bak": "Does the right stick lift off the head?",
+            "kurtarma": "If the tip stays down, loosen your fingers and try one stroke."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 4
+          },
+          "baslik": "Sol elle tekrarla",
+          "anlatim": "Aynı noktaya şimdi yalnız sol elle vur. Dörde kadar yavaşça sayarken her sayıya tek ses yerleştir.",
+          "bak": "Bir sayıda iki ses duyuyor musun?",
+          "kontrol": "Her sayıda tek vuruş duyuluyor.",
+          "kurtarma": "İkinci ses gelirse baget geri sekince bir sonraki sayıya kadar yukarıda bekle.",
+          "ipucu": "Sol bilek rahat, her sayıda tek ses.",
+          "en": {
+            "baslik": "Repeat with the left hand",
+            "anlatim": "Now tap the same spot with the left hand alone. Count slowly to four, playing one sound per count.",
+            "ipucu": "Relax the left wrist, one sound per count.",
+            "bak": "Do you hear two hits on one count?",
+            "kurtarma": "If you hear a second hit, let the stick rebound and wait up there until the next count."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT TTTT",
+            "bolum": 4
+          },
+          "baslik": "İki eli karşılaştır",
+          "anlatim": "Dört sayıyı sağ elle çal. Ara vermeden yeniden birden say ve dört sayıyı sol elle çal. Tellerin kısa cızırtısını iki elde de dinle.",
+          "bak": "El değişince sesin şiddeti değişiyor mu?",
+          "kontrol": "İki elden benzer güçte ses geliyor.",
+          "kurtarma": "Daha gür çıkan eli hafiflet. İki uç da aynı noktaya gelsin.",
+          "ipucu": "El değişsin, ses aynı kalsın.",
+          "en": {
+            "baslik": "Compare your hands",
+            "anlatim": "Play four counts with the right hand. Without pausing, count from one again and play four counts with the left. Listen for the brief snare buzz with both hands.",
+            "ipucu": "Switch hands, keep the sound even.",
+            "bak": "Does the volume change when you switch hands?",
+            "kurtarma": "Play more lightly with the louder hand. Aim both tips at the same spot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "snare-drum-3",
+      "enstruman": "snare-drum",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sırayla tek vuruşlar",
+      "en": "Alternating singles",
+      "alt": "Sağdan ve soldan başlayarak eşit aralıklarla çal",
+      "alt_en": "Play evenly starting with either hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 4
+          },
+          "baslik": "Sağ el önde",
+          "anlatim": "Koruyucunu tak. Bir, iki, üç, dört derken sağ, sol, sağ, sol çal. Her sayıda öbür ele geç.",
+          "bak": "Bagetler sırayla mı iniyor?",
+          "kontrol": "Bir baget inerken diğeri deriden uzak.",
+          "kurtarma": "Eller birlikte inerse önce sadece sağ, sol de ve bu iki vuruşu çal.",
+          "ipucu": "Bir sağ, bir sol.",
+          "en": {
+            "baslik": "Right hand leads",
+            "anlatim": "Put on hearing protection. Count one, two, three, four and play right, left, right, left. Switch hands on every count.",
+            "ipucu": "One right, one left.",
+            "bak": "Do the sticks come down in turn?",
+            "kurtarma": "If both hands come down together, say just right, left and play those two hits."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 4
+          },
+          "baslik": "Sol el önde",
+          "anlatim": "Bu kez birde sol, ikide sağ, üçte sol, dörtte sağ elle vur. Sayıları eşit aralıklarla söyle.",
+          "bak": "İlk sesi sol el mi veriyor?",
+          "kontrol": "Sol el başlıyor, sağ el bitiriyor.",
+          "kurtarma": "Sağ el öne geçerse çalmadan önce sol, sağ, sol, sağ diye söyle.",
+          "ipucu": "Soldan başla, sağda bitir.",
+          "en": {
+            "baslik": "Left hand leads",
+            "anlatim": "This time play left on one, right on two, left on three and right on four. Space the counts evenly.",
+            "ipucu": "Start left, finish right.",
+            "bak": "Does the left hand make the first sound?",
+            "kurtarma": "If the right hand takes over, say left, right, left, right before playing."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT TTTT",
+            "bolum": 4
+          },
+          "baslik": "İki turu bağla",
+          "anlatim": "Metronomu dakikada 60 vuruşa ayarla. Sağ elle başla. Her tıkta el değiştirerek iki kez dörde kadar çal. İkinci tur da sağ elle başlasın.",
+          "bak": "Dörtten bire geçerken boşluk uzuyor mu?",
+          "kontrol": "Vuruşlar tur değişirken de tıklarla birlikte geliyor.",
+          "kurtarma": "Geçiş aksarsa tıklarla önce dört, bir diye sayıp sol, sağ çal.",
+          "ipucu": "Dörtte sol, sonraki birde sağ.",
+          "en": {
+            "baslik": "Link two rounds",
+            "anlatim": "Set a metronome to 60 beats per minute. Start with the right hand. Play on each click, alternating hands for two rounds of four. Start the second round with the right hand too.",
+            "ipucu": "Four is left, the next one is right.",
+            "bak": "Does the gap grow between four and one?",
+            "kurtarma": "If the transition slips, count four, one with the clicks and play left, right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "snare-drum-4",
+      "enstruman": "snare-drum",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sessiz sayılar",
+      "en": "Silent counts",
+      "alt": "Vurmadığın yerde de saymayı sürdür",
+      "alt_en": "Keep counting through rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 4
+          },
+          "baslik": "İki ve dörtte sus",
+          "anlatim": "Koruyucunu tak. Desendeki kısa çizgi bir sayılık sus demek. Dörde kadar say. Birde sağ, üçte sol elle vur. İki ve dörtte yalnızca say.",
+          "bak": "İki ve dörtte yeni vuruş var mı?",
+          "kontrol": "Bir ve üçte trampet, iki ve dörtte yalnız sayma sesi duyuluyor.",
+          "kurtarma": "Susları atlıyorsan önce bagetleri oynatmadan dört sayıyı sesli söyle.",
+          "ipucu": "Bir vur, iki bekle, üç vur, dört bekle.",
+          "en": {
+            "baslik": "Rest on two and four",
+            "anlatim": "Put on hearing protection. A dash in the pattern means one count of rest. Count to four. Play right on one and left on three. Just count on two and four.",
+            "ipucu": "Hit on one, wait on two, hit on three, wait on four.",
+            "bak": "Is there a new hit on two or four?",
+            "kurtarma": "If you skip the rests, say all four counts aloud first with the sticks still."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "-T-T",
+            "bolum": 4
+          },
+          "baslik": "İki ve dörtte çal",
+          "anlatim": "Bu kez biri sesli sayıp bekle. İkide sağ elle vur, üçte bekle, dörtte sol elle vur.",
+          "bak": "Bir derken bagetler yukarıda mı?",
+          "kontrol": "İlk vuruş iki sözüyle birlikte geliyor.",
+          "kurtarma": "Erken girersen bir, iki diye say ve yalnız ikide sağ elle vur. Sonra dört sayıyı dene.",
+          "ipucu": "Önce say, ikide gir.",
+          "en": {
+            "baslik": "Play on two and four",
+            "anlatim": "This time say one aloud and wait. Play right on two, wait on three and play left on four.",
+            "ipucu": "Count first, come in on two.",
+            "bak": "Are the sticks up as you say one?",
+            "kurtarma": "If you come in early, count one, two and play only on two with the right hand. Then try all four counts."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-T- -T-T",
+            "bolum": 4
+          },
+          "baslik": "İki sessiz sayıyı bağla",
+          "anlatim": "İki kez dörde say. İlk turda birde sağ, üçte sol çal. İkinci turda ikide sağ, dörtte sol çal. Aradaki dört ve birde bekle.",
+          "bak": "Arada dört ve bir diye saydığını duyuyor musun?",
+          "kontrol": "İki sessiz sayıdan sonra sağ el ikide giriyor.",
+          "kurtarma": "Arayı kısaltırsan yalnız geçişi çalış. Üçte sol vur, dört ve bir diye say, ikide sağ vur.",
+          "ipucu": "Dört ve bir sessiz geçsin.",
+          "en": {
+            "baslik": "Join two silent counts",
+            "anlatim": "Count to four twice. In round one play right on one and left on three. In round two play right on two and left on four. Rest on the four and one in between.",
+            "ipucu": "Rest through four and one.",
+            "bak": "Can you hear yourself count four and one in the middle?",
+            "kurtarma": "If you shorten the gap, practice just the transition. Play left on three, count four and one, then play right on two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "snare-drum-5",
+      "enstruman": "snare-drum",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aynı elle iki vuruş",
+      "en": "Two strokes per hand",
+      "alt": "Her çifti iki ayrı bilek hareketiyle çal",
+      "alt_en": "Use two separate wrist motions per pair",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TT--",
+            "bolum": 4
+          },
+          "baslik": "Sağ el çifti",
+          "anlatim": "Koruyucunu tak. Birde ve ikide sağ bileğinle ayrı ayrı vur. Her seferinde baget geri seksin. Üç ve dörtte bekle.",
+          "bak": "İkinci ses tam ikide mi?",
+          "kontrol": "İki ayrı bilek hareketi görülüyor.",
+          "kurtarma": "Sesler üst üste gelirse birden sonra bageti yukarıda beklet. İki derken yeniden vur.",
+          "ipucu": "İki sayıya iki ayrı hareket.",
+          "en": {
+            "baslik": "Right-hand pair",
+            "anlatim": "Put on hearing protection. Make separate right wrist strokes on one and two. Let the stick rebound each time. Rest on three and four.",
+            "ipucu": "Two counts, two separate motions.",
+            "bak": "Does the second sound land on two?",
+            "kurtarma": "If the hits bunch together, wait with the stick up after one. Strike again as you say two."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "--TT",
+            "bolum": 4
+          },
+          "baslik": "Sol el cevabı",
+          "anlatim": "Bir ve ikiyi boş say. Üç ve dörtte sol elinle birer kez vur. Dörtte de bagetin geri dönmesine izin ver.",
+          "bak": "Dörtteki ses üçteki kadar belirgin mi?",
+          "kontrol": "Sol baget iki kez inip kalkıyor.",
+          "kurtarma": "Son ses zayıfsa üçten sonra ucun başlangıç yüksekliğine dönmesini bekle. Gerekirse daha yavaş say.",
+          "ipucu": "Üç sol, dört sol.",
+          "en": {
+            "baslik": "Left-hand reply",
+            "anlatim": "Count one and two without playing. Tap once with your left hand on three and again on four. Let the stick rebound on four too.",
+            "ipucu": "Left on three, left on four.",
+            "bak": "Is the hit on four as clear as the one on three?",
+            "kurtarma": "If the last hit is weak, let the tip return to its starting height after three. Count more slowly if needed."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT TTTT",
+            "bolum": 4
+          },
+          "baslik": "Çiftleri peş peşe çal",
+          "anlatim": "Her sayıya bir vuruş koy. Sağ, sağ, sol, sol çal. Hiç durmadan aynı sırayı bir kez daha çal.",
+          "bak": "El değiştirirken hızlanıyor musun?",
+          "kontrol": "Çiftlerin içinde ve arasında eşit aralıklar duyuluyor.",
+          "kurtarma": "El değişimi aksarsa yavaşça sağ, sağ, sol, sol diyerek tek tur çal.",
+          "ipucu": "İki sağ, iki sol.",
+          "en": {
+            "baslik": "Link the pairs",
+            "anlatim": "Play one stroke per count. Play right, right, left, left. Repeat that sequence once without stopping.",
+            "ipucu": "Two right, two left.",
+            "bak": "Do you speed up when switching hands?",
+            "kurtarma": "If the switch is uneven, play one round while slowly saying right, right, left, left."
+          }
+        }
+      ]
+    },
+    {
+      "id": "snare-drum-6",
+      "enstruman": "snare-drum",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa ritim parçası",
+      "en": "A short rhythm piece",
+      "alt": "Tekleri, çiftleri ve susları birleştir",
+      "alt_en": "Combine singles, pairs and rests",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTT- T-T-",
+            "bolum": 4
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "Koruyucunu tak. Her turda dörde say. İlk turda sağ, sol, sağ çal ve dörtte sus. İkinci turda birde sol, üçte sağ vur. İki ve dört boş.",
+          "bak": "İkinci tur sol elle mi başlıyor?",
+          "kontrol": "İlk turda üç yakın vuruş, sonraki turda iki aralıklı vuruş duyuluyor.",
+          "kurtarma": "İkinci tura erken girersen ilk turun sonunda dört diye sesli say.",
+          "ipucu": "Üç ses, sonra iki aralıklı ses.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Put on hearing protection. Count to four each round. First play right, left, right and rest on four. Next play left on one and right on three. Rest on two and four.",
+            "ipucu": "Three hits, then two spaced hits.",
+            "bak": "Does the second round begin with the left hand?",
+            "kurtarma": "If you start the second round early, count the first round's four out loud."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT T---",
+            "bolum": 4
+          },
+          "baslik": "Cevabı çal",
+          "anlatim": "Bir tur sağ, sağ, sol, sol çal. Sonraki turun ilk sayısında sağ elle tek vuruş yap. İki, üç, dört diye sayarken bekle.",
+          "bak": "Son sağ vuruştan sonra üç sayı bekliyor musun?",
+          "kontrol": "Çiftlerin ardından tek ses geliyor, sonra yeni vuruş yok.",
+          "kurtarma": "Fazladan ses çıkarsa son sağ vuruşun ardından iki ucu da yukarıda tut.",
+          "ipucu": "İki çift, bir tek, üç sayı sus.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play one round of right, right, left, left. On one of the next round, play a single right stroke. Rest as you count two, three, four.",
+            "ipucu": "Two pairs, one single, three counts of rest.",
+            "bak": "Do you wait three counts after the final right stroke?",
+            "kurtarma": "If you add a hit, keep both tips up after the last right stroke."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTT- T-T- TTTT T---",
+            "bolum": 4
+          },
+          "baslik": "Soruyla cevabı birleştir",
+          "anlatim": "Dört kez dörde say. İlk tur sağ, sol, sağ, sus. İkinci tur sol, sus, sağ, sus. Üçüncü tur sağ, sağ, sol, sol. Son tur sağ vur, üç sayı bekle.",
+          "bak": "İkinci turun dördünde susup üçüncü tura sağ elle giriyor musun?",
+          "kontrol": "Sayma düzenli sürüyor ve son turda yalnız ilk sayıda vuruş duyuluyor.",
+          "kurtarma": "Geçiş karışırsa ikinci ve üçüncü turu yavaşça birleştir. Sonra baştan çal.",
+          "ipucu": "Üç ses, iki ses, iki çift, tek ses.",
+          "en": {
+            "baslik": "Join the question and answer",
+            "anlatim": "Play four rounds of four counts each. First round, right, left, right, rest. Second, left, rest, right, rest. Third, right, right, left, left. Last, play right and rest for three counts.",
+            "ipucu": "Three hits, two hits, two pairs, one hit.",
+            "bak": "Do you rest on four of round two and start round three with the right hand?",
+            "kurtarma": "If the transition gets tangled, slowly link rounds two and three. Then play from the start."
+          }
+        }
+      ]
+    }
+  ]
+}

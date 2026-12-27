@@ -1,0 +1,58 @@
+diff --git a/enstruman/sunucu/worker.js b/enstruman/sunucu/worker.js
+index 0e6adf8..56996d3 100644
+--- a/enstruman/sunucu/worker.js
++++ b/enstruman/sunucu/worker.js
+@@ -991,10 +991,13 @@ const ana = {
+       if (yol === "/api/ceviri" || yol.startsWith("/api/ceviri/")) return await ceviriVer(env, yol.slice("/api/ceviri/".length));
+       if (yol === "/" || yol === "/index.html") return await tanitim(env, sayfaDili(req.headers.get("Accept-Language")), true);
+       if (SAYFA_DILLERI.includes(yol.slice(1).replace(/\/$/, ""))) return await tanitim(env, yol.slice(1, 3));
++      const calgi = yol.match(/^\/(calgi|en\/instrument)\/([a-z0-9-]{2,40})(\/?)$/);
++      if (calgi && calgi[3]) return Response.redirect(ALAN + yol.slice(0, -1), 301);
++      if (calgi) return await calgiSayfasi(env, calgi[1] === "calgi" ? "tr" : "en", calgi[2]);
+       if (yol === "/destek" || yol === "/support") return destekSayfasi(yol === "/support", !!(await merkez(env).ayarlar()).yasal_acik);
+       if (YASAL[yol]) return await yasalSayfa(env, yol);
+       if (yol === "/robots.txt") return new Response(`User-agent: *\nDisallow: /api/\nDisallow: /yonetim\nSitemap: ${ALAN}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+-      if (yol === "/sitemap.xml") return siteHaritasi(!!(await merkez(env).ayarlar()).yasal_acik);
++      if (yol === "/sitemap.xml") return await siteHaritasi(!!(await merkez(env).ayarlar()).yasal_acik);
+       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
+       return await statik(env, yol, yerelMi(url));
+     } catch (e) {
+@@ -1090,15 +1093,32 @@ async function tanitim(env, dil, kok = false) {
+   const ayar = await merkez(env).ayarlar();
+   const r = await fetch(`${KAYNAK}/web/sayfa/${dil}.html`, { cf: { cacheTtl: 60, cacheEverything: true } }).catch(() => null);
+   if (!r || !r.ok) return tanitimSayfasi(!!ayar.yasal_acik);
+-  // Mağaza düğmesi yalnız o mağazada yayındayken; değilse "Yakında".
++  const govde = magazaBloklari(await r.text(), ayar);
++  return new Response(govde, { headers: { ...SITE_BASLIK, "Content-Language": dil, ...(kok ? { Vary: "Accept-Language" } : {}) } });
++}
++/** Mağaza düğmesi yalnız o mağazada yayındayken; değilse "Yakında". */
++function magazaBloklari(govde, ayar) {
+   const ios = !!ayar.yayin_ios;
+   const play = !!ayar.yayin_android;
+   const goster = { ios, play, yakinda: !ios && !play, "ios-yakinda": !ios && play, "play-yakinda": ios && !play };
+-  const govde = (await r.text()).replace(/<!--([a-z-]+)-->([\s\S]*?)<!--\/\1-->/g, (_, ad, ic) => (goster[ad] ? ic : ""));
+-  return new Response(govde, { headers: { ...SITE_BASLIK, "Content-Language": dil, ...(kok ? { Vary: "Accept-Language" } : {}) } });
+-}
+-function siteHaritasi(yasal) {
+-  const yollar = [...SAYFA_DILLERI, "destek", "support", ...(yasal ? Object.keys(YASAL).map((y) => y.slice(1)) : [])];
++  return govde.replace(/<!--([a-z-]+)-->([\s\S]*?)<!--\/\1-->/g, (_, ad, ic) => (goster[ad] ? ic : ""));
++}
++// Çalgı tanıtım sayfası: web/calgi/<dil>/<id>.html (tanitim-sayfalari/uret.mjs üretir).
++async function calgiSayfasi(env, dil, id) {
++  const r = await fetch(`${KAYNAK}/web/calgi/${dil}/${id}.html`, { cf: { cacheTtl: 60, cacheEverything: true } }).catch(() => null);
++  // İçerik deposuna ulaşılamazsa 404 verme: arama motoru sayfayı dizinden düşürmesin.
++  if (!r || (!r.ok && r.status !== 404)) return new Response(dil === "tr" ? "Geçici olarak ulaşılamıyor" : "Temporarily unavailable", { status: 503, headers: { "Retry-After": "300" } });
++  if (!r.ok) return new Response(dil === "tr" ? "Bulunamadı" : "Not found", { status: 404 });
++  return new Response(magazaBloklari(await r.text(), await merkez(env).ayarlar()), { headers: { ...SITE_BASLIK, "Content-Language": dil } });
++}
++/** Yayındaki çalgı sayfaları (web/calgi/liste.json); okunamazsa site haritası onlarsız verilir. */
++async function calgiYollari() {
++  const r = await fetch(`${KAYNAK}/web/calgi/liste.json`, { cf: { cacheTtl: 60, cacheEverything: true } }).catch(() => null);
++  const liste = r && r.ok ? await r.json().catch(() => null) : null;
++  return (liste && Array.isArray(liste.calgilar) ? liste.calgilar : []).flatMap((id) => [`calgi/${id}`, `en/instrument/${id}`]);
++}
++async function siteHaritasi(yasal) {
++  const yollar = [...SAYFA_DILLERI, "destek", "support", ...(yasal ? Object.keys(YASAL).map((y) => y.slice(1)) : []), ...(await calgiYollari())];
+   return new Response(
+     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((y) => `<url><loc>${ALAN}/${y}</loc></url>`).join("\n")}\n</urlset>\n`,
+     { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } }

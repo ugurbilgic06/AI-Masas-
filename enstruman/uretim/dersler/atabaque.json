@@ -1,0 +1,461 @@
+{
+  "dersler": [
+    {
+      "id": "atabaque-1",
+      "enstruman": "atabaque",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk açık ses",
+      "en": "Your first open tone",
+      "alt": "Rumpiyi kontrol et ve kenarda ses bul",
+      "alt_en": "Check the rumpi and find the edge tone",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulu tanı",
+          "anlatim": "Capoeira’da yaygın olan orta boy rumpiyi elle çalacağız. Sehpasındaki davulun önünde dur. Derinin kenarını ve ortasını sırayla göster.",
+          "bak": "Davul sehpada sabit mi?",
+          "kontrol": "Gövde oynamıyor, el önce kenarı sonra ortayı gösteriyor.",
+          "kurtarma": "Davul sallanıyorsa dur. Ağır gövdeyi yerleştirmek için yardım al.",
+          "ipucu": "Önce sehpayı kontrol et.",
+          "en": {
+            "baslik": "Meet the drum",
+            "anlatim": "We’ll play a rumpi by hand. This medium-sized drum is common in capoeira. Stand facing the drum in its stand. Point to the edge of the head, then the center.",
+            "ipucu": "Check the stand first.",
+            "bak": "Is the drum stable in its stand?",
+            "kurtarma": "If the drum wobbles, stop. Get help seating the heavy drum."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akort kontrolü",
+          "anlatim": "İlk vuruştan önce deriye, gergi iplerine ve tahta kamalara bak. Boşta sarkan ip ya da yerinden çıkmış kama var mı? Bu çalışmada belirli bir nota aramıyoruz.",
+          "bak": "İpler gergin, kamalar yerinde mi?",
+          "kontrol": "İpler sarkmıyor ve kamalar yerinde görünüyor.",
+          "kurtarma": "Gevşeklik varsa çalmadan önce akordu deneyimli birine kontrol ettir.",
+          "ipucu": "Kamaları oynatma.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before the first stroke, look at the head, tension ropes and wooden wedges. Is a rope hanging loose or a wedge out of place? We have no target pitch for this exercise.",
+            "ipucu": "Leave the wedges in place.",
+            "bak": "Are the ropes taut and the wedges in place?",
+            "kurtarma": "If anything is loose, have an experienced player check the tuning before you play."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kenar sesini dinle",
+          "anlatim": "Sağ elini aç. Parmaklarının avuçla birleştiği yer derinin kenarına denk gelsin. Parmaklarınla deriye hafifçe vurup elini kaldır. Akordu dinlerken sesin nasıl uzadığına dikkat et.",
+          "bak": "El vuruştan sonra kalkıyor mu?",
+          "kontrol": "El kalkınca açık ses kısa süre duyuluyor.",
+          "kurtarma": "Ses hemen kesilirse elini deride bekletme. Hâlâ boğuksa akordu kontrol ettir.",
+          "ipucu": "Hafif çal. Elin ağrırsa dur.",
+          "en": {
+            "baslik": "Listen to the edge tone",
+            "anlatim": "Open your right hand. Line up the base of your fingers with the edge of the head. Tap the skin lightly with your fingers and lift your hand. Listen to how the tone rings as you check the tuning.",
+            "ipucu": "Play gently. Stop if your hand hurts.",
+            "bak": "Does the hand lift after the stroke?",
+            "kurtarma": "If the sound cuts off, lift your hand sooner. If it still sounds muffled, have the tuning checked."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vur ve dinle",
+          "anlatim": "D açık kenar sesi, çizgi bir sayılık sus. Birden dörde say. Sağ elinle birde ve üçte kenara vur. İkide ve dörtte dinle.",
+          "bak": "Suslarda el deriden uzak mı?",
+          "kontrol": "İki açık ses arasında yeni vuruş duyulmuyor.",
+          "kurtarma": "Acele ediyorsan önce “vur, dinle, vur, dinle” de.",
+          "ipucu": "Susarken sesi kesme.",
+          "en": {
+            "baslik": "Play and listen",
+            "anlatim": "D means an open edge tone. A dash means one beat of rest. Count to four. Play the edge with your right hand on one and three. Listen on two and four.",
+            "ipucu": "Let the tone ring through the rest.",
+            "bak": "Is the hand off the head during rests?",
+            "kurtarma": "If you rush, say “play, listen, play, listen” first."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "atabaque-2",
+      "enstruman": "atabaque",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki elde aynı tını",
+      "en": "Match the two hands",
+      "alt": "Açık kenar sesini el değiştirerek koru",
+      "alt_en": "Keep the edge tone consistent as you switch hands",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol eli dene",
+          "anlatim": "Sol parmak diplerini derinin kenarıyla hizala. Birde ve üçte sol parmaklarınla hafifçe vur. Her vuruştan sonra elini kaldır.",
+          "bak": "Sol parmak dipleri kenarda mı?",
+          "kontrol": "Sol el kalkınca ses açıkça çınlıyor.",
+          "kurtarma": "Avucun ortaya geliyorsa elini kendine doğru çek.",
+          "ipucu": "Sol el de serbest kalsın.",
+          "en": {
+            "baslik": "Try the left hand",
+            "anlatim": "Align the base of your left fingers with the edge of the head. Tap lightly with your left fingers on one and three. Lift after each stroke.",
+            "ipucu": "Keep your left hand loose too.",
+            "bak": "Are the bases of the left fingers at the edge?",
+            "kurtarma": "If your palm reaches the center, bring your hand back toward you."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağla solu karşılaştır",
+          "anlatim": "Birde sağ, ikide sol elle açık kenar sesi çal. Üç ve dört boyunca dinle. Hangi elin sesi daha kısa sürdü?",
+          "bak": "İki el de vuruştan sonra kalkıyor mu?",
+          "kontrol": "İki vuruş da açık duyuluyor, ardından ara geliyor.",
+          "kurtarma": "Kısa duyulan tarafta parmakların deride kalıp kalmadığına bak.",
+          "ipucu": "İki sesi aynı hafiflikte çal.",
+          "en": {
+            "baslik": "Compare right and left",
+            "anlatim": "Play an open edge tone with your right hand on one and your left on two. Listen through three and four. Which hand produced a shorter sound?",
+            "ipucu": "Play both tones equally softly.",
+            "bak": "Do both hands lift after playing?",
+            "kurtarma": "On the shorter side, check whether your fingers stay on the head."
+          },
+          "hedef": {
+            "desen": "DD--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört açık ses",
+          "anlatim": "Dört eşit sayı boyunca kenarda sağ, sol, sağ, sol çal. Her sayıya tek vuruş koy.",
+          "bak": "Eller sırayla mı iniyor?",
+          "kontrol": "Açık sesler eşit aralıklarla duyuluyor.",
+          "kurtarma": "Eller birlikte iniyorsa önce el sırasını sesli söyle.",
+          "ipucu": "Sağ, sol, sağ, sol.",
+          "en": {
+            "baslik": "Four open tones",
+            "anlatim": "Play right, left, right, left at the edge over four even counts. Play once per count.",
+            "ipucu": "Right, left, right, left.",
+            "bak": "Do the hands come down in turn?",
+            "kurtarma": "If both hands land together, say the hand order aloud first."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "atabaque-3",
+      "enstruman": "atabaque",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ortadaki şaklama",
+      "en": "The center slap",
+      "alt": "Aynı elle iki farklı ses çıkar",
+      "alt_en": "Make two different sounds with one hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Ortayı bul",
+          "anlatim": "Sağ elini derinin ortasına getir. Parmakların doğal biçimde aralık kalsın. Elini gevşek tutup ortaya bir kez hafifçe vur. Şaklama sesini dinle.",
+          "bak": "Parmaklar rahatça aralanmış mı?",
+          "kontrol": "Sağ el ortada, parmaklar hafif aralık görünüyor.",
+          "kurtarma": "Elin kasılırsa dur, dinlen ve daha hafif dene.",
+          "ipucu": "Sesi zorlamadan ara.",
+          "en": {
+            "baslik": "Find the center",
+            "anlatim": "Bring your right hand to the center of the head. Let your fingers spread naturally. Keep your hand loose and tap the center gently once. Listen for a slap.",
+            "ipucu": "Find the sound without forcing it.",
+            "bak": "Are the fingers naturally spread?",
+            "kurtarma": "If your hand tenses up, stop, rest and try a lighter stroke."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Şaklamayı tekrarla",
+          "anlatim": "T ortadaki şaklama sesi. Sağ elinle birde ve üçte ortaya vur. İkide ve dörtte elini dinlendir.",
+          "bak": "Sağ el aynı noktaya dönüyor mu?",
+          "kontrol": "Aralıklı iki şaklama duyuluyor.",
+          "kurtarma": "Ses değişiyorsa her vuruştan önce gözünle ortayı bul.",
+          "ipucu": "Bir ve üçte ortaya.",
+          "en": {
+            "baslik": "Repeat the slap",
+            "anlatim": "T means a center slap. Play the center with your right hand on one and three. Let your hand relax off the drum on two and four.",
+            "ipucu": "Center on one and three.",
+            "bak": "Does the right hand return to the same spot?",
+            "kurtarma": "If the sound changes, locate the center by eye before each stroke."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kenardan ortaya",
+          "anlatim": "Sağ elinle birde kenarda açık sesi çal. İkide elini ortaya taşı. Üçte şaklat, dörtte dinle.",
+          "bak": "Sağ el ikide yer değiştiriyor mu?",
+          "kontrol": "Açık sesle şaklama birbirinden ayırt ediliyor.",
+          "kurtarma": "Sesler benziyorsa kenarda parmak diplerini hizala, ortada parmakları gevşekçe arala.",
+          "ipucu": "D kenar, T orta.",
+          "en": {
+            "baslik": "Edge to center",
+            "anlatim": "Play an open edge tone with your right hand on one. Move to the center on two. Play a slap on three and listen on four.",
+            "ipucu": "D edge, T center.",
+            "bak": "Does the right hand move on two?",
+            "kurtarma": "If the sounds are alike, line up the finger bases at the edge and let the fingers spread loosely at the center."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "atabaque-4",
+      "enstruman": "atabaque",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üç vuruş, bir sus",
+      "en": "Three strokes and a rest",
+      "alt": "İki açık sesi bir şaklamayla tamamla",
+      "alt_en": "Follow two open tones with a slap",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki sesle başla",
+          "anlatim": "Kenarda birde sağ, ikide sol elle çal. Üçte sağ elini vurmadan ortaya getir. Dörtte bekle.",
+          "bak": "Sağ el ortada havada mı?",
+          "kontrol": "İki ses duyuluyor, sağ el ortada hazır bekliyor.",
+          "kurtarma": "Fazladan ses gelirse sağ elini deriye değdirmeden taşı.",
+          "ipucu": "Üçte sadece yer değiştir.",
+          "en": {
+            "baslik": "Start with two tones",
+            "anlatim": "Play the edge with your right hand on one and left on two. On three bring your right hand over the center without striking. Wait on four.",
+            "ipucu": "Only move on three.",
+            "bak": "Is the right hand hovering over the center?",
+            "kurtarma": "If you hear an extra sound, move your right hand clear of the head."
+          },
+          "hedef": {
+            "desen": "DD--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçe ses ekle",
+          "anlatim": "Birde sağla kenara, ikide solla kenara vur. Üçte sağ elle ortada şaklat. Dörtte vurma.",
+          "bak": "Üçte sağ el ortada mı?",
+          "kontrol": "İki açık ses ve bir şaklamadan sonra ara duyuluyor.",
+          "kurtarma": "Üç gecikirse sol el çalarken sağ elini ortaya yaklaştır.",
+          "ipucu": "Kenar, kenar, orta, sus.",
+          "en": {
+            "baslik": "Add a sound on three",
+            "anlatim": "Play right at the edge on one, left at the edge on two. Slap the center with your right hand on three. Skip four.",
+            "ipucu": "Edge, edge, center, rest.",
+            "bak": "Is the right hand at the center on three?",
+            "kurtarma": "If three is late, move your right hand toward the center as the left plays."
+          },
+          "hedef": {
+            "desen": "DDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sustan sonra dön",
+          "anlatim": "Sağ kenar, sol kenar, sağ orta, sus dizisini iki tur çal. Her dörtte sağ elini kenara geri getir.",
+          "bak": "Sağ el dörtte kenara dönüyor mu?",
+          "kontrol": "Her şaklamadan sonra bir sayı boş kalıyor.",
+          "kurtarma": "Erken giriyorsan dört sayısını sesli söyle, sonra bire dön.",
+          "ipucu": "Dört de bir sayı sürer.",
+          "en": {
+            "baslik": "Come back after the rest",
+            "anlatim": "Play right edge, left edge, right center, rest for two rounds. Bring your right hand back to the edge on each four.",
+            "ipucu": "Four takes a full beat too.",
+            "bak": "Does the right hand return to the edge on four?",
+            "kurtarma": "If you come in early, say four aloud before returning to one."
+          },
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "atabaque-5",
+      "enstruman": "atabaque",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Susun yerini değiştir",
+      "en": "Move the rest",
+      "alt": "Aynı üç vuruşla iki ayrı ritim çal",
+      "alt_en": "Play two rhythms with the same three strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci sayıyı boş bırak",
+          "anlatim": "Birde sağ elle kenara vur. İkiyi sesli sayıp bekle. Üçte sol elle kenara vur, dörtte bekle.",
+          "bak": "Sol el üçe kadar bekliyor mu?",
+          "kontrol": "İki kenar sesi arasında bir sayı boşluk duyuluyor.",
+          "kurtarma": "Sol el erken girerse önce “sağ, sus, sol, sus” de.",
+          "ipucu": "Sol el üçte.",
+          "en": {
+            "baslik": "Leave beat two open",
+            "anlatim": "Play the edge with your right hand on one. Count two aloud and wait. Play the edge with your left on three and wait on four.",
+            "ipucu": "Left on three.",
+            "bak": "Does the left hand wait until three?",
+            "kurtarma": "If the left comes in early, say “right, rest, left, rest” first."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dörtte şaklat",
+          "anlatim": "Birde sağ kenar, ikide sus, üçte sol kenar. Bu kez dörtte sağ elinle ortaya vur.",
+          "bak": "Dörtte sağ el ortaya iniyor mu?",
+          "kontrol": "Aradan sonra bir açık ses ve hemen ardından şaklama geliyor.",
+          "kurtarma": "Son iki ses ayrılıyorsa yalnız üç ve dördü sol kenar, sağ orta diye çalış.",
+          "ipucu": "Üç ve dört peş peşe.",
+          "en": {
+            "baslik": "Slap on four",
+            "anlatim": "Play right edge on one, rest on two, left edge on three. This time strike the center with your right hand on four.",
+            "ipucu": "Play three and four back to back.",
+            "bak": "Does the right hand land in the center on four?",
+            "kurtarma": "If the last two sounds drift apart, practice just three and four as left edge, right center."
+          },
+          "hedef": {
+            "desen": "D-DT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki ritmi bağla",
+          "anlatim": "İki turda da sağ kenar, sol kenar, sağ orta çal. İlk turda dörtte, ikinci turda ikide sus. Her turda birden dörde say.",
+          "bak": "İkinci turda sol el üçü bekliyor mu?",
+          "kontrol": "İlk tur şaklamadan sonra bir susla, ikinci tur şaklamayla bitiyor.",
+          "kurtarma": "Karışırsa önce “vur vur vur sus, vur sus vur vur” diye söyle.",
+          "ipucu": "Önce dörtte, sonra ikide sus.",
+          "en": {
+            "baslik": "Link the rhythms",
+            "anlatim": "In both rounds play right edge, left edge, right center. Rest on four in the first round and on two in the second. Count one to four each time.",
+            "ipucu": "Rest on four, then on two.",
+            "bak": "Does the left hand wait for three in the second round?",
+            "kurtarma": "If you lose track, say “play play play rest, play rest play play” first."
+          },
+          "hedef": {
+            "desen": "DDT-D-DT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "atabaque-6",
+      "enstruman": "atabaque",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir eşlik",
+      "en": "A short accompaniment",
+      "alt": "Temponu koru, ritmi değiştir ve geri dön",
+      "alt_en": "Keep time, change the rhythm and return",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Nabzı kur",
+          "anlatim": "Capoeira’da atabaque düzenli bir eşlik sağlar. Dörde kadar eşit say. Sağ kenar, sol kenar, sağ orta, sus kalıbını iki tur çal.",
+          "bak": "Sus sırasında eller bekliyor mu?",
+          "kontrol": "İki turdaki şaklamalar da üçe denk geliyor.",
+          "kurtarma": "Hızlanıyorsan çalmadan bir tur say, aynı hızda başla.",
+          "ipucu": "Sayışın değişmesin.",
+          "en": {
+            "baslik": "Set the pulse",
+            "anlatim": "In capoeira the atabaque keeps a steady pulse. Count evenly to four. Play two rounds of right edge, left edge, right center, rest.",
+            "ipucu": "Keep the count steady.",
+            "bak": "Do the hands pause during the rest?",
+            "kurtarma": "If you speed up, count a round without playing and start at that pace."
+          },
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dörtten bire geç",
+          "anlatim": "Sağ kenar, sus, sol kenar, sağ orta çal. Ara vermeden sağ kenar, sol kenar, sağ orta, sus ile devam et. Dörtten bire sağ elin iki kez çalıyor.",
+          "bak": "Sağ el ortadan kenara dönüyor mu?",
+          "kontrol": "Şaklamayı arada boşluk bırakmadan açık ses izliyor.",
+          "kurtarma": "Geçişte takılırsan yavaşça sadece sağ orta ve sağ kenar çal.",
+          "ipucu": "Dört orta, bir kenar.",
+          "en": {
+            "baslik": "Go from four to one",
+            "anlatim": "Play right edge, rest, left edge, right center. Go straight into right edge, left edge, right center, rest. Your right hand plays twice in a row across four and one.",
+            "ipucu": "Four center, one edge.",
+            "bak": "Does the right hand return from center to edge?",
+            "kurtarma": "If you stumble, slowly play just right center and right edge."
+          },
+          "hedef": {
+            "desen": "D-DTDDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört turluk eşlik",
+          "anlatim": "Her turda sağ kenar, sol kenar, sağ orta çal. İlk iki turda dörtte sus. Üçüncü turda ikide sus. Son turda yine dörtte sus ve bitir.",
+          "bak": "Son turda eller dörtte duruyor mu?",
+          "kontrol": "Üçüncü turda şaklama dörde, son turda üçe geliyor. Sonrasında yeni vuruş yok.",
+          "kurtarma": "Sırayı unutursan susacağın sayıları önce söyle. Dört, dört, iki, dört.",
+          "ipucu": "Yalnız üçüncü tur değişiyor.",
+          "en": {
+            "baslik": "Four rounds of accompaniment",
+            "anlatim": "Play right edge, left edge, right center each round. Rest on four in the first two rounds. Rest on two in round three. In the last round rest on four again and stop.",
+            "ipucu": "Only round three changes.",
+            "bak": "Do the hands stop on four in the last round?",
+            "kurtarma": "If you forget the order, say the rest counts first. Four, four, two, four."
+          },
+          "hedef": {
+            "desen": "DDT-DDT-D-DTDDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

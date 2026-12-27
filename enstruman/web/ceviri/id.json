@@ -1,0 +1,1884 @@
+{
+ "dil": "id",
+ "surum": 1,
+ "secenek": {
+  "aile:telli": {
+   "ad": "Alat musik petik",
+   "kisa": "Petik",
+   "acik": "Senar yang dipetik atau digenjreng: dari gitar hingga bağlama."
+  },
+  "aile:yayli": {
+   "ad": "Alat musik gesek",
+   "kisa": "Gesek",
+   "acik": "Senar yang dimainkan dengan penggesek: dari biola hingga erhu."
+  },
+  "aile:klavyeli": {
+   "ad": "Alat musik tuts",
+   "kisa": "Tuts",
+   "acik": "Dimainkan dengan tuts: piano, organ, dan harpsichord."
+  },
+  "aile:kamisli": {
+   "ad": "Harmonika dan akordeon",
+   "kisa": "Lidah getar",
+   "acik": "Lidah getar yang digerakkan napas atau pengembus: harmonika dan akordeon."
+  },
+  "aile:tahta": {
+   "ad": "Seruling dan tiup kayu",
+   "kisa": "Tiup",
+   "acik": "Nyanyian napas: seruling, ney, klarinet, dan saksofon."
+  },
+  "aile:bakir": {
+   "ad": "Tiup logam",
+   "kisa": "Tiup logam",
+   "acik": "Suara nyaring dari getaran bibir: terompet, trombon, dan tuba."
+  },
+  "aile:davul": {
+   "ad": "Drum dan perkusi",
+   "kisa": "Perkusi",
+   "acik": "Ritme dengan tangan atau stik: dari darbuka hingga drum set."
+  },
+  "aile:ezgili": {
+   "ad": "Perkusi melodis",
+   "kisa": "Perkusi melodis",
+   "acik": "Perkusi yang memainkan melodi: kalimba, handpan, dan marimba."
+  },
+  "aile:ses": {
+   "ad": "Vokal dan bernyanyi",
+   "kisa": "Vokal",
+   "acik": "Suaramu sendiri: napas, nada, dan lagu."
+  },
+  "bolge:anadolu": {
+   "ad": "Anatolia dan Kaukasus",
+   "kisa": "Anatolia",
+   "acik": "Tanah kelahiran saz, ney, dan darbuka; maqam dan lagu rakyat."
+  },
+  "bolge:arap": {
+   "ad": "Dunia Arab dan Afrika Utara",
+   "kisa": "Dunia Arab",
+   "acik": "Dunia oud dan qanun; maqam bernada seperempat."
+  },
+  "bolge:iran": {
+   "ad": "Iran dan Asia Tengah",
+   "kisa": "Iran & Asia Tengah",
+   "acik": "Tar, setar, santur, dan kecapi dua senar dari stepa."
+  },
+  "bolge:guney-asya": {
+   "ad": "Asia Selatan",
+   "kisa": "Asia Selatan",
+   "acik": "Sitar, tabla, dan bansuri; dunia raga yang penuh kehalusan."
+  },
+  "bolge:cin": {
+   "ad": "Tiongkok",
+   "kisa": "Tiongkok",
+   "acik": "Guzheng, erhu, dan pipa; ribuan tahun melodi lima nada."
+  },
+  "bolge:japonya-kore": {
+   "ad": "Jepang dan Korea",
+   "kisa": "Jepang & Korea",
+   "acik": "Kekuatan tenang dari koto, shamisen, shakuhachi, dan taiko."
+  },
+  "bolge:guneydogu-asya": {
+   "ad": "Asia Tenggara",
+   "kisa": "Asia Tenggara",
+   "acik": "Gong gamelan, angklung bambu, dan đàn bầu bersenar satu."
+  },
+  "bolge:avrupa": {
+   "ad": "Eropa",
+   "kisa": "Eropa",
+   "acik": "Dari gitar, piano, dan biola hingga handpan; paling banyak dimainkan di dunia."
+  },
+  "bolge:latin": {
+   "ad": "Amerika Latin dan Karibia",
+   "kisa": "Amerika Latin",
+   "acik": "Charango, cajón, konga, dan steelpan; suara ritme dan kegembiraan."
+  },
+  "bolge:afrika": {
+   "ad": "Afrika",
+   "kisa": "Afrika",
+   "acik": "Kora, djembe, kalimba, dan balafon; ritme-ritme pertama musik."
+  },
+  "bolge:kuzey-amerika": {
+   "ad": "Amerika Utara dan Oseania",
+   "kisa": "Amerika Utara",
+   "acik": "Gitar bas, ukulele, banjo, drum set, dan didgeridoo dari Australia."
+  },
+  "sistem:bati": {
+   "ad": "Barat (12 nada setara)"
+  },
+  "sistem:makam": {
+   "ad": "Maqam (mikrotonal)"
+  },
+  "sistem:raga": {
+   "ad": "Raga (India)"
+  },
+  "sistem:pentatonik": {
+   "ad": "Pentatonik Asia Timur"
+  },
+  "sistem:gamelan": {
+   "ad": "Gamelan"
+  },
+  "sistem:ritim": {
+   "ad": "Ritme"
+  },
+  "hedef:eslik": {
+   "ad": "Mengiringi lagu",
+   "acik": "Genjreng kunci (akor) sambil bernyanyi bersama."
+  },
+  "hedef:grup": {
+   "ad": "Band dan panggung",
+   "acik": "Bermain dalam band dan tampil di panggung."
+  },
+  "hedef:klasik": {
+   "ad": "Musik klasik",
+   "acik": "Mainkan karya dari partitur dengan penuh kehalusan."
+  },
+  "hedef:halk": {
+   "ad": "Rakyat dan tradisi",
+   "acik": "Lagu rakyat dan melodi tradisional dunia."
+  },
+  "hedef:caz": {
+   "ad": "Jazz dan improvisasi",
+   "acik": "Berimprovisasi dan temukan frasa musikmu sendiri."
+  },
+  "hedef:rahat": {
+   "ad": "Untuk bersantai",
+   "acik": "Suara yang menenangkan dan meditatif."
+  },
+  "hedef:ritim": {
+   "ad": "Menjaga ketukan",
+   "acik": "Jaga ritme dengan drum dan perkusi."
+  },
+  "katman:tam": {
+   "ad": "Kursus lengkap"
+  },
+  "katman:baslangic": {
+   "ad": "Kursus pemula (segera hadir)"
+  },
+  "katman:tanis": {
+   "ad": "Kenali bersama guru"
+  }
+ },
+ "enstruman": {
+  "gitar": {
+   "ad": "Gitar",
+   "alt": "Bahasa bersama pop, rock, klasik, dan flamenco; enam senar.",
+   "tanit": "Alat musik enam senar asal Spanyol; instrumen yang paling banyak dipelajari di dunia. Tersedia jenis akustik, klasik (senar nilon), dan elektrik."
+  },
+  "bas-gitar": {
+   "ad": "Gitar bas",
+   "alt": "Fondasi ritme dan harmoni band; empat senar tebal.",
+   "tanit": "Bas elektrik yang populer di AS pada 1950-an; dimainkan dengan jari atau pick, membangun fondasi band bersama drum."
+  },
+  "ukulele": {
+   "ad": "Ukulele",
+   "alt": "Gitar kecil empat senar dari Hawaii; awal termudah untuk belajar kunci (akor).",
+   "tanit": "Lahir di Hawaii pada abad ke-19 dari gitar kecil yang dibawa imigran Portugis. Ringan, terjangkau, dan bersenar nilon; cukup beberapa kunci (akor) untuk memainkan lagu."
+  },
+  "baglama": {
+   "ad": "Bağlama (saz)",
+   "alt": "Kecapi berleher panjang dari Anatolia; jantung musik rakyat Turki dengan fret mikrotonal.",
+   "tanit": "Alat musik utama musik rakyat Turki; memiliki jenis leher panjang dan pendek, serta stem seperti bozuk (stem standar bağlama) dan bağlama. Fret-nya menghasilkan nada koma; dimainkan dengan pick atau jari (şelpe)."
+  },
+  "ud": {
+   "ad": "Oud",
+   "alt": "Tanpa fret, bertubuh buah pir; instrumen inti musik maqam Turki dan Arab.",
+   "tanit": "Kecapi berleher pendek tanpa fret; instrumen utama untuk memainkan maqam dalam musik Turki, Arab, dan Persia. Dimainkan dengan pick, dan karena tanpa fret, nada koma dicari dengan jari."
+  },
+  "kanun": {
+   "ad": "Qanun",
+   "alt": "Kecapi pangku dengan tuas kecil untuk menghasilkan nada mikrotonal.",
+   "tanit": "Alat musik bertubuh trapesium dengan lebih dari 70 senar dalam kelompok tiga; dimainkan dengan cincin petik di jari, sementara tuasnya mengubah nada per koma."
+  },
+  "tanbur": {
+   "ad": "Tanbur",
+   "alt": "Berleher panjang, berfret halus; suara anggun musik klasik Turki.",
+   "tanit": "Kecapi berleher sangat panjang, bertubuh bulat, dan berfret rapat; salah satu instrumen terbaik untuk menampilkan kehalusan maqam musik klasik Turki."
+  },
+  "cura": {
+   "ad": "Cura",
+   "alt": "Anggota terkecil keluarga bağlama; bersuara tinggi dan nyaring.",
+   "tanit": "Instrumen terkecil dan bernada paling tinggi dalam keluarga bağlama; memberi warna cerah pada lagu rakyat Turki."
+  },
+  "tar": {
+   "ad": "Tar",
+   "alt": "Kecapi berleher panjang bertubuh ganda dan berlapis kulit dari Kaukasus dan Iran.",
+   "tanit": "Kecapi berleher panjang bertubuh ganda berbentuk angka delapan dengan lapisan kulit tipis; instrumen utama mugham Azerbaijan dan musik dastgah Iran."
+  },
+  "setar": {
+   "ad": "Setar",
+   "alt": "Kecapi ramping berleher panjang dari Iran, dimainkan dengan kuku jari.",
+   "tanit": "Namanya berarti \"tiga senar\" meski kini bersenar empat; dimainkan dengan kuku jari telunjuk, menghasilkan suara yang lembut dan introspektif."
+  },
+  "dutar": {
+   "ad": "Dutar",
+   "alt": "Kecapi dua senar berleher panjang dari Asia Tengah.",
+   "tanit": "Alat musik dua senar yang populer di musik Turkmenistan, Uzbekistan, dan Tajikistan; dutar Turkmen memakai fret logam."
+  },
+  "dombra": {
+   "ad": "Dombra",
+   "alt": "Kecapi rakyat dua senar dari stepa Kazakhstan.",
+   "tanit": "Alat musik nasional Kazakhstan; bersenar dua, umumnya berfret, dan bertubuh seperti buah pir. Dikenal lewat karya instrumental cepat bernama kyuy."
+  },
+  "komuz": {
+   "ad": "Komuz",
+   "alt": "Kecapi rakyat tiga senar tanpa fret dari Kirgizstan.",
+   "tanit": "Alat musik nasional Kirgizstan; bersenar tiga dan tanpa fret, dipahat dari sepotong kayu utuh; dimainkan dengan gerakan tangan kanan yang memukau."
+  },
+  "rubab": {
+   "ad": "Rubab",
+   "alt": "Kecapi bertubuh dalam dengan senar simpatik dari Afghanistan.",
+   "tanit": "Alat musik nasional Afghanistan; bertubuh dalam berlapis kulit, berleher pendek, dengan senar simpatik yang ikut bergetar mengiringi."
+  },
+  "santur": {
+   "ad": "Santur",
+   "alt": "Alat musik senar bertubuh trapesium yang dipukul dengan pemukul ringan.",
+   "tanit": "Instrumen bersenar banyak dari musik Iran; dimainkan dengan memukul senarnya menggunakan pemukul kayu ringan."
+  },
+  "gimbri": {
+   "ad": "Guembri",
+   "alt": "Kecapi bas tiga senar berlapis kulit dari musik Gnawa Maroko.",
+   "tanit": "Alat musik tiga senar bernada rendah dalam tradisi Gnawa Maroko; dimainkan sekaligus sebagai melodi dan ritme perkusi."
+  },
+  "sitar": {
+   "ad": "Sitar",
+   "alt": "Kecapi bertubuh labu dengan senar simpatik dari musik India Utara.",
+   "tanit": "Ikon musik klasik India Utara; fret lengkungnya memungkinkan nada meluncur (meend) saat senar ditarik, sementara senar simpatik menciptakan gema yang kaya."
+  },
+  "sarod": {
+   "ad": "Sarod",
+   "alt": "Kecapi India tanpa fret berpapan jari logam; terkenal dengan nada meluncurnya.",
+   "tanit": "Kecapi tanpa fret dengan papan jari berlapis logam; sangat cocok untuk memainkan nada-nada meluncur dari raga dalam musik Hindustani."
+  },
+  "veena": {
+   "ad": "Veena",
+   "alt": "Kecapi berfret bertubuh besar dari musik India Selatan (Karnatik).",
+   "tanit": "Saraswati veena: salah satu instrumen tertua musik Karnatik; bertubuh besar, berleher panjang dengan fret, serta dilengkapi senar dengung."
+  },
+  "tanpura": {
+   "ad": "Tanpura",
+   "alt": "Instrumen senar pemberi dengung konstan dalam musik India, bukan untuk melodi.",
+   "tanit": "Alat musik empat senar berleher panjang; senarnya dipetik bergantian untuk memberikan dengung (drone) terus-menerus bagi penyanyi dan pemain musik."
+  },
+  "guzheng": {
+   "ad": "Guzheng",
+   "alt": "Kecapi 21 senar dari Tiongkok dengan jembatan yang dapat digeser.",
+   "tanit": "Salah satu alat musik tradisional Tiongkok paling populer; tangan kanan memetik senar, tangan kiri menekan sisi lain jembatan untuk melengkungkan nada. Distem secara pentatonik."
+  },
+  "pipa": {
+   "ad": "Pipa",
+   "alt": "Kecapi empat senar bertubuh pir dari Tiongkok; terkenal dengan tremolo cepatnya.",
+   "tanit": "Kecapi empat senar yang dipegang tegak; dikenal dengan tremolo cepat lima jari serta karya virtuoso yang menggambarkan adegan perang."
+  },
+  "guqin": {
+   "ad": "Guqin",
+   "alt": "Kecapi tujuh senar tanpa fret berusia ribuan tahun dari Tiongkok.",
+   "tanit": "Salah satu alat musik petik tertua di Tiongkok; instrumen tenang dan kontemplatif para cendekiawan dan penyair. Tanpa fret, dimainkan dengan harmonik dan luncuran nada."
+  },
+  "yangqin": {
+   "ad": "Yangqin",
+   "alt": "Alat musik senar pukul dari Tiongkok.",
+   "tanit": "Kerabat santur di Tiongkok; dipukul dengan pemukul bambu, mampu memainkan melodi sekaligus harmoni."
+  },
+  "shamisen": {
+   "ad": "Shamisen",
+   "alt": "Kecapi tiga senar berlapis kulit dari Jepang, dimainkan dengan pick besar.",
+   "tanit": "Instrumen terkenal Jepang dari teater Kabuki hingga musik rakyat; pick besar bernama bachi digunakan untuk memetik senar sekaligus memukul kulitnya."
+  },
+  "koto": {
+   "ad": "Koto",
+   "alt": "Kecapi 13 senar dari Jepang dengan jembatan yang dapat digeser.",
+   "tanit": "Kecapi panjang yang dimainkan di lantai; dipetik dengan pick di ujung jari, dan distem dengan menggeser jembatannya."
+  },
+  "biwa": {
+   "ad": "Biwa",
+   "alt": "Kecapi bertubuh pir milik para pendongeng Jepang.",
+   "tanit": "Kecapi berfret tinggi yang dimainkan dengan pick besar; dahulu para pendongeng keliling melantunkan epos diiringi biwa."
+  },
+  "gayageum": {
+   "ad": "Gayageum",
+   "alt": "Kecapi 12 senar dari Korea yang dipetik dengan jari.",
+   "tanit": "Alat musik tradisional Korea paling terkenal; senar sutranya dipetik dengan jari, sementara tangan kiri menekan sisi lain jembatan untuk vibrato dan luncuran nada."
+  },
+  "dan-bau": {
+   "ad": "Đàn bầu",
+   "alt": "Kecapi satu senar dari Vietnam; menghasilkan suara meluncur yang meratap.",
+   "tanit": "Alat musik satu senar; tangkai lenturnya ditekuk untuk mengubah nada, sementara melodinya dimainkan menggunakan harmonik."
+  },
+  "sasando": {
+   "ad": "Sasando",
+   "alt": "Kecapi tabung dari Indonesia dengan resonator daun lontar.",
+   "tanit": "Alat musik dari Pulau Rote; senar-senar di sekeliling tabung bambu beresonansi di dalam daun lontar yang mekar seperti kipas."
+  },
+  "arp": {
+   "ad": "Harpa",
+   "alt": "Alat musik tegak bersenar banyak yang dipetik dengan jari.",
+   "tanit": "Salah satu alat musik tertua di dunia; harpa konser memiliki 47 senar dan tujuh pedal, sedangkan harpa Keltik berukuran lebih kecil."
+  },
+  "mandolin": {
+   "ad": "Mandolin",
+   "alt": "Kecapi kecil dengan empat pasang senar; dari musik rakyat Italia hingga bluegrass.",
+   "tanit": "Kecapi kecil berpasangan empat senar dengan stem sama seperti biola; dimainkan dengan pick dan tremolo cepat."
+  },
+  "buzuki": {
+   "ad": "Bouzouki",
+   "alt": "Kecapi berleher panjang bersenar logam dari Yunani.",
+   "tanit": "Alat musik rebetiko dan musik rakyat Yunani; dimainkan dengan pick secara cepat dan nyaring."
+  },
+  "balalayka": {
+   "ad": "Balalaika",
+   "alt": "Kecapi rakyat tiga senar bertubuh segitiga dari Rusia.",
+   "tanit": "Alat musik rakyat Rusia yang dikenal dari tubuh segitiganya; dimainkan dengan tremolo cepat dan kunci (akor) menggunakan jari."
+  },
+  "kantele": {
+   "ad": "Kantele",
+   "alt": "Kecapi pangku nasional dari Finlandia.",
+   "tanit": "Alat musik nasional yang disebut dalam epos Finlandia Kalevala; dipangku dan dipetik dengan jari."
+  },
+  "cimbalom": {
+   "ad": "Cimbalom",
+   "alt": "Alat musik senar pukul berukuran besar dari Hungaria.",
+   "tanit": "Alat musik senar besar berpedal dari musik Hungaria dan Romani; dimainkan dengan pemukul berlapis kapas."
+  },
+  "charango": {
+   "ad": "Charango",
+   "alt": "Kecapi kecil sepuluh senar dari Pegunungan Andes.",
+   "tanit": "Alat musik kecil dari Bolivia dan Peru; lima pasang senarnya dimainkan dengan kunci (akor) yang cerah dan cepat."
+  },
+  "cuatro": {
+   "ad": "Cuatro",
+   "alt": "Gitar kecil empat senar dari Venezuela.",
+   "tanit": "Alat musik ritme khas Venezuela; mirip ukulele namun dengan stem yang berbeda."
+  },
+  "cavaquinho": {
+   "ad": "Cavaquinho",
+   "alt": "Gitar kecil empat senar untuk musik samba dan choro Brasil.",
+   "tanit": "Gitar kecil asal Portugis; di Brasil digunakan untuk memainkan kunci (akor) ritme samba dan melodi choro."
+  },
+  "tres": {
+   "ad": "Tres",
+   "alt": "Gitar tiga pasang senar dari Kuba; suara khas musik son.",
+   "tanit": "Alat musik khas musik son Kuba; tiga pasang senarnya menghasilkan melodi yang cerah dan ritmis."
+  },
+  "berimbau": {
+   "ad": "Berimbau",
+   "alt": "Busur musik satu senar dari Brasil; penggerak ritme capoeira.",
+   "tanit": "Busur satu senar dengan resonator labu; senarnya dipukul dengan tongkat kecil, dan nadanya diubah menggunakan batu."
+  },
+  "kora": {
+   "ad": "Kora",
+   "alt": "Harpa-kecapi 21 senar bertubuh labu milik para griot Afrika Barat.",
+   "tanit": "Alat musik para musisi pendongeng (griot) di Mali, Senegal, dan Gambia; dimainkan dengan ibu jari dan jari telunjuk kedua tangan."
+  },
+  "ngoni": {
+   "ad": "Ngoni",
+   "alt": "Kecapi bertubuh perahu berlapis kulit dari Afrika Barat.",
+   "tanit": "Alat musik para musisi Mali; dianggap sebagai salah satu kerabat blues di Afrika."
+  },
+  "krar": {
+   "ad": "Krar",
+   "alt": "Lira lima atau enam senar dari Ethiopia.",
+   "tanit": "Alat musik berbentuk lira dari Ethiopia dan Eritrea; dipetik dengan jari atau pick untuk mengiringi nyanyian."
+  },
+  "banjo": {
+   "ad": "Banjo",
+   "alt": "Bertubuh berlapis kulit dan bersuara nyaring; suara khas bluegrass dan folk.",
+   "tanit": "Berkembang di AS dari instrumen asal Afrika; banjo lima senar dimainkan dengan pick jari dalam pola \"roll\" yang cepat."
+  },
+  "keman": {
+   "ad": "Biola",
+   "alt": "Alat musik gesek bernada tertinggi; dari klasik hingga folk, musik Turki hingga jazz.",
+   "tanit": "Mencapai bentuk modernnya di Italia abad ke-17; tanpa fret, sehingga nada dicari dengan telinga dan posisi jari. Sangat populer juga dalam musik Turki."
+  },
+  "viyola": {
+   "ad": "Biola alto",
+   "alt": "Sedikit lebih besar dari biola, bersuara lebih hangat dan gelap.",
+   "tanit": "Dipegang seperti biola tetapi distem lebih rendah satu kuint; dibaca dengan kunci alto."
+  },
+  "cello": {
+   "ad": "Selo",
+   "alt": "Dimainkan di antara lutut; alat musik gesek yang paling dekat dengan suara manusia.",
+   "tanit": "Dimainkan sambil duduk dengan pasak logam menumpu di lantai; jangkauan nadanya yang luas sering disamakan dengan suara manusia."
+  },
+  "kontrbas": {
+   "ad": "Kontrabas",
+   "alt": "Alat musik gesek bernada paling rendah di orkestra dan jazz.",
+   "tanit": "Dimainkan sambil berdiri atau duduk di bangku tinggi; dipetik dengan jari (pizzicato) dalam jazz, dan digesek dengan penggesek di orkestra."
+  },
+  "kemence": {
+   "ad": "Kemenche Laut Hitam",
+   "alt": "Alat musik gesek tiga senar yang dipegang tegak di lutut; pengiring tari horon.",
+   "tanit": "Alat musik gesek bertubuh ramping dan panjang dengan tiga senar; senarnya sering digesek berpasangan, terkenal dengan melodi horon yang cepat."
+  },
+  "klasik-kemence": {
+   "ad": "Kemenche klasik",
+   "alt": "Bertubuh pir dengan tiga senar; alat musik gesek anggun musik klasik Turki.",
+   "tanit": "Kemenche bertubuh pir: dimainkan tanpa fret dengan menyentuh sisi senar menggunakan kuku, menghasilkan nada-nada halus maqam."
+  },
+  "kabak-kemane": {
+   "ad": "Kabak kemane",
+   "alt": "Alat musik gesek rakyat Anatolia bertubuh labu.",
+   "tanit": "Alat musik gesek rakyat dengan tubuh dari labu air yang dipegang tegak di lutut; dikenal lewat melodi Turkmen dan Yörük."
+  },
+  "kamancheh": {
+   "ad": "Kamancheh",
+   "alt": "Alat musik gesek bertangkai panjang yang dipegang tegak dari Iran dan Kaukasus.",
+   "tanit": "Bertubuh bulat kecil berlapis kulit dan ditopang pasak besi tegak; saat dimainkan, instrumennya diputar untuk berpindah senar."
+  },
+  "rebap": {
+   "ad": "Rebab",
+   "alt": "Alat musik gesek kuno dari dunia Arab.",
+   "tanit": "Dianggap sebagai leluhur banyak alat musik gesek; rebab bersenar satu mengiringi puisi Badui."
+  },
+  "sarangi": {
+   "ad": "Sarangi",
+   "alt": "Alat musik gesek India Utara yang meniru suara manusia.",
+   "tanit": "Dimainkan dengan menyentuh sisi senar menggunakan pangkal kuku; puluhan senar simpatiknya mengiringi musik vokal."
+  },
+  "erhu": {
+   "ad": "Erhu",
+   "alt": "Alat musik gesek dua senar dari Tiongkok dengan penggesek di antara senarnya.",
+   "tanit": "Alat musik gesek dua senar bertubuh kecil berlapis kulit ular piton; penggeseknya melewati celah di antara dua senar, suaranya menyerupai nyanyian manusia."
+  },
+  "haegeum": {
+   "ad": "Haegeum",
+   "alt": "Alat musik gesek tegak dua senar dari Korea.",
+   "tanit": "Alat musik gesek dua senar mirip erhu; senarnya ditekan di udara tanpa papan jari."
+  },
+  "masenqo": {
+   "ad": "Masenqo",
+   "alt": "Alat musik gesek satu senar bertubuh belah ketupat dari Ethiopia.",
+   "tanit": "Alat musik gesek satu senar milik para penyanyi azmari Ethiopia; mengiringi nyanyian seolah ikut bercerita."
+  },
+  "piyano": {
+   "ad": "Piano",
+   "alt": "88 tuts; melodi dan harmoni sekaligus, bahasa bersama semua musik.",
+   "tanit": "Diciptakan di Italia pada abad ke-18; saat tuts ditekan, palu berlapis kain memukul senar. Piano digital dan keyboard menggunakan tata letak tuts yang sama."
+  },
+  "org": {
+   "ad": "Organ",
+   "alt": "Alat musik tuts berpedal yang bersuara dari pipa atau rangkaian elektronik.",
+   "tanit": "Organ gereja menghasilkan suara dengan meniupkan udara ke pipa, sedangkan organ elektronik memakai rangkaian sirkuit; nada bas dimainkan dengan pedal kaki."
+  },
+  "klavsen": {
+   "ad": "Harpsichord",
+   "alt": "Alat musik tuts era Barok yang senarnya dipetik.",
+   "tanit": "Alat musik tuts sebelum era piano; saat tuts ditekan, mekanisme pick memetik senar sehingga volume suaranya tetap konstan."
+  },
+  "akordeon": {
+   "ad": "Akordeon",
+   "alt": "Alat musik lidah getar berpengembus; tango, musette, dan musik rakyat.",
+   "tanit": "Tuts atau tombol di tangan kanan, tombol bas dan kunci (akor) di tangan kiri; lidah getar berbunyi saat pengembus dibuka dan ditutup."
+  },
+  "armonyum": {
+   "ad": "Harmonium",
+   "alt": "Alat musik tuts kecil yang dipompa tangan; populer di musik India dan Pakistan.",
+   "tanit": "Keyboard lidah getar yang dimainkan satu tangan sementara tangan lainnya memompa pengembus; sering mengiringi nyanyian rohani dan qawwali."
+  },
+  "bandoneon": {
+   "ad": "Bandoneon",
+   "alt": "Bertombol dan berpengembus; jiwa dari tango Argentina.",
+   "tanit": "Dibuat di Jerman, lalu menjadi suara khas tango di Buenos Aires; tombol yang sama menghasilkan nada berbeda saat pengembus dibuka dan ditutup."
+  },
+  "mizika": {
+   "ad": "Harmonika",
+   "alt": "Alat musik lidah getar seukuran saku; suara khas blues dan folk.",
+   "tanit": "Lidah getarnya menghasilkan nada berbeda saat ditiup dan dihisap; harmonika diatonis 10 lubang paling umum di blues dan folk."
+  },
+  "hulusi": {
+   "ad": "Hulusi",
+   "alt": "Alat tiup lidah getar bertabung labu dari Tiongkok; bersuara lembut dan mudah dimainkan.",
+   "tanit": "Alat musik dari Yunnan; lidah getar berbunyi di dalam pipa bambu yang terpasang pada labu, menghasilkan suara yang lembut dan mengalir."
+  },
+  "khaen": {
+   "ad": "Khaen",
+   "alt": "Organ mulut pipa bambu dari Laos dan Thailand.",
+   "tanit": "Setiap pipa pada dua baris bambunya memiliki lidah getar logam; kunci (akor) dapat dimainkan baik saat ditiup maupun dihisap."
+  },
+  "flut": {
+   "ad": "Flute",
+   "alt": "Alat musik tiup samping tanpa lidah getar; suara cerah orkestra.",
+   "tanit": "Meski terbuat dari logam, tetap masuk keluarga tiup kayu; ditiup menyamping lewat lubang bibir."
+  },
+  "blok-flut": {
+   "ad": "Rekorder",
+   "alt": "Seruling sekolah yang dipegang lurus dan mudah dibunyikan; murah dan ringan.",
+   "tanit": "Bagian mulutnya langsung membentuk suara; juga merupakan instrumen serius pada musik Renaisans dan Barok."
+  },
+  "klarnet": {
+   "ad": "Klarinet",
+   "alt": "Berlidah getar tunggal; suara klasik, jazz, dan musik Romani.",
+   "tanit": "Alat musik tiup bertabung silinder dengan satu lidah getar; di Turki, klarinet G menjadi bintang musik Romani dan fasıl."
+  },
+  "saksafon": {
+   "ad": "Saksofon",
+   "alt": "Bertubuh logam namun berlidah getar tunggal; ikon musik jazz.",
+   "tanit": "Diciptakan oleh Adolphe Sax dari Belgia pada 1840-an; saksofon alto dan tenor adalah yang paling populer."
+  },
+  "obua": {
+   "ad": "Oboe",
+   "alt": "Berlidah getar ganda dengan suara seperti bernyanyi.",
+   "tanit": "Instrumen yang memberikan nada A untuk stem orkestra; pemainnya biasa membuat sendiri lidah getar gandanya."
+  },
+  "fagot": {
+   "ad": "Fagot",
+   "alt": "Alat musik tiup berlidah getar ganda bernada rendah di orkestra.",
+   "tanit": "Alat musik berlidah getar ganda dengan tabung panjang terlipat dua; mampu menghasilkan suara jenaka sekaligus sendu."
+  },
+  "ney": {
+   "ad": "Ney",
+   "alt": "Terbuat dari buluh; seruling tiup ujung musik Mevlevi dan klasik Turki.",
+   "tanit": "Seruling buluh yang ditiup dari ujungnya; butuh kesabaran untuk membunyikannya, dan mampu menuturkan maqam lewat kehalusan napas."
+  },
+  "kaval": {
+   "ad": "Kaval",
+   "alt": "Seruling panjang terbuka dua ujung milik para gembala.",
+   "tanit": "Seruling panjang tiup ujung dari Anatolia dan Balkan; memainkan melodi panjang dengan teknik pernapasan melingkar."
+  },
+  "zurna": {
+   "ad": "Zurna",
+   "alt": "Berlidah getar ganda; suara lantang pesta pernikahan bersama drum.",
+   "tanit": "Alat musik tiup kerucut berlidah getar ganda; dimainkan di ruang terbuka bersama davul menggunakan pernapasan melingkar."
+  },
+  "tulum": {
+   "ad": "Tulum",
+   "alt": "Bagpipe berkantung kulit kambing dari Laut Hitam.",
+   "tanit": "Bagpipe tanpa pipa dengung dari Laut Hitam Timur; dua pipa sejajarnya berbunyi terus-menerus dari udara dalam kantung."
+  },
+  "duduk": {
+   "ad": "Duduk",
+   "alt": "Dari kayu aprikot berlidah getar ganda; suara sendu simbol Kaukasus.",
+   "tanit": "Alat tiup pendek dengan lidah getar ganda yang lebar; duduk kedua biasanya menahan nada dengung. Duduk Armenia masuk daftar UNESCO."
+  },
+  "mizmar": {
+   "ad": "Mizmar",
+   "alt": "Alat musik tiup berlidah getar ganda mirip zurna dari dunia Arab.",
+   "tanit": "Alat musik tiup berlidah getar ganda bersuara lantang yang dimainkan di musik rakyat dan pernikahan Mesir."
+  },
+  "bansuri": {
+   "ad": "Bansuri",
+   "alt": "Seruling bambu tiup samping dari India Utara.",
+   "tanit": "Dikenal sebagai seruling Kresna; memainkan raga dengan luncuran nada dan ornamen yang halus."
+  },
+  "shehnai": {
+   "ad": "Shehnai",
+   "alt": "Alat musik tiup berlidah getar ganda untuk pernikahan dan upacara di India.",
+   "tanit": "Kerabat zurna berlidah getar ganda; di India Utara dipercaya membawa keberuntungan dan dimainkan pada berbagai upacara."
+  },
+  "dizi": {
+   "ad": "Dizi",
+   "alt": "Seruling bambu tiup samping dari Tiongkok dengan lubang bermembran.",
+   "tanit": "Salah satu lubangnya dilapisi membran tipis; membran ini memberi warna suara yang cerah dan sedikit bergetar."
+  },
+  "suona": {
+   "ad": "Suona",
+   "alt": "Alat musik tiup berlidah getar ganda bersuara lantang dari Tiongkok.",
+   "tanit": "Kerabat zurna di Tiongkok; dimainkan di ruang terbuka pada upacara pernikahan maupun pemakaman."
+  },
+  "shakuhachi": {
+   "ad": "Shakuhachi",
+   "alt": "Seruling bambu tiup ujung dari Jepang.",
+   "tanit": "Alat musik meditasi para biksu Zen; nada-nada halus ditemukan lewat lima lubang dan gerakan kepala."
+  },
+  "daegeum": {
+   "ad": "Daegeum",
+   "alt": "Seruling bambu besar bermembran dari Korea.",
+   "tanit": "Seruling tiup samping besar dari musik istana dan rakyat Korea; lubang membrannya memberi getaran suara yang hidup."
+  },
+  "gayda": {
+   "ad": "Bagpipe Skotlandia",
+   "alt": "Bagpipe berkantung dengan pipa dengung dari Skotlandia.",
+   "tanit": "Udara dari kantung membunyikan pipa melodi dan tiga pipa dengung secara terus-menerus; dimainkan dengan melodi sembilan nada."
+  },
+  "tin-whistle": {
+   "ad": "Tin whistle",
+   "alt": "Peluit logam enam lubang yang terjangkau dari Irlandia.",
+   "tanit": "Seruling saku musik rakyat Irlandia; mudah dibunyikan seperti rekorder."
+  },
+  "quena": {
+   "ad": "Quena",
+   "alt": "Seruling buluh tiup ujung dari Pegunungan Andes.",
+   "tanit": "Seruling tiup ujung dengan takik di bagian mulut; memainkan melodi sendu khas musik Andes."
+  },
+  "zampona": {
+   "ad": "Zampoña",
+   "alt": "Seruling pan berderet pipa dari Pegunungan Andes.",
+   "tanit": "Pipa-pipa buluh berbeda panjang diikat berjajar; dua baris pipanya juga bisa dimainkan bergantian oleh dua pemain."
+  },
+  "okarina": {
+   "ad": "Okarina",
+   "alt": "Seruling kecil bertabung tertutup dari tanah liat atau plastik; murah dan mudah.",
+   "tanit": "Mencapai bentuk modernnya di Italia abad ke-19; jangkauannya satu hingga dua oktaf tergantung jenisnya, dan mudah dipelajari."
+  },
+  "didgeridoo": {
+   "ad": "Didgeridoo",
+   "alt": "Pipa panjang Aborigin Australia yang dimainkan dengan pernapasan melingkar.",
+   "tanit": "Terbuat dari dahan eukaliptus yang dilubangi rayap; getaran bibir menghasilkan dengung konstan dan suara ritmis."
+  },
+  "yerli-flutu": {
+   "ad": "Seruling penduduk asli Amerika Utara",
+   "alt": "Seruling kayu dua ruang yang mudah dibunyikan.",
+   "tanit": "Udara ditiup ke ruang pertama lalu melewati blok menuju ruang suara; distem pentatonik dan mudah dibunyikan."
+  },
+  "trompet": {
+   "ad": "Terompet",
+   "alt": "Tiga katup, nyaring dan bertenaga; dari jazz hingga marching band.",
+   "tanit": "Berbunyi dari getaran bibir di mouthpiece; katup-katupnya mengubah panjang tabung udara."
+  },
+  "trombon": {
+   "ad": "Trombon",
+   "alt": "Tiup logam berslide; nada meluncur dan big band jazz.",
+   "tanit": "Tanpa katup; nadanya diubah dengan menggeser tabung slide maju mundur."
+  },
+  "korno": {
+   "ad": "French horn",
+   "alt": "Tiup logam orkestra bertabung melingkar dengan suara hangat dan lembut.",
+   "tanit": "Tabung melingkar sepanjang sekitar empat meter; tangan kanan ditempatkan di dalam corong untuk membentuk suara."
+  },
+  "tuba": {
+   "ad": "Tuba",
+   "alt": "Alat musik tiup logam bernada paling rendah.",
+   "tanit": "Instrumen bas di band tiup dan orkestra; mouthpiece besar dan tabungnya yang lebar menghasilkan suara yang dalam."
+  },
+  "bateri": {
+   "ad": "Drum set",
+   "alt": "Perangkat drum; mesin ritme pop, rock, dan jazz.",
+   "tanit": "Lahir di AS awal abad ke-20 sebagai perangkat yang dimainkan satu orang: bass drum, snare, tom, dan simbal."
+  },
+  "darbuka": {
+   "ad": "Darbuka",
+   "alt": "Drum piala satu sisi; ritme Timur Tengah lewat pukulan dum dan tek.",
+   "tanit": "Pola ritme dimainkan lewat pukulan \"dum\" (rendah) di tengah dan \"tek\" (tinggi) di pinggir; seperti Roman havası, çiftetelli, dan maqsum."
+  },
+  "davul": {
+   "ad": "Davul",
+   "alt": "Drum besar Anatolia yang dimainkan dengan pemukul tebal dan stik tipis.",
+   "tanit": "Drum besar dua sisi; satu sisi dipukul dengan pemukul tebal, sisi lainnya dengan stik tipis (çırpı), biasa dimainkan bersama zurna."
+  },
+  "bendir": {
+   "ad": "Bendir",
+   "alt": "Drum bingkai; ritme sufi Anatolia dan Afrika Utara.",
+   "tanit": "Drum bingkai besar; pada jenis Afrika Utara, senar di bawah kulitnya memberi efek suara bergetar."
+  },
+  "kudum": {
+   "ad": "Kudüm",
+   "alt": "Sepasang drum kecil dari musik Mevlevi.",
+   "tanit": "Dua drum kecil bertubuh tembaga; menjaga usul (pola ritme) dalam musik klasik Turki."
+  },
+  "def": {
+   "ad": "Def (rebana tamborin)",
+   "alt": "Drum bingkai berkerincing.",
+   "tanit": "Drum bingkai dengan kerincing kecil di tepinya; menjaga ritme dalam musik rakyat dan seni."
+  },
+  "riq": {
+   "ad": "Riq",
+   "alt": "Drum bingkai kecil berkerincing dari musik klasik Arab.",
+   "tanit": "Drum bingkai kecil berlapis kulit ikan; dimainkan dengan pukulan jari yang halus dan suara kerincing."
+  },
+  "daf": {
+   "ad": "Daf",
+   "alt": "Drum bingkai besar bercincin dari musik Iran dan Kurdi.",
+   "tanit": "Drum bingkai besar dengan cincin logam di sisi dalamnya; dimainkan dengan pukulan yang kuat dan ritmis."
+  },
+  "tombak": {
+   "ad": "Tombak",
+   "alt": "Drum piala kayu dari Iran.",
+   "tanit": "Juga disebut zarb; menghasilkan pukulan yang sangat beragam dan cepat menggunakan jari serta telapak tangan."
+  },
+  "tabla": {
+   "ad": "Tabla",
+   "alt": "Sepasang drum tangan bernada dari India Utara.",
+   "tanit": "Drum kecil di kanan distem ke nada tertentu, sementara drum besar di kiri nadanya dilengkungkan dengan telapak tangan; pukulannya dipelajari lewat suku kata (bol)."
+  },
+  "mridangam": {
+   "ad": "Mridangam",
+   "alt": "Drum tong dua sisi dari India Selatan.",
+   "tanit": "Drum utama musik Karnatik; kedua sisinya menghasilkan suara rendah sekaligus suara tinggi yang distem."
+  },
+  "dholak": {
+   "ad": "Dholak",
+   "alt": "Drum dua sisi dari musik rakyat India dan Pakistan.",
+   "tanit": "Drum pengiring pernikahan dan lagu rakyat; dimainkan dengan kedua tangan."
+  },
+  "taiko": {
+   "ad": "Taiko",
+   "alt": "Drum besar bertenaga dari Jepang yang dimainkan dengan stik.",
+   "tanit": "Drum besar yang dipukul dengan stik berat; dimainkan secara berkelompok lengkap dengan koreografi."
+  },
+  "janggu": {
+   "ad": "Janggu",
+   "alt": "Drum dua sisi berbentuk jam pasir dari Korea.",
+   "tanit": "Kedua sisinya bersuara berbeda; satu sisi dipukul dengan stik bambu, sisi lainnya dengan tangan atau pemukul."
+  },
+  "djembe": {
+   "ad": "Djembe",
+   "alt": "Drum piala yang dimainkan dengan tangan dari Afrika Barat.",
+   "tanit": "Drum piala berlapis kulit kambing; menghasilkan tiga suara utama: bas, terbuka, dan tamparan."
+  },
+  "konusan-davul": {
+   "ad": "Talking drum",
+   "alt": "Drum Afrika Barat yang nadanya berubah saat talinya ditekan.",
+   "tanit": "Drum berbentuk jam pasir yang dijepit di bawah lengan; saat tali pengencangnya ditekan, nadanya naik dan meniru intonasi bicara."
+  },
+  "udu": {
+   "ad": "Udu",
+   "alt": "Drum kendi tanah liat berlubang samping dari Nigeria.",
+   "tanit": "Kendi dari tanah liat; lubang sampingnya ditutup dan dibuka dengan telapak tangan untuk menghasilkan suara bas yang dalam dan bergema."
+  },
+  "bodhran": {
+   "ad": "Bodhrán",
+   "alt": "Drum bingkai Irlandia yang dimainkan dengan pemukul dua ujung.",
+   "tanit": "Drum musik rakyat Irlandia; tangan kiri menekan bagian belakang kulit untuk mengubah nada."
+  },
+  "cajon": {
+   "ad": "Cajón",
+   "alt": "Drum kotak yang diduduki; pengganti drum set di band akustik.",
+   "tanit": "Kotak kayu asal Peru; bagian tengah depannya bersuara bas, tepinya bersuara tinggi. Populer juga dalam flamenco."
+  },
+  "bongo": {
+   "ad": "Bongo",
+   "alt": "Sepasang drum kecil yang saling tersambung dari Kuba.",
+   "tanit": "Dijepit di antara lutut; dimainkan dengan jari untuk menghasilkan ritme yang cepat dan cerah."
+  },
+  "konga": {
+   "ad": "Konga",
+   "alt": "Drum tong tinggi yang dimainkan dengan tangan dari Kuba.",
+   "tanit": "Drum salsa dan rumba; dimainkan dengan teknik pukulan terbuka, tertutup, dan tamparan."
+  },
+  "kalimba": {
+   "ad": "Kalimba",
+   "alt": "Instrumen kecil berbilah logam yang dimainkan dengan ibu jari; murah, mudah, menenangkan.",
+   "tanit": "Instrumen modern yang terinspirasi dari mbira Afrika; kalimba 17 bilah umumnya distem di C mayor, dan lagu dipelajari dengan angka."
+  },
+  "mbira": {
+   "ad": "Mbira",
+   "alt": "Instrumen berbilah logam beresonator labu milik suku Shona Zimbabwe.",
+   "tanit": "Leluhur kalimba; memainkan melodi berulang yang saling bertautan dalam musik upacara."
+  },
+  "balafon": {
+   "ad": "Balafon",
+   "alt": "Silofon kayu beresonator labu dari Afrika Barat.",
+   "tanit": "Labu-labu yang digantung di bawah bilah kayu memperkuat suaranya; salah satu instrumen tradisi griot."
+  },
+  "marimba": {
+   "ad": "Marimba",
+   "alt": "Silofon besar berbilah kayu dengan resonator tabung.",
+   "tanit": "Alat musik nasional Guatemala; kunci (akor) juga dapat dimainkan menggunakan empat pemukul."
+  },
+  "ksilofon": {
+   "ad": "Silofon",
+   "alt": "Perkusi berbilah kayu yang dimainkan dengan pemukul.",
+   "tanit": "Bilah kayu tersusun seperti tuts piano yang dipukul dengan pemukul keras; menghasilkan suara cerah dan pendek."
+  },
+  "steelpan": {
+   "ad": "Steelpan",
+   "alt": "Drum baja dari Trinidad yang ditempa dari drum minyak.",
+   "tanit": "Dibuat di Trinidad dan Tobago pada abad ke-20 dari drum minyak bekas; setiap bagian permukaannya menghasilkan nada berbeda."
+  },
+  "handpan": {
+   "ad": "Handpan",
+   "alt": "Instrumen baja yang dipukul dengan tangan, bersuara meditatif.",
+   "tanit": "Lahir dari Hang yang dibuat di Swiss tahun 2000; setiap handpan distem ke tangga nada tertentu sehingga sulit memainkan nada yang sumbang."
+  },
+  "celik-dil-davulu": {
+   "ad": "Steel tongue drum",
+   "alt": "Drum baja berbilah potongan; murah dan mudah dimainkan.",
+   "tanit": "Kerabat handpan yang lebih terjangkau; dimainkan dengan tangan atau pemukul, umumnya distem pentatonik sehingga setiap nada terdengar harmonis."
+  },
+  "gamelan": {
+   "ad": "Gamelan",
+   "alt": "Ansambel gong dan metalofon dari Indonesia.",
+   "tanit": "Musik ansambel dari Bali dan Jawa; laras slendro dan pelog berbeda dari stem Barat, dan seluruh instrumennya distem bersama."
+  },
+  "angklung": {
+   "ad": "Angklung",
+   "alt": "Alat musik bambu dari Indonesia yang dimainkan dengan digoyangkan.",
+   "tanit": "Setiap angklung menghasilkan satu nada; dimainkan berkelompok di mana tiap orang menggoyangkan nadanya untuk membentuk melodi."
+  },
+  "kulintang": {
+   "ad": "Kulintang",
+   "alt": "Deretan gong kecil bernada dari Filipina.",
+   "tanit": "Gong-gong kecil yang disusun mendatar dan dipukul dengan pemukul; musik tradisional Mindanao."
+  },
+  "ranat": {
+   "ad": "Ranat ek",
+   "alt": "Silofon kayu berbentuk perahu dari Thailand.",
+   "tanit": "Instrumen melodi dalam ansambel klasik Thailand; bilah-bilah kayunya digantung di atas tubuh berbentuk perahu."
+  },
+  "san": {
+   "ad": "Vokal (bernyanyi)",
+   "alt": "Suaramu sendiri: napas, nada, dan bernyanyi.",
+   "tanit": "Suara manusia; dapat dikembangkan di usia berapa pun lewat pernapasan yang tepat, tenggorokan rileks, dan kontrol nada."
+  }
+ },
+ "akort": {
+  "gitar/standart": {
+   "ad": "Standar"
+  },
+  "gitar/drop-d": {
+   "ad": "Drop D"
+  },
+  "bas-gitar/standart": {
+   "ad": "Standar (4 senar)"
+  },
+  "ukulele/standart": {
+   "ad": "Standar (G-C-E-A)"
+  },
+  "baglama/bozuk": {
+   "ad": "Stem bozuk (stem standar bağlama)",
+   "not": "Nada aslinya bisa berbeda tergantung ukuran bağlama; tuner memeriksa nadanya, bukan oktafnya.",
+   "adlar": [
+    "Senar bawah",
+    "Senar tengah",
+    "Senar atas"
+   ]
+  },
+  "mandolin/standart": {
+   "ad": "Standar"
+  },
+  "banjo/acik-sol": {
+   "ad": "Open G (5 senar)"
+  },
+  "keman/standart": {
+   "ad": "Standar"
+  },
+  "viyola/standart": {
+   "ad": "Standar"
+  },
+  "cello/standart": {
+   "ad": "Standar"
+  },
+  "kontrbas/standart": {
+   "ad": "Standar"
+  }
+ },
+ "ders": {
+  "gitar-1": {
+   "adimlar": [
+    {
+     "baslik": "Cara duduk dan memegang gitar",
+     "anlatim": "Duduklah di bagian depan kursi dengan punggung tegak. Letakkan lekukan bodi gitar di paha kananmu (untuk gitar klasik, paha kiri juga bisa); sandarkan bodinya ke dadamu, dan arahkan leher gitar sedikit ke atas. Biarkan lengan kananmu menggantung rileks di atas bodi gitar.",
+     "bak": "Apakah punggung tegak; apakah gitar bersandar ke tubuh; apakah leher gitar sejajar lantai atau sedikit naik; apakah bahu terangkat?",
+     "kurtarma": "Kalau gitar terasa melorot, coba ganti kursi atau letakkan buku di bawah kakimu. Kalau leher gitar turun, pegang bodinya sedikit lebih menyerong.",
+     "ipucu": "Punggung tegak, gitar bersandar di dada, leher sedikit naik."
+    },
+    {
+     "baslik": "Tangan kanan: pick atau ibu jari",
+     "anlatim": "Pegang pick di antara ibu jari dan sisi jari telunjuk; sisakan ujungnya sekitar 2-3 milimeter saja. Tidak punya pick? Mainkan pakai ibu jari. Gerakannya datang dari pergelangan tangan, bukan seluruh lengan yang mengayun.",
+     "bak": "Apakah ujung pick pendek; apakah pergelangan tangan rileks; apakah gerakan datang dari pergelangan tangan dan bukan siku?",
+     "kurtarma": "Kalau pick sering terlepas, pegang sedikit lebih erat tapi jangan sampai ujung jarimu memutih. Kalau tersangkut di senar, kurangi ujung pick yang keluar."
+    },
+    {
+     "baslik": "Stem: stem standar",
+     "anlatim": "Ponselmu mendengarkan setiap senar. Mulai dari senar paling tebal: petik senarnya, lalu putar pemutar stem perlahan sampai jarum di layar berada di tengah. Tetap petik senarnya sambil memutar.",
+     "bak": "Pemutar stem mana yang diputar, dan apakah senar tetap dipetik saat memutar.",
+     "kurtarma": "Kalau jarum bergerak ke arah berlawanan, putar ke arah sebaliknya. Kalau senar terasa sangat tegang, berhenti dulu: kemungkinan kamu sudah naik ke nada berikutnya, kendurkan senar lalu dekati lagi."
+    },
+    {
+     "baslik": "Enam senar lepas",
+     "anlatim": "Dari senar paling tebal (senar 6) ke yang paling tipis, petik setiap senar satu kali mengikuti metronom: E, A, D, G, B, E. Mengucapkan nama senar dalam hati akan membantumu mengingatnya.",
+     "bak": "Apakah pick hanya mengenai satu senar atau menyenggol senar sebelah; apakah tangan kiri tidak menyentuh senar?",
+     "kurtarma": "Kalau senar sebelah ikut berbunyi, perkecil ayunan petikanmu: biarkan pick melewati senar lalu berhenti di atas senar berikutnya.",
+     "yer": "E: senar 6 lepas; A: senar 5 lepas; D: senar 4 lepas; G: senar 3 lepas; B: senar 2 lepas; E: senar 1 lepas"
+    },
+    {
+     "baslik": "Petikan stabil dengan metronom",
+     "anlatim": "Petik senar 6 (E rendah) ke bawah satu kali pada setiap ketukan metronom. Selama empat birama, jangan mempercepat atau memperlambat; mengetukkan kaki mengikuti tempo sangat membantu.",
+     "bak": "Apakah menjaga tempo dengan kaki atau kepala; apakah petikan berasal dari pergelangan tangan?",
+     "kurtarma": "Kalau tempo makin cepat, besarkan suara metronom dan hitung 'satu, dua, tiga, empat' dalam hati."
+    }
+   ],
+   "baslik": "Kenalan dengan gitar: posisi tubuh dan senar lepas",
+   "alt": "Posisi duduk yang benar, stem, dan enam senar lepas"
+  },
+  "gitar-2": {
+   "adimlar": [
+    {
+     "baslik": "Tangan kiri: ujung jari dan ibu jari",
+     "anlatim": "Letakkan ibu jari tangan kirimu di belakang leher gitar, kira-kira sejajar dengan jari tengah. Tekan senar dengan ujung jari tepat di belakang kawat fret; pastikan kukumu pendek. Jangan tempelkan telapak tangan ke leher gitar.",
+     "bak": "Apakah ujung jari tegak; apakah telapak tangan menempel ke leher gitar; apakah ibu jari menyembul di atas leher gitar; apakah pergelangan tangan terlalu menekuk?",
+     "kurtarma": "Kalau jari terasa rebah, dorong pergelangan tangan sedikit ke depan. Kalau suara senar teredam, geser jarimu lebih dekat ke kawat fret."
+    },
+    {
+     "baslik": "Dua nada akor satu per satu",
+     "anlatim": "Letakkan jari tengah di senar 5 fret 2, dan jari manis di senar 4 fret 2. Petik senar 5 dulu, lalu senar 4 secara terpisah; keduanya harus berbunyi jernih.",
+     "bak": "Apakah jari tengah di senar 5 dan jari manis di senar 4; apakah jari berada tepat di belakang fret?",
+     "kurtarma": "Kalau ada bunyi mendengung, dekatkan jari ke kawat fret dan tekan sedikit lebih kuat. Kalau teredam, berarti jari menyentuh senar sebelah—tegakkan jarimu.",
+     "yer": "B: senar 5 fret 2; E: senar 4 fret 2"
+    },
+    {
+     "baslik": "Em: empat genjrengan ke bawah",
+     "anlatim": "Dengan jari tetap di posisinya, genjreng keenam senar dari atas ke bawah dalam satu gerakan. Satu genjrengan ke bawah di setiap ketukan; biarkan akor tetap bergema.",
+     "bak": "Apakah genjrengan melewati keenam senar sekaligus; apakah jari tetap di posisinya selama akor berbunyi?",
+     "kurtarma": "Kalau ada senar yang teredam, petik akor senar demi senar untuk menemukannya, lalu tegakkan jari yang menyentuh senar tersebut.",
+     "yer": "jari tengah senar 5 fret 2, jari manis senar 4 fret 2"
+    },
+    {
+     "baslik": "Em: angkat dan pasang lagi",
+     "anlatim": "Mainkan akor selama satu birama, angkat jarimu, lalu letakkan kedua jari secara bersamaan kembali ke posisinya dan mainkan lagi. Targetnya: di awal setiap birama, akor sudah siap.",
+     "kurtarma": "Kalau jari mendarat satu per satu, bentuk dulu posisi akornya di udara, lalu turunkan keduanya bersamaan.",
+     "yer": "jari tengah senar 5 fret 2, jari manis senar 4 fret 2"
+    },
+    {
+     "baslik": "Ritmemu sendiri dengan Em",
+     "anlatim": "Mainkan akor Em sesukamu selama satu menit: pelan, cepat, lembut, kuat. Dengarkan bagaimana satu akor saja sudah bisa menciptakan musik."
+    }
+   ],
+   "baslik": "Kunci (akor) pertama: E minor (Em)",
+   "alt": "Ujung jari tangan kiri dan kunci (akor) pertamamu"
+  },
+  "gitar-3": {
+   "adimlar": [
+    {
+     "baslik": "A minor (Am)",
+     "anlatim": "A minor menggunakan tiga jari. Genjreng ke bawah mulai dari senar 5; jangan mainkan senar 6 yang paling tebal.",
+     "bak": "Apakah senar 6 ikut dimainkan; apakah jari telunjuk menyentuh senar 1 dan meredamnya?",
+     "kurtarma": "Kalau senar 1 mati, lengkungkan jari telunjuk lebih tinggi. Kalau senar 6 ikut berbunyi, mulai genjrengan dari senar 5.",
+     "yer": "jari tengah senar 4 fret 2, jari manis senar 3 fret 2, jari telunjuk senar 2 fret 1; senar 6 tidak dimainkan"
+    },
+    {
+     "baslik": "Em → Am: setiap empat ketukan",
+     "anlatim": "Saat berpindah dari Em ke Am, jari tengah dan jari manis mempertahankan bentuknya lalu bergeser turun satu senar, kemudian tambahkan jari telunjuk. Mulailah bersiap untuk akor baru di ketukan keempat.",
+     "bak": "Apakah jari datang satu per satu atau sekaligus sebagai satu bentuk; apakah ada jeda saat berpindah?",
+     "kurtarma": "Kalau perpindahan terlambat, kosongkan ketukan terakhir setiap birama dan gunakan momen itu untuk berpindah; atau turunkan tempo ke 50."
+    },
+    {
+     "baslik": "Em → Am: setiap dua ketukan",
+     "anlatim": "Sekarang lakukan perpindahan yang sama setiap dua ketukan. Jangan angkat jari terlalu jauh dari senar; semakin sedikit gerakan, semakin cepat perpindahannya.",
+     "kurtarma": "Kalau tersendat, kembali dulu ke empat ketukan, lalu coba lagi setelah dua putaran yang bersih."
+    },
+    {
+     "baslik": "Bermain dengan Em dan Am",
+     "anlatim": "Mainkan kedua akor dengan urutan dan ritme sesukamu; ikuti metronom. Rasakan nuansa sedih yang muncul: kedua akor ini adalah minor."
+    }
+   ],
+   "baslik": "A minor (Am) dan perpindahan pertama",
+   "alt": "Kunci (akor) tiga jari dan perpindahan dari Em ke Am"
+  },
+  "gitar-4": {
+   "adimlar": [
+    {
+     "baslik": "C mayor (C)",
+     "anlatim": "C mayor adalah kerabat A minor: jari telunjuk dan jari tengah tetap di tempatnya, sementara jari manis pindah ke senar 5 fret 3. Genjreng mulai dari senar 5.",
+     "kurtarma": "Kalau senar 3 mati, berarti jari tengah bersandar padanya; tegakkan jari tengahmu.",
+     "yer": "jari manis senar 5 fret 3, jari tengah senar 4 fret 2, jari telunjuk senar 2 fret 1; senar 6 tidak dimainkan"
+    },
+    {
+     "baslik": "G mayor (G)",
+     "anlatim": "Pada G mayor, keenam senar dimainkan semua. Jari-jari melebar ke kedua sisi leher gitar; letakkan jari tengah di senar tebal terlebih dahulu.",
+     "kurtarma": "Kalau senar 5 teredam, jari tengah menyentuhnya; tegakkan ujung jari tengah. Kalau jari manis di senar 1 meleset, majukan sedikit pergelangan tanganmu.",
+     "yer": "jari tengah senar 6 fret 3, jari telunjuk senar 5 fret 2, jari manis senar 1 fret 3"
+    },
+    {
+     "baslik": "Perpindahan Am → C",
+     "anlatim": "Pada perpindahan ini, hanya jari manis yang bergerak: dari senar 3 ke senar 5 fret 3. Dua jari lainnya jangan diangkat.",
+     "kurtarma": "Kalau jari telunjuk dan jari tengah ikut terangkat, sengaja tahan keduanya tetap menekan senar, dan gerakkan jari manis saja."
+    },
+    {
+     "baslik": "Perpindahan C → G",
+     "anlatim": "Dari C ke G, ketiga jari berpindah tempat sekaligus. Bentuk dulu posisi G di udara, lalu turunkan semuanya bersamaan.",
+     "kurtarma": "Kalau perpindahannya lambat, latih perpindahannya saja: C, angkat, G; sepuluh kali, tanpa tempo."
+    },
+    {
+     "baslik": "Empat akor: C G Am Em",
+     "anlatim": "Sekarang mainkan keempat akor yang sudah kamu kuasai secara berurutan; satu birama untuk setiap akor.",
+     "kurtarma": "Kalau ada satu perpindahan yang selalu tersendat, latih dua akor itu secara terpisah, lalu kembali ke urutannya."
+    }
+   ],
+   "baslik": "C dan G mayor",
+   "alt": "Dua kunci (akor) mayor dan perpindahan dengan jari tumpuan"
+  },
+  "gitar-5": {
+   "adimlar": [
+    {
+     "baslik": "D mayor (D)",
+     "anlatim": "Pada D mayor, hanya empat senar tipis yang dimainkan. Ketiga jari membentuk segitiga kecil.",
+     "kurtarma": "Kalau senar 1 mati, jari manis menyentuhnya; tegakkan jari manis. Kalau senar tebal ikut berbunyi, mulai genjrengan dari senar 4.",
+     "yer": "jari telunjuk senar 3 fret 2, jari manis senar 2 fret 3, jari tengah senar 1 fret 2; senar 5 dan 6 tidak dimainkan"
+    },
+    {
+     "baslik": "Ke bawah dan ke atas",
+     "anlatim": "Biarkan lenganmu terus bergerak seperti bandul: ke bawah pada ketukan, ke atas pada 'dan' di antaranya. Saat genjreng ke atas, cukup lewati tiga atau empat senar tipis saja.",
+     "bak": "Apakah lengan terus bergerak; apakah pergelangan tangan yang bekerja saat genjreng ke atas?",
+     "kurtarma": "Kalau genjrengan ke atas datang terlalu cepat, hitung 'satu dan dua dan' dalam hati; jangan biarkan lengan berhenti."
+    },
+    {
+     "baslik": "Pola paling populer",
+     "anlatim": "Polanya: bawah, (lewat), bawah atas, (lewat) atas, bawah atas. Pada bagian lewat, lengan tetap bergerak tapi tidak menyentuh senar.",
+     "kurtarma": "Kalau polanya kacau, mainkan genjrengan ke bawah saja dulu, baru tambahkan genjrengan ke atas."
+    },
+    {
+     "baslik": "G D Em C dengan pola",
+     "anlatim": "Urutan empat akor ini adalah kerangka dari banyak sekali lagu pop. Mainkan pola ini selama satu birama untuk setiap akor.",
+     "kurtarma": "Kalau pola berantakan saat pindah akor, biarkan genjrengan ke atas terakhir di tiap birama mengenai senar lepas dan pindahkan akor pada momen itu."
+    },
+    {
+     "baslik": "Progresi milikmu",
+     "anlatim": "Mainkan G, D, Em, dan C dengan urutan dan pola sesukamu; pilih satu urutan dan pertahankan selama dua menit."
+    }
+   ],
+   "baslik": "D mayor (D) dan pola genjrengan",
+   "alt": "Kunci (akor) keempat dan genjrengan bawah-atas"
+  },
+  "gitar-6": {
+   "adimlar": [
+    {
+     "baslik": "Lima nada melodi",
+     "anlatim": "Kenali lima nada melodinya: C dan D di senar 2; E, F, dan G di senar 1. Mainkan setiap nada perlahan dan dengarkan suaranya.",
+     "kurtarma": "Kalau nada meleset setengah langkah, hitung fretnya: fret 1 adalah yang paling jauh dari bodi gitar (paling dekat dengan pemutar stem).",
+     "yer": "C: senar 2 fret 1; D: senar 2 fret 3; E: senar 1 lepas; F: senar 1 fret 1; G: senar 1 fret 3"
+    },
+    {
+     "baslik": "Frasa pertama",
+     "anlatim": "Melodi ini berasal dari Simfoni Kesembilan Beethoven (domain publik). Mainkan pelan dengan metronom; nada yang tepat lebih penting daripada kecepatan.",
+     "kurtarma": "Kalau tersendat di satu bagian, ulangi dua nada itu lima kali, lalu kembali ke frasanya."
+    },
+    {
+     "baslik": "Frasa kedua",
+     "anlatim": "Frasa kedua sangat mirip dengan yang pertama; hanya akhirnya yang mendarat di C.",
+     "kurtarma": "Kalau bagian akhirnya membingungkan, latih empat nada terakhir secara terpisah: E D C C."
+    },
+    {
+     "baslik": "Seluruhnya, sedikit lebih cepat",
+     "anlatim": "Mainkan kedua frasa secara berurutan pada tempo 80.",
+     "kurtarma": "Kalau kesalahan bertambah saat cepat, turunkan ke 70; setelah dua putaran bersih, naik lagi ke 80."
+    },
+    {
+     "baslik": "Melodimu sendiri",
+     "anlatim": "Buat melodi singkatmu sendiri dengan lima nada ini dan mainkan. Mengakhiri di nada C memberi kesan 'selesai' di telinga."
+    }
+   ],
+   "baslik": "Melodi pertama: Ode to Joy",
+   "alt": "Memainkan melodi satu nada demi satu nada"
+  },
+  "bas-gitar-1": {
+   "adimlar": [
+    {
+     "baslik": "Cara memegang dan tali bas",
+     "anlatim": "Kalau duduk, letakkan lekukan bas di paha kananmu dengan leher sedikit mengarah ke atas. Kalau berdiri, atur tali agar bodi bas berada setinggi pinggang. Sandarkan ibu jari tangan kananmu di pickup atau di senar paling tebal.",
+     "bak": "Apakah leher mengarah ke atas; apakah bas melorot; apakah ibu jari kanan bersandar pada sesuatu?",
+     "kurtarma": "Kalau bas condong ke depan, perpendek talinya atau berlatih sambil duduk."
+    },
+    {
+     "baslik": "Tangan kanan: bermain dengan dua jari",
+     "anlatim": "Gunakan jari telunjuk dan jari tengah secara bergantian: telunjuk, tengah, telunjuk, tengah. Jangan menarik senar ke atas; biarkan jari melewati senar lalu berhenti di atas senar berikutnya di atasnya.",
+     "bak": "Apakah jari bergantian; apakah selalu memakai jari yang sama; apakah menarik senar ke atas?",
+     "kurtarma": "Kalau terus memakai jari yang sama, mulai sangat pelan dan hitung keras-keras: 'satu' telunjuk, 'dua' tengah."
+    },
+    {
+     "baslik": "Stem: E A D G",
+     "anlatim": "Ponselmu mendengarkan setiap senar. Mulai dari senar paling tebal: petik senarnya, lalu putar pemutar stem perlahan sampai jarum berada di tengah. Karena senar bas tebal, nadanya butuh sedikit waktu untuk stabil; tunggu sedetik setelah memetik.",
+     "bak": "Pemutar stem mana yang diputar, dan apakah senar tetap dipetik saat memutar.",
+     "kurtarma": "Kalau jarum tidak stabil, petik senar lebih lembut di dekat bagian tengah leher bas."
+    },
+    {
+     "baslik": "Empat senar lepas",
+     "anlatim": "Dari senar paling tebal ke yang paling tipis, petik setiap senar satu kali mengikuti metronom: E, A, D, G. Namanya sama dengan empat senar tebal gitar, tapi satu oktaf lebih rendah.",
+     "kurtarma": "Kalau senar yang tidak dimainkan ikut berdengung, redam dengan menyentuhkan jari tangan kirimu ringan di atasnya.",
+     "yer": "E: senar 4 lepas; A: senar 3 lepas; D: senar 2 lepas; G: senar 1 lepas"
+    },
+    {
+     "baslik": "Not seperempat stabil di senar E",
+     "anlatim": "Petik senar E tebal satu kali pada setiap ketukan metronom; jari telunjuk dan tengah bergantian. Buat panjang semua nada sama rata.",
+     "kurtarma": "Kalau tempo makin cepat, besarkan suara metronom dan usahakan mendengar setiap petikan tepat bersamaan dengan bunyi kliknya."
+    }
+   ],
+   "baslik": "Kenalan dengan gitar bas: posisi tubuh dan senar lepas",
+   "alt": "Cara memegang, petikan dua jari, dan stem"
+  },
+  "bas-gitar-2": {
+   "adimlar": [
+    {
+     "baslik": "Satu jari, satu fret",
+     "anlatim": "Empat jari tangan kiri memegang empat fret bersebelahan: telunjuk fret 1, tengah fret 2, manis fret 3, kelingking fret 4. Ibu jari di belakang leher sejajar jari tengah; ujung jari tepat di belakang kawat fret.",
+     "bak": "Apakah empat jari bisa menjangkau empat fret; apakah ibu jari menyembul di atas leher; apakah jari tegak?",
+     "kurtarma": "Kalau kelingking belum sampai, pada minggu-minggu awal berlatihlah di antara fret 5 sampai 8: jarak fret di sana lebih sempit."
+    },
+    {
+     "baslik": "Kromatik di senar E",
+     "anlatim": "Di senar E, mainkan lepas lalu fret 1-2-3-4: setiap fret dengan jarinya masing-masing. Saat meletakkan jari berikutnya, jangan angkat jari sebelumnya.",
+     "kurtarma": "Kalau mendengung, jari terlalu jauh dari kawat fret; geser sedikit ke depan.",
+     "yer": "E: senar 4 lepas; F: senar 4 fret 1; F#: senar 4 fret 2; G: senar 4 fret 3; G#: senar 4 fret 4"
+    },
+    {
+     "baslik": "Kromatik di senar A",
+     "anlatim": "Pola yang sama di senar A.",
+     "kurtarma": "Kalau senar E di sebelahnya ikut berdengung, sandarkan ibu jari tangan kananmu di atas senar E.",
+     "yer": "A: senar 3 lepas; A#: senar 3 fret 1; B: senar 3 fret 2; C: senar 3 fret 3; C#: senar 3 fret 4"
+    },
+    {
+     "baslik": "Kromatik di keempat senar",
+     "anlatim": "Di keempat senar: lepas, 1, 2, 3, 4; dua puluh nada. Jaga pergantian telunjuk-tengah di tangan kananmu.",
+     "kurtarma": "Kalau terlambat saat pindah senar, latih momen perpindahannya saja: fret 4, lalu senar berikutnya lepas."
+    }
+   ],
+   "baslik": "Tangan kiri: satu jari per fret",
+   "alt": "Latihan kromatik dan tata letak tangan kiri"
+  },
+  "bas-gitar-3": {
+   "adimlar": [
+    {
+     "baslik": "Empat nada dasar",
+     "anlatim": "Nada bas dari akor gitar G, D, Em, dan C adalah: G, D, E, C. Temukan posisinya satu per satu dulu lalu mainkan.",
+     "kurtarma": "Tidak ketemu C? Senar A fret 3, jari manis.",
+     "yer": "G: senar 4 fret 3; D: senar 2 lepas; E: senar 4 lepas; C: senar 3 fret 3"
+    },
+    {
+     "baslik": "Satu nada per birama",
+     "anlatim": "Biarkan setiap nada bergema selama satu birama penuh (empat ketukan); pindah ke nada berikutnya di awal birama selanjutnya.",
+     "kurtarma": "Kalau nada terputus terlalu cepat, jangan angkat jari tangan kiri sampai birama selesai."
+    },
+    {
+     "baslik": "Nada dasar dengan not seperempat",
+     "anlatim": "Sekarang mainkan nada yang sama empat kali di setiap birama. Inilah bas berjalan yang menyatu dengan drummer band.",
+     "kurtarma": "Kalau terlambat saat berpindah, siapkan tangan kirimu untuk nada berikutnya pada ketukan keempat."
+    },
+    {
+     "baslik": "Nada dasar dengan not seperdelapan",
+     "anlatim": "Dua nada per ketukan: 'satu dan dua dan'. Pola dasar bas rock.",
+     "kurtarma": "Kalau not seperdelapannya tidak rata, turunkan tempo ke 60."
+    }
+   ],
+   "baslik": "Nada dasar: kerangka sebuah lagu",
+   "alt": "Nada bas dari progresi empat kunci (akor)"
+  },
+  "bas-gitar-4": {
+   "adimlar": [
+    {
+     "baslik": "Interval kelima",
+     "anlatim": "Nada kelima berada satu senar lebih tipis dan dua fret lebih maju dari nada dasar. Mainkan senar A lepas lalu senar D fret 2.",
+     "kurtarma": "Kalau nada kelima terdengar salah, mungkin kamu melompati satu senar; letaknya di senar tepat di sebelah nada dasar.",
+     "yer": "A: senar 3 lepas; E: senar 2 fret 2"
+    },
+    {
+     "baslik": "Dasar-kelima di A dan D",
+     "anlatim": "Dasar, kelima, dasar, kelima; lalu pola yang sama di D.",
+     "kurtarma": "Nada kelima dari D: senar G fret 2.",
+     "yer": "D: senar 2 lepas; A: senar 1 fret 2"
+    },
+    {
+     "baslik": "Dasar-kelima di G dan C",
+     "anlatim": "Pola yang sama dengan nada dasar yang ditekan: bentuk tangan tetap sama, hanya posisinya yang bergeser.",
+     "kurtarma": "Pertahankan bentuk tangan dasar-kelima: satu senar lebih tipis, dua fret lebih maju.",
+     "yer": "G: senar 4 fret 3; D: senar 3 fret 5; C: senar 3 fret 3; G: senar 2 fret 5"
+    },
+    {
+     "baslik": "Dasar-kelima di bawah empat akor",
+     "anlatim": "Dasar-kelima di bawah akor G, D, Em, dan C. Inilah yang kamu mainkan saat gitaris memainkan progresi tersebut.",
+     "kurtarma": "Latih perpindahan yang tersendat secara terpisah, lalu kembali ke progresinya.",
+     "yer": "E: senar 4 lepas; B: senar 3 fret 2"
+    }
+   ],
+   "baslik": "Nada dasar dan kelima",
+   "alt": "Pola bas yang paling sering digunakan"
+  },
+  "bas-gitar-5": {
+   "adimlar": [
+    {
+     "baslik": "Not seperdelapan di senar E",
+     "anlatim": "Dua nada per ketukan, bergantian telunjuk-tengah. Buat panjang dan kekuatan nadanya sama rata.",
+     "kurtarma": "Kalau satu jari lebih keras, perlambat dan samakan suara kedua jari."
+    },
+    {
+     "baslik": "Tempo 90",
+     "anlatim": "Latihan yang sama pada tempo 90. Jaga bahu dan pergelangan tangan tetap rileks.",
+     "kurtarma": "Kalau mulai tegang, turunkan ke 80."
+    },
+    {
+     "baslik": "Empat akor dengan not seperdelapan",
+     "anlatim": "A, F, C, G: masing-masing satu birama not seperdelapan. Siapkan tangan kiri untuk nada berikutnya di not seperdelapan terakhir.",
+     "kurtarma": "F: senar E fret 1, jari telunjuk.",
+     "yer": "A: senar 3 lepas; F: senar 4 fret 1; C: senar 3 fret 3; G: senar 4 fret 3"
+    },
+    {
+     "baslik": "Garis basmu sendiri",
+     "anlatim": "Mainkan garis basmu sendiri bersama metronom menggunakan nada dasar yang kamu tahu; gabungkan dasar-kelima dan not seperdelapan."
+    }
+   ],
+   "baslik": "Not seperdelapan dan tempo stabil",
+   "alt": "Rasa ritme yang kuat bersama metronom"
+  },
+  "bas-gitar-6": {
+   "adimlar": [
+    {
+     "baslik": "Tangga nada C mayor: naik",
+     "anlatim": "Delapan nada dari C ke C. Gunakan senar lepas, dan jaga tanganmu tetap di bagian atas leher bas.",
+     "kurtarma": "Kalau kelingking kesulitan di B, tekan bersama jari manis dan kelingking.",
+     "yer": "C: senar 3 fret 3; D: senar 2 lepas; E: senar 2 fret 2; F: senar 2 fret 3; G: senar 1 lepas; A: senar 1 fret 2; B: senar 1 fret 4; C: senar 1 fret 5"
+    },
+    {
+     "baslik": "Turun",
+     "anlatim": "Tangga nada yang sama dari atas ke bawah.",
+     "kurtarma": "Kalau nada jadi terlalu pendek saat turun, tahan setiap nada sampai nada berikutnya dimainkan."
+    },
+    {
+     "baslik": "Bas berjalan pertama",
+     "anlatim": "Garis bas yang berjalan di atas nada-nada akor C, F, G, dan kembali ke C: di setiap birama, mainkan nada-nada akornya.",
+     "kurtarma": "Di birama ketiga, G ada di senar E (fret 3) dan B ada di senar A (fret 2).",
+     "yer": "G: senar 4 fret 3; B: senar 3 fret 2"
+    }
+   ],
+   "baslik": "Tangga nada C mayor dan bas berjalan pertama",
+   "alt": "Tangga nada dan bas berjalan sederhana"
+  },
+  "piyano-1": {
+   "adimlar": [
+    {
+     "baslik": "Posisi duduk dan bentuk tangan",
+     "anlatim": "Atur bangku agar sikumu sejajar dengan tuts, lalu duduk di tengah keyboard. Letakkan tanganmu di atas lutut dan rilekskan, lalu bawa bentuk melengkung itu ke tuts: jari melengkung, pergelangan tangan rata.",
+     "bak": "Apakah bahu rileks; apakah pergelangan tangan terlalu rendah atau terlalu tinggi; apakah jari-jari menempel rata?",
+     "kurtarma": "Kalau pergelangan tangan turun, naikkan bangkunya; kalau jari-jari rata, bentuk tanganmu seperti sedang memegang bola kecil."
+    },
+    {
+     "baslik": "Nomor jari",
+     "anlatim": "Ibu jari 1, telunjuk 2, jari tengah 3, jari manis 4, kelingking 5; sama untuk kedua tangan. Saat gurumu menyebutkan angka, tekan satu tuts dengan jari itu.",
+     "bak": "Apakah jari yang digerakkan sesuai dengan angka yang disebutkan?",
+     "kurtarma": "Kalau masih tertukar, kamu bisa menulis nomor jari kecil-kecil di punggung tanganmu dengan pulpen."
+    },
+    {
+     "baslik": "Temukan C tengah",
+     "anlatim": "Tuts hitam tersusun dalam kelompok dua dan tiga. Tuts putih tepat di sebelah kiri kelompok dua tuts hitam adalah C. Temukan C di tengah keyboard dan mainkan dengan ibu jari tangan kananmu.",
+     "kurtarma": "Kalau ponsel mendengar C yang lain, geser satu oktaf ke kanan atau ke kiri: pilih yang paling dekat dengan tengah keyboard.",
+     "yer": "Tuts putih tepat di sebelah kiri dua tuts hitam, di tengah keyboard"
+    },
+    {
+     "baslik": "Tiga nada C",
+     "anlatim": "Temukan juga nada C satu oktaf di bawah dan satu oktaf di atas C tengah; mainkan secara bergantian.",
+     "kurtarma": "Mulai dari sebuah C dan hitung tuts putihnya: tuts kedelapan adalah C lagi."
+    },
+    {
+     "baslik": "Lima jari dari C ke G",
+     "anlatim": "Tangan kanan: ibu jari C, telunjuk D, jari tengah E, jari manis F, kelingking G. Setiap jari di tutsnya sendiri; mainkan naik dan turun.",
+     "kurtarma": "Kalau jari manismu masih lemah, tekan nada itu sendiri beberapa kali.",
+     "yer": "Tangan kanan: 1 C, 2 D, 3 E, 4 F, 5 G"
+    }
+   ],
+   "baslik": "Kenalan dengan keyboard: temukan C",
+   "alt": "Posisi duduk, bentuk tangan, nomor jari, dan lima nada"
+  },
+  "piyano-2": {
+   "adimlar": [
+    {
+     "baslik": "Pemanasan: E F G",
+     "anlatim": "Jari tengah, jari manis, dan kelingking: E F G, G F E.",
+     "kurtarma": "Jangan biarkan kelingkingmu rebah; bertumpulah pada ujungnya."
+    },
+    {
+     "baslik": "Frasa pertama",
+     "anlatim": "Melodi ini dari Simfoni ke-9 Beethoven (domain publik). Tangan di posisi C: ibu jari di C.",
+     "kurtarma": "Ulangi dua nada di bagian yang membuatmu tersendat sebanyak lima kali, lalu kembali ke frasanya."
+    },
+    {
+     "baslik": "Frasa kedua",
+     "anlatim": "Akhir frasa kedua berhenti di nada C.",
+     "kurtarma": "Kalau bagian akhirnya tertukar, latih empat nada terakhir secara terpisah."
+    },
+    {
+     "baslik": "Semuanya",
+     "anlatim": "Dua frasa berturut-turut, tempo 80.",
+     "kurtarma": "Kalau kesalahan makin banyak, turunkan ke 70."
+    }
+   ],
+   "baslik": "Melodi pertama: Ode to Joy",
+   "alt": "Melodi tangan kanan dalam posisi lima jari"
+  },
+  "piyano-3": {
+   "adimlar": [
+    {
+     "baslik": "Posisi C tangan kiri",
+     "anlatim": "Letakkan kelingking kirimu di nada C satu oktaf di bawah C tengah: kelingking C, jari manis D, jari tengah E, telunjuk F, ibu jari G.",
+     "kurtarma": "Di tangan kiri, urutan angkanya terbalik: jari 5 memainkan C.",
+     "yer": "Tangan kiri: 5 C, 4 D, 3 E, 2 F, 1 G"
+    },
+    {
+     "baslik": "Kembali turun",
+     "anlatim": "Mainkan turun dari ibu jari ke kelingking.",
+     "kurtarma": "Kalau kelingkingmu lemah, tekan nada terakhir sedikit lebih kuat dengan sengaja."
+    },
+    {
+     "baslik": "Melodi dengan tangan kiri",
+     "anlatim": "Frasa pertama Ode to Joy, kali ini dengan tangan kiri dan satu oktaf lebih rendah.",
+     "kurtarma": "Pelan-pelan dulu, tempo 50."
+    },
+    {
+     "baslik": "Dua tangan bergantian",
+     "anlatim": "Tangan kiri C, E, G (5-3-1), tangan kanan C, E, G (1-3-5), lalu kembali. Biarkan suara berpindah dari satu tangan ke tangan lainnya tanpa jeda.",
+     "kurtarma": "Kalau ada jeda di antara kedua tangan, siapkan tangan kananmu di atas C lebih awal."
+    }
+   ],
+   "baslik": "Tangan kiri: posisi lima jari",
+   "alt": "Posisi C tangan kiri dan bermain bergantian dua tangan"
+  },
+  "piyano-4": {
+   "adimlar": [
+    {
+     "baslik": "Kunci (akor) C (tangan kiri)",
+     "anlatim": "Tekan tiga jari bersamaan: kelingking C, jari tengah E, ibu jari G. Ketiga nada harus berbunyi bersamaan dan sama kuat.",
+     "kurtarma": "Kalau ada satu nada yang terlambat, letakkan jari-jari di atas tuts terlebih dahulu lalu tekan bersamaan.",
+     "yer": "Tangan kiri: 5 C, 3 E, 1 G (C3 E3 G3)"
+    },
+    {
+     "baslik": "Kunci (akor) G7 (tangan kiri)",
+     "anlatim": "Dari kunci (akor) C ke G7: kelingking turun satu tuts ke B, telunjuk turun ke F, ibu jari tetap di G.",
+     "kurtarma": "Tidak ketemu B? Itu tuts putih tepat di sebelah kiri C.",
+     "yer": "Tangan kiri: 5 B, 2 F, 1 G"
+    },
+    {
+     "baslik": "Kunci (akor) F (tangan kiri)",
+     "anlatim": "Dari kunci (akor) C ke F: kelingking tetap di C, telunjuk pindah ke F, dan ibu jari pindah ke A.",
+     "kurtarma": "Kalau ibu jari kesulitan menjangkau A, geser tangan sedikit ke kanan, tapi kelingking tetap di C.",
+     "yer": "Tangan kiri: 5 C, 2 F, 1 A"
+    },
+    {
+     "baslik": "C → G7 → C → F → C",
+     "anlatim": "Lima kunci (akor), masing-masing satu birama. Rangkaian ini mengiringi ribuan lagu.",
+     "kurtarma": "Kalau tanganmu terangkat saat berpindah, gerakkan hanya jari-jari yang berubah saja."
+    }
+   ],
+   "baslik": "Kunci (akor) pertama: C, G7, F",
+   "alt": "Tiga kunci (akor) dasar di tangan kiri"
+  },
+  "piyano-5": {
+   "adimlar": [
+    {
+     "baslik": "Bagian pertama melodi (tangan kanan)",
+     "anlatim": "Melodi ini adalah lagu rakyat Prancis dari abad ke-18 (domain publik). Untuk nada A, rentangkan kelingkingmu satu tuts ke kanan.",
+     "kurtarma": "Jangan biarkan tanganmu bergeser setelah A: kelingking kembali lagi ke G."
+    },
+    {
+     "baslik": "Bagian tengah (tangan kanan)",
+     "anlatim": "Bagian tengah berisi frasa yang sama dua kali: G G F F E E D.",
+     "kurtarma": "Berakhir di D itu sudah benar; melodi sedang mengambil napas di situ."
+    },
+    {
+     "baslik": "Nada bas tangan kiri",
+     "anlatim": "Bas di bawah bagian pertama: satu nada setiap dua ketukan. Tangan kiri berjalan dengan tempo yang sama dengan melodi, tapi dengan langkah lambat.",
+     "kurtarma": "Untuk F dan G, tangan tetap di posisi C: telunjuk F, ibu jari G."
+    },
+    {
+     "baslik": "Kedua tangan bersamaan",
+     "anlatim": "Melodi di tangan kanan dan nada bas di tangan kiri secara bersamaan. Mulai sangat pelan: yang penting kedua tangan menekan di saat yang sama.",
+     "kurtarma": "Kalau tanganmu tertukar, latih dua ketukan pertama saja dulu: dua nada pertama melodi + bas C."
+    }
+   ],
+   "baslik": "Dua tangan: Twinkle, Twinkle",
+   "alt": "Melodi di tangan kanan, nada bas di tangan kiri"
+  },
+  "piyano-6": {
+   "adimlar": [
+    {
+     "baslik": "Seluruh melodi (tangan kanan)",
+     "anlatim": "Tiga bagian berturut-turut: bagian pembuka kembali di akhir.",
+     "kurtarma": "Jangan berhenti saat pergantian bagian; teruskan saja meski ada salah."
+    },
+    {
+     "baslik": "Lembut, lalu kuat",
+     "anlatim": "Putaran pertama lembut (piano), putaran kedua kuat (forte). Kekuatan datang dari beban lenganmu, bukan jari; jangan pukul tutsnya, lepaskan saja beban lenganmu.",
+     "kurtarma": "Kalau kamu jadi tegang saat bermain kuat, rilekskan bahumu; suara harus datang dari beban lengan."
+    },
+    {
+     "baslik": "Semuanya dengan dua tangan",
+     "anlatim": "Biarkan tangan kiri mengiringi setiap bagian dengan nada bas.",
+     "kurtarma": "Bas bagian tengah: C G C G / C G C G (satu nada setiap dua ketukan)."
+    }
+   ],
+   "baslik": "Seluruh melodi dan dinamika",
+   "alt": "Bermain lembut dan kuat"
+  },
+  "keman-1": {
+   "adimlar": [
+    {
+     "baslik": "Cara memegang biola",
+     "anlatim": "Letakkan biola di bahu kirimu; dagu di sandaran dagu, di sisi kiri. Kamu harus bisa menahan biola dengan ringan memakai dagu tanpa banyak memiringkan kepala. Jaga pergelangan tangan kiri tetap lurus, jangan biarkan leher biola menempel ke telapak tangan.",
+     "bak": "Apakah biola hampir sejajar dengan lantai; apakah bahu terangkat; apakah kepala terlalu miring; apakah pergelangan tangan kiri menekuk dan menempel di bawah leher biola?",
+     "kurtarma": "Kalau biola melorot, gunakan bantalan bahu (shoulder rest) atau atur tingginya; jangan ditahan dengan mengangkat bahu."
+    },
+    {
+     "baslik": "Cara memegang penggesek",
+     "anlatim": "Ibu jari ditekuk di samping frog (bagian pegangan penggesek); kelingking membulat di atas batang. Jari-jari lainnya melengkung santai di atas batang. Jangan meremas penggesek.",
+     "bak": "Apakah ibu jari ditekuk atau lurus; apakah kelingking tegak di atas batang; apakah tangan meremas?",
+     "kurtarma": "Kalau ibu jari jadi lurus, letakkan ujungnya di sudut frog lalu tekuk sedikit."
+    },
+    {
+     "baslik": "Stem: G D A E",
+     "anlatim": "Mulai dari senar A dulu. Lakukan penyesuaian kecil dengan sekrup fine tuner di ekor biola; gunakan pasak hanya jika stemnya sangat meleset, sambil ditekan ke dalam dan diputar pelan.",
+     "bak": "Apakah yang diputar pasak atau fine tuner; risiko senar terlalu kencang.",
+     "kurtarma": "Jangan terlalu mengencangkan senar, nanti bisa putus: dekati nada dari bawah. Kalau fine tuner sudah mentok, putar balik sampai setengah lalu atur dengan pasak."
+    },
+    {
+     "baslik": "Gesekan panjang di senar A",
+     "anlatim": "Tarik penggesek di antara bridge dan papan jari, sejajar dengan bridge. Empat ketukan gesek turun, empat ketukan gesek naik; jaga suara tetap rata dari awal sampai akhir.",
+     "bak": "Apakah penggesek sejajar dengan bridge; apakah berada di antara bridge dan papan jari; apakah siku membuka sepanjang gesekan?",
+     "kurtarma": "Kalau berdecit, penggesek terlalu dekat ke bridge atau kamu menekan terlalu keras; kalau terdengar berdesis, tekanannya kurang. Kalau penggesek miring, berlatihlah di depan cermin."
+    }
+   ],
+   "baslik": "Kenalan dengan biola: cara pegang dan penggesek",
+   "alt": "Cara memegang biola dan penggesek, stem, dan nada panjang pertama"
+  },
+  "keman-2": {
+   "adimlar": [
+    {
+     "baslik": "Empat senar lepas",
+     "anlatim": "Setiap senar butuh tinggi lengan yang berbeda: siku tinggi di senar G, rendah di senar E. Mainkan setiap senar selama empat ketukan.",
+     "bak": "Apakah tinggi siku berubah saat berpindah senar?",
+     "kurtarma": "Kalau dua senar berbunyi bersamaan, ubah sedikit tinggi lenganmu."
+    },
+    {
+     "baslik": "Gesekan turun-naik",
+     "anlatim": "Arah penggesek berubah di setiap ketukan: turun, naik. Gunakan bagian tengah penggesek dengan panjang yang sama.",
+     "kurtarma": "Kalau gesekan naik terlalu pendek, mulailah dari tengah penggesek dan gunakan panjang yang sama di kedua arah."
+    },
+    {
+     "baslik": "Berpindah antara D dan A",
+     "anlatim": "Di antara kedua senar ini, hanya tinggi siku yang berubah; jaga arah penggesek tetap stabil.",
+     "kurtarma": "Kalau dua senar berbunyi saat berpindah, paskan perpindahannya saat penggesek berganti arah."
+    },
+    {
+     "baslik": "Menjelajahi empat senar",
+     "anlatim": "A, E, A, D, G, D, A: dua gesekan di setiap senar.",
+     "kurtarma": "Angkat sikumu lebih awal saat turun ke senar G."
+    }
+   ],
+   "baslik": "Empat senar lepas dan perpindahan senar",
+   "alt": "Tinggi lengan dan arah penggesek"
+  },
+  "keman-3": {
+   "adimlar": [
+    {
+     "baslik": "B: jari pertama",
+     "anlatim": "Biola tidak punya fret; telingamu dan jarum di ponsel yang menemukan letak jarinya. Letakkan jari telunjuk di senar A dekat nut, mainkan dengan penggesek, lalu geser jarimu sampai jarum berada di tengah B.",
+     "kurtarma": "Kalau terlalu rendah (flat), geser jarimu ke arah bridge; kalau terlalu tinggi (sharp), ke arah nut. Di awal, menempelkan selotip kecil di titik yang kamu temukan akan sangat membantu.",
+     "yer": "Senar A, jari 1 (telunjuk)"
+    },
+    {
+     "baslik": "C#: jari kedua",
+     "anlatim": "Letakkan jari kedua berjarak satu lebar jari di depan jari pertama. Di tangga nada ini, jari kedua dan ketiga saling menempel.",
+     "kurtarma": "Kalau yang keluar C natural (terlalu rendah), dorong jari kedua ke arah bridge.",
+     "yer": "Senar A, jari 2 (jari tengah)"
+    },
+    {
+     "baslik": "D: jari ketiga",
+     "anlatim": "Jari ketiga menempel pada jari kedua, setengah nada lebih tinggi. Nada D ini satu oktaf di atas senar lepas D di sebelahnya: di posisi yang tepat, keduanya berbunyi bersama tanpa bergelombang.",
+     "kurtarma": "Di posisi yang tepat, senar D di sebelahnya ikut bergetar lembut; dengarkan itu.",
+     "yer": "Senar A, jari 3 (jari manis)"
+    },
+    {
+     "baslik": "A B C# D dan kembali",
+     "anlatim": "Mainkan keempat nada naik dan turun; jaga setiap jari tetap di tempatnya.",
+     "kurtarma": "Kalau satu nada selalu terlalu rendah atau terlalu tinggi, cari ulang nada itu saja dengan ponsel."
+    }
+   ],
+   "baslik": "Jari pertama: 1-2-3 di senar A",
+   "alt": "Menemukan nada dengan telinga di papan jari tanpa fret"
+  },
+  "keman-4": {
+   "adimlar": [
+    {
+     "baslik": "D E F# G di senar D",
+     "anlatim": "Pola jari yang sama seperti di senar A, kini di senar D: jari 2 dan 3 menempel.",
+     "kurtarma": "Kalau F# masih terlalu rendah, tempelkan jari kedua ke jari ketiga.",
+     "yer": "Senar D: lepas, 1, 2, 3 (2 dan 3 menempel)"
+    },
+    {
+     "baslik": "A B C# D di senar A",
+     "anlatim": "Sekarang pola yang sama di senar A.",
+     "kurtarma": "Gunakan selotip dari pelajaran sebelumnya."
+    },
+    {
+     "baslik": "Tangga nada D mayor",
+     "anlatim": "Delapan nada naik, tujuh nada turun. Senar berpindah saat dari G ke A.",
+     "kurtarma": "Kalau jarimu bergeser saat pindah senar, latih perpindahannya secara terpisah: G, A, G, A."
+    },
+    {
+     "baslik": "Dua gesekan per nada",
+     "anlatim": "Mainkan setiap nada dua kali, dengan gesekan turun dan naik.",
+     "kurtarma": "Kalau nadanya meleset di gesekan kedua, jaga tekanan jarimu tetap stabil."
+    }
+   ],
+   "baslik": "Tangga nada D mayor",
+   "alt": "Pola jari yang sama di dua senar"
+  },
+  "keman-5": {
+   "adimlar": [
+    {
+     "baslik": "F# di senar E",
+     "anlatim": "Jari pertama di senar E: sejajar dengan posisi B di senar A, hanya berpindah satu senar.",
+     "kurtarma": "Kalau yang keluar F natural, geser jarimu ke arah bridge.",
+     "yer": "Senar E, jari 1"
+    },
+    {
+     "baslik": "Bagian pertama",
+     "anlatim": "Melodi ini adalah lagu rakyat Prancis dari abad ke-18 (domain publik). Mulai dari senar A, pindah ke senar E, lalu kembali ke senar A.",
+     "kurtarma": "Kalau penggesek mengenai dua senar sekaligus saat pindah ke senar E, turunkan sikumu lebih awal."
+    },
+    {
+     "baslik": "Bagian tengah",
+     "anlatim": "Frasa yang sama dua kali; bolak-balik antara senar lepas E dan tiga jari di senar A.",
+     "kurtarma": "Setiap perpindahan dari D ke E ganti senar; jangan biarkan penggesek tertahan di antara kedua senar."
+    },
+    {
+     "baslik": "Semuanya",
+     "anlatim": "Tiga bagian berturut-turut.",
+     "kurtarma": "Kalau mulai lelah, rilekskan bahu dan dagu sebentar, lalu lanjutkan."
+    }
+   ],
+   "baslik": "Melodi pertama: Twinkle, Twinkle",
+   "alt": "Melodi dalam A mayor"
+  },
+  "keman-6": {
+   "adimlar": [
+    {
+     "baslik": "Frasa pertama",
+     "anlatim": "Melodi ini dari Simfoni ke-9 Beethoven (domain publik). Dimulai di senar D dan mampir ke senar A.",
+     "kurtarma": "Saat berpindah dari G ke A, biarkan penggesek pindah ke senar A sebelum jari ketiga terangkat."
+    },
+    {
+     "baslik": "Frasa kedua",
+     "anlatim": "Bagian akhirnya turun ke senar lepas D.",
+     "kurtarma": "Biarkan nada D terakhir berdengung dengan panjang penggesek penuh."
+    },
+    {
+     "baslik": "Semuanya",
+     "anlatim": "Dua frasa berturut-turut, tempo 72.",
+     "kurtarma": "Kalau nadanya mulai fals, turunkan tempo ke 60."
+    },
+    {
+     "baslik": "Suara yang bersih",
+     "anlatim": "Pilih melodi yang kamu kenal dan mainkan dengan fokus hanya pada suara yang indah: penggesek sejajar bridge, suara rata."
+    }
+   ],
+   "baslik": "Ode to Joy (D mayor)",
+   "alt": "Melodi di dua senar dan suara yang bersih"
+  },
+  "ukulele-1": {
+   "adimlar": [
+    {
+     "baslik": "Cara memegang",
+     "anlatim": "Pegang ukulele di depan dadamu, tekan ringan ke tubuh dengan lengan bawah kanan; leher ukulele agak mengarah ke atas. Ibu jari kiri di belakang leher. Kamu bisa memainkannya sambil duduk atau berdiri.",
+     "bak": "Apakah ukulele stabil; apakah leher agak mengarah ke atas; apakah tangan kiri mencengkeram leher terlalu kuat?",
+     "kurtarma": "Jika ukulele melorot, tekan sedikit lebih kuat dengan lengan bawah kanan atau gunakan strap."
+    },
+    {
+     "baslik": "Tangan kanan: genjreng dengan jari telunjuk",
+     "anlatim": "Genjreng ke bawah dengan sisi kuku jari telunjuk, dan ke atas dengan bagian daging ujung jari. Genjreng di atas titik pertemuan leher dan bodi.",
+     "bak": "Apakah genjrengan berasal dari pergelangan tangan; apakah jari tersangkut di senar; di mana posisi genjrengnya?",
+     "kurtarma": "Jika suaranya terasa kasar, kurangi penggunaan kuku dan gunakan lebih banyak bagian daging jari."
+    },
+    {
+     "baslik": "Stem: G C E A",
+     "anlatim": "Senar paling atas ukulele (G) bukan yang paling tebal: senar ini distem tinggi, yang disebut stem re-entrant. Ponselmu mendengarkan setiap senar; mulai dari atas: G, C, E, A.",
+     "bak": "Pasak mana yang diputar, dan apakah senar tetap dipetik saat memutar.",
+     "kurtarma": "Senar nilon baru cepat fals; stem ulang setiap kali latihan selama beberapa hari."
+    },
+    {
+     "baslik": "Empat senar lepas",
+     "anlatim": "Petik setiap senar sekali dari atas ke bawah mengikuti metronom: G, C, E, A.",
+     "kurtarma": "Senar G terdengar lebih tinggi daripada C; itu memang benar.",
+     "yer": "G: senar 4 lepas; C: senar 3 lepas; E: senar 2 lepas; A: senar 1 lepas"
+    },
+    {
+     "baslik": "Genjreng stabil di senar lepas",
+     "anlatim": "Genjreng keempat senar ke bawah sekali di setiap ketukan. Jaga tempo tetap stabil selama empat birama.",
+     "kurtarma": "Jika kamu makin cepat, nyalakan metronom dan hitung dalam hati."
+    }
+   ],
+   "baslik": "Kenali ukulele: cara memegang dan stem",
+   "alt": "Cara memegang, genjreng dengan jari, dan stem"
+  },
+  "ukulele-2": {
+   "adimlar": [
+    {
+     "baslik": "C mayor (C)",
+     "anlatim": "Satu jari saja cukup: letakkan jari manismu di senar 1 fret 3, lalu genjreng keempat senar bersamaan.",
+     "kurtarma": "Jika senar 1 terdengar teredam, tegakkan ujung jarimu; jika senar 2 tidak berbunyi, jari manismu menyentuhnya.",
+     "yer": "jari manis senar 1 fret 3"
+    },
+    {
+     "baslik": "C: angkat dan letakkan lagi",
+     "anlatim": "Mainkan satu birama, angkat jarimu, letakkan lagi, lalu mainkan. Jari harus mendarat di tempat yang sama setiap kali.",
+     "kurtarma": "Jika jarimu kesulitan mencari posisinya, lihat fret saat meletakkannya dulu, lalu coba tanpa melihat."
+    },
+    {
+     "baslik": "Permainan ritme dengan C",
+     "anlatim": "Mainkan kunci (akor) C dengan berbagai ritme: lambat, cepat, sesekali tambahkan genjrengan ke atas."
+    }
+   ],
+   "baslik": "Kunci (akor) pertama: C",
+   "alt": "Kunci (akor) pertamamu dengan satu jari"
+  },
+  "ukulele-3": {
+   "adimlar": [
+    {
+     "baslik": "A minor (Am)",
+     "anlatim": "Letakkan jari tengahmu di senar 4 (G) fret 2.",
+     "kurtarma": "Jika jari tengah meredam senar 3, tegakkan jarimu lebih tinggi.",
+     "yer": "jari tengah senar 4 fret 2"
+    },
+    {
+     "baslik": "C → Am",
+     "anlatim": "Dari C ke A minor: angkat jari manis, letakkan jari tengah.",
+     "kurtarma": "Jika kamu terlambat saat perpindahan, mulai angkat jari di ketukan keempat."
+    },
+    {
+     "baslik": "F mayor (F)",
+     "anlatim": "Saat berpindah dari A minor ke F, jari tengah tetap di tempatnya, lalu tambahkan jari telunjuk di senar 2 fret 1.",
+     "kurtarma": "Jika senar 2 terdengar teredam, dekatkan jari telunjuk ke kawat fret.",
+     "yer": "jari tengah senar 4 fret 2, jari telunjuk senar 2 fret 1"
+    },
+    {
+     "baslik": "Am → F",
+     "anlatim": "Jari tengah tidak pernah diangkat; hanya jari telunjuk yang turun dan naik.",
+     "kurtarma": "Sengaja tahan jari tengah agar tetap menekan."
+    },
+    {
+     "baslik": "C Am F",
+     "anlatim": "Tiga kunci (akor), masing-masing satu birama.",
+     "kurtarma": "Latih perpindahan yang terasa sulit secara terpisah."
+    }
+   ],
+   "baslik": "A minor (Am) dan F",
+   "alt": "Dua kunci (akor) baru dan satu jari bersama"
+  },
+  "ukulele-4": {
+   "adimlar": [
+    {
+     "baslik": "G mayor (G)",
+     "anlatim": "Tiga jari membentuk segitiga kecil. Letakkan telunjuk dulu, lalu jari tengah, lalu jari manis.",
+     "kurtarma": "Jika senar 1 tidak berbunyi, jari manismu menyentuhnya.",
+     "yer": "jari telunjuk senar 3 fret 2, jari manis senar 2 fret 3, jari tengah senar 1 fret 2"
+    },
+    {
+     "baslik": "F → G",
+     "anlatim": "Perpindahan F ke G adalah yang paling sulit: tiga jari berpindah sekaligus. Bentuk posisinya di udara lalu turunkan bersamaan.",
+     "kurtarma": "Latih perpindahannya saja sepuluh kali tanpa tempo."
+    },
+    {
+     "baslik": "C → G",
+     "anlatim": "Dari C ke G: jari manis bergeser dari senar 1 ke senar 2, lalu dua jari lainnya ditambahkan.",
+     "kurtarma": "Letakkan jari manis dulu, baru jari yang lain."
+    },
+    {
+     "baslik": "C Am F G",
+     "anlatim": "Progresi empat kunci (akor) ini mengiringi tak terhitung banyaknya lagu. Satu birama untuk setiap kunci (akor).",
+     "kurtarma": "Jika ada perpindahan yang tersendat, biarkan ketukan terakhir di birama itu kosong."
+    }
+   ],
+   "baslik": "G dan progresi empat kunci (akor)",
+   "alt": "Kunci (akor) keempat dan progresi di balik banyak lagu"
+  },
+  "ukulele-5": {
+   "adimlar": [
+    {
+     "baslik": "Turun dan naik",
+     "anlatim": "Biarkan tanganmu terus bergerak seperti bandul: turun di ketukan, naik di 'dan' di antaranya.",
+     "kurtarma": "Jika genjrengan ke atas terasa lemah, tekan sedikit lebih kuat dengan bagian daging jarimu."
+    },
+    {
+     "baslik": "Pola yang paling umum",
+     "anlatim": "Polanya: turun, (kosong), turun naik, (kosong) naik, turun naik. Di bagian kosong, tangan tetap bergerak tapi tidak menyentuh senar.",
+     "kurtarma": "Ucapkan keras-keras dulu: 'turun, turun-naik, naik-turun-naik'."
+    },
+    {
+     "baslik": "C G Am F dengan pola",
+     "anlatim": "Empat kunci (akor), masing-masing satu birama pola.",
+     "kurtarma": "Jika polanya berantakan saat pindah, mainkan genjrengan naik terakhir di senar lepas dan ganti kunci (akor) di momen itu."
+    },
+    {
+     "baslik": "Progresi dan polamu sendiri",
+     "anlatim": "Susun kunci (akor) yang sudah kamu kuasai sesuai urutanmu sendiri dan mainkan dengan pola ini selama dua menit."
+    }
+   ],
+   "baslik": "Pola genjreng",
+   "alt": "Turun-naik dan pola yang paling sering dipakai"
+  },
+  "ukulele-6": {
+   "adimlar": [
+    {
+     "baslik": "Enam nada",
+     "anlatim": "Kenali nada-nada melodi ini: C dan D di senar 3; E, F, dan G di senar 2; A di senar 1.",
+     "kurtarma": "Kamu juga bisa memainkan G di senar 4 lepas; nadanya sama.",
+     "yer": "C: senar 3 lepas; D: senar 3 fret 2; E: senar 2 lepas; F: senar 2 fret 1; G: senar 2 fret 3; A: senar 1 lepas"
+    },
+    {
+     "baslik": "Bagian pertama",
+     "anlatim": "Melodi ini adalah lagu rakyat Prancis dari abad ke-18 (domain publik).",
+     "kurtarma": "Saat kembali dari A ke G, ingat senar 2 fret 3."
+    },
+    {
+     "baslik": "Bagian tengah",
+     "anlatim": "Frasa yang sama dua kali; berakhir di D.",
+     "kurtarma": "G G F F: jari turun dari fret 3 ke fret 1."
+    },
+    {
+     "baslik": "Seluruh lagu",
+     "anlatim": "Tiga bagian berturut-turut, tempo 80.",
+     "kurtarma": "Jika kesalahan bertambah, turunkan ke 70."
+    }
+   ],
+   "baslik": "Melodi pertama: Twinkle, Twinkle",
+   "alt": "Melodi satu nada demi satu nada"
+  },
+  "baglama-1": {
+   "adimlar": [
+    {
+     "baslik": "Duduk dan memegang",
+     "anlatim": "Duduk tegak di kursi. Letakkan bodi bağlama di atas paha kananmu, tahan ringan dari atas dengan lengan bawah kanan. Jaga agar leher agak mengarah ke atas; tangan kiri memegang leher tanpa mencengkeram agar jari-jari mudah menjangkau fret.",
+     "bak": "Apakah punggung tegak; apakah bağlama melorot; apakah leher mengarah ke atas; apakah tangan kiri mencengkeram leher terlalu kuat?",
+     "kurtarma": "Jika bağlama melorot, kamu bisa menyilangkan kaki atau meletakkan kain antiselip di lututmu."
+    },
+    {
+     "baslik": "Cara memegang pick",
+     "anlatim": "Pegang pick di antara ibu jari dan jari telunjuk; sisakan ujung yang pendek saja. Gerakan pick berasal dari pergelangan tangan, biarkan lengan tetap rileks.",
+     "bak": "Apakah ujung pick pendek; apakah pergelangan tangan rileks; apakah gerakan berasal dari seluruh lengan?",
+     "kurtarma": "Jika pick terlepas dari tangan, pegang sedikit lebih erat; jika tersangkut di senar, perpendek ujungnya."
+    },
+    {
+     "baslik": "Stem: bozuk (A D G)",
+     "anlatim": "Dalam pelajaran ini kita memakai stem bozuk (stem standar bağlama, juga disebut kara düzen): senar bawah A, senar tengah D, senar atas G. Senar tengah bunyinya paling rendah: nada D-nya didapat dengan turun dari A (A, G, F, E, D). Senar dalam satu kelompok bernada sama (senar bam satu oktaf lebih rendah).",
+     "bak": "Pasak mana yang diputar, dan apakah senar tetap dipetik saat memutar.",
+     "kurtarma": "Jika pasak stem meleset, tekan ke dalam sambil memutar. Jika senar terasa sangat tegang, berhenti. Jika senar tengah berbunyi lebih tinggi daripada senar bawah, berarti stemnya satu oktaf terlalu tinggi: kendurkan."
+    },
+    {
+     "baslik": "Tiga kelompok senar",
+     "anlatim": "Senar bawah, senar tengah, dan senar atas: A, D, G. Petik setiap kelompok sekali ke bawah dengan pick.",
+     "kurtarma": "Jika kelompok yang salah berbunyi, cari senarnya dulu dengan pick, baru petik.",
+     "yer": "Senar bawah A, senar tengah D, senar atas G"
+    },
+    {
+     "baslik": "Petikan stabil di senar bawah",
+     "anlatim": "Petik senar bawah sekali ke bawah dengan pick di setiap ketukan metronom; jaga tempo tetap stabil selama empat birama.",
+     "kurtarma": "Jika kamu makin cepat, ketuk tempo dengan kakimu."
+    }
+   ],
+   "baslik": "Kenali bağlama (saz): cara memegang dan pick",
+   "alt": "Postur, pick, dan stem bozuk"
+  },
+  "baglama-2": {
+   "adimlar": [
+    {
+     "baslik": "Turun-naik",
+     "anlatim": "Pick memetik senar baik saat turun maupun saat naik; kedua petikan harus sama kuatnya.",
+     "kurtarma": "Jika petikan ke atas terasa lemah, gerakkan pergelangan tangan ke atas sama lebarnya seperti saat ke bawah."
+    },
+    {
+     "baslik": "Petikan not seperdelapan",
+     "anlatim": "Dua petikan per ketukan: turun, naik. Jangan biarkan tangan berhenti.",
+     "kurtarma": "Jika terasa tegang, turunkan tempo ke 60."
+    },
+    {
+     "baslik": "Semua senar bersamaan",
+     "anlatim": "Sekarang biarkan pick menyapu ketiga kelompok senar bersamaan. Dengarkan suaranya menjadi lebih penuh.",
+     "kurtarma": "Jika senar berbunyi tidak merata, pegang pick lebih sejajar dengan senar."
+    },
+    {
+     "baslik": "Pola pick pertamamu",
+     "anlatim": "Turun, (tunggu), turun-naik. Gerakan yang sering terdengar dalam musik rakyat.",
+     "kurtarma": "Jangan hentikan tangan saat menunggu; biarkan pick turun di udara tanpa menyentuh senar."
+    }
+   ],
+   "baslik": "Petikan pick turun-naik",
+   "alt": "Dua arah pick dan pola pertama"
+  },
+  "baglama-3": {
+   "adimlar": [
+    {
+     "baslik": "Cari nada B",
+     "anlatim": "Fret bağlama berjarak rapat dan memiliki nada mikrotonal (koma), jadi dalam pelajaran ini kita menggunakan nama nada yang ditampilkan ponsel alih-alih nomor fret. Tekan senar bawah dan petik dengan pick; geser jarimu fret demi fret. Berhenti saat B muncul di layar: itulah fret B.",
+     "kurtarma": "Jika muncul B mol (B♭), maju satu fret lagi. Di fret koma di antaranya, jarum tetap sedikit di bawah B; coba fret berikutnya.",
+     "yer": "Senar bawah; dari ujung leher ke arah bodi"
+    },
+    {
+     "baslik": "Cari nada C dan D",
+     "anlatim": "Dengan cara yang sama, cari C setelah B, lalu D. Ingat fret yang kamu temukan.",
+     "kurtarma": "Untuk mengecek D, petik senar tengah lepas: nadanya juga D, satu oktaf lebih rendah.",
+     "yer": "Senar bawah"
+    },
+    {
+     "baslik": "A B C D dan kembali",
+     "anlatim": "Mainkan nada-nada yang kamu temukan secara berurutan; satu petikan ke bawah untuk setiap nada.",
+     "kurtarma": "Jika satu nada terus meleset, cari lagi nada itu saja."
+    },
+    {
+     "baslik": "Melodi pemanasan",
+     "anlatim": "Melodi singkat yang ditulis untuk aplikasi ini; bergerak di sekitar empat nada.",
+     "kurtarma": "Mainkan di tempo 50 dulu."
+    }
+   ],
+   "baslik": "Nada pertama di senar bawah: A B C D",
+   "alt": "Mencari nada dengan ponsel dan melodi pertama"
+  },
+  "baglama-4": {
+   "adimlar": [
+    {
+     "baslik": "E dan F di senar tengah",
+     "anlatim": "Senar tengah lepas bernada D. Dengan cara yang sama, cari E, lalu F.",
+     "kurtarma": "Jika kamu berada di antara F dan F kres, tunggu jarum tenang di tengah.",
+     "yer": "Senar tengah"
+    },
+    {
+     "baslik": "D E F G",
+     "anlatim": "Naik dan turun empat nada di senar tengah. Cari juga G di senar yang sama.",
+     "kurtarma": "Untuk mengecek G, petik senar atas lepas: nadanya juga G (oktafnya bisa berbeda)."
+    },
+    {
+     "baslik": "Tangga nada di dua senar",
+     "anlatim": "Naik dari D ke G di senar tengah, lalu pindah ke senar bawah: A senar lepas, kemudian B dan C; dan kembali.",
+     "kurtarma": "Jika ada jeda saat pindah senar, jangan terburu-buru: selagi A lepas berbunyi, arahkan jarimu ke fret B."
+    }
+   ],
+   "baslik": "Senar tengah dan tangga nada di dua senar",
+   "alt": "Nada di senar D dan perpindahan antarsenar"
+  },
+  "baglama-5": {
+   "adimlar": [
+    {
+     "baslik": "Dua petikan per nada",
+     "anlatim": "Mainkan setiap nada dengan dua petikan pick, turun dan naik; jari tetap di tempat selama dua petikan.",
+     "kurtarma": "Jika nada menghilang saat petikan ke atas, jaga tekanan jarimu tetap stabil."
+    },
+    {
+     "baslik": "Melodi pemanasan, petikan ganda",
+     "anlatim": "Melodi dari pelajaran sebelumnya, turun-naik di setiap nada.",
+     "kurtarma": "Tempo 60 dulu."
+    },
+    {
+     "baslik": "Petikan berpola",
+     "anlatim": "Coba pola yang kamu pelajari di senar bawah, kali ini pada nada A dan D: satu birama A, satu birama D.",
+     "kurtarma": "Jika polanya berantakan saat nada berubah, simpan perubahannya di awal birama."
+    }
+   ],
+   "baslik": "Pola pick pada nada melodi",
+   "alt": "Petikan turun-naik di setiap nada"
+  },
+  "baglama-6": {
+   "adimlar": [
+    {
+     "baslik": "E di senar bawah",
+     "anlatim": "Melodinya punya nada baru: E. Di senar bawah, maju dari D ke arah bodi fret demi fret; berhenti saat E muncul di layar.",
+     "kurtarma": "Jika muncul E mol (E♭), maju sedikit lagi; ada satu fret koma di antaranya.",
+     "yer": "Senar bawah"
+    },
+    {
+     "baslik": "Paruh pertama melodi",
+     "anlatim": "Empat birama pertama dari melodi delapan birama yang ditulis untuk aplikasi ini.",
+     "kurtarma": "Jangan regangkan jari dari D ke E: geser tanganmu di sepanjang leher, lalu bawa kembali saat turun."
+    },
+    {
+     "baslik": "Paruh kedua melodi",
+     "anlatim": "Empat birama terakhir turun menuju A.",
+     "kurtarma": "Biarkan nada A terakhir berdering panjang."
+    },
+    {
+     "baslik": "Seluruh lagu",
+     "anlatim": "Delapan birama berturut-turut, tempo 70.",
+     "kurtarma": "Jika tersendat di tengah, mainkan kedua paruhnya secara terpisah sekali lagi."
+    },
+    {
+     "baslik": "Lagumu sendiri",
+     "anlatim": "Mainkan lagu singkatmu sendiri dengan nada-nada dan pola pick yang sudah kamu kuasai."
+    }
+   ],
+   "baslik": "Lagu Pemula: pick dan nada bersama",
+   "alt": "Melodi delapan birama"
+  }
+ }
+}

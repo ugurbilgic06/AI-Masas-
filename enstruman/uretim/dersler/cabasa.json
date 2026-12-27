@@ -1,0 +1,430 @@
+{
+  "dersler": [
+    {
+      "id": "cabasa-1",
+      "enstruman": "cabasa",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk hışırtı",
+      "en": "Your first scrape",
+      "alt": "Metal boncuklu kabasayı tut ve tek ses çıkar.",
+      "alt_en": "Hold a metal-bead cabasa and make one sound.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sapı bul",
+          "anlatim": "Bu derslerde saplı, metal boncuklu kabasa kullanacağız. Silindirin çevresindeki boncuk sıralarını bul. Sapı en çok kullandığın elinle hafifçe kavra.",
+          "bak": "Boncuk sıraları açıkta mı?",
+          "kontrol": "Sap bir elde, boncuklar açıkta.",
+          "kurtarma": "Elin boncuklara değiyorsa tutuşunu sapa kaydır.",
+          "ipucu": "Sapı sıkma.",
+          "en": {
+            "baslik": "Find the handle",
+            "anlatim": "We’ll use a handheld cabasa with metal beads. Find the rows of beads around the cylinder. Hold the handle lightly in your dominant hand.",
+            "ipucu": "Keep a light grip.",
+            "bak": "Are the rows of beads exposed?",
+            "kurtarma": "If your hand touches the beads, move your grip onto the handle."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Avucuna yerleştir",
+          "anlatim": "Diğer avucunu yukarı aç ve hafifçe çukurlaştır. Silindirin boncuklu yanını bu avuca yatır. Elin yorulursa kabasayı bırakıp dinlen.",
+          "bak": "Avucuna hangi yüz değiyor?",
+          "kontrol": "Boncuklar açık avuca oturuyor.",
+          "kurtarma": "Düz uç avucundaysa silindiri yan yatır.",
+          "ipucu": "Boncuklar avuçta.",
+          "en": {
+            "baslik": "Rest it in your palm",
+            "anlatim": "Turn your other palm up and cup it slightly. Rest the beaded side of the cylinder in that palm. If your hand gets tired, put the cabasa down and rest.",
+            "ipucu": "Beads in your palm.",
+            "bak": "Which surface touches your palm?",
+            "kurtarma": "If the flat end rests on your palm, turn the cylinder onto its side."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çevir ve dur",
+          "anlatim": "Boncuklar avucunda kalsın. Sapı kendi ekseninde bir yöne azıcık çevir ve dur. Geri çevirmeden önce hışırtıyı dinle.",
+          "bak": "Durunca ses kesiliyor mu?",
+          "kontrol": "Kısa bir hışırtının ardından sessizlik geliyor.",
+          "kurtarma": "Ses çıkmazsa avucunun boncuklara değdiğini kontrol et ve sapı yeniden çevir.",
+          "ipucu": "Bir dönüş, bir ses.",
+          "en": {
+            "baslik": "Twist and stop",
+            "anlatim": "Keep the beads in your palm. Give the handle a small twist about its axis in one direction and stop. Listen to the scrape before twisting back.",
+            "ipucu": "One twist, one sound.",
+            "bak": "Does the sound stop when you stop?",
+            "kurtarma": "If there’s no sound, check that your palm touches the beads and twist again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cabasa-2",
+      "enstruman": "cabasa",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Gidiş ve dönüş",
+      "en": "Out and back",
+      "alt": "İki yönde de aynı kısa sesi ara.",
+      "alt_en": "Aim for the same short sound in both directions.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşü duy",
+          "anlatim": "Boncukları avucuna yatır. Sapı biraz çevir, bekle, sonra ters yönde başlangıç yerine getir. İki sesi karşılaştır.",
+          "bak": "Geri dönüş de duyuluyor mu?",
+          "kontrol": "Gidişte ve dönüşte ayrı birer hışırtı duyuluyor.",
+          "kurtarma": "Dönüş sessizse boncukları avucundan kaldırmadan geri çevir.",
+          "ipucu": "Geri dönerken de bir hışırtı duy.",
+          "en": {
+            "baslik": "Hear the return",
+            "anlatim": "Rest the beads in your palm. Twist a little, wait, then twist back to where you started. Compare the sounds.",
+            "ipucu": "Listen for a scrape on the way back too.",
+            "bak": "Can you hear the return too?",
+            "kurtarma": "If the return is silent, twist back without lifting the beads from your palm."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki ses, iki sus",
+          "anlatim": "Bir, iki, üç, dört diye eşit say. Birde çevir, ikide geri dön. Üç ve dörtte dur. Ekranda D kısa dönüş, çizgi ise sus demek.",
+          "bak": "Üç ve dört sessiz mi?",
+          "kontrol": "İki hışırtıdan sonra yalnız sayma sesi duyuluyor.",
+          "kurtarma": "Fazladan ses gelirse ikide başlangıç yerine dönüp orada bekle.",
+          "ipucu": "Çevir, dön, bekle, bekle.",
+          "en": {
+            "baslik": "Two sounds, two rests",
+            "anlatim": "Count one, two, three, four evenly. Twist on one and twist back on two. Stay still on three and four. On screen, D means a short twist and a dash means rest.",
+            "ipucu": "Twist, back, wait, wait.",
+            "bak": "Are three and four silent?",
+            "kurtarma": "If you hear an extra sound, return to your starting position on two and hold it."
+          },
+          "hedef": {
+            "desen": "DD--",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört eşit ses",
+          "anlatim": "Dörde kadar say. Bir ve üçte sapı aynı yöne çevir. İki ve dörtte geri dön. Aynı hızda bir tur daha çal.",
+          "bak": "Seslerin arası eşit mi?",
+          "kontrol": "Her sayıyla birlikte bir hışırtı duyuluyor.",
+          "kurtarma": "İki ses birleşirse daha yavaş say ve her dönüşü kısalt.",
+          "ipucu": "Her sayıda yön değiştir.",
+          "en": {
+            "baslik": "Four even sounds",
+            "anlatim": "Count to four. Twist the same way on one and three. Twist back on two and four. Play another round at the same speed.",
+            "ipucu": "Change direction on every count.",
+            "bak": "Are the sounds evenly spaced?",
+            "kurtarma": "If two sounds run together, count more slowly and shorten each twist."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cabasa-3",
+      "enstruman": "cabasa",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sessiz vuruşlar",
+      "en": "Silent beats",
+      "alt": "Elin dururken saymayı sürdür.",
+      "alt_en": "Keep counting while your hands are still.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve üç",
+          "anlatim": "Birde çevir. İkide sapı olduğu yerde tut. Üçte geri dön. Dörtte yine bekle.",
+          "bak": "İkide sap kıpırdıyor mu?",
+          "kontrol": "Hışırtı yalnız bir ve üçte duyuluyor.",
+          "kurtarma": "Erken dönüyorsan iki derken avucuna bak ve üçü bekle.",
+          "ipucu": "Susarken geri dönme.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "Twist on one. Hold the handle in place on two. Twist back on three. Wait again on four.",
+            "ipucu": "Stay still during the rest.",
+            "bak": "Does the handle move on two?",
+            "kurtarma": "If you return early, watch your palm as you say two and wait for three."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki ve dört",
+          "anlatim": "Şimdi biri sessiz geçir. İkide çevir, üçte bekle, dörtte geri dön. Sayıları yüksek sesle söyle.",
+          "bak": "Bir derken yalnız sesin mi duyuluyor?",
+          "kontrol": "Kabasa iki ve dörtte duyuluyor.",
+          "kurtarma": "Birde başlıyorsan önce çalmadan bekle, çal, bekle, çal de.",
+          "ipucu": "İkiyi bekle.",
+          "en": {
+            "baslik": "Two and four",
+            "anlatim": "Now leave one silent. Twist on two, wait on three and twist back on four. Say the counts aloud.",
+            "ipucu": "Wait for two.",
+            "bak": "Do you hear only your voice on one?",
+            "kurtarma": "If you start on one, first say wait, play, wait, play without playing."
+          },
+          "hedef": {
+            "desen": "-D-D",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluğu koru",
+          "anlatim": "İki kez dörde kadar say. İlk turda bir ve üçte, ikinci turda iki ve dörtte çal. Her seste dönüş yönünü değiştir.",
+          "bak": "Tur değişirken sessizlik uzuyor mu?",
+          "kontrol": "İlk turun dördü ve ikinci turun biri sessiz geçiyor.",
+          "kurtarma": "Arayı kısaltıyorsan dört, bir, iki diye sayıp yalnız ikide çal.",
+          "ipucu": "Dört ve bir boş.",
+          "en": {
+            "baslik": "Keep the gap",
+            "anlatim": "Count to four twice. Play on one and three the first time, then two and four the second time. Reverse the twist on each sound.",
+            "ipucu": "Rest on four and one.",
+            "bak": "Is there a longer silence between rounds?",
+            "kurtarma": "If you rush the gap, count four, one, two and play only on two."
+          },
+          "hedef": {
+            "desen": "D-D--D-D",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cabasa-4",
+      "enstruman": "cabasa",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Kısa bir çik",
+      "en": "A crisp click",
+      "alt": "Parmak ucuyla vuruşu hışırtıdan ayır.",
+      "alt_en": "Distinguish a fingertip tap from a scrape.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Boncuklara dokun",
+          "anlatim": "Sapı sabit tut. Diğer elinin avucunu boncuklardan ayır. O elin parmak uçlarıyla boncuklara bir kez hafifçe vur ve hemen çek.",
+          "bak": "Kısa bir çik duyuyor musun?",
+          "kontrol": "Tek bir çik sesi geliyor.",
+          "kurtarma": "Hışırtı geliyorsa parmak uçlarını boncukların üzerinde kaydırmadan kaldır.",
+          "ipucu": "Vur ve çek.",
+          "en": {
+            "baslik": "Tap the beads",
+            "anlatim": "Hold the handle still. Take your other palm off the beads. Tap the beads lightly once with the fingertips of that hand and lift them straight off.",
+            "ipucu": "Tap and lift.",
+            "bak": "Do you hear a short click?",
+            "kurtarma": "If you hear a scrape, lift your fingertips without sliding them across the beads."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çik sesini tekrarla",
+          "anlatim": "T, parmak uçlarıyla vuruş demek. Bir ve üçte boncuklara vur. İki ve dörtte parmak uçların boncuklardan ayrı kalsın.",
+          "bak": "Sap sabit mi?",
+          "kontrol": "İki kısa çik arasında kabasa sessiz kalıyor.",
+          "kurtarma": "Çift ses gelirse her vuruştan sonra parmak uçlarını boncuklardan uzak tut.",
+          "ipucu": "Sap sabit, parmaklar hareketli.",
+          "en": {
+            "baslik": "Repeat the click",
+            "anlatim": "T means a fingertip tap. Tap the beads on one and three. Keep your fingertips off the beads on two and four.",
+            "ipucu": "Still handle, moving fingers.",
+            "bak": "Is the handle still?",
+            "kurtarma": "If you hear a double tap, keep your fingertips clear after each tap."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Hışır ve çik",
+          "anlatim": "Boncukları avucuna yatır. Birde sapı çevir. İkide avucunu ayır. Üçte parmak uçlarınla vur. Dörtte boncukları usulca avucuna al.",
+          "bak": "Üçte ses değişiyor mu?",
+          "kontrol": "Birde hışırtı, üçte kısa bir çik duyuluyor.",
+          "kurtarma": "Dörtte ses çıkarsa sapı çevirmeden avucunu boncuklara yaklaştır.",
+          "ipucu": "Çevir, ayır, vur, yerleştir.",
+          "en": {
+            "baslik": "Scrape and click",
+            "anlatim": "Rest the beads in your palm. Twist on one. Move your palm away on two. Tap with your fingertips on three. Gently settle the beads back in your palm on four.",
+            "ipucu": "Twist, release, tap, settle.",
+            "bak": "Does the sound change on three?",
+            "kurtarma": "If four sounds, bring your palm to the beads without turning the handle."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cabasa-5",
+      "enstruman": "cabasa",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aralara gir",
+      "en": "Play between beats",
+      "alt": "Her vuruşu iki eşit parçaya böl.",
+      "alt_en": "Divide each beat into two equal parts.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sayıların arasına ve koy",
+          "anlatim": "Kabasayı sabit tut. Bir ve iki ve üç ve dört ve diye say. Her ve tam iki sayı arasına gelsin. Son ve'den sonra yeniden bire dön.",
+          "bak": "Heceler eşit aralıklı mı?",
+          "kontrol": "Dört ile yeni bir arasında da bir ve duyuluyor.",
+          "kurtarma": "Son heceyi yutuyorsan yalnız dört ve bir diye çalış.",
+          "ipucu": "Sayı, ve, sayı, ve.",
+          "en": {
+            "baslik": "Add an and between counts",
+            "anlatim": "Hold the cabasa still. Count one and two and three and four and. Put each and halfway between counts. Start again on one after the final and.",
+            "ipucu": "Number, and, number, and.",
+            "bak": "Are the syllables evenly spaced?",
+            "kurtarma": "If you skip the last syllable, practise just four and one."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her hecede çal",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye yavaşça say. Her sayıda sapı çevir, her ve hecesinde geri dön.",
+          "bak": "Dönüşler sayılara fazla mı yakın?",
+          "kontrol": "Hışırtılar sayılar ve aradaki hecelerle eşit aralıkta duyuluyor.",
+          "kurtarma": "Yetişemiyorsan yalnız bir ve diyerek küçük bir gidiş dönüş yap.",
+          "ipucu": "Sayıda git, arada dön.",
+          "en": {
+            "baslik": "Play every syllable",
+            "anlatim": "Slowly count one and two and three and four and. Twist on each number and twist back on each and.",
+            "ipucu": "Out on the number, back on and.",
+            "bak": "Do the returns crowd the numbers?",
+            "kurtarma": "If you fall behind, say just one and with a small twist out and back."
+          },
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yalnız aralarda çal",
+          "anlatim": "Aynı sayışı sürdür. Sayılarda dur, yalnız ve derken çal. Her ve hecesinde bir önceki dönüşün tersine çevir.",
+          "bak": "Sayılar sessiz kalıyor mu?",
+          "kontrol": "Hışırtı yalnız ve hecelerinde duyuluyor.",
+          "kurtarma": "Sayıda çalıyorsan önce bir ve iki ve de. Yalnız ve hecelerini vurgula, sonra kabasayı ekle.",
+          "ipucu": "Ve derken çal.",
+          "en": {
+            "baslik": "Play only the offbeats",
+            "anlatim": "Keep counting the same way. Stay still on numbers and play only on and. Reverse direction with each successive and.",
+            "ipucu": "Play on and.",
+            "bak": "Is the cabasa silent on the numbers?",
+            "kurtarma": "If you play on the numbers, say one and two and first. Stress only the ands, then add the cabasa."
+          },
+          "hedef": {
+            "desen": "-D-D-D-D",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cabasa-6",
+      "enstruman": "cabasa",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "İki sesi sekiz vuruşta birleştir.",
+      "alt_en": "Combine both sounds over eight beats.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "Yeniden her sayıya bir vuruş ver. Birde çevir, ikide geri dön. Avucunu ayırıp üçte parmak uçlarınla vur. Dörtte bekle.",
+          "bak": "Üçte net bir çik var mı?",
+          "kontrol": "İki hışırtıyı bir çik ve sessizlik izliyor.",
+          "kurtarma": "Geçiş gecikirse daha yavaş sayıp ikiden hemen sonra avucunu ayır.",
+          "ipucu": "Hışır, hışır, çik, sus.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Go back to one beat per number. Twist on one and back on two. Release your palm and tap with your fingertips on three. Rest on four.",
+            "ipucu": "Scrape, scrape, click, rest.",
+            "bak": "Is there a clear click on three?",
+            "kurtarma": "If the change is late, count more slowly and release your palm just after two."
+          },
+          "hedef": {
+            "desen": "DDT-",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Birde parmak uçlarınla vur. İkide boncukları sessizce avucuna yatır. Üçte çevir, dörtte geri dön.",
+          "bak": "İkide avucun hazır mı?",
+          "kontrol": "Çikten sonra bir vuruş boşluk ve iki hışırtı duyuluyor.",
+          "kurtarma": "İkide hışırtı gelirse sapı çevirmek için üçü bekle.",
+          "ipucu": "Çik, sus, çevir, dön.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Tap with your fingertips on one. Quietly settle the beads in your palm on two. Twist on three and back on four.",
+            "ipucu": "Click, rest, twist, back.",
+            "bak": "Is your palm in place on two?",
+            "kurtarma": "If you hear a scrape on two, wait until three to twist."
+          },
+          "hedef": {
+            "desen": "T-DD",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkisini bağla",
+          "anlatim": "Ara vermeden iki kez dörde kadar say. İlk turda çevir, dön, vur, sus. İkinci turda vur, sus, çevir, dön. İkinci turun dördünde geri dönünce dur.",
+          "bak": "İki çik arasındaki boşluğu duyuyor musun?",
+          "kontrol": "Ortadaki iki çik arasında bir sessiz vuruş var. Son hışırtıyla ritim bitiyor.",
+          "kurtarma": "Geçişte takılırsan üç, dört, bir diye say. Üç ve birde vur, dörtte bekle. Sonra baştan çal.",
+          "ipucu": "İki çik arasına bir sus koy.",
+          "en": {
+            "baslik": "Join the two",
+            "anlatim": "Count to four twice without a break. First round, twist, back, tap, rest. Second round, tap, rest, twist, back. Stop after twisting back on four of the second round.",
+            "ipucu": "Leave one rest between clicks.",
+            "bak": "Can you hear the gap between the clicks?",
+            "kurtarma": "If the transition trips you up, count three, four, one. Tap on three and one, rest on four. Then play from the start."
+          },
+          "hedef": {
+            "desen": "DDT-T-DD",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

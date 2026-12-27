@@ -82,13 +82,22 @@ const ARA_BONCUK: Parca[] = [{ c: [10, 10, 3.4] }, { p: "M-3.5 10h10.1M13.4 10h1
 const KEMER: Parca[] = [{ p: "M3 16.5v-5.5a7 7 0 0 1 14 0v5.5zM7.4 16.5v-5.5a2.6 2.6 0 0 1 5.2 0v5.5" }];
 const YUVARLAK: Parca[] = [{ c: [10, 10, 7] }, { c: [10, 10, 2.4] }];
 const DAMLA: Parca[] = [{ p: "M10 2.8c4 3.6 6 6.4 6 9a6 6 0 0 1-12 0c0-2.6 2-5.4 6-9z" }];
+const KATLAMA: Parca[] = [{ p: "M10 3l7 7-7 7-7-7zM3 10h14" }];
+const ALEV: Parca[] = [{ p: "M10 2.5c3 3.5 3.5 5.5 0 8-3.5-2.5-3-4.5 0-8zM10 12.5v5" }];
+const KOPUK: Parca[] = [{ c: [7.5, 12, 4.5] }, { c: [14.5, 6.5, 2.8] }];
+const PERCIN: Parca[] = [{ c: [10, 10, 5] }, { c: [10, 10, 1.6] }];
 
-/** Örgü dışındaki atölyelerin şeridi: nakışta düz dikiş ve papatya, boncukta ipe dizili boncuk, kilde kesilmiş şekiller. */
+/** Örgü dışındaki atölyelerin şeridi: nakışta düz dikiş ve papatya, boncukta ipe dizili boncuk, kilde kesilmiş şekiller;
+ *  kâğıtta kat, boyada damla, mum ve sabunda alev ve köpük, deride dikiş ve perçin. */
 const MOTIF: Record<string, Parca[][]> = {
   nakis: [DIKIS, DIKIS, PAPATYA],
   dikis: [DIKIS, DIKIS, DUGME],
   boncuk: [BONCUK, ARA_BONCUK],
   kil: [KEMER, YUVARLAK, DAMLA],
+  kagit: [KATLAMA, KATLAMA, DIKIS],
+  boya: [DAMLA, DAMLA, PAPATYA],
+  "mum-sabun": [ALEV, KOPUK],
+  deri: [DIKIS, DIKIS, PERCIN],
 };
 
 /** Karttaki şerit: örgüde projenin şeması, ötekilerde atölyenin motifi. */

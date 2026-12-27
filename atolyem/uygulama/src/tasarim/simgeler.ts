@@ -33,6 +33,11 @@ export const SIMGELER = {
   galeri: [{ r: [3.5, 4.5, 17, 15, 2] }, { c: [9, 10, 1.8] }, { p: "m3.5 17 5-4.5 4 3.5 3-2.5 5 4" }],
   kilit: [{ r: [5, 10.5, 14, 10, 2] }, { p: "M8 10.5V8a4 4 0 0 1 8 0v2.5" }],
   piksel: [{ r: [4, 4, 16, 16, 1] }, { p: "M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16" }],
+  // 2.1 Ölçüden kalıp: kâğıt kalıp parçası (kesik dikiş çizgisi) ve mezura
+  // Portresi henüz olmayan hoca
+  kisi: [{ c: [12, 8.5, 3.8] }, { p: "M5 20a7 7 0 0 1 14 0" }],
+  kalip: [{ p: "M6 3.5h6.5l5.5 5.5v11.5H6z" }, { p: "M12.5 3.5V9H18" }, { p: "M9 12.5h6M9 16h4" }],
+  mezura: [{ c: [9.5, 11, 6] }, { c: [9.5, 11, 1.6] }, { p: "M15.5 11v6.5h5M17.5 15v2.5M19.5 15v2.5" }],
 } satisfies Record<string, Parca[]>;
 
 export type SimgeAdi = keyof typeof SIMGELER;

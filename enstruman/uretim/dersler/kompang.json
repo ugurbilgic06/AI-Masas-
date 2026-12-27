@@ -1,0 +1,418 @@
+{
+  "dersler": [
+    {
+      "id": "kompang-1",
+      "enstruman": "kompang",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tutuş ve ilk pak",
+      "en": "Holding the drum and playing pak",
+      "alt": "Deriyi kontrol et, ortadan ses al",
+      "alt_en": "Check the head and play the center",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Deriyi kontrol et",
+          "anlatim": "Tek yüzü derili, yuvarlak Malay kompangıyla başlıyoruz. Çalmadan önce deriye yandan bak. Yüzey gergin ve düz mü? Burada belirli bir notaya akort yapmayacağız.",
+          "bak": "Deride sarkma var mı?",
+          "kontrol": "Deri çerçeve boyunca düz görünüyor.",
+          "kurtarma": "Deri gevşekse çalmadan önce bir çalgı ustasına göster.",
+          "ipucu": "Önce gerginliğe bak.",
+          "en": {
+            "baslik": "Check the head",
+            "anlatim": "We’ll use a round, single-headed Malay kompang. Before playing, look across the head from the side. Is it taut and flat? We won’t tune to a specific note.",
+            "ipucu": "Check tension first.",
+            "bak": "Does the head sag?",
+            "kurtarma": "If the head is loose, have an instrument maker check it before playing."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sol elle tut",
+          "anlatim": "Otur. Sol elinle çerçeveyi arkadan kavra. Sağ avucunu derinin ortasına yaklaştır, henüz vurma. Elin yorulursa çalgıyı bırakıp dinlen.",
+          "bak": "Sağ el ortaya rahatça ulaşıyor mu?",
+          "kontrol": "Sol el çerçeveyi tutarken sağ el serbestçe hareket ediyor.",
+          "kurtarma": "Çalgı kayıyorsa kucağına indirip sol elinle yeniden kavra.",
+          "ipucu": "Sol el tutar, sağ el çalar.",
+          "en": {
+            "baslik": "Hold with your left hand",
+            "anlatim": "Sit down. Grip the frame from behind with your left hand. Bring your right palm close to the center without striking. If your hand gets tired, put the drum down and rest.",
+            "ipucu": "Left holds, right plays.",
+            "bak": "Can your right hand reach the center easily?",
+            "kurtarma": "If the drum slips, lower it into your lap and take a fresh grip with your left hand."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk pak",
+          "anlatim": "Sağ elinin parmaklarını arala. Açık avucunla derinin tam ortasına hafifçe vur. Bu sese pak diyeceğiz. Dinle, sonra bir kez daha dene.",
+          "bak": "Avuç derinin ortasına mı geliyor?",
+          "kontrol": "Her denemede tek bir pak duyuluyor.",
+          "kurtarma": "Çift ses duyarsan önce avucunu sessizce ortaya yerleştir. Elini kaldırıp hafifçe tekrar vur.",
+          "ipucu": "Açık avuç, orta.",
+          "en": {
+            "baslik": "Your first pak",
+            "anlatim": "Spread the fingers of your right hand. Gently strike the very center of the head with your open palm. We’ll call this sound pak. Listen, then try once more.",
+            "ipucu": "Open palm, center.",
+            "bak": "Does your palm land in the center?",
+            "kurtarma": "If you hear a double hit, place your palm silently in the center. Lift it and try a gentle stroke again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kompang-2",
+      "enstruman": "kompang",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kenarda bung",
+      "en": "Bung near the edge",
+      "alt": "Parmakları birleştir, iki sesi karşılaştır",
+      "alt_en": "Bring your fingers together and compare the sounds",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kenarı bul",
+          "anlatim": "Kompangı sol elinle tut. Sağ elinin parmaklarını yan yana getir. Parmaklarını derinin çerçeveye yakın kısmına sessizce koy.",
+          "bak": "Parmaklar derinin üzerinde mi?",
+          "kontrol": "Parmaklar bitişik ve ahşaba değmiyor.",
+          "kurtarma": "Ahşaba değiyorsan parmaklarını ortaya doğru biraz kaydır.",
+          "ipucu": "Kenarda kal, deriye dokun.",
+          "en": {
+            "baslik": "Find the edge",
+            "anlatim": "Hold the kompang in your left hand. Bring your right fingers together. Rest them silently on the head near the frame.",
+            "ipucu": "Stay near the edge, on the head.",
+            "bak": "Are your fingers on the head?",
+            "kurtarma": "If you touch wood, slide your fingers a little toward the center."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bung sesini dinle",
+          "anlatim": "Sağ elini kaldır. Parmakların bitişikken az önce bulduğun yere parmaklarınla hafifçe vur. Bung sesini dinle ve tekrarla.",
+          "bak": "Vuruş nereye düşüyor?",
+          "kontrol": "Parmaklar derinin kenarına geliyor ve tek ses duyuluyor.",
+          "kurtarma": "Tahta tıkırtısı duyarsan temas yerini biraz içeri al.",
+          "ipucu": "Bitişik parmaklarla bung.",
+          "en": {
+            "baslik": "Listen for bung",
+            "anlatim": "Lift your right hand. Keeping your fingers together, tap the spot you just found with your fingers. Listen to the bung sound and repeat.",
+            "ipucu": "Fingers together for bung.",
+            "bak": "Where does the stroke land?",
+            "kurtarma": "If you hear a wooden click, move the contact point slightly inward."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Kenarda bir bung çal. Bekle. Parmaklarını aralayıp açık avuçla ortada bir pak çal. İkisini aynı hafiflikle tekrar dene.",
+          "bak": "Elin yer değiştirirken parmaklar açılıyor mu?",
+          "kontrol": "Bung ve pak birbirinden farklı duyuluyor.",
+          "kurtarma": "Sesler benziyorsa iki yeri sessizce göster. Sonra elinin şeklini de değiştirerek çal.",
+          "ipucu": "Kenarda bung, ortada pak.",
+          "en": {
+            "baslik": "Compare the two sounds",
+            "anlatim": "Play one bung near the edge. Pause. Spread your fingers and play one pak in the center with an open palm. Repeat both just as gently.",
+            "ipucu": "Bung near the edge, pak in the center.",
+            "bak": "Do your fingers spread as your hand moves to the center?",
+            "kurtarma": "If they sound alike, point out both spots silently. Then change your hand shape as well when you play."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kompang-3",
+      "enstruman": "kompang",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dörde say",
+      "en": "Count to four",
+      "alt": "Eşit aralıklarla bung ve pak çal",
+      "alt_en": "Play evenly spaced bung and pak strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 4
+          },
+          "baslik": "Dört bung",
+          "anlatim": "Ekranda D, kenardaki bung demek. Yavaşça bir, iki, üç, dört diye say. Her sayıda bir bung çal.",
+          "bak": "Vuruşlar sayılarla aynı anda mı?",
+          "kontrol": "Bung sesleri eşit aralıklarla geliyor.",
+          "kurtarma": "Hızlanırsan önce yalnız say, sonra elini sayışına uydur.",
+          "ipucu": "Her sayıya bir bung.",
+          "en": {
+            "baslik": "Four bung strokes",
+            "anlatim": "D on screen means bung near the edge. Slowly count one, two, three, four. Play one bung on each count.",
+            "ipucu": "One bung per count.",
+            "bak": "Do the strokes land on the counts?",
+            "kurtarma": "If you speed up, count alone first, then match your hand to your voice."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 4
+          },
+          "baslik": "Dört pak",
+          "anlatim": "T, ortadaki pak demek. Aynı hızda dörde kadar say. Her sayıda açık avucunla ortaya hafifçe vur.",
+          "bak": "Elin her seferinde ortaya geliyor mu?",
+          "kontrol": "Pak sesleri düzenli ve birbirine benziyor.",
+          "kurtarma": "Ses değişiyorsa durup derinin ortasını yeniden bul.",
+          "ipucu": "T gördüğünde pak çal.",
+          "en": {
+            "baslik": "Four pak strokes",
+            "anlatim": "T means pak in the center. Count to four at the same pace. Gently strike the center with your open palm on each count.",
+            "ipucu": "Play pak for T.",
+            "bak": "Does your hand return to the center each time?",
+            "kurtarma": "If the sound changes, stop and find the center again."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDTT",
+            "bolum": 4
+          },
+          "baslik": "İkişer çal",
+          "anlatim": "Bir ve ikide bung, üç ve dörtte pak çal. İkiden üçe geçerken saymayı sürdür.",
+          "bak": "Üçte avuç açık mı?",
+          "kontrol": "İkinci bung ile ilk pak arasında fazladan bekleme duyulmuyor.",
+          "kurtarma": "Geçiş gecikirse yavaşla. Önce yalnız iki ve üçü çal.",
+          "ipucu": "Bung, bung, pak, pak.",
+          "en": {
+            "baslik": "Play in pairs",
+            "anlatim": "Play bung on one and two, pak on three and four. Keep counting as you move from two to three.",
+            "ipucu": "Bung, bung, pak, pak.",
+            "bak": "Is your palm open on three?",
+            "kurtarma": "If the change is late, slow down. Practice just counts two and three first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kompang-4",
+      "enstruman": "kompang",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Susları say",
+      "en": "Count the rests",
+      "alt": "Elin beklerken saymayı sürdür",
+      "alt_en": "Keep counting while your hand waits",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 4
+          },
+          "baslik": "Bir ve üç",
+          "anlatim": "Kısa çizgi bir sayılık sus demek. Dörde kadar sesli say. Bir ve üçte bung çal. İki ve dörtte yalnız sesin duyulsun.",
+          "bak": "İki ve dörtte elin deriden uzakta mı?",
+          "kontrol": "İki bung arasında bir sayı boş kalıyor.",
+          "kurtarma": "Boşluğu kaçırırsan önce çalmadan bung, sus, bung, sus de.",
+          "ipucu": "Elin beklesin, saymaya devam et.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "A dash means a one-count rest. Count aloud to four. Play bung on one and three. On two and four let only your voice be heard.",
+            "ipucu": "Let your hand wait and keep counting.",
+            "bak": "Is your hand off the head on two and four?",
+            "kurtarma": "If you miss the gap, say bung, rest, bung, rest without playing first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "-T-T",
+            "bolum": 4
+          },
+          "baslik": "İlk sayıyı boş bırak",
+          "anlatim": "Bir derken bekle. İkide ortaya pak vur. Üçte bekle, dörtte yine pak çal.",
+          "bak": "İlk pak ikide mi geliyor?",
+          "kontrol": "Bir ve üçte davul sesi duyulmuyor.",
+          "kurtarma": "Erken giriyorsan bir sayısını yüksek sesle söyle ve avucunu ikiye kadar beklet.",
+          "ipucu": "Sus, pak, sus, pak.",
+          "en": {
+            "baslik": "Rest on one",
+            "anlatim": "Wait as you say one. Play pak in the center on two. Wait on three, then play pak again on four.",
+            "ipucu": "Rest, pak, rest, pak.",
+            "bak": "Does the first pak fall on two?",
+            "kurtarma": "If you come in early, say one out loud and hold your palm back until two."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 4
+          },
+          "baslik": "Susta yer değiştir",
+          "anlatim": "Birde kenarda bung çal. İkide vurmadan ortaya geç ve parmaklarını arala. Üçte pak çal, dörtte sessizce kenara dön.",
+          "bak": "Elin ikinci sayıda nereye gidiyor?",
+          "kontrol": "Bung ve pak arasında yeni bir vuruş duyulmuyor.",
+          "kurtarma": "Geçerken deriye sürtüyorsan elini kaldırıp havadan taşı.",
+          "ipucu": "İkide hazırlan, üçte çal.",
+          "en": {
+            "baslik": "Move during the rest",
+            "anlatim": "Play bung near the edge on one. On two move silently to the center and spread your fingers. Play pak on three and return silently to the edge on four.",
+            "ipucu": "Prepare on two, play on three.",
+            "bak": "Where does your hand move on two?",
+            "kurtarma": "If you brush the head, lift your hand clear as you move."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kompang-5",
+      "enstruman": "kompang",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "Aynı ritme farklı seslerle cevap ver",
+      "alt_en": "Answer the same rhythm with different sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTD-",
+            "bolum": 4
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "Önce bung, pak, bung, sus diye söyle. Şimdi birden dörde sayarak çal. Dörtte vurma.",
+          "bak": "Üçte parmaklar yine bitişik mi?",
+          "kontrol": "Kenardan ortaya ve tekrar kenara geçince ilk ses geri geliyor.",
+          "kurtarma": "Üçte pak duyarsan iki ve üçü yavaşça çalış. Ortadan kenara dönerken parmaklarını birleştir.",
+          "ipucu": "İlk ve son vuruş bung.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Say bung, pak, bung, rest first. Now play while counting from one to four. Leave four silent.",
+            "ipucu": "The first and last strokes are bung.",
+            "bak": "Are your fingers together again on three?",
+            "kurtarma": "If you hear pak on three, practice two and three slowly. Bring your fingers together as you return to the edge."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TDT-",
+            "bolum": 4
+          },
+          "baslik": "Cevabı çal",
+          "anlatim": "Şimdi seslerin yerini değiştir. Birde pak, ikide bung, üçte pak çal. Dördü yine boş bırak.",
+          "bak": "İkide parmaklar kenara geliyor mu?",
+          "kontrol": "Bung sesi iki pak arasında duyuluyor.",
+          "kurtarma": "Bung kaybolursa pak ve bung diye söyleyerek ilk iki vuruşu tekrarla.",
+          "ipucu": "Pak, bung, pak, sus.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Now swap the sounds. Play pak on one, bung on two and pak on three. Rest on four again.",
+            "ipucu": "Pak, bung, pak, rest.",
+            "bak": "Do your fingers reach the edge on two?",
+            "kurtarma": "If the bung disappears, repeat the first two strokes while saying pak and bung."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTD- TDT-",
+            "bolum": 4
+          },
+          "baslik": "Cevabı zamanında ver",
+          "anlatim": "İki kez dörde say. İlk dört sayıda soruyu, sonraki dört sayıda cevabı çal. İlk grubun dördüncü sayısında elini ortaya hazırla.",
+          "bak": "Cevap ikinci grubun ilk sayısında mi başlıyor?",
+          "kontrol": "Sorunun son bung sesinden sonra bir sayı geçiyor, ardından pak duyuluyor.",
+          "kurtarma": "Arada fazla beklersen geçişi üç, dört, bir diye sayarak bung, sus, pak şeklinde çal.",
+          "ipucu": "Dörtte bekle, birde pak.",
+          "en": {
+            "baslik": "Answer on time",
+            "anlatim": "Count to four twice. Play the call over the first four counts and the response over the next four. Prepare at the center on four of the first group.",
+            "ipucu": "Wait on four, pak on one.",
+            "bak": "Does the response start on the next one?",
+            "kurtarma": "If the gap is too long, count three, four, one and play bung, rest, pak."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kompang-6",
+      "enstruman": "kompang",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa parça",
+      "en": "A short piece",
+      "alt": "Dört grubu birleştir ve son susu say",
+      "alt_en": "Join four groups and count through the ending",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDTT D-T-",
+            "bolum": 4
+          },
+          "baslik": "Açılış",
+          "anlatim": "İki kez dörde say. Önce iki bung ve iki pak çal. Sonraki grupta yalnız birde bung ve üçte pak çal.",
+          "bak": "İkinci grupta iki ve dört boş mu?",
+          "kontrol": "Düzenli dört vuruştan sonra daha aralıklı iki ses duyuluyor.",
+          "kurtarma": "İkinci grupta da her sayıda vuruyorsan o grubu tek başına bung, sus, pak, sus diye çalış.",
+          "ipucu": "Önce dört vuruş, sonra iki.",
+          "en": {
+            "baslik": "Opening",
+            "anlatim": "Count to four twice. Play two bung strokes followed by two pak strokes. In the next group play only bung on one and pak on three.",
+            "ipucu": "Four strokes, then two.",
+            "bak": "Are two and four silent in the second group?",
+            "kurtarma": "If you keep hitting every count, practice the second group alone as bung, rest, pak, rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTD- TDT-",
+            "bolum": 4
+          },
+          "baslik": "Kapanış",
+          "anlatim": "Soru ve cevabı hatırla. İlk gruba bung ile, ikinciye pak ile gir. İkinci grubun üçüncü sayısında pak çal. Dört deyip dur.",
+          "bak": "Son pak hangi sayıda geliyor?",
+          "kontrol": "Son pak üçte duyuluyor, dörtte yeni vuruş gelmiyor.",
+          "kurtarma": "Fazladan vuruyorsan son grubu pak, bung, pak, dur diye söyleyip çal.",
+          "ipucu": "Son pak üçte.",
+          "en": {
+            "baslik": "Ending",
+            "anlatim": "Recall the call and response. Start the first group with bung and the second with pak. After playing pak on three of the second group, count four and stop.",
+            "ipucu": "Final pak on three.",
+            "bak": "Which count gets the final pak?",
+            "kurtarma": "If you add a stroke, say pak, bung, pak, stop as you play the last group."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DDTT D-T- DTD- TDT-",
+            "bolum": 4
+          },
+          "baslik": "Baştan sona",
+          "anlatim": "Her grupta birden dörde say. Açılışın iki grubunu çal, ardından ara vermeden soru ve cevaba geç. Son susu da say. Dinlenip parçayı bir kez daha çal.",
+          "bak": "Gruplar değişirken sayışın aynı hızda mı?",
+          "kontrol": "Açılıştan sonra soru bung ile, cevap pak ile başlıyor. Son pakın ardından davul susuyor.",
+          "kurtarma": "Yerini kaybedersen her grubun ilk sesini sırayla söyle. Bung, bung, bung, pak. Sonra daha yavaş çal.",
+          "ipucu": "Her grupta yeniden dörde say.",
+          "en": {
+            "baslik": "From start to finish",
+            "anlatim": "Count from one to four in each group. Play both opening groups, then go straight into the call and response. Count the final rest too. Take a break and play the piece once more.",
+            "ipucu": "Count to four again for each group.",
+            "bak": "Does your counting stay steady between groups?",
+            "kurtarma": "If you lose your place, say the first sound of each group in order. Bung, bung, bung, pak. Then play more slowly."
+          }
+        }
+      ]
+    }
+  ]
+}

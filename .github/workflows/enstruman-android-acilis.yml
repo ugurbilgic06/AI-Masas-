@@ -1,0 +1,198 @@
+name: Enstrüman · mağaza paketi açılış denemesi (dal)
+# Yalnız claude/project-thread-ehulwo dalında çalışır. Play'e giden yayın paketini (.aab, enstruman-derleme dalı) Android
+# öykünücüsünde açar: yayın yapısı küçültüldüğü (R8) için hata ayıklama APK'sından farklıdır ve yalnız burada denenir.
+# Paket yeniden derlenmez; geçici bir anahtarla imzalanıp kurulur. Android 15, 16, 17 kendi WebView'uyla; daha eskileri
+# yeni bir görüntüden alınan WebView ile (telefonlarda Play günceller; öykünücülerinki yıllar öncesinden).
+# Sonuç ve ekranlar enstruman-derleme dalında acilis/. Deneme kaldığında iş yeşil biter (hata postası gitmesin): sonuç
+# çalıştırmanın özetinde, uyarılarında ve sonuc.txt'in son satırındadır.
+on:
+  push:
+    branches: [claude/project-thread-ehulwo]
+    paths: ['.github/workflows/enstruman-android-acilis.yml', 'enstruman/deneme/android-acilis.mjs', 'enstruman/deneme/webview-al.sh']
+  workflow_dispatch:
+    inputs:
+      bolum:
+        description: '[kisa] yalnız mağaza paketini açar (canlı ders yok), [kisa] [tam 37] Android 17 satırını bütünüyle koşar'
+        default: '[kisa] [tam 37]'
+env:
+  # Commit iletisinde ya da elle başlatırken [kisa]: yalnız mağaza paketinin kendisi denenir; [tam 34] o satırı bütünüyle koşar.
+  BOLUM: ${{ inputs.bolum || github.event.head_commit.message }}
+permissions:
+  contents: write
+concurrency:
+  group: enstruman-android-acilis
+  cancel-in-progress: true
+jobs:
+  webview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { kaynak: [36, 37] }
+    steps:
+      - id: onbellek
+        uses: actions/cache@v4
+        with: { path: webview, key: 'webview-x86_64-android-${{ matrix.kaynak }}-1' }
+      - if: steps.onbellek.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with: { path: depo }
+      - if: steps.onbellek.outputs.cache-hit != 'true'
+        id: sec
+        run: |
+          SM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          S=$("$SM" --list 2>/dev/null | grep -oE 'system-images;android-${{ matrix.kaynak }}(\.[0-9]+)?;google_apis;x86_64' | sort -uV | tail -1)
+          echo "seçilen: $S"
+          echo "goruntu=$(echo "$S" | cut -d';' -f2 | sed 's/^android-//')" >> "$GITHUB_OUTPUT"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - if: steps.onbellek.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ steps.sec.outputs.goruntu }}
+          system-image-api-level: ${{ steps.sec.outputs.goruntu }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash depo/enstruman/deneme/webview-al.sh webview
+      - run: ls -la webview
+  ac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 15, 16, 17. canli 0: gerçek modelle konuşan (ücretli) kısa ders atlanır.
+        include: [{ api: 35 }, { api: 36, canli: 0 }, { api: 37 }]
+    steps: &adimlar
+      - uses: actions/checkout@v4
+      - name: Güncel WebView (Android 14 ve öncesi)
+        if: matrix.webview
+        uses: actions/cache/restore@v4
+        with: { path: webview, key: 'webview-x86_64-android-${{ matrix.webview }}-1', fail-on-cache-miss: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Mağaza paketinden kurulabilir APK'lar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          P="$RUNNER_TEMP/paket"; mkdir -p "$P"
+          git fetch -q --depth=1 origin enstruman-derleme
+          A=$(git ls-tree --name-only FETCH_HEAD | grep -m1 -- '-imzasiz.aab$')
+          echo "$A" | sed -E 's/.*-([0-9]+)-imzasiz\.aab$/SURUM_KODU=\1/' | tee -a "$GITHUB_ENV"
+          git show "FETCH_HEAD:$A" > "$P/yayin.aab"
+          git show FETCH_HEAD:BILGI.txt | head -4; sha256sum "$P/yayin.aab"
+          cd "$P"
+          gh release download --repo google/bundletool --pattern 'bundletool-all-*.jar' -O bundletool.jar
+          keytool -genkeypair -keystore gecici.jks -storepass gecici1 -keypass gecici1 -alias gecici -dname CN=Deneme -keyalg RSA -keysize 2048 -validity 10
+          java -jar bundletool.jar build-apks --mode=universal --bundle=yayin.aab --output=set.apks --ks=gecici.jks --ks-pass=pass:gecici1 --ks-key-alias=gecici --key-pass=pass:gecici1
+          unzip -q set.apks universal.apk && mv universal.apk magaza.apk
+          # Denetim kopyası: kod aynı, yalnız Capacitor ayarında WebView denetimi açık.
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir ic && (cd ic && unzip -q ../magaza.apk assets/capacitor.config.json)
+          node -e 'const f="ic/assets/capacitor.config.json",fs=require("fs"),c=JSON.parse(fs.readFileSync(f));c.android={...c.android,webContentsDebuggingEnabled:true};fs.writeFileSync(f,JSON.stringify(c))'
+          cp magaza.apk ham.apk && (cd ic && zip -q ../ham.apk assets/capacitor.config.json) && zip -q -d ham.apk 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF' || true
+          "$BT/zipalign" -f -p 4 ham.apk denetim.apk
+          "$BT/apksigner" sign --ks gecici.jks --ks-pass pass:gecici1 --ks-key-alias gecici denetim.apk
+          for a in magaza denetim; do unzip -p $a.apk 'classes*.dex' | sha256sum; done
+          ls -la *.apk
+      - name: Sistem görüntüsünü seç
+        id: sec
+        run: |
+          SM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          "$SM" --list 2>/dev/null > "$RUNNER_TEMP/sdk.txt" || true
+          grep -oE 'system-images;android-(3[6-9]|4)[^ |]*x86_64' "$RUNNER_TEMP/sdk.txt" | sort -u
+          for h in google_apis google_apis_ps16k google_apis_playstore google_apis_playstore_ps16k; do
+            S=$(grep -oE "system-images;android-${{ matrix.api }}(\.[0-9]+)?;$h;x86_64" "$RUNNER_TEMP/sdk.txt" | sort -uV | tail -1)
+            [ -n "$S" ] && break
+          done
+          [ -n "$S" ] || { echo "API ${{ matrix.api }} için x86_64 görüntüsü yok"; exit 1; }
+          PL=$(grep -oE "platforms;android-${{ matrix.api }}(\.[0-9]+)?" "$RUNNER_TEMP/sdk.txt" | sort -uV | tail -1)
+          echo "seçilen: $S, $PL"
+          echo "goruntu=$(echo "$S" | cut -d';' -f2 | sed 's/^android-//')" >> "$GITHUB_OUTPUT"
+          echo "hedef=$(echo "$S" | cut -d';' -f3)" >> "$GITHUB_OUTPUT"
+          echo "platform=${PL#platforms;android-}" >> "$GITHUB_OUTPUT"
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Öykünücüde aç
+        id: dene
+        continue-on-error: true
+        env:
+          WEBVIEW: ${{ matrix.webview && 'webview' || '' }}
+          CANLI: ${{ matrix.canli }}
+          UYARI: ${{ matrix.uyari }}
+          KISA: ${{ contains(env.BOLUM, '[kisa]') && !contains(env.BOLUM, format('[tam {0}{1}]', matrix.api, matrix.ek)) && '1' || '' }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ steps.sec.outputs.platform }}
+          system-image-api-level: ${{ steps.sec.outputs.goruntu }}
+          target: ${{ steps.sec.outputs.hedef }}
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          disable-animations: false
+          script: node enstruman/deneme/android-acilis.mjs "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/paket/denetim.apk" "$RUNNER_TEMP/cikti"
+      - name: Özet
+        if: always()
+        run: |
+          S="$RUNNER_TEMP/cikti/sonuc.txt"; mkdir -p "$RUNNER_TEMP/cikti"
+          if [ "${{ steps.dene.outcome }}" = success ]; then echo "SONUÇ: geçti" >> "$S"; else
+            echo "SONUÇ: KALDI" >> "$S"
+            echo "::warning title=Deneme kaldı (Android API ${{ matrix.api }}${{ matrix.ek }})::$(grep -a 'KALDI' "$S" | head -4 | tr '\n' ' ')"
+          fi
+          { echo "### Android API ${{ matrix.api }}${{ matrix.ek }}: $(tail -1 "$S")"; echo '```'; cat "$S"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Ekranları küçült
+        if: always()
+        run: |
+          pip install -q --disable-pip-version-check pillow
+          cd "$RUNNER_TEMP/cikti" && python3 -c "import glob,os; from PIL import Image; [(Image.open(f).convert('RGB').resize((480, round(480*Image.open(f).height/Image.open(f).width))).save(f[:-3]+'jpg', quality=82), os.remove(f)) for f in glob.glob('*.png')]"; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-${{ matrix.api }}${{ matrix.ek }}
+          path: ${{ runner.temp }}/cikti
+  eski:
+    needs: webview
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 10, 11, 12 (Android 17'nin WebView'u bunlara kurulmaz), 13, 14. Android 12 kendi WebView'uyla (91) da
+        # çalışır; Android 11'inki (83) uygulamayı açamaz, orada yalnız güncelleme uyarısına bakılır.
+        include:
+          - { api: 29, webview: 36 }
+          - { api: 30, webview: 36, canli: 0 }
+          - { api: 31, webview: 36, canli: 0 }
+          - { api: 33, webview: 37 }
+          - { api: 34, webview: 37, canli: 0 }
+          - { api: 31, ek: -webview91 }
+          - { api: 30, ek: -uyari, uyari: 1 }
+    steps: *adimlar
+  yaz:
+    needs: [ac, eski]
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: enstruman-derleme }
+      - uses: actions/download-artifact@v4
+        with: { path: '${{ runner.temp }}/acilis' }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for deneme in 1 2 3; do
+            git fetch -q origin enstruman-derleme && git reset -q --hard FETCH_HEAD
+            mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done
+            git add -A acilis && git commit -qm "Açılış denemesi (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:enstruman-derleme && break
+            sleep 5
+          done
+          tail -n 3 acilis/*/sonuc.txt

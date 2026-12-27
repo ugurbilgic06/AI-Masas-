@@ -47,11 +47,13 @@ function ders(sorgu, sureMs = 2500) {
 
 // 2.0 atölyeleri (nakış, boncuk, kil) web/atolyeler.json'da açık; bu deneme 1.2 davranışını ölçer, onları kapalı tutar
 // (2.0 denemesi: atolye2.mjs).
-const KAPALI_20 = "nakis=kapali,boncuk=kapali,kil=kapali";
+const KAPALI_20 = "nakis=kapali,boncuk=kapali,kil=kapali,kagit=kapali,boya=kapali,mum-sabun=kapali,deri=kapali";
+// 25 Aralık 2026: beş atölye daha açık; kapalı hâli denemek için dikiş de ayarla kapatılır.
+const HEPSI_KAPALI = "dikis=kapali," + KAPALI_20;
 const raflar = (v) => v.raflar.map((r) => (r.tur === "liste" || r.tur === "tek" ? `${r.tur}:${r.id}` : r.tur)).join(",");
 
 try {
-  await ayar({ atolye_durum: KAPALI_20, atolye_deneme: "-", ucretsiz_sn: "600", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
+  await ayar({ atolye_durum: HEPSI_KAPALI, atolye_deneme: "-", ucretsiz_sn: "600", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
 
   // 1) Varsayılan: yalnız örgü; boş raf düşer (viral ve yeni, projesi yoksa), kategoriler projesi olanlardır
   await ayar({ katalog_acik: "1" });
@@ -120,6 +122,8 @@ try {
   const d0 = await ders(`cihaz=atolye-${randomBytes(8).toString("hex")}&proje=dikis-dugme-sokuk&atolye=dikis`);
   not("kapalı atölyenin dersi açılmaz", d0.durdu === "atolye" && !d0.hazir, JSON.stringify(d0));
 
+  const dikisKatalog = JSON.parse(fs.readFileSync(path.join(ATOLYEM, "web/atolyeler/dikis.json"), "utf8")).projeler;
+
   // 4) İç deneme: yalnız doğru kodu giren görür
   await ayar({ atolye_durum: "dikis=deneme," + KAPALI_20, atolye_deneme: `dikis=${DENEME}` });
   v = (await al("/api/vitrin")).j;
@@ -129,16 +133,19 @@ try {
   v = (await al(`/api/vitrin?deneme=${DENEME}`)).j;
   not("doğru kodla dikiş görünür (deneme)", v && v.atolyeler.map((a) => `${a.id}:${a.durum}`).join() === "orgu:acik,dikis:deneme" && v.atolye === "orgu", JSON.stringify(v && v.atolyeler));
   v = (await al(`/api/vitrin?atolye=dikis&deneme=${DENEME}`)).j;
-  not("dikiş vitrini", v && v.atolye === "dikis" && raflar(v) === "devam,kategoriler,liste:yeni-baslayan,liste:tum,kendi" && v.kategoriler.length === 6, v && `${raflar(v)} · ${v.kategoriler.map((k) => k.id).join(",")}`);
+  not("dikiş vitrini", v && v.atolye === "dikis" && raflar(v) === "devam,kategoriler,liste:yeni-baslayan,liste:tum,kendi" && v.kategoriler.map((k) => k.id).join() === "giyim,makine,aksesuar,onarim,el-dikisi,ev-tekstili,hediye", v && `${raflar(v)} · ${v.kategoriler.map((k) => k.id).join(",")}`);
   const p3 = await al(`/api/projeler?atolye=dikis&deneme=${DENEME}`);
-  not("dikiş kataloğu", p3.durum === 200 && p3.j.projeler.length >= 3 && p3.j.projeler.some((p) => p.id === "serbest"), p3.j && p3.j.projeler.map((p) => p.id).join(","));
+  // 2.1: kalıp projeleri ("katalog": 3) yalnız k=3 gönderen uygulamaya; 1.2 ve 2.0 k=2 gönderir.
+  not("dikiş kataloğu", p3.durum === 200 && p3.j.projeler.map((p) => p.id).join() === dikisKatalog.filter((p) => !p.kalip).map((p) => p.id).join(), p3.j && p3.j.projeler.map((p) => p.id).join(","));
+  const p3k = await al(`/api/projeler?atolye=dikis&k=3&deneme=${DENEME}`);
+  not("dikiş kataloğu k=3 (2.1)", p3k.durum === 200 && p3k.j.projeler.length === dikisKatalog.length && p3k.j.projeler.filter((p) => p.kalip).length === 3, p3k.j && p3k.j.projeler.map((p) => p.id).join(","));
 
   // 5) Dikiş dersi dikiş hocasıyla, örgü dersi bugünkü hocayla açılır
   let once = (await gunluk()).length;
   const d1 = await ders(`cihaz=atolye-${randomBytes(8).toString("hex")}&proje=dikis-dugme-sokuk&atolye=dikis&deneme=${DENEME}`);
   let yeni = (await gunluk()).slice(once);
   not("dikiş dersi açıldı", !!d1.hazir && !d1.durdu, JSON.stringify(d1));
-  not("dikiş hocasının rolü", yeni.some((s) => s.includes("rol el dikişi, onarım, nakış")), yeni.filter((s) => s.includes(" rol ")).join(" | "));
+  not("dikiş hocasının rolü", yeni.some((s) => s.includes("rol el dikişi, onarım, dikiş makinesinde temel dikiş ve ölçüden kalıpla")), yeni.filter((s) => s.includes(" rol ")).join(" | "));
   not("dikiş projesi talimatta", yeni.some((s) => s.includes("Proje: Düğme dikme ve sökük onarımı")));
   const d2 = await ders(`cihaz=atolye-${randomBytes(8).toString("hex")}&proje=dikis-dugme-sokuk&atolye=dikis&deneme=yanlis-kod-123`);
   not("yanlış kodla dikiş dersi açılmaz", d2.durdu === "atolye" && !d2.hazir, JSON.stringify(d2));
@@ -151,7 +158,7 @@ try {
   await ayar({ atolye_durum: "dikis=acik," + KAPALI_20 });
   v = (await al("/api/vitrin")).j;
   not("açık atölye herkese görünür", v && v.atolyeler.map((a) => `${a.id}:${a.durum}`).join() === "orgu:acik,dikis:acik");
-  await ayar({ atolye_durum: KAPALI_20, atolye_deneme: "-" });
+  await ayar({ atolye_durum: HEPSI_KAPALI, atolye_deneme: "-" });
   v = (await al(`/api/vitrin?deneme=${DENEME}`)).j;
   not("ayar temizlenince dikiş kapalı", v && v.atolyeler.length === 1);
 } catch (e) {

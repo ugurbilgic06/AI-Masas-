@@ -1,0 +1,68 @@
+name: Sofrato · iPhone satın alma denemesi (dal)
+# Yalnız claude/project-thread-mihzwy dalında, bu dosya ya da denemenin dosyaları değişince çalışır; elle de başlatılır.
+# Uygulamanın kendisi iPhone benzeticisinde açılır; ek dakika, abonelik ve geri yükleme Xcode'un sahte mağazasıyla denenir
+# (para geçmez, anahtar gerekmez, gerçek RevenueCat projesine ve canlı sunucuya kayıt düşmez). Ayrıntı: calistir.sh
+# Sonuç ve ekranlar sofrato-derleme dalında acilis/ios-satinalma-<sürüm>/ (uygulama derlemesi o dalı baştan yazar).
+# Deneme olduğu için kalan denetim işi kırmızı yapmaz (hata postası gitmesin diye): sonuç özette ve sonuc.txt'tedir.
+on:
+  push:
+    branches: [claude/project-thread-mihzwy]
+    paths: ['.github/workflows/sofrato-ios-satinalma.yml', 'sofrato/deneme/ios-satinalma/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sofrato-ios-satinalma
+  cancel-in-progress: true
+jobs:
+  dene:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      IOS: '26.1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Xcode 26
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - name: Satın almayı dene
+        run: |
+          bash sofrato/deneme/ios-satinalma/calistir.sh "$RUNNER_TEMP/cikti" "$IOS" || echo "::warning title=iPhone satın alma::deneme geçmedi, sonuc.txt'e bak"
+          { echo "### iPhone satın alma denemesi, iOS $IOS"; echo '```'; cat "$RUNNER_TEMP/cikti/sonuc.txt" || echo "sonuç yok: derleme ya da kurulum durdu"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-satinalma-${{ env.IOS }}
+          path: ${{ runner.temp }}/cikti
+          if-no-files-found: ignore
+  yaz:
+    needs: dene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: sofrato-derleme }
+      - uses: actions/download-artifact@v4
+        with: { path: '${{ runner.temp }}/acilis' }
+      - run: |
+          ls "$RUNNER_TEMP"/acilis/*/sonuc.txt 2>/dev/null || { echo "yazılacak sonuç yok"; exit 0; }
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for deneme in 1 2 3; do
+            git fetch -q origin sofrato-derleme && git reset -q --hard FETCH_HEAD
+            mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done
+            git add -A acilis && git commit -qm "iPhone satın alma denemesi (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:sofrato-derleme && break
+            sleep 5
+          done
+          tail -n 12 acilis/ios-satinalma-*/sonuc.txt
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash sofrato/deneme/mac-bekci.sh bekci
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120

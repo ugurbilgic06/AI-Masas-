@@ -1,0 +1,118 @@
+{
+  "identifier": "SOFRATO1",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "20000011",
+      "localizations": [
+        {
+          "description": "One-time live chef minutes",
+          "displayName": "10 minutes",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "sofrato_ek_10",
+      "referenceName": "10 minutes",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "20000012",
+      "localizations": [
+        {
+          "description": "One-time live chef minutes",
+          "displayName": "30 minutes",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "sofrato_ek_30",
+      "referenceName": "30 minutes",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "20000001",
+      "localizations": [],
+      "name": "Sofrato",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "9.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "20000021",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Live chef minutes every month",
+              "displayName": "Head Chef",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "sofrato_bassef_aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Head Chef",
+          "subscriptionGroupID": "20000001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "6.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "20000022",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Live chef minutes every month",
+              "displayName": "Chef",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "sofrato_sef_aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Chef",
+          "subscriptionGroupID": "20000001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "59.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "20000023",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Live chef minutes every month",
+              "displayName": "Chef, annual",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "sofrato_sef_yillik",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Chef, annual",
+          "subscriptionGroupID": "20000001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

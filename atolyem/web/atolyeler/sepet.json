@@ -1,0 +1,1034 @@
+{
+  "surum": 1,
+  "not": "Sepet örme atölyesine yeni dersler. Kimlikler ve adım sırası sepet.en.json ile aynıdır; biri değişirse öteki de değişir. Hiçbir ders gerçek malzemeyle denenmedi.",
+  "projeler": [
+    {
+      "id": "sepet-ilk-ahsap-taban",
+      "foto": true,
+      "baslik": "Ahşap tabanlı ilk sepet",
+      "alt": "Hazır delikli tabanla 12 cm çaplı, 6 cm duvarlı rattan sepet; kuruması 24 saat",
+      "seviye": "Başlangıç",
+      "sure_dk": 150,
+      "renk": "#B98B52",
+      "kategori": [
+        "rattan",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Hazır delikli yuvarlak kontrplak taban: çapı 12 cm, kalınlığı 4 mm, kenarında 17 delik, delikler 3,5 mm (delik sayısı tek olmalı)",
+        "Çözgü için 2,5 mm yuvarlak rattan çubuk: 6 m",
+        "Örgü için 2 mm yuvarlak rattan çubuk: 15 m, 2-4 m'lik parçalar olabilir",
+        "Yan keski",
+        "Koruyucu gözlük",
+        "Biz (sivri uçlu delme aleti)",
+        "30 cm cetvel",
+        "Mandal: 2 adet",
+        "Geniş leğen ve ılık su",
+        "Havlu: 2 adet, biri çubukları örtmek, biri yeri kurulamak için"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Çubukları kes",
+          "anlatim": "Koruyucu gözlüğü tak. 2,5 mm rattandan 17 parça kes, her biri 32 cm olsun. Bunlar çözgü çubukları, yani sepetin dik duran iskeleti. Keserken keskinin ağzındaki ucu yere doğru tut, öteki elinin parmaklarını ağızdan 5 cm uzakta tut; kesilen uç fırlayabilir. Uzun çubuğu yüzünden uzağa çevir.",
+          "kontrol": "Çubukları yan yana dizdirip birlikte sayın. Ötekilerden 1 cm'den fazla kısa kalan varsa yenisini kesmesini söyle; kısa çubuk üst kenarda yetmez.",
+          "hedef": "17 çözgü, 32 cm"
+        },
+        {
+          "baslik": "Ilık suda yumuşat",
+          "anlatim": "Leğene elini rahatça tutabildiğin ılık su koy, sıcak su kullanma. Çözgüleri 30 dakika suda tut. İnce örgü çubuğunu geniş halka yapıp 20 dakika ıslat. Çıkarınca hepsini nemli havluya sar. Çalışırken kuruyup çıtırdayan çubuğu 5 dakika yeniden suya sok. Yere damlayan suyu kurula, kayma.",
+          "kontrol": "Bir çözgüyü iki elle yavaşça U biçiminde bükmesini iste. Çubuk çatlıyorsa bütün çubukları 10 dakika daha suda bekletmesini söyle."
+        },
+        {
+          "baslik": "Çözgüleri tabana geçir",
+          "anlatim": "Her delikten bir çözgü geçir. Tabanın altında 11 cm, üstünde kalan uzun parça olsun. Cetvelle ilk çubuğu ölç, ötekileri ona göre ayarla. Sonra işi ters çevir: kısa uçlar yukarı, sana baksın. Otur, tabanı dizlerinin arasında tut; uzun parçalar aşağı sarksın.",
+          "kontrol": "Kısa uçların bir boyda olup olmadığına yandan bak. Boyları dalgalıysa deliklerden iterek hepsini 11 cm'ye getirmesini iste.",
+          "hedef": "Altta 11 cm"
+        },
+        {
+          "baslik": "Alt kenarı ör",
+          "anlatim": "Arka, tabanın ortasına bakan yan; ön, dışa bakan yandır. Bir kısa ucu sağa yatır: sağındaki 1. çubuğun arkasından, 2. çubuğun önünden, 3. çubuğun arkasından geçir ve ucu içeride bırak. Hemen sağındaki çubukla aynısını yap, böyle sağa ilerle. İlk iki kıvrımı gevşek bırak. Son üç çubuk için dik komşu kalmaz: ilk çubukları hâlâ dik duruyormuş say, deliklerinin dibindeki aralıklardan aynı düzenle geçir. Sonunda bütün kıvrımları tabana doğru çek.",
+          "kontrol": "Alttan yakın görüntü iste: kenar her yerde aynı burgulu görünmeli, uçlar ortaya bakmalı. Bir yerde boşluk varsa son üç çubuğun arka-ön-arka sırasını yeniden saydır.",
+          "hedef": "Arka 1, ön 1, arka 1"
+        },
+        {
+          "baslik": "İlk örgü sırasını başlat",
+          "anlatim": "Tabanı düz çevir, uzun çözgüler yukarı baksın. Örgü çubuğunun ucunu herhangi bir çözgünün arkasına, yani sepetin içine 2 cm taşacak şekilde koy ve mandalla tuttur. Sağa doğru git: bir sonraki çözgünün önünden, ondan sonrakinin arkasından geç. Buna düz örgü denir. Çözgü sayısı 17, yani tek olduğu için ikinci turda sıra kendiliğinden tersine döner. İlk sırayı parmağınla tahtaya kadar indir, ikinci tur başlangıca varınca mandalı çıkar.",
+          "kontrol": "İkinci turun başını yakından göstersin: altta önden geçen çözgü şimdi arkadan geçilmeli. İki sıra aynı düzendeyse geriye dönüp atlanan çözgüyü bulmasını söyle.",
+          "hedef": "Bir ön, bir arka"
+        },
+        {
+          "baslik": "Duvarı yükselt",
+          "anlatim": "Aynı düzenle turlamaya devam et. Sol elinin başparmağı içeride, işaret parmağın dışarıda olsun; o anda geçtiğin çözgüyü dik tut. Örgü çubuğunu çekip çözgüyü eğme, çubuk çözgünün çevresine yalnız yaslansın. Her 3 sırada bir sıraları parmaklarınla aşağı bastır. Cetvelle dört yandan ölç; 6 cm'ye yaklaşık 28 sırada varırsın. Çubuğun son 5 cm'si kalırsa ekleme için sonraki adıma bak, sonra yine buraya dön.",
+          "kontrol": "Sepeti göz hizasında yandan görmek iste. Ağız tabandan dar görünüyorsa örgüyü sıkı çekiyor demektir; son sıraları gevşetip çözgüleri dışa doğru ittirmesini söyle.",
+          "hedef": "Duvar 6 cm"
+        },
+        {
+          "baslik": "Biten çubuğa yenisini ekle",
+          "anlatim": "Örgü çubuğunun son 5 cm'si kalınca dur. Eski ucu bir çözgünün arkasında, içeride bırak. Yeni çubuğun ucunu da aynı çözgünün arkasına koy, 2 cm içeri taşsın; sonra bir sonraki çözgünün önünden örmeye başla. İki uç o çözgünün arkasında çapraz durur ve çözgüye yaslanır. Yeri kaçmasın diye birkaç çözgü boyunca mandalla tut. Uçları şimdi kesme.",
+          "kontrol": "Eki içeriden göstersin; iki uç da aynı çubuğa dayanmalı. Uçlardan biri boşlukta kalıp dışarı fırlıyorsa ek yerini bir çözgü geri almasını söyle.",
+          "hedef": "İki uç aynı çözgüde"
+        },
+        {
+          "baslik": "Örgünün ucunu gizle",
+          "anlatim": "Duvar 6 cm olunca örgüyü başladığın çözgünün üstünde durdur. Örgü çubuğunu 5 cm bırakıp ucu yere doğru tutarak kes. Bizi bir sonraki çözgünün yanından aşağı 3 cm sok ve hafifçe oynatıp yol aç; bizin ucu avucuna değil masaya baksın, tutan elini uzağa al. Ucu bu yola it. Sonra sepeti ters çevirip yalnız uzun çözgü uçlarını 10 dakika suya daldır.",
+          "kontrol": "Uç duvarda kaybolmuş mu, üst sıra düz mü diye bak. Son sıra bir yanda yüksekse o yanı parmakla bastırıp indirmesini iste.",
+          "hedef": "Uç 3 cm içeride"
+        },
+        {
+          "baslik": "Üst kenarı kapat",
+          "anlatim": "Bu kez arka sepetin içi, ön dışıdır. Bir çözgüyü örgünün 1 cm üstünden sağa kıvır: 1. komşunun arkasından, 2.nin önünden, 3.nün arkasından geçir, ucu içeride dursun. Sıradaki çözgüyle sürdür. İlk iki kemeri biraz yüksek bırak. Son üç çözgünün ucunu bu ilk kemerlerin altından, aynı arka-ön-arka düzeniyle geçir. En son kemerleri sırayla çekip bir boya getir.",
+          "kontrol": "Sepeti tepeden ve çevresinde döndürerek izle. Kemerlerden biri ötekilerden yüksekse ucunu içeriden çekmesini, çubuk çatlamışsa o yeri ıslak havluyla sarıp beklemesini söyle.",
+          "hedef": "Kemerler 1 cm"
+        },
+        {
+          "baslik": "Kurut ve uçları kırp",
+          "anlatim": "Sepeti elinle yuvarlaklaştır, tabanı masaya düz otursun. Güneş ve soba yanı olmayan havadar yerde 24 saat bırak. Kuruyunca gözlüğü yeniden tak. İçerideki ve alttaki uçları tek tek kırp: her uç yaslandığı çözgüyü 0,5 cm geçsin, daha kısa kesme. Kesilen uç yere baksın. Bu sepet anahtar, toka gibi küçük şeyler içindir; içine mum koyma.",
+          "kontrol": "İçini ışığa tutup kesik uçları göstersin. Çözgüden kurtulmuş bir uç varsa o bölümü nemlendirip gevşetmesini ve aynı ucu yeniden geçirmesini söyle. Uç yetmiyorsa ilgili örgü bölümünü söküp yeterli payla yeniden ördür.",
+          "hedef": "Uç payı 0,5 cm"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-rattan-nihale",
+      "foto": true,
+      "baslik": "Halka kenarlı yuvarlak nihale",
+      "alt": "16 kollu düz rattan altlık, çapı 18 cm; ağırlık altında 24 saat kurur",
+      "seviye": "Başlangıç",
+      "sure_dk": 130,
+      "renk": "#C9A46A",
+      "kategori": [
+        "rattan",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Kollar için 2,5 mm yuvarlak rattan çubuk: 3,5 m",
+        "Örgü için 2 mm yuvarlak rattan çubuk: 15 m, 3 m'lik parçalar",
+        "Yan keski ve koruyucu gözlük",
+        "Biz",
+        "Cetvel ve kurşun kalem",
+        "Mandal: 2 adet",
+        "Leğen, ılık su ve nemli tutmak için bir havlu",
+        "Kurutma için 4 kuru havlu, ikisi değiştirmek için, ve üstüne koyacak 4-5 kalın kitap",
+        "Kitapları nemden korumak için plastik poşet: 1 adet"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Sekiz kol kes ve ıslat",
+          "anlatim": "Gözlüğü tak. 2,5 mm rattandan her biri 40 cm olan 8 çubuk kes; keserken ucu yere tut, parmaklarını ağızdan uzak tut. Her çubuğun ortasını, 20 cm'yi kurşun kalemle işaretle. Kolları 30 dakika, örgü çubuklarını 20 dakika ılık suda beklet. Sudan çıkanı nemli havluya sar, yere sıçrayan suyu sil.",
+          "kontrol": "Sekiz çubuğu yan yana koydurup orta işaretlerinin bir hizada olmasına bak. İşaretler kaymışsa çubukları uçlarından hizalatıp ortayı yeniden ölçtür.",
+          "hedef": "8 çubuk, 40 cm"
+        },
+        {
+          "baslik": "Haçı kur",
+          "anlatim": "Dört çubuğu masaya yan yana, yatay koy. Öteki dördünü bunların üstüne dik olarak, orta işaretler üst üste gelecek şekilde yatır. Artı biçiminde bir haç oldu: dört yöne dörder uç bakıyor. Ortayı sol elinin başparmağı ve işaret parmağıyla sıkıca tut. Çubuklar üst üste binmesin, yan yana yassı dursun.",
+          "kontrol": "Tepeden görüntü al: dört kolun boyu aynı, köşeler dik olmalı. Kollardan biri uzunsa o dörtlüyü birlikte kaydırıp ortalamasını söyle.",
+          "hedef": "4 yöne dörder uç"
+        },
+        {
+          "baslik": "Haçı ikili burguyla bağla",
+          "anlatim": "3 m'lik örgü çubuğunu tam ortadan değil, bir yanı 1,3 m kalacak yerden kırmadan, yavaşça bük. Oluşan halkayı üst kola geçir: bir uç kolun önünde, öteki arkasında olsun, ikisi de sağa baksın. İkili burgu şöyle örülür: soldaki uç bir kolun önünden, sonraki kolun arkasından geçer ve öne çıkar; sonra yeni solda kalan uç aynısını yapar. İlk hamlede öndeki uç sağdaki kolun arkasına girip öne çıkar, arkadaki uç da öne çıkıp o kolun önünden geçer. Dörtlüyü tek kol say, işi sola döndürerek 2 tur ör. Çubukları ortaya doğru sıkı çek.",
+          "kontrol": "Ortada kare bir kilit görünmeli, her dörtlünün bir önünde bir arkasında çubuk olmalı. İki uç da aynı yandan geçtiyse son kola dönüp soldakini öne almasını söyle.",
+          "hedef": "Dörtlüler çevresinde 2 tur"
+        },
+        {
+          "baslik": "Kolları ikiye ayır",
+          "anlatim": "Şimdi her dörtlüyü ikişer ikişer ayır; 8 çift olur. İkili burguyu bozma: soldaki uç bir çiftin önünden, sonraki çiftin arkasından geçsin. Her geçişte başparmağınla çiftlerin arasını aç. Çiftler çevresinde 2 tur ör. Çemberin merkezine yakın olduğun için sıralar dar gelir, bizi kullanmadan parmağınla ortaya it.",
+          "kontrol": "Sekiz çifti sesli saydır. Bir yerde üç, yanında tek çubuk ayrılmışsa o kola kadar söküp ikişer ayırmasını iste.",
+          "hedef": "8 çift, 2 tur"
+        },
+        {
+          "baslik": "On altı kola aç",
+          "anlatim": "Çiftleri de ayır: artık 16 tek kol var. Soldaki uç 1 kolun önünden, 1 kolun arkasından geçerek sürüyor. Kolları güneş ışını gibi eşit aralıkla yay; iki kolun arası her yerde aynı görünsün. İlk tek kollu turda çubuklar kollara sıkıca yaslansın, sonra gerginliği azalt. İş masada düz yatmalı.",
+          "kontrol": "Tepeden bakıp dar kalan aralık ara. İki kol birbirine yapışıksa sonraki turda aralarına giren çubuğu merkeze doğru bastırıp kolları açmasını söyle.",
+          "hedef": "16 kol, eşit aralık"
+        },
+        {
+          "baslik": "13 cm'ye kadar ör",
+          "anlatim": "İkili burguyla çap 13 cm olana kadar turla. Bir çubuk bitince eski ucu bir kolun arkasında bırak; yeni ucu da o kolun arkasına, 2 cm arkaya taşacak şekilde yerleştir ve örmeyi sürdür. İki çubuğun eki aynı kola denk gelmesin, arada en az 4 kol olsun. Her 3 turda bir işi masaya bastır ve cetvelle iki yönden ölç. Ara verirken iki ucu birer mandalla kola tuttur.",
+          "kontrol": "İşi yandan, masa hizasından göstersin. Ortası kubbe gibi kalkmışsa çubukları fazla çekiyordur; ıslatıp avucuyla bastırmasını ve daha gevşek örmesini söyle.",
+          "hedef": "Örgü çapı 13 cm"
+        },
+        {
+          "baslik": "Örgü uçlarını sok",
+          "anlatim": "İki örgü çubuğunu 5 cm bırakıp kes. Bizi son kolun yanından merkeze doğru 3 cm it, hafifçe oynatıp çek. Bizi iterken işi masaya koy ve öteki elini ucun gideceği yerden uzakta tut. Bir ucu bu yola sok. İkinci uç için yandaki kolda aynı işi yap. Sonra 16 kol ucunun üstüne sırılsıklam havlu ört, 20 dakika beklet; kıvrılırken çatlamasın.",
+          "kontrol": "Kenardaki son tur sıkı mı diye yakından bak. Son tur dışarı kayıyorsa iki ucu çekip bir kol ileriden yeniden sokmasını iste.",
+          "hedef": "İki uç 3 cm içeride"
+        },
+        {
+          "baslik": "Halka kenarı yap",
+          "anlatim": "Kol uçlarını örgüden 12 cm kalacak boyda çapraz kes. Bir kolu sağa bük, yandaki kolun arkasından geçir ve onun sağındaki kolun sol yanına sok. Önce bizle örgünün içine 4 cm'lik yol aç, sonra ucu it. Halka masada düz yatsın ve en dış noktası örgü kenarından dışarı doğru 2,5 cm uzansın. Sağa ilerleyerek 16 kolun hepsini böyle yap. Son iki kol, ilk kolların dibine girer; ilk halkaları hafifçe kaldırıp altından geçir.",
+          "kontrol": "Halkaların tepesini cetvelle ölçtür. Biri büyükse ucunu biraz daha içeri itmesini, küçükse 1 cm geri çekmesini söyle; hepsi komşunun arkasından geçmeli.",
+          "hedef": "16 halka, 2,5 cm"
+        },
+        {
+          "baslik": "Bastırarak kurut",
+          "anlatim": "Altlığı düz bir masada iki kuru havlunun arasına koy. Üst havlunun üstüne plastik poşeti ser, kitapları diz. 24 saat bekle, arada havluları kurusuyla değiştir. Kuruyunca gözlükle, arkadaki ek uçlarını yaslandığı kolu 0,5 cm geçecek şekilde kırp. Çaydanlık ve ılık kap altına koy; kızgın kabı üstüne koyma, rattan kararır.",
+          "kontrol": "Altlığı masaya koydurup kenarlarına tek tek bastırmasını iste. Sallanıyorsa hafifçe nemlendirip bir gece daha kitap altında tutmasını söyle.",
+          "hedef": "Çap 18 cm, düz"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-hac-tabanli",
+      "foto": true,
+      "baslik": "Haç tabanlı küçük sepet",
+      "alt": "Tabanı da rattan: 12 cm taban, 23 çözgü, 8 cm duvar; son kuruması 24 saat",
+      "seviye": "Orta",
+      "sure_dk": 270,
+      "renk": "#A87842",
+      "kategori": [
+        "rattan",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Taban için 4 mm yuvarlak rattan çubuk: 1 m",
+        "Çözgü için 3 mm yuvarlak rattan çubuk: 7 m",
+        "Örgü için 2 mm yuvarlak rattan çubuk: 38 m, 2-4 m'lik parçalar",
+        "Yan keski ve koruyucu gözlük",
+        "Biz",
+        "Biz altına düz tahta parçası, yaklaşık 10 × 15 cm",
+        "Düz ağızlı küçük pense",
+        "Cetvel ve kurşun kalem",
+        "Mandal: 3 adet",
+        "Çözgüleri toplamak için pamuk ip: 50 cm",
+        "Leğen, ılık su ve 2 havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Çubukları kes, sırayla ıslat",
+          "anlatim": "Gözlüğü tak, kestiğin ucu yere tut, parmaklarını ağızdan uzak tut. 4 mm çubuktan 13 cm'lik 6 taban çubuğu kes. 3 mm çubuktan 28 cm'lik 23 çözgü kes ve kuru beklet. Taban çubuklarını 45 dakika, örgü çubuklarını 20 dakika ılık suda tut; sonra nemli havluya sar. Çözgüleri taban örgüsü bitmeye yakın suya koyacaksın.",
+          "kontrol": "Kalın ve ince parçaları iki öbek hâlinde saydır. Öbeklerin sayısı tutmuyorsa eksik parçayı ıslatmadan önce kestir.",
+          "hedef": "6 taban, 23 çözgü"
+        },
+        {
+          "baslik": "Üç çubuğun ortasını yar",
+          "anlatim": "Üç taban çubuğunun ortasını, 6,5 cm'yi işaretle. Birini tahtanın üstüne koy, iki ucundan bastır. Bizi işaretin tam ortasına dik batır ve çubuk boyunca hafifçe oynatarak 1,5 cm uzunluğunda bir yarık aç. Parmakların bizin iki yanında ve en az 3 cm uzakta olsun, çubuğu avucunun içinde delme. Öteki iki çubuğu da böyle yar.",
+          "kontrol": "Yarığı ışığa tutturup iki yandaki duvarın eşit kalınlıkta olup olmadığına bak. Bir yanı incelip çatladıysa o çubuğu yenisiyle değiştirmesini söyle.",
+          "hedef": "3 çubukta 1,5 cm yarık"
+        },
+        {
+          "baslik": "Haçı geçir",
+          "anlatim": "Yarılmış üç çubuğu yan yana, yarıkları aynı hizada tut. Kalan üç çubuğun birer ucunu keskiyle çapraz kes; sivri uç kolay girer. Bu üç çubuğu tek tek yarıkların hepsinden geçir ve ortala. Yarık daralırsa bizle yeniden aç, bizi yine tahtanın üstünde kullan ve elini ucundan uzak tut. Sonuçta her yöne 3 uç bakan bir artı elde edersin.",
+          "kontrol": "Haçı önden ve yandan göstersin; geçen üç çubuk yassı ve yan yana olmalı. Kollar 1 cm'den fazla farklıysa ittirerek ortalamasını iste.",
+          "hedef": "Her yöne 3 uç"
+        },
+        {
+          "baslik": "Üçlü kolları bağla",
+          "anlatim": "Uzun bir örgü çubuğunu uçları eşit kalmayacak yerden bük, halkayı bir kola tak. Bir uç önde, bir uç arkada. İkili burgu yap: soldaki ucu bir kolun önünden, sonrakinin arkasından geçirip öne çıkar; sonra solda kalan öteki uçla tekrarla. İlk hamlede öndeki uç sağdaki kolun arkasına girer, arkadaki uç öne çıkıp o kolun önünden geçer. Üç çubuğu tek kol sayarak 2 tur dön. Her köşede çubukları merkeze sıkı çek, kare köşeler kaybolsun.",
+          "kontrol": "Merkezin arkasını da göstermesini iste; önde ve arkada birer sarım olmalı. Köşelerde boşluk varsa ilk turu bizsiz, tırnakla merkeze çektirip ikinci turu yeniden ördür.",
+          "hedef": "Kollar çevresinde 2 tur"
+        },
+        {
+          "baslik": "Tabanı 12 cm'ye getir",
+          "anlatim": "Kolları tek tek ayır, saat kadranı gibi 12 kol olsun. İkili burguyla sürdür: 1 kolun önü, 1 kolun arkası. Biten çubuğun ucunu bir kolun arkasında bırak, yenisini aynı kolun arkasından başlat. Örerken ortayı aşağıdan parmağınla hafifçe yukarı it; taban 0,5 cm çukur olursa sepet kenarına oturur, sallanmaz. Çap 12 cm olunca iki ucu komşu kolların yanına sok. Bu sırada çözgüleri 30 dakika suya koy.",
+          "kontrol": "Tabanı masaya koyup cetvelle iki yönden ölçtür. Taban tümsek hâlde dönüyorsa ıslatıp ters yana bastırmasını, kollar eşit açılmamışsa parmakla aralamasını söyle.",
+          "hedef": "12 kol, çap 12 cm"
+        },
+        {
+          "baslik": "23 çözgüyü tabana sok",
+          "anlatim": "Gözlükle, 12 kolun örgüden taşan uçlarını dibinden kes. Çözgülerin birer ucunu çapraz kes. Her kolun iki yanına birer çözgü girecek; yalnız bir kolun tek yanına koy: 11 kolda 2, birinde 1, toplam 23. Bizi kolun yanından merkeze doğru 3,5 cm it, çekince çözgüyü aynı yola sok. Tabanı masada tut; elin bizin önünde değil yanında dursun.",
+          "kontrol": "Çözgüleri tek tek saydır, bir tanesini hafifçe çekmesini iste. Kolayca çıkıyorsa yeterince girmemiştir; yolu bizle açıp 3,5 cm'ye kadar itmesini söyle.",
+          "hedef": "23 çözgü, 3,5 cm içeride"
+        },
+        {
+          "baslik": "Çözgüleri yukarı kaldır",
+          "anlatim": "Her çözgüyü tabanın kenarına değdiği yerde penseyle hafifçe sık; ezip koparma, yalnız lifleri yumuşat. Sonra yukarı doğru dik bük. Çukur yan altta kalsın. Hepsi kalkınca tepelerini pamuk iple gevşekçe topla. Uzun uçları yüzünden uzak tut. Çatırdayan çözgüyü bükmeden önce ıslak havluyla 5 dakika sar.",
+          "kontrol": "Yandan bakınca bütün çözgüler tabanın tam kenarından yükselmeli. Biri taban örgüsünün içinden kıvrılıyorsa pense izini kenara alıp yeniden büktür."
+        },
+        {
+          "baslik": "Dibe üçlü burgu ör",
+          "anlatim": "Üç örgü çubuğunun ucunu yan yana üç aralığa içeriden yerleştir, mandalla tut. En soldaki çubuk 2 çözgünün önünden, 1 çözgünün arkasından geçip öne çıkar. Sonra yeni en soldaki aynısını yapar. Hep en soldakini kullan, sağa ilerle. 3 tur ör. Bu sıkı kuşak çözgüleri dik tutar; her geçişte çubuğu aşağı ve içe bastır, tabanla arasında boşluk kalmasın. İlk turda çözgülerin arasını parmağınla eşitle.",
+          "kontrol": "Dıştan yakın plan iste: ip gibi bükülmüş kesintisiz bir kuşak görünmeli. Düz bir yer varsa orada en soldaki yerine ortadakini almıştır; o çözgüye kadar geri aldır.",
+          "hedef": "3 tur üçlü burgu"
+        },
+        {
+          "baslik": "Duvarı düz örgüyle yükselt",
+          "anlatim": "Üç çubuktan ikisini 5 cm bırakıp kes ve bizle çözgü yanına sok; bizi iterken elini uzakta tut. Tepedeki ipi çöz. Kalan çubukla bir ön, bir arka düz örgü yap; 23 tek sayı olduğu için sıralar kendiliğinden yer değiştirir. Ekleri hep içeride, bir çözgünün arkasında yap. Çözgüleri azıcık dışa yatırarak ör. Duvar 7 cm, ağız çapı 14 cm olsun.",
+          "kontrol": "Cetveli dört yanda dik tutturarak yüksekliği okuyun. Bir yan alçaksa orada sıraları gevşetmesini, yüksek yandaki sıraları parmakla indirmesini söyle.",
+          "hedef": "Duvar 7 cm, ağız 14 cm"
+        },
+        {
+          "baslik": "Üste iki sıkı tur",
+          "anlatim": "İki yeni çubuk daha ekle ve yeniden üçlü burguya geç: en soldaki 2 çözgünün önünden, 1 çözgünün arkasından. 2 tur ör, yükseklik 8 cm olur. Başladığın aralıkta dur, üç ucu 5 cm bırakıp kes ve ayrı ayrı çözgülerin yanına sok. Sepeti ters çevirip dik duran çözgü uçlarını 15 dakika suya daldır.",
+          "kontrol": "Üst kuşağın başı ile sonunun aynı yükseklikte buluşup buluşmadığına bak. Basamak varsa son iki geçişi söküp ucu bir aralık önce sokmasını iste.",
+          "hedef": "Yükseklik 8 cm"
+        },
+        {
+          "baslik": "Kalın kenarı çevir",
+          "anlatim": "Ön dışarısı, arka içerisidir. Bir çözgüyü sağa yatır: 2 çözgünün arkasından, 2 çözgünün önünden, 1 çözgünün arkasından geçir; ucu içeride kalsın. Yandakiyle sürdür. İlk üç kıvrımın altında parmak girecek boşluk bırak. Son beş çözgüde sıradaki dik çubuklar azalır; yatmış olanların diplerini sayarak aynı 2-2-1 düzeni ilk kıvrımların altından geçir. Sonra çepeçevre bastır.",
+          "kontrol": "Dıştan bakınca her kıvrım iki çözgüyü örtmeli. Desen bir yerde tek çözgü örtüyorsa sayımı oradan tekrar ettir ve ucu doğru aralıktan yeniden çıkarmasını söyle.",
+          "hedef": "Arka 2, ön 2, arka 1"
+        },
+        {
+          "baslik": "Biçimle, kurut, kırp",
+          "anlatim": "Hâlâ nemliyken sepeti avuçlarınla yuvarla ve ağzını düzelt. Havadar bir yerde, ısıtıcıdan uzakta 24 saat kurut. Kuruyunca gözlükle içteki ve dıştaki ek uçlarını kırp; her uç yaslandığı çözgüyü 0,5 cm geçsin, ucu yere tut. Sepeti kuru yerde kullan. İçinde mum ya da başka ateş yakma.",
+          "kontrol": "Sepeti düz masaya koyup kenarına dokunmasını iste. Sallanıyorsa tabanı nemlendirip ortasını içe doğru bastırarak yeniden kurutmasını söyle.",
+          "hedef": "12 cm taban, 8 cm duvar"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-cizgili-tepsi",
+      "foto": true,
+      "baslik": "Dikey çizgili yuvarlak tepsi",
+      "alt": "25 cm ahşap taban, 4 cm kenar; koyu çubuk 12 dikey çizgi yapar, 24 saatte kurur",
+      "seviye": "Orta",
+      "sure_dk": 210,
+      "renk": "#7A5230",
+      "kategori": [
+        "rattan",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Hazır delikli yuvarlak kontrplak taban: çapı 25 cm, kalınlığı 6 mm, kenarında 36 delik, delikler 3,5 mm",
+        "Çözgü için 2,5 mm yuvarlak rattan çubuk: 10,5 m",
+        "Örgü için 2 mm yuvarlak rattan çubuk, doğal renk: 24 m",
+        "Örgü için 2 mm yuvarlak rattan çubuk, hazır boyalı koyu kahve: 12 m",
+        "Yan keski ve koruyucu gözlük",
+        "Biz",
+        "Cetvel",
+        "Mandal: 4 adet",
+        "Leğen ve ılık su",
+        "Boyalı çubuk için ayrı su kabı",
+        "Eski havlu: 2 adet, boya bulaşabilir"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kes ve iki ayrı kapta ıslat",
+          "anlatim": "Gözlüğü takıp çözgü rattanından 27 cm'lik 36 çubuk kes; ucu yere tut, parmakların ağızdan uzak olsun. Çözgüleri 30 dakika, doğal örgü çubuklarını 20 dakika ılık suda beklet. Koyu çubuğu ayrı kapta ıslat, çünkü boyası suya çıkabilir. Onu 20 dakika sonra alıp eski havluyla sil. Açık renkli çubuklarla aynı havluya koyma.",
+          "kontrol": "Taban üstündeki delikleri ve kesilen çubukları ayrı ayrı saydır; ikisi de 36 olmalı. Taban deliklerinin sayısı 3'e tam bölünmüyorsa çizgilerin eğik çıkacağını söyle.",
+          "hedef": "36 çubuk, 27 cm"
+        },
+        {
+          "baslik": "Alçak alt kenarı yap",
+          "anlatim": "Her deliğe bir çubuk tak, altta 9 cm bırak. İşi ters çevir, kısa uçlar sana baksın. Ön, tabanın dış kenarı; arka, ortasıdır. Bir ucu sağa yatır: 1 çubuğun önünden, sonraki 1 çubuğun arkasından geçir, içeride bırak. Çevreyi böyle dolaş. Son iki uç için ilk çubukların dibini say, ilk kıvrımın altından geçir. Alt kenar alçak kalsın diye her kıvrımı tahtaya iyice bastır.",
+          "kontrol": "Tepsiyi düz çevirip masaya koydur ve kenardan bak. Bir yanda taban havada kalıyorsa o yandaki kıvrımları üstten çözgüyü çekerek sıkılaştırmasını söyle.",
+          "hedef": "Altta 9 cm; ön 1, arka 1"
+        },
+        {
+          "baslik": "Üç çubuğu yerleştir",
+          "anlatim": "Taban düz dursun, çözgüler yukarı baksın. İki doğal ve bir koyu çubuk al. Uçlarını yan yana üç aralığa, içeride 3 cm kalacak şekilde koy; koyu olan en solda olsun. Her birini mandalla çözgüye tuttur. Dördüncü mandalı koyu çubuğun girdiği aralığın solundaki çözgünün tepesine tak: burası tur başı.",
+          "kontrol": "Üç ucun üç ayrı ve ardışık aralıkta olduğuna bak. İkisi aynı aralıktaysa sağdakini bir sonraki aralığa kaydırmasını söyle.",
+          "hedef": "3 çubuk, 3 aralık"
+        },
+        {
+          "baslik": "Üçlü burguyla ilk tur",
+          "anlatim": "En soldaki çubuğu al, 2 çözgünün önünden ve 1 çözgünün arkasından geçir, öne çıkar. Bu üçlü burgudur. Şimdi en solda kalan çubuk sıradaki; o da ötekilerin üstünden aşarak 2 ön, 1 arka gitsin. Her adımda bir çözgü ilerlersin. İlk turda çubukları tahtaya bastır, çözgüleri dik tut. Tur başındaki mandala gelince durma, aynı düzenle ikinci tura geç; geçerken uçları tutan üç mandalı çıkar, tur başı mandalı kalsın.",
+          "kontrol": "Bir turu izleyip her seferinde en soldaki çubuğun alındığını gözle. Aynı çubuk iki kez üst üste kullanıldıysa o iki geçişi geri alıp soldakinden başlatmasını iste.",
+          "hedef": "2 ön, 1 arka"
+        },
+        {
+          "baslik": "Çizgileri denetle",
+          "anlatim": "36 çözgü 3'e tam bölünür. Bu yüzden koyu çubuk her turda aynı çözgülerin önünden geçer ve koyu yerler üst üste binip 12 dikey çizgi olur. İkinci turun sonunda dur ve bak: koyu parça, alttaki koyu parçanın tam üstünde mi? Doğruysa sürdür. Değilse kaydığı ilk yere kadar sök; genellikle bir çözgü atlanmıştır.",
+          "kontrol": "Dışarıdan döndürerek koyu parçaları birlikte sayın. Çizgi basamak gibi sağa kayıyorsa kaymanın başladığı çözgüyü bulup oradan yeniden ördür.",
+          "hedef": "12 koyu çizgi"
+        },
+        {
+          "baslik": "Çubuk bitince değiştir",
+          "anlatim": "Çubukların kalan boylarını önceden karşılaştır. Birlikte biteceklerse ilk ikisini daha erken değiştirerek eklerin arasına en az 5 çözgü koy. Her eski çubuğu en az 6 cm pay varken bir çözgünün arkasında bırak. Aynı renk yeni çubuğun ucunu aynı aralığa, eskinin hemen üstüne sok; içeride 3 cm kalsın. Yeni çubuk aynı aralıktan öne çıkıp eskinin yolunu sürdürür. Rengi karıştırma: koyunun yerine koyu, doğalın yerine doğal gelsin. İki eki yan yana yapma, araya en az 5 çözgü koy.",
+          "kontrol": "Ek yerine önce dıştan, sonra içten bakın. Dışta uç görünüyorsa iki ucu da içeri çekip aynı aralıktan geçirmesini söyle.",
+          "hedef": "Aynı aralık, aynı renk"
+        },
+        {
+          "baslik": "Kenarı 4 cm'ye çıkar",
+          "anlatim": "Yaklaşık 10 tur ör. Her iki turda bir parmaklarınla sıraları aşağı bastır ve ölç. Çözgüler tabana dik dursun; geniş tepside kenar kolayca dışa açılır. Bir yana ağırlık verirsen kenar dalgalanır, bu yüzden işi sık sık çevir. 4 cm'ye gelince tur başındaki mandalın altında dur.",
+          "kontrol": "Cetveli dört ayrı yerde dik tutup yüksekliği okuyun. Kenar dışa yatmışsa çözgüleri içe iterek birkaç geçişi daha sıkı ördür.",
+          "hedef": "Kenar 4 cm"
+        },
+        {
+          "baslik": "Uçları sakla, çözgüyü ıslat",
+          "anlatim": "Üç örgü çubuğunu 5 cm bırakıp kes. Bizi bir çözgünün yanından aşağı 3 cm it; ucu kendine değil masaya baksın, elini uzak tut. Bir ucu bu yola sok. Öteki ikisi için sonraki iki çözgüyü kullan. Mandalları çıkar. Dik duran çözgülerin üstüne ıslak havlu sar ve 15 dakika beklet; tahtayı uzun süre suda bırakma, kabarır.",
+          "kontrol": "Son turun bittiği yerde uçların kaybolup kaybolmadığına bak. Üst sıra orada çıkıntı yapıyorsa ucu çekip bir çözgü ötede yeniden sokmasını iste."
+        },
+        {
+          "baslik": "Üst kenarı 1-2-1 ile çevir",
+          "anlatim": "Artık ön tepsinin dışı, arka içidir. Bir çözgüyü sağa kıvır: 1 çözgünün arkasından, 2 çözgünün önünden, 1 çözgünün arkasından geçir ve ucu içeride bırak. Yandakiyle devam et. İlk iki kıvrımı biraz kabarık bırak. Son dört uçta dik komşuların yerine yatmış olanların dibini say ve kabarık kıvrımların altından geçir. Bütün çevreyi başparmağınla bastırıp eşitle.",
+          "kontrol": "Kenarın dışında her kıvrım iki çözgü boyunca uzanmalı. Bir uç içeri değil dışarı bakıyorsa son arka geçişi unutulmuştur; ucu sıradaki aralıktan içeri aldır.",
+          "hedef": "Arka 1, ön 2, arka 1"
+        },
+        {
+          "baslik": "Kurut ve kullan",
+          "anlatim": "Tepsiyi düz yerde, güneşten uzakta 24 saat kurut. Kuruyunca gözlüğü tak; içteki ve alttaki uçları, dayandıkları çözgüden 0,5 cm sonra kes, uç yere baksın. İçini hafif nemli bezle değil kuru havluyla sil. Meyve, mektup ya da kuru eşya için kullan. Dolu tepsiyi kenarından değil, iki elinle tabanından tut; kaynar içecek taşıma.",
+          "kontrol": "Boş tepsiyi tabanından kaldırıp altını göstersin. Altta batan bir uç varsa yeniden kırpmasını ama dayandığı çözgüden kısa kesmemesini söyle.",
+          "hedef": "25 cm taban, 4 cm kenar"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-oval-ekmeklik",
+      "foto": true,
+      "baslik": "Ekmeklik biçimli oval sepet",
+      "alt": "Dekoratif oval rattan sepet: taban 26 × 12 cm, duvar 7 cm; iki oturuma böl, 24 saat kurut",
+      "seviye": "İleri",
+      "sure_dk": 360,
+      "renk": "#D0A860",
+      "kategori": [
+        "rattan",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Taban için 4 mm yuvarlak rattan çubuk: 2,2 m",
+        "Çözgü için 3 mm yuvarlak rattan çubuk: 8,5 m",
+        "Örgü için 2,5 mm yuvarlak rattan çubuk: 44 m, 3-4 m'lik parçalar",
+        "Yan keski ve koruyucu gözlük",
+        "Biz ve altına koymak için kalın tahta parçası",
+        "Düz ağızlı pense",
+        "Cetvel ve kurşun kalem",
+        "Mandal: 4 adet, en az ikisi ayrı renkte",
+        "Çözgüleri toplamak için pamuk ip: 80 cm",
+        "Leğen, ılık su ve 2 havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kes, işaretle, ıslat",
+          "anlatim": "Gözlükle çalış; kesilen uç yere baksın, parmakların keskiden uzak olsun. 4 mm çubuktan 14 cm'lik 7 kısa ve 28 cm'lik 3 uzun parça kes. Kısaların ortasını, 7 cm'yi işaretle. Uzunların ortasını da işaretle, sonra ortadan iki yana 2,3 cm arayla üçer çizgi daha çek: 7 işaret olur. 3 mm çubuktan 26 cm'lik 30 çözgü kes, kuru beklet. Kalınları 45 dakika, ilk oturumda kullanacağın örgü çubuklarını 25 dakika ılık suda tut. Sıcak su kullanma ve yere damlayan suyu hemen kurula.",
+          "kontrol": "Uzun çubukları yan yana koydurup yedi işaretin hizasına bak. İşaretler kayıksa ortadan başlayarak yeniden ölçtür.",
+          "hedef": "7 kısa, 3 uzun, 30 çözgü"
+        },
+        {
+          "baslik": "Oval iskeleti kur",
+          "anlatim": "Yedi kısa çubuğu tahtanın üstünde tek tek yar: bizi orta işarete dik batır, 1,5 cm'lik yarık açılana dek çubuk boyunca oynat. Parmakların uçtan 3 cm uzakta olsun, avucunda delme. Uzun üç çubuğun birer ucunu çapraz kes ve yan yana, yassı hâlde yarıklardan geçir. Kısa çubukları işaretlerin üstüne, 2,3 cm arayla diz. İskelet balık kılçığına benzer.",
+          "kontrol": "Tepeden görüntü iste; kısalar uzunlara dik ve eşit aralıklı durmalı. Uçtaki kısa çubuk işaretten kaymışsa parmakla yerine ittir.",
+          "hedef": "7 kısa, 2,3 cm arayla"
+        },
+        {
+          "baslik": "Kovalama örgüsünü başlat",
+          "anlatim": "Uçtaki üçlüyü şimdilik tek kol say: 14 kısa uç ve 2 üçlü, 16 kol. A çubuğunun ucunu orta kısa kolun altına koy, sağa doğru bir üst, bir alt giderek turla. Başladığın kolun bir öncesinde dur, renkli mandal tak. B çubuğunu A'nın başladığı kolun üstünden, sonrakinin altından, yani A'nın tersiyle başlat ve A'ya yetişmeden bir kol önce dur. Sonra yine A gider. İkisi birbirini kovalar ama hiç geçmez.",
+          "kontrol": "Bir kolda A üstteyse B altta olmalı; yakından göstertip bak. İki sıra aynı yandan geçiyorsa B'yi başa kadar söküp bir kol kaydırarak başlatmasını söyle.",
+          "hedef": "16 kol, iki çubuk A ve B"
+        },
+        {
+          "baslik": "Uçları aç, tabanı tamamla",
+          "anlatim": "A ve B ikişer tur dönünce uçlardaki üçlüleri ayır, yelpaze gibi aç: 20 kol olur, sayı yine çift, düzen bozulmaz. Kovalamayı sürdür. Biten çubuğu bir kolun altında bırak, yenisinin ucunu aynı kolun altına koy. Uzun kenarlarda çubuğu gevşek, uçların dönüşünde sıkı tut. Taban 26 × 12 cm olunca A ve B'yi 5 cm bırakıp kes, bizle komşu kolların yanına sok; bizi masaya doğru it, elini önünden çek. İlk oturum burada biter. İkinci oturumun başında çözgüleri 30 dakika, bu oturumda kullanacağın örgü çubuklarını 25 dakika ılık suda beklet. Tabanı ıslak havluya sar.",
+          "kontrol": "Tabanı masaya koydurup dört yanına bastırmasını iste. Pervane gibi bükülmüşse ıslatıp ters yöne çevirmesini ve düz, ağır bir şeyin altında yarım saat tutmasını söyle.",
+          "hedef": "Taban 26 × 12 cm"
+        },
+        {
+          "baslik": "30 çözgüyü dağıt",
+          "anlatim": "Gözlükle, 20 kolun taşan uçlarını örgünün dibinden kes. Çözgülerin birer ucunu çapraz kes. Dağılım şöyle: uzun kenarlardaki iç 10 kısa kolun yanına 1'er, dört köşedeki kısa kolların ve uçlardaki 6 uzun kolun her birine, iki yanına birer tane olmak üzere toplam 2'şer çözgü koy. 10 + 8 + 12 = 30. Bizle kolun yanında 5 cm'lik yol aç, çözgüyü sok. Bizi iterken tutan elin yanda, ucundan uzakta olsun.",
+          "kontrol": "Çözgüleri bölüm bölüm saydır: kenarlar, köşeler, uçlar. Toplam 30 değilse önce dört köşe koluna baktır, eksik çoğunlukla oradadır.",
+          "hedef": "10 + 8 + 12 = 30"
+        },
+        {
+          "baslik": "Çözgüleri dikleştir",
+          "anlatim": "Her çözgüyü taban kenarında penseyle hafifçe ez, sonra yukarı bük. Çubuk çatırdıyorsa dur, ıslak havluyla 5 dakika sar. Uzun uçlar yüzüne gelmesin, sepeti kendinden biraz uzağa koy. Hepsi dikilince tepelerini pamuk iple gevşek bir demet yap. Uçlardaki çözgüler dışa yelpaze gibi açılmak ister; onları da demete al.",
+          "kontrol": "Uzun kenara karşıdan bakın: çözgüler tarak dişi gibi aralıklı ve dik olmalı. İkisi birbirine yaslanmışsa dipte parmakla aralatıp ipi gevşettir."
+        },
+        {
+          "baslik": "Üç tur üçlü burgu",
+          "anlatim": "Uzun kenarda başla. Üç çubuğun ucunu yan yana üç aralığa koy, mandalla tut. En soldaki çubuk 2 çözgünün önünden, 1 çözgünün arkasından geçip öne çıkar; sonra sıra yeni en soldakine gelir. 3 tur dön; ikinci tur başlangıca varınca mandalları çıkar. Oval uçlarda her geçişten sonra dur ve çözgüyü dik konuma getir. Tur bitince ipi çöz, üç ucu 5 cm bırakıp kes ve bizle ayrı çözgülerin yanına sok, elini bizin yolundan çek.",
+          "kontrol": "Burgunun tabana değdiği yeri çepeçevre gezdirsin. Arada ışık görünüyorsa o bölümde çubuğu aşağı bastırarak yeniden örmesini iste.",
+          "hedef": "3 tur, boşluksuz"
+        },
+        {
+          "baslik": "Duvarı kovalamayla ör",
+          "anlatim": "30 çözgü çift sayıdır; tek çubukla düz örgü her turda aynı yere düşer. Bu yüzden yine A ve B kullan. A'yı bir çözgünün arkasından başlat, bir ön bir arka turla, başladığın yerin bir çözgü öncesinde dur. B'yi A'nın tersiyle başlat, A'ya bir çözgü kala dur. Duran çubuğu her seferinde kendi renkli mandalıyla tuttur, sırayla sürdür. Biten çubuğu bir çözgünün arkasında bırak, yenisini aynı yerden ekle. Çözgüleri dışa azıcık yatır; duvar 7 cm olsun.",
+          "kontrol": "Duvarın iki uzun yanını sırayla ölçtür ve A ile B'nin hâlâ ayrı mandalda olduğuna bak. Biri ötekini geçtiyse desen çiftleşir; geçtiği yere kadar söktür.",
+          "hedef": "Duvar 7 cm"
+        },
+        {
+          "baslik": "Üst uçları hazırla",
+          "anlatim": "A ve B'yi uzun kenarda, birbirinin karşısına gelecek iki ayrı yerde bitir; böylece üst sıra dengeli görünür. 5 cm bırakıp kes ve bizle 3 cm aşağı sakla, bizin ucu masaya baksın, elini uzak tut. Kalan çözgü boyunu ölç: duvarın üstünde 14 cm dolayı olmalı. Sepeti ters çevir, yalnız bu uçları 15 dakika suda beklet.",
+          "kontrol": "En kısa kalan çözgüyü bulup cetvelle ölçtür. Uçlardan biri 12 cm'den kısaysa bizle aynı yola 26 cm'lik yeni çözgü sokup eskisini kırptır.",
+          "hedef": "Üstte 14 cm"
+        },
+        {
+          "baslik": "Kenarı 2-1-1 düzeniyle bitir",
+          "anlatim": "Ön dış, arka iç yandır. Uzun kenarın ortasından başla. Bir çözgüyü sağa yatır: 2 çözgünün arkasından, 1 çözgünün önünden, 1 çözgünün arkasından geçir ve ucu içeride bırak. Sağa doğru çepeçevre sürdür. İlk üç kemerin altına kurşun kalem sığacak boşluk bırak. Son dört çözgüyü bu boşluklardan, ilk çözgülerin dibini dik çubuk gibi sayarak geçir. Oval dönüşlerde kemerleri biraz daha kısa çek.",
+          "kontrol": "Başlangıç ile bitişin birleştiği yeri yakından göstersin; kemer düzeni orada da aynı olmalı. Bir boşluk varsa son dört ucun 2 arka, 1 ön, 1 arka sayımını birlikte yineleyin.",
+          "hedef": "Arka 2, ön 1, arka 1"
+        },
+        {
+          "baslik": "Biçimi sabitle",
+          "anlatim": "Nemli sepeti düz masaya koy, uzun kenarları avuçlarınla paralel hâle getir, içine kuru havlu doldur. Havadar yerde 24 saat bekle. Sonra gözlüğü takıp içerideki kenar ve ek uçlarını dayandığı çözgüden 0,5 cm sonra kes, uç yere baksın. Sepet dekoratiftir: ekmeği çıplak koyma, içine temiz bir örtü serebilirsin. Mum koyma, ıslak yerde bırakma.",
+          "kontrol": "Tepeden çekilen görüntüde iki uzun kenarın dengeli olmasına bak. Bir yanı çökükse orayı nemlendirip havluyla içeriden destekleyerek yeniden kurutmasını söyle.",
+          "hedef": "Oval, 7 cm duvar"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-gazete-rulosu",
+      "foto": true,
+      "baslik": "Gazete rulosundan küçük sepet",
+      "alt": "Önce 40 kâğıt rulo sarılır, sonra 14 cm çaplı, 7 cm yüksek sepet; tutkal kuruması ayrıca 13 saat",
+      "seviye": "Başlangıç",
+      "sure_dk": 240,
+      "renk": "#8E9AA3",
+      "kategori": [
+        "kagit-ip",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Gazete yaprağı, açık hâli en az 50 × 70 cm: 4 adet",
+        "3 mm düz metal örgü şişi, en az 40 cm: 1 adet, ruloları sarmak için",
+        "PVA tutkal: 100 ml",
+        "Su: 50 ml",
+        "3 mm oluklu mukavva: 15 × 30 cm",
+        "14 cm çapa yakın (13-14 cm), en az 8 cm yüksek, düz kenarlı kap: 1 adet, kalıp olarak",
+        "Geniş paket lastiği: 1 adet",
+        "Makas",
+        "Cetvel, kurşun kalem ve pergel",
+        "2 cm enli yassı fırça",
+        "Mandal: 4 adet",
+        "Tutkal karıştırmak için küçük kap",
+        "Ağırlık için 3-4 kalın kitap",
+        "Masayı ve kitapları korumak için 2 plastik poşet"
+      ],
+      "adimlar": [
+        {
+          "baslik": "40 şerit kes",
+          "anlatim": "Gazete yaprağını aç. Kısa yanı 50 cm, uzun yanı 70 cm olacak şekilde makasla düzelt. Uzun yanı ortadan ikiye kes, iki parça 50 × 35 cm olur. Her parçayı 10 cm enli 5 şeride ayır: 10 × 35 cm. Bir yapraktan 10, dört yapraktan 40 şerit çıkar. Makası yaprak üst üste kalınken zorlama; en çok iki katı birlikte kes, parmakların ağızdan uzak olsun.",
+          "kontrol": "Bir şeridi cetvelle iki yönden ölçtür. Eni 8 cm'den darsa rulo ince ve yumuşak olur; o şeridi yenilemesini söyle.",
+          "hedef": "40 şerit, 10 × 35 cm"
+        },
+        {
+          "baslik": "İlk ruloyu sar",
+          "anlatim": "Şeridi uzun kenarı sana paralel koy. Şişi sol alt köşeye eğik yatır: sol kenarı köşeden 1 cm yukarıda, alt kenarı köşeden 2 cm sağda kessin; şişin başı sol kenardan 6 cm dışarı taşsın. Köşeyi şişin üstüne kıvır, şişi senden uzağa doğru sıkıca yuvarla. Son köşeye nohut kadar tutkal sür, yapıştır, 10 saniye tut. Şişi başından tutup döndürerek çek. Rulo 35 cm dolayı uzun, 4-5 mm kalın çıkar. Şişin ucunu yüzüne doğru çekme.",
+          "kontrol": "Ruloyu iki ucundan tutup yatay göstersin. Ortadan bükülüyorsa gevşek sarılmıştır; sonrakinde şişi daha eğik değil, kâğıdı daha gergin tutmasını söyle.",
+          "hedef": "Rulo yaklaşık 35 cm"
+        },
+        {
+          "baslik": "Bütün ruloları hazırla",
+          "anlatim": "Kalan 39 şeridi aynı yönde sar. İlk birkaçı eğri olabilir, eğrileri örgüye ayır. En düzgün 17 ruloyu çözgü, yani dik iskelet için seç; kalan 23'ü örgü için. Bir ucu öbüründen biraz geniş olur; bu iyi, ekleme böyle yapılır. Yapışan köşeler 15 dakika kurusun.",
+          "kontrol": "Çözgü ve örgü ruloları iki demette göstersin, dik demeti saydır. İçlerinde açılan rulo varsa köşesine yeniden tutkal sürüp mandalla tutturt.",
+          "hedef": "17 çözgü, 23 örgü"
+        },
+        {
+          "baslik": "Çözgüleri tabana yapıştır",
+          "anlatim": "Pergeli 7 cm aç, mukavvaya 14 cm çaplı iki daire çiz ve makasla kes. Pergelin sivri ucu parmağına değil mukavvaya gelsin. Bir dairenin kenarını 2,6 cm arayla 17 yerden işaretle, son aralık biraz dar kalabilir. İşaretlerden merkeze doğru 4 cm'lik çizgi çek. Her çizgiye tutkal sürüp bir rulonun ucunu 4 cm yatır, kalanı dışarı uzansın. Üste bol tutkallı ikinci daireyi kapat. Poşet ve kitap koyup 1 saat beklet.",
+          "kontrol": "Kitabı koymadan önce tepeden bak: güneş ışınları gibi 17 rulo olmalı. İki rulo dipte üst üste geldiyse tutkal ıslakken yana kaydırmasını iste.",
+          "hedef": "17 çözgü, 4 cm içeride"
+        },
+        {
+          "baslik": "Ruloları kalıba kaldır",
+          "anlatim": "Kitapları al, tutkalın tuttuğunu bir ruloyu hafifçe oynatarak dene. Kalıp kabını tabanın ortasına koy. Ruloları mukavvanın dibinden yukarı kıvır, kaba yasla, hepsini paket lastiğiyle çevrele. Kırılma yeri tabanın tam kenarında olsun. Kap daireden küçükse aradaki 1-2 mm boşluk sorun değildir.",
+          "kontrol": "Yandan bakıp ruloların kaba değerek dik çıktığını gör. Biri yana eğikse lastiği gevşetip aralığın ortasına çektir.",
+          "hedef": "17 dik rulo"
+        },
+        {
+          "baslik": "Örmeye başla, rulo ekle",
+          "anlatim": "Örmeye rulonun dar ucundan başla. Ruloyu parmağınla yassılt, ama geniş ucunun son 5 cm'sini yuvarlak bırak; ek oraya girecek. Dar uca tutkal sür, bir çözgünün iç yanına, tabana yakın yapıştır; çözgüyü dıştan kaba doğru 30 saniye bastır. Sağa doğru bir çözgünün önünden, birinin arkasından geç. 17 tek sayı olduğundan ikinci turda sıra kendiliğinden değişir. Rulonun son 3 cm'si kalınca yeni rulonun dar ucuna tutkal sür, eskisinin içine 2,5 cm sok ve 10 saniye sık. Örmeyi sürdür.",
+          "kontrol": "Ek yerinin düz ve sıkı olduğuna yakından bak. Ek tam bir çözgünün dönüşüne denk gelip açılıyorsa eski rulonun son 5 cm'sini örgüden geri aldır, ucundan 2 cm kestir ve 2,5 cm'lik eki iki çözgü arasında yeniden yaptır.",
+          "hedef": "Ek 2,5 cm"
+        },
+        {
+          "baslik": "7 cm yüksel",
+          "anlatim": "Düz örgüyü 14 sıra dolayı sürdür; duvar 7 cm olsun. Her sırayı parmağınla aşağı bastır, ama ruloyu çekip germe, kâğıt ezilir ve ağız daralır. Lastik önüne gelince yukarı kaydır. 7 cm'de başladığın çözgünün üstünde dur, lastiği ve kabı çıkar. Son ruloyu bir çözgünün iç yanında kes, ucunu tutkalla içeri yapıştır, mandalla 10 dakika tut.",
+          "kontrol": "Cetvelle üç yerden ölçtür. Duvar bir yanda alçaksa oradaki sıraları tırnakla yukarı aldırıp ötekileri bastırt; ruloyu ortadan kesip yama yapmasın.",
+          "hedef": "14 sıra, 7 cm"
+        },
+        {
+          "baslik": "Üst kenarı kıvır",
+          "anlatim": "Çözgülerin üstte kalan boyunu 5 cm bırakıp kes, uçlarını yassıltıp sivrilt. Bu düzende en üst sıranın dışında duran çözgü içe, içinde duran dışa kıvrılır. Kıvırdığın ucu, o yüzde üstten üçüncü ve beşinci sıranın altından geçir. Şişin ucunu duvara yatık tutup sıraları hafifçe kaldırarak yol açabilirsin; öteki elini ucun önünden çek. Ucu sokmadan önce azıcık tutkal sür. Bir içe, bir dışa çepeçevre bitir.",
+          "kontrol": "Kenarda bir içe bir dışa düzenini say. Yan yana iki uç aynı yöne gidiyorsa ilkini çıkarıp en üst sıranın hangi yüzünde durduğuna baktır; 17 tek olduğundan yalnız başlangıçta bir çift olabilir.",
+          "hedef": "3. ve 5. sıranın altından"
+        },
+        {
+          "baslik": "Tutkalla sertleştir",
+          "anlatim": "Küçük kapta 50 ml tutkalı 50 ml suyla karıştır. Sepeti poşetin üstüne koy, fırçayla içini ve dışını ince bir kat sür; damla birikmesin. Fırçayı hemen suyla yıka. Biçimi bozulduysa ıslakken elinle yuvarlat. 12 saat kurut. Bu sepet kuru ve hafif eşya içindir; suyla yıkama, içine mum koyma, ısıtıcıya yaklaştırma.",
+          "kontrol": "Kuruduktan sonra tabanın kenarına ve ağzına bastırmasını iste, sesini ve esnemesini sor. Yumuşak kalan yer varsa bir ince kat daha sürdürüp bir gece beklettir.",
+          "hedef": "50 ml tutkal, 50 ml su"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-kagit-ip-altlik",
+      "foto": true,
+      "baslik": "Örgülü kâğıt ip altlık",
+      "alt": "Üç kâğıt ipten saç örgüsü, sonra sarmal dikiş: 15 cm çapında altlık, 12 saat baskıda kalır",
+      "seviye": "Başlangıç",
+      "sure_dk": 120,
+      "renk": "#BFA27A",
+      "kategori": [
+        "kagit-ip",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Bükümlü kâğıt ip, 4 mm kalın: 9 m, 3 m'lik 3 parça olarak kesilecek",
+        "İpin renginde sağlam dikiş ipliği: 6 m",
+        "Sivri uçlu kalın dikiş iğnesi: 1 adet",
+        "Makas",
+        "Mezura",
+        "Cetvel",
+        "Kâğıt bant",
+        "Mandal: 2 adet",
+        "Ağırlık için 3 kalın kitap",
+        "Kitap altına koymak için 2 temiz kâğıt yaprağı"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Üç uzun ip hazırla",
+          "anlatim": "Mezurayla ölçüp makasla 3 m'lik 3 parça kes. Keserken parmaklarını makasın ağzından uzak tut. Kesmeden önce kesim yerine bant sar ve bandın ortasından kes; kâğıt ipin bükümü açılmaz. Üç ucu yan yana, üst üste bindirmeden diz, 2 cm aşağıdan dikiş ipliğiyle 5 kez sıkıca sar ve iki düğüm at. Bu ucu kâğıt bantla masanın kenarına yapıştır. Elini kuru tut, kâğıt ip suyla yumuşar.",
+          "kontrol": "Bağlı uca yakından bak: ipler yassı, üçü yan yana olmalı. Biri ötekinin üstüne binmişse sargıyı çözüp yeniden dizdir.",
+          "hedef": "3 ip, 3 m"
+        },
+        {
+          "baslik": "Uzun uçları topla",
+          "anlatim": "3 m'lik ipler birbirine dolanır. Her ipi serbest ucundan başlayarak elinin dört parmağına sekiz çizer gibi dola, ortasını kendi ipiyle bir tur sar. Bağlı uçtan 40 cm'lik bölüm açık kalsın. Üç küçük yumağın olur. Örerken gerektikçe her yumaktan biraz ip çek.",
+          "kontrol": "Yumaklardan birini çektirip ipin kolay açılıp açılmadığını göstersin. Düğüm oluyorsa yumağı içten değil dış ucundan açılacak biçimde yeniden sardır.",
+          "hedef": "3 yumak"
+        },
+        {
+          "baslik": "Saç örgüsünü başlat",
+          "anlatim": "Sağdaki ipi ortadakinin üstünden geçir; artık ortadaki odur. Sonra soldaki ipi ortadakinin üstünden geçir. Sağ, sol, sağ, sol diye sürdür. Her geçişten sonra dıştaki iki ipi yana doğru çekip örgüyü sıkıştır. İpler kendi çevresinde dönmesin, örgü yassı kalsın. Örgünün eni yaklaşık 1 cm olur.",
+          "kontrol": "İlk 10 cm'yi cetvelin yanında göstersin; en her yerde birbirine yakın mı? Örgü yuvarlak ip gibi bükülüyorsa ipleri çevirmeden yana çekmesini söyle.",
+          "hedef": "Örgü eni 1 cm"
+        },
+        {
+          "baslik": "180 cm örgü ör",
+          "anlatim": "Örgü uzadıkça masaya bantladığın yeri çöz ve yeni bölümü bantla, hep 20-30 cm önünde çalış. Ara verirken son yere mandal tak. Örgü mezurayla 180 cm olunca dur. Örmek ipi kısalttığı için 3 m ipten yaklaşık 220 cm örgü çıkar, sonda pay kalır. 180 cm'de örgüyü iplikle 5 kez sar, düğümle ve 1 cm ötesinden kes.",
+          "kontrol": "Örgüyü masaya zikzak serdirip gevşek yer ara. Bir bölüm gevşekse o noktaya kadar açtırıp aynı gerginlikle yeniden ördür; sonradan çekmek düzeltmez.",
+          "hedef": "Örgü 180 cm"
+        },
+        {
+          "baslik": "Merkezi kıvır ve dik",
+          "anlatim": "İğneye 80 cm iplik tak, ucunu düğümle. İğneyi hep parmaklarından uzağa it, bırakınca kâğıt banda sapla. Örgünün başındaki iplikle sarılı 2 cm'lik ucu arkaya katla. Örgüyü yassı hâlde, dar kenarı kenarına değecek şekilde kendi çevresinde küçük bir salyangoz gibi döndür. Arka yüzden, iç turun kenarından bir ip ve dış turun kenarından bir ip yakalayıp ipliği çek. Merkezde her 0,5 cm'de bir dik.",
+          "kontrol": "Ön yüzden bak: ortada delik ya da tümsek olmamalı. Delik kalmışsa ilk iki turu söktürüp başlangıcı daha sıkı kıvırt.",
+          "hedef": "0,5 cm'de bir dikiş"
+        },
+        {
+          "baslik": "Sarmalı düz büyüt",
+          "anlatim": "İlk iki turdan sonra dikişleri 1 cm arayla at. İşi masadan kaldırmadan dik; elinde dikersen kâse gibi çukurlaşır. Örgüyü dış turun çevresine gerginlik vermeden yasla, köşelenirse parmağınla yuvarlat. İplik 10 cm kalınca arkada aynı yere iki küçük dikiş atıp düğümle, yeni 80 cm'lik iplik tak. Dikişler yalnız arka yüzde görünsün.",
+          "kontrol": "Masa hizasından yandan görüntü iste. Kenarlar yukarı kalkıyorsa örgü çekilerek dikiliyordur; son turu söküp daha bol yatırmasını söyle.",
+          "hedef": "Yassı sarmal"
+        },
+        {
+          "baslik": "Ucu altta bitir",
+          "anlatim": "180 cm örgü yaklaşık 7 tur ve 15 cm çap yapar. Son 3 cm'yi yavaşça alta kaydır ki dış kenarda basamak kalmasın. Bağlı ucu arka yüze yatır, çevresinden 6-8 sık dikişle tuttur, iki düğüm at ve ipliği kes. Cetveli iki yönde koyup çapı ölç; iki ölçü arasında 0,5 cm fark sorun değildir.",
+          "kontrol": "Önce ön yüzü, sonra arkadaki bitişi göstersin. Uç önden görünüyorsa son dikişleri söküp ucu bir parmak içeri kaydırmasını iste.",
+          "hedef": "Çap 15 cm"
+        },
+        {
+          "baslik": "Baskıda düzleştir",
+          "anlatim": "Altlığı iki temiz kâğıt yaprağının arasına koy, üstüne üç kitap diz. 12 saat bekle, ıslatma. Sonra ön yüze çıkmış kâğıt tüylerini makasla dipten kırp. Kupa ve küçük vazo altına uygundur. Suda bırakma, ateşin yanına koyma; üstüne sıvı dökülürse ovma, hemen havluyla bastırarak al ve altlığı havada kurut.",
+          "kontrol": "Altlığı masaya koyup kenarını parmakla bastırtarak sallanıp sallanmadığına bak. Bir kenar kalkıyorsa ters yüzünü üste getirip bir gece daha baskıda tuttur.",
+          "hedef": "12 saat baskı"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-kraft-serit-kutu",
+      "foto": true,
+      "baslik": "Kraft şeritten saklama kutusu",
+      "alt": "Tek kraft yaprağından hasır örgülü kare kutu: taban 12 × 12 cm, duvar 8 cm; yalnız halka ekleri yapıştırılır",
+      "seviye": "Başlangıç",
+      "sure_dk": 150,
+      "renk": "#B08A5B",
+      "kategori": [
+        "kagit-ip",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Kraft kâğıt, 100-120 g/m² kalınlıkta: 100 × 70 cm, 1 yaprak",
+        "Makas",
+        "50 cm cetvel",
+        "Kurşun kalem",
+        "PVA tutkal: 10 ml",
+        "Mandal: 12 adet",
+        "Kâğıt bant: 50 cm",
+        "Tutkalı sürmek için kürdan: 2 adet"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Yaprağı şeritlere böl",
+          "anlatim": "Kâğıdı uzun kenarı yatay olacak şekilde ser. Cetvelle, uzun kenara paralel 8 cm arayla çizgi çek: 8 şerit çıkar, altta 6 cm artar. Her şerit 8 × 100 cm. Dördünü 40 cm ve 53 cm boyda, öteki dördünü 40 cm ve 40 cm boyda kes. 40 cm'lik şeritten 12 tane, 53 cm'lik şeritten 4 tane olur. Makası kâğıdın üstünde kaydır, tutan parmaklarını ağızdan uzak tut.",
+          "kontrol": "Uzun ve kısa şeritleri ayrı öbekte saydır. Kısalar 12 değilse kesilmemiş şeridi buldur: dört şerit 40 + 53 cm, öteki dördü 40 + 40 cm verir.",
+          "hedef": "12 kısa, 4 uzun"
+        },
+        {
+          "baslik": "Her şeridi dörde katla",
+          "anlatim": "8 cm enli şeridi boyuna ikiye katla, kat yerini cetvelin kenarıyla bastır ve aç. İki uzun kenarı orta çizgiye getirip katla, sonra ortadan bir daha kapat. Dört katlı, 2 cm enli sağlam bir şerit olur; açık kenarlar içeride kalır. 16 şeridin hepsini böyle katla. Katlar kabarırsa birkaç dakika cetvelin altında tut.",
+          "kontrol": "Birkaç şeridin enini ölçtürüp yan yana koydur. En 2 cm'yi aşıyorsa kenarların orta çizgiye tam değmediğini söyle, o şeridi yeniden katlat.",
+          "hedef": "16 şerit, 2 cm enli"
+        },
+        {
+          "baslik": "Tabanı hasır ör",
+          "anlatim": "6 kısa şeridi masaya dik ve yan yana koy, üst uçlarını bir hizada bantla. Yatay şeritlerden ilkini üst uçlardan 14 cm aşağıya koy: bir dik şeridin altından, birinin üstünden geçir, sağda ve solda eşit uç bırak. İkinci yatayı tersinden başlat. Böylece 6 yatay şeridin hepsini yerleştir ve birbirine sıkıca it. Ortada 12 × 12 cm dama deseni olur, dört yana 14 cm'lik uçlar uzanır. Bandı çöz.",
+          "kontrol": "Karenin iki kenarını ve bir köşeden köşeye uzunluğunu ölçtür; çapraz 17 cm'ye yakın olmalı. Şeritler arasında boşluk varsa kenardan ortaya doğru parmakla ittir.",
+          "hedef": "Taban 12 × 12 cm"
+        },
+        {
+          "baslik": "Uçları yukarı kır",
+          "anlatim": "Dört köşeye birer mandal tak, dama dağılmasın. Cetveli tabanın bir kenarına, son şeridin tam dışına daya ve o yandaki 6 ucu cetvelin üstünden yukarı kıvırıp bastır. Dört kenarı böyle yap, uçları geri bırak. Şimdi 24 uç yarı açık bir kutu gibi yukarı bakar. Kıvrımı şeridin ortasından değil, taban çizgisinden yap.",
+          "kontrol": "Kıvrımların düz bir çizgide olduğunu tepeden gör. Biri içeride kırılmışsa parmakla açtırıp cetveli yeniden taban kenarına dayat.",
+          "hedef": "24 uç yukarıda"
+        },
+        {
+          "baslik": "İlk halkayı geçir",
+          "anlatim": "53 cm'lik bir şeridi al. Tabanın içinden bak: son sırada üstte görünen ucun içinden, altta kalan ucun dışından geç. Yani tabandaki düzenin tersini yap, dama duvarda sürer. Bir kenarın ortasından başla, dört yanı dolaş. Köşeye gelince oradaki mandalı çıkar ve şeridi parmağınla dik kır. Uçları 4-5 cm üst üste bindir. Bindirme boyunca iki katı aynı örgü yolundan geçir, dışta kalan kesik ucu bir dik şeridin arkasına getir. İki kat arasına kürdanla tutkal sür, mandalla 10 dakika tut.",
+          "kontrol": "Köşelere yakından bak: iki komşu uçtan biri içte, biri dışta olmalı. İkisi de aynı yandaysa kenarın başına kadar çıkarıp bir uç kaydırarak yeniden geçirt.",
+          "hedef": "Halka çevresi 48-49 cm"
+        },
+        {
+          "baslik": "Dört halkayla yükselt",
+          "anlatim": "İkinci halkayı birincinin tersine, bir içten bir dıştan geçir; başlangıcını başka bir kenarda yap ki ekler üst üste gelmesin. Üçüncü ve dördüncüyü de ekle. Her halkayı alttakine değene kadar it, dik uçları yukarı çekerek boşluğu al. Çalışırken üst kenarı mandallarla tut. Dört halka 4 × 2 = 8 cm duvar yapar, yukarıda 6 cm uç kalır.",
+          "kontrol": "Kutuyu döndürterek yükseklikleri ölçtür. Bir köşe dışa açılıyorsa halkayı o köşede fazla bol bırakmıştır; tutkal kurumadan ek yerini açıp 0,5 cm daha bindirmesini söyle.",
+          "hedef": "Duvar 8 cm, uçlar 6 cm"
+        },
+        {
+          "baslik": "Üst uçları kilitle",
+          "anlatim": "Üst kenardaki mandalları sırası geldikçe çıkar. En üst halkanın dışında duran 12 ucu içeri katla. Her biri iç yüzde aşağı inip yukarıdan üçüncü halkanın altından geçer; o halka iç yüzde görünür. 6 cm'lik uç tam üç halkayı kapatır. Ucu sivri kesersen kolay girer. Sonra en üst halkanın içinde duran 12 ucu dışa katla ve dış yüzde yine üçüncü halkanın altına sok. Ucu sokamazsan kürdanın yanıyla halkayı kaldır.",
+          "kontrol": "Üst kenarı yakından izle: her uç halkayı sarıp aşağıda kaybolmalı. Katlanan uç üst halkayı ezip eğdiyse geri çıkarıp kat yerini halkanın tam üst kenarına aldır.",
+          "hedef": "12 uç içe, 12 uç dışa"
+        },
+        {
+          "baslik": "Kutuyu köşelendir",
+          "anlatim": "Bütün uçları dipten biraz daha çek, boşluk kalmasın. Dört köşeyi başparmak ve işaret parmağınla dikine sık, tabanı içeriden düzelt. Üstünde kalan mandal varsa çıkar. Kutuyu masaya koy ve cetvelle üst ağzı ölç: 12 cm ile 13 cm arasında olmalı. Kutu iplik, kart, kablo gibi kuru ve hafif eşya içindir; ıslak ya da ağır şey koyma.",
+          "kontrol": "Kutuyu tepeden çekip ağzın kareye yakın olmasına bak. Baklava gibi yamuksa karşılıklı iki dar köşeden hafifçe bastırıp düzeltmesini söyle.",
+          "hedef": "Ağız 12-13 cm"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-halat-kase",
+      "foto": true,
+      "baslik": "Elde dikilen pamuk halat kâse",
+      "alt": "8 mm halat, sarma dikişiyle sarmal yükselir: taban 10 cm, ağız 16 cm, yükseklik 6 cm",
+      "seviye": "Başlangıç",
+      "sure_dk": 200,
+      "renk": "#E4D8C3",
+      "kategori": [
+        "halat",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Örgülü pamuk halat, 8 mm kalın: 5,5 m",
+        "Mumlu pamuk iplik, 0,8 mm, kontrast renkte: 18 m",
+        "Sivri uçlu kalın iğne, 6-7 cm, gözü ipliği alacak genişlikte",
+        "Yüksük",
+        "Makas",
+        "Kâğıt bant",
+        "Cetvel",
+        "Mandal: 3 adet"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Halatı ve ipliği hazırla",
+          "anlatim": "Halatın iki ucuna bant sar; kesik uç açılmasın. Halatı ayağının altına değil masanın soluna, gevşek bir yığın hâlinde koy. Mumlu iplikten 1 m kes, iğneye tek kat tak, uzun ucun sonuna iki kat düğüm at. İğneyi iten parmağına yüksük tak. İğneyi her zaman kendinden uzağa it, kullanmadığında halat yığınına değil bant rulosuna sapla ve çocuğun erişemeyeceği yerde tut.",
+          "kontrol": "Bantlı ucu ve iğnedeki düğümü göstersin. İplik iki kat takılmışsa tek kata çevirmesini iste; iki kat iplik dikişte dolanır.",
+          "hedef": "1 m iplik, tek kat"
+        },
+        {
+          "baslik": "Merkezi sar",
+          "anlatim": "Halatın bantlı ucunu 2 cm geri kıvır, yanına yasla. İğneyi kıvrılan iki halatın arasından geçirip düğümü araya gizle, ikisini delip üç kez üst üste dik. Halatı bu küçük çekirdeğin çevresine, masada düz yatacak şekilde döndür. İlk turu bir mandalla yerinde tut. Bu turu sonraki adımda dikeceksin. Bant görünüyorsa kıvrımın altına al.",
+          "kontrol": "Merkeze yakından bak: ortası kapalı, çekirdek yassı olmalı. Parmak ucu girecek kadar delik varsa üç dikişi söküp ucu daha kısa kıvırmasını söyle.",
+          "hedef": "2 cm kıvrım"
+        },
+        {
+          "baslik": "Sarma dikişini öğren",
+          "anlatim": "Sarma dikişi şudur: yeni turu eskisinin dışına yasla. İğneyi alttan yukarı, eski turdaki halatın yarısından geçirip üste çıkar. İpliği yeni halatın üstünden dışa aşır, altına döndür. İlk turda 1 cm ileride iğneyi yine alttan, eski halattan çıkar. Mandalı dikiş yaklaştıkça ilerlet ve ilk turu böyle tamamla. Sonraki turlarda dikiş aralığını 1,5 cm yap. İplik her seferinde yeni halatı eğik bir çizgiyle sarar. İşi sola döndürürken sen hep aynı yerde dik.",
+          "kontrol": "Dikişlerin eğimi ve aralığı aynı mı diye üstten bak. İğne eski halatın yalnız tüyünü yakalıyorsa daha derine, halatın ortasına batırmasını söyle.",
+          "hedef": "İlk turda 1 cm, sonra 1,5 cm aralık"
+        },
+        {
+          "baslik": "Tabanı 10 cm yap",
+          "anlatim": "Tabanı masada düz tutarak sarma dikişiyle turla. İğneyi alttan geçirmek için yalnız çalıştığın kenarı hafifçe kaldır. Yaklaşık 6 tur sonra çap 10 cm olur. İpliği çekerken halatı germe, yalnız iki tur birbirine değsin. Taban çukurlaşırsa halat fazla çekiliyordur; avucunla bastır ve sonraki turu daha bol yatır. Cetveli iki yönden koyarak ölç. İğnede 10 cm iplik kalırsa değiştirmek için sonraki adıma bak, sonra buraya dön.",
+          "kontrol": "Tabanı masa hizasından göstersin. Kenarlar yukarı kalkıyorsa son yarım turu söküp gerginliği azaltmasını, dalgalanıyorsa halatı biraz daha çekmesini söyle.",
+          "hedef": "Taban çapı 10 cm"
+        },
+        {
+          "baslik": "Biten ipliği değiştir",
+          "anlatim": "İğnede 10 cm iplik kalınca iki tur arasındaki son dikişin üstüne iki küçük dikiş at. Son dikişin halkasından iğneyi iki kez geçirip çekerek düğümle. İğneyi 2 cm boyunca halatın içinden yürüt, çıktığı yerde ipliği kes. Yeni 1 m ipliğin düğümünü iki turun arasına sakla ve aynı aralıkla sürdür. Toplamda 14-18 kez iplik takarsın.",
+          "kontrol": "Ek yerini önden ve alttan göstersin. Düğüm dışta kabarık duruyorsa iğnenin arkasıyla iki halatın arasına ittirmesini iste.",
+          "hedef": "İplik ucu 2 cm içeride"
+        },
+        {
+          "baslik": "Duvarı kaldırmaya başla",
+          "anlatim": "Taban bitince yeni turu artık dışa değil, son turun üstüne koy; ama tam tepesine değil, yarım halat, yani 4 mm dışarı kaydır. İşi dik tut, tabanın dış yüzü sana baksın. İğneyi içeriden dışarı, alttaki halattan geçir, ipliği yeni halatın üstünden içeri aşır. Aynı 1,5 cm aralığı koru. İlk duvar turunda halatı mandallarla yerinde tut, dikiş yaklaştıkça mandalı ileri al.",
+          "kontrol": "Kâseyi yandan göstersin: duvar tabandan yumuşak bir eğimle çıkmalı. Tur tam yanda kalıp taban büyüyorsa halatı bir parmak yukarı aldırıp yeniden diktir.",
+          "hedef": "Her tur 4 mm dışa"
+        },
+        {
+          "baslik": "Ağzı 16 cm'ye aç",
+          "anlatim": "Önceki adımda diktiğin ilk duvar turu dâhil, aynı kaydırmayla toplam 8 duvar turu yap. Her iki turda bir kâseyi masaya koy, uzaktan bak ve yüksekliği dört yandan ölç. Ağız dar kalıyorsa halatı biraz daha dışa koy; çok açılıyorsa tam üstüne koyup bir tur düz çık. Sonunda yükseklik 6 cm, ağız 16 cm olur. Halatın sonuna doğru 10 cm pay bırak.",
+          "kontrol": "Cetveli ağza koydurup çapı iki yönde okuyun. İki ölçü 1 cm'den fazla farklıysa uzun yandan hafifçe bastırıp yuvarlatmasını iste.",
+          "hedef": "8 tur, yükseklik 6 cm"
+        },
+        {
+          "baslik": "Ucu incelterek bitir",
+          "anlatim": "Son turu, duvarın başladığı yerin üstünde bitir. Halatı orada bantla sar, bandın içinden uzun ve eğik kes; makasın önünden parmaklarını çek. Eğik ucu alttaki tura yasla, 3 cm boyunca dikişleri 0,5 cm'ye sıklaştır ve ucu tamamen sar. İpliği iki kez düğümle, ucunu 2 cm halatın içinden yürütüp kes. Bant görünüyorsa üstüne birkaç sarma daha at.",
+          "kontrol": "Ağzın bittiği yeri yandan göstersin; kenar yavaşça alçalmalı. Basamak varsa ucu söküp daha uzun eğik kestirerek yeniden sardır.",
+          "hedef": "3 cm sık sarma"
+        },
+        {
+          "baslik": "Biçim ver ve dene",
+          "anlatim": "Kâsenin içini avucunla dışa doğru yuvarla, tabanını masaya bastır. İçine toka, anahtar ya da yumak koy. Halat sıvı tutmaz; ıslak şey koyma, içinde mum yakma. Dikilmemiş yer kalıp kalmadığını, iki tur arasına parmağını bastırarak çepeçevre dene. Açıklık bulursan orayı 30 cm iplikle, aynı sarma dikişiyle kapat.",
+          "kontrol": "Kâseyi ışığa tutup iki tur arasından ışık sızan yer var mı baksın. Uzun bir aralık varsa oraya 1 cm arayla ek dikiş attır.",
+          "hedef": "Boşluksuz dikiş"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-halat-saksi-kilifi",
+      "foto": true,
+      "baslik": "Dikişsiz halat saksı kılıfı",
+      "alt": "Halat turları 12 sütunda ipliklerle kilitlenir; 12 cm çaplı saksıya altı açık, 12 cm yüksek kılıf",
+      "seviye": "Orta",
+      "sure_dk": 150,
+      "renk": "#D9C7A3",
+      "kategori": [
+        "halat",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Örgülü pamuk halat, 10 mm kalın: 6 m",
+        "Mumlu pamuk iplik, 1 mm: 14 m, 110 cm'lik 12 parça kesilecek",
+        "Plastik ya da seramik saksı: üst çapı 12 cm, yüksekliği 11 cm; altlığının çapı da en çok 12 cm",
+        "İnce esnek karton (1 mm dolayı): 42 × 14 cm, kalıp için",
+        "Kâğıt bant",
+        "Makas",
+        "Cetvel ve kurşun kalem",
+        "Yün iğnesi, küt uçlu, gözü geniş: 1 adet",
+        "Mandal: 4 adet"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Silindir kalıbı yap",
+          "anlatim": "Kartonu 42 × 14 cm kes, parmaklarını makastan uzak tut. İlk dik çizgiyi sol kısa kenardan 2 cm içeriye çek, sağa doğru 3,4 cm arayla 11 çizgi daha çiz; sağda 2,6 cm kalır. Kartonu, çizgiler dışta kalacak şekilde yuvarla. İki kısa kenarı 1,2 cm bindirip içten ve dıştan bantla. Çapı 13 cm olan bir boru olur. Masaya dik koy, saksının borunun içine rahatça girdiğini dene.",
+          "kontrol": "Boruyu tepeden göstersin, ağzı yuvarlak olsun. İlk çizgi ile son çizginin arası ötekilerden 1 cm'den fazla farklıysa bindirmeyi düzelttir.",
+          "hedef": "Çap 13 cm, 12 çizgi"
+        },
+        {
+          "baslik": "12 ipliği yerleştir",
+          "anlatim": "Mumlu iplikten 110 cm'lik 12 parça kes, her birini ortadan ikiye katlayarak orta noktasını bul. Orta noktayı bir çizginin en altına, kartonun dibine bantla. Bir yarısını yukarı kaldırıp aynı çizgi boyunca kartona bantla: bu iç iplik. Öteki yarısını masanın üstüne dışa uzat: bu dış iplik. On iki çizgide aynısını yap. Artan 80 cm ipliği üst ve alt uçları sabitlemek için ayır.",
+          "kontrol": "Boruyu döndürtüp her çizgide bir ipin yukarıda, bir ipin masada olduğunu gör. İki yarı farklı uzunluktaysa bandı kaldırıp ortasını yeniden bulmasını söyle.",
+          "hedef": "12 çizgi, yarısı 55 cm"
+        },
+        {
+          "baslik": "İlk halat turunu yatır",
+          "anlatim": "Halatın iki ucuna bant sar. Bir ucu iki çizginin arasına, borunun dibine daya ve küçük bir bantla kartona tuttur. Halatı sağa doğru borunun çevresinde masaya değecek şekilde döndür. Halat iç ipliklerin önünden, dış ipliklerin üstünden geçer. Germeden, yalnız kartona değecek kadar sar. Turu bir mandalla kartonun kenarına değil, halatın iki kısmını birbirine tutturarak sabitle.",
+          "kontrol": "Dibi çepeçevre göstersin; halat masadan kalkmamalı. Kartonu oval yapacak kadar sıkıysa gevşetip boruyu yeniden yuvarlatmasını iste.",
+          "hedef": "1 tur, masaya değerek"
+        },
+        {
+          "baslik": "İplikleri çaprazla",
+          "anlatim": "Bir çizgide çalış. Dış ipliği yerden kaldır, halatın önünden yukarı al. İç ipliğin bandını sök. Halatın tam üstünde iki ipliği çaprazla: dış iplik, iç ipliğin sağından geçip kartona doğru gider; iç iplik öne gelir. İkisini zıt yönlere çek, halat aşağı sıkışsın. Şimdi ilk dış iplik arkada, ilk iç iplik öndedir. On iki sütunda da hep sağdan geç; çaprazın yönü değişirse sütun eğri görünür.",
+          "kontrol": "Bir sütunun çaprazını yakından göstersin; bir ip halatın önünü, öteki arkasını tutmalı. İkisi de öndeyse birini halatın üstünden kartona doğru aldırt.",
+          "hedef": "12 çapraz, aynı yön"
+        },
+        {
+          "baslik": "Tur tur yükselt",
+          "anlatim": "İlk turu tutan mandalı çıkar. Halatı başlangıç ucunun üstünden yumuşakça tırmandırıp ikinci tura geç. Halat her sütunda iki ipliğin arasına yatar: biri arkada, biri önde. Halatı koymadan önce öndeki ipliği dışa yatır. Üstünde aynı çaprazı yap ve sık. Her tur bir öncekinin tam tepesine otursun. Sıkılığı eşit tut. Her üç turda bir yüksekliği ölç: her tur yaklaşık 1 cm ekler.",
+          "kontrol": "Sütunlara karşıdan bak, dik inen bir zincir görünmeli. Sütun yana kayıyorsa iplikleri karton üstündeki çizgiye geri çektirip son çaprazı yeniden sıktır.",
+          "hedef": "Her tur 1 cm"
+        },
+        {
+          "baslik": "On ikinci turda bitir",
+          "anlatim": "12 tur dolunca yükseklik 12 cm olur. Halatı başladığın sütun aralığının üstünde bantla sar, bandı uzun eğik bir çizgiyle kes, parmaklarını makasın önünden çek. Eğik ucu alttaki tura yatır ve mandalla tut. Ucun iki yanındaki sütunları çaprazlayıp iyice sık. Halattan yaklaşık 60 cm artar.",
+          "kontrol": "Cetveli üç yerde dik tutturup boyu okuyun. Bitiş yerinde kenar 1 cm'den fazla yüksekse halatı biraz geriden, daha uzun eğimle kestir.",
+          "hedef": "12 tur, 12 cm"
+        },
+        {
+          "baslik": "İplikleri düğümle ve sakla",
+          "anlatim": "Her sütunda iki ipliği son turun üstünde iki kez üst üste düğümle, düğümü iç yana doğru it. Bantları sök, karton boruyu içe doğru büküp çıkar. Ayırdığın iplikten 45 cm kesip küt iğneye tak. İğneyi parmaklarından uzağa yönelt. İpliği eğik ucun yanındaki sütuna düğümle, iğneyi alttaki turun altından geçirerek ucu o tura 5 kez sar, düğümle ve mandalı al. Kalan iplik uçlarını iğneyle içten aşağıya doğru aynı sütundaki 3 çaprazın altından geçir ve dipten kes.",
+          "kontrol": "Kılıfın içini göstersin; düğümler içte, uçlar sütun boyunca saklı olmalı. Bir düğüm açılıyorsa ikisini birden değil, üçüncü bir düğüm atarak sıktırmasını söyle.",
+          "hedef": "Uçlar 3 çapraz altında"
+        },
+        {
+          "baslik": "Saksıya geçir",
+          "anlatim": "Kılıfı avucunla yuvarlaklaştır. Dipteki başlangıç ucunu hafifçe çekerek kontrol et. Oynuyorsa kalan 35 cm iplikle hemen üstündeki tura üç kez sararak bağla ve düğümle. Saksıyı altlığına koy, kılıfı üstünden geçir. Kılıfın altı açıktır, taşırken saksıyı altlığından tut. Pamuk su çeker: sulamadan önce kılıfı çıkar, saksının suyu süzülünce geri tak.",
+          "kontrol": "Saksı içindeyken yandan ve tepeden görüntü al. Kılıf saksıya takılıp inmiyorsa saksının dudağı 13 cm'den geniştir; daha dar saksıyla kullanmasını öner.",
+          "hedef": "12 cm saksı, 13 cm kılıf"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-jut-supla",
+      "foto": true,
+      "baslik": "Halka kenarlı jüt supla",
+      "alt": "Gizli dikişle 14 tur jüt halat ve 20 halkalı kenar; çapı yaklaşık 33 cm",
+      "seviye": "Orta",
+      "sure_dk": 240,
+      "renk": "#B79B6C",
+      "kategori": [
+        "halat",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Bükümlü jüt halat, 10 mm kalın: 8,5 m",
+        "Jüt renginde mumlu iplik, 0,8 mm: 14 m",
+        "Sivri uçlu kalın iğne, 7 cm: 1 adet",
+        "Yüksük",
+        "Makas",
+        "Kâğıt bant",
+        "Mezura",
+        "Cetvel ve kurşun kalem",
+        "Toplu iğne, iri başlı: 20 adet",
+        "Jüt tozu için maske: 1 adet",
+        "Masa örtüsü olarak eski çarşaf: 1 adet"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Çalışma yerini hazırla",
+          "anlatim": "Jüt lif döker: masaya eski çarşaf ser, pencereyi aç, tozdan rahatsız oluyorsan maske tak. Halatın iki ucuna bant sar. Mumlu iplikten 1 m kes, iğneye tek kat tak, ucuna iki düğüm at. Parmağına yüksük geçir. İğne ve iğneler sayılı kalsın: 1 dikiş iğnesi ve 20 toplu iğneyi bir bant parçasına saplı tut, çocuktan uzağa koy.",
+          "kontrol": "Uçlardaki bandı ve sayılı iğneleri göstersin. Halatın bükümü uçta açılıyorsa bandı 2 cm daha geriden, sıkıca yeniden sardır.",
+          "hedef": "20 toplu iğne sayılı"
+        },
+        {
+          "baslik": "Merkezi düz kıvır",
+          "anlatim": "Halatın ucunu 3 cm geri kıvır, bant altta kalsın. İki parçayı yan yana delip üç dikişle birleştir; bu katlı orta 1. tur sayılır. Halatı bunun çevresine masada düz yatarak iki tur daha döndür, 3. tur biter. Bu ilk turlarda iğneyi bir halattan ötekine yandan geçirip her 1 cm'de bir dik. İğne jütte zor ilerlerse yüksükle it, dirseğini masaya daya, karşı parmağını iğnenin çıkacağı yerden çek.",
+          "kontrol": "Merkezi önden göstersin, bant görünmemeli. Ortası yumurta gibi uzunsa sonraki turda uzun yanlarda halatı biraz çekmesini söyle; üç dört turda yuvarlanır.",
+          "hedef": "3 tur, 1 cm arayla dikiş"
+        },
+        {
+          "baslik": "Gizli dikişle büyüt",
+          "anlatim": "Gizli dikiş iki turun arasında kalır. İğneyi yeni halatın yan yüzünde, dikiş yönünde 1 cm yürüt ve çıkar. Tam karşısından eski halatın yan yüzüne gir, orada da 1 cm yürüt. Merdiven basamakları gibi bir yandan öbür yana geç. Üç dört dikişte bir ipliği dikiş yönünde çek; iki tur birbirine kapanır ve iplik kaybolur. İplik biterken araya iki küçük dikiş atıp düğümle, 1 m'lik yeni iplik tak ve düğümünü iki turun arasına sakla.",
+          "kontrol": "Üst yüzde dikiş aratma: iplik görünmemeli. Görünüyorsa iğneyi üstten değil halatın yan karnından geçirtip son birkaç dikişi yineletmesini söyle.",
+          "hedef": "Her basamak 1 cm"
+        },
+        {
+          "baslik": "14 tur, 28 cm",
+          "anlatim": "İşi masadan kaldırma, sen masanın çevresinde dönmek yerine suplayı döndür. Halatı doğal yerine bırak, çekme. Her turda çap 2 cm büyür; 7 turda 14 cm, 14 turda 28 cm olur. 7. turda dur, ters çevirip düzlüğünü dene. Kenar kalkıyorsa halat sıkı, dalgalanıyorsa boldur; son turu ona göre yeniden dik.",
+          "kontrol": "7. ve 14. turda masa hizasından yandan bak, çapı iki yönde okut. Düzlük bozuksa yalnız bozulan turu söktür, bütün işi söktürme.",
+          "hedef": "Çap 28 cm"
+        },
+        {
+          "baslik": "Çevreyi 20'ye böl",
+          "anlatim": "Mezurayı dış turun çevresine sar; 88 cm dolayı çıkmalı. Halatın 14. turu bitirdiği yere ilk toplu iğneyi tak. Buradan halatın ilerlediği yönde 4,4 cm arayla iğne diz; ilkiyle birlikte 20 iğne olur. Çevren 86 ya da 90 cm çıktıysa sayıyı 20'ye böl ve o aralığı kullan. İğneleri halatın yanına, merkeze doğru batır; uçları yukarı bakmasın.",
+          "kontrol": "Toplu iğneleri birlikte sayın. Son aralık ötekilerden 1 cm'den fazla küçük ya da büyükse son beş iğneyi azar azar kaydırarak farkı dağıttır.",
+          "hedef": "20 aralık, 4,4 cm"
+        },
+        {
+          "baslik": "Halkaları dik",
+          "anlatim": "Dikili turun bittiği yerden başlayıp kalan halata kurşun kalemle 7 cm arayla 20 işaret koy. Halatı dışa kavislendir: ilk işareti ikinci toplu iğnenin yerine getir, arada yarım daire gibi bir halka kalsın. O noktada halatı dış tura üç gizli dikişle bağla, toplu iğneyi çıkarıp banta geri sapla. Bağlantılar arasında ipliği kesmeden iğneyi dış halatın içinden sonraki toplu iğneye kadar yürüt. İplik 10 cm kalınca 2 küçük dikişle sabitle, düğümle ve kes. Yeni 1 m iplik takıp düğümünü halatların arasına gizle. Sonraki işareti sonraki iğneye bağla. Halkalar yatık ve düz dursun, dikili ayakta kalkmasın.",
+          "kontrol": "İlk üç halkayı cetvelle ölçtür; dışa 2,5-3 cm taşmalı ve birbirine benzemeli. Biri sivriyse işareti 0,5 cm geri alıp o ayağı yeniden diktir.",
+          "hedef": "Halka başına 7 cm halat"
+        },
+        {
+          "baslik": "Son halkayı kapat",
+          "anlatim": "Yirminci halka, ilk halkanın başladığı yere döner. Halatı 2 cm fazlayla bantla, bandın içinden eğik kes; elini makasın önünden çek. Ucu arka yüze kıvırıp dış tura 6-8 sık dikişle tuttur, ipliği düğümle ve 2 cm halatın içinde yürütüp kes. Çıkardığın toplu iğneleri say: 20 iğne ve 1 dikiş iğnesi yerinde olmalı.",
+          "kontrol": "Arkadaki bitişi yakından gör, sonra iğne sayısını sor. Sayı eksikse supla kullanılmadan önce halkaların arasını elle değil gözle, ışıkta arat.",
+          "hedef": "20 halka, 20 iğne"
+        },
+        {
+          "baslik": "Tıraşla ve düzelt",
+          "anlatim": "Pencere açıkken makası yüzeye yatık tut, uzun jüt tüylerini dibinden kırp; ucu kendinden uzağa baksın. Halkaları parmağınla tek tek yuvarlat. Suplayı temiz çarşafın içine silkeleme, dışarıda silkele. Kullanırken üstüne tabak koy, yiyecek doğrudan değmesin. Islak bezle ovma, hafifçe vurarak temizle, ateşten uzak tut.",
+          "kontrol": "Tepeden bütün suplayı göstersin ve çapı ölçtür; yaklaşık 33 cm olmalı. Bir halka içe çökmüşse ayağındaki dikişi bir ek dikişle sağlamlaştırt.",
+          "hedef": "Çap yaklaşık 33 cm"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    },
+    {
+      "id": "sepet-duvar-cebi",
+      "foto": true,
+      "baslik": "Ağzı renkli oval duvar sepeti",
+      "alt": "Halattan oval cep: taban 12 × 6 cm, duvar yüksekliği 14 cm; ağzı renkli iple sarılı, duvara asılır",
+      "seviye": "Orta",
+      "sure_dk": 210,
+      "renk": "#C46F4E",
+      "kategori": [
+        "halat",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Örgülü pamuk halat, 10 mm kalın, krem: 5,5 m",
+        "Krem mumlu iplik, 0,8 mm: 24 m",
+        "Kiremit rengi yün ya da pamuk ip, 3 mm kalın: 7 m",
+        "Sivri uçlu kalın iğne, 7 cm: 1 adet",
+        "Küt uçlu yün iğnesi, renkli ip için: 1 adet",
+        "Yüksük",
+        "Makas",
+        "Kâğıt bant",
+        "Cetvel ve mezura",
+        "Mandal: 4 adet",
+        "Duvarda hazır bir askı ya da sağlam kapı askısı: 1 adet"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Askı parçasını ayır",
+          "anlatim": "Halatın bir ucunu 1,5 cm boyunca bantla. Bu uçtan 35 cm ölç, ölçtüğün nokta ortada kalacak şekilde 3 cm boyunca bant sar ve bandın ortasından kes; parmakların makasın ağzından uzak dursun. Bu kısa parça askı olacak, bir yana koy. Uzun parçanın öteki ucunu da bantla. İğneye 1 m krem iplik tak, tek kat olsun, ucuna çift düğüm at. İtme parmağına yüksük geçir, iğneyi bırakınca bant rulosuna sapla.",
+          "kontrol": "İki halat parçasını yan yana göstersin, dört ucun da bantlı olduğuna bak. Bant kesimde sıyrıldıysa uç açılmadan yeniden sardır.",
+          "hedef": "Askı 35 cm"
+        },
+        {
+          "baslik": "Oval çekirdeği dik",
+          "anlatim": "Yuvarlak değil oval başlayacaksın. Uzun halatın ucundan 8 cm ölç ve oradan geri katla: yan yana iki düz çizgi olur, ucu da dönüşü de aynı hizada. İki halatı 1 cm arayla karşıdan karşıya dikerek birleştir; iğne iki halatın da ortasından geçsin. İğnenin çıktığı yanda parmak bulundurma, masanın üstünde it. Çekirdek 8 cm uzun, 2 cm enlidir.",
+          "kontrol": "Çekirdeğin düz bir çubuk gibi durduğunu gör. Yay gibi eğrilmişse bir yanda iplik fazla çekilmiştir; o yandaki iki dikişi gevşettir.",
+          "hedef": "Çekirdek 8 × 2 cm"
+        },
+        {
+          "baslik": "Tabana iki tur ekle",
+          "anlatim": "Halatı çekirdeğin çevresine masada düz yatırarak 2 tur döndür. İğneyi içteki halattan alttan üste çıkar, ipliği dıştaki halatın üstünden aşırıp altına getir ve 1,5 cm ileride yinele: sarma dikişi budur. Yuvarlak uçlarda dikişleri 1 cm'ye sıklaştır, düz yanlarda halatı çekme. Her tur boya da ene de 2 cm ekler; taban 12 × 6 cm olur. İplik 10 cm kalınca iki küçük dikiş atıp düğümle, ucu iki halatın arasına gizle, 1 m'lik yenisini tak.",
+          "kontrol": "Cetvelle boyu ve eni ayrı ayrı ölçtür. Uçlar yukarı kıvrılıyorsa dönüşlerde halatı daha bol koyarak o ucu yeniden diktir.",
+          "hedef": "Taban 12 × 6 cm"
+        },
+        {
+          "baslik": "Duvarı dik çık",
+          "anlatim": "Üçüncü turu tabanın en dış halatının tam üstüne koy, dışa kaydırma. Köşesiz ama belirgin bir dönüş için ilk turda halatı mandalla tut, dikiş yaklaştıkça mandalı ileri al. Tabanın dışı sana baksın. İğneyi alttaki halattan içeriden dışarı çıkar, ipliği üstteki halatın üstünden geçirip içeri döndür. Dikiş aralığı 1,5 cm. Bir tur yaklaşık 28 cm halat yer ve 1 cm yükseklik verir.",
+          "kontrol": "Sepeti dar ucundan göstersin; iki yan paralel yükselmeli. Duvar dışa yatıyorsa yeni turu yarım parmak içeri aldırıp son 10 cm'yi yeniden diktir.",
+          "hedef": "Tur başına 1 cm"
+        },
+        {
+          "baslik": "Arka yüzü düz tut",
+          "anlatim": "Uzun yanlardan birini arka seç, içine küçük bir bant parçası yapıştır. Arkada halatı düz ve gergin yatır ki duvara yaslansın. Önde halatı her turda çok az bol bırak; ön yüz hafifçe bombelenir ve ağız açık kalır. Önceki adımda diktiğin ilk duvar turu dâhil toplam 14 tur çık. Her 4 turda bir duvar yüksekliğini tabanın üst yüzünden ölç. Biten ipliği tabandaki gibi yenile.",
+          "kontrol": "Arkayı düz masaya yaslatıp boşluk kalıyor mu baktır. Arka da bombeliyse sonraki turlarda arkadaki halatı iki uçtan çekerek diktirmesini iste.",
+          "hedef": "14 tur, 14 cm"
+        },
+        {
+          "baslik": "Halat ucunu bitir",
+          "anlatim": "14. turu arka yüzün bir köşesinde bitir; ek yeri önden görünmez. Halatı bantla sarıp uzun eğik kes, makasın önünde parmak bırakma. İnce ucu alttaki tura yatır, 3 cm boyunca 0,5 cm arayla sık sarma yap. İpliği düğümle, iğneyi halatın içinde 2 cm yürüt, ipliği dipten kes. Bant en üst halatın üzerinde kalsın. Bir sonraki adımda renkli sarımlarla tamamen örtülecek.",
+          "kontrol": "Ağzı tepeden göstermesini iste. Ağız açık, kenarı oval, pürüzsüz ve kesintisiz olmalı. Uç kabarıksa sarımları açıp halatın ucunu daha ince kesmesini ve yeniden sarmasını söyle.",
+          "hedef": "3 cm sık sarma"
+        },
+        {
+          "baslik": "Ağzı renkli iple sar",
+          "anlatim": "Kiremit ipten 3,5 m kes, küt iğneye tak. En üst 2 turun arasından içeriden dışarı geçir. İçeride 5 cm uç bırakıp sarımların altına yatır. İpi üst halatın üzerinden içeri aşır, hemen yanından dışarı çıkar. Krem halatı gizleyecek şekilde yan yana sar. Üst halatın orta çizgisi boyunca çevre yaklaşık 28 cm, yani yaklaşık 93 sarımdır. Dönüşlerde boşluk kalırsa ek sarım yap. Yarıya gelince ilk ipi 5 cm uç bırakarak kes. Ucu içeride üst halat boyunca ileriye yatır ve ikinci 3,5 m ipi aynı şekilde başlat. Yeni sarımlarla iki ucu da ört. Sonda ipi 5 cm boyunca sarımların altından geçirip kes.",
+          "kontrol": "Sarımlara çok yakından bak; aralardan krem renk görünmemeli. Görünüyorsa sarımları tırnakla birbirine ittirip boşluğa bir iki sarım ekletmesini söyle.",
+          "hedef": "28 cm, 93 sarım"
+        },
+        {
+          "baslik": "Askıyı dik",
+          "anlatim": "Önce 35 cm'lik halatın iki ucundaki bandı krem iplikle, sarımlar yan yana gelecek şekilde bütünüyle sar ve düğümle. Her ucu, arka yüzün iki köşesinde sepetin içine 4 cm sok ve duvara dik bastır. Mandalla tuttur; kulp yukarıda yay olsun. Krem iplikle her ucu 4 cm boyunca 1 cm arayla duvar halatlarına dik, dönüp aynı yoldan ikinci kez geç. İğneyi içeriden dışa iterken dıştaki elini yan tarafta tut. Düğümleri içeride bırak. Mandalları ve arka yüzdeki işaret bandını çıkar.",
+          "kontrol": "Askıdan tutup sepeti hafifçe çekmesini iste. Dikiş aralanıyorsa o uca üçüncü sıra dikiş attır; bir köşe yukarıdaysa asmadan önce boyunu eşitlet.",
+          "hedef": "İki uç, 4 cm dikişli"
+        },
+        {
+          "baslik": "As ve hafif doldur",
+          "anlatim": "Sepeti duvardaki hazır askıya ya da kapı askısına tak; delik açman gerekmez. Yatağın başucuna ve ısıtıcının üstüne asma. İçine kuru çiçek, mektup, kurdele gibi hafif şeyler koy; toplam 300 g'ı geçme. Su dolu kap ya da mum koyma. Duvar tarafında sallanıyorsa arka yüzü avucunla bastırıp düzelt.",
+          "kontrol": "Asılı sepeti iki adım geriden göstersin. Ağız öne yatıyorsa içindekileri arkaya aldır ya da ağırlığı azalttır, askı dikişine de yeniden baktır.",
+          "hedef": "En çok 300 g"
+        }
+      ],
+      "eklendi": "2026-12-25"
+    }
+  ]
+}

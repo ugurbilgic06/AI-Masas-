@@ -16,6 +16,7 @@
     desenAcik,
     desenler,
     fotografAc,
+    kalipAc,
     git,
     ilerlemeOku,
     katalogAc,
@@ -54,6 +55,14 @@
       <Simge ad="disari" boyut={18} />
     </button>
     {#if at?.aciklama}<p>{at.aciklama}</p>{/if}
+    {#if id === "dikis"}
+      <!-- 2.1: dikiş atölyesinde ölçüden kalıp -->
+      <button class="satir kalip-dugme" onclick={() => kalipAc()}>
+        <Simge ad="kalip" boyut={22} />
+        <span>{t("Ölçünle kalıp çıkar")}<small>{t("Kese, etek, tişört: A4 ya da Letter sayfalara")}</small></span>
+        <Simge ad="sag" boyut={18} />
+      </button>
+    {/if}
   </section>
 
   {#if yarimlar.length}
@@ -159,6 +168,8 @@
   }
 
   .foto-dugme span { flex: 1; }
+  .kalip-dugme { margin-top: 8px; font-size: 15px; font-weight: 800; }
+  .kalip-dugme > span { flex: 1; }
   .foto-dugme:active { transform: scale(.985); }
   .raf, .kategoriler { padding-top: 22px; }
   .bolum-bas { margin: 0 var(--kenar) 12px; align-items: center; gap: 0 8px; }

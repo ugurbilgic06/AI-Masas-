@@ -1,0 +1,504 @@
+{
+  "dersler": [
+    {
+      "id": "cymbal-1",
+      "enstruman": "cymbal",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çift zille tanış",
+      "en": "Meet the cymbals",
+      "alt": "Kayışları kontrol et ve zilleri sessizce tut",
+      "alt_en": "Check the straps and hold the pair quietly",
+      "dk": 3,
+      "adimlar": [
+        {
+          "baslik": "Kayışları incele",
+          "anlatim": "Kayışlı çift orkestra ziliyle başlayacağız. Bu zillerin sabit bir notası yok, akort gerekmez. Kaldırmadan önce iki kayışın da ortadaki düğümüne bak.",
+          "bak": "İki düğüm de sıkı mı?",
+          "kurtarma": "Düğüm gevşekse zilleri kaldırma. Öğretmeninden yardım al.",
+          "ipucu": "Önce iki düğüme bak.",
+          "tur": "durus",
+          "kontrol": "İki zilde de kayış düğümü sıkı görünüyor.",
+          "en": {
+            "baslik": "Check the straps",
+            "anlatim": "We’ll start with a pair of orchestral crash cymbals. They have no fixed pitch and need no tuning. Before lifting them, check the knot at the center of each cymbal.",
+            "bak": "Are both knots tight?",
+            "kurtarma": "If a knot is loose, leave the cymbals down and ask your teacher for help.",
+            "ipucu": "Check both knots first."
+          }
+        },
+        {
+          "baslik": "Kayışı kavra",
+          "anlatim": "Elini halkadan geçirmeden kayışı başparmağınla işaret parmağın arasına al. Diğer parmaklarını kayışa sar. Öbür elinle de aynı tutuşu dene.",
+          "bak": "Avucun metale yayılıyor mu?",
+          "kurtarma": "Avucun zili kaplıyorsa zili bırakıp parmaklarını kayışın etrafında topla.",
+          "ipucu": "Avucunu metalden uzak tut.",
+          "tur": "durus",
+          "kontrol": "İki el de kayışları kavrıyor, bilekler halkaların dışında.",
+          "en": {
+            "baslik": "Grip the strap",
+            "anlatim": "Without slipping your hand through the loop, pinch the strap between thumb and index finger. Curl the other fingers around it. Try the same grip with your other hand.",
+            "bak": "Is your palm spread over the metal?",
+            "kurtarma": "If your palm covers the cymbal, set it down and wrap your fingers around the strap.",
+            "ipucu": "Keep your palm off the metal."
+          }
+        },
+        {
+          "baslik": "Sol zil altta",
+          "anlatim": "Sol dirseğini karnına yakın tut. Sol elin altta kalsın, sol zil yere paralel olsun. Sağ zili üstte tut. İç yüzler birbirine baksın. Ellerin yorulursa zilleri bırakıp dinlen.",
+          "bak": "Sol zil yatay mı? Ziller ayrı mı?",
+          "kurtarma": "Sol zil eğiliyorsa sağ zili bırakıp önce solu dengele.",
+          "ipucu": "Sol altta, sağ üstte.",
+          "tur": "durus",
+          "kontrol": "Sol zil yatay duruyor, sağ zil ona değmiyor.",
+          "en": {
+            "baslik": "Left cymbal underneath",
+            "anlatim": "Keep your left elbow close to your belly. Support the left cymbal from below, parallel to the floor. Hold the right one above it. Face the inner surfaces toward each other. If your hands tire, set the cymbals down and rest.",
+            "bak": "Is the left cymbal level? Are the cymbals apart?",
+            "kurtarma": "If the left cymbal tilts, set the right one down and balance the left one first.",
+            "ipucu": "Left below, right above."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cymbal-2",
+      "enstruman": "cymbal",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İlk vuruş",
+      "en": "Your first crash",
+      "alt": "Ön kenarı hedefle ve çınlamayı dinle",
+      "alt_en": "Aim the front edge and listen to the ring",
+      "dk": 5,
+      "adimlar": [
+        {
+          "baslik": "Ön kenarı bul",
+          "anlatim": "Senden en uzak kenara ön kenar diyelim. Sol zil yatayken sağ zilin ön kenarını aşağı eğ. Aradaki açı yaklaşık 20 derece olsun. Sağ ön kenar, sol ön kenardan sana doğru 3 cm içeride dursun.",
+          "bak": "Sol zilin ön kenarı üstten görünüyor mu?",
+          "kurtarma": "Kenarlar üst üste geliyorsa sağ zili kendine doğru 3 cm çek.",
+          "ipucu": "Sağ ön kenar biraz içeride.",
+          "tur": "durus",
+          "kontrol": "Sol zilin önünde dar bir şerit görünüyor.",
+          "en": {
+            "baslik": "Find the front edge",
+            "anlatim": "Call the edge farthest from you the front edge. With the left cymbal level, tilt the front edge of the right one down. Leave about 20 degrees between them. Position the right front edge 3 cm closer to you than the left front edge.",
+            "bak": "Can you see the left front edge from above?",
+            "kurtarma": "If the edges line up, draw the right cymbal 3 cm toward you.",
+            "ipucu": "Keep the right front edge slightly in."
+          }
+        },
+        {
+          "baslik": "Sessiz prova",
+          "anlatim": "Sol zili sabit tut. Sağ zili kendine doğru çek. Sonra aşağı ve senden uzağa doğru götür. Ön kenar hedefe değmeden dur.",
+          "bak": "Önce sağ zilin ön kenarı mı yaklaşıyor?",
+          "kurtarma": "Arka kenar önce geliyorsa sağ ön kenarı biraz daha aşağı eğ.",
+          "ipucu": "Kendine çek, ileri ve aşağı götür.",
+          "tur": "serbest",
+          "kontrol": "Sağ zil öne ve aşağı gidiyor, temas sesi duyulmuyor.",
+          "en": {
+            "baslik": "Silent rehearsal",
+            "anlatim": "Hold the left cymbal still. Draw the right one toward you. Then move it down and away from you. Stop just before the front edge touches the target.",
+            "bak": "Does the right front edge approach first?",
+            "kurtarma": "If the back edge leads, tilt the right front edge down a little more.",
+            "ipucu": "Draw it in, then move forward and down."
+          }
+        },
+        {
+          "baslik": "Vur ve ayır",
+          "anlatim": "Ziller yüksek ses çıkarabilir. Kulak koruyucunu tak. D------- deseninde her sayı iki eşit parçaya ayrılır. D işaretinde zilleri hafifçe birbirine vurup hemen ayır. Çizgide yeni vuruş yapma. Bir, iki, üç, dört diye say. Birde prova ettiğin hareketi tamamla. Ön kenar değsin, hemen ardından arka kenar da değsin. Zilleri hemen ayır ve dinle.",
+          "bak": "Tek bir vuruşun ardından çınlama geliyor mu?",
+          "kurtarma": "Boğuk bir ses çıkarsa sağ ön kenarı tekrar 3 cm içeri al ve açıyı koru.",
+          "ipucu": "Ön ve arka tek harekette değsin.",
+          "tur": "vurmali",
+          "kontrol": "Tek bir başlangıç duyuluyor ve ses uzuyor.",
+          "en": {
+            "baslik": "Strike and separate",
+            "anlatim": "Cymbals can be loud. Wear hearing protection. In D-------, each beat has two equal parts. On D, strike the cymbals together gently and separate them immediately. A dash means no new stroke. Count one, two, three, four. Complete the motion you rehearsed on beat one. Let the front edge touch, followed immediately by the back edge. Separate the cymbals right away and listen.",
+            "bak": "Do you hear one crash followed by a ring?",
+            "kurtarma": "If it sounds dull, bring the right front edge 3 cm inside again and keep the tilt.",
+            "ipucu": "Let front and back touch in one motion."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Hazırlan ve vur",
+          "anlatim": "----D--- deseninde D hafif bir zil vuruşudur. Bir ve ikide zilleri ayrı tut. İkide sağ zili kendine çek. Üçte ön ve arka kenarı sırayla tek harekette değdir. Dörtte çınlamayı dinle.",
+          "bak": "Üçte tek bir ses mi duyuyorsun?",
+          "kurtarma": "İki ayrı tık duyarsan sağ zilin eğimini kontrol et ve hareketi kesmeden tamamla.",
+          "ipucu": "İkide çek, üçte vur.",
+          "tur": "vurmali",
+          "kontrol": "Üçte tek bir vuruş duyuluyor, dörtte ses sürüyor.",
+          "en": {
+            "baslik": "Prepare and strike",
+            "anlatim": "In ----D---, D means one gentle cymbal crash. Keep the cymbals apart on one and two. Draw the right cymbal toward you on two. On three, let the front and back edges touch in sequence in one motion. Listen to the ring on four.",
+            "bak": "Do you hear a single sound on three?",
+            "kurtarma": "If you hear two clicks, check the tilt of the right cymbal and complete the motion without pausing.",
+            "ipucu": "Draw back on two, strike on three."
+          },
+          "hedef": {
+            "desen": "----D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cymbal-3",
+      "enstruman": "cymbal",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Çınlamaya yer aç",
+      "en": "Let the sound ring",
+      "alt": "Dört eşit sayıda önce bir, sonra iki vuruş çal",
+      "alt_en": "Play one crash, then two over four steady beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "baslik": "Nabzı kur",
+          "anlatim": "Zilleri bırak. Saniyede bir sayı söyleyerek bir, iki, üç, dört diye say. Durmadan başa dön.",
+          "bak": "Dörtten bire geçerken ara uzuyor mu?",
+          "kurtarma": "Dört ile biri peş peşe aynı aralıkla söyle, sonra tüm sayımı dene.",
+          "ipucu": "Her sayıya eşit zaman ver.",
+          "tur": "serbest",
+          "kontrol": "Sayıların arası eşit duyuluyor.",
+          "en": {
+            "baslik": "Find the pulse",
+            "anlatim": "Set the cymbals down. Count one, two, three, four at one number per second. Start again without pausing.",
+            "bak": "Is there a longer gap from four to one?",
+            "kurtarma": "Say four and one with the same spacing, then try the full count.",
+            "ipucu": "Give each number equal time."
+          }
+        },
+        {
+          "baslik": "Birde vur",
+          "anlatim": "Kulak koruyucunu tak. D------- deseninde D hafif bir zil vuruşudur. Birde hafifçe vur ve zilleri ayır. İki, üç, dört derken çınlamayı dinle.",
+          "bak": "İkide yeni bir temas sesi geliyor mu?",
+          "kurtarma": "İkinci bir tık duyarsan vuruştan sonra zilleri ayrı tut.",
+          "ipucu": "Çizgide ses sürebilir.",
+          "tur": "vurmali",
+          "kontrol": "Birde vuruş duyuluyor, sonraki sayılarda ses giderek azalıyor.",
+          "en": {
+            "baslik": "Play on one",
+            "anlatim": "Wear hearing protection. In D-------, D means one gentle cymbal crash. Play gently on one and separate the cymbals. Listen to the ring as you count two, three, four.",
+            "bak": "Do you hear another contact on two?",
+            "kurtarma": "If you hear another click, keep the cymbals apart after the crash.",
+            "ipucu": "The ring can continue through a dash."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "İki turu bağla",
+          "anlatim": "D-------D------- deseninde D hafif bir zil vuruşudur. Dörde kadar iki kez say. Her turda bir derken vur. İkinci turun sonunda ses kendiliğinden sönsün.",
+          "bak": "İkinci vuruş yeni turun birine denk geldi mi?",
+          "kurtarma": "Geç kaldıysan dördü söylerken sağ zili kendine çekerek hazırlan.",
+          "ipucu": "Dörtte hazırlan, birde vur.",
+          "tur": "vurmali",
+          "kontrol": "İki vuruşun arasında iki, üç, dört sayıları duyuluyor.",
+          "en": {
+            "baslik": "Link two rounds",
+            "anlatim": "In D-------D-------, D means one gentle cymbal crash. Count to four twice. Play on beat one of each round. Let the last crash fade naturally.",
+            "bak": "Did the second crash land on one of the new round?",
+            "kurtarma": "If you came in late, draw the right cymbal toward you on four to prepare.",
+            "ipucu": "Prepare on four, play on one."
+          },
+          "hedef": {
+            "desen": "D-------D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Birde ve üçte vur",
+          "anlatim": "D---D--- deseninde D hafif bir zil vuruşudur. Birde vur. İkide sağ zili yeniden hazırla. Üçte tekrar vur ve dörtte çınlamayı dinle.",
+          "bak": "İki vuruş da aynı hafiflikte mi?",
+          "kurtarma": "İkinci vuruş sertse sağ zili daha kısa bir mesafeden getir.",
+          "ipucu": "Vur, hazırla, vur, dinle.",
+          "tur": "vurmali",
+          "kontrol": "Bir ve üçte hafif vuruşlar duyuluyor.",
+          "en": {
+            "baslik": "Strike on one and three",
+            "anlatim": "In D---D---, D means one gentle cymbal crash. Strike on one. Prepare the right cymbal again on two. Strike again on three and listen to the ring on four.",
+            "bak": "Are both strokes equally gentle?",
+            "kurtarma": "If the second stroke is too loud, move the right cymbal a shorter distance.",
+            "ipucu": "Strike, prepare, strike, listen."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cymbal-4",
+      "enstruman": "cymbal",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sesi istediğin anda kes",
+      "en": "Stop the ring on cue",
+      "alt": "Zilleri karnına yaslayarak sustur",
+      "alt_en": "Damp the cymbals against your belly",
+      "dk": 4,
+      "adimlar": [
+        {
+          "baslik": "Sessizce yasla",
+          "anlatim": "Zilleri birbirinden ayrı tut. Vurmadan ikisini de kendine çek ve karnına hafifçe yasla. Sonra tekrar çalma konumuna getir.",
+          "bak": "İki zil de karnına değiyor mu?",
+          "kurtarma": "Ziller birbirine çarpıyorsa önce aralarını aç, sonra kendine çek.",
+          "ipucu": "İkisini birlikte kendine çek.",
+          "tur": "durus",
+          "kontrol": "İki zil birbirine çarpmadan karna yaslanıyor.",
+          "en": {
+            "baslik": "Practise damping silently",
+            "anlatim": "Keep the cymbals apart. Without striking, draw both in and rest them lightly against your belly. Then return to playing position.",
+            "bak": "Do both cymbals touch your belly?",
+            "kurtarma": "If the cymbals bump together, open them apart before drawing them in.",
+            "ipucu": "Draw both in together."
+          }
+        },
+        {
+          "baslik": "Üçte sustur",
+          "anlatim": "Kulak koruyucunu tak. D------- deseninde D hafif bir zil vuruşudur. Birde hafifçe vur, zilleri ayır. İkide dinle. Üç derken ikisini karnına yasla. Dörtte sessizliği dinle.",
+          "bak": "Üçte çınlama kesiliyor mu?",
+          "kurtarma": "Ses sürüyorsa zillerden biri boşta kalmış olabilir. İkisinin de karnına değdiğine bak.",
+          "ipucu": "Birde vur, üçte kes.",
+          "tur": "vurmali",
+          "kontrol": "İkide çınlama duyuluyor, dörtte sessizlik var.",
+          "en": {
+            "baslik": "Damp on three",
+            "anlatim": "Wear hearing protection. In D-------, D means one gentle cymbal crash. Play gently on one and separate the cymbals. Listen on two. Rest both against your belly on three. Listen for silence on four.",
+            "bak": "Does the ring stop on three?",
+            "kurtarma": "If the ring continues, one cymbal may be free. Check that both touch your belly.",
+            "ipucu": "Strike on one, stop on three."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "İkide sustur",
+          "anlatim": "D------- deseninde D hafif bir zil vuruşudur. Aynı hızda say. Birde vur ve ayır. Bu kez ikide zilleri karnına yasla. Üç ve dörtte bekle.",
+          "bak": "Önceki denemeye göre ses daha kısa mı?",
+          "kurtarma": "İkiye yetişemiyorsan zilleri gövdenden fazla uzaklaştırma.",
+          "ipucu": "Bir sayı çınlasın.",
+          "tur": "vurmali",
+          "kontrol": "Çınlama ikide kesiliyor.",
+          "en": {
+            "baslik": "Damp on two",
+            "anlatim": "In D-------, D means one gentle cymbal crash. Count at the same speed. Strike on one and separate. This time damp against your belly on two. Wait through three and four.",
+            "bak": "Is the sound shorter than before?",
+            "kurtarma": "If you miss two, keep the cymbals closer to your body.",
+            "ipucu": "Let it ring for one beat."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Çınlama süresini değiştir",
+          "anlatim": "D-------D------- deseninde D hafif bir zil vuruşudur. Dörde kadar iki kez say. İlk turda birde vur, üçte iki zili karnına yasla. Dörtte yeniden hazırlan. İkinci turda birde vur, ikide aynı şekilde sustur.",
+          "bak": "İkinci ses ilkinden kısa mı?",
+          "kurtarma": "İki ses de aynı uzunluktaysa önce vur, iki, kes, dört deyip ardından vur, kes, üç, dört diye say.",
+          "ipucu": "Önce üçte, sonra ikide kes.",
+          "tur": "vurmali",
+          "kontrol": "İlk ses üçte, ikinci ses ikide kesiliyor.",
+          "en": {
+            "baslik": "Change the length of the ring",
+            "anlatim": "In D-------D-------, D means one gentle cymbal crash. Count to four twice. In the first round strike on one and rest both cymbals against your belly on three. Prepare again on four. In the second round strike on one and damp the same way on two.",
+            "bak": "Is the second sound shorter than the first?",
+            "kurtarma": "If both sounds last equally long, say strike, two, damp, four followed by strike, damp, three, four.",
+            "ipucu": "Damp on three, then on two."
+          },
+          "hedef": {
+            "desen": "D-------D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cymbal-5",
+      "enstruman": "cymbal",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bekleyip gir",
+      "en": "Wait for your entrance",
+      "alt": "İlk sayıyı sessiz geçir ve doğru anda çal",
+      "alt_en": "Leave the first beat silent and come in on cue",
+      "dk": 4,
+      "adimlar": [
+        {
+          "baslik": "Girişi söyle",
+          "anlatim": "Zilleri bırak. Bir, iki, üç, dört diye say. Sonra aynı hızda bir, iki, çın, dört de. Çın sözü üçün yerine geçsin.",
+          "bak": "Çın derken sayım aksıyor mu?",
+          "kurtarma": "Çın uzuyorsa tek hecede söyle ve dörde geç.",
+          "ipucu": "Üç yerine çın.",
+          "tur": "serbest",
+          "kontrol": "Çın sözü iki ile dört arasında duyuluyor.",
+          "en": {
+            "baslik": "Speak the entrance",
+            "anlatim": "Set the cymbals down. Count one, two, three, four. Then say one, two, crash, four at the same speed. Say crash in place of three.",
+            "bak": "Does saying crash interrupt the pulse?",
+            "kurtarma": "If crash runs long, keep it to one syllable and move on to four.",
+            "ipucu": "Say crash instead of three."
+          }
+        },
+        {
+          "baslik": "Üçte gir",
+          "anlatim": "Kulak koruyucunu tak. ----D--- deseninde D hafif bir zil vuruşudur. Bir ve ikiyi vurmadan say. İkide sağ zili kendine çek. Üçte hafifçe vur ve ayır. Dörtte ses sürsün.",
+          "bak": "İkiyi söylerken ziller ayrı mı?",
+          "kurtarma": "Erken girdiysen ikide yalnızca hazırlık hareketini yap.",
+          "ipucu": "İkide hazırlan, üçte çal.",
+          "tur": "vurmali",
+          "kontrol": "Bir ve iki yalnız sayılıyor, zil üçte duyuluyor.",
+          "en": {
+            "baslik": "Enter on three",
+            "anlatim": "Wear hearing protection. In ----D---, D means one gentle cymbal crash. Count one and two without playing. Draw the right cymbal toward you on two. Play gently on three and separate. Let it ring through four.",
+            "bak": "Are the cymbals apart on two?",
+            "kurtarma": "If you came in early, use two just for the preparation.",
+            "ipucu": "Prepare on two, play on three."
+          },
+          "hedef": {
+            "desen": "----D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Girişi öne al",
+          "anlatim": "--D----- deseninde D hafif bir zil vuruşudur. Bu kez birde hazırlan. İkide vur ve ayır. Üçte çınlamayı dinle, dörtte karnına yaslayıp sustur.",
+          "bak": "Zil iki ile dört arasında çınlıyor mu?",
+          "kurtarma": "Üçte vurduysan önce bir, çın, üç, kes diye söyle.",
+          "ipucu": "İkide vur, dörtte kes.",
+          "tur": "vurmali",
+          "kontrol": "Birde yalnız sayım var, ses ikide başlayıp dörtte kesiliyor.",
+          "en": {
+            "baslik": "Come in earlier",
+            "anlatim": "In --D-----, D means one gentle cymbal crash. This time prepare on one. Strike on two and separate. Listen on three and damp against your belly on four.",
+            "bak": "Does the ring last from two to four?",
+            "kurtarma": "If you played on three, first say one, crash, three, stop.",
+            "ipucu": "Strike on two, stop on four."
+          },
+          "hedef": {
+            "desen": "--D-----",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "İkinin ardından gir",
+          "anlatim": "---D---- deseninde D hafif bir zil vuruşudur. Bir ve iki ve üç ve dört ve diye eşit aralıklarla say. İkide hazırlan. İkiden hemen sonraki “ve” hecesinde vur. Üç ve dört boyunca sesi dinle.",
+          "bak": "Vuruş iki ile üçün tam ortasında mı?",
+          "kurtarma": "Üçe kayıyorsan önce zilleri bırakıp bir ve iki çın üç ve dört ve diye say.",
+          "ipucu": "İki, çın, üç.",
+          "tur": "vurmali",
+          "kontrol": "Vuruş ikiden sonraki “ve” hecesinde duyuluyor.",
+          "en": {
+            "baslik": "Enter just after two",
+            "anlatim": "In ---D----, D means one gentle cymbal crash. Count one and two and three and four and in even subdivisions. Prepare on two. Strike on the “and” right after two. Listen through beats three and four.",
+            "bak": "Is the stroke halfway between two and three?",
+            "kurtarma": "If you drift onto three, set the cymbals down and say one and two crash three and four and.",
+            "ipucu": "Two, crash, three."
+          },
+          "hedef": {
+            "desen": "---D----",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cymbal-6",
+      "enstruman": "cymbal",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa ve uzun",
+      "en": "Short and long",
+      "alt": "İki farklı bitişi küçük bir ritimde birleştir",
+      "alt_en": "Combine two endings in a short rhythm",
+      "dk": 4,
+      "adimlar": [
+        {
+          "baslik": "İlk dört sayı",
+          "anlatim": "Kulak koruyucunu tak. D------- deseninde D hafif bir zil vuruşudur. Yavaşça say. Birde hafifçe vur ve ayır, ikide karnına yaslayıp kes. Üç ve dörtte zilleri yeniden çalma konumuna getir.",
+          "bak": "Hazırlanırken zillerden ses geliyor mu?",
+          "kurtarma": "Tık duyarsan zilleri ayrı tutarak karnından uzaklaştır.",
+          "ipucu": "Kısa çal, sessizce hazırlan.",
+          "tur": "vurmali",
+          "kontrol": "İkide ses kesiliyor, hazırlık sessiz geçiyor.",
+          "en": {
+            "baslik": "First four beats",
+            "anlatim": "Wear hearing protection. In D-------, D means one gentle cymbal crash. Count slowly. Play gently on one and separate, then damp against your belly on two. Return to playing position during three and four.",
+            "bak": "Do the cymbals make a sound as you reset?",
+            "kurtarma": "If you hear a click, keep the cymbals apart as you move them away from your belly.",
+            "ipucu": "Play short and reset quietly."
+          },
+          "hedef": {
+            "desen": "D-------",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "Son dört sayı",
+          "anlatim": "----D--- deseninde D hafif bir zil vuruşudur. Bir, iki diye bekle. Üçte vurup zilleri hemen ayır. Dört dedikten sonra da çınlama bitene kadar dinle.",
+          "bak": "Ses kendi kendine azalıyor mu?",
+          "kurtarma": "Ses birden kesildiyse zillerin karnına ya da birbirine değmediğine bak.",
+          "ipucu": "Son vuruşu serbest bırak.",
+          "tur": "vurmali",
+          "kontrol": "Üçte başlayan ses giderek hafifliyor.",
+          "en": {
+            "baslik": "Last four beats",
+            "anlatim": "In ----D---, D means one gentle cymbal crash. Wait through one and two. Strike on three and separate immediately. After four, keep listening until the ring fades.",
+            "bak": "Does the sound fade on its own?",
+            "kurtarma": "If the sound cuts off, check that the cymbals are clear of your belly and each other.",
+            "ipucu": "Let the last crash ring."
+          },
+          "hedef": {
+            "desen": "----D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "baslik": "İki bölümü birleştir",
+          "anlatim": "D-----------D--- deseninde D hafif bir zil vuruşudur. Durmadan iki tur dörde kadar say. İlk turda birde vur, ikide kes. İkinci turda üçte vur ve sesin çınlamasına izin ver. Sonra zilleri bırakıp dinlen.",
+          "bak": "İlk ses kısa, son ses uzun mu?",
+          "kurtarma": "Yerini kaybedersen önce zilsiz söyle. Vur, kes, üç, dört. Bir, iki, vur, dört.",
+          "ipucu": "İlk turda bir, ikinci turda üç.",
+          "tur": "vurmali",
+          "kontrol": "İlk vuruş kısa kesiliyor, aradan sonra gelen vuruş uzuyor.",
+          "en": {
+            "baslik": "Put both parts together",
+            "anlatim": "In D-----------D---, D means one gentle cymbal crash. Count to four twice without pausing. In the first round strike on one and damp on two. In the second strike on three and let it ring. Then set the cymbals down and rest.",
+            "bak": "Is the first sound short and the last one long?",
+            "kurtarma": "If you lose your place, speak it first without cymbals. Play, stop, three, four. One, two, play, four.",
+            "ipucu": "One in the first round, three in the second."
+          },
+          "hedef": {
+            "desen": "D-----------D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

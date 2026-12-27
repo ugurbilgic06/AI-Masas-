@@ -1,0 +1,30 @@
+{
+  "appId": "com.vardan.enstruman",
+  "appName": "Music Teacher",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "hostname": "localhost"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#FFFEF9",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "backgroundColor": "#FFFEF9"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#FFFEF9",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#FFFEF9",
+      "overlaysWebView": false
+    }
+  }
+}

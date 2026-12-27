@@ -1,0 +1,451 @@
+{
+  "dersler": [
+    {
+      "id": "amadinda-1",
+      "enstruman": "amadinda",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Amadinda ile tanış",
+      "en": "Meet the amadinda",
+      "alt": "Oturuş, akort kontrolü ve ilk vuruş",
+      "alt_en": "Seating, a tuning check and your first stroke",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Büyük tuşları sağına al",
+          "anlatim": "Uganda’nın Buganda bölgesine özgü 12 ahşap tuşlu Amadinda ile başlayalım. Büyük tuşlar sağında kalacak şekilde otur. Bu derslerde en sağdaki tuşa bir diyeceğiz. Sola doğru say.",
+          "bak": "En büyük tuş sağda mı?",
+          "kontrol": "Öğrenci sağ uçtan sola doğru tuşları gösteriyor.",
+          "kurtarma": "Büyük tuşlar soldaysa karşı tarafa geç.",
+          "ipucu": "Sağdan başla.",
+          "en": {
+            "baslik": "Keep the large bars on your right",
+            "anlatim": "We’ll use the 12-bar wooden amadinda from Buganda in Uganda. Sit with the large bars to your right. In these lessons the far right bar is number one. Count to the left.",
+            "ipucu": "Start on the right.",
+            "bak": "Is the largest bar on your right?",
+            "kurtarma": "If the large bars are on your left, move to the opposite side."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Vuruş yerini bul",
+          "anlatim": "Sağ eline bir çubuk al. Çubuğun ortasını birinci tuşun sana yakın ucuna hizala. Henüz vurma. Bileğin yorulursa ara ver.",
+          "bak": "Çubuğun ortası tuşun yakın ucunda mı?",
+          "kontrol": "Çubuğun orta kısmı birinci tuşun öğrenciye bakan ucuyla hizalı.",
+          "kurtarma": "Çubuğun ucu denk geliyorsa çubuğu biraz ileri uzat.",
+          "ipucu": "Çubuğun ortası, tuşun ucu.",
+          "en": {
+            "baslik": "Find the striking point",
+            "anlatim": "Take a beater in your right hand. Line up its middle with the near end of bar one. Hold off on striking. Rest if your wrist gets tired.",
+            "ipucu": "Middle of the beater, end of the bar.",
+            "bak": "Is the middle of the beater at the near end of the bar?",
+            "kurtarma": "If the tip lines up, reach a little farther forward."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Çalmaya başlamadan akordu kontrol et. Sol eline ikinci çubuğu al. Sağ çubuğun ortasını birinci tuşun, sol çubuğun ortasını da altıncı tuşun sana yakın ucuna hizala. Bileklerinden hafifçe vurarak önce sağı, sonra solu dinle. Aynı sesin kalın ve ince hâli gibi geliyor mu?",
+          "bak": "Soldaki ses daha ince mi?",
+          "kontrol": "Öğrenci kalın sesi ve onun ince eşini duyuyor.",
+          "kurtarma": "Arada dört tuş kaldığını kontrol et. Küçük bir fark duyarsan devam edebilirsin. Yalnızca sesler hâlâ belirgin biçimde iki ayrı nota gibi geliyorsa akordu bir ustaya kontrol ettir.",
+          "ipucu": "Her çalışmadan önce bu çifti dinle.",
+          "en": {
+            "baslik": "Listen to the tuning",
+            "anlatim": "Check the tuning before you play. Take the second beater in your left hand. Line up the middle of the right beater with the near end of bar one and the middle of the left beater with the near end of bar six. Tap lightly from the wrists, right first, then left. Do they sound like low and high versions of the same note?",
+            "ipucu": "Listen to this pair before each practice.",
+            "bak": "Is the sound on the left higher?",
+            "kurtarma": "Check that four bars lie between the beaters. If you hear a slight mismatch, you can keep playing. Have a specialist check the tuning only if the two bars still sound distinctly like different notes."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek vuruşu dinle",
+          "anlatim": "D--- desenini çal. Her vuruşu iki eşit parçaya böl ve her işarete bir parça ayır. D için sağ çubuğun ortasıyla birinci tuşun yakın ucuna bilekten bir kez vur. Her çizgide (-) vurma. Sesin sönmesini dinle.",
+          "bak": "Kolun sakin mi?",
+          "kontrol": "Tek ve belirgin bir tahta sesi duyuluyor.",
+          "kurtarma": "Yan tuş da ses verirse birinci tuşun ucuna yeniden hizalan.",
+          "ipucu": "Küçük bir bilek hareketi yeter.",
+          "en": {
+            "baslik": "Listen to one stroke",
+            "anlatim": "Play the pattern D---. Divide each beat into two equal parts, one per symbol. For D, tap the near end of bar one once with the middle of your right beater, moving from the wrist. Rest on each dash (-) and listen to the sound fade.",
+            "ipucu": "A small wrist motion is enough.",
+            "bak": "Is your arm still?",
+            "kurtarma": "If the next bar sounds too, line up with the end of bar one again."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "amadinda-2",
+      "enstruman": "amadinda",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Düzenli vuruş",
+      "en": "A steady beat",
+      "alt": "Tek tuşta eşit aralıklar ve suslar",
+      "alt_en": "Even strokes and rests on one bar",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Nabzı kur",
+          "anlatim": "DDDD desenini çal. Her vuruşta iki eşit sayı say. D için sağ elinle birinci tuşa vur. Birden dörde kadar sayarken her sayıda vur.",
+          "bak": "Vuruşlar sayılarla buluşuyor mu?",
+          "kontrol": "Vuruşların arası eşit duyuluyor.",
+          "kurtarma": "Hızlanırsan önce yalnız say, sonra çubuğu kat.",
+          "ipucu": "Her sayıya bir vuruş.",
+          "en": {
+            "baslik": "Set the pulse",
+            "anlatim": "Play the pattern DDDD. Count twice per beat in even steps. For D, strike bar one with your right hand. Count from one to four, striking on every count.",
+            "ipucu": "One stroke per count.",
+            "bak": "Do the strokes land on the counts?",
+            "kurtarma": "If you speed up, count alone first, then add the beater."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sayı bekle",
+          "anlatim": "D-D- desenini çal. Her vuruşta iki eşit sayı say. D için sağ elinle birinci tuşa vur. Her çizgide (-) bir sayı bekle. Bir ve üçte vur. İki ve dörtte saymayı sürdür.",
+          "bak": "İki ve dörtte çubuk bekliyor mu?",
+          "kontrol": "İki vuruşun arasında bir sayılık boşluk duyuluyor.",
+          "kurtarma": "Önce “vur, bekle, vur, bekle” de.",
+          "ipucu": "Susarken de say.",
+          "en": {
+            "baslik": "Wait one count",
+            "anlatim": "Play the pattern D-D-. Count twice per beat in even steps. For D, strike bar one with your right hand. Rest for one count at each dash (-). Strike on one and three. Keep counting on two and four.",
+            "ipucu": "Count through the rests.",
+            "bak": "Does the beater wait on two and four?",
+            "kurtarma": "Say “play, wait, play, wait” first."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluğu kapat",
+          "anlatim": "D-D-DDDD desenini çal. Her vuruşta iki eşit sayı say. D için sağ elinle birinci tuşa vur. Her çizgide (-) bir sayı bekle. İlk dört sayıda bir ve üçte vur. Sonraki dört sayıda hızını değiştirmeden her sayıda vur.",
+          "bak": "İlk turun dördünde bekledin mi?",
+          "kontrol": "Önce seyrek, sonra sık ve eşit vuruşlar duyuluyor.",
+          "kurtarma": "Geçişi “üç, bekle, bir, iki” diye çalış.",
+          "ipucu": "İkinci turda her sayıda vur.",
+          "en": {
+            "baslik": "Fill the gap",
+            "anlatim": "Play the pattern D-D-DDDD. Count twice per beat in even steps. For D, strike bar one with your right hand. Rest for one count at each dash (-). Strike on one and three of the first four counts. Strike on each of the next four counts at the same counting speed.",
+            "ipucu": "Play every count in round two.",
+            "bak": "Did you wait on four in the first round?",
+            "kurtarma": "Practise the change by saying “three, wait, one, two”."
+          },
+          "hedef": {
+            "desen": "D-D-DDDD",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "amadinda-3",
+      "enstruman": "amadinda",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki çubuk, tek vuruş",
+      "en": "Two beaters, one stroke",
+      "alt": "Birinci ve altıncı tuşta oktav",
+      "alt_en": "An octave on bars one and six",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Oktavı hazırla",
+          "anlatim": "Sağdan say. Sağ çubuğu birinci, sol çubuğu altıncı tuşun yakın ucunda hazırla. Bu kalın ve ince ses çifti bir oktav oluşturur.",
+          "bak": "Arada dört boş tuş var mı?",
+          "kontrol": "İki çubuğun arasında ikinci, üçüncü, dördüncü ve beşinci tuşlar görünüyor.",
+          "kurtarma": "Sol çubuğu yerleştirirken sağdakini sabit tut.",
+          "ipucu": "Sağ bir, sol altı.",
+          "en": {
+            "baslik": "Prepare the octave",
+            "anlatim": "Count from the right. Get ready at the near ends of bar one with the right beater and bar six with the left. This low and high pair forms an octave.",
+            "ipucu": "Right on one, left on six.",
+            "bak": "Are there four unused bars between the beaters?",
+            "kurtarma": "Keep the right beater still while placing the left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birlikte vur",
+          "anlatim": "T-T- desenini çal. T için sağ elinle birinci, sol elinle altıncı tuşa aynı anda vur. Her çizgide (-) yarım vuruş bekle. İki sesin birlikte başlayışını dinle.",
+          "bak": "Bir başlangıç mı, iki ayrı tık mı duyuyorsun?",
+          "kontrol": "Kalın ve ince ses birlikte başlıyor.",
+          "kurtarma": "İki tık duyarsan çubukları aynı yükseklikten indir.",
+          "ipucu": "İki bilek birlikte.",
+          "en": {
+            "baslik": "Strike together",
+            "anlatim": "Play the pattern T-T-. For T, strike bar one with your right hand and bar six with your left at the same time. Rest for half a beat at each dash (-). Listen for both sounds starting together.",
+            "ipucu": "Move both wrists together.",
+            "bak": "Do you hear one onset or two separate clicks?",
+            "kurtarma": "If you hear two clicks, lower the beaters from the same height."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çifti tekrarla",
+          "anlatim": "TTTT desenini çal. T için sağ elinle birinci, sol elinle altıncı tuşa aynı anda vur. Her vuruşta iki eşit sayı say ve her sayıda çifti çal.",
+          "bak": "Her vuruşta iki ses de var mı?",
+          "kontrol": "Her sayıda tek bir birleşik vuruş duyuluyor.",
+          "kurtarma": "Eller ayrılırsa yalnız bir ve üçte birlikte vurmayı dene.",
+          "ipucu": "Bir sayı, bir çift.",
+          "en": {
+            "baslik": "Repeat the pair",
+            "anlatim": "Play the pattern TTTT. For T, strike bar one with your right hand and bar six with your left at the same time. Count twice per beat in even steps and play the pair on every count.",
+            "ipucu": "One pair per count.",
+            "bak": "Can you hear both pitches on each stroke?",
+            "kurtarma": "If your hands drift apart, try playing together only on one and three."
+          },
+          "hedef": {
+            "desen": "TTTT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "amadinda-4",
+      "enstruman": "amadinda",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Komşu oktava geç",
+      "en": "Move to the next octave pair",
+      "alt": "İki eli aynı yönde kaydır",
+      "alt_en": "Move both hands in the same direction",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki çifte ad ver",
+          "anlatim": "Sağdan sayarak sağ çubuğu bire, solu altıya getir. Buna ev çifti diyelim. Vurmadan iki çubuğu da birer tuş sola taşı. Sağ ikide, sol yedide. Bu da komşu çift.",
+          "bak": "Çubuklar aynı yönde mi gitti?",
+          "kontrol": "İkinci ve yedinci tuşun arasında dört tuş kalıyor.",
+          "kurtarma": "Aralık değişirse eve dön ve önce gözünle yan tuşları bul.",
+          "ipucu": "Sola birer tuş.",
+          "en": {
+            "baslik": "Name the pairs",
+            "anlatim": "Count from the right. Put the right beater over one and the left over six. Call this the home pair. Without striking, move both one bar to the left. Right on two, left on seven. This is the neighbouring pair.",
+            "ipucu": "One bar left with each hand.",
+            "bak": "Did both beaters move in the same direction?",
+            "kurtarma": "If the gap changes, return home and find the adjacent bars by sight first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çık ve dön",
+          "anlatim": "T-K-T- desenini çal. T için ev çiftine (sağ 1, sol 6), K için komşu çifte (sağ 2, sol 7) iki çubukla aynı anda vur. Her çizgide (-) yarım vuruş bekle. İlk boşlukta iki eli birer tuş sola, ikincide birer tuş sağa taşı. Evde bitir.",
+          "bak": "Ortadaki vuruş daha ince mi?",
+          "kontrol": "Ses önce inceliyor, sonra başlangıç sesine dönüyor.",
+          "kurtarma": "Ses değişmiyorsa sağ çubuğun birden ikiye, solun altıdan yediye geçtiğine bak.",
+          "ipucu": "Ev, komşu, ev.",
+          "en": {
+            "baslik": "Go up and back",
+            "anlatim": "Play the pattern T-K-T-. For T, strike the home pair (right 1, left 6). For K, strike the neighbouring pair (right 2, left 7). Land both beaters together. Rest for half a beat at each dash (-). Move both hands one bar left during the first rest and one bar right during the second. Finish at home.",
+            "ipucu": "Home, neighbour, home.",
+            "bak": "Is the middle stroke higher?",
+            "kurtarma": "If the pitch stays the same, check that the right moves from one to two and the left from six to seven."
+          },
+          "hedef": {
+            "desen": "T-K-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gidiş dönüş",
+          "anlatim": "TKKT desenini çal. T için ev çiftine (sağ 1, sol 6), K için komşu çifte (sağ 2, sol 7) iki çubukla aynı anda vur. Her yarım vuruşta bir çift çal. Sıran ev, komşu, komşu, ev. Ortadaki iki vuruşta yerini koru.",
+          "bak": "Ortada aynı ses tekrarlanıyor mu?",
+          "kontrol": "İki ince vuruşun ardından kalın çift duyuluyor.",
+          "kurtarma": "Erken dönersen komşu çiftte “kal” deyip tekrar vur.",
+          "ipucu": "Sağa dönüş dördüncü vuruşta.",
+          "en": {
+            "baslik": "There and back",
+            "anlatim": "Play the pattern TKKT. For T, strike the home pair (right 1, left 6). For K, strike the neighbouring pair (right 2, left 7). Land both beaters together. Play one pair every half beat. Go home, neighbour, neighbour, home. Stay in place for the two middle strokes.",
+            "ipucu": "Move right on stroke four.",
+            "bak": "Does the middle sound repeat?",
+            "kurtarma": "If you return early, say “stay” on the neighbouring pair and strike it again."
+          },
+          "hedef": {
+            "desen": "TKKT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "amadinda-5",
+      "enstruman": "amadinda",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Döngüyü sürdür",
+      "en": "Keep the cycle going",
+      "alt": "Dört vuruşu durmadan tekrarla",
+      "alt_en": "Repeat four strokes without stopping",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dört vuruşu hatırla",
+          "anlatim": "TKKT desenini çal. T için ev çiftine (sağ 1, sol 6), K için komşu çifte (sağ 2, sol 7) iki çubukla aynı anda vur. Her yarım vuruşta bir çift çal. Sağdan say. Önce “ev, komşu, komşu, ev” de. Sonra aynı sırayla çal.",
+          "bak": "İlk ve dördüncü vuruş aynı mı?",
+          "kontrol": "Dörtlü kalın çiftle başlayıp kalın çiftle bitiyor.",
+          "kurtarma": "Sıra karışırsa vurmadan çubuklarla çiftleri göster.",
+          "ipucu": "İki ince ses ortada.",
+          "en": {
+            "baslik": "Recall the four strokes",
+            "anlatim": "Play the pattern TKKT. For T, strike the home pair (right 1, left 6). For K, strike the neighbouring pair (right 2, left 7). Land both beaters together. Play one pair every half beat. Count bars from the right. Say “home, neighbour, neighbour, home”, then play in that order.",
+            "ipucu": "The two high sounds go in the middle.",
+            "bak": "Do strokes one and four sound alike?",
+            "kurtarma": "If you lose the order, point to the pairs with the beaters without striking."
+          },
+          "hedef": {
+            "desen": "TKKT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bitişi başa bağla",
+          "anlatim": "KTTK desenini çal. T için ev çiftine (sağ 1, sol 6), K için komşu çifte (sağ 2, sol 7) iki çubukla aynı anda vur. Her yarım vuruşta bir çift çal. Önce bir turun son iki vuruşunu, sonra yeni turun ilk iki vuruşunu çal. Sıra komşu, ev, ev, komşu. Arada durma.",
+          "bak": "Ev çiftine üst üste iki kez vurdun mu?",
+          "kontrol": "İki kalın vuruş arasında fazladan boşluk duyulmuyor.",
+          "kurtarma": "Duraklarsan “üç, dört, bir, iki” diye eşit aralıklarla say.",
+          "ipucu": "Dört ve bir evde.",
+          "en": {
+            "baslik": "Join the end to the start",
+            "anlatim": "Play the pattern KTTK. For T, strike the home pair (right 1, left 6). For K, strike the neighbouring pair (right 2, left 7). Land both beaters together. Play one pair every half beat. Play the last two strokes of one round and the first two of the next. Go neighbour, home, home, neighbour. Keep going across the join.",
+            "ipucu": "Four and one are both home.",
+            "bak": "Did you play home twice in a row?",
+            "kurtarma": "If you pause, count “three, four, one, two” evenly."
+          },
+          "hedef": {
+            "desen": "KTTK",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki tam tur çal",
+          "anlatim": "TKKTTKKT desenini çal. T için ev çiftine (sağ 1, sol 6), K için komşu çifte (sağ 2, sol 7) iki çubukla aynı anda vur. Her yarım vuruşta bir çift çal. Ev, komşu, komşu, ev çal. Hemen aynı sırayı tekrarla. İkinci turun dördüncü vuruşunda evde bitir.",
+          "bak": "Yeni tura aynı hızla girdin mi?",
+          "kontrol": "Tur değişirken vuruş aralıkları eşit kalıyor.",
+          "kurtarma": "Bağlantı koparsa yalnız geçişi çalış. Komşu, ev, ev, komşu çal.",
+          "ipucu": "Başa dönerken eller yerinde kalsın.",
+          "en": {
+            "baslik": "Play two full rounds",
+            "anlatim": "Play the pattern TKKTTKKT. For T, strike the home pair (right 1, left 6). For K, strike the neighbouring pair (right 2, left 7). Land both beaters together. Play one pair every half beat. Play home, neighbour, neighbour, home. Repeat immediately in the same order. End at home on the fourth stroke of round two.",
+            "ipucu": "Keep your hands in place as the cycle restarts.",
+            "bak": "Did you start the new round at the same speed?",
+            "kurtarma": "If the join breaks, practise just the transition. Play neighbour, home, home, neighbour."
+          },
+          "hedef": {
+            "desen": "TKKTTKKT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "amadinda-6",
+      "enstruman": "amadinda",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Araya bir ses kat",
+      "en": "Add a sound in the gaps",
+      "alt": "Çubuklarla sesini sırayla kullan",
+      "alt_en": "Alternate your beaters and voice",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Boşluğu seslendir",
+          "anlatim": "Amadinda’da bir çalgıcının vuruşları arasına diğeri girer. Bugün ikinci kişiyi sesinle canlandır. Sağdan say. Birinci ve altıncı tuşa birlikte vur, sonra “ta” de. Vur, ta, vur, ta.",
+          "bak": "“Ta” derken çubuklar bekliyor mu?",
+          "kontrol": "Tahta sesi ve hece sırayla duyuluyor.",
+          "kurtarma": "Üst üste gelirlerse önce çalmadan “vur, ta” de.",
+          "ipucu": "Bir çubuk sesi, bir hece.",
+          "en": {
+            "baslik": "Voice the gap",
+            "anlatim": "On the amadinda, one player fits strokes between another’s. Use your voice for the second player today. Count from the right. Strike bars one and six together, then say “ta”. Play, ta, play, ta.",
+            "ipucu": "One wooden sound, one syllable.",
+            "bak": "Are the beaters still as you say “ta”?",
+            "kurtarma": "If they overlap, say “play, ta” without playing first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki çiftle dene",
+          "anlatim": "T-K- desenini çal. T için ev çiftine (sağ 1, sol 6), K için komşu çifte (sağ 2, sol 7) iki çubukla aynı anda vur. Her işaret yarım vuruş sürer. Her çizgide (-) çubukları dinlendirip yalnız sesinle “ta” de. Sıran ev, ta, komşu, ta.",
+          "bak": "Hece iki vuruşun tam arasına geliyor mu?",
+          "kontrol": "Kalın çift, hece, ince çift ve hece eşit aralıklarla duyuluyor.",
+          "kurtarma": "Geç kalırsan ilk “ta” sırasında iki çubuğu birer tuş sola taşı.",
+          "ipucu": "Ev, ta, komşu, ta.",
+          "en": {
+            "baslik": "Try both pairs",
+            "anlatim": "Play the pattern T-K-. For T, strike the home pair (right 1, left 6). For K, strike the neighbouring pair (right 2, left 7). Land both beaters together. Each symbol lasts half a beat. At each dash (-), keep the beaters silent and say “ta”. Go home, ta, neighbour, ta.",
+            "ipucu": "Home, ta, neighbour, ta.",
+            "bak": "Does the syllable fall halfway between strokes?",
+            "kurtarma": "If you arrive late, move both beaters one bar left during the first “ta”."
+          },
+          "hedef": {
+            "desen": "T-K-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sesli döngüyü tamamla",
+          "anlatim": "T-K-K-T-T-K-K-T- desenini çal. T için ev çiftine (sağ 1, sol 6), K için komşu çifte (sağ 2, sol 7) iki çubukla aynı anda vur. Her çizgide (-) vurmadan “ta” de. Yarım vuruş aralıklarla ev, ta, komşu, ta, komşu, ta, ev, ta çal ve söyle. Aynı sırayı ara vermeden bir daha tekrarla.",
+          "bak": "Tur sonunda da “ta” duyuluyor mu?",
+          "kontrol": "Her çift vuruşunu bir hece izliyor, yeni tur aynı hızda başlıyor.",
+          "kurtarma": "Zorlanırsan önce ev, ta, komşu, ta çalış. Sonra komşu, ta, ev, ta ekle.",
+          "ipucu": "Son heceye de yer bırak.",
+          "en": {
+            "baslik": "Complete the voiced cycle",
+            "anlatim": "Play the pattern T-K-K-T-T-K-K-T-. For T, strike the home pair (right 1, left 6). For K, strike the neighbouring pair (right 2, left 7). Land both beaters together. At each dash (-), say “ta” without striking. Alternate strokes and spoken syllables at half-beat intervals, going home, ta, neighbour, ta, neighbour, ta, home, ta. Repeat once without pausing.",
+            "ipucu": "Leave room for the final syllable.",
+            "bak": "Can you hear “ta” at the end of the round too?",
+            "kurtarma": "If it feels difficult, practise home, ta, neighbour, ta first. Then add neighbour, ta, home, ta."
+          },
+          "hedef": {
+            "desen": "T-K-K-T-T-K-K-T-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

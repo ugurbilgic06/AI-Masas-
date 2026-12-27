@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "kaval-1",
+      "enstruman": "kaval",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kavalı tanı",
+      "en": "Meet the kaval",
+      "alt": "Delikleri ayırt et ve rahat otur.",
+      "alt_en": "Identify the holes and sit comfortably.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üfleme ucunu bul",
+          "anlatim": "Bu derslerde iki ucu açık, dilsiz Anadolu kavalını kullanacağız. Ön yüzdeki yedi parmak deliğini ağızlıktan aşağı doğru say. Arkadaki tek parmak deliğini bul.",
+          "bak": "Önde yedi, arkada bir parmak deliği var mı?",
+          "kontrol": "Öğrenci arka deliği ve öndeki sırayı ayrı ayrı gösteriyor.",
+          "kurtarma": "Fazla delik saydıysan alt uçtaki küçük akort deliklerini sayımın dışında bırak.",
+          "ipucu": "Ağızlığa en yakın ön delikten başla.",
+          "en": {
+            "baslik": "Find the blowing end",
+            "anlatim": "We'll use an open-ended Anatolian kaval without a whistle mouthpiece. Count the seven front finger holes from the blowing end down. Find the single thumb hole on the back.",
+            "ipucu": "Start at the front hole nearest the blowing end.",
+            "bak": "Are there seven finger holes in front and one on the back?",
+            "kurtarma": "If you counted extra holes, leave out any small tuning holes near the foot."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akort bilgisini kontrol et",
+          "anlatim": "Üflemeden önce yapımcının verdiği akort bilgisine bak. Kavalın boyu değişince aynı tutuşta duyulan ses değişebilir. Alt uçtaki akort deliklerini açık bırak.",
+          "bak": "Alt uçtaki akort delikleri serbest mi?",
+          "kontrol": "Alt uçta akort deliği varsa el o deliği örtmüyor.",
+          "kurtarma": "Akort bilgisi yoksa nota adı tahmin etme. Bu derslerde kendi kavalındaki sesleri karşılaştıracaksın.",
+          "ipucu": "Akort deliklerine parmak koyma.",
+          "en": {
+            "baslik": "Check the tuning information",
+            "anlatim": "Before blowing, check the tuning stated by the maker. The same fingering can sound different on kavals of different lengths. Leave any tuning holes at the foot open.",
+            "ipucu": "Keep fingers off the tuning holes.",
+            "bak": "Are the tuning holes clear?",
+            "kurtarma": "If the tuning is unknown, skip guessing the note name. You'll compare sounds on your own kaval."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Kavalı sağa eğ",
+          "anlatim": "Dik otur, dizlerini omuz genişliğinde aç. Sol elin üstte, sağ elin altta olsun. Kavalın alt ucunu sağına ve biraz öne uzat.",
+          "bak": "Sırt dik mi, alt uç öğrencinin sağında mı?",
+          "kontrol": "Sol el ağızlığa daha yakın ve alt uç sağa bakıyor.",
+          "kurtarma": "Öne kapanıyorsan doğrul ve ağızlığı dudaklarına getir.",
+          "ipucu": "Sol el yukarıda, sağ el aşağıda.",
+          "en": {
+            "baslik": "Angle the kaval to your right",
+            "anlatim": "Sit upright with knees shoulder-width apart. Place your left hand above your right. Point the foot of the kaval to your right and slightly forward.",
+            "ipucu": "Left hand above, right hand below.",
+            "bak": "Is the back upright and the foot to the player's right?",
+            "kurtarma": "If you lean forward, sit up and bring the rim to your lips."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kaval-2",
+      "enstruman": "kaval",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İlk sesi bul ve tekrarla",
+      "en": "Find and repeat your first tone",
+      "alt": "Havayı kenara yönelt ve kısa bir aradan sonra aynı sesi çal.",
+      "alt_en": "Aim the air at the rim and repeat the tone after a short rest.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üflemeden yerleş",
+          "anlatim": "Sağ elinle gövdeyi parmak deliklerini örtmeden tut. Islık çalacak gibi dudaklarını toparla. Ağızlık çemberinin sağ bölümünü ağzının sağında iki dudağına eşitçe dayandır. Sol üstte küçük bir açıklık kalsın.",
+          "bak": "Çember iki dudağa da değiyor mu?",
+          "kontrol": "Ağızlık dudakların sağında duruyor ve kaymıyor.",
+          "kurtarma": "Ağızlık kayarsa aynaya bakarak dudaklarını “du” der gibi toparla.",
+          "ipucu": "Açıklık sol üstte.",
+          "en": {
+            "baslik": "Set up without blowing",
+            "anlatim": "Hold the body in your right hand with the finger holes open. Shape your lips as if whistling. Rest the right side of the rim evenly against both lips on the right side of your mouth. Leave a small gap at the upper left.",
+            "ipucu": "Leave the gap at the upper left.",
+            "bak": "Does the rim touch both lips?",
+            "kurtarma": "If the rim slips, use a mirror and shape your lips as if saying “doo”."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kenara üfle",
+          "anlatim": "Delikler açıkken havayı ağızlığın sol üst kenarına yönelt. Kısaca üfle ve dinlen. Başın dönerse hemen dur ve normal nefes al.",
+          "bak": "Hava sesinin içinde belirgin bir ton duyuluyor mu?",
+          "kontrol": "Öğrenci üfleme sırasında kısa da olsa bir kaval sesi duyuyor.",
+          "kurtarma": "Yalnız hava duyuyorsan alt ucu çok az ileri götürüp dene. Olmazsa başlangıç konumuna dönüp biraz geri getir.",
+          "ipucu": "Sol üst kenarı hedefle.",
+          "en": {
+            "baslik": "Blow at the rim",
+            "anlatim": "With the holes open, aim the air at the upper left edge of the rim. Blow briefly and rest. If you feel dizzy, stop immediately and breathe normally.",
+            "ipucu": "Aim at the upper left edge.",
+            "bak": "Is there a distinct tone in the rush of air?",
+            "kurtarma": "If you only hear air, move the foot slightly forward and try again. If needed, return to the starting point and move it slightly back."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Aynı sesi yeniden bul",
+          "anlatim": "Ses geldiğinde kavalın açısını koru. Normal bir nefes alıp aynı yere tekrar üfle. İki denemeyi dinle. İkinci ses daha ince ya da kalın geldiyse dinlenip ilk sesi yeniden bul.",
+          "bak": "İkinci denemede tanıdık ses geri geliyor mu?",
+          "kontrol": "İki denemede de benzer bir ton duyuluyor.",
+          "kurtarma": "Ses henüz çıkmadıysa ara ver. İlk sesi bulmak birkaç gün sürebilir.",
+          "ipucu": "Sesi bulunca açıyı koru.",
+          "en": {
+            "baslik": "Find the tone again",
+            "anlatim": "When a tone appears, keep the angle steady. Take a normal breath and blow at the same spot again. Listen to both attempts. If the second tone sounds higher or lower, rest and find the first pitch again.",
+            "ipucu": "Hold the angle once the tone appears.",
+            "bak": "Does the familiar tone return on the second try?",
+            "kurtarma": "If there's still no tone, take a break. Finding the first tone can take several days."
+          }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "One-beat echo",
+            "anlatim": "With the holes open, play for one beat, rest for one beat, then play the same tone for one beat. Take a break. Remember the first pitch and repeat the pattern.",
+            "bak": "Does the same pitch return after the rest?",
+            "kurtarma": "If you lose the angle, take a longer rest and find the upper left edge again.",
+            "ipucu": "Play, rest, play."
+          },
+          "kontrol": "Aralarında sessizlik olan iki kısa ses aynı perdeden başlıyor.",
+          "baslik": "Bir vuruşluk yankı",
+          "anlatim": "Delikler açıkken bir vuruş çal, bir vuruş sus, bir vuruş aynı sesi çal. Dinlen. İlk sesin perdesini aklında tutup diziyi tekrarla.",
+          "bak": "Aradan sonra aynı perde geri geliyor mu?",
+          "kurtarma": "Açıyı kaybedersen arayı uzat ve sol üst kenarı yeniden bul.",
+          "ipucu": "Çal, sus, çal."
+        }
+      ]
+    },
+    {
+      "id": "kaval-3",
+      "enstruman": "kaval",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sesi uzat",
+      "en": "Sustain a tone",
+      "alt": "Aynı sesi farklı sürelerde çal ve son vuruşu dinle.",
+      "alt_en": "Play the same pitch for different lengths and listen to the last beat.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Havayı dinle",
+          "anlatim": "Kavalı bırak. Rahat bir nefes al. İçinden bir, iki diye sayarken kesintisiz “sss” sesi çıkar. Sonra dinlen.",
+          "bak": "“Sss” sesi iki sayım boyunca sürüyor mu?",
+          "kontrol": "Tıslama arada kesilmiyor.",
+          "kurtarma": "Zorlanırsan tek sayımda bitir ve normal nefes al.",
+          "ipucu": "Havayı birden boşaltma.",
+          "en": {
+            "baslik": "Listen to the air",
+            "anlatim": "Set the kaval down. Take a comfortable breath. Make a continuous “sss” sound while silently counting one, two. Then rest.",
+            "ipucu": "Let the air out gradually.",
+            "bak": "Does the hiss last for both counts?",
+            "kurtarma": "If it feels difficult, stop after one count and breathe normally."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "İki sayım üfle",
+          "anlatim": "Parmak deliklerini açık bırak. Bulduğun açıyla sol üst kenara üfle. İçinden ikiye kadar sayarken sesi sürdür, sonra dur. Dinlenip aynı sesi iki sayım daha çal. Başlangıç perdelerini karşılaştır.",
+          "bak": "İki deneme aynı perdeden mi başlıyor?",
+          "kontrol": "Kaval sesi iki sayım boyunca kesilmeden duyuluyor.",
+          "kurtarma": "Ses havaya dönüşürse önce kısa sesi yeniden bul, sonra uzat.",
+          "ipucu": "Açı sabit, hava düzenli.",
+          "en": {
+            "baslik": "Blow for two counts",
+            "anlatim": "Leave the finger holes open. At the angle you found, blow at the upper left edge. Sustain the tone for two silent counts, then stop. Rest and play the same tone for another two counts. Compare the starting pitches.",
+            "ipucu": "Steady angle, steady air.",
+            "bak": "Do both attempts start on the same pitch?",
+            "kurtarma": "If the tone turns to air, find the short tone again before extending it."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Sonunu dinle",
+          "anlatim": "Dinlen. Aynı tutuşla üç sayım üfle. Sesin başı ile sonunu karşılaştır. Sonunda ses inceliyor mu? Dinlenip ilk perdeden tekrar başla.",
+          "bak": "Ses son sayımda birden tizleşiyor mu?",
+          "kontrol": "Sesin başı ve sonu benzer yükseklikte duyuluyor.",
+          "kurtarma": "Ses tizleşirse son sayımda daha hafif üfle. Nefesin yetmiyorsa iki sayıma dön.",
+          "ipucu": "Sona doğru üflemeyi güçlendirme.",
+          "en": {
+            "baslik": "Listen to the ending",
+            "anlatim": "Rest. With the same grip, blow for three counts. Compare the start and end. Does the pitch rise at the end? Rest and start again on the original pitch.",
+            "ipucu": "Keep from pushing harder at the end.",
+            "bak": "Does the pitch jump up on the last count?",
+            "kurtarma": "If it rises, blow more gently on the last count. If you're short of breath, return to two counts."
+          }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Short to long",
+            "anlatim": "With the holes open, play for one beat, rest for one beat, then hold the same pitch for two beats. Rest and repeat. Compare the end of the long tone with the short tone.",
+            "bak": "Does the long tone end on its starting pitch?",
+            "kurtarma": "If the pitch rises, ease the airflow on the last beat.",
+            "ipucu": "Play the last two beats in one breath."
+          },
+          "kontrol": "Uzun ses iki vuruş sürüyor ve kısa sesle aynı perdede bitiyor.",
+          "baslik": "Kısadan uzuna",
+          "anlatim": "Delikler açıkken bir vuruş çal, bir vuruş sus, aynı sesi iki vuruş sürdür. Dinlenip tekrarla. Uzun sesin sonunu kısa sesle karşılaştır.",
+          "bak": "Uzun ses başladığı perdede mi bitiyor?",
+          "kurtarma": "Ses yükselirse son vuruşta hava akışını hafiflet.",
+          "ipucu": "Son iki vuruşu tek üfleyişte çal."
+        }
+      ]
+    },
+    {
+      "id": "kaval-4",
+      "enstruman": "kaval",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dil vuruşuyla ritim çal",
+      "en": "Play a rhythm with your tongue",
+      "alt": "Aynı perdede iki kısa sesin ardından bir uzun ses çal.",
+      "alt_en": "Play two short tones and a long one on the same pitch.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dilin değdiği yeri bul",
+          "anlatim": "Kavalı bırakıp yavaşça “du, du” de. Dil ucunun üst dişlerinle damağının birleştiği yere dokunup hemen çekildiğini hisset.",
+          "bak": "İki hecenin başı ayrı duyuluyor mu?",
+          "kontrol": "İki kısa “du” hecesi duyuluyor.",
+          "kurtarma": "Dilin yerini bulamazsan önce “tu” de, sonra “du”ya dön.",
+          "ipucu": "Dil ucu hafifçe dokunup çekilsin.",
+          "en": {
+            "baslik": "Find the contact point",
+            "anlatim": "Set down the kaval and slowly say “doo, doo”. Feel your tongue tip touch the ridge just behind your upper teeth and pull away immediately.",
+            "ipucu": "Touch lightly and release.",
+            "bak": "Are the starts of the syllables distinct?",
+            "kurtarma": "If you can't find the spot, say “too” first, then return to “doo”."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Sesi dille başlat",
+          "anlatim": "Tüm parmak delikleri açıkken ağızlığı yerleştir. “Du” hareketini bu kez sesini kullanmadan yap. Dilin çekilirken havayı sol üst kenara gönder. Dinlenip aynı sesi önce dil vuruşu yapmadan, sonra “du” ile başlat. İki başlangıcın perdesini karşılaştır.",
+          "bak": "Dil vuruşu ekleyince perde değişiyor mu?",
+          "kontrol": "Üflemenin başında belirgin bir kaval sesi duyuluyor.",
+          "kurtarma": "Başta yalnız hava gelirse önce dil vuruşu yapmadan açıyı bul, sonra dil hareketini ekle.",
+          "ipucu": "“Du”yu içinden söyle.",
+          "en": {
+            "baslik": "Start with your tongue",
+            "anlatim": "Set the rim against your lips with all finger holes open. Make the “doo” motion without using your voice. Direct the air at the upper left edge as your tongue releases. Rest and start the same tone first without tonguing, then with “doo”. Compare the two starting pitches.",
+            "ipucu": "Think “doo”.",
+            "bak": "Does the pitch change when you add tonguing?",
+            "kurtarma": "If you hear only air at first, find the angle without tonguing, then add the tongue motion."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Tek nefeste iki dil vuruşu",
+          "anlatim": "Delikler açık kalsın. Bir nefeste eşit aralıkla iki kez “du” hareketi yap. Hava akarken dil ucunu kısa süre değdirip çek. İki sesin perdesini karşılaştır. Dinlenip ikisini de ilk perdeden çal.",
+          "bak": "İki ses arasında nefes alma sesi var mı?",
+          "kontrol": "Aynı perdede iki ayrı başlangıç duyuluyor.",
+          "kurtarma": "Sesler birleşirse yavaşla ve ikinci “du”da dil ucunu üst dişlerinin hemen arkasına değdir.",
+          "ipucu": "Bir nefes, iki dokunuş.",
+          "en": {
+            "baslik": "Two tongue strokes in one breath",
+            "anlatim": "Keep the holes open. Make two evenly spaced “doo” motions in one breath. Briefly touch and release your tongue tip as the air flows. Compare the two pitches. Rest and play both tones on the first pitch.",
+            "ipucu": "One breath, two touches.",
+            "bak": "Is there an inhale between the tones?",
+            "kurtarma": "If they blend, slow down and touch just behind your upper teeth on the second “doo”."
+          }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Short, short, long",
+            "anlatim": "With the holes open, make three silent “doo” motions in one breath. Play the first two tones for one beat each and the last for two beats. Rest and repeat on the same pitch.",
+            "bak": "Does the long tone stay at the pitch of the first two?",
+            "kurtarma": "If you run short of breath, rest. Practise the two short tones first, then add the long one.",
+            "ipucu": "Keep your tongue still on beat four."
+          },
+          "kontrol": "Üç ses aynı perdede duyuluyor ve son ses iki vuruş sürüyor.",
+          "baslik": "Kısa, kısa, uzun",
+          "anlatim": "Delikler açıkken bir nefeste üç sessiz “du” hareketi yap. İlk iki sesi birer vuruş, son sesi iki vuruş çal. Dinlenip aynı perdeden tekrarla.",
+          "bak": "Son ses uzarken ilk iki sesle aynı perdede kalıyor mu?",
+          "kurtarma": "Nefesin yetmezse dinlen. Önce iki kısa sesi çalış, sonra uzun sesi ekle.",
+          "ipucu": "Dördüncü vuruşta dilini oynatma."
+        }
+      ]
+    },
+    {
+      "id": "kaval-5",
+      "enstruman": "kaval",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İnce sesten kalına ve geri",
+      "en": "From high to low and back",
+      "alt": "Arka deliği kapalı tutarak iki ses arasında geçiş yap.",
+      "alt_en": "Switch between two pitches while keeping the back hole covered.",
+      "dk": 7,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki tutuşu sessiz dene",
+          "anlatim": "Sağ başparmağınla gövdeyi arkadan destekle. Sol başparmağınla arka deliği, sol işaretinle ağızlığa en yakın ön deliği kapat. Sonra sol orta ve yüzük parmaklarını sıradaki iki ön deliğe koy. Sağ elin ön delikleri açık kalsın.",
+          "bak": "Sol orta ve yüzük parmakları yan yana iki deliğe oturuyor mu?",
+          "kontrol": "Önde önce bir, sonra üç delik kapalı görünüyor.",
+          "kurtarma": "Arada boş delik kaldıysa ağızlıktan aşağı işaret, orta, yüzük diye sırala.",
+          "ipucu": "Sol başparmak ve işaret yerinde kalır.",
+          "en": {
+            "baslik": "Try both fingerings silently",
+            "anlatim": "Support the back with your right thumb. Cover the back hole with your left thumb and the front hole nearest the rim with your left index finger. Add your left middle and ring fingers on the next two holes in order. Leave the right-hand holes open.",
+            "ipucu": "Keep the left thumb and index in place.",
+            "bak": "Do the left middle and ring fingers cover adjacent holes?",
+            "kurtarma": "If you skipped a hole, start from the rim and place index, middle and ring fingers in order."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "İnce sesi bul",
+          "anlatim": "Yalnız arka delik ve ağızlığa en yakın ön delik kapalı olsun. “Du” hareketiyle kısa bir ses çıkar. Dinlenip tekrarla. Bu sesi ince ses diye hatırla. İkinci sesin ilk sesle aynı perdede olup olmadığını dinle.",
+          "bak": "Sol orta ve yüzük parmakları deliklerden kalktı mı?",
+          "kontrol": "Aynı tutuşta benzer iki kısa ses duyuluyor.",
+          "kurtarma": "Ses bulanıksa sol başparmağını arka deliğin üzerine ortala ve ön deliği tam ört.",
+          "ipucu": "Arkada bir, önde bir delik kapalı.",
+          "en": {
+            "baslik": "Find the higher tone",
+            "anlatim": "Close only the back hole and the front hole nearest the rim. Play a short tone with the “doo” motion. Rest and repeat. Remember this as the higher tone. Listen for the same pitch on the second attempt.",
+            "ipucu": "One hole closed on each side.",
+            "bak": "Are the left middle and ring fingers off the holes?",
+            "kurtarma": "If the tone is unclear, centre your left thumb over the back hole and cover the front hole fully."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Kalın sesi karşılaştır",
+          "anlatim": "İnce sesi çal ve dur. Sol orta ve yüzük parmaklarını ekle. Şimdi arkadaki delik ve önde ağızlığa en yakın üç delik kapalı. Aynı şiddette üfle ve farkı dinle. Dinlenip aynı sırayla tekrar çal. İkinci sesin nasıl pesleştiğini dinle.",
+          "bak": "İkinci ses daha kalın mı?",
+          "kontrol": "Öndeki üç delik kapanınca daha pes bir ses duyuluyor.",
+          "kurtarma": "Ses inceldiyse daha hafif üfle. Hava kaçıyorsa eklediğin iki parmağı deliklere ortala.",
+          "ipucu": "İki parmak ekle, kalın sesi dinle.",
+          "en": {
+            "baslik": "Compare the lower tone",
+            "anlatim": "Play the higher tone and stop. Add your left middle and ring fingers. The back hole and the three front holes nearest the rim are now closed. Blow with the same force and listen for the difference. Rest and play the pair again in the same order. Listen for the drop in pitch.",
+            "ipucu": "Add two fingers and listen for the lower tone.",
+            "bak": "Is the second tone lower?",
+            "kurtarma": "If the pitch rose, blow more gently. If air leaks, centre the two added fingers over their holes."
+          }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Return to the first pitch",
+            "anlatim": "Cover the back hole with your left thumb and the first front hole with your left index finger. Play high for one beat. Cover the next two holes with your middle and ring fingers and play low for one beat. Lift both and hold the high tone for two beats. Rest and repeat.",
+            "bak": "Do the first and last tones match in pitch?",
+            "kurtarma": "If the returning pitch is off, check that your left index finger seals the first hole.",
+            "ipucu": "High, low, high."
+          },
+          "kontrol": "Bir vuruşluk kalın sesin ardından başlangıç perdesi geri geliyor.",
+          "baslik": "İlk sese dön",
+          "anlatim": "Sol başparmak arka deliği, işaret parmağı ilk ön deliği kapatsın. İnce sesi bir vuruş çal. Orta ve yüzük parmaklarını sıradaki iki deliğe koyup kalın sesi bir vuruş çal. İkisini kaldırıp ince sesi iki vuruş tut. Dinlenip tekrarla.",
+          "bak": "İlk ve son ses aynı perdede mi?",
+          "kurtarma": "Dönüşte ses değişirse sol işaret parmağının ilk deliği tam örttüğünü kontrol et.",
+          "ipucu": "İnce, kalın, ince."
+        }
+      ]
+    },
+    {
+      "id": "kaval-6",
+      "enstruman": "kaval",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Tepeden yankı",
+      "en": "Echo from the hill",
+      "alt": "İki sesli çağrı ve cevabı çal, sonra ezgiyi ezberden tekrarla.",
+      "alt_en": "Play a two-pitch call and response, then repeat the tune from memory.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "akort",
+          "baslik": "Çağrıyı çal",
+          "anlatim": "Sol başparmak arkayı, sol işaret ağızlığa en yakın ön deliği kapatsın. Diğer delikler açık. İki kısa ince ses çal. Sol orta ve yüzüğü sıradaki iki deliğe koyup kalın sesi iki vuruş uzat. Dinlenip çağrıyı tekrarla. İki uzun sesin perdesini karşılaştır.",
+          "bak": "Kalın ses kısa seslerden uzun mu?",
+          "kontrol": "İki kısa ince sesin ardından uzun bir kalın ses duyuluyor.",
+          "kurtarma": "Geçiş zor gelirse ince seslerden sonra dur, iki parmağı yerleştirip kalın sesi çal.",
+          "ipucu": "İnce, ince, kalın tut.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Cover the back hole with your left thumb and the front hole nearest the rim with your left index. Leave the rest open. Play two short high tones. Place your left middle and ring fingers on the next two holes and hold the low tone for two beats. Rest and repeat the call. Compare the pitches of the two long tones.",
+            "ipucu": "High, high, hold low.",
+            "bak": "Is the low tone longer than the short ones?",
+            "kurtarma": "If the change is difficult, pause after the high tones, place both fingers and play the low tone."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Cevabı çal",
+          "anlatim": "Arka delik ve ağızlığa en yakın üç ön delik kapalı başla. Diğerleri açık kalsın. İki kısa kalın ses çal. Yalnız sol orta ve yüzük parmaklarını kaldırıp ince sesi iki vuruş uzat. Dinlenip cevabı tekrarla. Sondaki ince ses çağrının başladığı perdeye dönsün.",
+          "bak": "İnce sese geçerken sol işaret yerinde mi?",
+          "kontrol": "İki kısa kalın sesten sonra uzun bir ince ses duyuluyor.",
+          "kurtarma": "Ses kaybolursa sol işaretin altındaki deliği tam örtüp geçişi yavaşlat.",
+          "ipucu": "Kalın, kalın, ince tut.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Start with the back hole and the three front holes nearest the rim closed. Leave the rest open. Play two short low tones. Lift only your left middle and ring fingers and hold the high tone for two beats. Rest and repeat the answer. Return to the opening pitch of the call on the final high tone.",
+            "ipucu": "Low, low, hold high.",
+            "bak": "Does the left index stay in place for the high tone?",
+            "kurtarma": "If the tone disappears, seal the hole under your left index and slow the change down."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Yankıyı birleştir",
+          "anlatim": "Her sesi “du” hareketiyle başlat. İnce, ince, kalın çal. Dinlenip nefes al. Kalın, kalın, ince diye cevap ver. Her bölümde kısa sesler birer, uzun ses iki vuruş sürsün. Çağrının sonuyla cevabın başlangıcını dinle. İkisi de aynı kalın ses olsun.",
+          "bak": "Çağrı kalın, cevap ince seste bitiyor mu?",
+          "kontrol": "Aynı kısa, kısa, uzun ritmi iki farklı seste bitiyor.",
+          "kurtarma": "Sıra karışırsa kavalı indir. İpucunu ritimle söyle, sonra aynı sırayla çal.",
+          "ipucu": "İnce ince kalın, kalın kalın ince.",
+          "en": {
+            "baslik": "Put the echo together",
+            "anlatim": "Start each tone with a “doo” motion. Play high, high, low. Rest and breathe. Answer with low, low, high. In each phrase give each short tone one beat and the long tone two beats. Listen to the end of the call and the start of the answer. Match the low pitch across the break.",
+            "ipucu": "High high low, low low high.",
+            "bak": "Does the call end low and the answer end high?",
+            "kurtarma": "If you lose the order, lower the kaval. Say the tip in rhythm, then play in that order."
+          }
+        },
+        {
+          "tur": "akort",
+          "en": {
+            "baslik": "Play the echo from memory",
+            "anlatim": "Play high, high, low. Rest and breathe. Play low, low, high. Count one, one, two beats in each phrase. After a break, repeat without looking at the screen. Compare the last pitch with the first.",
+            "bak": "Does the tune end on the pitch you started on?",
+            "kurtarma": "If you forget the order, sing each phrase separately and echo it on the kaval.",
+            "ipucu": "Keep the rhythm and swap high and low."
+          },
+          "kontrol": "İki bölümde de kısa, kısa, uzun ritmi duyuluyor ve ezgi ilk perdeye dönüyor.",
+          "baslik": "Yankıyı ezberden çal",
+          "anlatim": "İnce, ince, kalın çal. Dinlenip nefes al. Kalın, kalın, ince çal. Her bölümde bir, bir, iki vuruş say. Dinlendikten sonra ekrana bakmadan tekrarla. Son sesle ilk sesi karşılaştır.",
+          "bak": "Ezgi başladığın perdede mi bitiyor?",
+          "kurtarma": "Sırayı unutursan iki bölümü ayrı ayrı söyle, sonra kavalla cevapla.",
+          "ipucu": "Ritmi koru, ince ve kalın seslerin yerini değiştir."
+        }
+      ]
+    }
+  ]
+}

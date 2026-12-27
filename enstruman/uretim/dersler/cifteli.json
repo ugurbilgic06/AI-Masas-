@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "cifteli-1",
+      "enstruman": "cifteli",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki telle tanış",
+      "en": "Meet the two strings",
+      "alt": "Tutuş, akort kontrolü ve ilk ses",
+      "alt_en": "Hold, tuning check and first sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövde ve sap",
+          "anlatim": "Yaygın iki telli Arnavut Çiftelisiyle başlayalım. Otur, gövdeyi karnına yasla. Sol elinle sapı sola ve hafif yukarı yönelt. Penayı sağ eline al.",
+          "bak": "Sap yukarı eğimli mi?",
+          "kontrol": "Gövde karna yaslı, pena sağ elde.",
+          "kurtarma": "Gövde kayarsa önce karnına yasla, sonra sapı kaldır.",
+          "ipucu": "Sap solda, pena sağda.",
+          "en": {
+            "baslik": "Body and neck",
+            "anlatim": "Start with the common two-string Albanian çifteli. Sit down and rest the body against your belly. With your left hand, point the neck left and slightly up. Take the pick in your right hand.",
+            "ipucu": "Neck left, pick right.",
+            "bak": "Does the neck angle up?",
+            "kurtarma": "If the body slips, rest it against your belly first, then raise the neck."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "Çalmadan önce bir Çifteli öğretmenine iki telin akordunu kontrol ettir. Bu derslerde ezgi teli daha tiz, eşlik teli daha pes. Öğretmen iki teli ayrı ayrı çalsın. Tiz sesi veren teli göster.",
+          "bak": "Hangi tel daha tiz duyuluyor?",
+          "kontrol": "Öğrenci tiz sesi duyunca ezgi telini gösteriyor.",
+          "kurtarma": "Sesler aynıysa burguları çevirme. Öğretmeninle çalgına uygun düzeni doğrula.",
+          "ipucu": "Tiz ses ezgi, pes ses eşlik.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before playing, have a çifteli teacher check both strings for tuning. In these lessons the melody string sounds higher and the drone lower. Have the teacher play them separately. Point to the higher one.",
+            "ipucu": "High for melody, low for drone.",
+            "bak": "Which string sounds higher?",
+            "kurtarma": "If the pitches match, leave the pegs alone. Confirm a suitable tuning with your teacher."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk vuruş",
+          "anlatim": "“A - - -” deseninde dörde kadar say. Sol elinle tellere basma. Böyle çalınan tele boş tel deriz. Birde sağ elindeki penayı iki telden aşağı geçir (A). Her çizgide (-) bir sayı boyunca yeniden vurmadan sesin sönmesini dinle.",
+          "bak": "Pena iki teli de geçiyor mu?",
+          "kontrol": "Öğrenci aynı vuruşta tiz ve pes sesi duyuyor.",
+          "kurtarma": "Tek ses duyarsan penanın yolunu gözünle izle ve iki teli de geçerek tekrar çal.",
+          "ipucu": "Tek hareket, iki ses.",
+          "en": {
+            "baslik": "First stroke",
+            "anlatim": "Play “A - - -”. Count to four. Leave both strings unpressed. A string played this way is called open. On one, sweep the pick in your right hand down across both strings (A). For each dash (-), let the sound fade for one beat without striking again.",
+            "ipucu": "One stroke, two pitches.",
+            "bak": "Does the pick cross both strings?",
+            "kurtarma": "If you hear one pitch, watch the pick and try again, crossing both strings."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cifteli-2",
+      "enstruman": "cifteli",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Boş tellerde ritim",
+      "en": "Open-string rhythm",
+      "alt": "Düzenli vuruşlar arasına bekleme koy",
+      "alt_en": "Leave a gap between steady strokes",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Önce say",
+          "anlatim": "“A A A A” desenini iki boş telde çal. Bir, iki, üç, dört say. Her sayıda penayı iki telden aşağı geçir. Penayı yukarı getirirken tellere değme.",
+          "bak": "Vuruşlar sayılarla çakışıyor mu?",
+          "kontrol": "Her sayıyla birlikte yeni bir ses başlıyor.",
+          "kurtarma": "Önce çalmadan say, sonra aynı hızda penayı ekle.",
+          "ipucu": "Her sayıda bir vuruş.",
+          "en": {
+            "baslik": "Count first",
+            "anlatim": "Play “A A A A”. Leave both strings open. Count one, two, three, four. Sweep down across both strings on each count. Bring the pick back up without touching the strings.",
+            "ipucu": "One stroke per count.",
+            "bak": "Do the strokes match the counts?",
+            "kurtarma": "Count without playing first, then add the pick at the same pace."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçte bekle",
+          "anlatim": "“A A - A” desenini çal. Yine dörde kadar say. Bir ve ikide iki boş teli çal. Üçte yeniden vurma, dörtte iki teli çal.",
+          "bak": "Üçte pena tellerden uzak mı?",
+          "kontrol": "İkinci vuruştan sonra daha uzun bir aralık duyuluyor.",
+          "kurtarma": "Üç yerine yüksek sesle bekle de.",
+          "ipucu": "Çal, çal, bekle, çal.",
+          "en": {
+            "baslik": "Wait on three",
+            "anlatim": "Play “A A - A”. Count to four again. Play both open strings on one and two. Skip the stroke on three and play both on four.",
+            "ipucu": "Play, play, wait, play.",
+            "bak": "Does the pick stay clear on three?",
+            "kurtarma": "Say wait out loud instead of three."
+          },
+          "hedef": {
+            "vurus": "A A - A",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Başa dön",
+          "anlatim": "“A Y - Y A Y - Y” desenini iki boş telde çal. Birde aşağı (A), ikide yukarı (Y) vur. Üçte penayı tellere değdirmeden indir, dörtte yukarı vur. Ara vermeden bire dönüp aynı dört sayıyı tekrarla.",
+          "bak": "Dörtten bire geçerken sayış uzuyor mu?",
+          "kontrol": "Dört ve ardından gelen bir eşit aralıkla duyuluyor.",
+          "kurtarma": "Önce yalnız dört, bir diyerek iki vuruş çal.",
+          "ipucu": "Dörtte yukarı, birde aşağı.",
+          "en": {
+            "baslik": "Start again",
+            "anlatim": "Play “A Y - Y A Y - Y”. Play on both open strings. Pick down (A) on one and up (Y) on two. On three, move down without touching the strings. Pick up on four. Go straight back to one and repeat the four counts.",
+            "ipucu": "Up on four, down on one.",
+            "bak": "Does the count stretch between four and one?",
+            "kurtarma": "First play just two strokes while saying four, one."
+          },
+          "hedef": {
+            "vurus": "A Y - Y A Y - Y",
+            "olcu": 8,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cifteli-3",
+      "enstruman": "cifteli",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ezgi telinde ilk değişim",
+      "en": "First melody change",
+      "alt": "Boş tel ile ikinci perdeyi karşılaştır",
+      "alt_en": "Compare the open string with fret two",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İkinci perdeyi bul",
+          "anlatim": "Burguların olduğu uçta tellerin dayandığı eşiği bul. Eşiği saymadan gövdeye doğru iki perde say. Ezgi telinde ikinci perdeyi göster.",
+          "bak": "Saymaya eşikten sonraki perdeden mi başladın?",
+          "kontrol": "Parmak eşikten sonraki ikinci perdeyi gösteriyor.",
+          "kurtarma": "Eşikten gövdeye doğru her perdeyi tek tek göster.",
+          "ipucu": "Eşiği sayma.",
+          "en": {
+            "baslik": "Locate fret two",
+            "anlatim": "Find the nut where the strings rest near the pegs. Exclude the nut and count two frets toward the body. Point to fret two on the melody string.",
+            "ipucu": "Skip the nut.",
+            "bak": "Did you start at the first fret after the nut?",
+            "kurtarma": "Point to each fret in turn from the nut toward the body."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Pes sesi dinle",
+          "anlatim": "“A - A -” deseninde birde iki boş tele aşağı vur. İkide vurmadan yalnız ezgi teline, birinci ve ikinci perde arasına bas. Parmağın ikinci perde telinin hemen yanında, burgular tarafında kalsın. Üçte iki tele aşağı vur. Dörtte vurmadan parmağını kaldır. Elin yorulursa ara ver.",
+          "bak": "Eşlik teli boşta mı?",
+          "kontrol": "Tiz ses yükselirken pes ses aynı kalıyor.",
+          "kurtarma": "Pes ses kesilirse sol elini kaldır, yalnız ezgi teline yeniden bas. Ezgi teli cızırdarsa parmağını ikinci perde teline biraz daha yaklaştır.",
+          "ipucu": "Ezgi değişir, eşlik aynı kalır.",
+          "en": {
+            "baslik": "Listen for the low sound",
+            "anlatim": "Play “A - A -”. On one, pick down across both open strings. On two, skip the stroke and press only the melody string between frets one and two. Keep your finger just behind the second fret wire on the peg side. On three, pick down across both strings. On four, lift your finger without striking. Rest if your hand gets tired.",
+            "ipucu": "Melody changes, drone stays steady.",
+            "bak": "Is the drone string open?",
+            "kurtarma": "If the low sound cuts out, lift your fretting hand and press only the melody string again. If the melody string buzzes, move your finger a little closer to the second fret wire."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Geri dön",
+          "anlatim": "“A A A” desenini çal. Her vuruşta iki teli çal. Önce ikisi de boş olsun. Sonra ezgi telinde ikinci perdeye bas. Son vuruştan önce parmağını kaldır.",
+          "bak": "Son vuruşta teller boş mu?",
+          "kontrol": "Ezgi sesi yükselip başlangıç sesine dönüyor.",
+          "kurtarma": "Dönüşü ayrı çalış. İkinci perdede çal, bırak ve boş çal.",
+          "ipucu": "Boş, iki, boş.",
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "Play “A A A”. Play both strings on every stroke. Start with both open. Then press the melody string at fret two. Lift your finger before the final stroke.",
+            "ipucu": "Open, two, open.",
+            "bak": "Are both strings open on the last stroke?",
+            "kurtarma": "Practise the return alone. Play at fret two, release and play open."
+          },
+          "hedef": {
+            "vurus": "A A A",
+            "olcu": 3,
+            "tempo": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "cifteli-4",
+      "enstruman": "cifteli",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Komşu perdeler",
+      "en": "Neighbouring frets",
+      "alt": "İkinci perdeden üçüncüye geç ve geri dön",
+      "alt_en": "Move from fret two to three and back",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Bir perde ilerle",
+          "anlatim": "Ezgi telinde ikinci perdeyi bul. Gövde yönündeki bir sonraki perde üçüncü perde. Çalmadan önce sırayla ikisini göster.",
+          "bak": "İki perde yan yana mı?",
+          "kontrol": "Öğrenci ikinci perdeden gövdeye doğru bir perde ilerliyor.",
+          "kurtarma": "Eşiği saymadan gövdeye doğru bir, iki, üç diye say.",
+          "ipucu": "Üç gövdeye daha yakın.",
+          "en": {
+            "baslik": "Move one fret",
+            "anlatim": "Find fret two on the melody string. The next fret toward the body is fret three. Point to each in order before playing.",
+            "ipucu": "Three is closer to the body.",
+            "bak": "Are the two frets adjacent?",
+            "kurtarma": "Skip the nut and count one, two, three toward the body."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki sesi ayır",
+          "anlatim": "“A A” desenini çal. Sol elinle ezgi telinde önce ikinci, sonra üçüncü perdeye bas. Her seferinde sağ elinle iki teli birlikte çal. Eşlik telini boş bırak.",
+          "bak": "Ezgi sesi hangi perdede daha tiz?",
+          "kontrol": "Üçüncü perdede ezgi sesi daha tiz duyuluyor.",
+          "kurtarma": "Aynı sesi duyarsan ikinci vuruştan önce gövdeye doğru bir perde geçtiğini kontrol et.",
+          "ipucu": "İkiden üçe yüksel.",
+          "en": {
+            "baslik": "Tell the sounds apart",
+            "anlatim": "Play “A A”. With your left hand press the melody string at fret two, then fret three. Play both strings together with your right hand each time. Keep the drone open.",
+            "ipucu": "Go up from two to three.",
+            "bak": "Which fret sounds higher on the melody string?",
+            "kurtarma": "If the pitches sound the same, check that you moved one fret toward the body before the second stroke."
+          },
+          "hedef": {
+            "vurus": "A A",
+            "olcu": 2,
+            "tempo": 48
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük tepe",
+          "anlatim": "“A A A A” desenini çal. Ezgi telinde ikinci, üçüncü, ikinci perde sırasını çal. Sonra teli bırakıp boş çal. Her seferinde iki tele birden vur.",
+          "bak": "Üçten sonra parmak burgulara doğru bir perde dönüyor mu?",
+          "kontrol": "Ezgi yükseliyor, sonra iki adımda iniyor.",
+          "kurtarma": "Önce üçüncü perde, ikinci perde ve boş tel inişini yavaşça çal.",
+          "ipucu": "İki, üç, iki, boş.",
+          "en": {
+            "baslik": "Little hill",
+            "anlatim": "Play “A A A A”. Play frets two, three, two on the melody string. Then release it and play open. Strike both strings each time.",
+            "ipucu": "Two, three, two, open.",
+            "bak": "After three, does the finger move one fret back toward the pegs?",
+            "kurtarma": "First play the descent slowly from fret three to two to open."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "cifteli-5",
+      "enstruman": "cifteli",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Vuruş aralığında hazırlan",
+      "en": "Prepare between strokes",
+      "alt": "Beklerken perde değiştir",
+      "alt_en": "Change frets during a gap",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Sayıları ayır",
+          "anlatim": "“A Y - -” desenini iki telde çal. Dörde kadar say. Ezgi telini ikinci perdede tut. Bir ve ikide iki tele vur. Üç ve dörtte yeniden vurma.",
+          "bak": "İlk iki vuruşta parmak aynı yerde mi?",
+          "kontrol": "Aynı ses çifti tekrarlanıyor.",
+          "kurtarma": "Saymayı bırakıp aynı perdede iki kez çal. Sonra sayarak dene.",
+          "ipucu": "Sayı değişir, perde aynı. A aşağı, Y yukarı.",
+          "en": {
+            "baslik": "Separate beats from frets",
+            "anlatim": "Play “A Y - -” on both strings. Count to four. Hold the melody string at fret two. Strike both strings on beats one and two. Skip beats three and four.",
+            "ipucu": "The count changes, the fret stays. A is down, Y is up.",
+            "bak": "Does your finger stay put for the first two strokes?",
+            "kurtarma": "Play twice at the same fret without counting. Then try with the count."
+          },
+          "hedef": {
+            "vurus": "A Y - -",
+            "olcu": 4,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçte yer değiştir",
+          "anlatim": "“A Y - A” desenini iki telde çal. Ezgi telinde ikinci perdeye bas. Bir ve ikide iki teli çal. Üçte vurmadan üçüncü perdeye geç. Dörtte iki teli çal.",
+          "bak": "Parmak dörtten önce hazır mı?",
+          "kontrol": "Aradan sonra daha tiz bir ezgi sesi geliyor.",
+          "kurtarma": "Yalnız üç ve dördü çalış. Önce yer değiştir, sonra vur.",
+          "ipucu": "Çal, çal, geç, çal.",
+          "en": {
+            "baslik": "Move on beat three",
+            "anlatim": "Play “A Y - A” on both strings. Press fret two on the melody string. Play both strings on one and two. Move to fret three on beat three without striking. Play both on four.",
+            "ipucu": "Play, play, move, play.",
+            "bak": "Is your finger ready before four?",
+            "kurtarma": "Practise just three and four. Move first, then strike."
+          },
+          "hedef": {
+            "vurus": "A Y - A",
+            "olcu": 4,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boş tele dön",
+          "anlatim": "“A Y - A” desenini iki telde çal. Bu kez ezgi telinde üçüncü perdeden başla. Bir ve ikide iki tele vur. Üçte vurmadan parmağını kaldır. Dörtte iki boş teli çal.",
+          "bak": "Üçte sağ el bekliyor mu?",
+          "kontrol": "Aradan sonra boş tellerin sesi duyuluyor.",
+          "kurtarma": "Parmağını kaldırırken üçü sesli söyle. Dördü duyana kadar vurma.",
+          "ipucu": "Çal, çal, bırak, çal.",
+          "en": {
+            "baslik": "Return to the open string",
+            "anlatim": "Play “A Y - A” on both strings. This time start at fret three on the melody string. Strike both strings on one and two. Lift your finger on three without striking. Play both open strings on four.",
+            "ipucu": "Play, play, release, play.",
+            "bak": "Does your right hand wait on three?",
+            "kurtarma": "Say three aloud as you lift your finger. Wait until you hear four to strike."
+          },
+          "hedef": {
+            "vurus": "A Y - A",
+            "olcu": 4,
+            "tempo": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "cifteli-6",
+      "enstruman": "cifteli",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Question and answer",
+      "alt": "İki kısa cümleyi tek ezgide birleştir",
+      "alt_en": "Join two short phrases into one tune",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Soruyu çal",
+          "anlatim": "“A Y A Y” desenini iki telde çal. Her vuruşta iki teli çal, eşlik teli boş kalsın. Dört eşit vuruşta ezgi telini sırayla boş, ikinci perde, üçüncü perde, üçüncü perde çal.",
+          "bak": "Son iki vuruşta parmak üçüncü perdede mi?",
+          "kontrol": "Ezgi yükseliyor ve en tiz ses tekrarlanıyor.",
+          "kurtarma": "Üçüncü perdede art arda iki kez çal. Sonra baştan al.",
+          "ipucu": "Boş, iki, üç, üç. A aşağı, Y yukarı.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play “A Y A Y” on both strings. Play both strings on each stroke and keep the drone open. In four even beats play the melody string open, fret two, fret three, fret three.",
+            "ipucu": "Open, two, three, three. A is down, Y is up.",
+            "bak": "Does your finger stay at fret three for the last two strokes?",
+            "kurtarma": "Play fret three twice in succession. Then start again."
+          },
+          "hedef": {
+            "vurus": "A Y A Y",
+            "olcu": 4,
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevabı çal",
+          "anlatim": "“A Y - A” desenini iki telde çal. Ezgi telinde üçüncü perdeye basıp iki tele vur. Sonraki vuruşta ikinci perdeye dön. Üçüncü sayıda vurmadan teli bırak. Dördüncü sayıda iki boş teli çal.",
+          "bak": "Boş tellerden önce bir sayılık boşluk var mı?",
+          "kontrol": "Ezgi aşağı iniyor ve kısa bir aradan sonra boş tel sesi geliyor.",
+          "kurtarma": "İkinci perdeden sonra bekle de, ardından iki boş teli çal.",
+          "ipucu": "Üç, iki, bekle, boş.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play “A Y - A” on both strings. Press fret three on the melody string and strike both strings. Return to fret two on the next stroke. Release without striking on beat three. Play both open strings on beat four.",
+            "ipucu": "Three, two, wait, open.",
+            "bak": "Is there a one-beat gap before the open strings?",
+            "kurtarma": "Say wait after fret two, then play both open strings."
+          },
+          "hedef": {
+            "vurus": "A Y - A",
+            "olcu": 4,
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İkisini birleştir",
+          "anlatim": "“A Y A Y A Y - A” desenini iki telde çal. Ezgi telinde boş, iki, üç, üç ile sor. Ara vermeden üç, iki, bekle, boş ile cevapla. Beklerken vurma. Son sesi dinle.",
+          "bak": "Sorunun sonundan cevabın başına geçerken parmak üçüncü perdede mi?",
+          "kontrol": "Üçüncü perdenin sesi art arda üç kez duyuluyor. Ezgi başladığı sese dönüyor.",
+          "kurtarma": "Birleşme yerini çalış. Üçüncü perdede üç kez, ikinci perdede bir kez çal.",
+          "ipucu": "Boş, iki, üç, üç. Üç, iki, bekle, boş.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Play “A Y A Y A Y - A” on both strings. Ask with open, two, three, three on the melody string. Go straight into three, two, wait, open. Skip the stroke on wait. Listen to the final sound.",
+            "ipucu": "Open, two, three, three. Three, two, wait, open.",
+            "bak": "Does your finger stay at fret three as the question turns into the answer?",
+            "kurtarma": "Practise the join. Play three strokes at fret three, then fret two once."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y - A",
+            "olcu": 8,
+            "tempo": 52
+          }
+        }
+      ]
+    }
+  ]
+}

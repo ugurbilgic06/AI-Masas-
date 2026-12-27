@@ -1,0 +1,461 @@
+{
+  "dersler": [
+    {
+      "id": "irish-bouzouki-1",
+      "enstruman": "irish-bouzouki",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İnce Re yankısı",
+      "en": "High D echo",
+      "alt": "Dört çifti tanı, akordu denetle ve ince Re çal.",
+      "alt_en": "Identify four courses, check tuning and play high D.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çiftleri say",
+          "anlatim": "Sekiz telli, her çiftinde iki telin aynı sesi verdiği GDAD İrlanda buzukisini kullan. Sap solda, pena sağ elde. Yukarıdan yere doğru çiftleri göster. Sol, kalın Re, La, ince Re.",
+          "bak": "Yere en yakın çift hangisi?",
+          "kontrol": "Öğrenci ince Re çiftini gösteriyor.",
+          "kurtarma": "Çiftleri ayırmak için geniş aralıklara bak. Oktavlı çiftlerin varsa bu akorda geçme.",
+          "ipucu": "Her çift bir grup.",
+          "en": {
+            "baslik": "Count the pairs",
+            "anlatim": "Use an eight-string GDAD Irish bouzouki with both strings in each pair tuned in unison. Neck to your left, pick in your right hand. Point out the pairs from top to floor. G, low D, A, high D.",
+            "bak": "Which pair is closest to the floor?",
+            "kurtarma": "Look for the wider gaps between pairs. If you have octave pairs, do not retune to this setup.",
+            "ipucu": "Each pair is one course."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Penayı hazırla",
+          "anlatim": "Penayı sağ başparmağınla işaret parmağın arasında gevşekçe tut. Ucunu ince Re çiftine daya. Henüz vurma.",
+          "bak": "Sağ bileğin rahat mı?",
+          "kontrol": "Pena ince Re çiftinde hareketsiz duruyor.",
+          "kurtarma": "Pena kayıyorsa tutuşunu biraz sıkılaştır. Elin ağrırsa dur.",
+          "ipucu": "Pena sabit, bilek rahat.",
+          "en": {
+            "baslik": "Get your pick ready",
+            "anlatim": "Hold the pick loosely between your right thumb and index finger. Rest the tip against the high D pair. Wait before playing.",
+            "bak": "Is your right wrist relaxed?",
+            "kurtarma": "If the pick slips, tighten your grip slightly. Stop if your hand hurts.",
+            "ipucu": "Steady pick, relaxed wrist."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce akordu denetle",
+          "anlatim": "Kromatik akort cihazıyla her çifti ayrı kontrol et. Bir teli parmağınla hafifçe sustur, diğerini penayla çal. Sonra yer değiştir. Yukarıdan aşağıya hedefler Sol2 (G2), Re3 (D3), La3 (A3), Re4 (D4).",
+          "bak": "İki teli birlikte çalınca ses dalgalanıyor mu?",
+          "kontrol": "Her çiftin sesi dalgalanmadan uzuyor.",
+          "kurtarma": "Ses biraz pesse ilgili burguyla teli azıcık ger, tizse gevşet. Tekrar kontrol et. Oktavdan emin değilsen dur ve yardım al.",
+          "ipucu": "Önce tek tek, sonra çift olarak dinle.",
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "Use a chromatic tuner to check each pair. Lightly mute one string with a finger and pick the other. Then swap. From top to bottom aim for G2, D3, A3, D4.",
+            "bak": "Does the sound pulse when you play the pair together?",
+            "kurtarma": "If slightly flat, tighten that string a little with its peg. If sharp, loosen it. Check again. If unsure of the octave, stop and get help.",
+            "ipucu": "Listen separately, then together."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce Re yankısı",
+          "anlatim": "Sol elinle perdeye basma. Sağ bileğinden küçük bir hareketle penayı yere doğru ince Re çiftinin iki telinden geçir. Ses uzasın. Aynı vuruşu tekrarla.",
+          "bak": "İki vuruşun sesi aynı mı?",
+          "kontrol": "İki ayrı başlangıç ve aynı ince Re duyuluyor.",
+          "kurtarma": "Ses cılızsa penayı çiftin üst kenarına getirip iki teli tek harekette geç.",
+          "ipucu": "İki tel, tek vuruş.",
+          "en": {
+            "baslik": "High D echo",
+            "anlatim": "Leave the frets open. With a small motion of your right wrist, pick through both high D strings toward the floor. Let the note ring. Repeat the stroke.",
+            "bak": "Do the two strokes sound alike?",
+            "kurtarma": "If it sounds thin, start at the upper edge of the pair and cross both strings in one motion.",
+            "ipucu": "Two strings, one stroke."
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "irish-bouzouki-2",
+      "enstruman": "irish-bouzouki",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "La ile Re",
+      "en": "A and D",
+      "alt": "Komşu çiftleri ayrı çal ve aralarında geçiş yap.",
+      "alt_en": "Isolate neighboring courses and move between them.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La çiftini bul",
+          "anlatim": "Akordu ilk dersteki gibi denetle. Yerden sayınca ikinci çift La. Boş La çiftine aşağı vur. Pena ince Re çiftine değince dursun. Bir daha çal.",
+          "bak": "İnce Re de çınlıyor mu?",
+          "kontrol": "Yalnız La duyuluyor.",
+          "kurtarma": "Re de duyuluyorsa penayı Re çiftine değer değmez durdur.",
+          "ipucu": "La, ince Re’nin hemen üstünde.",
+          "en": {
+            "baslik": "Find the A pair",
+            "anlatim": "Check tuning as in lesson one. A is the second pair from the floor. Pick open A downward. Stop as the pick touches the high D pair. Play A again.",
+            "bak": "Does high D ring too?",
+            "kurtarma": "If D sounds too, stop the pick as soon as it touches the D pair.",
+            "ipucu": "A sits just above high D."
+          },
+          "hedef": {
+            "notalar": "A3 A3",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir adım aşağı",
+          "anlatim": "Boş La çiftine aşağı vur. Penanın dayandığı ince Re çiftinde ikinci bir aşağı vuruş yap.",
+          "bak": "Ses yükseliyor mu?",
+          "kontrol": "La ve ince Re ayrı ayrı başlıyor.",
+          "kurtarma": "Tek bir tarama duyarsan La’dan sonra bir an bekle.",
+          "ipucu": "Aşağı giderken ses incelir.",
+          "en": {
+            "baslik": "One step down",
+            "anlatim": "Pick open A downward. Make a second downstroke on the high D pair where the pick came to rest.",
+            "bak": "Does the pitch rise?",
+            "kurtarma": "If you hear one sweep, pause briefly after A.",
+            "ipucu": "The pitch rises as you move down."
+          },
+          "hedef": {
+            "notalar": "A3 D4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’ya dön",
+          "anlatim": "İnce Re, La, ince Re çal. Her sese aşağı vur. La’ya dönerken penayı tellere değdirmeden kaldır.",
+          "bak": "Ortadaki ses daha kalın mı?",
+          "kontrol": "İki ince Re arasında tek La duyuluyor.",
+          "kurtarma": "Dönüşte fazladan ses çıkarsa önce penayı tellerden uzaklaştır.",
+          "ipucu": "Dönüş sessiz.",
+          "en": {
+            "baslik": "Return to A",
+            "anlatim": "Play high D, A, high D. Use a downstroke for each note. Lift the pick clear of the strings on the way back to A.",
+            "bak": "Is the middle note lower?",
+            "kurtarma": "If you hear an extra note on the return, move the pick clear of the strings first.",
+            "ipucu": "Return silently."
+          },
+          "hedef": {
+            "notalar": "D4 A3 D4",
+            "sureler": "1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "irish-bouzouki-3",
+      "enstruman": "irish-bouzouki",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dört çiftte gezinti",
+      "en": "Across four courses",
+      "alt": "İki Re’yi ayırt et ve açık tellerde gezin.",
+      "alt_en": "Tell the two Ds apart and explore the open courses.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İki farklı Re",
+          "anlatim": "Akordu denetle. Yukarıdan ikinci çift kalın Re. Bu çifte aşağı vur. La’yı atla ve yere en yakın çifte, ince Re’ye vur.",
+          "bak": "İki Re arasında hangi çift var?",
+          "kontrol": "Arada La duyulmadan kalın Re’den ince Re’ye geçiliyor.",
+          "kurtarma": "La çınlarsa penayı kaldırıp doğrudan ince Re’ye yerleştir.",
+          "ipucu": "İki Re bir oktav aralıklı.",
+          "en": {
+            "baslik": "Two different Ds",
+            "anlatim": "Check tuning. The second pair from the top is low D. Pick it downward. Skip A and pick high D, the pair nearest the floor.",
+            "bak": "Which pair sits between the two Ds?",
+            "kurtarma": "If A rings, lift the pick and place it directly on high D.",
+            "ipucu": "The Ds are an octave apart."
+          },
+          "hedef": {
+            "notalar": "D3 D4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol sesinden ince Re’ye",
+          "anlatim": "En üstteki boş Sol çiftinden başla. Bir, iki, üç, dört sayarken sırayla Sol, kalın Re, La, ince Re çal. Her sayıda bir aşağı vuruş yap.",
+          "bak": "Her sayıda yeni bir çift mi duyuyorsun?",
+          "kontrol": "Sesler dört basamakta tizleşiyor.",
+          "kurtarma": "İki çift birleşiyorsa her vuruştan sonra penayı komşu çiftte beklet.",
+          "ipucu": "Her sayıda bir çift.",
+          "en": {
+            "baslik": "From G to high D",
+            "anlatim": "Start on the top open G pair. Count one, two, three, four and play G, low D, A, high D in order. Use one downstroke per count.",
+            "bak": "Do you hear a new pair on each count?",
+            "kurtarma": "If two pairs run together, pause the pick on the next pair after each stroke.",
+            "ipucu": "One pair per count."
+          },
+          "hedef": {
+            "notalar": "G2 D3 A3 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Geri dönüş",
+          "anlatim": "Şimdi ince Re, La, kalın Re, Sol çal. Her çifte aşağı vur. Bir üst çifte geçerken penayı sessizce taşı.",
+          "bak": "Sesler düzenli olarak kalınlaşıyor mu?",
+          "kontrol": "En sonda kalın Sol duyuluyor.",
+          "kurtarma": "Sıra karışırsa çalmadan önce çiftleri aşağıdan yukarı göster.",
+          "ipucu": "En üstte Sol var.",
+          "en": {
+            "baslik": "Coming back",
+            "anlatim": "Now play high D, A, low D, G. Pick each pair downward. Move the pick silently to the pair above.",
+            "bak": "Does the pitch fall steadily?",
+            "kurtarma": "If you lose your place, point to the pairs from bottom to top before playing.",
+            "ipucu": "G is at the top."
+          },
+          "hedef": {
+            "notalar": "D4 A3 D3 G2",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "irish-bouzouki-4",
+      "enstruman": "irish-bouzouki",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Re Mi Re",
+      "en": "D E D",
+      "alt": "İnce Re çiftinde ikinci perdeye bas.",
+      "alt_en": "Fret the high D pair at the second fret.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İkinci perdeyi bul",
+          "anlatim": "Sapın burgulara yakın ucundaki üst eşiği bul. Gövdeye doğru iki metal perde say. İnce Re çiftinde ikinci metalin hemen yanına, burgular tarafına sol işaret parmağını koy.",
+          "bak": "Parmağın iki metalin arasında mı?",
+          "kontrol": "Sol işaret parmağı ikinci metale yakın, iki telin üzerinde.",
+          "kurtarma": "Üst eşiği saydıysan yeniden başla. İlk metal, eşikten sonra gelir.",
+          "ipucu": "İkinci metalin hemen gerisi.",
+          "en": {
+            "baslik": "Find fret two",
+            "anlatim": "Find the nut at the peg end of the neck. Count two metal frets toward the body. Place your left index finger on the high D pair just beside the second wire, on the peg side.",
+            "bak": "Is your finger between the two wires?",
+            "kurtarma": "If you counted the nut, start again. The first wire comes after the nut.",
+            "ipucu": "Just behind the second wire."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re’den Mi’ye",
+          "anlatim": "Parmağını kaldır ve akordu denetle. Boş ince Re çal. Sol işaret parmağınla aynı çiftin iki teline ikinci perdede bas. Tekrar aşağı vur. Bu ses Mi.",
+          "bak": "Mi net mi, cızırtı var mı?",
+          "kontrol": "Mi, açık Re’den daha tiz ve temiz duyuluyor.",
+          "kurtarma": "Cızırtı varsa parmağını ikinci metale yaklaştır. Sol başparmağınla sapı sıkma.",
+          "ipucu": "İki tele birlikte bas.",
+          "en": {
+            "baslik": "From D to E",
+            "anlatim": "Lift your finger and check tuning. Play open high D. Press both strings of that pair at fret two with your left index finger. Pick down again. That note is E.",
+            "bak": "Is E clear or buzzy?",
+            "kurtarma": "If it buzzes, move closer to the second wire. Avoid squeezing the neck with your left thumb.",
+            "ipucu": "Press both strings together."
+          },
+          "hedef": {
+            "notalar": "D4 E4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Parmağı kaldır",
+          "anlatim": "İnce Re çiftinde boş, ikinci perde, boş çal. Her seferinde aşağı vur. Son Re’ye vurmadan önce sol işaret parmağını iki telden de kaldır.",
+          "bak": "Başlangıç ve bitiş aynı mı?",
+          "kontrol": "Mi’den sonra açık Re yeniden çınlıyor.",
+          "kurtarma": "Son Re boğuksa parmağının tellere değmediğine bak.",
+          "ipucu": "Bas, kaldır, yeniden çal.",
+          "en": {
+            "baslik": "Lift your finger",
+            "anlatim": "On the high D pair play open, fret two, open. Pick down each time. Lift your left index finger clear of both strings before picking the final D.",
+            "bak": "Do the start and end sound alike?",
+            "kurtarma": "If the final D sounds muted, check that your finger is clear of the strings.",
+            "ipucu": "Press, lift and pick again."
+          },
+          "hedef": {
+            "notalar": "D4 E4 D4",
+            "sureler": "1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "irish-bouzouki-5",
+      "enstruman": "irish-bouzouki",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Çift yönlü vuruş",
+      "en": "Picking both ways",
+      "alt": "Aynı çifte aşağı ve yukarı vur.",
+      "alt_en": "Use downstrokes and upstrokes on one pair.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yukarı vuruş",
+          "anlatim": "Akordu denetle. Boş ince Re’ye aşağı vur. Penayı çiftin hemen altında durdur. Şimdi sağ bileğinle iki teli aşağıdan yukarı geç. La çiftine değince dur.",
+          "bak": "Dönüşte de Re duyuluyor mu?",
+          "kontrol": "Aşağı ve yukarı vuruşlarda ince Re duyuluyor.",
+          "kurtarma": "Dönüşte La çınlarsa hareketi küçült.",
+          "ipucu": "Bu kez dönüşte de çal.",
+          "en": {
+            "baslik": "The upstroke",
+            "anlatim": "Check tuning. Pick open high D downward. Stop just below the pair. Now use your right wrist to cross both strings from below upward. Stop when you touch the A pair.",
+            "bak": "Do you hear D on the return too?",
+            "kurtarma": "If A rings on the return, shorten the motion.",
+            "ipucu": "This time play on the return too."
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört eşit ses",
+          "anlatim": "Birden dörde eşit aralıklarla say. Boş ince Re’ye birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı vur.",
+          "bak": "Yukarı vuruşlar erken mi geliyor?",
+          "kontrol": "Dört sesin arasında eşit süre var.",
+          "kurtarma": "Hızlanırsan önce yalnız aşağı ve yukarı diyerek yavaşça say.",
+          "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
+          "en": {
+            "baslik": "Four even notes",
+            "anlatim": "Count evenly from one to four. On open high D pick down on one, up on two, down on three and up on four.",
+            "bak": "Are the upstrokes early?",
+            "kurtarma": "If you speed up, first count slowly by saying down and up.",
+            "ipucu": "Down, up, down, up."
+          },
+          "hedef": {
+            "notalar": "D4 D4 D4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’yi iki kez çal",
+          "anlatim": "İnce Re çiftinde boşta aşağı ve yukarı vur. İkinci perdede iki tele sol işaret parmağınla bas. Mi’ye aşağı ve yukarı vur.",
+          "bak": "İki Mi de net mi?",
+          "kontrol": "İki Re’den sonra aynı yükseklikte iki Mi duyuluyor.",
+          "kurtarma": "İkinci Mi boğulursa yukarı vuruş bitene kadar parmağını yerinde tut.",
+          "ipucu": "Her seste bir gidiş dönüş.",
+          "en": {
+            "baslik": "Play E twice",
+            "anlatim": "Pick down and up on open high D. Press both strings at fret two with your left index finger. Pick E down and up.",
+            "bak": "Are both Es clear?",
+            "kurtarma": "If the second E is muted, keep your finger in place until the upstroke ends.",
+            "ipucu": "One down-up pair per pitch."
+          },
+          "hedef": {
+            "notalar": "D4 D4 E4 E4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "irish-bouzouki-6",
+      "enstruman": "irish-bouzouki",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıdan ses",
+      "en": "A call from shore",
+      "alt": "İki kısa cümleyi sekiz sayıda birleştir.",
+      "alt_en": "Join two short phrases over eight counts.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Çağrı",
+          "anlatim": "Akordu denetle. Dört sayıda ince Re, Mi, ince Re, La çal. İnce Re çiftinde boş, ikinci perde, boş sırasını izle. Dördüncü sayıda boş La’ya geç. Tüm vuruşlar aşağı.",
+          "bak": "La tam dörtte mi geliyor?",
+          "kontrol": "Çağrı üç sesin ardından daha kalın La’da bitiyor.",
+          "kurtarma": "La gecikirse üçüncü vuruştan hemen sonra penayı kaldırıp La’ya taşı.",
+          "ipucu": "Re, Mi, Re, La.",
+          "en": {
+            "baslik": "The call",
+            "anlatim": "Check tuning. In four counts play high D, E, high D, A. On the high D pair play open, fret two, open. Switch to open A on count four. Use downstrokes throughout.",
+            "bak": "Does A land on four?",
+            "kurtarma": "If A is late, lift the pick and move to A right after stroke three.",
+            "ipucu": "D, E, D, A."
+          },
+          "hedef": {
+            "notalar": "D4 E4 D4 A3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıt",
+          "anlatim": "Birde boş kalın Re’ye, ikide boş La’ya, üçte boş ince Re’ye aşağı vur. Dörtte yeniden vurma. İnce Re çınlasın.",
+          "bak": "Dörtte ses sürüyor mu?",
+          "kontrol": "Üçüncü vuruşun sesi dördüncü sayıya uzuyor.",
+          "kurtarma": "Dörtte de vuruyorsan üçte penayı ince Re’nin altında beklet.",
+          "ipucu": "Üçte çal, dörtte dinle.",
+          "en": {
+            "baslik": "The reply",
+            "anlatim": "Pick down on open low D on one, open A on two and open high D on three. Do not pick again on four. Let high D ring.",
+            "bak": "Is the sound still ringing on four?",
+            "kurtarma": "If you also pick on four, leave the pick below high D after beat three.",
+            "ipucu": "Play on three, listen on four."
+          },
+          "hedef": {
+            "notalar": "D3 A3 D4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kıyıdan ses",
+          "anlatim": "İki kez dörde say. Önce ince Re, Mi, ince Re, La çal. Ara vermeden kalın Re, La, ince Re ile yanıt ver. Hep aşağı vur. Son ince Re iki vuruş sürsün.",
+          "bak": "La’dan kalın Re’ye geçerken sayım sürüyor mu?",
+          "kontrol": "İki cümle duraksamadan birleşiyor ve ince Re uzuyor.",
+          "kurtarma": "Geçiş aksarsa yalnız çağrının sonundaki La ile yanıtın başındaki kalın Re’yi sırayla çal. Sonra başa dön.",
+          "ipucu": "La’dan kalın Re’ye, sonra ince Re’ye doğru.",
+          "en": {
+            "baslik": "A call from shore",
+            "anlatim": "Count to four twice. Play high D, E, high D, A. Without a pause, reply with low D, A, high D. Use downstrokes throughout. Hold the final high D for two counts.",
+            "bak": "Does the count stay steady from A to low D?",
+            "kurtarma": "If the join falters, play just the A ending the call and the low D starting the reply in order. Then start again.",
+            "ipucu": "From A to low D, then back toward high D."
+          },
+          "hedef": {
+            "notalar": "D4 E4 D4 A3 D3 A3 D4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}
