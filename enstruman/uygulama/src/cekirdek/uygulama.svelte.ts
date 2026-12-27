@@ -61,6 +61,8 @@ class Uygulama {
   private bildirimZ = 0;
   private sayiliyor = false;
   private adimGidiyor = false;
+  // Eski sunucunun tanımadığı adım sırayı tıkamasın. Yeni açılışta yeniden denenir.
+  private desteklenmeyen = new Set<HocaAdimi>();
   private odemeSorusu = 0;
   private durumSorusu = 0;
   private sonYanit = 0;
@@ -137,8 +139,13 @@ class Uygulama {
     this.adimGidiyor = true;
     try {
       let bekleyen: HocaAdimi | undefined;
-      while ((bekleyen = (Object.keys(this.kayit.hoca_adim ?? {}) as HocaAdimi[]).find((x) => !this.kayit.hoca_adim![x] && (this.durum.adim_say || !ekAdimMi(x))))) {
-        if (!(await adimSay(bekleyen))) return;
+      while ((bekleyen = (Object.keys(this.kayit.hoca_adim ?? {}) as HocaAdimi[]).find((x) => !this.desteklenmeyen.has(x) && !this.kayit.hoca_adim![x] && (this.durum.adim_say || !ekAdimMi(x))))) {
+        const sonuc = await adimSay(bekleyen);
+        if (sonuc === "desteklenmiyor") {
+          this.desteklenmeyen.add(bekleyen);
+          continue;
+        }
+        if (!sonuc) return;
         this.kayit.hoca_adim = { ...this.kayit.hoca_adim, [bekleyen]: 1 };
         this.kaydet();
       }
@@ -397,7 +404,7 @@ class Uygulama {
     const tur = ek ? "ek" : "plan";
     const onceki = $state.snapshot(this.kayit.odeme)?.[tur];
     this.odemeYaz(tur, { t: Date.now(), paket_sn: this.durum.paket_sn ?? 0, ...(ek && onceki ? { adet: (onceki.adet ?? 1) + 1 } : {}) });
-    const s = await magaza.satinAl(p);
+    const s = await magaza.satinAl(p, () => void this.hocaAdimi("magaza"));
     if (s === "vazgecti" || (s === "hata" && onceki)) this.odemeYaz(tur, onceki);
     if (s === "sahip" && ek) await magaza.geriYukle(); // önceki alım mağazada bitirilmemiş: yeniden gönderilir
     if (s === "bekliyor" || s === "belirsiz") void this.odemeTamamla();

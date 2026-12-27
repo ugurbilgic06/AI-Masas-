@@ -74,7 +74,7 @@ export function adimSay(ad: "basla" | "onay" | "proje" | "hazirlik" | "izin" | "
 
 /** Kimliksiz adımlar: istek yalnız adımın adını taşır, kurulum başına bir kez gider. Sunucu sayacı açmadıysa hiçbir şey
  *  gönderilmez ve işaretlenmez. İşaret telefonda durur (0 bekliyor, 1 ulaştı); ulaşmayan bir sonraki açılışta yeniden denenir. */
-export type Adim = "baglanamadi" | "sure_bitti" | "teklif" | "urun_yok" | "satin_al" | "vazgec" | "alim_hata";
+export type Adim = "baglanamadi" | "sure_bitti" | "odeme_ekrani" | "teklif" | "urun_yok" | "satin_al" | "magaza" | "vazgec" | "alim_hata";
 const ADIM_KAYDI = "atolyem.adim";
 let adimIsaret: Partial<Record<Adim, 0 | 1>> | null = null;
 let adimAcik = false;

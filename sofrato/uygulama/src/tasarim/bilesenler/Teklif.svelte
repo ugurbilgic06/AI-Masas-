@@ -63,6 +63,7 @@
     if (hazir) void magazaTazele(); // ödenmiş ama sunucuya düşmemiş alım varsa yeniden satılmadan önce gelsin
   }
   onMount(() => {
+    adimBildir("odeme_ekrani");
     void yukle();
     // Bakiye taze olsun: alımdan sonra dakikaların geldiği buna göre anlaşılır.
     if (ek) void durumYenile();
@@ -88,8 +89,9 @@
     if (ek) await Promise.race([durumYenile(), bekle(4000)]);
     const onceki = durum.paket_sn ?? 0;
     alimIzi(); // mağaza penceresinden önce: ödeme sırasında kapanan uygulama açılışta sorar
-    const s = await magaza.satinAl(urun);
-    if (s === "vazgecti" || s === "hata") adimBildir(s === "hata" ? "alim_hata" : "vazgec");
+    const s = await magaza.satinAl(urun, () => adimBildir("magaza"));
+    if (s === "vazgecti" || s === "hata") adimBildir("vazgec");
+    if (s === "hata") adimBildir("alim_hata");
     if (s === "tamam" && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ekBekle(onceki, (m) => (mesaj = m))) mesaj = "";

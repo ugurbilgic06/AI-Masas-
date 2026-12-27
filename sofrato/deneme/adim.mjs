@@ -127,6 +127,9 @@ async function telefon() {
   const page = await ctx.newPage();
   page.setDefaultTimeout(15_000);
   page.on("pageerror", (e) => not("sayfa hatasız", false, e.message));
+  // Bu iki adımın yalnız istemcisi burada sınanır. Yerel sunucu henüz tanımıyor.
+  await page.route("**/api/acilis", (r) => r.request().method() === "POST" && YENI.includes(r.request().postDataJSON().a)
+    ? r.fulfill({ json: { ok: true } }) : r.continue());
   const istek = [];
   page.on("request", (r) => {
     if (!r.url().includes("/api/acilis") || r.method() !== "POST") return;
@@ -137,6 +140,7 @@ async function telefon() {
   return { ctx, page, istek, isaret };
 }
 const ABONE = `adim-abone-${randomUUID()}`;
+const YENI = ["magaza", "odeme_ekrani"];
 const HEPSI = ["alim_hata", "baglanamadi", "basla", "izin", "izin_yok", "riza", "satin_al", "secim", "sure_bitti", "teklif", "urun_yok", "vazgec"];
 
 const sayfa = await (await fetch(`${S}/yonetim?kod=${KOD}`)).text();
@@ -183,10 +187,10 @@ try {
     const { ctx, page, istek, isaret } = await telefon();
     a = await bugun();
     await yuru(page);
-    not("her adım bir kez gider", istek.map((x) => x.a).sort().join() === HEPSI.join(), istek.map((x) => x.a).join(" "));
+    not("her adım bir kez gider", istek.map((x) => x.a).sort().join() === [...HEPSI, ...YENI].sort().join(), istek.map((x) => x.a).join(" "));
     not("istekte yalnız platform ve adım var", istek.every((x) => Object.keys(x).sort().join() === "a,p" && x.p === "ios"), JSON.stringify(istek[0]));
     b = await bugun();
-    not("sunucuda her biri bir artar", HEPSI.every((x) => sayi(b, x, "dis", "ios") - sayi(a, x, "dis", "ios") === 1));
+    not("yerel sunucunun desteklediği her adım bir artar", HEPSI.every((x) => sayi(b, x, "dis", "ios") - sayi(a, x, "dis", "ios") === 1));
     const n = istek.length;
     await page.reload();
     await page.waitForFunction(() => window.__sofrato?.ui?.yuklendi);
@@ -220,7 +224,7 @@ try {
     await page.evaluate(() => (window.__cevrimici = true));
     await page.locator("section.teklif .tekrar").first().click();
     await bekle(500);
-    not("çevrimdışıyken ürün gelmemesi sayılmaz, çevrimiçiyken sayılır", cevrimdisi.join() === "0," && istek.map((x) => x.a).join() === "urun_yok", `${cevrimdisi[0]} istek, sonra ${istek.map((x) => x.a).join(" ")}`);
+    not("çevrimdışıyken ürün gelmemesi sayılmaz, çevrimiçiyken sayılır", cevrimdisi[0] === 1 && istek.map((x) => x.a).join() === "odeme_ekrani,urun_yok", `${cevrimdisi[0]} istek, sonra ${istek.map((x) => x.a).join(" ")}`);
     await ctx.close();
   }
   const m = await monitor();

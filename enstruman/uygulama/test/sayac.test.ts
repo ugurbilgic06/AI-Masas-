@@ -151,4 +151,22 @@ describe("ek adım sayacı", () => {
       istek.mockRestore();
     }
   });
+
+  it("eski sunucunun tanımadığı ödeme adımı sıradaki adımı engellemez", async () => {
+    const { ui } = await import("../src/cekirdek/uygulama.svelte");
+    ui.kayit.hoca_adim = undefined;
+    ui.durum = { ...ui.durum, ok: true, adim_say: 1 };
+    giden.length = 0;
+    const istek = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response(null, { status: 400 }));
+    try {
+      await ui.hocaAdimi("odeme_ekrani");
+      await ui.hocaAdimi("satin_al");
+      await ui.hocaAdimi("magaza");
+      await ui.hocaAdimi("magaza");
+      expect(giden.map((x) => x.govde)).toEqual([{ p: "android", a: "satin_al" }, { p: "android", a: "magaza" }]);
+      expect(ui.kayit.hoca_adim).toEqual({ odeme_ekrani: 0, satin_al: 1, magaza: 1 });
+    } finally {
+      istek.mockRestore();
+    }
+  });
 });

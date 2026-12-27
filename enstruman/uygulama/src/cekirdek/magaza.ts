@@ -153,10 +153,13 @@ const KODLAR: Record<string, SatinAlma> = { "1": "vazgecti", "20": "bekliyor" };
 for (const k of ["6", "7", "13"]) KODLAR[k] = "sahip";
 for (const k of ["0", "2", "10", "12", "15", "16", "29", "35", "37"]) KODLAR[k] = "belirsiz";
 
-export async function satinAl(p: Paket): Promise<SatinAlma> {
+export async function satinAl(p: Paket, pencereIstendi?: () => void): Promise<SatinAlma> {
   try {
     // Düz bir kopya gider: iPhone köprüsü Svelte'in sardığı nesneyi (Proxy) geçiremez ve çağrı hiç yanıt vermez.
-    await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
+    const islem = rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
+    // Köprü, pencerenin gerçekten göründüğünü bildirmiyor. Yalnız çağrının başladığını say.
+    try { pencereIstendi?.(); } catch {} // Sayaç hatası ödemenin sonucunu değiştirmesin.
+    await islem;
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string };

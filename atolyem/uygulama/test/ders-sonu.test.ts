@@ -88,11 +88,11 @@ it("geri yüklemede mağaza boş dönse de sunucuda doğrulanan abonelik tanın�
   expect(ui.bildirim).toContain("Hoca aboneliğin etkin");
 });
 
-it("yalnız abonelikte kesin hata ve vazgeçme ayrı sayılır", async () => {
+it("vazgeçme ve kesin hata iki türde de sayılır, abonelik hatası ayrıca ayrılır", async () => {
   const al = vi.spyOn(magaza, "satinAl").mockResolvedValueOnce("vazgecti").mockResolvedValue("hata");
   for (const tur of ["abonelik", "abonelik", "ek"] as const) await satinAl(paket, tur, vi.fn());
   expect(al).toHaveBeenCalledTimes(3);
-  expect(vi.mocked(adimBildir).mock.calls).toEqual([["vazgec"], ["alim_hata"]]);
+  expect(vi.mocked(adimBildir).mock.calls).toEqual([["vazgec"], ["vazgec"], ["alim_hata"], ["vazgec"]]);
 });
 
 it("uyarı varken hızlı dönüşte tek istek yapılır, uyarı kalkınca bekleme sınırı uygulanır", async () => {

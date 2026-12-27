@@ -89,12 +89,12 @@ export async function acilisSay(yeni: boolean): Promise<boolean> {
 /** Canlı hocaya giden yolun sayılan adımları. Hocanın bağlandığı, ders kaydından bellidir. */
 const HOCA_ADIMI = ["onay", "mikrofon", "mikrofon_yok"] as const;
 /** Yalnız sunucu açtıysa (durum.adim_say) sayılan adımlar. */
-const EK_ADIM = ["basla", "secim", "baglanamadi", "sure_bitti", "teklif", "urun_yok", "satin_al", "vazgec", "alim_hata"] as const;
+const EK_ADIM = ["basla", "secim", "baglanamadi", "sure_bitti", "odeme_ekrani", "teklif", "urun_yok", "satin_al", "magaza", "vazgec", "alim_hata"] as const;
 export type HocaAdimi = (typeof HOCA_ADIMI)[number] | (typeof EK_ADIM)[number];
 export const ekAdimMi = (a: HocaAdimi) => (EK_ADIM as readonly string[]).includes(a);
 
 /** Adım sayacı: açılış sayacıyla aynı yol ve kural (yalnız platform ve adım; cihaz kimliği gitmez). */
-export async function adimSay(a: HocaAdimi): Promise<boolean> {
+export async function adimSay(a: HocaAdimi): Promise<boolean | "desteklenmiyor"> {
   if (PLATFORM !== "ios" && PLATFORM !== "android") return false;
   try {
     const r = await fetch(`${API}/api/sayac`, {
@@ -102,6 +102,7 @@ export async function adimSay(a: HocaAdimi): Promise<boolean> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ p: PLATFORM, a }),
     });
+    if (r.status === 400 && ekAdimMi(a)) return "desteklenmiyor";
     return r.ok;
   } catch {
     return false;

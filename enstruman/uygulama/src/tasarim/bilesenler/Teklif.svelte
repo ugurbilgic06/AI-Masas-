@@ -73,7 +73,10 @@
     yukleniyor = false;
     void ui.hocaAdimi(paketler.length ? "teklif" : "urun_yok");
   }
-  onMount(() => void yukle());
+  onMount(() => {
+    void ui.hocaAdimi("odeme_ekrani");
+    void yukle();
+  });
 
   async function al() {
     if (!secilen || mesgul) return;
@@ -83,7 +86,8 @@
     const onceki = ui.durum.paket_sn ?? 0;
     void ui.hocaAdimi("satin_al");
     const s = await ui.satinAl(secilen, ek);
-    if (s === "vazgecti" || s === "hata") void ui.hocaAdimi(s === "hata" ? "alim_hata" : "vazgec");
+    if (s === "vazgecti" || s === "hata") void ui.hocaAdimi("vazgec");
+    if (s === "hata") void ui.hocaAdimi("alim_hata");
     if (s === "sahip" && !ek) await aboneligiAc();
     else if ((s === "tamam" || s === "sahip") && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");

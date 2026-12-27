@@ -887,9 +887,10 @@ async function alimYap(p: magaza.Paket, tur: AlimTuru, durumYaz: Yaz): Promise<b
   const once = ek ? Promise.race([durumYenile(), bekle(5000)]).then(() => durum.paket_sn ?? 0) : Promise.resolve(0);
   const yeni: AlimIzi = { t: Date.now(), onceki: durum.paket_sn ?? 0, ...(ek && { sn: magaza.ekDk(p, durum.paketler) * 60, ...(iz && { ilk: iz }) }) };
   alimYaz(tur, yeni);
-  const s = await magaza.satinAl(p);
+  const s = await magaza.satinAl(p, () => adimBildir("magaza"));
   if (s === "vazgecti" || s === "hata") {
-    if (!ek) adimBildir(s === "vazgecti" ? "vazgec" : "alim_hata");
+    adimBildir("vazgec");
+    if (!ek && s === "hata") adimBildir("alim_hata");
     alimYaz(tur, iz);
     if (s === "hata") durumYaz(t("Satın alma tamamlanamadı. Biraz sonra tekrar dene."));
     return false;

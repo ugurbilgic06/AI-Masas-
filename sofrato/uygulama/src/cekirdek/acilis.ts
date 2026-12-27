@@ -37,7 +37,7 @@ export async function acilisBildir(simdi = Date.now()): Promise<boolean> {
 // yoktur. Yalnız sunucu "adim_say" derse çalışır: kapalıyken hiçbir şey ne gönderilir ne işaretlenir.
 export type Adim =
   | "basla" | "riza" | "secim" | "izin" | "izin_yok" | "baglanamadi" | "sure_bitti"
-  | "teklif" | "urun_yok" | "satin_al" | "vazgec" | "alim_hata";
+  | "odeme_ekrani" | "teklif" | "urun_yok" | "satin_al" | "magaza" | "vazgec" | "alim_hata";
 
 /** Sunucunun ayarı; null: henüz öğrenilmedi, o ana dek geçilen adımlar yalnız bellekte bekler. */
 let adimAcik: boolean | null = null;

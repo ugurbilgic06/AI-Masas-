@@ -249,7 +249,7 @@ async function sayac() {
   await s.getByRole("button", { name: /10 dakika al/ }).click();
   await s.waitForTimeout(1500);
   const giden = await s.evaluate(() => window.__istek.filter((x) => x.a));
-  const sira = ["basla", "secim", "onay", "mikrofon", "sure_bitti", "teklif", "satin_al", "vazgec"];
+  const sira = ["basla", "secim", "onay", "mikrofon", "sure_bitti", "odeme_ekrani", "teklif", "satin_al", "magaza", "vazgec"];
   sonuc("sayaç açıkken adımlar birer kez, yalnız platform ve adımla gider", JSON.stringify(giden) === JSON.stringify(sira.map((a) => ({ p: "android", a }))), JSON.stringify(giden));
   await ctx.close();
 }

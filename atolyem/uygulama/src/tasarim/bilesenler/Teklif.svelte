@@ -64,16 +64,19 @@
     // Planlarla birlikte gösterilen ek paketler için ikinci kez yoklama yapma.
     if (hazir && (!ek || aboneMi())) void teklifteTazele();
   }
-  onMount(() => void yukle());
+  onMount(() => {
+    adimBildir("odeme_ekrani");
+    void yukle();
+  });
 
-  // Kimliksiz adım sayacı yalnız abonelik planlarını sayar, ek dakikayı saymaz.
+  // Eski teklif ve ürün yok sayaçları yalnız abonelik planları içindir.
   $effect(() => {
     if (!ek && !yukleniyor) adimBildir(paketler.length ? "teklif" : "urun_yok");
   });
 
   async function al() {
     if (!secilen || alimMesgul()) return;
-    if (!ek) adimBildir("satin_al");
+    adimBildir("satin_al");
     mesaj = "";
     if (await satinAl(secilen, tur, (m) => (mesaj = m))) {
       mesaj = "";

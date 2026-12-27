@@ -70,6 +70,8 @@ async function sayfaAc(kayit = {}, durum = null) {
   }, { cihaz, kayit });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log("  SAYFA HATASI:", e.message));
+  // Yerel sunucunun henüz tanımadığı iki adımın alındı yanıtını taklit et.
+  await page.route(/\/api\/adim\?ad=(odeme_ekrani|magaza)$/, (r) => r.fulfill({ status: 204 }));
   // Sunucunun durum yanıtı gerekirse değiştirilir ({ kalan_sn: 0 }) ya da hiç gelmez ("yok").
   if (durum) await page.route("**/api/durum?*", async (r) => {
     if (durum === "yok") return r.abort();
@@ -228,7 +230,7 @@ try {
       await devamEt.waitFor();
       await bekle(500);
       const kayitli = await page.evaluate(() => localStorage.getItem("atolyem.adim"));
-      const beklenen = ["sure_bitti", "teklif", "satin_al", "vazgec", "alim_hata"].map((x) => `?ad=${x}`);
+      const beklenen = ["sure_bitti", "odeme_ekrani", "teklif", "satin_al", "magaza", "vazgec", "alim_hata"].map((x) => `?ad=${x}`);
       if (acik === "1") not("sayaç açıkken her adım bir kez, yalnız adıyla gider", giden.join() === beklenen.join() && !/:0/.test(kayitli), giden.join(" "));
       else not("sayaç kapalıyken istek ve işaret yok", !giden.length && kayitli === null);
     });
@@ -247,7 +249,7 @@ try {
     await bekle(1500);
     await geriCevril(page);
     await bekle(300);
-    not("mağaza ürün vermeyince ve hoca bağlanamayınca", giden.join() === "ad=sure_bitti,ad=urun_yok,ad=baglanamadi", giden.join(" "));
+    not("mağaza ürün vermeyince ve hoca bağlanamayınca", giden.join() === "ad=sure_bitti,ad=odeme_ekrani,ad=urun_yok,ad=baglanamadi", giden.join(" "));
   });
   await fetch(`${MODEL}/ret/0/429/`);
 

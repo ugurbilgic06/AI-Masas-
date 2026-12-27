@@ -115,10 +115,13 @@ const ZATEN_SAHIP = ["6", "7", "13", "40"];
  *  (14 kimlik, 23 yapılandırma, 33 engellenen adres) ödemeden sonra makbuz gönderilirken de gelebilir, bu yüzden burada yok. */
 const ODEME_ALINMADI = ["3", "4", "5", "17", "18", "19", "24", "26", "28", "32", "34", "36", "38"];
 
-export async function satinAl(p: Paket): Promise<AlimSonucu> {
+export async function satinAl(p: Paket, pencereIstendi?: () => void): Promise<AlimSonucu> {
   try {
     // Düz kopya: iPhone'da sarılı (Proxy) nesne yerel tarafa ulaşmaz, çağrı da hiç yanıtlanmaz (2.0.0'daki hata).
-    await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
+    const islem = rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
+    // Köprü, pencerenin gerçekten göründüğünü bildirmiyor. Yalnız çağrının başladığını say.
+    try { pencereIstendi?.(); } catch {} // Sayaç hatası ödemenin sonucunu değiştirmesin.
+    await islem;
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string | number };

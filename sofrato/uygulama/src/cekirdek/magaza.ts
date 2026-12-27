@@ -124,10 +124,13 @@ const ZATEN = new Set(["6", "7", "13", "40"]);
 
 export type AlimSonucu = "tamam" | "vazgecti" | "bekliyor" | "zaten" | "hata";
 
-export async function satinAl(p: Paket): Promise<AlimSonucu> {
+export async function satinAl(p: Paket, pencereIstendi?: () => void): Promise<AlimSonucu> {
   try {
     // iPhone köprüsü yalnız düz nesne geçirir: Svelte'in $state ile sardığı nesne (Proxy) giderse alım hiç başlamaz.
-    await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
+    const islem = rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
+    // Köprü, pencerenin gerçekten göründüğünü bildirmiyor. Yalnız çağrının başladığını say.
+    try { pencereIstendi?.(); } catch {} // Sayaç hatası ödemenin sonucunu değiştirmesin.
+    await islem;
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string | number };
