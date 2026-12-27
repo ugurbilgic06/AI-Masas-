@@ -3,10 +3,10 @@
   import Simge from "./Simge.svelte";
   import { aboneMi, durum, git, panelAc, satisMumkun } from "../../cekirdek/uygulama.svelte";
 
-  let { satir = false, yalnizSure = false }: { satir?: boolean; yalnizSure?: boolean } = $props();
+  let { satir = false, yalnizSure = false, sureYoksa }: { satir?: boolean; yalnizSure?: boolean; sureYoksa?: string } = $props();
 
   const sure = $derived.by(() => {
-    if (durum.kalan_sn == null) return null;
+    if (durum.kalan_sn == null) return sureYoksa ? { sayi: "", ek: sureYoksa } : null;
     const dk = Math.floor(durum.kalan_sn / 60);
     const sayi = dk < 1 ? t("<1 dk") : t("{n} dk", { n: dk });
     if (aboneMi()) return { sayi, ek: t("bu ay") };

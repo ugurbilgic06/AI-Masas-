@@ -2,7 +2,10 @@
   import { onMount } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
   import { DIL, dilSec, seviyeAdi, t } from "../../cekirdek/dil";
-  import { atolyeler, atolyeProjeleri, dersBaslat, projeSuresi, ui } from "../../cekirdek/uygulama.svelte";
+  import { atolyeler, atolyeProjeleri, dersBaslat, git, projeSuresi, ui } from "../../cekirdek/uygulama.svelte";
+  import { ustalar } from "../../icerik/ustalar";
+  import Sekmeler from "./Sekmeler.svelte";
+  import Simge from "./Simge.svelte";
   import { MARKA_IPI } from "../simgeler";
   import { kaydir } from "../kaydir";
 
@@ -17,16 +20,19 @@
   const klipler = $derived(atolyeler().flatMap(({ id, ad }) => {
     const p = atolyeProjeleri(id).find((p) => p.id === isler[id]);
     const yol = "../../varliklar/klip/" + id;
-    return p ? [{ id, ad, p, kapak: dosyalar[yol + ".jpg"], video: dosyalar[yol + ".mp4"] }] : [];
+    return p ? [{ id, ad, p, hoca: ustalar[id], kapak: dosyalar[yol + ".jpg"], video: dosyalar[yol + ".mp4"] }] : [];
   }));
 
-  let sira = $state(0);
-  const secili = $derived(klipler[sira] ?? klipler[0]);
+  let secim = $state<string>();
+  const secili = $derived(klipler.find((k) => k.id === secim) ?? klipler[0]);
+  let hocalar: HTMLDialogElement;
+  let seciyor = $state(false);
+  let otomatik = $state(true);
   let alan: HTMLElement;
   let gorunur = $state(false);
   let gizli = $state(false);
   let dokunuyor = $state(false);
-  const oynat = $derived(gorunur && !gizli && !prefersReducedMotion.current && !ui.panel);
+  const oynat = $derived(gorunur && !gizli && !prefersReducedMotion.current && !ui.panel && !seciyor);
 
   onMount(() => {
     const gozlem = new IntersectionObserver(([kayit]) => (gorunur = kayit.isIntersecting));
@@ -34,32 +40,32 @@
     return () => gozlem.disconnect();
   });
 
+  function komsu(yon: number) {
+    const sira = klipler.indexOf(secili);
+    return klipler[(sira + yon + klipler.length) % klipler.length];
+  }
+
   function degistir(yon: number) {
-    if (klipler.length) sira = (sira + yon + klipler.length) % klipler.length;
+    if (secili) secim = komsu(yon).id;
+  }
+
+  function hocaSec(id: string) {
+    secim = id;
+    otomatik = false;
+    hocalar.close();
   }
 
   $effect(() => {
-    if (!oynat || dokunuyor || klipler.length < 2) return;
-    const sonraki = (sira + 1) % klipler.length;
-    const zaman = window.setTimeout(() => (sira = sonraki), 6000);
+    if (!oynat || !otomatik || dokunuyor || klipler.length < 2) return;
+    const sonraki = komsu(1);
+    const zaman = window.setTimeout(() => (secim = sonraki.id), 6000);
     return () => clearTimeout(zaman);
   });
 </script>
 
 <svelte:document onvisibilitychange={() => (gizli = document.hidden)} />
 
-<header bind:this={alan} {@attach (el) => kaydir(el, degistir, (basili) => (dokunuyor = basili))} data-proje={secili?.p.id} style:--ip={secili?.p.renk}>
-  {#if secili}
-    <div class="klip" aria-hidden="true">
-      {#key secili.id}
-        {#if oynat}
-          <video autoplay muted loop playsinline poster={secili.kapak} src={secili.video}></video>
-        {:else}
-          <img src={secili.kapak} alt="" draggable="false" />
-        {/if}
-      {/key}
-    </div>
-  {/if}
+<header>
   <div class="kimlik">
     <span class="marka">
       <svg width="38" height="32" viewBox="0 0 42 35" fill="none" stroke="var(--marka)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -73,67 +79,80 @@
     </div>
   </div>
 
-  {#if secili}
-    {const p = $derived(secili.p)}
-    <div class="bilgi">
-      {#key p.id}
-        <div class="metin">
-          <span>{secili.ad}</span>
-          <h1>{p.baslik}</h1>
-          <p>{[seviyeAdi(p.seviye), projeSuresi(p.sure_dk)].filter(Boolean).join(" · ")}</p>
-        </div>
-      {/key}
-      <div class="eylem">
-        <button class="dugme" onclick={() => dersBaslat(p)}>{t("Canlı derse başla")}</button>
+  <Sekmeler>
+    {#snippet merkez()}
+      {#if secili}
+        <button class="hoca" aria-haspopup="dialog" aria-label={[secili.hoca.ad, t("Yapay zekâ hocası"), t("Hocanı seç")].join(" · ")}
+          onclick={() => { seciyor = true; hocalar.showModal(); }}>
+          <img src={secili.hoca.resim} alt="" draggable="false" />
+          <span>{secili.hoca.ad}<Simge ad="sag" boyut={17} /></span>
+          <small>{t("Yapay zekâ hocası")}</small>
+        </button>
+      {/if}
+    {/snippet}
+  </Sekmeler>
+
+  <dialog bind:this={hocalar} aria-label={t("Hocanı seç")} onclose={() => (seciyor = false)}>
+    <div class="secim-bas">
+      <h2>{t("Hocanı seç")}</h2>
+      <button class="ikon-dugme" aria-label={t("Kapat")} onclick={() => hocalar.close()}><Simge ad="kapat" /></button>
+    </div>
+    {#each klipler as k (k.id)}
+      <button class="satir" aria-pressed={secili.id === k.id} onclick={() => hocaSec(k.id)}>
+        <img src={k.hoca.resim} alt="" />
+        <span><b>{k.hoca.ad}</b><small>{k.ad}</small></span>
+        {#if secili.id === k.id}<Simge ad="tamam" />{/if}
+      </button>
+    {/each}
+  </dialog>
+
+  <div class="vitrin" bind:this={alan} {@attach (el) => kaydir(el, degistir, (basili) => (dokunuyor = basili))}
+    data-proje={secili?.p.id} style:--ip={secili?.p.renk}>
+    {#if secili}
+      {const p = $derived(secili.p)}
+      <div class="klip">
+        <button class="kapak" aria-label={t("Klip") + " · " + p.baslik} onclick={() => git("proje", p)}>
+          {#key secili.id}
+            {#if oynat}
+              <video autoplay muted loop playsinline poster={secili.kapak} src={secili.video} aria-hidden="true"></video>
+            {:else}
+              <img src={secili.kapak} alt="" draggable="false" />
+            {/if}
+          {/key}
+          <span><Simge ad="devam" boyut={18} />{t("Klip")}</span>
+        </button>
         {#if klipler.length > 1}
           <div class="noktalar">
-            {#each klipler as k, i (k.id)}
-              <button aria-label={k.ad} aria-pressed={secili.id === k.id} onclick={() => (sira = i)}><i></i></button>
+            {#if !prefersReducedMotion.current}
+              <button class="otomatik" aria-label={otomatik ? t("Otomatik geçişi durdur") : t("Otomatik geçişi başlat")} onclick={() => (otomatik = !otomatik)}>
+                <Simge ad={otomatik ? "dur" : "devam"} />
+              </button>
+            {/if}
+            <button aria-label={t("Önceki klip")} onclick={() => degistir(-1)}><Simge ad="geri" /></button>
+            {#each klipler as k (k.id)}
+              <button aria-label={k.ad} aria-pressed={secili.id === k.id} onclick={() => (secim = k.id)}><i></i></button>
             {/each}
+            <button aria-label={t("Sonraki klip")} onclick={() => degistir(1)}><Simge ad="sag" /></button>
           </div>
         {/if}
+        {#key p.id}
+          <div class="metin">
+            <div>
+              <span>{secili.ad}</span>
+              <h1>{p.baslik}</h1>
+            </div>
+            <p>{seviyeAdi(p.seviye)}
+              {#if p.sure_dk}<span><Simge ad="saat" boyut={16} />{projeSuresi(p.sure_dk)}</span>{/if}
+            </p>
+          </div>
+        {/key}
       </div>
-    </div>
-  {/if}
+      <button class="dugme" onclick={() => dersBaslat(p)}>{t("Canlı derse başla")}</button>
+    {/if}
+  </div>
 </header>
 
 <style>
-  header {
-    position: relative;
-    isolation: isolate;
-    overflow-x: clip;
-    touch-action: pan-y pinch-zoom;
-    --klip-boy: clamp(248px, 77vw, 410px);
-    --ust-pay: min(var(--ust), 47px);
-  }
-
-  .klip {
-    position: absolute;
-    z-index: -1;
-    top: calc(-1 * var(--ust-pay));
-    inset-inline: 0;
-    margin: auto;
-    max-width: 800px;
-    height: var(--klip-boy);
-  }
-
-  .klip::after {
-    content: "";
-    position: absolute;
-    /* iPhone'da video bir piksel taşıp altta ince çizgi bırakıyordu: örtü videonun altına 1 px iner. */
-    inset: 0 0 -1px;
-    background: linear-gradient(var(--kagit), var(--klip-ust) 9%, var(--klip-saydam) 26% 72%, var(--kagit));
-  }
-
-  video, img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* iPhone'da video (z-index -1) marka satırının ve atölye adının üstüne biniyordu: yazılar konumlandırılıp üste alınır. */
-  .kimlik, .bilgi { position: relative; }
-
   .kimlik {
     display: flex;
     align-items: center;
@@ -185,95 +204,188 @@
     border-radius: inherit;
   }
 
-  .bilgi {
-    /* Marka satırı 49 px. Yazı klibin son 8 pikselinde başlar. */
-    margin-top: calc(var(--klip-boy) - var(--ust-pay) - 49px - 8px);
-    padding: 0 var(--kenar) 24px;
+  .hoca {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    color: var(--marka);
   }
 
+  .hoca img, .satir img {
+    width: min(94%, 116px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--usta-kenar), var(--golge);
+  }
+
+  .hoca span {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 5px;
+    font: 600 27px/32px var(--baslik);
+  }
+
+  .hoca :global(svg) { transform: rotate(90deg); }
+  .hoca small { font-size: 13px; color: var(--ikincil); }
+
+  dialog {
+    margin: auto;
+    width: min(400px, 92%);
+    max-height: calc(100dvh - var(--ust) - var(--alt) - 24px);
+    padding: 16px;
+    border: none;
+    border-radius: var(--sayfa-kose);
+    color: var(--murekkep);
+    background: var(--hazirlik);
+    box-shadow: var(--hazirlik-kenar);
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop { background: var(--perde); backdrop-filter: blur(5px); }
+  .secim-bas { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .satir img { width: 48px; }
+  .satir span { flex: 1; }
+  .satir[aria-pressed="true"] { background: var(--secili); color: var(--secili-yazi); }
+
+  .vitrin {
+    margin: 0 var(--kenar) 16px;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .klip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+    border-radius: var(--foto-kose);
+    background: var(--alan);
+  }
+
+  .kapak, .noktalar { grid-area: 1 / 1; }
+
+  .kapak {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: clamp(160px, 54vw, 350px);
+    border-radius: var(--foto-kose) var(--foto-kose) 0 0;
+    overflow: hidden;
+  }
+
+  .kapak:focus-visible { outline-offset: -4px; }
+
+  .kapak video, .kapak img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .kapak span {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 11px 5px 7px;
+    background: var(--oynat);
+    color: var(--oynat-yazi);
+    border-radius: var(--dugme-kose);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .kapak :global(svg) { fill: currentColor; }
   .metin {
-    font-size: 12px;
-    line-height: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px 10px;
     overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 18px;
   }
 
-  .metin span {
+  .metin div > span {
     color: var(--vurgu-yazi);
     font-weight: 700;
     letter-spacing: .3px;
   }
 
   h1 {
-    margin: 2px 0;
-    font-size: clamp(25px, 7.44vw, 29px);
-    line-height: 34px;
+    margin-top: 2px;
+    font-size: clamp(24px, 7vw, 29px);
     letter-spacing: -.5px;
   }
 
   p {
-    font-size: 13px;
-    line-height: 18px;
+    flex: none;
+    max-width: 38%;
+    text-align: right;
     color: var(--ikincil);
   }
 
-  .eylem {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    margin: 12px -16px 0 0;
-    flex-wrap: wrap;
-  }
+  p span { display: flex; align-items: center; justify-content: end; gap: 4px; margin-top: 3px; }
 
   .dugme {
-    width: 200px;
-    min-height: 52px;
-    font-size: 16px;
-    line-height: 20px;
+    min-height: 54px;
+    font-size: 17px;
     background: var(--vurgu);
     color: var(--vurgu-koyu);
+    margin-top: 10px;
   }
 
   .noktalar {
+    position: relative;
     display: flex;
-    margin: 0 0 -22px auto;
+    align-items: end;
+    justify-content: center;
+    background: linear-gradient(to top, var(--altyazi), var(--saydam) 64px);
+    color: var(--oynat-yazi);
+    pointer-events: none;
   }
 
-  .noktalar button { display: grid; place-items: center; min-width: 0; padding: 0 3px; }
+  .noktalar button {
+    display: grid;
+    place-items: center;
+    flex: 1 1 60px;
+    max-width: 60px;
+    pointer-events: auto;
+  }
+  .noktalar button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  .otomatik {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    border-radius: 50%;
+  }
+  .otomatik :global(svg) {
+    box-sizing: content-box;
+    padding: 4px;
+    background: var(--oynat);
+    border-radius: 50%;
+  }
   i {
     width: 8px;
     height: 8px;
     border-radius: 4px;
-    background: var(--cizgi-guclu);
+    background: currentColor;
+    opacity: .7;
     transition: width .35s var(--egri);
   }
-  [aria-pressed="true"] i { width: 22px; background: var(--vurgu-yazi); }
 
-  :global(html:lang(en)) [data-proje="nakis-cicek-buketi"] h1 {
-    font-size: clamp(21px, 6.55vw, 29px);
-  }
+  [aria-pressed="true"] i { width: 22px; background: var(--vurgu); opacity: 1; }
 
-  /* Aydınlık temada koyu klip zemine eritilince pus gibi durur: köşeli kart olarak gösterilir. */
-  @media (prefers-color-scheme: light) {
-    .klip {
-      top: 54px;
-      inset-inline: var(--kenar);
-      height: calc(var(--klip-boy) - 70px);
-      border-radius: 28px;
-      overflow: hidden;
-    }
-    .klip::after { display: none; }
-    .bilgi { margin-top: calc(var(--klip-boy) - 70px + 54px - 49px + 12px); }
-  }
-
-  @media (min-width: 370px) {
-    .dugme { width: clamp(170px, 100vw - 200px, 200px); padding-inline: 8px; }
-  }
   @media (max-width: 369px) {
-    .noktalar { margin-bottom: -12px; }
     .dil button { padding-inline: 6px; }
   }
-  @media (min-width: 800px) {
-    .klip { mask-image: linear-gradient(90deg, var(--saydam), var(--kagit) 10% 90%, var(--saydam)); }
+  @media (max-height: 680px) {
+    .hoca img { width: 90px; }
+    .kapak { height: min(50vw, 28dvh); }
+    h1 { font-size: 24px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .metin { animation: minik-sicrayis .42s ease-in-out; transform-origin: left center; }

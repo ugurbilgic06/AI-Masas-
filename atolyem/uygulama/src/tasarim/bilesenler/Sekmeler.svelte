@@ -1,6 +1,9 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { t } from "../../cekirdek/dil";
   import { sekme, sekmeAc, type Sekme } from "../../cekirdek/uygulama.svelte";
+
+  let { merkez }: { merkez?: Snippet } = $props();
 
   const SEKMELER: { id: Sekme; ad: string }[] = [
     { id: "kesfet", ad: t("Keşfet") },
@@ -10,9 +13,12 @@
   ];
 </script>
 
-<nav class="sekmeler" aria-label={t("Bölümler")}>
+<nav class={merkez ? "bolumler" : "sekmeler"} aria-label={t("Bölümler")}>
   {#each SEKMELER as s (s.id)}
-    {const secili = $derived(sekme.aktif === s.id)}
+    {const secili = $derived(merkez ? s.id === "kesfet" : sekme.aktif === s.id)}
+    {#if merkez && s.id === "fotograf"}
+      <div class="merkez">{@render merkez()}</div>
+    {/if}
     <button class="sekme" aria-label={s.ad} aria-current={secili ? "page" : undefined} onclick={() => sekmeAc(s.id)}>
       <svg viewBox="0 0 32 32" aria-hidden="true">
         {#if s.id === "kesfet"}
@@ -42,7 +48,7 @@
           <path d="M3.2 13H28.8M12.3 19.3H19.7" stroke={secili ? "var(--secili)" : "currentColor"} />
         {/if}
       </svg>
-      {#if secili}<span>{s.ad}</span>{/if}
+      {#if merkez || secili}<span>{s.ad}</span>{/if}
     </button>
   {/each}
 </nav>
@@ -93,7 +99,7 @@
   .sekme:nth-child(3)[aria-current] { flex-basis: 174px; font-size: 15px; gap: 7px; }
   .sekme:nth-child(4)[aria-current] { flex-basis: 144px; }
 
-  :global(html:lang(en)) .sekme[aria-current] {
+  :global(html:lang(en)) :where(.sekmeler) .sekme[aria-current] {
     flex-basis: auto;
     padding-inline: 13px;
   }
@@ -113,12 +119,38 @@
   }
 
   @media (max-width: 359px) {
-    .sekmeler .sekme[aria-current], :global(html:lang(en)) .sekme[aria-current] {
+    .sekmeler .sekme[aria-current], :global(html:lang(en)) :where(.sekmeler) .sekme[aria-current] {
       font-size: 14px;
       gap: 5px;
       padding-inline: 8px;
     }
   }
+
+  .bolumler {
+    display: grid;
+    grid-template: repeat(2, 1fr) / 1fr minmax(110px, 35%) 1fr;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 8px 4px;
+    margin: 15px var(--kenar) 18px;
+    color: var(--menu-simge);
+  }
+
+  .merkez { grid-area: 1 / 2 / 3 / 3; }
+
+  .bolumler .sekme {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 72px;
+    padding: 5px 2px;
+    font-size: clamp(12px, 3.25vw, 14px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.3px;
+  }
+
+  .bolumler svg { width: 27px; height: 27px; }
+  .bolumler .sekme:not([aria-current]) { background: var(--alan); }
 
   @media (prefers-reduced-motion: no-preference) {
     .sekme:active { transform: scale(.95); }

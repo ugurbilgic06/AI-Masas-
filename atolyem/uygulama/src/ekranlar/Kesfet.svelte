@@ -1,9 +1,19 @@
+<script module lang="ts">
+  // Projeden dönünce kayıtlı kaydırma konumunda aynı kartlar bulunsun.
+  let filtre = $state<string | null>(null);
+  let tumu = $state(false);
+</script>
+
 <script lang="ts">
+  import { tick } from "svelte";
+  import { scrollY } from "svelte/reactivity/window";
   import { INGILIZCE, MARKA, seviyeAdi, t, tn } from "../cekirdek/dil";
   import { SUNUCU } from "../cekirdek/ortam";
   import { metinPaylas } from "../cekirdek/platform";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Raf from "../tasarim/bilesenler/Raf.svelte";
   import Klipler from "../tasarim/bilesenler/Klipler.svelte";
+  import Sekmeler from "../tasarim/bilesenler/Sekmeler.svelte";
   import HesapYollari from "../tasarim/bilesenler/HesapYollari.svelte";
   import ServisUyarisi from "../tasarim/bilesenler/ServisUyarisi.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
@@ -28,6 +38,7 @@
     projeBul,
     sekmeAc,
     tumProjeler,
+    ui,
   } from "../cekirdek/uygulama.svelte";
   import { sonDers } from "../cekirdek/yardimci";
   import { kareAl } from "../cekirdek/depo";
@@ -46,10 +57,40 @@
   const kisa = $derived(projeler.filter(({ sure_dk }) => sure_dk != null && sure_dk > 0 && sure_dk <= 60));
   const hediye = $derived(projeler.filter((p) => p.kategori?.includes("ozel-gun")));
 
-  let secili = $state<string | null>(null);
   const kartlar = $derived(akisKartlari());
   const filtreler = $derived(atolyeler().filter((a) => kartlar.some((k) => k.atolye === a.id)));
-  const gorunen = $derived(secili ? kartlar.filter((k) => k.atolye === secili) : kartlar);
+  const secili = $derived(filtreler.some((a) => a.id === filtre) ? filtre : null);
+  const suzulen = $derived(secili ? kartlar.filter((k) => k.atolye === secili) : kartlar);
+  const gorunen = $derived(tumu ? suzulen : suzulen.slice(0, 2));
+  let kartListesi = $state<HTMLDivElement>();
+  let sekmeEsigi = $state(Infinity);
+  const sekmeli = $derived((scrollY.current ?? 0) >= sekmeEsigi);
+
+  function bolumleriIzle(ekran: HTMLElement) {
+    const baslik = ekran.querySelector("header");
+    const bolumler = baslik?.querySelector("nav");
+    if (!baslik || !bolumler) return;
+    // Başlık güvenli alanın altında başlar. Kaydırma sırasında yeniden ölçme.
+    const gozlem = new ResizeObserver(() => {
+      sekmeEsigi = bolumler.getBoundingClientRect().bottom - baslik.getBoundingClientRect().top;
+    });
+    gozlem.observe(baslik);
+    gozlem.observe(bolumler);
+    return () => gozlem.disconnect();
+  }
+
+  async function dahaFazla() {
+    const ilkYeni = gorunen.length;
+    tumu = true;
+    await tick();
+    kartListesi?.children[ilkYeni]?.querySelector("button")?.focus({ preventScroll: true });
+  }
+
+  function suz(id: string | null) {
+    if (id === secili) return;
+    filtre = id;
+    tumu = false;
+  }
 
   function etiketi(k: AkisKarti): string {
     if (k.tur === "kultur") return [t("DÜNYADAN"), k.bolge].filter(Boolean).join(" · ");
@@ -69,43 +110,42 @@
 
 {#snippet raf(baslik: string, liste: Proje[])}
   {#if liste.length}
-    <section class="raf">
-      <h2>{baslik}</h2>
-      <div class="serit">
-        {#each liste as p (p.id)}<ProjeKart proje={p} ilk={p.id === ilk?.id} />{/each}
-      </div>
-    </section>
+    <Raf {baslik} sayi={liste.length}>
+      {#each liste as p (p.id)}<ProjeKart proje={p} ilk={p.id === ilk?.id} />{/each}
+    </Raf>
   {/if}
 {/snippet}
 
-<div class="ekran kesfet sekmeli">
+<div class={["ekran kesfet", { sekmeli }]} {@attach bolumleriIzle}>
   <Klipler />
   <ServisUyarisi />
 
   {#if devam.length}
-    <section class="raf devam">
-      <h2>{t("Kaldığın yer")}</h2>
-      <div class="serit">
-        {#each devam as p (p.id)}
-          {const il = $derived(ilerlemeOku(p.id))}
-          {const adim = $derived(p.adimlar[il.adim]?.baslik)}
-          {const ilerleme = $derived(t("{tamam}/{n} adım", { tamam: il.tamam.length, n: p.adimlar.length }))}
-          <article data-proje={p.id} style:--ip={p.renk}>
-            <button class="devam-foto" onclick={() => git("proje", p)} title={[ilerleme, il.son && sonDers(il.son)].filter(Boolean).join(" · ")}>
-              <span class="kapak"><ProjeGorsel proje={p} kare={kareAl(p.id)} /></span>
-              <b>{p.baslik}</b>
-              <span>{adim || ilerleme}</span>
-            </button>
-            <button class="oynat" aria-label={t("Derse devam et") + " · " + p.baslik} onclick={() => dersBaslat(p)}>
+    <Raf baslik={t("Kaldığın yer")} sayi={devam.length} tek>
+      {#each devam as p (p.id)}
+        {const il = $derived(ilerlemeOku(p.id))}
+        {const adim = $derived(p.adimlar[il.adim]?.baslik)}
+        {const ilerleme = $derived(t("{tamam}/{n} adım", { tamam: il.tamam.length, n: p.adimlar.length }))}
+        <article class="devam" data-proje={p.id} style:--ip={p.renk}>
+          <button class="kapak" onclick={() => git("proje", p)} aria-label={p.baslik}>
+            <ProjeGorsel proje={p} kare={kareAl(p.id)} />
+          </button>
+          <button class="adim" onclick={() => git("proje", p)} title={[ilerleme, il.son && sonDers(il.son)].filter(Boolean).join(" · ")}>
+            <b>{p.baslik}</b>
+            <span>{adim || ilerleme}</span>
+          </button>
+          <button class="oynat" aria-label={t("Derse devam et") + " · " + p.baslik} title={ilerleme} onclick={() => dersBaslat(p)}>
+            <span>
               <Simge ad="devam" boyut={22} />
               <svg viewBox="0 0 36 36" aria-hidden="true">
                 <circle cx="18" cy="18" r="17" pathLength="100" stroke-dasharray={100 * il.tamam.length / p.adimlar.length + " 100"} />
               </svg>
-            </button>
-          </article>
-        {/each}
-      </div>
-    </section>
+            </span>
+            {t("Derse devam et")}
+          </button>
+        </article>
+      {/each}
+    </Raf>
   {/if}
 
   {@render raf(t("Bir saatte biter"), kisa)}
@@ -119,16 +159,16 @@
       </div>
       {#if filtreler.length > 1}
         <div class="cipler">
-          <button class={["cip", { secili: !secili }]} aria-pressed={!secili} onclick={() => (secili = null)}>{t("Hepsi")}</button>
+          <button class={["cip", { secili: !secili }]} aria-pressed={!secili} onclick={() => suz(null)}>{t("Hepsi")}</button>
           {#each filtreler as a (a.id)}
-            <button class={["cip", { secili: secili === a.id }]} aria-pressed={secili === a.id} onclick={() => (secili = a.id)} style:--kare={a.renk ?? "var(--cizgi-guclu)"}>
+            <button class={["cip", { secili: secili === a.id }]} aria-pressed={secili === a.id} onclick={() => suz(a.id)} style:--kare={a.renk ?? "var(--cizgi-guclu)"}>
               <i class="renk-kare"></i>{a.kisa}
             </button>
           {/each}
         </div>
       {/if}
 
-      <div class="kartlar">
+      <div class="kartlar" bind:this={kartListesi}>
         {#each gorunen as k (k.id)}
           {const p = $derived(projeBul(k.proje))}
           {#if p}
@@ -153,15 +193,19 @@
           {/if}
         {/each}
       </div>
+      {#if gorunen.length < suzulen.length}
+        <button class="dugme ikincil fazla" onclick={dahaFazla}>{t("Daha fazla göster")}</button>
+      {/if}
     {/if}
-    <button class="dugme ikincil hepsi" onclick={() => sekmeAc("atolyeler")}>
-      <span>{t("Bütün atölyeler")}<small class="mono">{tn(projeler.length, "{n} proje")}</small></span>
-      <Simge ad="ileri" boyut={22} />
-    </button>
   </section>
 
   <footer>
-    <HesapYollari satir />
+    <button class="satir" onclick={() => sekmeAc("atolyeler")}>
+      <Simge ad="izgara" />
+      <span>{t("Bütün atölyeler")}<small class="mono">{tn(projeler.length, "{n} proje")}</small></span>
+      <Simge ad="sag" boyut={18} />
+    </button>
+    <HesapYollari satir sureYoksa={ui.yuklendi ? t("Süre alınamadı") : t("Yükleniyor…")} />
     {#if davet.acik}
       <button class="satir" onclick={() => panelAc("davet")}>
         <Simge ad="paylas" />
@@ -172,80 +216,78 @@
   </footer>
 </div>
 
+{#if sekmeli}
+  <Sekmeler />
+{/if}
+
 <style>
-  .ekran.kesfet::before { background: var(--klip-durum); }
+  .kesfet { padding-bottom: var(--menu-pay); }
 
-  .raf { margin-bottom: 8px; }
-  .devam { margin-bottom: 17px; }
-  .raf h2 {
-    margin-inline: var(--kenar);
-    font-size: clamp(23px, 6.67vw, 28px);
-    line-height: 34px;
-    letter-spacing: -.5px;
-  }
-
-  .devam .serit { grid-auto-columns: 164px; grid-template-columns: 174px; }
-  @media (prefers-color-scheme: light) {
-    .raf h2 { font-size: clamp(23px, 6.93vw, 28px); line-height: 35px; letter-spacing: -.65px; }
-  }
-  .devam article {
-    position: relative;
+  .devam {
+    display: grid;
+    grid-template-columns: clamp(94px, 26vw, 128px) minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 10px;
+    border-radius: var(--foto-kose);
+    background: var(--alan);
     scroll-snap-align: start;
   }
 
-  .devam-foto {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
+  .kapak {
+    grid-row: span 2;
+    min-height: 98px;
+    border-radius: var(--foto-kose);
+  }
+
+  .adim {
+    align-self: end;
     text-align: left;
     font-size: 13px;
     line-height: 20px;
     color: var(--ikincil);
   }
 
-  .kapak {
-    width: 100%;
-    height: 109px;
-    border-radius: var(--foto-kose);
-  }
-
-  .devam-foto b {
-    margin-top: 7px;
-    font-size: 15px;
+  .adim b {
+    display: block;
+    font-size: 17px;
     letter-spacing: -.4px;
-    line-height: 23px;
+    line-height: 24px;
     color: var(--murekkep);
   }
 
   .oynat {
-    position: absolute;
-    right: 5px;
-    top: 60px;
-    display: grid;
-    place-items: center;
-    color: var(--oynat-yazi);
+    display: flex;
+    align-items: center;
+    align-self: start;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--marka);
   }
 
-  .oynat::before, .oynat > svg {
-    content: "";
-    position: absolute;
+  .oynat span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
     width: 36px;
     height: 36px;
     border-radius: 50%;
     background: var(--oynat);
+    color: var(--oynat-yazi);
     box-shadow: var(--oynat-golge);
   }
 
-  .oynat > svg {
+  .oynat span > svg {
+    position: absolute;
+    inset: 0;
     transform: rotate(-90deg);
-    box-shadow: none;
-    background: none;
     fill: none;
     stroke: var(--oynat-halka);
     stroke-width: 2;
   }
 
-  .oynat :global(svg:first-child) { position: relative; fill: currentColor; }
+  .oynat :global(svg:first-child) { fill: currentColor; }
   footer { display: grid; gap: 8px; margin: 26px var(--kenar) 0; }
   footer span { flex: 1; }
 
@@ -258,7 +300,18 @@
   }
 
   .akis > .cipler {
+    flex-wrap: wrap;
+    gap: 5px;
     margin-top: 14px;
+    overflow: visible;
+  }
+
+  .cip {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 5px;
+    gap: 4px;
+    font-size: clamp(12px, 3.5vw, 15px);
   }
 
   .cip .renk-kare {
@@ -381,17 +434,9 @@
     color: var(--secili-yazi);
   }
 
-  .hepsi {
+  .fazla {
     width: calc(100% - 2 * var(--kenar));
     margin: 26px var(--kenar) 0;
-  }
-
-  .hepsi small {
-    display: block;
-    margin-top: 3px;
-    color: var(--ikincil);
-    font-size: 12px;
-    font-weight: 500;
   }
 
   /* Açılmış iPhone Duo ve tablet: kartlar iki sütun, düğmeler aynı hizada. */
