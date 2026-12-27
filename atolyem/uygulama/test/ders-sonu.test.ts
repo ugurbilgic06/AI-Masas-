@@ -4,6 +4,7 @@ import { adimBildir } from "../src/cekirdek/api";
 import * as magaza from "../src/cekirdek/magaza";
 import { anaSayfa, baslat, ders, durum, durumYenile, geri, geriYukle, git, kayit, satinAl, ui } from "../src/cekirdek/uygulama.svelte";
 import DersSonu from "../src/ekranlar/DersSonu.svelte";
+import { Ders } from "../src/ders/motor.svelte";
 
 vi.mock("../src/cekirdek/ortam", async (oku) => ({ ...await oku<typeof import("../src/cekirdek/ortam")>(), PLATFORM: "ios" }));
 vi.mock("../src/cekirdek/api", { spy: true });
@@ -25,6 +26,38 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.clearAllMocks();
+});
+
+it.each([
+  ["NotAllowedError", false],
+  ["NotAllowedError", true],
+  ["NotReadableError", false],
+  ["NotReadableError", true],
+] as const)("iPhone hazırlığı: %s sonrası yeniden deneme (proje tamamlandı: %s)", async (hata, tamamlandi) => {
+  vi.stubGlobal("document", { createElement: () => ({}) });
+  const getUserMedia = vi.fn().mockRejectedValue(new DOMException("", hata));
+  vi.stubGlobal("navigator", { mediaDevices: { getUserMedia } });
+  ders.proje!.adimlar = [{ baslik: "İlk adım", anlatim: "" }];
+  const d = new Ders(ders.proje!, {
+    kisaYol: true, cihaz: kayit.cihaz, ayar: kayit.ayar, kalanSn: 600,
+    ilerleme: { adim: 0, tamam: tamamlandi ? [0] : [] }, kaydet() {}, notEkle() {},
+    bitti(s) { ders.sonuc = s; },
+  });
+  await d.hazirla({} as HTMLVideoElement);
+  expect(getUserMedia).toHaveBeenCalledOnce();
+  expect(ders.sonuc?.sureDk).toBe(0);
+  const son = ekran();
+  if (hata === "NotAllowedError") {
+    expect(son).toContain("Kamera ve mikrofon izni gerekli.");
+    expect(son).toContain("Ayarlar’da");
+    expect(son).toContain("Atölyem");
+  } else {
+    expect(son).toContain("Kamera veya mikrofon açılamadı.");
+    expect(son).not.toContain("izni");
+  }
+  expect(son).toContain("Tekrar dene");
+  expect(son).not.toContain("İşini paylaş");
+  expect(son).not.toContain("Ders bitti");
 });
 
 it("geciken son saniyeler dönüş açmaz, abone olunca teklif kalkar", () => {

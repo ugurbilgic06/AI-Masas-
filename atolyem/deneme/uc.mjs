@@ -81,7 +81,7 @@ if (calis("izin")) {
   const { ctx, page } = await sayfa(t, false);
   try {
     await gir(page);
-    await page.getByText("Kamera izni gerekli.").waitFor({ timeout: 15000 });
+    await page.getByText("Kamera ve mikrofon izni gerekli.").waitFor({ timeout: 15000 });
     await page.getByText(/Kamera ve mikrofon izni olmadan canlı ders başlamaz/).waitFor();
     const dugme = await page.getByRole("button", { name: "Tekrar dene" }).isVisible();
     not("izin reddi → açıklamalı bitiş ekranı", dugme);

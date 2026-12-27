@@ -27,6 +27,7 @@
   // Telefonun interneti var ama hoca bağlanamadı (model yoğun ya da kapalı).
   const hocaYok = s.kod === "yogun" || s.kod === "hoca_yok";
   const duraklatildi = s.kod === "arka_plan" || s.kod === "mola";
+  const hazirlikHatasi = s.kod === "izin" || s.kod === "medya";
   if (kota && !aboneMi()) adimBildir("sure_bitti");
   else if (!s.sureDk && (hocaYok || s.kod === "baglanti")) adimBildir("baglanamadi");
   let ekAlindi = $state(false);
@@ -50,7 +51,8 @@
   const baslik = $derived.by(() => {
     if (hakVar) return ekAlindi ? t("Dakikaların eklendi.") : t("Canlı ders süren hazır.");
     if (kota) return aboneMi() ? t("Bu ayki süren doldu.") : t("Deneme süren bitti.");
-    if (s.kod === "izin") return t("Kamera izni gerekli.");
+    if (s.kod === "izin") return t("Kamera ve mikrofon izni gerekli.");
+    if (s.kod === "medya") return t("Kamera veya mikrofon açılamadı.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
     if (hocaYok) return t("Hocaya ulaşılamadı.");
     if (duraklatildi) return t("Ders duraklatıldı.");
@@ -64,7 +66,7 @@
     return t("Ders bitti.");
   });
 
-  const kutlama = s.projeBitti && !serbest && !engel && !hocaYok && !duraklatildi && s.kod !== "izin" && s.kod !== "baglanti";
+  const kutlama = s.projeBitti && !serbest && !engel && !hocaYok && !duraklatildi && !hazirlikHatasi && s.kod !== "baglanti";
 
   const aciklama = $derived.by(() => {
     if (hakVar) {
@@ -100,7 +102,7 @@
   // Tavan ilk dersten önce dolduysa dönülecek ders yoktur.
   const baslamadi = tavan && !!p && !projeBasladi(p);
   // 2.0: hoca hafızası; yarım kalan derse dönüşte hoca kaldığı yerden başlar.
-  const donusYazi = $derived(s.kod === "izin" || hocaYok ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : duraklatildi ? t("Kaldığın yerden devam et") : baslamadi ? t("Canlı derse başla") : t("Derse dön"));
+  const donusYazi = $derived(hazirlikHatasi || hocaYok ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : duraklatildi ? t("Kaldığın yerden devam et") : baslamadi ? t("Canlı derse başla") : t("Derse dön"));
 
   // Yarım kalan proje: hatırlatma bir kez sorulur (yalnız mağaza uygulamasında, bildirim telefonda kurulur).
   const hatirlatSor = !engel && !s.projeBitti && s.sureDk > 0 && hatirlatmaSor(p);
@@ -133,7 +135,7 @@
     <header class="ust-cubuk">
       <button class="ikon-dugme kapat" onclick={() => anaSayfa()} aria-label={t("Ana sayfaya dön")}><Simge ad="kapat" /></button>
       <span class="sag">
-        <span class="etiket">{t("Ders bitti · {saat}", { saat: saatYazi })}</span>
+        <span class="etiket">{hazirlikHatasi ? t("Ders başlayamadı.") : t("Ders bitti · {saat}", { saat: saatYazi })}</span>
         {#if paylasilir && p}
           <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label={t("İlerlemeni paylaş")}><Simge ad="paylas" /></button>
         {/if}
@@ -211,7 +213,7 @@
     </div>
   {:else}
     <div class="alt-alan">
-      {#if s.projeBitti && p}
+      {#if s.projeBitti && p && !hazirlikHatasi}
         <button class="dugme paylasim" onclick={() => paylasimAc(p, s.kare)}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
             <circle cx="5.5" cy="12" r="3" /><circle cx="18.4" cy="5.1" r="3" /><circle cx="18.4" cy="18.9" r="3" />

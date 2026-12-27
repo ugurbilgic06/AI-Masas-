@@ -255,10 +255,18 @@ export class Ders {
       this.ses!.onCalma = (c) => this.calma(c);
       this.ses!.mikrofonAc = () => this.kamera.mikrofonYenile();
       await this.ses!.mikrofonBagla(this.kamera.akis!);
-    } catch {
+    } catch (hata) {
       if (this.bitirildi) return;
       if (!this.kamera.akis) adimSay("izin_yok");
-      this.bitir(t("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene."), "izin");
+      // Akış alındıktan sonraki ses ve video hataları izin reddi sayılmaz.
+      if (!this.kamera.akis && typeof hata === "object" && hata && "name" in hata && hata.name === "NotAllowedError") {
+        const yol = PLATFORM === "ios"
+          ? t("Ayarlar’da Atölyem’i bul. Kamera ve Mikrofon izinlerini aç. Sonra buraya dönüp “Tekrar dene” düğmesine dokun.")
+          : t("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene.");
+        this.bitir(yol, "izin");
+      } else {
+        this.bitir(t("Kamerayı veya mikrofonu kullanan başka bir uygulama varsa kapatıp tekrar dene."), "medya");
+      }
       return;
     }
     if (this.bitirildi) return;

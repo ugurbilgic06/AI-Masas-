@@ -290,7 +290,13 @@ export const EN: Record<string, Karsilik> = {
   "Canlı ders süren hazır.": "Your live lesson time is ready.",
   "Bu ayki süren doldu.": "You've used this month's time.",
   "Deneme süren bitti.": "Your trial time is over.",
-  "Kamera izni gerekli.": "Camera access needed.",
+  "Kamera ve mikrofon izni gerekli.": "Camera and microphone access needed.",
+  "Kamera veya mikrofon açılamadı.": "Couldn't start the camera or microphone.",
+  "Ders başlayamadı.": "The lesson couldn't start.",
+  "Ayarlar’da Atölyem’i bul. Kamera ve Mikrofon izinlerini aç. Sonra buraya dönüp “Tekrar dene” düğmesine dokun.":
+    "Find My Workshop in Settings. Turn on Camera and Microphone, then come back and tap Try again.",
+  "Kamerayı veya mikrofonu kullanan başka bir uygulama varsa kapatıp tekrar dene.":
+    "If another app is using the camera or microphone, close it and try again.",
   "Bağlantı koptu.": "Connection lost.",
   "Ders duraklatıldı.": "Lesson paused.",
   "Ders durdu.": "Lesson stopped.",
