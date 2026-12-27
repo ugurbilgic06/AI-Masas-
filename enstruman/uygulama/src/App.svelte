@@ -43,13 +43,15 @@
 {@html atolye}
 
 {#if ui.ekran.ad === "karsilama"}
-  <Karsilama />
+  <Karsilama bind:ekran={ui.ekran} />
 {:else if ui.ekran.ad === "calis"}
   <Calis />
 {:else if ui.ekran.ad === "kesfet"}
-  <Kesfet />
+  <Kesfet bind:arama={ui.ekran.arama} />
+{:else if ui.ekran.ad === "gruplar"}
+  <Kesfet grup={ui.ekran.tur} bind:arama={ui.ekran.arama} />
 {:else if ui.ekran.ad === "enstruman"}
-  {#key ui.ekran.id}<Enstruman id={ui.ekran.id} />{/key}
+  {#key ui.ekran.id}<Enstruman id={ui.ekran.id} ulke={ui.ekran.ulke} />{/key}
 {:else if ui.ekran.ad === "ders"}
   {#key ui.ekran.id}<Ders id={ui.ekran.id} adim={ui.ekran.adim} canli={ui.ekran.canli} donus={ui.ekran.donus} />{/key}
 {:else if ui.ekran.ad === "araclar"}
@@ -57,7 +59,7 @@
 {:else if ui.ekran.ad === "hesap"}
   <Hesap />
 {:else if ui.ekran.ad === "koleksiyon"}
-  {#key JSON.stringify(ui.ekran.k)}<Koleksiyon k={ui.ekran.k} />{/key}
+  {#key JSON.stringify(ui.ekran.k)}<Koleksiyon bind:ekran={ui.ekran} />{/key}
 {:else if ui.ekran.ad === "test"}
   <Test ilk={ui.ekran.ilk} />
 {:else if ui.ekran.ad === "abonelik"}

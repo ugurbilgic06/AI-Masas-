@@ -9,28 +9,28 @@
   import EnstrumanResmi from "./EnstrumanResmi.svelte";
   import Simge from "./Simge.svelte";
 
-  let { e, tur = "satir", sec }: { e: Enstruman; tur?: "buyuk" | "satir"; sec?: () => void } = $props();
+  let { e, tur = "satir", sec, ulke }: { e: Enstruman; ulke?: string; tur?: "buyuk" | "satir"; sec?: () => void } = $props();
   const tam = $derived(e.katman === "tam");
   const rozet = $derived(tam ? "tam" : e.katman === "baslangic" ? "yakinda" : "");
-  const ac = () => (sec ? sec() : ui.git({ ad: "enstruman", id: e.id }));
+  const ac = () => (sec ? sec() : ui.git({ ad: "enstruman", id: e.id, ulke }));
 </script>
 
 {#if tur === "buyuk"}
-  <button type="button" class="kart kart-buyuk" onclick={ac}>
+  <button type="button" class="kart kart-buyuk" data-calgi={e.id} onclick={ac}>
     <span class="gorsel"><EnstrumanResmi {e} olcek={0.97} /></span>
     <span class="bilgi">
       <span class="ad-satir"><b class="ad">{enstrumanAdi(e)}</b>{#if telefonDuyar(e)}<span class="duyar" role="img" aria-label={t("Telefon dinler")}><Simge ad="dalga" boyut={18} /></span>{/if}</span>
-      <small class="koken">{koken(ui.katalog, e)}</small>
+      <small class="koken">{koken(ui.katalog, e, ulke)}</small>
       <span class={["rozet", rozet]}>{katmanRozeti(ui.katalog, e)}</span>
       <small class="zorluk">{t("Başlangıç: {0}", zorlukAdi(e.zorluk))}</small>
     </span>
   </button>
 {:else}
-  <button type="button" class="kart kart-satir" onclick={ac}>
+  <button type="button" class="kart kart-satir" data-calgi={e.id} onclick={ac}>
     <span class="kucuk-resim"><EnstrumanResmi {e} olcek={0.9} /></span>
     <span class="bilgi">
-      <span class="ad-satir"><b class="ad">{enstrumanAdi(e)}</b>{#if telefonDuyar(e)}<span class="duyar" role="img" aria-label={t("Telefon dinler")}><Simge ad="dalga" boyut={18} /></span>{/if}</span>
-      <small class="koken">{koken(ui.katalog, e)}</small>
+      <span class="ad-satir"><b class="ad">{enstrumanAdi(e)}</b>{#if telefonDuyar(e)}<span class="duyar" role="img" aria-label={t("Telefon dinler")}><Simge ad="dalga" boyut={18} /></span>{:else}<span class="duyar"><Simge ad="sag" boyut={16} /></span>{/if}</span>
+      <small class="koken">{koken(ui.katalog, e, ulke)}</small>
       <span class="alt-satir">
         <span class={["rozet", rozet]}>{katmanRozeti(ui.katalog, e)}</span>
         <small class="zorluk">{zorlukAdi(e.zorluk)}</small>
@@ -111,8 +111,6 @@
   }
 
   .kart-buyuk .rozet {
-    color: var(--vurgu-yazi);
-    background: var(--keten);
     margin-top: 8px;
   }
 
@@ -138,8 +136,9 @@
     position: relative;
     display: block;
     flex: none;
-    width: 95px;
-    height: 96px;
+    width: 29%;
+    height: 90px;
+    max-width: 110px;
     overflow: hidden;
     border-radius: 16px;
   }

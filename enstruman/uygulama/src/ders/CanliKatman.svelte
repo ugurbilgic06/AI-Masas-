@@ -1,6 +1,7 @@
 <script lang="ts">
   // Süre ve ders denetimleri sabit, hoca kartı ve gerçek kamera görüntüsü dersin kaydırılan alanında.
   import Dalgalar from "../tasarim/bilesenler/Dalgalar.svelte";
+  import { IPEK } from "../tasarim/resimler";
   import Isaret from "../tasarim/bilesenler/Isaret.svelte";
   import { t } from "../dil/dil";
   import type { CanliHoca } from "./canli.svelte";
@@ -49,9 +50,9 @@
     <div class="soz canli-kart">
       <Dalgalar />
       <div class="hoca">
-        <Isaret boyut={44} />
+        {#if IPEK}<img src={IPEK} alt="" width="60" height="60" />{:else}<Isaret boyut={44} />{/if}
         <div class="dolgu">
-          {#if hoca.hal !== "hazirlik" && hoca.hal !== "bekliyor"}<span class="kim">{t("Yapay zekâ hocan")}</span>{/if}
+          <span class="kim">{t("İpek · Yapay zekâ hocan")}</span>
           <span class={["durum-hap", hoca.cagriliyor && hoca.hal === "hazirlik" ? "baglaniyor" : hoca.hal, hoca.alt]}>
             <span class="nokta" aria-hidden="true"></span>
             <span class="durum" aria-live="polite">{durum}</span>

@@ -2,43 +2,74 @@
   // Koleksiyon: bir bölge, aile, hedef ya da hızlı seçimin enstrümanları (ya da hepsi, A'dan Z'ye). Başlık, tek satır
   // açıklama, etkin süzgeçler çip olarak, sıralama ve süzgeç paneli (aile, bölge, hedef, müzik sistemi, katman, zorluk,
   // bütçe, sessiz, taşınır).
+  import { tick } from "svelte";
   import { t } from "../dil/dil";
-  import { ui } from "../cekirdek/uygulama.svelte";
+  import { ui, type Ekran } from "../cekirdek/uygulama.svelte";
   import { aramaTusu } from "../cekirdek/yardimci";
+  import { aileTurleri, ulkeGruplari } from "../icerik/gruplar";
   import { secenekAdi } from "../icerik/katalog";
-  import { HIZLI, butceAdi, hizliAdi, koleksiyonBasligi, koleksiyonSuzgeci, suz, suzgecSayisi, zorlukAdi, type Hizli, type Koleksiyon, type Siralama, type Suzgec } from "../icerik/kesif";
+  import { HIZLI, butceAdi, hizliAdi, koleksiyonBasligi, koleksiyonSuzgeci, suz, suzgecSayisi, zorlukAdi, type Siralama, type Suzgec } from "../icerik/kesif";
   import type { Katman, Secenek } from "../icerik/tipler";
-  import { BOLGE_ALAN, HEDEF_ALAN, HIZLI_ALAN } from "../tasarim/alanlar";
-  import { ENSTRUMAN_CIZIM } from "../tasarim/resimler";
+  import { AILE_CALGISI, BOLGE_ALAN, HEDEF_ALAN, HIZLI_ALAN, ULKE_CALGISI } from "../tasarim/alanlar";
+  import { kapak, kartResmi } from "../tasarim/resimler";
+  import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
+  import AltTurKartlari from "../tasarim/bilesenler/AltTurKartlari.svelte";
+  import UlkeKartlari from "../tasarim/bilesenler/UlkeKartlari.svelte";
+  import Bayrak from "../tasarim/bilesenler/Bayrak.svelte";
   import AileSimgesi from "../tasarim/bilesenler/AileSimgesi.svelte";
   import EnstrumanKarti from "../tasarim/bilesenler/EnstrumanKarti.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
 
-  let { k }: { k: Koleksiyon } = $props();
+  let { ekran = $bindable() }: { ekran: Extract<Ekran, { ad: "koleksiyon" }> } = $props();
+  const k = $derived(ekran.k);
 
   const kat = $derived(ui.katalog);
   const bas = $derived(koleksiyonBasligi(kat, k));
   // Koleksiyonun kendi ölçütü sabit; kullanıcının eklediği süzgeç ayrı tutulur.
   const sabit = $derived(koleksiyonSuzgeci(k));
-  let ek = $state<Suzgec>({});
-  let sira = $state<Siralama>("onerilen");
+  const ek = $derived<Suzgec>(ekran.ek ?? {});
+  const sira = $derived(ekran.sira ?? "onerilen");
   let panel = $state(false);
   let siraPanel = $state(false);
-  let arama = $state("");
-  let aramaAcik = $state(false);
+  const aramaAcik = $derived(ekran.arama !== undefined && k.tur !== "tumu");
+  let aramaKutusu = $state<HTMLInputElement>();
+
+  async function aramaDegistir() {
+    if (aramaAcik) {
+      delete ekran.arama;
+      return;
+    }
+    ekran.arama = "";
+    // Ayrıntıdan dönünce klavye açılıp listeyi arama kutusuna kaydırmasın.
+    await tick();
+    aramaKutusu?.focus();
+  }
 
   // Başlık kartının renk alanı ve resmi: koleksiyondaki ilk çizimli enstrüman, yoksa ailenin resmi.
   const alan = $derived(
     k.tur === "bolge" ? (BOLGE_ALAN[k.id]?.alan ?? "telli") : k.tur === "aile" ? k.id : k.tur === "hedef" ? (HEDEF_ALAN[k.id]?.alan ?? "telli") : k.tur === "hizli" ? (HIZLI_ALAN[k.id] ?? "telli") : "tahta",
   );
   const temel = $derived(suz(kat, sabit));
-  const cizimli = $derived(temel.find((e) => ENSTRUMAN_CIZIM[e.id]));
-  const resimAile = $derived(k.tur === "aile" ? k.id : (temel[0]?.aile ?? "telli"));
+  const turler = $derived(k.tur === "aile" && !k.tumu && !k.altTur ? aileTurleri(kat, k.id) : []);
+  const ulkeler = $derived(k.tur === "bolge" ? ulkeGruplari(kat).filter((u) => u.bolge === k.id) : []);
+  const ulke = $derived(k.tur === "ulke" ? k.id : undefined);
+  const manzara = $derived(ulke && kapak(ulke));
+  const resim = $derived(kartResmi(temel,
+    k.tur === "aile" && !k.altTur ? AILE_CALGISI[k.id] : k.tur === "bolge" ? BOLGE_ALAN[k.id]?.resim : ulke ? ULKE_CALGISI[ulke] : undefined,
+  ));
   const ustBaslik = $derived(
+    k.tur === "ulke" ? secenekAdi(kat.bolgeler.find((b) => b.id === k.bolge)) :
+    k.tur === "aile" && k.altTur ? secenekAdi(kat.aileler.find((a) => a.id === k.id)) :
     k.tur === "bolge" ? t("Dünyayı dolaş") : k.tur === "aile" ? t("Ailelerine göre") : k.tur === "hedef" ? t("Hedefine göre") : t("Keşfet"),
   );
+  const tumCalgilar = $derived(aramaAcik || !!ekran.tumCalgilar);
+  function bolgeGorunumu(tumu: boolean) {
+    ekran.tumCalgilar = tumu;
+    if (!tumu) delete ekran.arama;
+  }
+
   const SIRALAR = $derived<[Siralama, string][]>([
     ["onerilen", t("Önerilen")],
     ["kolay", t("Kolaydan zora")],
@@ -46,43 +77,52 @@
   ]);
 
   const birlesik = $derived<Suzgec>({
+    ...sabit,
     ...ek,
-    arama,
+    arama: ekran.arama,
     aile: [...(sabit.aile ?? []), ...(ek.aile ?? [])],
     bolge: [...(sabit.bolge ?? []), ...(ek.bolge ?? [])],
     hedef: [...(sabit.hedef ?? []), ...(ek.hedef ?? [])],
     hizli: [...new Set([...(sabit.hizli ?? []), ...(ek.hizli ?? [])])],
   });
   const liste = $derived(suz(kat, birlesik, sira));
+  const ilkSecim = $derived(k.tur === "aile" && ekran.ilkSecim);
   const ekSayi = $derived(suzgecSayisi(ek) + (ek.hizli?.length ?? 0));
 
-  type Cip = { etiket: string; kaldir: () => void };
+  type CokluAlan = "aile" | "bolge" | "hedef" | "sistem" | "katman" | "zorluk" | "butce" | "hizli";
+  type Cip = { id: string; etiket: string; kaldir: () => void };
   const cipler = $derived.by<Cip[]>(() => {
     const c: Cip[] = [];
     const ad = (l: Secenek[], id: string) => secenekAdi(l.find((x) => x.id === id));
-    const liste = <K extends keyof Suzgec>(alan: K, etiket: (v: never) => string) =>
-      ((ek[alan] as unknown[] | undefined) ?? []).forEach((v) =>
-        c.push({ etiket: etiket(v as never), kaldir: () => (ek = { ...ek, [alan]: (ek[alan] as unknown[]).filter((x) => x !== v) }) }),
-      );
-    liste("hizli", (v: Hizli) => hizliAdi(v));
-    liste("aile", (v: string) => ad(kat.aileler, v));
-    liste("bolge", (v: string) => ad(kat.bolgeler, v));
-    liste("hedef", (v: string) => ad(kat.hedefler, v));
-    liste("sistem", (v: string) => ad(kat.sistemler, v));
-    liste("katman", (v: string) => ad(kat.katmanlar, v));
-    liste("zorluk", (v: number) => zorlukAdi(v));
-    liste("butce", (v: number) => butceAdi(v));
-    if (ek.sessiz) c.push({ etiket: t("Sessiz çalışma"), kaldir: () => (ek = { ...ek, sessiz: false }) });
-    if (ek.tasinir) c.push({ etiket: t("Taşınır"), kaldir: () => (ek = { ...ek, tasinir: false }) });
+    const liste = <K extends CokluAlan>(alan: K, etiket: (v: NonNullable<Suzgec[K]>[number]) => string) => {
+      const secimler = ek[alan] ?? [];
+      for (const v of secimler) {
+        c.push({
+          id: `${alan}:${v}`,
+          etiket: etiket(v),
+          kaldir: () => (ekran.ek = { ...ek, [alan]: secimler.filter((x) => x !== v) }),
+        });
+      }
+    };
+    liste("hizli", hizliAdi);
+    liste("aile", (v) => ad(kat.aileler, v));
+    liste("bolge", (v) => ad(kat.bolgeler, v));
+    liste("hedef", (v) => ad(kat.hedefler, v));
+    liste("sistem", (v) => ad(kat.sistemler, v));
+    liste("katman", (v) => ad(kat.katmanlar, v));
+    liste("zorluk", zorlukAdi);
+    liste("butce", butceAdi);
+    if (ek.sessiz) c.push({ id: "sessiz", etiket: t("Sessiz çalışma"), kaldir: () => (ekran.ek = { ...ek, sessiz: false }) });
+    if (ek.tasinir) c.push({ id: "tasinir", etiket: t("Taşınır"), kaldir: () => (ekran.ek = { ...ek, tasinir: false }) });
     return c;
   });
 
-  function degistir<K extends "aile" | "bolge" | "hedef" | "sistem" | "katman" | "zorluk" | "butce" | "hizli">(alan: K, v: NonNullable<Suzgec[K]>[number]) {
+  function degistir<K extends CokluAlan>(alan: K, v: NonNullable<Suzgec[K]>[number]) {
     const l = ((ek[alan] as unknown[] | undefined) ?? []).slice();
     const i = l.indexOf(v);
     if (i >= 0) l.splice(i, 1);
     else l.push(v);
-    ek = { ...ek, [alan]: l };
+    ekran.ek = { ...ek, [alan]: l };
   }
   const secili = (alan: keyof Suzgec, v: unknown) => ((ek[alan] as unknown[] | undefined) ?? []).includes(v);
 
@@ -106,56 +146,84 @@
     <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
     <span class="orta-baslik">{ustBaslik}</span>
     {#if k.tur !== "tumu"}
-      <button type="button" class="ikon-dugme cerceveli" aria-label={t("Enstrüman ara")} aria-expanded={aramaAcik} onclick={() => { aramaAcik = !aramaAcik; if (!aramaAcik) arama = ""; }}><Simge ad={aramaAcik ? "kapat" : "ara"} /></button>
+      <button type="button" class="ikon-dugme cerceveli" aria-label={t("Enstrüman ara")} aria-expanded={aramaAcik} onclick={aramaDegistir}><Simge ad={aramaAcik ? "kapat" : "ara"} /></button>
     {/if}
     <AnaSayfaDugmesi />
   </header>
 
   <div class="sayfa">
-    <section class="kahraman alan aile-{alan}">
-      {#if cizimli}
-        <svg class="kahraman-resim" viewBox="0 0 600 420" aria-hidden="true">{@html ENSTRUMAN_CIZIM[cizimli.id]}</svg>
-      {:else}
-        <span class="kahraman-resim aile-resmi" aria-hidden="true"><AileSimgesi aile={resimAile} boyut={104} kalinlik={1.3} /></span>
+    {#if ulke}
+      {#if manzara}
+        <img class="kapak" src={manzara} alt="" />
+      {:else if resim}
+        <div class="kapak sade"><EnstrumanResmi e={resim} /></div>
       {/if}
-      <h1 class="kahraman-baslik">{bas.baslik}</h1>
-      {#if bas.alt}<p class="kahraman-alt">{bas.alt}</p>{/if}
-    </section>
-
-    {#if k.tur === "tumu" || aramaAcik}
-      <label class="arama">
-        <Simge ad="ara" boyut={20} />
-        <span class="gorunmez">{t("Enstrüman ara")}</span>
-        <!-- svelte-ignore a11y_autofocus -->
-        <input type="search" bind:value={arama} placeholder={k.tur === "tumu" ? t("{0} enstrüman içinde ara", kat.enstrumanlar.length) : t("Bu listede ara")} autocomplete="off" enterkeyhint="search" onkeydown={aramaTusu} autofocus={aramaAcik} />
-      </label>
+      <div class="ulke-baslik"><Bayrak kod={ulke} /><h1 class="h1">{bas.baslik}</h1></div>
+    {:else}
+      <section class="kahraman alan aile-{alan}">
+        <span class="kahraman-resim">
+          {#if resim}
+            <EnstrumanResmi e={resim} zemin={false} olcek={1} />
+          {:else}
+            <AileSimgesi aile={alan} boyut={80} />
+          {/if}
+        </span>
+        <h1 class="h1">{bas.baslik}</h1>
+        {#if bas.alt}<p>{bas.alt}</p>{:else if k.tur === "aile" && k.altTur}<p>{t("{0} çalgı", temel.length)}</p>{/if}
+      </section>
     {/if}
 
-    <div class="cipler etkin" role="group" aria-label={t("Süzgeçler")}>
-      <button type="button" class={["cip", { sec: ekSayi > 0 }]} onclick={() => (panel = true)}>
-        <Simge ad="suz" boyut={16} /> {t("Süz")}{#if ekSayi}<b class="sayi"> · {ekSayi}</b>{/if}
-      </button>
-      {#each cipler as c (c.etiket)}
-        <button type="button" class="cip sec" onclick={c.kaldir} aria-label={t("{0} süzgecini kaldır", c.etiket)}>{c.etiket} <Simge ad="kapat" boyut={14} /></button>
-      {/each}
-      {#if cipler.length}<button type="button" class="cip" onclick={() => (ek = {})}>{t("Temizle")}</button>{/if}
-    </div>
-
-    <div class="liste-baslik">
-      <h2 class="h2 sayi" aria-live="polite">{t("{0} enstrüman", liste.length)}</h2>
-      <button type="button" class="sirala" onclick={() => (siraPanel = true)}><Simge ad="sirala" boyut={16} />{SIRALAR.find(([id]) => id === sira)?.[1]}</button>
-    </div>
-
-
-    {#if liste.length}
-      <ul class="liste">
-        {#each liste as e (e.id)}<li><EnstrumanKarti {e} /></li>{/each}
-      </ul>
-    {:else}
-      <div class="bos kart">
-        <p>{t("Bu süzgeçlere uyan enstrüman yok.")}</p>
-        <button type="button" class="dugme ikincil" onclick={() => { ek = {}; arama = ""; }}>{t("Süzgeçleri temizle")}</button>
+    {#if k.tur === "bolge"}
+      <div class="segment bolge-secim" role="group" aria-label={t("Bölge görünümü")}>
+        <button type="button" class={{ sec: !tumCalgilar }} aria-pressed={!tumCalgilar} onclick={() => bolgeGorunumu(false)}>{t("Ülkeler")} ({ulkeler.length})</button>
+        <button type="button" class={{ sec: tumCalgilar }} aria-pressed={tumCalgilar} onclick={() => bolgeGorunumu(true)}>{t("Tüm çalgılar")} ({temel.length})</button>
       </div>
+    {/if}
+
+    {#if k.tur === "aile" && turler.length && !aramaAcik}
+      <AltTurKartlari aile={k.id} {turler} toplam={temel.length} {ilkSecim} />
+    {:else if k.tur === "bolge" && !tumCalgilar}
+      {#if ulkeler.length}
+        <UlkeKartlari {ulkeler} />
+      {:else}
+        <p class="bos kart">{t("{0} ülke", 0)}</p>
+      {/if}
+    {:else}
+      {#if k.tur === "tumu" || aramaAcik}
+        <label class="arama">
+          <Simge ad="ara" boyut={20} />
+          <span class="gorunmez">{t("Enstrüman ara")}</span>
+          <input type="search" bind:this={aramaKutusu} bind:value={ekran.arama} placeholder={k.tur === "tumu" ? t("{0} enstrüman içinde ara", kat.enstrumanlar.length) : t("Bu listede ara")} autocomplete="off" enterkeyhint="search" onkeydown={aramaTusu} />
+        </label>
+      {/if}
+
+      <div class="cipler etkin" role="group" aria-label={t("Süzgeçler")}>
+        <button type="button" class={["cip", { sec: ekSayi > 0 }]} onclick={() => (panel = true)}>
+          <Simge ad="suz" boyut={16} /> {t("Süz")}{#if ekSayi}<b class="sayi"> · {ekSayi}</b>{/if}
+        </button>
+        {#each cipler as c (c.id)}
+          <button type="button" class="cip sec" data-suzgec={c.id} onclick={c.kaldir} aria-label={t("{0} süzgecini kaldır", c.etiket)}>{c.etiket} <Simge ad="kapat" boyut={14} /></button>
+        {/each}
+        {#if cipler.length}<button type="button" class="cip" onclick={() => (ekran.ek = {})}>{t("Temizle")}</button>{/if}
+      </div>
+
+      <div class="liste-baslik">
+        <h2 class="h2 sayi" aria-live="polite">{t("{0} enstrüman", liste.length)}</h2>
+        <button type="button" class="sirala" onclick={() => (siraPanel = true)}><Simge ad="sirala" boyut={16} />{SIRALAR.find(([id]) => id === sira)?.[1]}</button>
+      </div>
+
+      {#if liste.length}
+        <ul class="liste">
+          {#each liste as e (e.id)}
+            <li><EnstrumanKarti {e} {ulke} sec={ilkSecim ? () => e.katman === "tam" ? ui.karsila(e.id) : ui.karsilaGor(e.id) : undefined} /></li>
+          {/each}
+        </ul>
+      {:else}
+        <div class="bos kart">
+          <p>{t("Bu süzgeçlere uyan enstrüman yok.")}</p>
+          <button type="button" class="dugme ikincil" onclick={() => { ekran.ek = {}; if (ekran.arama) ekran.arama = ""; }}>{t("Süzgeçleri temizle")}</button>
+        </div>
+      {/if}
     {/if}
   </div>
 </main>
@@ -165,7 +233,7 @@
     <ul class="sira-listesi" role="radiogroup" aria-label={t("Sırala")}>
       {#each SIRALAR as [id, ad] (id)}
         <li>
-          <button type="button" class={["sira-satir", { sec: sira === id }]} role="radio" aria-checked={sira === id} onclick={() => { sira = id; siraPanel = false; }}>
+          <button type="button" class={["sira-satir", { sec: sira === id }]} role="radio" aria-checked={sira === id} onclick={() => { ekran.sira = id; siraPanel = false; }}>
             <span class="dolgu">{ad}</span>
             <span class="radyo" aria-hidden="true">{#if sira === id}<Simge ad="tamam" boyut={14} kalinlik={2.8} />{/if}</span>
           </button>
@@ -201,12 +269,12 @@
       <section>
         <h3 class="etiket">{t("Çalışma yeri")}</h3>
         <div class="sec-cipler">
-          <button type="button" class={["cip", { sec: !!ek.sessiz }]} aria-pressed={!!ek.sessiz} onclick={() => (ek = { ...ek, sessiz: !ek.sessiz })}>{t("Sessiz çalışma")}</button>
-          <button type="button" class={["cip", { sec: !!ek.tasinir }]} aria-pressed={!!ek.tasinir} onclick={() => (ek = { ...ek, tasinir: !ek.tasinir })}>{t("Taşınır")}</button>
+          <button type="button" class={["cip", { sec: !!ek.sessiz }]} aria-pressed={!!ek.sessiz} onclick={() => (ekran.ek = { ...ek, sessiz: !ek.sessiz })}>{t("Sessiz çalışma")}</button>
+          <button type="button" class={["cip", { sec: !!ek.tasinir }]} aria-pressed={!!ek.tasinir} onclick={() => (ekran.ek = { ...ek, tasinir: !ek.tasinir })}>{t("Taşınır")}</button>
         </div>
       </section>
       <div class="panel-alt">
-        <button type="button" class="dugme ikincil" onclick={() => (ek = {})}>{t("Temizle")}</button>
+        <button type="button" class="dugme ikincil" onclick={() => (ekran.ek = {})}>{t("Temizle")}</button>
         <button type="button" class="dugme" onclick={() => (panel = false)}>{t("{0} enstrümanı göster", liste.length)}</button>
       </div>
     </div>
@@ -214,54 +282,35 @@
 {/if}
 
 <style>
-  .bosluk-44 {
-    flex: 0 0 44px;
-  }
-
-  /* Başlık kartı: koleksiyonun renk alanı, sağ üstte eğik çizim. */
+  .sayfa { padding-bottom: calc(28px + var(--alt)); }
   .kahraman {
-    min-height: 151px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 142px;
     box-shadow: var(--golge-kart);
     margin-top: 4px;
     padding: 20px;
-    border-radius: 25px;
+    padding-inline-end: 39%;
+    border-radius: 24px;
   }
-
   .kahraman-resim {
     position: absolute;
-    z-index: -1;
-    width: 133px;
-    height: 133px;
-    top: 50%;
-    right: 5px;
-    transform: translateY(-50%);
-    filter: drop-shadow(-3px 4px 3px #49210359);
-  }
-
-  .aile-resmi {
+    inset-inline-end: 3%;
+    width: 35%;
+    height: 84%;
+    top: 8%;
     display: grid;
     place-items: center;
-    opacity: 0.9;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
-
-  .kahraman-baslik {
-    max-width: calc(100% - 118px);
-    font-family: var(--baslik);
-    font-size: 32px;
-    font-weight: 450;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    overflow-wrap: anywhere;
-  }
-
-  .kahraman-alt {
-    overflow-wrap: anywhere;
-    max-width: min(262px, calc(100% - 112px));
-    margin-top: 12px;
-    font-size: 13.5px;
-    font-weight: 500;
-    line-height: 1.4;
-  }
+  .kahraman .h1 { font-size: clamp(27px, 8.2vw, 32px); line-height: 1.03; -webkit-hyphens: auto; hyphens: auto; }
+  .kahraman p { overflow-wrap: anywhere; margin-top: 11px; font-size: 13.5px; line-height: 1.4; }
+  .bolge-secim { width: 100%; margin-top: 16px; }
+  .bolge-secim button { padding-inline: 6px; }
+  .kapak { display: block; width: 100%; overflow: hidden; border-radius: var(--r-kart); box-shadow: var(--golge-kart); }
+  .sade { height: clamp(148px, 22vh, 250px); }
+  .ulke-baslik { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 18px; }
 
   .arama {
     margin-top: 12px;
@@ -293,7 +342,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin: 0 0 calc(28px + var(--alt));
+    margin: 0;
     padding: 0;
     list-style: none;
   }

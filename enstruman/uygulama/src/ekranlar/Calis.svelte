@@ -6,13 +6,12 @@
   import { ui } from "../cekirdek/uygulama.svelte";
   import { planAdi } from "../cekirdek/magaza";
   import { dersBasligi, enstrumanAdi } from "../icerik/katalog";
-  import Dalgalar from "../tasarim/bilesenler/Dalgalar.svelte";
+  import HocaKarti from "../tasarim/bilesenler/HocaKarti.svelte";
   import Mese from "../tasarim/bilesenler/Mese.svelte";
 
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import EnstrumanRozeti from "../tasarim/bilesenler/EnstrumanRozeti.svelte";
   import AileSimgesi from "../tasarim/bilesenler/AileSimgesi.svelte";
-  import Isaret from "../tasarim/bilesenler/Isaret.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
 
@@ -103,16 +102,15 @@
     {/if}
 
     {#if e}
-      <button type="button" class="hoca-kart canli-kart" onclick={hocaAc}>
-        <Dalgalar /><Isaret boyut={47} />
-        <span class="dolgu">
-          <b>{kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla çal")}</b>
-          <small class="sayi">
-            {#if kalanDk == null}{t("Canlı hoca")}{:else if kalanDk === 0}{t("Canlı hoca süren bitti")}{:else if ui.aboneMi}{t("{0} dk kaldı", kalanDk)} · {planAdi(ui.durum.plan)}{:else}{t("{0} dk kaldı", kalanDk)} · {t("Ücretsiz")}{/if}
-          </small>
-        </span>
-        <Simge ad="ileri" boyut={22} />
-      </button>
+      <HocaKarti baslik={kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla çal")} onclick={hocaAc}>
+        {#if kalanDk == null}
+          {t("Canlı hoca")}
+        {:else if kalanDk === 0}
+          {t("Canlı hoca süren bitti")}
+        {:else}
+          {t("{0} dk kaldı", kalanDk)} · {ui.aboneMi ? planAdi(ui.durum.plan) : t("Ücretsiz")}
+        {/if}
+      </HocaKarti>
     {/if}
 
     <div class="ikili kart">
@@ -183,7 +181,7 @@
 {/if}
 
 <style>
-  .baslik, .secici, .hoca-kart, .durum-kutu, .yol-satir, .benim-satir, .arac {
+  .baslik, .secici, .durum-kutu, .yol-satir, .benim-satir, .arac {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -241,15 +239,11 @@
   .devam-dugme { margin-top: 14px; max-width: 100%; }
   .bos { padding: 18px; }
   .bos p { margin-bottom: 12px; }
-  .hoca-kart { width: 100%; margin-top: 10px; min-height: 78px; padding: 10px 14px; }
-  .hoca-kart b { font: 400 21px/1.12 var(--baslik); letter-spacing: -0.45px; }
-  .hoca-kart small { color: #f8e6c1; font-size: 13px; }
-  .hoca-kart > :global(svg:last-child) { color: var(--sari); }
   .ikili { display: grid; grid-template-columns: 1.12fr 1fr; }
   .araclar { display: flex; flex-wrap: wrap; margin-top: 10px; }
   .ikili { margin-top: 10px; padding: 11px 0; }
   .durum-kutu { padding: 0 10px; }
-  .durum-kutu + .durum-kutu { border-left: 1px solid var(--cizgi); }
+  .durum-kutu + .durum-kutu { border-inline-start: 1px solid var(--cizgi); }
   .durum-kutu b { font-size: 18px; letter-spacing: -0.5px; }
   .durum-kutu small { font-size: 13px; }
   .halka { width: 42px; }
@@ -283,8 +277,8 @@
   @media (max-width: 340px) {
     .devam-baslik { font-size: 21px; letter-spacing: -0.6px; }
     .devam-dugme { padding-inline: 10px; }
-    .hoca-kart, .durum-kutu { gap: 6px; padding-inline: 8px; }
-    .durum-kutu small, .hoca-kart small { font-size: 12px; }
+    .durum-kutu { gap: 6px; padding-inline: 8px; }
+    .durum-kutu small { font-size: 12px; }
     .durum-kutu b { font-size: 16px; }
   }
 </style>

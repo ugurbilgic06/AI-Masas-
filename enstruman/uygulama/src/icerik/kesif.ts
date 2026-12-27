@@ -2,6 +2,7 @@
 // Ekranlar yalnız buradaki saf işlevleri kullanır; metinler t() ile dile göre gelir.
 
 import { dil, t } from "../dil/dil";
+import { altTur, calgiTuru } from "./gruplar";
 import { enstrumanAdi, sade } from "./katalog";
 import type { Enstruman, Katalog, Katman, Secenek } from "./tipler";
 
@@ -47,6 +48,8 @@ export function hizliUyar(e: Enstruman, h: Hizli): boolean {
 // ---------- ayrıntılı süzgeç ----------
 export type Suzgec = {
   arama?: string;
+  altTur?: string;
+  ulke?: string;
   hizli?: Hizli[];
   aile?: string[];
   bolge?: string[];
@@ -65,11 +68,14 @@ const icinde = <T>(liste: T[] | undefined, x: T) => !liste?.length || liste.incl
 function aramaMetni(k: Katalog, e: Enstruman): string {
   const b = k.bolgeler.find((x) => x.id === e.bolge);
   const a = k.aileler.find((x) => x.id === e.aile);
-  return sade([e.ad, e.en, e.alt, e.alt_en, b?.ad, b?.en, a?.ad, a?.en, ...e.ulke.map((u) => ulkeAdi(u))].filter(Boolean).join(" | "));
+  const tur = calgiTuru(e);
+  return sade([tur && t(tur.ad), e.ad, e.en, e.alt, e.alt_en, b?.ad, b?.en, a?.ad, a?.en, ...e.ulke.map((u) => ulkeAdi(u))].filter(Boolean).join(" | "));
 }
 
 export function uyar(k: Katalog, e: Enstruman, s: Suzgec): boolean {
   if (s.hizli?.length && !s.hizli.every((h) => hizliUyar(e, h))) return false;
+  if (s.altTur && calgiTuru(e)?.id !== s.altTur) return false;
+  if (s.ulke && !e.ulke.includes(s.ulke)) return false;
   if (!icinde(s.aile, e.aile)) return false;
   if (!icinde(s.bolge, e.bolge)) return false;
   if (!icinde(s.sistem, e.sistem)) return false;
@@ -133,7 +139,8 @@ export const bolgeOrnekleri = (k: Katalog, id: string, n = 3) => sirala(k.enstru
 // ---------- koleksiyonlar ----------
 export type Koleksiyon =
   | { tur: "bolge"; id: string }
-  | { tur: "aile"; id: string }
+  | { tur: "ulke"; id: string; bolge: string }
+  | { tur: "aile"; id: string; tumu?: boolean; altTur?: string }
   | { tur: "hedef"; id: string }
   | { tur: "hizli"; id: Hizli }
   | { tur: "tumu" };
@@ -142,8 +149,10 @@ export function koleksiyonSuzgeci(c: Koleksiyon): Suzgec {
   switch (c.tur) {
     case "bolge":
       return { bolge: [c.id] };
+    case "ulke":
+      return { ulke: c.id };
     case "aile":
-      return { aile: [c.id] };
+      return { aile: [c.id], altTur: c.altTur };
     case "hedef":
       return { hedef: [c.id] };
     case "hizli":
@@ -160,7 +169,11 @@ export function koleksiyonBasligi(k: Katalog, c: Koleksiyon): { baslik: string; 
       const b = sec(k.bolgeler, c.id);
       return { baslik: b ? (tr() ? b.ad : b.en) : "", alt: secenekAcik(b) };
     }
+    case "ulke":
+      return { baslik: ulkeAdi(c.id), alt: "" };
     case "aile": {
+      const tur = c.altTur && altTur(c.altTur);
+      if (tur) return { baslik: t(tur.ad), alt: "" };
       const a = sec(k.aileler, c.id);
       return { baslik: a ? (tr() ? a.ad : a.en) : "", alt: secenekAcik(a) };
     }
@@ -207,9 +220,10 @@ export function ulkeAdi(kod: string): string {
   }
 }
 
-/** Kartın köken satırı: ilk ülke (yoksa bölgenin kısa adı) ve ailenin kısa adı: "Türkiye · Telli". */
-export function koken(k: Katalog, e: Enstruman): string {
-  const yer = e.ulke[0] ? ulkeAdi(e.ulke[0]) : secenekKisa(k.bolgeler.find((b) => b.id === e.bolge));
+/** Seçili ülke, seçim yoksa ilk ülke veya bölge, ardından ailenin kısa adı. */
+export function koken(k: Katalog, e: Enstruman, ulke?: string): string {
+  const kod = ulke && e.ulke.includes(ulke) ? ulke : e.ulke[0];
+  const yer = kod ? ulkeAdi(kod) : secenekKisa(k.bolgeler.find((b) => b.id === e.bolge));
   const aile = secenekKisa(k.aileler.find((a) => a.id === e.aile));
   return [yer, aile].filter(Boolean).join(" · ");
 }

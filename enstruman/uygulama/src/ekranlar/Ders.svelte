@@ -33,6 +33,8 @@
   import Klavye from "../tasarim/bilesenler/Klavye.svelte";
   import NotaDizisi from "../tasarim/bilesenler/NotaDizisi.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
+  import { IPEK } from "../tasarim/resimler";
+  import Mese from "../tasarim/bilesenler/Mese.svelte";
   import RitimDeseni from "../tasarim/bilesenler/RitimDeseni.svelte";
   import SapResmi from "../tasarim/bilesenler/SapResmi.svelte";
   import VurusDeseni from "../tasarim/bilesenler/VurusDeseni.svelte";
@@ -634,6 +636,17 @@
   {/if}
 {/snippet}
 
+{#snippet hocaGiris(kucuk: boolean)}
+  <div class={["hoca-giris", { "kucuk-portre": kucuk || !IPEK }]}>
+    {#if IPEK}
+      <div class="portre"><Mese /><img src={IPEK} alt="" /></div>
+    {:else}
+      <Simge ad="hoca" />
+    {/if}
+    <p>{t("İpek · Yapay zekâ hocan")}</p>
+  </div>
+{/snippet}
+
 <main class={["ekran ders", { "canli": !!hoca }]} style:--denetimler={hoca?.hal === "canli" ? cubukBoyu + "px" : "var(--alt)"}>
   <div class="ust-cubuk">
     <!-- Canlı derste başlık dar (süre ve kapatma düğmesi yanında): çıkış tek düğme olur ve ana sayfaya götürür. -->
@@ -647,9 +660,11 @@
     {/if}
   </div>
 
-  <div class={["sayfa", { "calisma": !!adim && (gecici || (!tanis && !bitti)) }]} bind:this={kaydirici}>
+  <div class={["sayfa", { "calisma": !!adim && (gecici || (!tanis && !bitti)), "onay-acik": onayPaneli }]} bind:this={kaydirici}>
     {#if hoca}
       <CanliKatman {hoca} bind:cubukBoyu bind:video cagir={hocayiCagir} kapat={hocayiKapat} />
+    {:else if e && !bitti && !gecici}
+      {@render hocaGiris(no > 0 || !!hocaNeden)}
     {/if}
     {#if hocaNeden}
       <div class="kart bilgi-kart" role="status">
@@ -932,6 +947,7 @@
 {#if onayPaneli}
   <Panel baslik={t("Canlı hoca")} kapat={() => (onayPaneli = false)}>
     <div class="onay">
+      {@render hocaGiris(true)}
       <p class="onay-davet">
         <b>{t("Hocan seni bekliyor.")}</b>
         {#if ucretsizDk > 0}{t("Canlı hocayla ilk {0} dakika ücretsiz.", ucretsizDk)}{/if}
@@ -1034,6 +1050,25 @@
   .adim-ust { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .adim-ust .tam { background: transparent; color: var(--vurgu-yazi); font-size: 14px; padding: 0; }
   .adim-baslik { margin-top: 6px; font-size: 29px; line-height: 1.13; }
+  .hoca-giris { margin-top: 8px; color: var(--vurgu-yazi); font-size: 15px; font-weight: 600; }
+  /* Paneldeki portrenin arkasında ikinci portre görünmesin, dersin yüksekliği değişmesin. */
+  .onay-acik > .hoca-giris { visibility: hidden; }
+  .portre {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: clamp(160px, 29vh, 276px);
+    margin-bottom: 12px;
+    border-radius: var(--r-kart);
+    background: #412410;
+  }
+  .portre img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+  .kucuk-portre { display: flex; align-items: center; gap: 12px; }
+  .kucuk-portre .portre { flex: none; width: 64px; height: 64px; margin: 0; }
+  @media (max-height: 700px) {
+    .hoca-giris { display: flex; align-items: center; gap: 10px; }
+    .hoca-giris .portre { flex: none; width: 74px; height: 74px; margin: 0; }
+  }
   .hoca-simge {
     background: var(--hoca-zemin);
     color: var(--murekkep);

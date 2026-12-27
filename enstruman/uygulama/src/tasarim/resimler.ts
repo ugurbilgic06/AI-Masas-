@@ -20,3 +20,19 @@ export const AILE_RESIM: Record<string, string> = {
   "ezgili": "<path d=\"M3 8h3v12H3Zm5-2h3v13H8Zm5-2h3v14h-3Zm5-2h3v15h-3ZM2 21l20-3\"/>",
   "ses": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"13\" rx=\"4\"/><path d=\"M4 10v2a8 7 0 0 0 16 0v-2M12 19v3m-4 0h8M8 7h3m-3 3h3\"/>",
 };
+
+// Ayrı teslim edilen görseller paketlenmemişse eski çizimler ve simgeler kullanılabilir.
+const portreler = import.meta.glob<string>("../varliklar/hoca/*.webp", { eager: true, query: "?url", import: "default" });
+const cizimler = import.meta.glob<string>("../varliklar/cizim/*.webp", { eager: true, query: "?url", import: "default" });
+const bayraklar = import.meta.glob<string>("../varliklar/bayrak/*.svg", { eager: true, query: "?inline", import: "default" });
+const kapaklar = import.meta.glob<string>("../varliklar/ulke/*.webp", { eager: true, query: "?url", import: "default" });
+
+export const IPEK = portreler["../varliklar/hoca/ipek.webp"];
+export const cizimAdresi = (id: string) => cizimler[`../varliklar/cizim/${id}.webp`];
+export const bayrak = (kod: string) => bayraklar[`../varliklar/bayrak/${kod}.svg`];
+export const kapak = (kod: string) => kapaklar[`../varliklar/ulke/${kod.toLowerCase()}.webp`];
+
+export function kartResmi<T extends { id: string }>(liste: T[], tercih?: string): T | undefined {
+  const resimli = (e: T) => ENSTRUMAN_CIZIM[e.id] || cizimAdresi(e.id);
+  return (tercih && liste.find((e) => e.id === tercih && resimli(e))) || liste.find(resimli) || liste[0];
+}

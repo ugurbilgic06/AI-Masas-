@@ -2,7 +2,7 @@
 // anahtarlarını src/diller/kaynak.json'a toplar (çeviri işinin kaynağı). Çalıştırma: node araclar/metinler.mjs [--yaz]
 import { parse } from "svelte/compiler";
 import ts from "typescript";
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 
 const KOK = new URL("..", import.meta.url).pathname;
@@ -154,6 +154,11 @@ function anahtarlar() {
       };
       gez(parse(kod, { modern: true }));
     }
+  }
+  // Ayrı teslim edilen alt tür adları ekranda t(tur.ad) ile çevrilir.
+  const altTurler = join(SRC, "veri/altturler.json");
+  if (existsSync(altTurler)) {
+    for (const { ad } of JSON.parse(readFileSync(altTurler, "utf8"))) ekle(ad, "", relative(SRC, altTurler));
   }
   // Sunucunun kullanıcıya gönderdiği iletiler (neden: "..."): uygulama ekranda t(neden) ile çevirir.
   const sunucu = ts.createSourceFile("worker.js", readFileSync(join(KOK, "..", "sunucu", "worker.js"), "utf8"), ts.ScriptTarget.ES2022, true);

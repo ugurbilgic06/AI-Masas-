@@ -2,19 +2,26 @@
 // ve köşede bir aile resmi (ya da çizgi simge) vardır. Renkler temel.css'teki --aile-* belirteçleridir.
 import type { SimgeAdi } from "./simgeler";
 
-/** Bölge kutusunun renk alanı ve köşedeki aile resmi. */
+export const AILE_CALGISI: Record<string, string> = {
+  telli: "baglama", yayli: "keman", klavyeli: "piyano", kamisli: "akordeon", tahta: "ney",
+  bakir: "trompet", davul: "darbuka", ezgili: "kalimba", ses: "san",
+};
+
+export const ULKE_CALGISI: Record<string, string> = { TR: "baglama", JP: "shamisen", BR: "cavaquinho" };
+
+/** Bölge kutusunun renk alanı ve çalgısı. */
 export const BOLGE_ALAN: Record<string, { alan: string; resim: string }> = {
-  anadolu: { alan: "tahta", resim: "telli" },
-  arap: { alan: "yayli", resim: "davul" },
-  iran: { alan: "kamisli", resim: "yayli" },
-  "guney-asya": { alan: "telli", resim: "telli" },
-  cin: { alan: "bakir", resim: "yayli" },
-  "japonya-kore": { alan: "klavyeli", resim: "tahta" },
-  "guneydogu-asya": { alan: "ezgili", resim: "ezgili" },
-  avrupa: { alan: "tahta", resim: "klavyeli" },
-  latin: { alan: "davul", resim: "davul" },
-  afrika: { alan: "bakir", resim: "ezgili" },
-  "kuzey-amerika": { alan: "ses", resim: "telli" },
+  anadolu: { alan: "tahta", resim: "baglama" },
+  arap: { alan: "yayli", resim: "ud" },
+  iran: { alan: "kamisli", resim: "tar" },
+  "guney-asya": { alan: "telli", resim: "sitar" },
+  cin: { alan: "bakir", resim: "erhu" },
+  "japonya-kore": { alan: "klavyeli", resim: "shamisen" },
+  "guneydogu-asya": { alan: "ezgili", resim: "angklung" },
+  avrupa: { alan: "tahta", resim: "piyano" },
+  latin: { alan: "davul", resim: "cavaquinho" },
+  afrika: { alan: "bakir", resim: "kora" },
+  "kuzey-amerika": { alan: "ses", resim: "banjo" },
 };
 
 /** Hedef kutusunun simgesi (aile resmi ya da çizgi simge) ve koleksiyon başlığının renk alanı. */

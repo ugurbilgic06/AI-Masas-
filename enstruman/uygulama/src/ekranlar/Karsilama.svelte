@@ -1,9 +1,11 @@
 <script lang="ts">
   // İlk açılış ve çalgı seçimi (kategoriyle: dersi hazır altı enstrüman ya da bir ailenin hepsi). Dil her iki adımda da seçilebilir.
   import { t } from "../dil/dil";
-  import { ui } from "../cekirdek/uygulama.svelte";
+  import { ui, type Ekran } from "../cekirdek/uygulama.svelte";
   import { enstrumanAdi } from "../icerik/katalog";
   import { koleksiyonBasligi, secenekKisa, suz, tamOkul } from "../icerik/kesif";
+  import { IPEK } from "../tasarim/resimler";
+  import { aileTurleri } from "../icerik/gruplar";
   import Dalgalar from "../tasarim/bilesenler/Dalgalar.svelte";
   import Isaret from "../tasarim/bilesenler/Isaret.svelte";
   import Mese from "../tasarim/bilesenler/Mese.svelte";
@@ -13,20 +15,24 @@
   import EnstrumanKarti from "../tasarim/bilesenler/EnstrumanKarti.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
 
-  let adim = $state<1 | 2>(1);
+  let { ekran = $bindable() }: { ekran: Extract<Ekran, { ad: "karsilama" }> } = $props();
   /** Seçili kategori (aile); boşsa dersi hazır enstrümanlar. */
-  let aile = $state("");
+  const aile = $derived(ekran.aile ?? "");
   const aileninkiler = $derived(aile ? suz(ui.katalog, { aile: [aile] }) : []);
   const tam = $derived(tamOkul(ui.katalog));
   const ucretsizDk = $derived(ui.durum.kalan_sn != null && !ui.aboneMi ? Math.floor(ui.durum.kalan_sn / 60) : 0);
 </script>
 
-{#if adim === 1}
+{#if ekran.adim !== 2}
   <main class="ekran karsilama giris">
     <div class="sahne">
       <div class="afis" aria-hidden="true">
         <Mese />
-        <svg viewBox="0 0 600 420"><use href="#atolye-gitar" /></svg>
+        {#if IPEK}
+          <img src={IPEK} alt="" />
+        {:else}
+          <svg viewBox="0 0 600 420"><use href="#atolye-gitar" /></svg>
+        {/if}
       </div>
       <div class="sayfa ust">
         <span class="kelime"><Isaret />{t("Müzik Hocam")}</span>
@@ -36,8 +42,8 @@
 
     <div class="sayfa metin">
       <h1 class="gosteri">{t("Sen çal.")}<br />{t("Ben dinlerim.")}</h1>
-      <p class="vaat">{t("Canlı yapay zekâ hocanla kendi dilinde çalış. Çalarken sesin ve duruşun hakkında geri bildirim alabilirsin.")}</p>
-      <button type="button" class="dugme basla" onclick={() => (adim = 2)}>{t("Başla")}<Simge ad="ileri" boyut={22} /></button>
+      <p class="vaat">{t("Ben İpek, canlı yapay zekâ hocan. Kendi dilinde çalışırken sesin ve duruşun hakkında geri bildirim alabilirsin.")}</p>
+      <button type="button" class="dugme basla" onclick={() => (ekran.adim = 2)}>{t("Başla")}<Simge ad="ileri" boyut={22} /></button>
       <p class="kucuk soluk-yazi alt-not">
         {#if ucretsizDk > 0}{t("Canlı hocayla ilk {0} dakika ücretsiz.", ucretsizDk)}{:else}{t("Hesap açmak gerekmez. İlerlemen telefonunda kalır.")}{/if}
       </p>
@@ -47,20 +53,23 @@
   <main class="ekran karsilama secim">
     <div class="sayfa">
       <div class="ust">
-        <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => (adim = 1)}><Simge ad="geri" /></button>
+        <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
         <DilDugmesi />
       </div>
 
       <h1 class="h1 baslik">{t("Ne çalmak istiyorsun?")}</h1>
       <div class="cipler kategoriler" role="group" aria-label={t("Ailelerine göre")}>
-        <button type="button" class={["cip", { sec: !aile }]} aria-pressed={!aile} onclick={() => (aile = "")}>{t("Dersi hazır")}</button>
+        <button type="button" class={["cip", { sec: !aile }]} aria-pressed={!aile} onclick={() => (ekran.aile = "")}>{t("Dersi hazır")}</button>
         {#each ui.katalog.aileler as a (a.id)}
-          <button type="button" class={["cip", { sec: aile === a.id }]} aria-pressed={aile === a.id} onclick={() => (aile = a.id)}>{secenekKisa(a)}</button>
+          <button type="button" class={["cip", { sec: aile === a.id }]} aria-pressed={aile === a.id} onclick={() => (ekran.aile = a.id)}>{secenekKisa(a)}</button>
         {/each}
       </div>
       {#if aile}<p class="vaat">{koleksiyonBasligi(ui.katalog, { tur: "aile", id: aile }).alt}</p>{/if}
 
       {#if aile}
+        {#if aileTurleri(ui.katalog, aile).length}
+          <button type="button" class="baglanti turler" onclick={() => ui.git({ ad: "koleksiyon", ilkSecim: true, k: { tur: "aile", id: aile } })}>{t("Alt türleri gör")}<Simge ad="sag" boyut={16} /></button>
+        {/if}
         <ul class="aile-listesi">
           {#each aileninkiler as e (e.id)}<li><EnstrumanKarti {e} sec={() => (e.katman === "tam" ? ui.karsila(e.id) : ui.karsilaGor(e.id))} /></li>{/each}
         </ul>
@@ -96,7 +105,7 @@
     position: relative;
     z-index: 1; /* dil paneli burada açılır: yapışkan "Başla" düğmesi panelin üstüne binmesin */
     isolation: isolate;
-    flex: 1 0 92px;
+    flex: 1 0 212px;
     width: 100%;
     max-width: 640px;
     margin: 0 auto;
@@ -106,6 +115,7 @@
     background: #412410;
   }
   .afis { position: absolute; inset: 0; z-index: -1; }
+  .afis img { position: absolute; bottom: 0; width: 100%; height: calc(100% - 70px); max-height: 490px; object-fit: contain; object-position: bottom; }
   .afis > svg { position: absolute; inset: 74px 5% 0; width: 90%; height: calc(100% - 82px); filter: drop-shadow(-3px 4px 4px #16080188); }
   .ust, .secenek-ad, .kelime, .baglanti, .test-giris {
     display: flex;
@@ -153,6 +163,7 @@
   .test-giris { padding: 10px 14px; gap: 12px; }
   .test-giris small, .yuvarlak { color: var(--sari); }
   .baglanti { justify-content: center; font-size: 14px; font-weight: 600; }
+  .turler { align-self: flex-start; }
   @media (max-height: 770px) {
     .ust { min-height: 58px; padding-block: 4px; }
     .secenekler { gap: 8px; margin: 10px 0; }

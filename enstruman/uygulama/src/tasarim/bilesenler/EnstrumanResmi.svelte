@@ -1,10 +1,7 @@
 <script lang="ts">
-  // Sıra: SVG gravür (altı çalgı), yoksa webp çizim, yoksa aile simgesi.
+  // WebP çizim yoksa var olan SVG gravürü veya aile simgesini göster.
   import type { Enstruman } from "../../icerik/tipler";
-  import { AILE_RESIM, ENSTRUMAN_CIZIM } from "../resimler";
-
-  // Kimlik = dosya adı (src/varliklar/cizim/<id>.webp).
-  const WEBP = import.meta.glob<string>("../../varliklar/cizim/*.webp", { eager: true, query: "?url", import: "default" });
+  import { AILE_RESIM, ENSTRUMAN_CIZIM, cizimAdresi } from "../resimler";
 
   let {
     e,
@@ -12,14 +9,14 @@
     zemin = true,
   }: { e: Enstruman; olcek?: number; zemin?: boolean } = $props();
   const cizim = $derived(ENSTRUMAN_CIZIM[e.id]);
-  const resim = $derived(WEBP[`../../varliklar/cizim/${e.id}.webp`]);
+  const resim = $derived(cizimAdresi(e.id));
 </script>
 
 <span class={["alan", `aile-${e.aile}`, "resim", { zemin, tanis: e.katman === "tanis" }]} aria-hidden="true">
-  {#if cizim}
-    <svg class="nesne" viewBox="0 0 600 420" style:width="{olcek * 100}%" style:height="{olcek * 100}%">{@html cizim}</svg>
-  {:else if resim}
+  {#if resim}
     <img class="nesne" src={resim} alt="" decoding="async" style:width="{olcek * 100}%" style:height="{olcek * 100}%" />
+  {:else if cizim}
+    <svg class="nesne" viewBox="0 0 600 420" style:width="{olcek * 100}%" style:height="{olcek * 100}%">{@html cizim}</svg>
   {:else}
     <svg
       class="aile"
@@ -41,7 +38,7 @@
     width: 100%;
     height: 100%;
     background: transparent;
-    color: #ffebbd;
+    color: inherit;
   }
   .zemin {
     background: var(--parsomen);

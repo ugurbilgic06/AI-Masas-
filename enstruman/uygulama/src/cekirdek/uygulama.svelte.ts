@@ -1,6 +1,7 @@
 // Uygulamanın durumu: kayıt (telefonda), katalog, sunucu durumu ve hangi ekranın açık olduğu.
 // Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
 
+import { tick } from "svelte";
 import { katalogGetir, durumGetir, ilkDurum, acilisSay, adimSay, type Durum, type HocaAdimi } from "./api";
 import { kayitYukle, kayitYaz, katalogOnbellek, katalogOnbellekYaz, type Kayit, type Ilerleme } from "./depo";
 import { gunAnahtari, seri } from "./yardimci";
@@ -10,7 +11,7 @@ import { katalogKur, type Katalog, type Enstruman, type Ders } from "../icerik/t
 import { birlestir, ekYukle, paketYukle, type DersPaketi, type EkKatalog } from "../icerik/ek";
 import { dersleri } from "../icerik/katalog";
 import { yerellestir } from "../icerik/ceviri";
-import type { Koleksiyon } from "../icerik/kesif";
+import type { Koleksiyon, Siralama, Suzgec } from "../icerik/kesif";
 import * as magaza from "./magaza";
 import { PLATFORM } from "./ortam";
 import { disAc } from "./platform";
@@ -23,13 +24,15 @@ import yedekDers from "../../../web/dersler.json";
  */
 export const ONAY_SURUMU = 3;
 
+// Açılır aramada undefined kapalı, boş metin açık ama henüz yazılmamış demektir.
 export type Ekran =
-  | { ad: "karsilama" }
+  | { ad: "karsilama"; adim?: 1 | 2; aile?: string }
   | { ad: "calis" }
-  | { ad: "kesfet" }
-  | { ad: "koleksiyon"; k: Koleksiyon }
+  | { ad: "kesfet"; arama?: string }
+  | { ad: "gruplar"; tur: "aile" | "bolge"; arama?: string }
+  | { ad: "koleksiyon"; k: Koleksiyon; ilkSecim?: boolean; tumCalgilar?: boolean; arama?: string; ek?: Suzgec; sira?: Siralama }
   | { ad: "test"; ilk?: boolean }
-  | { ad: "enstruman"; id: string }
+  | { ad: "enstruman"; id: string; ulke?: string }
   /** canli: hoca çağrılır. donus: başka ekrandan geri gelindi, hoca kendiliğinden çağrılmaz. */
   | { ad: "ders"; id: string; adim?: number; canli?: boolean; donus?: boolean }
   | { ad: "araclar"; sekme?: "akort" | "metronom"; enst?: string }
@@ -37,6 +40,21 @@ export type Ekran =
   | { ad: "abonelik"; ek?: boolean };
 
 export type Sekme = "calis" | "kesfet" | "araclar" | "hesap";
+
+type Konum = { ust: number; raflar: number[] };
+
+function konumAl(): Konum | undefined {
+  const sayfa = globalThis.document?.querySelector<HTMLElement>(".ekran");
+  if (!sayfa) return;
+  return { ust: sayfa.scrollTop, raflar: Array.from(sayfa.querySelectorAll(".raf, .cipler"), (raf) => raf.scrollLeft) };
+}
+
+function konumYukle(konum: Konum) {
+  const sayfa = globalThis.document?.querySelector<HTMLElement>(".ekran");
+  if (!sayfa) return;
+  sayfa.scrollTop = konum.ust;
+  sayfa.querySelectorAll(".raf, .cipler").forEach((raf, i) => (raf.scrollLeft = konum.raflar[i] ?? 0));
+}
 
 class Uygulama {
   kayit = $state<Kayit>(kayitYukle());
@@ -49,7 +67,7 @@ class Uygulama {
   durum = $state<Durum>(ilkDurum());
   ekran = $state<Ekran>({ ad: "calis" });
   bildirim = $state<string | null>(null);
-  private gecmis: Ekran[] = [];
+  private gecmis: { ekran: Ekran; konum?: Konum }[] = [];
   private bildirimZ = 0;
   private sayiliyor = false;
   private adimGidiyor = false;
@@ -139,8 +157,12 @@ class Uygulama {
   }
 
   git(e: Ekran) {
-    if (this.ekran.ad !== e.ad || JSON.stringify(this.ekran) !== JSON.stringify(e)) this.gecmis.push(this.ekran.ad === "ders" ? { ...this.ekran, donus: true } : this.ekran);
-    if (this.gecmis.length > 20) this.gecmis.shift();
+    const ekran = this.ekran;
+    if (ekran.ad !== e.ad || JSON.stringify(ekran) !== JSON.stringify(e)) {
+      const konum = ["kesfet", "gruplar", "koleksiyon", "enstruman", "karsilama"].includes(ekran.ad) ? konumAl() : undefined;
+      this.gecmis.push({ ekran: ekran.ad === "ders" ? { ...ekran, donus: true } : ekran, konum });
+      if (this.gecmis.length > 20) this.gecmis.shift();
+    }
     this.ekran = e;
     window.scrollTo?.(0, 0);
   }
@@ -166,12 +188,26 @@ class Uygulama {
     this.enstrumanSec(enstId);
     this.kayit.karsilandi = true;
     this.kaydet();
-    this.gecmis = [{ ad: "kesfet" }];
+    this.gecmis = [{ ekran: { ad: "kesfet" } }];
     this.ekran = { ad: "enstruman", id: enstId };
     window.scrollTo?.(0, 0);
   }
 
   geri(): boolean {
+    // Ekrandaki ok ve Android geri tuşu önce açık alt görünümü kapatır.
+    const ekran = this.ekran;
+    if ((ekran.ad === "gruplar" || (ekran.ad === "koleksiyon" && ekran.k.tur !== "tumu")) && ekran.arama !== undefined) {
+      delete ekran.arama;
+      return true;
+    }
+    if (ekran.ad === "koleksiyon" && ekran.k.tur === "bolge" && ekran.tumCalgilar) {
+      ekran.tumCalgilar = false;
+      return true;
+    }
+    if (ekran.ad === "karsilama" && ekran.adim === 2) {
+      ekran.adim = 1;
+      return true;
+    }
     const o = this.gecmis.pop();
     if (!o) {
       if (this.ekran.ad !== "calis" && this.ekran.ad !== "karsilama") {
@@ -180,13 +216,19 @@ class Uygulama {
       }
       return false;
     }
-    this.ekran = o;
+    this.ekran = o.ekran;
+    if (o.konum) {
+      const { konum } = o;
+      void tick().then(() => {
+        if (this.ekran === o.ekran) konumYukle(konum);
+      });
+    }
     return true;
   }
 
   get aktifSekme(): Sekme {
     const a = this.ekran.ad;
-    if (a === "kesfet" || a === "enstruman" || a === "koleksiyon" || a === "test") return "kesfet";
+    if (a === "kesfet" || a === "gruplar" || a === "enstruman" || a === "koleksiyon" || a === "test") return "kesfet";
     if (a === "araclar") return "araclar";
     if (a === "hesap" || a === "abonelik") return "hesap";
     return "calis";

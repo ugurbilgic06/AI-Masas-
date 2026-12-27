@@ -2,17 +2,21 @@
   // Enstrüman sayfası: renk alanında çizim, ad ve katman, tanıtım, akort düzenleri, dersler (Tam kurs) ve çalındığı yerler.
   // Alttaki ana düğme ücretsiz derstir (Tam kurs); canlı hoca ikincil ve kalan dakikayı gösterir. Diğer enstrümanlarda
   // ana iş canlı hocayla tanışmaktır.
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
   import DersIndir from "./DersIndir.svelte";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { dersBasligi, enstrumanAdi, secenekAdi, tanitMetin, telAdi } from "../icerik/katalog";
-  import { katmanRozeti, koken, telefonDuyar } from "../icerik/kesif";
+  import { katmanRozeti, koken, telefonDuyar, ulkeAdi } from "../icerik/kesif";
   import { adCevir } from "../muzik/nota";
+  import { calgiTuru, ulkeGruplari } from "../icerik/gruplar";
+  import AileSimgesi from "../tasarim/bilesenler/AileSimgesi.svelte";
+  import Bayrak from "../tasarim/bilesenler/Bayrak.svelte";
+  import HocaKarti from "../tasarim/bilesenler/HocaKarti.svelte";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
 
-  let { id }: { id: string } = $props();
+  let { id, ulke }: { id: string; ulke?: string } = $props();
 
   const e = $derived(ui.enstruman(id));
   const k = $derived(ui.katalog);
@@ -26,14 +30,15 @@
   const sistem = $derived(e?.sistem ? secenekAdi(k.sistemler.find((s) => s.id === e.sistem)) : "");
   const ETIKET: Record<string, string> = { dunya: t("Dünyada yaygın"), yukselen: t("İlgisi artıyor"), ucuz: t("Uygun fiyatlı") };
 
-  function ulkeler(kodlar: string[]): string {
-    try {
-      const ad = new Intl.DisplayNames([yerel()], { type: "region" });
-      return kodlar.map((c) => ad.of(c) ?? c).join(", ");
-    } catch {
-      return kodlar.join(", ");
-    }
-  }
+  const tur = $derived(e && calgiTuru(e));
+  const seciliUlke = $derived(ulke && e?.ulke.includes(ulke) ? ulke : undefined);
+  const yerler = $derived.by(() => {
+    const gruplar = ulkeGruplari(k);
+    const kodlar = e?.ulke ?? [];
+    return [...new Set(seciliUlke ? [seciliUlke, ...kodlar] : kodlar)].map((kod) => ({
+      kod, bolge: gruplar.find((g) => g.kod === kod)?.bolge ?? e?.bolge ?? "",
+    }));
+  });
 
   function derseGir(dersId: string, canli = false) {
     if (!e) return;
@@ -52,7 +57,7 @@
 <main class="ekran enstruman">
   <header class="ust-cubuk">
     <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
-    <span class="orta-baslik">{bolge}</span>
+    <span class="orta-baslik">{seciliUlke ? ulkeAdi(seciliUlke) : bolge}</span>
     <AnaSayfaDugmesi />
   </header>
 
@@ -66,13 +71,20 @@
         <h1 class="h1">{enstrumanAdi(e)}</h1>
         <span class={["rozet", { tam: e.katman === "tam", yakinda: e.katman === "baslangic" }]}>{katmanRozeti(k, e)}</span>
       </div>
-      <p class="koken">{koken(k, e)}{#if sistem}{" · "}{sistem}{/if}</p>
+      <p class="koken">{koken(k, e, seciliUlke)}{#if sistem}{" · "}{sistem}{/if}</p>
+      {#if seciliUlke && bolge}<p class="koken">{t("Katalog bölgesi")} · {bolge}</p>{/if}
       <p class="tanit">{tanitMetin(e)}</p>
 
       <div class="etiketler">
         {#if telefonDuyar(e)}<span class="rozet iyi"><Simge ad="dalga" boyut={14} kalinlik={2} /> {t("Telefon dinler")}</span>{/if}
         {#each e.etiket as et (et)}{#if ETIKET[et]}<span class="rozet">{ETIKET[et]}</span>{/if}{/each}
       </div>
+
+      {#if tur}
+        <button type="button" class="tur-bag" data-alttur={tur.id} onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "aile", id: tur.aile, altTur: tur.id } })}>
+          <AileSimgesi aile={e.aile} boyut={21} /><span class="dolgu">{t(tur.ad)}</span><Simge ad="sag" boyut={16} />
+        </button>
+      {/if}
 
       {#if e.akortlar?.length}
         <section class="bolum">
@@ -123,19 +135,29 @@
         <p class="kart yakinda">{t("Bu enstrümanın başlangıç dersleri hazırlanıyor. Şimdilik canlı hocayla tanışabilir, sorularını sorabilirsin.")}</p>
       {/if}
 
-      {#if e.ulke.length}<p class="kucuk soluk-yazi ulke">{t("Çalındığı yerler: {0}", ulkeler(e.ulke))}</p>{/if}
+      {#if yerler.length}
+        <section class="bolum">
+          <h2 class="h3">{t("Çalındığı yerler")}</h2>
+          <div class="cipler yerler">
+            {#each yerler as { kod, bolge } (kod)}
+              <button type="button" class={["cip", { sec: kod === seciliUlke }]} data-ulke={kod} onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "ulke", id: kod, bolge } })}>
+                <Bayrak {kod} />{ulkeAdi(kod)}
+              </button>
+            {/each}
+          </div>
+        </section>
+      {/if}
     </div>
 
     <div class="alt-alan">
       <div class="sayfa ic">
         {#if siradaki}
           <button type="button" class="dugme" onclick={() => derseGir(siradaki.id)}>{basladi ? t("Derse devam et") : t("1. derse başla")}<Simge ad="ileri" boyut={20} /></button>
-          <button type="button" class="dugme hoca-dugme ikinci-hoca" onclick={hoca}>
-            <Simge ad="hoca" boyut={20} />
-            <span class="hoca-yazi">{kalanDk === 0 ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<small class="sayi">{t("{0} dk kaldı", kalanDk)}</small>{/if}</span>
-          </button>
+          <HocaKarti ayrinti baslik={kalanDk === 0 ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")} onclick={hoca}>
+            {#if kalanDk}{t("{0} dk kaldı", kalanDk)}{/if}
+          </HocaKarti>
         {:else if !e.ekDersSurumu}
-          <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
+          <HocaKarti ayrinti baslik={kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla tanış")} onclick={hoca} />
           <p class="kucuk soluk-yazi hoca-not">
             {#if kalanDk}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı", kalanDk)}{:else}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.")}{/if}
           </p>
@@ -338,9 +360,21 @@
     color: var(--ikincil);
   }
 
-  .ulke {
-    margin-top: 20px;
+  .tur-bag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 18px;
+    border-block: 1px solid var(--cizgi);
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: start;
   }
+  .yerler { margin-top: 8px; }
+  .yerler .cip { max-width: 100%; white-space: normal; }
 
   .ic {
     display: grid;
@@ -350,23 +384,6 @@
 
   .ic .dugme {
     width: 100%;
-  }
-
-  .ikinci-hoca {
-    min-height: 50px;
-    box-shadow: none;
-    font-size: 15px;
-  }
-
-  .hoca-yazi {
-    line-height: 1.2;
-  }
-
-  .hoca-yazi small {
-    display: block;
-    margin-top: 2px;
-    font-size: 12.5px;
-    font-weight: 600;
   }
 
   .hoca-not {
