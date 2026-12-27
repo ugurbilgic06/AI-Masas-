@@ -4,6 +4,7 @@
     desenOnayli,
     desenOnayVer,
     git,
+    kayit,
     kaydirmaYeri
   } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
@@ -37,6 +38,9 @@
     malzemeOner,
     malzemeGoster
   } from "../icerik/malzemeler";
+  import AltMenu from "../tasarim/bilesenler/AltMenu.svelte";
+  import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
+  import { sefBul } from "../icerik/sefler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
@@ -75,6 +79,23 @@
   let yazi = $state("");
   let giris = $state<HTMLInputElement>();
   let ipucu = $state("");
+  const sef = $derived(sefBul(kayit.ayar.sef));
+  let grupSeridi = $state<HTMLDivElement>();
+  let geriKaydir = $state(false);
+
+  function gruplariKaydir() {
+    if (!grupSeridi) return;
+    const yon = getComputedStyle(grupSeridi).direction === "rtl" ? -1 : 1;
+    grupSeridi.scrollBy({ left: yon * (geriKaydir ? -1 : 1) * (grupSeridi.clientWidth + 8) });
+  }
+
+  function grupYonunuGuncelle() {
+    if (!grupSeridi) return;
+    const x = Math.abs(grupSeridi.scrollLeft);
+    if (x + grupSeridi.clientWidth >= grupSeridi.scrollWidth - 1) geriKaydir = true;
+    else if (x < 1) geriKaydir = false;
+  }
+
   let grup = $state(GRUPLAR[0]?.grup ?? "");
   let bosaltOnayi = $state(false);
   let silOnayi = $state<string | null>(null);
@@ -244,10 +265,6 @@
           <Simge ad="saat" boyut={15} kalinlik={1.9} /> {t("{0} dk", sure)} </span>
       {/if}
 
-      {#if sure && seviye}
-        <span aria-hidden="true">·</span>
-      {/if}
-
       {#if seviye}
         <span>{t(seviye)}</span>
       {/if}
@@ -255,26 +272,33 @@
   {/if}
 {/snippet}
 
+{#snippet oneriUyarisi()}
+  <p class="dipnot" id="oneri-uyarisi">
+    <Simge ad="uyari" boyut={22} />{t("Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.")}
+  </p>
+{/snippet}
+
 <div class="ekran dolap" {@attach kaydirmaYeri("dolap")}>
+  <header class="baslik-alani">
+    <div class="baslik-satiri">
+      <h1 class="h1">{t("Dolap")}</h1>
+
+      {#if dolu}
+        <button
+          type="button"
+          class={["bag", "bosalt", { onay: bosaltOnayi }]}
+          onclick={bosalt}
+        >
+          <Simge ad="sil" boyut={21} />{bosaltOnayi ? t("Emin misin?") : t("Boşalt")}
+        </button>
+      {/if}
+    </div>
+
+    <p class="aciklama"> {t("Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.")} </p>
+  </header>
+  <AltMenu aktif="dolap" />
+
   <div class="icerik">
-    <header class="baslik-alani">
-      <div class="baslik-satiri">
-        <h1 class="h1">{t("Dolap")}</h1>
-
-        {#if dolu}
-          <button
-            type="button"
-            class={["bag", "bosalt", { onay: bosaltOnayi }]}
-            onclick={bosalt}
-          >
-            {bosaltOnayi ? t("Emin misin?") : t("Boşalt")}
-          </button>
-        {/if}
-      </div>
-
-      <p class="aciklama"> {t("Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.")} </p>
-    </header>
-
     <main>
       <section class="malzeme-alani" aria-label={t("Dolabındaki malzemeler")}>
         <div class="ekleme-satiri">
@@ -284,7 +308,8 @@
             type="text"
             aria-label={t("Malzeme ekle")}
             aria-describedby="malzeme-ipucu"
-            placeholder={t("Malzeme ekle: domates, yumurta…")}
+            placeholder={t("Malzeme ekle")}
+            title={t("Malzeme ekle: domates, yumurta…")}
             enterkeyhint="done"
             autocomplete="off"
             autocapitalize="off"
@@ -301,7 +326,7 @@
 
           <button
             type="button"
-            class="ekle"
+            class={["ekle", { etkin: !!yazi.trim() }]}
             aria-label={t("Ekle")}
             onclick={() => ekle(yazi, true)}
           >
@@ -310,19 +335,23 @@
         </div>
 
         {#if sefAcik}
-          <div class="foto-satiri">
-            <button type="button" class="foto-dugme" disabled={mesgul} aria-busy={fotoOkunuyor} onclick={fotografla}>
-              <Simge ad="foto" boyut={20} kalinlik={1.9} />
+          <button type="button" class="foto-dugme" disabled={mesgul} aria-busy={fotoOkunuyor} onclick={fotografla}>
+            <Simge ad="foto" boyut={24} kalinlik={2.25} />
+            <span class="dolgu">
               {fotoOkunuyor ? t("Şef fotoğrafa bakıyor…") : t("Dolabı fotoğrafla")}
-            </button>
-            {#if !fotoOkunuyor && !rizaSor}
-              <span class="foto-alt">{t("Buzdolabını ya da kileri çek, şef malzemeleri yazsın.")}</span>
-            {/if}
-          </div>
+              {#if !fotoOkunuyor && !rizaSor}
+                <span class="foto-alt">{t("Buzdolabını ya da kileri çek, şef malzemeleri yazsın.")}</span>
+              {/if}
+            </span>
+            <Simge ad="sag" boyut={18} />
+          </button>
           {#if rizaSor}
             <div class="foto-riza">
-              <OnayKutusu bind:checked={fotoRiza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Sofrato fotoğrafları saklamaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")} <button type="button" class="bag satir-ici" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
+              <OnayKutusu bind:checked={fotoRiza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Sofrato fotoğrafları saklamaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
               </OnayKutusu>
+              <button type="button" class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>
+                <Simge ad="disari" boyut={19} />{t("Aydınlatma metni")}
+              </button>
               <button type="button" class="dugme orta" disabled={!fotoRiza} onclick={rizaylaFotografla}><Simge ad="foto" boyut={20} />{t("Fotoğraf çek")}</button>
             </div>
           {/if}
@@ -376,7 +405,7 @@
 
         {#if dolu}
           <div class="mevcut">
-            <p class="malzeme-sayisi mono" aria-live="polite"> {t("{0} malzeme", elde.length)} </p>
+            <h2 class="h2 malzeme-sayisi" aria-live="polite">{t("{0} malzeme", elde.length)}</h2>
 
             <div class="cipler" role="group" aria-label={t("Eklenen malzemeler")}>
               {#each elde as ad (ad)}
@@ -450,118 +479,21 @@
           </span>
 
           <span class={["anahtar", { acik: temel }]} aria-hidden="true">
-            <span class="anahtar-nokta"></span>
+            <i></i>
           </span>
         </button>
       </section>
-
-      <section class="bolum hizli" aria-labelledby="hizli-baslik">
-        <h2 class="h2" id="hizli-baslik">{t("Hızlı ekle")}</h2>
-
-        <div class="grup-seridi" role="group" aria-label={t("Malzeme grupları")}>
-          <div class="gruplar">
-            {#each GRUPLAR as g (g.grup)}
-              <button
-                type="button"
-                class={["grup", { secili: grup === g.grup }]}
-                aria-pressed={grup === g.grup}
-                onclick={() => {
-                  grup = g.grup;
-                }}
-              >
-                <span>{g.ad}</span>
-              </button>
-            {/each}
-          </div>
-        </div>
-
-        {#if seciliGrup}
-          <div
-            class="cipler hizli-cipler"
-            role="group"
-            aria-label={seciliGrup.ad}
-          >
-            {#each seciliGrup.kalemler as ad (ad)}
-              <button
-                type="button"
-                class={["cip", { secili: dolapta(ad) }]}
-                aria-pressed={dolapta(ad)}
-                disabled={sinirda && !dolapta(ad)}
-                onclick={() => hizliDegistir(ad)}
-              >
-                <span class="cip-ic">
-                  {#if dolapta(ad)}
-                    <Simge ad="tamam" boyut={15} kalinlik={2.2} />
-                  {/if}
-
-                  <span>{malzemeGoster(ad)}</span>
-                </span>
-              </button>
-            {/each}
-          </div>
-        {/if}
-      </section>
-
-      {#if dolu}
-        <section
-          class="bolum eslesmeler"
-          aria-labelledby="eslesme-baslik"
-        >
-          <h2 class="h2" id="eslesme-baslik"> {t("Dolabına uyan tarifler")} </h2>
-
-          {#if eslesmeler.length > 0}
-            <div class="eslesme-listesi">
-              {#each eslesmeler as e (e.tarif.id)}
-                <button
-                  type="button"
-                  class="eslesme"
-                  onclick={() => git("tarif", e.tarif)}
-                >
-                  <span
-                    class="tarif-resim"
-                    style:--tarif={e.tarif.renk || "var(--vurgu)"}
-                  >
-                    <TarifGorsel tarif={e.tarif} />
-                  </span>
-
-                  <span class="tarif-metin">
-                    <span class="tarif-adi uzun-ad">{e.tarif.baslik}</span>
-
-                    {@render tarifBilgisi(e.tarif.sure_dk, e.tarif.seviye)}
-
-                    {#if e.eksik.length === 0}
-                      <span class="durum tamam">
-                        <Simge ad="tamam" boyut={14} kalinlik={2.2} /> {t("Hepsi var")} </span>
-                    {:else}
-                      <span class="durum eksik"> {t("Eksik: {0}", e.eksik.join(", "))} </span>
-                    {/if}
-
-                    {#if e.yanEksik.length > 0}
-                      <span class="yan-eksik"> {t("Süs için: {0}", e.yanEksik.join(", "))} </span>
-                    {/if}
-                  </span>
-                </button>
-              {/each}
-            </div>
-          {:else}
-            <p class="eslesme-yok"> {t("Kataloğumuzda bu malzemelerle eşleşen tarif yok.")} {#if sefAcik} {t("Şefe sor, o bir şey bulur.")} {:else} {t("Birkaç malzeme daha eklemeyi dene.")} {/if}
-            </p>
-          {/if}
-        </section>
-      {/if}
 
       {#if sefAcik}
         <section class="bolum sef-alani" aria-labelledby="sef-baslik">
           <div class="sef-davet">
             <div class="sef-baslik">
-              <span class="sef-simge" aria-hidden="true">
-                <Simge ad="sef" boyut={26} kalinlik={1.8} />
-              </span>
-
-              <h2 class="h2" id="sef-baslik">{t("Şef ne önerir?")}</h2>
+              <SefYuzu {sef} kemer boyut={76} />
+              <div>
+                <h2 class="h2" id="sef-baslik" aria-label={t("Şef ne önerir?")}>{t("{0} ne önerir?", sef.ad)}</h2>
+                <p class="aciklama">{t("Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.")}</p>
+              </div>
             </div>
-
-            <p class="aciklama"> {t("Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.")} </p>
 
             <div
               class="cipler tercihler"
@@ -576,7 +508,10 @@
                   disabled={mesgul}
                   onclick={() => tercihSec(tercih)}
                 >
-                  <span class="cip-ic">{t(tercih)}</span>
+                  <span class="cip-ic">
+                    {#if seciliTercih === tercih}<Simge ad="tamam" boyut={15} />{/if}
+                    {t(tercih)}
+                  </span>
                 </button>
               {/each}
             </div>
@@ -586,6 +521,7 @@
               class="dugme oneri-dugme"
               disabled={!dolu || mesgul}
               aria-busy={dusunuyor}
+              aria-describedby="oneri-uyarisi"
               onclick={oneriIste}
             >
               <span class="dugme-icerik" aria-live="polite">
@@ -594,6 +530,7 @@
                   <Simge ad="sef" boyut={22} kalinlik={2} /> {t("Şef önersin")} {/if}
               </span>
             </button>
+            {@render oneriUyarisi()}
 
             {#if !dolu}
               <p class="sef-ipucu">{t("Önce dolabına bir malzeme ekle.")}</p>
@@ -620,6 +557,7 @@
                   type="button"
                   class="bag"
                   disabled={!dolu || mesgul}
+                  aria-describedby="oneri-uyarisi"
                   onclick={oneriIste}
                 > {t("Yeniden öner")} </button>
               </div>
@@ -657,6 +595,7 @@
                     class="dugme ikincil pisir"
                     disabled={mesgul}
                     aria-busy={dolap.bekliyor === i}
+                    aria-describedby="oneri-uyarisi"
                     onclick={() => oneriyiAc(i)}
                   >
                     <span class="dugme-icerik" aria-live="polite">
@@ -670,6 +609,109 @@
                 </article>
               {/each}
             </div>
+          {/if}
+        </section>
+      {/if}
+
+      <section class="bolum hizli" aria-labelledby="hizli-baslik">
+        <h2 class="h2" id="hizli-baslik">{t("Hızlı ekle")}</h2>
+
+        <div class="grup-seridi" role="group" aria-label={t("Malzeme grupları")}>
+          <div class="gruplar" bind:this={grupSeridi} onscroll={grupYonunuGuncelle}>
+            {#each GRUPLAR as g (g.grup)}
+              <button
+                type="button"
+                class={["grup", { secili: grup === g.grup }]}
+                aria-pressed={grup === g.grup}
+                onclick={() => {
+                  grup = g.grup;
+                }}
+              >
+                {#if grup === g.grup}<Simge ad="tamam" boyut={15} />{/if}
+                <span>{g.ad}</span>
+              </button>
+            {/each}
+          </div>
+          <button class="ikon-dugme" aria-label={geriKaydir ? t("Önceki") : t("Sonraki")} onclick={gruplariKaydir}>
+            <Simge ad={geriKaydir ? "geri" : "ileri"} boyut={20} />
+          </button>
+        </div>
+
+        {#if seciliGrup}
+          <div
+            class="cipler hizli-cipler"
+            role="group"
+            aria-label={seciliGrup.ad}
+          >
+            {#each seciliGrup.kalemler as ad (ad)}
+              <button
+                type="button"
+                class={["cip", { secili: dolapta(ad) }]}
+                aria-pressed={dolapta(ad)}
+                disabled={sinirda && !dolapta(ad)}
+                onclick={() => hizliDegistir(ad)}
+              >
+                <span class="cip-ic">
+                  {#if dolapta(ad)}
+                    <Simge ad="tamam" boyut={15} kalinlik={2.2} />
+                  {/if}
+
+                  <span>{malzemeGoster(ad)}</span>
+                </span>
+              </button>
+            {/each}
+          </div>
+        {/if}
+      </section>
+
+      {#if dolu}
+        <section
+          class="bolum eslesmeler"
+          aria-labelledby="eslesme-baslik"
+        >
+          <div class="eslesme-baslik">
+            <h2 class="h2" id="eslesme-baslik">{t("Dolabına uyan tarifler")}</h2>
+            {#if eslesmeler.length}<small>{t("{0} tarif", eslesmeler.length)}</small>{/if}
+          </div>
+
+          {#if eslesmeler.length > 0}
+            <div class="eslesme-listesi">
+              {#each eslesmeler as e (e.tarif.id)}
+                <button
+                  type="button"
+                  class="eslesme"
+                  onclick={() => git("tarif", e.tarif)}
+                >
+                  <span
+                    class="tarif-resim"
+                    style:--tarif={e.tarif.renk || "var(--vurgu)"}
+                  >
+                    <TarifGorsel tarif={e.tarif} />
+                  </span>
+
+                  <span class="tarif-metin">
+                    <span class="tarif-adi uzun-ad">{e.tarif.baslik}</span>
+
+                    {@render tarifBilgisi(e.tarif.sure_dk, e.tarif.seviye)}
+
+                    {#if e.eksik.length === 0}
+                      <span class="durum tamam">
+                        <Simge ad="tamam" boyut={14} kalinlik={2.2} /> {t("Hepsi var")} </span>
+                    {:else}
+                      <span class="durum eksik"> {t("Eksik: {0}", e.eksik.join(", "))} </span>
+                    {/if}
+
+                    {#if e.yanEksik.length > 0}
+                      <span class="yan-eksik"> {t("Süs için: {0}", e.yanEksik.join(", "))} </span>
+                    {/if}
+                  </span>
+                  <Simge ad="sag" boyut={18} />
+                </button>
+              {/each}
+            </div>
+          {:else}
+            <p class="eslesme-yok"> {t("Kataloğumuzda bu malzemelerle eşleşen tarif yok.")} {#if sefAcik} {t("Şefe sor, o bir şey bulur.")} {:else} {t("Birkaç malzeme daha eklemeyi dene.")} {/if}
+            </p>
           {/if}
         </section>
       {/if}
@@ -708,7 +750,7 @@
                   onclick={() => tarifSil(p)}
                 >
                   {#if silOnayi === p.id} {t("Sil?")} {:else}
-                    <Simge ad="sil" boyut={20} kalinlik={1.8} />
+                    <Simge ad="sil" boyut={20} kalinlik={2.25} />{t("Sil")}
                   {/if}
                 </button>
               </div>
@@ -718,82 +760,76 @@
       {/if}
     </main>
 
-    <footer class="dipnot"> {t("Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.")} </footer>
+    {#if !sefAcik}{@render oneriUyarisi()}{/if}
   </div>
 </div>
 
 <style>
   .ekran.dolap {
-    box-sizing: border-box;
-    padding-bottom: calc(var(--menu) + 24px);
-    color: var(--murekkep);
+    padding-bottom: calc(var(--alt) + 32px);
+    overflow-wrap: anywhere;
+  }
+
+  .baslik-alani {
+    padding: 23px var(--kenar) 17px;
+    background: var(--menu-zemin);
+    color: var(--ters);
+  }
+
+  .baslik-alani .h1 {
+    font-size: 36px;
   }
 
   .icerik {
-    box-sizing: border-box;
-    width: 100%;
     max-width: 640px;
     margin-inline: auto;
     padding: 20px var(--kenar) 0;
   }
 
-  h1,
-  h2,
-  h3,
-  p {
-    margin: 0;
-  }
-
   .baslik-satiri,
   .sef-baslik,
-  .guncelle {
+  .guncelle,
+  .eslesme-baslik {
     display: flex;
     align-items: center;
-  }
-
-  .baslik-satiri {
-    justify-content: space-between;
     gap: 12px;
   }
 
-  .bosalt {
-    min-width: 44px;
-    min-height: 44px;
-    flex: 0 0 auto;
+  .baslik-satiri,
+  .eslesme-baslik {
+    justify-content: space-between;
   }
 
-  .bosalt.onay,
-  .sil.onay {
-    color: var(--tehlike);
+  .bosalt {
+    max-width: 53%;
+    color: var(--somon);
+    font-weight: 720;
+    text-decoration: none;
+  }
+
+  .bosalt.onay {
+    color: var(--ters);
+    text-decoration: underline;
   }
 
   .aciklama {
     margin-top: 8px;
-    color: var(--ikincil);
     font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .malzeme-alani {
-    margin-top: 20px;
+    font-weight: 540;
+    line-height: 1.42;
   }
 
   .ekleme-satiri {
     display: flex;
-    box-sizing: border-box;
-    min-height: 58px;
     align-items: center;
-    gap: 6px;
-    padding: 5px 6px 5px 14px;
-    border: 1px solid var(--cizgi);
-    border-radius: 16px;
-    background: var(--beyaz);
-    transition: border-color var(--hizli) var(--egri);
+    min-height: 54px;
+    padding-inline: 14px 6px;
+    border-radius: 14px;
+    background: var(--keten);
   }
 
   .ekleme-satiri:focus-within {
-    border-color: var(--odak);
-    outline: 1px solid var(--odak);
+    outline: 2px solid var(--odak);
     outline-offset: 1px;
   }
 
@@ -804,15 +840,10 @@
     flex: 1;
     padding: 0;
     border: 0;
-    border-radius: 0;
     outline: none;
     appearance: none;
     background: var(--saydam);
-    color: var(--murekkep);
-    font-family: var(--govde);
     font-size: 16px;
-    font-weight: 500;
-    text-overflow: ellipsis;
   }
 
   .ekleme-satiri input::placeholder {
@@ -824,65 +855,69 @@
     display: grid;
     width: 44px;
     height: 44px;
-    flex: 0 0 44px;
-    padding: 0;
+    flex: none;
     place-items: center;
-    border-radius: 50%;
-    background: var(--vurgu);
-    color: var(--ters);
-  }
-
-  .foto-satiri {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    margin-top: 12px;
-  }
-
-  .foto-dugme {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--cizgi);
-    border-radius: 99px;
-    background: var(--beyaz);
-    color: var(--vurgu-yazi);
-    font-size: 15px;
-    font-weight: 680;
-  }
-
-  .foto-dugme:disabled {
-    opacity: 0.7;
-  }
-
-  .foto-alt {
-    flex: 1 1 180px;
+    border-radius: 12px;
     color: var(--ikincil);
-    font-size: 13.5px;
-    line-height: 1.35;
+  }
+
+  .ekle.etkin,
+  .grup-seridi .ikon-dugme {
+    background: var(--sef-satiri);
+    color: var(--vurgu-yazi);
+  }
+
+  .foto-dugme,
+  .temel-satiri {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 60px;
+    gap: 13px;
+    padding: 11px 0;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.22;
+    text-align: start;
+  }
+
+  .foto-dugme > :global(svg),
+  .eslesme > :global(svg),
+  .sure :global(svg) {
+    color: var(--vurgu-yazi);
+  }
+
+  .foto-dugme:disabled,
+  .cip:disabled {
+    opacity: .7;
+  }
+
+  .foto-alt,
+  .temel-metin span + span {
+    display: block;
+    margin-top: 3px;
+    color: var(--ikincil);
+    font-size: 15px;
+    font-weight: 510;
+    line-height: 1.42;
   }
 
   .foto-riza {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 12px;
-    padding: 14px;
-    border: 1px solid var(--cizgi);
-    border-radius: 14px;
-    background: var(--beyaz);
+    margin-block: 12px;
+  }
+
+  .foto-riza .bag {
+    align-self: flex-start;
+    margin-inline-start: 36px;
+    text-decoration: none;
   }
 
   .foto-riza :global(.kutu) {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .foto-not {
-    margin-top: 10px;
+    padding: 2px 0;
   }
 
   .ipucu {
@@ -895,103 +930,61 @@
   .cipler {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 8px;
+    align-items: stretch;
+    gap: 7px;
+    margin: 11px 0;
   }
 
-  .cip {
+  .cip,
+  .grup {
     display: inline-flex;
     min-width: 44px;
     min-height: 44px;
     max-width: 100%;
     align-items: center;
     justify-content: center;
-    padding: 0;
-    border-radius: 24px;
-    color: var(--murekkep);
-    text-align: start;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--keten);
+    font-size: 14px;
+    font-weight: 720;
+    line-height: 1.22;
+    text-align: center;
   }
 
   .cip-ic {
     display: inline-flex;
-    box-sizing: border-box;
-    min-width: 44px;
-    min-height: 37px;
-    max-width: 100%;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 7px 13px;
-    border: 1px solid var(--cizgi);
-    border-radius: 22px;
-    background: var(--beyaz);
-    font-size: 14px;
-    font-weight: 590;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-    transition:
-      background-color var(--hizli) var(--egri),
-      border-color var(--hizli) var(--egri);
+    min-width: 0;
+    gap: 5px;
   }
 
   .cip-ic > span {
     min-width: 0;
   }
 
-  .cip-ic :global(svg) {
-    flex: 0 0 auto;
+  .cip.secili,
+  .grup.secili,
+  .mevcut-cip {
+    background: var(--murekkep);
+    color: var(--kagit);
   }
 
-  .cip.secili .cip-ic {
-    border-color: var(--vurgu);
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-    font-weight: 650;
-  }
-
-  .cip:disabled {
-    opacity: 0.48;
-  }
-
-  .tamamlama {
-    margin-top: 9px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--cizgi);
-  }
-
-  .tamamlama-cip .cip-ic {
-    padding-inline: 11px 13px;
+  .tamamlama-cip {
     color: var(--vurgu-yazi);
   }
 
   .mevcut {
-    margin-top: 19px;
-  }
-
-  .malzeme-sayisi {
-    margin-bottom: 7px;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 660;
-  }
-
-  .mevcut-cip .cip-ic {
-    gap: 8px;
-    padding-inline: 13px 10px;
-    border-color: var(--vurgu-zemin);
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-    font-weight: 650;
+    margin-top: 23px;
   }
 
   .bos-dolap {
     display: flex;
-    min-height: 112px;
     align-items: center;
     gap: 15px;
-    margin-top: 16px;
+    margin-block: 16px;
     padding: 14px 15px;
-    border: 1px solid var(--cizgi);
     border-radius: 16px;
     background: var(--keten);
   }
@@ -1006,171 +999,91 @@
   .bos-dolap p {
     margin-top: 6px;
     color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  .temel-satiri {
-    display: flex;
-    width: 100%;
-    min-height: 74px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-top: 18px;
-    padding: 16px 0;
-    border-top: 1px solid var(--cizgi);
-    border-bottom: 1px solid var(--cizgi);
-    color: var(--murekkep);
-    text-align: start;
-  }
-
-  .temel-metin {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 4px;
     font-size: 15px;
-    font-weight: 660;
-    line-height: 1.35;
-  }
-
-  .temel-metin span + span {
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 480;
-    line-height: 1.4;
-  }
-
-  .anahtar {
-    position: relative;
-    display: block;
-    box-sizing: border-box;
-    width: 46px;
-    height: 28px;
-    flex: 0 0 46px;
-    border-radius: 20px;
-    background: var(--soluk);
-    transition: background-color var(--hizli) var(--egri);
-  }
-
-  .anahtar-nokta {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--beyaz);
-    transition: transform 180ms var(--egri);
-  }
-
-  .anahtar.acik {
-    background: var(--vurgu);
-  }
-
-  .anahtar.acik .anahtar-nokta {
-    transform: translateX(18px);
+    line-height: 1.42;
   }
 
   .bolum {
     margin-top: 31px;
   }
 
-  .bolum > h2 {
-    overflow-wrap: anywhere;
-  }
-
   .grup-seridi {
     display: flex;
-    overflow-x: auto;
-    margin: 12px calc(0px - var(--kenar)) 0;
-    padding: 3px var(--kenar);
-    overscroll-behavior-inline: contain;
-    scroll-padding-inline: var(--kenar);
-    scrollbar-width: none;
-  }
-
-  .grup-seridi::-webkit-scrollbar {
-    display: none;
+    align-items: center;
+    margin-block: 12px;
+    gap: 8px;
   }
 
   .gruplar {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 2px;
-    padding: 3px;
-    border: 1px solid var(--cizgi);
-    border-radius: 14px;
-    background: var(--keten);
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+
+  .gruplar::-webkit-scrollbar {
+    display: none;
   }
 
   .grup {
-    display: inline-flex;
-    min-width: 44px;
-    min-height: 44px;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    padding: 0 13px;
-    border: 1px solid var(--saydam);
-    border-radius: 11px;
+    flex: 0 0 calc(50% - 4px);
+    padding-inline: 5px;
+    gap: 5px;
+    scroll-snap-align: start;
+  }
+
+  .grup:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .grup-seridi .ikon-dugme {
+    border-radius: 12px;
+  }
+
+  .eslesme-baslik small {
+    flex: none;
+    max-width: 30%;
     color: var(--ikincil);
     font-size: 14px;
-    font-weight: 620;
-    line-height: 1.2;
-    white-space: nowrap;
-    transition:
-      background-color var(--hizli) var(--egri),
-      color var(--hizli) var(--egri);
-  }
-
-  .grup.secili {
-    border-color: var(--cizgi);
-    background: var(--beyaz);
-    color: var(--vurgu-yazi);
-    font-weight: 720;
-  }
-
-  .hizli-cipler {
-    margin-top: 11px;
   }
 
   .eslesme-listesi,
   .kayit-listesi {
-    margin-top: 5px;
+    margin-top: 10px;
   }
 
   .eslesme,
   .kayit-ac {
     display: flex;
     min-width: 0;
+    min-height: 60px;
     align-items: center;
-    gap: 14px;
-    padding: 15px 0;
-    color: var(--murekkep);
+    gap: 13px;
+    padding: 11px 0;
     text-align: start;
   }
 
   .eslesme {
     width: 100%;
-    min-height: 114px;
   }
 
   .eslesme + .eslesme,
   .kayit-satiri + .kayit-satiri {
-    border-top: 1px solid var(--cizgi);
+    border-top: 2px solid var(--cizgi);
   }
 
   .tarif-resim {
     position: relative;
     display: block;
     overflow: hidden;
-    width: 84px;
-    height: 84px;
-    flex: 0 0 84px;
-    border-radius: 13px;
+    width: 76px;
+    height: 76px;
+    flex: none;
+    border-radius: 15px;
     background: var(--tarif);
   }
 
@@ -1180,67 +1093,38 @@
     flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
   }
 
   .tarif-adi {
-    font-family: var(--baslik);
-    font-size: 19px;
-    font-weight: 550;
-    line-height: 1.18;
-    letter-spacing: -0.027em;
-    overflow-wrap: anywhere;
+    font: 660 18px/1.14 var(--baslik);
+    letter-spacing: -.56px;
   }
 
   .tarif-bilgi,
-  .sure {
+  .sure,
+  .durum {
     display: inline-flex;
     align-items: center;
+    gap: 5px;
   }
 
   .tarif-bilgi {
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 10px;
+    margin-top: 6px;
     color: var(--ikincil);
     font-size: 14px;
-    font-weight: 530;
-    line-height: 1.3;
+    font-weight: 660;
+    line-height: 1.22;
   }
 
-  .sure {
-    gap: 4px;
-    white-space: nowrap;
-  }
-
-  .durum {
-    display: inline-flex;
-    box-sizing: border-box;
-    max-width: 100%;
-    align-items: center;
-    gap: 4px;
-    padding: 5px 9px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 650;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  .durum.tamam {
-    background: var(--basari-zemin);
-    color: var(--basari);
-  }
-
-  .durum.eksik {
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-  }
-
+  .durum,
   .yan-eksik {
+    max-width: 100%;
     color: var(--ikincil);
-    font-size: 13px;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 510;
+    line-height: 1.42;
   }
 
   .eslesme-yok {
@@ -1250,51 +1134,39 @@
     background: var(--keten);
     color: var(--ikincil);
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.42;
+  }
+
+  .sef-alani {
+    margin-top: 24px;
   }
 
   .sef-davet {
-    padding: 18px 16px 16px;
-    border: 1px solid var(--cizgi);
-    border-radius: 18px;
-    background: var(--porselen);
+    margin-inline: calc(-1 * var(--kenar));
+    padding: 21px var(--kenar);
+    background: var(--sef-satiri);
   }
 
-  .sef-baslik {
-    gap: 11px;
+  .sef-baslik :global(.yuz) {
+    block-size: 90px;
   }
 
   .sef-baslik h2 {
-    min-width: 0;
-  }
-
-  .sef-simge {
-    display: grid;
-    width: 41px;
-    height: 41px;
-    flex: 0 0 41px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
+    font-size: 22px;
   }
 
   .sef-davet .aciklama {
-    margin-top: 12px;
+    margin-top: 4px;
+    font-weight: 510;
   }
 
-  .tercihler {
-    gap: 3px 7px;
-    margin-top: 13px;
+  .tercihler .cip {
+    flex: 1 1 28%;
+    padding-inline: 7px;
   }
 
-  .tercihler .cip-ic {
-    min-height: 36px;
-    padding-inline: 12px;
-  }
-
-  .oneri-dugme {
-    margin-top: 15px;
+  .tercihler .cip:not(.secili) {
+    background: var(--kagit);
   }
 
   .dugme-icerik {
@@ -1305,10 +1177,6 @@
     line-height: 1.3;
   }
 
-  .dugme-icerik :global(svg) {
-    flex: 0 0 auto;
-  }
-
   .oneri-dugme[aria-busy="true"],
   .pisir[aria-busy="true"] {
     opacity: 1;
@@ -1317,7 +1185,7 @@
   .sef-ipucu {
     margin-top: 10px;
     color: var(--ikincil);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
     text-align: center;
   }
@@ -1473,50 +1341,49 @@
   }
 
   .kayit-ac {
-    min-height: 96px;
     flex: 1;
   }
 
   .kayit-resim {
-    width: 66px;
-    height: 66px;
-    flex-basis: 66px;
-    border-radius: 12px;
+    width: 53px;
+    height: 61px;
   }
 
   .sil {
-    display: grid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     min-width: 44px;
-    max-width: 136px;
     min-height: 44px;
+    max-width: 40%;
     flex: none;
-    padding: 0;
-    place-items: center;
-    border-radius: 22px;
-    color: var(--ikincil);
-    font-size: 14px;
+    padding-inline: 6px;
+    border-radius: 12px;
+    color: var(--vurgu-yazi);
+    font-size: 15px;
     font-weight: 720;
   }
 
   .sil.onay {
-    padding: 4px 12px;
+    padding-inline: 12px;
     background: var(--vurgu-zemin);
   }
 
   .dipnot {
-    margin-top: 30px;
-    padding-top: 17px;
-    border-top: 1px solid var(--cizgi);
-    color: var(--ikincil);
-    font-size: 13px;
-    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 15px;
+    border-radius: 14px;
+    color: var(--uyari);
+    background: var(--uyari-zemin);
+    font-size: 15px;
+    line-height: 1.43;
   }
 
-  @media (max-width: 350px) {
-    .ekleme-satiri {
-      padding-inline-start: 11px;
-    }
-
+  @media (max-width: 359px) {
     .bos-dolap {
       gap: 11px;
       padding-inline: 12px;
@@ -1527,37 +1394,16 @@
       flex-basis: 54px;
     }
 
-    .temel-satiri {
+    .temel-satiri,
+    .eslesme,
+    .kayit-ac {
       gap: 10px;
     }
 
-    .eslesme,
-    .kayit-ac {
-      gap: 11px;
-    }
-
-    .eslesme .tarif-resim {
-      width: 74px;
-      height: 74px;
-      flex-basis: 74px;
-    }
-
-    .sef-davet {
-      padding-inline: 13px;
-    }
-
-    .sef-baslik {
-      gap: 8px;
-    }
-
-    .sef-simge {
-      width: 36px;
-      height: 36px;
-      flex-basis: 36px;
-    }
-
-    .dugme-icerik {
-      gap: 7px;
+    .tercihler .cip,
+    .grup {
+      padding-inline: 3px;
+      font-size: 13.5px;
     }
   }
 
@@ -1565,13 +1411,6 @@
     .bekleme span {
       animation: none;
       opacity: 1;
-    }
-
-    .anahtar-nokta,
-    .anahtar,
-    .cip-ic,
-    .grup {
-      transition: none;
     }
   }
 </style>

@@ -2,6 +2,7 @@
   import { t } from "../dil/dil";
   import { onDestroy, onMount } from "svelte";
   import {
+    defter,
     favoriDegistir,
     favoriMi,
     bildir,
@@ -12,6 +13,7 @@
     hazirlikGerekli,
     ilerlemeOku,
     ilerlemeSifirla,
+    kayit,
     kisiOku,
     kisiYaz,
     paylasimAc,
@@ -21,8 +23,9 @@
     profil,
     panelAc
   } from "../cekirdek/uygulama.svelte";
-  import { pisirdim } from "../cekirdek/defter.svelte";
+  import { kayitAc, pisirdim } from "../cekirdek/defter.svelte";
   import { planGunleri, bugun } from "../cekirdek/plan.svelte";
+  import { tarihBicimi } from "../dil/bicim";
   import { gunAdi } from "../cekirdek/yardimci";
   import { kareAl } from "../cekirdek/depo";
   import { dolapTarifiSil } from "../cekirdek/dolap.svelte";
@@ -33,6 +36,9 @@
   import { uyumsuzluk, uyumsuzlukMetni } from "../icerik/profil";
   import type { Tarif } from "../icerik/tipler";
   import { KISI_EN_AZ, KISI_EN_COK } from "../icerik/olcu";
+  import { sefBul } from "../icerik/sefler";
+  import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
+  import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
   import MalzemeListesi from "../tasarim/bilesenler/MalzemeListesi.svelte";
   import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import KaynakKarti from "../tasarim/bilesenler/KaynakKarti.svelte";
@@ -44,6 +50,8 @@
 
   let kapakUstte = $state(true);
   let p = $derived(ui.tarif as Tarif);
+  const kayitlar = $derived(defter().filter((k) => k.tarif === p.id));
+  const kayitTarihi = tarihBicimi({ day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   let kare = $derived(p.desen ? kareAl(p.id) : null);
   // Mutfak profiline uymuyorsa (kaçınılan malzeme ya da diyet) başlığın altında kısa uyarı.
   let profilUyarisi = $derived(p.id === "serbest" ? "" : uyumsuzlukMetni(uyumsuzluk(p, profil())));
@@ -96,7 +104,7 @@
       liste.push({ ad: t("Toplam süre"), simge: "saat", deger: t("{0} dk", p.sure_dk) });
     }
     if (p.aktif_dk != null) {
-      liste.push({ ad: t("Aktif süre"), simge: "zamanlayici", deger: t("{0} aktif", t("{0} dk", p.aktif_dk)) });
+      liste.push({ ad: t("Aktif süre"), simge: "alev", deger: t("{0} aktif", t("{0} dk", p.aktif_dk)) });
     }
     if (p.seviye) {
       liste.push({ ad: t("Seviye"), simge: "sef", deger: t(p.seviye) });
@@ -163,64 +171,101 @@
   style:--tarif={p.renk || "var(--vurgu)"}
 >
   <div class="tarif-icerik" onscroll={(e) => (kapakUstte = e.currentTarget.scrollTop <= 0)}>
-    <div class={["kapak", { uyarili: !!servisMesaji() }]}>
-      <TarifGorsel tarif={p} {kare} kapak={vitrinKapagi(p)} hareketli konum="50% 47%" />
+    <div class="kapak">
+      <TarifGorsel tarif={p} {kare} kapak={vitrinKapagi(p)} hareketli konum="50% 50%" />
       <button class="ikon-dugme geri" aria-label={t("Geri")} onclick={geri}>
         <Simge ad="geri" boyut={25} />
       </button>
     </div>
 
     <article class="sayfa">
-      <header class="tarif-baslik">
-        {#if dersNo}
-          <p class="ders-etiketi mono">{t("Şef okulu · Ders {0}", String(dersNo).padStart(2, "0"))}</p>
+      <div class="tanitim">
+        <header class="tarif-baslik">
+          {#if dersNo}
+            <p class="ders-etiketi mono">{t("Şef okulu · Ders {0}", String(dersNo).padStart(2, "0"))}</p>
+          {/if}
+          <h1 class={["h1 uzun-ad", { uzun: p.baslik.length > 12 }]}>{p.baslik}</h1>
+          {#if p.alt}
+            <p>{p.alt}</p>
+          {/if}
+        </header>
+
+        {#if p.kaynak?.url}
+          <!-- Gördüğünü pişir: tarifin geldiği gönderi ve hesabı -->
+          <div class="kaynak-alani"><KaynakKarti kaynak={p.kaynak} /></div>
         {/if}
-        <h1 class={["h1 uzun-ad", { uzun: p.baslik.length > 12 }]}>{p.baslik}</h1>
-        {#if p.alt}
-          <p>{p.alt}</p>
+
+        {#if profilUyarisi}
+          <p class="profil-uyari" role="note">
+            <Simge ad="uyari" boyut={18} />
+            <span>{profilUyarisi}</span>
+          </p>
         {/if}
-      </header>
 
-      {#if p.kaynak?.url}
-        <!-- Gördüğünü pişir: tarifin geldiği gönderi ve hesabı -->
-        <div class="kaynak-alani"><KaynakKarti kaynak={p.kaynak} /></div>
-      {/if}
+        {#if bilgiler.length}
+          <dl class="bilgiler">
+            {#each bilgiler as bilgi (bilgi.ad)}
+              <div>
+                <dt class="okuyucu">{bilgi.ad}</dt>
+                <dd>
+                  <Simge ad={bilgi.simge} boyut={18} kalinlik={2.2} />
+                  <span>{bilgi.deger}</span>
+                </dd>
+              </div>
+            {/each}
+          </dl>
+        {/if}
+      </div>
 
-      {#if profilUyarisi}
-        <p class="profil-uyari" role="note">
-          <Simge ad="uyari" boyut={18} />
-          <span>{profilUyarisi}</span>
-        </p>
-      {/if}
+      <section class="eylemler eylem-icerik">
+        {#if servisMesaji()}
+          <div class="servis" role="status">
+            <Simge ad="uyari" boyut={18} />
+            <p>{servisMesaji()}</p>
+            {#if planlaAcik()}<button class="bag" onclick={() => git("abonelik")}>{t("Planlara bak")}</button>{/if}
+          </div>
+        {/if}
+        <SefSecici tarif />
+        <button class="dugme pisir" onclick={pisir}>
+          {#if !basladi}<Simge ad="kamera" boyut={21} kalinlik={2.3} />{/if}
+          <span>{eylem}</span>
+        </button>
 
-      {#if bilgiler.length}
-        <dl class="bilgiler">
-          {#each bilgiler as bilgi (bilgi.ad)}
-            <div>
-              <dt class="okuyucu">{bilgi.ad}</dt>
-              <dd>
-                <Simge ad={bilgi.simge} boyut={bilgi.simge === "sef" ? 20 : 19} />
-                <span>{bilgi.deger}</span>
-              </dd>
-            </div>
-          {/each}
-        </dl>
-      {/if}
+        {#if bitti}
+          <button
+            class="dugme ince"
+            onclick={() => paylasimAc(p)}
+          >
+            <Simge ad="paylas" boyut={20} /> {t("Tabağını paylaş")} </button>
+        {:else if basladi}
+          <button
+            class={["dugme", "ince", { onay: onayTarifi === p.id }]}
+            onclick={bastanBasla}
+            aria-live="polite"
+          >
+            {onayTarifi === p.id
+              ? t("İlerleme silinecek. Emin misin? Tekrar dokun")
+              : t("Baştan başla")}
+          </button>
+        {/if}
+
+        <p class="telefon-notu"> {t("Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.")} </p>
+      </section>
 
       {#if p.id !== "serbest"}
         <div class="hizli">
           {#if favoriOlabilir}
             <button class={["hap", "favori", { secili: favori }]} aria-pressed={favori} onclick={() => favoriDegistir(p)}>
               <Simge ad="kalp" boyut={24} />
-              <span class="okuyucu">{favori ? t("Favorilerde") : t("Favorilere ekle")}</span>
+              <span>{favori ? t("Favorilerde") : t("Favorilere ekle")}</span>
             </button>
           {/if}
           <button class={["hap", { secili: !!menuGunu }]} onclick={() => panelAc("gunSec")}>
-            <Simge ad={menuGunu ? "tamam" : "plan"} boyut={20} />
+            <Simge ad={menuGunu ? "tamam" : "plan"} boyut={24} />
             {menuGunu ? t("Menüde: {0}", menuGunu) : t("Menüye ekle")}
           </button>
           <button class="hap" onclick={() => pisirdim(p)}>
-            <Simge ad="defter" boyut={20} />
+            <Simge ad="tamam" boyut={24} />
             {t("Pişirdim")}
           </button>
           {#if desenMi(p)}
@@ -237,6 +282,26 @@
         </div>
       {/if}
 
+      {#if kayitlar.length && p.id !== "serbest"}
+        <details class="gecmis">
+          <summary>
+            <Simge ad="defter" boyut={21} />
+            <span>{t("Pişirme defteri")} ({kayitlar.length})</span>
+            <Simge ad="asagi" boyut={18} />
+          </summary>
+          {#each kayitlar as k (k.id)}
+            <button onclick={() => kayitAc(k.id)} aria-haspopup="dialog">
+              <span>
+                <b>{kayitTarihi(k.zaman)}</b>
+                {#if k.puan}<small><Simge ad="yildiz" boyut={16} />{t("{0} yıldız", k.puan)}</small>{/if}
+                {#if k.not}<span dir="auto">{k.not}</span>{/if}
+              </span>
+              <Simge ad="kalem" boyut={19} />
+            </button>
+          {/each}
+        </details>
+      {/if}
+
       {#if malzemeVar || p.adimlar.length}
         <div class="bolum-baslik">
           {#if malzemeVar}
@@ -249,36 +314,37 @@
               {t("Adımlar")}
             </button>
           {/if}
-          {#if !adimlarAcik && p.kisi}
-            <div class="kisi" role="group" aria-label={t("Porsiyon sayısı")}>
-              <button
-                aria-label={t("Porsiyonu azalt")}
-                disabled={kisi <= KISI_EN_AZ}
-                onclick={() => kisiYaz(p, kisi - 1)}
-              >
-                <Simge ad="eksi" boyut={20} kalinlik={2.1} />
-              </button>
-              <span class="mono" aria-live="polite">{t("{0} kişilik", kisi)}</span>
-              <button
-                aria-label={t("Porsiyonu artır")}
-                disabled={kisi >= KISI_EN_COK}
-                onclick={() => kisiYaz(p, kisi + 1)}
-              >
-                <Simge ad="arti" boyut={20} kalinlik={2.1} />
-              </button>
-            </div>
-          {:else if adimlarAcik}
-            <span class="adim-sayisi mono">
-              {#if bitti}
-                <Simge ad="tamam" boyut={17} kalinlik={2.3} /> {t("Tamamlandı")}
-              {:else if basladi}
-                {t("{0}/{1} tamamlandı", p.adimlar.filter((_, i) => ilerleme.tamam.includes(i)).length, p.adimlar.length)}
-              {:else}
-                {t("{0} adım", p.adimlar.length)}
-              {/if}
-            </span>
-          {/if}
         </div>
+        {#if !adimlarAcik && p.kisi}
+          <div class="kisi" role="group" aria-label={t("Porsiyon sayısı")}>
+            <button
+              aria-label={t("Porsiyonu azalt")}
+              disabled={kisi <= KISI_EN_AZ}
+              onclick={() => kisiYaz(p, kisi - 1)}
+            >
+              <Simge ad="eksi" boyut={20} kalinlik={2.1} />
+            </button>
+            <span class="mono" aria-live="polite">{t("{0} kişilik", kisi)}</span>
+            <button
+              aria-label={t("Porsiyonu artır")}
+              disabled={kisi >= KISI_EN_COK}
+              onclick={() => kisiYaz(p, kisi + 1)}
+            >
+              <Simge ad="arti" boyut={20} kalinlik={2.1} />
+            </button>
+          </div>
+        {:else if adimlarAcik}
+          <h2 class="adim-sayisi">
+            {#if bitti}
+              <Simge ad="tamam" boyut={17} kalinlik={2.3} /> {t("Tamamlandı")}
+            {:else if basladi}
+              {t("{0}/{1} tamamlandı", p.adimlar.filter((_, i) => ilerleme.tamam.includes(i)).length, p.adimlar.length)}
+            {:else}
+              {t("{0} adım", p.adimlar.length)}
+            {/if}
+          </h2>
+          <Ilerleme toplam={p.adimlar.length} tamam={ilerleme.tamam} simdi={sira} />
+        {/if}
       {/if}
 
       {#if adimlarAcik}
@@ -355,12 +421,12 @@
                   {/if}
 
                   {#if adim.kontrol}
-                    <div class="ipucu">
-                      <h3>
-                        <Simge ad="yakin" boyut={18} />
-                        {t("Şef neye bakacak")}
-                      </h3>
-                      <p>{adim.kontrol}</p>
+                    <div class="ipucu kontrol">
+                      <SefYuzu sef={sefBul(kayit.ayar.sef)} boyut={48} kemer />
+                      <div>
+                        <h3>{t("Şef neye bakacak")}</h3>
+                        <p>{adim.kontrol}</p>
+                      </div>
                     </div>
                   {/if}
 
@@ -410,7 +476,7 @@
           <div class="ozellikler">
             {#if p.alerjen?.length}
               <section class="ozellik">
-                <h2 class="etiket">{t("Alerjenler")}</h2>
+                <h2>{t("Alerjenler")}</h2>
                 <ul class="rozetler">
                   {#each p.alerjen as ad}
                     <li>{etiketAdi(ad)}</li>
@@ -420,7 +486,7 @@
             {/if}
             {#if p.diyet?.length}
               <section class="ozellik">
-                <h2 class="etiket">{t("Beslenme")}</h2>
+                <h2>{t("Beslenme")}</h2>
                 <ul class="rozetler diyet">
                   {#each p.diyet as ad}
                     <li>{etiketAdi(ad)}</li>
@@ -445,790 +511,295 @@
       {/if}
     </article>
   </div>
-
-  <footer class="alt-alan eylemler">
-    <div class="eylem-icerik">
-      {#if servisMesaji()}
-        <div class="servis" role="status">
-          <Simge ad="uyari" boyut={18} />
-          <p>{servisMesaji()}</p>
-          {#if planlaAcik()}<button class="bag" onclick={() => git("abonelik")}>{t("Planlara bak")}</button>{/if}
-        </div>
-      {/if}
-      <div class="pisir-satiri">
-        <SefSecici tarif />
-        <button class="dugme pisir" onclick={pisir}>
-          {#if !basladi}<Simge ad="sef" boyut={23} />{/if}
-          <span>{eylem}</span>
-        </button>
-      </div>
-
-      {#if bitti}
-        <button
-          class="dugme ince"
-          onclick={() => paylasimAc(p)}
-        >
-          <Simge ad="paylas" boyut={20} /> {t("Tabağını paylaş")} </button>
-      {:else if basladi}
-        <button
-          class={["dugme", "ince", { onay: onayTarifi === p.id }]}
-          onclick={bastanBasla}
-          aria-live="polite"
-        >
-          {onayTarifi === p.id
-            ? t("İlerleme silinecek. Emin misin? Tekrar dokun")
-            : t("Baştan başla")}
-        </button>
-      {/if}
-
-      <p class="telefon-notu"> {t("Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.")} </p>
-    </div>
-  </footer>
 </div>
 
-<style>
-  /* .tarif-baslik p kuralını ezer: küçük, vurgu renginde üst etiket. */
-  .tarif-baslik .ders-etiketi {
-    margin: 0 0 7px;
-    color: var(--vurgu-yazi);
-    font-size: 13px;
-    font-weight: 720;
-    line-height: 1.3;
-    letter-spacing: 0.02em;
-  }
 
+<style>
   .tarif {
-    --kenar: clamp(16px, calc(var(--en) * .0513), 32px);
-    --vurgu: var(--marka);
-    --vurgu-yazi: var(--marka-yazi);
-    --ust-dugme: max(47px, var(--ust));
-    --alt-pay: max(34px, var(--alt));
+    overflow: hidden;
     padding-top: 0;
     overflow-wrap: anywhere;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    --tarif-yazi: color-mix(in srgb, var(--tarif) 39%, var(--murekkep));
-    --tarif-zemin: color-mix(in srgb, var(--tarif) 9%, var(--beyaz));
-    --tarif-cizgi: color-mix(in srgb, var(--tarif) 29%, var(--cizgi));
   }
 
   .tarif-icerik {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    overflow-x: hidden;
+    height: 100%;
     overflow-y: auto;
     overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-  }
-
-  .tarif-icerik::-webkit-scrollbar {
-    display: none;
   }
 
   .kapak {
     position: relative;
-    width: 100%;
-    --boy: clamp(150px, calc(var(--ekran) * .45 - 136px), 410px);
-    height: var(--boy);
-    min-height: calc(var(--ust-dugme) + 56px);
-    overflow: hidden;
+    height: clamp(210px, calc(var(--en) * .654), 410px);
+    min-height: calc(var(--ust) + 90px);
     background: var(--tarif);
   }
 
-  .kapak.uyarili { height: calc(var(--boy) - 40px); }
-
-  .geri, .hap.favori {
+  .geri {
     position: absolute;
-    top: var(--ust-dugme);
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--beyaz) 91%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(125%);
-    backdrop-filter: blur(14px) saturate(125%);
+    top: calc(var(--ust) + 17px);
+    inset-inline-start: 17px;
+    background: var(--canli-plaka);
+    color: var(--ters);
   }
 
-  .geri { inset-inline-start: var(--kenar); }
-  .hap.favori { inset-inline-end: var(--kenar); }
-  .hap.favori.secili :global(svg) { color: var(--marka); fill: currentColor; }
-
-  .sayfa, .eylem-icerik {
-    width: 100%;
+  .sayfa {
+    position: relative;
     max-width: 680px;
-    margin-inline: auto;
+    margin: -23px auto 0;
+    padding: 0 var(--kenar) calc(40px + var(--alt));
+    border-radius: 24px 24px 0 0;
+    background: var(--kagit);
   }
-  .sayfa { padding: 16px var(--kenar) 36px; }
 
+  .tanitim { padding-block: 22px 20px; }
   .tarif-baslik h1 {
-    font-size: clamp(34px, calc(var(--en) * .105), 50px);
-    font-weight: 730;
-    font-variation-settings: "opsz" 102;
-    line-height: 1.1;
-    letter-spacing: -.009em;
-    word-spacing: .025em;
+    font: 690 35px/1.06 var(--baslik);
+    letter-spacing: -.046em;
     text-wrap: pretty;
   }
-
-  .tarif-baslik h1.uzun { font-size: clamp(29px, calc(var(--en) * .089), 43px); }
+  .tarif-baslik h1.uzun { font-size: clamp(29px, calc(var(--en) * .09), 35px); }
   .tarif-baslik p {
-    margin-top: 5px;
+    margin-top: 7px;
     color: var(--ikincil);
     font-size: 16px;
-    font-weight: 500;
-    line-height: 1.38;
+    line-height: 1.42;
+  }
+  .tarif-baslik .ders-etiketi {
+    margin: 0 0 7px;
+    color: var(--vurgu-yazi);
+    font-size: 14px;
+    font-weight: 720;
   }
 
+  .kaynak-alani { margin-top: 16px; }
+  .kaynak-alani :global(.hesap) { white-space: normal; }
+  .kaynak-alani :global(.eylem) { max-width: 45%; }
   .bilgiler {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 13px 0 15px;
+    gap: 10px 15px;
+    margin: 13px 0 0;
+    color: var(--ikincil);
     font-size: 15px;
-    font-weight: 590;
-    line-height: 1.38;
+    font-weight: 700;
+    letter-spacing: -.1px;
+    line-height: 1.35;
   }
-  .bilgiler dd {
+  .bilgiler dd, .bekle, .adim-sayisi {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
   }
+  .bilgiler :global(svg), .gecmis :global(svg) { color: var(--vurgu-yazi); }
 
-  .bilgiler :global(svg), .hap:not(.favori) :global(svg) { color: var(--marka-yazi); }
-  .bolum { margin-top: 28px; }
+  .eylemler {
+    width: auto;
+    margin-inline: calc(-1 * var(--kenar));
+    padding: 12px var(--kenar) 15px;
+    border: 0;
+    background: var(--sef-satiri);
+  }
+  .pisir, .telefon-notu { margin-top: 10px; }
+  .eylemler .onay { color: var(--tehlike); }
+  .telefon-notu { font-size: 14px; line-height: 1.42; }
+  .servis, .profil-uyari, .guvenlik {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 15px;
+    border-radius: 14px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+    font-size: 15px;
+    line-height: 1.42;
+  }
+  .servis { margin: 0 0 12px; }
+  .guvenlik { display: block; }
+  .guvenlik-baslik { display: flex; align-items: center; gap: 10px; }
+  .guvenlik h2 { font: 720 16px/1.42 var(--govde); }
+  .guvenlik p { margin-block: 4px; margin-inline-start: 31px; }
+
+  .hizli {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 12px 0 4px;
+    margin-inline: -10px;
+  }
+  .hap, .hap.sil .yuz {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .hap {
+    min-height: 60px;
+    padding: 6px 2px;
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 710;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .hap :global(svg) { stroke-width: 2.35; }
+  .hap.favori.secili :global(svg) { fill: currentColor; }
+  .hap.sil { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hap.sil.onay { color: var(--tehlike); }
+  .hap.sil .yuz { grid-area: 1 / 1; }
+  .hap.sil .gizli { visibility: hidden; }
+
+  .gecmis { margin-top: 8px; }
+  .gecmis summary, .gecmis button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 50px;
+    gap: 10px;
+    padding: 9px 0;
+    font-size: 15px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .gecmis summary { font-weight: 720; }
+  .gecmis summary::-webkit-details-marker { display: none; }
+  .gecmis[open] summary :global(svg:last-child) { transform: rotate(180deg); }
+  .gecmis button { border-top: 2px solid var(--cizgi); }
+  .gecmis span { display: block; flex: 1; min-width: 0; }
+  .gecmis small { display: inline-flex; gap: 4px; margin-inline-start: 6px; }
+
   .bolum-baslik {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 16px;
-    margin-top: 9px;
-    border-bottom: 1px solid var(--cizgi);
+    gap: 4px;
+    margin: 12px 0;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--keten);
   }
-  .bolum-baslik > button {
-    position: relative;
-    min-height: 55px;
-    min-width: 44px;
-    font-size: clamp(16px, calc(var(--en) * .047), 19px);
+  .bolum-baslik button {
+    flex: 1;
+    min-height: 44px;
+    padding: 6px 3px;
+    border-radius: 11px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 1.24;
-    letter-spacing: -.02em;
-    color: var(--ikincil);
+    line-height: 1.2;
+    text-align: center;
   }
-  .bolum-baslik > button[aria-pressed=true] { color: var(--marka-yazi); }
-  .bolum-baslik > button[aria-pressed=true]::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 3px;
-    border-radius: 4px;
-    background: var(--marka);
+  .bolum-baslik [aria-pressed=true] {
+    background: var(--kagit);
+    color: var(--vurgu-yazi);
   }
   .kisi {
     display: flex;
     align-items: center;
-    margin-inline: auto -9px;
-    font-size: 15px;
-    font-weight: 685;
-    letter-spacing: -.015em;
-    line-height: 1.24;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-weight: 710;
   }
   .kisi button {
     display: grid;
     place-items: center;
     flex: 0 0 44px;
-    width: 44px;
     min-height: 44px;
-    color: var(--marka-yazi);
+    color: var(--vurgu-yazi);
+    background: var(--keten);
+    border-radius: 50%;
   }
-  .kisi button:disabled { opacity: .42; }
-  .kisi span { min-width: 61px; text-align: center; }
+  .kisi button:disabled { opacity: .48; }
+  .kisi span { min-width: 100px; text-align: center; }
 
   .eksik-al {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    margin-block-start: 14px;
-    padding: 0 16px;
-    border: 1px solid var(--cizgi);
-    border-radius: 999px;
-    background: var(--beyaz);
     color: var(--vurgu-yazi);
     font-size: 15px;
     font-weight: 700;
   }
-
-  .ekipman {
-    padding-top: 23px;
-    border-top: 1px solid var(--cizgi);
+  .bolum, .ozellik { margin-top: 23px; }
+  .bolum h2, .ozellik h2 {
+    font: 690 25px/1.06 var(--baslik);
+    letter-spacing: -.9px;
   }
-
-  .ekipman ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px 0;
-    margin-top: 12px;
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.45;
-  }
-
-  .ekipman li:not(:last-child)::after {
-    margin: 0 9px;
-    color: var(--tarif-yazi);
-    content: "·";
-  }
-
-  .ozellikler {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 17px 28px;
-    margin-top: 23px;
-  }
-
-  .ozellik {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
+  .ekipman ul { margin-top: 10px; }
+  .ekipman li { padding: 13px 0; line-height: 1.35; font-weight: 620; }
+  .ekipman li + li, .adim-listesi > li + li { border-top: 2px solid var(--cizgi); }
   .rozetler {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .rozetler li,
-  .bekle {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 11px;
-    border-radius: 20px;
-    background: var(--keten);
-    color: var(--murekkep);
-    font-size: 14px;
-    font-weight: 590;
-    line-height: 1.25;
-  }
-
-  .diyet li {
-    background: var(--basari-zemin);
-    color: var(--basari);
-  }
-
-  .hizli {
-    display: flex;
-    flex-wrap: wrap;
-    border-block: 1px solid var(--cizgi);
-    margin-top: 15px;
-  }
-
-  .hap:not(.favori) {
-    position: relative;
-    display: flex;
-    flex: 1 1 100px;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 51px;
-    padding: 6px 3px;
-    font-size: 15px;
-    font-weight: 640;
-    line-height: 1.24;
-    text-align: center;
-  }
-
-  .hap:not(.favori) + .hap::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: 0;
-    width: 1px;
-    height: 22px;
-    background: var(--cizgi);
-  }
-  .hap.secili { color: var(--marka-yazi); }
-  .hizli .hap.sil { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .hap.sil.onay { color: var(--tehlike); }
-
-  .hap.sil .yuz {
-    grid-area: 1 / 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .hap.sil .gizli {
-    visibility: hidden;
-  }
-
-  .profil-uyari {
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-    margin-top: 16px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
-  .profil-uyari > :global(svg) {
-    flex: none;
-    margin-top: 1px;
-  }
-
-  .guvenlik {
-    margin-top: 25px;
-    padding: 16px;
-    border-radius: 12px;
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-  }
-
-  .guvenlik-baslik {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .guvenlik h2 {
-    font-size: 16px;
-    font-weight: 720;
-  }
-
-  .guvenlik p {
     margin-top: 7px;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-
-  .adim-sayisi {
-    margin-inline-start: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 570;
-  }
-
-  .adim-listesi > li {
-    border-bottom: 1px solid var(--cizgi);
-  }
-
-  .adim-listesi .guncel {
-    margin-inline: -10px;
-    padding-inline: 10px;
-    border-bottom-color: var(--tarif-cizgi);
-    border-radius: 10px;
-    background: var(--tarif-zemin);
-  }
-
-  .adim-dugme {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    width: 100%;
-    min-height: 72px;
-    padding: 17px 0;
-    border-radius: 8px;
-  }
-
-  .sira {
-    display: inline-grid;
-    flex: 0 0 36px;
-    place-items: center;
-    height: 36px;
-    border: 1px solid var(--cizgi);
-    border-radius: 50%;
-    background: var(--beyaz);
-    color: var(--ikincil);
-    font-size: 17px;
-    font-weight: 670;
-  }
-
-  .guncel .sira {
-    border-color: var(--tarif-yazi);
-    background: var(--tarif-yazi);
-    color: var(--beyaz);
-  }
-
-  .tamam .sira {
-    border-color: var(--basari-zemin);
-    background: var(--basari-zemin);
-    color: var(--basari);
-  }
-
-  .adim-ozet {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    min-width: 0;
-    padding-top: 5px;
-  }
-
-  .adim-isim {
-    font-size: 18px;
-    font-weight: 690;
-    line-height: 1.35;
-    letter-spacing: -0.018em;
-  }
-
-  .guncel .adim-isim {
-    color: var(--tarif-yazi);
-  }
-
-  .hedef {
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
-  .bekle {
-    margin-top: 4px;
-    padding: 5px 9px;
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-    font-size: 13px;
-    font-weight: 650;
-  }
-
-  .ok {
-    display: grid;
-    place-items: center;
-    min-height: 36px;
-    color: var(--ikincil);
-    transition: transform var(--hizli) var(--egri);
-  }
-
-  .acik .ok {
-    transform: rotate(180deg);
-  }
-
-  .adim-anlatim,
-  .adim-icerik {
-    padding: 0 10px 20px;
-    padding-inline-start: 49px;
-    overflow-wrap: anywhere;
-    font-size: 16px;
-    line-height: 1.55;
-  }
-
-  .adim-icerik[hidden] {
-    display: none;
-  }
-
-  .ipucu {
-    margin-top: 16px;
-  }
-
-  .ipucu h3 {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
-    color: var(--tarif-yazi);
-    font-size: 15px;
-    font-weight: 730;
-  }
-
-  .ipucu p,
-  .ipucu li {
     color: var(--ikincil);
     font-size: 15px;
   }
+  .rozetler li { display: inline; }
+  .rozetler li + li::before { content: ", "; }
 
-  .kurtarma li + li {
-    margin-top: 7px;
-  }
-
-  .eylemler {
-    position: relative;
-    z-index: 1;
-    max-height: 50%;
-    overflow-y: auto;
-    padding-block: 13px calc(var(--alt-pay) + 4px);
-    background: var(--beyaz);
-  }
-  .pisir-satiri {
+  .adim-sayisi { margin: 22px 0 10px; font: 690 25px/1.06 var(--baslik); letter-spacing: -.9px; }
+  .kontrol {
     display: flex;
-    align-items: center;
-    gap: 16px;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 18px;
+    background: var(--sef-satiri);
   }
-  .pisir {
-    flex: 1;
-    min-width: 0;
-    min-height: 55px;
-    padding: 10px;
-    border: none;
-    border-radius: 9px;
-    font-size: 18px;
-    font-weight: 710;
-    letter-spacing: -.022em;
-    line-height: 1.17;
-  }
-
-  .eylemler .ince { color: var(--ikincil); }
-  .eylemler .onay { color: var(--tehlike); }
-  .telefon-notu {
-    max-width: 420px;
-    margin: 9px auto 0;
-    color: var(--ikincil);
-    font-size: 13.5px;
-    font-weight: 520;
-    line-height: 1.32;
-    text-align: center;
-    text-wrap: balance;
-  }
-  .eylemler .ince + .telefon-notu { margin-top: 0; }
-  .servis {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-block-end: 8px;
-    padding: 8px 12px;
-    border-radius: 11px;
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-    font-size: 14px;
-    font-weight: 540;
-    line-height: 1.35;
-  }
-
-  .servis p { flex: 1; min-width: 0; margin: 0; overflow-wrap: break-word; }
-
-  @media (max-height: 730px) {
-    .sayfa { padding-top: 11px; }
-    .tarif-baslik h1 { font-size: 34px; }
-    .tarif-baslik p { margin-top: 3px; font-size: 15px; }
-    .bilgiler { margin-block: 9px; }
-    .hizli { margin-top: 9px; }
-    .hap:not(.favori) { min-height: 44px; }
-    .bolum-baslik { margin-top: 3px; }
-    .bolum-baslik > button { min-height: 46px; }
-    .eylemler { padding-block: 8px var(--alt-pay); }
-    .pisir { min-height: 50px; font-size: 17px; }
-    .telefon-notu { margin-top: 6px; font-size: 12.5px; }
-  }
-
-  @media (max-width: 375px) {
-    .bilgiler dd { gap: 5px; }
-    .bolum-baslik { column-gap: 12px; }
-    .bolum-baslik > button { font-size: 16.5px; }
-    .kisi { font-size: 14px; }
-    .kisi span { min-width: 57px; }
-    .pisir-satiri { gap: 10px; }
-    .pisir { font-size: 16px; }
-  }
-  @media (max-width: 344px) {
-    .tarif { --kenar: 13px; }
-    .bolum-baslik { column-gap: 7px; }
-    .bolum-baslik > button { font-size: 15px; }
-    .kisi span { min-width: 53px; }
-    .adim-anlatim, .adim-icerik { padding-inline-start: 0; }
-  }
-
-  /* Adım fotoğrafları (tasarım turu 4) */
-  .adim-listesi {
-    --adim-foto-boyut: 56px;
-    --adim-foto-yuvarlak: 13px;
-    --adim-foto-genis-yuvarlak: 16px;
-    --adim-foto-sonra: 16px;
-  }
-
+  .kontrol :global(.yuz) { block-size: 55px; }
+  .adim-listesi { --adim-foto-sonra: 14px; --adim-foto-oran: 5 / 3; }
   .adim-baslik-satiri {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
-    box-sizing: border-box;
-    min-inline-size: 0;
-    min-block-size: 72px;
-    padding-block: 10px;
-    padding-inline-end: 32px;
-    border-radius: 13px;
-    transition: background-color var(--hizli) var(--egri);
+    gap: 10px;
+    padding-block: 12px;
+    padding-inline-end: 30px;
   }
-
-  .adim-baslik-satiri:has(.adim-dugme:active) {
-    background: var(--keten);
-  }
-
-  .guncel .adim-baslik-satiri:has(.adim-dugme:active) {
-    background: var(--vurgu-zemin);
-  }
-
-  .adim-baslik-satiri .adim-dugme {
-    position: static;
+  .adim-dugme {
+    flex: 1;
     display: flex;
-    flex: 1 1 auto;
-    align-self: stretch;
     align-items: center;
-    gap: 13px;
-    box-sizing: border-box;
-    inline-size: auto;
-    min-inline-size: 0;
-    min-block-size: 52px;
-    padding-block: 4px;
-    padding-inline: 0;
-    border: 0;
-    border-radius: 12px;
-    background: none;
-    text-align: start;
-    touch-action: manipulation;
+    gap: 9px;
+    min-width: 0;
+    min-height: 52px;
   }
-
-  .adim-baslik-satiri .adim-dugme:active {
-    background: none;
-    transform: none;
-  }
-
-  .adim-baslik-satiri .adim-dugme:focus-visible {
-    outline: 3px solid var(--vurgu-yazi);
-    outline-offset: 2px;
-  }
-
-  .adim-baslik-satiri .sira {
-    display: inline-grid;
+  .sira {
     flex: none;
+    display: grid;
     place-items: center;
-    box-sizing: border-box;
-    inline-size: 36px;
-    block-size: 36px;
-    margin-block: 0;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    font-variant-numeric: tabular-nums;
+    background: var(--sef-satiri);
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 730;
+  }
+  .guncel .sira { background: var(--marka); color: var(--ters); }
+  .tamam .sira { background: var(--basari-zemin); color: var(--basari); }
+  .adim-ozet { display: grid; gap: 4px; min-width: 0; }
+  .adim-isim { font-size: 17px; font-weight: 720; }
+  .hedef, .bekle, .ipucu p, .ipucu li { font-size: 15px; color: var(--ikincil); }
+  .ok {
+    position: absolute;
+    inset-inline-end: 0;
+    color: var(--vurgu-yazi);
     transition: transform var(--hizli) var(--egri);
   }
-
-  .adim-baslik-satiri .adim-dugme:active .sira {
-    transform: scale(0.92);
-  }
-
-  .adim-baslik-satiri .adim-ozet {
+  .acik .ok { transform: rotate(180deg); }
+  .adim-anlatim, .adim-icerik { padding-bottom: 14px; line-height: 1.45; }
+  .ipucu h3 {
     display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    min-inline-size: 0;
-  }
-
-  .adim-baslik-satiri .adim-isim {
-    font-size: 1.0625rem;
-    font-weight: 650;
-    line-height: 1.32;
-    overflow-wrap: anywhere;
-  }
-
-  .adim-baslik-satiri .hedef {
-    margin: 0;
-    color: var(--ikincil);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-
-  .adim-baslik-satiri .bekle {
-    display: inline-flex;
     align-items: center;
-    gap: 5px;
-    margin: 0;
-    color: var(--ikincil);
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.35;
+    gap: 6px;
+    margin-bottom: 5px;
+    color: var(--vurgu-yazi);
+    font: 720 16px/1.35 var(--govde);
   }
-
-  .adim-baslik-satiri .bekle :global(svg) {
-    flex: none;
+  .kurtarma, .kurtarma li + li { margin-top: 8px; }
+  @media (max-width: 375px) {
+    .bilgiler { font-size: 14px; column-gap: 9px; }
+    .hap, .bolum-baslik button { font-size: 14px; }
+    .adim-listesi { --adim-foto-boyut: 48px; }
   }
-
-  /*
-   * The chevron remains part of the expansion button.
-   * The photo is a separate sibling immediately before it visually.
-   */
-  .adim-baslik-satiri .ok {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    display: inline-grid;
-    place-items: center;
-    inline-size: 32px;
-    block-size: 44px;
-    margin-block: auto;
-    margin-inline: 0;
-    color: var(--ikincil);
-    transform: rotate(0deg);
-    transition: transform 220ms var(--egri);
-  }
-
-  .adim-listesi .acik .adim-baslik-satiri .ok {
-    transform: rotate(180deg);
-  }
-
-  .adim-listesi .adim-icerik[hidden] {
-    display: none;
-  }
-
-  .adim-listesi .adim-icerik:not([hidden]) {
-    padding-block-start: 4px;
-  }
-
-  .acik .adim-anlatim {
-    padding-bottom: 8px;
-  }
-
-  @media (max-width: 360px) {
-    .adim-listesi {
-      --adim-foto-boyut: 48px;
-      --adim-foto-yuvarlak: 11px;
-    }
-
-    .adim-baslik-satiri {
-      gap: 9px;
-      padding-inline-end: 28px;
-    }
-
-    .adim-baslik-satiri .adim-dugme {
-      gap: 10px;
-    }
-
-    .adim-baslik-satiri .sira {
-      inline-size: 32px;
-      block-size: 32px;
-    }
-
-    .adim-baslik-satiri .adim-isim {
-      font-size: 1rem;
-    }
-
-    .adim-baslik-satiri .ok {
-      inline-size: 28px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .adim-baslik-satiri,
-    .adim-baslik-satiri .sira,
-    .adim-baslik-satiri .ok {
-      transition: none;
-    }
-
-    .adim-baslik-satiri .adim-dugme:active .sira {
-      transform: none;
-    }
-  }
-  .kaynak-alani { margin-top: 18px; }
-  .kaynak-alani :global(.hesap) { white-space: normal; }
-  .kaynak-alani :global(.eylem) { max-width: 45%; }
 </style>

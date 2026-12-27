@@ -95,11 +95,11 @@
   },
   {
    "k": "Adım {0}/{1}",
-   "n": "{0} = il.adim + 1; {1} = n · ekran: paneller/AdimlarPaneli.svelte"
+   "n": "{0} = devam.sira + 1; {1} = p.adimlar.length | {0} = il.adim + 1; {1} = n · ekran: ekranlar/Mutfak.svelte, paneller/AdimlarPaneli.svelte"
   },
   {
    "k": "Adım {0}/{1} · {2}",
-   "n": "{0} = a.sira + 1; {1} = a.p.adimlar.length; {2} = a.adim.baslik · ekran: ekranlar/Mutfak.svelte"
+   "n": "{0} = devam.sira + 1; {1} = p.adimlar.length; {2} = devam.adim.baslik | {0} = a.sira + 1; {1} = a.p.adimlar.length; {2} = a.adim.baslik · ekran: ekranlar/Mutfak.svelte"
   },
   {
    "k": "Adım {0}: {1}",
@@ -167,7 +167,7 @@
   },
   {
    "k": "Ara",
-   "n": "ekran: paneller/MarketPaneli.svelte"
+   "n": "ekran: ekranlar/Kesfet.svelte, paneller/MarketPaneli.svelte"
   },
   {
    "k": "Ara verdin",
@@ -286,6 +286,10 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
+   "k": "Başlamak için en az {0} saniye gerekir.",
+   "n": "{0} = CANLI_ESIK_SN · ekran: tasarim/bilesenler/SefSecici.svelte"
+  },
+  {
    "k": "Başlangıç kamerası",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -387,7 +391,7 @@
   },
   {
    "k": "Bitir",
-   "n": "ekran: ekranlar/Sor.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Bitti",
@@ -635,11 +639,11 @@
   },
   {
    "k": "Canlı yapay zekâ şefin",
-   "n": "ekran: tasarim/paylasimKarti.ts"
+   "n": "ekran: ekranlar/Sor.svelte, tasarim/paylasimKarti.ts"
   },
   {
    "k": "Canlı şef",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
@@ -659,7 +663,7 @@
   },
   {
    "k": "Canlı şef süren bitti",
-   "n": "ekran: ekranlar/Sor.svelte"
+   "n": "ekran: ekranlar/Sor.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.",
@@ -815,7 +819,7 @@
   },
   {
    "k": "Değiştir",
-   "n": "ekran: ekranlar/Hazirlik.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Dibi tuttu",
@@ -831,11 +835,15 @@
   },
   {
    "k": "Dinliyor",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "Önceki sürümle uyumluluk"
   },
   {
    "k": "Diğer",
    "n": "ekran: icerik/alisveris.ts, paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Diğer yarım tarifler",
+   "n": "ekran: ekranlar/Mutfak.svelte"
   },
   {
    "k": "Dolabı fotoğrafla",
@@ -931,11 +939,11 @@
   },
   {
    "k": "Ek dakika",
-   "n": "ekran: ekranlar/Abonelik.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Hesap.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Ek dakika al",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Ek dakika paketleri",
@@ -1363,7 +1371,7 @@
   },
   {
    "k": "Kalan süre {0}",
-   "n": "{0} = kalanSure · ekran: ekranlar/Canli.svelte"
+   "n": "{0} = kalanSure | {0} = saat(kalan) · ekran: ekranlar/Canli.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Kalan: {0} dk",
@@ -1483,7 +1491,7 @@
   },
   {
    "k": "Kendi yemeğimi pişireceğim",
-   "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
+   "n": "ekran: ekranlar/Mutfak.svelte"
   },
   {
    "k": "Kendine not",
@@ -1631,7 +1639,7 @@
   },
   {
    "k": "Malzemeler",
-   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Hazirlik.svelte, ekranlar/Tarif.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Desen.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Malzemeler hazırsa şefin seni bekliyor.",
@@ -1707,7 +1715,7 @@
   },
   {
    "k": "Mikrofon kapalı",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "Önceki sürümle uyumluluk"
   },
   {
    "k": "Mikrofon ses düzeyi",
@@ -1843,7 +1851,7 @@
   },
   {
    "k": "Pişirdiklerin",
-   "n": "ekran: ekranlar/Defter.svelte"
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Mutfak.svelte"
   },
   {
    "k": "Pişirdim",
@@ -1879,7 +1887,7 @@
   },
   {
    "k": "Pişirme defteri",
-   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Hesap.svelte, ekranlar/Tarif.svelte"
   },
   {
    "k": "Pişirme duraklatıldı.",
@@ -2050,6 +2058,10 @@
    "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
   },
   {
+   "k": "Sessize al",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Seviye",
    "n": "ekran: ekranlar/Tarif.svelte"
   },
@@ -2059,7 +2071,7 @@
   },
   {
    "k": "Sil",
-   "n": "ekran: ekranlar/Tarif.svelte"
+   "n": "ekran: ekranlar/Dolap.svelte, ekranlar/Tarif.svelte"
   },
   {
    "k": "Sil?",
@@ -2147,7 +2159,7 @@
   },
   {
    "k": "Sonraki",
-   "n": "ekran: paneller/AdimlarPaneli.svelte"
+   "n": "ekran: ekranlar/Dolap.svelte, ekranlar/Kesfet.svelte, paneller/AdimlarPaneli.svelte"
   },
   {
    "k": "Sonuçlar",
@@ -2183,11 +2195,15 @@
   },
   {
    "k": "Süren şef bağlanınca işlemeye başlar.",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Süren şefe bağlanınca işler.",
    "n": "ekran: tasarim/bilesenler/AcilSef.svelte"
+  },
+  {
+   "k": "Süresi dolmaz.",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Süs için: {0}",
@@ -2259,6 +2275,10 @@
   },
   {
    "k": "Tarif açıklamada yazıyorsa daha doğru okunur",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Tarif bağlantısı",
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
@@ -2675,7 +2695,7 @@
   },
   {
    "k": "Yemek ara",
-   "n": "ekran: ekranlar/Mutfak.svelte"
+   "n": "ekran: ekranlar/Mutfak.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Yemek ekle",
@@ -2719,7 +2739,7 @@
   },
   {
    "k": "Yeni rozet",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Hesap.svelte"
   },
   {
    "k": "Yeni rozet!",
@@ -2883,7 +2903,7 @@
   },
   {
    "k": "{0} adımın {1} tanesi bitti",
-   "n": "{0} = toplam; {1} = tamam.length · ekran: tasarim/bilesenler/Ilerleme.svelte"
+   "n": "{0} = p.adimlar.length; {1} = devam.tamam.length | {0} = toplam; {1} = tamam.length · ekran: ekranlar/Mutfak.svelte, tasarim/bilesenler/Ilerleme.svelte"
   },
   {
    "k": "{0} aktif",
@@ -2991,7 +3011,7 @@
   },
   {
    "k": "{0} günü yenilenir.",
-   "n": "{0} = tarihYaz(durum.yenilenme) · ekran: ekranlar/Abonelik.svelte, ekranlar/DersSonu.svelte, ekranlar/Hesap.svelte"
+   "n": "{0} = tarihYaz(durum.yenilenme) | {0} = tarihYaz(yenilenme) · ekran: ekranlar/Abonelik.svelte, ekranlar/DersSonu.svelte, ekranlar/Hesap.svelte"
   },
   {
    "k": "{0} hangi akşam pişsin?",
@@ -3011,11 +3031,15 @@
   },
   {
    "k": "{0} kalem",
-   "n": "{0} = kalanSayisi | {0} = liste.length · ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
+   "n": "{0} = satirlar.length | {0} = liste.length · ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "{0} kalem alındı olarak işaretlendi.",
    "n": "{0} = n · ekran: paneller/MarketPaneli.svelte"
+  },
+  {
+   "k": "{0} kalem kaldı",
+   "n": "{0} = kalanSayisi · ekran: ekranlar/Plan.svelte"
   },
   {
    "k": "{0} kg",
@@ -3068,6 +3092,10 @@
   {
    "k": "{0} ml",
    "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} ne önerir?",
+   "n": "{0} = sef.ad · ekran: ekranlar/Dolap.svelte"
   },
   {
    "k": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
@@ -3123,7 +3151,7 @@
   },
   {
    "k": "{0} tarif",
-   "n": "{0} = ozet.sayi | {0} = sonuclar.length | {0} = k.sayi · ekran: ekranlar/Kesfet.svelte, ekranlar/Mutfak.svelte"
+   "n": "{0} = eslesmeler.length | {0} = ozet.sayi | {0} = sonuclar.length | {0} = k.sayi · ekran: ekranlar/Dolap.svelte, ekranlar/Kesfet.svelte, ekranlar/Mutfak.svelte"
   },
   {
    "k": "{0} tarif eşleşiyor",
@@ -3144,6 +3172,10 @@
   {
    "k": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
    "n": "{0} = h.baslik; {1} = kalan · ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "{0} yemek",
+   "n": "{0} = bugunku.length · ekran: ekranlar/Mutfak.svelte"
   },
   {
    "k": "{0} yemek için",
@@ -3167,7 +3199,7 @@
   },
   {
    "k": "{0} yıldız",
-   "n": "{0} = k.puan | {0} = y | {0} = n · ekran: ekranlar/Defter.svelte, ekranlar/DersSonu.svelte, paneller/DefterKaydiPaneli.svelte"
+   "n": "{0} = k.puan | {0} = y | {0} = n · ekran: ekranlar/Defter.svelte, ekranlar/DersSonu.svelte, ekranlar/Tarif.svelte"
   },
   {
    "k": "{0} zamanlayıcısını iptal etmek için tekrar dokun",
@@ -3315,7 +3347,7 @@
   },
   {
    "k": "Önceki",
-   "n": "ekran: paneller/AdimlarPaneli.svelte"
+   "n": "ekran: ekranlar/Dolap.svelte, ekranlar/Kesfet.svelte, paneller/AdimlarPaneli.svelte"
   },
   {
    "k": "Önceki pişirmelerini, puanlarını ve sevdiklerini bilir; işine yarayacak şeyleri not alır.",
@@ -3351,7 +3383,7 @@
   },
   {
    "k": "Ücretsiz deneme",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/SefSecici.svelte"
   },
   {
    "k": "Ücretsiz süren her ay yenilenir.",
@@ -3599,7 +3631,7 @@
   },
   {
    "k": "Şefe sor",
-   "n": "ekran: ekranlar/Mutfak.svelte, ekranlar/Sor.svelte"
+   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Sor.svelte, tasarim/bilesenler/SefSahnesi.svelte"
   },
   {
    "k": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
@@ -3703,7 +3735,7 @@
   },
   {
    "k": "Şefini seç",
-   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte, tasarim/bilesenler/SefSecici.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte, tasarim/bilesenler/SefSahnesi.svelte"
   },
   {
    "k": "Şefinle pişirmeye devam et.",

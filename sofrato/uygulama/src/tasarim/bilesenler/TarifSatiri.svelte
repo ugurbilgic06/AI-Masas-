@@ -11,7 +11,7 @@
     bilgi,
     sag,
     kare = null,
-    boyut = 72,
+    boyut = 76,
   }: { tarif: Tarif; ac?: () => void; bilgi?: Snippet; sag?: Snippet; kare?: string | null; boyut?: number } = $props();
 
   const meta = $derived([tarif.sure_dk ? t("{0} dk", tarif.sure_dk) : "", tarif.seviye ? t(tarif.seviye) : ""].filter(Boolean).join(" · "));
@@ -49,8 +49,8 @@
     min-width: 0;
     flex: 1;
     align-items: center;
-    gap: 14px;
-    padding: 10px 0;
+    gap: 13px;
+    padding: 11px 0;
     color: var(--murekkep);
     text-align: start;
   }
@@ -66,7 +66,7 @@
     width: var(--boyut);
     height: var(--boyut);
     flex: 0 0 var(--boyut);
-    border-radius: 13px;
+    border-radius: 15px;
     background: var(--tarif);
   }
 
@@ -86,17 +86,17 @@
 
   .ad {
     font-family: var(--baslik);
-    font-size: 18px;
-    font-weight: 550;
-    line-height: 1.18;
+    font-size: 19px;
+    font-weight: 660;
+    line-height: 1.14;
     letter-spacing: -0.027em;
     overflow-wrap: anywhere;
   }
 
   .meta {
     color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 660;
     line-height: 1.35;
   }
 

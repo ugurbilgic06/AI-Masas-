@@ -1,6 +1,6 @@
 // Haftalık menü, alışveriş listesi ve "bugün ne pişirsem?" bildirimi. Hepsi telefonda durur.
 
-import { bildir, defter, git, icerik, kaydet, kayit, kisiOku, panelAc, profil, tarifBul } from "./uygulama.svelte";
+import { basaKaydir, bildir, defter, git, icerik, kaydet, kayit, kisiOku, panelAc, profil, tarifBul } from "./uygulama.svelte";
 import { alinanSatirlar, malzemeEkle, malzemeler, temelVar } from "./dolap.svelte";
 import { bildirimIzni, bildirimVar, metinPaylas, planBildirimleriIptal, planBildirimleriKur, titres, type PlanBildirimi } from "./platform";
 import { saatDakika } from "./yardimci";
@@ -285,5 +285,6 @@ export async function saatDegistir(dk: number) {
 export function planaGit(bolum: "menu" | "liste" = "menu") {
   planUi.bolum = bolum;
   planUi.hafta = 0;
+  basaKaydir("plan");
   git("plan", null);
 }

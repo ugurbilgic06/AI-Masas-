@@ -158,7 +158,7 @@ await bekle(500);
 await sefeSor.click();
 d = await bekleDurum((x) => x.yaziyor !== null, 45000, "yaziyor-2");
 kontrol("ikinci yazma başladı", d.yaziyor === "Fırında somon", JSON.stringify(d));
-await page.getByRole("button", { name: "Kapat" }).click();
+await page.getByRole("button", { name: "Kapat", exact: true }).click();
 await bekle(4500);
 d = await durum();
 kontrol("yazarken kapatınca mutfakta kalır, tarif açılmaz", d.ekran === "mutfak" && d.yaziyor === null, JSON.stringify(d));

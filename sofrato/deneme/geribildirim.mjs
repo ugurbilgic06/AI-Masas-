@@ -131,8 +131,16 @@ try {
   assert.deepEqual(await anlatim.allInnerTexts(), metinler);
   await dugme("Malzemeler").click();
   await dugme("Porsiyonu artır").click();
-  const malzemeler = await page.locator(".malzeme-listesi li").allInnerTexts();
-  assert.match(malzemeler[0], /300 g/);
+  // Not tarifte adın altında, canlı panelde satırın sonunda. Her kalemin üç alanını ayrı karşılaştır.
+  const malzemeSatirlari = (kok) => kok.locator(".malzeme-listesi li:visible").evaluateAll((satirlar) =>
+    satirlar.map((satir) => ({
+      ad: satir.querySelector(".malzeme-ad").innerText.split("\n")[0].trim(),
+      miktar: satir.querySelector(".miktar")?.innerText.trim() ?? "",
+      not: satir.querySelector(".malzeme-ad small, .malzeme-not")?.innerText.trim() ?? "",
+    })));
+  const malzemeler = await malzemeSatirlari(page);
+  assert.equal(malzemeler.length, 5);
+  assert.deepEqual(malzemeler[0], { ad: "nohut", miktar: "300 g", not: "önceden ıslatılmış" });
   assert.equal(kanallar.length, 0);
   console.log("Geçti · Şefe yazdırma, anlatımlar ve porsiyon");
 
@@ -144,11 +152,24 @@ try {
   const panel = page.getByRole("dialog", { name: "Tarif", exact: true });
   const satir = page.locator(".adim-karti .malzeme-ozeti");
   await satir.waitFor();
-  assert.match(await satir.innerText(), /nohut 300 g/);
-  assert.ok(await satir.locator(".ozet").evaluate((e) =>
-    e.clientHeight <= 2 * parseFloat(getComputedStyle(e).lineHeight) + 1));
+  const ozetiDogrula = async () => {
+    const ozet = satir.locator(".ozet");
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((bitti) => requestAnimationFrame(() => requestAnimationFrame(bitti)));
+    });
+    const metin = (await ozet.innerText()).replace(/\s+/g, " ").trim();
+    assert.match(metin, /^300 g nohut(?:, | \+)/);
+    const n = malzemeler.length - Number(metin.match(/ \+(\d+)$/)?.[1]);
+    assert.ok(n >= 1 && n <= 3, metin);
+    const ilk = malzemeler.slice(0, n).map(({ ad, miktar }) => [miktar, ad].filter(Boolean).join(" "));
+    assert.equal(metin, (ilk.join(", ") + " +" + (malzemeler.length - n)).replace(/\s+/g, " "));
+    assert.ok(await ozet.evaluate((e) => e.clientHeight <= 2 * parseFloat(getComputedStyle(e).lineHeight) + 1));
+  };
+  await ozetiDogrula();
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 640 });
+    await ozetiDogrula();
     const yerler = await page.locator(".kumanda-dugme").evaluateAll((liste) =>
       liste.map((e) => e.getBoundingClientRect().toJSON()));
     assert.equal(yerler.length, 4);
@@ -157,7 +178,7 @@ try {
   for (const ac of [dugme("Tarif"), satir]) {
     await ac.click();
     await panel.getByRole("heading", { name: "Malzemeler" }).waitFor();
-    assert.deepEqual(await panel.locator(".malzeme-listesi li").allInnerTexts(), malzemeler);
+    assert.deepEqual(await malzemeSatirlari(panel), malzemeler);
     assert.deepEqual(await panel.locator(".butun .adim-anlatim").allInnerTexts(), metinler);
     assert.equal(await page.evaluate(() => window.__sofrato.ders.etkin.hal), "canli");
     await dugme("Kapat", panel).click();

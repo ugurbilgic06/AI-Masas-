@@ -1,4 +1,4 @@
-// Sofrato alt menü, Keşfet ve Dolap: uçtan uca deneme ve ekran görüntüleri (2x, 390x844).
+// Sofrato ana menü, Keşfet ve Dolap: uçtan uca deneme ve ekran görüntüleri (2x, 390x844).
 // Önce: sofrato/deneme/baslat.sh (sahte model Dolap önerisini ve tarifini döndürür).
 // Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/dolap.mjs <çıktı klasörü>
 // Seçiciler sınıf adları ve window.__sofrato kancasıdır; görünen yazılardan yalnız düğme adları kullanılır.
@@ -109,8 +109,11 @@ await page.goto(ADRES);
 await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
 await bekle(900);
 
-console.log("Alt menü ve ana sayfa");
-kontrol("alt menüde 5 sekme", (await menu.getByRole("button").count()) === 5);
+console.log("Ana menü ve ana sayfa");
+kontrol("ana menüde 5 sekme", (await menu.getByRole("button").count()) === 5);
+const sekmeler = await menu.locator(".sekme-adi").allTextContents();
+kontrol("Mutfak ortada, sekmeler sırayla", sekmeler.join("|") === "Keşfet|Plan|Mutfak|Dolap|Hesap", sekmeler.join(", "));
+const portre = await page.locator(".sef-sahnesi .sef-secici .yuz.kemer img").getAttribute("src");
 kontrol("Mutfak sekmesi etkin", (await sekme("Mutfak").getAttribute("aria-current")) === "page");
 await cek("mutfak");
 kontrol("ana sayfa kayıyor", (await kayiyor()) > 100);
@@ -125,6 +128,7 @@ await page.locator(".kategori-izgara .kategori").filter({ hasText: "Tatlı" }).f
 await bekle(600);
 kontrol("kategori kutusu Keşfet'i o rafla açar", (await ekran()) === "kesfet" && (await s(() => window.__sofrato.kesfet.raf)) === "tatli");
 kontrol("Keşfet sekmesi etkin", (await sekme("Keşfet").getAttribute("aria-current")) === "page");
+kontrol("Mutfak sekmesinde seçilen şef", !!portre && (await sekme("Mutfak").locator(".yuz.kemer img").getAttribute("src")) === portre);
 const tatlilar = await page.locator(".tarif-satiri").count();
 kontrol(`Tatlı rafında ${tatliSayisi} tarif`, tatlilar === tatliSayisi, `${tatlilar}`);
 await cek("kesfet-raf");

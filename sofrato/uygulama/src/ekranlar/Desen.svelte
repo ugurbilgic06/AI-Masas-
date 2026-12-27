@@ -4,10 +4,13 @@
   // ya da tarif fotoğrafından şefin seninle pişirebileceği adımlar. Fotoğraflar telefonda küçültülüp okumaya
   // gider ve saklanmaz; okunan tarif "Tariflerim"e kaydedilir, kaynağı tarifte görünür.
   import { onDestroy } from "svelte";
+  import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
+  import { sefBul } from "../icerik/sefler";
+  import { kareAl } from "../cekirdek/depo";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import KaynakKarti from "../tasarim/bilesenler/KaynakKarti.svelte";
-  import { dersBaslat, desenOku, desenOnayli, desenOnayVer, durum, geri, git, gorOku, satisMumkun, type DesenOkuma } from "../cekirdek/uygulama.svelte";
+  import { dersBaslat, desenOku, desenOnayli, desenOnayVer, durum, geri, git, gorOku, kayit, satisMumkun, type DesenOkuma } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc, panoOku } from "../cekirdek/platform";
   import { malzemeOku, type Tarif } from "../icerik/tipler";
@@ -18,6 +21,8 @@
   const EN_COK = 3;
   type Secili = { dosya: File; adres: string };
 
+  const sef = $derived(sefBul(kayit.ayar.sef));
+  let ekran = $state<HTMLDivElement>();
   let kip = $state<Kip>("baglanti");
   let baglanti = $state("");
   let metin = $state("");
@@ -116,6 +121,7 @@
       desenOnayVer();
     }
     hal = "okunuyor";
+    ekran?.scrollTo(0, 0);
     hata = "";
     let r: DesenOkuma;
     if (kip === "baglanti") r = await gorOku({ tur: "baglanti", baglanti: bulunan ? bulunan.url : "", metin: bulunan ? metin : [baglanti, metin].join("\n") });
@@ -127,7 +133,7 @@
       temizle();
       baglanti = metin = not = "";
       metinAcik = false;
-      window.scrollTo(0, 0);
+      ekran?.scrollTo(0, 0);
     } else {
       hata = r.neden;
       // Gönderi okunamadıysa açıklamasını yapıştırma kutusu açılır.
@@ -139,18 +145,24 @@
   onDestroy(temizle);
 </script>
 
-<div class="ekran desen">
+<div class="ekran desen" bind:this={ekran}>
   <header class="ust-cubuk">
     <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
-    <span class="etiket">{t("Gördüğünü pişir")}</span>
+    {#if hal === "sec"}
+      <h1 class="h1">{t("Gördüğünü pişir")}</h1>
+    {:else}
+      <span class="h1">{t("Gördüğünü pişir")}</span>
+    {/if}
   </header>
 
   {#if hal === "bitti" && sonuc}
     {const p = $derived(sonuc.tarif)}
+    {const kapak = $derived(p.gor === "yemek" ? kareAl(p.id) : null)}
     <section class="bas">
-      <span class="etiket">{t("Okundu · {0} adım", p.adimlar.length)}{#if p.seviye}{" · "}{t(p.seviye)}{/if}</span>
-      <h1 class="h1 uzun-ad">{p.baslik}</h1>
+      {#if kapak}<img class="kapak" src={kapak} alt="" />{/if}
+      <h1 class="h2 uzun-ad">{p.baslik}</h1>
       {#if p.alt}<p>{p.alt}</p>{/if}
+      <p class="etiket">{t("Okundu · {0} adım", p.adimlar.length)}{#if p.seviye}{" · "}{t(p.seviye)}{/if}</p>
     </section>
 
     {#if p.kaynak && p.kaynak.url}
@@ -159,8 +171,11 @@
 
     {#if p.gor === "yemek"}
       <section class="not bilgi">
-        <b>{t("Fotoğraftan tahmin edilen tarif")}</b>
-        <small>{t("Şef tarifi yemeğin görünüşünden çıkardı. Pişirirken tadına bakıp birlikte ayarlarsınız.")}</small>
+        <SefYuzu {sef} kemer boyut={48} />
+        <div>
+          <b>{t("Fotoğraftan tahmin edilen tarif")}</b>
+          <small>{t("Şef tarifi yemeğin görünüşünden çıkardı. Pişirirken tadına bakıp birlikte ayarlarsınız.")}</small>
+        </div>
       </section>
     {/if}
 
@@ -178,7 +193,12 @@
       <section class="bolum">
         <h2 class="h3">{t("Malzemeler")}</h2>
         <ul class="malzeme">
-          {#each p.malzemeler.map(malzemeOku) as m}<li>{[miktarYaz(m), m.ad, m.not].filter(Boolean).join(" ")}</li>{/each}
+          {#each p.malzemeler.map(malzemeOku) as m}
+            <li>
+              <span>{m.ad}{#if m.not}<small>{m.not}</small>{/if}</span>
+              <strong>{miktarYaz(m)}</strong>
+            </li>
+          {/each}
         </ul>
       </section>
     {/if}
@@ -202,6 +222,13 @@
     </div>
   {:else if hal === "okunuyor"}
     <section class="okunuyor" role="status">
+      <SefYuzu {sef} kemer boyut={132} />
+      <h1 class="h2">{okunuyorYazi.baslik}</h1>
+      <span class="dalga" aria-hidden="true">
+        {#each [3, 5, 10, 6, 13, 21, 10, 8, 18, 29, 22, 17, 23, 38, 49, 29, 24, 37, 23, 18, 20, 30, 13, 8, 17, 24, 9, 7, 12, 4, 3] as boy, i}
+          <i style:height="{boy}px" style:animation-delay="{-i * .06}s"></i>
+        {/each}
+      </span>
       {#if kip !== "baglanti" && secili[0]}
         <img src={secili[0].adres} alt="" />
       {:else}
@@ -210,23 +237,27 @@
           {bulunan ? platformAdi(bulunan.platform) || bulunan.alan : t("Yapıştırdığın yazı")}
         </span>
       {/if}
-      <div class="cubuk" aria-hidden="true"><span></span></div>
-      <h1 class="h2">{okunuyorYazi.baslik}</h1>
       <p>{okunuyorYazi.alt}</p>
     </section>
   {:else}
-    <section class="bas">
-      <h1 class="h1">{t("Gördüğünü pişir")}</h1>
-      <p>{t("TikTok'ta, YouTube'da ya da Instagram'da gördüğün tarifi getir. Şef adımlara ayırır, sonra seninle pişirir.")}</p>
-    </section>
+    <section class="giris">
+      <div class="sef-notu">
+        <SefYuzu {sef} kemer boyut={62} />
+        <p>{t("TikTok'ta, YouTube'da ya da Instagram'da gördüğün tarifi getir. Şef adımlara ayırır, sonra seninle pişirir.")}</p>
+      </div>
+      {#if hak && !hakBitti}
+        <p class="hak">
+          <Simge ad="defter" boyut={22} kalinlik={2.25} />
+          {hak.sinirsiz ? t("Bugün {0} tarif daha okutabilirsin.", hak.kalan ?? 0) : t("Deneme hakkın: {0} tarif.", hak.kalan ?? 0)}
+        </p>
+      {/if}
 
-    <div class="kip-alani">
       <span class="segment kipler" role="tablist" aria-label={t("Kaynak")}>
         <button role="tab" aria-selected={kip === "baglanti"} class={{ sec: kip === "baglanti" }} onclick={() => kipSec("baglanti")}>{t("Bağlantı")}</button>
         <button role="tab" aria-selected={kip === "yemek"} class={{ sec: kip === "yemek" }} onclick={() => kipSec("yemek")}>{t("Yemek")}</button>
         <button role="tab" aria-selected={kip === "tarif"} class={{ sec: kip === "tarif" }} onclick={() => kipSec("tarif")}>{t("Tarif sayfası")}</button>
       </span>
-    </div>
+    </section>
 
     {#if hakBitti && hak}
       <section class="not">
@@ -239,25 +270,29 @@
         {/if}
       </section>
     {:else if kip === "baglanti"}
-      <section class={["bolum", { dipte: !dugmeli }]}>
-        <label class="alan-etiket" for="gor-baglanti">{t("Gönderinin ya da tarifin bağlantısı")}</label>
+      <section class={["bolum", "baglanti", { dipte: !dugmeli }]}>
+        <div class="baglanti-baslik">
+          <h2 class="h2"><label for="gor-baglanti">{t("Tarif bağlantısı")}</label></h2>
+          {#if !baglanti}
+            <button class="yapistir" onclick={yapistir}><Simge ad="baglanti" boyut={20} />{t("Yapıştır")}</button>
+          {/if}
+        </div>
         <div class="girdi-satiri">
-          <input
+          <textarea
             id="gor-baglanti"
             class="girdi"
-            type="url"
+            aria-label={t("Gönderinin ya da tarifin bağlantısı")}
             inputmode="url"
             autocomplete="off"
             autocapitalize="off"
             spellcheck="false"
+            rows={baglanti ? 3 : 1}
             placeholder="https://"
             bind:value={baglanti}
             oninput={() => (hata = "")}
-          />
+          ></textarea>
           {#if baglanti}
             <button class="ikon-dugme temizle" onclick={() => { baglanti = ""; hata = ""; }} aria-label={t("Bağlantıyı sil")}><Simge ad="kapat" boyut={18} /></button>
-          {:else}
-            <button class="yapistir" onclick={yapistir}>{t("Yapıştır")}</button>
           {/if}
         </div>
         {#if bulunan}
@@ -266,21 +301,20 @@
           <p class="ipucu-yazi">{t("Kutuya uzun basıp Yapıştır'a dokun.")}</p>
         {/if}
 
-        {#if metinAcik}
-          <label class="alan-etiket ust-bosluk" for="gor-metin">{t("Gönderinin açıklaması ya da tarif yazısı")}</label>
-          <textarea id="gor-metin" class="girdi yazi-kutusu" rows="5" bind:value={metin} placeholder={t("Açıklamayı ya da tarifi buraya yapıştır")}></textarea>
+        {#if metinAcik || bulunan || metin}
+          <textarea id="gor-metin" class="girdi yazi-kutusu" rows="2" bind:value={metin}
+            aria-label={t("Gönderinin açıklaması ya da tarif yazısı")} placeholder={t("Açıklamayı ya da tarifi buraya yapıştır")}></textarea>
         {:else}
           <button class="ekle-yazi" onclick={() => (metinAcik = true)}><Simge ad="arti" boyut={16} kalinlik={2} /> {t("Açıklamayı da yapıştır")}</button>
         {/if}
 
-        <ul class="ipucu mono">
-          <li>{t("TikTok, YouTube, Instagram ya da tarif sitesi")}</li>
-          <li>{t("Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun")}</li>
+        <ul class="ipucu">
+          {#if !bulunan}
+            <li>{t("TikTok, YouTube, Instagram ya da tarif sitesi")}</li>
+            <li>{t("Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun")}</li>
+          {/if}
           <li>{t("Tarif açıklamada yazıyorsa daha doğru okunur")}</li>
         </ul>
-        {#if hak}
-          <p class="hak">{hak.sinirsiz ? t("Bugün {0} tarif daha okutabilirsin.", hak.kalan ?? 0) : t("Deneme hakkın: {0} tarif.", hak.kalan ?? 0)}</p>
-        {/if}
       </section>
     {:else}
       <section class="bolum">
@@ -319,9 +353,6 @@
             <li>{t("Tarif birkaç sayfaysa hepsini ekle (en çok {0})", EN_COK)}</li>
           {/if}
         </ul>
-        {#if hak}
-          <p class="hak">{hak.sinirsiz ? t("Bugün {0} tarif daha okutabilirsin.", hak.kalan ?? 0) : t("Deneme hakkın: {0} tarif.", hak.kalan ?? 0)}</p>
-        {/if}
       </section>
     {/if}
 
@@ -335,14 +366,17 @@
           <button class="dugme ince" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>
         {:else if hazir}
           {#if !onayli}
-            <OnayKutusu bind:checked={riza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Sofrato fotoğrafları saklamaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")} <button type="button" class="bag satir-ici" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
+            <OnayKutusu bind:checked={riza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Sofrato fotoğrafları saklamaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
             </OnayKutusu>
+            <button type="button" class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>
+              <Simge ad="disari" boyut={19} />{t("Aydınlatma metni")}
+            </button>
           {/if}
-          <button class="dugme" disabled={!onayli && !riza} onclick={oku}>{kip === "yemek" ? t("Tarifini çıkar") : t("Tarifi oku")}<Simge ad="ileri" boyut={24} /></button>
+          <button class="dugme" disabled={!onayli && !riza} onclick={oku}><Simge ad="defter" boyut={22} />{kip === "yemek" ? t("Tarifini çıkar") : t("Tarifi oku")}</button>
           {#if kip !== "baglanti"}<button class="dugme ince" onclick={temizle}>{t("Fotoğrafları temizle")}</button>{/if}
         {:else if kip !== "baglanti"}
-          <button class="dugme" onclick={() => kameraGirdi?.click()}>{t("Fotoğraf çek")}<Simge ad="foto" boyut={24} /></button>
-          <button class="dugme ince" onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
+          <button class="dugme kaynak-sec" onclick={() => kameraGirdi?.click()}><Simge ad="foto" boyut={24} /><span class="dolgu">{t("Fotoğraf çek")}</span><Simge ad="sag" boyut={18} /></button>
+          <button class="dugme ince kaynak-sec" onclick={() => galeriGirdi?.click()}><Simge ad="arti" boyut={24} /><span class="dolgu">{t("Galeriden seç")}</span><Simge ad="sag" boyut={18} /></button>
         {/if}
       </div>
     {/if}
@@ -353,128 +387,227 @@
 </div>
 
 <style>
+  .desen {
+    overflow-wrap: anywhere;
+  }
+
+  .ust-cubuk {
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 68px;
+    padding: 12px;
+    background: var(--espresso);
+    color: var(--ters);
+  }
+
+  .ust-cubuk .h1 {
+    font: 650 23px/1.1 var(--baslik);
+    letter-spacing: -.65px;
+  }
+
   .geri {
-    margin-inline-start: -12px;
+    background: var(--saydam-dugme);
+    color: inherit;
   }
+
   .bas {
-    padding: 12px var(--kenar) 0;
+    padding: 20px var(--kenar) 0;
   }
+
   .bas .etiket {
     display: block;
     margin-bottom: 10px;
   }
+
   .bas p {
     margin-top: 12px;
     font-size: 16px;
     color: var(--ikincil);
   }
-  .kip-alani {
-    padding: 20px var(--kenar) 0;
+
+  .giris {
+    padding: 15px var(--kenar) 0;
   }
+
+  .sef-notu,
+  .hak {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: var(--sef-satiri);
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: 510;
+    line-height: 1.43;
+  }
+
+  .sef-notu :global(.yuz) {
+    block-size: 73px;
+  }
+
+  .hak {
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    color: var(--basari);
+    background: var(--basari-zemin);
+  }
+
   .kipler {
     display: grid;
     width: 100%;
   }
+
   .kipler button {
-    min-width: 0;
-    padding-inline: 6px;
-    font-size: 13.5px;
+    min-width: 44px;
+    padding-inline: 3px;
+    font-size: 15px;
+    font-weight: 720;
   }
+
   .bolum {
-    padding: 22px var(--kenar) 0;
+    padding: 27px var(--kenar) 0;
   }
+
   .bolum.dipte {
     padding-bottom: calc(16px + var(--alt));
   }
+
   .bolum .h3 {
     padding-bottom: 6px;
   }
+
   .kaynak-alani {
     padding-top: 18px;
   }
+
   .aciklama {
     margin-bottom: 16px;
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 1.42;
     color: var(--ikincil);
   }
+
   .alan-etiket {
     display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
+    margin: 18px 0 8px;
+    font-size: 15px;
     font-weight: 650;
   }
-  .ust-bosluk {
-    margin-top: 18px;
-  }
-  .girdi-satiri {
-    position: relative;
+
+  .baglanti-baslik {
     display: flex;
+    justify-content: space-between;
     align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
   }
+
+  .girdi-satiri {
+    display: flex;
+    align-items: flex-start;
+    min-height: 54px;
+    padding: 3px 6px;
+    padding-inline-start: 14px;
+    background: var(--keten);
+    border-radius: 14px;
+  }
+
   .girdi {
     width: 100%;
-    min-height: 52px;
-    padding: 12px 14px;
-    border: 1px solid var(--kontrol-cizgi);
-    border-radius: 12px;
-    background: var(--beyaz);
+    min-height: 50px;
+    padding: 12px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--keten);
     color: var(--murekkep);
-    font-family: var(--govde);
     font-size: 16px;
   }
-  .girdi-satiri .girdi {
-    padding-inline-end: 104px;
+
+  .girdi::placeholder {
+    color: var(--ikincil);
+    opacity: 1;
   }
-  .girdi:focus-visible {
+
+  .girdi-satiri .girdi {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 5px 0;
+    resize: none;
+    border-radius: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .girdi-satiri .girdi[rows="3"] {
+    height: 54px;
+  }
+
+  .girdi-satiri:focus-within {
     outline: 2px solid var(--odak);
     outline-offset: 1px;
   }
+
+  .girdi-satiri .girdi:focus-visible {
+    outline: none;
+  }
+
   .yazi-kutusu {
-    min-height: 120px;
+    display: block;
+    min-height: 66px;
+    margin-block: 9px;
     resize: vertical;
-    line-height: 1.4;
+    line-height: 1.32;
   }
+
+  .yapistir,
+  .ekle-yazi,
+  .bag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 720;
+    text-decoration: none;
+  }
+
   .yapistir {
-    position: absolute;
-    inset-inline-end: 6px;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: 9px;
-    background: var(--murekkep);
-    color: var(--ters);
-    font-size: 14px;
-    font-weight: 680;
+    max-width: 45%;
+    margin-block: -7px;
   }
+
   .temizle {
-    position: absolute;
-    inset-inline-end: 2px;
-    color: var(--ikincil);
+    align-self: flex-start;
   }
+
   .bulunan {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 10px;
+    gap: 5px;
     color: var(--basari);
-    font-size: 13px;
-    font-weight: 650;
+    font-size: 14px;
+    font-weight: 710;
   }
+
   .ipucu-yazi {
     margin-top: 10px;
     font-size: 14px;
     color: var(--ikincil);
   }
-  .ekle-yazi {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    margin-top: 8px;
-    color: var(--vurgu-yazi);
-    font-size: 15px;
-    font-weight: 650;
-    white-space: nowrap;
+
+  .kapak {
+    width: 100%;
+    height: 214px;
+    object-fit: cover;
+    border-radius: 19px;
+    margin-bottom: 15px;
   }
+
   .not {
     margin: 20px var(--kenar) 0;
     padding: 14px 16px;
@@ -484,7 +617,10 @@
     font-size: 15px;
   }
   .not.bilgi {
-    background: var(--keten);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--sef-satiri);
     color: var(--murekkep);
   }
   .not b {
@@ -505,7 +641,7 @@
   }
   .fotolar {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
   .foto {
@@ -529,8 +665,8 @@
     position: absolute;
     top: 6px;
     inset-inline-end: 6px;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
     border-radius: 16px;
@@ -544,134 +680,213 @@
     justify-content: center;
     gap: 8px;
     color: var(--ikincil);
-    font-size: 13px;
+    font-size: 14px;
   }
   .ipucu {
-    margin-top: 16px;
-    font-size: 13.5px;
+    margin-top: 9px;
     color: var(--ikincil);
-  }
-  .ipucu li {
-    padding: 9px 0;
-    border-top: 1px solid var(--cizgi);
-  }
-  .hak {
-    margin: 14px 0;
     font-size: 15px;
-    color: var(--ikincil);
+    line-height: 1.42;
   }
-  .bag {
-    display: inline;
-    font-weight: 600;
+
+  .ipucu li + li {
+    margin-top: 5px;
   }
+
+  .alt-alan {
+    border: 0;
+    padding-top: 16px;
+  }
+
   .alt-alan :global(.kutu) {
-    border-top: 0;
-    padding-top: 0;
+    padding-block: 2px;
+    gap: 14px;
   }
+
+  .alt-alan .bag {
+    margin-inline-start: 39px;
+    max-width: calc(100% - 39px);
+    margin-bottom: 8px;
+  }
+
+  .alt-alan .dugme:disabled {
+    color: var(--ikincil);
+    background: var(--keten);
+    border-color: var(--keten);
+    opacity: 1;
+  }
+
+  .alt-alan .kaynak-sec {
+    display: flex;
+    justify-content: flex-start;
+    gap: 13px;
+    min-height: 60px;
+    padding: 11px 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--murekkep);
+    background: var(--saydam);
+    font-size: 17px;
+    text-align: start;
+  }
+
+  .kaynak-sec :global(svg) {
+    color: var(--vurgu-yazi);
+  }
+
+  .kaynak-sec + .kaynak-sec {
+    border-top: 2px solid var(--cizgi);
+  }
+
   .hata {
     margin-bottom: 10px;
-    color: var(--tehlike);
+    padding: 15px;
+    border-radius: 14px;
+    color: var(--uyari);
+    background: var(--uyari-zemin);
     font-size: 15px;
   }
+
   .alt-alan small {
     display: block;
     margin-top: 4px;
     text-align: center;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ikincil);
   }
+
   .okunuyor {
-    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 0 var(--kenar) calc(40px + var(--alt));
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    padding: 30px var(--kenar) calc(40px + var(--alt));
   }
+
+  .okunuyor :global(.yuz) {
+    block-size: 140px;
+  }
+
   .okunuyor img {
-    width: 46%;
-    aspect-ratio: 3 / 4;
+    width: 110px;
+    height: 120px;
     object-fit: cover;
-    border-radius: 6px;
-    opacity: 0.85;
-    box-shadow: inset 0 0 0 1px var(--cizgi);
+    border-radius: 16px;
   }
+
   .okunan-kaynak {
     display: inline-flex;
-    align-self: flex-start;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--cizgi);
-    border-radius: 99px;
-    background: var(--beyaz);
-    color: var(--vurgu-yazi);
-    font-size: 14px;
+    color: var(--ikincil);
+    font-size: 15px;
     font-weight: 680;
   }
-  .okunuyor .h2 {
-    margin-top: 18px;
-  }
+
   .okunuyor p {
-    margin-top: 10px;
-    font-size: 16px;
     color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.42;
   }
-  .cubuk {
-    position: relative;
-    height: 3px;
-    margin-top: 22px;
-    overflow: hidden;
-    background: var(--cizgi);
+
+  .dalga {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 54px;
   }
-  .cubuk span {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 34%;
-    background: var(--murekkep);
-    animation: kay 1.4s var(--egri) infinite;
+
+  .dalga i {
+    width: 4px;
+    border-radius: 6px;
+    background: var(--somon);
+    animation: nabiz .85s ease-in-out infinite alternate;
   }
-  @keyframes kay {
-    from {
-      transform: translateX(-100%);
-    }
-    to {
-      transform: translateX(300%);
-    }
+
+  @keyframes nabiz {
+    from { transform: scaleY(.4); }
+    to { transform: scaleY(1); }
   }
+
   .malzeme li {
-    padding: 10px 0;
-    border-top: 1px solid var(--cizgi);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
     font-size: 16px;
+    font-weight: 620;
   }
+
+  .malzeme li + li,
+  .adimlar li + li {
+    border-top: 2px solid var(--cizgi);
+  }
+
+  .malzeme small {
+    display: block;
+    margin-top: 3px;
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 510;
+  }
+
+  .malzeme strong {
+    flex: none;
+    max-width: 47%;
+    text-align: end;
+    font-size: 14px;
+  }
+
   .adimlar li {
     display: grid;
-    grid-template-columns: 34px 1fr;
-    gap: 10px;
-    padding: 12px 0;
-    border-top: 1px solid var(--cizgi);
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 13px;
+    padding: 11px 0;
   }
+
   .adimlar .no {
-    font-size: 13px;
-    font-weight: 600;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 720;
+    background: var(--sef-satiri);
     color: var(--vurgu-yazi);
-    padding-top: 2px;
   }
+
   .adimlar .yazi {
     font-size: 15px;
+    line-height: 1.42;
     color: var(--ikincil);
   }
+
   .adimlar .yazi b {
     display: block;
     margin-bottom: 3px;
-    font-size: 16px;
-    font-weight: 620;
+    font-size: 17px;
+    font-weight: 750;
     color: var(--murekkep);
   }
+
   .adimlar .hedef {
     display: block;
     margin-top: 5px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--vurgu-yazi);
+  }
+
+  @media (max-width: 381px) {
+    .girdi-satiri .girdi[rows="3"] {
+      height: 74px;
+    }
+
+    .kipler button {
+      font-size: 14px;
+    }
   }
 </style>

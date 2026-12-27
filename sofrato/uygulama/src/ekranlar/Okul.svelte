@@ -40,18 +40,23 @@
 
 <div class="ekran okul-ekrani" {@attach kaydirmaYeri("okul")}>
   <div class="sayfa">
-    <header class="ust-cubuk">
+    <header class="ust-cubuk sayfa-cubugu">
       <button class="ikon-dugme" type="button" aria-label={t("Geri")} onclick={() => geri()}>
         <Simge ad="geri" />
       </button>
+      <h1 class="sayfa-adi">{t("Şef okulu")}</h1>
     </header>
 
     <main>
       <div class="giris">
         <span class="simge okul-simgesi" aria-hidden="true"><Simge ad="sef" boyut={30} /></span>
-        <h1 class="h1">{t("Şef okulu")}</h1>
         <p class="mono ilerleme">{t("{0}/{1} ders", ozet.biten, ozet.toplam)}</p>
       </div>
+
+      <aside class="not">
+        <span class="simge" aria-hidden="true"><Simge ad="kamera" boyut={19} /></span>
+        <p>{t("Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.")}</p>
+      </aside>
 
       {#if ozet.siradaki}
         {@render siradakiDers(ozet.siradaki)}
@@ -74,7 +79,7 @@
             {#each bolum.dersler as d (d.tarif.id)}
               {const guncel = $derived(ozet.siradaki?.tarif.id === d.tarif.id)}
               <li class={["ders-satiri", { guncel }]} aria-current={guncel ? "step" : undefined}>
-                <TarifSatiri tarif={d.tarif} boyut={64} ac={() => dersAc(d)}>
+                <TarifSatiri tarif={d.tarif} boyut={76} ac={() => dersAc(d)}>
                   {#snippet bilgi()}
                     <span class="satir-bilgisi">
                       <span class="satir-meta">
@@ -111,10 +116,6 @@
         <p>{t("Kısa teknik dersler. Şef ellerine bakar, tutuşunu ve hızını yerinde düzeltir.")}</p>
       </div>
 
-      <footer class="not">
-        <span class="simge" aria-hidden="true"><Simge ad="kamera" boyut={19} /></span>
-        <p>{t("Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.")}</p>
-      </footer>
     </main>
   </div>
 </div>
@@ -154,6 +155,7 @@
     grid-template-columns: auto 1fr;
     align-items: center;
     gap: 5px 10px;
+    margin-top: 20px;
   }
 
   .okul-simgesi,
@@ -163,8 +165,7 @@
 
   .ilerleme {
     grid-column: 2;
-    color: var(--ikincil);
-    font-size: 15px;
+    font: 690 24px/1.06 var(--baslik);
   }
 
   .bolum-aciklamasi,

@@ -2,12 +2,14 @@
   import { t } from "../dil/dil";
   // Abonelik: mevcut planın yönetimi ya da mağazadaki planlar; ikisinin altında tek seferlik ek dakika paketleri.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
+  import { sefBul } from "../icerik/sefler";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { abonelikYonet, aboneMi, durum, ekDkKalan, ekSatisMumkun, geri, planAdi, satisMumkun, tabanDkKalan } from "../cekirdek/uygulama.svelte";
+  import { kayit, abonelikYonet, aboneMi, durum, ekDkKalan, ekSatisMumkun, geri, planAdi, satisMumkun, tabanDkKalan } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
 
   // Plan dakikası ek dakikadan ayrı gösterilir: biri ay başında yenilenir, diğerinin süresi dolmaz.
-  const dk = $derived(tabanDkKalan() ?? 0);
+  const dk = $derived(tabanDkKalan());
   const ekDk = $derived(ekDkKalan());
 </script>
 
@@ -18,16 +20,16 @@
 {/snippet}
 
 <div class="ekran abonelik">
-  <header class="ust-cubuk">
+  <header class="ust-cubuk sayfa-cubugu">
     <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}>
       <Simge ad="geri" />
     </button>
-    <span class="etiket">{t("Abonelik")}</span>
-    <span class="denge" aria-hidden="true"></span>
+    <span class="sayfa-adi">{t("Abonelik")}</span>
   </header>
 
   <div class="icerik">
     <section class="bas">
+      <SefYuzu sef={sefBul(kayit.ayar.sef)} kemer boyut={48} />
       <h1 class="h1">{t("Şefin her ay mutfağında.")}</h1>
       <p>{t("Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.")}</p>
     </section>
@@ -38,7 +40,7 @@
           <span class="etiket">{t("{0} aboneliği", planAdi(durum.plan))}</span>
           <span class="plan-ikon" aria-hidden="true"><Simge ad="sef" boyut={23} /></span>
         </div>
-        <b class="kalan">{dk} <span>{t("dk")}</span></b>
+        <b class="kalan">{dk ?? "—"} <span>{t("dk")}</span></b>
         <small>{t("Bu ay kalan canlı şef süren.")}{durum.yenilenme ? " " + t("{0} günü yenilenir.", tarihYaz(durum.yenilenme)) : ""}</small>
         {@render ekBakiye()}
         <button class="dugme ikincil" onclick={abonelikYonet}> {t("Aboneliği yönet ya da iptal et")}<Simge ad="disari" boyut={18} />
@@ -89,36 +91,22 @@
     overscroll-behavior: contain;
   }
 
-  .ust-cubuk {
-    gap: 12px;
-  }
-
-  .geri {
-    margin-inline-start: -8px;
-  }
-
-  .denge {
-    width: 36px;
-    flex: none;
-  }
-
   .icerik {
-    padding: 14px var(--kenar) calc(30px + var(--alt));
+    padding: 20px var(--kenar) calc(30px + var(--alt));
     overflow-wrap: anywhere;
   }
 
-  .bas h1 {
-    max-width: 16ch;
-    margin: 0;
+  .bas {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 15px;
+    border-radius: 18px;
+    background: var(--sef-satiri);
   }
-
-  .bas p {
-    max-width: 48ch;
-    margin: 13px 0 0;
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.5;
-  }
+  .bas :global(.yuz) { grid-row: span 2; block-size: 55px; }
+  .bas h1 { font: 770 17px/1.3 var(--govde); letter-spacing: -.18px; text-wrap: pretty; }
+  .bas p { font-size: 15px; line-height: 1.42; }
 
   .faydalar {
     display: grid;

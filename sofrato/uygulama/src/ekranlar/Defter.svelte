@@ -34,10 +34,9 @@
 </script>
 
 <div class="ekran defter">
-  <header class="ust-cubuk">
+  <header class="ust-cubuk sayfa-cubugu">
     <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
-    <span class="etiket">{t("Pişirme defteri")}</span>
-    <span class="bosluk" aria-hidden="true"></span>
+    <span class="sayfa-adi">{t("Pişirme defteri")}</span>
   </header>
 
   <div class="icerik">
@@ -58,24 +57,6 @@
         <div><dt>{t("Şefle dakika")}</dt><dd class="mono">{o.dk}</dd></div>
         <div><dt>{t("Gün serisi")}</dt><dd class="mono">{o.seri}</dd></div>
       </dl>
-    </section>
-
-    <section class="bolum" aria-labelledby="rozet-baslik">
-      <div class="bolum-basi">
-        <h2 class="h2" id="rozet-baslik">{t("Rozetler")}</h2>
-        <span class="etiket mono">{kazanilan}/{rozetListesi.length}</span>
-      </div>
-      <ul class="rozetler">
-        {#each rozetListesi as r (r.rozet.id)}
-          <li class={["rozet", { kazanildi: r.kazanildi }]}>
-            <span class="rozet-simge" aria-hidden="true">
-              <Simge ad={r.kazanildi ? r.rozet.simge : "kilit"} boyut={24} kalinlik={1.9} />
-            </span>
-            <b>{r.rozet.ad}</b>
-            <small>{r.kazanildi ? r.rozet.aciklama : `${r.rozet.aciklama} ${r.deger}/${r.rozet.hedef}`}</small>
-          </li>
-        {/each}
-      </ul>
     </section>
 
     <section class="bolum" aria-labelledby="kayit-baslik">
@@ -114,6 +95,24 @@
         {/each}
       {/if}
     </section>
+
+    <section class="bolum" aria-labelledby="rozet-baslik">
+      <div class="bolum-basi">
+        <h2 class="h2" id="rozet-baslik">{t("Rozetler")}</h2>
+        <span class="etiket mono">{kazanilan}/{rozetListesi.length}</span>
+      </div>
+      <ul class="rozetler">
+        {#each rozetListesi as r (r.rozet.id)}
+          <li class={["rozet", { kazanildi: r.kazanildi }]}>
+            <span class="rozet-simge" aria-hidden="true">
+              <Simge ad={r.kazanildi ? r.rozet.simge : "kilit"} boyut={24} kalinlik={1.9} />
+            </span>
+            <b>{r.rozet.ad}</b>
+            <small>{r.kazanildi ? r.rozet.aciklama : `${r.rozet.aciklama} ${r.deger}/${r.rozet.hedef}`}</small>
+          </li>
+        {/each}
+      </ul>
+    </section>
   </div>
 </div>
 
@@ -122,20 +121,12 @@
     padding-bottom: calc(28px + var(--alt));
   }
 
-  .bosluk {
-    width: 44px;
-  }
-
-  .geri {
-    margin-inline-start: -8px;
-  }
-
   .icerik {
     box-sizing: border-box;
     width: 100%;
     max-width: 640px;
     margin-inline: auto;
-    padding: 4px var(--kenar) 0;
+    padding: 20px var(--kenar) 0;
   }
 
   h1,
@@ -299,8 +290,9 @@
 
   .ay {
     margin-top: 18px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font: 690 22px/1.1 var(--baslik);
+    letter-spacing: -.65px;
+    color: var(--murekkep);
   }
 
   .kayitlar {
@@ -332,10 +324,10 @@
     position: relative;
     display: block;
     overflow: hidden;
-    width: 64px;
-    height: 64px;
-    flex: 0 0 64px;
-    border-radius: 13px;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    border-radius: 15px;
     background: var(--keten);
   }
 

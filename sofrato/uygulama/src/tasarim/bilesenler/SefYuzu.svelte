@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Şefin yuvarlak yüzü. Şef konuşurken çevresinde yumuşak bir halka atar; hareketi azalt açıksa halka sabit durur.
+  // Şefin yuvarlak veya kemerli portresi. Şef konuşurken çevresinde yumuşak bir halka atar; hareketi azalt açıksa halka sabit durur.
   import { sefDongusu, sefYuzu, type Sef } from "../../icerik/sefler";
   import { hareketAcik } from "../../cekirdek/uygulama.svelte";
   import { dongu } from "../../cekirdek/dongu";
@@ -9,12 +9,14 @@
     boyut = 44,
     konusuyor = false,
     koyu = false,
+    kemer = false,
     hareketli = false
   }: {
     sef: Sef;
     boyut?: number;
     konusuyor?: boolean;
     koyu?: boolean;
+    kemer?: boolean;
     /** Şef nefes alır, göz kırpar (4 sn'lik sessiz döngü); büyük yüzlerde kullanılır. */
     hareketli?: boolean;
   } = $props();
@@ -24,7 +26,7 @@
 </script>
 
 <span
-  class={["yuz", sef.ton, { konusuyor, koyu }]}
+  class={["yuz", sef.ton, { konusuyor, koyu, kemer }]}
   style:--boyut="{boyut}px"
   aria-hidden="true"
 >
@@ -104,6 +106,14 @@
     object-fit: cover;
     pointer-events: none;
   }
+
+  .kemer {
+    border: 0;
+    border-radius: 50% 50% 18px 18px;
+    outline: none;
+  }
+
+  .kemer img, .kemer .dongu, .kemer.konusuyor::after { border-radius: inherit; }
 
   .dongu {
     opacity: 0;

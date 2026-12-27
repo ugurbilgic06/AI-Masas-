@@ -58,7 +58,7 @@
           onclick={() => sefSec(s.id)}
         >
           <span class="portre">
-            <SefYuzu sef={s} boyut={60} konusuyor={caliyor} />
+            <SefYuzu sef={s} kemer boyut={54} konusuyor={caliyor} />
           </span>
 
           <span class="dolgu">
@@ -128,7 +128,7 @@
   .sef {
     --kart-kenar: 15px;
     --portre-aralik: 14px;
-    --portre-boyut: 60px;
+    --portre-boyut: 54px;
 
     position: relative;
     box-sizing: border-box;
@@ -136,7 +136,7 @@
     padding-block-end: 12px;
     border: 1px solid var(--cizgi);
     border-radius: 20px;
-    background: var(--beyaz);
+    background: var(--keten);
     color: var(--murekkep);
     transition:
       background-color 180ms var(--egri),
@@ -184,6 +184,8 @@
     block-size: var(--portre-boyut);
     margin-block-start: 3px;
   }
+
+  .portre :global(.yuz) { block-size: 61px; }
 
   .dolgu {
     display: flex;

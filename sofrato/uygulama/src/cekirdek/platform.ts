@@ -45,7 +45,7 @@ let sonCubuk = "";
  * Üst çubuk: canlı derste kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı.
  * alt: gezinme çubuğunun arkası (Android), her ekranda sayfa zemini.
  */
-export function durumCubugu(koyu: boolean, zemin = "#FBF7F0", alt = zemin) {
+export function durumCubugu(koyu: boolean, zemin = "#FFF9EF", alt = zemin) {
   const renk = zemin;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
   const sb = eklenti<DurumCubugu>("StatusBar");

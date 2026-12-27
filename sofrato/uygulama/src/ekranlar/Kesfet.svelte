@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { onDestroy } from "svelte";
+  import { onDestroy, tick } from "svelte";
+  import { sorBaslat } from "../cekirdek/sohbet.svelte";
+  import AltMenu from "../tasarim/bilesenler/AltMenu.svelte";
   import { aramaDurumu, aramaTarifi, sefOnerisiAcik } from "../cekirdek/dolap.svelte";
   import { t } from "../dil/dil";
   import {
@@ -74,6 +76,18 @@
     if (ayrildi || q !== baslik) return;
     if (sonuc.tarif) git("tarif", sonuc.tarif);
     else hata = sonuc.neden ?? t("Tarif şu an hazırlanamadı. Bir daha dener misin?");
+  }
+
+  // Görünür şeritte daima iki tam seçim vardır. Sağdan sola düzende ileri yön de değişir.
+  function seridiKaydir(yon: number) {
+    if (!suzgecSeridi) return;
+    const isaret = getComputedStyle(suzgecSeridi).direction === "rtl" ? -1 : 1;
+    suzgecSeridi.scrollBy({ left: isaret * yon * (suzgecSeridi.clientWidth + 8) / 2 });
+  }
+
+  async function secimiGoster(dugme: HTMLButtonElement) {
+    await tick();
+    if (secili) dugme.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
   function profilSuzgeciDegistir() {
@@ -192,137 +206,133 @@
 {/snippet}
 
 <div class="ekran kesfet" {@attach kaydirmaYeri("kesfet")}>
+  <header class="ust-alan">
+    <h1 class="h1">{t("Keşfet")}</h1>
+    <button class="sef-sor" onclick={sorBaslat}><Simge ad="sesDalgasi" boyut={33} />{t("Şefe sor")}</button>
+  </header>
+  <AltMenu aktif="kesfet" />
   <div class="icerik">
-    <header class="ust-alan">
-      <div class="ust-icerik">
-        <h1 class="h1">{t("Keşfet")}</h1>
+    <div class="ust-icerik">
+      <div class="arama">
+        <input
+          id="kesfet-arama"
+          bind:this={aramaAlani}
+          bind:value={kesfet.sorgu}
+          type="search"
+          aria-label={t("Tarif ya da malzeme ara")}
+          placeholder={t("Tarif ya da malzeme ara")}
+          enterkeyhint="search"
+          autocomplete="off"
+          maxlength={60}
+          oninput={() => { hata = ""; basaKaydir("kesfet"); }}
+          onkeydown={(event) => {
+            if (eylemTusuMu(event)) {
+              event.currentTarget.blur();
+            }
+          }}
+        />
 
-        <div class="arama">
-          <span class="arama-simge" aria-hidden="true">
-            <Simge ad="ara" boyut={22} kalinlik={1.8} />
-          </span>
-
-          <input
-            id="kesfet-arama"
-            bind:this={aramaAlani}
-            bind:value={kesfet.sorgu}
-            type="search"
-            aria-label={t("Tarif ya da malzeme ara")}
-            placeholder={t("Tarif ya da malzeme ara")}
-            enterkeyhint="search"
-            autocomplete="off"
-            maxlength={60}
-            oninput={() => { hata = ""; basaKaydir("kesfet"); }}
-            onkeydown={(event) => {
-              if (eylemTusuMu(event)) {
-                event.currentTarget.blur();
-              }
-            }}
-          />
-
-          {#if kesfet.sorgu}
-            <button
-              type="button"
-              class="ikon-dugme arama-temizle"
-              aria-label={t("Aramayı temizle")}
-              onclick={aramayiTemizle}
-            >
-              <Simge ad="kapat" boyut={19} kalinlik={2} />
-            </button>
-          {/if}
-        </div>
+        {#if kesfet.sorgu}
+          <button
+            type="button"
+            class="ikon-dugme arama-temizle"
+            aria-label={t("Aramayı temizle")}
+            onclick={aramayiTemizle}
+          >
+            <Simge ad="kapat" boyut={19} kalinlik={2} />
+          </button>
+        {:else}
+          <button type="button" class="ikon-dugme arama-ac" aria-label={t("Ara")} onclick={() => aramaAlani?.focus()}>
+            <Simge ad="ara" />
+          </button>
+        {/if}
       </div>
 
-      <div
-        class="suzgecler"
-        bind:this={suzgecSeridi}
-        role="group"
-        aria-label={t("Tarif süzgeçleri")}
-      >
-        {#if favoriSayisi || kesfet.favori}
+      <div class={["secimler", { serit: secili }]}>
+        {#if secili}
+          <button class="ikon-dugme" aria-label={t("Önceki")} onclick={() => seridiKaydir(-1)}><Simge ad="geri" /></button>
+        {/if}
+        <div
+          class={["suzgecler", { profilli: profilVar }]}
+          bind:this={suzgecSeridi}
+          role="group"
+          aria-label={t("Tarif süzgeçleri")}
+        >
           <button
             type="button"
             class={["suzgec", "favori", { etkin: kesfet.favori }]}
             aria-pressed={kesfet.favori}
             onclick={favoriSec}
           >
-            <span class="suzgec-ic"><Simge ad="kalp" boyut={15} kalinlik={2.1} />{t("Favorilerim")}</span>
+            <span class="suzgec-ic">{t("Favorilerim")}</span>
           </button>
+          {#if profilVar}
+            <button
+              type="button"
+              class={["suzgec", { etkin: kesfetProfil.acik }]}
+              aria-pressed={kesfetProfil.acik}
+              aria-label={kesfetProfil.acik && gizli ? t("Profilime uygun: profiline uymayan {0} tarif gizli", gizli) : t("Profilime uygun")}
+              onclick={profilSuzgeciDegistir}
+            >
+              <span class="suzgec-ic">{t("Profilime uygun")}</span>
+            </button>
+          {/if}
 
-          <span class="ayrac" aria-hidden="true"></span>
+          {#if kesfet.raf}
+            <button
+              type="button"
+              class="suzgec etkin"
+              aria-label={t("{0} seçimini kaldır", seciliRaf?.ad ?? t("Kategori"))}
+              aria-pressed="true"
+              onclick={kategoriKaldir}
+            >
+              <span class="suzgec-ic">
+                {seciliRaf?.ad ?? t("Kategori")}
+                <Simge ad="kapat" boyut={15} kalinlik={2.2} />
+              </span>
+            </button>
+          {/if}
+
+          {#each SURELER as sure (sure.dk)}
+            <button
+              type="button"
+              class={["suzgec", { etkin: kesfet.sure === sure.dk }]}
+              aria-pressed={kesfet.sure === sure.dk}
+              onclick={(e) => { sureSec(sure.dk); void secimiGoster(e.currentTarget); }}
+            >
+              <span class="suzgec-ic">
+                {sure.ad}
+              </span>
+            </button>
+          {/each}
+
+          {#each SEVIYELER as seviye (seviye)}
+            <button
+              type="button"
+              class={["suzgec", { etkin: kesfet.seviye === seviye }]}
+              aria-pressed={kesfet.seviye === seviye}
+              onclick={(e) => { seviyeSec(seviye); void secimiGoster(e.currentTarget); }}
+            >
+              <span class="suzgec-ic">{t(seviye)}</span>
+            </button>
+          {/each}
+
+          {#each DIYETLER as diyet (diyet)}
+            <button
+              type="button"
+              class={["suzgec", { etkin: kesfet.diyet === diyet }]}
+              aria-pressed={kesfet.diyet === diyet}
+              onclick={(e) => { diyetSec(diyet); void secimiGoster(e.currentTarget); }}
+            >
+              <span class="suzgec-ic">{etiketAdi(diyet)}</span>
+            </button>
+          {/each}
+        </div>
+        {#if secili}
+          <button class="ikon-dugme" aria-label={t("Sonraki")} onclick={() => seridiKaydir(1)}><Simge ad="sag" /></button>
         {/if}
-
-        {#if profilVar}
-          <button
-            type="button"
-            class={["suzgec", { etkin: kesfetProfil.acik }]}
-            aria-pressed={kesfetProfil.acik}
-            aria-label={kesfetProfil.acik && gizli ? t("Profilime uygun: profiline uymayan {0} tarif gizli", gizli) : t("Profilime uygun")}
-            onclick={profilSuzgeciDegistir}
-          >
-            <span class="suzgec-ic">{t("Profilime uygun")}</span>
-          </button>
-
-          <span class="ayrac" aria-hidden="true"></span>
-        {/if}
-
-        {#if kesfet.raf}
-          <button
-            type="button"
-            class="suzgec etkin"
-            aria-label={t("{0} seçimini kaldır", seciliRaf?.ad ?? t("Kategori"))}
-            aria-pressed="true"
-            onclick={kategoriKaldir}
-          >
-            <span class="suzgec-ic">
-              {seciliRaf?.ad ?? t("Kategori")}
-              <Simge ad="kapat" boyut={15} kalinlik={2.2} />
-            </span>
-          </button>
-
-          <span class="ayrac" aria-hidden="true"></span>
-        {/if}
-
-        {#each SURELER as sure (sure.dk)}
-          <button
-            type="button"
-            class={["suzgec", { etkin: kesfet.sure === sure.dk }]}
-            aria-pressed={kesfet.sure === sure.dk}
-            onclick={() => sureSec(sure.dk)}
-          >
-            <span class="suzgec-ic">
-              {sure.ad}
-            </span>
-          </button>
-        {/each}
-
-        <span class="ayrac" aria-hidden="true"></span>
-
-        {#each SEVIYELER as seviye (seviye)}
-          <button
-            type="button"
-            class={["suzgec", { etkin: kesfet.seviye === seviye }]}
-            aria-pressed={kesfet.seviye === seviye}
-            onclick={() => seviyeSec(seviye)}
-          >
-            <span class="suzgec-ic">{t(seviye)}</span>
-          </button>
-        {/each}
-
-        <span class="ayrac" aria-hidden="true"></span>
-
-        {#each DIYETLER as diyet (diyet)}
-          <button
-            type="button"
-            class={["suzgec", { etkin: kesfet.diyet === diyet }]}
-            aria-pressed={kesfet.diyet === diyet}
-            onclick={() => diyetSec(diyet)}
-          >
-            <span class="suzgec-ic">{etiketAdi(diyet)}</span>
-          </button>
-        {/each}
       </div>
-    </header>
+    </div>
 
     <main class="govde">
       {#if !secili}
@@ -355,11 +365,12 @@
                         <Simge ad="sef" boyut={19} kalinlik={1.8} />
                       </span>
                     {/if}
+                    <span class="kategori-sayi mono">{t("{0} tarif", ozet.sayi)}</span>
                   </span>
 
                   <span class="kategori-metin">
                     <span class="kategori-adi uzun-ad">{ozet.raf.ad}</span>
-                    <span class="kategori-sayi mono"> {t("{0} tarif", ozet.sayi)} </span>
+                    {#if ozet.raf.alt}<small>{ozet.raf.alt}</small>{/if}
                   </span>
                 {:else}
                   <span class="kategori-adi uzun-ad">{ozet.raf.ad}</span>
@@ -471,509 +482,207 @@
 </div>
 
 <style>
-  .ekran.kesfet {
-    box-sizing: border-box;
-    padding-top: 0;
-    padding-bottom: calc(var(--menu) + 24px);
-    color: var(--murekkep);
-  }
-
-  .icerik {
-    width: 100%;
-    max-width: 680px;
-    margin-inline: auto;
-  }
-
-  h1,
-  h2,
-  h3,
-  p {
-    margin: 0;
-  }
-
+  .kesfet { padding-bottom: calc(var(--alt) + 24px); }
+  .icerik { max-width: 720px; margin-inline: auto; }
   .ust-alan {
-    position: sticky;
-    z-index: 10;
-    top: 0;
-    padding-top: var(--ust);
-    background: var(--kagit);
-    border-bottom: 1px solid var(--cizgi);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 23px var(--kenar) 17px;
+    background: var(--menu-zemin);
+    color: var(--ters);
   }
-
-  .ust-icerik {
-    padding: 20px var(--kenar) 0;
+  .ust-alan h1 { font-size: 36px; min-width: 0; }
+  .sef-sor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 55%;
+    min-width: 0;
+    padding: 4px 12px;
+    background: var(--baslik-dugme);
+    color: var(--baslik-sure);
+    font-size: 15px;
+    font-weight: 720;
+    border-radius: 24px;
+    text-align: center;
+    line-height: 1.22;
   }
-
+  .ust-icerik { padding: 20px var(--kenar) 2px; }
   .arama {
     display: flex;
-    box-sizing: border-box;
     min-height: 54px;
     align-items: center;
-    gap: 10px;
-    margin-top: 17px;
-    padding: 3px 5px 3px 15px;
-    border: 1px solid var(--cizgi);
-    border-radius: 15px;
-    background: var(--beyaz);
-    transition: border-color var(--hizli) var(--egri);
+    padding: 3px 6px;
+    padding-inline-start: 14px;
+    border-radius: 14px;
+    background: var(--keten);
   }
-
-  .arama:focus-within {
-    border-color: var(--odak);
-    outline: 1px solid var(--odak);
-    outline-offset: 1px;
-  }
-
-  .arama-simge {
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-    color: var(--ikincil);
-  }
-
+  .arama:focus-within { outline: 2px solid var(--odak); }
   .arama input {
-    width: 100%;
+    width: 0;
     min-width: 0;
     min-height: 44px;
     flex: 1;
     padding: 0;
     border: 0;
-    border-radius: 0;
     outline: none;
     appearance: none;
     background: var(--saydam);
-    color: var(--murekkep);
-    font-family: var(--govde);
     font-size: 16px;
-    font-weight: 500;
   }
-
-  .arama input::placeholder {
-    color: var(--ikincil);
-    opacity: 1;
+  .arama input::placeholder { color: var(--ikincil); opacity: 1; }
+  .arama input::-webkit-search-cancel-button { display: none; }
+  .ust-icerik .ikon-dugme {
+    background: var(--sef-satiri);
+    border-radius: 12px;
+    color: var(--marka-yazi);
   }
-
-  .arama input::-webkit-search-cancel-button {
-    display: none;
-  }
-
-  .arama-temizle {
-    flex: 0 0 44px;
-    color: var(--ikincil);
-  }
-
+  .secimler { margin-top: 12px; }
   .suzgecler {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .suzgec {
+    grid-column: span 2;
     display: flex;
-    overflow-x: auto;
+    justify-content: center;
     align-items: center;
+    min-width: 0;
+    padding: 7px 2px;
+    border-radius: 12px;
+    background: var(--keten);
+    font-size: 14px;
+    font-weight: 720;
+    line-height: 1.2;
+    letter-spacing: -.18px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .suzgec-ic { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .suzgec.etkin { background: var(--murekkep); color: var(--kagit); }
+  .suzgecler:not(.profilli) .suzgec:nth-last-child(-n+2) { grid-column: span 3; }
+  .serit { display: flex; gap: 8px; align-items: center; }
+  .serit .suzgecler {
+    display: flex;
+    flex: 1;
+    min-width: 0;
     gap: 8px;
-    padding: 10px var(--kenar) 11px;
-    overscroll-behavior-inline: contain;
-    scroll-padding-inline: var(--kenar);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
-
-  .suzgecler::-webkit-scrollbar {
-    display: none;
+  .serit .suzgecler::-webkit-scrollbar { display: none; }
+  .serit .suzgec {
+    flex: 0 0 calc((100% - 8px) / 2);
+    scroll-snap-align: start;
+    padding-inline: 5px;
   }
-
-  .suzgec {
-    display: inline-flex;
-    min-width: 44px;
-    min-height: 44px;
-    flex: 0 0 auto;
-    align-items: center;
-    padding: 0;
-    border-radius: 22px;
-    color: var(--murekkep);
-    white-space: nowrap;
-  }
-
-  .suzgec-ic {
-    display: inline-flex;
-    box-sizing: border-box;
-    min-height: 39px;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 7px 14px;
-    border: 1px solid var(--cizgi);
-    border-radius: 24px;
-    background: var(--beyaz);
-    font-size: 14px;
-    font-weight: 620;
-    line-height: 1.2;
-    transition:
-      background-color var(--hizli) var(--egri),
-      border-color var(--hizli) var(--egri);
-  }
-
-  .suzgec.etkin .suzgec-ic {
-    border-color: var(--vurgu);
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-  }
-
-  .ayrac {
-    width: 1px;
-    height: 20px;
-    flex: 0 0 1px;
-    margin-inline: 3px;
-    background: var(--cizgi);
-  }
-
-  .govde {
-    padding: 24px var(--kenar) 0;
-  }
-
-  .kategoriler + .sonuclar {
-    margin-top: 34px;
-  }
-
+  .serit .suzgec:focus-visible { outline-offset: -3px; }
+  .govde { padding: 23px var(--kenar) 0; }
+  .kategoriler + .sonuclar { margin-top: 34px; }
   .kategori-izgara {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 20px 14px;
-    margin-top: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 13px;
+    margin-top: 10px;
   }
-
   .kategori {
     display: flex;
-    min-width: 0;
     flex-direction: column;
-    align-items: stretch;
-    padding: 0;
-    border-radius: 14px;
-    color: var(--murekkep);
+    gap: 10px;
+    min-width: 0;
+    border-radius: 16px;
     text-align: start;
   }
-
-  .kategori-resim {
+  .kategori-resim, .tarif-resim {
     position: relative;
     display: block;
     overflow: hidden;
     width: 100%;
-    aspect-ratio: 1.25;
-    border-radius: 14px;
+    height: 124px;
+    border-radius: 15px;
     background: var(--tarif);
   }
-
-  .kapak-yok {
-    display: grid;
-    width: 100%;
-    height: 100%;
-    place-items: center;
-    background: var(--porselen);
-    color: var(--vurgu-yazi);
-  }
-
+  .kapak-yok { display: grid; height: 100%; place-items: center; background: var(--porselen); color: var(--marka-yazi); }
   .okul-simge {
     position: absolute;
-    top: 9px;
-    inset-inline-start: 9px;
+    top: 8px;
+    inset-inline-start: 8px;
     display: grid;
-    width: 33px;
-    height: 33px;
+    width: 32px;
+    height: 32px;
     place-items: center;
     border-radius: 50%;
-    background: var(--beyaz);
-    color: var(--vurgu-yazi);
+    background: var(--kagit);
+    color: var(--marka-yazi);
   }
-
-  .kategori-metin {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 11px 2px 0;
-  }
-
-  .kategori-adi,
-  .tarif-adi {
-    font-family: var(--baslik);
-    font-weight: 550;
-    line-height: 1.18;
-    letter-spacing: -0.027em;
-    overflow-wrap: anywhere;
-  }
-
-  .kategori-adi {
-    font-size: clamp(19px, calc(var(--en) * .05), 20px);
-  }
-
-  .kategori-sayi {
-    color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 530;
-    line-height: 1.3;
-  }
-
-  .kategori.bos {
-    box-sizing: border-box;
-    min-height: 108px;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 15px 14px;
-    border: 1px solid var(--cizgi);
-    background: var(--keten);
-    color: var(--ikincil);
-    opacity: 1;
-    cursor: default;
-  }
-
-  .kategori.bos .kategori-adi {
-    font-size: 18px;
-  }
-
-  .yakinda {
-    font-size: 13px;
-    font-weight: 650;
-    line-height: 1.3;
-  }
-
-  .sonuc-ust {
-    margin-bottom: 5px;
-  }
-
-  .sonuc-baslik-satiri {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .sonuc-baslik-satiri h2 {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .temizle {
-    min-width: 44px;
-    min-height: 44px;
-    flex: 0 0 auto;
-    margin-block: -5px;
-  }
-
-  .raf-alt {
-    margin-top: 6px;
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .sonuc-sayi {
-    margin-top: 6px;
-    color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 560;
-  }
-
-  .tarifler {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .tarif-satiri {
-    display: flex;
-    width: 100%;
-    min-height: 112px;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 0;
-    color: var(--murekkep);
-    text-align: start;
-  }
-
-  .tarif-satiri + .tarif-satiri {
-    border-top: 1px solid var(--cizgi);
-  }
-
-  .tarif-resim {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    width: 84px;
-    height: 84px;
-    flex: 0 0 84px;
-    border-radius: 13px;
-    background: var(--tarif);
-  }
-
-  .yeni {
-    position: absolute;
-    top: 6px;
-    inset-inline-start: 6px;
-    padding: 3px 7px;
-    border-radius: 16px;
-    background: var(--beyaz);
-    color: var(--vurgu-yazi);
-    font-size: 11px;
-    font-weight: 750;
-    line-height: 1.3;
-  }
-
-  .tarif-metin {
-    display: flex;
-    min-width: 0;
-    flex: 1;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .tarif-adi {
-    font-size: 19px;
-  }
-
-  .tarif-alt {
-    overflow: hidden;
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.35;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .tarif-bilgi,
-  .sure {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .tarif-bilgi {
-    flex-wrap: wrap;
-    gap: 5px 6px;
-    margin-top: 2px;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 550;
-    line-height: 1.25;
-  }
-
-  .sure {
-    gap: 4px;
-    white-space: nowrap;
-  }
-
-  .nokta {
-    font-weight: 750;
-  }
-
-  .diyet-etiketi {
-    padding: 3px 7px;
-    border: 1px solid var(--cizgi);
-    border-radius: 14px;
-    color: var(--ikincil);
-    font-size: 11px;
-    font-weight: 650;
-    white-space: nowrap;
-  }
-
-  .yazdir {
+  .kategori-adi, .tarif-adi { display: block; font: 660 19px/1.14 var(--baslik); letter-spacing: -.56px; }
+  .kategori-metin { min-width: 0; }
+  .kategori-metin small { display: block; margin-top: 5px; font-size: 14px; font-weight: 540; line-height: 1.42; color: var(--ikincil); }
+  .kategori:first-child:not(.bos) {
+    grid-column: 1/-1;
     display: grid;
-    width: 100%;
-    gap: 12px;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  .tarifler + .yazdir {
-    margin-top: 24px;
-  }
-
-  .yazdir [role="alert"] {
-    color: var(--tehlike);
-  }
-
-  .bos-sonuc {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    gap: 15px;
     align-items: center;
-    gap: 17px;
-    padding: 28px 0 12px;
-    text-align: center;
-  }
-
-  /* iPhone klavyesi sayfanın altını örter: "şefe yazdır" düğmesi yukarıda kalmalı. */
-  .sonuc-ust.sakli {
-    position: absolute;
-    width: 1px;
-    height: 1px;
     overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    background: var(--sef-satiri);
   }
-
-  .bos-sonuc.yazdirmali {
-    gap: 12px;
-    padding-top: 0;
+  .kategori:first-child .kategori-resim { height: 145px; border-radius: 0; }
+  .kategori:first-child .kategori-metin { padding-block: 10px; padding-inline-end: 12px; }
+  .kategori:first-child .kategori-adi { font-size: 24px; letter-spacing: -.8px; }
+  .kategori:first-child small { color: var(--murekkep); font-size: 15px; }
+  .kategori-sayi, .yeni {
+    position: absolute;
+    inset-inline-start: 7px;
+    bottom: 7px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    background: var(--menu-zemin);
+    color: var(--ters);
+    font-size: 14px;
+    font-weight: 730;
+    line-height: 1.22;
   }
-
-  .bos-cizim {
-    width: 112px;
-    height: auto;
-    color: var(--ikincil);
+  .yeni { padding-block: 4px; color: var(--marka); background: var(--ters); font-size: 13px; font-weight: 790; }
+  .kategori.bos { min-height: 124px; justify-content: space-between; padding: 15px; background: var(--keten); color: var(--ikincil); }
+  .yakinda { font-size: 14px; font-weight: 650; }
+  .sonuc-ust { margin-bottom: 5px; }
+  .sonuc-baslik-satiri { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .temizle { flex-shrink: 0; margin-block: -6px; max-width: 48%; text-decoration: none; }
+  .raf-alt { margin-top: 6px; color: var(--ikincil); font-size: 15px; line-height: 1.42; }
+  .sonuc-sayi { margin-top: 8px; color: var(--marka-yazi); font-size: 15px; font-weight: 710; }
+  .tarif-satiri { display: flex; width: 100%; align-items: center; gap: 13px; padding: 11px 0; text-align: start; }
+  .tarif-satiri + .tarif-satiri { border-top: 2px solid var(--cizgi); }
+  .tarif-resim { flex: 0 0 102px; height: 114px; }
+  .tarif-metin { flex: 1; min-width: 0; }
+  .tarif-alt { display: block; color: var(--ikincil); font-size: 14px; margin-top: 3px; line-height: 1.42; }
+  .tarif-bilgi, .sure { display: flex; align-items: center; gap: 4px; }
+  .tarif-bilgi { flex-wrap: wrap; margin-top: 6px; color: var(--ikincil); font-size: 14px; font-weight: 660; }
+  .sure :global(svg), .diyet-etiketi { color: var(--marka-yazi); }
+  .diyet-etiketi { margin-inline-start: 5px; }
+  .yazdir { display: grid; width: 100%; gap: 12px; text-align: center; }
+  .tarifler + .yazdir { margin-top: 24px; }
+  .yazdir [role="alert"] { color: var(--tehlike); }
+  .bos-sonuc { display: flex; flex-direction: column; align-items: center; gap: 17px; padding: 28px 0 12px; text-align: center; }
+  .sonuc-ust.sakli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bos-sonuc.yazdirmali { gap: 12px; padding-top: 0; }
+  .bos-cizim { width: 112px; height: auto; color: var(--ikincil); }
+  .bos-alt { max-width: 290px; color: var(--ikincil); font-size: 15px; line-height: 1.45; }
+  .bos-sonuc .dugme { min-height: 50px; font-size: 16px; }
+  .dolap-bagi { max-width: 280px; padding: 2px 8px; line-height: 1.5; text-align: center; }
+  @media (max-width: 375px) {
+    .suzgec { font-size: 13.5px; }
+    .ust-alan h1 { font-size: 31px; }
   }
-
-  .bos-sonuc h3 {
-    max-width: 280px;
-  }
-
-  .bos-alt {
-    max-width: 290px;
-    margin: -4px 0 4px;
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  /* Seçili favori süzgecinde kalp dolar. */
-  .suzgec.favori.etkin .suzgec-ic :global(svg) {
-    fill: currentColor;
-  }
-
-  .bos-sonuc .dugme {
-    min-height: 50px;
-    padding-inline: 22px;
-    font-size: 16px;
-  }
-
-  .dolap-bagi {
-    min-height: 44px;
-    max-width: 280px;
-    padding: 2px 8px;
-    line-height: 1.5;
-    text-underline-offset: 3px;
-  }
-
-  @media (max-width: 353px) {
-    .kategori-izgara {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 12px;
-    }
-
-    .kategori.bos {
-      padding-inline: 12px;
-    }
-
-    .tarif-satiri {
-      gap: 12px;
-    }
-  }
-
-  @media (max-height: 500px) {
-    .ust-icerik {
-      padding-top: 10px;
-    }
-
-    .ust-icerik h1 {
-      font-size: 28px;
-    }
-
-    .arama {
-      margin-top: 9px;
-    }
-
-    .suzgecler {
-      padding-block: 5px;
-    }
+  @media (max-width: 349px) {
+    .suzgec { font-size: 13px; }
+    .tarif-resim { flex-basis: 86px; height: 98px; }
+    .kategori:first-child .kategori-adi { font-size: 21px; }
   }
 </style>

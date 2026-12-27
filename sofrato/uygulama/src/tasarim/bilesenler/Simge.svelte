@@ -4,7 +4,7 @@
   let {
     ad,
     boyut = 22,
-    kalinlik = 1.8,
+    kalinlik = 2.4,
   }: { ad?: SimgeAdi; boyut?: number; kalinlik?: number } = $props();
 
   const parcalar: Parca[] = $derived(ad ? SIMGELER[ad] : []);
@@ -19,7 +19,7 @@
   viewBox={kutu}
   fill="none"
   stroke="currentColor"
-  stroke-width={kalinlik}
+  stroke-width={ad === "sesDalgasi" ? 2.1 : kalinlik}
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"

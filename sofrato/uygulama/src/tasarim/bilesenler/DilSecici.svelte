@@ -64,7 +64,7 @@
     z-index: 1;
   }
 
-  .sade { padding: 0; min-height: 46px; }
+  .sade { padding: 0; color: inherit; min-height: 44px; border-radius: 50%; background: var(--dil-zemin); }
   .sade::before { background: none; border: none; }
 
   .dil-secici:not(.sade) > :global(svg:last-of-type) {

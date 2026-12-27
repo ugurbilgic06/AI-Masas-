@@ -1,37 +1,60 @@
 :root {
   color-scheme: light;
 
-  --kagit: #fbf7f0;
-  --beyaz: #fffdf9;
-  --murekkep: #241c17;
-  --ikincil: #706458;
-  --cizgi: #e5dcd0;
-  --soluk: #b9aa99;
-  /* İşaretlenmemiş kutu ve seçim halkası: zeminde en az 3:1 (WCAG 1.4.11). */
+  --kagit: #fff9ef;
+  --beyaz: #fffdf6;
+  --murekkep: #301a14;
+  --ikincil: #634e43;
+  --cizgi: #f2e8da;
+  --soluk: #796556;
   --kontrol-cizgi: #8f8172;
-  --keten: #f2ebe0;
-  --porselen: #fff5df;
+  --keten: #f2e8da;
+  --porselen: #fffdf6;
 
-  --vurgu: #b93e29;
-  --vurgu-yazi: #a33321;
-  --vurgu-zemin: #fae9e1;
-  --marka: #b93e29;
+  --marka: #a33320;
   --marka-yazi: #a33321;
-  --sef-satiri: #f6e8dc;
-  --arama-yazi: #514338;
-  --sure-yazi: #676561;
-  --menu-zemin: #34241d;
+  --sef-satiri: #f8e1cd;
+  --vurgu: var(--marka);
+  --vurgu-yazi: var(--marka-yazi);
+  --vurgu-zemin: var(--sef-satiri);
+  --arama-yazi: var(--murekkep);
+  --sure-yazi: var(--ikincil);
+  --menu-zemin: #301a14;
+  --menu-yazi: #f2dccc;
+  --menu-secili: #ffc3a9;
+  --menu-sayac: #ffc4a6;
+  --espresso: #211411;
+  --kil: #8d2b1b;
+  --somon: #ffb397;
+  --baslik-dugme: #54322a;
+  --baslik-sure: #ffdbc2;
+  --dil-zemin: #493029;
+  --sahne: #9b301f;
+  --sahne-alt: #ffebe0;
+  --kemer: #ffecd8;
+  --kemer-alt: #672112;
+  --kemer-unvan: #674432;
+  --adim-simdi: #d4884d;
   --adim-bos: #c6b9a9;
   --sofra: #963721;
   --sofra-cizgi: #edb49a;
   --tarif: var(--vurgu);
 
-  --basari: #356344;
-  --basari-zemin: #e6efe3;
-  --uyari: #80520e;
-  --uyari-zemin: #fbefd6;
+  --basari: #30583a;
+  --basari-zemin: #e0ead9;
+  --uyari: #703910;
+  --uyari-zemin: #fae6c0;
   --tehlike: #ab3027;
 
+  --canli-kart: #211713;
+  --canli-kumanda: #100d0b;
+  --canli-dugme: #382925;
+  --canli-ozet: #40302a;
+  --canli-plaka: #1c110ef5;
+  --portre-cizgi: #724636;
+  --portre-yazi: #f0cbb5;
+  --canli-bitir: #93281a;
+  --saydam-dugme: #ffffff18;
   --kamera: #17130f;
   --kamera-plaka: #211b16;
   --kamera-yazi: #fffaf2;
@@ -47,7 +70,7 @@
   --saydam: transparent;
   --odak: #9b3523;
   /* Renkli ya da koyu dolgunun üstündeki yazı ve simge: iki görünümde de açık kalır. */
-  --ters: #fffdf9;
+  --ters: #fff7e9;
 
   --baslik: 'Fraunces Variable', Georgia, serif;
   --govde: 'Figtree Variable', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -64,9 +87,7 @@
   --en: calc(100vw - var(--sol) - var(--sag));
   /* Ekranın boyu. Eski WebView (108'den önce) dvh birimini bilmez. */
   --ekran: 100vh;
-  --kenar: clamp(18px, calc(var(--en) * .051), 32px);
-  /* Alt menünün yüksekliği (güvenli alan dahil): sekme ekranları altta bu kadar boşluk bırakır. */
-  --menu: calc(64px + var(--alt));
+  --kenar: clamp(16px, calc(var(--en) * .0556), 20px);
   --egri: cubic-bezier(0.22, 0.75, 0.28, 1);
   --hizli: 120ms;
 }
@@ -77,39 +98,27 @@
   }
 }
 
-/* Gece modu: sıcak, kömür tonlu koyu palet. Kamera ekranı zaten koyu; diğer yüzeyler ona uyar.
-   Tarifin vurgu rengi App.svelte'te bu zemine göre yeniden hesaplanır (vurguRenkleri, koyu). */
 :root[data-gorunum="koyu"] {
   color-scheme: dark;
-
-  --kagit: #16120e;
-  --beyaz: #211b16;
-  --murekkep: #f4ece2;
-  --ikincil: #b9ab9b;
-  --cizgi: #3a3029;
-  --soluk: #7a6c5f;
-  --kontrol-cizgi: #8a7b6d;
-  --keten: #2a231d;
-  --porselen: #2e251e;
-
-  --vurgu: #c8452d;
-  --vurgu-yazi: #f2937a;
-  --vurgu-zemin: #3b221a;
-  --marka: #d9573d;
-  --marka-yazi: #f2937a;
-  --sef-satiri: #32231d;
-  --arama-yazi: var(--murekkep);
-  --sure-yazi: var(--ikincil);
+  --kagit: #211815;
+  --beyaz: #30211d;
+  --murekkep: #fff5e7;
+  --ikincil: #d3bdae;
+  --cizgi: #40302a;
+  --soluk: #ae998c;
+  --kontrol-cizgi: #ae998c;
+  --keten: #40302a;
+  --porselen: #30211d;
+  --marka-yazi: #ffb294;
+  --sef-satiri: #4b3126;
   --adim-bos: var(--soluk);
   --sofra: #7e2f1d;
   --sofra-cizgi: #6a3726;
-
-  --basari: #4f9a64;
-  --basari-zemin: #172419;
-  --uyari: #d9a24a;
-  --uyari-zemin: #33280f;
-  --tehlike: #e5675a;
-
+  --basari: #d0eac0;
+  --basari-zemin: #213527;
+  --uyari: #ffe3b0;
+  --uyari-zemin: #482f1c;
+  --tehlike: #ff9886;
   --perde: rgb(0 0 0 / 62%);
   --odak: #ffb19a;
 }
@@ -141,8 +150,8 @@ body {
   color: var(--murekkep);
   font-family: var(--govde);
   font-size: 16px;
-  font-weight: 450;
-  line-height: 1.45;
+  font-weight: 500;
+  line-height: 1.35;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: var(--saydam);
@@ -192,6 +201,8 @@ textarea {
 }
 
 button {
+  min-width: 44px;
+  min-height: 44px;
   appearance: none;
   padding: 0;
   border: 0;
@@ -267,12 +278,18 @@ hr {
   background: var(--kagit);
   color: var(--murekkep);
   overscroll-behavior-y: contain;
+  overflow-wrap: anywhere;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
 .ekran::-webkit-scrollbar {
   display: none;
+}
+
+/* Yapışkan sekme satırı odaklanan alanı örtmesin. */
+.ekran:is(.mutfak, .kesfet, .hesap, .plan, .dolap) {
+  scroll-padding-block: calc(var(--ust) + 88px) calc(var(--alt) + 12px);
 }
 
 .okuyucu {
@@ -313,16 +330,17 @@ hr {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  min-height: 58px;
-  padding: 14px 20px;
+  min-height: 54px;
+  padding: 13px 16px;
   border: 1px solid var(--vurgu);
   border-radius: 14px;
   background: var(--vurgu);
   color: var(--ters);
   font-size: 17px;
-  font-weight: 720;
-  line-height: 1.25;
-  letter-spacing: -0.018em;
+  font-weight: 780;
+  line-height: 1.2;
+  letter-spacing: -.35px;
+  overflow-wrap: anywhere;
   text-align: center;
 }
 
@@ -378,17 +396,17 @@ hr {
 }
 
 .h1 {
-  font-size: clamp(32px, calc(var(--en) * .087), 46px);
-  font-weight: 550;
-  line-height: 1.07;
-  letter-spacing: -0.045em;
+  font-size: clamp(30px, calc(var(--en) * .09), 35px);
+  font-weight: 690;
+  line-height: 1.06;
+  letter-spacing: -1.6px;
 }
 
 .h2 {
-  font-size: clamp(25px, calc(var(--en) * .068), 33px);
-  font-weight: 550;
-  line-height: 1.13;
-  letter-spacing: -0.035em;
+  font-size: clamp(21px, calc(var(--en) * .062), 24px);
+  font-weight: 690;
+  line-height: 1.06;
+  letter-spacing: -.9px;
 }
 
 .h3 {
@@ -530,28 +548,29 @@ hr {
 .segment {
   display: inline-grid;
   flex: none;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 99px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
   background: var(--keten);
 }
 
 .segment button {
   display: grid;
   place-items: center;
-  min-width: 52px;
+  min-width: 44px;
   min-height: 44px;
   padding: 8px 11px;
   box-sizing: border-box;
   border: 1px solid var(--saydam);
-  border-radius: 99px;
+  border-radius: 11px;
+  overflow-wrap: anywhere;
   background: var(--saydam);
-  color: var(--ikincil);
+  color: var(--murekkep);
   font-family: var(--govde);
-  font-size: 14px;
-  font-weight: 620;
+  font-size: 15px;
+  font-weight: 720;
   line-height: 1.1;
   transition:
     background-color var(--hizli) var(--egri),
@@ -559,18 +578,18 @@ hr {
 }
 
 .segment button.sec {
-  border-color: var(--cizgi);
-  background: var(--beyaz);
-  color: var(--murekkep);
+  border-color: var(--kagit);
+  background: var(--kagit);
+  color: var(--vurgu-yazi);
   font-weight: 720;
 }
 
 .anahtar {
   position: relative;
   display: block;
-  flex: 0 0 51px;
-  width: 51px;
-  height: 31px;
+  flex: 0 0 49px;
+  width: 49px;
+  height: 29px;
   box-sizing: border-box;
   border-radius: 99px;
   background: var(--ikincil);
@@ -579,23 +598,45 @@ hr {
 
 .anahtar i {
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 4px;
+  inset-inline-start: 4px;
   display: block;
-  width: 25px;
-  height: 25px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-  background: var(--beyaz);
+  background: var(--kagit);
   transition: transform var(--hizli) var(--egri);
 }
 
 .anahtar.acik {
-  background: var(--vurgu);
+  background: var(--basari);
 }
 
 .anahtar.acik i {
   transform: translateX(20px);
 }
+
+[dir="rtl"] .anahtar.acik i { transform: translateX(-20px); }
+
+.ust-cubuk.sayfa-cubugu {
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 68px;
+  padding: 12px;
+  background: var(--espresso);
+  color: var(--ters);
+}
+.sayfa-cubugu > .ikon-dugme {
+  background: var(--saydam-dugme);
+  color: inherit;
+}
+.sayfa-cubugu > .sayfa-adi {
+  flex: 1;
+  min-width: 0;
+  font: 650 24px/1.1 var(--baslik);
+  letter-spacing: -.65px;
+}
+.sayfa-cubugu .bag { color: var(--somon); }
 
 @media (prefers-reduced-motion: reduce) {
   *,

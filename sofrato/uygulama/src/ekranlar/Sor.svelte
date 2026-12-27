@@ -1,14 +1,14 @@
 <script lang="ts">
   // Şefe sor: pişirmeden önce şefle sesli sohbet (kamera açılmaz). Şef önerdiği tarifleri ekrana getirir; birine
   // dokununca ya da şef seçince tarif açılır. Şef katalogda olmayan bir yemeği yazdırırsa yazılırken burada beklenir.
-  // Sohbet başka bir nedenle biterse neden, son öneriler ve yeniden sorma yolu kalır. Tasarım: GPT-6.3 Astra (tur 5).
+  // Sohbet başka bir nedenle biterse neden, son öneriler ve yeniden sorma yolu kalır.
   import { onDestroy } from "svelte";
   import { t } from "../dil/dil";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import { oneriyiAc, sohbet, sohbetiKapat, sorBaslat } from "../cekirdek/sohbet.svelte";
-  import { git, hareketAcik, kayit, sureSonucu, tarifBul } from "../cekirdek/uygulama.svelte";
+  import { git, hareketAcik, kayit, kesfeteGit, sureSonucu, tarifBul } from "../cekirdek/uygulama.svelte";
   import { sefBul } from "../icerik/sefler";
   import type { Tarif } from "../icerik/tipler";
 
@@ -22,6 +22,7 @@
   const mikrofonKapali = $derived(!!s && !s.mikrofonAcik);
   const dinliyor = $derived(canli && s?.alt === "dinliyor" && !mikrofonKapali && !kapaniyor);
   const hareket = $derived(hareketAcik());
+  const dalga = [3, 5, 10, 6, 13, 21, 10, 8, 18, 29, 22, 17, 23, 38, 49, 29, 24, 37, 23, 18, 20, 30, 13, 8, 17, 24, 9, 7, 12, 4, 3];
 
   const oneriler = $derived((s ? s.oneriler : sohbet.oneriler).map((id) => tarifBul(id)).filter((p): p is Tarif => !!p));
   /** Öneriler gelince şef küçülür, kartlara yer açılır. */
@@ -82,42 +83,51 @@
       <Simge ad="kapat" boyut={23} kalinlik={2} />
     </button>
     <h1>{t("Şefe sor")}</h1>
-    <span class="denge" aria-hidden="true"></span>
   </header>
 
   <div class="icerik">
     <div class={["akis", { onerili: kucuk }]}>
       <section class="sohbet" aria-label={t("Şefle sohbet")}>
-        <div class="portre">
-          <SefYuzu {sef} boyut={kucuk ? 116 : 168} hareketli={!bitti} konusuyor={konusuyor || !!yaziyor} />
+        <div class="yayin">
+          <div class="kimlik">
+            <div class="portre">
+              <SefYuzu {sef} kemer boyut={kucuk ? 80 : 220} hareketli={!bitti} konusuyor={konusuyor || !!yaziyor} />
+            </div>
+            <h2 class="sef-adi">{sef.ad}</h2>
+            <span>{t("Canlı yapay zekâ şefin")}</span>
+          </div>
+
+          {#if yaziyor}
+            <div class="yazma" role="status" aria-live="polite">
+              <p>{t("{0} tarifini yazıyorum", yaziyor)}</p>
+              <p class="ikincil">{t("Malzemeler ve adımlar birkaç saniyede hazır.")}</p>
+              <span class="ilerleme" aria-hidden="true"><span></span></span>
+            </div>
+          {:else if bitti}
+            <div class="bitis" role="status">
+              <p class="bitis-basligi">{sureGeldi ? t("Dakikaların hazır.") : kota ? t("Canlı şef süren bitti") : t("Sohbet bitti")}</p>
+              {#if !sureGeldi}<p class="ikincil">{sonMetni}</p>{/if}
+            </div>
+          {:else}
+            <div class={["durum", { kapali: mikrofonKapali && !kapaniyor }]} role="status" aria-live="polite">
+              {#if dinliyor || konusuyor}
+                <span class="ses-isareti" aria-hidden="true">
+                  {#each kucuk ? dalga.slice(10, 16) : dalga as boy, i}
+                    <i style:height="{boy}px" style:animation-delay="{-i * .17}s"></i>
+                  {/each}
+                </span>
+              {/if}
+              <span>{durumYazisi}</span>
+            </div>
+          {/if}
         </div>
 
-        <h2 class="sef-adi">{sef.ad}</h2>
-
-        {#if yaziyor}
-          <div class="yazma" role="status" aria-live="polite">
-            <p>{t("{0} tarifini yazıyorum", yaziyor)}</p>
-            <p class="ikincil">{t("Malzemeler ve adımlar birkaç saniyede hazır.")}</p>
-            <span class="ilerleme" aria-hidden="true"><span></span></span>
-          </div>
-        {:else if bitti}
-          <div class="bitis" role="status">
-            <p class="bitis-basligi">{sureGeldi ? t("Dakikaların hazır.") : kota ? t("Canlı şef süren bitti") : t("Sohbet bitti")}</p>
-            {#if !sureGeldi}<p class="ikincil">{sonMetni}</p>{/if}
-          </div>
-        {:else}
-          <div class={["durum", { dinliyor, kapali: mikrofonKapali && !kapaniyor }]} role="status" aria-live="polite">
-            {#if dinliyor}
-              <span class="ses-isareti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            {/if}
-            <span>{durumYazisi}</span>
-          </div>
-
-          <div class="altyazi" bind:this={altyaziAlani} aria-live="polite" aria-atomic="true">
-            {#if s?.altyazi && canli}
+        {#if s && canli && (s.altyazi || !oneriler.length)}
+          <div class={["altyazi", { ipucu: !s.altyazi }]} bind:this={altyaziAlani} aria-live="polite" aria-atomic="true">
+            {#if s.altyazi}
               <p dir="auto">{s.altyazi}</p>
-            {:else if canli && !oneriler.length}
-              <p class="ipucu">{t("Ne canın çektiğini söyle. Örneğin: hafif bir akşam yemeği, elimde tavuk ve pirinç var ya da tatlı bir şey.")}</p>
+            {:else}
+              <p>{t("Ne canın çektiğini söyle. Örneğin: hafif bir akşam yemeği, elimde tavuk ve pirinç var ya da tatlı bir şey.")}</p>
             {/if}
           </div>
         {/if}
@@ -127,7 +137,6 @@
         <section class="oneriler" aria-labelledby="sor-oneriler">
           <div class="bolum-basligi">
             <h2 id="sor-oneriler">{t("Şefin önerileri")}</h2>
-            <span class="baslik-cizgisi" aria-hidden="true"></span>
           </div>
           {#if s}
             <p class="oneri-notu">{t("Birine dokununca tarif açılır, sohbet biter.")}</p>
@@ -168,19 +177,21 @@
           disabled={!canli || kapaniyor}
           onclick={mikrofon}
         >
-          <Simge ad={mikrofonKapali ? "mik-kapali" : "mik"} boyut={26} kalinlik={2} />
+          <Simge ad={mikrofonKapali ? "mik-kapali" : "mik"} boyut={25} kalinlik={2.2} />
+          <span>{mikrofonKapali ? t("Mikrofonu aç") : t("Mikrofonu kapat")}</span>
         </button>
 
-        <div class="ara">
-          {#if konusuyor && !kapaniyor}
-            <button type="button" class="sozunu-kes" onclick={() => s?.sesiKes()}>
-              <Simge ad="dur" boyut={17} kalinlik={2} />
-              <span>{t("Sözünü kes")}</span>
-            </button>
-          {/if}
-        </div>
+        {#if konusuyor && !kapaniyor}
+          <button type="button" class="sozunu-kes" onclick={() => s?.sesiKes()}>
+            <Simge ad="dur" boyut={25} kalinlik={2.2} />
+            <span>{t("Sözünü kes")}</span>
+          </button>
+        {/if}
 
-        <button type="button" class="bitir" onclick={kapat}>{t("Bitir")}</button>
+        <button type="button" class="bitir" onclick={kapat}>
+          <Simge ad="kapat" boyut={25} kalinlik={2.4} />
+          <span>{t("Bitir")}</span>
+        </button>
       </div>
     </footer>
   {:else if bitti}
@@ -193,538 +204,204 @@
           <span>{t("Yeniden sor")}</span>
         </button>
       {/if}
+      {#if !oneriler.length}
+        <button type="button" class="ara" onclick={() => kesfeteGit()}>
+          <Simge ad="ara" boyut={20} />{t("Yemek ara")}
+        </button>
+      {/if}
       <button type="button" class="mutfaga-don" onclick={() => git("mutfak", null)}>{t("Mutfağa dön")}</button>
     </footer>
   {/if}
 </div>
 
 <style>
-  .ekran.sor {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+  .sor {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
+    background: var(--canli-kart);
+    color: var(--ters);
+    --odak: var(--somon);
+    --vurgu-yazi: var(--somon);
   }
-
   .ust {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    flex: none;
+    min-height: 68px;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 12px;
+    background: var(--espresso);
   }
-
-  .ust h1 {
-    margin: 0;
-    font-family: var(--baslik);
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    text-align: center;
-  }
-
-  .denge {
-    inline-size: 44px;
-  }
-
-  button {
-    touch-action: manipulation;
-  }
-
-  button:focus-visible {
-    outline: 3px solid var(--odak);
-    outline-offset: 3px;
-  }
-
+  h1 { font: 650 24px/1.1 var(--baslik); letter-spacing: -.65px; }
+  .kapat { color: inherit; background: var(--saydam-dugme); }
   .icerik {
-    min-block-size: 0;
-    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    overscroll-behavior-y: contain;
+    overscroll-behavior: contain;
     scrollbar-width: none;
   }
-
-  .icerik::-webkit-scrollbar,
-  .altyazi::-webkit-scrollbar {
-    display: none;
-  }
-
-  .akis {
-    display: flex;
-    flex-direction: column;
+  .akis, .sohbet, .yayin, .durum { display: flex; flex-direction: column; }
+  .akis { min-height: 100%; }
+  .sohbet { flex: 1 0 auto; }
+  .yayin {
+    flex: 1 0 auto;
     justify-content: center;
-    min-block-size: 100%;
-    padding-block: 16px 32px;
-    padding-inline: var(--kenar);
-  }
-
-  .akis.onerili {
-    justify-content: flex-start;
-    padding-block: 8px 24px;
-  }
-
-  .sohbet {
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    min-inline-size: 0;
+    gap: 16px;
+    padding: 14px var(--kenar) 22px;
     text-align: center;
+    background: var(--menu-zemin);
   }
-
-  .portre {
-    display: grid;
-    place-items: center;
-    inline-size: 188px;
-    block-size: 188px;
-    border: 1px solid var(--cizgi);
-    border-radius: 50%;
-    background: var(--beyaz);
+  .kimlik { max-width: 100%; }
+  .portre { line-height: 0; margin-bottom: 18px; }
+  .portre :global(.yuz) {
+    --halka: var(--somon);
+    width: 220px;
+    height: 246px;
+    border-radius: 130px 130px 28px 28px;
+    outline: 5px solid var(--portre-cizgi);
   }
-
-  .onerili .portre {
-    inline-size: 132px;
-    block-size: 132px;
-  }
-
-  .sef-adi {
-    margin: 0;
-    margin-block-start: 14px;
-    font-family: var(--baslik);
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-    overflow-wrap: anywhere;
-  }
-
-  .onerili .sef-adi {
-    font-size: 26px;
-    margin-block-start: 10px;
-  }
-
-  .durum {
-    display: flex;
+  .portre :global(img), .portre :global(video) { object-position: 50% 38%; }
+  .sef-adi { font: 690 35px/1.06 var(--baslik); letter-spacing: -1.6px; }
+  .kimlik > span { display: block; margin-top: 5px; color: var(--portre-yazi); }
+  .durum, .bitis-basligi, .yazma > p:first-child {
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-block-size: 24px;
-    margin-block-start: 6px;
-    color: var(--ikincil);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.4;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 720;
+    line-height: 1.35;
+    color: var(--somon);
   }
-
-  .durum.dinliyor,
-  .durum.kapali {
-    color: var(--vurgu-yazi);
-  }
-
+  .durum.kapali, .ikincil { color: var(--portre-yazi); }
+  .ikincil { margin-top: 8px; line-height: 1.42; }
   .ses-isareti {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    inline-size: 23px;
-    block-size: 18px;
+    gap: 4px;
+    height: 54px;
   }
-
-  .ses-isareti i {
-    display: block;
-    inline-size: 2px;
-    block-size: 6px;
-    border-radius: 2px;
-    background: var(--vurgu-yazi);
-  }
-
-  .ses-isareti i:nth-child(2),
-  .ses-isareti i:nth-child(4) {
-    block-size: 11px;
-  }
-
-  .ses-isareti i:nth-child(3) {
-    block-size: 16px;
-  }
-
-  .altyazi {
-    inline-size: 100%;
-    max-inline-size: 32ch;
-    max-block-size: 7.5em;
-    margin-block-start: 20px;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    scrollbar-width: none;
-    font-size: 20px;
-    line-height: 1.5;
-    letter-spacing: -0.012em;
-    overflow-wrap: anywhere;
-  }
-
-  .altyazi p,
-  .yazma p,
-  .bitis p {
-    margin: 0;
-    text-wrap: pretty;
-  }
-
-  .ipucu,
-  .ikincil {
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.5;
-  }
-
-  .onerili .altyazi {
-    margin-block-start: 14px;
-    font-size: 18px;
-  }
-
-  .yazma,
-  .bitis {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    max-inline-size: 30ch;
-    margin-block-start: 18px;
-    font-size: 20px;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-  }
-
-  .bitis-basligi {
-    font-family: var(--baslik);
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-
+  .ses-isareti i { width: 4px; border-radius: 10px; background: currentColor; }
+  .hareket .ses-isareti i { animation: ses .85s ease-in-out infinite alternate; }
+  @keyframes ses { to { transform: scaleY(.55); } }
   .ilerleme {
-    display: flex;
-    align-items: center;
-    inline-size: 128px;
-    block-size: 4px;
-    margin-block-start: 12px;
-    overflow: hidden;
-    border-radius: 4px;
-    background: var(--keten);
-  }
-
-  .ilerleme span {
     display: block;
-    inline-size: 42%;
-    block-size: 100%;
-    margin-inline: auto;
-    border-radius: inherit;
-    background: var(--vurgu);
+    overflow: hidden;
+    height: 6px;
+    margin: 18px auto 0;
+    border-radius: 6px;
+    background: var(--canli-ozet);
   }
-
-  .oneriler {
-    margin-block-start: 26px;
+  .ilerleme span { display: block; width: 45%; height: 100%; background: var(--somon); }
+  .hareket .ilerleme span { animation: yaz 1.4s ease-in-out infinite alternate; }
+  @keyframes yaz { to { transform: translateX(120%); } }
+  .altyazi {
+    padding: 0 var(--kenar);
+    margin-block: 17px;
+    max-height: 5.36em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    font: 560 20px/1.34 var(--baslik);
+    letter-spacing: -.55px;
   }
-
-  .bolum-basligi {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-block-end: 12px;
+  .ipucu {
+    margin-block: 22px;
+    max-height: none;
+    text-align: center;
   }
-
-  .oneri-notu {
-    margin-block: -4px 12px;
-    margin-inline: 0;
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.4;
+  .onerili .sohbet { flex: none; }
+  .onerili .yayin { align-items: stretch; text-align: start; }
+  .onerili .kimlik { display: grid; grid-template-columns: auto 1fr; column-gap: 15px; }
+  .onerili .portre { grid-row: span 2; margin-bottom: 0; }
+  .onerili .portre :global(.yuz) {
+    width: 80px;
+    height: 80px;
+    border-radius: 50% 50% 14px 14px;
+    outline: none;
   }
-
-  .bolum-basligi h2 {
-    flex: none;
-    margin: 0;
-    font-family: var(--baslik);
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-  }
-
-  .baslik-cizgisi {
-    flex: 1;
-    block-size: 1px;
-    background: var(--cizgi);
-  }
-
-  .tarifler {
-    display: grid;
-    gap: 10px;
-  }
-
+  .onerili .sef-adi { align-self: end; }
+  .onerili .durum { flex-direction: row; font-size: 17px; }
+  .onerili .ses-isareti { height: 24px; }
+  .onerili .ses-isareti i { max-height: 24px; }
+  .onerili .altyazi { max-height: 4.02em; }
+  .oneriler { padding: 12px var(--kenar) 20px; }
+  .bolum-basligi h2 { font: 690 25px/1.06 var(--baslik); letter-spacing: -.9px; }
+  .oneri-notu { margin: 7px 0 12px; color: var(--kamera-ikincil); font-size: 15px; }
   .tarif {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr) 20px;
+    display: flex;
     align-items: center;
     gap: 13px;
-    inline-size: 100%;
-    min-block-size: 96px;
-    padding-block: 10px;
-    padding-inline: 10px 13px;
-    border: 1px solid var(--cizgi);
-    border-radius: 17px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    text-align: start;
+    width: 100%;
+    padding: 11px 0;
   }
-
-  .tarif:not(:disabled):active {
-    background: var(--keten);
+  .tarif + .tarif { border-top: 2px solid var(--canli-ozet); }
+  .gorsel { flex: 0 0 67px; height: 63px; overflow: hidden; border-radius: 13px; }
+  .tarif-bilgisi { flex: 1; min-width: 0; }
+  .tarif-basligi { font: 680 19px/1.15 var(--baslik); letter-spacing: -.45px; }
+  .tarif-meta, .sure { display: flex; align-items: center; gap: 6px; }
+  .tarif-meta { flex-wrap: wrap; margin-top: 4px; color: var(--kamera-ikincil); font-size: 14px; }
+  .nokta { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+  .ileri { color: var(--somon); }
+  .alt-cubuk {
+    flex: none;
+    padding: 18px 16px calc(18px + var(--alt));
+    background: var(--canli-kumanda);
   }
-
-  .tarif:disabled {
-    opacity: 0.6;
-  }
-
-  .gorsel {
-    position: relative;
-    display: block;
-    inline-size: 76px;
-    block-size: 76px;
-    overflow: hidden;
-    border-radius: 11px;
-    background: var(--keten);
-  }
-
-  .tarif-bilgisi {
+  .kontroller { display: flex; gap: 5px; }
+  .kontroller button {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 7px;
-    min-inline-size: 0;
-  }
-
-  .tarif-basligi {
-    display: -webkit-box;
-    overflow: hidden;
-    font-family: var(--baslik);
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.23;
-    letter-spacing: -0.015em;
-    overflow-wrap: anywhere;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-
-  .tarif-meta {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 5px 8px;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 550;
-    line-height: 1.3;
-  }
-
-  .sure {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .nokta {
-    flex: none;
-    inline-size: 3px;
-    block-size: 3px;
-    border-radius: 50%;
-    background: var(--soluk);
-  }
-
-  .ileri {
-    display: inline-flex;
-    color: var(--ikincil);
-  }
-
-  .alt-cubuk {
-    padding-block: 12px calc(14px + var(--alt));
-    padding-inline: var(--kenar);
-    border-block-start: 1px solid var(--cizgi);
-    background: var(--kagit);
-  }
-
-  .kontroller {
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr) minmax(64px, auto);
-    align-items: center;
-    gap: 8px;
-  }
-
-  .mikrofon {
-    display: grid;
-    place-items: center;
-    inline-size: 60px;
-    block-size: 60px;
-    padding: 0;
-    border: 1px solid var(--cizgi);
-    border-radius: 50%;
-    background: var(--beyaz);
-    color: var(--murekkep);
-  }
-
-  .mikrofon.kapali {
-    border-color: var(--vurgu-zemin);
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-  }
-
-  .mikrofon:not(:disabled):active {
-    background: var(--keten);
-  }
-
-  .mikrofon:disabled {
-    opacity: 0.5;
-  }
-
-  .ara {
-    display: flex;
-    justify-content: center;
-    min-inline-size: 0;
-  }
-
-  .sozunu-kes,
-  .bitir,
-  .mutfaga-don {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-block-size: 48px;
-    padding-block: 10px;
-    border: 0;
-    border-radius: 14px;
-    background: var(--saydam);
-    font-size: 16px;
-    font-weight: 650;
-    line-height: 1.3;
-  }
-
-  .sozunu-kes {
-    gap: 7px;
-    padding-inline: 14px;
-    background: var(--keten);
-    color: var(--murekkep);
+    flex: 1 1 0;
+    min-width: 44px;
+    gap: 6px;
     font-size: 15px;
+    font-weight: 720;
+    line-height: 1.35;
+    text-align: center;
   }
-
-  .sozunu-kes:active {
-    background: var(--cizgi);
+  .kontroller button :global(svg) {
+    width: 61px;
+    height: 61px;
+    padding: 18px;
+    border-radius: 50%;
+    background: var(--canli-dugme);
   }
-
-  .bitir {
-    padding-inline: 12px;
-    color: var(--vurgu-yazi);
+  .kontroller .bitir :global(svg), .kontroller .kapali :global(svg) { background: var(--marka); }
+  .kontroller .sozunu-kes :global(svg) { background: var(--somon); color: var(--espresso); }
+  .kontroller button:disabled { opacity: .6; }
+  .bitis-eylemleri { display: grid; gap: 4px; }
+  .ara { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--somon); }
+  .ara, .mutfaga-don { min-height: 44px; font-size: 15px; font-weight: 680; text-align: center; }
+  @media (max-height: 740px) {
+    .ust { min-height: 56px; padding-block: 6px; }
+    .portre :global(.yuz) { width: 156px; height: 168px; }
+    .portre { margin-bottom: 10px; }
+    .yayin { gap: 10px; padding-block: 12px; }
+    .sef-adi { font-size: 29px; }
+    .ses-isareti { height: 38px; transform: scale(.8); }
+    .durum { gap: 5px; font-size: 18px; }
+    .altyazi { margin-block: 9px; font-size: 16px; }
+    .ipucu { margin-block: 12px; font-size: 17px; }
+    .alt-cubuk { padding: 10px 8px calc(10px + var(--alt)); }
+    .kontroller button :global(svg) { width: 47px; height: 47px; padding: 11px; }
+    .onerili .kimlik { column-gap: 9px; }
+    .onerili .portre :global(.yuz) { width: 53px; height: 61px; }
+    .onerili .sef-adi { font-size: 24px; }
+    .onerili .kimlik > span, .oneri-notu { margin-top: 0; font-size: 14px; }
+    .onerili .yayin, .oneriler { padding: 9px 14px; }
+    .onerili .durum { font-size: 15px; }
+    .bolum-basligi h2 { font-size: 22px; }
+    .tarif { padding: 5px 0; gap: 8px; }
+    .tarif-basligi { font-size: 17px; }
+    .gorsel { flex-basis: 48px; height: 48px; }
   }
-
-  .bitir:active {
-    background: var(--vurgu-zemin);
-  }
-
-  .bitis-eylemleri {
-    display: grid;
-    gap: 4px;
-  }
-
-  .mutfaga-don {
-    inline-size: 100%;
-    padding-inline: 16px;
-    color: var(--ikincil);
-  }
-
-  .mutfaga-don:active {
-    background: var(--keten);
-  }
-
-  /* Hareket: uygulamada açık ve telefon "hareketi azalt" demiyorsa. */
-  .hareket .tarif,
-  .hareket .mikrofon,
-  .hareket .bitir,
-  .hareket .sozunu-kes,
-  .hareket .mutfaga-don {
-    transition:
-      background-color 150ms ease,
-      transform 150ms ease;
-  }
-
-  .hareket .tarif:not(:disabled):active,
-  .hareket .mikrofon:not(:disabled):active {
-    transform: scale(0.98);
-  }
-
-  .hareket .tarif,
-  .hareket .bolum-basligi {
-    animation: belirme 320ms ease-out both;
-  }
-
-  .hareket .tarif:nth-child(2) {
-    animation-delay: 45ms;
-  }
-
-  .hareket .tarif:nth-child(3) {
-    animation-delay: 90ms;
-  }
-
-  .hareket .tarif:nth-child(4) {
-    animation-delay: 135ms;
-  }
-
-  .hareket .ses-isareti i {
-    animation: dinleme 1.3s ease-in-out infinite alternate;
-  }
-
-  .hareket .ses-isareti i:nth-child(2) {
-    animation-delay: -0.6s;
-  }
-
-  .hareket .ses-isareti i:nth-child(3) {
-    animation-delay: -1s;
-  }
-
-  .hareket .ses-isareti i:nth-child(4) {
-    animation-delay: -0.3s;
-  }
-
-  .hareket .ses-isareti i:nth-child(5) {
-    animation-delay: -0.8s;
-  }
-
-  .hareket .ilerleme span {
-    animation: ilerle 1.7s ease-in-out infinite alternate;
-  }
-
-  @keyframes belirme {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes dinleme {
-    from {
-      transform: scaleY(0.55);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-
-  @keyframes ilerle {
-    from {
-      transform: translateX(-69%);
-    }
-    to {
-      transform: translateX(69%);
-    }
+  @media (max-width: 359px), (max-height: 640px) {
+    .kontroller button { font-size: 14px; }
+    .ipucu { font-size: 16px; margin-block: 10px; }
+    .portre :global(.yuz) { width: 136px; height: 148px; }
+    .yayin { gap: 7px; }
   }
 </style>

@@ -69,7 +69,7 @@ async function tur(gorunum) {
   const kaydir = (secici, pay = 90) =>
     s(([q, p]) => {
       const e = document.querySelector(q);
-      const k = e?.closest(".tarif-icerik, .kaydir, .ekran");
+      const k = e?.closest(".tarif-icerik, .ekran");
       if (e && k) k.scrollTo(0, Math.max(0, k.scrollTop + e.getBoundingClientRect().top - p));
     }, [secici, pay]);
   const PISIR = /Şefle pişir|adımdan devam et|Yeniden/;
@@ -95,12 +95,12 @@ async function tur(gorunum) {
   await kutular.nth(2).click();
   await page.locator(".ekipmanlar button").first().click().catch(() => {});
   await bekle(300);
-  await s(() => document.querySelector(".kaydir")?.scrollTo(0, 0));
+  await page.locator(".ekran.hazirlik").evaluate((e) => e.scrollTo(0, 0));
   await bekle(200);
   await cek("03-hazirlik-ust");
   await kaydir(".ekipmanlar", 420);
   await cek("03-hazirlik");
-  await s(() => document.querySelector(".kaydir")?.scrollTo(0, 99999));
+  await page.locator(".ekran.hazirlik").evaluate((e) => e.scrollTo(0, e.scrollHeight));
   await cek("04-hazirlik-alt");
 
   // Şef seçimi paneli

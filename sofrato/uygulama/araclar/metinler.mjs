@@ -135,9 +135,9 @@ function anahtarlar() {
     gez(kaynak);
   };
   for (const f of dosyalar(SRC, [".ts", ".svelte"])) {
-    if (f.includes(`${"/"}dil${"/"}`)) continue;
+    const yer = relative(SRC, f).replaceAll("\\", "/");
+    if (yer.startsWith("dil/")) continue;
     const kod = readFileSync(f, "utf8");
-    const yer = relative(SRC, f);
     if (f.endsWith(".ts")) tara(kod, yer);
     else {
       // Svelte ağacı betikleri ve biçimdeki her ifadeyi ESTree olarak taşır: t("...") ve m("...") çağrılarını doğrudan bulur.

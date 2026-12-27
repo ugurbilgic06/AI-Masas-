@@ -178,7 +178,7 @@
             role="timer"
             aria-label={d.hal === "bekliyor" ? t("Süre durdu, kalan {0}", kalanSure) : t("Kalan süre {0}", kalanSure)}
           >
-            <Simge ad={d.hal === "bekliyor" ? "duraklat" : "saat"} boyut={19} kalinlik={2} />
+            <Simge ad={d.hal === "bekliyor" ? "duraklat" : "saat"} boyut={17} kalinlik={2} />
             <span dir="ltr">{kalanSure}</span>
           </div>
         {/if}
@@ -190,15 +190,15 @@
           aria-label={t("Kamerayı çevir")}
           onclick={() => d.kameraCevir()}
         >
-          <Simge ad="cevir" boyut={27} kalinlik={1.9} />
+          <Simge ad="cevir" boyut={20} kalinlik={2.2} />
         </button>
 
         <button
-          class="kamera-dugme"
+          class="kamera-dugme sonlandir"
           aria-label={t("Pişirmeyi bitir")}
           onclick={bitir}
         >
-          <Simge ad="kapat" boyut={28} kalinlik={2} />
+          <Simge ad="dur" boyut={18} kalinlik={2.4} />{t("Bitir")}
         </button>
       </div>
     </div>
@@ -246,28 +246,32 @@
           </div>
         {/if}
 
-        <div class="altyazi-alani" aria-live="polite" aria-atomic="true">
-          {#if d.yakinSayim <= 0 && d.altyazi && d.hal === "canli"}
-            <div
-              class="altyazi"
-              transition:fade={{ duration: gecis }}
-            >
-              <div class="altyazi-kimlik">
-                <SefYuzu
-                  {sef}
-                  boyut={32}
-                  koyu={true}
-                  hareketli={false}
-                />
-                <span class="altyazi-etiket">{sef.ad}</span>
+        {#if d.basladi && d.hal !== "bekliyor" && d.yakinSayim <= 0}
+          <div class="ses-karti">
+            <SefYuzu {sef} boyut={51} {konusuyor} koyu hareketli={!prefersReducedMotion.current} />
+            <div class="ses-icerik">
+              <div class={["durum", { kapali: !d.mikrofonAcik && !konusuyor, konusuyor }]} role="status">
+                <span>{durumYazisi}</span>
+                {#if baglaniyor || d.alt === "bakiyor"}
+                  <Dalga hal={baglaniyor ? "baglaniyor" : d.alt} />
+                {:else}
+                  <span class="dalga" aria-hidden="true">
+                    {#each [7, 15, 23, 10, 19, 9] as boy, i}
+                      <i style:height="{boy}px" style:animation-delay="{-i * .17}s"></i>
+                    {/each}
+                  </span>
+                {/if}
               </div>
-
-              <div class="altyazi-kirp">
-                <span class="altyazi-metin" dir="auto">{d.altyazi}</span>
+              <div class="altyazi-alani" aria-live="polite" aria-atomic="true">
+                {#if d.altyazi && d.hal === "canli"}
+                  <div class="altyazi" transition:fade={{ duration: gecis }}>
+                    <span class="altyazi-metin" dir="auto">{d.altyazi}</span>
+                  </div>
+                {/if}
               </div>
             </div>
-          {/if}
-        </div>
+          </div>
+        {/if}
       </div>
     </div>
   </div>
@@ -287,7 +291,7 @@
         <div class="hazirlik-baslik">
           <h1>{t("Tezgâhını hazırla")}</h1>
 
-          {#if !d.serbest}
+          {#if !d.serbest && d.kisi > 0}
             <span class="kisi mono">{t("{0} kişilik", d.kisi)}</span>
           {/if}
         </div>
@@ -495,37 +499,6 @@
       </div>
     {:else}
       <div class="sayfa-icerik ders" bind:this={dersIcerik}>
-        <div class="durum-satir">
-          <div
-            class={[
-              "durum",
-              {
-                kapali: !d.mikrofonAcik && !konusuyor,
-                konusuyor
-              }
-            ]}
-            role="status"
-          >
-            <SefYuzu
-              {sef}
-              boyut={36}
-              {konusuyor}
-              hareketli={!prefersReducedMotion.current}
-            />
-
-            <Dalga hal={baglaniyor ? "baglaniyor" : d.alt} />
-
-            <span>{durumYazisi}</span>
-          </div>
-
-          {#if !d.serbest && adim?.hedef}
-            <span class="hedef">
-              <Simge ad="bayrak" boyut={16} kalinlik={2} />
-              <span>{adim.hedef}</span>
-            </span>
-          {/if}
-        </div>
-
         <div class="kart-yuvasi">
           {#key d.ilerleme.adim}
             <div
@@ -541,13 +514,18 @@
                 </p>
               {/if}
               <div class="ders-baslik-grubu">
-                <h1 class="ders-baslik">
-                  {d.acil
-                    ? acilEtiketi(d.tarif.acil)
-                    : d.serbest
-                      ? t("Serbest pişirme")
-                      : adim?.baslik ?? d.tarif.baslik}
-                </h1>
+                <div>
+                  <h1 class="ders-baslik">
+                    {d.acil
+                      ? acilEtiketi(d.tarif.acil)
+                      : d.serbest
+                        ? t("Serbest pişirme")
+                        : adim?.baslik ?? d.tarif.baslik}
+                  </h1>
+                  {#if !d.serbest && adim?.hedef}
+                    <p class="hedef">{adim.hedef}</p>
+                  {/if}
+                </div>
 
                 {#if !d.serbest && adim}
                   <div class="ders-foto">
@@ -555,19 +533,13 @@
                       tarif={d.tarif}
                       sira={d.ilerleme.adim}
                       tur="kucuk"
+                      buyutec
                       baslik={adim.baslik}
                       ac={d.gosterim?.n === d.ilerleme.adim ? d.gosterim.s : 0}
                     />
                   </div>
                 {/if}
               </div>
-
-              {#if !d.serbest && yemek?.malzemeler.length}
-                <button class="malzeme-ozeti" onclick={() => panelAc("adimlar")}>
-                  <MalzemeListesi tarif={yemek} kisi={d.tarif.sofra?.kisi ?? d.kisi} kisa />
-                  <Simge ad="sag" boyut={18} />
-                </button>
-              {/if}
 
               {#if d.not}
                 <div class="sef-notu" aria-live="polite">
@@ -587,6 +559,17 @@
                 </p>
               {/if}
 
+              {#if !d.serbest && yemek?.malzemeler.length}
+                {const kisi = $derived(d.tarif.sofra?.kisi ?? d.kisi)}
+                <button class="malzeme-ozeti" onclick={() => panelAc("adimlar")}>
+                  <Simge ad="liste" boyut={22} kalinlik={2.3} />
+                  <span>
+                    <b>{t("Malzemeler")}{#if kisi > 0}{", "}{t("{0} kişilik", kisi)}{/if}</b>
+                    <MalzemeListesi tarif={yemek} {kisi} kisa />
+                  </span>
+                  <Simge ad="sag" boyut={17} />
+                </button>
+              {/if}
 
               {#if oneri}
                 {const zaman = $derived(oneri)}
@@ -646,14 +629,14 @@
               : d.mikrofonAcik
                 ? "mik"
                 : "mik-kapali"}
-            boyut={29}
+            boyut={24}
             kalinlik={1.9}
           />
           <!-- Üç hâlin yazısı da ölçülür: hâl değişince yazıların boyu oynamaz. -->
           <span class="haller">
             <span class={{ gizli: !konusuyor }}>{t("Sözünü kes")}</span>
-            <span class={{ gizli: konusuyor || !d.mikrofonAcik }}>{t("Dinliyor")}</span>
-            <span class={{ gizli: konusuyor || d.mikrofonAcik }}>{t("Mikrofon kapalı")}</span>
+            <span class={{ gizli: konusuyor || !d.mikrofonAcik }}>{t("Sessize al")}</span>
+            <span class={{ gizli: konusuyor || d.mikrofonAcik }}>{t("Mikrofonu aç")}</span>
           </span>
         </button>
 
@@ -662,7 +645,7 @@
           disabled={d.hal !== "canli" || d.yakinSayim > 0}
           onclick={() => d.yakindanBak()}
         >
-          <Simge ad="yakin" boyut={29} kalinlik={1.9} />
+          <Simge ad="yakin" boyut={24} kalinlik={1.9} />
           <span>{t("Yakından bak")}</span>
         </button>
 
@@ -671,13 +654,13 @@
             class="kumanda-dugme"
             onclick={() => panelAc("adimlar")}
           >
-            <Simge ad="liste" boyut={29} kalinlik={1.9} />
+            <Simge ad="defter" boyut={24} kalinlik={1.9} />
             <span>{t("Tarif")}</span>
           </button>
         {/if}
 
         <button class="kumanda-dugme" onclick={() => d.durdur()}>
-          <Simge ad="duraklat" boyut={29} kalinlik={2.6} />
+          <Simge ad="duraklat" boyut={24} kalinlik={2.6} />
           <span>{t("Durdur")}</span>
         </button>
       </div>
@@ -695,21 +678,24 @@
     overflow: hidden;
     padding: 0 var(--sag) 0 var(--sol);
     background: var(--kamera);
-    color: var(--murekkep);
+    color: var(--ters);
     font-family: var(--govde);
     isolation: isolate;
+    overflow-wrap: anywhere;
+    --odak: var(--somon);
+    --kagit: var(--canli-kart);
+    --murekkep: var(--ters);
+    --ikincil: var(--kamera-ikincil);
+    --keten: var(--canli-ozet);
+    --cizgi: var(--kamera-cizgi);
+    --beyaz: var(--canli-dugme);
+    --vurgu-yazi: var(--somon);
+    --vurgu-zemin: var(--canli-ozet);
   }
 
   .canli,
   .canli * {
     box-sizing: border-box;
-  }
-
-  .canli h1,
-  .canli p,
-  .canli ul {
-    margin-block: 0;
-    margin-inline: 0;
   }
 
   .canli button {
@@ -744,37 +730,35 @@
     position: relative;
     isolation: isolate;
     display: flex;
-    flex: 1 0 auto;
+    flex: 1 0 0;
     flex-direction: column;
-    min-block-size: 40%;
-    max-block-size: calc(100% - var(--alt) - 180px);
+    min-block-size: min(300px, 42%);
     min-inline-size: 0;
-    padding-block-start: calc(var(--ust) + 8px);
-    padding-block-end: 12px;
-    padding-inline: clamp(12px, calc(var(--en) * .034), 24px);
+    padding: calc(var(--ust) + 15px) 15px 15px;
     background: var(--kamera);
     color: var(--kamera-yazi);
   }
 
   /* Görüntü yandaki sistem şeridinin altına da uzar; düğmeler ve yazılar şeridin dışında kalır. */
-  .vizor video,
+  .vizor > video,
   .flas {
     position: absolute;
     inset: 0 calc(-1 * var(--sag)) auto calc(-1 * var(--sol));
     inline-size: calc(100% + var(--sol) + var(--sag));
     max-inline-size: none;
-    block-size: calc(100% + 28px);
+    block-size: 100%;
     pointer-events: none;
   }
 
-  .vizor video {
+  .vizor > video {
     z-index: -2;
     display: block;
     object-fit: cover;
+    object-position: 50% 44%;
     background: var(--kamera);
   }
 
-  .vizor video.ayna {
+  .vizor > video.ayna {
     transform: scaleX(-1);
   }
 
@@ -795,139 +779,45 @@
     pointer-events: none;
   }
 
-  .kamera-ust,
-  .plakalar,
-  /* Kamerayı çevir ile bitir arasında geniş boşluk: ıslak elle yanlışlıkla bitirilmesin. */
-  .kamera-dugmeleri {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-
   .kamera-ust {
     flex: none;
-    justify-content: space-between;
-    min-inline-size: 0;
-  }
-
-  .plakalar {
-    min-inline-size: 0;
-    gap: 8px;
-  }
-
-  .kamera-dugmeleri {
-    flex: none;
-  }
-
-  .plaka,
-  .adim-halkasi,
-  .kamera-dugme {
-    background: var(--kamera-plaka);
-    color: var(--kamera-yazi);
-    border: 1px solid var(--kamera-cizgi);
-  }
-
-  .plaka {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .plakalar, .kamera-dugmeleri { display: contents; }
+  .plaka, .adim-halkasi, .kamera-dugme, .ses-karti {
+    display: flex;
     justify-content: center;
-    gap: 7px;
-    min-block-size: 46px;
-    padding-block: 7px;
-    padding-inline: 12px;
-    border-radius: 32px;
-  }
-
-  .serbest-plakasi {
-    min-inline-size: 0;
-    padding-inline: 9px;
-    font-size: 15px;
+    align-items: center;
+    gap: 5px;
+    background: var(--canli-plaka);
+    color: var(--ters);
+    border-radius: 25px;
     font-weight: 750;
+    font-variant-numeric: tabular-nums;
     line-height: 1.15;
-    text-align: center;
-    /* anywhere "Emergency chef" yazısını kelimenin ortasından bölüyordu (iPhone 17, İngilizce). */
-    overflow-wrap: break-word;
   }
-
+  .plaka, .kamera-dugme { min-height: 44px; padding: 7px 12px; }
+  .serbest-plakasi { font-size: 14px; border-radius: 14px; text-align: center; }
   .adim-halkasi {
     position: relative;
-    display: grid;
     flex: none;
-    place-items: center;
-    inline-size: 60px;
-    block-size: 60px;
+    inline-size: 57px;
+    block-size: 57px;
     border-radius: 50%;
   }
-
-  .adim-halkasi svg {
-    position: absolute;
-    inset-block: 0;
-    inset-inline: 0;
-    inline-size: 100%;
-    block-size: 100%;
-  }
-
-  .halka-iz {
-    stroke: var(--kamera-cizgi);
-  }
-
-  .halka-dolu {
-    stroke: var(--kamera-vurgu);
-  }
-
-  .halka-sayi {
-    display: inline-flex;
-    align-items: baseline;
-    justify-content: center;
-    font-family: var(--mono);
-    font-size: 16px;
-    font-weight: 650;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .halka-sayi strong {
-    font-size: 21px;
-    font-weight: 800;
-  }
-
-  .halka-sayi span {
-    color: var(--kamera-ikincil);
-  }
-
-  .adim-halkasi.uzun .halka-sayi {
-    font-size: 13px;
-  }
-
-  .adim-halkasi.uzun .halka-sayi strong {
-    font-size: 16px;
-  }
-
-  .sure {
-    flex: none;
-    font-family: var(--mono);
-    font-size: 26px;
-    font-weight: 750;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .sure.son {
-    color: var(--kamera-tehlike);
-    border-color: var(--kamera-tehlike);
-  }
-
-  .kamera-dugme {
-    display: grid;
-    flex: none;
-    place-items: center;
-    inline-size: 54px;
-    block-size: 54px;
-    padding-block: 0;
-    padding-inline: 0;
-    border-radius: 50%;
-  }
+  .adim-halkasi svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .halka-iz { stroke: var(--kamera-cizgi); }
+  .halka-dolu { stroke: var(--somon); }
+  .halka-sayi { font-size: 15px; font-weight: 780; }
+  .halka-sayi strong { font-weight: inherit; }
+  .adim-halkasi.uzun .halka-sayi { font-size: 13px; }
+  .sure { white-space: nowrap; flex: none; }
+  .kamera-dugme:not(.sonlandir) { flex: 0 0 44px; padding: 0; }
+  .sure.son, .sonlandir { background: var(--canli-bitir); }
+  .sonlandir { min-width: 44px; text-align: center; }
 
   .kamera-katmani {
     display: flex;
@@ -1006,72 +896,50 @@
   }
 
   .sayim-metin {
-    font-size: 21px;
-    font-weight: 750;
+    font-size: 17px;
+    font-weight: 780;
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
 
-  /* Altyazı: taşan satırlar metnin başından kırpılır. */
-
-  .altyazi-alani {
-    min-inline-size: 0;
+  .ses-karti {
+    align-items: center;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: 8px;
+    gap: 12px;
+    padding-block: 8px;
+    padding-inline: 8px 15px;
+    border-radius: 22px;
   }
-
+  .ses-karti :global(.yuz) { border: 0; outline: 0; }
+  .ses-icerik { min-width: 0; }
+  .durum {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 11px;
+    font-size: 17px;
+    font-weight: 720;
+  }
+  .durum :global(svg), .dalga { color: var(--somon); }
+  .dalga { display: inline-flex; gap: 3px; align-items: center; }
+  .dalga i { width: 3px; background: currentColor; border-radius: 8px; }
+  .konusuyor .dalga i { animation: ses .74s ease-in-out infinite alternate; }
+  .kapali .dalga { opacity: .4; }
+  @keyframes ses { to { transform: scaleY(.4); } }
   .altyazi {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-block-start: 8px;
-    padding-block: 11px;
-    padding-inline: 13px 16px;
-    border: 1px solid var(--kamera-cizgi);
-    border-radius: 22px;
-    border-end-start-radius: 8px;
-    background: var(--altyazi);
-    color: var(--kamera-yazi);
-  }
-
-  .altyazi-kimlik {
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-inline-size: 40px;
-    max-inline-size: 70px;
-  }
-
-  .altyazi-etiket {
-    color: var(--altyazi-etiket);
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.15;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  .altyazi-kirp {
-    display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
     justify-content: flex-end;
-    min-inline-size: 0;
-    max-block-size: 3.96em;
+    max-block-size: 4.26em;
+    margin-top: 5px;
     overflow: hidden;
-    font-size: clamp(19px, calc(var(--en) * .051), 23px);
-    font-weight: 600;
-    line-height: 1.32;
+    font-size: 16px;
+    font-weight: 520;
+    line-height: 1.42;
   }
-
-  .altyazi-metin {
-    flex: none;
-    inline-size: 100%;
-    text-align: start;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-  }
+  .altyazi-metin { flex: none; white-space: pre-line; }
 
   /* Alt yüzey ve sabit eylemler */
 
@@ -1082,13 +950,14 @@
     flex: 0 1 auto;
     flex-direction: column;
     min-block-size: 0;
-    max-block-size: 60%;
+    max-block-size: calc(100% - min(300px, 42%));
     min-inline-size: 0;
     overflow: hidden;
-    border-start-start-radius: 28px;
-    border-start-end-radius: 28px;
     background: var(--kagit);
   }
+
+  .sayfa.hazirlik { overflow-y: auto; }
+  .sayfa-icerik.hazirlik-icerik, .sayfa-icerik.mola { flex-shrink: 0; }
 
   .sayfa-icerik {
     flex: 1 1 auto;
@@ -1122,15 +991,15 @@
     gap: 11px;
     inline-size: 100%;
     block-size: auto;
-    min-block-size: 66px;
+    min-block-size: 54px;
     padding-block: 12px;
     padding-inline: 16px;
     border: 1px solid var(--vurgu);
-    border-radius: 19px;
+    border-radius: 14px;
     background: var(--vurgu);
     color: var(--ters);
-    font-size: 21px;
-    font-weight: 750;
+    font-size: 17px;
+    font-weight: 780;
     line-height: 1.2;
     white-space: normal;
     text-align: center;
@@ -1155,7 +1024,7 @@
   .hazirlik-baslik h1 {
     min-inline-size: 0;
     font-family: var(--baslik);
-    font-size: clamp(28px, calc(var(--en) * .077), 36px);
+    font-size: 25px;
     font-weight: 620;
     line-height: 1.12;
     overflow-wrap: anywhere;
@@ -1259,7 +1128,7 @@
     display: grid;
     flex: none;
     place-items: center;
-    color: var(--basari);
+    color: var(--somon);
   }
 
   .ses-cubugu {
@@ -1275,7 +1144,7 @@
     display: block;
     block-size: 100%;
     border-radius: inherit;
-    background: var(--basari);
+    background: var(--somon);
   }
 
   .sure-notu {
@@ -1326,7 +1195,7 @@
     margin-block: 12px;
     color: var(--murekkep);
     font-family: var(--mono);
-    font-size: clamp(46px, calc(var(--en) * .15), 80px);
+    font-size: clamp(34px, calc(var(--en) * .12), 60px);
     font-weight: 750;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -1347,6 +1216,7 @@
   /* Mola ekranında kamera durur: yazılar ve düğmeler için sayfa yükselebilir. */
   .sayfa.bekliyor {
     max-block-size: 72%;
+    overflow-y: auto;
   }
 
   .vizor.duraklatildi {
@@ -1390,7 +1260,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    color: var(--uyari);
+    color: var(--kamera-zaman);
     font-weight: 650;
   }
 
@@ -1407,76 +1277,9 @@
 
   /* Canlı ders */
 
-  .ders {
-    padding-block: 14px 2px;
-    padding-inline: clamp(12px, calc(var(--en) * .035), 22px);
-  }
-
-  .durum-satir {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    margin-block-end: 10px;
-    padding-inline: 5px;
-  }
-
-  .durum {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-inline-size: 0;
-    color: var(--basari);
-    font-size: 16px;
-    font-weight: 750;
-    line-height: 1.2;
-  }
-
-  .durum span {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .durum.kapali {
-    color: var(--ikincil);
-  }
-
-  .durum.konusuyor {
-    color: var(--vurgu-yazi);
-  }
-
-  .hedef {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    max-inline-size: 100%;
-    padding-block: 7px;
-    padding-inline: 11px;
-    border-radius: 15px;
-    background: var(--porselen);
-    color: var(--uyari);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  .kart-yuvasi {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .adim-karti {
-    grid-area: 1 / 1;
-    min-inline-size: 0;
-    padding-block: 15px;
-    padding-inline: clamp(14px, calc(var(--en) * .039), 22px);
-    border: 1px solid var(--cizgi);
-    border-radius: 22px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-  }
+  .ders { padding: 16px 18px 13px; }
+  .kart-yuvasi { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .adim-karti { grid-area: 1 / 1; min-inline-size: 0; }
 
   .sofra-yemegi {
     display: flex;
@@ -1515,50 +1318,29 @@
   }
 
   .ders-baslik {
-    flex: 1 1 auto;
-    min-inline-size: 0;
-    font-family: var(--baslik);
-    font-size: clamp(30px, calc(var(--en) * .083), 38px);
-    font-weight: 630;
-    line-height: 1.09;
-    text-wrap: balance;
-    overflow-wrap: anywhere;
+    font: 690 25px/1.06 var(--baslik);
+    letter-spacing: -.9px;
   }
-
+  .hedef {
+    margin-top: 5px;
+    color: var(--somon);
+    font-size: 16px;
+    font-weight: 760;
+    line-height: 1.42;
+  }
   .ders-foto {
-    display: grid;
     flex: none;
-    place-items: center;
-    inline-size: 52px;
-    block-size: 52px;
-    overflow: hidden;
-    border: 1px solid var(--cizgi);
-    border-radius: 14px;
-    background: var(--keten);
+    --adim-foto-boyut: 78px;
+    --adim-foto-yuvarlak: 16px;
   }
-
-  .ders-foto :global(img) {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-
-  .anlatim,
-  .sef-notu {
-    margin-block-start: 14px;
-  }
-
-  .anlatim,
-  .sef-notu p {
-    font-family: var(--govde);
-    font-size: clamp(21px, calc(var(--en) * .056), 25px);
+  .ders-foto :global(.foto.kucuk) { block-size: 73px; }
+  .anlatim, .sef-notu { margin-block-start: 9px; }
+  .anlatim, .sef-notu p {
+    font-size: 16px;
     font-weight: 510;
     line-height: 1.42;
     white-space: pre-line;
-    overflow-wrap: anywhere;
   }
-
   .sef-notu {
     padding-inline-start: 12px;
     border-inline-start: 3px solid var(--vurgu);
@@ -1585,7 +1367,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-block-start: 13px;
+    margin-block-start: 8px;
   }
 
   .oneri button {
@@ -1593,7 +1375,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-block-size: 64px;
+    min-block-size: 48px;
     padding-block: 9px;
     padding-inline: 9px;
     border-radius: 17px;
@@ -1637,278 +1419,108 @@
 
   .malzeme-ozeti {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
     align-items: center;
-    inline-size: 100%;
-    min-block-size: 44px;
-    margin-block: 4px 6px;
-    border-bottom: 1px solid var(--cizgi);
-    color: var(--vurgu-yazi);
-    font-size: 14px;
-    line-height: 1.35;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 9px;
+    padding: 7px 11px;
+    background: var(--canli-ozet);
+    border-radius: 13px;
+    color: var(--somon);
+    font-size: 15px;
+    line-height: 1.2;
     text-align: start;
   }
-
-  /* Kumanda */
-
+  .malzeme-ozeti :global(.ozet) {
+    color: var(--ters);
+    margin-top: 3px;
+    font-size: 14px;
+    font-weight: 530;
+    line-height: 1.25;
+  }
   .kumanda {
     display: grid;
-    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-columns: minmax(0, auto);
     grid-auto-flow: column;
-    gap: 9px;
-    padding-block: 10px calc(var(--alt) + 12px);
-    padding-inline: clamp(12px, calc(var(--en) * .035), 22px);
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 4px;
+    padding: 13px 10px calc(var(--alt) + 16px);
+    background: var(--canli-kumanda);
   }
-
-  .kumanda-dugme {
-    min-inline-size: 0;
+  .kumanda .kumanda-dugme {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    min-inline-size: 52px;
     gap: 6px;
-    min-block-size: 78px;
-    padding-block: 10px;
-    padding-inline: 5px;
-    border: 1px solid var(--cizgi);
-    border-radius: 19px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    font-size: clamp(15px, calc(var(--en) * .04), 18px);
-    font-weight: 750;
-    line-height: 1.15;
+    font-size: 14px;
+    font-weight: 730;
+    letter-spacing: -.15px;
+    line-height: 1.2;
     text-align: center;
     overflow-wrap: anywhere;
   }
-
-  .haller {
-    display: grid;
+  .kumanda-dugme :global(svg) {
+    width: 50px;
+    height: 50px;
+    padding: 13px;
+    border-radius: 50%;
+    background: var(--canli-dugme);
+    stroke-width: 2.4;
   }
+  .kumanda .kumanda-dugme:first-child { min-inline-size: 65px; }
+  .kumanda-dugme:first-child :global(svg) { background: var(--somon); color: var(--menu-zemin); }
+  .kumanda-dugme.sessiz :global(svg) { background: var(--canli-bitir); color: var(--ters); }
+  .haller { display: grid; width: 100%; }
+  .haller > span { grid-area: 1 / 1; }
+  .gizli { block-size: 0; overflow: hidden; visibility: hidden; position: absolute; }
+  :global(:lang(ko)) .kumanda-dugme { word-break: keep-all; }
 
-  .haller > span {
-    grid-area: 1 / 1;
+  @media (max-width: 375px) {
+    .vizor { padding-inline: 10px; }
+    .kamera-ust { gap: 4px; }
+    .plaka, .sonlandir { padding-inline: 8px; gap: 4px; font-size: 14px; }
+    .serbest-plakasi { font-size: 13px; }
+    .kumanda { padding-inline: 6px; }
+    .kumanda .kumanda-dugme { font-size: 13px; }
+    .oneri button { font-size: 14px; padding: 7px; }
   }
-
-  .gizli {
-    block-size: 0;
-    overflow: hidden;
-    visibility: hidden;
+  @media (max-height: 740px) {
+    .vizor { min-block-size: 196px; padding-block: calc(var(--ust) + 7px) 7px; }
+    .sayfa { max-block-size: calc(100% - 196px); }
+    .sayfa.bekliyor { max-block-size: 72%; }
+    .ses-karti { padding-block: 5px; padding-inline: 5px 10px; gap: 8px; }
+    .ses-karti :global(.yuz) { inline-size: 36px; block-size: 36px; }
+    .durum { font-size: 15px; }
+    .altyazi { font-size: 14px; max-block-size: 2.84em; }
+    .uyari, .hatirlandi, .yakin-sayim { gap: 6px; padding: 7px 10px; font-size: 14px; }
+    .sayim { font-size: 33px; }
+    .sayim-metin { font-size: 14px; }
+    .hazirlik-icerik, .mola { padding-block-start: 12px; }
+    .kontroller li { min-block-size: 50px; padding-block: 6px; }
+    .mola h1 { font-size: 24px; }
+    .mola p, .kontrol-metin p { font-size: 15px; }
+    .alt-eylem { padding-block: 9px calc(var(--alt) + 9px); }
+    .ders { padding: 10px 13px; }
+    .ders-baslik { font-size: 21px; }
+    .hedef { margin-top: 2px; font-size: 14px; }
+    .ders-foto { --adim-foto-boyut: 56px; }
+    .ders-foto :global(.foto.kucuk) { block-size: 50px; }
+    .anlatim, .sef-notu p { margin-top: 6px; font-size: 15px; line-height: 1.3; }
+    .malzeme-ozeti { margin-top: 6px; padding: 5px 9px; }
+    .malzeme-ozeti :global(.ozet) { margin-top: 0; }
+    .oneri { margin-top: 5px; }
+    .kumanda { padding-block: 9px calc(var(--alt) + 9px); gap: 3px; }
+    .kumanda-dugme :global(svg) { width: 44px; height: 44px; padding: 10px; }
   }
-
-  /* Korecede satır sözcük arasından bölünür ("듣고 / 있어요"). */
-  :global(:lang(ko)) .kumanda-dugme {
-    word-break: keep-all;
-  }
-  .kumanda-dugme.dinliyor {
-    border-color: var(--basari-zemin);
-    background: var(--basari-zemin);
-    color: var(--basari);
-  }
-
-  .kumanda-dugme.konusuyor {
-    border-color: var(--vurgu);
-    background: var(--vurgu);
-    color: var(--ters);
-  }
-
-  .kumanda-dugme.sessiz {
-    border-color: var(--vurgu-zemin);
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-  }
-
-  /* Kısa ekranlarda yazı yerine boşlukları azalt. */
-
-  @media (height <= 760px) {
-    .vizor {
-      padding-block-start: calc(var(--ust) + 6px);
-      padding-block-end: 9px;
-    }
-
-    .adim-halkasi {
-      inline-size: 56px;
-      block-size: 56px;
-    }
-
-    .kamera-dugme {
-      inline-size: 50px;
-      block-size: 50px;
-    }
-
-    .altyazi {
-      padding-block: 9px;
-      padding-inline: 11px 13px;
-      gap: 10px;
-    }
-
-    .hazirlik-icerik {
-      padding-block-start: 16px;
-    }
-
-    .hazirlik-baslik {
-      margin-block-end: 8px;
-    }
-
-    .kontroller li {
-      min-block-size: 58px;
-      padding-block: 8px;
-    }
-
-    .ders {
-      padding-block-start: 10px;
-    }
-
-    .durum-satir {
-      margin-block-end: 8px;
-    }
-
-    .adim-karti {
-      padding-block: 12px;
-    }
-
-    .ders-baslik-grubu {
-      gap: 9px;
-    }
-
-    .ders-foto {
-      inline-size: 48px;
-      block-size: 48px;
-      border-radius: 12px;
-    }
-
-    .anlatim,
-    .sef-notu {
-      margin-block-start: 11px;
-    }
-
-    .oneri {
-      margin-block-start: 10px;
-    }
-
-    .kumanda {
-      gap: 8px;
-      padding-block: 8px calc(var(--alt) + 8px);
-    }
-
-    .kumanda-dugme {
-      min-block-size: 68px;
-      gap: 4px;
-      padding-block: 7px;
-    }
-
-    .alt-eylem {
-      gap: 8px;
-      padding-block: 10px calc(var(--alt) + 10px);
-    }
-
-    .mola {
-      padding-block-start: 16px;
-    }
-  }
-
-  @media (width <= 365px) {
-    .kumanda {
-      gap: 5px;
-      padding-inline: 8px;
-    }
-
-    .kumanda-dugme {
-      padding-inline: 2px;
-      font-size: 14px;
-    }
-
-    .kamera-ust,
-    .plakalar,
-    .kamera-dugmeleri {
-      gap: 6px;
-    }
-
-    .plaka {
-      padding-inline: 9px;
-    }
-
-    .serbest-plakasi {
-      font-size: 14px;
-    }
-
-    .sure {
-      gap: 5px;
-    }
-
-    .ders-baslik {
-      font-size: 30px;
-    }
-
-    .oneri button {
-      gap: 6px;
-      padding-inline: 7px;
-      font-size: 15px;
-    }
-
-    .durum {
-      gap: 7px;
-      font-size: 15px;
-    }
-  }
-
-  @media (height <= 640px) {
-    .mola {
-      padding-block-start: 12px;
-    }
-
-    .mola h1 {
-      font-size: 26px;
-    }
-
-    .mola .bekleme-baslik {
-      font-size: 18px;
-    }
-
-    .bekleme-suresi {
-      margin-block: 6px;
-      font-size: 42px;
-    }
-
-    .mola p {
-      margin-block-start: 6px;
-      font-size: 16px;
-      line-height: 1.35;
-    }
-
-    .mola-simge {
-      display: none;
-    }
-
-    .mola-eylem .ana-dugme,
-    .mola-eylem .mola-yan .dugme {
-      block-size: auto;
-      min-block-size: 50px;
-    }
-
-    .mola-eylem .bitir {
-      min-block-size: 44px;
-      padding-block: 6px;
-    }
-  }
-
-  @media (height <= 540px) {
-    .vizor {
-      flex: 1 1 auto;
-      min-block-size: 35%;
-      max-block-size: 52%;
-    }
-
-    .sayfa {
-      max-block-size: 65%;
-    }
-
-    .kumanda {
-      padding-block: 6px calc(var(--alt) + 6px);
-    }
-
-    .kumanda-dugme {
-      min-block-size: 64px;
-    }
+  @media (max-height: 540px) {
+    .vizor, .vizor.duraklatildi { min-block-size: max(35%, calc(68px + var(--ust))); }
+    .sayfa, .sayfa.bekliyor { max-block-size: 65%; }
+    .kumanda { padding-block: 5px calc(var(--alt) + 5px); }
+    .kumanda .kumanda-dugme { gap: 3px; }
   }
 </style>

@@ -248,8 +248,8 @@
 
   .planlar {
     display: grid;
-    gap: 10px;
-    margin: 18px 0;
+    gap: 8px;
+    margin: 12px 0;
   }
 
   .plan {
@@ -257,13 +257,13 @@
     display: grid;
     grid-template-columns: 22px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
-    min-height: 84px;
-    padding: 15px 14px;
+    gap: 10px;
+    min-height: 76px;
+    padding: 11px 10px;
     box-sizing: border-box;
     border: 2px solid var(--cizgi);
-    border-radius: 18px;
-    background: var(--beyaz);
+    border-radius: 15px;
+    background: var(--keten);
     color: var(--murekkep);
     cursor: pointer;
     touch-action: manipulation;
@@ -273,7 +273,7 @@
   }
 
   .plan.sec {
-    border-color: var(--vurgu);
+    border-color: var(--vurgu-yazi);
     background: var(--vurgu-zemin);
   }
 
@@ -309,13 +309,13 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--vurgu);
+    background: var(--vurgu-yazi);
     transform: scale(0);
     transition: transform var(--hizli) var(--egri);
   }
 
   .sec .yuv {
-    border: 2px solid var(--vurgu);
+    border: 2px solid var(--vurgu-yazi);
   }
 
   .sec .yuv::after {
@@ -335,8 +335,8 @@
 
   .ad b {
     font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 580;
+    font-size: 19px;
+    font-weight: 670;
     letter-spacing: -0.025em;
     line-height: 1.15;
   }

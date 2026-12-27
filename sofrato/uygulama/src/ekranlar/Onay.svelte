@@ -43,7 +43,8 @@
   const ucretsizDk = $derived(Math.round(durum.hak_sn / 60));
 
   /** Sunucu yanıt verene dek ücretsiz dakika yazılmaz: önce varsayılan, sonra gerçek sayı görünmesin. */
-  const durumGeldi = $derived(durum.kalan_sn != null && !aboneMi() && ucretsizDk > 0);
+  const taban = $derived(durum.taban_kalan_sn ?? ((durum.kalan_sn ?? 0) - (durum.paket_sn ?? 0)));
+  const tamDeneme = $derived(!aboneMi() && ucretsizDk > 0 && taban >= durum.hak_sn);
   // Yapay zekâ onayı isteğe bağlı: onsuz da tarifler, dolap ve menü kullanılır. 18 yaş onayı zorunlu.
   const izinTamam = $derived(yas);
 
@@ -211,7 +212,12 @@
       },
     ]}
   >
-    {#if adim !== 1}
+    {#if adim === 1}
+      <header class="giris-basligi">
+        <h1 class="marka">Sofrat<span>o<svg viewBox="0 0 22 13" aria-hidden="true"><path d="M9 12C2 12 0 7 1 2C7 2 10 5 9 12ZM10 12C10 5 15 1 22 1C21 8 17 12 10 12Z" /></svg></span></h1>
+        <DilSecici sade />
+      </header>
+    {:else}
       <header class="ust-cubuk">
         <button
           type="button"
@@ -251,7 +257,6 @@
       {#if adim === 1}
         <div class="foto">
           <img src={serbestFoto} alt="" draggable="false" />
-          <div class="dil-yeri"><DilSecici foto tam /></div>
           <span class="etk">
             <span class="nokta" aria-hidden="true"></span>
             {t("Canlı şef · {0}", dilAdi)}
@@ -259,29 +264,27 @@
         </div>
 
         <section class="bas">
-          <h1 class="marka">Sofrat<span>o<svg viewBox="0 0 22 13" aria-hidden="true"><path d="M9 12C2 12 0 7 1 2C7 2 10 5 9 12ZM10 12C10 5 15 1 22 1C21 8 17 12 10 12Z" /></svg></span></h1>
-
           <h2 class="h1" tabindex="-1" bind:this={baslik}>
             {t("Telefonu tezgâha koy, şef yanında.")}
           </h2>
 
           <ol class="nasil">
             <li>
-              <span class="sayi" aria-hidden="true">{1}</span>
+              <Simge ad="kamera" boyut={25} />
               <span>
                 <b>{t("Telefonu tezgâha yasla.")}</b>
                 <small>{t("Tencere, tava ve ellerin görünsün; ışık önden gelsin.")}</small>
               </span>
             </li>
             <li>
-              <span class="sayi" aria-hidden="true">{2}</span>
+              <Simge ad="mik" boyut={25} />
               <span>
                 <b>{t("Şefi çağır, ne pişirdiğini söyle.")}</b>
                 <small>{t("Eller hamurdayken bile konuşarak sor, şef sesle yanıtlar.")}</small>
               </span>
             </li>
             <li>
-              <span class="sayi" aria-hidden="true">{3}</span>
+              <Simge ad="zamanlayici" boyut={25} />
               <span>
                 <b>{t("Şef bakar, uyarır, zamanı tutar.")}</b>
                 <small>{t("Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.")}</small>
@@ -355,6 +358,7 @@
                 <SefYuzu
                   {sef}
                   boyut={88}
+                  kemer
                   koyu
                   hareketli={!prefersReducedMotion.current}
                   konusuyor={calan === sef.id && !prefersReducedMotion.current}
@@ -383,7 +387,7 @@
                   onclick={() => sefSecVeDinle(s.id)}
                 >
                   <span class="kucuk-portre" aria-hidden="true">
-                    <SefYuzu sef={s} boyut={54} />
+                    <SefYuzu sef={s} kemer boyut={54} />
                     <span class="secim-isareti">
                       {#if secili}
                         <Simge ad="tamam" boyut={14} kalinlik={3} />
@@ -548,12 +552,9 @@
         <button type="button" class="dugme" onclick={basla}>
           {t("Başlayalım")}<Simge ad="ileri" boyut={24} />
         </button>
-        <small
-          class={["ucretsiz", { bekliyor: !durumGeldi }]}
-          aria-hidden={!durumGeldi}
-        >
-          {t("İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.", ucretsizDk)}
-        </small>
+        {#if tamDeneme}
+          <small class="ucretsiz">{t("İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.", ucretsizDk)}</small>
+        {/if}
       {:else if adim === 2}
         <button
           type="button"
@@ -586,6 +587,7 @@
 
 <style>
   .onay {
+    padding-block-start: 0;
     display: flex;
     flex-direction: column;
     min-block-size: 0;
@@ -595,8 +597,13 @@
     font-family: var(--govde);
   }
 
-  .onay.giris {
-    padding-block-start: 0;
+  .giris-basligi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(var(--ust) + 9px) 14px 9px var(--kenar);
+    background: var(--espresso);
+    color: var(--ters);
   }
 
   .akis {
@@ -657,8 +664,9 @@
     min-block-size: 64px;
     block-size: auto;
     padding-inline: var(--kenar);
-    padding-block: 8px;
-    background: var(--kagit);
+    padding-block: calc(var(--ust) + 8px) 8px;
+    background: var(--espresso);
+    color: var(--ters);
   }
 
   .ust-cubuk .geri {
@@ -666,15 +674,17 @@
     block-size: 48px;
     margin-inline-start: -10px;
     justify-self: start;
-    color: var(--murekkep);
+    color: var(--ters);
+    background: var(--saydam-dugme);
   }
 
   .geri:active {
-    background: var(--keten);
+    background: var(--baslik-dugme);
   }
 
   .ust-cubuk .etiket {
-    color: var(--ikincil);
+    color: var(--ters);
+    font: 650 20px/1.1 var(--baslik);
     text-align: center;
     line-height: 1.3;
     overflow-wrap: anywhere;
@@ -696,12 +706,12 @@
   }
 
   .adimlar .tamamlandi {
-    background: var(--vurgu);
+    background: var(--somon);
   }
 
   .adimlar .simdi {
     inline-size: 19px;
-    background: var(--vurgu);
+    background: var(--somon);
   }
 
   /* Giriş */
@@ -710,10 +720,9 @@
     position: relative;
     isolation: isolate;
     inline-size: 100%;
-    block-size: clamp(238px, 38svb, 424px);
+    block-size: 190px;
     background: var(--keten);
-    border-end-start-radius: 30px;
-    border-end-end-radius: 30px;
+
   }
 
   .foto > img {
@@ -721,20 +730,11 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    border-end-start-radius: inherit;
-    border-end-end-radius: inherit;
+    object-position: 50% 52%;
   }
 
-  .dil-yeri {
-    position: absolute;
-    inset-block-start: calc(var(--ust) + 10px);
-    inset-inline-end: var(--kenar);
-    z-index: 2;
-  }
-
-  .dil-yeri :global(button) {
-    min-block-size: 48px;
-    min-inline-size: 48px;
+  @media (max-height: 640px) {
+    .foto { block-size: 128px; }
   }
 
   .etk {
@@ -766,16 +766,16 @@
   }
 
   .giris .bas {
-    padding-block-start: 23px;
+    padding-block: 20px 10px;
   }
 
   .marka {
     direction: ltr;
     inline-size: max-content;
-    color: var(--murekkep);
+    color: var(--ters);
     font-family: var(--baslik);
-    font-size: 29px;
-    font-weight: 750;
+    font-size: 32px;
+    font-weight: 790;
     line-height: 1.1;
     letter-spacing: -0.065em;
   }
@@ -791,11 +791,11 @@
     inset-inline-end: -0.03em;
     inline-size: 0.43em;
     block-size: auto;
-    fill: var(--marka);
+    fill: var(--somon);
   }
 
   .giris .h1 {
-    margin-block-start: 13px;
+    font-size: 30px;
   }
 
   .nasil,
@@ -836,9 +836,13 @@
     line-height: 1;
   }
 
+  .nasil { gap: 0; margin-top: 12px; }
+  .nasil li { padding-block: 11px; grid-template-columns: 25px minmax(0, 1fr); }
+  .nasil li + li { border-top: 2px solid var(--keten); }
+  .nasil :global(svg) { margin-top: 2px; color: var(--marka-yazi); }
   .nasil b {
     display: block;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 750;
     line-height: 1.35;
   }
@@ -847,8 +851,8 @@
     display: block;
     margin-block-start: 3px;
     color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.42;
   }
 
   /* Açık rıza */
@@ -1388,13 +1392,10 @@
     overflow-wrap: anywhere;
   }
 
-  .ucretsiz {
-    opacity: 1;
-    transition: opacity 200ms var(--egri);
-  }
-
-  .ucretsiz.bekliyor {
-    opacity: 0;
+  .alt-alan .ucretsiz {
+    color: var(--basari);
+    font-size: 15px;
+    font-weight: 690;
   }
 
   .mutfak .alt-alan {

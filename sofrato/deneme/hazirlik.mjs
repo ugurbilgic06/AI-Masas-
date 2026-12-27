@@ -80,6 +80,9 @@ const s = (kod, arg) => page.evaluate(kod, arg);
 const ekran = () => s(() => window.__sofrato.ui.ekran);
 const tarifeGit = (id) => s((id) => { const x = window.__sofrato; x.git("tarif", x.tarifBul(id)); }, id);
 const durumYazisi = () => page.locator(".durum-yazi").innerText();
+const sefGorunuyor = async (ad) =>
+  (await page.locator(".sef-karti .okuyucu").textContent()).trim() === "Seninle pişirecek" &&
+  (await page.locator(".sef-karti .kimlik b:visible").innerText()).trim() === ad;
 
 await page.goto(ADRES);
 await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
@@ -95,7 +98,7 @@ await bekle(400);
 kontrol("hazırlık ekranı açılır", (await ekran()) === "hazirlik");
 kontrol("canlı şef başlamaz", (await s(() => !!window.__sofrato.ders.etkin)) === false);
 kontrol("başlıkta tarif adı", (await page.locator(".giris h1").innerText()) === menemen.baslik);
-kontrol("varsayılan şef Ada", /Seninle pişirecek\s+Ada/.test(await page.locator(".sef-karti").innerText()));
+kontrol("varsayılan şef Ada", await sefGorunuyor("Ada"));
 kontrol("bütün malzemeler listede", (await page.getByRole("checkbox").count()) === toplam, String(await page.getByRole("checkbox").count()));
 kontrol("sayaç 0 ile başlar", (await durumYazisi()).includes(`0/${toplam}`), await durumYazisi());
 await cek("hazirlik-bos");
@@ -141,7 +144,7 @@ await page.getByRole("radio", { name: /Selim/ }).click();
 await bekle(200);
 await page.getByRole("button", { name: "Tamam" }).click();
 await bekle(400);
-kontrol("seçilen şef kartta görünür", /Seninle pişirecek\s+Selim/.test(await page.locator(".sef-karti").innerText()));
+kontrol("seçilen şef kartta görünür", await sefGorunuyor("Selim"));
 kontrol("seçim kayda yazılır", (await s(() => JSON.parse(localStorage.getItem("sofrato")).ayar.sef)) === "selim");
 kontrol("işaretler panelden sonra durur", (await durumYazisi()).includes(`${ekipmanSayisi ? 3 : 2}/${toplam}`), await durumYazisi());
 
@@ -199,7 +202,7 @@ await s(() => { window.__sofrato.kayit.ayar.gorunum = "koyu"; });
 await bekle(300);
 kontrol("koyu görünüm kökte", (await s(() => document.documentElement.dataset.gorunum)) === "koyu");
 const zemin = await s(() => getComputedStyle(document.querySelector(".ekran")).backgroundColor);
-kontrol("koyu zemin", zemin === "rgb(22, 18, 14)", zemin);
+kontrol("koyu zemin", zemin === "rgb(33, 24, 21)", zemin);
 await tarifeGit("karniyarik");
 await bekle(500);
 await page.locator(".tarif .dugme.pisir").click();

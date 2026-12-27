@@ -25,8 +25,8 @@ export function tarihBicimi(b: Intl.DateTimeFormatOptions = {}): (d: Date | numb
 }
 
 /** İki gün arası: "21–27 Ara", "30 Kas – 6 Ara". */
-export function gunAraligi(a: Date, b: Date): string {
-  const bicim: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
+export function gunAraligi(a: Date, b: Date, ay: "short" | "long" = "short"): string {
+  const bicim: Intl.DateTimeFormatOptions = { day: "numeric", month: ay };
   const yaz = tarihBicimi(bicim);
   if (azMi() && a.getMonth() === b.getMonth()) return `${a.getDate()}–${yaz(b)}`;
   try {

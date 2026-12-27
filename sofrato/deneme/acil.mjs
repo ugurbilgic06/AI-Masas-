@@ -132,11 +132,10 @@ const boy = await kart.getByRole("button").evaluateAll((l) => l.map((b) => Math.
 kontrol("dokunma alanları en az 44 px", boy.every((h) => h >= 44), JSON.stringify(boy));
 kontrol("kaldığın yerden devam kartı duruyor (menemen)", (await page.locator("section.devam").count()) === 1);
 const sira = await page.evaluate(() => {
-  const s = document.querySelector("section.sef-sahnesi");
-  const a = document.querySelector("section.acil-sef");
-  return s && a ? !!(s.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) : null;
+  const yol = ["section.sef-sahnesi", "nav.alt-menu", ".yemek-ara", "section.devam", "section.acil-sef"].map((s) => document.querySelector(s));
+  return yol.every((el, i) => el && (!i || (yol[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
 });
-kontrol("kart şef sahnesinin hemen altında", sira === true, String(sira));
+kontrol("acil kartı şef, menü, arama ve devam kartından sonra", sira === true, String(sira));
 kontrol("kart taşmıyor", (await tasma(page, "section.acil-sef")).length === 0, JSON.stringify(await tasma(page, "section.acil-sef")));
 await kart.scrollIntoViewIfNeeded();
 await page.evaluate(() => window.scrollBy(0, -120));

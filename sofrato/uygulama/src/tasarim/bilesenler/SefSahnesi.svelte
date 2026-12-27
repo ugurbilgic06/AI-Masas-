@@ -2,16 +2,12 @@
   import { t } from "../../dil/dil";
   import Simge from "./Simge.svelte";
 
-  let {
-    dolapSayisi = 0,
-    sorBaslat,
-    serbestBaslat,
-  }: {
-    /** Dolaptaki malzeme sayısı: şef önerirken bunlara bakar. */
-    dolapSayisi?: number;
-    sorBaslat: () => void;
-    serbestBaslat?: () => void;
-  } = $props();
+  import { kayit, panelAc } from "../../cekirdek/uygulama.svelte";
+  import { sefBul } from "../../icerik/sefler";
+  import SefYuzu from "./SefYuzu.svelte";
+
+  let { dolapSayisi, sorBaslat }: { dolapSayisi: number; sorBaslat: () => void } = $props();
+  const sef = $derived(sefBul(kayit.ayar.sef));
 
   let saat = $state(new Date().getHours());
 
@@ -37,44 +33,149 @@
   });
 </script>
 
-<section class="sef-araclari" aria-labelledby="sef-sahnesi-baslik">
-  <h2 id="sef-sahnesi-baslik">
-    <button onclick={sorBaslat}>
-      <Simge ad="mik" boyut={23} />
-      <span>{baslik}<small>{aciklama}</small></span>
-      <Simge ad="sag" boyut={20} />
+<section class="sef-sahnesi" aria-label={t("Şefe sor")}>
+  <section class="sef-araclari" aria-labelledby="sef-sahnesi-baslik">
+    <h2>
+      <button class="soru" onclick={sorBaslat}>
+        <span id="sef-sahnesi-baslik">{baslik}</span><small>{aciklama}</small>
+      </button>
+    </h2>
+    <button class="sor" onclick={sorBaslat}>
+      <Simge ad="sesDalgasi" boyut={33} />{t("Şefe sor")}
     </button>
-  </h2>
-  {#if serbestBaslat}
-    <button class="serbest" onclick={serbestBaslat}>
-      <Simge ad="mutfak" boyut={23} />
-      <span>{t("Kendi yemeğimi pişireceğim")}</span>
-      <Simge ad="sag" boyut={20} />
-    </button>
-  {/if}
+  </section>
+  <button class="sef-secici" aria-haspopup="dialog"
+    aria-label={[t("Şefini seç"), sef.ad, sef.unvan()].join(", ")} onclick={() => panelAc("sefSec")}>
+    <span class="portre"><SefYuzu {sef} boyut={160} kemer hareketli /></span>
+    <span class="kimlik">
+      <b>{sef.ad} <Simge ad="asagi" boyut={16} /></b>
+      <small>{sef.unvan()}</small>
+    </span>
+  </button>
 </section>
 
 <style>
-  button {
+  .sef-sahnesi {
+    --odak: var(--ters);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 13px;
+    padding: 19px 17px 20px 20px;
+    background: var(--sahne);
+    color: var(--ters);
+  }
+  .sef-araclari {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .soru { display: grid; gap: 10px; text-align: start; width: 100%; }
+  .soru span {
+    font-family: var(--baslik);
+    font-size: 30px;
+    font-weight: 690;
+    line-height: 1.04;
+    letter-spacing: -1.35px;
+  }
+  .soru small {
+    color: var(--sahne-alt);
+    font-size: 16px;
+    font-weight: 520;
+    line-height: 1.36;
+  }
+  .sor {
     display: flex;
     align-items: center;
-    gap: 13px;
+    justify-content: center;
+    gap: 9px;
     width: 100%;
-    min-height: 56px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--cizgi);
-    color: var(--marka-yazi);
-    font-size: 16.5px;
-    font-weight: 680;
-    line-height: 1.24;
+    min-height: 53px;
+    padding: 10px 12px;
+    border-radius: 26px;
+    background: var(--ters);
+    color: var(--marka);
+    font-size: 18px;
+    font-weight: 810;
+    line-height: 1.2;
+    letter-spacing: -.35px;
+    text-align: center;
   }
-  span { flex: 1; color: var(--murekkep); }
-  small {
+  .sef-secici {
+    display: grid;
+    grid-template-rows: minmax(105px, 1fr) auto;
+    min-height: 224px;
+    border-radius: 110px 110px 19px 19px;
+    background: var(--ters);
+    color: var(--menu-zemin);
+    text-align: center;
+    border-bottom: 4px solid var(--kemer-alt);
+    margin-bottom: -4px;
+    overflow: hidden;
+  }
+  .portre { position: relative; }
+  .portre :global(.yuz) {
+    position: absolute;
+    inset: 0 0 -7px;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 100px 100px 0 0;
+    border: 4px solid var(--kemer);
+    border-bottom: 0;
+    background: var(--kemer);
+  }
+  .portre :global(img), .portre :global(video) { object-position: 50% 46%; }
+  .kimlik { position: relative; padding: 7px 4px 9px; background: var(--ters); }
+  b {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: var(--baslik);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .kimlik small {
     display: block;
-    margin-top: 4px;
-    color: var(--ikincil);
+    margin-top: 2px;
+    color: var(--kemer-unvan);
     font-size: 14px;
-    font-weight: 500;
-    line-height: 1.38;
+    font-weight: 510;
+    line-height: 1.42;
+  }
+  @media (max-width: 375px) {
+    .sef-sahnesi { padding: 15px 14px; gap: 10px; }
+    .soru span { font-size: 28px; }
+    .soru small { font-size: 15px; }
+    .sor { padding-inline: 6px; font-size: 16px; }
+    .kimlik small { font-size: 13px; }
+  }
+  @media (max-width: 359px) {
+    .soru span { font-size: 26px; }
+    .soru small { font-size: 14px; }
+    .kimlik small { font-size: 12.5px; }
+  }
+  @media (max-height: 740px) {
+    .sef-sahnesi { padding-block: 12px; }
+    .sef-secici { min-height: 180px; }
+  }
+  @media (max-height: 690px) {
+    .sef-sahnesi { padding-block: 8px; }
+    .sef-araclari { gap: 9px; }
+    .soru { gap: 6px; }
+    .soru span { font-size: 26px; }
+    .sor { min-height: 46px; padding-block: 6px; }
+    .sef-secici { min-height: 163px; }
+  }
+  @media (max-width: 349px) and (max-height: 599px) {
+    .soru span { font-size: 24px; }
+    .soru small { line-height: 1.24; }
+    .sef-secici { min-height: 154px; }
+    .kimlik { padding-block: 5px; }
+    .portre :global(img), .portre :global(video) { object-position: 50% 30%; }
+  }
+  @media (min-width: 650px) {
+    .sef-sahnesi { grid-template-columns: minmax(0, 300px) 202px; justify-content: center; gap: 32px; }
+    .soru span { font-size: 36px; }
   }
 </style>

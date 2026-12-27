@@ -3,19 +3,23 @@
   import AcilSef from "../tasarim/bilesenler/AcilSef.svelte";
   import { sofraOzeti, sofrayaGit } from "../cekirdek/sofra.svelte";
   import { sorBaslat } from "../cekirdek/sohbet.svelte";
-  import SefSecici from "../tasarim/bilesenler/SefSecici.svelte";
+  import AltMenu from "../tasarim/bilesenler/AltMenu.svelte";
+  import DefterFoto from "../tasarim/bilesenler/DefterFoto.svelte";
+  import { kayitAc } from "../cekirdek/defter.svelte";
   import { hizliSira, vitrinKapagi } from "../tasarim/vitrin";
   import { sefSuresi } from "../tasarim/sefSuresi";
-  import { sayiYereli } from "../dil/bicim";
+  import { tarihBicimi } from "../dil/bicim";
   import servisKaresi from "../../../web/tarifler/adim/mercimek-corbasi-7.jpg";
   import { t } from "../dil/dil";
   import { okulOzeti } from "../cekirdek/okul.svelte";
   import { flushSync, onMount } from "svelte";
   import {
+    CANLI_ESIK_SN,
     aboneMi,
     acilBaslat,
     davet,
     dersBaslat,
+    defter,
     desenAcik,
     durum,
     favorilereGit,
@@ -75,7 +79,8 @@
     };
   });
 
-  const sayi = new Intl.NumberFormat(sayiYereli());
+  const tarih = tarihBicimi({ day: "numeric", month: "long", year: "numeric" });
+  const sonYemekler = $derived(defter().slice(0, 3));
 
   // Haftalık menü: bugün planlı yemek varsa ilki öne çıkar; yoksa bu hafta planı var mı ona bakılır.
   let bugunku = $derived.by(() => {
@@ -91,8 +96,9 @@
 
   const dakika = $derived(sefSuresi());
 
-  let devam = $derived.by(() => {
-    const p = tarifBul(kayit.son_tarif);
+  // Aynı süre, iz ve tamamlanma koşulları bütün yarım yemekler için geçerli.
+  function yarimTarif(id?: string | null) {
+    const p = tarifBul(id);
     if (!p || p.id === SERBEST || !p.adimlar.length) return null;
 
     const ilerleme = kayit.ilerleme[p.id];
@@ -108,10 +114,16 @@
       sira,
       adim: p.adimlar[sira],
       tamam: ilerleme.tamam,
-      son: ilerleme.son,
-      kare: kareAl(p.id)
+      son: ilerleme.son
     };
-  });
+  }
+  const yarimlar = $derived(Object.keys(kayit.ilerleme)
+    .map(yarimTarif)
+    .filter((a) => a !== null)
+    .sort((a, b) => b.son - a.son));
+  const devam = $derived(yarimlar.find((a) => a.p.id === kayit.son_tarif) ?? yarimlar[0]);
+  const devamKaresi = $derived(devam ? kareAl(devam.p.id) : null);
+  const digerleri = $derived(yarimlar.filter((a) => a !== devam));
 
   // Tariflerim: bağlantıdan ya da fotoğraftan okutulan tariflerin hepsi.
   let okunanlar = $derived(okunanTarifler());
@@ -121,7 +133,7 @@
   const VITRIN = ["hizli", "viral", "ev", "okul"];
   const uygun = $derived(icerik.tarifler.filter((p) => p.id !== SERBEST && profileUyar(p)));
   const oneCikan = $derived(devam?.p ?? uygun[0]);
-  const servisFotografi = $derived(oneCikan?.id === "mercimek-corbasi" && !devam?.kare);
+  const servisFotografi = $derived(oneCikan?.id === "mercimek-corbasi" && !devamKaresi);
   const okulDurumu = $derived(okulOzeti());
   const siradakiler = $derived(okulDurumu.dersler
     .filter((d) => d.durum !== "bitti" && profileUyar(d.tarif))
@@ -181,6 +193,7 @@
         >
           <span class="kart-resim" data-tarif={p.id}>
             <TarifGorsel tarif={p} kapak={vitrinKapagi(p)} kare={p.desen ? kareAl(p.id) : null} konum="50% 53%" />
+            {#if yeniMi(p)}<span class="yeni">{t("Yeni")}</span>{/if}
           </span>
 
           <span class="kart-metin">
@@ -198,7 +211,6 @@
                 <span>{t("{0} adım", p.adimlar.length)}</span>
               {/if}
             </span>
-            {#if yeniMi(p)}<span class="yeni">{t("Yeni")}</span>{/if}
           </span>
         </button>
       </li>
@@ -215,7 +227,7 @@
 {/snippet}
 
 <div class="ekran mutfak" {@attach kaydirmaYeri("mutfak")}>
-  <header class={["ust-cubuk baslik-cubugu", { sureli: !!dakika }]}>
+  <header class="ust-cubuk baslik-cubugu">
     <h1 class="marka">Sofrat<span>o<svg
           viewBox="0 0 22 13"
           aria-hidden="true"
@@ -224,58 +236,25 @@
         </svg></span>
     </h1>
 
-    <div class="ust-eylemler">
-      <button class="yemek-ara" onclick={yemekAra}>
-        <Simge ad="ara" boyut={20} />
-        <span>{t("Yemek ara")}</span>
+    {#if dakika}
+      <button class={["dakika", { bitti: (durum.kalan_sn ?? 0) < CANLI_ESIK_SN }]} aria-label={dakika} onclick={dakikaAc}>
+        <Simge ad="saat" boyut={19} /><span class="sure">{dakika}</span>
       </button>
-      {#if dakika}
-        <button class={["dakika", { bitti: (durum.kalan_sn ?? 0) < 15 }]} aria-label={dakika} onclick={dakikaAc}>
-          <Simge ad="saat" boyut={18} /><span class="sure">{dakika}</span>
-        </button>
-      {/if}
-    </div>
+    {/if}
     <DilSecici sade />
   </header>
 
-  <section class={["vitrin", { devam: !!devam }]} aria-label={devam ? t("Kaldığın yer") : t("Keşfet")}>
-    {#if oneCikan}
-      {const p = $derived(oneCikan)}
-      <button
-        class={["devam-gorsel", { "servis-karesi": servisFotografi }]}
-        aria-label={t("Tarife bak") + ", " + p.baslik}
-        onclick={() => git("tarif", p)}
-      >
-        <TarifGorsel
-          tarif={p}
-          kare={devam?.kare}
-          kapak={servisFotografi ? servisKaresi : vitrinKapagi(p)}
-          konum="var(--konum, 50% 50%)"
-        />
+  <SefSahnesi dolapSayisi={malzemeler().length} {sorBaslat} />
+  <AltMenu aktif="mutfak" />
+
+  <div class="akis">
+    <button class="yemek-ara" onclick={yemekAra}>
+      <Simge ad="ara" /><span>{t("Yemek ara")}</span><Simge ad="ileri" boyut={20} />
+    </button>
+    {#if serbest}
+      <button class="serbest" onclick={() => serbest && dersBaslat(serbest)}>
+        <Simge ad="kamera" /><span>{t("Kendi yemeğimi pişireceğim")}</span><Simge ad="sag" boyut={17} />
       </button>
-      <h2 class={{ uzun: p.baslik.length > 32 }}>
-        <button class="tarife-bak" onclick={() => git("tarif", p)}>
-          <span class="uzun-ad">{p.baslik}</span>
-          {#if devam}<Simge ad="sag" boyut={24} />{/if}
-        </button>
-      </h2>
-      {#if devam}
-        {const a = $derived(devam)}
-        <div class="devam-zaman">
-          <span class="okuyucu">{t("Adım {0}/{1} · {2}", a.sira + 1, a.p.adimlar.length, a.adim.baslik)}</span>
-          <b dir="ltr" aria-hidden="true">{sayi.format(a.sira + 1)}/{sayi.format(p.adimlar.length)}</b>
-          <span aria-hidden="true">{a.adim.baslik}</span>
-          <time datetime={new Date(a.son).toISOString()}>{sonDers(a.son, simdi)}</time>
-        </div>
-        <div class="ilerleme">
-          <Ilerleme toplam={p.adimlar.length} tamam={a.tamam} simdi={a.sira} />
-        </div>
-      {:else}
-        <div class="ozet">
-          {#if p.sure_dk != null}<span><Simge ad="saat" boyut={19} />{t("{0} dk", p.sure_dk)}</span>{/if}
-          {#if p.seviye}<span><Simge ad="sef" boyut={20} />{t(p.seviye)}</span>{/if}
-        </div>
-      {/if}
     {/if}
 
     {#if servisMesaji()}
@@ -286,156 +265,208 @@
       </div>
     {/if}
 
-    <div class="devam-eylemleri">
-      {#if devam}
-        <button class="dugme" onclick={() => devam && dersBaslat(devam.p)}>
-          <span>{t("Pişirmeye devam et")}</span><Simge ad="ileri" boyut={20} />
-        </button>
-      {:else if oneCikan}
-        <button class="dugme" onclick={() => git("tarif", oneCikan)}>
-          <span>{t("Tarife bak")}</span><Simge ad="ileri" boyut={20} />
-        </button>
-      {/if}
-    </div>
-  </section>
-
-  <section class="sef-sahnesi" aria-label={t("Şefe sor")}>
-    <SefSecici />
-    <button class="sor" onclick={sorBaslat}>
-      <Simge ad="mik" boyut={22} /><span>{t("Şefe sor")}</span>
-    </button>
-  </section>
-
-  {#if bugunku.length}
-    {const p = $derived(bugunku[0])}
-    <div class="bugun">
-      <div class="menu-kart">
-        <button class="menu-ana" onclick={() => git("tarif", p)}>
-          <span class="menu-gorsel" aria-hidden="true"><TarifGorsel tarif={p} /></span>
-          <span class="dolap-metin">
-            <span class="menu-etiket">{t("Bugün menüde")}</span>
-            <span class="dolap-baslik">{p.baslik}</span>
-            {#if bugunku.length > 1}
-              <span class="dolap-alt">{t("ve {0} yemek daha", bugunku.length - 1)}</span>
+    {#if oneCikan}
+      {const p = $derived(oneCikan)}
+      <section class={["vitrin", { devam: !!devam }]} aria-labelledby="vitrin-adi">
+        <div class="raf-baslik">
+          <h2 class="h2" id="vitrin-adi">{devam ? t("Kaldığın yer") : t("Keşfet")}</h2>
+          {#if devam}<time datetime={new Date(devam.son).toISOString()}>{sonDers(devam.son, simdi)}</time>{/if}
+        </div>
+        <button class="tarife-bak" aria-label={t("Tarife bak") + ", " + p.baslik}
+          aria-describedby={devam ? "devam-bilgisi" : undefined}
+          onclick={() => git("tarif", p)}>
+          <span class="devam-gorsel">
+            <TarifGorsel tarif={p} kare={devamKaresi} kapak={servisFotografi ? servisKaresi : vitrinKapagi(p)} />
+          </span>
+          <span class="tarif-metin">
+            <b class="uzun-ad">{p.baslik}</b>
+            {#if devam}
+              <small>{t("Adım {0}/{1}", devam.sira + 1, p.adimlar.length)}</small>
+              <strong>{devam.adim.baslik}</strong>
+              <span class="ilerleme">
+                <Ilerleme toplam={p.adimlar.length} tamam={devam.tamam} simdi={devam.sira} />
+              </span>
+            {:else}
+              {@render bilgi(p)}
+              <span class="tarif-bagi">{t("Tarife bak")} <Simge ad="ileri" boyut={18} /></span>
             {/if}
+          </span>
+          {#if devam}<Simge ad="sag" boyut={18} />{/if}
+        </button>
+        {#if devam}
+          <span class="okuyucu" id="devam-bilgisi">
+            {t("Adım {0}/{1} · {2}", devam.sira + 1, p.adimlar.length, devam.adim.baslik)}.
+            {t("{0} adımın {1} tanesi bitti", p.adimlar.length, devam.tamam.length)}
+          </span>
+          <button class="dugme" onclick={() => dersBaslat(p)}>
+            <Simge ad="devam" />{t("Pişirmeye devam et")}
+          </button>
+        {/if}
+      </section>
+    {/if}
+
+    {#if digerleri.length}
+      <details class="yarimlar">
+        <summary>{t("Diğer yarım tarifler")} ({digerleri.length})</summary>
+        {#each digerleri as a (a.p.id)}
+          <button class="dolap-kart" onclick={() => git("tarif", a.p)}>
+            <span class="dolap-metin">
+              <b>{a.p.baslik}</b><small>{t("Adım {0}/{1} · {2}", a.sira + 1, a.p.adimlar.length, a.adim.baslik)}</small>
+            </span>
+            <Simge ad="sag" />
+          </button>
+        {/each}
+      </details>
+    {/if}
+
+    {#if sonYemekler.length}
+      <section class="gecmis" aria-labelledby="son-yemekler">
+        <div class="raf-baslik">
+          <h2 class="h2" id="son-yemekler">{t("Pişirdiklerin")}</h2>
+          <button class="bag" onclick={() => git("defter", null)}>{t("Tümü")}<Simge ad="sag" boyut={17} /></button>
+        </div>
+        {#each sonYemekler as k (k.id)}
+          <button class="dolap-kart" onclick={() => kayitAc(k.id)}>
+            <span class="defter-foto"><DefterFoto kayit={k} /></span>
+            <span class="dolap-metin"><b>{k.baslik}</b><small>{tarih(k.zaman)}</small></span>
+            <Simge ad="sag" />
+          </button>
+        {/each}
+      </section>
+    {/if}
+
+    {#if bugunku.length}
+      <section class="menu-kart" aria-labelledby="bugun">
+        <div class="raf-baslik">
+          <h2 class="h2" id="bugun">{t("Bugün menüde")}</h2>
+          <span>{t("{0} yemek", bugunku.length)}</span>
+        </div>
+        <div class="yemekler">
+          {#each bugunku as p, i}
+            <button class="menu-ana" onclick={() => git("tarif", p)}>
+              <span class="menu-gorsel"><TarifGorsel tarif={p} /></span>
+              <span class="kart-isim uzun-ad">{p.baslik}</span><Simge ad="sag" boyut={17} />
+              {#if i === 0 && bugunku.length > 1}
+                <span class="okuyucu">{t("ve {0} yemek daha", bugunku.length - 1)}</span>
+              {/if}
+              {@render bilgi(p)}
+            </button>
+          {/each}
+        </div>
+        <button class="bag menu-alt" onclick={() => planaGit("menu")}>
+          {t("Haftalık menüyü aç")}<Simge ad="ileri" boyut={17} />
+        </button>
+      </section>
+    {/if}
+
+    <div class="giris">
+      {#if !bugunku.length}
+        <button class="dolap-kart" onclick={() => planaGit("menu")}>
+          <span class="dolap-ikon" aria-hidden="true"><Simge ad="plan" boyut={26} kalinlik={1.6} /></span>
+          <span class="dolap-metin">
+            <span class="dolap-baslik">{haftaPlanli ? t("Bugün plan boş") : t("Haftanı planla")}</span>
+            <span class="dolap-alt">{haftaPlanli ? t("Menüne bir yemek ekle ya da şefe sor.") : t("Haftalık menünü kur, alışveriş listesi kendiliğinden çıksın.")}</span>
           </span>
           <Simge ad="sag" boyut={20} kalinlik={2} />
         </button>
-        <button class="menu-alt" onclick={() => planaGit("menu")}>
-          <Simge ad="plan" boyut={17} /> {t("Haftalık menüyü aç")}
-        </button>
-      </div>
+      {/if}
+
+      {#if davetGoster}
+        <button class="bag davet" onclick={() => panelAc("davet")}> {t("Davet kodun var mı?")} </button>
+      {/if}
     </div>
-  {/if}
 
-  {#if okunanlar.length}
-    <section class="raf" aria-labelledby="raf-tariflerim">
-      <div class="raf-baslik">
-        <h2 class="h2" id="raf-tariflerim">{t("Tariflerim")}</h2>
-      </div>
-      {@render serit(okunanlar)}
-    </section>
-  {/if}
+    {#if serbest}<AcilSef baslat={acilBaslat} />{/if}
+    <div class="giris">
+      {#if desenAcik()}
+        <!-- Gördüğünü pişir: bağlantıdan, yemek ya da tarif fotoğrafından şefle pişirme -->
+        <button class="gor-kart dolap-kart" onclick={() => git("desen", null)}>
+          <span class="dolap-ikon"><Simge ad="foto" boyut={26} /></span>
+          <span class="dolap-metin">
+            <span class="dolap-baslik">{t("Gördüğünü pişir")}</span>
+            <span class="dolap-alt">{t("TikTok, YouTube ya da Instagram'daki tarifi getir, şefle pişir.")}</span>
+          </span>
+          <Simge ad="sag" boyut={20} kalinlik={2} />
+        </button>
+      {/if}
 
-  {#if favoriListe.length}
-    <section class="raf favoriler" aria-labelledby="raf-favoriler">
-      <div class="raf-baslik kategori-baslik">
-        <div class="raf-isim">
-          <span class="favori-simge" aria-hidden="true"><Simge ad="kalp" boyut={22} kalinlik={1.9} /></span>
-          <h2 class="h2" id="raf-favoriler">{t("Favorilerim")}</h2>
+      <button class="dolap-kart sofra-kart" onclick={sofrayaGit}>
+        <span class="dolap-ikon" aria-hidden="true"><Simge ad="tabak" boyut={27} kalinlik={1.6} /></span>
+        <span class="dolap-metin">
+          <span class="dolap-baslik">{t("Sofra kur")}</span>
+          <span class="dolap-alt">{sofraOzeti()}</span>
+        </span>
+        <Simge ad="sag" boyut={20} kalinlik={2} />
+      </button>
+
+      <button class="dolap-kart" onclick={() => git("dolap", null)}>
+        <span class="dolap-ikon" aria-hidden="true"><Simge ad="dolap" boyut={27} kalinlik={1.6} /></span>
+        <span class="dolap-metin">
+          <span class="dolap-baslik">{t("Dolabında ne var?")}</span>
+          <span class="dolap-alt">{dolapAlt}</span>
+        </span>
+        <Simge ad="sag" boyut={20} kalinlik={2} />
+      </button>
+
+    </div>
+    {#if okunanlar.length}
+      <section class="raf" aria-labelledby="raf-tariflerim">
+        <div class="raf-baslik">
+          <h2 class="h2" id="raf-tariflerim">{t("Tariflerim")}</h2>
         </div>
-        <button class="bag" onclick={favorilereGit}>{t("Tümü")}</button>
-      </div>
-      {@render serit(favoriListe)}
-    </section>
-  {/if}
-
-  {@render rafBolumu("hizli")}
-
-  <div class="giris">
-    <SefSahnesi
-      dolapSayisi={malzemeler().length}
-      {sorBaslat}
-      serbestBaslat={serbest ? () => serbest && dersBaslat(serbest) : undefined}
-    />
-    {#if serbest}
-      <!-- Acil şef: tuzu kaçtı, dibi tuttu... tek dokunuşla 3 dakikalık kurtarma -->
-      <AcilSef baslat={acilBaslat} />
+        {@render serit(okunanlar)}
+      </section>
     {/if}
 
-    {#if desenAcik()}
-      <!-- Gördüğünü pişir: bağlantıdan, yemek ya da tarif fotoğrafından şefle pişirme -->
-      <button class="gor-kart dolap-kart" onclick={() => git("desen", null)}>
-        <span class="dolap-ikon"><Simge ad="foto" boyut={26} /></span>
-        <span class="dolap-metin">
-          <span class="dolap-baslik">{t("Gördüğünü pişir")}</span>
-          <span class="dolap-alt">{t("TikTok, YouTube ya da Instagram'daki tarifi getir, şefle pişir.")}</span>
-        </span>
-        <Simge ad="sag" boyut={20} kalinlik={2} />
-      </button>
+    {#if favoriListe.length}
+      <section class="raf favoriler" aria-labelledby="raf-favoriler">
+        <div class="raf-baslik kategori-baslik">
+          <div class="raf-isim">
+            <h2 class="h2" id="raf-favoriler">{t("Favorilerim")}</h2>
+          </div>
+          <button class="bag" onclick={favorilereGit}>{t("Tümü")}<Simge ad="sag" boyut={17} /></button>
+        </div>
+        {@render serit(favoriListe)}
+      </section>
     {/if}
 
-    {#if !bugunku.length}
-      <button class="dolap-kart" onclick={() => planaGit("menu")}>
-        <span class="dolap-ikon" aria-hidden="true"><Simge ad="plan" boyut={26} kalinlik={1.6} /></span>
-        <span class="dolap-metin">
-          <span class="dolap-baslik">{haftaPlanli ? t("Bugün plan boş") : t("Haftanı planla")}</span>
-          <span class="dolap-alt">{haftaPlanli ? t("Menüne bir yemek ekle ya da şefe sor.") : t("Haftalık menünü kur, alışveriş listesi kendiliğinden çıksın.")}</span>
-        </span>
-        <Simge ad="sag" boyut={20} kalinlik={2} />
-      </button>
+    {@render rafBolumu("hizli")}
+
+    {@render rafBolumu("viral")}
+
+    {#if kategoriler.length}
+      <section class="raf kategoriler" aria-labelledby="raf-kategoriler">
+        <div class="raf-baslik kategori-baslik">
+          <h2 class="h2" id="raf-kategoriler">{t("Kategoriler")}</h2>
+          <button class="bag" onclick={() => kesfeteGit(null)}>{t("Tümü")}<Simge ad="sag" boyut={17} /></button>
+        </div>
+        <ul class="kategori-izgara">
+          {#each kategoriler as k (k.raf.id)}
+            <li>
+              <button class="kategori" onclick={() => kesfeteGit(k.raf.id)}>
+                <span class="kategori-resim" style:--tarif={k.kapak?.renk || "var(--vurgu)"}>
+                  {#if k.kapak}<TarifGorsel tarif={k.kapak} />{/if}
+                  <span class="kategori-sayi">{t("{0} tarif", k.sayi)}</span>
+                </span>
+                <span class="kategori-ad uzun-ad">{k.raf.ad}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </section>
     {/if}
 
-    <button class="dolap-kart sofra-kart" onclick={sofrayaGit}>
-      <span class="dolap-ikon" aria-hidden="true"><Simge ad="tabak" boyut={27} kalinlik={1.6} /></span>
-      <span class="dolap-metin">
-        <span class="dolap-baslik">{t("Sofra kur")}</span>
-        <span class="dolap-alt">{sofraOzeti()}</span>
-      </span>
-      <Simge ad="sag" boyut={20} kalinlik={2} />
-    </button>
-
-    <button class="dolap-kart" onclick={() => git("dolap", null)}>
-      <span class="dolap-ikon" aria-hidden="true"><Simge ad="dolap" boyut={27} kalinlik={1.6} /></span>
-      <span class="dolap-metin">
-        <span class="dolap-baslik">{t("Dolabında ne var?")}</span>
-        <span class="dolap-alt">{dolapAlt}</span>
-      </span>
-      <Simge ad="sag" boyut={20} kalinlik={2} />
-    </button>
-
-    {#if davetGoster}
-      <button class="bag davet" onclick={() => panelAc("davet")}> {t("Davet kodun var mı?")} </button>
-    {/if}
+    {@render rafBolumu("ev")}
+    {@render rafBolumu("okul")}
   </div>
-
-  {@render rafBolumu("viral")}
-
-  {#if kategoriler.length}
-    <section class="raf kategoriler" aria-labelledby="raf-kategoriler">
-      <div class="raf-baslik kategori-baslik">
-        <h2 class="h2" id="raf-kategoriler">{t("Kategoriler")}</h2>
-        <button class="bag" onclick={() => kesfeteGit(null)}>{t("Tümü")}</button>
-      </div>
-      <ul class="kategori-izgara">
-        {#each kategoriler as k (k.raf.id)}
-          <li>
-            <button class="kategori" onclick={() => kesfeteGit(k.raf.id)}>
-              <span class="kategori-resim" style:--tarif={k.kapak?.renk || "var(--vurgu)"}>
-                {#if k.kapak}<TarifGorsel tarif={k.kapak} />{/if}
-              </span>
-              <span class="kategori-ad uzun-ad">{k.raf.ad}</span>
-              <span class="kategori-sayi">{t("{0} tarif", k.sayi)}</span>
-            </button>
-          </li>
-        {/each}
-      </ul>
-    </section>
-  {/if}
-
-  {@render rafBolumu("ev")}
-  {@render rafBolumu("okul")}
 </div>
+
+{#snippet bilgi(p: Tarif)}
+  <span class="kart-bilgi">
+    {#if p.sure_dk != null}<span><Simge ad="saat" boyut={16} />{t("{0} dk", p.sure_dk)}</span>{/if}
+    {#if p.seviye}<span>{t(p.seviye)}</span>{/if}
+  </span>
+{/snippet}
 
 {#snippet rafBolumu(id: string)}
   {const grup = $derived(raflar.find((g) => g.raf.id === id))}
@@ -464,536 +495,220 @@
         {/if}
       </div>
 
-      {@render serit(grup.tarifler, okul)}
       {#if grup.raf.alt}<p class="raf-alt">{grup.raf.alt}</p>{/if}
+      {@render serit(grup.tarifler, okul)}
     </section>
   {/if}
 {/snippet}
 
 <style>
-  .mutfak {
-    --kenar: clamp(16px, calc(var(--en) * .0513), 32px);
-    --vurgu: var(--marka);
-    --vurgu-yazi: var(--marka-yazi);
-    padding-block: max(47px, var(--ust)) calc(var(--menu) + 24px);
-    overflow-wrap: anywhere;
-  }
-
+  .mutfak { padding-bottom: calc(var(--alt) + 24px); }
+  .akis { max-width: 720px; margin-inline: auto; }
   .baslik-cubugu {
-    gap: 9px;
+    gap: 6px;
     min-height: 0;
-    padding-block: 0 7px;
-    padding-inline-end: calc(var(--kenar) - 9px);
+    padding: 9px 14px 9px var(--kenar);
+    background: var(--espresso);
+    color: var(--ters);
   }
-
   .marka {
-    direction: ltr;
     flex: none;
-    padding-bottom: 3px;
-    font-family: var(--baslik);
-    font-size: clamp(30px, calc(var(--en) * .092), 42px);
-    font-weight: 650;
-    line-height: 1;
-    letter-spacing: -.072em;
+    direction: ltr;
+    margin-inline-end: auto;
+    font: 790 32px/1 var(--baslik);
+    letter-spacing: -1.95px;
     white-space: nowrap;
   }
-
+  :global([dir="rtl"]) .marka { margin-left: auto; margin-right: 0; }
   .marka span { position: relative; }
   .marka svg {
     position: absolute;
-    top: .04em;
-    right: -.075em;
-    width: .39em;
-    fill: var(--marka);
-    transform: rotate(-10deg);
-  }
-
-  .ust-eylemler, .yemek-ara, .sor, .dakika, .ozet span, .sef-sahnesi, .tarife-bak {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Logo ve dil sabit kalır. Arama ile süre yalnız toplam genişlikleri sığmazsa sarılır. */
-  .ust-eylemler {
-    min-width: 0;
-    margin-inline-start: auto;
-    flex-wrap: wrap;
-    column-gap: inherit;
-  }
-  .yemek-ara, .dakika {
-    min-width: 44px;
-    max-width: 100%;
-    min-height: 44px;
-    text-align: center;
-  }
-  .yemek-ara {
-    gap: 9px;
-    padding: 4px 16px;
-    border-radius: 9px;
-    background: var(--keten);
-    color: var(--arama-yazi);
-    font-weight: 610;
-    line-height: 1.24;
+    top: -.04em;
+    left: .06em;
+    width: .47em;
+    fill: var(--somon);
+    transform: rotate(-14deg);
   }
   .dakika {
-    gap: 4px;
-    color: var(--sure-yazi);
-    font-size: 14px;
-    font-weight: 580;
-    line-height: 1.25;
-  }
-  .dakika.bitti { color: var(--tehlike); }
-
-  .vitrin { padding: 0 var(--kenar) 14px; }
-  .devam-gorsel {
-    display: block;
-    margin-inline: calc(-1 * var(--kenar));
-    width: var(--en);
-    height: clamp(164px, calc(var(--ekran) * .32 - 49px), 430px);
-    margin-bottom: 9px;
-    overflow: hidden;
-  }
-
-  .servis-karesi { --konum: 50% 79%; }
-  .servis-karesi :global(img) {
-    transform: scale(1.1);
-    transform-origin: 50% 66%;
-  }
-
-  .vitrin h2 {
-    font-family: var(--baslik);
-    font-size: clamp(29px, calc(var(--en) * .089), 43px);
-    font-weight: 730;
-    font-variation-settings: "opsz" 102;
-    line-height: 1.1;
-    letter-spacing: -.009em;
-    word-spacing: .025em;
-  }
-
-  .tarife-bak {
-    width: 100%;
-    min-height: 48px;
-    gap: 12px;
-    justify-content: space-between;
-    font: inherit;
-    font-variation-settings: inherit;
-    letter-spacing: inherit;
-    word-spacing: inherit;
-  }
-
-  .tarife-bak :global(svg), .ozet :global(svg), .devam-zaman b { color: var(--marka-yazi); }
-
-  .devam-zaman {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 2px 10px;
-    margin-top: 1px;
-    font-weight: 605;
-    line-height: 1.3;
-  }
-  .devam-zaman b { font-weight: 765; font-variant-numeric: tabular-nums; }
-  time {
-    margin-inline-start: auto;
-    color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 525;
-  }
-  .ilerleme { margin-block: 9px 14px; }
-  .ozet {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px 18px;
-    margin: 6px 0 15px;
-    color: var(--ikincil);
-    font-size: 15px;
-    font-weight: 590;
-  }
-  .ozet span { gap: 6px; }
-  .servis {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-block: 8px 12px;
-    color: var(--uyari);
-    font-size: 14px;
-    line-height: 1.35;
-  }
-
-  .devam-eylemleri .dugme {
-    display: flex;
-    min-height: 52px;
-    padding: 10px 17px;
-    border: none;
-    border-radius: 9px;
-    letter-spacing: -.022em;
-    font-weight: 710;
-  }
-  .sef-sahnesi {
-    gap: 12px;
-    padding: 10px var(--kenar);
-    background: var(--sef-satiri);
-  }
-  .sor {
-    min-width: 44px;
-    gap: 7px;
-    max-width: 48%;
-    min-height: 44px;
-    color: var(--marka-yazi);
-    font-weight: 735;
-    line-height: 1.24;
-  }
-
-  .giris, .bugun {
-    margin: 15px var(--kenar);
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .giris :global(.acil-sef) { margin-block: 14px; }
-
-  .davet {
-    align-self: center;
-    color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 560;
-  }
-
-  .raf {
-    padding: 7px var(--kenar) 5px;
-  }
-  .raf-baslik {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    margin-bottom: 5px;
-  }
-  .raf-baslik .bag {
-    gap: 3px;
-    min-width: 44px;
-    text-decoration: none;
-    font-weight: 710;
-  }
-  .raf-isim { display: flex; align-items: center; gap: 10px; }
-  .raf .h2 {
-    font-size: clamp(23px, calc(var(--en) * .064), 30px);
-    font-weight: 705;
-    font-variation-settings: "opsz" 78;
-    line-height: 1.1;
-    letter-spacing: -.012em;
-    word-spacing: .025em;
-    text-wrap: pretty;
-  }
-  .raf-alt {
-    margin-top: 6px;
-    color: var(--ikincil);
-    font-size: 14px;
-  }
-
-  .serit {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 22px) / 3);
-    gap: 11px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-
-  .serit::-webkit-scrollbar { display: none; }
-  .kart-yeri { min-width: 0; scroll-snap-align: start; }
-  .kart {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-  }
-  .kart:focus-visible { outline-offset: -3px; }
-  .kart-resim {
-    display: block;
-    width: 100%;
-    overflow: hidden;
-    aspect-ratio: 1.42;
-    border-radius: 8px;
-    background: var(--tarif);
-  }
-  .kart-resim[data-tarif="menemen"] :global(img) { transform: scale(1.23); }
-  .kart-resim[data-tarif="kisir"] :global(img) { transform: scale(1.32); transform-origin: 60% 53%; }
-  .kart-resim[data-tarif="magnolia"] :global(img) { transform: scale(1.36); transform-origin: 39% 55%; }
-  .kart-metin {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding-top: 8px;
-    font-size: 14.5px;
-    font-weight: 680;
-    line-height: 1.19;
-    letter-spacing: -.015em;
-  }
-  .kart-bilgi {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px 8px;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.38;
-  }
-  .kart-bilgi span { display: flex; align-items: center; gap: 3px; }
-  .yeni {
-    margin-top: 9px;
-    padding: 3px 6px;
-    border-radius: 7px;
-    background: var(--keten);
-    color: var(--marka-yazi);
-    font-size: 12px;
-  }
-  .okul-ust {
-    width: 100%;
-    min-height: 48px;
-    color: var(--marka-yazi);
-  }
-  .okul h2 { width: 100%; }
-  .okul-sayi { margin-inline-start: auto; font-size: 14px; }
-  .tum-dersler {
-    min-height: 64px;
     justify-content: center;
-    align-items: center;
-    background: var(--keten);
-    color: var(--marka-yazi);
+    gap: 5px;
+    min-width: 0;
+    padding: 4px 12px;
+    border-radius: 24px;
+    background: var(--baslik-dugme);
+    color: var(--baslik-sure);
+    font-size: 14px;
+    font-weight: 720;
+    line-height: 1.22;
+    text-align: center;
   }
-  .ders-no { color: var(--marka-yazi); font-size: 13px; font-weight: 720; }
-
-  .dolap-kart {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    width: 100%;
-    min-height: 56px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--cizgi);
-    color: var(--murekkep);
-  }
-
-  .menu-kart {
-    overflow: hidden;
-    border: 1px solid var(--cizgi);
-    border-radius: 16px;
-    background: var(--beyaz);
-  }
-
-  .menu-ana {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    min-height: 84px;
-    padding: 12px 16px 12px 12px;
-    color: var(--murekkep);
-    text-align: start;
-  }
-
-  .menu-ana > :global(svg) {
-    flex: none;
-    color: var(--ikincil);
-  }
-
-  .menu-gorsel {
-    flex: none;
-    width: 60px;
-    height: 60px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: var(--keten);
-  }
-
-  .menu-etiket {
-    color: var(--vurgu-yazi);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-
-  .menu-alt {
+  .dakika.bitti { color: var(--somon); }
+  .yemek-ara, .serbest, .tarif-bagi, .raf-baslik, .raf-isim,
+  .devam-gorsel, .tarife-bak, .dolap-kart, .kart-bilgi, .kart-bilgi span {
     display: flex;
     align-items: center;
     gap: 8px;
-    width: 100%;
-    min-height: 46px;
-    padding: 0 16px;
-    border-top: 1px solid var(--cizgi);
-    color: var(--vurgu-yazi);
-    font-size: 14px;
-    font-weight: 650;
   }
-
-  .dolap-ikon {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    color: var(--vurgu-yazi);
+  .yemek-ara, .serbest {
+    width: calc(100% - 2 * var(--kenar));
+    margin-inline: var(--kenar);
+    min-height: 48px;
+    border-radius: 14px;
+    padding: 8px 16px;
+    font-size: 17px;
+    font-weight: 720;
+    line-height: 1.22;
+    letter-spacing: -.35px;
   }
-
-  .dolap-metin {
+  .yemek-ara { margin-block: 15px 2px; background: var(--keten); }
+  .serbest { padding-inline: 4px; color: var(--marka-yazi); font-size: 16px; }
+  .yemek-ara span, .serbest span { flex: 1; min-width: 0; }
+  .servis {
     display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  .dolap-baslik {
-    font-size: 16.5px;
-    font-weight: 680;
-    line-height: 1.24;
-  }
-
-  .dolap-alt {
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.35;
-  }
-
-  .kategori-baslik {
-    display: flex;
+    gap: 10px;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    margin: 12px var(--kenar);
+    padding: 15px;
+    border-radius: 14px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+    font-size: 15px;
   }
-
-  .favori-simge {
-    display: inline-flex;
-    color: var(--marka);
-  }
-
-  .favori-simge :global(svg) {
-    fill: currentColor;
-  }
-
-  .kategori-izgara {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 11px;
-  }
-
-  .kategori {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    width: 100%;
-  }
-
-  .kategori-resim {
-    position: relative;
-    display: block;
-    width: 100%;
-    margin-bottom: 7px;
-    overflow: hidden;
-    aspect-ratio: 1.3;
-    border-radius: 13px;
-    background: var(--tarif);
-  }
-
-  .kategori-ad {
-    font-size: 14.5px;
-    font-weight: 680;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
-  .kategori-sayi {
+  .vitrin, .menu-kart, .gecmis, .yarimlar, .raf { padding: 20px var(--kenar); }
+  .devam { background: var(--keten); padding-top: 18px; margin-block: 9px 13px; }
+  .devam + .menu-kart, .devam + .gecmis { padding-top: 9px; }
+  .raf-baslik { justify-content: space-between; gap: 5px; margin-bottom: 10px; }
+  .devam .raf-baslik { margin-bottom: 13px; }
+  .raf-baslik > span, time, .okul-sayi {
     color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 660;
+    text-align: end;
+  }
+  time::first-letter { text-transform: uppercase; }
+  .tarife-bak { width: 100%; gap: 13px; }
+  .devam-gorsel, .defter-foto, .menu-gorsel, .kart-resim, .kategori-resim {
+    display: block;
+    overflow: hidden;
+    border-radius: 15px;
+  }
+  .devam-gorsel { flex: 0 0 44%; height: 155px; }
+  .devam .devam-gorsel { flex-basis: 30%; height: 105px; }
+  .tarif-metin { flex: 1; min-width: 0; }
+  .tarif-metin b { font: 700 23px/1.1 var(--baslik); }
+  .devam b { font-size: 21px; font-weight: 680; line-height: 1.08; letter-spacing: -.7px; }
+  .tarif-metin small { display: block; margin-top: 6px; color: var(--marka-yazi); font-size: 14px; font-weight: 750; }
+  .tarif-metin strong { display: block; font-size: 15px; line-height: 1.3; }
+  .tarif-bagi { margin-top: 16px; color: var(--marka-yazi); font-weight: 770; }
+  .ilerleme { display: block; margin-top: 10px; }
+  .ilerleme :global(.adimli i) { height: 7px; border-radius: 3px; }
+  .ilerleme :global(.adimli i.simdi) { background: var(--adim-simdi); border: 0; }
+  .devam .dugme { margin-top: 15px; }
+  .yarimlar { padding-block: 4px; }
+  summary { min-height: 44px; padding-block: 12px; color: var(--marka-yazi); font-weight: 720; cursor: pointer; }
+  .yemekler, .kategori-izgara {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 13px;
+  }
+  .menu-ana {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 4px;
+    min-width: 0;
+    padding-bottom: 6px;
+  }
+  .menu-gorsel { grid-column: 1/-1; height: 105px; }
+  .menu-ana .kart-bilgi { grid-column: 1/-1; margin-top: 0; }
+  .menu-ana > :global(svg), .dolap-kart :global(svg), .tarife-bak > :global(svg), .kart-bilgi :global(svg) { color: var(--marka-yazi); }
+  .bag { font-weight: 720; text-decoration: none; }
+  .giris { padding-inline: var(--kenar); }
+  .dolap-kart { gap: 13px; width: 100%; min-height: 60px; padding: 11px 0; }
+  .dolap-kart + .dolap-kart { border-top: 2px solid var(--cizgi); }
+  .dolap-metin { flex: 1; min-width: 0; }
+  .dolap-baslik, .dolap-metin b { font-size: 16.5px; font-weight: 770; line-height: 1.22; }
+  .dolap-alt, .dolap-metin small, .raf-alt {
+    display: block;
+    margin-top: 3px;
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.42;
+  }
+  .dolap-ikon { flex: none; }
+  .defter-foto { flex: 0 0 62px; height: 62px; }
+  .raf { padding-block: 22px 10px; }
+  .raf .bag { margin-block: -7px; gap: 2px; }
+  .raf-alt { margin: -3px 0 12px; font-size: 15px; }
+  .serit {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 13px) / 2);
+    gap: 13px;
+    padding-block: 3px 8px;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--marka-yazi) var(--saydam);
+  }
+  .kart-yeri { min-width: 0; scroll-snap-align: start; }
+  .kart, .kategori { display: block; width: 100%; text-align: start; }
+  .kart:focus-visible { outline-offset: -3px; }
+  .kart-resim, .kategori-resim { position: relative; height: 130px; margin-bottom: 10px; }
+  .kart-metin, .ders-no, .kart-isim, .kategori-ad { display: block; }
+  .kart-isim, .kategori-ad { font: 660 19px/1.14 var(--baslik); letter-spacing: -.56px; }
+  .ders-no { margin-bottom: 4px; color: var(--ikincil); font-size: 14px; }
+  .kart-bilgi { flex-wrap: wrap; gap: 6px 11px; margin-top: 6px; font-size: 14px; color: var(--ikincil); font-weight: 660; }
+  .kart-bilgi span { gap: 5px; }
+  .yeni, .kategori-sayi {
+    position: absolute;
+    inset-inline-start: 7px;
+    bottom: 7px;
+    border-radius: 9px;
+    padding: 4px 8px;
+    background: var(--ters);
+    color: var(--marka);
     font-size: 13px;
-    font-weight: 560;
+    font-weight: 790;
   }
-
-  @media (max-height: 730px) {
-    .baslik-cubugu { padding-bottom: 6px; }
-    .devam-gorsel {
-      height: clamp(150px, calc(var(--ekran) * .28 - 3px), 203px);
-      margin-bottom: 6px;
-    }
-    .servis-karesi { --konum: 50% 66%; }
-    .servis-karesi :global(img) { transform: scale(1.04); }
-    .vitrin { padding-bottom: 13px; }
-    .ilerleme { margin-bottom: 13px; }
-    .devam-eylemleri .dugme { min-height: 48px; }
+  .kategori-sayi { background: var(--menu-zemin); color: var(--ters); font-size: 14px; }
+  .kategori-resim { height: 124px; }
+  .okul-ust, .tum-dersler { display: flex; align-items: center; gap: 6px; width: 100%; }
+  .okul h2 { width: 100%; }
+  .okul-sayi { margin-inline-start: auto; }
+  .tum-dersler { height: 100%; justify-content: center; color: var(--marka-yazi); }
+  @media (min-width: 620px) {
+    .serit { grid-auto-columns: calc((100% - 39px) / 4); }
+    .kategori-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-
-  @media (max-height: 600px) {
-    /* Arama ve süre iki sıraya çıksa da her birinin dokunma alanı 44 px kalır. */
-    .baslik-cubugu { padding-bottom: 3px; }
-    .devam-gorsel {
-      height: clamp(72px, calc(var(--ekran) * .21), 126px);
-      margin-bottom: 4px;
-    }
-    .vitrin h2 { font-size: clamp(22px, calc(var(--en) * .07), 28px); }
-    .vitrin h2.uzun { font-size: clamp(18px, calc(var(--en) * .056), 24px); }
-    .tarife-bak { min-height: 44px; gap: 6px; }
-    .tarife-bak .uzun-ad {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      overflow: hidden;
-    }
-    .devam-zaman { column-gap: 6px; }
-    .ilerleme { margin-block: 6px 10px; }
+  @media (max-width: 349px) {
+    .marka { font-size: 26px; }
+    .dakika { padding-inline: 8px; font-size: 13px; }
+    .baslik-cubugu { padding-inline: 12px; }
+    .tarife-bak { gap: 9px; }
+    .devam .devam-gorsel { flex-basis: 26%; height: 98px; }
   }
-
-  @media (min-height: 601px) and (max-height: 660px) {
-    /* Tamilce tarif adı beş satıra çıkar: ana düğme ilk ekranda kalsın. */
-    :global(:lang(ta)) .devam-gorsel { height: 100px; }
-    :global(:lang(ta)) .vitrin h2.uzun { font-size: 20px; }
+  @media (max-height: 690px) {
+    .yemek-ara { min-height: 44px; margin-block: 9px 0; }
+    .serbest { min-height: 44px; }
+    .devam { margin-top: 1px; padding-block: 13px; }
+    .devam .raf-baslik { margin-bottom: 10px; }
+    .devam .devam-gorsel { height: 88px; }
+    .devam b { font-size: 19px; }
+    .devam .dugme { margin-top: 11px; min-height: 49px; }
   }
-
-  @media (max-width: 519px) {
-    .baslik-cubugu.sureli { gap: 6px; }
-    .sureli .marka { font-size: calc(var(--en) * .07); }
-    .sureli .yemek-ara { padding-inline: 6px; gap: 4px; font-size: 14px; }
-    .sureli .ust-eylemler :global(svg) { width: 16px; height: 16px; }
-    .dakika { font-size: 13px; }
-  }
-
-  @media (max-width: 389px) {
-    .sureli .yemek-ara :global(svg) { display: none; }
-  }
-
-  @media (max-width: 375px) {
-    .yemek-ara { padding-inline: 13px; }
-    .devam-zaman { font-size: 15px; }
-    time { font-size: 13px; }
-    .devam-eylemleri .dugme { font-size: 16px; }
-  }
-
-  @media (max-width: 359px) {
-    .baslik-cubugu.sureli { gap: 4px; }
-    .sureli .yemek-ara { font-size: 13px; padding-inline: 5px; }
-    .dakika { font-size: 12px; }
-  }
-
-  @media (max-width: 344px) {
-    .mutfak { --kenar: 13px; }
-    .marka { font-size: 28px; }
-    .yemek-ara { padding-inline: 8px; font-size: 14px; }
-    .devam-eylemleri .dugme { font-size: 15px; gap: 5px; }
-  }
-
-  @media (min-width: 650px) {
-    .giris {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
-    }
-    .davet { grid-column: 1 / -1; justify-self: center; }
-    .serit { grid-auto-columns: calc((100% - 33px) / 4); }
+  @media (max-width: 349px) and (max-height: 599px) {
+    .baslik-cubugu { padding-block: 4px; }
+    .serbest { font-size: 15px; }
+    .devam { padding: 9px 16px; }
+    .devam .raf-baslik { margin-bottom: 7px; }
+    .devam .devam-gorsel { height: 80px; }
+    .devam b { font-size: 18px; }
+    .tarif-metin small { margin-top: 2px; }
+    .ilerleme { margin-top: 5px; }
+    .devam .dugme { min-height: 46px; margin-top: 8px; padding-block: 10px; }
   }
 </style>

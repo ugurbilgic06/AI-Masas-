@@ -2,7 +2,7 @@
 // Sohbetin kendisi (mikrofon, şefle bağlantı) ders/sohbet.svelte.ts'te.
 import { Sohbet, type SohbetSonu } from "../ders/sohbet.svelte";
 import { malzemeler, sohbetTarifi } from "./dolap.svelte";
-import { aboneMi, aktarimIste, aktarimOnayli, ders, durum, durumYenile, gidenHafiza, git, hafizaAcik, hafizayaEkle, kayit, profil, sureAlinabilir, sureTazele, tarifBul } from "./uygulama.svelte";
+import { CANLI_ESIK_SN, aboneMi, aktarimIste, aktarimOnayli, ders, durum, durumYenile, gidenHafiza, git, hafizaAcik, hafizayaEkle, kayit, profil, sureAlinabilir, sureTazele, tarifBul } from "./uygulama.svelte";
 import { titres } from "./platform";
 import { adimBildir, bitisBildir } from "./acilis";
 import { t } from "../dil/dil";
@@ -33,7 +33,7 @@ export function sorBaslat() {
   sohbet.son = null;
   sohbet.yaziyor = null;
   sohbet.oneriler = [];
-  if (durum.kalan_sn != null && durum.kalan_sn < 15) {
+  if (durum.kalan_sn != null && durum.kalan_sn < CANLI_ESIK_SN) {
     sohbet.son = { kod: "kota", neden: sureBittiMetni() };
     bitisBildir("kota");
     void sureTazele();

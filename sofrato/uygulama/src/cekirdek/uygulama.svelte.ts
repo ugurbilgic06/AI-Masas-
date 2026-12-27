@@ -29,7 +29,7 @@ import { dil, t, turkceMi } from "../dil/dil";
 export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor" | "sofra" | "okul";
 export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | "market" | "aktarim" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
-export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
+export const SEKMELER = ["kesfet", "plan", "mutfak", "dolap", "hesap"] as const;
 export type Sekme = (typeof SEKMELER)[number];
 export const sekmeMi = (e: Ekran): e is Sekme => (SEKMELER as readonly string[]).includes(e);
 
@@ -77,8 +77,10 @@ function ilerlemeAl(id: string): Ilerleme {
 }
 
 export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
+/** Yeni bir canlı pişirme veya sohbet başlatmak için gereken en az süre. */
+export const CANLI_ESIK_SN = 15;
 /** Parası ödenmiş süresi var mı (abonelik ya da ek dakika): ücretsiz denemenin günlük sınırları ona uygulanmaz. */
-const odenmisSureVar = () => (durum.kalan_sn ?? 0) >= 15 && (aboneMi() || (durum.paket_sn ?? 0) > 0);
+const odenmisSureVar = () => (durum.kalan_sn ?? 0) >= CANLI_ESIK_SN && (aboneMi() || (durum.paket_sn ?? 0) > 0);
 export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
 /** Ek dakika paketi satılabilir mi: satış açık ve sunucu ürün listesini gönderiyor. */
 export const ekSatisMumkun = () => satisMumkun() && Object.keys(durum.paketler ?? {}).length > 0;
@@ -93,7 +95,7 @@ export function tabanDkKalan(): number | null {
 export const sureAlinabilir = () => (aboneMi() ? ekSatisMumkun() : satisMumkun());
 /** Ders ve sohbet bitince aynı kural geçerli. Günlük sınırda ücretsiz bakiye tek başına engeli kaldırmaz. */
 export function sureSonucu(son: { kod: string; odemeli?: boolean } | null) {
-  const sureGeldi = son?.kod === "kota" ? (durum.kalan_sn ?? 0) >= 15 : !!son?.odemeli && odenmisSureVar();
+  const sureGeldi = son?.kod === "kota" ? (durum.kalan_sn ?? 0) >= CANLI_ESIK_SN : !!son?.odemeli && odenmisSureVar();
   const kota = son?.kod === "kota" && !sureGeldi;
   const teklif = !sureGeldi && (kota || !!son?.odemeli) && sureAlinabilir();
   return { sureGeldi, kota, teklif };
@@ -107,7 +109,7 @@ export function servisMesaji(): string | null {
   if (!ui.yuklendi) return null;
   if (durum.servis) return durum.ag_dolu ? t("Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.") : null;
   // Ücretsiz süresi zaten kalmayanı günlük sınır etkilemez: ödeyene açıksa ona uyarı yok.
-  if (durum.servis_neden === "yogun") return planlaAcik() && (durum.kalan_sn ?? 0) < 15 ? null : t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
+  if (durum.servis_neden === "yogun") return planlaAcik() && (durum.kalan_sn ?? 0) < CANLI_ESIK_SN ? null : t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
   if (durum.servis_neden === "kurulum") return t("Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.");
   return t("Canlı şef şu an kapalı. Biraz sonra tekrar dene.");
 }
@@ -212,9 +214,10 @@ export function kaydirmaYeri(ad: string) {
     return () => el.removeEventListener("scroll", kaydet);
   };
 }
-/** Açık sekmeye yeniden dokununca: liste en başa kayar. */
+/** Hedefin kayıtlı konumunu unut. Açıksa listeyi de başa kaydır. */
 export function basaKaydir(ad: string) {
   kaydirmalar.delete(ad);
+  if (ui.ekran !== ad) return;
   document.querySelector<HTMLElement>(".ekran")?.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -262,7 +265,7 @@ export function geri() {
   if (ui.ekran === "tarif") return git(tarifDonusu ?? ui.sekme, null);
   if (ui.ekran === "sofra" || ui.ekran === "okul") return git(ui.sekme, null);
   if (ui.ekran === "hazirlik") return git("tarif");
-  if (ui.ekran === "defter") return git("hesap");
+  if (ui.ekran === "defter") return git(ui.sekme, null);
   if (ui.ekran !== "mutfak") return git("mutfak");
   kucult();
 }
@@ -655,7 +658,7 @@ export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean
   const gereken = pisirmeOnaylari();
   if (!gereken.every(aktarimOnayli)) return aktarimIste(gereken, () => dersBaslat(p, secenek));
   ders.tarif = p;
-  if (durum.kalan_sn != null && durum.kalan_sn < 15) {
+  if (durum.kalan_sn != null && durum.kalan_sn < CANLI_ESIK_SN) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };
     bitisBildir("kota");
     void sureTazele(); // telefondaki sayı eskiyse (ay yenilendi, dakika eklendi) ekran kendiliğinden düzelir

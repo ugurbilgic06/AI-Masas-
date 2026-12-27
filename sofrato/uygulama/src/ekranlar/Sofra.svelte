@@ -108,10 +108,11 @@
 </script>
 
 <div class="ekran sofra-ekrani" {@attach kaydirmaYeri("sofra")}>
-  <header class="ust-cubuk">
+  <header class="ust-cubuk sayfa-cubugu">
     <button type="button" class="ikon-dugme" aria-label={t("Geri")} onclick={() => geri()}>
       <Simge ad="geri" boyut={24} kalinlik={1.8} />
     </button>
+    <h1 class="sayfa-adi">{t("Sofra kur")}</h1>
 
     {#if sayi > 0}
       <button type="button" class={["bag", "temizle", { onay: temizlemeOnayi }]} onclick={temizle} aria-live="polite">
@@ -122,7 +123,6 @@
 
   <main class="icerik">
     <div class="giris">
-      <h1 class="h1">{t("Sofra kur")}</h1>
       <p class="aciklama">
         {t("Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.")}
       </p>
@@ -429,7 +429,7 @@
   }
 
   .temizle {
-    color: var(--ikincil);
+    color: var(--somon);
     font-size: 14px;
     min-block-size: 44px;
   }
@@ -448,12 +448,6 @@
 
   .giris {
     padding-block-end: 28px;
-  }
-
-  .giris .h1 {
-    font-family: var(--baslik);
-    line-height: 1.12;
-    text-wrap: balance;
   }
 
   .giris .aciklama {

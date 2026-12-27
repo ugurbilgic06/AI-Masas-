@@ -78,16 +78,18 @@ export function karsitlik(a: string, b: string): number {
 }
 
 /** Varsayılan vurgu (marka tuğlası). */
-export const VARSAYILAN_VURGU = "#B93E29";
+export const VARSAYILAN_VURGU = "#A33320";
 
 /** Gece modunda sayfa zemini (temel.css --kagit ile aynı). */
-export const GECE_ZEMIN = "#16120E";
+export const GECE_ZEMIN = "#211815";
 /** Gece modunda kart zemini (temel.css koyu --beyaz ile aynı). */
-const GECE_KART = "#211B16";
+const GECE_KART = "#30211D";
 /** Gündüz sayfa zemini ve canlı derste üst çubuk (kamera) rengi. */
-export const GUNDUZ_ZEMIN = "#FBF7F0";
-/** Gündüz kart zemini; vurgu dolgusu üstündeki yazı da bu renktir (temel.css --beyaz, --ters). */
-const GUNDUZ_KART = "#FFFDF9";
+export const GUNDUZ_ZEMIN = "#FFF9EF";
+/** Dolgu üstündeki açık yazı (temel.css --ters). */
+const GUNDUZ_KART = "#FFF7E9";
+export const KOYU_BASLIK = "#211411";
+export const MENU_ZEMIN = "#301A14";
 export const KAMERA_CUBUK = "#000000";
 
 /** Vurgu yazısının ve dolgu üstündeki yazının ulaşması gereken en düşük karşıtlık (WCAG AA 4,5:1 + pay). */

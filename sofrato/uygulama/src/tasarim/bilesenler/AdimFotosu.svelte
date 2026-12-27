@@ -11,12 +11,14 @@
     sira,
     tur = "kucuk",
     baslik,
+    buyutec = false,
     ac = 0
   }: {
     tarif: Tarif;
     sira: number;
     tur?: "kucuk" | "genis";
     baslik?: string;
+    buyutec?: boolean;
     ac?: number;
   } = $props();
 
@@ -105,6 +107,9 @@
         onload={() => (foto.hazir = true)}
         onerror={hata}
       />
+      {#if foto.hazir && (buyutec || tur === "genis")}
+        <span class="buyutec" aria-hidden="true"><Simge ad="yakin" boyut={18} kalinlik={2.2} /></span>
+      {/if}
     </button>
 
     {#if foto.acik}
@@ -193,6 +198,25 @@
     aspect-ratio: var(--adim-foto-oran, 4 / 3);
     margin-block-end: var(--adim-foto-sonra, 0px);
     border-radius: var(--adim-foto-genis-yuvarlak, 16px);
+  }
+
+  .buyutec {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-block-end: 4px;
+    inset-inline-end: 4px;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    color: var(--ters);
+    background: var(--menu-zemin);
+  }
+  .genis .buyutec {
+    inset-block-end: 8px;
+    inset-inline-end: 8px;
+    width: 39px;
+    height: 39px;
   }
 
   .foto::after {

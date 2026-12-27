@@ -1,6 +1,5 @@
 <script lang="ts">
   // Kök: hangi ekranın açık olduğuna göre tek ekran ve üstündeki paneli çizer.
-  // Tarifin ip rengi bütün arayüzün tek vurgusu olur.
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import Onay from "./ekranlar/Onay.svelte";
@@ -19,7 +18,6 @@
   import Sor from "./ekranlar/Sor.svelte";
   import Sofra from "./ekranlar/Sofra.svelte";
   import Okul from "./ekranlar/Okul.svelte";
-  import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
   import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
@@ -33,37 +31,31 @@
   import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
   import { sofraUi } from "./cekirdek/sofra.svelte";
   import { defterUi } from "./cekirdek/defter.svelte";
-  import { baslat, davet, ders, geceMi, ilkAcilisBitti, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
-  import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK, VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
+  import { baslat, davet, ders, geceMi, ilkAcilisBitti, paylasim, sekmeMi, ui } from "./cekirdek/uygulama.svelte";
+  import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK, KOYU_BASLIK, MENU_ZEMIN } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
 
   onMount(() => void baslat().then(() => bildirimleriKur()));
 
-  const vurguTarif = $derived(ui.tarif ?? ders.tarif ?? tarifBul(kayit.son_tarif));
   const gece = $derived(geceMi());
-  const renk = $derived(vurguRenkleri(vurguTarif?.renk ?? VARSAYILAN_VURGU, gece));
   const ekran = $derived(
     !ilkAcilisBitti() ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : ((ui.ekran === "tarif" || ui.ekran === "hazirlik") && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
   );
-  let menuYuksekligi = $state(0);
-  // Alt menü yalnız beş sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.
-  const sekme = $derived(ekran !== "onay" && sekmeMi(ekran) ? ekran : null);
+  // Sekmeler ekrana ait başlığın altında, kendi kaydırma alanlarında yer alır.
+  const koyuBaslik = $derived(
+    ["sor", "hazirlik", "desen", "mutfak", "okul", "sofra", "defter", "abonelik", "onay"].includes(ekran)
+  );
+  const sekme = $derived(ekran !== "onay" && sekmeMi(ekran));
 
-  // Gece modu: temel.css koyu paleti açar; üst çubuk canlı derste siyah, gece modunda koyu zemin.
   $effect(() => {
     document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
     const sayfa = gece ? GECE_ZEMIN : GUNDUZ_ZEMIN;
-    durumCubugu(ekran === "ders" || gece, ekran === "ders" ? KAMERA_CUBUK : sayfa, sayfa);
+    const ust = ekran === "ders" ? KAMERA_CUBUK : koyuBaslik ? KOYU_BASLIK : sekme ? MENU_ZEMIN : sayfa;
+    durumCubugu(ekran === "ders" || gece || koyuBaslik || sekme, ust, sayfa);
   });
 </script>
 
-<div
-  class="kok"
-  style:--menu={sekme && menuYuksekligi ? `${menuYuksekligi}px` : undefined}
-  style:--vurgu={renk.vurgu}
-  style:--vurgu-yazi={renk.yazi}
-  style:--vurgu-zemin={renk.zemin}
->
+<div class="kok">
   {#if ekran === "onay"}
     <Onay />
   {:else if ekran === "mutfak"}
@@ -99,11 +91,7 @@
   {/if}
 
   {#if ekran !== "ders" && ekran !== "onay"}
-    <div class="saat-alani" aria-hidden="true"></div>
-  {/if}
-
-  {#if sekme}
-    <AltMenu aktif={sekme} bind:yukseklik={menuYuksekligi} />
+    <div class={["saat-alani", { sekme, koyuBaslik }]} aria-hidden="true"></div>
   {/if}
 
   {#if ui.panel === "bildir"}
@@ -129,7 +117,7 @@
   {/if}
 
   {#if ui.bildirim}
-    <p class={["bildirim", { menulu: sekme }]} role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</p>
+    <p class="bildirim" role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</p>
   {/if}
 </div>
 
@@ -149,6 +137,8 @@
     block-size: var(--ust);
     background: var(--kagit);
   }
+  .saat-alani.sekme { background: var(--menu-zemin); }
+  .saat-alani.koyuBaslik { background: var(--espresso); }
   /* Kapak üstteyken fotoğraf durum çubuğunun arkasına uzanır. Kaydırınca yazılar korunur. */
   .kok > :global(.tarif.kapak-ustte + .saat-alani) {
     background: transparent;
@@ -166,8 +156,5 @@
     font-size: 15px;
     line-height: 1.35;
     text-align: center;
-  }
-  .bildirim.menulu {
-    bottom: calc(var(--menu) + 12px);
   }
 </style>

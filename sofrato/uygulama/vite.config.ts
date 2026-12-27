@@ -12,5 +12,10 @@ export default defineConfig({
   // Tariflerin yedeği sofrato/web/tarifler.json (sunucuyla tek kaynak).
   server: { port: 5173, strictPort: true, proxy: yerelSunucu, fs: { allow: [".."] } },
   preview: { port: 4173, strictPort: true, proxy: yerelSunucu },
-  test: { include: ["test/**/*.test.ts"], environment: "node" },
+  test: {
+    include: ["test/**/*.test.ts"],
+    environment: "node",
+    // Kısıtlı Windows ortamında her dosya için ayrı süreç açmak EPERM ile kesiliyor.
+    ...(process.platform === "win32" ? { pool: "threads" as const, maxWorkers: 2 } : {}),
+  },
 });

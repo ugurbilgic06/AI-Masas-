@@ -253,7 +253,7 @@ if (basla && !DAR) {
     await uyu(3000);
     kare("magaza-ikinci-acilis");
     saatOkunuyor("A, ikinci açılış");
-    // Üstteki düğmenin üst, alt menünün alt kenarı: tema değişince sayfa sistem çubuklarının altına kaymamalı.
+    // Şefe sor düğmesinin üst, ana menünün alt kenarı tema değişince yerinde kalmalı.
     const yeri = async () => [(await agacta(/^Ask the chef$/, 10))?.y1, (await agacta(/^Explore$/, 10))?.y2];
     const ilkYer = await yeri();
     for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
@@ -486,7 +486,7 @@ try {
     await s.deger(`(() => { window.__tus = []; for (const t of ["keydown", "beforeinput", "compositionend"]) addEventListener(t, (e) => window.__tus.push([t, e.key ?? e.inputType ?? "", e.isComposing ? "yazım sürüyor" : ""].filter(Boolean).join(" ")), true); })()`);
     const tuslar = async () => (await s.deger("window.__tus.splice(0).join(' | ')")).split(" | ").slice(-4).join(" | ");
     const DOLAP = `document.querySelector(".ekleme-satiri input")`;
-    await gecYer(`[...document.querySelectorAll("nav.alt-menu button")][3]`, "alt menü: dolap", `${DOLAP} ? 1 : 0`);
+    await gecYer(`[...document.querySelectorAll("nav.alt-menu button")][3]`, "ana menü: dolap", `${DOLAP} ? 1 : 0`);
     for (const [metin, ad] of [["tomato", "ilk malzeme"], ["onion", "ikinci malzeme"]]) {
       const acildi = await yaz(DOLAP, metin, "malzeme alanı");
       await uyu(900);
@@ -503,7 +503,7 @@ try {
     await s.deger(`document.activeElement?.blur()`);
     await uyu(800);
     const ARAMA = `document.querySelector("input[type=search]")`;
-    await gecYer(`[...document.querySelectorAll("nav.alt-menu button")][1]`, "alt menü: keşfet", `${ARAMA} ? 1 : 0`);
+    await gecYer(`[...document.querySelectorAll("nav.alt-menu button")][0]`, "ana menü: keşfet", `${ARAMA} ? 1 : 0`);
     const acildi = await yaz(ARAMA, "pizza", "Keşfet araması");
     await uyu(900);
     kare("kesfet-klavye");
@@ -848,8 +848,8 @@ try {
   await s.gonder("Page.reload");
   await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 15);
   await uyu(1500);
-  await bas(`[...document.querySelectorAll("nav.alt-menu button")][2]`, "alt menü: plan");
-  const gunler = await bekle(`(() => { const g = [...document.querySelectorAll(".gun-adi")].map((e) => (e.innerText + " " + (e.nextElementSibling?.innerText ?? "")).trim()); return g.length > 5 ? g.join(" | ") : 0; })()`, 10);
+  await bas(`[...document.querySelectorAll("nav.alt-menu button")][1]`, "ana menü: plan");
+  const gunler = await bekle(`(() => { const g = [...document.querySelectorAll(".gun-basi h2")].map((e) => e.innerText.trim()); return g.length === 7 ? g.join(" | ") : 0; })()`, 10);
   await uyu(600);
   kare("azerbaycanca-plan");
   sonuc("B: Azerbaycancada gün ve ay adları doğru", /bazar ertəsi/i.test(String(gunler)) && !/M\d\d/.test(String(gunler)), String(gunler).slice(0, 200));

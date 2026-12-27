@@ -50,7 +50,9 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   await page.getByRole("button", { name: /Başlayalım/ }).waitFor();
   await bekle(800);
   await page.screenshot({ path: `${CIKTI}/01-giris.png` });
-  dogrula(await page.locator(".dil-yeri").isVisible(), "dil düğmesi ilk ekranda");
+  const dilSecici = page.locator(".giris-basligi .dil-secici");
+  dogrula(await dilSecici.isVisible(), "dil düğmesi ilk ekranın üst çubuğunda");
+  dogrula(await dilSecici.getByRole("combobox", { name: "Uygulama dili" }).isEnabled(), "dil seçici erişilebilir ve etkin");
 
   await page.getByRole("button", { name: /Başlayalım/ }).click();
   const kabul = page.getByRole("button", { name: "Kabul ediyorum" });

@@ -54,7 +54,7 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
     return false;
   };
   const panel = document.querySelector("dialog[open]");
-  for (const e of document.querySelectorAll("button, a[href], input, select, textarea, h1, h2, h3, p, b, small, strong")) {
+  for (const e of document.querySelectorAll("button, a[href], input, select, textarea, summary, label.dil-secici, h1, h2, h3, p, b, small, strong")) {
     if (panel && !panel.contains(e)) continue;
     const k = e.getBoundingClientRect();
     if (!k.width || !k.height || e.closest("[aria-hidden=true]") || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || yanaKayan(e)) continue;
@@ -63,7 +63,7 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
     if (k.left < sol - 1) kotu.add(`solda ${Math.round(sol - k.left)} pt: ${ad}`);
     // Yerinde duran çubuklar: üstte saatin, altta ana ekran çizgisinin payı.
     if (e.closest(".alt-menu, .alt-alan, .alt-eylem, .kumanda") && k.bottom > boy - alt + 1) kotu.add(`altta ${Math.round(k.bottom - boy + alt)} pt: ${ad}`);
-    if (e.closest(".kamera-ust, .dil-yeri") && k.top < ust - 1) kotu.add(`üstte ${Math.round(ust - k.top)} pt: ${ad}`);
+    if (e.closest(".alt-menu, .kamera-ust, .dil-secici") && k.top < ust - 1) kotu.add(`üstte ${Math.round(ust - k.top)} pt: ${ad}`);
   }
   // Canlı şefin düğmeleri: sözcük ortasından bölünmez (tire ve yazının kendi satır kuralı sayılmaz).
   const yazi = document.createRange();
@@ -166,7 +166,9 @@ async function pencere([ad, dil, en, boy, paylar]) {
     await bak(`panel-${p}`);
   }
   await s.evaluate(() => (window.__sofrato.ui.panel = null));
-  await s.locator("button.foto").first().click();
+  await s.locator("#adim-baslik").click();
+  await s.locator(".adim-listesi button.foto").first().click();
+  await s.locator("dialog[data-foto-pencere][open]").waitFor();
   await bak("buyuk-foto");
   await git("mutfak");
   await s.evaluate(() => (window.__sofrato.ui.bildirim = "Deneme bildirimi: uzun bir cümle iki satıra bölünse de kenardaki şeridin altına girmemeli."));
