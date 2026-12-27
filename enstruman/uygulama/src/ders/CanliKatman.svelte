@@ -71,7 +71,7 @@
           <p class="not">{hoca.not}</p>
         {:else if hoca.altyazi}
           <p class={["altyazi", { uzun: hoca.altyazi.length > 72 }]}>{hoca.altyazi}</p>
-        {:else if hoca.hal === "canli"}
+        {:else if hoca.hal === "canli" && hoca.alt !== "dusunuyor" && hoca.alt !== "konusuyor"}
           <p class="soluk">
             {hoca.alt === "caliyor"
               ? t("Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.")
@@ -141,7 +141,7 @@
   .kim { font-size: 16px; font-weight: 600; }
   .durum-hap { color: var(--sari); font-size: 13px; font-weight: 550; }
   .nokta { width: 6px; height: 6px; border-radius: 50%; background: #ffce76; }
-  .konusuyor .nokta, .baglaniyor .nokta { animation: nabiz 1.4s ease-in-out infinite; }
+  .dusunuyor .nokta, .konusuyor .nokta, .baglaniyor .nokta { animation: nabiz 1.4s ease-in-out infinite; }
   @keyframes nabiz { 50% { box-shadow: 0 0 0 4px #ffce7644; } }
   p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
   .soluk, .hatir, .uzun { color: #ffebc4; font-size: 14px; }

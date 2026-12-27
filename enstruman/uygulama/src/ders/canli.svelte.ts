@@ -400,7 +400,8 @@ export class CanliHoca {
       case "hoca.nabiz":
         this.yanitliyor = true;
         break;
-      case "hoca.hazir":
+      case "hoca.hazir": {
+        const ilk = !this.basladi;
         this.hazir = this.basladi = true;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 4000;
@@ -412,6 +413,8 @@ export class CanliHoca {
         this.sonKonusma = Date.now();
         this.hal = "canli";
         this.alt = this.bosAlt();
+        // İlk selamı sunucu ister. Yanıt başlamadan öğrenciyi konuşmaya çağırma.
+        if (ilk && this.alt === "dinliyor") this.alt = "dusunuyor";
         this.dondu = null;
         this.mola = null;
         // Kamera bağlantı kurulurken açıldıysa sunucu onu kapalı biliyor.
@@ -421,6 +424,7 @@ export class CanliHoca {
         this.bekleyenRapor = "";
         if (document.hidden) this.arkaPlanMolasi();
         break;
+      }
       case "response.created":
         this.yanitVar = true;
         this.calimdaSustu = this.calimda();
@@ -779,6 +783,8 @@ export class CanliHoca {
     }
     if (this.hal === "bekliyor" && simdi - this.araT > MOLA_SON_MS) return this.bitir(t("Ders bitti."), "mola", this.araT);
     if (this.hal !== "canli") return;
+    // İlk yoklamaya kadar yanıt başlamadıysa öğrenci kendisi de söze girebilir.
+    if (this.alt === "dusunuyor" && !this.yanitVar && simdi - this.kalanT >= YOKLA_MS) this.alt = this.bosAlt();
     if (simdi - this.yoklamaT >= YOKLA_MS) {
       this.yoklamaT = simdi;
       this.gonder({ type: "ping" });
