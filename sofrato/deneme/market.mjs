@@ -124,8 +124,8 @@ console.log("Türkiye: menü listesi");
   const { ctx, page, hatalar } = await sayfaAc();
   await listeyeGit(page);
   const marketDugmesi = page.locator(".liste-eylemleri .dugme", { hasText: "Migros" });
-  kontrol("listede 'Migros ile al' birincil düğme", (await marketDugmesi.count()) === 1 && !(await marketDugmesi.getAttribute("class")).includes("ikincil"));
-  kontrol("'Listeyi paylaş' ikincil oldu", (await page.locator(".liste-eylemleri .dugme.ikincil", { hasText: "paylaş" }).count()) === 1);
+  kontrol("listede 'Migros ile al' birincil düğme", (await marketDugmesi.count()) === 1 && !(await marketDugmesi.getAttribute("class")).includes("ince"));
+  kontrol("'Listeyi paylaş' ikincil oldu", (await page.locator(".liste-eylemleri .dugme.ince", { hasText: "paylaş" }).count()) === 1);
   const kalemSayisi = await page.locator(".liste .kalem:not(.alindi)").count();
   await cek(page, "tr-liste");
 
@@ -206,7 +206,7 @@ console.log("Alınanlar dolaba");
 const kalemAdlari = (page) => page.locator(".liste .kalem .kalem-adi").evaluateAll((l) => l.map((e) => e.firstChild.textContent.trim().toLocaleLowerCase()));
 async function alVeKoy(page, adlar) {
   for (const ad of adlar) await page.locator(".liste .kalem", { has: page.locator(".kalem-adi", { hasText: new RegExp(`^${ad}`, "i") }) }).locator(".isaret").first().click();
-  await page.locator(".liste-eylemleri .dugme", { hasText: /dolaba koy|to fridge/ }).click();
+  await page.locator(".liste-eylemleri button", { hasText: /dolaba koy|to fridge/ }).click();
   await bekle(350);
 }
 {
